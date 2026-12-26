@@ -22,6 +22,8 @@ jobs:
         run: python3 tests/check_mission.py
       - name: Check that the pack guide matches the balance tables
         run: python3 tools/pack-guide/build.py --check
+      - name: Build the guide's website
+        run: python3 tools/pack-guide/build.py --public "$RUNNER_TEMP/site"
       - name: Check the named ace squadrons
         run: python3 src/ace-tiers/check/squadrons.py
       - name: Check the rules for ace tiers

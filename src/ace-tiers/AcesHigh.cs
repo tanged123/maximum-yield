@@ -13,13 +13,19 @@ namespace AceTiers
     /// </summary>
     internal sealed class AcesHigh
     {
-        internal readonly MethodInfo SpawnInner, PickAirframe, PickLoadout, PickSquadron, BoostFlares;
+        internal readonly MethodInfo SpawnInner, PickAirframe, PickLoadout, PickSquadron, BoostFlares, RetreatMember, Despawn;
 
         private readonly Type squadron;
         private readonly FieldInfo tier, aircraft, loadout, folder, handmade, returning, lead, callsign, memberLoadout, launched, maxTier;
+        private readonly FieldInfo members, mission, memberAircraft, memberCallsign, alive, role, vital;
+        private readonly MethodInfo setRole, isAttacker;
+        private readonly object hunt, fighter;
         private readonly Func<AircraftDefinition, bool> jetAllowed;
         private readonly Func<AircraftDefinition, WeaponMount, bool> weaponAllowed;
         private readonly Func<WeaponInfo, bool> airMissile, radarMissile;
+        private readonly Func<Aircraft, object> encounterOf;
+        private readonly Func<Aircraft, bool> attacks, leaving;
+        private readonly Func<AircraftDefinition, bool> cannotHunt;
 
         internal AcesHigh(Assembly mod)
         {
@@ -31,6 +37,8 @@ namespace AceTiers
             PickLoadout = Method(spawner, "PickLoadout", "def", "airframe", "enemy", "fuel", "member", "role");
             PickSquadron = Method(encounters, "PickSquadron");
             BoostFlares = Method(Find(mod, "AceFlight"), "BoostFlares", "aircraft", "multiplier");
+            RetreatMember = Method(encounters, "RetreatMember", "aircraft", "lineKey");
+            Despawn = Method(encounters, "Despawn", "aircraft");
             tier = Field(squadron, "Tier");
             aircraft = Field(squadron, "Aircraft");
             loadout = Field(squadron, "Loadout");
@@ -42,6 +50,24 @@ namespace AceTiers
             memberLoadout = Field(member, "Loadout");
             launched = Field(encounters, "_count");
             maxTier = Field(Find(mod, "Plugin"), "MaxTier");
+
+            Type encounter = Find(mod, "ActiveEncounter"), ace = Find(mod, "AceMember"), roles = Find(mod, "Roles"), aceRole = Find(mod, "AceRole");
+            members = Field(encounter, "Members");
+            mission = Field(encounter, "Mission");
+            memberAircraft = Field(ace, "Aircraft");
+            memberCallsign = Field(ace, "Callsign");
+            alive = Field(ace, "Alive");
+            role = Field(ace, "Role");
+            vital = Field(ace, "Vital");
+            hunt = Enum.Parse(Find(mod, "AceMission"), "Hunt");
+            fighter = Enum.Parse(aceRole, "Fighter");
+            setRole = Method(roles, "Set");
+            isAttacker = AccessTools.DeclaredMethod(roles, "IsAttacker", new[] { aceRole }) ?? throw new MissingMethodException(roles.Name, "IsAttacker");
+            encounterOf = Call<Func<Aircraft, object>>(encounters, "EncounterOf", typeof(Aircraft));
+            leaving = Call<Func<Aircraft, bool>>(encounters, "IsEgressing", typeof(Aircraft));
+            attacks = Call<Func<Aircraft, bool>>(roles, "IsAttacker", typeof(Aircraft));
+            cannotHunt = Call<Func<AircraftDefinition, bool>>(roles, "CannotHunt", typeof(AircraftDefinition));
+
             jetAllowed = Call<Func<AircraftDefinition, bool>>(checklist, "IsAirframeAllowed", typeof(AircraftDefinition));
             weaponAllowed = Call<Func<AircraftDefinition, WeaponMount, bool>>(checklist, "IsWeaponAllowed", typeof(AircraftDefinition), typeof(WeaponMount));
             airMissile = Call<Func<WeaponInfo, bool>>(spawner, "IsAirToAirMissile", typeof(WeaponInfo));
@@ -62,6 +88,32 @@ namespace AceTiers
         internal JToken MemberLoadout(object member) => (JToken)memberLoadout.GetValue(member);
         internal bool Lead(object member) => (bool)lead.GetValue(member);
         internal string Callsign(object member) => (string)callsign.GetValue(member);
+
+        /// <summary>The squadron's flight in the air, and this aircraft's pilot in it. Null when it is in none.</summary>
+        internal object Encounter(Aircraft aircraft) => encounterOf(aircraft);
+        internal object Member(object encounter, Aircraft aircraft) =>
+            encounter == null ? null : Members(encounter).FirstOrDefault(member => ReferenceEquals(memberAircraft.GetValue(member), aircraft));
+        internal string CallsignInFlight(object member) => (string)memberCallsign.GetValue(member);
+        /// <summary>Out of the fight without being shot down.</summary>
+        internal void NotLost(object member) => alive.SetValue(member, false);
+        internal bool Attacks(Aircraft aircraft) => attacks(aircraft);
+        internal bool CanFight(AircraftDefinition jet) => !cannotHunt(jet);
+        /// <summary>A flight that is only there to guard one aircraft.</summary>
+        internal bool Convoy(object encounter) => Members(encounter).Any(member => (bool)vital.GetValue(member));
+
+        /// <summary>This pilot goes after the player from now on. So does the whole flight once nobody in it attacks the ground.</summary>
+        internal void MakeFighter(object encounter, object member, Aircraft aircraft)
+        {
+            role.SetValue(member, fighter);
+            setRole.Invoke(null, new[] { aircraft, fighter });
+            if (!Members(encounter).Any(StillAttacks)) mission.SetValue(encounter, hunt);
+        }
+
+        private bool StillAttacks(object member) =>
+            (bool)alive.GetValue(member) && memberAircraft.GetValue(member) is Aircraft aircraft && aircraft != null && !aircraft.disabled &&
+            !leaving(aircraft) && (bool)isAttacker.Invoke(null, new[] { role.GetValue(member) });
+
+        private IEnumerable<object> Members(object encounter) => ((System.Collections.IEnumerable)members.GetValue(encounter)).Cast<object>();
 
         internal bool Allowed(AircraftDefinition jet) => jetAllowed(jet);
         internal bool Allowed(AircraftDefinition jet, WeaponMount mount) => weaponAllowed(jet, mount);

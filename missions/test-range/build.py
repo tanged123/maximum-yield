@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import parts
 from parts import BOSCALI as FRIEND, GROUND_EX, GUNMAGEDDON, JPT_GROUND, LAND, NAVAL_PACK, PRIMEVA as ENEMY
-from parts import SAM_PACK, SHIPS, SUBMARINES
+from parts import SAM_PACK, SHIPS, SUBMARINES, TANK_PACK
 from parts import building, mobile, objective, outcome, override, vec
 
 NAME = "Modpack Test Range"
@@ -143,6 +143,13 @@ RANGES = [
 # Groups that join a range above once their pack is in: pack -> range -> groups.
 MORE_TARGETS = {
     GROUND_EX: {"armour": [((0, 0), [("Gen_Antlion", 0, 0)])]},  # a heavy railgun carrier, alone in the middle
+    TANK_PACK: {"armour": [
+        ((0, 220), [("TankPack_M1A2", -120, 0), ("TankPack_Leopard1A5", -80, 0), ("TankPack_Pereh", -40, 0),
+                    ("TankPack_VanguardLaser", 0, 0), ("TankPack_VanguardDrones", 40, 0), ("TankPack_Gremlin", 80, 0)]),
+        ((0, -220), [("TankPack_T90M", -120, 0), ("TankPack_T72B3", -80, 0), ("TankPack_TOS1A", -40, 0),
+                     ("TankPack_Railgun", 0, 0), ("TankPack_Behemoth", 40, 0), ("TankPack_Shahed", 80, 0),
+                     ("TankPack_BrahMos", 120, 0)]),
+    ]},
 }
 
 FLEET_RANGE = 15000

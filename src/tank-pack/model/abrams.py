@@ -7,6 +7,7 @@ L, R = -1, 1
 DECK = 1.46  # top of the hull
 RING = (0.0, 0.18)  # x, z of the turret's axis
 TRUNNION = (1.93, 1.55)  # y, z of the gun's axis
+WHERE = dict(mg=(0.60, 2.60, -0.18))
 
 
 def running_gear():

@@ -38,9 +38,9 @@ LVT_Leviathan LVT_Borei LVT_Ohio LVT_Columbia LVT_Belgorod
 
 # A mission that names a unit of a missing mod is broken, so missions ask has(pack) before using these mods' units.
 # Once the game has loaded a mod, list it in PACKS_IN and run every missions/*/build.py.
-SAM_PACK, NAVAL_PACK, GUNMAGEDDON, JPT_GROUND, GROUND_EX, SUBMARINES = PACKS = (
+SAM_PACK, NAVAL_PACK, GUNMAGEDDON, JPT_GROUND, GROUND_EX, SUBMARINES, TANK_PACK = PACKS = (
     "Cold War SAM Pack", "Cold War Naval Pack", "Gunmageddon", "Jp.T Ground Units Pack", "General's GroundEx1",
-    "Submarine Pack")
+    "Submarine Pack", "Tank Pack")
 PACKS_IN = [SAM_PACK, NAVAL_PACK, GUNMAGEDDON, JPT_GROUND, GROUND_EX, SUBMARINES]
 
 
@@ -102,6 +102,10 @@ LAND = {
         "jp_linebreaker_sam_t": 1.3, "jp_anvil_30": 1.3, "jp_anvil_twin57": 1.3, "jp_aerosentry_57_2": 1.3,
         "jp_lcv25_aa23": 1.3, "jp_lcv25_radar": 1.3, "jp_lcv45_anvil57": 1.3, "jp_lcv45_mmr_s3": 1.3,
         "Gen_Antlion": 4.5,
+        # Tank Pack
+        "TankPack_M1A2": 1.4, "TankPack_Leopard1A5": 1.4, "TankPack_T90M": 1.4, "TankPack_T72B3": 1.4, "TankPack_TOS1A": 1.4,
+        "TankPack_Pereh": 1.4, "TankPack_VanguardLaser": 1.4, "TankPack_VanguardDrones": 1.4, "TankPack_Railgun": 1.4,
+        "TankPack_Behemoth": 1.4, "TankPack_Gremlin": 0.7, "TankPack_Shahed": 1.3, "TankPack_BrahMos": 1.3,
     },
     "buildings": {
         "factory_large": 10.5, "factory_tall": 24.7, "storageTank": 2.0, "ammoDump": 0.3, "ammunitionBunker": -1.5,

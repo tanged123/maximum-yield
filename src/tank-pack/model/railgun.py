@@ -5,7 +5,7 @@ from fittings import *
 from kit import *
 
 DECK = 1.18
-RING = (0.0, 0.0)
+RING = (0.0, -0.60)
 A, HALF = 1.46, 0.31
 TRUNNION = (1.42, -0.60)
 MUZZLE = 5.35

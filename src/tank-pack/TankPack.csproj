@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>TankPack</AssemblyName>
+    <RootNamespace>TankPack</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <DebugType>none</DebugType>
+    <!-- Override with -p:GameDir=... ; must end with a slash. -->
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>
+    <!-- The vehicles, made by model/make.py and model/export.py. Not in this repository because of their size. Override with -p:DataDir=... ; must end with a slash. -->
+    <DataDir Condition="'$(DataDir)' == ''">$(MSBuildProjectDirectory)/data/</DataDir>
+    <Managed>$(GameDir)NuclearOption_Data/Managed/</Managed>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- check/ and model/ are separate programs that use this plugin outside the game. -->
+    <Compile Remove="check/**;model/**" />
+    <InternalsVisibleTo Include="check" />
+    <Reference Include="$(GameDir)BepInEx/core/BepInEx.dll" Private="false" />
+    <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.ParticleSystemModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="$(Managed)Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(Managed)Mirage.dll" Private="false" />
+    <Reference Include="$(Managed)UniTask.dll" Private="false" />
+    <None Include="$(DataDir)*.tank" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="NeedVehicles" BeforeTargets="Build">
+    <Error Condition="!Exists('$(DataDir)abrams.tank')" Text="$(DataDir) has no vehicles. README.md says how to make them." />
+  </Target>
+</Project>

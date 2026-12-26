@@ -81,7 +81,6 @@ def look(p):
         p.sign("triangle", (0.86 * s, 2.12, -0.32), (s, 0, 0), UP, 0.18, **yk)
         n = np.array([0.93 * s, 0.36, 0])
         p.panel((1.28 * s, 1.68, -1.05), (0.955 * s, 0.29, -0.09), UP, 0.72, 0.30, 0.03, bolts=0.12, only=t)
-        p.text("LASER", (1.28 * s, 1.68, -1.05), (0.955 * s, 0.29, -0.09), UP, 0.13, only=t)
         p.hatch((0.25 * s, 1.68, 0.80), (0, 0.6, 0.8), UP, 0.34, 0.14, 0.07, "ink", v=True, only=t)
         p.panel((0.32 * s, ROOF, -0.46), UP, AHEAD, 0.46, 0.9, 0.03, bolts=0.13, only=t)
     q = np.where(p.named("director") & p.kind("armour"))[0]

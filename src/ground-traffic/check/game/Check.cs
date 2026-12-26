@@ -78,6 +78,7 @@ internal static class Check
 
         Aircraft lander = Leaving(airfield);
         lander.pilots[0].currentState = New<AIPilotLandingState>();
+        lander.radarAlt = 300f;
         runway.GetLandingList().Add(lander);
         Step();
         That(Tower.For(airfield).Direct(lander) == null, "a lander that still flies to the pattern holds nobody up");

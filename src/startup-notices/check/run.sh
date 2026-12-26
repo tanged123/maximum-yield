@@ -14,4 +14,5 @@ mono stub.exe "$game/NuclearOption_Data/Managed" lib
 mcs -langversion:latest -out:check.exe \
   -r:StartupNotices.dll,BepInEx.dll,0Harmony.dll,com.nikkorap.blueprinter.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/UnityEngine.AssetBundleModule.dll \
   -r:/usr/lib/mono/4.5/Facades/netstandard.dll "$here/Check.cs"
-mono check.exe lib . "$game"/BepInEx/plugins/Macmillan/C31.HeavyTransport.dll
+shopt -s nullglob
+mono check.exe lib . "$game"/BepInEx/plugins/{Vortex,Chicane,Brawler,Vagrant}HD/*HD.dll "$game"/BepInEx/plugins/Macmillan/C31.HeavyTransport.dll

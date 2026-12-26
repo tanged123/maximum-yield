@@ -20,13 +20,14 @@ namespace MacmillanCompat;
 /// It also applies the Poeing Pack's YAL-1 laser rules, which that pack skips when it finds the
 /// damage call already replaced. See <see cref="YalRules"/>.
 /// </summary>
-[BepInPlugin(Guid, "Macmillan Compat", "1.5.0")]
+[BepInPlugin(Guid, "Macmillan Compat", "1.5.1")]
 [BepInDependency(PraetorGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
     // BepInEx loads plugins in GUID order. This one has to come right after Praetor, because the Macmillan
-    // aircraft ("local.*") and the Jp.T Ground Units Pack ("br.japensou.*") stop loading, and break every
-    // later patch of the same method, when they find the game's own line-of-fire check already replaced.
+    // aircraft ("local.*") and the Jp.T Ground Units Pack ("br.jpt.*", before 0.1.8 "br.japensou.*") stop
+    // loading, and break every later patch of the same method, when they find the game's own line-of-fire
+    // check already replaced.
     public const string Guid = "baanish.praetor.compat";
     private const string PraetorGuid = "baanish.praetor";
 

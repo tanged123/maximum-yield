@@ -31,12 +31,20 @@ internal static class LaserSites
     /// <summary>The Aerial Fleet, which loads after the ground pack and throws when the game's own call is gone.</summary>
     private const string AerialFleet = "local.p1112.aigaion";
 
-    /// <summary>The Jp.T Ground Units Pack's plugins that replace the turrets' line-of-fire check.</summary>
+    /// <summary>
+    /// The Jp.T Ground Units Pack's plugins that replace the turrets' line-of-fire check. Version 0.1.8 renamed them all,
+    /// so both names are here.
+    /// </summary>
     private static readonly string[] GroundPack =
     {
+        "br.jpt.mods.nuclearoption.afv8spg127", "br.jpt.mods.nuclearoption.afv8gmc",
+        "br.jpt.mods.nuclearoption.afv8dual30", "br.jpt.mods.nuclearoption.strategiclaser300m",
         "br.japensou.nuclearoption.afv8spg127", "br.japensou.nuclearoption.afv8gmc",
         "br.japensou.nuclearoption.afv8dual30", "br.japensou.nuclearoption.strategiclaser300m",
     };
+
+    /// <summary>What the names of the ground pack's types start with, from 0.1.8 on and before.</summary>
+    private static readonly string[] GroundPackTypes = { "JpT.Mods.", "Japensou." };
 
     /// <summary>Gunmageddon, which loads after the ground pack and also needs the game's own call.</summary>
     private const string Gunmageddon = "gunmageddon.203mm.audio";
@@ -103,27 +111,27 @@ internal static class LaserSites
     }
 
     private static IEnumerable<CodeInstruction> SetGroundPackAside(IEnumerable<CodeInstruction> instructions) =>
-        SetAside(instructions, "Japensou.", out groundPackCast);
+        SetAside(instructions, GroundPackTypes, out groundPackCast);
 
     private static IEnumerable<CodeInstruction> SetUndertowAside(IEnumerable<CodeInstruction> instructions) =>
-        SetAside(instructions, "Undertow.", out undertowCast);
+        SetAside(instructions, new[] { "Undertow." }, out undertowCast);
 
     private static IEnumerable<CodeInstruction> SetGunmageddonAside(IEnumerable<CodeInstruction> instructions) =>
-        SetAside(instructions, "GunmageddonAudio.", out gunmageddonCast);
+        SetAside(instructions, new[] { "GunmageddonAudio." }, out gunmageddonCast);
 
     /// <summary>
-    /// Puts the game's own call back where a mod whose types start with <paramref name="types"/> replaced it, so
+    /// Puts the game's own call back where a mod whose types start with one of <paramref name="types"/> replaced it, so
     /// the next mod finds what it looks for. <see cref="CastTurret"/> still uses <paramref name="cast"/>, the
     /// mod's check, for that mod's own guns.
     /// </summary>
-    private static List<CodeInstruction> SetAside(IEnumerable<CodeInstruction> instructions, string types,
+    private static List<CodeInstruction> SetAside(IEnumerable<CodeInstruction> instructions, string[] types,
         out TurretCast? cast)
     {
         var code = instructions.ToList();
         cast = null;
         var shape = typeof(TurretCast).GetMethod("Invoke")!;
         int at = code.FindIndex(c => HasShape(c, shape)
-            && ((MethodInfo)c.operand).DeclaringType!.FullName!.StartsWith(types, StringComparison.Ordinal));
+            && types.Any(t => ((MethodInfo)c.operand).DeclaringType!.FullName!.StartsWith(t, StringComparison.Ordinal)));
         if (at < 1 || code[at - 1].opcode != OpCodes.Ldarg_0) return code;
 
         cast = AccessTools.MethodDelegate<TurretCast>((MethodInfo)code[at].operand);

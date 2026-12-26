@@ -30,6 +30,7 @@ internal static class Check
         Liveries();
         Swaps();
         Measuring();
+        Turned();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -151,6 +152,23 @@ internal static class Check
             That(patches != null && patches.Prefixes.Count == 1 && patches.Finalizers.Count == 1, $"{type}.{method} gets the old meshes");
         }
         That(Harmony.GetPatchInfo(AccessTools.Method(typeof(Aircraft), "Awake"))?.Postfixes.Count == 1, "and the shapes are changed when an aircraft appears");
+    }
+
+    /// <summary>Turning searches below Unity's objects, which only the game has. Here: which racks, how far, and that the hooks exist.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Turned()
+    {
+        That(Weapons.Ours("B52_AGM86B_bayx8") && Weapons.Ours("B52_MK82") && !Weapons.Ours("B52_AGM154_hsabx6") && !Weapons.Ours("AGM86B") && !Weapons.Ours(null), "the mod's weapons are turned, but not the AGM-154");
+        var half = new Quaternion(0f, 1f, 0f, 0f);
+        That(Weapons.Backwards(half) && !Weapons.Backwards(new Quaternion(0f, 0f, 0f, 1f)), "a weapon is turned once");
+        Vector3 place = new Vector3(0f, .1f, .44f), middle = new Vector3(.02f, .3f, .45f), scale = new Vector3(1f, 1f, 2f);
+        Vector3 before = place + half * Vector3.Scale(scale, middle), after = Weapons.Place(place, scale, middle) + Vector3.Scale(scale, middle);
+        That((before - after).magnitude < 1e-4f, "about its own middle");
+        var mod = ModuleDefinition.ReadModule("lib/B52Systems.dll").GetType("B52Systems.Plugin");
+        That(mod.CustomAttributes.Any(a => a.ConstructorArguments.Count == 3 && Version.Parse((string)a.ConstructorArguments[2].Value) == Weapons.Checked), "this is the version of the mod whose weapons were looked at");
+        new Harmony("check weapons").PatchAll(typeof(Weapons));
+        That(Harmony.GetPatchInfo(AccessTools.Method(typeof(WeaponMount), "Initialize"))?.Postfixes.Count == 1
+            && Harmony.GetPatchInfo(AccessTools.Method(typeof(Hardpoint), "SpawnMount"))?.Prefixes.Count == 1, "the racks are turned when the game has loaded them");
     }
 
     private static void Wear(LiveryBehaviour wearer, LiveryData livery) => AccessTools.Method(typeof(LiveryBehaviour), "SetLivery").Invoke(wearer, new object[] { livery });

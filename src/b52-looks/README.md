@@ -1,12 +1,14 @@
 # B-52 Looks
 
-New paint and rounder shapes for the [B-52J Stratofortress](https://github.com/IornMan1213/NO-B52) (checked with 0.9.2). The mod's own
+New paint, rounder shapes and weapons that fly nose first for the [B-52J Stratofortress](https://github.com/IornMan1213/NO-B52) (checked with 0.9.2). The mod's own
 files stay as their author made them.
 
 - **Paint:** the mod's six liveries, painted again: USAF, USAF clean, Boscali, Primeva, SIOP (nuclear alert) and SEA (Southeast Asia).
   They have panel lines and rivets in relief, wear that follows the airflow, bare metal engine lips, and camouflage that runs on
   from part to part. The nose art and badges are the mod's.
 - **Shapes:** a rounder nose, hull and engines, in 48 of the mod's meshes.
+- **Weapons:** the mod draws its bombs and missiles tail first, all but the AGM-154. They are turned round on the pylons, in the bay and in
+  flight.
 
 ## How it works
 
@@ -18,7 +20,10 @@ liveries made by others still fit.
 mesh's points, and our meshes have more of them. So while the mod measures a part, the part has its old mesh, and the aircraft flies as
 before. If a new version of the mod no longer measures in the same places, or its meshes don't match, the mod's own shapes stay.
 
-`BepInEx/config/tanged123.b52looks.cfg` has a switch for the paint and one for the shapes. They take effect at the next start.
+`Weapons.cs` turns the drawing below each weapon in the templates that the game copies, about its own middle. How the weapons fly and hit
+stays the mod's. It only does this for version 0.9.2 of the mod, since a later one may have them right.
+
+`BepInEx/config/tanged123.b52looks.cfg` has a switch for the paint, the shapes and the weapons. They take effect at the next start.
 
 ## Build and check
 

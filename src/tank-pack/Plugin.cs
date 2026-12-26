@@ -99,7 +99,9 @@ public sealed class Plugin : BaseUnityPlugin
             Waiting.Remove(vehicle);
             foreach (string name in vehicle.Files) Files.Remove(name);
         }
-        if (Built.Count > before) Log.LogInfo($"{Built.Count} of {Vehicle.All.Length} vehicles built, the last {Built.Count - before} in {watch.Elapsed.TotalMilliseconds:0} ms.");
+        if (Built.Count == before) return;
+        book.SortByValue();
+        Log.LogInfo($"{Built.Count} of {Vehicle.All.Length} vehicles built, the last {Built.Count - before} in {watch.Elapsed.TotalMilliseconds:0} ms.");
     }
 
     private static void Enter(Encyclopedia book, Build build)

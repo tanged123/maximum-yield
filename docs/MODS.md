@@ -115,7 +115,7 @@ These are being tested and may still change or be left out of the next version.
 | --- | --- | --- | --- |
 | [MiG-21K Koshchei](https://github.com/kyleisred/mig-21k-koschei) | 1.0.1 | Cheap Russian fighter for rank 1. Needs Legacy Mod Compat. | None published |
 | [Molly's F-4E Phantom II](https://github.com/mon22144/f4-phantom-mod-for-nuclear-option) | 1.4.8 | Old Western fighter for rank 1, beside the MiG-21K. | CC BY-NC-SA 4.0, model by bohmerang |
-| [YF-23 Black Widow II](https://github.com/tanged123/maximum-yield/tree/main/src/black-widow) | 1.0.0 | American stealth fighter for rank 5, the alternative to the F-22E. Rebuilt from the model in QL81's mod, which is not installed itself. | None published. The shape comes from a commercial game: it must come out before anything is shared |
+| [YF-23 Black Widow II](https://github.com/tanged123/maximum-yield/tree/main/src/black-widow) | 1.0.1 | American stealth fighter for rank 5, the alternative to the F-22E. Rebuilt from the model in QL81's mod, which is not installed itself. | None published. The shape comes from a commercial game: it must come out before anything is shared |
 | Project Wingman Mk.1 | 0.0.4 | Superplane for rank 7 that hovers with its landing skids out. | None published. The shape comes from a commercial game, and its author asks not to post the link in public: it must come out before anything is shared |
 | [Su-25 Frogfoot](https://github.com/Braianvladzgrid/su25-frogfoot-nuclear-option) | 0.1.4 | Russian ground attack aircraft. Needs Legacy Mod Compat. | GPL-3.0 |
 | [MiG-29 Fulcrum](https://github.com/IornMan1213/MiG29-NuclearOption) | 0.9.7 | Russian fighter. | MIT code, CC BY-NC-SA 4.0 model |

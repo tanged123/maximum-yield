@@ -54,6 +54,9 @@ bool room = GroundTraffic.Plugin.HasRoom(airbase, aircraftDefinition);
 
 It is cheap, and covers ships as well, where two may be on their way at once. It is always true for aircraft that don't taxi.
 
+A mod with ground control of its own can ask `Directs(airbase)`, and leave the airfields alone where that is true. And
+`WasPutAway(aircraft)` tells whether an aircraft that gives up on the ground was only in the way.
+
 ## How it works
 
 | File | What is in it |

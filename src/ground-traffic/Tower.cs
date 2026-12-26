@@ -23,10 +23,13 @@ internal sealed class Tower
     private static readonly AccessTools.FieldRef<AIPilotTaxiState, bool> Disembarking = AccessTools.FieldRefAccess<AIPilotTaxiState, bool>("disembarking");
     private static readonly AccessTools.FieldRef<AIPilotTakeoffState, Airbase.Runway.RunwayUsage?> TakeoffRunway = AccessTools.FieldRefAccess<AIPilotTakeoffState, Airbase.Runway.RunwayUsage?>("runwayUsage");
     private static readonly AccessTools.FieldRef<AIPilotLandingState, Airbase.Runway.RunwayUsage> LandingRunway = AccessTools.FieldRefAccess<AIPilotLandingState, Airbase.Runway.RunwayUsage>("runwayUsage");
+    private static readonly AccessTools.FieldRef<AIPilotLandingState, int> LandingMode = AccessTools.FieldRefAccess<AIPilotLandingState, int>("landingMode");
+    private static readonly int JoiningPattern = (int)Enum.Parse(AccessTools.Field(typeof(AIPilotLandingState), "landingMode").FieldType, "Joining_Pattern");
     private static readonly Action<AIPilotLandingState> AbortLanding = FindAbortLanding();
 
     private static ConditionalWeakTable<Airbase, Tower> towers = new ConditionalWeakTable<Airbase, Tower>();
     private static ConditionalWeakTable<Aircraft, Mover> movers = new ConditionalWeakTable<Aircraft, Mover>();
+    private static readonly ConditionalWeakTable<Aircraft, object> putAway = new ConditionalWeakTable<Aircraft, object>();
     private static int lastId;
 
     private readonly Airbase airbase;
@@ -50,6 +53,9 @@ internal sealed class Tower
     internal static Tower For(Airbase airbase) =>
         airbase == null || airbase.AttachedAirbase || airbase.runways == null || airbase.runways.Length == 0
             ? null : towers.GetValue(airbase, at => new Tower(at));
+
+    /// <summary>Whether a tower has told this aircraft to go, because it and another one blocked each other.</summary>
+    internal static bool WasPutAway(Aircraft aircraft) => putAway.TryGetValue(aircraft, out _);
 
     /// <summary>What the tower last decided for an aircraft, or null if it isn't under its control.</summary>
     internal Mover Direct(Aircraft aircraft)
@@ -134,7 +140,8 @@ internal sealed class Tower
                 return;
             }
         }
-        if (landingOn < 0) return;
+        // One still flying to the pattern, or circling there until it is called in, isn't on its way down.
+        if (landingOn < 0 || IsComputerFlown(aircraft) && state is AIPilotLandingState landing && LandingMode(landing) == JoiningPattern) return;
         mover.Phase = Phase.Landing;
         mover.Runway = strips[landingOn];
         mover.Reverse = Point.Dot(mover.Heading, mover.Runway.End - mover.Runway.Start) < 0f;
@@ -186,6 +193,7 @@ internal sealed class Tower
         PilotBaseState state = aircraft.pilots[0].currentState;
         if (mover.ShouldLeave && (state is AIPilotTaxiState || state is AIPilotTakeoffState))
         {
+            putAway.GetValue(aircraft, _ => new object());
             // What the game does with an aircraft that has reached its stand: the pilot gets out and it is put away.
             if (state is AIPilotTaxiState taxi) Disembarking(taxi) = true;
             else

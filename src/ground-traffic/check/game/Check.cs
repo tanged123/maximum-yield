@@ -75,6 +75,26 @@ internal static class Check
         That(Tower.For(airfield).Direct(jet) != null && runway.GetLandingList().Count == 0, "the tower takes it off the list");
         That(((Queue<Aircraft>)AccessTools.Field(typeof(Airbase.Runway), "takeoffQueue").GetValue(runway)).Count == 0, "and out of the queue");
         That(runway.IsAvailableForTakeoff(jet) && !airfield.AircraftApproachingRunwayInUse(jet), "the game no longer holds aircraft that the tower holds");
+
+        Aircraft lander = Leaving(airfield);
+        lander.pilots[0].currentState = New<AIPilotLandingState>();
+        runway.GetLandingList().Add(lander);
+        Step();
+        That(Tower.For(airfield).Direct(lander) == null, "a lander that still flies to the pattern holds nobody up");
+        SetMode(lander, "Stabilized_Approach");
+        Step();
+        That(Tower.For(airfield).Direct(lander)?.Phase == Phase.Landing, "one on its way down does");
+
+        That(Plugin.Directs(airfield) && !Plugin.Directs(deck), "other mods learn that airfields are directed, and ships are not");
+        That(!Plugin.WasPutAway(jet) && !Plugin.WasPutAway(null), "nobody was put away");
+        Plugin.Configure(false, true);
+        That(!Plugin.Directs(airfield) && Plugin.HasRoom(airfield, null), "switched off, it directs nothing and has room everywhere");
+    }
+
+    private static void SetMode(Aircraft lander, string mode)
+    {
+        var field = AccessTools.Field(typeof(AIPilotLandingState), "landingMode");
+        field.SetValue(lander.pilots[0].currentState, System.Enum.Parse(field.FieldType, mode));
     }
 
     /// <summary>Lets enough time pass for the towers to look again.</summary>

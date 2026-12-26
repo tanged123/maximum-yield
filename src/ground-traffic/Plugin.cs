@@ -50,6 +50,12 @@ public sealed class Plugin : BaseUnityPlugin
         return tower != null ? tower.HasRoom() : CountLeaving(airbase.ControlledAircraft) < MostOnDeck;
     }
 
+    /// <summary>Whether this plugin directs the traffic of an airbase. Mods with their own ground control should leave it alone then.</summary>
+    public static bool Directs(Airbase airbase) => IsOn && Tower.For(airbase) != null;
+
+    /// <summary>Whether this plugin has put an aircraft away, because it and another one blocked each other. Nothing is wrong with it.</summary>
+    public static bool WasPutAway(Aircraft aircraft) => aircraft != null && Tower.WasPutAway(aircraft);
+
     /// <summary>Only the pilots of planes taxi. Those of helicopters and tiltrotors lift off where they stand.</summary>
     private static bool Taxis(AircraftDefinition definition) => (bool)taxiing.GetValue(definition, d =>
     {

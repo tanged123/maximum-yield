@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using UnityEngine;
 
 namespace ModpackBalance
 {
@@ -178,8 +179,22 @@ namespace ModpackBalance
         /// <summary>Renames what the game has by now and returns how many texts changed. Safe to repeat.</summary>
         internal static int Apply(Encyclopedia book)
         {
+            return Apply(book.aircraft.Cast<UnitDefinition>().Concat(book.ships).Concat(Balance.Ground(book)));
+        }
+
+        /// <summary>
+        /// Runs just before Equalizer writes the names of all loaded units into its settings. Units that a mod adds late may not
+        /// be in the unit list yet, so this goes through the loaded units, as Equalizer does.
+        /// </summary>
+        internal static void BeforeScan()
+        {
+            Apply(Resources.FindObjectsOfTypeAll<UnitDefinition>());
+        }
+
+        private static int Apply(IEnumerable<UnitDefinition> units)
+        {
             int changed = 0;
-            foreach (UnitDefinition unit in book.aircraft.Cast<UnitDefinition>().Concat(book.ships).Concat(Balance.Ground(book)))
+            foreach (UnitDefinition unit in units)
             {
                 if (unit == null || unit.jsonKey == null) continue;
                 if (Names.TryGetValue(unit.jsonKey, out string name) && name != unit.unitName)

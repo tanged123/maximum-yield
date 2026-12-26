@@ -76,7 +76,8 @@ F-16M. A station then leaves out:
 - **Weapons of other nations**: a real-world weapon needs its nation in the list. Fictional ones fit everyone.
 - **Super weapons**: modded nuclear weapons, also cheap ones that do not say so, and modded ones of 5M or more per round, are for `Bomber` and `Ace` only. The
   strongest three are for `Ace` only. `Fodder` stops at 1M per round and `Workhorse` at 3M. A cargo pallet counts by its
-  single missile.
+  single missile. The C-75 and MC-260 drop whole pallets of cruise missiles ("Rapid Loong"), which cost as much as the
+  missiles on them. The YJ-17 and YJ-20 ones are too strong for a transport.
 - **Weapons made for another aircraft**: Ace Combat weapons such as the Darkfire are for superplanes, and the Huntsman's
   and the Eclipse's own missiles stay on those two (`MadeFor` in `Arsenal.cs`). Superplanes may use all of them.
 - **Outdated weapons**: real ones that a newer one replaces, such as the AIM-9M, from `Workhorse` up.

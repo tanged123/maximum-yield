@@ -31,6 +31,8 @@ namespace ModpackBalance
             if (settings.Phantom)
                 Try(harmony, "F-4E side effects", "F4PhantomMod", "F4Loader", "CreateAndRegisterF4Phantom",
                     prefix: AccessTools.Method(typeof(Phantom), nameof(Phantom.BeforeCreate)), postfix: AccessTools.Method(typeof(Phantom), nameof(Phantom.AfterCreate)));
+            if (settings.ClearNames)
+                Try(harmony, "names in Equalizer's settings", "EqualizerMod", "EqualizerLogic", "ScanAircraft", prefix: AccessTools.Method(typeof(UnitNames), nameof(UnitNames.BeforeScan)));
             if (settings.FullMissileWarning)
                 Try(harmony, "PL missile warning", "ErogeWeaponPack", "PackTerminalWarning", "RadarWarningRange", prefix: AccessTools.Method(typeof(OtherMods), nameof(NoHiddenRange)));
         }

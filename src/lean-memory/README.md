@@ -1,0 +1,53 @@
+# Lean Memory
+
+With the whole pack the game held 25 GB once loaded, about half of it textures. This plugin
+(`BepInEx/plugins/LeanMemory/LeanMemory.dll`) brings that to 17 GB (measured on the pack's main PC, December 25)
+without removing anything. Each part has a switch in `BepInEx/config/tanged123.leanmemory.cfg`.
+
+| Setting | What it does | Less memory (estimate) |
+| --- | --- | --- |
+| Compress Large Pictures | Mods that carry paint as PNG or JPEG get it unpacked by the game, up to 341 MB a picture (Poeing Pack, Macmillan), and others put their paint together from the game's own. Pictures of 512 x 512 and up are kept as BC7, a quarter the size, unless one would lose too much (under 33 dB, or 40 dB below 1024 x 1024). Pictures that scripts still read are left alone. | 2.5 GB, and up to 0.8 GB more since 1.4.0 |
+| Shrink J-20 Textures | The J-20's damage textures are saved uncompressed and with a second copy for scripts that nothing reads. | 1.2 GB |
+| Stream Pack Textures | Unity can load a texture only as sharp as the cameras can show it, but only if its author ticked a box, and hardly any mod does. This ticks it for every Blueprinter pack, new ones included. | 4 GB, measured |
+
+The first start compresses the pictures and keeps them in `BepInEx/cache/LeanMemory`, so it takes longer. Later
+starts read those files. The folder can be deleted at any time; a changed picture gets a new file by itself.
+
+One more part, which stores the Submarine Pack's large models in less memory, follows that mod's own code closely, so it is not in this
+repository. C# files in `data/`, or in the folder that `-p:DataDir=<folder>/` names, are built into the plugin. `Plugin.InstallMore` is where
+they start.
+
+## Pack textures
+
+Before Blueprinter loads its packs, `PackTextures` marks their textures in Blueprinter's cache
+(`BepInEx/Blueprinter_Cache`, files that Blueprinter makes itself; the mods' own files are not touched). It changes
+one byte per texture, and only for textures of 512 x 512 and up that ordinary models wear and nothing else shows.
+The game's paint schemes count as worn. Particles, icons, decals and menus keep theirs at full size, as do
+textures that scripts may read. It took 5.5 seconds for all 31 packs; later only new or changed ones are looked at.
+
+In the game, a texture loads at a quarter of its width and height and gets sharper when a camera comes close.
+Unseen ones are dropped to that size again when the room for them is full. The room follows what is in view: Unity's own
+figure for that plus 384 MB, at least 1024 MB and at most `Streaming Room MB` (2048). Before 1.5.0 it was always 2048, which
+half an hour of looking at different aircraft filled.
+Too small a value would make textures blurry. Without this plugin the marks do nothing.
+
+`check/packs.sh` marks copies of real packs outside the game and checks that nothing else in them changed.
+
+## Pictures
+
+`check/pictures.sh` compresses real pictures with `Bc7Encoder` outside the game, unpacks them with another decoder and
+prints how close they are. The Poeing Pack's come out at 45 to 51 dB, where 40 is hard to tell from the original.
+
+Since 1.7.0 six large textures of the AFV8 pack (GLCM-75, cargo retro kit) are covered too, which were held twice although
+nothing reads the second copy (`SecondCopies.cs` lists them by name).
+
+Since 1.6.0 that includes pictures of 512 x 512 up to 1024 x 1024, many of them gauges and outlines, and pictures whose sides
+are not a multiple of 4, which are stretched by up to 3 pixels first (`Stretch.cs`). Of 73 of those from 14 mods, 68 come out
+at 40 dB or more; the others are refused and stay as they are.
+
+Of 91 pictures from eleven mods, nearly all paint and metal maps come out at 44 dB and more, the lowest at 36.6.
+Normal maps come out at 34 to 52. The lowest are the damage maps, where the edges of bullet holes look slightly
+rougher up close. One picture (21 dB) is refused and stays as it is.
+
+Halving the largest paints was tried and left out: the Poeing Pack's 8192 and 6144 pictures hold the cockpit's gauges
+too, and their small labels became hard to read.

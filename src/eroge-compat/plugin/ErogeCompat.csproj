@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build: dotnet build -c Release "-p:LibDir=<folder with the game's Managed DLLs, BepInEx core DLLs and Blueprinter>" -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>ErogeCompat</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <NoWarn>CS0618;MSB3277</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(LibDir)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(LibDir)/Mirage.dll" Private="false" />
+    <Reference Include="$(LibDir)/UnityEngine.dll" Private="false" />
+    <Reference Include="$(LibDir)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(LibDir)/UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="$(LibDir)/UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="$(LibDir)/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="$(LibDir)/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(LibDir)/BepInEx.dll" Private="false" />
+    <Reference Include="$(LibDir)/0Harmony.dll" Private="false" />
+    <Reference Include="$(LibDir)/Blueprinter_2.2.2.dll" Private="false" />
+  </ItemGroup>
+</Project>

@@ -7,6 +7,7 @@ Everyone can read this repository, and nothing can be taken back from it. So onl
 - Other people's mods, whole or in part, and changed or ported copies of them, unless their licence allows it. Then their
   licence text goes in beside the files.
 - Models, paint and shapes made from another mod's or the game's files. The script that makes them may be here.
+  So may a plugin's code that uses them: the files go into its `data` folder, which git ignores.
 - Voice recordings, the game's own files and missions, and pictures drawn over the game's maps.
 - Names of people, paths on somebody's PC, and passwords. That includes commit messages and pull requests.
 
@@ -25,9 +26,11 @@ python3 src/ace-tiers/check/squadrons.py
 dotnet run --project src/ace-tiers/check/rules
 dotnet run --project src/airfield-limits/check/rules
 dotnet run --project src/vanilla-markers/check/rules
+dotnet run --project src/f15-eagle/check
+dotnet run --project src/courier-fixes/check/gear
 ```
 
-The check of `smooth-frames` needs Windows. Most plugins also have a `check/run.sh` that runs them on the
+The checks of `smooth-frames` and `fast-start/check/panel` need Windows. Most plugins also have a `check/run.sh` that runs them on the
 game's real code. It needs an installed game, so it can't run on GitHub.
 
 After changing a balance table, run `python3 tools/pack-guide/build.py` and commit what it writes.

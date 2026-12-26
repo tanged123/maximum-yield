@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>CourierFixes</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../GearRules.cs" />
+    <Compile Include="../../HazeRules.cs" />
+    <Compile Include="../../GearPose.cs" />
+    <!-- Written by model/pose.py and model/export.py. -->
+    <EmbeddedResource Include="poses.txt" LogicalName="poses.txt" />
+    <EmbeddedResource Include="../../gear.bin" LogicalName="gear.bin" />
+    <EmbeddedResource Include="../../engine.bin" LogicalName="engine.bin" />
+    <EmbeddedResource Include="../../data/fittings.bin" Condition="Exists('../../data/fittings.bin')" LogicalName="fittings.bin" />
+  </ItemGroup>
+</Project>

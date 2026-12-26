@@ -7,8 +7,8 @@ the plugins that make about a hundred mods work, look and fight well together, a
   pack, with what was changed for balance and why.
 - **[Mod list](docs/MODS.md)**: every mod in the pack, with a link to its author's page where we know it.
 
-The other mods aren't here and can't be downloaded here. They belong to their authors, and many don't allow copies. A few of
-our own plugins aren't here either, because they contain or closely follow parts of such mods.
+The other mods aren't here and can't be downloaded here. They belong to their authors, and many don't allow copies. Where
+our own work changes another author's model or paint, only our code and the scripts are here, not the result.
 
 ## What is where
 
@@ -26,8 +26,8 @@ our own plugins aren't here either, because they contain or closely follow parts
 
 ## Licence
 
-No licence has been chosen for our own code yet. Parts by others keep theirs: the font is under the SIL Open Font License
-(`tools/mission-maps/OFL-Saira.txt`), and the ace squadrons come from NO Aces High
+No licence has been chosen for our own code yet. Parts by others keep theirs: the fonts are under the SIL Open Font License
+(`tools/mission-maps/OFL-Saira.txt`, `src/fast-start/fonts/`), and the ace squadrons come from NO Aces High
 ([MIT](src/ace-tiers/squadrons/LICENSE-NO-Aces-High.txt)).
 
 This is an unofficial fan project. Nuclear Option belongs to Shockfront Studios.

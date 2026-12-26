@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>PanelCheck</AssemblyName>
+    <RootNamespace>FastStart</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../LoadingPanel.cs" />
+    <Compile Include="../../LoadingProgress.cs" />
+    <EmbeddedResource Include="../../fonts/*.ttf" />
+  </ItemGroup>
+</Project>

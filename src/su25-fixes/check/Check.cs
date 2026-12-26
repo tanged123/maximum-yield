@@ -1,0 +1,243 @@
+// Runs the plugin's own work outside the game: the packed files, the landing gear's movement against the one that model/hit.py
+// proved to be free of collisions, and what happens to a livery. run.sh stubs Unity's native calls first.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.Serialization;
+using System.Threading;
+using BepInEx.Logging;
+using HarmonyLib;
+using Su25Fixes;
+using UnityEngine;
+using Plugin = Su25Fixes.Plugin;
+
+internal static class Check
+{
+    /// <summary>The game's parts of the Su-25 0.1.0 that liveries and damage reach.</summary>
+    private static readonly string[] Parts = { "fuselage_F", "tail", "hstab_L", "hstab_R", "wing1_L", "wing1_R", "wing2_L", "wing2_R", "wing3_L", "wing3_R" };
+
+    private static int failures;
+
+    private static int Main()
+    {
+        AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+        {
+            string file = Path.GetFullPath(Path.Combine("lib", new AssemblyName(e.Name).Name + ".dll"));
+            return File.Exists(file) ? Assembly.LoadFrom(file) : null;
+        };
+        Pictures();
+        Shapes_();
+        Movement();
+        Clock();
+        Game();
+        Liveries();
+        Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
+        return failures == 0 ? 0 : 1;
+    }
+
+    private static void That(bool ok, string what)
+    {
+        Console.WriteLine((ok ? "ok    " : "FAIL  ") + what);
+        if (!ok) failures++;
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Pictures()
+    {
+        foreach (var picture in new[] { ("skin.bin", 4096, TextureFormat.BC7), ("relief.bin", 4096, TextureFormat.DXT5), ("gloss.bin", 2048, TextureFormat.DXT5), ("gear_paint.bin", 2048, TextureFormat.BC7), ("gear_gloss.bin", 1024, TextureFormat.DXT5) })
+        {
+            string file = picture.Item1;
+            int wanted = picture.Item2;
+            TextureFormat kind = picture.Item3;
+            (TextureFormat format, int size, byte[] pixels) = Data.ReadPicture(Data.Unpack(file));
+            int expected = 0;
+            for (int s = size; s >= 1; s /= 2) expected += Math.Max(1, s / 4) * Math.Max(1, s / 4) * 16;
+            That(size == wanted && format == kind && pixels.Length == expected, $"{file}: {format}, {size} pixels, every smaller size is there");
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Shapes_()
+    {
+        Data.Model[] hull = Data.ReadModels(Data.Unpack("hull.bin")), gear = Data.ReadModels(Data.Unpack("gear.bin"));
+        That(hull.Select(m => m.Name).Distinct().Count() == 12 && hull.Length == 12, "twelve shapes for the hull");
+        That(gear.All(m => "NLRB".IndexOf(m.Name[m.Name.Length - 1]) >= 0) && gear.Select(m => m.Name).Distinct().Count() == gear.Length, "every part of the gear has its side and its own name");
+        That(gear.Count(m => m.Skin) == 8, "eight doors wear the aircraft's skin");
+        foreach (Data.Model model in hull.Concat(gear))
+        {
+            bool whole = model.Faces.Length > 0 && model.Faces.Length % 3 == 0 && model.Faces.All(i => i < model.Points.Length);
+            int wrong = 0, total = model.Faces.Length / 3;
+            for (int i = 0; i < model.Faces.Length; i += 3)
+            {
+                Vector3 a = model.Points[model.Faces[i]], face = Vector3.Cross(model.Points[model.Faces[i + 1]] - a, model.Points[model.Faces[i + 2]] - a);
+                if (face.magnitude > 1e-9f && Vector3.Dot(face / face.magnitude, model.Normals[model.Faces[i]] + model.Normals[model.Faces[i + 1]] + model.Normals[model.Faces[i + 2]]) < -.3f) wrong++;
+            }
+            bool numbers = model.Points.Concat(model.Normals).All(v => !float.IsNaN(v.x + v.y + v.z) && v.magnitude < 12f) && model.Places.All(p => p.x > -.01f && p.x < 1.01f && p.y > -.01f && p.y < 1.01f);
+            // The mod has a few faces of its own that are turned the wrong way.
+            That(whole && numbers && wrong <= total / 50, $"{model.Name}: {total} whole faces, {wrong} look away from their lit side");
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Movement()
+    {
+        using (var keys = new BinaryReader(new MemoryStream(Data.Unpack("keys.bin"))))
+            GearPose.Keys = Enumerable.Range(0, keys.ReadInt32()).Select(_ => new Quaternion(keys.ReadSingle(), keys.ReadSingle(), keys.ReadSingle(), keys.ReadSingle())).ToArray();
+        Vector3[] points = { Vector3.zero, new Vector3(.7f, -.4f, .2f), new Vector3(-.3f, .5f, 1f) };
+        var known = new HashSet<string>();
+        using (var reader = new BinaryReader(File.OpenRead("poses.bin")))
+        {
+            int parts = reader.ReadByte(), moments = reader.ReadByte();
+            for (int n = 0; n < parts; n++)
+            {
+                string part = reader.ReadString();
+                known.Add(part);
+                float worst = 0f;
+                for (int m = 0; m < moments; m++)
+                {
+                    Place place = GearPose.Of(part, reader.ReadSingle(), reader.ReadSingle(), 0f);
+                    foreach (Vector3 p in points) worst = Math.Max(worst, Vector3.Distance(place.Point(p), new Vector3(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle())));
+                }
+                That(worst < .002f, $"{part}: within {worst * 1000f:0.0} mm of the checked movement at all {moments} moments");
+            }
+        }
+        That(Data.ReadModels(Data.Unpack("gear.bin")).All(m => known.Contains(m.Part)), "every part of the gear has a checked movement");
+        float jump = 0f;
+        foreach (Data.Model model in Data.ReadModels(Data.Unpack("gear.bin")))
+            for (int i = 0; i < 400; i++)
+            {
+                Place now = GearPose.Of(model.Part, i / 400f, 0f, 0f), next = GearPose.Of(model.Part, (i + 1) / 400f, 0f, 0f);
+                for (int p = 0; p < model.Points.Length; p += 7) jump = Math.Max(jump, Vector3.Distance(now.Point(model.Points[p]), next.Point(model.Points[p])));
+            }
+        That(jump < .035f, $"no part jumps: the most in a 400th of the way is {jump * 1000f:0} mm");
+        That(Vector3.Distance(GearPose.Of("noseWheel", 0f, 0f, 90f).Point(GearPose.NoseWheelCentre), GearPose.NoseWheelCentre) < 1e-4f, "a wheel turns about its middle");
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Clock()
+    {
+        const LandingGear.GearState up = LandingGear.GearState.LockedRetracted, down = LandingGear.GearState.LockedExtended, rising = LandingGear.GearState.Retracting, falling = LandingGear.GearState.Extending;
+        That(GearView.Next(up, 0f, .02f, 3.8f, true) == 1f && GearView.Next(down, 1f, .02f, 3.8f, true) == 0f, "an aircraft appears with its gear where the game has it");
+        float at = 0f;
+        int frames = 0;
+        for (; at < 1f && frames < 1000; frames++) at = GearView.Next(rising, at, .02f, 3.8f, false);
+        That(Math.Abs(frames * .02f - 3.8f) < .05f, $"it folds in the game's time, {frames * .02f:0.00} of 3.8 seconds");
+        That(GearView.Next(up, .97f, .02f, 3.8f, false) < 1f && GearView.Next(up, .97f, .02f, 3.8f, false) > .97f, "a late frame is made up for without a jump");
+        That(GearView.Next(falling, .5f, .02f, 3.8f, false) < .5f, "it can turn round on the way");
+    }
+
+    /// <summary>The game's private fields that the plugin reads, and the names of the mod's parts.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Game()
+    {
+        bool found = true;
+        try
+        {
+            RuntimeHelpers.RunClassConstructor(typeof(GearView).TypeHandle);
+            RuntimeHelpers.RunClassConstructor(typeof(Skin).TypeHandle);
+        }
+        catch (Exception problem)
+        {
+            found = false;
+            Console.WriteLine(problem);
+        }
+        That(found, "the game still has every field that the plugin reads");
+        string[] names = { "Fuselage", "Tail", "AntennasTail", "AntennasNose", "CanopyArch", "WingLeft", "WingRight", "Slat5Right", "Pylon1Left", "EngineLeft", "EngineNozzleRight", "IntakeRight", "TurbineLeft", "HorizontalStabilizerRight", "AirbrakeUp1Left", "GearDoorUpRight", "GearDoorNoseBackLeft", "LightBoxLandingLeft", "Chaffs", "Gun", "Step" };
+        That(names.All(n => Parts.Contains(Skin.PlaceOf(n))), "every visible part belongs to one of the game's");
+        That(Skin.PlaceOf("WingRight") == "wing2_R" && Skin.PlaceOf("GearDoorNoseBackLeft") == "fuselage_F" && Skin.PlaceOf("AntennasTail") == "tail" && Skin.PlaceOf("GearDoorUpRight") == "wing1_R", "on its own side");
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Liveries()
+    {
+        Fakes.Install();
+        AccessTools.Field(typeof(Plugin), "Log").SetValue(null, new ManualLogSource("check"));
+        new Harmony("check").PatchAll(typeof(Skin));
+
+        Texture2D theirs = New<Texture2D>(), workshop = New<Texture2D>();
+        Material shared = Fakes.Paint(theirs), hull = Fakes.Paint(theirs), painted = Fakes.Paint(workshop);
+        AccessTools.Field(typeof(Skin), "skin").SetValue(null, shared);
+        ((IList)AccessTools.Field(typeof(Skin), "undressed").GetValue(null)).Add(Fakes.Wearer(hull));
+        ((IList)AccessTools.Field(typeof(Skin), "undressed").GetValue(null)).Add(Fakes.Wearer(painted));
+        LiveryData own = Fakes.Livery("Su25Camouflage"), other = Fakes.Livery("SomeWorkshopLivery");
+        Texture2D before = own.Texture, picture = other.Texture;
+        Before(own);
+        Before(other);
+        That(own.Texture == before, "the mod's livery shows until ours is unpacked");
+        for (int i = 0; i < 2000 && Skin.Continue(); i++) Thread.Sleep(5);
+        That(own.Texture != before && own.Glossiness == 0f, "then the camouflage is ours");
+        That(Fakes.Of(hull)["_Livery"] == own.Texture && Fakes.Of(shared)["_Livery"] == own.Texture, "on parts that wear it and on new ones");
+        That(Fakes.Of(painted)["_Livery"] == workshop && other.Texture == picture, "another livery stays");
+        That(new[] { shared, hull, painted }.All(m => Fakes.Of(m)["_Normal"] != null && Fakes.Of(m)["_Metallic"] != null && Fakes.Of(m)["_Normal"] != Fakes.Of(m)["_Metallic"]), "with our relief and gloss under all of them");
+        LiveryData reloaded = Fakes.Livery("Su25Camouflage");
+        Before(reloaded);
+        That(reloaded.Texture == own.Texture, "a livery the game loads again gets ours at once");
+    }
+
+    private static void Before(LiveryData livery) => AccessTools.Method(typeof(Skin), "BeforeLivery").Invoke(null, new object[] { livery });
+
+    private static T New<T>() => (T)FormatterServices.GetUninitializedObject(typeof(T));
+
+    /// <summary>Keeps what Unity would hold natively.</summary>
+    private static class Fakes
+    {
+        private static readonly Dictionary<object, Dictionary<string, Texture>> materials = new Dictionary<object, Dictionary<string, Texture>>(new ByReference());
+        private static readonly Dictionary<object, string> names = new Dictionary<object, string>(new ByReference());
+        private static readonly Dictionary<object, Material> worn = new Dictionary<object, Material>(new ByReference());
+
+        internal static Dictionary<string, Texture> Of(Material material) => materials[material];
+
+        internal static Material Paint(Texture livery)
+        {
+            Material material = New<Material>();
+            materials[material] = new Dictionary<string, Texture> { ["_Livery"] = livery, ["_Basecolor"] = livery };
+            return material;
+        }
+
+        internal static Renderer Wearer(Material material)
+        {
+            Renderer renderer = New<MeshRenderer>();
+            worn[renderer] = material;
+            return renderer;
+        }
+
+        internal static LiveryData Livery(string name)
+        {
+            LiveryData livery = New<LiveryData>();
+            names[livery] = name;
+            livery.Texture = New<Texture2D>();
+            livery.Glossiness = .25f;
+            return livery;
+        }
+
+        internal static void Install()
+        {
+            var harmony = new Harmony("fakes");
+            Action<MethodBase, string> fake = (method, with) => harmony.Patch(method, new HarmonyMethod(typeof(Fakes), with));
+            fake(AccessTools.PropertyGetter(typeof(Renderer), "sharedMaterial"), nameof(Worn));
+            fake(AccessTools.PropertyGetter(typeof(UnityEngine.Object), "name"), nameof(Name));
+            fake(AccessTools.Method(typeof(Material), "SetTexture", new[] { typeof(string), typeof(Texture) }), nameof(SetTexture));
+            fake(AccessTools.Method(typeof(Material), "GetTexture", new[] { typeof(string) }), nameof(GetTexture));
+            fake(AccessTools.Method(typeof(Material), "SetFloat", new[] { typeof(string), typeof(float) }), nameof(Skip));
+            fake(AccessTools.Method(typeof(Data), "Texture"), nameof(Upload));
+            fake(AccessTools.Method(AccessTools.TypeByName("Su25Fixes.Loader"), "Start"), nameof(Skip));
+        }
+
+        private static bool Worn(Renderer __instance, ref Material __result) { __result = worn[__instance]; return false; }
+        private static bool Name(object __instance, ref string __result) { names.TryGetValue(__instance, out __result); return false; }
+        private static bool SetTexture(Material __instance, string name, Texture value) { materials[__instance][name] = value; return false; }
+        private static bool GetTexture(Material __instance, string name, ref Texture __result) { materials[__instance].TryGetValue(name, out __result); return false; }
+        private static bool Upload(ref Texture2D __result) { __result = New<Texture2D>(); return false; }
+        private static bool Skip() => false;
+
+        private sealed class ByReference : IEqualityComparer<object>
+        {
+            bool IEqualityComparer<object>.Equals(object a, object b) => ReferenceEquals(a, b);
+            int IEqualityComparer<object>.GetHashCode(object o) => RuntimeHelpers.GetHashCode(o);
+        }
+    }
+}

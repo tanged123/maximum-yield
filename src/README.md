@@ -30,6 +30,16 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `vanilla-weapons` | Takes away the messages and launch rules that some mods add to ordinary missiles ([details](vanilla-weapons/README.md)) |
 | `stonehenge-duel` | Makes Gunmageddon's Stonehenge slow, announced and blind to low flyers in missions that ask for it ([details](stonehenge-duel/README.md)) |
 | `mission-pictures` | Shows a briefing map for every mission in the mission lists ([details](mission-pictures/README.md)) |
+| `eroge-compat` | Makes the Eroge J-36 and Type 004 carrier, made for 0.34, run on 0.35 ([details](eroge-compat/README.md)) |
+| `fast-start` | Makes the game start faster and logs where the time and memory go ([details](fast-start/README.md)) |
+| `lean-memory` | Makes a large mod list take less memory ([details](lean-memory/README.md)) |
+| `f15-eagle` | An F-15E and a plain F-15 on the flight systems of the installed F-15EX/MTD; the model is not included ([details](f15-eagle/README.md)) |
+| `courier-fixes` | A new landing gear, engines and skin detail for the Courier and Bastion, and the game's own cargo rules ([details](courier-fixes/README.md)) |
+| `p220-fixes` | New paint, engines, landing gear legs and wheels for the P220 Primrose ([details](p220-fixes/README.md)) |
+| `su25-fixes` | New skin, shapes and landing gear for the Su-25 Frogfoot ([details](su25-fixes/README.md)) |
+| `poeing-looks` | Rounder models and new paint for Poeing Pack's E-9, P-5 and YAL-1 ([details](poeing-looks/README.md)) |
+| `b52-looks` | Six repainted liveries and rounder shapes for the B-52J ([details](b52-looks/README.md)) |
+| `bomber-looks` | New liveries and finer shapes for the MRB-100 Centurion, SB-150 Praetor and B-1B Lancer ([details](bomber-looks/README.md)) |
 | `smooth-frames` | Skips wasted work in each frame, and measures which mod uses how much of it ([details](smooth-frames/README.md)) |
 | `startup-check` | Runs every plugin's start-up code outside the game to find clashes |
 
@@ -38,5 +48,8 @@ The plugins build against an installed game:
 ```
 dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
 ```
+
+Some of these change another author's model or paint. Then only our code and the scripts are here, and the README says how to make the
+files from an installed mod. They go into the plugin's `data` folder, which git ignores, or anywhere else with `-p:DataDir=<folder>/`.
 
 The scripts in `startup-check` are kept as they were used. The paths in them need changing first.

@@ -28,6 +28,11 @@ Ranks and prices come from [Modpack Balance](../src/modpack-balance). When a ran
 
 The bans need Equalizer 2.6.0 or newer. Older versions lift them for modded aircraft when the mission loads.
 
+## Flagship wars
+
+The [large wars](flagship/README.md) grow from light aircraft to superweapons. They are made from the game's own missions, so only their
+scripts are here.
+
 ## Pictures
 
 In the modpack, each mission's folder has a `preview.jpg` for the mission lists, shown by the

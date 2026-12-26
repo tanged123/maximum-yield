@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>FastStart</AssemblyName>
+    <RootNamespace>FastStart</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Version>1.6.0</Version>
+    <DebugType>none</DebugType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Override with -p:GameDir=... ; must end with a slash. -->
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>
+    <!-- A folder with more parts that belong in the plugin, as C# files (see README.md). Must end with a slash. -->
+    <DataDir Condition="'$(DataDir)' == ''">$(MSBuildProjectDirectory)/data/</DataDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="$(DataDir)*.cs" />
+    <Reference Include="$(GameDir)BepInEx/core/BepInEx.dll" Private="false" />
+    <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(GameDir)BepInEx/core/Mono.Cecil.dll" Private="false" />
+    <Reference Include="$(GameDir)NuclearOption_Data/Managed/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(GameDir)NuclearOption_Data/Managed/UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="$(GameDir)NuclearOption_Data/Managed/UnityEngine.UnityWebRequestModule.dll" Private="false" />
+    <Reference Include="$(GameDir)NuclearOption_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll" Private="false" />
+    <EmbeddedResource Include="fonts/*.ttf" />
+  </ItemGroup>
+</Project>

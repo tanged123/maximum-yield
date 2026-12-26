@@ -13,4 +13,4 @@ mono stub.exe "$game/NuclearOption_Data/Managed" lib
 mcs -langversion:latest -out:check.exe \
   -r:CarrierFixes.dll,BepInEx.dll,0Harmony.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/UnityEngine.PhysicsModule.dll,lib/Assembly-CSharp.dll,lib/Mirage.dll \
   -r:/usr/lib/mono/4.5/Facades/netstandard.dll "$here/Check.cs"
-mono check.exe lib . "$game"/BepInEx/plugins/com.nikkorap.blueprinter/addons/aryx.fs41/Aryx_FS-41*.dll "$game"/BepInEx/plugins/F35A/F35A.Vector.dll "$game"/BepInEx/plugins/ErogeJ20B/Eroge_J20B_Weilong_*.dll
+mono check.exe lib . "$game"/BepInEx/plugins/com.nikkorap.blueprinter/addons/aryx.fs41/Aryx_FS-41*.dll "$game"/BepInEx/plugins/F35A/F35A.Vector.dll "$game"/BepInEx/plugins/ErogeJ20B/Eroge_J20?_Weilong_*.dll

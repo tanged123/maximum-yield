@@ -13,6 +13,10 @@ really outdated or really floods the log is still reported. The other mods' file
 | The same, after a single small burst of errors | Blueprinter counts errors per frame over five seconds. While the game loads, one frame can take 25 seconds, so three errors in two frames were a "flood". | Fewer than 30 errors in five seconds don't count; from 30 on, all do. The game's "was not preloaded by menu" note, about 50 at every launch, never counts. |
 | "no field Aircraft.Player", thousands of times | To tell AI submarines from players' ones, the Submarine Pack looks for a field that is a property in game 0.35. Seen while a submarine is shown in the encyclopedia. | The pack reads the property. |
 
+It also fixes one message that is not Blueprinter's: "the game has no mesh ... The game's own part stays for now", from
+Cosmetic Enhancement's aircraft exteriors. They make their parts from the game's own models and may start before the game
+has loaded those, which it logged 70 times for the Vortex. They now wait until the aircraft are loaded.
+
 When another 0.34 mod is made to work, add its name, version and helper plugin to `CoveredMods` in `OutdatedCheck.cs`.
 
 ## Check

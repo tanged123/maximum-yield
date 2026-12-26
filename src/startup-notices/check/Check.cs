@@ -20,7 +20,7 @@ internal static class Check
     private static readonly List<string> Calls = new List<string>();
     private static int failures;
 
-    // args: folders to load DLLs from, then the C-31F DLL.
+    // args: folders to load DLLs from, the HD exteriors' DLLs if installed, then the C-31F DLL.
     private static int Main(string[] args)
     {
         string[] folders = args.Where(Directory.Exists).ToArray();
@@ -33,6 +33,7 @@ internal static class Check
         CheckOutdated();
         CheckFlood();
         CheckMeshes(Assembly.LoadFrom(args.Last()));
+        foreach (string dll in args.Where(a => a.EndsWith("HD.dll"))) CheckExterior(Assembly.LoadFrom(dll));
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -86,6 +87,25 @@ internal static class Check
             registry.Bundles.Add(new LoadedBundle { Manifest = new PatchManifest { modName = mod[0], modVersion = mod[1], gameVersion = mod[2] } });
         AccessTools.Method(typeof(BundleRegistry), "CheckOutdatedMods").Invoke(registry, null);
         return registry.OutdatedMods;
+    }
+
+    // The exteriors count 120 frames before they load anything, so the count shows whether they run. The Chicane has none.
+    private static void CheckExterior(Assembly exterior)
+    {
+        string name = exterior.GetName().Name;
+        That(HdExteriors.MakeWait(Harmony, exterior), name + ": can be made to wait");
+        Type skins = exterior.GetType("Skins", true);
+        FieldInfo frames = skins.GetField("wait", AccessTools.all);
+        if (frames == null) return;
+        FieldInfo aircraft = AccessTools.Field(AccessTools.TypeByName("Encyclopedia"), "Lookup");
+        MethodInfo step = skins.GetMethod("Step", AccessTools.all);
+        int start = (int)frames.GetValue(null);
+        aircraft.SetValue(null, null);
+        step.Invoke(null, null);
+        That((int)frames.GetValue(null) == start, name + ": waits while the aircraft are missing");
+        aircraft.SetValue(null, Activator.CreateInstance(aircraft.FieldType));
+        step.Invoke(null, null);
+        That((int)frames.GetValue(null) == start - 1, name + ": starts when they are loaded");
     }
 
     private static void CheckFlood()

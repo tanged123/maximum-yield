@@ -148,6 +148,8 @@ SCHEMES={
  'gray':dict(liv='bdf_matte_gray',emblem='bdf',dirt=.75,grime='2e2f31',ink='3b3f44',low=.55),
  'green':dict(liv='bdf_forest_green',emblem='bdf',dirt=.85,grime='23231f',ink='1f221e',low=.6),
  'black':dict(liv='pala_matte_black',emblem='pala',dirt=.55,grime='0e0f10',ink='7d2a26',low=.85),
+ 'navy':dict(liv='bdf_matte_gray',emblem='bdf',dirt=.7,grime='22272c',ink='27323d',low=.6),
+ 'arctic':dict(liv='pala_matte_black',emblem='pala',dirt=.6,grime='4a4e52',ink='46515c',low=.9),
  'desert':dict(liv='pala_desert_camo',emblem='pala',dirt=1.,grime='4a3a2b',ink='4a3527',low=.9)}
 def scheme(s,name):
     n=len(s.x); C=lambda h: np.broadcast_to(rgb(h),(n,3)).copy(); under=step(.1,-.28,s.ny+.09*noise(s.x/2/s.k,s.y/2/s.k,s.z/2/s.k,31))
@@ -160,6 +162,13 @@ def scheme(s,name):
     if name=='black':
         col=C('2b2d31'); f=5.5*s.k; X=s.ax if s.d=='praetor' else s.x          # hard-edged dark splinters
         a=np.maximum(np.abs(((X*.8+s.z*.6+s.y*.5)/f)%2-1),np.abs(((X*-.5+s.z*.85+s.y*.4)/(f*1.3))%2-1)); col=mix(col,rgb('36393e'),edge(a-.72,.006)); col=mix(col,rgb('222427'),edge(.34-a,.006)); rd='1f2124'
+    if name=='navy':          # two sea blues over a pale belly
+        col=C('3f5568'); col=mix(col,rgb('2f4152'),edge(camo(s,9.5,111)-.05,.012)); col=mix(col,rgb('5d7384'),edge(camo(s,8.5,121)-.17,.012))
+        wave=s.y+.38*s.k*np.sin(s.z/(2.9*s.k)+.5)+.2*s.k*np.sin(s.z/(1.2*s.k)); lowp=np.where(s.hull|s.fair,step(-.62*s.k,-.72*s.k,wave),under); col=mix(col,rgb('8e9aa2'),lowp); rd='2a333c'
+    if name=='arctic':          # hard-edged splinters of white, ice grey and slate
+        col=C('c3c8ca'); f=6.2*s.k; X=s.ax if s.d=='praetor' else s.x
+        t=lambda a,b,c,w,o: np.abs(((X*a+s.z*b+s.y*c)/(f*w)+o)%2-1)
+        col=mix(col,rgb('8b98a3'),edge(np.maximum(t(.8,.6,.5,1.,.3),t(-.5,.85,.4,1.3,0))-.74,.006)); col=mix(col,rgb('56636f'),edge(np.minimum(t(.7,-.7,.6,1.15,.6),t(-.35,.9,-.5,.9,.2))-.52,.006)); rd='4b545c'
     if name=='desert':
         col=C('b69a6d'); col=mix(col,rgb('95714a'),edge(camo(s,10,91)-.07,.014)); col=mix(col,rgb('665038'),edge(camo(s,8.5,101)-.18,.014))
         wave=s.y+.5*s.k*np.sin(s.z/(2.7*s.k)+2)+.2*s.k*np.sin(s.z/(1.1*s.k)); lowp=np.where(s.hull|s.fair,step(-.8*s.k,-.88*s.k,wave),under); col=mix(col,rgb('a9a79c'),lowp); rd='7a6a52'
@@ -168,7 +177,7 @@ def scheme(s,name):
 def marks(s,col,name,cfg):
     k=s.k; ink=rgb(cfg['ink']); s.arcs=s.y; nation='BOSCALI AIR FORCE' if cfg['emblem']=='bdf' else 'PALA STRATEGIC AVIATION'
     if s.d=='centurion': words(s,col,nation,8.6,.55,.5,ink,alpha=.85); words(s,col,'CENTURION',11.9,-.6,.26,ink,alpha=.0)
-    else: words(s,col,nation,20.5,.75,.85,ink,alpha=.85); words(s,col,'PRAETOR',25.,-1.2,.4,ink,alpha=.0)
+    else: words(s,col,nation,18.6 if name in('navy','arctic') else 20.5,.75,.85,ink,alpha=.85); words(s,col,'PRAETOR',25.,-1.2,.4,ink,alpha=.0)
     # a dark band across the fins and the wing tips
     band=line(s.y-({'centurion':2.95,'praetor':5.75}[s.d]),.34*k,.01)*s.tail; col=mix(col,ink,band*.9)
     thin=line(s.y-({'centurion':2.62,'praetor':5.25}[s.d]),.07*k,.01)*s.tail; col=mix(col,ink,thin*.9)

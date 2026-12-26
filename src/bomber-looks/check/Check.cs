@@ -209,6 +209,21 @@ internal static class Check
                 $"Praetor {colour}: its borrowed Centurion parts find our Centurion picture");
             That(Fakes.Of(wrong)["_Basecolor"] == null, $"Praetor {colour}: the other pairs stay");
         }
+
+        foreach (string name in new[] { "MY_Praetor_Sea", "MY_Praetor_Arctic" })
+        {
+            LiveryData livery = Fakes.Livery(name);
+            Material theirs = Fakes.Pair("Praetor_pair_bdf_matte_gray", null);
+            Fakes.Pairs = new[] { theirs };
+            for (int wearer = 0; wearer < 2; wearer++)
+            {
+                Wear(Fakes.Aircraft(false, new[] { Fakes.Paint("Praetor_skin (Instance)") }, new Material[0]), livery);
+                Finish();
+            }
+            Material[] list = Fakes.Pairs;
+            That(list.Length == 2 && list[0] == theirs && Fakes.Of(theirs)["_Basecolor"] == null && Fakes.Of(list[1])["_Basecolor"] == livery.Texture
+                && Fakes.Of(list[1])["_Livery"] is Texture picture && picture != livery.Texture, $"{name}: joins the list once, with its Centurion picture");
+        }
         Fakes.Pairs = null;
     }
 
@@ -297,6 +312,7 @@ internal static class Check
             fake(AccessTools.Method(AccessTools.Inner(typeof(Pictures), "Loader"), "Create"), nameof(Skip));
             fake(AccessTools.Method(typeof(BomberLooks.Paint), "Renderers"), nameof(Below));
             fake(AccessTools.Method(typeof(BomberLooks.Pairs), "Entries"), nameof(Listed));
+            fake(AccessTools.Method(typeof(BomberLooks.Pairs), "Add"), nameof(Join));
         }
 
         private static bool Worn(Renderer __instance, ref Material[] __result) { __result = worn[__instance]; return false; }
@@ -306,6 +322,7 @@ internal static class Check
         private static bool HasTexture(Material __instance, string name, ref bool __result) { __result = materials[__instance].ContainsKey(name); return false; }
         private static bool Upload(ref Texture2D __result) { __result = New<Texture2D>(); return false; }
         private static bool Listed(ref Material[] __result) { __result = Pairs; return false; }
+        private static bool Join(string name, ref Material __result) { __result = Pair(name, null); Pairs = Pairs.Append(__result).ToArray(); return false; }
         private static bool Skip() => false;
 
         // Searching below an object is Unity's own; which objects are searched is what the plugin decides.

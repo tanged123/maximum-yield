@@ -3,7 +3,7 @@
 New liveries and finer shapes for the MRB-100 Centurion, the SB-150 Praetor and the B-1B Lancer. The mods' own files stay as their
 authors made them.
 
-- **Paint**: a new picture for each of the four liveries on each aircraft. Lines and camouflage run on across doors, wing
+- **Paint**: a new picture for each livery on each aircraft. Lines and camouflage run on across doors, wing
   sections and engines, because the paint is drawn in metres on the aircraft and not on the flat sheet.
 - **Surface**: panel lines, rivets and hatches in relief, with gloss to match, under all four liveries.
 - **Fittings** (Centurion and Praetor): chin sensor turrets, antenna fairings, missile warning eyes, air data probes, flare dispensers, aerials, soft teeth on
@@ -18,6 +18,8 @@ authors made them.
 | BDF forest green | Two greens and a dark grey, all round |
 | PALA matte black | Hard-edged dark splinters with dull red markings |
 | PALA desert camo | Sand, tan and brown over a pale belly |
+| Maritime Blue (with Livery Pack) | Two sea blues over a pale belly |
+| Arctic Splinter (with Livery Pack) | White, ice grey and slate, hard-edged |
 
 | B-1B livery | New look |
 | --- | --- |
@@ -37,7 +39,7 @@ handed to the graphics card one a frame. The mod's paint shows until then. A pic
 Each takes 22 MB on the graphics card: a Centurion or B-1B needs three of them, and a Praetor four.
 
 The Praetor borrows the Centurion's nozzles, gear legs and flap fairings, and keeps a list of which Centurion livery goes with
-each of its own. It looks entries up by picture, so the plugin changes the pictures in that list too (`Pairs.cs`).
+each of its own. It looks entries up by picture, so the plugin changes the pictures in that list too, and adds entries for the two liveries from Livery Pack (`Pairs.cs`).
 
 The fittings are joined to the mod's own parts when the first aircraft of a kind appears. Only our own points are in the
 file. How a part moves, breaks off and is painted stays the mod's. The sections of the wing that slide in and out get none, and
@@ -87,9 +89,9 @@ python3 extract.py <Praetor.dll> $LOOKS_WORK/praetor <Centurion .nobp>
 python3 extract_trim.py <Centurion .nobp>
 python3 raster.py centurion            # where on the aircraft each point of the sheet lies
 python3 layers.py centurion            # what is paint, and the lines and roundels in it
-python3 paint.py centurion maps gray green black desert
+python3 paint.py centurion maps gray green black desert navy arctic
 python3 make_shapes.py centurion
-python3 export.py <out> centurion_{gray,green,black,desert,relief,gloss,shapes}
+python3 export.py <out> centurion_{gray,green,black,desert,navy,arctic,relief,gloss,shapes}
 ```
 
 Then the same with `praetor`. `shot.py` draws the new look without the game and `render.py` the mod's own.

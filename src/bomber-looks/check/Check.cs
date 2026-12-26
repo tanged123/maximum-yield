@@ -56,12 +56,16 @@ internal static class Check
             That(additions.Length > 10 && additions.Select(a => a.Path).Distinct().Count() == additions.Length, $"{look.Shapes}: {additions.Length} parts, each once");
             foreach (Data.Addition one in additions)
             {
-                bool whole = one.Faces.Length > 0 && one.Faces.Length % 3 == 0 && one.Faces.All(i => i < one.Points.Length) && one.Before + one.Points.Length < 65535;
+                bool whole = one.Faces.Length + one.Moves.Length > 0 && one.Faces.Length % 3 == 0 && one.Faces.All(i => i < one.Points.Length) && one.Before + one.Points.Length < 65535;
                 bool numbers = one.Points.All(p => p.magnitude < 60f) && one.Normals.All(n => Math.Abs(n.magnitude - 1f) < 0.01f) && one.Places.All(p => p.x > 0f && p.x < 1f && p.y > 0f && p.y < 1f);
                 int wrong = Backward(one.Points, one.Normals, one.Faces);
                 bool across = one.Normals.All(n => Math.Abs(Vector3.Dot(n, Shapes.Across(n))) < 0.01f);
-                That(whole && numbers && across && wrong == 0, $"{look.Files} {one.Path}: {one.Faces.Length / 3} whole faces that look to their lit side{(wrong > 0 ? $", but {wrong} do not" : "")}");
+                That(whole && numbers && across && wrong == 0, $"{look.Files} {one.Path}: {one.Faces.Length / 3} whole faces that look to their lit side{(one.Moves.Length > 0 ? $", {one.Moves.Sum(m => m.faces.Length)} of the mod's move on the sheet" : "")}{(wrong > 0 ? $", but {wrong} do not" : "")}");
             }
+            // Both sides of the Praetor's hull share their paint, so near and far away its right side needs a piece of its own for the name.
+            string[] turned = look == Look.Praetor ? new[] { "fuselage_F", "fuselage_F/fuselage_F_lod1" } : new string[0];
+            That(additions.Where(a => a.Moves.Length > 0).Select(a => a.Path).OrderBy(p => p).SequenceEqual(turned)
+                && additions.SelectMany(a => a.Moves).All(m => m.faces.Length > 0 && m.faces.Distinct().Count() == m.faces.Length && m.by.magnitude < 1.5f), $"{look.Files}: {turned.Length} parts have faces that move on the sheet");
         }
     }
 

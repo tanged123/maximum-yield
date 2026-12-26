@@ -29,6 +29,7 @@ MY_OH58G_Lakeland  woodland  Lakeland Splinter
 3844061021  desert  BDF Desert Sage (Faith)
 3844152598  desert  MAF Splinter (Faith)
 3835186967  desert  Fulcrum Desert Tan (IornMan1213)
+MY_Su25_Desert  desert  Desert Camo
 MY_J36_desert  desert  Desert Splinter
 MY_F15_Desert  desert  Desert Aggressor
 MY_KR44_Steppe  desert  Digital Steppe
@@ -57,6 +58,7 @@ MY_QS46_Ocean  sea  Ocean Digital
 MY_J36_arctic  snow  Arctic Splinter
 MY_Centurion_Arctic  snow  PALA Arctic Splinter
 MY_Praetor_Arctic  snow  PALA Arctic Splinter
+MY_Su25_Winter  snow  Winter Camo
 MY_BT01_Arctic  snow  Arctic Splinter
 TAL_Ifrit_GlacierSplinter  snow  Glacier Splinter
 
@@ -72,6 +74,7 @@ TAL_Ifrit_GlacierSplinter  snow  Glacier Splinter
 3828128366  grey  BDF Lancer Gray (Faith)
 3836426901  grey  SMT VKS Grey 26 (IornMan1213)
 3836427583  grey  SMT Dark Grey 52 (IornMan1213)
+MY_Su25_Grey  grey  Two-Tone Grey
 
 # night
 3585355950  night  Spec-Ops (Radium)

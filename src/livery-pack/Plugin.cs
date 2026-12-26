@@ -12,7 +12,7 @@ using UnityEngine;
 namespace LiveryPack;
 
 /// <summary>Puts this modpack's own liveries where the game looks for them, and can subscribe to a list of Workshop liveries.</summary>
-[BepInPlugin(Guid, "Livery Pack", "1.2.1")]
+[BepInPlugin(Guid, "Livery Pack", "1.2.2")]
 public sealed class Plugin : BaseUnityPlugin
 {
     public const string Guid = "tanged123.liverypack";

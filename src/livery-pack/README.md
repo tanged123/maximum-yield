@@ -39,7 +39,7 @@ Built-in liveries are sorted by the words in their names. Of the others, only th
 
 | Folders | Author | Terms |
 | --- | --- | --- |
-| `MY_*` (25) | Made for this pack, painted over the panel lines of each mod's own picture | Same as the mod it belongs to |
+| `MY_*` (28) | Made for this pack, painted over the panel lines of each mod's own picture | Same as the mod it belongs to, for the Su-25 GPL-3.0 |
 | `TAL_*` (9) | [Talamander](https://github.com/Talamander/nuclear-option-liveries), release 1.0.0, unchanged | CC BY 4.0, credit needed: `skins/CREDITS.txt` |
 
 To add one, put its folder (`meta.json`, `catalog_1.json`, `catalog_1.hash` and the bundle) under `skins/`. `Aircraft` in `meta.json` must be the aircraft's Workshop tag or its original name. The skins are too large for this repository, so they are only in the installed plugin folder and the pack's archives.

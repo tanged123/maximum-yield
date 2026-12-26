@@ -66,7 +66,7 @@ namespace ModpackBalance
                 "AGM-122 Sidearm", "AGM-130A-12", "AGM-154 JSOW", "AGM-158 JASSM", "AIM-160X SACM", "AIM-9Z Sidewinder II",
                 "HAAWC MK 54",
                 "Mk 82", "Mk 84", "CBU-87 CEM", "GBU-28", "GBU-31 JDAM", "GBU-38 JDAM", "AGM-158B JASSM-ER", "AGM-158C LRASM",
-                "ADM-160B MALD", "ADM-160C MALD-J", "Mk 62 Quickstrike", "Mk 65 Quickstrike", "AGM-86B ALCM", "B83"
+                "ADM-160B MALD", "ADM-160C MALD-J", "Mk 62 Quickstrike", "Mk 65 Quickstrike", "AGM-86B ALCM", "B83", "BLU-27/B Napalm"
             },
             [Nation.France] = new[]
             {
@@ -243,6 +243,7 @@ namespace ModpackBalance
             new AircraftRule("qs46", "QS-46 Vandal", Tier.Fodder, "US, NATO"),
             new AircraftRule("ms17poacher", "MS-17 Poacher", Tier.Fodder, "US, NATO"),
             new AircraftRule("MiG21K", "MiG-21K Koshchei", Tier.Fodder, "Russia"),
+            new AircraftRule("F4E_Phantom", "F-4E Phantom II", Tier.Fodder, "US, NATO"),
             new AircraftRule("CAS1", "A-19 Brawler", Tier.Workhorse, "US, NATO"),
             new AircraftRule("Fighter1", "FS-12 Revoker", Tier.Workhorse, "US, NATO"),
             new AircraftRule("AttackHelo1", "SAH-46 Chicane", Tier.Workhorse, "US, NATO, Israel"),
@@ -344,6 +345,7 @@ namespace ModpackBalance
             ["J20_NativeMinimum"] = "PL-10, PL-12A, PL-15E, PL-16E, PL-17E, LS-6 250, LS-6 500, LD-10",
             ["Eroge_J36_Yulong"] = "PL-10, PL-15E, PL-16E, PL-17E, LS-6 250, LS-6 500, GB500, LD-10, CM-102, KD-88, YJ-12, YJ-91",
             ["MiG21K"] = "R-60M, R-73, PL-2, Kh-25ML, KAB-500Kr",
+            ["F4E_Phantom"] = "AIM-7M, AIM-9B, AIM-9M, AGM-12C Bullpup, AGM-62A Walleye II, AGM-88C HARM, GBU-12 Paveway II, BLU-27/B Napalm",
             ["Su25_Frogfoot"] = "R-60M, R-73, Kh-25ML, Kh-29T, Kh-58UShK, KAB-500L, KAB-500Kr",
             ["mig29_Fulcrum"] = "R-27R, R-27T, R-60M, R-73, Kh-25ML, Kh-29T, KAB-500Kr",
             ["mig29smt_Fulcrum"] = "R-27R, R-27T, R-60M, R-73, R-77, Kh-29L, Kh-29T, Kh-31P, Kh-35U, KAB-500L, KAB-500Kr",
@@ -388,8 +390,21 @@ namespace ModpackBalance
             ["F35A_Vector2080"] = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
                 "Piledriver TBM", "Piledriver TBM (20kt)", "StratoLance R9", "ALND-4 (20kt)", "Demolition Bomb", "Q-4D (A2A)", "Q-4D (A2G)"
-            }
+            },
+            // The two old jets at rank 1 keep the game's lighter weapons. A Scimitar outranges everything else at their price.
+            ["F4E_Phantom"] = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "AAM-36 Scimitar", "AShM-300", "AGM-99", "ALM-C450", "Tusko-B (HE)", "ALND-4 (20kt)", "AIR-2 Genie", "StratoLance R9",
+                "Piledriver TBM", "Piledriver TBM (20kt)", "Demolition Bomb", "Q-4D (A2A)", "Q-4D (A2G)"
+            },
+            ["MiG21K"] = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "AAM-36 Scimitar", "AGM-99" }
         };
+
+        /// <summary>
+        /// Aircraft whose author's loadouts don't widen what they may select. The F-4E's hold one of nearly every strong weapon,
+        /// so counting them would lift all limits.
+        /// </summary>
+        internal static readonly HashSet<string> OwnLoadoutsIgnored = new HashSet<string> { "F4E_Phantom" };
 
         /// <summary>
         /// Weapons that some stations of an aircraft may not carry, by the start of the station's name. The MS-17 could take 40
@@ -401,6 +416,12 @@ namespace ModpackBalance
             {
                 ("Bay Rear", new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "AGM-13", "AGM-14" }),
                 ("Cargo Bay", new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "AShM-300", "AGM-99" })
+            },
+            // Four radar missiles below the fuselage and four Sidewinders, as in reality. Its mod allows twelve and more.
+            ["F4E_Phantom"] = new[]
+            {
+                ("Inner Wing", new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "AIM-7M", "AIM-9B", "AIM-9M", "AAM-29 Scythe", "MMR-S3" }),
+                ("Outer Wing", new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "AGM-12C Bullpup", "AGM-62A Walleye II" })
             }
         };
 

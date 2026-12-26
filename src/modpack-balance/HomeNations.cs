@@ -17,6 +17,7 @@ namespace ModpackBalance
             // Real aircraft, and new versions of them.
             ["Aryx_F16M_KingViper"] = "US",
             ["F16XL"] = "US",
+            ["F4E_Phantom"] = "US",
             ["F15C_Eagle"] = "US",
             ["F15E_StrikeEagle"] = "US",
             ["F15EX_MTD"] = "US",

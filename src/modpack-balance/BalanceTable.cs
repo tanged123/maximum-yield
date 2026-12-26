@@ -103,7 +103,9 @@ namespace ModpackBalance
             new Change("FastBomber1", "Alkyon AB-4", 300f, 390f),
             new Change("jp_superheavy_ground_test", "JFD-28 Courier", 380f, 240f),
             new Change("jp_bg280_bomber", "BG-280 Bastion", 450f, 320f),
-            new Change("MiG21K", "MiG-21K", 24f, 38f),
+            // Older than anything else here, but fast and well armed: between the ranks 0 (9 to 15) and 1 (18 to 29).
+            new Change("MiG21K", "MiG-21K", 18f, 38f, before: 24f),
+            new Change("F4E_Phantom", "F-4E", 22f, 68f),
             new Change("Su25_Frogfoot", "Su-25", 34f, 25f),
             new Change("mig29smt_Fulcrum", "MiG-29SMT", 70f, 90f),
             new Change("Su34_Fullback", "Su-34", 90f, 136f),
@@ -112,6 +114,14 @@ namespace ModpackBalance
             new Change("P220Primrose", "P220 Primrose", 120f, 95f),
             new Change("ms17poacher", "MS-17 Poacher", 24f, 14.5f),
             new Change("B52J", "B-52J", 170f, 900f),
+
+            // The Submarine Pack's boats, which count as aircraft and are sailed by the computer only. Next to Undertow's Warden
+            // (2400) and Maelstrom (3000): larger and tougher, with nuclear missiles, and ranked by launch cells and size.
+            new Change("LVT_Belgorod", "Belgorod submarine", 2500f, 740f),
+            new Change("LVT_Borei", "Borei submarine", 2700f, 804f),
+            new Change("LVT_Columbia", "Columbia submarine", 2700f, 804f),
+            new Change("LVT_Ohio", "Ohio submarine", 2900f, 836f),
+            new Change("LVT_Leviathan", "Akula submarine", 3000f, 820f),
         };
 
         internal static readonly Change[] AircraftRank =
@@ -149,6 +159,7 @@ namespace ModpackBalance
             new Change("JP_EF20_G", "E/F-20G", 4, 3),
             new Change("JP_AC75", "AC-75 Mercator", 5, 4),
             new Change("MiG21K", "MiG-21K", 1, 2),
+            new Change("F4E_Phantom", "F-4E", 1, 3),
             new Change("Su34_Fullback", "Su-34", 4, 3),
             new Change("P220Primrose", "P220 Primrose", 3, 2),
             new Change("HeavyLiftTandem1", "VL-85 Goliath", 2, 3),
@@ -198,6 +209,8 @@ namespace ModpackBalance
             new Change("Shahed136_Missile", "Shahed-136", 0.2f, 0.05f),
             // The Su-35S brings its own Russian weapons. These kept the price of the small weapon they were built from. Now they
             // cost what the Eroge Weapon Pack's of the same kind do, more where theirs reach further.
+            // More than an iron bomb of its weight for the fire it leaves, less than a guided one.
+            new Change("F4E_BLU27B_Napalm_Bomb", "BLU-27/B Napalm", 0.08f, 0.25f),
             new Change("Su35S_Kh38MT", "Kh-38MT", 0.535f, 0.12f),
             new Change("Su35S_Grom1", "Grom-1", 0.8f, 0.12f),
             new Change("Su35S_Grom2", "Grom-2", 0.425f, 0.06f),
@@ -230,6 +243,16 @@ namespace ModpackBalance
             new Change("cwnp_Sarych956", "Sarych destroyer", 700f, 1350f),
             new Change("cwnp_DDG993", "Kidd destroyer", 800f, 1350f),
             new Change("cwnp_Orlan1144", "Orlan battlecruiser", 2600f, 1350f),
+
+            // Undertow's submarines, next to the Submarine Pack's missile boats at 2500 to 3000. The two diesel boats are small,
+            // but the Scylla carries 30 torpedoes and missiles against ships and submarines, and the Murmur 26 and is quieter.
+            // The Warden has 36 and a nuclear drive, the Maelstrom 44 with the heaviest torpedoes. The K-99B is a boss with a
+            // railgun and 352 air defence missiles: between the Huaqing battleship at 5800 and the Teton at 6200.
+            new Change("UT_Scylla", "Scylla submarine", 800f, 500f),
+            new Change("UT_Murmur", "Murmur submarine", 900f, 650f),
+            new Change("UT_Warden", "Warden submarine", 2400f, 1800f),
+            new Change("UT_Maelstrom", "Maelstrom submarine", 3000f, 2200f),
+            new Change("UT_K99B", "K-99B Abyssal Lance", 6000f, 4200f),
         };
 
         /// <summary>

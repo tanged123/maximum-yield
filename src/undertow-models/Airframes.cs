@@ -30,26 +30,7 @@ internal static class Airframes
         harmony.Patch(apply, postfix: Patching.Own(typeof(Airframes), nameof(Finish)));
     }
 
-    private static bool OurShape(string path, ref object __result)
-    {
-        string name = Path.GetFileName(path), ours = Path.Combine(folder, name), sheets = Path.ChangeExtension(ours, ".bin");
-        if (!File.Exists(ours) || !File.Exists(sheets)) return true;            // submarines, and aircraft we have no model for
-        string key = "UT_" + Path.GetFileNameWithoutExtension(name);
-        try
-        {
-            using FileStream paintFile = File.OpenRead(sheets), file = File.OpenRead(ours);
-            ModelFile read = ModelFile.Read(paintFile);
-            __result = parse.Invoke(null, new object[] { file });
-            paint[key] = read;                                                  // only with the shape it belongs to
-            return false;
-        }
-        catch (Exception e)
-        {
-            paint.Remove(key);
-            Plugin.Once($"{key} keeps Undertow's model: {e}");
-            return true;
-        }
-    }
+    private static bool OurShape(string path, ref object __result) => !ShapeFile.Swap(parse, folder, path, paint, ref __result);
 
     /// <summary>Undertow checks the size and drops all three sheets if one is missing. Ours are named like its own, since it
     /// tells its paint from a livery by the name.</summary>

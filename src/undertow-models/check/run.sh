@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the plugin and runs Check.cs against the real mod: check/run.sh <game folder> <Undertow.Core.dll> <folder with stores/ and aircraft/> <Undertow's models folder>
+# Builds the plugin and runs Check.cs against the real mod: check/run.sh <game folder> <Undertow.Core.dll> <folder with stores/, aircraft/ and boats/> <Undertow's models folder>
 set -euo pipefail
 game=$(realpath "$1"); undertow=$(realpath "$2"); models=$(realpath "$3"); theirs=$(realpath "$4"); here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT

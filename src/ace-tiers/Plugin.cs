@@ -13,9 +13,10 @@ namespace AceTiers
 {
     /// <summary>
     /// Makes the tier of a NO Aces High squadron decide what it flies and carries. By itself the mod uses the tier for
-    /// skill only, and picks jet and weapons without looking at it. Nothing runs between launches.
+    /// skill only, and picks jet and weapons without looking at it. Also keeps attackers in the fight while they have
+    /// missiles, and tells apart who left and who was shot down.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.1.3")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.2.0")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -26,6 +27,8 @@ namespace AceTiers
         private const string OurCopies = "-modded";
         private const string J20 = "J20_NativeMinimum";
         private const int Remembered = 4;
+        /// <summary>Air-to-air missiles that make an attacker worth keeping. The mod gives some a single one for self-defence.</summary>
+        private const int EnoughToFight = 2;
 
         private static ManualLogSource log;
         private static Settings settings;
@@ -46,6 +49,8 @@ namespace AceTiers
                 harmony.Patch(aces.PickAirframe, prefix: new HarmonyMethod(typeof(Plugin), nameof(ChooseJet)));
                 harmony.Patch(aces.PickLoadout, prefix: new HarmonyMethod(typeof(Plugin), nameof(ChooseWeapons)));
                 harmony.Patch(aces.BoostFlares, prefix: new HarmonyMethod(typeof(Plugin), nameof(AddJ20Flares)));
+                harmony.Patch(aces.RetreatMember, prefix: new HarmonyMethod(typeof(Plugin), nameof(FightOn)));
+                harmony.Patch(aces.Despawn, prefix: new HarmonyMethod(typeof(Plugin), nameof(LeaveQuietly)));
                 log.LogInfo("Ace squadrons get their jets and weapons by tier.");
             }
             catch (Exception ex)
@@ -74,6 +79,48 @@ namespace AceTiers
                 Report(ex);
                 return true;
             }
+        }
+
+        /// <summary>
+        /// The mod sends an attacker home when its ground weapons are gone, whatever else it carries. Long-range missiles
+        /// are gone within seconds, so the leader could leave before the fight began.
+        /// </summary>
+        /// <returns>False when the ace stays, which skips the retreat.</returns>
+        private static bool FightOn(Aircraft aircraft, string lineKey)
+        {
+            try
+            {
+                if (!settings.AttackersFightOn || lineKey != "winchester" || aircraft == null || !aces.Attacks(aircraft)) return true;
+                object encounter = aces.Encounter(aircraft), member = aces.Member(encounter, aircraft);
+                if (member == null || aces.Convoy(encounter) || !aces.CanFight(aircraft.definition)) return true;
+                int missiles = AirMissiles(aircraft);
+                if (missiles < EnoughToFight) return true;
+                aces.MakeFighter(encounter, member, aircraft);
+                log.LogInfo($"{aces.CallsignInFlight(member)} has used up the ground weapons and stays to fight with {missiles} air-to-air missiles.");
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Report(ex);
+                return true;
+            }
+        }
+
+        private static int AirMissiles(Aircraft aircraft) =>
+            aircraft.weaponStations == null ? 0 : aircraft.weaponStations
+                .Where(station => station != null && station.WeaponInfo != null && !station.Cargo && aces.IsAirMissile(station.WeaponInfo))
+                .Sum(station => station.Ammo);
+
+        /// <summary>The mod takes an aircraft that vanished for shot down. One it removes itself, at the map's edge, only left.</summary>
+        private static void LeaveQuietly(Aircraft aircraft)
+        {
+            try
+            {
+                if (aircraft == null || aircraft.disabled) return;
+                object member = aces.Member(aces.Encounter(aircraft), aircraft);
+                if (member != null) aces.NotLost(member);
+            }
+            catch (Exception ex) { Report(ex); }
         }
 
         private static void NoBossFirst(ref object __result)

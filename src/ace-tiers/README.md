@@ -28,6 +28,9 @@ weapons are the ones that the hangar would offer, so its limits hold here as wel
 - Hand-made squadrons keep their own jets and weapons. Only our copies (folders ending in `-modded`) choose freely
   among the jets they list. If such a jet is in a tier above, it gets that tier's weapons.
 - Attack missions keep NO Aces High's choice of bombs and anti-radar missiles.
+- An attacker that has used up its ground weapons stays and fights while it has two air-to-air missiles or more
+  (`Attackers Fight On`). NO Aces High sends it home at once. Bombers and the aircraft of a convoy still go.
+- An ace that reaches the map's edge has left. NO Aces High takes it for shot down, and the radio mourns it.
 
 - The J-36, ADA-01B and ADF-11F are in the lists for their weapons only. They aren't ticked in NO Aces High, so only
   named squadrons fly them.

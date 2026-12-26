@@ -35,6 +35,8 @@ MY_F15_Desert  desert  Desert Aggressor
 MY_KR44_Steppe  desert  Digital Steppe
 MY_VL85_Desert_Hauler  desert  Desert Hauler
 MY_OH58G_Prairie  desert  Prairie Hawk
+MY_Su35_Desert  desert  Desert Splinter
+MY_E9_Desert  desert  Desert Watch
 
 # sea
 3681905042  sea  BDF Two-Tone Navy (p51guy16)
@@ -51,6 +53,8 @@ MY_F15_Blue  sea  Blue Aggressor
 MY_Centurion_Sea  sea  BDF Maritime Blue
 MY_Praetor_Sea  sea  BDF Maritime Blue
 MY_QS46_Ocean  sea  Ocean Digital
+MY_Su35_Fleet  sea  Fleet Blue
+MY_P5_Storm  sea  Storm Camo
 
 # snow
 3264537064  snow  PALA Digital Winter (jonitro)
@@ -61,6 +65,7 @@ MY_Praetor_Arctic  snow  PALA Arctic Splinter
 MY_Su25_Winter  snow  Winter Camo
 MY_BT01_Arctic  snow  Arctic Splinter
 TAL_Ifrit_GlacierSplinter  snow  Glacier Splinter
+MY_Su35_Arctic  snow  Arctic Splinter
 
 # grey
 3787195538  grey  PALA Serdyukov Two-Tone (Faith)
@@ -75,9 +80,12 @@ TAL_Ifrit_GlacierSplinter  snow  Glacier Splinter
 3836426901  grey  SMT VKS Grey 26 (IornMan1213)
 3836427583  grey  SMT Dark Grey 52 (IornMan1213)
 MY_Su25_Grey  grey  Two-Tone Grey
+MY_Su35_Grey  grey  Frontline Grey
+MY_YAL1_Storm  grey  Storm Camo
 
 # night
 3585355950  night  Spec-Ops (Radium)
 3585254210  night  Spec-Ops (Radium)
 3713064526  night  BDF Spec-Ops Camo (Rocketman_02)
 3743507724  night  Spec-Ops (Radium)
+MY_YAL1_Night  night  Night Laser

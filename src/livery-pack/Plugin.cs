@@ -12,7 +12,7 @@ using UnityEngine;
 namespace LiveryPack;
 
 /// <summary>Puts this modpack's own liveries where the game looks for them, and can subscribe to a list of Workshop liveries.</summary>
-[BepInPlugin(Guid, "Livery Pack", "1.2.2")]
+[BepInPlugin(Guid, "Livery Pack", "1.3.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     public const string Guid = "tanged123.liverypack";
@@ -28,7 +28,7 @@ public sealed class Plugin : BaseUnityPlugin
         AiLiveries.On = Config.Bind("AI aircraft", "Military liveries that suit the map", true, "The computer's aircraft wear camouflage or grey that fits the land around their base, and no show paints. Off: any of the aircraft's own liveries, as in the game.").Value;
         if (copy) StartCoroutine(Install());
         try { new Harmony(Guid).PatchAll(typeof(Plugin).Assembly); }
-        catch (Exception problem) { Log.LogWarning("The F-35A, F-15, KR-44 and VL-85 keep their mods' paint, and the computer's aircraft the game's choice: " + problem); }
+        catch (Exception problem) { Log.LogWarning("The F-35A, F-15, KR-44, VL-85, E-9, P-5 and YAL-1 keep their mods' paint, and the computer's aircraft the game's choice: " + problem); }
         if (subscribe) gameObject.AddComponent<Workshop>();
     }
 

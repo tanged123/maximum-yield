@@ -4,10 +4,10 @@ More liveries for the vanilla and the modded aircraft of this pack. The plugin d
 
 - **Own liveries.** The folders under `skins/` beside the DLL are copied to the game's own `Skins` folder (`%USERPROFILE%\AppData\LocalLow\Shockfront\NuclearOption\Skins`) if they are missing or changed. The game lists them as "(app data)". Other folders there are left alone.
 - **Workshop liveries.** `workshop.txt` is a list of 83 picked liveries. If the switch is on, the plugin subscribes the player's own Steam account to them through the game's connection to Steam, one a second, and Steam downloads them (about 480 MB). The pack itself holds none of their files. Each one is subscribed to only once: the numbers already done are in `LiveryPack-subscribed.txt`, one folder above `Skins`, so a livery that the player unsubscribes from stays away.
-- **Aircraft that ignore livery files.** The F-35A, F-15D/E, KR-44 and VL-85 paint themselves in their mods' own way. For this pack's own liveries (folders that start with `MY_`) the plugin puts the picture on a copy of their materials, and gives the originals back when one of the mod's own liveries is picked (`Coat.cs`). It also gives them a livery name of their own, so the F-35A no longer lists skins made for the FS-12.
+- **Aircraft that ignore livery files.** The F-35A, F-15D/E, KR-44, VL-85, E-9, P-5 and YAL-1 paint themselves in their mods' own way. For this pack's own liveries (folders that start with `MY_`) the plugin puts the picture on a copy of their materials, and gives the originals back when one of the mod's own liveries is picked (`Coat.cs`). It also gives them a livery name of their own, so the F-35A no longer lists skins made for the FS-12. The liveries of the E-9, P-5 and YAL-1 need this pack's [Poeing Looks](../poeing-looks); without it these three keep their mod's paint.
 - **The computer's aircraft.** The game gives them any of an aircraft's built-in liveries. The plugin gives them a military one that suits the land around their base: camouflage for that land first, then grey, and no airshow, rescue, airline or joke paint (`AiLiveries.cs`, `AiPaint.cs`). Aircraft that fly from a ship wear navy colours.
 
-The game reads only the names up front. A picture loads when an aircraft wears it, and takes 5 to 21 MB of graphics memory (the F-15's 43 MB, a few old ones from the Workshop 85 MB).
+The game reads only the names up front. A picture loads when an aircraft wears it, and takes 5 to 21 MB of graphics memory (the F-15's 43 MB, the E-9's, P-5's and YAL-1's 25 MB, a few old ones from the Workshop 85 MB).
 
 ## Settings
 
@@ -39,11 +39,11 @@ Built-in liveries are sorted by the words in their names. Of the others, only th
 
 | Folders | Author | Terms |
 | --- | --- | --- |
-| `MY_*` (28) | Made for this pack, painted over the panel lines of each mod's own picture | Same as the mod it belongs to, for the Su-25 GPL-3.0 |
+| `MY_*` (38) | Made for this pack, painted over the panel lines of each mod's own picture | Same as the mod it belongs to, for the Su-25 GPL-3.0 |
 | `TAL_*` (9) | [Talamander](https://github.com/Talamander/nuclear-option-liveries), release 1.0.0, unchanged | CC BY 4.0, credit needed: `skins/CREDITS.txt` |
 
 To add one, put its folder (`meta.json`, `catalog_1.json`, `catalog_1.hash` and the bundle) under `skins/`. `Aircraft` in `meta.json` must be the aircraft's Workshop tag or its original name. The skins are too large for this repository, so they are only in the installed plugin folder and the pack's archives.
 
 ## Check
 
-`check/run.sh` tests the copying, the lists and the choice for the computer's aircraft. In the game, look for "AI livery:" in `LogOutput.log`. Subscribing can only be seen in the game: look for "Subscribed to" in `LogOutput.log`. The same goes for the four special aircraft: "MY_... on N surfaces of the ...".
+`check/run.sh` tests the copying, the lists and the choice for the computer's aircraft. In the game, look for "AI livery:" in `LogOutput.log`. Subscribing can only be seen in the game: look for "Subscribed to" in `LogOutput.log`. The same goes for the special aircraft: "MY_... on N surfaces of the ...".

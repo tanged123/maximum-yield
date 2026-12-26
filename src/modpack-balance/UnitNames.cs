@@ -133,6 +133,22 @@ namespace ModpackBalance
             ["ka50_blackshark"] = "Ka-50",
         };
 
+        /// <summary>
+        /// Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on
+        /// them too. Their tag becomes their name.
+        /// </summary>
+        internal static readonly HashSet<string> BorrowedTags = new HashSet<string>
+        {
+            "B52J", // the AB-4's
+            "jp_bg280_bomber", "jp_superheavy_ground_test", // one test name for both
+        };
+
+        /// <summary>Further names that player-made skins for an aircraft go by.</summary>
+        internal static readonly Dictionary<string, string[]> SkinNames = new Dictionary<string, string[]>
+        {
+            ["J20_NativeMinimum"] = new[] { "J-20B", "J-20B Weilong" },
+        };
+
         /// <summary>The names that the mods gave the renamed units, by key.</summary>
         private static readonly Dictionary<string, string> before = new Dictionary<string, string>();
 
@@ -148,10 +164,15 @@ namespace ModpackBalance
                 postfix: new HarmonyMethod(typeof(UnitNames), nameof(AfterCheckAircraft)));
         }
 
-        /// <summary>A skin made for an aircraft's old name still fits it. One made for the new name does by the game's own check.</summary>
+        /// <summary>
+        /// A skin made for an aircraft's old name, or another name it goes by, still fits it. One made for the new name does by
+        /// the game's own check.
+        /// </summary>
         private static void AfterCheckAircraft(ref LiveryMetaData __instance, AircraftDefinition aircraft, ref bool __result)
         {
-            if (!__result && aircraft.jsonKey != null && before.TryGetValue(aircraft.jsonKey, out string old)) __result = __instance.Aircraft == old;
+            if (__result || aircraft.jsonKey == null) return;
+            __result = before.TryGetValue(aircraft.jsonKey, out string old) && __instance.Aircraft == old
+                || SkinNames.TryGetValue(aircraft.jsonKey, out string[] others) && others.Contains(__instance.Aircraft);
         }
 
         /// <summary>Renames what the game has by now and returns how many texts changed. Safe to repeat.</summary>
@@ -170,6 +191,11 @@ namespace ModpackBalance
                 if (Codes.TryGetValue(unit.jsonKey, out string code) && code != unit.code)
                 {
                     unit.code = code;
+                    changed++;
+                }
+                if (BorrowedTags.Contains(unit.jsonKey) && unit.WorkshopTag != unit.unitName)
+                {
+                    unit.WorkshopTag = unit.unitName;
                     changed++;
                 }
             }

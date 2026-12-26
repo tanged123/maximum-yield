@@ -868,6 +868,20 @@ static class Check
         Same("Skins that fit the Skua", string.Join("|", new[] { "Skua MR-7", "MR-7 Skua", "Rafale M", "" }.Select(made => new LiveryMetaData { Aircraft = made }.CheckAircraft(skua))), "True|True|False|False");
         Same("Skins that fit another aircraft", new LiveryMetaData { Aircraft = "Skua MR-7" }.CheckAircraft(blackout), false);
         book.aircraft.Remove(skua);
+        var stratofortress = New<AircraftDefinition>();
+        stratofortress.jsonKey = "B52J";
+        stratofortress.unitName = "B-52J Stratofortress";
+        stratofortress.WorkshopTag = "Alkyon AB-4";
+        var dragon = New<AircraftDefinition>();
+        dragon.jsonKey = "J20_NativeMinimum";
+        dragon.unitName = "J-20A Weilong";
+        dragon.WorkshopTag = "J-20A";
+        book.aircraft.AddRange(new[] { stratofortress, dragon });
+        Same("Borrowed tags", UnitNames.Apply(book) + " " + UnitNames.Apply(book), "1 0");
+        Same("Skins that fit the B-52J", string.Join("|", new[] { "Alkyon AB-4", "B-52J Stratofortress" }.Select(made => new LiveryMetaData { Aircraft = made }.CheckAircraft(stratofortress))), "False|True");
+        Same("Skins that fit the J-20", string.Join("|", new[] { "J-20A", "J-20B", "J-20B Weilong", "J-10" }.Select(made => new LiveryMetaData { Aircraft = made }.CheckAircraft(dragon))), "True|True|True|False");
+        book.aircraft.Remove(stratofortress);
+        book.aircraft.Remove(dragon);
 
         // The game's mission restrictions list aircraft by name, and two with one name break that list.
         Same("Names used twice", string.Join(", ", UnitNames.Names.GroupBy(name => name.Value).Where(same => same.Count() > 1).Select(same => same.Key)), "");

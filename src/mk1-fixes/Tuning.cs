@@ -130,7 +130,8 @@ internal static class Tuning
         // It hovers with its skids out, so short fields and ships suit it too (Airfield Limits asks).
         if (aircraft.aircraftParameters != null) aircraft.aircraftParameters.verticalLanding = true;
         if (!Plugin.OwnDisplays) HideDisplays(aircraft.aircraftParameters?.HUDExtras);
-        if (!reported) Plugin.Log?.LogInfo($"{changed} of the Mk.1's numbers set");
+        int dressed = Skids.Dress(aircraft.unitPrefab);
+        if (!reported) Plugin.Log?.LogInfo($"{changed} of the Mk.1's numbers set, {dressed} of {Skids.Parts} parts of its legs dressed");
         reported = true;
     }
 

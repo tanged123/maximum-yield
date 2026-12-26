@@ -11,7 +11,7 @@ internal static class Export
     private static void Main(string[] args)
     {
         CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-        foreach (int rows in new[] { 3, 2 })
+        foreach (int rows in new[] { 3 })
         {
             var crate = new Crate(3, rows);
             Write(crate.Box(), Path.Combine(args[0], $"box{crate.Missiles}.obj"));

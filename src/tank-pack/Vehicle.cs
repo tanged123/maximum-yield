@@ -108,7 +108,7 @@ internal sealed class Vehicle
             Key = "TankPack_BrahMos", File = "brahmos", Name = "MSV BrahMos Launcher", Code = "ASM", Base = "Truck2-TBM", Type = VehicleType.ART, Role = new RoleIdentity { antiSurface = 1 },
             About = "Coastal defense truck with two supersonic BrahMos missiles. It only fires at ships and needs someone else to find them. Unarmored.",
             Price = 18, Ride = 1.21f, ArmourClass = 1, Toughness = .5f,
-            Borrows = "BrahMos_Missile",
+            Borrows = "BRAHMOS_Missile",
             Arm = b =>
             {
                 b.Missiles(b.Vehicle.Borrows, push: 30, interval: 8, reload: 300, lowest: 40, highest: 40);

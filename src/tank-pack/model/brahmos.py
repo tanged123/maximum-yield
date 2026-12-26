@@ -37,7 +37,7 @@ SIDE = "msv"
 
 
 def look(p):
-    coat(p, None)
+    coat(p)
     t = p.named("tube")
     z = p.P[:, 2]
     r = p.P - [X, Y, 0]

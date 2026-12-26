@@ -70,7 +70,7 @@ SIDE = "primeva"
 
 
 def look(p):
-    coat(p, None)
+    coat(p)
     dark(p, "nose 1", "flank 1", "side block 1", "bustle")
     look_hull(p)
     t = p.named("turret")

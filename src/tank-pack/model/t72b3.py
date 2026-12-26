@@ -63,7 +63,7 @@ SIDE = "primeva"
 
 
 def look(p):
-    # an older coat: broad brushed patches of dark grey over the green
+    # an older coat: broad brushed patches of dark grey
     coat(p, dict(cell=0.004, much=0.33, size=1.1))
     look_hull(p, BLOCKS)
     for s in (L, R):

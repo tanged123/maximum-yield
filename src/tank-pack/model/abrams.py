@@ -292,7 +292,8 @@ def look(p):
     paint = p.kind("armour", "wheel")
     p.painted = np.where(paint, 1.0, np.where(p.kind("steel", "gunmetal", "slat"), 0.35, 0.0)).astype("f4")
     body = p.kind("armour")
-    p.camouflage(where=body)
+    if "pixels" in p.k:
+        p.camouflage(where=body)
     p.armour(paint)
     p.grip(body & ~p.named("barrel", "wheel"))
     cloth = p.kind("canvas")

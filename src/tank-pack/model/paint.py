@@ -9,9 +9,9 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 hexed = lambda r, g, b: np.array([r, g, b], "f4") / 255
 
 SCHEMES = {
-    # the colours of the two sides' own vehicles
-    "boscali": dict(base=hexed(157, 141, 119), camo=hexed(74, 72, 70), dust=hexed(122, 104, 84), chip=hexed(192, 180, 160), ink=hexed(48, 46, 44), pale=hexed(206, 200, 186)),
-    "primeva": dict(base=hexed(112, 113, 98), camo=hexed(90, 92, 92), dust=hexed(82, 70, 58), chip=hexed(160, 158, 146), ink=hexed(36, 37, 36), pale=hexed(196, 198, 192)),
+    # The colours of the two sides' own tanks: Boscali's Type-12 is plain green, Primeva's Spearhead wears sand with dark pixels.
+    "boscali": dict(base=hexed(112, 113, 98), camo=hexed(90, 92, 92), dust=hexed(82, 70, 58), chip=hexed(160, 158, 146), ink=hexed(36, 37, 36), pale=hexed(196, 198, 192)),
+    "primeva": dict(base=hexed(157, 141, 119), camo=hexed(74, 72, 70), dust=hexed(122, 104, 84), chip=hexed(192, 180, 160), ink=hexed(48, 46, 44), pale=hexed(206, 200, 186), pixels={}),
     # the paint of the game's MSV trucks
     "msv": dict(base=hexed(150, 136, 124), camo=hexed(92, 86, 80), dust=hexed(108, 92, 78), chip=hexed(196, 188, 178), ink=hexed(50, 46, 44), pale=hexed(206, 200, 190)),
 }

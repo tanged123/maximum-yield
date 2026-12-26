@@ -83,7 +83,7 @@ SIDE = "boscali"
 
 
 def look(p):
-    coat(p, {})
+    coat(p)
     look_hull(p, "D11")
     p.put(p.kind("panel"), np.array([58, 62, 64]) / 255, 0.45, 0.1)
     lid = p.kind("lid")

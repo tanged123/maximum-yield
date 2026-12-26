@@ -20,7 +20,8 @@ like that one. Nothing of the game's or of another mod's is in here.
 | Type-20 Heavy Tank | Primeva | 24M | Two guns, the thickest armor and the lowest speed | Type-12 |
 | M15 Gremlin | Both | 1.6M | Small robot with a gun and two missiles, can be dropped by parachute | AFV8 IFV |
 
-The game's own tanks, the Spearhead and the Type-12, are more modern and stay ahead of the real ones here.
+Boscali's wear the plain green of the Type-12, Primeva's the sand and dark pixels of the Spearhead, as in the game's own missions.
+Those two are more modern and stay ahead of the real ones here.
 
 Six vehicles borrow the weapon of another mod: Spike NLOS, BrahMos, Shahed-136, the interceptor drone, the Centurion's laser and
 the FS-41's railgun. The plugin looks for it in the running game. Without that mod, the vehicle is left out and the log says so.

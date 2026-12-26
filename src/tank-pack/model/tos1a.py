@@ -56,7 +56,7 @@ SIDE = "primeva"
 
 
 def look(p):
-    coat(p, None)
+    coat(p)
     look_hull(p, BLOCKS)
     b = p.named("launcher")
     p.put((p.named("launcher") & (p.P[:, 2] > 0.80)) * 0.5, p.k["camo"])

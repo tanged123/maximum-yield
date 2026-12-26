@@ -116,7 +116,7 @@ SIDE = "primeva"
 
 
 def look(p):
-    coat(p, None)
+    coat(p)
     p.put(p.kind("coil"), np.array([52, 54, 56]) / 255, 0.4, 0.35)
     p.put(p.kind("copper"), np.array([150, 88, 52]) / 255, 0.6, 0.85)
     p.put(p.named("skirt 1", "skirt 3") * 0.55, p.k["camo"])

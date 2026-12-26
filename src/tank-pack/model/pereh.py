@@ -147,7 +147,7 @@ UP, AHEAD, BACK = (0, 1, 0), (0, 0, 1), (0, 0, -1)
 
 
 def look(p):
-    coat(p, {})
+    coat(p)
     p.studs("wheel", 10, 0.47, 0.019)
     p.studs("wheel", 5, 0.17, 0.012)
     p.studs("hub", 10, 0.75)

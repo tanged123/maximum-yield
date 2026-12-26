@@ -58,7 +58,7 @@ SIDE = "msv"
 
 
 def look(p):
-    coat(p, None)
+    coat(p)
     d = p.kind("drone")
     p.put(d, np.array([176, 178, 174]) / 255, 0.35, 0)
     p.put((d & p.named("drone body") & (p.P[:, 2] > Z1 - 0.40)) * 0.9, np.array([40, 41, 43]) / 255, 0.4)

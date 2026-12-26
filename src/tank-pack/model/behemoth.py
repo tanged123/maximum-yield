@@ -136,7 +136,7 @@ SIDE = "primeva"
 
 
 def look(p):
-    coat(p, None)
+    coat(p)
     tub, t = p.named("tub"), p.named("turret")
     p.put(p.named("skirt 1", "skirt 3", "skirt 5", "cheek 1", "flank 1", "bustle") * p.kind("armour") * 0.5, p.k["camo"])
     p.studs("wheel", 12, 0.47, 0.02)

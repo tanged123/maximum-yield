@@ -89,7 +89,7 @@ SIDE = "boscali"
 
 
 def look(p):
-    coat(p, dict(cell=0.05, much=0.21, size=0.35) if p.scheme == "boscali" else None)
+    coat(p, dict(cell=0.05, much=0.21, size=0.35) if p.scheme == "primeva" else None)
     p.studs("wheel", 6, 0.47, 0.014)
     p.studs("hub", 6, 0.75, 0.01)
     tub = p.named("tub")

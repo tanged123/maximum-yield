@@ -62,7 +62,7 @@ SIDE = "boscali"
 
 
 def look(p):
-    coat(p, {})
+    coat(p)
     look_hull(p, "E07")
     t = p.named("turret")
     k = p.kind("panel")

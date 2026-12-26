@@ -15,12 +15,13 @@ STUFF = dict(
 
 
 def coat(p, camouflage=None):
-    """First coats: every kind of surface its colour, then camouflage (its settings, None for plain) and the feel of painted steel"""
+    """First coats: every kind of surface its colour, then camouflage (its settings, or the side's own) and the feel of painted steel"""
     for kind, (col, sm, me) in STUFF.items():
         p.put(p.kind(kind), np.array(col) / 255, sm, me)
     paint = p.kind("armour", "wheel")
     p.painted = np.where(paint, 1.0, np.where(p.kind("steel", "gunmetal", "slat", "grille"), 0.35, 0.0)).astype("f4")
     body = p.kind("armour")
+    camouflage = p.k.get("pixels") if camouflage is None else camouflage
     if camouflage is not None:
         p.camouflage(where=body, **camouflage)
     p.armour(paint)

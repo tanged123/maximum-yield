@@ -10,6 +10,7 @@ from multiprocessing import Pool
 from PIL import Image
 from prep import load_plane
 from atlas import P5, YAL
+from radome import move_legs
 
 Image.MAX_IMAGE_PIXELS = None
 _red = etcpak.compress_bc1(bytes((255, 0, 0, 255)) * 16, 4, 4)
@@ -91,7 +92,7 @@ def job(a):
     s = STEM[k]
     data, ex, info = load_plane(k) if what in ('model', 'cockpit') else (None,) * 3
     if what == 'model':
-        model(data, f'{to}/{MODEL[k]}.bin')
+        model(move_legs(data) if k == 'e9' else data, f'{to}/{MODEL[k]}.bin')
         for n in ex and [1] or []:
             model(ex, f'{to}/neptune-gear.bin')
         if k == 'yal':

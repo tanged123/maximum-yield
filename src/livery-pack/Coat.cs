@@ -24,6 +24,8 @@ internal sealed class Coat : MonoBehaviour
 
     private readonly List<(Renderer Surface, Material Before, Material Ours)> worn = new List<(Renderer, Material, Material)>();
     private readonly List<UnityEngine.Object> made = new List<UnityEngine.Object>();
+    /// <summary>Our copy of each of the mod's materials, or null for those that aren't paint.</summary>
+    private readonly Dictionary<Material, Material> copies = new Dictionary<Material, Material>();
     private Aircraft aircraft;
     private Coating coating;
     private LiveryData livery;
@@ -68,6 +70,13 @@ internal sealed class Coat : MonoBehaviour
         else if (name == coat.wanted && coat.worn.Count == 0 && coat.livery != null) coat.PutOn();
     }
 
+    /// <summary>The game makes everything on the pylons anew when the loadout changes, such as the E-9's radome, and that needs paint too.</summary>
+    internal static void Refitted(Aircraft aircraft)
+    {
+        Coat coat = aircraft != null ? aircraft.GetComponent<Coat>() : null;
+        if (coat != null && coat.worn.Count > 0) coat.PutOn();
+    }
+
     /// <summary>Loads the livery for a mod that keeps the game from doing so. One at a time, since a new one lets go of the last.</summary>
     private static async UniTaskVoid Load(Aircraft aircraft)
     {
@@ -92,15 +101,17 @@ internal sealed class Coat : MonoBehaviour
     private static string Own(LiveryKey key) =>
         key.Type == LiveryKey.KeyType.AppData && key.AppDataName != null && key.AppDataName.StartsWith("MY_", StringComparison.Ordinal) ? key.AppDataName : null;
 
+    /// <summary>Paints every surface that doesn't wear the livery yet.</summary>
     private void PutOn()
     {
-        var copies = new Dictionary<Material, Material>();
+        worn.RemoveAll(w => w.Surface == null);
+        var done = new HashSet<Renderer>(worn.Select(w => w.Surface));
         IEnumerable<Renderer> surfaces = GetComponentsInChildren<Renderer>(true)
             .Concat(aircraft.partLookup.Where(part => part != null).SelectMany(part => part.GetComponentsInChildren<Renderer>(true))).Distinct();
         foreach (Renderer surface in surfaces)
         {
             Material before = surface.sharedMaterial;
-            if (before == null) continue;
+            if (before == null || done.Contains(surface)) continue;
             if (!copies.TryGetValue(before, out Material ours))
             {
                 ours = coating.Paint(before, livery, made);
@@ -129,6 +140,7 @@ internal sealed class Coat : MonoBehaviour
             coating.Clean(surface);
         }
         worn.Clear();
+        copies.Clear();
         foreach (UnityEngine.Object thing in made) Destroy(thing);
         made.Clear();
     }
@@ -343,7 +355,7 @@ internal abstract class Coating
     }
 }
 
-/// <summary>The three places in the game where a livery is listed, chosen and put on.</summary>
+/// <summary>The places in the game where a livery is listed, chosen and put on, and where new parts arrive that need it.</summary>
 [HarmonyPatch]
 internal static class Hooks
 {
@@ -359,6 +371,9 @@ internal static class Hooks
 
     [HarmonyPatch(typeof(Aircraft), nameof(Aircraft.SetLiveryKey)), HarmonyPostfix]
     private static void AfterChoice(Aircraft __instance) => Try(() => Coat.Chosen(__instance));
+
+    [HarmonyPatch(typeof(WeaponManager), nameof(WeaponManager.SpawnWeapons)), HarmonyPostfix]
+    private static void AfterRefit(Aircraft ___aircraft) => Try(() => Coat.Refitted(___aircraft));
 
     private static void Try(Action work)
     {

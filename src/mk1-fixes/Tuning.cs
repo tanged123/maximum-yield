@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Blueprinter;
 using HarmonyLib;
 using UnityEngine;
 
@@ -85,7 +86,7 @@ internal static class Tuning
     };
 
     private static readonly Dictionary<string, Type> Types = new();
-    private static bool reported;
+    private static bool packsLoaded, reported;
 
     /// <summary>Looks up everything named above. Returns what this version of the mod or the game doesn't have, or null.</summary>
     internal static string Find(Assembly mod)
@@ -106,13 +107,35 @@ internal static class Tuning
         return null;
     }
 
-    /// <summary>After Blueprinter has added the aircraft and before Modpack Balance, which comes last, sets prices.</summary>
+    /// <summary>
+    /// Blueprinter adds the aircraft and its weapons some time after the game has loaded its own list, without loading the list
+    /// again. So the numbers are set once all its packs are in, and again whenever the game loads its list after that.
+    /// </summary>
     internal static void Install(Harmony harmony) =>
-        harmony.Patch(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes),
-            postfix: new HarmonyMethod(typeof(Tuning), nameof(ListLoaded)) { after = new[] { "com.nikkorap.blueprinter" } });
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), postfix: new HarmonyMethod(typeof(Tuning), nameof(ListLoaded)));
 
-    private static void ListLoaded(Encyclopedia __instance)
+    internal static void WaitForPacks()
     {
+        Api.StateChanged += BlueprinterChanged;
+        BlueprinterChanged(Api.CurrentState);
+    }
+
+    private static void BlueprinterChanged(Api.State state)
+    {
+        if (state != Api.State.Ready && state != Api.State.Failed) return;
+        Api.StateChanged -= BlueprinterChanged;
+        PacksLoaded(Encyclopedia.i);
+    }
+
+    internal static void PacksLoaded(Encyclopedia book)
+    {
+        packsLoaded = true;
+        ListLoaded(book);
+    }
+
+    internal static void ListLoaded(Encyclopedia __instance)
+    {
+        if (!packsLoaded) return;
         AircraftDefinition aircraft = __instance.aircraft.Find(unit => unit != null && unit.jsonKey == Plugin.Key);
         if (aircraft == null)
         {

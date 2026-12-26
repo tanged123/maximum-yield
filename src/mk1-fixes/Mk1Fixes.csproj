@@ -4,10 +4,11 @@
     <AssemblyName>Mk1Fixes</AssemblyName>
     <RootNamespace>Mk1Fixes</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.0.0</Version>
+    <Version>1.1.1</Version>
     <DebugType>none</DebugType>
     <!-- Override with -p:GameDir=... ; must end with a slash. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>
+    <Blueprinter Condition="'$(Blueprinter)' == ''">$(GameDir)BepInEx/plugins/com.nikkorap.blueprinter/Blueprinter_2.2.2.dll</Blueprinter>
     <Managed>$(GameDir)NuclearOption_Data/Managed/</Managed>
   </PropertyGroup>
   <ItemGroup>
@@ -16,6 +17,7 @@
     <InternalsVisibleTo Include="check" />
     <Reference Include="$(GameDir)BepInEx/core/BepInEx.dll" Private="false" />
     <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(Blueprinter)" Private="false" />
     <Reference Include="$(Managed)UnityEngine.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.CoreModule.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.PhysicsModule.dll" Private="false" />

@@ -91,6 +91,7 @@ internal static class Check
         CheckFlight(mod);
         CheckLaunch();
         CheckSkids();
+        CheckWaiting();
     }
 
     private static void CheckNumbers(Assembly mod)
@@ -168,6 +169,21 @@ internal static class Check
         That(Hover.Lever(0.8f, 1f, 0.1f) == 0.8f && Hover.Lever(0.2f, -1f, 0.1f) == 0.2f, "a held climb key moves the lever as before");
         That(Near(Hover.Lever(0.8f, 0f, 0.1f), 0.65f) && Hover.Lever(0.55f, 0f, 0.1f) == 0.5f && Near(Hover.Lever(0.2f, 0f, 0.1f), 0.35f), "let go, it returns to the middle and stays there");
         That(Patches(AccessTools.DeclaredMethod(typeof(PilotPlayerState), "PlayerThrottleAxis1Controls"), "check") == 1, "the player's levers are patched");
+    }
+
+    private static void CheckWaiting()
+    {
+        var book = New<Encyclopedia>();
+        AircraftDefinition mk1 = New<AircraftDefinition>();
+        mk1.jsonKey = Plugin.Key;
+        MissileDefinition missile = New<MissileDefinition>();
+        (missile.jsonKey, missile.value) = ("pwmk1_BML_Submissile", 1f);
+        (book.aircraft, book.missiles, book.weaponMounts) = (new List<AircraftDefinition> { mk1 }, new List<MissileDefinition> { missile }, new List<WeaponMount>());
+        Tuning.ListLoaded(book);
+        That(missile.value == 1f, "nothing is set before Blueprinter's packs are in");
+        try { Tuning.PacksLoaded(book); }
+        catch (NullReferenceException) { } // the stubs have no loaded objects to search for the bomb's blast
+        That(Near(missile.value, 0.05f), "then the numbers are set at once, though the game doesn't load its list again");
     }
 
     private static void CheckSkids()

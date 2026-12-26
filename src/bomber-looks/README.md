@@ -48,13 +48,15 @@ Praetor 0.1.1) is left alone.
 
 The B-1B (`Lancer.cs`) is built in code by its mod, with its own meshes and liveries. The plugin follows two of the mod's
 methods: after `B1BModel.Load` it exchanges the 97 parts it has better meshes for, before any aircraft is built from them, and after
-`B1BLiveries.CreatePalette` it puts our pictures on the material that every B-1B in that livery shares. The points where faces
+`B1BLiveries.CreatePalette` it puts our pictures on the material that every B-1B in that livery shares. Before `FleetSeams.Builder.Skin` it hands over the
+points of the mod's own part, because the mod picks the corners of the faces that close a break by their number. The points where faces
 met stay where they were, so parts still close. Wings, flaps, slats and escape hatches keep the mod's shape, because a curve there would open
 gaps beside them. Colliders are untouched. Made for version 1.1.6.
 
 `BepInEx/LogOutput.log` says `centurion paint: on ... surfaces` and `centurion shapes: 13 of 13 parts changed` for the first
 Centurion, and the same with 15 parts for the first Praetor.
-For the B-1B it says `b1b shapes: 97 of 97 parts changed` while the game loads, and `b1b paint: livery ...` when one appears. If a new version of a mod or the game doesn't fit, a warning says
+For the B-1B it says `b1b shapes: 97 of 97 parts changed` while the game loads, and `b1b paint: livery ...` when one appears.
+The B-1B's own mod then says `[FleetSeams] B1B_Lancer added ... breakaway faces`, not `retained original seams`. If a new version of a mod or the game doesn't fit, a warning says
 what stopped, and the mod's own look stays.
 
 ## Settings

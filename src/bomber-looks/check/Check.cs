@@ -96,7 +96,8 @@ internal static class Check
         That(shown.Length == Lancer.Liveries.Length && shown[0].StartsWith("Dyess") && shown[1].StartsWith("Dark") && shown[2].Contains("Euro") && shown[3].Contains("White"), "its liveries are in our order");
 
         var theirs = new Dictionary<(string, string), (int points, int bends, int backward)>();
-        ReadModel(mod, theirs);
+        var corners = new Dictionary<(string, string), Vector3[]>();
+        ReadModel(mod, theirs, corners);
         Data.Replacement[] all = Data.ReadReplacements(Data.Unpack(Lancer.Shapes));
         That(all.Length > 40 && all.Select(a => (a.Group, a.Name)).Distinct().Count() == all.Length, $"{Lancer.Shapes}: {all.Length} parts, each once");
         foreach (Data.Replacement one in all)
@@ -107,6 +108,8 @@ internal static class Check
             int wrong = Backward(one.Points, one.Normals, one.Faces);
             That(fits && whole && numbers && wrong <= old.backward, $"b1b {one.Group}/{one.Name}: fits the mod's part, {one.Before} points become {one.Points.Length}" + (wrong > 0 ? $", {wrong} faces lit from behind ({old.backward} in the mod)" : ""));
         }
+
+        BreakFaces(mod, all, corners);
 
         for (int index = 0; index < Lancer.Liveries.Length; index++)
         {
@@ -122,8 +125,37 @@ internal static class Check
         That(Fakes.Of(fallback).Count == 0, "the first livery's material is left alone when it stands in for another");
     }
 
+    private static readonly Dictionary<int, (string part, int points)> skins = new Dictionary<int, (string, int)>();
+    private static readonly HashSet<int> used = new HashSet<int>();
+
+    private static bool NoteSkin(int id, string name, int expected) { skins[id] = (name, expected); return false; }
+
+    private static bool NotePanel(int[] refs) { used.UnionWith(refs); return false; }
+
+    /// <summary>The faces that close a break name their corners by number in the mod's own parts. Our parts must still have a point at each.</summary>
+    private static void BreakFaces(Assembly mod, Data.Replacement[] all, Dictionary<(string, string), Vector3[]> corners)
+    {
+        Type seams = mod.GetType("FleetBalance.FleetSeams", true), builder = mod.GetType("FleetBalance.FleetSeams+Builder", true);
+        MethodInfo skinning = AccessTools.Method(builder, "Skin");
+        That(Harmony.GetPatchInfo(skinning)?.Prefixes.Count == 1, "breaks: the mod asks us for its own part's points");
+        var notes = new Harmony("notes");
+        // Without an aircraft there is nothing for our own step to find.
+        notes.Unpatch(skinning, HarmonyPatchType.Prefix, "lancer");
+        notes.Patch(skinning, prefix: new HarmonyMethod(typeof(Check), nameof(NoteSkin)));
+        notes.Patch(AccessTools.Method(builder, "Panel"), prefix: new HarmonyMethod(typeof(Check), nameof(NotePanel)));
+        AccessTools.Method(seams, "B1B_Lancer").Invoke(null, new[] { System.Runtime.Serialization.FormatterServices.GetUninitializedObject(builder) });
+        That(skins.Count > 0 && used.Count > 0, $"breaks: the mod names {used.Count} corners on {skins.Count} parts");
+        foreach (KeyValuePair<int, (string part, int points)> skin in skins)
+        {
+            Vector3[] old = corners[("B1B_Airframe", skin.Value.part)];
+            Data.Replacement ours = all.Single(a => a.Group == "B1B_Airframe" && a.Name == skin.Value.part);
+            float far = used.Where(u => u >> 20 == skin.Key).Select(u => old[u & 0xFFFFF]).Max(corner => ours.Points.Min(p => (p - corner).magnitude));
+            That(ours.Before == skin.Value.points && old.Length == ours.Before && far < 0.001f, $"breaks: {skin.Value.part} still has a point at every corner, at most {far * 1000f:0.00} mm away");
+        }
+    }
+
     /// <summary>Reads the model inside the mod the way its own code does, but keeps only what the check needs.</summary>
-    private static void ReadModel(Assembly mod, Dictionary<(string, string), (int, int, int)> found)
+    private static void ReadModel(Assembly mod, Dictionary<(string, string), (int, int, int)> found, Dictionary<(string, string), Vector3[]> corners)
     {
         string resource = mod.GetManifestResourceNames().Single(n => n.EndsWith("B1B.airframe.gz", StringComparison.Ordinal));
         BinaryReader reader = new BinaryReader(new System.IO.Compression.GZipStream(mod.GetManifestResourceStream(resource), System.IO.Compression.CompressionMode.Decompress));
@@ -145,6 +177,7 @@ internal static class Check
                 ushort[] faces = Enumerable.Range(0, reader.ReadInt32()).Select(_ => (ushort)reader.ReadInt32()).ToArray();
                 int bends = reader.ReadInt32();
                 for (int i = 0; i < bends; i++) { Text(); Vectors(points); if (reader.ReadBoolean()) Vectors(points); }
+                corners[(group, name)] = places;
                 found[(group, name)] = (points, bends, Backward(places, normals, faces));
             }
             for (int clips = reader.ReadInt32(); clips > 0; clips--)

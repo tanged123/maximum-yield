@@ -39,6 +39,7 @@ internal static class Lancer
     {
         harmony.Patch(Method(mod, "B1B.B1BLiveries", "CreatePalette"), postfix: new HarmonyMethod(typeof(Lancer), nameof(AfterPalette)));
         if (shapes) harmony.Patch(Method(mod, "B1B.B1BModel", "Load"), postfix: new HarmonyMethod(typeof(Lancer), nameof(AfterLoad)));
+        if (shapes) harmony.Patch(Method(mod, "FleetBalance.FleetSeams+Builder", "Skin"), prefix: new HarmonyMethod(typeof(Lancer), nameof(BeforeSkin)));
     }
 
     private static MethodInfo Method(Assembly mod, string type, string name) =>
@@ -93,6 +94,28 @@ internal static class Lancer
         }
     }
 
+    /// <summary>The points that the mod's own meshes had, by mesh, for the faces it closes a break with.</summary>
+    private static readonly Dictionary<Mesh, Vector3[]> originals = new();
+
+    /// <summary>
+    /// The mod closes the gap where a part breaks off with a flat face, whose corners it picks from the part by their number.
+    /// Our parts number their points differently, but the original corners are all still there, so the mod gets its own list.
+    /// </summary>
+    private static bool BeforeSkin(int id, string key, string name, int expected, Renderer[] ___meshes, Dictionary<string, AeroPart> ___parts, Dictionary<int, Vector3[]> ___positions)
+    {
+        if (!___parts.TryGetValue(key, out AeroPart owner)) return true;
+        foreach (Renderer renderer in ___meshes)
+        {
+            if (renderer.name != name || renderer.GetComponentInParent<AeroPart>(true) != owner) continue;
+            Mesh mesh = renderer is SkinnedMeshRenderer skinned ? skinned.sharedMesh : renderer.TryGetComponent(out MeshFilter filter) ? filter.sharedMesh : null;
+            if (mesh == null || !originals.TryGetValue(mesh, out Vector3[] points) || points.Length != expected) continue;
+            Matrix4x4 place = owner.transform.worldToLocalMatrix * renderer.transform.localToWorldMatrix;
+            ___positions.Add(id, Array.ConvertAll(points, point => place.MultiplyPoint3x4(point)));
+            return false;
+        }
+        return true;
+    }
+
     /// <summary>The mod's meshes, by the group they belong to and their name. Its colliders use the same names in a group of their own.</summary>
     internal static Dictionary<(string, string), Mesh> Meshes(object model)
     {
@@ -107,6 +130,7 @@ internal static class Lancer
     {
         // Another version of the mod may have changed the part.
         if (mesh == null || !mesh.isReadable || mesh.vertexCount != ours.Before || mesh.blendShapeCount != ours.Bends.Length) return false;
+        originals[mesh] = mesh.vertices;
         mesh.ClearBlendShapes();
         mesh.Clear();
         mesh.SetVertices(ours.Points);

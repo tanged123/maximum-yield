@@ -102,6 +102,40 @@ internal static class Check
         var tank = Unit<VehicleDefinition>("Tank", own, own, truck);
         tank.code = "MBT";
         That(!Markers.Apply(tank) && tank.friendlyIcon == own, "a marker that the game no longer has leaves the unit alone");
+
+        CheckWeaponScreen();
+    }
+
+    /// <summary>
+    /// The game gives its screen one entry per pylon. The F-4E has 14 pylons in seven groups, the Su-35S a gun and 12 in eight.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void CheckWeaponScreen()
+    {
+        FieldInfo entries = AccessTools.Field(typeof(PylonIndicator), "pylonElementSets");
+        Type entry = entries.FieldType.GetElementType();
+        foreach (var plane in new[] { ("a jet that fits its screen", new[] { 1, 2, 2 }, 0), ("F-4E", new[] { 1, 2, 2, 1, 2, 4, 2 }, 7), ("Su-35S", new[] { 1, 2, 2, 2, 2, 2, 1, 1 }, 6) })
+        {
+            var screen = New<PylonIndicator>();
+            entries.SetValue(screen, Array.CreateInstance(entry, 7));
+            var weapons = New<WeaponManager>();
+            AccessTools.Field(typeof(WeaponManager), "HardpointsIndexes").SetValue(weapons, new Dictionary<int, List<Weapon>>()); // nothing armed yet
+            int next = 0;
+            weapons.hardpointSets = plane.Item2.Select(count =>
+            {
+                var set = New<HardpointSet>();
+                set.hardpoints = Enumerable.Range(0, count).Select(_ => { var pylon = New<Hardpoint>(); pylon.HardpointIndex = next++; return pylon; }).ToList();
+                return set;
+            }).ToArray();
+            That(WeaponScreen.Fit(screen, weapons) == plane.Item3, $"{plane.Item1}: {plane.Item3} entries added to the weapon screen");
+            var all = (Array)entries.GetValue(screen);
+            for (int i = 7; i < next; i++)
+            {
+                AccessTools.Method(entry, "ComputeSaturationRatios").Invoke(all.GetValue(i), null);
+                AccessTools.Method(entry, "Update").Invoke(all.GetValue(i), new object[] { Color.gray, false });
+            }
+            That(WeaponScreen.Fit(screen, weapons) == 0, $"{plane.Item1}: a second look changes nothing");
+        }
     }
 
     private static T New<T>() => (T)FormatterServices.GetUninitializedObject(typeof(T));

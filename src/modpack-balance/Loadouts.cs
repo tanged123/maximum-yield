@@ -265,9 +265,9 @@ namespace ModpackBalance
             if (settings.LimitByTier && !own && names.Any(name => Arsenal.OnlyOn.TryGetValue(name, out HashSet<string> carriers) && !carriers.Contains(aircraft))) return names.Any(Arsenal.HighEnd.Contains) ? "only where a single one fits" : "only for submarine and ship hunters";
             if (settings.LimitByTier && tier != Tier.Ace && IsMadeForAnother(names, aircraft)) return "made for another aircraft";
             if (settings.LimitByTier && Arsenal.NoNuclear.Contains(aircraft) && IsNuclear(info)) return Nuclear;
+            if (settings.LimitByTier && !own && Arsenal.Unfit.TryGetValue(aircraft, out HashSet<string> unfit) && names.Any(unfit.Contains)) return "not for this jet";
             if (!IsMissileOrBomb(info)) return null;
             if (settings.LimitByTier && tier != Tier.Ace && names.Any(Arsenal.AceOnly.Contains)) return "for aces only";
-            if (settings.LimitByTier && !own && Arsenal.Unfit.TryGetValue(aircraft, out HashSet<string> unfit) && names.Any(unfit.Contains)) return "not for this jet";
             if (IsVanilla(mount)) return null;
             if (settings.LimitByTier && tier < Tier.Bomber && IsNuclear(info)) return Nuclear;
             if (own) return null;

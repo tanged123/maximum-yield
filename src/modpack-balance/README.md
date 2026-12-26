@@ -283,6 +283,7 @@ are at rank 1 with a price between the aircraft of rank 0 (9M to 15M) and the be
 - Its radar saw 135 km and could hardly be jammed. It now has the Ifrit's radar with 40 km, like the MiG-21K, FS-12 and F-15D.
 - The author's 55 loadouts hold cruise missiles, nuclear bombs and Scimitars. AI pilots get the ready-made ones instead, and they
   don't widen what the aircraft may select (`OwnLoadoutsIgnored`).
+- It carries no nuclear bombs, and its own Pave Spike pod instead of the A-55B's.
 - Radar missiles go below the fuselage and Sidewinders on their rails, four each, as in reality (`Overloaded`).
 
 `Keep To Its Own Aircraft` turns the first three off. Its keys and screen texts are in the mod's own settings file, which the pack ships.

@@ -28,9 +28,16 @@ A unit that already has one of the game's markers is left alone. The others get 
 In the pack this changes the J-20A, the F-35A, the P-1112 family and the submarines. `BepInEx/LogOutput.log` names every
 unit that was changed.
 
+## The weapon screen
+
+Many modded aircraft keep the cockpit of the game's aircraft that they were made from. If they have more pylons than
+its weapon screen shows, the game stops with an error when you enter the aircraft, and the screen never changes. The F-4E and the
+Su-35S did. `WeaponScreen.cs` adds empty entries for the missing ones, so the rest of the screen works. The extra pylons are not
+drawn. The log names the aircraft.
+
 ## Settings
 
-`Enabled` in `BepInEx/config/tanged123.vanillamarkers.cfg`. It needs a restart.
+`Enabled` under `Vanilla Markers` and under `Weapon Screen` in `BepInEx/config/tanged123.vanillamarkers.cfg`. Both need a restart.
 
 ## How it works
 

@@ -10,9 +10,9 @@ namespace VanillaMarkers;
 
 /// <summary>
 /// Gives modded units the game's own markers on the HUD and the map. The rules are in <see cref="MarkerRules"/>. The
-/// other mods' files stay as their authors made them.
+/// other mods' files stay as their authors made them. Also repairs their weapon screens, see <see cref="WeaponScreen"/>.
 /// </summary>
-[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.0.0")]
+[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.1.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static ManualLogSource log;
@@ -21,9 +21,13 @@ public sealed class Plugin : BaseUnityPlugin
     private void Awake()
     {
         log = Logger;
+        var harmony = new Harmony(Info.Metadata.GUID);
+        if (Config.Bind("Weapon Screen", "Enabled", true,
+            "The cockpit's weapon screen also works in modded aircraft that have more pylons than it shows. Needs a restart.").Value)
+            WeaponScreen.Install(harmony, Hook(nameof(BeforeWeaponScreen), int.MaxValue));
         if (!Config.Bind("Vanilla Markers", "Enabled", true,
             "Modded units use the game's own markers on the HUD and the map instead of pictures from their mod. Needs a restart.").Value) return;
-        Install(new Harmony(Info.Metadata.GUID));
+        Install(harmony);
         SceneManager.sceneLoaded += (_, _) => Sweep();
     }
 
@@ -59,15 +63,22 @@ public sealed class Plugin : BaseUnityPlugin
         Guard(() => { if (Markers.Apply(definition)) Report(new List<string> { definition.unitName }); });
     }
 
+    private static void BeforeWeaponScreen(PylonIndicator __instance) => Guard(() =>
+    {
+        if (!GameManager.GetLocalAircraft(out Aircraft aircraft)) return;
+        int added = WeaponScreen.Fit(__instance, aircraft.weaponManager);
+        if (added > 0) log?.LogInfo($"Weapon screen of {aircraft.definition.unitName}: {added} pylons have no picture on it.");
+    });
+
     private static void Report(List<string> changed)
     {
         if (changed.Count > 0) log?.LogInfo($"The game's own markers for {changed.Count}: {string.Join(", ", changed)}");
     }
 
-    /// <summary>A marker is never worth stopping the game's loading or a spawn for.</summary>
+    /// <summary>A marker or a screen is never worth stopping the game's loading or a spawn for.</summary>
     private static void Guard(Action action)
     {
         try { action(); }
-        catch (Exception e) { log?.LogError($"Markers left as they are: {e}"); }
+        catch (Exception e) { log?.LogError($"Left as it is: {e}"); }
     }
 }

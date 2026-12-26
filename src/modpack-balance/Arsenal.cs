@@ -66,7 +66,7 @@ namespace ModpackBalance
                 "AGM-122 Sidearm", "AGM-130A-12", "AGM-154 JSOW", "AGM-158 JASSM", "AIM-160X SACM", "AIM-9Z Sidewinder II",
                 "HAAWC MK 54",
                 "Mk 82", "Mk 84", "CBU-87 CEM", "GBU-28", "GBU-31 JDAM", "GBU-38 JDAM", "AGM-158B JASSM-ER", "AGM-158C LRASM",
-                "ADM-160B MALD", "ADM-160C MALD-J", "Mk 62 Quickstrike", "Mk 65 Quickstrike", "AGM-86B ALCM", "B83", "BLU-27/B Napalm"
+                "ADM-160B MALD", "ADM-160C MALD-J", "Mk 62 Quickstrike", "Mk 65 Quickstrike", "AGM-86B ALCM", "B83", "AN/ASQ-153 Pave Spike", "BLU-27/B Napalm"
             },
             [Nation.France] = new[]
             {
@@ -345,7 +345,8 @@ namespace ModpackBalance
             ["J20_NativeMinimum"] = "PL-10, PL-12A, PL-15E, PL-16E, PL-17E, LS-6 250, LS-6 500, LD-10",
             ["Eroge_J36_Yulong"] = "PL-10, PL-15E, PL-16E, PL-17E, LS-6 250, LS-6 500, GB500, LD-10, CM-102, KD-88, YJ-12, YJ-91",
             ["MiG21K"] = "R-60M, R-73, PL-2, Kh-25ML, KAB-500Kr",
-            ["F4E_Phantom"] = "AIM-7M, AIM-9B, AIM-9M, AGM-12C Bullpup, AGM-62A Walleye II, AGM-88C HARM, GBU-12 Paveway II, BLU-27/B Napalm",
+            ["F4E_Phantom"] = "AIM-7M, AIM-9B, AIM-9M, AGM-12C Bullpup, AGM-62A Walleye II, AGM-88C HARM, GBU-12 Paveway II, BLU-27/B Napalm, " +
+                "AN/ASQ-153 Pave Spike",
             ["Su25_Frogfoot"] = "R-60M, R-73, Kh-25ML, Kh-29T, Kh-58UShK, KAB-500L, KAB-500Kr",
             ["mig29_Fulcrum"] = "R-27R, R-27T, R-60M, R-73, Kh-25ML, Kh-29T, KAB-500Kr",
             ["mig29smt_Fulcrum"] = "R-27R, R-27T, R-60M, R-73, R-77, Kh-29L, Kh-29T, Kh-31P, Kh-35U, KAB-500L, KAB-500Kr",
@@ -395,7 +396,8 @@ namespace ModpackBalance
             ["F4E_Phantom"] = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
                 "AAM-36 Scimitar", "AShM-300", "AGM-99", "ALM-C450", "Tusko-B (HE)", "ALND-4 (20kt)", "AIR-2 Genie", "StratoLance R9",
-                "Piledriver TBM", "Piledriver TBM (20kt)", "Demolition Bomb", "Q-4D (A2A)", "Q-4D (A2G)"
+                "Piledriver TBM", "Piledriver TBM (20kt)", "Demolition Bomb", "Q-4D (A2A)", "Q-4D (A2G)",
+                "SB-3 Pave Spike" // the A-55B's copy of the pod that the F-4E's mod brings itself
             },
             ["MiG21K"] = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "AAM-36 Scimitar", "AGM-99" }
         };
@@ -427,9 +429,10 @@ namespace ModpackBalance
 
         /// <summary>
         /// Aircraft that get no nuclear weapon at all, not even the game's own bombs or a nuclear gun shell. The Courier's
-        /// mod fills its belly bay with 27 nuclear bombs, and the AC-75's adds a nuclear 155 mm gun.
+        /// mod fills its belly bay with 27 nuclear bombs, and the AC-75's adds a nuclear 155 mm gun. The F-4E's offers three kinds,
+        /// two of them strategic, on a 22M aircraft of rank 1.
         /// </summary>
-        internal static readonly HashSet<string> NoNuclear = new HashSet<string> { "jp_superheavy_ground_test", "JP_AC75" };
+        internal static readonly HashSet<string> NoNuclear = new HashSet<string> { "jp_superheavy_ground_test", "JP_AC75", "F4E_Phantom" };
 
         /// <summary>Whole drones are priced as one round, so the price limit skips them.</summary>
         internal static readonly string[] SoldAsOne = { "Q-4D (", "F-99 (", "FQ-102 Hydra (" };

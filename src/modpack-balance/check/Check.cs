@@ -671,9 +671,10 @@ static class Check
         WeaponMount[] stores =
         {
             Option("AIM-7M", rack: "aim7"), Option("AIM-9M", rack: "aim9"), Option("AAM-36 Scimitar", 2.1f, "scimitar"), Option("AGM-12C Bullpup", rack: "bullpup"), Option("ALM-C450", 1.5f, "cruise"),
-            Option("BLU-27/B Napalm x3", 0.08f, "napalm", 3), Option("AGM-84H SLAM-ER", rack: "slam"), Option("PAB-250", 0.015f, "bomb")
+            Option("BLU-27/B Napalm x3", 0.08f, "napalm", 3), Option("AGM-84H SLAM-ER", rack: "slam"), Option("PAB-250", 0.015f, "bomb"),
+            Option("AN/ASQ-153 Pave Spike", rack: "pod"), Option("SB-3 Pave Spike", rack: "copied-pod", missile: false), Option("GPO-N (250kt)", 1f, "nuke", nuclear: true)
         };
-        foreach (var place in new[] { ("Fwd Sparrow Belly Recesses", "aim7 aim9 bullpup napalm bomb"), ("Inner Wing Pylons", "bullpup napalm bomb"), ("Outer Wing Pylons", "aim7 aim9 napalm bomb") })
+        foreach (var place in new[] { ("Fwd Sparrow Belly Recesses", "aim7 aim9 bullpup napalm bomb pod"), ("Inner Wing Pylons", "bullpup napalm bomb pod"), ("Outer Wing Pylons", "aim7 aim9 napalm bomb pod") })
         {
             HardpointSet pylons = Station("F4E_Phantom", stores, stores);
             pylons.name = place.Item1;

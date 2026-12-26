@@ -82,6 +82,7 @@ namespace ModpackBalance
             ["JP_KRB67_A"] = "Stealth: @Glide; Strike; Bombing; Anti-ship; Air to air",
             ["JP_KR67_X2"] = "Stealth: @Long; Long range; Air to air; Strike; Anti-ship",
             ["Aryx_F22E_StrikeRaptor"] = "Stealth; Air to air; Strike; SEAD",
+            ["AC7_YF23_BlackWidowII"] = "Stealth; Long range; Strike; SEAD",
             ["F35A_Vector2080"] = "Stealth: GBU-53/B SDB II/@Glide; Air to air; Strike; SEAD",
             ["J20_NativeMinimum"] = "Stealth: PL-15E; Long range: PL-17E | PL-16E | PL-15E; Strike; SEAD",
             ["Eroge_J36_Yulong"] = "Stealth: PL-15E; Long range: PL-17E | PL-15E; Air to air: PL-15E; Anti-ship",

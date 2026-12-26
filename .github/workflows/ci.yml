@@ -34,6 +34,8 @@ jobs:
         run: dotnet run --project src/vanilla-markers/check/rules
       - name: Check the model reader and sums of the F-15s
         run: dotnet run --project src/f15-eagle/check
+      - name: Check the model reader of the YF-23
+        run: dotnet run --project src/black-widow/check
       - name: Drive a simulated Courier on its landing gear
         run: dotnet run --project src/courier-fixes/check/gear
   windows:

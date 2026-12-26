@@ -118,6 +118,7 @@ internal static class Check
         new("ADF11F_Raven", "ADF-11F Raven", 18.7f, 420, Medium),
         new("Aryx_F16M_KingViper", "F-16M King Viper", 10.6f, 350, Everywhere),
         new("Aryx_F22E_StrikeRaptor", "F-22E", 13.6f, 350, Medium | Large | BunkerMedium),
+        new("AC7_YF23_BlackWidowII", "YF-23", 13.3f, 600, Everywhere & ~Revetment),
         new("Aryx_Interceptor1", "FS-41 Eclipse", 17.6f, 500, Everywhere & ~Revetment),
         new("Aryx_LightFighter1", "F-99 Shrike", 8.4f, 500, Everywhere & ~Large),
         new("Aryx_PropAttacker1", "OA-27 Cavalier", 11.5f, 300, Everywhere),
@@ -217,6 +218,7 @@ internal static class Check
             ("F35A_Vector2080", 1200, false), ("Aryx_F16M_KingViper", 350, true),
             ("JF17_Thunder", 1200, false), ("J20_NativeMinimum", 1200, false), ("PALA_KR44_Revenant", 1200, false),
             ("1509_palafighter1", 600, false), ("X02S_StrikeWyvern", 1200, false),
+            ("AC7_YF23_BlackWidowII", 600, false),
             ("JP_FS20_E", 800, false), ("JP_EF20_G", 800, false),
         };
         foreach (var (key, takeoff, vertical, hook) in stay)

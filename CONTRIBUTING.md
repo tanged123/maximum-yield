@@ -28,6 +28,7 @@ dotnet run --project src/ace-tiers/check/rules
 dotnet run --project src/airfield-limits/check/rules
 dotnet run --project src/vanilla-markers/check/rules
 dotnet run --project src/f15-eagle/check
+dotnet run --project src/black-widow/check
 dotnet run --project src/courier-fixes/check/gear
 ```
 

@@ -289,6 +289,7 @@ namespace ModpackBalance
             new AircraftRule("JP_FS20_E", "FS-20E Strike Vortex", Tier.Elite, "US, NATO"),
             new AircraftRule("JP_EF20_G", "E/F-20G", Tier.Elite, "US, NATO"),
             new AircraftRule("Aryx_F22E_StrikeRaptor", "F-22E Strike Raptor", Tier.Elite, "US, NATO"),
+            new AircraftRule("AC7_YF23_BlackWidowII", "YF-23 Black Widow II", Tier.Elite, "US, NATO"),
             new AircraftRule("F35A_Vector2080", "F-35A", Tier.Elite, "US, NATO, Europe, Israel"),
             new AircraftRule("J20_NativeMinimum", "J-20", Tier.Elite, "China"),
             new AircraftRule("Eroge_J36_Yulong", "J-36", Tier.Elite, "China"),

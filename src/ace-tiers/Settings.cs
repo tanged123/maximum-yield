@@ -17,7 +17,7 @@ namespace AceTiers
         {
             const string lists = "Aircraft keys, separated by commas. Ones that are not installed or not ticked in NO Aces High are skipped.";
             jets[0] = config.Bind("Jets", "Tier 1", "Aryx_F16M_KingViper, F16XL, F15C_Eagle, 1509_palafighter1, RafaleM_AC8, Su33_FlankerD, Fighter1, JF17_Thunder, Aryx_LightFighter1, mig29_Fulcrum, mig29smt_Fulcrum", "Ordinary fighters. " + lists);
-            jets[1] = config.Bind("Jets", "Tier 2", "SmallFighter1, F15EX_MTD, F15E_StrikeEagle, Su34_Fullback, Su35S, MiG31B, PALA_KR44_Revenant, P_Trisurface1, Su57_Felon, Multirole1, Aryx_F22E_StrikeRaptor, F35A_Vector2080, J20_NativeMinimum, Aryx_Interceptor1, ASFX_ShindenII, Eroge_J36_Yulong", "Advanced and elite jets. " + lists);
+            jets[1] = config.Bind("Jets", "Tier 2", "SmallFighter1, F15EX_MTD, F15E_StrikeEagle, Su34_Fullback, Su35S, MiG31B, PALA_KR44_Revenant, P_Trisurface1, Su57_Felon, Multirole1, Aryx_F22E_StrikeRaptor, AC7_YF23_BlackWidowII, F35A_Vector2080, J20_NativeMinimum, Aryx_Interceptor1, ASFX_ShindenII, Eroge_J36_Yulong", "Advanced and elite jets. " + lists);
             jets[2] = config.Bind("Jets", "Tier 3", "CFA44_Nosferatu, XFA27_Scarface, ADF01_FALKEN, ADFX02_Morgan, X02S_StrikeWyvern, XFA33B_Fenrir, ADA01B_Adler, ADF11F_Raven", "Bosses. " + lists);
 
             missiles[0] = config.Bind("Weapons", "Tier 1 Missiles", 6, "Most air-to-air missiles one ace carries.");

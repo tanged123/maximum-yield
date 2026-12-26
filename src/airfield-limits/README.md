@@ -44,7 +44,7 @@ The rules use the size and runway numbers in the game, so new aircraft, maps and
 | FR-80 Huntsman | 1200 m | 19 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
 | SB-3 Super Buccaneer | 1090 m | 13 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
 
-Unchanged: YAL-1, E-9 Blackout, P-5 Mako, MiG-29, Su-25, MC-260 Chimera, ADA-01B Adler, A-55B Evictor, J-36 Yulong, FS-3 Ternion, F-16XL, KR-44 Revenant, Su-57 Felon, F-15EX, EA-36, Su-33M, MiG-31B, ADFX-02 Morgan, CFA-44 Nosferatu, XFA-27 Scarface, ADF-11F Raven, F-16M King Viper, F-22E, FS-41 Eclipse, F-99 Shrike, OA-27 Cavalier, KR-33 Agni, A-10E, QS-46 Vandal, FQ-106 Kestrel.
+Unchanged: YAL-1, E-9 Blackout, P-5 Mako, MiG-29, Su-25, MC-260 Chimera, ADA-01B Adler, A-55B Evictor, J-36 Yulong, FS-3 Ternion, F-16XL, KR-44 Revenant, Su-57 Felon, F-15EX, EA-36, Su-33M, MiG-31B, ADFX-02 Morgan, CFA-44 Nosferatu, XFA-27 Scarface, ADF-11F Raven, F-16M King Viper, F-22E, YF-23, FS-41 Eclipse, F-99 Shrike, OA-27 Cavalier, KR-33 Agni, A-10E, QS-46 Vandal, FQ-106 Kestrel.
 
 - This is the audit of the game's 33 airbases, for aircraft whose hangars and numbers could be read from the mod's files.
   The Rafale M, ADF-01 and XFA-33B could not. The rules still apply to them.
@@ -60,7 +60,7 @@ carriers. Now a modded aircraft needs a tail hook that can be selected in the ha
 
 | No longer on ships | Why |
 | --- | --- |
-| F-15EX, F-15E, F-15D, F-35A, JF-17, J-20A | Land-based in reality, no tail hook to select |
+| F-15EX, F-15E, F-15D, F-35A, YF-23, JF-17, J-20A | Land-based in reality, no tail hook to select |
 | F-16M | Land-based in reality. Its mod does give it a hook. |
 | X-02S Strike Wyvern | Its description says it is land-based, without carrier equipment |
 | KR-44 Revenant, KR-33 Agni | No hook, and nothing about ships in their descriptions |

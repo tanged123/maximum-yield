@@ -42,7 +42,6 @@ namespace LeanMemory
             __state = null;
             try
             {
-                markNonReadable |= Phantom.LoadsUnread;
                 if (!markNonReadable || !tex || !tex.isReadable) return true;
                 if (!ImageHeader.TryReadSize(data, out int width, out int height)) return true;
                 if (!Suits(width, height)) return true;

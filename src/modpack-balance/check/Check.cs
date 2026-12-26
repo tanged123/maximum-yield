@@ -295,7 +295,7 @@ static class Check
         string text = File.ReadAllText(file);
         text = text.Replace("YAL-1 = 20", "YAL-1 = -1").Replace("Cyclone patrol boat = 120/168/2/4", "Cyclone patrol boat =")
             .Replace("USS Missouri = 540/530/5/30", "USS Missouri = 540/530").Replace("Warn At Any Distance = false", "Warn At Any Distance = true")
-            .Replace("Settings Version = 8", "Settings Version = 1").Replace("E-9 Blackout = 180", "E-9 Blackout = 250").Replace("X-02S = 425", "X-02S = 350").Replace("X-02S = 7", "X-02S = 6").Replace("Add Rank 7 = true", "Add Rank 7 = false").Replace("PB-22 Trident = Bomber; Russia", "PB-22 Trident = Bomber; US, NATO")
+            .Replace("Settings Version = 9", "Settings Version = 1").Replace("MiG-21K = 18", "MiG-21K = 24").Replace("E-9 Blackout = 180", "E-9 Blackout = 250").Replace("X-02S = 425", "X-02S = 350").Replace("X-02S = 7", "X-02S = 6").Replace("Add Rank 7 = true", "Add Rank 7 = false").Replace("PB-22 Trident = Bomber; Russia", "PB-22 Trident = Bomber; US, NATO")
             .Replace("F-35A = 140", "F-35A = 170").Replace("J-20 = 4", "J-20 = 3").Replace("C-31F = Ace; Any", "C-31F = Elite; Any").Replace("CFA-44 Nosferatu = Ace; Russia", "CFA-44 Nosferatu = Ace; Japan")
             .Replace("Grom-2, K-30M", "Grom-2").Replace("P-270 Moskit, K-30M", "P-270 Moskit, R-73");
         File.WriteAllText(file, text);
@@ -657,6 +657,19 @@ static class Check
             Option("R-77-1", rack: "EWP_R771"), Option("R-77-1 x2", rack: "EWP_R771_x2", ammo: 2), Option("R-27ER", rack: "EWP_R27ER"), Option("AIM-120D", rack: "EWP_AIM120D"));
         Same("Su-35S's own racks", Offered(flanker), "- Su35S_R77_1_AKU170 Su35S_R77_1_Paired EWP_R27ER");
 
+        // The F-4E's author puts strong weapons into its loadouts. They don't count there, and each group of pylons keeps its job.
+        WeaponMount[] stores =
+        {
+            Option("AIM-7M", rack: "aim7"), Option("AIM-9M", rack: "aim9"), Option("AAM-36 Scimitar", 2.1f, "scimitar"), Option("AGM-12C Bullpup", rack: "bullpup"), Option("ALM-C450", 1.5f, "cruise"),
+            Option("BLU-27/B Napalm x3", 0.08f, "napalm", 3), Option("AGM-84H SLAM-ER", rack: "slam"), Option("PAB-250", 0.015f, "bomb")
+        };
+        foreach (var place in new[] { ("Fwd Sparrow Belly Recesses", "aim7 aim9 bullpup napalm bomb"), ("Inner Wing Pylons", "bullpup napalm bomb"), ("Outer Wing Pylons", "aim7 aim9 napalm bomb") })
+        {
+            HardpointSet pylons = Station("F4E_Phantom", stores, stores);
+            pylons.name = place.Item1;
+            Same("F-4E " + place.Item1, Offered(pylons), "- " + place.Item2);
+        }
+
         // Pallets count by the single missile: heavy ballistic ones are too strong for a transport, unless the game has them itself.
         HardpointSet cargoBay = Station("CargoJet1", none, Option("Rapid Loong · 2 x 6 YJ-20", 54f, "yj20-pallet"),
             Option("Rapid Loong · 4 x 6 Piledriver TBM", 50f, "tbm-pallet"), Option("Rapid Loong · 8 x 16 AGM-158", 24f, "agm158-pallet"));
@@ -823,9 +836,58 @@ static class Check
         ningbo.jsonKey = "Project956EM_DD";
         ningbo.unitName = "Type 956E Class Destroyer";
         book.ships.Add(ningbo);
-        WeaponGaps.ClearNames(book);
-        Same("Destroyer's name", ningbo.unitName, "Type 956EM Class Destroyer");
+        var blackout = New<AircraftDefinition>();
+        blackout.jsonKey = "E9_Blackout";
+        blackout.unitName = "E-9 Blackout";
+        blackout.code = "E9";
+        book.aircraft.Add(blackout);
+        var radar = New<VehicleDefinition>();
+        radar.jsonKey = "jp_lcv25_radar";
+        radar.unitName = "LCV-25 Radar";
+        book.vehicles.Add(radar);
+        var gun = New<BuildingDefinition>(); // some gun emplacements are in the game's list of buildings
+        gun.jsonKey = "Gunmaggedon_L40_AA";
+        gun.unitName = "L-40";
+        book.buildings.Add(gun);
+        Same("Units renamed", UnitNames.Apply(book), 4);
+        Same("Units renamed twice", UnitNames.Apply(book), 0);
+        Same("Units' names", string.Join("|", ningbo.unitName, blackout.unitName, blackout.code, radar.unitName, gun.unitName), "Type 956EM Destroyer|E-9 Blackout|E-9|LCV25 Radar|L-40 AA Gun");
+        book.buildings.Remove(gun);
         book.ships.Remove(ningbo);
+        book.aircraft.Remove(blackout);
+        book.vehicles.Remove(radar);
+
+        // Skins made for the old name, the new name and another aircraft.
+        var skua = New<AircraftDefinition>();
+        skua.jsonKey = "UT_Skua";
+        skua.unitName = "Skua MR-7";
+        book.aircraft.Add(skua);
+        UnitNames.Apply(book);
+        UnitNames.Apply(book);
+        UnitNames.Install(new Harmony("check.names"));
+        Same("Skins that fit the Skua", string.Join("|", new[] { "Skua MR-7", "MR-7 Skua", "Rafale M", "" }.Select(made => new LiveryMetaData { Aircraft = made }.CheckAircraft(skua))), "True|True|False|False");
+        Same("Skins that fit another aircraft", new LiveryMetaData { Aircraft = "Skua MR-7" }.CheckAircraft(blackout), false);
+        book.aircraft.Remove(skua);
+        var stratofortress = New<AircraftDefinition>();
+        stratofortress.jsonKey = "B52J";
+        stratofortress.unitName = "B-52J Stratofortress";
+        stratofortress.WorkshopTag = "Alkyon AB-4";
+        var dragon = New<AircraftDefinition>();
+        dragon.jsonKey = "J20_NativeMinimum";
+        dragon.unitName = "J-20A Weilong";
+        dragon.WorkshopTag = "J-20A";
+        book.aircraft.AddRange(new[] { stratofortress, dragon });
+        Same("Borrowed tags", UnitNames.Apply(book) + " " + UnitNames.Apply(book), "1 0");
+        Same("Skins that fit the B-52J", string.Join("|", new[] { "Alkyon AB-4", "B-52J Stratofortress" }.Select(made => new LiveryMetaData { Aircraft = made }.CheckAircraft(stratofortress))), "False|True");
+        Same("Skins that fit the J-20", string.Join("|", new[] { "J-20A", "J-20B", "J-20B Weilong", "J-10" }.Select(made => new LiveryMetaData { Aircraft = made }.CheckAircraft(dragon))), "True|True|True|False");
+        book.aircraft.Remove(stratofortress);
+        book.aircraft.Remove(dragon);
+
+        // The game's mission restrictions list aircraft by name, and two with one name break that list.
+        Same("Names used twice", string.Join(", ", UnitNames.Names.GroupBy(name => name.Value).Where(same => same.Count() > 1).Select(same => same.Key)), "");
+        Same("Names out of style", string.Join(", ", UnitNames.Names.Values.Where(name => name != name.Trim() || name.Contains("  ") || name.Contains("-class") || name.Contains(" class"))), "");
+        foreach (var code in UnitNames.Codes)
+            if (UnitNames.Names.TryGetValue(code.Key, out string full)) Same("Code starts the name, " + full, full.StartsWith(code.Value + " "), true);
         Same("Old racks", Offered(Station("baanish_centurion", new WeaponMount[0], oldBombs, bombs, oldMissiles)), "- bombs baanish_centurion_agm99legacy_60");
 
         WeaponMount depth = Option("B57 NDB (x1)", 2.8f, "b57", nuclear: true, weapon: "B57 NDB"), scythe = Option("AAM-29 Scythe", rack: "scythe");
@@ -983,6 +1045,34 @@ static class Check
             side.name = bay.Item1;
             Same("Poacher " + bay.Item1, Offered(side), "- " + bay.Item2);
         }
+
+        // The F-4E's mod changes racks of other aircraft. Those go back, its own new ones stay.
+        WeaponMount cannon = Option("20mm Cannon", missile: false), six125 = Option("PAB-125 x6", ammo: 6), jammer = Option("Jammer", missile: false);
+        six125.emptyCost = 0.02f;
+        var before = new[] { cannon, six125 }.ToDictionary(mount => mount, mount => (mount.tailHook, mount.emptyCost));
+        cannon.tailHook = jammer.tailHook = true;
+        six125.emptyCost = 3.9f;
+        Same("Racks put back", Phantom.PutBack(before), 2);
+        Same("As they were", (cannon.tailHook, six125.emptyCost, jammer.tailHook), (false, 0.02f, true));
+        Same("Nothing left to put back", Phantom.PutBack(before), 0);
+
+        // A Phantom as its mod builds it: the chin gun beside a jammer that counts as a hook, missiles in the belly.
+        LoadoutPlanner.Option sparrow = Store("AIM-7M", 1, 0.395f, 231f), sidewinder = Store("AIM-9M", 1, 0.15f, 84f), napalm3 = Store("BLU-27/B Napalm", 3, 0.49f, 795f), napalm6 = Store("BLU-27/B Napalm", 6, 0.93f, 1620f),
+            paveway = Store("GBU-12 Paveway II", 2, 0.21f, 454f), harm = Store("AGM-88C HARM", 1, 1.255f, 363f), iron = Store("PAB-250", 3, 0.045f, 750f), scythe1 = Store("AAM-29 Scythe", 1, 0.89f, 160f);
+        var phantom = new LoadoutPlanner.Craft
+        {
+            Price = 22f, Real = true, Payload = 10000f, Own = LoadoutPlanner.OwnOf(ReadyJobs.Own[Phantom.Key]),
+            Stations = new[]
+            {
+                Place("Chin Bay (Vulcan / F-4G Jammer)", 1, new int[0], Store("20mm", 750, 0f, 200f, LoadoutPlanner.Sort.Gun), Store("AN/APR-38", 1, 2.5f, 260f, LoadoutPlanner.Sort.Hook)),
+                Place("Fwd Sparrow Belly Recesses", 2, new int[0], scythe1, sparrow), Place("Aft Sparrow Belly Recesses", 2, new int[0], scythe1, sparrow),
+                Place("Centerline Belly Pylon", 1, new int[0], iron, napalm3, napalm6, paveway), Place("Inner Wing Pylons", 2, new int[0], iron, napalm3, paveway, harm),
+                Place("Heater Pylons", 4, new int[0], sidewinder), Place("Outer Wing Pylons", 2, new int[0], iron, napalm3, napalm6, paveway)
+            }
+        };
+        foreach (LoadoutPlanner.Plan plan in LoadoutPlanner.All(phantom, ReadyJobs.Wanted[Phantom.Key])) Console.WriteLine($"  F-4E {plan.Job}: {string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Weapon + " x" + rack.Rounds))}, {plan.Cost:0.0}M, {plan.Mass:0} kg");
+        Same("F-4E as in reality", Planned(phantom, "Air to air: AIM-7M"), "Air to air: 20mm x750, AIM-7M x1, AIM-7M x1, -, -, AIM-9M x1, -");
+        Same("F-4E loadouts", LoadoutPlanner.All(phantom, ReadyJobs.Wanted[Phantom.Key]).Count, 4);
 
         // A fuel tank or tail hook is a rack without any weapon.
         var empty = New<WeaponMount>();

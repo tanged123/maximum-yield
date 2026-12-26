@@ -51,6 +51,7 @@
     "multi-missile": ["Multi Missile Add on Pack", "KingWixly", "", []],
     "a10e": ["A-10E Thunderbolt II", "dani", "", []],
     "mig21k": ["MiG-21K Koshchei", "KyleisRed", "", ["mig21k_"]],
+    "f4": ["Molly's F-4E Phantom II", "molly", "https://github.com/mon22144/f4-phantom-mod-for-nuclear-option", ["F4E_", "F4G_", "AN_ASQ153"]],
     "su25": ["Su-25 Frogfoot", "Braianvladzgrid", "", ["su25_"]],
     "mig29": ["MiG-29 Fulcrum", "IornMan1213", "", ["mig29_"]],
     "mig29smt": ["MiG-29SMT", "IornMan1213", "", ["mig29smt_"]],
@@ -202,6 +203,7 @@
   "qs46": ["Drones", "vandal", "carried"],
   "A10E_Thunderbolt": ["Attack and trainers", "a10e", "common"],
   "MiG21K": ["Fighters", "mig21k", "common"],
+  "F4E_Phantom": ["Fighters", "f4", "common"],
   "mig29_Fulcrum": ["Fighters", "mig29", "common"],
   "mig29smt_Fulcrum": ["Fighters", "mig29smt", "common"],
   "Su34_Fullback": ["Attack and trainers", "su34", "common"],
@@ -282,7 +284,7 @@
   "BlueThunder": ["Helicopters", "bt01", "common"],
   "ka50_blackshark": ["Helicopters", "ka50", "never"]
 },
-"aircraft_to_come": {"Su35S": "Su-35S Flanker-E"},
+"aircraft_to_come": {"Su35S": "Su-35S Flanker-E", "F4E_Phantom": "F-4E Phantom II"},
 "aircraft_without_stats": {},
 "on_ships": ["AttackHelo1", "UtilityHelo1", "COIN", "trainer", "VTOLTrainer1", "SmallFighter1", "Multirole1", "EW1", "QuadVTOL1", "BlueThunder", "ka50_blackshark"],
 "ships_unknown": ["XFA33B_Fenrir"],
@@ -299,7 +301,8 @@
   "Ignus War": "A long carrier war for three islands. Both sides launch a different mix of aircraft in every war."
 },
 "why": {
-  "MiG21K": "An old, light fighter below the JF-17, so the Russian side has something cheap to start with.",
+  "MiG21K": "An old, light fighter that costs less than any other jet fighter, so the Russian side has something cheap to start with.",
+  "F4E_Phantom": "As old as the MiG-21, but it carries far more, so it costs a little more at the same rank. Its mod asked rank 3 and 68M and gave it a radar with nearly three times the Ifrit's range.",
   "Su25_Frogfoot": "It does the A-19's job with less protection, so it costs a little less.",
   "mig29smt_Fulcrum": "It fights at the level of the Rafale and the Su-33.",
   "Su35S": "The Russian counterpart of the F-15EX, so it has the same rank and price.",

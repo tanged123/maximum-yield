@@ -68,7 +68,7 @@ namespace ModpackBalance
         }
 
         /// <summary>A mod may register a gun as a vehicle, a building or something else.</summary>
-        private static IEnumerable<UnitDefinition> Ground(Encyclopedia book)
+        internal static IEnumerable<UnitDefinition> Ground(Encyclopedia book)
         {
             return Listed(book.vehicles).Cast<UnitDefinition>().Concat(Listed(book.buildings)).Concat(Listed(book.otherUnits));
         }
@@ -150,8 +150,8 @@ namespace ModpackBalance
 
         /// <summary>
         /// A vehicle bought as cargo costs what its definition said while the game loaded, plus a little for its parachute or
-        /// rocket pallet. The pallet has the vehicle's name with "[RK]" or "[Parachute]" behind it. A pallet whose price is not
-        /// the one its author shipped is left alone.
+        /// rocket pallet. The pallet has the name that the mod gave the vehicle, with "[RK]" or "[Parachute]" behind
+        /// it. A pallet whose price is not the one its author shipped is left alone.
         /// </summary>
         private int SetCargo(Encyclopedia book)
         {
@@ -159,7 +159,7 @@ namespace ModpackBalance
             var shipped = BalanceTable.GroundPrice.ToDictionary(change => change.Key, change => change.Shipped);
             var repriced = new Dictionary<string, UnitDefinition>();
             foreach (UnitDefinition unit in Ground(book))
-                if (unit.unitName != null && settings.GroundPrice.ContainsKey(unit.jsonKey) && shipped.ContainsKey(unit.jsonKey)) repriced[unit.unitName] = unit;
+                if (unit.unitName != null && settings.GroundPrice.ContainsKey(unit.jsonKey) && shipped.ContainsKey(unit.jsonKey)) repriced[UnitNames.GivenByMod(unit)] = unit;
 
             int changed = 0;
             foreach (WeaponMount mount in book.weaponMounts)

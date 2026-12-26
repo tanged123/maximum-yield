@@ -336,11 +336,11 @@ namespace ModpackBalance
         }
 
         /// <summary>The weapons in the loadouts that come with the aircraft. Its author chose them, so they stay.</summary>
-        private static HashSet<WeaponMount> OwnLoadouts(AircraftDefinition aircraft)
+        private HashSet<WeaponMount> OwnLoadouts(AircraftDefinition aircraft)
         {
             var own = new HashSet<WeaponMount>();
             AircraftParameters parameters = aircraft != null ? aircraft.aircraftParameters : null;
-            if (parameters == null) return own;
+            if (parameters == null || settings.LimitByTier && Arsenal.OwnLoadoutsIgnored.Contains(aircraft.jsonKey ?? "")) return own;
             var loadouts = new List<NuclearOption.SavedMission.Loadout> { ReadyLoadouts.OwnDefault(parameters) };
             if (parameters.StandardLoadouts != null) loadouts.AddRange(parameters.StandardLoadouts.Where(standard => standard != null).Select(standard => standard.loadout));
             foreach (NuclearOption.SavedMission.Loadout loadout in loadouts.Where(loadout => loadout != null))

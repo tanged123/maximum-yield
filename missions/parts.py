@@ -30,7 +30,7 @@ UT_Angler UT_Skua
 # The submarines (LVT_*) stay here: they are for the computer only. The test range's menu sends them out to hunt.
 OTHER_AIRCRAFT = """
 UFO ADF11F_WeaponUAV
-Su35S
+Su35S F4E_Phantom
 LVT_Leviathan LVT_Borei LVT_Ohio LVT_Columbia LVT_Belgorod
 """.split()
 

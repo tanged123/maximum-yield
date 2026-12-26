@@ -14,17 +14,18 @@ The other mods' files are not touched, and only two vanilla units change: the Al
 | Changed | Units |
 | --- | --- |
 | Radar cross section | 13 aircraft |
-| Price and rank | 31 and 31 aircraft, among them the vanilla Alkyon AB-4, which moves from rank 6 to 5, and the UFO, from 6 to 7 |
+| Price and rank | 32 and 32 aircraft, among them the vanilla Alkyon AB-4, which moves from rank 6 to 5, and the UFO, from 6 to 7 |
 | Rank 7 | A new rank above the game's six, for the eight superplanes, the C-31F and the UFO (see [Rank 7](#rank-7)) |
 | Drones | More of them on the C-31F, MC-260, MRB-100 Centurion and SB-150 Praetor |
 | Submarines | The five boats of the Submarine Pack are for the computer only (see [Submarines](#submarines)) |
-| Price per round | 19 weapons, 9 of them the Su-35S's own, which kept the price of the small weapon they were built from |
+| Price per round | 20 weapons, 9 of them the Su-35S's own, which kept the price of the small weapon they were built from |
 | AGM-111 Nemesis | Also smaller on radar, stronger against armour, and more of them in bombers (see [Nemesis](#nemesis)) |
 | PL-15E, PL-16E, PL-17E | Their radar seekers are as easy to jam and notch as the AIM-174B's from the same pack. The author's held a lock through both. Range, speed and warhead stay |
 | Hypersonic missiles on ships | A third as many YJ-17, YJ-20 and Dark Eagle, 30 seconds between launches, and a Dark Eagle that hurts ships (see [Hypersonic missiles on ships](#hypersonic-missiles-on-ships)) |
 | Hull armour | 10 ships of the Eroge naval collection and 4 of the Cold War Naval Pack |
 | Ship price | Nuclear Destrier battleship, and the Sarych, Kidd and Orlan of the Cold War Naval Pack |
 | Ground unit price | 27 guns and buildings of Gunmageddon, which shipped with placeholders, and 12 vehicles of Jp.T's pack, which shipped with the price of the vehicle they are built on (as cargo too), and 7 launchers of the Cold War SAM Pack, now priced by range |
+| F-4E Phantom II | Its radar reaches 40 km, not 135, and the changes that its mod makes to other aircraft's guns and bomb racks are undone (see [F-4E](#f-4e)) |
 | F-35A | Its outside weapons count against its stealth without the mod's cap, and its inside ones stay behind the closed doors |
 
 ## Settings
@@ -93,7 +94,8 @@ Real aircraft such as the Rafale, the F-35A, the Su-34, the Su-35S and the B-52J
 (`Chosen` in `Arsenal.cs`). So do the Courier and Bastion, whose mod adds single real missiles below the wings.
 
 The game's own weapons always stay, though modded jets below `Bomber` get nuclear ones in the smallest quantity only. The
-exceptions are the F-35A, whose mod also copied ballistic missiles and whole drones into its bays, and the Courier and AC-75,
+exceptions are the F-35A, whose mod also copied ballistic missiles and whole drones into its bays, the F-4E and MiG-21K, which get
+no Scimitar and no heavy missiles (`Unfit`), and the Courier and AC-75,
 which get no nuclear weapons at all (`NoNuclear`). Guns, pods, fuel tanks
 and cargo stay too, and so do the weapons in an aircraft's own standard loadouts unless they are nuclear or for aces only.
 An aircraft without a rule only loses duplicates and spare quantities.
@@ -268,13 +270,30 @@ of 8.3 and holds each weapon until they are open, one after the other. Below the
 The aircraft also gets five ready-made loadouts: carpet bombing, tank hunting, cruise missile strike, anti-ship, and gunship.
 Without them the AI took off with empty bays. It uses the first four. `More Weapons In The Bastion` turns all of this off.
 
+## F-4E
+
+The F-4E and the MiG-21K are the oldest jets in the pack, but they are fast and carry real weapons. Ranks are whole numbers, so both
+are at rank 1 with a price between the aircraft of rank 0 (9M to 15M) and the better ones of rank 1 (up to 29M).
+
+`Phantom.cs` handles what the F-4E's mod does while it loads:
+
+- It borrows the game's 20 mm gun and marks it as a tail hook, which the FS-12 and X-02S would then have too. It also raises the price of
+  other aircraft's racks of six bombs to 3.5M to 5M. Both are put back.
+- Its radar saw 135 km and could hardly be jammed. It now has the Ifrit's radar with 40 km, like the MiG-21K, FS-12 and F-15D.
+- The author's 55 loadouts hold cruise missiles, nuclear bombs and Scimitars. AI pilots get the ready-made ones instead, and they
+  don't widen what the aircraft may select (`OwnLoadoutsIgnored`).
+- Radar missiles go below the fuselage and Sidewinders on their rails, four each, as in reality (`Overloaded`).
+
+`Keep To Its Own Aircraft` turns the first three off. Its keys and screen texts are in the mod's own settings file, which the pack ships.
+
 ## Submarines
 
 The Submarine Pack builds its five boats as aircraft and offers them in every hangar near deep water. `AiOnly.cs` keeps
 players out of them: they are not in a hangar's list, not in the list to buy or requisition, and the host refuses all three.
 The pack's own boats, NOWT's submarine hunts and boats placed in a mission do not come out of a hangar, so they still
-appear. `Computer Controlled Only` turns this off. Their prices, 740M to 836M, stay: they set what sinking one pays, and
-fit next to the pack's destroyers.
+appear. `Computer Controlled Only` turns this off. Their prices, 740M to
+836M, set what sinking one pays. They were low for boats of this size with nuclear missiles, so they are 2500M to 3000M now,
+like Undertow's nuclear submarines.
 
 ## Numbers for the pack guide
 

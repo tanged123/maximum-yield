@@ -106,7 +106,7 @@ namespace ModpackBalance
         internal static readonly Dictionary<string, (string[] Real, string[] Own)> Kinds = new Dictionary<string, (string[], string[])>
         {
             ["Short"] = (Names("AIM-9X|PL-10|R-73|IRIS-T|AIM-132 ASRAAM|AAM-3|Python-5|PL-5EII|9M39|R-60M|PL-2|AIM-9M|yan-1 Escort Missile"), Names("MMR-S3|IRM-S2|IRM-S1|IRM-S5 Gladius")),
-            ["Medium"] = (Names("AIM-120D|AIM-120C-5|PL-15E|R-77-1|R-77|MICA-EM|PL-12A|AAM-4|MBDA METEOR|R-27R|AIM-120B"), Names("AAM-29 Scythe|AAM-29|MRM-S4 Broadsword|AAM-36 Scimitar|AAM-36")),
+            ["Medium"] = (Names("AIM-120D|AIM-120C-5|PL-15E|R-77-1|R-77|MICA-EM|PL-12A|AAM-4|MBDA METEOR|R-27R|AIM-120B|AIM-7M"), Names("AAM-29 Scythe|AAM-29|MRM-S4 Broadsword|AAM-36 Scimitar|AAM-36")),
             ["Long"] = (Names("PL-17E|AIM-174B|PL-16E|PL-15E|AIM-120D|R-27ER|R-77-1|R-77|MBDA METEOR"), Names("AAM-36 Scimitar|AAM-36|AAM-29 Scythe|AAM-29")),
             ["Antitank"] = (Names("Vikhr|Kh-38ML|Kh-29T|Kh-25ML|AGM-65"), Names("AGM-68|AT-145|AGM-48|ATP-1")),
             ["Rocket"] = (Names("S-8KOM|S-13T"), Names("AGR-24 Kingpin|AGR-24|AGR-18 Lynchpin|AGR-18")),

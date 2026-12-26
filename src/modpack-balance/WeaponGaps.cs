@@ -77,17 +77,6 @@ namespace ModpackBalance
             ["jf17_yan1_quad"] = "yan-1 Escort Missile x4"
         };
 
-        /// <summary>
-        /// Units whose name is wrong or unclear. The two destroyers have each other's name: the Eroge pack's own code calls
-        /// Project956EM_DD the Ningbo, which is a 956EM.
-        /// </summary>
-        internal static readonly Dictionary<string, string> UnitNames = new Dictionary<string, string>
-        {
-            ["Project956EM_DD"] = "Type 956EM Class Destroyer",
-            ["Project956E_DD"] = "Type 956E Class Destroyer",
-            ["ka50_blackshark"] = "Ka-50 Black Shark"
-        };
-
         private const string OldRack = "LEGACY: ";
 
         /// <summary>
@@ -138,7 +127,7 @@ namespace ModpackBalance
             return added;
         }
 
-        /// <summary>Gives racks and units clear names and returns how many changed.</summary>
+        /// <summary>Gives racks clear names and returns how many changed.</summary>
         internal static int ClearNames(Encyclopedia book)
         {
             int changed = 0;
@@ -148,12 +137,6 @@ namespace ModpackBalance
                     : mount.mountName.StartsWith(OldRack, StringComparison.Ordinal) ? mount.mountName.Substring(OldRack.Length) : mount.mountName;
                 if (name == mount.mountName) continue;
                 mount.mountName = name;
-                changed++;
-            }
-            foreach (UnitDefinition unit in book.aircraft.Cast<UnitDefinition>().Concat(book.ships).Where(unit => unit != null && unit.jsonKey != null))
-            {
-                if (!UnitNames.TryGetValue(unit.jsonKey, out string name) || name == unit.unitName) continue;
-                unit.unitName = name;
                 changed++;
             }
             return changed;

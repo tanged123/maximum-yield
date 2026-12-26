@@ -54,6 +54,7 @@ namespace ModpackBalance
             // Fighters
             ["JF17_Thunder"] = "Multirole; Air to air; Anti-ship; SEAD",
             ["MiG21K"] = "Air to air: @Short; Strike; Bombing",
+            ["F4E_Phantom"] = "Air to air: AIM-7M; Bombing: BLU-27/B Napalm/@Bomb; Strike: GBU-12 Paveway II | AGM-62A Walleye II; SEAD: AGM-88C HARM",
             ["mig29_Fulcrum"] = "Air to air; Strike; Close support",
             ["mig29smt_Fulcrum"] = "Multirole; Air to air; Strike; Anti-ship",
             ["Fighter1"] = "Stealth; Multirole; Air to air; Strike; SEAD",
@@ -141,6 +142,7 @@ namespace ModpackBalance
             ["Aryx_Interceptor1"] = "Long: AAM-45 Sabre",
             ["1509_palafighter1"] = "Short: 3S-RMM",
             ["Su35S"] = "Short: R-74M2; Medium: R-77-1; Long: R-27ER; Guided: KAB-500Kr-M/KAB-500LG; Glide: Grom-1/Grom-2; Bomb: KAB-500Kr-M; Cruise: Kh-69; Antiship: Kh-31AD; Antiradar: Kh-31PD",
+            ["F4E_Phantom"] = "Bomb: BLU-27/B Napalm",
             ["JP_FS20_CTOL"] = "Medium: AAM-98i CinderSpear",
             ["JP_FS20_E"] = "Medium: AAM-98i CinderSpear",
             ["JP_EF20_G"] = "Medium: AAM-98i CinderSpear",

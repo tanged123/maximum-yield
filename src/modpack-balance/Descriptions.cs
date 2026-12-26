@@ -18,6 +18,7 @@ namespace ModpackBalance
         private static readonly Dictionary<string, string> ByKey = new Dictionary<string, string>
         {
             { "1509_30mm_pod", "A forward-firing 30mm autocannon. Use it at close range against aircraft and light vehicles." },
+            { "CFA44_ExtraBattery", "Holds 48 more rounds for the Electromagnetic Launcher. Without that launcher, it stores half as much energy again for the aircraft's other electric weapons." },
         };
 
         // By the missile's key. The one exception to the rule above: Vanilla Weapons takes away what the author's text promises.

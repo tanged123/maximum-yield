@@ -61,6 +61,7 @@ namespace ModpackBalance
         internal readonly bool F35ExternalWeapons;
         internal readonly float F35PerWeapon;
         internal readonly bool F35KeepInside;
+        internal readonly bool Phantom;
         internal readonly bool FullMissileWarning;
         internal readonly bool FairSeekers;
         internal readonly bool FewerShipHypersonics;
@@ -93,9 +94,9 @@ namespace ModpackBalance
         /// ChosenChanged is the version that last added to the chosen weapons (<see cref="Arsenal.ChosenAdded"/>).
         /// </summary>
         private const int RulesChanged = 8;
-        private const int NumbersChanged = 8;
+        private const int NumbersChanged = 9;
         private const int ChosenChanged = 4;
-        private const int CurrentVersion = 8;
+        private const int CurrentVersion = 9;
 
         internal Settings(ConfigFile config)
         {
@@ -147,6 +148,8 @@ namespace ModpackBalance
                     new AcceptableValueRange<float>(0f, 1f))).Value;
             F35KeepInside = enabled & config.Bind("F-35A", "Keep Weapons Inside Bays", true,
                 "Places internal weapons behind the closed bay doors, also after a reload, and does not offer racks that are too big for the bay.").Value;
+            Phantom = enabled & config.Bind("F-4E", "Keep To Its Own Aircraft", true,
+                "The F-4E's mod turns the game's 20 mm gun into a tail hook and makes other aircraft's bomb racks cost millions. On: those stay as they were, the F-4E's radar reaches 40 km instead of 135, and AI pilots fly our loadouts.").Value;
             FullMissileWarning = enabled & config.Bind("PL Missiles", "Warn At Any Distance", false,
                 "PL-15E, PL-16E and PL-17E hide their radar warning until they are 8 to 10 km away. On: they warn like the game's own missiles.").Value;
             FairSeekers = enabled & config.Bind("PL Missiles", "Ordinary Radar Seekers", true,
@@ -175,7 +178,7 @@ namespace ModpackBalance
             ReadyLoadouts = enabled & config.Bind("Loadouts", "Ready-Made Loadouts", true,
                 "Gives every aircraft up to six ready-made loadouts by job, cargo, troops and AWACS included. The first shows off what the aircraft is best at and is what the hangar starts with. Loadouts that you saved, and the weapons you used last, stay.").Value;
             ClearNames = enabled & config.Bind("Loadouts", "Clear Names", true,
-                "Gives racks and units with confusing names the usual ones, such as AGM-99 x50 instead of LEGACY: AGM-99 x50.").Value;
+                "Gives racks and units with confusing names the usual ones, such as AGM-99 x50 instead of LEGACY: AGM-99 x50, and writes the names of all mods' units in one style.").Value;
             BastionRacks = enabled & config.Bind("Bombers", "More Weapons In The Bastion", true,
                 "Offers bombs, cruise missiles and anti-ship missiles in the three bays of the BG-280 Bastion, and ready-made loadouts. Off: only the GBM-500LR and the guns of its mod.").Value;
 

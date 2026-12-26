@@ -3,9 +3,6 @@ import numpy as np
 
 import shape
 
-FIT = [(.2, .5), (.42, 1.3), (.8, 3.)]                               # longest edge round a tube and along it, for each level of detail
-SMALLEST = (0, .3, .9)                                               # details smaller than this are left out
-
 
 class Piece:
     """Connected triangles. key: the same for this piece at every level of detail. body: the tube it lies on. skin: it is that
@@ -19,7 +16,7 @@ class Piece:
 def loose(entry):
     """An entry of the refit file as triangles, with the name of each one's material."""
     corners = np.concatenate([entry["v"][t] for _, t in entry["tris"]]).astype(float) + np.array(entry["pivot"], float)
-    names = np.concatenate([[m.split("_")[1]] * len(t) for m, t in entry["tris"]])
+    names = np.concatenate([[m.split("_", 1)[1]] * len(t) for m, t in entry["tris"]])
     return corners, names
 
 
@@ -58,6 +55,10 @@ def sized(corners, count):
 class Airframe:
     """One aircraft. A subclass names its tubes and says what lies on them. Pieces are recognised by their number of triangles."""
 
+    FIT = ((.2, .5), (.42, 1.3), (.8, 3.))                           # longest edge round a tube and along it, for each level of detail
+    LOOSER = 1.                                                      # how much longer those edges may be on details
+    NEAR = .03                                                       # how close to the old skin something must lie to belong to it
+    SMALLEST = (0, .3, .9)                                           # details smaller than this are left out
     NAME = ""                                                        # as in the name of Undertow's file
     ROUND = ()                                                       # (part, triangles) of pieces that only need rounder edges
     SHARED = ()                                                      # parts whose right one is the left one's mirror image
@@ -94,7 +95,7 @@ class Airframe:
     def geometry(self, parts, level=0):
         """All pieces at one level of detail as loose triangles in the aircraft's frame, and the bodies they lie on."""
         found = self.bodies(parts)
-        out = self._pieces(parts, level, SMALLEST[level], found)
+        out = self._pieces(parts, level, self.SMALLEST[level], found)
         lost = {p for p in parts if p not in {q.part for q in out}}  # a part of small pieces only
         return out + self._pieces({p: parts[p] for p in lost}, level, 0, found) + self.added(found, level), found
 
@@ -168,7 +169,7 @@ class Airframe:
         if skin:
             c, who = shape.cut_plane(c, np.arange(len(c)), 0, body.mid[:, 0].mean())
             m, flat = m[who], flat[who]
-        wide, long = FIT[level]
+        wide, long = (np.array(self.FIT[level]) * (1 if skin else self.LOOSER)).tolist()
         if part == "Canopy" and level == 0:
             wide, long = .1, .4
 
@@ -182,7 +183,7 @@ class Airframe:
         p = c.reshape(-1, 3)
         there = False
         if skin and name == "hull" and part in self.HULL:
-            moved, there = body.settle(p)
+            moved, there = body.settle(p, self.NEAR)
             there = there.reshape(-1, 3).all(1, keepdims=True)
         else:
             moved = body.move(p, self.SCREEN if part == "Canopy" else 1e9)

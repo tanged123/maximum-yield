@@ -66,6 +66,40 @@ def split_long(corners, too_long, rounds=9):
     return corners, owner
 
 
+def mend(corners, owner, near=2e-3):
+    """Where the end of one edge lies in the middle of another, the longer one is divided there too, or a gap opens when they bend."""
+    for _ in range(12):
+        key = weld(corners.reshape(-1, 3)).reshape(-1, 3)
+        pairs = np.sort(np.stack([key, np.roll(key, -1, 1)], 2), 2).reshape(-1, 2)
+        _, which, times = np.unique(pairs, axis=0, return_inverse=True, return_counts=True)
+        open_ = (times[which.ravel()] == 1).reshape(-1, 3)
+        ends = np.unique(key[open_ | np.roll(open_, 1, 1)])
+        spots = np.zeros((key.max() + 1, 3))
+        spots[key.ravel()] = corners.reshape(-1, 3)
+        spots = spots[ends]
+        out, who, changed = [], [], False
+        for tri, o, free in zip(corners, owner, open_):
+            for i in np.flatnonzero(free):
+                a, b, c = tri[i], tri[(i + 1) % 3], tri[(i + 2) % 3]
+                way = b - a
+                size = np.linalg.norm(way)
+                t = (spots - a) @ way / size ** 2
+                on = (t * size > 2 * near) & ((1 - t) * size > 2 * near) & (np.linalg.norm(spots - a - t[:, None] * way, axis=1) < near)
+                if on.any():
+                    p = spots[on][np.abs(t[on] - .5).argmin()]
+                    out += [np.stack([a, p, c]), np.stack([p, b, c])]
+                    who += [o, o]
+                    changed = True
+                    break
+            else:
+                out.append(tri)
+                who.append(o)
+        corners, owner = np.array(out), np.array(who)
+        if not changed:
+            break
+    return corners, owner
+
+
 def cut_plane(corners, owner, axis, at):
     """Cuts triangles along a plane, so that none crosses it."""
     d = corners[:, :, axis] - at
@@ -92,7 +126,7 @@ class Body:
 
     ANGLES, STEP = 256, .04
 
-    def __init__(self, corners, round_deg=15., along=.22, sink=.015, centre=None, half=False, ends=(.12, .12), grow=1., last=1e9):
+    def __init__(self, corners, round_deg=15., along=.22, sink=.015, centre=None, half=False, ends=(.12, .12), grow=1., last=1e9, nose=0.):
         self.z0, self.z1 = corners[:, :, 2].min() + 1e-3, min(last, corners[:, :, 2].max() - 1e-3)
         n = max(4, int((self.z1 - self.z0) / self.STEP) + 1)
         self.zs = np.linspace(self.z0, self.z1, n)
@@ -114,13 +148,16 @@ class Body:
             old[:, low] = back[:, low]
         old = self._fill(old)
         sigma = np.radians(round_deg) / (TURN / self.ANGLES)
-        new = gaussian_filter1d(old, sigma, axis=1, mode="wrap")
+        share = np.clip((self.zs - self.z1 + nose) / max(nose, 1e-9), 0, 1)
+        blunt = np.sqrt(1 - share ** 2)[:, None]                     # a wedge at the front becomes a round nose of this length
+        aim = np.where(share[:, None] > 0, np.maximum(old, old[np.argmax(share > 0) - 1]), old) if nose else old
+        new = gaussian_filter1d(aim, sigma, axis=1, mode="wrap")
         new = gaussian_filter1d(new, along / self.STEP, axis=0, mode="nearest")
-        lack = np.maximum(old - new - sink, 0)
+        lack = np.maximum(aim - new - sink, 0)
         lack = maximum_filter1d(lack, int(4 * sigma) | 1, axis=1, mode="wrap")
         lack = maximum_filter1d(lack, int(2 * along / self.STEP) | 1, axis=0, mode="nearest")
         lack = gaussian_filter1d(gaussian_filter1d(lack, 1.3 * sigma, axis=1, mode="wrap"), along / self.STEP, axis=0, mode="nearest")
-        new = new + grow * lack
+        new = (new + grow * lack) * blunt
         fade = np.ones(n)
         if ends[0]:
             fade = np.minimum(fade, (self.zs - self.z0) / ends[0])

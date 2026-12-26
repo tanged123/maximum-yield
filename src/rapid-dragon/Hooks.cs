@@ -15,6 +15,7 @@ namespace RapidDragon
             Carriers.Patch(harmony);
             Costs.Patch(harmony);
             Drop.Patch(harmony);
+            Sight.Patch(harmony, AccessTools.TypeByName("CargoReticleMod.CargoReticle"));
         }
 
         /// <summary>The pack registers in two steps, after every scene. Ours come behind the second, when all its pallets are there.</summary>

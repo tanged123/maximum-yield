@@ -54,7 +54,7 @@ namespace RapidDragon
         }
 
         /// <summary>Whether the station's next piece of cargo is a pallet.</summary>
-        private static bool Next(WeaponStation station, out Pallet pallet)
+        internal static bool Next(WeaponStation station, out Pallet pallet)
         {
             pallet = null;
             UnitCargo hold = station != null && station.Cargo ? station.GetNextCargo() : null;

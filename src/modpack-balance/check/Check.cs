@@ -1087,6 +1087,11 @@ static class Check
             var transport = new LoadoutPlanner.Craft { Price = plane.Item2, Heavy = true, Stations = new[] { Place("Cargo Bay", 1, new int[0], full, plane.Item2 < 200f ? Boxes(3) : Boxes(5), Boxes(2)) } };
             Same("Rapid Dragon, " + plane.Item1, string.Join("; ", LoadoutPlanner.All(transport, ReadyJobs.Wanted[plane.Item1]).Where(plan => plan.Job == "Cruise missiles").Select(plan => string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Key)))), plane.Item3);
         }
+        // A dear radar makes room for cargo, but stays for other jobs.
+        var dish = Store("Radar_CJ1", 1, 45f, 18600f, LoadoutPlanner.Sort.Radar);
+        var freighter = new LoadoutPlanner.Craft { Price = 280f, Heavy = true, Stations = new[] { Place("Cargo Bay", 1, new int[0], full, Boxes(5), Boxes(3), Boxes(1)), Place("Nose Mount", 1, new int[0], Store("laser_CargoJet1", 1, 2.5f, 1300f, LoadoutPlanner.Sort.Laser)), Place("Dorsal Mount", 1, new int[0], dish) } };
+        Same("No radar beside the pallets", Planned(freighter, "Cruise missiles: Rapid Dragon"), "Cruise missiles: Rapid Dragon x5, laser_CargoJet1 x1, -");
+        Same("The radar stays for AWACS", Planned(freighter, "AWACS").Contains("Radar_CJ1"), true);
         var bare = new LoadoutPlanner.Craft { Price = 280f, Heavy = true, Stations = new[] { Place("Cargo Bay", 1, new int[0], full) } };
         Same("No Rapid Dragon, no such loadout", LoadoutPlanner.All(bare, ReadyJobs.Wanted["CargoJet1"]).Count(plan => plan.Job == "Cruise missiles"), 0);
 

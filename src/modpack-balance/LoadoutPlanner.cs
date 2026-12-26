@@ -375,11 +375,13 @@ namespace ModpackBalance
         internal static float Budget(float price, bool heavy = false) => Math.Min(Math.Max(price * CostShare, CostFree), heavy ? CostMostHeavy : CostMost);
 
         /// <summary>
-        /// Lasers and guns on stations of their own must leave half the money for what the job is about. The radar stays.
+        /// Lasers and guns on stations of their own must leave half the money for what the job is about. The radar stays, except on a
+        /// cargo flight: the C-75's costs 45M and the C-31F's twice that, which left next to nothing for the cargo.
         /// </summary>
         private static void LeaveOutDearGear(Craft craft, List<Option>[] choices, Option[] racks)
         {
-            int[] gear = Enumerable.Range(0, racks.Length).Where(i => racks[i] != null && racks[i].Sort != Sort.Radar && (choices[i] == null || choices[i].Count == 0)).ToArray();
+            bool freight = racks.Any(rack => rack != null && ReadyCargo.Kinds.ContainsKey(rack.Weapon));
+            int[] gear = Enumerable.Range(0, racks.Length).Where(i => racks[i] != null && (freight || racks[i].Sort != Sort.Radar) && (choices[i] == null || choices[i].Count == 0)).ToArray();
             foreach (int i in gear.OrderByDescending(i => racks[i].Cost * craft.Stations[i].Points))
             {
                 if (gear.Sum(k => racks[k] == null ? 0f : racks[k].Cost * craft.Stations[k].Points) <= Budget(craft.Price, craft.Heavy) / 2f) return;

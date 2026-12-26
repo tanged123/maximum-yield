@@ -1,0 +1,58 @@
+# Mk.1 Fixes
+
+Fits the Project Wingman Mk.1 0.0.4 by assassin1076 into this pack. The aircraft is not included, and its files stay
+as its author made them. Without it, this plugin does nothing.
+
+The mod is a superplane with railguns that aim themselves, a launcher that fires dozens of missiles upwards at once, and a
+250 kt bomb. With its landing skids out it hovers and drives like a car; with them in it is a normal jet.
+
+## What was wrong
+
+**Its engines don't load on game version 0.35.** The mod was made for 0.34. The game's `IEngine` has a new method since
+then, `SetCockpitSounds`, and the mod's own engine class doesn't have it, so Mono refuses the class. A plugin comes too late to
+mend that. `Mk1Patcher.dll` goes into `BepInEx/patchers`, and when BepInEx loads `PWMk1.dll`, it writes a copy with the
+method added to `BepInEx/cache/Mk1Fixes` and loads the copy. A version of the mod that has the method is left alone.
+
+The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Legacy Mod Compat](../legacy-mod-compat).
+
+**It ends every fight in seconds**, on purpose, as its author says. The other superplanes are the measure here:
+
+| | Author | Now |
+| --- | --- | --- |
+| Thrust | 2 x 1000 kN, and 4 g of push on top with no top speed | 2 x 300 kN, level flight ends near 2900 km/h |
+| Fuel | never runs out | 25 minutes at full throttle |
+| Pull | over 100 g | 13 g; the others have 8 to 19.5 |
+| Railgun | 30 bursts of 5, aims itself within 15 degrees to 80 km, hits all within 100 m, and its trail hurts for 6 s | 12 bursts of 2, within 5 degrees to 30 km, hits what it touches, no harm from the trail |
+| Railgun hit | 50,000 | 2,500: any aircraft, but not a whole ship |
+| Railgun and hills | shot through them | stopped by them |
+| Missile launcher | 30 salvos of 82, each with 500 kg | 4 salvos of 32, each with 40 kg, 20 seconds apart |
+| Those missiles | came without a warning, up to 2160 km/h targets | warn, and fall short of anything above 1400 km/h |
+| Bomb | hit twice, with the game's blast and the mod's | once |
+| Prices | launcher and its missiles free | launcher 10M a load, railgun 6M |
+
+## What it kept from the rest of the pack
+
+- Its patches switched off blackouts and G damage for the pilot. They are removed.
+- Its own HUD pieces and start-up film are hidden; the game's own gauges stay. `Own Displays` brings the pieces back.
+- The computer doesn't launch it, because it can't fly the hover.
+- With the skids out it holds its height when the climb key is let go. The author's lever stayed where it was left.
+- The camera for its cockpit map only runs while the map shows.
+
+## Setting
+
+`BepInEx/config/tanged123.mk1fixes.cfg`: `Own Displays`, off by default.
+
+## Build
+
+```
+dotnet build -c Release "-p:GameDir=<game folder>/"
+dotnet build patcher -c Release "-p:GameDir=<game folder>/"
+```
+
+`Mk1Fixes.dll` goes to `BepInEx/plugins/Mk1Fixes`, `Mk1Patcher.dll` to `BepInEx/patchers/Mk1Fixes`. Both are needed.
+The log then has `Gave the Mk.1's engines the method that game version 0.35 asks for` and `... of the Mk.1's numbers set`.
+
+## Checks
+
+`check/run.sh <game folder> <PWMk1.dll>` runs both on the game's real code: every field that is set exists with the right
+type, every class of the mod loads, and the hover lever, shots, salvos and prices do what the table says.

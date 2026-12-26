@@ -34,6 +34,7 @@ internal static class OutdatedCheck
         new("AH-31 Kukri", "1.1.1", "tanged123.legacymodcompat"),
         new("MiG-21", "1.0.1", "tanged123.legacymodcompat"),
         new("Su25_Frogfoot", "0.1.0", "tanged123.legacymodcompat"),
+        new("PWMK1", "0.0.4", "tanged123.legacymodcompat"),
         new("Multi-Missile RawFear", "1.5.0", "tanged123.legacymodcompat"),
         new("General's GroundEx1", "1.0.1", "tanged123.legacymodcompat"),
         new("J-36 Yulong", "0.0.17", "tanged123.erogecompat"),

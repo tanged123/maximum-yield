@@ -30,7 +30,7 @@ Su35S F4E_Phantom
 # Move a key to MODDED_AIRCRAFT to put it in the test range.
 # The submarines (LVT_*) stay here: they are for the computer only. The test range's menu sends them out to hunt.
 OTHER_AIRCRAFT = """
-UFO ADF11F_WeaponUAV AC7_YF23_BlackWidowII
+UFO ADF11F_WeaponUAV AC7_YF23_BlackWidowII PWMK1
 LVT_Leviathan LVT_Borei LVT_Ohio LVT_Columbia LVT_Belgorod
 """.split()
 

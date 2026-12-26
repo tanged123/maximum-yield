@@ -321,6 +321,7 @@ namespace ModpackBalance
             new AircraftRule("X02S_StrikeWyvern", "X-02S", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("ADF11F_Raven", "ADF-11F", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("XFA33B_Fenrir", "XFA-33B Fenrir", Tier.Ace, "US, NATO, France, Europe"),
+            new AircraftRule("PWMK1", "PW-Mk.I", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("UFO", "UFO", Tier.Ace, "Any"),
         };
 

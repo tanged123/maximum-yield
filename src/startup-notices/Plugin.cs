@@ -10,7 +10,7 @@ namespace StartupNotices;
 /// Both checks stay on, so a mod that is really outdated or really floods the log is still reported.
 /// It also makes the HD aircraft exteriors wait for the game's aircraft.
 /// </summary>
-[BepInPlugin(Guid, "Startup Notices", "1.4.0")]
+[BepInPlugin(Guid, "Startup Notices", "1.4.1")]
 [BepInDependency("com.nikkorap.blueprinter")]
 [BepInDependency(TransportMeshes.ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(SubmarineDirector.ModGuid, BepInDependency.DependencyFlags.SoftDependency)]

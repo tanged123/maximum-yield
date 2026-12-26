@@ -153,6 +153,13 @@ namespace LegacyModCompat
                     },
                 },
             },
+            // Only a player can fly it: no computer pilot knows its hover controls, so it has no AI loadouts.
+            new AircraftFix
+            {
+                JsonKey = "PWMK1",
+                Donor = "Multirole1",
+                DefaultLoadout = new[] { "gun_27mm_internal", "mount_RG_single", "mount_BML", "mount_RAM45D" },
+            },
             new AircraftFix
             {
                 JsonKey = "Su25_Frogfoot",
@@ -215,7 +222,7 @@ namespace LegacyModCompat
         private static readonly string[] SurfaceUnitPrefixes = { PhoenixPrefix, "Gen_" };
 
         /// <summary>Key prefixes and suffix of the covered mods' own weapon mounts.</summary>
-        private static readonly string[] MountPrefixes = { PhoenixPrefix, "A10E_", "mig21k_" };
+        private static readonly string[] MountPrefixes = { PhoenixPrefix, "A10E_", "mig21k_", "pwmk1_" };
         private const string KukriSuffix = "_kukri";
 
         /// <summary>

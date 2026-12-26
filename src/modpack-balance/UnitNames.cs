@@ -36,6 +36,7 @@ namespace ModpackBalance
             ["JP_KRB67_A"] = "KRB-67A Ifrit",
             ["JP_KRB67_B"] = "KRB-67B Ifrit",
             ["P220Primrose"] = "P-220 Primrose",
+            ["PWMK1"] = "PW-Mk.I",
             ["RafaleM_AC8"] = "Rafale M",
             ["UT_Skua"] = "MR-7 Skua",
             ["ka50_blackshark"] = "Ka-50 Black Shark",
@@ -130,6 +131,7 @@ namespace ModpackBalance
             ["F4E_Phantom"] = "F-4E",
             ["P220Primrose"] = "P-220",
             ["P5_Mako"] = "P-5",
+            ["PWMK1"] = "PW-Mk.I",
             ["YAL1"] = "YAL-1",
             ["ka50_blackshark"] = "Ka-50",
         };

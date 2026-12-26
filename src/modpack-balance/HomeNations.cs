@@ -74,6 +74,7 @@ namespace ModpackBalance
             ["CFA44_Nosferatu"] = "Estovakia", // Albastru-Electrice, a company of Estovakia's government
             ["XFA33B_Fenrir"] = "Leasath", // Leasath Air Force New Weapon Laboratory
             ["XFA27_Scarface"] = "Usea", // Usean Allied Forces
+            ["PWMK1"] = "Pacific Federation", // Project Wingman: Crimson 1 of the Federation's Peacekeepers flies it
             ["ASFX_ShindenII"] = "Japan" // Taiga Heavy Industries, for the Japanese military
         };
 

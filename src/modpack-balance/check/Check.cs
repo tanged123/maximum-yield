@@ -909,7 +909,7 @@ static class Check
         Same("Names used twice", string.Join(", ", UnitNames.Names.GroupBy(name => name.Value).Where(same => same.Count() > 1).Select(same => same.Key)), "");
         Same("Names out of style", string.Join(", ", UnitNames.Names.Values.Where(name => name != name.Trim() || name.Contains("  ") || name.Contains("-class") || name.Contains(" class"))), "");
         foreach (var code in UnitNames.Codes)
-            if (UnitNames.Names.TryGetValue(code.Key, out string full)) Same("Code starts the name, " + full, full.StartsWith(code.Value + " "), true);
+            if (UnitNames.Names.TryGetValue(code.Key, out string full)) Same("Code starts the name, " + full, (full + " ").StartsWith(code.Value + " "), true);
         Same("Old racks", Offered(Station("baanish_centurion", new WeaponMount[0], oldBombs, bombs, oldMissiles)), "- bombs baanish_centurion_agm99legacy_60");
 
         WeaponMount depth = Option("B57 NDB (x1)", 2.8f, "b57", nuclear: true, weapon: "B57 NDB"), scythe = Option("AAM-29 Scythe", rack: "scythe");
@@ -1111,6 +1111,17 @@ static class Check
         foreach (LoadoutPlanner.Plan plan in LoadoutPlanner.All(phantom, ReadyJobs.Wanted[Phantom.Key])) Console.WriteLine($"  F-4E {plan.Job}: {string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Weapon + " x" + rack.Rounds))}, {plan.Cost:0.0}M, {plan.Mass:0} kg");
         Same("F-4E as in reality", Planned(phantom, "Air to air: AIM-7M"), "Air to air: 20mm x750, AIM-7M x1, AIM-7M x1, -, -, AIM-9M x1, -");
         Same("F-4E loadouts", LoadoutPlanner.All(phantom, ReadyJobs.Wanted[Phantom.Key]).Count, 4);
+
+        // The Mk.1 has one weapon for each station, and both of its big ones belong in its first loadout. Never the nuclear bomb.
+        var wingman = new LoadoutPlanner.Craft
+        {
+            Price = 500f, Stations = new[]
+            {
+                Place("HGP Mount", 1, new int[0], Store("27mm Cannon", 540, 0f, 278f, LoadoutPlanner.Sort.Gun)), Place("RG Mount", 1, new int[0], Store("Cordium Railgun", 12, 6f, 1860f)),
+                Place("BML Mount", 1, new int[0], Store("BML-U Burst Missile Launcher", 4, 10f, 1280f)), Place("STDM Mount", 2, new int[0], Store("EUFB (250kt)", 1, 28f, 400f), Store("RAM-45D", 1, 0.2f, 400f))
+            }
+        };
+        Same("Mk.1 loadout", Planned(wingman, ReadyJobs.Wanted["PWMK1"]), "Multirole: 27mm Cannon x540, Cordium Railgun x12, BML-U Burst Missile Launcher x4, RAM-45D x1");
 
         // A fuel tank or tail hook is a rack without any weapon.
         var empty = New<WeaponMount>();

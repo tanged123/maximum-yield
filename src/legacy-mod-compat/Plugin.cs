@@ -18,7 +18,7 @@ namespace LegacyModCompat
     /// <see cref="DestroyedTurrets"/> stops destroyed turrets from choosing targets, for mods that add to that choice.
     /// Every repair only touches fields that are still empty, so an official 0.35 release of a mod is left alone.
     /// </summary>
-    [BepInPlugin(Guid, "Legacy Mod Compat", "1.2.2")]
+    [BepInPlugin(Guid, "Legacy Mod Compat", "1.3.0")]
     [BepInDependency("com.nikkorap.blueprinter")]
     public class Plugin : BaseUnityPlugin
     {

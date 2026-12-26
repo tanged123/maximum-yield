@@ -115,6 +115,7 @@ internal static class Check
         new("ADFX02_Morgan", "ADFX-02 Morgan", 15.8f, 1200, Medium | BunkerMedium),
         new("CFA44_Nosferatu", "CFA-44 Nosferatu", 14.6f, 1200, Medium | BunkerMedium),
         new("XFA27_Scarface", "XFA-27 Scarface", 14f, 950, Medium | BunkerMedium),
+        new("PWMK1", "PW-Mk.I", 14.3f, 0, Medium), // lands vertically
         new("ADF11F_Raven", "ADF-11F Raven", 18.7f, 420, Medium),
         new("Aryx_F16M_KingViper", "F-16M King Viper", 10.6f, 350, Everywhere),
         new("Aryx_F22E_StrikeRaptor", "F-22E", 13.6f, 350, Medium | Large | BunkerMedium),

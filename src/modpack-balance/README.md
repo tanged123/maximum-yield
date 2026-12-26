@@ -14,8 +14,8 @@ The other mods' files are not touched, and only two vanilla units change: the Al
 | Changed | Units |
 | --- | --- |
 | Radar cross section | 13 aircraft |
-| Price and rank | 32 and 32 aircraft, among them the vanilla Alkyon AB-4, which moves from rank 6 to 5, and the UFO, from 6 to 7 |
-| Rank 7 | A new rank above the game's six, for the eight superplanes, the C-31F and the UFO (see [Rank 7](#rank-7)) |
+| Price and rank | 32 and 33 aircraft, among them the vanilla Alkyon AB-4, which moves from rank 6 to 5, and the UFO, from 6 to 7 |
+| Rank 7 | A new rank above the game's six, for the nine superplanes, the C-31F and the UFO (see [Rank 7](#rank-7)) |
 | Drones | More of them on the C-31F, MC-260, MRB-100 Centurion and SB-150 Praetor |
 | Submarines | The five boats of the Submarine Pack are for the computer only (see [Submarines](#submarines)) |
 | Price per round | 20 weapons, 9 of them the Su-35S's own, which kept the price of the small weapon they were built from |
@@ -138,6 +138,7 @@ Fictional aircraft go by the design they resemble, not by the faction that flies
 | ASF-X Shinden II | Japanese, Western | Japanese in Ace Combat |
 | SB-3 Super Buccaneer | European | The British Buccaneer |
 | Other Ace Combat superplanes | Western, European | Belkan, Erusean and Osean designs |
+| PW-Mk.I | Western, European | Project Wingman's Federation, though it carries only its own weapons |
 | A-55B, FS-41, OA-27, F-99, FS-3, FR-80, MC-260, MRB-100, RAH-72, FQ-102, FQ-106 | Western | Western names, roles and shapes |
 | The game's own CI-22, T/A-30, VT-7, UH-90, A-19, FS-12, FS-20 and its variants, SAH-46, VL-49, EW-25, SFB-81, Q-4D | Western | Western names and shapes |
 | AB-4 Alkyon, C-75 and its variants, C-31F, JFD-28 Courier, BG-280 Bastion, SB-150 Praetor | All | Could be either side's |

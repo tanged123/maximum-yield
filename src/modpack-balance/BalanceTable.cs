@@ -151,6 +151,7 @@ namespace ModpackBalance
             new Change("CFA44_Nosferatu", "CFA-44", 7, 6),
             new Change("ADF11F_Raven", "ADF-11F", 7, 6),
             new Change("XFA33B_Fenrir", "XFA-33B", 7, 6),
+            new Change("PWMK1", "PW-Mk.I", 7, 4),
             new Change("UFO", "UFO", 7, 6),
             new Change("FastBomber1", "Alkyon AB-4", 5, 6),
             new Change("jp_superheavy_ground_test", "JFD-28 Courier", 6, 4),

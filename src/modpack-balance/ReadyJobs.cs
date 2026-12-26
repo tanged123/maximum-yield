@@ -126,7 +126,9 @@ namespace ModpackBalance
             ["XFA27_Scarface"] = "Air to air; Multirole; Strike; Anti-ship",
             ["ADFX02_Morgan"] = "Long range: @Long; Air to air; Strike; Anti-ship",
             ["ADF11F_Raven"] = "Long range; Air to air; Strike; Anti-ship",
-            ["XFA33B_Fenrir"] = "Long range; Air to air; Strike; Anti-ship"
+            ["XFA33B_Fenrir"] = "Long range; Air to air; Strike; Anti-ship",
+            // One weapon for each station, apart from the nuclear bomb. The names are from Mk.1 Fixes.
+            ["PWMK1"] = "Multirole: Cordium Railgun | BML-U Burst Missile Launcher | RAM-45D"
         };
 
         /// <summary>What most superplanes share.</summary>

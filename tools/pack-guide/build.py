@@ -111,7 +111,7 @@ def nations_text(flags):
 def home_nations():
     """{aircraft key: nation} that a source names, the same for our guesses, and the keys of aircraft without a nation."""
     source = read(BALANCE / "HomeNations.cs")
-    named, guessed = (dict(re.findall(r'\["(\w+)"\] = "(\w+)"', block(source, "string> " + name))) for name in ("Of", "Guessed"))
+    named, guessed = (dict(re.findall(r'\["(\w+)"\] = "([\w ]+)"', block(source, "string> " + name))) for name in ("Of", "Guessed"))
     return named, guessed, set(quoted(block(source, "HashSet<string> Nobody")))
 
 

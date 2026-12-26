@@ -108,13 +108,13 @@ namespace ModpackBalance
             ["E9_Blackout"] = "AWACS",
             ["YAL1"] = "Missile defence",
             ["JP_KC75"] = "Refuelling; AWACS",
-            ["CargoJet1"] = "Supplies; Vehicles; AWACS; Air defence; Cruise missiles: Rapid Dragon JASSM-ER/Rapid Loong RBS-15; Bombing: PAB-3000LR/@Bomb",
-            ["Aryx_CargoPlane1"] = "Supplies; Vehicles; Gunship; AWACS; Submarine hunt; Cruise missiles: Rapid Dragon JASSM-ER/Rapid Loong ALM-C450",
+            ["CargoJet1"] = "Supplies; Vehicles; AWACS; Air defence; Cruise missiles: Rapid Dragon; Bombing: PAB-3000LR/@Bomb",
+            ["Aryx_CargoPlane1"] = "Supplies; Vehicles; Gunship; AWACS; Submarine hunt; Cruise missiles: Rapid Dragon",
             ["JP_AC75"] = "Gunship; AWACS",
-            ["C31F_Transport"] = "Supplies; Vehicles; Drones; AWACS; Air defence",
+            ["C31F_Transport"] = "Supplies; Vehicles; Drones; AWACS; Air defence; Cruise missiles: Rapid Dragon",
             ["HeavyLiftTandem1"] = "Supplies; Vehicles; Troops; Air defence",
             ["jp_bg280_bomber"] = "Bombing; Cruise missiles; Anti-ship; Strike",
-            ["jp_superheavy_ground_test"] = "Supplies; Vehicles; Air defence; Bombing; Cruise missiles; Anti-ship",
+            ["jp_superheavy_ground_test"] = "Supplies; Vehicles; Air defence; Bombing; Cruise missiles: Rapid Dragon; Anti-ship",
 
             // Superplanes. The dearest missiles are for players only, so each also has a loadout that aces can use.
             ["UFO"] = "Multirole: ???",

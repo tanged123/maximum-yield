@@ -11,22 +11,27 @@ namespace RapidDragon
         {
             harmony.Patch(DropSystem.Registered, postfix: new HarmonyMethod(typeof(Hooks), nameof(AfterRegister)));
             harmony.Patch(DropSystem.Named, postfix: new HarmonyMethod(typeof(Hooks), nameof(AfterNames)));
-            harmony.Patch(AccessTools.Method(typeof(WeaponMount), nameof(WeaponMount.Initialize)), postfix: new HarmonyMethod(typeof(Hooks), nameof(AfterInitialize)));
+            harmony.Patch(AccessTools.Method(typeof(Encyclopedia), nameof(Encyclopedia.SortByValue)), postfix: new HarmonyMethod(typeof(Pallets), nameof(Pallets.SetPrices)));
+            Carriers.Patch(harmony);
+            Costs.Patch(harmony);
+            Drop.Patch(harmony);
         }
 
-        /// <summary>The pack registers in two steps, after every scene. Ours come behind the second, so that the order is the same for all players.</summary>
+        /// <summary>The pack registers in two steps, after every scene. Ours come behind the second, when all its pallets are there.</summary>
         internal static void AfterRegister(Encyclopedia enc, bool coldOnly)
         {
-            if (coldOnly) Try(() => Racks.Register(enc));
+            if (!coldOnly) return;
+            Try(() =>
+            {
+                Pallets.Register(enc);
+                Carriers.AddToC31();
+            });
         }
 
         internal static void AfterNames(Encyclopedia enc, bool legacyOnly)
         {
-            if (!legacyOnly) Try(() => Racks.Name(enc));
+            if (!legacyOnly) Try(() => Pallets.Name(enc));
         }
-
-        /// <summary>The game takes a rack's price, mass and name from its missile, as if a pallet were a single one.</summary>
-        internal static void AfterInitialize(WeaponMount __instance) => Racks.SetNumbers(__instance);
 
         /// <summary>A fault here must not stop the weapon pack's own work, which the hooks follow.</summary>
         private static void Try(Action step)

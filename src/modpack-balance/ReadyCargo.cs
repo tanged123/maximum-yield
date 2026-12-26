@@ -19,7 +19,9 @@ namespace ModpackBalance
             // Containers never run out. Vehicles come from the base's supply, so a base without them loads fewer.
             ["Supplies"] = new[] { "MunitionsContainer1", "FuelContainer3", "FuelContainer1", "MunitionsPallet1" },
             ["Vehicles"] = new[] { "MBT", "AFV8_IFV", "6x6_1_IFV", "LightTruck1_AT", "UGV1_grenade" },
-            ["Air defence"] = new[] { "SPAAG1", "AFV8_SAM", "6x6_1_AA", "LightTruck1_AA", "UGV1_SAM" }
+            ["Air defence"] = new[] { "SPAAG1", "AFV8_SAM", "6x6_1_AA", "LightTruck1_AA", "UGV1_SAM" },
+            // The Rapid Dragon plugin's boxes of nine JASSM-ER.
+            ["Rapid Dragon"] = new[] { "MissilePallet_RapidDragon_JASSMER" }
         };
 
         /// <summary>The game's own bay for any units. Other cargo racks bring a fixed vehicle.</summary>

@@ -141,6 +141,15 @@ namespace ModpackBalance
             return verdict;
         }
 
+        /// <summary>
+        /// Whether an aircraft may load missiles as cargo, by its nations and tier. A list of chosen weapons is about bays and
+        /// pylons, so it doesn't count here.
+        /// </summary>
+        internal bool MayLoad(AircraftDefinition aircraft, WeaponMount pallet)
+        {
+            return !settings.LoadoutRules.TryGetValue(aircraft.jsonKey ?? "", out LoadoutRule rule) || Objection(pallet, aircraft.jsonKey, rule, null, false) == null;
+        }
+
         private static void HideOldRacks(Verdict verdict, WeaponMount[] options)
         {
             foreach (var weapon in options.Where(mount => !verdict.Hidden.ContainsKey(mount)).GroupBy(mount => BaseName(mount.mountName), StringComparer.OrdinalIgnoreCase))

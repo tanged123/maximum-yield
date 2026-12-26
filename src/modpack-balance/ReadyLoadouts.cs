@@ -195,7 +195,7 @@ namespace ModpackBalance
             {
                 Name = plan.Job,
                 loadout = new Loadout(plan.Racks.Select((rack, i) => rack == null ? Loadout.Mount.Empty : MountOf(i, rack.Key)).ToList()),
-                disabled = !plan.ForAi || plan.Racks.Select((rack, i) => rack == null ? null : MountOf(i, rack.Key).WeaponMount).Any(mount => mount != null && TooMuchForAi(mount)),
+                disabled = !plan.ForAi || plan.Racks.Any(rack => rack != null && rack.Sort == LoadoutPlanner.Sort.Cargo && rack.Weapon != "Troops") || plan.Racks.Select((rack, i) => rack == null ? null : MountOf(i, rack.Key).WeaponMount).Any(mount => mount != null && TooMuchForAi(mount)),
                 FuelRatio = limited && fuel > 0f ? Mathf.Clamp((room - plan.Mass) / fuel, LeastFuel, Math.Max(usual, LeastFuel)) : usual
             }).ToArray();
         }

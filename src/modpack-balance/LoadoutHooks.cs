@@ -34,6 +34,12 @@ namespace ModpackBalance
                 postfix: new HarmonyMethod(typeof(LoadoutHooks), nameof(LogShown)) { priority = int.MinValue });
         }
 
+        /// <summary>Rapid Dragon asks this for every pallet that a cargo plane could load.</summary>
+        internal static void AfterAllows(AircraftDefinition plane, WeaponMount pallet, ref bool __result)
+        {
+            if (__result && loadouts != null) __result = loadouts.MayLoad(plane, pallet);
+        }
+
         private static void NameAircraft(Aircraft aircraft, HardpointSet hardpointSet)
         {
             if (aircraft != null && hardpointSet != null) loadouts.Remember(hardpointSet, aircraft);

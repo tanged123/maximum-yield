@@ -77,12 +77,6 @@
     "Wingtip Chaff Pod": "mig29",
     "Wingtip Flare + Chaff Pod": "mig29",
     "Wingtip Flare Pod": "mig29",
-    "Rapid Dragon · 5 x 9 AGM-158B JASSM-ER": "rapid-dragon",
-    "Rapid Dragon · 5 x 9 AGM-158C LRASM": "rapid-dragon",
-    "Rapid Dragon · 2 x 6 AGM-158B JASSM-ER": "rapid-dragon",
-    "Rapid Dragon · 2 x 6 AGM-158C LRASM": "rapid-dragon",
-    "Rapid Loong · 2 x 6 YJ-17": "eroge-weapons",
-    "Rapid Loong · 2 x 6 YJ-20": "eroge-weapons",
     "SCT-350 'Mako'": "torpedoes",
     "Type-88 'Lemon'": "torpedoes",
     "HT-200 'Hammerhead'": "torpedoes",
@@ -91,8 +85,6 @@
     "40mm GMG (32 rounds)": "game",
     "MK 54 MAKO": "submarines",
     "HAAWC MK 54": "submarines",
-    "Rapid Loong · 2 x 4 Piledriver TBM": "eroge-weapons",
-    "Rapid Loong · 4 x 6 Piledriver TBM": "eroge-weapons",
     "APR-3M ORLAN": "submarines",
     "PLAB-250": "submarines",
     "APU-6 / Vikhr": "ka50",
@@ -394,7 +386,11 @@
   "1509_Battleship1_N": "It cost the same as the version without nuclear shells."
 },
 "aircraft_note": {
-  "qs46": "With its twin 50 mm guns out it slows to about 450 km/h."
+  "qs46": "With its twin 50 mm guns out it slows to about 450 km/h.",
+  "CargoJet1": "Its cargo hold takes up to 8 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets.",
+  "Aryx_CargoPlane1": "Its cargo hold takes up to 3 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets. Only with missiles of NATO countries and fictional ones.",
+  "jp_superheavy_ground_test": "Its cargo hold takes up to 14 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets.",
+  "C31F_Transport": "Its cargo hold takes up to 16 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
 },
 "drones": {
   "C31F_Transport": "Also launches every installed Q-4D type and the FQ-102 Hydra.",

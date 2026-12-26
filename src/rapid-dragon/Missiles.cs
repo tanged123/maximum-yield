@@ -34,7 +34,7 @@ namespace RapidDragon
         /// </summary>
         internal static bool Copy(Transform missile, Transform cell, Vector3 seat)
         {
-            Transform folded = Racks.Child(cell, "Folded");
+            Transform folded = Pallets.Child(cell, "Folded");
             folded.localScale = missile.localScale;
             var low = new Vector3(float.MaxValue, float.MaxValue, float.MaxValue);
             Vector3 high = -low;
@@ -66,7 +66,7 @@ namespace RapidDragon
             {
                 Transform part = from.GetChild(i);
                 if (!part.gameObject.activeSelf || part.GetComponentInChildren<MeshRenderer>(true) == null) continue;
-                Transform copy = Racks.Child(to, part.name);
+                Transform copy = Pallets.Child(to, part.name);
                 copy.localPosition = part.localPosition;
                 copy.localRotation = Backwards(part) ? Quaternion.identity : part.localRotation;
                 copy.localScale = part.localScale;

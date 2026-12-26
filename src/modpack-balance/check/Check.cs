@@ -685,6 +685,16 @@ static class Check
             Option("Rapid Loong · 4 x 6 Piledriver TBM", 50f, "tbm-pallet"), Option("Rapid Loong · 8 x 16 AGM-158", 24f, "agm158-pallet"),
             Option("Rapid Dragon · 5 x 9 AGM-158B JASSM-ER", 13.5f, "jassm-box"), Option("Rapid Dragon · 5 x 9 AGM-158C LRASM", 18f, "lrasm-box"));
         Same("Pallets on the C-75", Offered(cargoBay), "- tbm-pallet agm158-pallet jassm-box lrasm-box");
+        // The same pallets as cargo: by nation and strength, also on a jet whose weapons are chosen one by one.
+        var rules = new Loadouts((Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null));
+        foreach (var hold in new[] { ("CargoJet1", "tbm agm158 jassm yj18"), ("Aryx_CargoPlane1", "tbm agm158 jassm"), ("jp_superheavy_ground_test", "tbm agm158 jassm yj18"), ("C31F_Transport", "yj20 tbm agm158 jassm yj18") })
+        {
+            var pallets = new[] { Option("Rapid Loong · 2 x 6 YJ-20", 96f, "yj20"), Option("Rapid Loong · 4 x 6 Piledriver TBM", 50f, "tbm"), Option("Rapid Loong · 8 x 16 AGM-158", 24f, "agm158"),
+                Option("Rapid Dragon · 1 x 9 AGM-158B JASSM-ER", 13.5f, "jassm"), Option("Rapid Loong · 4 x 12 YJ-18E", 24f, "yj18") };
+            var plane = New<AircraftDefinition>();
+            plane.jsonKey = hold.Item1;
+            Same("Pallets as cargo, " + hold.Item1, string.Join(" ", pallets.Where(pallet => rules.MayLoad(plane, pallet)).Select(pallet => pallet.jsonKey)), hold.Item2);
+        }
 
         AccessTools.Property(typeof(GameManager), "gameState").SetValue(null, GameState.Editor);
         Same("Mission editor", Offered(station).Split(' ').Length, all.Length + 3);
@@ -1069,27 +1079,15 @@ static class Check
 
         // A Phantom as its mod builds it: the chin gun beside a jammer that counts as a hook, missiles in the belly.
 
-        // Cargo planes drop cruise missiles on pallets, within the same quarter of their price. The dearer pallets are left to the player.
-        Func<string, int, float, float, LoadoutPlanner.Option> Pallets = (missile, count, cost, mass) => Store("Rapid Loong " + missile, count, cost, mass);
-        LoadoutPlanner.Option atlatls = Store("AGM-99", 2, 2.5f, 900f);
-        var mercator = new LoadoutPlanner.Craft
+        // Cargo planes load boxes of cruise missiles through the cargo hold, within the same quarter of their price.
+        Func<int, LoadoutPlanner.Option> Boxes = count => Store("Rapid Dragon", count, count * 13.5f, count * 10089f, LoadoutPlanner.Sort.Cargo);
+        foreach (var plane in new[] { ("CargoJet1", 280f, "Rapid Dragon x5"), ("Aryx_CargoPlane1", 185f, "Rapid Dragon x3"), ("jp_superheavy_ground_test", 380f, "Rapid Dragon x5"), ("C31F_Transport", 500f, "Rapid Dragon x5") })
         {
-            Price = 280f, Heavy = true,
-            Stations = new[] { Place("Cargo Bay", 1, new int[0], Pallets("AGM-158", 8, 192f, 119040f), Pallets("ALM-C450", 8, 108f, 68640f), Pallets("RBS-15", 8, 40f, 24960f), Pallets("GB6B Penetrating", 8, 46.4f, 19840f)), Place("Forward Drop Bays", 2, new int[0], glide) }
-        };
-        Same("Pallets, C-75", string.Join("; ", LoadoutPlanner.All(mercator, ReadyJobs.Wanted["CargoJet1"]).Where(plan => plan.Job == "Cruise missiles").Select(plan => string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Key)))), "Rapid Loong RBS-15 x8, -");
-        var chimera = new LoadoutPlanner.Craft
-        {
-            Price = 185f, Heavy = true,
-            Stations = new[] { Place("Cargo Bay", 1, new int[0], Pallets("AGM-158", 3, 67.5f, 47340f), Pallets("ALM-C450", 3, 36f, 23040f), Pallets("AShM-300", 3, 48f, 15840f), Store("AGM-99", 96, 120f, 43200f)), Place("Wing Pylons", 2, new int[0], atlatls) }
-        };
-        Same("Pallets, MC-260", string.Join("; ", LoadoutPlanner.All(chimera, ReadyJobs.Wanted["Aryx_CargoPlane1"]).Where(plan => plan.Job == "Cruise missiles").Select(plan => string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Key)))), "Rapid Loong ALM-C450 x3, AGM-99 x2");
-
-        // With the Rapid Dragon plugin both take its boxes instead: five of nine JASSM-ER, and two of six.
-        mercator.Stations[0] = Place("Cargo Bay", 1, new int[0], Pallets("RBS-15", 8, 40f, 24960f), Store("Rapid Dragon JASSM-ER", 5, 67.5f, 50445f), Store("Rapid Dragon LRASM", 5, 90f, 54000f));
-        chimera.Stations[0] = Place("Cargo Bay", 1, new int[0], Pallets("ALM-C450", 3, 36f, 23040f), Store("Rapid Dragon JASSM-ER", 2, 18f, 14052f), Store("Rapid Dragon LRASM", 2, 24f, 15000f));
-        foreach (var boxed in new[] { ("CargoJet1", mercator, "Rapid Dragon JASSM-ER x5, -"), ("Aryx_CargoPlane1", chimera, "Rapid Dragon JASSM-ER x2, AGM-99 x2") })
-            Same("Rapid Dragon, " + boxed.Item1, string.Join("; ", LoadoutPlanner.All(boxed.Item2, ReadyJobs.Wanted[boxed.Item1]).Where(plan => plan.Job == "Cruise missiles").Select(plan => string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Key)))), boxed.Item3);
+            var transport = new LoadoutPlanner.Craft { Price = plane.Item2, Heavy = true, Stations = new[] { Place("Cargo Bay", 1, new int[0], full, plane.Item2 < 200f ? Boxes(3) : Boxes(5), Boxes(2)) } };
+            Same("Rapid Dragon, " + plane.Item1, string.Join("; ", LoadoutPlanner.All(transport, ReadyJobs.Wanted[plane.Item1]).Where(plan => plan.Job == "Cruise missiles").Select(plan => string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Key)))), plane.Item3);
+        }
+        var bare = new LoadoutPlanner.Craft { Price = 280f, Heavy = true, Stations = new[] { Place("Cargo Bay", 1, new int[0], full) } };
+        Same("No Rapid Dragon, no such loadout", LoadoutPlanner.All(bare, ReadyJobs.Wanted["CargoJet1"]).Count(plan => plan.Job == "Cruise missiles"), 0);
 
         LoadoutPlanner.Option sparrow = Store("AIM-7M", 1, 0.395f, 231f), sidewinder = Store("AIM-9M", 1, 0.15f, 84f), napalm3 = Store("BLU-27/B Napalm", 3, 0.49f, 795f), napalm6 = Store("BLU-27/B Napalm", 6, 0.93f, 1620f),
             paveway = Store("GBU-12 Paveway II", 2, 0.21f, 454f), harm = Store("AGM-88C HARM", 1, 1.255f, 363f), iron = Store("PAB-250", 3, 0.045f, 750f), scythe1 = Store("AAM-29 Scythe", 1, 0.89f, 160f);

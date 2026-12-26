@@ -12,6 +12,6 @@ FAKE_COMPONENTS=1 mono stub.exe "$game/NuclearOption_Data/Managed" lib
 dotnet build "$here/.." -c Release "-p:GameDir=$game/" -o "$work/plugin" -v q -nologo -clp:ErrorsOnly
 rm -rf "$here/../bin" "$here/../obj"
 cp plugin/RapidDragon.dll lib/
-mcs -nologo -langversion:latest -r:lib/BepInEx.dll,lib/0Harmony.dll,lib/Assembly-CSharp.dll,lib/Mirage.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/RapidDragon.dll,lib/Mono.Cecil.dll \
+mcs -nologo -langversion:latest -r:lib/BepInEx.dll,lib/0Harmony.dll,lib/Assembly-CSharp.dll,lib/Mirage.dll,lib/UniTask.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/RapidDragon.dll,lib/Mono.Cecil.dll \
   -r:lib/netstandard.dll "$here/Check.cs" -out:lib/check.exe
 mono lib/check.exe "$(find -L "$game/BepInEx/plugins" -name 'ErogeWeaponPack*.dll' | head -1)"

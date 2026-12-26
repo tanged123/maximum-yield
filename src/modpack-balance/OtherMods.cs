@@ -27,6 +27,7 @@ namespace ModpackBalance
             if (settings.F35KeepInside)
                 Try(harmony, "F-35A weapon bays", "F35A.Vector", "Driver", "KeepInside", postfix: AccessTools.Method(typeof(F35Bays), nameof(F35Bays.AfterKeepInside)));
             if (settings.MoreDrones) PatchTransport(harmony);
+            Try(harmony, "missile pallets in cargo holds", "RapidDragon", "Carriers", "Allows", postfix: AccessTools.Method(typeof(LoadoutHooks), nameof(LoadoutHooks.AfterAllows)));
             if (settings.Phantom)
                 Try(harmony, "F-4E side effects", "F4PhantomMod", "F4Loader", "CreateAndRegisterF4Phantom",
                     prefix: AccessTools.Method(typeof(Phantom), nameof(Phantom.BeforeCreate)), postfix: AccessTools.Method(typeof(Phantom), nameof(Phantom.AfterCreate)));

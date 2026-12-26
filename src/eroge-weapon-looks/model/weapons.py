@@ -1,4 +1,4 @@
-"""The eight weapons: shapes measured to the pack's own sizes, painted in the game's own style."""
+"""The first eight weapons: shapes measured to the pack's own sizes, painted in the game's own style."""
 
 import numpy as np
 from forge import *  # noqa: F403 - the names of one small painting language

@@ -30,9 +30,10 @@ internal static class Shapes
             bool first = !additions.ContainsKey(look.Key);
             if (first) additions.Add(look.Key, Data.ReadAdditions(Data.Unpack(look.Shapes)).ToDictionary(a => a.Path));
             Transform root = __instance.transform;
-            int changed = additions[look.Key].Values.Count(a => Change(root.Find(a.Path), a));
+            string[] left = additions[look.Key].Values.Where(a => !Change(root.Find(a.Path), a)).Select(a => a.Path).ToArray();
             if (look == Look.Praetor) NoseLeg(root);
-            if (first) Plugin.Log.LogInfo($"{look.Files} shapes: {changed} of {additions[look.Key].Count} parts changed");
+            int all = additions[look.Key].Count;
+            if (first) Plugin.Log.LogInfo($"{look.Files} shapes: {all - left.Length} of {all} parts changed" + (left.Length > 0 ? ", not " + string.Join(", ", left) : ""));
         }
         catch (Exception problem)
         {
@@ -54,16 +55,35 @@ internal static class Shapes
 
     private static Mesh Join(Mesh old, Data.Addition addition)
     {
+        List<Vector3> points = old.vertices.ToList(), normals = old.normals.ToList();
+        List<Vector4> tangents = old.tangents.ToList();
+        List<Vector2> places = old.uv.ToList();
+        points.AddRange(addition.Points);
+        normals.AddRange(addition.Normals);
+        tangents.AddRange(addition.Normals.Select(Across));
+        places.AddRange(addition.Places);
+
+        int[] worn = old.GetTriangles(addition.Material);
+        foreach ((Vector2 by, ushort[] faces) in addition.Moves)
+            foreach (int corner in faces.SelectMany(face => new[] { face * 3, face * 3 + 1, face * 3 + 2 }))
+            {
+                // The faces beside it keep the old corner, so the moved one gets its own.
+                int from = worn[corner];
+                worn[corner] = points.Count;
+                points.Add(points[from]);
+                normals.Add(normals[from]);
+                tangents.Add(tangents[from]);
+                places.Add(places[from] + by);
+            }
+
         var mesh = new Mesh { name = old.name + " (Bomber Looks)", subMeshCount = old.subMeshCount };
-        mesh.SetVertices(old.vertices.Concat(addition.Points).ToArray());
-        mesh.SetNormals(old.normals.Concat(addition.Normals).ToArray());
-        mesh.SetTangents(old.tangents.Concat(addition.Normals.Select(Across)).ToArray());
-        mesh.SetUVs(0, old.uv.Concat(addition.Places).ToArray());
+        if (points.Count > ushort.MaxValue) mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+        mesh.SetVertices(points);
+        mesh.SetNormals(normals);
+        mesh.SetTangents(tangents);
+        mesh.SetUVs(0, places);
         for (int m = 0; m < old.subMeshCount; m++)
-        {
-            int[] faces = old.GetTriangles(m);
-            mesh.SetTriangles(m == addition.Material ? faces.Concat(addition.Faces.Select(i => i + addition.Before)).ToArray() : faces, m, false);
-        }
+            mesh.SetTriangles(m == addition.Material ? worn.Concat(addition.Faces.Select(i => i + addition.Before)).ToArray() : old.GetTriangles(m), m, false);
         mesh.RecalculateBounds();
         return mesh;
     }

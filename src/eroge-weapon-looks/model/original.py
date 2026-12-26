@@ -35,7 +35,8 @@ def place(transform):
 
 def parts(environment, weapon):
     """{path under the prefab: (matrix in the weapon, lowest corner, highest corner)} of every part that has a mesh"""
-    prefab = environment.container[f"assets/prefabs/{weapon}.prefab"].read()
+    (address,) = [a for a in environment.container if a.endswith(f"/{weapon}.prefab")]
+    prefab = environment.container[address].read()
     found = {}
 
     def walk(transform, matrix, path):

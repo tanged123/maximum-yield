@@ -1,4 +1,4 @@
-"""Makes the plugin's files, one for each weapon, with models and paint that are wholly our own (weapons.py):
+"""Makes the plugin's files, one for each weapon, with models and paint that are wholly our own (weapons.py, second_group.py):
 
     python3 -I make.py <ErogeWeaponPack DLL> <output folder> [weapons]
 
@@ -20,9 +20,11 @@ from PIL import Image
 
 import bake
 import original
+import second_group
 import weapons
 from forge import sheet
 
+ALL = {**weapons.ALL, **second_group.ALL}
 WIDTH, HEIGHT = 2048, 1024
 MOVING = ("wing", "tail", "flap", "rudder")  # these fold out, so they must not carry the shade of the folded place
 
@@ -69,7 +71,7 @@ def shade(model):
 
 
 def make(weapon, old, folder):
-    model, paint, names = weapons.ALL[weapon]()
+    model, paint, names = ALL[weapon]()
     model.pack(WIDTH, HEIGHT)
     paths = {part: path.partition("/")[2] for part, path in names.items()}  # without the prefab's own name
     assert set(paths.values()) == set(old), f"{weapon}: other parts than in the pack"
@@ -97,7 +99,7 @@ def main():
     environment = UnityPy.load(original.bundle(sys.argv[1]))
     folder = Path(sys.argv[2])
     folder.mkdir(parents=True, exist_ok=True)
-    for weapon in sys.argv[3:] or weapons.ALL:
+    for weapon in sys.argv[3:] or ALL:
         make(weapon, original.parts(environment, weapon), folder)
 
 

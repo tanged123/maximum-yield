@@ -388,6 +388,9 @@
   "Shahed136_Missile": "200 km of range cost a tenth of the AGM-99, which reaches 100 km.",
   "1509_Battleship1_N": "It cost the same as the version without nuclear shells."
 },
+"aircraft_note": {
+  "qs46": "With its twin 50 mm guns out it slows to about 450 km/h."
+},
 "drones": {
   "C31F_Transport": "Also launches every installed Q-4D type and the FQ-102 Hydra.",
   "Aryx_CargoPlane1": "Also launches every installed Q-4D type and the FQ-102 Hydra.",

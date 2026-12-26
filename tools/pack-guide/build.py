@@ -253,7 +253,7 @@ def collect():
                          "home_guessed": key in guesses or None,
                          "price": price, "rank": rank, "rcs": rcs, "speed": a.get("speed"), "g": a.get("g"), "radar": a.get("radar"),
                          "hp": a.get("hp"), "armour": a.get("armour"), "flares": a.get("flares"), "changed": changed,
-                         "why": why.get(key), "drones": notes["drones"].get(key), "chosen": key in chosen, "ready": a.get("ready"), "stations": stations,
+                         "why": why.get(key), "drones": notes["drones"].get(key), "note": notes["aircraft_note"].get(key), "chosen": key in chosen, "ready": a.get("ready"), "stations": stations,
                          "ships": None if key in notes["ships_unknown"] else on_ships.get(key, False), "closed": closed.get(key),
                          "lost": on_ships.get(key) is False or None})
 

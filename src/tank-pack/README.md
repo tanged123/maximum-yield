@@ -24,7 +24,8 @@ Boscali's wear the plain green of the Type-12, Primeva's the sand and dark pixel
 Those two are more modern and stay ahead of the real ones here.
 
 Six vehicles borrow the weapon of another mod: Spike NLOS, BrahMos, Shahed-136, the interceptor drone, the Centurion's laser and
-the FS-41's railgun. The plugin looks for it in the running game. Without that mod, the vehicle is left out and the log says so.
+the FS-41's railgun. The plugin looks for it in the running game. Most mods bring their
+weapons late, so it looks again at every scene the game loads. Without that mod, the vehicle is left out and the log says so.
 
 ## How it works
 

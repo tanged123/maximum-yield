@@ -263,7 +263,9 @@ internal sealed partial class Build
     /// <summary>Whether the weapon of another mod is there, by the missile's key or the name of its data.</summary>
     internal static bool Has(string weapon) => FindMissile(weapon) != null || FindInfo(weapon) != null;
 
-    private static MissileDefinition FindMissile(string key) => Encyclopedia.Lookup.TryGetValue(key, out UnitDefinition found) ? found as MissileDefinition : null;
+    /// <summary>Some mods put a missile in the game's list some time before the game can look it up by key, so both are asked.</summary>
+    private static MissileDefinition FindMissile(string key) =>
+        Encyclopedia.Lookup.TryGetValue(key, out UnitDefinition found) ? found as MissileDefinition : Encyclopedia.i.missiles.FirstOrDefault(m => m != null && m.jsonKey == key);
 
     private static WeaponInfo FindInfo(string name) => Resources.FindObjectsOfTypeAll<WeaponInfo>().FirstOrDefault(i => i.name == name);
 

@@ -17,12 +17,15 @@ namespace TankPack;
 /// Adds thirteen ground vehicles: real tanks and launchers, and some of our own design. Each is made in memory from one of
 /// the game's when it starts, with our shapes and paint. Some carry weapons of other mods; without its mod, such a vehicle is left out.
 /// </summary>
-[BepInPlugin(Guid, "Tank Pack", "1.0.0")]
+[BepInPlugin(Guid, "Tank Pack", "1.0.1")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal const string Guid = "tanged123.tankpack";
-    /// <summary>Mods may bring their weapons late. After this many scenes a missing one is given up.</summary>
-    private const int Patience = 3;
+    /// <summary>
+    /// Most mods bring their weapons only after the game has loaded three scenes. After this many a missing one goes in the log.
+    /// The vehicle still waits, so a slower start costs nothing but that line.
+    /// </summary>
+    internal const int ScenesBeforeWarning = 8;
 
     internal static ManualLogSource Log;
 
@@ -60,10 +63,8 @@ public sealed class Plugin : BaseUnityPlugin
     {
         if (Waiting.Count == 0 || Encyclopedia.Lookup == null || Encyclopedia.Lookup.Count == 0) return;
         BuildWaiting(Encyclopedia.i);
-        if (++scenes < Patience) return;
-        foreach (Vehicle vehicle in Waiting) Log.LogWarning($"No {vehicle.Name}: no mod has its weapon, {vehicle.Borrows}.");
-        Waiting.Clear();
-        Files.Clear();
+        if (++scenes != ScenesBeforeWarning) return;
+        foreach (Vehicle vehicle in Waiting) Log.LogWarning($"No {vehicle.Name} so far: no mod has its weapon, {vehicle.Borrows}.");
     }
 
     private static void BuildWaiting(Encyclopedia book)

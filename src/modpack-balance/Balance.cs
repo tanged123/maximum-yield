@@ -131,6 +131,7 @@ namespace ModpackBalance
         /// <summary>
         /// The game copies a missile's price into each rack once, while loading. Racks keep that copy, and mods add
         /// racks later, so they are brought in line here. The missile that a rack launches holds the damage.
+        /// A round of a "Rapid Loong" rack is a whole pallet, which costs as much as all the missiles on it.
         /// </summary>
         private int SetRacks(Encyclopedia book)
         {
@@ -142,7 +143,12 @@ namespace ModpackBalance
                 if (info == null || info.weaponPrefab == null || !info.weaponPrefab.TryGetComponent(out Missile missile)) continue;
                 string key = missile.definition != null ? missile.definition.jsonKey : null;
                 if (key == null) continue;
-                changed += Set(settings.WeaponPrice, key, ref info.costPerRound);
+                if (settings.WeaponPrice.TryGetValue(key, out float price))
+                {
+                    if (Arsenal.IsPallet(mount.mountName ?? "", out int missiles, out _)) price *= missiles;
+                    if (info.costPerRound != price) changed++;
+                    info.costPerRound = price;
+                }
                 changed += Set(settings.WeaponPierce, key, ref Pierce(missile));
             }
             return changed;

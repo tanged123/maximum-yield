@@ -12,18 +12,19 @@ namespace FastStart
 {
     /// <summary>
     /// Writes BepInEx/memory-census.log when a map has loaded: which textures, meshes and sounds are in
-    /// memory, how large they are, and which are held twice because scripts may read them. Once for the
-    /// menu's map and once for the first mission after it. When that mission's map goes away, it is written once
-    /// more, with a list of what came in during the mission. Only used once Unity has loaded.
+    /// memory, how large they are, and which are held twice because scripts may read them. When a map goes away it
+    /// is written again, with a list of what came in since the map had loaded. The first maps are the one the game
+    /// loads by itself, the battle behind the menu, and then the missions. Only used once Unity has loaded.
     /// </summary>
     internal static class MemoryCensus
     {
         private const int Listed = 250;
-        private static int left = 2;
+        private const int Maps = 4;
+        private static int seen;
 
-        private static Scene? missionMap; // set while the first mission is being played
+        private static Scene? currentMap; // set while a map that is written again at its end is there
         private static string mapName; // kept, because an unloaded scene may no longer know its name
-        private static HashSet<int> atStart; // what was in memory when that mission's map had loaded
+        private static HashSet<int> atStart; // what was in memory when that map had loaded
 
         public static void Install()
         {
@@ -33,21 +34,21 @@ namespace FastStart
 
         private static void Loaded(Scene scene, LoadSceneMode mode)
         {
-            if (mode != LoadSceneMode.Additive || left == 0) return; // maps are loaded into the game world
-            left--;
+            if (mode != LoadSceneMode.Additive || seen == Maps) return; // maps are loaded into the game world
+            seen++;
             List<Row> rows = Census($"map {scene.name}", null);
-            if (left > 0 || rows == null) return;
-            missionMap = scene;
+            if (seen == 1 || rows == null) return; // nothing is played on the first one
+            currentMap = scene;
             mapName = scene.name;
             atStart = new HashSet<int>(rows.Select(r => r.Id));
         }
 
-        // The game frees what the mission no longer needs only after this.
+        // The game frees what the map no longer needs only after this.
         private static void Unloaded(Scene scene)
         {
-            if (missionMap != scene) return;
-            missionMap = null;
-            Census($"end of the mission on {mapName}", atStart);
+            if (currentMap != scene) return;
+            currentMap = null;
+            Census($"end of map {mapName}", atStart);
             atStart = null;
         }
 
@@ -101,7 +102,7 @@ namespace FastStart
             if (before != null)
             {
                 List<Row> added = rows.Where(r => !before.Contains(r.Id)).ToList();
-                List($"# Came in during the mission: {added.Count}, {added.Sum(r => r.Bytes) / MB:F0} MB. The {Listed} largest:", added);
+                List($"# Came in since the map had loaded: {added.Count}, {added.Sum(r => r.Bytes) / MB:F0} MB. The {Listed} largest:", added);
             }
             List($"# The {Listed} largest. A second copy for scripts is marked x2.", rows);
             text.AppendLine($"# The {Listed} largest models that scripts may read.");

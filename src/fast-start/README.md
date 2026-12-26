@@ -38,9 +38,9 @@ in the folder that `-p:DataDir=<folder>/` names, are built into the plugin. `Pat
 
 - `BepInEx/startup-times.log`: every log line of the start with the time, the time since the line before, and the
   memory the game held, in all and for C# objects. Sort it by the second or fourth column to find what is slow or large.
-- `BepInEx/memory-census.log`: totals and the 250 largest textures, models and sounds, once for the menu's map and
-  once for the first mission. When that mission ends it is written again, with the 250 largest things that came in
-  while it was played.
+- `BepInEx/memory-census.log`: totals and the 250 largest textures, models and sounds, for the first four maps. That
+  is the map the game loads by itself, the battle behind the menu, and then two missions. When one of the last three
+  ends it is written again, with the 250 largest things that came in since its map had loaded.
 - `BepInEx/LogOutput.log`: "Patching took ..." says how long Harmony spent building patched methods while the plugins
   loaded, and how often it built the same method again (`PatchTimes`). "Built N patched methods once more ... instead of M
   times" says how many builds were saved (`BuildOnce`).

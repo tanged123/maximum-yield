@@ -4736,6 +4736,14 @@
     {
      "UnitType": "UT_Skua",
      "Count": 99
+    },
+    {
+     "UnitType": "Su35S",
+     "Count": 99
+    },
+    {
+     "UnitType": "F4E_Phantom",
+     "Count": 99
     }
    ],
    "startingBalance": 999999.0,

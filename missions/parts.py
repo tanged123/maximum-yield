@@ -23,6 +23,7 @@ JP_FS20_CTOL JP_FS20_E JP_EF20_G JP_KR67_B JP_KRB67_A JP_KR67_X2 JP_KC75 JP_AC75
 BlueThunder ka50_blackshark
 MiG21K Su25_Frogfoot mig29_Fulcrum mig29smt_Fulcrum Su34_Fullback P220Primrose HeavyLiftTandem1 ms17poacher B52J
 UT_Angler UT_Skua
+Su35S F4E_Phantom
 """.split()
 
 # Known, but in no mission's stock: the game's joke UFO, and aircraft whose mods are new or still to be installed.
@@ -30,7 +31,6 @@ UT_Angler UT_Skua
 # The submarines (LVT_*) stay here: they are for the computer only. The test range's menu sends them out to hunt.
 OTHER_AIRCRAFT = """
 UFO ADF11F_WeaponUAV
-Su35S F4E_Phantom
 LVT_Leviathan LVT_Borei LVT_Ohio LVT_Columbia LVT_Belgorod
 """.split()
 

@@ -6,9 +6,9 @@ Everything is in the part's own axes, as Unity has them: x right, y up, z forwar
 import numpy as np
 from scipy.spatial import ConvexHull
 import common
+import gear_covers
 
 
-FRONT_ONLY = False                                       # for pictures: they would show both sides at once
 
 
 class Build:
@@ -35,6 +35,15 @@ class Build:
         self.p.append(p), self.n.append(n), self.u.append(u)
         self.t[part].append(np.asarray(t) + self.count)
         self.count += len(p)
+
+    def reshape(self, move):
+        """Moves every point, and drops the faces that are pressed flat or turned over by it."""
+        self.p = [move(p) for p in self.p]
+        p, n = np.concatenate(self.p), np.concatenate(self.n)
+        for faces in self.t:
+            for i, t in enumerate(faces):
+                f = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
+                faces[i] = t[(f * n[t].sum(1)).sum(1) > 1e-8]
 
     def keep(self, part, x, faces):
         """The mod's own faces, as they are."""
@@ -206,7 +215,7 @@ def round_z(p, n, u, t, step, passes=3, curved=True):
 def halves(x, i):
     """The mod's painted faces lie there twice, one looking out and one in. Each side is worked on by itself."""
     front = common.outer(x)[i]
-    return [part(x, i, k) for k in ((front,) if FRONT_ONLY else (front, ~front)) if k.any()]
+    return [part(x, i, k) for k in ((front,) if common.FRONT_ONLY else (front, ~front)) if k.any()]
 
 
 def part(x, i, faces=slice(None)):
@@ -375,10 +384,9 @@ def fork(b, part_, a, c, wide, thin, hub):
     b.rod(part_, a - [wide * 1.35, 0, 0], a + [wide * 1.35, 0, 0], hub, 20)
     b.rod(part_, c - [wide * .7, 0, 0], c + [wide * .7, 0, 0], hub * .8, 20)
 
-def main_leg(x, side):
-    """The upper leg: the painted cover stays, the bare cylinder gets a proper casting. side: 1 for the right gear."""
+def main_leg(X, side):
+    """The upper leg: a proper casting in place of the bare cylinder, and the panel that closes its slot. side: 1 for the right gear."""
     b = Build(3)
-    b.keep(0, x, x['tris'][0][common.outer(x)[0]] if FRONT_ONLY else x['tris'][0])
     M, D = 1, 2
     b.turned(M, [(-1.285, .112), (-1.285, .150), (-1.25, .158), (-1.20, .158), (-1.185, .146), (-1.16, .136), (-.98, .134), (-.965, .150), (-.90, .150), (-.885, .134),
                  (-.44, .134), (-.42, .152), (-.34, .152), (-.32, .136), (-.06, .140), (.02, .150), (.05, .150), (.05, .0)][::1], (0, 1, 0), sides=40)
@@ -402,6 +410,8 @@ def main_leg(x, side):
     for y in (-.12, -.47, -.78, -1.08):
         b.block(M, (-.095, y - .012, -.172), (.095, y + .012, -.128), bevel=.2)
     b.hose(D, [(side * -.12, -.10, .07), (side * -.142, -.40, .06), (side * -.142, -.80, .06), (side * -.13, -1.12, .09)], .011)
+    b.reshape(lambda p: gear_covers.under_cover(p, side))
+    gear_covers.cover(b, X, side)
     return b.done()
 
 def main_axle(x, side):
@@ -572,7 +582,7 @@ def tip(x, sign):
     far = (v[:, 0] * sign).max()
     at_end = lambda t: ((v[t][:, :, 0] * sign) > far - .012).all(1)
     for i, t in enumerate(x['tris']):
-        if FRONT_ONLY:
+        if common.FRONT_ONLY:
             t = t[common.outer(x)[i]]
         b.keep(i, x, t[~at_end(t)] if i == 0 else t)
     keep = x['tris'][0][~at_end(x['tris'][0])]
@@ -622,9 +632,13 @@ def all_shapes():
             out[f'reverserDoor_{k}_{d}'] = door(X[f'reverserDoor_{k}_{d}'], at)
     out['P220_fan_mesh'], out['P220_spinner_mesh'] = fan(X['P220_fan_mesh']), spinner(X['P220_spinner_mesh'])
     for s, sign in (('L', -1), ('R', 1)):
-        out['gear_' + s] = main_leg(X['gear_' + s], sign)
+        out['gear_' + s] = main_leg(X, sign)
         out[f'gear_{s}_unsprung'] = main_axle(X[f'gear_{s}_unsprung'], sign)
         out[f'gearSideStayUpper_{s}_mesh'] = stay(X[f'gearSideStayUpper_{s}_mesh'])
+        belly = X['belly_A' + s]
+        hull, rubber = Build(1), Build(1)
+        gear_covers.well(hull, belly, sign), gear_covers.seal(rubber, belly, sign)
+        out['belly_A' + s], out['wheel_seal_' + s] = hull.done(), rubber.done()
         out['hstabtip_' + s] = tip(X['hstabtip_' + s], sign)
         out[f'elevtip_{s}_visible'] = tip(X[f'elevtip_{s}_visible'], sign)
     out['gear_F_sprung'], out['gear_F_unsprung'] = nose_leg(X['gear_F_sprung']), nose_axle(X['gear_F_unsprung'])

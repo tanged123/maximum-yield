@@ -142,7 +142,7 @@ These are being tested and may still change or be left out of the next version.
 | [Bomber Looks](https://github.com/tanged123/maximum-yield/tree/main/src/bomber-looks) | 1.2.2 | New liveries and finer shapes for the Centurion, Praetor and B-1B. | Ours |
 | [B-52 Looks](https://github.com/tanged123/maximum-yield/tree/main/src/b52-looks) | 1.1.0 | Six repainted liveries and rounder shapes for the B-52J. | Ours |
 | [Poeing Looks](https://github.com/tanged123/maximum-yield/tree/main/src/poeing-looks) | 1.0.0 | Rounder models and new paint for the E-9, P-5 and YAL-1. | Ours |
-| [P220 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/p220-fixes) | 1.1.0 | New paint, engines and wheels for the P220. | Ours |
+| [P220 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/p220-fixes) | 1.2.0 | New paint, engines, wheels and landing gear covers for the P220. | Ours |
 | [Su-25 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/su25-fixes) | 1.0.1 | New skin, shapes and landing gear for the Su-25. | Ours |
 | [Mk.1 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/mk1-fixes) | 1.1.0 | Makes the Project Wingman Mk.1 run on game version 0.35, and brings its weapons and speed in line with the other superplanes. Finishes its landing legs. Does nothing without it. | Ours |
 | [Eroge Weapon Looks](https://github.com/tanged123/maximum-yield/tree/main/src/eroge-weapon-looks) | 1.1.0 | New models and paint for fifteen weapons of Eroge Weapon Pack. | Ours |

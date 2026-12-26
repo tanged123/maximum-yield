@@ -8,11 +8,11 @@ namespace RapidDragon
     /// <summary>A mesh put together from blocks and bars, each in one paint. It asks nothing of the graphics card.</summary>
     internal sealed class Shape
     {
-        /// <summary>One colour for each <see cref="Paint"/>, in the same order.</summary>
+        /// <summary>One colour for each <see cref="Paint"/>, in the same order. Frame and straps follow Eroge's pallets: blue-grey steel and near-black webbing.</summary>
         internal static readonly Color32[] Colours =
         {
-            new Color32(176, 180, 178, 255), new Color32(92, 98, 100, 255), new Color32(140, 146, 150, 255), new Color32(58, 61, 63, 255),
-            new Color32(74, 82, 54, 255), new Color32(88, 94, 62, 255), new Color32(206, 160, 30, 255), new Color32(30, 31, 32, 255),
+            new Color32(176, 180, 178, 255), new Color32(92, 110, 118, 255), new Color32(124, 138, 145, 255), new Color32(58, 61, 63, 255),
+            new Color32(38, 44, 46, 255), new Color32(88, 94, 62, 255), new Color32(206, 160, 30, 255), new Color32(30, 31, 32, 255),
             new Color32(48, 52, 56, 255), new Color32(66, 72, 70, 255)
         };
 

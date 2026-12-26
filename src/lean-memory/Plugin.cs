@@ -11,9 +11,10 @@ using UnityEngine.Rendering;
 namespace LeanMemory
 {
     /// <summary>Makes a large mod list take less memory without removing anything from it.</summary>
-    [BepInPlugin("tanged123.leanmemory", "Lean Memory", "1.7.0")]
+    [BepInPlugin("tanged123.leanmemory", "Lean Memory", "1.8.0")]
     [BepInDependency("ddsd.leviathan", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("com.user.f4phantom", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed partial class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -25,6 +26,7 @@ namespace LeanMemory
             Log = Logger;
             bool compress = Setting("Compress Large Pictures", "Keep mods' large pictures compressed instead of unpacked. The first start after installing takes longer.");
             shrinkJ20 = Setting("Shrink J-20 Textures", "Compress the J-20's damage textures and drop their unused second copies.");
+            bool phantom = Setting("Lighter F-4E", "Load the F-4E's models from a cache, keep its pictures only once and skip its voice clips while its own voice is off.");
             bool stream = Setting("Stream Pack Textures", "Load the textures of Blueprinter packs only as sharp as the cameras can show them. New packs are included by themselves.");
             int room = Config.Bind("Lean Memory", "Streaming Room MB", 2048, "The most memory that streamed textures may fill. Less is used when what is in view needs less.").Value;
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return; // a server has no pictures
@@ -36,6 +38,8 @@ namespace LeanMemory
             shrinkJ20 &= canCompress;
             var harmony = new Harmony("tanged123.leanmemory");
             if (compress && canCompress) Try("large pictures", () => ImageLoads.Install(harmony));
+
+            if (phantom) Try("the F-4E", () => Phantom.Install(harmony, cache, compress && canCompress));
 
             releaseCopies = compress && canCompress;
             InstallMore(harmony);

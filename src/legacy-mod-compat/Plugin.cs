@@ -15,9 +15,10 @@ namespace LegacyModCompat
     ///  2. Once Blueprinter is done, <see cref="PrefabRepairs"/> fills in component fields that 0.35 added or renamed.
     /// <see cref="WarheadEffects"/> covers missiles of any mod that lack an explosion effect.
     /// <see cref="Lifeboats"/> keeps another mod's lifeboats to ships that sank.
+    /// <see cref="DestroyedTurrets"/> stops destroyed turrets from choosing targets, for mods that add to that choice.
     /// Every repair only touches fields that are still empty, so an official 0.35 release of a mod is left alone.
     /// </summary>
-    [BepInPlugin(Guid, "Legacy Mod Compat", "1.2.1")]
+    [BepInPlugin(Guid, "Legacy Mod Compat", "1.2.2")]
     [BepInDependency("com.nikkorap.blueprinter")]
     public class Plugin : BaseUnityPlugin
     {
@@ -45,6 +46,15 @@ namespace LegacyModCompat
             catch (Exception ex)
             {
                 Log.LogError($"Warheads without an explosion of their own will do no blast damage: {ex}");
+            }
+
+            try
+            {
+                new Harmony(Guid).PatchAll(typeof(DestroyedTurrets));
+            }
+            catch (Exception ex)
+            {
+                Log.LogError($"Destroyed turrets of modded ships may still cause errors: {ex}");
             }
 
             Api.StateChanged += OnBlueprinterState;

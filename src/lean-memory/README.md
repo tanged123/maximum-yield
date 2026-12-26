@@ -9,6 +9,7 @@ without removing anything. Each part has a switch in `BepInEx/config/tanged123.l
 | Compress Large Pictures | Mods that carry paint as PNG or JPEG get it unpacked by the game, up to 341 MB a picture (Poeing Pack, Macmillan), and others put their paint together from the game's own. Pictures of 512 x 512 and up are kept as BC7, a quarter the size, unless one would lose too much (under 33 dB, or 40 dB below 1024 x 1024). Pictures that scripts still read are left alone. | 2.5 GB, and up to 0.8 GB more since 1.4.0 |
 | Shrink J-20 Textures | The J-20's damage textures are saved uncompressed and with a second copy for scripts that nothing reads. | 1.2 GB |
 | Stream Pack Textures | Unity can load a texture only as sharp as the cameras can show it, but only if its author ticked a box, and hardly any mod does. This ticks it for every Blueprinter pack, new ones included. | 4 GB, measured |
+| Lighter F-4E | The F-4E Phantom II unpacks its text models, pictures and voice clips from its DLL on every start. See below. | about 1 GB |
 
 The first start compresses the pictures and keeps them in `BepInEx/cache/LeanMemory`, so it takes longer. Later
 starts read those files. The folder can be deleted at any time; a changed picture gets a new file by itself.
@@ -51,3 +52,15 @@ rougher up close. One picture (21 dB) is refused and stays as it is.
 
 Halving the largest paints was tried and left out: the Poeing Pack's 8192 and 6144 pictures hold the cockpit's gauges
 too, and their small labels became hard to read.
+
+## The F-4E Phantom II
+
+Version 1.4.8 of that mod took 12 seconds of every start and 2.2 GB. `Phantom.cs` changes four things in memory, not in its files:
+
+- **Pictures:** 27 of them (2048 x 2048) were held unpacked and twice. They now go through the same cache as other mods' pictures. The
+  three that its cockpit builder reads, and the two it paints a radar antenna into, are compressed after that. Its icons and damage
+  display stay as they are, because they are cut into sprites. All but one come out at 33 dB or more; that one (the cockpit tub's
+  normal map, 32.2 dB) stays unpacked, but is held once.
+- **Models:** 26 MB of text is read line by line. The first start keeps the finished models in `BepInEx/cache/LeanMemory/f4e-<version>`,
+  number for number, and later starts read those. A model file that lies beside the mod's DLL is still preferred.
+- **Voice:** its 447 voice clips are only loaded while `EnableWsoVoice` in the mod's own settings is on.

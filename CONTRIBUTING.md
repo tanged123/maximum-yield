@@ -20,6 +20,7 @@ GitHub runs these on every pull request. They need Python 3 and the .NET SDK, bu
 
 ```
 python3 tests/check_public.py
+python3 pack/tests/test_record.py
 python3 tests/check_mission.py
 python3 tools/pack-guide/build.py --check
 python3 src/ace-tiers/check/squadrons.py

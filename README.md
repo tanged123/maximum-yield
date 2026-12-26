@@ -18,6 +18,7 @@ our own work changes another author's model or paint, only our code and the scri
 | `missions/` | The missions and the scripts that write them ([overview](missions/README.md)) |
 | `tools/pack-guide/` | Builds the pack guide from the plugins' own tables |
 | `tools/mission-maps/` | Draws the briefing maps |
+| `pack/` | Records, installs and publishes the pack ([how](pack/README.md)) |
 | `tests/` | The checks that run on every pull request, with those beside the plugins |
 
 ## Changing something

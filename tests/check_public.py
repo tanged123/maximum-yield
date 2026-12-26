@@ -16,8 +16,8 @@ FORBIDDEN = {
     "a mail address": r"[\w.+-]+@[\w-]+\.(?:com|edu|org|net)\b",
     "a link to something private": r"nuclear-option-modpack|claude\.ai/",
 }
-# The fonts' licences name their makers, this file its own patterns.
-EXEMPT = re.compile(r"(?:^|/)OFL-\w+\.txt$|^tests/check_public\.py$|^tools/pack-guide/build\.py$")
+# The fonts' licences name their makers, this file its own patterns. The recorder looks for passwords, and its tests make some up.
+EXEMPT = re.compile(r"(?:^|/)OFL-\w+\.txt$|^tests/check_public\.py$|^tools/pack-guide/build\.py$|^pack/capture\.py$|^pack/tests/")
 
 
 def main():

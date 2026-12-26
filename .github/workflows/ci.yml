@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check that everything here may be public
         run: python3 tests/check_public.py
+      - name: Record made-up mod files
+        run: python3 pack/tests/test_record.py
       - name: Check the missions
         run: python3 tests/check_mission.py
       - name: Check that the pack guide matches the balance tables
@@ -42,3 +44,27 @@ jobs:
         run: dotnet run --project src/smooth-frames/check
       - name: Show the loading panel
         run: dotnet run --project src/fast-start/check/panel
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      # Windows PowerShell 5.1 is what players have.
+      - name: Record, pack and install a made-up game
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File pack\tests\roundtrip.ps1
+      - name: Fetch the installer the way a pack does
+        shell: powershell
+        env:
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          $pack = Join-Path $env:RUNNER_TEMP 'pack'
+          $null = New-Item -ItemType Directory -Path "$pack\tools"
+          Copy-Item pack\start.ps1 "$pack\tools"
+          $manifest = @{ public = @{ repo = $env:GITHUB_REPOSITORY; commit = $env:COMMIT } } | ConvertTo-Json
+          [IO.File]::WriteAllText("$pack\manifest.json", $manifest)
+          powershell -NoProfile -ExecutionPolicy Bypass -File "$pack\tools\start.ps1" fetch
+          $got = Get-ChildItem "$pack\dist" -Directory
+          foreach ($file in 'pack\install.ps1', 'missions\parts.py') {
+            if (-not (Test-Path -LiteralPath (Join-Path $got.FullName $file))) { throw "$file wasn't fetched" }
+          }

@@ -10,6 +10,7 @@ hidden-aircraft
 huntsman-fixes
 ka50-fixes
 legacy-mod-compat
+livelier-sea
 macmillan-compat
 modpack-balance
 rapid-dragon
@@ -19,4 +20,5 @@ startup-notices
 stonehenge-duel
 submarine-fixes
 takeoff-music
+tsunami
 vanilla-markers

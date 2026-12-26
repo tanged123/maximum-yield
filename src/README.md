@@ -21,6 +21,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `ship-damage` | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns ([details](ship-damage/README.md)) |
 | `submarine-fixes` | Gives a mission's submarines a crew, and later aircraft their sonobuoys and torpedoes ([details](submarine-fixes/README.md)) |
 | `undertow-compat` | Joins Undertow and the Submarine Pack: one sonar picture, shared weapons, and nobody sails a submarine ([details](undertow-compat/README.md)) |
+| `undertow-models` | Smoother models and finer paint for Undertow's weapons, aircraft and submarines ([details](undertow-models/README.md)) |
 | `hidden-aircraft` | Leaves the aircraft variants that this modpack cuts out of the hangar ([details](hidden-aircraft/README.md)) |
 | `airfield-limits` | Keeps modded aircraft out of airfields that are too small for them, and land-based ones off ships ([details](airfield-limits/README.md)) |
 | `takeoff-music` | Chooses the takeoff music per aircraft ([details](takeoff-music/README.md)) |

@@ -2,6 +2,7 @@
 // load and round shading. run.sh stubs Unity's native calls first, so the looks themselves can only be seen in the game.
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -42,6 +43,7 @@ internal static class Check
         Fits("weapons", harmony => Stores.Install(harmony, undertow, models));
         Fits("parachutes and sonobuoys", harmony => Small.Install(harmony, undertow));
         Fits("aircraft", harmony => Airframes.Install(harmony, undertow, models));
+        Fits("submarines", harmony => Boats.Install(harmony, undertow, models));
 
         ModelFile small = ModelFile.Read(typeof(Plugin).Assembly.GetManifestResourceStream("small.bin"));
         foreach (string shape in new[] { "Canopy", "Lines", "Drogue", "Buoy Canister", "Buoy Collar", "Buoy Cap", "Buoy Aerial", "Buoy Transducer" })
@@ -53,11 +55,22 @@ internal static class Check
         That(Stores.Split("Undertow.StoreArt.st_lt324_albedo.png", out string id, out string sheet) && id == "st_lt324" && sheet == "colour", "the mod's picture names are understood");
         That(!Stores.Split("Undertow.StoreArt.st_lt324_icon.png", out _, out _), "and other pictures are left alone");
         Weapons(undertow, models);
-        foreach (string file in Directory.GetFiles(Path.Combine(models, "aircraft"), "*.utrefit")) Aircraft(undertow, file, Path.Combine(theirs, Path.GetFileName(file)));
+        foreach (string file in Directory.GetFiles(Path.Combine(models, "aircraft"), "*.utrefit")) Hull(undertow, file, Path.Combine(theirs, Path.GetFileName(file)), false);
+        string[] boats = Directory.GetFiles(Path.Combine(models, "boats"), "*.utrefit");
+        That(boats.Length == 4, "there are four submarines");
+        foreach (string file in boats)
+        {
+            string boat = Path.GetFileNameWithoutExtension(file);
+            ModelFile paint = Hull(undertow, file, Path.Combine(theirs, Path.GetFileName(file)), true);
+            That(paint.Shapes.TryGetValue(Boats.BadgePlaces, out ModelFile.Shape badge) && badge.Points.Length == Boats.BadgeParts.Length, boat + ": the badges have their places");
+            string[] lids = Lids(undertow, boat);
+            That(lids.Length > 0 && lids.All(l => paint.Shapes.TryGetValue(Boats.Lid + l, out ModelFile.Shape way) && way.Points.Length == 3), $"{boat}: all {lids.Length} torpedo tubes know how to open");
+            BrokenBoat(undertow, boat, Path.Combine(models, "boats"), theirs);
+        }
     }
 
     /// <summary>Undertow must read our file through its own loader, and find the same parts, pivots and materials as in its own.</summary>
-    private static void Aircraft(Assembly undertow, string ours, string theirs)
+    private static ModelFile Hull(Assembly undertow, string ours, string theirs, bool boat)
     {
         string name = Path.GetFileNameWithoutExtension(ours);
         Type refit = undertow.GetType("Undertow.Content.RuntimeMeshRefit", true);
@@ -76,8 +89,10 @@ internal static class Check
         float grown = 0f;
         string where = "";
         for (int i = 0; i < a.Length && get(a[i], "Lod").Equals((byte)0); i++)
+        {
+            if (((Vector3[])get(a[i], "Positions")).Length == 3) continue;       // painted now, so only a speck is left
             for (int side = -1; side <= 1; side += 2)
-                for (int axis = 0; axis < 3; axis++)
+                for (int axis = 0; axis < (boat ? 2 : 3); axis++)        // a sail's round foot is much longer
                 {
                     string part = (string)get(a[i], "Part");                    // a wing's root may reach further into the hull
                     if (axis == 0 && (part.EndsWith("_L") && side > 0 || part.EndsWith("_R") && side < 0)) continue;
@@ -86,12 +101,52 @@ internal static class Check
                     grown = d;
                     where = label(a[i]);
                 }
-        That(grown < .3f, $"{name}: no part's outline moved more than {grown:0.00} m ({where})");
+        }
+        That(grown < (boat ? 1.5f : .3f), $"{name}: no part's outline moved more than {grown:0.00} m ({where})");
         That(a.All(e => ((Vector3[])get(e, "Normals")).All(n => Math.Abs(n.x * n.x + n.y * n.y + n.z * n.z - 1f) < .02f)), name + ": all normals have length 1");
-        That(a.All(e => ((Vector2[])get(e, "Uv")).All(u => u.x >= -.001f && u.x <= 1.001f && u.y >= -.001f && u.y <= 1.001f)), name + ": all paint lies on the sheet");
+        Func<object, IEnumerable<Vector2>> onSheet = e =>
+        {
+            var uv = (Vector2[])get(e, "Uv");
+            var names = (string[])get(e, "Materials");
+            var triangles = (int[][])get(e, "Triangles");
+            return boat ? names.Zip(triangles, (n, t) => n.EndsWith("_Skin") ? t.Select(i => uv[i]) : new Vector2[0]).SelectMany(u => u) : uv;
+        };
+        That(a.All(e => onSheet(e).All(u => u.x >= -.001f && u.x <= 1.001f && u.y >= -.001f && u.y <= 1.001f)), name + ": all paint lies on the sheet");
         ModelFile file;
         using (FileStream paint = File.OpenRead(Path.ChangeExtension(ours, ".bin"))) file = ModelFile.Read(paint);
-        That(HasSheets(file, "") && file.Shapes.Count > 0 && file.Shapes.Values.All(Sound), name + ": its paint and windows are complete");
+        That(HasSheets(file, "") && file.Shapes.Count > 0 && file.Shapes.Values.All(Sound), name + ": its paint and other shapes are complete");
+        return file;
+    }
+
+    /// <summary>The names of the lids that slide, from Undertow's own list.</summary>
+    private static string[] Lids(Assembly undertow, string boat)
+    {
+        object all = undertow.GetType("Undertow.Content.BoatFittings", true).GetMethod("ReadCatalogue", Hidden).Invoke(null, null);
+        Func<object, string, object> item = (thing, key) => thing.GetType().GetProperty("Item", new[] { typeof(object) }).GetValue(thing, new object[] { key });
+        return ((IEnumerable)item(item(all, boat), "doors")).Cast<object>().Where(d => item(d, "inset") != null).Select(d => item(d, "name").ToString()).Distinct().ToArray();
+    }
+
+    /// <summary>Undertow must read the pieces of a broken boat through its own loader, and find each piece by its name.</summary>
+    private static void BrokenBoat(Assembly undertow, string boat, string ours, string theirs)
+    {
+        Type loader = undertow.GetType("Undertow.Boss.K99BGlbLoader", true);
+        MethodInfo decode = loader.GetMethod("Decode", Hidden);
+        ConstructorInfo open = loader.GetConstructor(Hidden, null, new[] { typeof(string), typeof(bool), typeof(string) }, null);
+        Func<object, string, object> get = (thing, field) => thing.GetType().GetField(field, Hidden).GetValue(thing);
+        string file = boat + "_BattleDamage_v058.glb";
+        object made = open.Invoke(new object[] { ours, true, file }), old = open.Invoke(new object[] { theirs, true, file });
+        var names = (string[])get(made, "Names");
+        That(names.OrderBy(n => n).SequenceEqual(((string[])get(old, "Names")).OrderBy(n => n)), boat + ": it breaks into the same " + names.Length + " pieces");
+        Func<object, string, IEnumerable> list = (thing, key) => (IEnumerable)thing.GetType().GetProperty("Item", new[] { typeof(string) }).GetValue(thing, new object[] { key });
+        bool sound = true;
+        foreach (object mesh in list(get(made, "G"), "meshes"))
+        {
+            object piece = decode.Invoke(made, new[] { mesh });
+            var normals = (List<Vector3>)get(piece, "Normals");
+            sound &= normals.Count > 0 && normals.All(n => Math.Abs(n.x * n.x + n.y * n.y + n.z * n.z - 1f) < .02f);
+        }
+        That(sound, boat + ": Undertow reads every piece");
+        That(list(get(made, "G"), "materials").Cast<object>().Count(m => m.ToString().Contains("\"" + boat + "_Skin\"")) == 1, boat + ": the pieces have the painted material");
     }
 
     private static float Reach(Vector3[] points, int axis, int side) => points.Max(p => side * (axis == 0 ? p.x : axis == 1 ? p.y : p.z));

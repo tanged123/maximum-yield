@@ -13,7 +13,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `huntsman-fixes` | Fixes for the FR-80, with a note for its author |
 | `ka50-fixes` | Gives the Ka-50 the same stock and hangars as other helicopters, keeps the computer from launching it, stands it on its wheels in the hangar view, gives it a helicopter's sounds, and makes its textures smaller ([details](ka50-fixes/README.md)) |
 | `cockpit-glass` | Makes the canopies of the Kukri and J-36 see-through again from the pilot's seat ([details](cockpit-glass/README.md)) |
-| `carrier-fixes` | Stops landing gear collapsing on modded carriers, and the F-35A's hook sparking ([details](carrier-fixes/README.md)) |
+| `carrier-fixes` | Stops landing gear collapsing on modded carriers, and tail hooks sparking ([details](carrier-fixes/README.md)) |
 | `modpack-balance` | Corrects stats that mods copied from vanilla and limits modded weapons to aircraft they fit, with settings ([details](modpack-balance/README.md)) |
 | `ace-tiers` | Makes the tier of an enemy ace squadron decide its jets and weapons ([details](ace-tiers/README.md)) |
 | `startup-notices` | Removes the causes of two Blueprinter messages at startup ([details](startup-notices/README.md)) |
@@ -26,6 +26,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `undertow-models` | Smoother models and finer paint for Undertow's weapons, aircraft and submarines ([details](undertow-models/README.md)) |
 | `hidden-aircraft` | Leaves the aircraft variants that this modpack cuts out of the hangar ([details](hidden-aircraft/README.md)) |
 | `airfield-limits` | Keeps modded aircraft out of airfields that are too small for them, and land-based ones off ships ([details](airfield-limits/README.md)) |
+| `ground-traffic` | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam ([details](ground-traffic/README.md)) |
 | `livery-pack` | More liveries: installs the ones made or picked for the pack, and can subscribe to 83 from the Workshop ([details](livery-pack/README.md)) |
 | `takeoff-music` | Chooses the takeoff music per aircraft ([details](takeoff-music/README.md)) |
 | `vanilla-markers` | Gives modded units the game's own markers on the HUD and the map ([details](vanilla-markers/README.md)) |

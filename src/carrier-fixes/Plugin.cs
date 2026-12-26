@@ -8,7 +8,7 @@ using HarmonyLib;
 namespace CarrierFixes;
 
 /// <summary>Carrier handling fixes for modded ships and jets that leave their authors' files untouched.</summary>
-[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.3.1")]
+[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.4.0")]
 [BepInDependency("Aryx_NavalInterceptor1", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("vector2080.fs12", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("reasonix.j20.single-dll", BepInDependency.DependencyFlags.SoftDependency)]
@@ -20,6 +20,7 @@ public sealed class Plugin : BaseUnityPlugin
     internal static ConfigEntry<bool> WholeF35Outside;
     internal static ConfigEntry<bool> StrongerJ36Gear;
     internal static ConfigEntry<bool> HoldJointsWhenFar;
+    internal static ConfigEntry<bool> RestStowedHook;
     internal static ConfigEntry<bool> LogGearBreaks;
 
     private void Awake()
@@ -34,6 +35,8 @@ public sealed class Plugin : BaseUnityPlugin
             "Lets the J-36's landing gear compress 0.4 m before it breaks, instead of 0.2 m, so it survives touchdowns as hard as the game's own jets do. Applies to aircraft that spawn after the change.");
         HoldJointsWhenFar = Config.Bind("Cutscenes", "Keep aircraft whole while the camera is far away", true,
             "Stops undamaged parts breaking off aircraft more than 22 km from the camera, such as yours during the Aces High intro and the aces just after it. Hits still break parts.");
+        RestStowedHook = Config.Bind("Tail hook", "Stop raised hooks sparking", true,
+            "Stops a tail hook that is up from throwing sparks while its aircraft taxis.");
         LogGearBreaks = Config.Bind("Log", "Log broken landing gear", true,
             "Writes one line when a wheel of your own aircraft breaks, saying what it was standing on.");
 
@@ -46,6 +49,7 @@ public sealed class Plugin : BaseUnityPlugin
         Patch(typeof(LandingGear), nameof(LandingGear), "BreakWheel", typeof(GearLog), prefix: nameof(GearLog.BeforeBreak));
         Patch(typeof(LandingGear), nameof(LandingGear), "Awake", typeof(GearLimit), postfix: nameof(GearLimit.AfterAwake));
         Patch(typeof(Aircraft), nameof(Aircraft), "LocalSimFixedUpdate", typeof(JointHold), postfix: nameof(JointHold.AfterLocalSimStep));
+        Patch(typeof(TailHook), nameof(TailHook), "FixedUpdate", typeof(StowedHook), postfix: nameof(StowedHook.AfterStep));
         Patch(typeof(AeroPart), nameof(AeroPart), "ApplyDamage", typeof(JointHold), postfix: nameof(JointHold.AfterDamage));
         Patch(AccessTools.TypeByName("Aryx_NavalInterceptor1.AryxAircraftCatapult"), "Aryx catapult", "Start",
             typeof(CatapultBox), postfix: nameof(CatapultBox.AfterStart));

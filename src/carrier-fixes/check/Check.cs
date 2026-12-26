@@ -67,6 +67,7 @@ internal static class Check
         Plugin.WholeF35Outside = config.Bind("a", "f", true);
         Plugin.StrongerJ36Gear = config.Bind("a", "d", true);
         Plugin.HoldJointsWhenFar = config.Bind("a", "e", true);
+        Plugin.RestStowedHook = config.Bind("a", "g", true);
         Plugin.LogGearBreaks = config.Bind("a", "c", true);
         FakeUnity();
         Plugin.Apply(new Harmony("check.fixes"), log);
@@ -77,6 +78,12 @@ internal static class Check
         That(HookAfter(1, 0f, 0f) > 0.9f, "setting off: hook starts down, as the mod's author made it");
         Plugin.HookUpOnDeck.Value = true;
         That(HookAfter(200, 100f, 70f) == 1f, "F-35A flying with gear down: hook comes down");
+
+        That(!RestsAfter(false, 0.3f) && !RestsAfter(true, 0f), "a tail hook on its way up or down keeps moving");
+        That(RestsAfter(false, -0.08f), "one that the ground pushed past its raised position rests");
+        Plugin.RestStowedHook.Value = false;
+        That(!RestsAfter(false, -0.08f), "setting off: it never does");
+        Plugin.RestStowedHook.Value = true;
 
         That(LimitAfterAwake("Eroge_J36_Yulong", 0.19f) == 0.4f, "J-36: gear limit raised");
         That(LimitAfterAwake("Eroge_J36_Yulong", 0.6f) == 0.6f, "J-36: a higher limit is kept");
@@ -166,6 +173,15 @@ internal static class Check
         return (float)AccessTools.Field(type, "hookDown").GetValue(driver);
     }
 
+    /// <summary>Whether a tail hook is all the way up and no longer looks for the ground.</summary>
+    private static bool RestsAfter(bool deployed, float amount)
+    {
+        var hook = (TailHook)FormatterServices.GetUninitializedObject(typeof(TailHook));
+        Enabled.Add(hook);
+        StowedHook.AfterStep(hook, deployed, ref amount);
+        return amount == 0f && !hook.enabled;
+    }
+
     private static float LimitAfterAwake(string key, float limit)
     {
         var jet = (Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft));
@@ -191,6 +207,8 @@ internal static class Check
         Action<MethodInfo, string> Fake = (target, with) => harmony.Patch(target, new HarmonyMethod(typeof(Check), with));
         Fake(AccessTools.PropertyGetter(typeof(Collider), "enabled"), nameof(GetEnabled));
         Fake(AccessTools.PropertySetter(typeof(Collider), "enabled"), nameof(SetEnabled));
+        Fake(AccessTools.PropertyGetter(typeof(Behaviour), "enabled"), nameof(GetEnabled));
+        Fake(AccessTools.PropertySetter(typeof(Behaviour), "enabled"), nameof(SetEnabled));
         Fake(AccessTools.PropertyGetter(typeof(Renderer), "enabled"), nameof(GetEnabled));
         Fake(AccessTools.PropertySetter(typeof(Renderer), "enabled"), nameof(SetEnabled));
         Fake(AccessTools.PropertyGetter(typeof(Collider), "isTrigger"), nameof(GetTrigger));

@@ -22,7 +22,7 @@ internal sealed class GearView : MonoBehaviour
     private static Picture colour, gloss;
 
     private static readonly AccessTools.FieldRef<LandingGear, float>
-        compression = AccessTools.FieldRefAccess<LandingGear, float>("compressionDistance"), travel = AccessTools.FieldRefAccess<LandingGear, float>("suspensionTravel"),
+        compression = AccessTools.FieldRefAccess<LandingGear, float>("compressionDistance"),
         speed = AccessTools.FieldRefAccess<LandingGear, float>("wheelSpeed"), radius = AccessTools.FieldRefAccess<LandingGear, float>("wheelRadius");
     private static readonly AccessTools.FieldRef<Aircraft, float> duration = AccessTools.FieldRefAccess<Aircraft, float>("gearTransitionDuration");
 
@@ -32,7 +32,7 @@ internal sealed class GearView : MonoBehaviour
         internal string Contact;
         internal LandingGear Gear;
         internal bool Broken;
-        internal float Press, Spin;
+        internal float Rise, Spin;
         internal readonly List<(string part, Transform shape)> Moving = new List<(string, Transform)>();
     }
 
@@ -175,7 +175,7 @@ internal sealed class GearView : MonoBehaviour
             Measure(leg, seconds);
             foreach ((string part, Transform shape) in leg.Moving)
             {
-                Place place = GearPose.Of(part, folded, leg.Press, leg.Spin);
+                Place place = GearPose.Of(part, folded, leg.Rise, leg.Spin);
                 shape.localPosition = place.At;
                 shape.localRotation = place.Turn;
                 shape.localScale = place.Size;
@@ -184,7 +184,7 @@ internal sealed class GearView : MonoBehaviour
         placed = state != LandingGear.GearState.Uninitialized;
     }
 
-    /// <summary>How far the wheel's arm is pressed in, and how far the wheel has turned.</summary>
+    /// <summary>How far the ground pushes the wheel up, and how far the wheel has turned.</summary>
     private void Measure(Leg leg, float seconds)
     {
         if (leg.Broken) return;
@@ -200,8 +200,8 @@ internal sealed class GearView : MonoBehaviour
             }
             leg.Gear.onGearBreak += _ => Break(leg);
         }
-        float press = travel(leg.Gear) > 0f ? Mathf.Clamp01(compression(leg.Gear) / travel(leg.Gear)) : 0f;
-        leg.Press = press * (1f - GearPose.Soft(folded / .15f));
+        // The aircraft comes down by as much as the game presses the spring in, so the wheel has to come up by as much.
+        leg.Rise = compression(leg.Gear) * (1f - GearPose.Soft(folded / .15f));
         if (radius(leg.Gear) > 0f) leg.Spin = (leg.Spin + speed(leg.Gear) / radius(leg.Gear) * Mathf.Rad2Deg * seconds) % 360f;
     }
 

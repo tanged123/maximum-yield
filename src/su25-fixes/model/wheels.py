@@ -2,7 +2,7 @@
 import numpy as np
 TURN=8      # wheels repeat eight times round, so one eighth is modelled and painted
 def lathe(prof,n,whole=False):
-    """prof: list of (x,r,smoothgroup)"""
+    """prof: list of (x,r,smoothgroup). A profile that runs towards +x is lit from outside, one towards -x from inside."""
     P=[];N=[];U=[];T=[]; prof=np.array(prof,float); s=0; L=np.r_[0,np.cumsum(np.hypot(*np.diff(prof[:,:2],axis=0).T))]; L/=L[-1]
     n=n if whole else n//TURN; a=np.linspace(0,2*np.pi/(1 if whole else TURN),n+1)
     g=prof[:,2]; segs=[]; i=0
@@ -31,14 +31,14 @@ def tyre(R,w,rim,n=56):
     for c in(.42,0,-.42):
         e=.022*h/.2; pr+=[(c*h+e,R-.004*abs(c)*2,1),(c*h+e*.7,R-.013,1),(c*h-e*.7,R-.013,1),(c*h-e,R-.004*abs(c)*2,1)]
     pr+=[(-x,r,0) for x,r in side[::-1]]
-    return lathe(pr,n)
+    return lathe(pr[::-1],n)            # towards +x, so that the outside is the lit side
 def join(parts):
     k=0;P=[];N=[];U=[];T=[]
     for p,n,u,t in parts: P.append(p);N.append(n);U.append(u);T.append(t+k);k+=len(p)
     return np.concatenate(P),np.concatenate(N),np.concatenate(U),np.concatenate(T)
 def bolts(x,r,size,h,turn=.5):
     """a hexagon head in every eighth, standing out along +x from the plane x"""
-    a=2*np.pi*turn/TURN; p,nn,u,t=lathe([(x+h,0,1),(x+h,size*.98,1),(x,size,1)],6,True); return p+[0,r*np.cos(a),r*np.sin(a)],nn,u,t
+    a=2*np.pi*turn/TURN; p,nn,u,t=lathe([(x,size,1),(x+h,size*.98,1),(x+h,0,1)],6,True); return p+[0,r*np.cos(a),r*np.sin(a)],nn,u,t
 def hub(rim,w,face,cap):
     """one side of a wheel, outboard = +x. rim: its radius, w: half the width at the rim, face: depth of the disc"""
     r=rim; f=w-face

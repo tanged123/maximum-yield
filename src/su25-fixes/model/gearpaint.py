@@ -30,8 +30,13 @@ streak=np.clip((n2-.63)*5,0,1)*np.clip(1.1-ao,0,1)*paint*.5; col=mix(col,lin('24
 # bare metal on the edges and in a few chips
 wear=np.clip(((1-edge)-.10)*7,0,1)*np.clip((fine-.40)*6,0,1); chip=np.clip((n3-.80)*14,0,1)*np.clip((n1-.5)*5,0,1); w=np.maximum(wear,chip)*paint*(kind!=5)*.85
 col=mix(col,lin('a8a9a8'),w); me=np.maximum(me,w*.9); gl=gl+(.62-gl)*w
-# dusty rubber, darker in the grooves
-col=np.where(tyre[...,None],mix(col,lin('4a463f'),np.clip(.30*n1+.35*(n2-.3)+.15*(n3-.5),0,.5)),col)
+# rubber: a scrubbed, dusty tread, and moulded rings and fine ribs on the side walls
+nose=pos[...,2]>1; mid=np.where(nose[...,None],np.array([-.055,-1.434,2.874],'f4'),np.array([-1.248,-1.3,-.63],'f4')); q=pos-mid; r=np.hypot(q[...,1],q[...,2]); R=np.where(nose,.320,.449); rim=np.where(nose,.165,.235)
+up=np.clip((r-rim)/(R-rim),0,1); turn=np.arctan2(q[...,1],q[...,2]); tread=np.clip((up-.86)*14,0,1); ring=lambda at,w:np.exp(-((up-at)/w)**2)
+light=.9*ring(.10,.014)+.7*ring(.17,.010)+.9*ring(.47,.012)+.6*ring(.53,.010)+.8*ring(.80,.014); dark=ring(.135,.012)+ring(.50,.012)+.8*ring(.83,.012)
+ribs=(.5+.5*np.cos(turn*8*np.where(nose,14,20)))*np.clip((up-.56)*20,0,1)*np.clip((.77-up)*20,0,1)
+rubber=mix(col,lin('55514a'),np.clip(.10+.30*n1+.30*(n2-.3)+.15*(n3-.5)+.30*tread*(.6+.8*n3),0,.75)); rubber=mix(rubber,lin('77736b'),np.clip(.42*light+.16*ribs,0,.6)); rubber*=(1-.55*np.clip(dark,0,1))[...,None]
+col=np.where(tyre[...,None],rubber,col); gl=np.where(tyre,.30-.14*tread+.10*light,gl)
 col*=(.35+.65*np.clip(ao*1.25,0,1)**.8)[...,None]; gl*=.6+.4*np.clip(ao*1.5,0,1)
 s=lambda a:(np.clip(a,0,1)*255+.5).astype('u1')
 Image.fromarray(s(np.clip(col,0,1)**(1/2.2))).save(D+'gear_b.png',compress_level=1); q=np.zeros((S,S,4),'u1'); q[...,0]=q[...,1]=q[...,2]=s(me); q[...,3]=s(gl); Image.fromarray(q,'RGBA').save(D+'gear_m.png',compress_level=1)

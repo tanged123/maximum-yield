@@ -77,9 +77,22 @@ internal static class Check
                 if (face.magnitude > 1e-9f && Vector3.Dot(face / face.magnitude, model.Normals[model.Faces[i]] + model.Normals[model.Faces[i + 1]] + model.Normals[model.Faces[i + 2]]) < -.3f) wrong++;
             }
             bool numbers = model.Points.Concat(model.Normals).All(v => !float.IsNaN(v.x + v.y + v.z) && v.magnitude < 12f) && model.Places.All(p => p.x > -.01f && p.x < 1.01f && p.y > -.01f && p.y < 1.01f);
+            // A wheel's faces also have to look away from the middle of the tyre's own ring. If both they and their normals were turned
+            // round, the check above would not notice, and the game would draw the tyre inside out.
+            if (model.Part.EndsWith("heel", StringComparison.Ordinal) && model.Name.StartsWith("Wheel", StringComparison.Ordinal)) That(Volume(model) > 0f, $"{model.Name}: the outside of the tyre faces out");
             // The mod has a few faces of its own that are turned the wrong way.
             That(whole && numbers && wrong <= total / 50, $"{model.Name}: {total} whole faces, {wrong} look away from their lit side");
         }
+    }
+
+    /// <summary>Above zero if a shape's faces, seen from outside, run the way that Unity draws (clockwise). A tyre is open only towards its hub.</summary>
+    private static float Volume(Data.Model model)
+    {
+        Vector3 middle = model.Points.Aggregate(Vector3.zero, (sum, p) => sum + p) / model.Points.Length;
+        float volume = 0f;
+        for (int i = 0; i < model.Faces.Length; i += 3)
+            volume += Vector3.Dot(model.Points[model.Faces[i]] - middle, Vector3.Cross(model.Points[model.Faces[i + 1]] - middle, model.Points[model.Faces[i + 2]] - middle));
+        return volume;
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -114,6 +127,17 @@ internal static class Check
                 for (int p = 0; p < model.Points.Length; p += 7) jump = Math.Max(jump, Vector3.Distance(now.Point(model.Points[p]), next.Point(model.Points[p])));
             }
         That(jump < .035f, $"no part jumps: the most in a 400th of the way is {jump * 1000f:0} mm");
+        // The lowest point of a tyre on the ground, with nothing in the racks, full racks and a hard landing.
+        foreach (Data.Model model in Data.ReadModels(Data.Unpack("gear.bin")).Where(m => m.Name.StartsWith("Wheel", StringComparison.Ordinal) && m.Part.EndsWith("heel", StringComparison.Ordinal)))
+        {
+            float ground = model.Part == "wheel" ? -1.0521f - .70f : -1.0072f - .75f, worst = 0f;       // where the game's spring ends without load
+            foreach (float rise in new[] { 0f, .05f, .10f, .15f, .25f })
+            {
+                Place place = GearPose.Of(model.Part, 0f, rise, 0f);
+                worst = Math.Max(worst, Math.Abs(model.Points.Min(p => place.Point(p).y) - ground - rise));
+            }
+            That(worst < .01f, $"{model.Name}: the tyre stands on the ground under any load, within {worst * 1000f:0} mm");
+        }
         That(Vector3.Distance(GearPose.Of("noseWheel", 0f, 0f, 90f).Point(GearPose.NoseWheelCentre), GearPose.NoseWheelCentre) < 1e-4f, "a wheel turns about its middle");
     }
 
@@ -173,6 +197,13 @@ internal static class Check
         That(Fakes.Of(hull)["_Livery"] == own.Texture && Fakes.Of(shared)["_Livery"] == own.Texture, "on parts that wear it and on new ones");
         That(Fakes.Of(painted)["_Livery"] == workshop && other.Texture == picture, "another livery stays");
         That(new[] { shared, hull, painted }.All(m => Fakes.Of(m)["_Normal"] != null && Fakes.Of(m)["_Metallic"] != null && Fakes.Of(m)["_Normal"] != Fakes.Of(m)["_Metallic"]), "with our relief and gloss under all of them");
+        // The skin starts as a copy of another aircraft's. Whatever is drawn for that one's layout must not stay; its bullet holes fit anywhere.
+        string[] pictures = { "_Basecolor", "_Livery", "_Normal", "_Metallic", "_AO", "_BasecolorDmg", "_NormalDmg" };
+        Material another = Fakes.Paint(theirs), mods = Fakes.Paint(theirs);
+        foreach (string name in pictures) Fakes.Of(another)[name] = workshop;
+        Fakes.Of(mods)["_BaseMap"] = theirs;
+        Material made = Skin.Make(another, mods);
+        That(pictures.Where(name => Fakes.Of(made)[name] == workshop).SequenceEqual(new[] { "_BasecolorDmg", "_NormalDmg" }), "nothing of another aircraft's stays on the skin but its bullet holes");
         LiveryData reloaded = Fakes.Livery("Su25Camouflage");
         Before(reloaded);
         That(reloaded.Texture == own.Texture, "a livery the game loads again gets ours at once");
@@ -218,6 +249,9 @@ internal static class Check
         {
             var harmony = new Harmony("fakes");
             Action<MethodBase, string> fake = (method, with) => harmony.Patch(method, new HarmonyMethod(typeof(Fakes), with));
+            fake(AccessTools.Constructor(typeof(Material), new[] { typeof(Material) }), nameof(Copy));
+            fake(AccessTools.PropertySetter(typeof(UnityEngine.Object), "name"), nameof(Skip));
+            fake(AccessTools.Method(typeof(Skin), "Single"), nameof(Upload));
             fake(AccessTools.PropertyGetter(typeof(Renderer), "sharedMaterial"), nameof(Worn));
             fake(AccessTools.PropertyGetter(typeof(UnityEngine.Object), "name"), nameof(Name));
             fake(AccessTools.Method(typeof(Material), "SetTexture", new[] { typeof(string), typeof(Texture) }), nameof(SetTexture));
@@ -232,6 +266,7 @@ internal static class Check
         private static bool SetTexture(Material __instance, string name, Texture value) { materials[__instance][name] = value; return false; }
         private static bool GetTexture(Material __instance, string name, ref Texture __result) { materials[__instance].TryGetValue(name, out __result); return false; }
         private static bool Upload(ref Texture2D __result) { __result = New<Texture2D>(); return false; }
+        private static bool Copy(Material __instance, Material source) { materials[__instance] = new Dictionary<string, Texture>(materials[source]); return false; }
         private static bool Skip() => false;
 
         private sealed class ByReference : IEqualityComparer<object>

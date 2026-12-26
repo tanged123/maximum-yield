@@ -7,7 +7,7 @@ using HarmonyLib;
 namespace Su25Fixes;
 
 /// <summary>A new skin, finer shapes and a landing gear that folds properly for the Su-25 Frogfoot. The mod's files are not touched.</summary>
-[BepInPlugin(Guid, "Su-25 Fixes", "1.0.0")]
+[BepInPlugin(Guid, "Su-25 Fixes", "1.0.1")]
 [BepInDependency("vladzgrid.su25.flightfix", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

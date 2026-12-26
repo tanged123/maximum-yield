@@ -39,28 +39,38 @@ internal static class GearPose
         BraceEnd = new Vector3(-.957f, -.745f, -.136f), Knee = new Vector3(-.588f, -.501f, -.052f), BraceTop = new Vector3(-.158f, -.173f, .021f),
         JackTop = new Vector3(-.205f, -.174f, .500f), KneeSide = new Vector3(0f, -.25f, 1f), ArmHinge = new Vector3(-.96f, -.91f, -.12f),
         NoseHinge = new Vector3(0f, -.26f, 3.09f), NoseArmHinge = new Vector3(0f, -1.11f, 3.13f),
-        NoseRodTop = new Vector3(-.058f, -.215f, 3.32f), NoseRodEnd = new Vector3(-.058f, -.527f, 3.21f);
+        NoseRodTop = new Vector3(-.058f, -.215f, 3.32f), NoseRodEnd = new Vector3(-.058f, -.527f, 3.21f),
+        DamperTop = new Vector3(-.959f, -.533f, -.543f), DamperEnd = new Vector3(-.959f, -1.103f, -.277f),
+        ShockTop = new Vector3(-.058f, -.802f, 3.247f), ShockEnd = new Vector3(-.058f, -.938f, 3.278f),
+        StayTop = new Vector3(-.0575f, -.913f, 3.077f), StayEnd = new Vector3(-.0575f, -1.089f, 2.8f);
 
     internal static readonly Vector3 NoseWheelCentre = new Vector3(-.055f, -1.434f, 2.874f);
 
-    /// <summary>A part of the left or nose gear. Rods lie along z in their own mesh and are laid between two points.</summary>
-    internal static Place Of(string part, float p, float press, float spin)
+    /// <summary>
+    /// A part of the left or nose gear. rise is how far the ground pushes the wheel up, in metres. Rods lie along z in their own
+    /// mesh and are laid between two points.
+    /// </summary>
+    internal static Place Of(string part, float p, float rise, float spin)
     {
         float l = Between(p, .15f, .80f), n = Ease(Between(p, .17f, .80f));
         switch (part)
         {
             case "static": return Rest;
             case "leg": return Leg(l);
-            case "arm": return Arm(l, press);
-            case "wheel": return Arm(l, press).After(Wheel(WheelCentre, spin, 1f - .07f * Soft(l / .4f)));
+            case "arm": return Arm(l, rise);
+            case "damperRod": return Rod(Leg(l).Point(DamperTop), Arm(l, rise).Point(DamperEnd), true, 1f);
+            case "damperTube": return Rod(Leg(l).Point(DamperTop), Arm(l, rise).Point(DamperEnd), false, 1f);
+            case "wheel": return Arm(l, rise).After(Wheel(WheelCentre, spin, 1f - .07f * Soft(l / .4f)));
             case "ramBody": return Rod(RamTop, Leg(l).Point(RamEnd), true, 1f);
             case "ramRod": return Rod(RamTop, Leg(l).Point(RamEnd), false, 1f);
             case "link1": return Rod(Leg(l).Point(BraceEnd), KneeAt(l), true, 1f);
             case "link2": return Rod(BraceTop, KneeAt(l), true, 1f);
-            case "jack": return Rod(JackTop, KneeAt(l), true, Vector3.Distance(JackTop, KneeAt(l)) / Vector3.Distance(JackTop, Knee));
+            case "jack": return Stretched(JackTop, KneeAt(l), Vector3.Distance(JackTop, Knee));
             case "noseLeg": return NoseLeg(n);
-            case "noseArm": return NoseArm(n, press);
-            case "noseWheel": return NoseArm(n, press).After(Wheel(NoseWheelCentre, spin, 1f));
+            case "noseArm": return NoseArm(n, rise);
+            case "noseShock": return Stretched(NoseLeg(n).Point(ShockTop), NoseArm(n, rise).Point(ShockEnd), Vector3.Distance(ShockTop, ShockEnd));
+            case "noseStay": return Stretched(NoseLeg(n).Point(StayTop), NoseArm(n, rise).Point(StayEnd), Vector3.Distance(StayTop, StayEnd));
+            case "noseWheel": return NoseArm(n, rise).After(Wheel(NoseWheelCentre, spin, 1f));
             case "noseRodTop": return Rod(NoseRodTop, NoseLeg(n).Point(NoseRodEnd), true, 1f);
             case "noseRodLow": return Rod(NoseRodTop, NoseLeg(n).Point(NoseRodEnd), false, 1f);
         }
@@ -84,11 +94,18 @@ internal static class GearPose
         return new Place(turn.At + new Vector3(.03f * Soft((l - .05f) / .35f), 0f, 0f), turn.Turn, Vector3.one);
     }
 
-    private static Place Arm(float l, float press) => Leg(l).After(Place.About(Turn(Vector3.right, 20f * press), ArmHinge));
+    private static Place Arm(float l, float rise) => Leg(l).After(Place.About(Turn(Vector3.right, Lift(rise, ArmHinge, WheelCentre)), ArmHinge));
 
     private static Place NoseLeg(float n) => Place.About(Turn(Vector3.left, -100f * n), NoseHinge);
 
-    private static Place NoseArm(float n, float press) => NoseLeg(n).After(Place.About(Turn(Vector3.right, 30f * press), NoseArmHinge));
+    private static Place NoseArm(float n, float rise) => NoseLeg(n).After(Place.About(Turn(Vector3.right, Lift(rise, NoseArmHinge, NoseWheelCentre)), NoseArmHinge));
+
+    /// <summary>How many degrees an arm turns to raise its wheel by so many metres.</summary>
+    private static float Lift(float rise, Vector3 hinge, Vector3 wheel)
+    {
+        float y = hinge.y - wheel.y, z = hinge.z - wheel.z, below = y / Mathf.Sqrt(y * y + z * z);
+        return (Mathf.Asin(below) - Mathf.Asin(Mathf.Clamp(below - rise / Mathf.Sqrt(y * y + z * z), -1f, 1f))) * Mathf.Rad2Deg;
+    }
 
     /// <summary>A tyre without load is a little smaller, which lets it through the opening.</summary>
     private static Place Wheel(Vector3 centre, float spin, float size)
@@ -113,6 +130,8 @@ internal static class GearPose
 
     /// <summary>A rod from a towards b. Its mesh starts at a, or ends at b.</summary>
     private static Place Rod(Vector3 a, Vector3 b, bool startsAtA, float stretch) => new Place(startsAtA ? a : b, Along(b - a), new Vector3(1f, 1f, stretch));
+
+    private static Place Stretched(Vector3 a, Vector3 b, float length) => Rod(a, b, true, Vector3.Distance(a, b) / length);
 
     /// <summary>Turns z along the rod and keeps the rod's x as near to the aircraft's x as it goes. model/export.py lays the meshes out the same way.</summary>
     internal static Quaternion Along(Vector3 direction)

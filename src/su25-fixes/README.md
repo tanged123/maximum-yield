@@ -19,8 +19,12 @@ them, so that liveries and damage reach them. It changes the picture of the mod'
 others alone. The pictures are unpacked in the background and handed to the graphics card one a frame. They take about 57 MB of
 graphics memory, and only once a Su-25 has appeared.
 
+That material is a copy of another aircraft's, so every picture drawn for that aircraft's layout is replaced, its baked shading
+(`_AO`) with plain white. Left in place, it blackens the skin wherever the sun doesn't reach.
+
 New shapes go into the mod's own parts, by name. The mod's landing gear is hidden and ours drawn in its place. It reads the state,
-wheel spin and spring travel from the game's landing gear, so how the aircraft rolls and lands stays the same.
+wheel spin and spring travel from the game's landing gear, so how the aircraft rolls and lands stays the same. The legs' arms turn
+until each wheel has come up by as much as the aircraft has come down, so the tyres stand on the ground with any load.
 
 `BepInEx/LogOutput.log` says `Su-25 shapes`, `Su-25 landing gear` and `Su-25 skin` for the first Su-25. If a new version of the
 mod or the game doesn't fit, a warning says which part stopped, and the mod's own look stays.
@@ -40,7 +44,8 @@ check/run.sh <game folder>
 ```
 
 `check/run.sh` runs the plugin outside the game. It checks the packed files, that every shape is whole, that the landing gear
-moves as in `poses.bin` (the movement that `model/hit.py` found free of collisions) and never jumps, and that only the
+moves as in `poses.bin` (the movement that `model/hit.py` found free of collisions) and never jumps, that the
+tyres face outwards and stand on the ground with any load, that no other aircraft's shading is left on the skin, and that only the
 mod's own livery changes. It needs Mono.
 
 ## Make the files again
@@ -56,11 +61,12 @@ python3 posmap.py                      # where on the aircraft each point of the
 python3 skin.py                        # colour, relief and gloss
 python3 gearsheet.py                   # the landing gear's sheet: shade and edges
 python3 gearpaint.py                   # and its paint
-python3 hit.py                         # prints whatever touches while the gear folds: nothing
+python3 hit.py                         # prints whatever touches: nothing while the gear folds, nor on the ground until 17 cm
 python3 export.py ../data              # or some of them: export.py ../data shapes,gear
 ```
 
-`render.py 0 q,nose,gearL look` draws the aircraft from a few sides to judge it without the game. `newgear.py` holds the landing
+`render.py 0 q,nose,gearL look` draws the aircraft from a few sides to judge it without the game. Like the game it
+shows a face only from its lit side, and `SHADE=1` takes the sun away; judge every new look in both. `newgear.py` holds the landing
 gear's movement, `GearPose.cs` the same for the game: change both, and `check/run.sh` compares them.
 
 ## Credit and licence

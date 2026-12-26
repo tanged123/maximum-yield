@@ -42,20 +42,25 @@ def doors(p):
     return dict(front=o,back=back)
 H={'GearDoorFrontLeft':((-.42,-.73,.27),(.053,.071,.996),100),'GearDoorUpLeft':((-1.2,-.51,-.36),(-.034,.076,.997),-130),'GearDoorBackLeft':((-.42,-.73,.27),(-.023,-.045,-.999),-1.),
    'GearDoorNoseBack':((.26,-.61,2.7),(.007,-.049,-.999),-90),'GearDoorNoseFront':((.26,-.6,3.04),(0,-.029,-1.),-90)}
+def lift(rise,hinge,wheel):
+    """how many degrees an arm turns to raise its wheel by so many metres"""
+    d=wheel-hinge; R=np.hypot(d[1],d[2]); s=-d[1]/R; return np.degrees(np.arcsin(s)-np.arcsin(np.clip(s-rise/R,-1,1)))
+AH=np.array([-.96,-.91,-.12]); DA,DB=np.array([-.959,-.533,-.543]),np.array([-.959,-1.103,-.277])      # the arm's hinge; the damper's ends on leg and arm
+# comp is how far the ground pushes a wheel up, in metres
 def main_left(p,comp=0.):
-    l=win(p,.15,.80); L=slide(l)@about(legrot(l),PV); I=np.eye(4); C=about(axis((1,0,0),20*comp),np.array([-.96,-.91,-.12])); A=L@C
-    S=about(axis((-1,0,0),20*comp),np.array([-.96,-.04,-.52]))   # as the mod: the damper's body
+    l=win(p,.15,.80); L=slide(l)@about(legrot(l),PV); I=np.eye(4); A=L@about(axis((1,0,0),lift(comp,AH,WC)),AH); da,db=pt(L,DA),pt(A,DB)
     lp=pt(L,L0); j=knee(lp,B0,np.linalg.norm(L0-J0),np.linalg.norm(J0-B0),KH); d=doors(p)
-    M={'leg':L,'arm':A,'damper':L,'static':I,'ramBody':aim(RA,RB,RA,pt(L,RB)),'ramRod':aim(RA,RB,RA,pt(L,RB),at='b'),
+    M={'leg':L,'arm':A,'damperRod':aim(DA,DB,da,db),'damperTube':aim(DA,DB,da,db,at='b'),'static':I,'ramBody':aim(RA,RB,RA,pt(L,RB)),'ramRod':aim(RA,RB,RA,pt(L,RB),at='b'),
        'link1':aim(L0,J0,lp,j),'link2':aim(B0,J0,B0,j),'jack':aim(F0,J0,F0,j,stretch=True),'wheel':A@tuck(l,WC)}
     for n in('GearDoorFrontLeft','GearDoorUpLeft','GearDoorBackLeft'):
         c,a,g=H[n]; M[n]=about(axis(a,g*(d['back'] if 'Back' in n else d['front'])),np.array(c))
     return M
 N0=np.array([0,-.26,3.09]); NC=np.array([0,-1.11,3.13]); NA,NB=np.array([-.058,-.215,3.32]),np.array([-.058,-.527,3.21])
+SA,SB=np.array([-.058,-.802,3.247]),np.array([-.058,-.938,3.278]); FA,FB=np.array([-.0575,-.913,3.077]),np.array([-.0575,-1.089,2.8])      # the shock absorber's and the mudguard stay's ends on leg and arm
 def nose(p,comp=0.):
-    l=ease(win(p,.17,.80)); L=about(axis((-1,0,0),-100*l),N0); C=L@about(axis((1,0,0),30*comp),NC); b=pt(L,NB); I=np.eye(4)
+    l=ease(win(p,.17,.80)); L=about(axis((-1,0,0),-100*l),N0); C=L@about(axis((1,0,0),lift(comp,NC,NW)),NC); b=pt(L,NB); I=np.eye(4)
     o=soft(win(p,0,.20))*(1-soft(win(p,.80,1))); f=1-soft(win(p,.80,1))
-    M={'noseLeg':L,'noseArm':C,'noseWheel':C,'noseRodTop':aim(NA,NB,NA,b),'noseRodLow':aim(NA,NB,NA,b,at='b'),'static':I}
+    M={'noseLeg':L,'noseArm':C,'noseWheel':C,'noseRodTop':aim(NA,NB,NA,b),'noseRodLow':aim(NA,NB,NA,b,at='b'),'noseShock':aim(SA,SB,pt(L,SA),pt(C,SB),stretch=True),'noseStay':aim(FA,FB,pt(L,FA),pt(C,FB),stretch=True),'static':I}
     for n,g in(('GearDoorNoseBack',o),('GearDoorNoseFront',f)):
         c,a,k=H[n]; M[n]=about(axis(a,k*g),np.array(c))
     return M
@@ -80,13 +85,12 @@ def pieces():
     # the nose rod's lower end sits a little higher than in the mod, where it cut through the edge of the belly
     lug=[0,.08,0]
     add('leg','StrutUpLeft',[2,4,5,6,7]); add('static','StrutUpLeft',[0,1,3,8]); add('static','LeverUpLeft')
-    out+=ram(out,add); add('arm','StrutDownLeft'); add('arm','StrutDown1Left'); add('damper','StrutDown2Left'); add('arm','WheelShaftLeft')
+    out+=ram(out,add); add('arm','StrutDownLeft'); add('damperTube','StrutDown1Left'); add('damperRod','StrutDown2Left'); add('arm','WheelShaftLeft')
     add('jack','StrutFrontLeft'); add('link1','StrutMiddle1Left'); add('link2','StrutMiddle2Left')
     for s in('Left','Right'):
         for n in('GearDoorFront','GearDoorUp','GearDoorBack'): add(n+s,n+s,P=P0)
     add('noseLeg','NoseStrutMain',[0,1,2,3,4,7,8]); add('noseLeg','NoseStrutMain',[5,6],d=lug)
-    add('noseRodTop','NoseStrutUp1'); add('noseRodLow','NoseStrutUp2',d=lug); add('noseLeg','NoseStrutDown'); add('noseLeg','WheelShaftStrut')
-    for n in('FenderCarrier',): add('noseLeg',n)
+    add('noseRodTop','NoseStrutUp1'); add('noseRodLow','NoseStrutUp2',d=lug); add('noseLeg','NoseStrutDown'); add('noseShock','WheelShaftStrut'); add('noseStay','FenderCarrier')
     for n in('Fender','WheelShaft'): add('noseArm',n)
     for n in('GearDoorNoseBack','GearDoorNoseFront'): add(n,n,P=P0)
     P,N_,U,T=wheels.whole(wheels.tyre(.449,.392,.235)); out.append(dict(part='wheel',name='WheelLeft',v=P+WC,n=N_,uv=U,t=T,mat='tyre'))

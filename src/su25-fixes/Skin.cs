@@ -73,7 +73,7 @@ internal static class Skin
 
     private static List<Renderer> Listed(UnitPart part) => (damage(part) ??= new DamageMaterial()).renderers;
 
-    private static Material Make(Material game, Material old)
+    internal static Material Make(Material game, Material old)
     {
         var made = new Material(game) { name = "Su-25 Fixes skin" };
         Texture picture = old.GetTexture("_BaseMap");
@@ -82,6 +82,9 @@ internal static class Skin
         // Without a picture the surface would keep the relief of another aircraft, so it is flat and dull until ours is there.
         made.SetTexture("_Normal", Single(Flat));
         made.SetTexture("_Metallic", Single(new Color32(0, 0, 0, 80)));
+        // The game's baked shading is drawn for the layout of the aircraft it came from. Its shadows would lie anywhere on this one,
+        // black wherever the sun doesn't reach, under every livery. Our paint has its own shading, so there is none here.
+        made.SetTexture("_AO", Single(new Color32(255, 255, 255, 255)));
         made.SetFloat("_HitPoints", 100f);
         return made;
     }

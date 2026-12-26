@@ -171,11 +171,12 @@ def promises():
             kind, names = entry.split(":")
             for job in promised:
                 if kind.strip() in promised[job]:
-                    more.setdefault((key, job), set()).update(name.strip() for name in names.split("/"))
+                    more.setdefault((key, job), set()).update(name.strip() for name in re.split(r"/(?!B\b)", names))
     for key, line in re.findall(r'\["([^"]+)"\] = "([^"]+)"', wanted):
         for entry in line.split(";"):
             job, _, names = entry.partition(":")
-            more.setdefault((key, job.strip()), set()).update(name.strip() for name in re.split(r"[/|]", names) if name.strip() and "@" not in name)
+            # A slash parts two names, but not in "BLU-27/B Napalm". LoadoutPlanner.cs reads them the same way.
+            more.setdefault((key, job.strip()), set()).update(name.strip() for name in re.split(r"\||/(?!B\b)", names) if name.strip() and "@" not in name)
     return {job: set().union(*(kinds[kind] for kind in names)) for job, names in promised.items()}, more
 
 

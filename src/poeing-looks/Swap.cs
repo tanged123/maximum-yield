@@ -17,6 +17,9 @@ internal static class Swap
     /// <summary>Parts of the P-5's model that belong to its cockpit. model/atlas.py uses the same list.</summary>
     private static readonly Regex CockpitPart = new Regex(@"\$deck|\$column|wheelGrip|hrottle|edal|\$gearHandle|Lever|CDU");
 
+    /// <summary>The picture of the P-5's wells, struts and other small parts. Their models stay the mod's.</summary>
+    private const string Fittings = "neptune-fittings.png";
+
     private static readonly HashSet<string> models = new HashSet<string>(), pictures = new HashSet<string>();
     private static readonly Dictionary<string, Plane> planes = new Dictionary<string, Plane>();
     private static readonly HashSet<object> cockpitParts = new HashSet<object>();
@@ -79,6 +82,7 @@ internal static class Swap
     /// <summary>The mod has read a model and made its paint.</summary>
     private static void Made(object __instance, string surface, Material ___paint)
     {
+        if (surface == Fittings) CloseWells((IDictionary)sections.GetValue(__instance));
         if (!planes.TryGetValue(surface, out Plane plane)) return;
         if (plane.Cockpit != null)
         {
@@ -98,6 +102,24 @@ internal static class Swap
         ___paint.SetFloat("_Smoothness", 1f);
         ___paint.EnableKeyword("_METALLICSPECGLOSSMAP");
         ours.Add(___paint);
+    }
+
+    /// <summary>Some walls of the P-5's wheel wells only face outwards, so from below one looked past them into the bare hull.</summary>
+    private static void CloseWells(IDictionary parts)
+    {
+        foreach (DictionaryEntry part in parts)
+        {
+            if (!((string)part.Key).StartsWith("well ", StringComparison.Ordinal)) continue;
+            Traverse points = Traverse.Create(part.Value).Field("points"), normals = Traverse.Create(part.Value).Field("normals"),
+                uv = Traverse.Create(part.Value).Field("uv"), indices = Traverse.Create(part.Value).Field("indices");
+            Vector3[] p = points.GetValue<Vector3[]>(), n = normals.GetValue<Vector3[]>();
+            Vector2[] u = uv.GetValue<Vector2[]>();
+            int[] faces = indices.GetValue<int[]>();
+            points.SetValue(p.Concat(p).ToArray());
+            normals.SetValue(n.Concat(n.Select(v => -v)).ToArray());
+            uv.SetValue(u.Concat(u).ToArray());
+            indices.SetValue(faces.Concat(faces.Reverse().Select(i => i + p.Length)).ToArray());
+        }
     }
 
     /// <summary>The mod has put a part on an aircraft.</summary>

@@ -127,6 +127,17 @@ internal static class Check
         float foot = bottom(eagle, "radomeBearing");
         That(foot < hull && top(eagle, "radomeBearing") > 5f, $"E-9: the radome's hub stands on the legs, from {foot:0.00} m up");
         CheckLoadouts(poeing);
+        // every face of the P-5's wells has a twin that faces the other way
+        IDictionary fittings = read("neptune-fittings.bin", "neptune-fittings.png");
+        foreach (string name in new[] { "well L", "well R", "well N" })
+        {
+            var points = (Vector3[])Get(fittings[name], "points");
+            var normals = (Vector3[])Get(fittings[name], "normals");
+            var faces = (int[])Get(fittings[name], "indices");
+            int half = faces.Length / 2;
+            That(half > 0 && Enumerable.Range(0, half).All(i => points[faces[i]] == points[faces[faces.Length - 1 - i]] && normals[faces[i]] == -normals[faces[faces.Length - 1 - i]]),
+                $"P-5: {name} can be seen from both sides, {half / 3} faces each");
+        }
         // Model.Hinge looks for points on these lines
         IDictionary yal = read("shape.bin", "paint.png");
         foreach (string name in yal.Keys.Cast<string>().Where(k => k.StartsWith("$spoiler") || k.StartsWith("aileron_") || k.StartsWith("elevator_")).ToArray())

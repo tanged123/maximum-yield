@@ -108,6 +108,9 @@ class Model:
         n2 = n2[:, keep]
         m = P.shape[1]
         V = np.dstack([P, np.repeat(z[:, None], m, 1)])
+        for i, q in enumerate(st):  # a cross-section may lean: its fifth entry gives the z of each of its points
+            if len(q) > 4:
+                V[i, :, 2] = q[4](P[i, :, 0], P[i, :, 1])
         d = np.zeros_like(V)
         k = len(st)
         for i in range(k):
@@ -301,7 +304,7 @@ class Model:
         for p in s.parts[part]:
             x, y, w, h = p["isl"].rect
             i = p["isl"]
-            V.append(p["v"] @ I[:3, :3].T + I[:3, 3])
+            V.append(p["v"])
             q = p["n"] @ M[:3, :3]
             N.append(q / np.linalg.norm(q, axis=1, keepdims=True).clip(1e-9))
             U.append(np.c_[(x + p["uv"][:, 0] / i.w * w) / s.W, 1 - (y + h - p["uv"][:, 1] / i.h * h) / s.H])
@@ -310,6 +313,7 @@ class Model:
         V, N, U, T = map(np.concatenate, (V, N, U, T))
         if np.linalg.det(M[:3, :3]) < 0:
             T = T[:, ::-1]
+        # points count as one when they are in the same place in the weapon, whatever scale the object has
         K = np.round(np.c_[V * 2e4, N * 200, U * 2e4]).astype(np.int64)
         _, a, inv = np.unique(K, axis=0, return_index=True, return_inverse=True)
         T = inv.reshape(-1)[T]
@@ -318,7 +322,7 @@ class Model:
         back = np.zeros(len(a), int)
         back[use] = np.arange(len(use))
         a = a[use]
-        return dict(v=V[a].astype("f4"), n=N[a].astype("f4"), uv=U[a].astype("f4"), t=[back[T]], name=part)
+        return dict(v=(V[a] @ I[:3, :3].T + I[:3, 3]).astype("f4"), n=N[a].astype("f4"), uv=U[a].astype("f4"), t=[back[T]], name=part)
 
 
 # ---- paint ----

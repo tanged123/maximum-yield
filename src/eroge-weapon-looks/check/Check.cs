@@ -42,7 +42,7 @@ internal static class Check
         That(pack.GetTypes().SelectMany(t => t.GetCustomAttributesData()).Any(a => a.AttributeType.Name == "BepInPlugin" && Plugin.PackGuid.Equals(a.ConstructorArguments[0].Value)), "the pack has the plugin we wait for");
 
         string[] files = Directory.GetFiles(folder, "*.bin");
-        That(files.Length == 8, "there are eight weapons");
+        That(files.Length == 15, "there are fifteen weapons");
         foreach (string path in files) Whole(Path.GetFileNameWithoutExtension(path), WeaponFile.Read(path));
         That(Weapons.Open(folder).Count == files.Length, "the plugin opens them all");
 

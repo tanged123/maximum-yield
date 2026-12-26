@@ -10,7 +10,8 @@ namespace ErogeWeaponLooks;
 
 /// <summary>
 /// Puts new points and pictures into the pack's own meshes and materials. Every rack, missile in flight and hangar picture
-/// shares those, so nothing else has to know, and pivots, names, weight and flight stay as they are.
+/// shares those, so nothing else has to know, and pivots, names, weight and flight stay as they are. Some meshes can't be
+/// written to, because the pack keeps them on the graphics card only: those are exchanged for a new one wherever they are used.
 /// </summary>
 internal sealed class Weapons
 {
@@ -32,13 +33,14 @@ internal sealed class Weapons
     internal int Dress(AssetBundle bundle, ManualLogSource log)
     {
         int changed = 0;
+        string[] addresses = bundle.GetAllAssetNames();
+        GameObject[] everything = bundle.LoadAllAssets<GameObject>();   // the pack's repair has just loaded these too
         foreach (KeyValuePair<string, Task<WeaponFile>> entry in files)
         {
             try
             {
-                var prefab = bundle.LoadAsset<GameObject>("assets/prefabs/" + entry.Key + ".prefab");
-                if (prefab == null) throw new InvalidDataException("it is not in the pack");
-                Dress(prefab.transform, entry.Value.GetAwaiter().GetResult());
+                string address = addresses.SingleOrDefault(a => a.EndsWith("/" + entry.Key + ".prefab", StringComparison.Ordinal)) ?? throw new InvalidDataException("it is not in the pack");
+                Dress(bundle.LoadAsset<GameObject>(address).transform, entry.Value.GetAwaiter().GetResult(), everything);
                 changed++;
             }
             catch (Exception e)
@@ -49,7 +51,7 @@ internal sealed class Weapons
         return changed;
     }
 
-    private static void Dress(Transform weapon, WeaponFile file)
+    private static void Dress(Transform weapon, WeaponFile file, GameObject[] everything)
     {
         // Look at everything first, so that a weapon is never half changed.
         var meshes = new List<(Mesh old, WeaponFile.Shape shape)>();
@@ -60,7 +62,6 @@ internal sealed class Weapons
             MeshFilter filter = part != null ? part.GetComponent<MeshFilter>() : null;
             MeshRenderer renderer = part != null ? part.GetComponent<MeshRenderer>() : null;
             if (filter == null || renderer == null || filter.sharedMesh == null) throw new InvalidDataException("it has no part " + shape.Path);
-            if (!filter.sharedMesh.isReadable || filter.sharedMesh.subMeshCount != 1) throw new InvalidDataException(shape.Path + " can't be changed");
             if (material != null && renderer.sharedMaterial != material) throw new InvalidDataException("its parts wear different paint");
             material = renderer.sharedMaterial;
             meshes.Add((filter.sharedMesh, shape));
@@ -68,7 +69,11 @@ internal sealed class Weapons
         if (material == null || !material.HasProperty("_BaseMap") || !material.HasProperty("_MetallicGlossMap") || !material.HasProperty("_OcclusionMap")) throw new InvalidDataException("its material is of another kind");
 
         Texture2D colour = file.Colour.Upload(weapon.name + " colour"), mask = file.Mask.Upload(weapon.name + " mask"), relief = file.Relief.Upload(weapon.name + " relief");
-        foreach ((Mesh old, WeaponFile.Shape shape) in meshes) shape.Fill(old);
+        foreach ((Mesh old, WeaponFile.Shape shape) in meshes)
+        {
+            if (old.isReadable && old.subMeshCount == 1) shape.Fill(old);
+            else Exchange(old, shape, material, everything);
+        }
         material.SetTexture("_BaseMap", colour);
         material.SetTexture("_MainTex", colour);
         material.SetColor("_BaseColor", Color.white);
@@ -81,5 +86,22 @@ internal sealed class Weapons
         material.SetTexture("_BumpMap", relief);
         material.SetFloat("_BumpScale", 1f);
         material.EnableKeyword("_NORMALMAP");
+    }
+
+    /// <summary>Gives every object that wears this material a new mesh in place of the old one.</summary>
+    private static void Exchange(Mesh old, WeaponFile.Shape shape, Material material, GameObject[] everything)
+    {
+        var mesh = new Mesh { name = old.name, hideFlags = HideFlags.DontUnloadUnusedAsset };
+        shape.Fill(mesh);
+        mesh.UploadMeshData(true);                                      // on the graphics card only, like the old one
+        foreach (GameObject thing in everything)
+        {
+            foreach (MeshFilter filter in thing.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (filter.sharedMesh != old || !filter.TryGetComponent(out MeshRenderer renderer) || renderer.sharedMaterial != material) continue;
+                filter.sharedMesh = mesh;
+                if (renderer.sharedMaterials.Length > 1) renderer.sharedMaterials = new[] { material };     // the new mesh is all one piece
+            }
+        }
     }
 }

@@ -16,9 +16,10 @@ namespace LegacyModCompat
     /// <see cref="WarheadEffects"/> covers missiles of any mod that lack an explosion effect.
     /// <see cref="Lifeboats"/> keeps another mod's lifeboats to ships that sank.
     /// <see cref="DestroyedTurrets"/> stops destroyed turrets from choosing targets, for mods that add to that choice.
-    /// Every repair only touches fields that are still empty, so an official 0.35 release of a mod is left alone.
+    /// Repairs only touch fields that are still empty, and joints 0.35 reads differently, so an official 0.35 release of a
+    /// mod is left alone.
     /// </summary>
-    [BepInPlugin(Guid, "Legacy Mod Compat", "1.2.2")]
+    [BepInPlugin(Guid, "Legacy Mod Compat", "1.2.3")]
     [BepInDependency("com.nikkorap.blueprinter")]
     public class Plugin : BaseUnityPlugin
     {

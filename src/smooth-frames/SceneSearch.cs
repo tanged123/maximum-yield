@@ -25,7 +25,7 @@ namespace SmoothFrames
         /// <summary>The methods that search during a flight, and how often.</summary>
         private static readonly (string Type, string Method)[] Searchers =
         {
-            ("Reasonix.J20.WingVapor.NativeJetwashRegistry", "Scan"), // J-20: four times a second
+            ("Reasonix.J20.WingVapor.NativeJetwashRegistry", "Scan"), // J-20 up to 0.1.0: four times a second
             ("PB22Trident.PB22Runtime", "Scan"), // PB-22: every two seconds
             ("MiG29Instruments.Scanner", "Update"), // MiG-29: every two seconds
             ("MiG29SMTInstruments.Scanner", "Update"), // MiG-29SMT: every two seconds
@@ -43,6 +43,9 @@ namespace SmoothFrames
         }
 
         private static readonly Dictionary<Type, Kind> Lists = new Dictionary<Type, Kind>();
+
+        /// <summary>How many searches Replace found in the method it was given last.</summary>
+        private static int replaced;
 
         /// <summary>Must run before the first Update of any mod: a method that already runs may have been built into its caller.</summary>
         public static void Install(Harmony harmony)
@@ -68,7 +71,8 @@ namespace SmoothFrames
                 try
                 {
                     Plugin.Rewrite(harmony, method, typeof(SceneSearch), nameof(Replace));
-                    done.Add($"{typeName}.{methodName}");
+                    if (replaced == 0) Plugin.Log.LogInfo($"{typeName}.{methodName} no longer searches the scene, so it is left as it is.");
+                    else done.Add($"{typeName}.{methodName}");
                 }
                 catch (Exception e) { Plugin.Log.LogWarning($"{typeName} still searches the whole scene. {e.Message}"); }
             }
@@ -85,9 +89,9 @@ namespace SmoothFrames
                 if (kind.Key.IsInstanceOfType(__instance) && !kind.Value.Seen.Contains(__instance)) kind.Value.Seen.Add(__instance);
         }
 
-        private static IEnumerable<CodeInstruction> Replace(IEnumerable<CodeInstruction> code, MethodBase original)
+        private static IEnumerable<CodeInstruction> Replace(IEnumerable<CodeInstruction> code)
         {
-            int replaced = 0;
+            replaced = 0;
             foreach (CodeInstruction step in code)
             {
                 if (step.opcode == OpCodes.Call && step.operand is MethodInfo called && called.DeclaringType == typeof(Object) && For(called) is MethodInfo ours)
@@ -97,7 +101,6 @@ namespace SmoothFrames
                 }
                 yield return step;
             }
-            if (replaced == 0) throw new InvalidOperationException($"No search found in {original.Name}.");
         }
 
         private static MethodInfo For(MethodInfo called)

@@ -382,8 +382,38 @@ namespace LegacyModCompat
 
         // ---- Aircraft ----
 
+        /// <summary>
+        /// From this many solver steps on, <see cref="AeroPart.CreateJoints"/> makes a sprung hinge instead of a rigid
+        /// joint, and reads the number as the hinge's stiffness. Aircraft made for that use thousands, and an anchor.
+        /// </summary>
+        private const int HingeFromIterations = 20;
+
+        /// <summary>
+        /// The MiG-21K and the Kukri ask for 20 or 30 steps to get a firmer joint. On 0.35 that made very soft hinges, so
+        /// the MiG's whole tail bent and shook, and the Kukri's tail rotor, bays and shoulders hang on hinges too. Just
+        /// below the limit they are rigid.
+        /// </summary>
+        private static void RepairJoints(Aircraft aircraft)
+        {
+            int repaired = 0;
+            foreach (AeroPart part in aircraft.GetComponentsInChildren<AeroPart>(true))
+            {
+                if (part.Joints == null) continue;
+                foreach (PartJoint joint in part.Joints)
+                {
+                    if (joint.anchor || joint.solverIterations < HingeFromIterations) continue;
+                    joint.solverIterations = HingeFromIterations - 1;
+                    repaired++;
+                }
+            }
+            if (repaired > 0) Plugin.Log.LogInfo($"Made {repaired} soft joints of {aircraft.name} rigid");
+        }
+
         private static void RepairAircraft(AircraftDefinition definition, AircraftFix fix)
         {
+            // First, because it needs nothing from the vanilla aircraft below.
+            RepairJoints(definition.unitPrefab.GetComponent<Aircraft>());
+
             AircraftDefinition donorDefinition = FindVanilla(fix.Donor);
 
             Aircraft aircraft = definition.unitPrefab.GetComponent<Aircraft>();

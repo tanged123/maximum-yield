@@ -1,6 +1,7 @@
 using System;using System.IO;using System.Linq;using Mono.Cecil;using Mono.Cecil.Cil;
 // usage: stub in-dir out-dir : gives native Unity methods empty bodies
 class S{static void Def(MethodDefinition x,ILProcessor il){if(x.ReturnType.FullName!="System.Void"){if(x.ReturnType is ByReferenceType||x.ReturnType is PointerType){il.Emit(OpCodes.Ldc_I4_0);il.Emit(OpCodes.Conv_U);}
+    else if(x.ReturnType is ArrayType at&&at.Rank==1){il.Emit(OpCodes.Ldc_I4_0);il.Emit(OpCodes.Newarr,at.ElementType);} // a search that finds nothing gives an empty list, never null
     else if(x.ReturnType.FullName=="System.IntPtr"){il.Emit(OpCodes.Ldc_I4,4096);il.Emit(OpCodes.Conv_I);}
     else{var v=new VariableDefinition(x.ReturnType);x.Body.Variables.Add(v);il.Emit(OpCodes.Ldloca,v);il.Emit(OpCodes.Initobj,x.ReturnType);il.Emit(OpCodes.Ldloc,v);}}il.Emit(OpCodes.Ret);}
 // optional: GameObject.Fake answers TryGetComponent<T> and GetComponentsInChildren<T>(bool), for src/modpack-balance/check

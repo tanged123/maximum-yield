@@ -25,6 +25,8 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
    and the log names it once (`<missile> lacks explosions for: ...`).
 4. `Lifeboats` keeps the lifeboats of Client Effects & Weather to ships that sink. Without it, one also appeared after
    leaving a ship's encyclopedia page.
+5. `DestroyedTurrets` stops a turret that was destroyed from choosing a new target when its old one is lost. Without it,
+   the Cold War Naval Pack's ships throw errors there, which cut short the loss of that target.
 
 ## Covering another mod
 - Add its Unity bundle name to `AssetRenames.Bundles`, and any missing asset to `Renamed`.

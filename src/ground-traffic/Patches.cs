@@ -1,0 +1,126 @@
+using HarmonyLib;
+using UnityEngine;
+
+namespace GroundTraffic;
+
+/// <summary>Where the game's AI pilots ask or act, and get the <see cref="Tower"/>'s answer.</summary>
+internal static class Patches
+{
+    private const float ForcedStartAfter = 3f, SpawnPause = 10f;
+
+    private static readonly AccessTools.FieldRef<AIPilotTaxiState, Airbase> TaxiAirbase = AccessTools.FieldRefAccess<AIPilotTaxiState, Airbase>("airbase");
+
+    /// <summary>True while the game chooses an AI aircraft to launch. Players may always launch.</summary>
+    private static bool isDeploying;
+
+    internal static void Install(Harmony harmony)
+    {
+        Patch(typeof(AIPilotTaxiState), "FixedUpdateState", null, nameof(AfterTaxi));
+        Patch(typeof(AIPilotTaxiState), "CheckObstacles", nameof(BeforeCheckObstacles), null);
+        Patch(typeof(AIPilotTakeoffState), "FixedUpdateState", nameof(BeforeTakeoff), null);
+        Patch(typeof(Airbase.Runway), nameof(Airbase.Runway.IsAvailableForTakeoff), nameof(BeforeIsAvailable), null);
+        Patch(typeof(Airbase.Runway), nameof(Airbase.Runway.GetDistance), nameof(BeforeGetDistance), null);
+        Patch(typeof(Airbase), nameof(Airbase.AircraftApproachingRunwayInUse), nameof(BeforeCrossing), null);
+        Patch(typeof(Airbase), nameof(Airbase.CanSpawnAircraft), nameof(BeforeCanSpawn), null);
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(FactionHQ), "DeployAIAircraft"),
+            prefix: new HarmonyMethod(typeof(Patches), nameof(BeforeDeploy)), finalizer: new HarmonyMethod(typeof(Patches), nameof(AfterDeploy)));
+
+        void Patch(System.Type type, string method, string prefix, string postfix) => harmony.Patch(AccessTools.DeclaredMethod(type, method),
+            prefix == null ? null : new HarmonyMethod(typeof(Patches), prefix) { priority = Priority.Last },
+            postfix == null ? null : new HarmonyMethod(typeof(Patches), postfix) { priority = Priority.Last });
+    }
+
+    private static Mover Direct(Aircraft aircraft)
+    {
+        if (!Plugin.IsOn || aircraft == null || aircraft.pilots.Length == 0) return null;
+        return aircraft.pilots[0].currentState is AIPilotTaxiState taxi ? Tower.For(TaxiAirbase(taxi))?.Direct(aircraft) : null;
+    }
+
+    /// <summary>Lowers the speed the game chose to what the tower allows. Steering stays the game's.</summary>
+    private static void AfterTaxi(AIPilotTaxiState __instance, Pilot pilot, bool ___disembarking, ref float ___stuckTimerSpeed, ref float ___stuckTimerYaw)
+    {
+        if (___disembarking) return;
+        Mover mover = Direct(pilot.aircraft);
+        if (mover == null || !mover.IsTaxiing) return;
+        ControlInputs inputs = pilot.aircraft.GetInputs();
+        float speed = pilot.aircraft.speed;
+        if (mover.IsHeld)
+        {
+            inputs.throttle = 0.01f;
+            inputs.brake = 1f;
+            ___stuckTimerSpeed = ___stuckTimerYaw = 0f;
+            __instance.stateDisplayName = mover.IsWaitingForRunway ? "waiting for takeoff clearance" : "waiting in line";
+            return;
+        }
+        __instance.stateDisplayName = mover.Phase == Phase.Outbound ? "taxiing to takeoff" : "taxiing to resupply";
+        inputs.throttle = Mathf.Min(inputs.throttle, Mathf.Clamp((mover.SpeedLimit - speed) * 0.1f, 0f, 0.5f));
+        inputs.brake = Mathf.Max(inputs.brake, Mathf.Clamp01((speed - mover.SpeedLimit) * 0.3f));
+        // The game never gives more than a third of the throttle in a turn. Heavy jets don't get going on that.
+        if (mover.StoodFor > ForcedStartAfter && mover.SpeedLimit > 2f && Time.timeSinceLevelLoad - pilot.flightInfo.spawnTime > SpawnPause)
+        {
+            inputs.throttle = Mathf.Clamp(0.3f + (mover.StoodFor - ForcedStartAfter) * 0.1f, 0.3f, 1f);
+            inputs.brake = 0f;
+        }
+    }
+
+    /// <summary>The game's own look at other aircraft can make two brake for each other for good.</summary>
+    private static bool BeforeCheckObstacles(Aircraft ___aircraft, ref float ___brakeUrgency, ref Vector3 ___obstacleAvoidVector)
+    {
+        if (Direct(___aircraft) == null) return true;
+        ___brakeUrgency = 0f;
+        ___obstacleAvoidVector = Vector3.zero;
+        return false;
+    }
+
+    /// <summary>Holds an aircraft at the start of its runway until it may go.</summary>
+    private static bool BeforeTakeoff(Pilot pilot, Airbase ___airbase, ref float ___stuckTimer)
+    {
+        if (!Plugin.IsOn || pilot.aircraft == null || pilot.aircraft.radarAlt > 1f) return true;
+        Mover mover = Tower.For(___airbase)?.Direct(pilot.aircraft);
+        if (mover == null || mover.Phase != Phase.TakingOff || mover.MayRoll) return true;
+        ControlInputs inputs = pilot.aircraft.GetInputs();
+        inputs.throttle = 0.01f;
+        inputs.brake = 1f;
+        ___stuckTimer = 0f;
+        return false;
+    }
+
+    /// <summary>The tower holds aircraft itself, at the edge of the runway, so the game needn't do it as well.</summary>
+    private static bool BeforeIsAvailable(Aircraft querier, ref bool __result)
+    {
+        if (Direct(querier) == null) return true;
+        __result = true;
+        return false;
+    }
+
+    private static bool BeforeCrossing(Aircraft aircraft, ref bool __result)
+    {
+        if (Direct(aircraft) == null) return true;
+        __result = false;
+        return false;
+    }
+
+    /// <summary>
+    /// The game sends everybody to the runway end that was used last, for as long as there is traffic. This sends each
+    /// aircraft to the end nearest to it, and so both ends share the queue.
+    /// </summary>
+    private static bool BeforeGetDistance(Airbase.Runway __instance, Transform fromTransform, ref Airbase.Runway.RunwayDistanceResult __result)
+    {
+        if (!Plugin.IsOn || !__instance.Reversable || Tower.For(__instance.airbase) == null) return true;
+        float start = Vector3.Distance(__instance.Start.position, fromTransform.position), end = Vector3.Distance(__instance.End.position, fromTransform.position);
+        __result = new Airbase.Runway.RunwayDistanceResult(Mathf.Min(start, end), end < start);
+        return false;
+    }
+
+    private static void BeforeDeploy() => isDeploying = true;
+
+    private static void AfterDeploy() => isDeploying = false;
+
+    /// <summary>Lets the AI launch from the next airbase, or a little later, while this one is full.</summary>
+    private static bool BeforeCanSpawn(Airbase __instance, AircraftDefinition definition, ref bool __result)
+    {
+        if (!isDeploying || !Plugin.HoldsLaunches || Plugin.HasRoom(__instance, definition)) return true;
+        __result = false;
+        return false;
+    }
+}

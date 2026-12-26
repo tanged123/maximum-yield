@@ -26,6 +26,7 @@ python3 tools/pack-guide/build.py --check
 python3 src/ace-tiers/check/squadrons.py
 dotnet run --project src/ace-tiers/check/rules
 dotnet run --project src/airfield-limits/check/rules
+dotnet run --project src/ground-traffic/check/sim
 dotnet run --project src/vanilla-markers/check/rules
 dotnet run --project src/f15-eagle/check
 dotnet run --project src/black-widow/check

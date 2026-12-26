@@ -1,0 +1,89 @@
+# Ground Traffic
+
+Ground control for computer-flown aircraft at airfields. They take turns on the runways, give way where taxiways meet, and
+are not launched while too many are still on their way. This works in every mission, for every aircraft and at every
+airfield, also for the AI commanders of the RTS mode.
+
+## Why airfields jam
+
+With one or two launches at a time the game's own rules are enough. With more, such as with the pack's bigger battles or an
+AI commander on each side, four of them get in each other's way:
+
+- All aircraft of the first half minute have to use the same end of the runway, however far round the field that is.
+- Nobody may take off while anybody is on the runway's list of landings. An aircraft that breaks off its landing stays on it.
+- Only the first in the queue for a runway may leave the queue. If that one can't reach the runway, nobody can.
+- Two aircraft can brake for each other for good, because waiting for a runway also stops the clock that would free them.
+
+## What it does
+
+- **One at a time on a runway.** Whoever stands on it goes first, then landed aircraft that want off, then who has waited
+  longest. The next one enters when the last one is well down the runway.
+- **Landings come first**, until somebody has waited a minute. Then a lander that is still far out has to go round, three
+  times at most. A lander also goes round when somebody stands on its runway eight seconds before it touches down.
+- **Give way.** An aircraft stops behind another one, and before a point where a nearer one crosses its way.
+- **Nearest end.** Aircraft use the runway end that is closest to them.
+- **Launches wait** while three aircraft stand in line or six are on their way, one more of each for every further runway.
+  The AI then uses another airbase, or tries again later.
+- **A way out.** If aircraft still block each other, one of them pushes through after five seconds. If that doesn't help,
+  one leaves the way an aircraft leaves that has reached its stand: the pilot gets out and it goes back into stock. That is
+  one that has landed, if there is one, after 12 seconds, and otherwise after 45. Behind a parked aircraft, such as a
+  player's, it takes two minutes.
+
+Players are never held or moved, but computer-flown aircraft see them and wait for them. On ships' decks only `HasRoom`
+applies (below); the game directs the traffic there.
+
+## Settings
+
+In `BepInEx/config/tanged123.groundtraffic.cfg`. They apply at once.
+
+| Setting | What it does |
+| --- | --- |
+| `Enabled` | Switches everything off |
+| `Hold Launches` | Lets the AI launch without looking at the queue |
+
+`BepInEx/LogOutput.log` has a line when an aircraft goes round because the runway is in use (`goes around`) and when one is
+put away (`blocked each other`).
+
+## For other mods
+
+A mod that launches aircraft itself can ask first:
+
+```csharp
+bool room = GroundTraffic.Plugin.HasRoom(airbase, aircraftDefinition);
+```
+
+It is cheap, and covers ships as well, where two may be on their way at once. It is always true for aircraft that don't taxi.
+
+## How it works
+
+| File | What is in it |
+| --- | --- |
+| `Controller.cs`, `Movers.cs`, `Room.cs` | The rules. They know nothing of the game, so they can be tried without it. |
+| `Tower.cs` | One per airfield. Tells the rules what each aircraft does five times a second, and passes on what they decide. |
+| `TaxiRoute.cs` | Reads the way ahead from the game's own pathfinder |
+| `Patches.cs` | Where the game asks: taxi speed, start of the take-off run, choice of runway end, launches |
+
+The aircraft are still driven by the game. The plugin only limits their speed, and tells them when a runway is free.
+
+## Build and check
+
+```
+dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
+dotnet run --project check/sim
+check/game/run.sh <game folder>
+```
+
+`check/sim` tries each rule, then runs 20 minutes of heavy traffic on two made-up airfields, four times each. It fails if
+anybody stands still for four minutes. It runs in CI. With `--game` it also uses a copy of the game's rules, to compare:
+
+| Airfield | Rules | Take-offs in 20 minutes | From hangar to air | Stuck for 4 minutes, in 4 runs |
+| --- | --- | --- | --- | --- |
+| Hangars on both sides | The game's | 37.5 | 416 s | 116 |
+| | Ours | 45.8 | 159 s | 0 |
+| Crossing runways | The game's | 45.3 | 491 s | 71 |
+| | Ours | 40.8 | 201 s | 0 |
+
+The simulated aircraft drive through each other when they touch, so the game's rules do better there than in the game.
+Airfields with one runway and no taxiway beside it stay slow: landed aircraft roll back on the runway itself.
+
+`check/game` runs the plugin on the game's own code outside the game and needs Mono.

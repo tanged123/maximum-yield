@@ -1,0 +1,85 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using BepInEx.Logging;
+using UnityEngine;
+
+namespace ErogeWeaponLooks;
+
+/// <summary>
+/// Puts new points and pictures into the pack's own meshes and materials. Every rack, missile in flight and hangar picture
+/// shares those, so nothing else has to know, and pivots, names, weight and flight stay as they are.
+/// </summary>
+internal sealed class Weapons
+{
+    private readonly Dictionary<string, Task<WeaponFile>> files;
+
+    private Weapons(Dictionary<string, Task<WeaponFile>> files) => this.files = files;
+
+    internal int Count => files.Count;
+
+    /// <summary>Starts reading every file in the background. A file's name is the name of the weapon's prefab in the pack.</summary>
+    internal static Weapons Open(string folder)
+    {
+        string[] paths = Directory.GetFiles(folder, "*.bin");
+        if (paths.Length == 0) throw new FileNotFoundException("no files in " + folder);
+        return new Weapons(paths.ToDictionary(Path.GetFileNameWithoutExtension, path => Task.Run(() => WeaponFile.Read(path))));
+    }
+
+    /// <summary>Returns how many weapons changed. One that doesn't fit is left as it was.</summary>
+    internal int Dress(AssetBundle bundle, ManualLogSource log)
+    {
+        int changed = 0;
+        foreach (KeyValuePair<string, Task<WeaponFile>> entry in files)
+        {
+            try
+            {
+                var prefab = bundle.LoadAsset<GameObject>("assets/prefabs/" + entry.Key + ".prefab");
+                if (prefab == null) throw new InvalidDataException("it is not in the pack");
+                Dress(prefab.transform, entry.Value.GetAwaiter().GetResult());
+                changed++;
+            }
+            catch (Exception e)
+            {
+                log.LogWarning($"{entry.Key} keeps its old look: {e.Message}");
+            }
+        }
+        return changed;
+    }
+
+    private static void Dress(Transform weapon, WeaponFile file)
+    {
+        // Look at everything first, so that a weapon is never half changed.
+        var meshes = new List<(Mesh old, WeaponFile.Shape shape)>();
+        Material material = null;
+        foreach (WeaponFile.Shape shape in file.Shapes)
+        {
+            Transform part = weapon.Find(shape.Path);
+            MeshFilter filter = part != null ? part.GetComponent<MeshFilter>() : null;
+            MeshRenderer renderer = part != null ? part.GetComponent<MeshRenderer>() : null;
+            if (filter == null || renderer == null || filter.sharedMesh == null) throw new InvalidDataException("it has no part " + shape.Path);
+            if (!filter.sharedMesh.isReadable || filter.sharedMesh.subMeshCount != 1) throw new InvalidDataException(shape.Path + " can't be changed");
+            if (material != null && renderer.sharedMaterial != material) throw new InvalidDataException("its parts wear different paint");
+            material = renderer.sharedMaterial;
+            meshes.Add((filter.sharedMesh, shape));
+        }
+        if (material == null || !material.HasProperty("_BaseMap") || !material.HasProperty("_MetallicGlossMap") || !material.HasProperty("_OcclusionMap")) throw new InvalidDataException("its material is of another kind");
+
+        Texture2D colour = file.Colour.Upload(weapon.name + " colour"), mask = file.Mask.Upload(weapon.name + " mask"), relief = file.Relief.Upload(weapon.name + " relief");
+        foreach ((Mesh old, WeaponFile.Shape shape) in meshes) shape.Fill(old);
+        material.SetTexture("_BaseMap", colour);
+        material.SetTexture("_MainTex", colour);
+        material.SetColor("_BaseColor", Color.white);
+        material.SetTexture("_MetallicGlossMap", mask);
+        material.SetFloat("_Smoothness", 1f);
+        material.EnableKeyword("_METALLICSPECGLOSSMAP");
+        material.SetTexture("_OcclusionMap", mask);                     // the shader reads metal from red, shade from green, gloss from alpha
+        material.SetFloat("_OcclusionStrength", 1f);
+        material.EnableKeyword("_OCCLUSIONMAP");
+        material.SetTexture("_BumpMap", relief);
+        material.SetFloat("_BumpScale", 1f);
+        material.EnableKeyword("_NORMALMAP");
+    }
+}

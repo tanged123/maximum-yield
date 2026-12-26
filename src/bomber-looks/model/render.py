@@ -8,6 +8,7 @@ KEEP={'b1b':r'^/B1b','centurion':r'^/Centurion(/|$)','praetor':r'^/Praetor(/|$)'
 def parts(d):
     out=[]
     for x in pickle.load(open(f'{WORK}/{d}/geo.pkl','rb')):
+        if x['path']=='/Centurion/Centurion': continue          # the hull of the bare model that lies in the same file; the aircraft's is /Centurion
         if re.search(KEEP[d],x['path']) and x['active'] and len(x['v']) and not re.search(r'lod1|colmesh|_shape|flightdeck_int|fanblur|_blur',x['path']) and set(x['mats'])!={'No Name'}: out.append(x)
     return out
 def world(x): return x['v']@x['m'][:3,:3].T+x['m'][:3,3]

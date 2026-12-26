@@ -11,13 +11,13 @@ namespace AceTiers
         private readonly ConfigEntry<int>[] missiles = new ConfigEntry<int>[3];
         private readonly ConfigEntry<float>[] price = new ConfigEntry<float>[2];
         private readonly ConfigEntry<string> super, bossMissiles, heldBack, never;
-        private readonly ConfigEntry<bool> laterBosses, wingmenToo;
+        private readonly ConfigEntry<bool> laterBosses, attackersFightOn, wingmenToo;
 
         internal Settings(ConfigFile config)
         {
             const string lists = "Aircraft keys, separated by commas. Ones that are not installed or not ticked in NO Aces High are skipped.";
             jets[0] = config.Bind("Jets", "Tier 1", "Aryx_F16M_KingViper, F16XL, F15C_Eagle, 1509_palafighter1, RafaleM_AC8, Su33_FlankerD, Fighter1, JF17_Thunder, Aryx_LightFighter1, mig29_Fulcrum, mig29smt_Fulcrum", "Ordinary fighters. " + lists);
-            jets[1] = config.Bind("Jets", "Tier 2", "SmallFighter1, F15EX_MTD, F15E_StrikeEagle, Su34_Fullback, Su35S, MiG31B, PALA_KR44_Revenant, P_Trisurface1, Su57_Felon, Multirole1, Aryx_F22E_StrikeRaptor, F35A_Vector2080, J20_NativeMinimum, Aryx_Interceptor1, ASFX_ShindenII, Eroge_J36_Yulong", "Advanced and elite jets. " + lists);
+            jets[1] = config.Bind("Jets", "Tier 2", "SmallFighter1, F15EX_MTD, F15E_StrikeEagle, Su34_Fullback, Su35S, MiG31B, PALA_KR44_Revenant, P_Trisurface1, Su57_Felon, Multirole1, Aryx_F22E_StrikeRaptor, AC7_YF23_BlackWidowII, F35A_Vector2080, J20_NativeMinimum, Aryx_Interceptor1, ASFX_ShindenII, Eroge_J36_Yulong", "Advanced and elite jets. " + lists);
             jets[2] = config.Bind("Jets", "Tier 3", "CFA44_Nosferatu, XFA27_Scarface, ADF01_FALKEN, ADFX02_Morgan, X02S_StrikeWyvern, XFA33B_Fenrir, ADA01B_Adler, ADF11F_Raven", "Bosses. " + lists);
 
             missiles[0] = config.Bind("Weapons", "Tier 1 Missiles", 6, "Most air-to-air missiles one ace carries.");
@@ -32,8 +32,10 @@ namespace AceTiers
             never = config.Bind("Weapons", "Never", "UAV-45 Malgebolg, AGR-18 Lynchpin AA, AGR-24 Kingpin AA, AIR-2 Genie, AAM-45N Sabre", "Weapons that no ace gets from this plugin. Nuclear ones are always left out.");
 
             laterBosses = config.Bind("Squadrons", "No Boss First", true, "The first squadron of a mission is never tier 3, hand-made and returning squadrons included. One you call yourself always comes.");
+            attackersFightOn = config.Bind("Squadrons", "Attackers Fight On", true, "An ace that has used up its ground weapons stays and fights while it has two air-to-air missiles or more. Off: it leaves at once.");
         }
 
+        internal bool AttackersFightOn => attackersFightOn.Value;
         internal bool LaterBosses => laterBosses.Value;
 
         internal string[] Jets(int tier) => Split(jets[tier - 1].Value).ToArray();

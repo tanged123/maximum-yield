@@ -46,6 +46,11 @@ file. How a part moves, breaks off and is painted stays the mod's. The sections 
 neither do doors. A part whose number of points differs from the version the fittings were made for (Centurion 0.5.3,
 Praetor 0.1.1) is left alone.
 
+Both sides of the Praetor's hull wear the same piece of the paint sheet, so a name painted there reads backwards on the right.
+`model/moved.py` picks the faces under the air force's name on the right, near and far view, and gives them a copy of that paint on an
+empty spot of the sheet, with the name turned round. The plugin moves the same faces when it joins the fittings. A Praetor livery
+from anywhere else would show the plain colour of that spot there. After any change to the text, look at **both** sides of the aircraft.
+
 The B-1B (`Lancer.cs`) is built in code by its mod, with its own meshes and liveries. The plugin follows two of the mod's
 methods: after `B1BModel.Load` it exchanges the 97 parts it has better meshes for, before any aircraft is built from them, and after
 `B1BLiveries.CreatePalette` it puts our pictures on the material that every B-1B in that livery shares. Before `FleetSeams.Builder.Skin` it hands over the
@@ -54,7 +59,7 @@ met stay where they were, so parts still close. Wings, flaps, slats and escape h
 gaps beside them. Colliders are untouched. Made for version 1.1.6.
 
 `BepInEx/LogOutput.log` says `centurion paint: on ... surfaces` and `centurion shapes: 13 of 13 parts changed` for the first
-Centurion, and the same with 15 parts for the first Praetor.
+Centurion, and the same with 16 parts for the first Praetor.
 For the B-1B it says `b1b shapes: 97 of 97 parts changed` while the game loads, and `b1b paint: livery ...` when one appears.
 The B-1B's own mod then says `[FleetSeams] B1B_Lancer added ... breakaway faces`, not `retained original seams`. If a new version of a mod or the game doesn't fit, a warning says
 what stopped, and the mod's own look stays.
@@ -96,7 +101,8 @@ python3 make_shapes.py centurion
 python3 export.py <out> centurion_{gray,green,black,desert,navy,arctic,relief,gloss,shapes}
 ```
 
-Then the same with `praetor`. `shot.py` draws the new look without the game and `render.py` the mod's own.
+Then the same with `praetor`, with `python3 moved.py` before `paint.py`. `flatview.py` draws the paint straight from the right, left, top or
+below, and `shot.py` draws the new look without the game and `render.py` the mod's own.
 
 The B-1B's model and pictures lie inside its DLL. Unpack it with `ilspycmd -p` into `$LOOKS_WORK/src/b1b`, then:
 

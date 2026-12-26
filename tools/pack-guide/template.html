@@ -13,6 +13,7 @@ h1,h2,h3,nav button{font-family:"Barlow Condensed","Arial Narrow",sans-serif;lin
 h1{font-size:clamp(34px,5vw,50px)}h2{font-size:30px;margin-top:36px}h3{font-size:21px;margin:24px 0 8px}
 p{max-width:70ch;margin:8px 0}a{color:var(--hotink)}
 header,main{padding-inline:max(16px,calc(50vw - 640px))}
+#state:empty{display:none}#state{font-size:15px;max-width:80ch}
 header{background:var(--hot);color:var(--on);padding-top:24px}
 nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
 nav button{flex:none;border:0;background:none;color:var(--on);font-size:21px;font-weight:700;padding:11px 16px;min-height:44px;cursor:pointer}
@@ -59,7 +60,7 @@ dialog .top{display:flex;justify-content:space-between;gap:12px;align-items:star
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 7px}.scroll .name{position:sticky;left:0;width:38vw;max-width:38vw;background:var(--bg)}.pick{display:none}dialog{padding:16px;border-left-width:4px}.rung{grid-template-columns:28px 1fr}.rung b span{display:none}.axis{margin-left:28px}}
 @media(prefers-reduced-motion:no-preference){.chip{transition:background .12s}}
 </style></head><body>
-<header><h1>Maximum Yield</h1><p id="lead"></p><nav role="tablist" id="tabs"></nav></header>
+<header><h1>Maximum Yield</h1><p id="lead"></p><p id="state"></p><nav role="tablist" id="tabs"></nav></header>
 <main id="main"></main>
 <div id="tray" hidden><span id="picked"></span><button class="btn go" id="docompare">Compare</button><button class="btn" id="clearpick">Clear</button></div>
 <dialog id="sheet" aria-label="Details"></dialog>
@@ -208,6 +209,7 @@ const route=()=>{const h=location.hash.slice(1);S.tab=V[h]?h:'aircraft';draw()};
 addEventListener('hashchange',route);
 let wide=0;const seenSize=new ResizeObserver(()=>{if(innerWidth!=wide){wide=innerWidth;ladder()}});seenSize.observe(document.body);
 $('lead').textContent=`Guide to the Nuclear Option modpack: ${D.aircraft.length} aircraft, ${D.weapons.filter(w=>!minor(w)).length} missiles, bombs and drones, ${D.ships.length} ships and ${D.vehicles.length} ground units, with what they cost, what they can do and what we changed.`;
+if(D.since.mods)$('state').textContent=`This shows the pack in development. Not in version ${D.since.version} yet: ${D.since.mods.map(m=>D.mods[m][0].split(',')[0]).join(', ')}. Other numbers may differ from ${D.since.version} too.`;
 const start=o=>{if(o?.f)Object.assign(S,o);route()};
 window.claude?.hot?.snapshot?.(()=>({pick:S.pick,f:S.f}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

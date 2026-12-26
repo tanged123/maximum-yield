@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>BlackWidow.Check</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The parts of the plugin that need neither Unity nor the game. -->
+    <Compile Include="../Model.cs;../PackedFile.cs;../Silhouette.cs" />
+  </ItemGroup>
+</Project>

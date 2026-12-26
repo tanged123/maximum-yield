@@ -7,7 +7,7 @@ not change NO Aces High's own file.
 | Tier | Jets | Weapons |
 | --- | --- | --- |
 | 1 | Ordinary fighters: F-16M, F-16XL, F-15D, KR-33, Rafale M, Su-33M, FS-12, JF-17, F-99, MiG-29, MiG-29SMT | At most 6 ordinary missiles. The best ones (AAM-36, AIM-120D, PL-15E and so on) are held back. |
-| 2 | Advanced and elite jets: FS-20, F-15EX, F-15E, Su-34, Su-35S, MiG-31B, KR-44, FS-3, Su-57, KR-67, F-22E, F-35A, J-20, FS-41, Shinden II, J-36 | At most 12 of the best missiles below 5 million each |
+| 2 | Advanced and elite jets: FS-20, F-15EX, F-15E, Su-34, Su-35S, MiG-31B, KR-44, FS-3, Su-57, KR-67, F-22E, YF-23, F-35A, J-20, FS-41, Shinden II, J-36 | At most 12 of the best missiles below 5 million each |
 | 3 | Superplanes: CFA-44, XFA-27, ADF-01, ADFX-02, X-02S, XFA-33B, ADA-01B, ADF-11F | The leader has its jet's super weapons (lasers, railguns, ADMM, MSTM, the ADF-11F's Weapon UAVs). Everyone has up to 16 missiles, AAM-I and Darkfire included. |
 
 Nuclear weapons and UAV-45 drones are never picked. The jet tiers follow Modpack Balance (`Arsenal.cs`), and the
@@ -28,6 +28,9 @@ weapons are the ones that the hangar would offer, so its limits hold here as wel
 - Hand-made squadrons keep their own jets and weapons. Only our copies (folders ending in `-modded`) choose freely
   among the jets they list. If such a jet is in a tier above, it gets that tier's weapons.
 - Attack missions keep NO Aces High's choice of bombs and anti-radar missiles.
+- An attacker that has used up its ground weapons stays and fights while it has two air-to-air missiles or more
+  (`Attackers Fight On`). NO Aces High sends it home at once. Bombers and the aircraft of a convoy still go.
+- An ace that reaches the map's edge has left. NO Aces High takes it for shot down, and the radio mourns it.
 
 - The J-36, ADA-01B and ADF-11F are in the lists for their weapons only. They aren't ticked in NO Aces High, so only
   named squadrons fly them.

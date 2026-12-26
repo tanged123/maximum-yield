@@ -22,6 +22,8 @@ jobs:
         run: python3 tests/check_mission.py
       - name: Check that the pack guide matches the balance tables
         run: python3 tools/pack-guide/build.py --check
+      - name: Build the guide's website
+        run: python3 tools/pack-guide/build.py --public "$RUNNER_TEMP/site"
       - name: Check the named ace squadrons
         run: python3 src/ace-tiers/check/squadrons.py
       - name: Check the rules for ace tiers
@@ -32,6 +34,8 @@ jobs:
         run: dotnet run --project src/vanilla-markers/check/rules
       - name: Check the model reader and sums of the F-15s
         run: dotnet run --project src/f15-eagle/check
+      - name: Check the model reader of the YF-23
+        run: dotnet run --project src/black-widow/check
       - name: Drive a simulated Courier on its landing gear
         run: dotnet run --project src/courier-fixes/check/gear
   windows:

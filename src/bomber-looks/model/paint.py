@@ -5,6 +5,7 @@ import sys,re,numpy as np,numba as nb
 from PIL import Image,ImageDraw,ImageFont
 from scipy import ndimage as nd
 import subprocess
+import moved
 S=4096
 STAGES={'centurion':{1:(10.895,-.492,-2.919),2:(21.79,-.985,-5.838)},'praetor':{1:(18.819,-.822,-5.042),2:(37.638,-1.644,-10.084),3:(56.457,-2.466,-15.126)}}
 @nb.njit(parallel=True,fastmath=True,cache=True)
@@ -64,10 +65,7 @@ class Sheet:
         s.engine=G('nacelle|nozzle'); s.pylon=G('^pylon'); s.wing=G('^wing|^flap|aileron|spoiler')&~G('fairing'); s.move=G('flap_.._visible|aileron|spoiler|ruddervator'); s.tail=G('vtail|ruddervator'); s.strut=G('strut'); s.fair=G('fairing|sponson'); s.gear=G('gear_')&~G('geardoor')&(L['paint'][s.r,s.c]<.6)          # doors that are part of a leg are painted
         s.hull=~(s.engine|s.pylon|s.wing|s.tail|s.strut|s.fair|s.gear); s.stage=G('tele'); s.radome=G('radome'); s.tele1=G('tele1')
         g=lambda k:L[k][s.pr,s.pc].astype('f4'); f=lambda k:L[k][s.r,s.c].astype('f4'); s.paint=f('paint'); s.det=f('det'); s.bdf=g('bdf'); s.pala=g('pala'); s.bdfc=g('bdfc')/255; s.palac=g('palac')/255; s.base=f('base')/255; s.me=np.asarray(Image.open(f"{WORK}/{d}/{dict(centurion='centurion',praetor='mrb150')[d]}_m.png").getchannel(0),'f4')[s.r,s.c]/255
-        s.k={'centurion':1.,'praetor':1.6}[d]
-        if d=='praetor':          # the mod's own number on the fins, which reads mirrored on one side
-            old=s.tail&~s.move&(np.abs(s.z+28.)<3.6)&(np.abs(s.y-3.9)<1.5); s.det=np.where(old,np.maximum(s.det,.97),s.det); s.paint=np.where(old,1,s.paint)
-              # size of the aircraft's details
+        s.k={'centurion':1.,'praetor':1.6}[d]          # size of the aircraft's details
         s.span=np.where(s.tail,np.hypot(s.ax-1.5*s.k,s.y),s.ax)
         s.q=np.full(len(s.x),.5,'f4')          # place along the chord, 0 front, 1 back
         for sel in(s.wing&~s.move,s.tail&~s.move):
@@ -142,8 +140,9 @@ def dress(s,D,col,dirt,grime,tint=.03):
 def stamp(s,col,m,u,v,img,width,color,alpha=1.):
     a=np.asarray(img,'f4')/255; h,w=a.shape; k=w/width; i=np.where(m&(np.abs(u)<width/2)&(np.abs(v)<h/k/2))[0]
     a=nd.gaussian_filter(a,k*.006); q=nd.map_coordinates(a,[h/2-v[i]*k-.5,w/2+u[i]*k-.5],order=1)[:,None]*alpha; col[i]=col[i]*(1-q)+color*q
-def words(s,col,t,z,h,height,color,m=None,alpha=1.):
-    im=text(t); W=height*im.width/im.height; m=(s.hull if m is None else m)&(s.nx*s.side>-.1); stamp(s,col,m,(s.z-z)*s.side,s.arcs-h,im,W,color,alpha)
+def words(s,col,t,front,h,height,longest,color,alpha=1.,turned=False):
+    """a line of text on both sides of the hull, from its front end back; turned: as it has to be on the right where both sides share the paint"""
+    im=text(t); height=min(height,longest*im.height/im.width); W=height*im.width/im.height; m=s.hull&(s.nx*s.side>-.1); stamp(s,col,m,(s.z-front+W/2)*s.side*(-1 if turned else 1),s.y-h,im,W,color,alpha)
 SCHEMES={
  'gray':dict(liv='bdf_matte_gray',emblem='bdf',dirt=.75,grime='2e2f31',ink='3b3f44',low=.55),
  'green':dict(liv='bdf_forest_green',emblem='bdf',dirt=.85,grime='23231f',ink='1f221e',low=.6),
@@ -174,36 +173,37 @@ def scheme(s,name):
         wave=s.y+.5*s.k*np.sin(s.z/(2.7*s.k)+2)+.2*s.k*np.sin(s.z/(1.1*s.k)); lowp=np.where(s.hull|s.fair,step(-.8*s.k,-.88*s.k,wave),under); col=mix(col,rgb('a9a79c'),lowp); rd='7a6a52'
     zn=s.z.max(); r=s.radome&(s.z>zn-{'centurion':3.1,'praetor':4.6}[s.d]); col=mix(col,rgb(rd),s.radome*step(-.03,.03,s.z-zn+{'centurion':3.1,'praetor':4.6}[s.d]))
     return col
-def marks(s,col,name,cfg):
-    k=s.k; ink=rgb(cfg['ink']); s.arcs=s.y; nation='BOSCALI AIR FORCE' if cfg['emblem']=='bdf' else 'PALA STRATEGIC AVIATION'
-    if s.d=='centurion': words(s,col,nation,8.6,.55,.5,ink,alpha=.85); words(s,col,'CENTURION',11.9,-.6,.26,ink,alpha=.0)
-    else: words(s,col,nation,18.6 if name in('navy','arctic') else 20.5,.75,.85,ink,alpha=.85); words(s,col,'PRAETOR',25.,-1.2,.4,ink,alpha=.0)
+def marks(s,col,name,cfg,turned=False):
+    k=s.k; ink=rgb(cfg['ink']); nation='BOSCALI AIR FORCE' if cfg['emblem']=='bdf' else 'PALA STRATEGIC AVIATION'
+    if s.d=='centurion': words(s,col,nation,13.3,.55,.5,7.2,ink,.85)
+    else: words(s,col,nation,moved.FRONT,moved.MIDDLE,moved.HEIGHT,moved.LONGEST-.2,ink,.85,turned)
     # a dark band across the fins and the wing tips
     band=line(s.y-({'centurion':2.95,'praetor':5.75}[s.d]),.34*k,.01)*s.tail; col=mix(col,ink,band*.9)
     thin=line(s.y-({'centurion':2.62,'praetor':5.25}[s.d]),.07*k,.01)*s.tail; col=mix(col,ink,thin*.9)
-    if s.d=='praetor':          # both fins share one spot, so the number reads the same mirrored
-        im=text('I88I',track=.12); m=s.tail&~s.move;          # plain strokes for the ones
-        stamp(s,col,m,(s.z+27.6)*1.,(s.y-4.1),im,1.9,ink,.9)
     return col
 def patches(d,im,vals):
     import json; x,y,c=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'swatch.json')))[d]
     for i,v in enumerate(vals): im[y+i//4*c:y+i//4*c+c,x+i%4*c:x+i%4*c+c]=v
     im[y-6:y,x:x+4*c]=im[y,x:x+4*c]; im[y+2*c:y+2*c+6,x:x+4*c]=im[y+2*c-1,x:x+4*c]
+def sheet(s,D,name,turned=False):
+    cfg=SCHEMES[name]; col=scheme(s,name); col=marks(s,col,name,cfg,turned)
+    a=s.bdf if cfg['emblem']=='bdf' else s.pala; c=s.bdfc if cfg['emblem']=='bdf' else s.palac; low=cfg['low']; g=c.mean(1,keepdims=True); c2=c*low+(g*.9+.03)*(1-low); col=col*(1-a[:,None])+c2*a[:,None]
+    col,*_=dress(s,D,col,cfg['dirt'],cfg['grime'])
+    pt=np.clip((s.paint-.15)/.7,0,1)*(~s.gear); base=s.base.copy(); white=(base.min(1)>.5)&(s.paint<.9)&(s.me<.25); base[white]=base[white]*np.array([.75,.86,.66]) # formation lights: pale green instead of white
+    col=col*pt[:,None]+base*(1-pt[:,None]); im=s.image(col); mid=np.median(col[::997],0); im[~s.use]=mid; patches(s.d,im,[rgb('1b1c1d'),rgb('9a9c9e'),rgb('26282a'),rgb('0c1114'),rgb('8a2c25'),rgb('6b4a2a'),rgb('b9bbb8'),mid*.86]); return im
 def main(d,todo):
     s=Sheet(d); D=detail(s); new=f'{WORK}/{d}/new/'; import os; os.makedirs(new,exist_ok=True); notp=1-np.clip(s.paint*1.25,0,1); ring=np.zeros(len(s.x),'f4')
     if 'maps' in todo:
         h=s.image(D['H'])[...,0]; h=nd.gaussian_filter(h,.55); mpp=.0175; gx=np.zeros_like(h);gy=np.zeros_like(h); gx[:,1:-1]=(h[:,2:]-h[:,:-2])/2/mpp; gy[1:-1]=(h[2:]-h[:-2])/2/mpp; u=nd.binary_erosion(s.use,iterations=2); gx*=u;gy*=u
         p={'centurion':'centurion','praetor':'mrb150'}[d]; o=np.asarray(Image.open(f'{WORK}/{d}/{p}_n.png'),'f4'); ox=o[...,3]/127.5-1; oy=o[...,1]/127.5-1
-        nx,ny=-gx*1.0+ox,gy*1.0+oy; nz=1/np.sqrt(1+nx**2+ny**2); Image.fromarray((np.stack([nx*nz,ny*nz,nz],2)*127.5+127.5).round().astype('u1')).save(new+'n.png',compress_level=1)
+        nx,ny=-gx*1.0+ox,gy*1.0+oy; nz=1/np.sqrt(1+nx**2+ny**2); n=(np.stack([nx*nz,ny*nz,nz],2)*127.5+127.5).round().astype('u1'); d=='praetor' and moved.copy(n,n.copy()); Image.fromarray(n).save(new+'n.png',compress_level=1)
         o=np.asarray(Image.open(f'{WORK}/{d}/{p}_m.png'),'f4')/255; me,sm=o[...,0][s.pr,s.pc],o[...,3][s.pr,s.pc]; n1=noise(s.x/1.1,s.y/1.1,s.z/2.2,11); n2=noise(s.x/.3,s.y/.3,s.z/.5,17); T=panels(s)
         g=.34+.055*T*(s.hull|s.wing|s.tail)+.10*n1+.08*n2-.16*D['seam']-.12*D['dk']+.06*D['riv']-.1*step(-.6,-1.2,s.t)*s.hull; pt=np.clip(s.paint,0,1); g=np.clip(g,.12,.6)*pt+sm*(1-pt)
-        mm=np.concatenate([np.repeat(s.image(me),3,2),s.image(g,.3)],2); patches(d,mm,[(0,0,0,.2),(.75,)*3+(.62,),(0,0,0,.3),(.0,0,0,.93),(0,0,0,.35),(.55,.55,.55,.93),(0,0,0,.4),(0,0,0,.34)])
+        mm=np.concatenate([np.repeat(s.image(me),3,2),s.image(g,.3)],2); patches(d,mm,[(0,0,0,.2),(.75,)*3+(.62,),(0,0,0,.3),(.0,0,0,.93),(0,0,0,.35),(.55,.55,.55,.93),(0,0,0,.4),(0,0,0,.34)]); d=='praetor' and moved.copy(mm,mm.copy())
         Image.fromarray((mm*255).round().clip(0,255).astype('u1')).save(new+'m.png',compress_level=1)
     for name in todo:
         if name=='maps': continue
-        cfg=SCHEMES[name]; col=scheme(s,name); col=marks(s,col,name,cfg)
-        a=s.bdf if cfg['emblem']=='bdf' else s.pala; c=s.bdfc if cfg['emblem']=='bdf' else s.palac; low=cfg['low']; g=c.mean(1,keepdims=True); c2=c*low+(g*.9+.03)*(1-low); col=col*(1-a[:,None])+c2*a[:,None]
-        col,*_=dress(s,D,col,cfg['dirt'],cfg['grime'])
-        pt=np.clip((s.paint-.15)/.7,0,1)*(~s.gear); base=s.base.copy(); white=(base.min(1)>.5)&(s.paint<.9)&(s.me<.25); base[white]=base[white]*np.array([.75,.86,.66]) # formation lights: pale green instead of white
-        col=col*pt[:,None]+base*(1-pt[:,None]); im=s.image(col); mid=np.median(col[::997],0); im[~s.use]=mid; patches(d,im,[rgb('1b1c1d'),rgb('9a9c9e'),rgb('26282a'),rgb('0c1114'),rgb('8a2c25'),rgb('6b4a2a'),rgb('b9bbb8'),mid*.86]); Image.fromarray((im*255).round().clip(0,255).astype('u1')).save(new+name+'.png',compress_level=1); print(d,name,flush=True)
+        im=sheet(s,D,name)
+        if d=='praetor': moved.copy(im,sheet(s,D,name,turned=True))
+        Image.fromarray((im*255).round().clip(0,255).astype('u1')).save(new+name+'.png',compress_level=1); print(d,name,flush=True)
 if __name__=='__main__': main(sys.argv[1],sys.argv[2:])

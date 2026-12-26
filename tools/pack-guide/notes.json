@@ -1,4 +1,5 @@
 {
+"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23"]},
 "mods": {
     "game": ["Vanilla", "Shockfront Studios", "", ["game_res"]],
     "aryx-f16m": ["F-16M King Viper", "Aryx3D", "https://github.com/Aryx3D/Aryx-F-16M", ["Aryx_F16M"]],
@@ -57,6 +58,7 @@
     "mig29": ["MiG-29 Fulcrum", "IornMan1213", "", ["mig29_"]],
     "mig29smt": ["MiG-29SMT", "IornMan1213", "", ["mig29smt_"]],
     "su34": ["Su-34 Fullback", "nonze-inz8", "", ["Su34_"]],
+    "yf23": ["YF-23 Black Widow II, rebuilt from QL81's mod", "QL81", "", []],
     "su35": ["Su-35S Flanker-E", "M58A3-MICLIC", "https://github.com/M58A3-MICLIC/Su-35S-Flanker-E", ["Su35S_"]],
     "p220": ["P220 Primrose", "NicksSoftwareFun", "", ["P220"]],
     "goliath": ["VL-85 Goliath", "bobcards", "", []],
@@ -300,7 +302,7 @@
   "BlueThunder": ["Helicopters", "bt01", "common"],
   "ka50_blackshark": ["Helicopters", "ka50", "never"]
 },
-"aircraft_to_come": {},
+"aircraft_to_come": {"AC7_YF23_BlackWidowII": "YF-23"},
 "aircraft_without_stats": {},
 "on_ships": ["AttackHelo1", "UtilityHelo1", "COIN", "trainer", "VTOLTrainer1", "SmallFighter1", "Multirole1", "EW1", "QuadVTOL1", "BlueThunder", "ka50_blackshark"],
 "ships_unknown": ["XFA33B_Fenrir"],

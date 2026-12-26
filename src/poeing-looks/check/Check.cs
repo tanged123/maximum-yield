@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using HarmonyLib;
+using NuclearOption.SavedMission;
 using PoeingLooks;
 using Plane = PoeingLooks.Plane;
 using UnityEngine;
@@ -103,7 +104,7 @@ internal static class Check
                 sound &= tris.Length % 3 == 0 && tris.All(i => i >= 0 && i < q.Length) && ((Vector3[])Get(n, "normals")).All(v => Math.Abs(v.sqrMagnitude - 1f) < .01f || v.sqrMagnitude == 0f)
                     && ((Vector2[])Get(n, "uv")).All(u => !float.IsNaN(u.x + u.y));
                 hulls &= ((Vector3[])Get(s, "hull")).SequenceEqual((Vector3[])Get(n, "hull")) && ((int[])Get(s, "hullIndices")).SequenceEqual((int[])Get(n, "hullIndices"));
-                if (p.Length == 0 || q.Length == 0) continue;
+                if (p.Length == 0 || q.Length == 0 || file == "eagle.bin" && (name == "radomeBearing" || name.EndsWith("fuselage_R"))) continue;   // the legs moved
                 for (int axis = 0; axis < 3; axis++)
                 {
                     float d = Math.Max(Math.Abs(p.Max(v => v[axis]) - q.Max(v => v[axis])), Math.Abs(p.Min(v => v[axis]) - q.Min(v => v[axis])));
@@ -116,6 +117,16 @@ internal static class Check
             That(hulls, file + ": what missiles and the ground hit is unchanged");
             That(far < .15f, $"{file}: no part's outline moved more than {far:0.000} m ({where})");
         }
+        // the radome's legs come off with the radome
+        IDictionary eagle = read("eagle.bin", "eagle.jpg");
+        Func<IDictionary, string, float> top = (m, name) => ((Vector3[])Get(m[name], "points")).Max(v => v.y);
+        Func<IDictionary, string, float> bottom = (m, name) => ((Vector3[])Get(m[name], "points")).Min(v => v.y);
+        string[] rear = eagle.Keys.Cast<string>().Where(k => k.EndsWith("fuselage_R")).ToArray();
+        float hull = rear.Max(k => top(eagle, k)), legs = top(old["eagle.bin"], "fuselage_R");
+        That(rear.Length == 7 && hull < 3f && legs > 5f, $"E-9: the hull and its {rear.Length - 1} damaged versions end at {hull:0.00} m, without the legs up to {legs:0.00} m");
+        float foot = bottom(eagle, "radomeBearing");
+        That(foot < hull && top(eagle, "radomeBearing") > 5f, $"E-9: the radome's hub stands on the legs, from {foot:0.00} m up");
+        CheckLoadouts(poeing);
         // Model.Hinge looks for points on these lines
         IDictionary yal = read("shape.bin", "paint.png");
         foreach (string name in yal.Keys.Cast<string>().Where(k => k.StartsWith("$spoiler") || k.StartsWith("aileron_") || k.StartsWith("elevator_")).ToArray())
@@ -161,6 +172,39 @@ internal static class Check
             That(centres.Count >= needed && centres.All(right) && (badge.x != 0f || centres.Any(c => c.x > 0f) && centres.Any(c => c.x < 0f)),
                 $"YAL-1: the {badge.area} badge is in its place ({string.Join("; ", centres.Take(3).Select(c => $"{c.x:0.0} {c.y:0.0} {c.z:0.0}"))})");
         }
+    }
+
+    /// <summary>Lets the mod's own code fit an E-9 with a loadout, as the game does before it hangs the weapons on.</summary>
+    private static void CheckLoadouts(Assembly poeing)
+    {
+        Type eagle = poeing.GetType("PoeingPack.Eagle", true);
+        MethodInfo fit = AccessTools.Method(eagle, "FitStandardRadar");
+        Func<Type, object> blank = FormatterServices.GetUninitializedObject;
+        Func<int, Loadout.Mount[]> hung = items => Enumerable.Range(0, items).Select(_ => new Loadout.Mount((WeaponMount)blank(typeof(WeaponMount)))).ToArray();
+        Func<Loadout.Mount[], Loadout> load = mounts => { var l = new Loadout(); l.mounts.AddRange(mounts); return l; };
+        Loadout.Mount[] standard = hung(2);
+        var definition = (AircraftDefinition)blank(typeof(AircraftDefinition));
+        definition.aircraftParameters = (AircraftParameters)blank(typeof(AircraftParameters));
+        var ready = (StandardLoadout)blank(typeof(StandardLoadout));
+        ready.loadout = load(standard);
+        AccessTools.Field(typeof(AircraftParameters), "StandardLoadouts").SetValue(definition.aircraftParameters, new[] { ready });
+        AccessTools.Field(eagle, "Plane").SetValue(null, definition);
+        Func<Loadout, Loadout.Mount[]> after = chosen =>
+        {
+            var aircraft = (Aircraft)blank(typeof(Aircraft));
+            ((Unit)aircraft).definition = definition;
+            aircraft.weaponManager = (WeaponManager)blank(typeof(WeaponManager));
+            aircraft.weaponManager.hardpointSets = new HardpointSet[2];
+            aircraft.loadout = chosen;
+            fit.Invoke(null, new object[] { aircraft });
+            return aircraft.loadout.mounts.ToArray();
+        };
+        Loadout.Mount[] bare = { Loadout.Mount.Empty, standard[1] };
+        That(after(load(bare)).SequenceEqual(standard), "E-9: the mod alone puts a radome back that was taken off");
+        Loadouts.Install(new Harmony("loadouts"), poeing);
+        That(after(load(bare)).SequenceEqual(bare), "E-9: with the plugin it stays off");
+        That(after(load(standard)).SequenceEqual(standard), "E-9: a radome that was chosen stays on");
+        That(after(null).SequenceEqual(standard) && after(new Loadout()).SequenceEqual(standard), "E-9: without a loadout it still gets the standard one");
     }
 
     private static float Cross(Vector2 a, Vector2 b) => a.x * b.y - a.y * b.x;

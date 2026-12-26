@@ -22,6 +22,7 @@ namespace ModpackBalance
             ["F15E_StrikeEagle"] = "US",
             ["F15EX_MTD"] = "US",
             ["Aryx_F22E_StrikeRaptor"] = "US",
+            ["AC7_YF23_BlackWidowII"] = "US",
             ["F35A_Vector2080"] = "US",
             ["A10E_Thunderbolt"] = "US",
             ["B1B_Lancer"] = "US",

@@ -10,9 +10,10 @@ namespace RapidDragon
     /// missiles under a parachute. The drop itself is Eroge Weapon Pack's, the JASSM-ER and LRASM are the B-52J mod's, and neither mod's
     /// files are touched. Without the weapon pack the plugin does nothing, and without the B-52J there are no Rapid Dragons.
     /// </summary>
-    [BepInPlugin(Guid, "Rapid Dragon", "1.1.0")]
+    [BepInPlugin(Guid, "Rapid Dragon", "1.1.1")]
     [BepInDependency(DropSystem.Guid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Missiles.Guid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(Sight.Guid, BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
         internal const string Guid = "tanged123.rapiddragon";

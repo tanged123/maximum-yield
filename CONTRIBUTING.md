@@ -28,6 +28,7 @@ dotnet run --project src/ace-tiers/check/rules
 dotnet run --project src/airfield-limits/check/rules
 dotnet run --project src/vanilla-markers/check/rules
 dotnet run --project src/f15-eagle/check
+dotnet run --project src/black-widow/check
 dotnet run --project src/courier-fixes/check/gear
 ```
 
@@ -35,3 +36,7 @@ The checks of `smooth-frames` and `fast-start/check/panel` need Windows. Most pl
 game's real code. It needs an installed game, so it can't run on GitHub.
 
 After changing a balance table, run `python3 tools/pack-guide/build.py` and commit what it writes.
+Once that is on `main`, GitHub publishes the guide at <https://tanged123.github.io/maximum-yield/> by itself.
+
+A new mod goes into `docs/MODS.md` under "Added since", and into `"since"` in `tools/pack-guide/notes.json`, until a version of the pack
+has it. When a version is published, bring both and the README up to date with it.

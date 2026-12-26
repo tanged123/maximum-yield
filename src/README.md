@@ -31,11 +31,13 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `vanilla-markers` | Gives modded units the game's own markers on the HUD and the map ([details](vanilla-markers/README.md)) |
 | `vanilla-weapons` | Takes away the messages and launch rules that some mods add to ordinary missiles ([details](vanilla-weapons/README.md)) |
 | `stonehenge-duel` | Makes Gunmageddon's Stonehenge slow, announced and blind to low flyers in missions that ask for it ([details](stonehenge-duel/README.md)) |
+| `star-front-carriers` | Lets seven superplanes carry the missile that reaches StarFront's satellites ([details](star-front-carriers/README.md)) |
 | `mission-pictures` | Shows a briefing map for every mission in the mission lists ([details](mission-pictures/README.md)) |
 | `eroge-compat` | Makes the Eroge J-36 and Type 004 carrier, made for 0.34, run on 0.35 ([details](eroge-compat/README.md)) |
 | `fast-start` | Makes the game start faster and logs where the time and memory go ([details](fast-start/README.md)) |
 | `lean-memory` | Makes a large mod list take less memory ([details](lean-memory/README.md)) |
 | `f15-eagle` | An F-15E and a plain F-15 on the flight systems of the installed F-15EX/MTD; the model is not included ([details](f15-eagle/README.md)) |
+| `black-widow` | A YF-23 on the flight systems of the game's KR-67; the model and paint are not included ([details](black-widow/README.md)) |
 | `courier-fixes` | A new landing gear, engines and skin detail for the Courier and Bastion, and the game's own cargo rules ([details](courier-fixes/README.md)) |
 | `p220-fixes` | New paint, engines, landing gear legs and wheels for the P220 Primrose ([details](p220-fixes/README.md)) |
 | `su25-fixes` | New skin, shapes and landing gear for the Su-25 Frogfoot ([details](su25-fixes/README.md)) |

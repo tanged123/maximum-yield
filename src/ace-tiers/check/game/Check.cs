@@ -161,7 +161,7 @@ static class Check
         AccessTools.Field(typeof(BaseUnityPlugin), "<Logger>k__BackingField").SetValue(plugin, BepInEx.Logging.Logger.CreateLogSource("Ace Tiers"));
         AccessTools.Field(typeof(BaseUnityPlugin), "<Config>k__BackingField").SetValue(plugin, new ConfigFile(Path.GetFullPath("tiers.cfg"), false));
         AccessTools.Method(pluginType, "Awake").Invoke(plugin, null);
-        Expect("all five places in NO Aces High were found and patched", new Harmony("tanged123.acetiers").GetPatchedMethods().Count() == 5);
+        Expect("all seven places in NO Aces High were found and patched", new Harmony("tanged123.acetiers").GetPatchedMethods().Count() == 7);
 
         string[][] tiers = { new[] { "Fighter1", "F16XL", "RafaleM_AC8", "Su33_FlankerD", "JF17_Thunder" }, new[] { "Multirole1", "Su57_Felon" }, new[] { "X02S_StrikeWyvern", "CFA44_Nosferatu" } };
         for (int tier = 1; tier <= 3; tier++)
@@ -221,6 +221,8 @@ static class Check
         Expect("a boss may come second", afterChoice(1, boss) == boss);
         Expect("other squadrons may come first", afterChoice(0, usual) == usual);
 
+        Attackers(pluginType);
+
         // Our squadron files, read and checked by the mod itself.
         MethodInfo validate = AccessTools.Method(mod.GetType("NOAcesHigh.SquadronCheck"), "Validate"), readRadio = AccessTools.Method(mod.GetType("NOAcesHigh.RadioScript"), "Read");
         string[] files = Directory.GetFiles(Path.GetFullPath("squadrons"), "squadron.json", SearchOption.AllDirectories);
@@ -244,6 +246,68 @@ static class Check
         foreach (string failure in failures) Console.WriteLine("FAILED: " + failure);
         if (failures.Count == 0) Console.WriteLine("Ace Tiers with NO Aces High " + mod.GetName().Version + ": all checks passed.");
         return failures.Count == 0 ? 0 : 1;
+    }
+
+    // A flight on a strike: who stays when the ground weapons are gone, and who counts as lost.
+    static void Attackers(Type pluginType)
+    {
+        MethodInfo fightOn = AccessTools.Method(pluginType, "FightOn"), leave = AccessTools.Method(pluginType, "LeaveQuietly");
+        MethodInfo roleOf = AccessTools.Method(mod.GetType("NOAcesHigh.Roles"), "Of");
+        Func<Aircraft, string, bool> stays = (aircraft, line) => !(bool)fightOn.Invoke(null, new object[] { aircraft, line });
+
+        object flight = Flight(out List<Aircraft> jets, 4, 4);
+        Expect("low fuel still sends an attacker home", !stays(jets[0], "bingo"));
+        Expect("an attacker with missiles stays", stays(jets[0], "winchester"));
+        Expect("it is a fighter from then on", roleOf.Invoke(null, new object[] { jets[0] }).ToString() == "Fighter" && Get(Pilots(flight)[0], "Role").ToString() == "Fighter");
+        Expect("the strike goes on while another attacks", Get(flight, "Mission").ToString() == "Strike");
+        Expect("out of missiles too, a fighter goes home", !stays(jets[0], "winchester"));
+        Expect("the second attacker stays", stays(jets[1], "winchester"));
+        Expect("with no attacker left the flight hunts", Get(flight, "Mission").ToString() == "Hunt");
+
+        Flight(out jets, 1);
+        Expect("one missile for self-defence is not enough", !stays(jets[0], "winchester"));
+        Flight(out jets, 4);
+        jets[0].definition.roleIdentity.antiAir = 0f;
+        Expect("a bomber goes home", !stays(jets[0], "winchester"));
+        flight = Flight(out jets, 4, 4);
+        Set(Pilots(flight)[1], "Vital", true);
+        Expect("a convoy goes home", !stays(jets[0], "winchester"));
+
+        flight = Flight(out jets, 4, 4);
+        leave.Invoke(null, new object[] { jets[0] });
+        jets[1].disabled = true;
+        leave.Invoke(null, new object[] { jets[1] });
+        Expect("an ace that left is not lost", !(bool)Get(Pilots(flight)[0], "Alive"));
+        Expect("an ace that was shot down is", (bool)Get(Pilots(flight)[1], "Alive"));
+    }
+
+    static List<object> Pilots(object flight) { return ((IEnumerable)Get(flight, "Members")).Cast<object>().ToList(); }
+
+    static object Flight(out List<Aircraft> jets, params int[] missiles)
+    {
+        object flight = Activator.CreateInstance(mod.GetType("NOAcesHigh.ActiveEncounter"), true);
+        Set(flight, "Mission", Enum.Parse(mod.GetType("NOAcesHigh.AceMission"), "Strike"));
+        object strike = Enum.Parse(mod.GetType("NOAcesHigh.AceRole"), "Strike");
+        jets = new List<Aircraft>();
+        foreach (int count in missiles)
+        {
+            var jet = New<Aircraft>();
+            ((Unit)jet).definition = New<AircraftDefinition>();
+            jet.definition.roleIdentity.antiAir = 1f;
+            var station = New<WeaponStation>();
+            station.WeaponInfo = Mount("MMR-S3", 1, 0.3f).info;
+            station.Ammo = count;
+            jet.weaponStations = new List<WeaponStation> { station };
+            object pilot = Activator.CreateInstance(mod.GetType("NOAcesHigh.AceMember"), true);
+            Set(pilot, "Aircraft", jet);
+            Set(pilot, "Callsign", "Test " + (jets.Count + 1));
+            Set(pilot, "Role", strike);
+            ((IList)Get(flight, "Members")).Add(pilot);
+            AccessTools.Method(mod.GetType("NOAcesHigh.Roles"), "Set").Invoke(null, new object[] { jet, strike });
+            ((IDictionary)AccessTools.Field(mod.GetType("NOAcesHigh.Encounters"), "EncByAce").GetValue(null)).Add(jet, flight);
+            jets.Add(jet);
+        }
+        return flight;
     }
 
     static object New2(Type type) { return FormatterServices.GetUninitializedObject(type); }

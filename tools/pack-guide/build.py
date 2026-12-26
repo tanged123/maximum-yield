@@ -15,7 +15,8 @@ What we changed is read from the plugins' own source, so the page cannot disagre
     missions/README.md                    what each mission starts you with
 Everything else comes from two files here:
     pack-data.json   stats as the mods ship them, and what each station offered in the game (read_units.py updates both)
-    notes.json       aircraft_without_stats are installed but not in pack-data.json yet: only the game shows their mod.
+    notes.json       since: the newest published version, and the mods that came after it. Empty the list when a version is published.
+                     aircraft_without_stats are installed but not in pack-data.json yet: only the game shows their mod.
                      Also mods (name, author, page, file names), the source of weapons whose file does not say, hangar groups, reasons for changes,
                      what each mission is about, and the money a player has had by each rank; edit by hand
 """
@@ -317,10 +318,14 @@ def collect():
                          "why": why.get(v["key"]), "price": price, "tier": v.get("tier"), "tough": v.get("tough"),
                          "changed": {"price": price_change} if price_change else {}})
 
+    since = notes["since"]
+    strangers = [mod for mod in since["mods"] if mod not in mods]
+    if strangers:
+        sys.exit(f"\"since\" in notes.json names unknown mods: {', '.join(strangers)}")
     absent = [name for kind, rows in tuned.items() for key, (name, _, _) in rows.items() if (kind, key) not in used]
     absent += [key for key, value in armour.items() if value]
     return {"about": {**data["about"], "version": version}, "mods": {k: v[:3] for k, v in mods.items()}, "aircraft": aircraft,
-            "weapons": weapons, "ships": ships, "vehicles": vehicles, "hits": hits_table(), "missions": missions(notes["missions"]), "money": notes["money_by_rank"], "absent": sorted(set(absent))}, warnings
+            "weapons": weapons, "ships": ships, "vehicles": vehicles, "hits": hits_table(), "missions": missions(notes["missions"]), "money": notes["money_by_rank"], "since": since, "absent": sorted(set(absent))}, warnings
 
 
 def quote(text):
@@ -429,6 +434,7 @@ def main():
         print("Note:", warning)
     if "--public" in sys.argv:
         target = Path(sys.argv[sys.argv.index("--public") + 1]) / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(public_page(data), encoding="utf-8", newline="\n")
         print(f"Wrote {target}")
         return

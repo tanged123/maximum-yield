@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using BepInEx;
 using BepInEx.Bootstrap;
 using BepInEx.Logging;
@@ -9,7 +10,7 @@ using HarmonyLib;
 namespace PoeingLooks;
 
 /// <summary>Rounder models and new paint for the E-9, P-5 and YAL-1 of Poeing Pack (checked with 1.0.5). The mod's files aren't touched.</summary>
-[BepInPlugin(Guid, "Poeing Looks", "1.0.0")]
+[BepInPlugin(Guid, "Poeing Looks", "1.1.0")]
 [BepInDependency(PoeingGuid)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -20,13 +21,17 @@ public sealed class Plugin : BaseUnityPlugin
     private void Awake()
     {
         Log = Logger;
+        Assembly poeing = Chainloader.PluginInfos[PoeingGuid].Instance.GetType().Assembly;
+        try { Loadouts.Install(new Harmony(Guid + ".loadouts"), poeing); }
+        catch (Exception problem) { Logger.LogWarning("The E-9's radome can't be taken off with this version of Poeing Pack: " + problem.Message); }
+
         string folder = Path.GetDirectoryName(Info.Location);
         Plane[] planes = Plane.All.Where(plane => Config.Bind("Aircraft", plane.Name, true, "New model and paint. Takes effect at the next start of the game.").Value && Complete(plane, folder)).ToArray();
         if (planes.Length == 0) return;
         var harmony = new Harmony(Guid);
         try
         {
-            Swap.Install(harmony, Chainloader.PluginInfos[PoeingGuid].Instance.GetType().Assembly, folder, planes);
+            Swap.Install(harmony, poeing, folder, planes);
             Logger.LogInfo("New looks for the " + string.Join(", ", planes.Select(plane => plane.Name)));
         }
         catch (Exception problem)

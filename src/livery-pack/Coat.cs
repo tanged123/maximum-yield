@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Cysharp.Threading.Tasks;
 using HarmonyLib;
 using NuclearOption.AddressableScripts.ModFoldersImpl;
 using UnityEngine;
@@ -18,8 +19,13 @@ internal sealed class Coat : MonoBehaviour
     /// <summary>Some mods react to a new livery a moment later and would paint over ours.</summary>
     private const float Watch = 2f, Interval = 0.1f;
 
+    /// <summary>Aircraft whose livery is on its way.</summary>
+    private static readonly HashSet<Aircraft> loading = new HashSet<Aircraft>();
+
     private readonly List<(Renderer Surface, Material Before, Material Ours)> worn = new List<(Renderer, Material, Material)>();
     private readonly List<UnityEngine.Object> made = new List<UnityEngine.Object>();
+    /// <summary>Our copy of each of the mod's materials, or null for those that aren't paint.</summary>
+    private readonly Dictionary<Material, Material> copies = new Dictionary<Material, Material>();
     private Aircraft aircraft;
     private Coating coating;
     private LiveryData livery;
@@ -53,25 +59,59 @@ internal sealed class Coat : MonoBehaviour
     internal static void Chosen(Aircraft aircraft)
     {
         Coat coat = aircraft.GetComponent<Coat>();
-        if (coat == null) return;
         string name = Own(aircraft.NetworkLiveryKey);
+        if (coat == null || (name != null && name != coat.wanted))
+        {
+            Coating kind = name == null || GameManager.IsHeadless || aircraft.definition == null ? null : Coating.For(aircraft.definition.jsonKey);
+            if (kind != null && kind.SkipsLoader) Load(aircraft).Forget();
+            return;
+        }
         if (name == null) coat.TakeOff();
         else if (name == coat.wanted && coat.worn.Count == 0 && coat.livery != null) coat.PutOn();
+    }
+
+    /// <summary>The game makes everything on the pylons anew when the loadout changes, such as the E-9's radome, and that needs paint too.</summary>
+    internal static void Refitted(Aircraft aircraft)
+    {
+        Coat coat = aircraft != null ? aircraft.GetComponent<Coat>() : null;
+        if (coat != null && coat.worn.Count > 0) coat.PutOn();
+    }
+
+    /// <summary>Loads the livery for a mod that keeps the game from doing so. One at a time, since a new one lets go of the last.</summary>
+    private static async UniTaskVoid Load(Aircraft aircraft)
+    {
+        if (!loading.Add(aircraft)) return;
+        try
+        {
+            LiveryKey key;
+            LiveryData livery;
+            do
+            {
+                key = aircraft.NetworkLiveryKey;
+                livery = await aircraft.GetLiveryBehaviour().GetLiveryData(key);
+            }
+            while (aircraft != null && !aircraft.NetworkLiveryKey.Equals(key) && Own(aircraft.NetworkLiveryKey) != null);
+            if (aircraft != null) Wear(aircraft, livery);
+        }
+        catch (Exception problem) { Plugin.Log.LogWarning("A livery could not be loaded: " + problem); }
+        finally { loading.Remove(aircraft); }
     }
 
     /// <summary>The folder name if the livery is one of this pack's own. Others were never made for these aircraft.</summary>
     private static string Own(LiveryKey key) =>
         key.Type == LiveryKey.KeyType.AppData && key.AppDataName != null && key.AppDataName.StartsWith("MY_", StringComparison.Ordinal) ? key.AppDataName : null;
 
+    /// <summary>Paints every surface that doesn't wear the livery yet.</summary>
     private void PutOn()
     {
-        var copies = new Dictionary<Material, Material>();
+        worn.RemoveAll(w => w.Surface == null);
+        var done = new HashSet<Renderer>(worn.Select(w => w.Surface));
         IEnumerable<Renderer> surfaces = GetComponentsInChildren<Renderer>(true)
             .Concat(aircraft.partLookup.Where(part => part != null).SelectMany(part => part.GetComponentsInChildren<Renderer>(true))).Distinct();
         foreach (Renderer surface in surfaces)
         {
             Material before = surface.sharedMaterial;
-            if (before == null) continue;
+            if (before == null || done.Contains(surface)) continue;
             if (!copies.TryGetValue(before, out Material ours))
             {
                 ours = coating.Paint(before, livery, made);
@@ -100,6 +140,7 @@ internal sealed class Coat : MonoBehaviour
             coating.Clean(surface);
         }
         worn.Clear();
+        copies.Clear();
         foreach (UnityEngine.Object thing in made) Destroy(thing);
         made.Clear();
     }
@@ -130,6 +171,7 @@ internal abstract class Coating
     {
         ["F35A_Vector2080"] = () => new F35(), ["PALA_KR44_Revenant"] = () => new Kr44(), ["HeavyLiftTandem1"] = () => new Goliath(),
         ["F15E_StrikeEagle"] = () => new Eagle(), ["F15C_Eagle"] = () => new Eagle(),
+        ["E9_Blackout"] = () => new Poeing(), ["P5_Mako"] = () => new Poeing(), ["YAL1"] = () => new Poeing(),
     };
 
     /// <summary>The name that livery files use for an aircraft. The F-35A has the FS-12's, whose liveries don't fit, and the VL-85 none.</summary>
@@ -148,6 +190,9 @@ internal abstract class Coating
 
     /// <returns>A painted copy, or null if this material isn't paint. Anything else it makes goes into <paramref name="made"/>.</returns>
     internal abstract Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made);
+
+    /// <summary>For a mod that doesn't let the game load liveries for its aircraft.</summary>
+    internal virtual bool SkipsLoader => false;
 
     /// <summary>For a mod that sets the picture on each surface again when it changes.</summary>
     internal virtual void Refresh(IEnumerable<Renderer> surfaces, LiveryData livery) { }
@@ -271,9 +316,46 @@ internal abstract class Coating
         /// <summary>The mod sets it again when the next livery arrives.</summary>
         internal override void Clean(Renderer surface) => surface.SetPropertyBlock(null);
     }
+
+    /// <summary>
+    /// The E-9, P-5 and YAL-1. Their liveries are made for the layout and relief of this pack's Poeing Looks, so without that plugin
+    /// they keep the mod's paint. The mod shows damage with a scorched picture of its own paint, which ours replaces.
+    /// </summary>
+    private sealed class Poeing : Coating
+    {
+        private static readonly string[] Paints = { "YAL-1 eagle.jpg", "YAL-1 neptune.jpg", "neptune-naval.jpg", "P-5 neptune gear covers", "YAL-1 paint.png" };
+        private static readonly int Picture = Shader.PropertyToID("_BaseMap"), OldPicture = Shader.PropertyToID("_MainTex");
+        private readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
+
+        internal override bool SkipsLoader => true;
+
+        internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
+        {
+            if (!Paints.Any(name => before.name.StartsWith(name, StringComparison.Ordinal)) || !before.HasProperty("_BumpMap") || before.GetTexture("_BumpMap") == null) return null;
+            var ours = new Material(before) { mainTexture = livery.Texture };
+            SetPicture(ours, livery.Texture);
+            return ours;
+        }
+
+        internal override void Refresh(IEnumerable<Renderer> surfaces, LiveryData livery)
+        {
+            foreach (Renderer surface in surfaces)
+            {
+                if (surface == null || !surface.HasPropertyBlock()) continue;
+                surface.GetPropertyBlock(block, 0);
+                Texture now = block.GetTexture(Picture);
+                if (now == null || now == livery.Texture) continue;
+                block.SetTexture(Picture, livery.Texture);
+                block.SetTexture(OldPicture, livery.Texture);
+                surface.SetPropertyBlock(block, 0);
+            }
+        }
+
+        internal override void Clean(Renderer surface) => surface.SetPropertyBlock(null, 0);
+    }
 }
 
-/// <summary>The three places in the game where a livery is listed, chosen and put on.</summary>
+/// <summary>The places in the game where a livery is listed, chosen and put on, and where new parts arrive that need it.</summary>
 [HarmonyPatch]
 internal static class Hooks
 {
@@ -289,6 +371,9 @@ internal static class Hooks
 
     [HarmonyPatch(typeof(Aircraft), nameof(Aircraft.SetLiveryKey)), HarmonyPostfix]
     private static void AfterChoice(Aircraft __instance) => Try(() => Coat.Chosen(__instance));
+
+    [HarmonyPatch(typeof(WeaponManager), nameof(WeaponManager.SpawnWeapons)), HarmonyPostfix]
+    private static void AfterRefit(Aircraft ___aircraft) => Try(() => Coat.Refitted(___aircraft));
 
     private static void Try(Action work)
     {

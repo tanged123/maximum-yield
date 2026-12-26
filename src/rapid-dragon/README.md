@@ -21,6 +21,9 @@ LRASM for ships. It is paid for with the aircraft and refunded with it.
 Select targets and fire: each press drops one pallet, and the targets are shared out among the pallets one after another. Drop from at
 least 1,500 m. Computer-flown aircraft don't load pallets, because the game's AI doesn't use cargo as a weapon.
 
+The sight of Cargo CCIP / CCRP Reticle, which shows where a crate would land, stays off while a pallet is next, because the missiles fly to
+their targets by themselves.
+
 Left out are the VL-49 and VL-85, which fly too low and slow for the drop, the KC-75, AC-75 and Bastion, which have no cargo hold, and the
 small helicopters, whose cabins are narrower than a box.
 

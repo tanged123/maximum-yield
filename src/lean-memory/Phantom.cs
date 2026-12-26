@@ -42,7 +42,7 @@ namespace LeanMemory
             Type loader = assembly.GetType("F4PhantomMod.F4Loader", true);
             if (compress)
             {
-                harmony.Patch(Need(loader, "LoadTexture"), Own(nameof(BeforeTexture)), Own(nameof(AfterTexture)), finalizer: Own(nameof(EndTexture)));
+                harmony.Patch(Need(loader, "LoadTexture"), Own(nameof(BeforeTexture)), Own(nameof(AfterTexture)), Own(nameof(SayUnread)), Own(nameof(EndTexture)), null);
                 harmony.Patch(Need(loader, "GetOrCreateBulkheadMaterial"), Own(nameof(BeforeBulkhead)), finalizer: Own(nameof(EndBulkhead)));
                 harmony.Patch(Need(loader, "PaintAesaRadarPatch"), postfix: Own(nameof(AfterPaint)));
                 harmony.Patch(Need(loader, "BuildF4PanelCockpit"), postfix: Own(nameof(AfterCockpit)));
@@ -61,6 +61,25 @@ namespace LeanMemory
         private static MethodInfo Need(Type type, string name) => AccessTools.Method(type, name) ?? throw new MissingMethodException(type.Name, name);
 
         private static HarmonyMethod Own(string name) => new HarmonyMethod(typeof(Phantom), name);
+
+        // The mod calls the short form of LoadImage, which goes straight to Unity and never passes ImageLoads.
+        private static IEnumerable<CodeInstruction> SayUnread(IEnumerable<CodeInstruction> code)
+        {
+            MethodInfo shortForm = AccessTools.Method(typeof(ImageConversion), nameof(ImageConversion.LoadImage), new[] { typeof(Texture2D), typeof(byte[]) });
+            int found = 0;
+            foreach (CodeInstruction step in code)
+            {
+                if (step.Calls(shortForm))
+                {
+                    step.operand = AccessTools.Method(typeof(Phantom), nameof(LoadPicture));
+                    found++;
+                }
+                yield return step;
+            }
+            if (found == 0) Plugin.Log.LogWarning("F-4E: its pictures load uncompressed, as the mod loads them in another way now.");
+        }
+
+        private static bool LoadPicture(Texture2D texture, byte[] data) => texture.LoadImage(data, LoadsUnread);
 
         private static void BeforeTexture(string filename)
         {

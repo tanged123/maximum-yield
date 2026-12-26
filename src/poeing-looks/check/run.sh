@@ -12,5 +12,5 @@ mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-chec
 mono stub.exe "$game/NuclearOption_Data/Managed" lib
 cp "$game/NuclearOption_Data/Managed/netstandard.dll" lib
 mcs -langversion:latest -out:check.exe -r:PoeingLooks.dll,BepInEx.dll,0Harmony.dll \
-  -r:lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/netstandard.dll "$here/Check.cs"
+  -r:lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/Assembly-CSharp.dll,lib/Mirage.dll,lib/netstandard.dll "$here/Check.cs"
 MONO_PATH=lib mono check.exe "$files" lib .

@@ -22,6 +22,7 @@ internal static class Check
         Costs();
         Targets();
         Pack(args[0]);
+        if (args.Length > 1) CargoSight(args[1]);
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -171,6 +172,15 @@ internal static class Check
         var list = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 };
         That(Drop.From(list, 9).Take(9).SequenceEqual(new[] { 9, 10, 11, 0, 1, 2, 3, 4, 5 }), "with 12 targets the second box starts with the tenth");
         That(Drop.From(list, 0).SequenceEqual(list) && Drop.From(new List<int> { 7 }, 9).SequenceEqual(new[] { 7 }) && Drop.From(new List<int>(), 9).Count == 0, "one target, or none");
+    }
+
+    /// <summary>The sight of the installed Cargo CCIP / CCRP Reticle is found and switched off for pallets.</summary>
+    private static void CargoSight(string file)
+    {
+        Type sight = Assembly.LoadFrom(file).GetType("CargoReticleMod.CargoReticle");
+        That(sight != null, "the cargo sight is found");
+        Sight.Patch(new Harmony("check.sight"), sight);
+        That(Harmony.GetPatchInfo(AccessTools.Method(sight, "Tick"))?.Prefixes.Count == 1, "and asks first what is next in the hold");
     }
 
     /// <summary>The names that the pack's own code looks for on a pallet. A new version that wants others would drop our boxes wrongly.</summary>

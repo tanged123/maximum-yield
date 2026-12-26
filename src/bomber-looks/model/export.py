@@ -12,6 +12,7 @@ from PIL import Image
 
 sys.path.insert(1, os.path.join(os.environ.get('PACK_SOURCE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')), 'courier-fixes/model'))
 import etcpak
+import moved
 import pack
 
 WORK = os.environ.get('LOOKS_WORK', '/work')
@@ -29,10 +30,15 @@ def colour(image):
     return struct.pack('<BHI', 7, image.width, len(data)) + data
 
 
+def moving(moves):
+    """Faces of the mod that get another place on the sheet: how far, and which."""
+    return struct.pack('<B', len(moves)) + b''.join(struct.pack('<ffH', dx, dy, len(i)) + i.astype('<u2').tobytes() for dx, dy, i in moves)
+
+
 def additions(aircraft):
     """What shapes.py added to each part of the mod: only our own points and faces."""
     old = {x['path']: x for x in pickle.load(open(f'{WORK}/{aircraft}/geo.pkl', 'rb'))}
-    made = []
+    made, turned = [], moved.load()[0] if aircraft == 'praetor' else {}
     for x in pickle.load(open(f'{WORK}/{aircraft}/shaped.pkl', 'rb')):
         before = len(old[x['path']]['v'])
         if len(x['v']) == before:
@@ -41,12 +47,17 @@ def additions(aircraft):
         assert len(m) == 1, x['path']
         faces = x['tris'][m[0]][len(old[x['path']]['tris'][m[0]]):] - before
         assert faces.min() >= 0
-        path = re.sub('^/[^/]+/', '', x['path']).encode()
+        path = re.sub('^/[^/]+/?', '', x['path']).encode()
         points = np.concatenate([x['v'][before:], x['n'][before:], x['uv'][before:]], 1).astype('<f4')
         assert np.isfinite(points).all()
         assert len(path) < 128          # the length is one byte, as C#'s BinaryReader wants for short names
+        k, moves = turned.pop(x['path'], (m[0], []))
+        assert k == m[0]
         made.append(struct.pack('<B', len(path)) + path + struct.pack('<HBH', before, m[0], len(points)) + points.tobytes()
-                    + struct.pack('<i', faces.size) + faces.astype('<u2').tobytes())
+                    + struct.pack('<i', faces.size) + faces.astype('<u2').tobytes() + moving(moves))
+    for path, (k, moves) in turned.items():          # parts that get no fittings
+        name = re.sub('^/[^/]+/?', '', path).encode()
+        made.append(struct.pack('<B', len(name)) + name + struct.pack('<HBHi', len(old[path]['v']), k, 0, 0) + moving(moves))
     return struct.pack('<B', len(made)) + b''.join(made)
 
 

@@ -3,9 +3,26 @@
 The home-made part of Maximum Yield, a modpack for [Nuclear Option](https://store.steampowered.com/app/2168680/Nuclear_Option/):
 the plugins that make about a hundred mods work, look and fight well together, and the missions made for them.
 
-- **[Pack guide](https://tanged123.github.io/nuclear-option-pack-guide/)**: every aircraft, weapon, ship and vehicle in the
+- **[Pack guide](https://tanged123.github.io/maximum-yield/)**: every aircraft, weapon, ship and vehicle in the
   pack, with what was changed for balance and why.
-- **[Mod list](docs/MODS.md)**: every mod in the pack, with a link to its author's page where we know it.
+- **[Mod list](docs/MODS.md)**: the mods in the pack, with a link to its author's page where we know it.
+
+## Where it stands
+
+Version 1.0.0, from December 26, 2026, is for Nuclear Option 0.35.4: 96 mods and plugins, their settings and twelve missions. The pack
+as a whole isn't offered for download, because many authors don't allow copies of their mods.
+
+This repository and the guide are ahead of that version. Added since, still being tested and not in any version yet:
+
+- **Aircraft:** MiG-21K, F-4E Phantom II, YF-23 Black Widow II, Su-25, MiG-29 and MiG-29SMT, Su-34, Su-35S, B-52J, P220 Primrose, VL-85 Goliath, MS-17 Poacher
+- **At sea:** Undertow's submarine hunters and submarines, livelier waves, and a tsunami after a nuclear blast
+- **Looks:** new models or paint for the Su-25, B-52J, B-1B, Centurion, Praetor, P220, the Poeing Pack and the Eroge weapons, and a
+  set of new liveries
+- **Weapons:** Rapid Dragon, boxes of cruise missiles that cargo planes drop
+
+The [mod list](docs/MODS.md) says which mod is in which of the two.
+
+## What isn't here
 
 The other mods aren't here and can't be downloaded here. They belong to their authors, and many don't allow copies. Where
 our own work changes another author's model or paint, only our code and the scripts are here, not the result.
@@ -16,7 +33,7 @@ our own work changes another author's model or paint, only our code and the scri
 | --- | --- |
 | `src/` | Source of the plugins ([list](src/README.md)). Building one needs an installed game. |
 | `missions/` | The missions and the scripts that write them ([overview](missions/README.md)) |
-| `tools/pack-guide/` | Builds the pack guide from the plugins' own tables |
+| `tools/pack-guide/` | Builds the pack guide from the plugins' own tables. GitHub publishes it after every change on `main`. |
 | `tools/mission-maps/` | Draws the briefing maps |
 | `pack/` | Records, installs and publishes the pack ([how](pack/README.md)) |
 | `tests/` | The checks that run on every pull request, with those beside the plugins |

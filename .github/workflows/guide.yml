@@ -1,0 +1,32 @@
+name: Guide
+# Publishes the pack guide as this repo's website. Skipped until GitHub Pages is on, with "GitHub Actions" as its source.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: guide
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the page
+        run: python3 tools/pack-guide/build.py --public _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - name: Publish it
+        id: deploy
+        uses: actions/deploy-pages@v4

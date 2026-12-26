@@ -50,6 +50,9 @@ internal static class Data
 
         /// <summary>Counted from our own first point.</summary>
         internal ushort[] Faces;
+
+        /// <summary>Faces of the mod's own that get another place on the paint sheet: how far away, and which, by their number in the material.</summary>
+        internal (Vector2 by, ushort[] faces)[] Moves;
     }
 
     internal static Addition[] ReadAdditions(byte[] data)
@@ -71,6 +74,14 @@ internal static class Data
             }
             one.Faces = new ushort[reader.ReadInt32()];
             for (int i = 0; i < one.Faces.Length; i++) one.Faces[i] = reader.ReadUInt16();
+            one.Moves = new (Vector2, ushort[])[reader.ReadByte()];
+            for (int m = 0; m < one.Moves.Length; m++)
+            {
+                var by = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+                var faces = new ushort[reader.ReadUInt16()];
+                for (int i = 0; i < faces.Length; i++) faces[i] = reader.ReadUInt16();
+                one.Moves[m] = (by, faces);
+            }
         }
         return all;
     }

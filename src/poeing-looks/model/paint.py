@@ -392,6 +392,9 @@ def one(job):
     kd = D['kinds'][own]
     if k == 'e9':  # the radome's legs belong to the hull's section, but aren't a tube
         kd = np.where((kd == I('hull')) & (p[:, 1] > 2.32) & (np.abs(p[:, 2] + 5.5) < 4), I('strut'), kd)
+        # the doors that are closed in flight are part of the hull's skin
+        closed = [i for i, name in enumerate(D['names']) if str(name).startswith(('leafBase', 'leafTip', 'noseLong'))]
+        kd = np.where(np.isin(own, closed), I('hull'), kd)
     if own_:
         kd = own_.sections(p, kd, I)
     x, y, z = p.T

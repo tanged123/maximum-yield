@@ -10,6 +10,7 @@ from multiprocessing import Pool
 from PIL import Image
 from prep import load_plane
 from atlas import P5, YAL
+from covers import repaint
 from radome import move_legs
 
 Image.MAX_IMAGE_PIXELS = None
@@ -94,7 +95,7 @@ def job(a):
     if what == 'model':
         model(move_legs(data) if k == 'e9' else data, f'{to}/{MODEL[k]}.bin')
         for n in ex and [1] or []:
-            model(ex, f'{to}/neptune-gear.bin')
+            model(repaint(ex, info['charts']), f'{to}/neptune-gear.bin')
         if k == 'yal':
             with open(f'{to}/paint.charts.txt', 'w') as f:
                 f.write(f"sheet 8192 {YAL['R']} {YAL['sweep'][0]} {YAL['sweep'][1]}\n")

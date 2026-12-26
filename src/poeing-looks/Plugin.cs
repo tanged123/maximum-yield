@@ -10,7 +10,7 @@ using HarmonyLib;
 namespace PoeingLooks;
 
 /// <summary>Rounder models and new paint for the E-9, P-5 and YAL-1 of Poeing Pack (checked with 1.0.5). The mod's files aren't touched.</summary>
-[BepInPlugin(Guid, "Poeing Looks", "1.1.0")]
+[BepInPlugin(Guid, "Poeing Looks", "1.1.1")]
 [BepInDependency(PoeingGuid)]
 public sealed class Plugin : BaseUnityPlugin
 {

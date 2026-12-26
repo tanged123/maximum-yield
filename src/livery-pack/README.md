@@ -1,12 +1,13 @@
 # Livery Pack
 
-More liveries for the vanilla and the modded aircraft of this pack. The plugin does three things:
+More liveries for the vanilla and the modded aircraft of this pack. The plugin does four things:
 
 - **Own liveries.** The folders under `skins/` beside the DLL are copied to the game's own `Skins` folder (`%USERPROFILE%\AppData\LocalLow\Shockfront\NuclearOption\Skins`) if they are missing or changed. The game lists them as "(app data)". Other folders there are left alone.
 - **Workshop liveries.** `workshop.txt` is a list of 83 picked liveries. If the switch is on, the plugin subscribes the player's own Steam account to them through the game's connection to Steam, one a second, and Steam downloads them (about 480 MB). The pack itself holds none of their files. Each one is subscribed to only once: the numbers already done are in `LiveryPack-subscribed.txt`, one folder above `Skins`, so a livery that the player unsubscribes from stays away.
 - **Aircraft that ignore livery files.** The F-35A, F-15D/E, KR-44 and VL-85 paint themselves in their mods' own way. For this pack's own liveries (folders that start with `MY_`) the plugin puts the picture on a copy of their materials, and gives the originals back when one of the mod's own liveries is picked (`Coat.cs`). It also gives them a livery name of their own, so the F-35A no longer lists skins made for the FS-12.
+- **The computer's aircraft.** The game gives them any of an aircraft's built-in liveries. The plugin gives them a military one that suits the land around their base: camouflage for that land first, then grey, and no airshow, rescue, airline or joke paint (`AiLiveries.cs`, `AiPaint.cs`). Aircraft that fly from a ship wear navy colours.
 
-The game reads only the names up front. A picture loads when an aircraft wears it, and takes 5 to 21 MB of graphics memory (the F-15's 43 MB, a few old ones from the Workshop 85 MB). The computer's aircraft wear built-in liveries only.
+The game reads only the names up front. A picture loads when an aircraft wears it, and takes 5 to 21 MB of graphics memory (the F-15's 43 MB, a few old ones from the Workshop 85 MB).
 
 ## Settings
 
@@ -16,6 +17,23 @@ The game reads only the names up front. A picture loads when an aircraft wears i
 | --- | --- | --- |
 | Install own liveries | on | Copies `skins/` as described above |
 | Subscribe to the picked liveries | **off** | Changes the player's Steam account, so everyone decides for themselves |
+
+| Military liveries that suit the map | on | See below |
+
+## What the computer's aircraft wear
+
+| Around the base | Mostly | Where |
+| --- | --- | --- |
+| Woodland | green camouflage | Heartland's north and west |
+| Desert | tan camouflage | Heartland's south-east |
+| Islands | navy colours and green camouflage | Ignus |
+| Highlands | tan camouflage, sometimes grey or white | Inverno |
+| Snow | white camouflage | maps made by others, by the colour of their ground |
+| A ship | navy colours | |
+
+Each type wears one livery per side and kind of land for the whole match, like a real squadron. A picture is loaded once however many aircraft wear it, so this takes no more pictures than the game's own way.
+
+Built-in liveries are sorted by the words in their names. Of the others, only the ones in `ai-liveries.txt` are used, if the player has them; ace squadron paints and the largest pictures are left out there. Aces and the aircraft that a mission places keep their own.
 
 ## Where the liveries come from
 
@@ -28,4 +46,4 @@ To add one, put its folder (`meta.json`, `catalog_1.json`, `catalog_1.hash` and 
 
 ## Check
 
-`check/run.sh` tests the copying and the list. Subscribing can only be seen in the game: look for "Subscribed to" in `LogOutput.log`. The same goes for the four special aircraft: "MY_... on N surfaces of the ...".
+`check/run.sh` tests the copying, the lists and the choice for the computer's aircraft. In the game, look for "AI livery:" in `LogOutput.log`. Subscribing can only be seen in the game: look for "Subscribed to" in `LogOutput.log`. The same goes for the four special aircraft: "MY_... on N surfaces of the ...".

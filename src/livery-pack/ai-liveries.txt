@@ -1,0 +1,76 @@
+# Liveries that the computer's aircraft may wear: Workshop number or folder name, what it suits, title.
+# Not listed, so for players only: show, rescue, airline and ace squadron paints, and pictures that take 85 MB.
+
+# woodland
+3574994468  woodland  BDF 79th Fighter Squadron (Phoenix1509)
+3353769484  woodland  PALA Woodland Camo (Rocketman_02)
+3182854263  woodland  BDF Temperate Camo (Shark) (HuskyDynamics)
+3388938600  woodland  Avro Vulcan (Hellcat92)
+3585599946  woodland  PALA Onlooker 83rd AACS Regiment (Phoenix1509)
+3367213880  woodland  VMH-44 - Port Maris (Camo) (Rocketman_02)
+3571502587  woodland  PALA Steppe Pattern (Phoenix1509)
+3849873572  woodland  BDF Northern Camo (Shumatsu)
+3706525505  woodland  BDF Strategic Euro One (Tactical Baguette)
+3849873227  woodland  BDF Northern Camo (Shumatsu)
+3858110784  woodland  BDF Euro One (Tactical Baguette)
+3858551849  woodland  BDF Temperate Geometric (Faith)
+3766190278  woodland  BDF Euro One (Tactical Baguette)
+3731988345  woodland  Hokum Green (Shumatsu)
+3804031365  woodland  BDF Euro One (Shumatsu)
+MY_Owl_Tiger  woodland  Tiger Stripe
+MY_VL85_Woodland  woodland  Woodland
+MY_OH58G_Lakeland  woodland  Lakeland Splinter
+
+# desert
+3435482070  desert  "Almuharib" (Dubeard)
+3582858441  desert  PALA Arid Waves (Phoenix1509)
+3834432489  desert  BDF Desert Sage (Faith)
+3844206126  desert  BDF Desert Sage (Faith)
+3844061021  desert  BDF Desert Sage (Faith)
+3844152598  desert  MAF Splinter (Faith)
+3835186967  desert  Fulcrum Desert Tan (IornMan1213)
+MY_J36_desert  desert  Desert Splinter
+MY_F15_Desert  desert  Desert Aggressor
+MY_KR44_Steppe  desert  Digital Steppe
+MY_VL85_Desert_Hauler  desert  Desert Hauler
+MY_OH58G_Prairie  desert  Prairie Hawk
+
+# sea
+3681905042  sea  BDF Two-Tone Navy (p51guy16)
+3650223493  sea  BMDF Marine Chicane (Phoenix1509)
+3604128465  sea  PALAN Blue (Phoenix1509)
+3740682880  sea  BDF Two-Tone Navy (p51guy16)
+3655603160  sea  BDF Two-Tone Navy (p51guy16)
+3624213486  sea  BDF Two-Tone Navy (p51guy16)
+3773317846  sea  BDF Two-Tone Navy (p51guy16)
+3832089806  sea  BDF Ferris Camo (Tactical Baguette)
+3833148382  sea  PALA Naval Gray (TigraO)
+MY_F35A_Sea  sea  Blue Splinter
+MY_F15_Blue  sea  Blue Aggressor
+MY_QS46_Ocean  sea  Ocean Digital
+
+# snow
+3264537064  snow  PALA Digital Winter (jonitro)
+3815304987  snow  PALA 124th Interceptor Sq "Gyrfalcon" (Phoenix1509)
+MY_J36_arctic  snow  Arctic Splinter
+MY_BT01_Arctic  snow  Arctic Splinter
+TAL_Ifrit_GlacierSplinter  snow  Glacier Splinter
+
+# grey
+3787195538  grey  PALA Serdyukov Two-Tone (Faith)
+3794250561  grey  Blue 75 - 483rd ASuSQ "Mighty Dragons" (LordOfTheGoats)
+3787184459  grey  Spooky 31 - 251st TFS "Wraiths" (LordOfTheGoats)
+3756769018  grey  Hornet Gray (Shumatsu)
+3792517640  grey  PALA Serdyukov Two-Tone (Faith)
+3793757346  grey  PALA Serdyukov Two-Tone (Faith)
+3803989289  grey  PALA Serdyukov Two-Tone (Faith)
+3813603366  grey  PALA Serdyukov Two-Tone (Faith)
+3828128366  grey  BDF Lancer Gray (Faith)
+3836426901  grey  SMT VKS Grey 26 (IornMan1213)
+3836427583  grey  SMT Dark Grey 52 (IornMan1213)
+
+# night
+3585355950  night  Spec-Ops (Radium)
+3585254210  night  Spec-Ops (Radium)
+3713064526  night  BDF Spec-Ops Camo (Rocketman_02)
+3743507724  night  Spec-Ops (Radium)

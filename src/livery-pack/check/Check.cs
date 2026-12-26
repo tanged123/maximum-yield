@@ -34,6 +34,37 @@ static class Check
             File.WriteAllText(done, "22\n");
             Expect(Picks.Left(list, done).SequenceEqual(new ulong[] { 11, 33 }), "what was done stays done");
             Expect(Picks.Left(File.ReadAllText(args[0]), done).Count == int.Parse(args[1]), "the shipped list has all its items");
+
+            foreach ((string name, Theme theme) in new[]
+            {
+                ("BDF Navy Grey", Theme.Sea), ("PALA Matte Black", Theme.Night), ("BDF Matte Gray", Theme.Grey), ("PALA Desert Camo", Theme.Desert), ("Woodland Desert Camo", Theme.Desert),
+                ("Southeast Asia camouflage, white belly", Theme.Woodland), ("BDF Low-Level Camo", Theme.Woodland), ("BDF Low-Vis Gray", Theme.Grey), ("Arctic White", Theme.Snow), ("Midnight Blue", Theme.Night),
+                ("Boscali Pride", Theme.Show), ("Pink Digital", Theme.Show), ("Primevan Royal Family", Theme.Show), ("Standard", Theme.Plain), ("PALAN Splinter", Theme.Sea), ("Matte Tangerine", Theme.Plain),
+            })
+                Expect(AiPaint.ThemeOf(name) == theme, $"\"{name}\" is {theme}");
+            Expect(AiPaint.OtherSide("BDF Two-Tone Navy", "Primeva") && !AiPaint.OtherSide("BDF Two-Tone Navy", "Boscali") && AiPaint.OtherSide("PALAN Blue", "Boscali") && !AiPaint.OtherSide("Matte Gray", "Primeva"), "no side wears the other's name");
+
+            Theme[] all = (Theme[])Enum.GetValues(typeof(Theme));
+            foreach (Land land in Enum.GetValues(typeof(Land)))
+            {
+                var share = Enumerable.Range(0, 1000).Select(i => all[AiPaint.Pick(all, land, i / 1000.0)]).GroupBy(t => t).ToDictionary(g => g.Key, g => g.Count());
+                Theme best = share.OrderByDescending(p => p.Value).First().Key;
+                Expect(!share.ContainsKey(Theme.Show) && best == land switch { Land.Woodland => Theme.Woodland, Land.Snow => Theme.Snow, Land.Desert or Land.Highlands => Theme.Desert, _ => Theme.Sea }, $"{land}: mostly {best}, never a show paint");
+            }
+            Expect(AiPaint.Pick(new[] { Theme.Show, Theme.Desert }, Land.Snow, 0.99) == 1 && AiPaint.Pick(new[] { Theme.Show }, Land.Snow, 0.5) == -1, "a military paint for elsewhere beats a show paint, and show paint alone is left to the game");
+
+            // The average colours around Heartland's airfields.
+            foreach ((string field, int r, int g, int b, Land land) in new[]
+            {
+                ("North Boscali", 128, 128, 95, Land.Woodland), ("Maris", 118, 120, 85, Land.Woodland), ("K92", 133, 126, 93, Land.Woodland), ("Vigil Cay", 121, 127, 86, Land.Woodland),
+                ("South Boscali", 115, 121, 82, Land.Woodland), ("Agrapol", 159, 131, 103, Land.Desert), ("Dustbowl", 178, 147, 120, Land.Desert), ("Sandrift", 192, 148, 119, Land.Desert),
+            })
+                Expect(AiPaint.LandOf(r / 255f, g / 255f, b / 255f) == land, $"{field} is {land}");
+
+            var files = AiPaint.Read(File.ReadAllText(args[2]));
+            var shipped = Picks.Read(File.ReadLines(args[0]));
+            Expect(files.Count > 50 && files.Keys.All(k => k.StartsWith("MY_") || k.StartsWith("TAL_") || shipped.Contains(ulong.Parse(k))), $"all {files.Count} liveries for the computer's aircraft are in the pack");
+            Expect(!files.ContainsValue(Theme.Show) && !files.ContainsValue(Theme.Plain), "each of them suits some land");
             Console.WriteLine("All checks passed.");
             return 0;
         }

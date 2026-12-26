@@ -16,10 +16,9 @@ internal sealed class Workshop : MonoBehaviour
 
     private IEnumerator Start()
     {
-        using var stream = new StreamReader(typeof(Workshop).Assembly.GetManifestResourceStream("workshop.txt"));
         // Outside the game's folder, because it is about the player's Steam account and not about this installation.
         string donePath = Path.Combine(Application.persistentDataPath, "LiveryPack-subscribed.txt");
-        List<ulong> left = Picks.Left(stream.ReadToEnd(), donePath);
+        List<ulong> left = Picks.Left(Plugin.Resource("workshop.txt"), donePath);
         if (left.Count == 0) yield break;
         while (!SteamManager.ClientInitialized) yield return new WaitForSecondsRealtime(1f);
 

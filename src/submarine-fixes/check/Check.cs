@@ -86,8 +86,26 @@ internal static class Check
         RunCrews(mod);
         RunHunters(mod);
 
+        problem = Donors.Install(new Harmony("check.donors"), mod);
+        That(problem == null, "the plugin knows how this version chooses what it copies" + (problem == null ? "" : ": " + problem));
+        foreach (string chooser in new[] { "Weapons:Prepare", "AswWeapons:RegisterAll" })
+        {
+            string[] part = chooser.Split(':');
+            var called = PatchProcessor.GetCurrentInstructions(AccessTools.Method(mod.GetType("Akula941." + part[0]), part[1]))
+                .Select(code => code.operand as MethodInfo).Where(m => m != null).ToList();
+            That(called.Count(m => m.Name == "FromTheGame") == 1 && !called.Any(m => m.Name == "FindObjectsOfTypeAll" && m.ReturnType == typeof(WeaponInfo[])),
+                part[0] + " only sees the game's weapons");
+        }
+        var names = new Dictionary<WeaponInfo, string>();
+        Donors.nameOf = weapon => names[weapon];
+        Func<string, WeaponInfo> weaponNamed = name => { var weapon = New<WeaponInfo>(); names[weapon] = name; return weapon; };
+        WeaponInfo[] game = Donors.Names.Select(weaponNamed).ToArray(), all = game.Append(weaponNamed("ADMM")).ToArray();
+        That(Donors.Pick(all).SequenceEqual(game), "another mod's missile is left out");
+        That(Donors.Pick(all.Skip(1).ToArray()).Length == all.Length - 1, "if the game's are gone, the pack chooses for itself");
+
         That(Submarines.Install(new Harmony("check.other"), typeof(string).Assembly) != null
             && HunterWeapons.Install(new Harmony("check.other"), typeof(string).Assembly) != null
+            && Donors.Install(new Harmony("check.other"), typeof(string).Assembly) != null
             && Crews.Install(new Harmony("check.other"), typeof(string).Assembly) != null
             && Hunters.Install(new Harmony("check.other"), typeof(string).Assembly) != null, "a pack that has changed is left alone");
     }

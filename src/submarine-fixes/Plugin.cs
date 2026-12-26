@@ -13,8 +13,9 @@ namespace SubmarineFixes;
 /// <see cref="Submarines"/> gives a crew to the submarines that a mission places, and <see cref="Crews"/> makes all crews
 /// decide better. <see cref="HunterWeapons"/> gives the pack's anti-submarine weapons to aircraft and ships that other mods
 /// add after it, and <see cref="Hunters"/> teaches computer-flown aircraft to use them.
+/// <see cref="Donors"/> has the pack copy the game's own weapons and not those of other mods.
 /// </summary>
-[BepInPlugin("tanged123.submarinefixes", "Submarine Fixes", "1.2.0")]
+[BepInPlugin("tanged123.submarinefixes", "Submarine Fixes", "1.3.0")]
 [BepInDependency(ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -40,6 +41,7 @@ public sealed class Plugin : BaseUnityPlugin
         var harmony = new Harmony(Info.Metadata.GUID);
         Report("mission submarines keep no crew", Submarines.Install(harmony, code));
         Report("its crews decide as before", Crews.Install(harmony, code));
+        Report("its weapons may look and explode like another mod's", Donors.Install(harmony, code));
         string problem = HunterWeapons.Install(harmony, code);
         Report("later aircraft and ships get no anti-submarine weapons", problem);
         if (problem == null) SceneManager.sceneLoaded += (_, _) => HunterWeapons.AddToNewUnits();

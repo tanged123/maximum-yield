@@ -22,3 +22,4 @@ submarine-fixes
 takeoff-music
 tsunami
 vanilla-markers
+vanilla-weapons

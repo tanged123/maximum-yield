@@ -12,6 +12,8 @@ SCHEMES = {
     # the colours of the two sides' own vehicles
     "boscali": dict(base=hexed(157, 141, 119), camo=hexed(74, 72, 70), dust=hexed(122, 104, 84), chip=hexed(192, 180, 160), ink=hexed(48, 46, 44), pale=hexed(206, 200, 186)),
     "primeva": dict(base=hexed(112, 113, 98), camo=hexed(90, 92, 92), dust=hexed(82, 70, 58), chip=hexed(160, 158, 146), ink=hexed(36, 37, 36), pale=hexed(196, 198, 192)),
+    # the paint of the game's MSV trucks
+    "msv": dict(base=hexed(150, 136, 124), camo=hexed(92, 86, 80), dust=hexed(108, 92, 78), chip=hexed(196, 188, 178), ink=hexed(50, 46, 44), pale=hexed(206, 200, 190)),
 }
 
 
@@ -34,6 +36,7 @@ class Paint:
         s.pieces = pieces
         s.s = spots
         s.P, s.N, s.px = spots.P, spots.N, spots.px
+        s.scheme = scheme
         s.k = SCHEMES[scheme]
         s.seed = seed
         n = len(s.P)

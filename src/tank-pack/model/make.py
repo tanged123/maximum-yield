@@ -15,7 +15,7 @@ import kit
 import paint
 import sheet
 
-PIVOT = 1.36  # height of the vehicle's own zero over the ground, as in the game's tanks
+PIVOT = 1.36  # height of the vehicle's own zero over the ground, as in the game's tanks; a unit may have its own
 
 
 def soup(pieces, picks, W=None):
@@ -30,8 +30,18 @@ def soup(pieces, picks, W=None):
     return np.array(V).reshape(-1, 3), np.array(T, int).reshape(-1, 3), np.array(U)
 
 
+def _belts(belt, side):
+    """the belts of one side as one skin; a vehicle may have several"""
+    all_ = [kit.belt(belt["path"], x * side, belt["half"]) for x in np.atleast_1d(belt["x"])]
+    out = {k: np.concatenate([b[k] for b in all_]) for k in ("v", "n", "uv")}
+    return dict(out, t=np.concatenate([b["t"] + len(b["v"]) * i for i, b in enumerate(all_)]))
+
+
 def make(name, out, W=2048):
+    """name: the module, or module:side for a vehicle in the other side's paint"""
+    name, _, other = name.partition(":")
     unit = importlib.import_module(name)
+    name += "_" + other if other else ""
     parts, belt = unit.parts()
     pieces, owner = [], []
     for part, ps in parts.items():
@@ -39,13 +49,14 @@ def make(name, out, W=2048):
         owner += [part] * len(ps)
     body = [i for i, o in enumerate(owner) if o == "chassis"]
     top = [i for i, o in enumerate(owner) if o != "chassis"]
-    ok = sheet.seen([pieces[i] for i in body]) + sheet.seen([pieces[i] for i in top])
+    ok = (sheet.seen([pieces[i] for i in body]) if body else []) + sheet.seen([pieces[i] for i in top])
     C, place = sheet.charts(pieces, ok)
     ppm = sheet.pack(C, W)
-    belts = [kit.belt(belt["path"], belt["x"] * s, belt["half"]) for s in (-1, 1)]
+    belts = [_belts(belt, s) for s in (-1, 1)] if belt else []
+    pivot = getattr(unit, "PIVOT", PIVOT)
 
     groups = []
-    for mine in (body, top):
+    for mine in filter(None, (body, top)):
         own = {(p, f): sheet.put(c, uv) for c in C for p, f, uv in c.own if p in mine}
         V, T, U = soup(pieces, [(p, f, uv) for (p, f), uv in own.items()], W)
         rest = [(p, f, None) for p in range(len(pieces)) if p in mine or mine is top for f in range(len(pieces[p].f)) if (p, f) not in own]
@@ -69,7 +80,7 @@ def make(name, out, W=2048):
     from scipy.ndimage import map_coordinates
 
     ao = map_coordinates(shade, [(spots.rows + 0.5) * k - 0.5, (spots.cols + 0.5) * k - 0.5], order=1, mode="nearest").astype("f4")
-    p = paint.Paint(spots, ao, unit.SIDE, pieces)
+    p = paint.Paint(spots, ao, other or unit.SIDE, pieces)
     unit.look(p)
     colour, normal, metal, dark = p.pictures()
 
@@ -82,9 +93,9 @@ def make(name, out, W=2048):
     m = b8(metal)
     save(np.dstack([m[..., 0], m[..., 0] * 0, m[..., 0] * 0, m[..., 1]]), "MetallicGlossMap")
     save(np.dstack([b8(dark)] * 3), "OcclusionMap")
-    meshes = {part: sheet.mesh(pieces, [i for i, o in enumerate(owner) if o == part], place, W, np.array([0, PIVOT, 0])) for part in parts}
+    meshes = {part: sheet.mesh(pieces, [i for i, o in enumerate(owner) if o == part], place, W, np.array([0, pivot, 0])) for part in parts}
     for s, b in zip(("left", "right"), belts):
-        meshes["belt " + s] = dict(b, v=b["v"] - [0, PIVOT, 0])
+        meshes["belt " + s] = dict(b, v=b["v"] - [0, pivot, 0])
     pickle.dump(meshes, open(f"{out}/{name}.pkl", "wb"))
     print(f"{name}: {ppm:.0f} pixels a metre,", {k: len(m["t"]) for k, m in meshes.items()})
 

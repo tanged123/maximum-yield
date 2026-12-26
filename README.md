@@ -3,7 +3,7 @@
 The home-made part of Maximum Yield, a modpack for [Nuclear Option](https://store.steampowered.com/app/2168680/Nuclear_Option/):
 the plugins that make about a hundred mods work, look and fight well together, and the missions made for them.
 
-- **[Pack guide](https://tanged123.github.io/nuclear-option-pack-guide/)**: every aircraft, weapon, ship and vehicle in the
+- **[Pack guide](https://tanged123.github.io/maximum-yield/)**: every aircraft, weapon, ship and vehicle in the
   pack, with what was changed for balance and why.
 - **[Mod list](docs/MODS.md)**: the mods in the pack, with a link to its author's page where we know it.
 

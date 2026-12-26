@@ -8,7 +8,7 @@ using HarmonyLib;
 namespace BomberLooks;
 
 /// <summary>New liveries and finer fittings for big modded bombers. The mods' files are not touched.</summary>
-[BepInPlugin(Guid, "Bomber Looks", "1.2.2")]
+[BepInPlugin(Guid, "Bomber Looks", "1.2.3")]
 [BepInDependency(Lancer.Mod, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

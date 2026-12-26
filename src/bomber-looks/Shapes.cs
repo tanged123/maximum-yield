@@ -30,7 +30,7 @@ internal static class Shapes
             bool first = !additions.ContainsKey(look.Key);
             if (first) additions.Add(look.Key, Data.ReadAdditions(Data.Unpack(look.Shapes)).ToDictionary(a => a.Path));
             Transform root = __instance.transform;
-            string[] left = additions[look.Key].Values.Where(a => !Change(root.Find(a.Path), a)).Select(a => a.Path).ToArray();
+            string[] left = additions[look.Key].Values.Where(a => !Change(a.Path.Length == 0 ? root : root.Find(a.Path), a)).Select(a => a.Path.Length == 0 ? root.name : a.Path).ToArray();
             if (look == Look.Praetor) NoseLeg(root);
             int all = additions[look.Key].Count;
             if (first) Plugin.Log.LogInfo($"{look.Files} shapes: {all - left.Length} of {all} parts changed" + (left.Length > 0 ? ", not " + string.Join(", ", left) : ""));

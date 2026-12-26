@@ -62,6 +62,8 @@ internal static class Check
                 bool across = one.Normals.All(n => Math.Abs(Vector3.Dot(n, Shapes.Across(n))) < 0.01f);
                 That(whole && numbers && across && wrong == 0, $"{look.Files} {one.Path}: {one.Faces.Length / 3} whole faces that look to their lit side{(one.Moves.Length > 0 ? $", {one.Moves.Sum(m => m.faces.Length)} of the mod's move on the sheet" : "")}{(wrong > 0 ? $", but {wrong} do not" : "")}");
             }
+            // The Centurion's file also holds the bare model, whose hull hangs one step lower than the aircraft's own.
+            That(additions.All(a => !a.Path.Equals(look.Files, StringComparison.OrdinalIgnoreCase) && !a.Path.StartsWith("/")), $"{look.Shapes}: no part of a bare model");
             // Both sides of the Praetor's hull share their paint, so near and far away its right side needs a piece of its own for the name.
             string[] turned = look == Look.Praetor ? new[] { "fuselage_F", "fuselage_F/fuselage_F_lod1" } : new string[0];
             That(additions.Where(a => a.Moves.Length > 0).Select(a => a.Path).OrderBy(p => p).SequenceEqual(turned)

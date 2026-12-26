@@ -47,7 +47,7 @@ def additions(aircraft):
         assert len(m) == 1, x['path']
         faces = x['tris'][m[0]][len(old[x['path']]['tris'][m[0]]):] - before
         assert faces.min() >= 0
-        path = re.sub('^/[^/]+/', '', x['path']).encode()
+        path = re.sub('^/[^/]+/?', '', x['path']).encode()
         points = np.concatenate([x['v'][before:], x['n'][before:], x['uv'][before:]], 1).astype('<f4')
         assert np.isfinite(points).all()
         assert len(path) < 128          # the length is one byte, as C#'s BinaryReader wants for short names
@@ -56,7 +56,7 @@ def additions(aircraft):
         made.append(struct.pack('<B', len(path)) + path + struct.pack('<HBH', before, m[0], len(points)) + points.tobytes()
                     + struct.pack('<i', faces.size) + faces.astype('<u2').tobytes() + moving(moves))
     for path, (k, moves) in turned.items():          # parts that get no fittings
-        name = re.sub('^/[^/]+/', '', path).encode()
+        name = re.sub('^/[^/]+/?', '', path).encode()
         made.append(struct.pack('<B', len(name)) + name + struct.pack('<HBHi', len(old[path]['v']), k, 0, 0) + moving(moves))
     return struct.pack('<B', len(made)) + b''.join(made)
 

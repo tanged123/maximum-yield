@@ -23,6 +23,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `undertow-compat` | Joins Undertow and the Submarine Pack: one sonar picture, shared weapons, and nobody sails a submarine ([details](undertow-compat/README.md)) |
 | `hidden-aircraft` | Leaves the aircraft variants that this modpack cuts out of the hangar ([details](hidden-aircraft/README.md)) |
 | `airfield-limits` | Keeps modded aircraft out of airfields that are too small for them, and land-based ones off ships ([details](airfield-limits/README.md)) |
+| `livery-pack` | More liveries: installs the ones made or picked for the pack, and can subscribe to 83 from the Workshop ([details](livery-pack/README.md)) |
 | `takeoff-music` | Chooses the takeoff music per aircraft ([details](takeoff-music/README.md)) |
 | `vanilla-markers` | Gives modded units the game's own markers on the HUD and the map ([details](vanilla-markers/README.md)) |
 | `vanilla-weapons` | Takes away the messages and launch rules that some mods add to ordinary missiles ([details](vanilla-weapons/README.md)) |

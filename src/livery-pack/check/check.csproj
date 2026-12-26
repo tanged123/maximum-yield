@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The parts that need neither the game nor Unity. -->
+    <Compile Include="../SkinFolders.cs;../Picks.cs" />
+  </ItemGroup>
+</Project>

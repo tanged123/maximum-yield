@@ -1,0 +1,148 @@
+# Workshop liveries that the plugin can subscribe to: number, name, author. Only the number matters.
+
+# KR-67 Ifrit
+3301465482  Crimson Team (Tactical) (Rocketman_02)
+3435482070  "Almuharib" (Dubeard)
+3281205398  Sol Squadron (juicebox (largeprimate))
+
+# FS-12 Revoker
+3574994468  BDF 79th Fighter Squadron (Phoenix1509)
+3353769484  PALA Woodland Camo (Rocketman_02)
+3414171937  Sol Squadron (Shumatsu)
+
+# CI-22 Cricket
+3182854263  BDF Temperate Camo (Shark) (HuskyDynamics)
+3195314452  "Wyvern" (Dubeard)
+
+# SAH-46 Chicane
+3681905042  BDF Two-Tone Navy (p51guy16)
+3585355950  Spec-Ops (Radium)
+3650223493  BMDF Marine Chicane (Phoenix1509)
+
+# T/A-30 Compass
+3189498008  VFA-103 Jolly Rogers (riley0804)
+3604128465  PALAN Blue (Phoenix1509)
+3582858441  PALA Arid Waves (Phoenix1509)
+
+# SFB-81 Darkreach
+3388938600  Avro Vulcan (Hellcat92)
+3264537064  PALA Digital Winter (jonitro)
+3740682880  BDF Two-Tone Navy (p51guy16)
+
+# EW-25 Medusa
+3308195632  AWACS Galaxy (Rocketman_02)
+3655603160  BDF Two-Tone Navy (p51guy16)
+3585599946  PALA Onlooker 83rd AACS Regiment (Phoenix1509)
+
+# VL-49 Tarantula
+3688170733  PALA Heavy Lift Wing 82 (Zalyarowsky)
+3403739251  PALA SAR (Fingers)
+3367213880  VMH-44 - Port Maris (Camo) (Rocketman_02)
+
+# FS-20 Vortex
+3642469173  BMDF CFV-19 Starstreak (Vanilla+) (AmericanWhiskey)
+3455864851  Sol Squadron (juicebox (largeprimate))
+3460704799  "Razgriz" (LittleSneeze)
+
+# UH-90 Ibis
+3578359512  Boscali Coast Guard (p51guy16)
+3585254210  Spec-Ops (Radium)
+3571502587  PALA Steppe Pattern (Phoenix1509)
+
+# A-19 Brawler
+3627003624  White Tipped Hog (Brutal Doomguy)
+3624213486  BDF Two-Tone Navy (p51guy16)
+3849873572  BDF Northern Camo (Shumatsu)
+
+# AB-4 Alkyon
+3706981890  F-117 (Serpent64)
+3706620927  Fullback 58 (Zalyarowsky)
+3706525505  BDF Strategic Euro One (Tactical Baguette)
+
+# VT-7 Vagrant
+3849873227  BDF Northern Camo (Shumatsu)
+3773317846  BDF Two-Tone Navy (p51guy16)
+3787195538  PALA Serdyukov Two-Tone (Faith)
+
+# C-75 Mercator
+3858110784  BDF Euro One (Tactical Baguette)
+3858006804  PALA Expeditionary (Radium)
+
+# Q-4D Hammerhead
+3857626187  MQ-99 (VerLunae)
+3858551849  BDF Temperate Geometric (Faith)
+3858656951  PALA Distortion (Radium)
+
+# FS-3 Ternion
+3794250561  Blue 75 - 483rd ASuSQ "Mighty Dragons" (LordOfTheGoats)
+3787184459  Spooky 31 - 251st TFS "Wraiths" (LordOfTheGoats)
+3819368723  Spirit of Boscali - 41st TFS "Scavengers Reign" (LordOfTheGoats)
+
+# F-16M King Viper
+3702242250  "Mage 2 Trigger" (LittleSneeze)
+3739270128  "70 years in Primevan Service" (The XPert)
+3766190278  BDF Euro One (Tactical Baguette)
+
+# MC-260 Chimera
+3713064526  BDF Spec-Ops Camo (Rocketman_02)
+3743199592  PALA Captured (The XPert)
+3715180183  United States Coast Guard (Rocketman_02)
+
+# RAH-72 Knockout
+3731988345  Hokum Green (Shumatsu)
+3743507724  Spec-Ops (Radium)
+3834432489  BDF Desert Sage (Faith)
+
+# F-99 Shrike
+3756769018  Hornet Gray (Shumatsu)
+3751694793  Sunsetters Aggressor (The XPert)
+3792517640  PALA Serdyukov Two-Tone (Faith)
+
+# FS-41 Eclipse
+3762704210  BDFN VF-111 "Sunsetters" (The XPert)
+3809977170  PALA White Shark (Faith)
+3832089806  BDF Ferris Camo (Tactical Baguette)
+
+# OA-27 Cavalier
+3793757346  PALA Serdyukov Two-Tone (Faith)
+3793139255  PALA Trainer (Faith)
+3844206126  BDF Desert Sage (Faith)
+
+# F-22E Strike Raptor
+3804016575  Mobius One (Shumatsu)
+3803989289  PALA Serdyukov Two-Tone (Faith)
+3804031365  BDF Euro One (Shumatsu)
+
+# KR-33 Agni
+3813603366  PALA Serdyukov Two-Tone (Faith)
+3815304987  PALA 124th Interceptor Sq "Gyrfalcon" (Phoenix1509)
+3819360908  Red 18 - 62nd ASuSQ "Sharpshooters" (LordOfTheGoats)
+
+# FQ-106 Kestrel
+3691021551  PALA Navy Test (Shumatsu)
+3807527183  BDF Peacekeeper Squadron Emerald (Faith)
+
+# PB-22 Trident
+3828128366  BDF Lancer Gray (Faith)
+3833148382  PALA Naval Gray (TigraO)
+
+# AH-31 Kukri
+3844061021  BDF Desert Sage (Faith)
+3844152598  MAF Splinter (Faith)
+
+# MiG-21K
+3822300854  PLA J-7 livery (日不落尼亚)
+
+# MiG-29
+3835189838  Fulcrum OVT Splinter 917 (IornMan1213)
+3835186967  Fulcrum Desert Tan (IornMan1213)
+
+# MiG-29SMT
+3836426901  SMT VKS Grey 26 (IornMan1213)
+3836427583  SMT Dark Grey 52 (IornMan1213)
+
+# P220 Primrose
+3836729706  C919 livery (日不落尼亚)
+
+# FQ-102 Hydra
+3860259752  PLA 93 military parade livery (日不落尼亚)

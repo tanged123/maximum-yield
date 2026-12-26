@@ -1,0 +1,298 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using NuclearOption.AddressableScripts.ModFoldersImpl;
+using UnityEngine;
+
+namespace LiveryPack;
+
+/// <summary>
+/// Paints one aircraft whose mod does its own painting and ignores livery files. Works on copies of the mod's materials and
+/// gives the originals back when the player picks one of the mod's own liveries.
+/// </summary>
+internal sealed class Coat : MonoBehaviour
+{
+    private const string Mark = "Livery Pack ";
+
+    /// <summary>Some mods react to a new livery a moment later and would paint over ours.</summary>
+    private const float Watch = 2f, Interval = 0.1f;
+
+    private readonly List<(Renderer Surface, Material Before, Material Ours)> worn = new List<(Renderer, Material, Material)>();
+    private readonly List<UnityEngine.Object> made = new List<UnityEngine.Object>();
+    private Aircraft aircraft;
+    private Coating coating;
+    private LiveryData livery;
+    private string wanted;
+    private float next, watchUntil;
+
+    internal static void Wear(Aircraft aircraft, LiveryData livery)
+    {
+        string name = Own(aircraft.NetworkLiveryKey);
+        Coat coat = aircraft.GetComponent<Coat>();
+        if (name == null)
+        {
+            if (coat != null) coat.TakeOff();
+            return;
+        }
+        Coating coating = coat != null ? coat.coating : Coating.For(aircraft.definition.jsonKey);
+        if (coating == null || livery == null || livery.Texture == null) return;
+        if (coat == null)
+        {
+            coat = aircraft.gameObject.AddComponent<Coat>();
+            coat.aircraft = aircraft;
+            coat.coating = coating;
+        }
+        coat.TakeOff();
+        coat.livery = livery;
+        coat.wanted = name;
+        coat.PutOn();
+    }
+
+    /// <summary>A mod's own livery doesn't always pass through the game's loader, and the game doesn't load the same one twice.</summary>
+    internal static void Chosen(Aircraft aircraft)
+    {
+        Coat coat = aircraft.GetComponent<Coat>();
+        if (coat == null) return;
+        string name = Own(aircraft.NetworkLiveryKey);
+        if (name == null) coat.TakeOff();
+        else if (name == coat.wanted && coat.worn.Count == 0 && coat.livery != null) coat.PutOn();
+    }
+
+    /// <summary>The folder name if the livery is one of this pack's own. Others were never made for these aircraft.</summary>
+    private static string Own(LiveryKey key) =>
+        key.Type == LiveryKey.KeyType.AppData && key.AppDataName != null && key.AppDataName.StartsWith("MY_", StringComparison.Ordinal) ? key.AppDataName : null;
+
+    private void PutOn()
+    {
+        var copies = new Dictionary<Material, Material>();
+        IEnumerable<Renderer> surfaces = GetComponentsInChildren<Renderer>(true)
+            .Concat(aircraft.partLookup.Where(part => part != null).SelectMany(part => part.GetComponentsInChildren<Renderer>(true))).Distinct();
+        foreach (Renderer surface in surfaces)
+        {
+            Material before = surface.sharedMaterial;
+            if (before == null) continue;
+            if (!copies.TryGetValue(before, out Material ours))
+            {
+                ours = coating.Paint(before, livery, made);
+                if (ours != null)
+                {
+                    ours.name = Mark + before.name;
+                    made.Add(ours);
+                }
+                copies.Add(before, ours);
+            }
+            if (ours == null) continue;
+            surface.sharedMaterial = ours;
+            worn.Add((surface, before, ours));
+        }
+        coating.Refresh(worn.Select(w => w.Surface), livery);
+        watchUntil = Time.unscaledTime + Watch;
+        Plugin.Log.LogInfo($"{wanted} on {worn.Count} surfaces of the {aircraft.definition.unitName}.");
+    }
+
+    private void TakeOff()
+    {
+        foreach ((Renderer surface, Material before, Material _) in worn)
+        {
+            if (surface == null || !IsOurs(surface.sharedMaterial)) continue;
+            surface.sharedMaterial = before;
+            coating.Clean(surface);
+        }
+        worn.Clear();
+        foreach (UnityEngine.Object thing in made) Destroy(thing);
+        made.Clear();
+    }
+
+    /// <summary>A damaged part gets its own copy of the material from the game, which keeps the name.</summary>
+    private static bool IsOurs(Material material) => material != null && material.name.StartsWith(Mark, StringComparison.Ordinal);
+
+    private void LateUpdate()
+    {
+        if (worn.Count == 0 || Time.unscaledTime < next) return;
+        next = Time.unscaledTime + Interval;
+        if (Time.unscaledTime < watchUntil)
+            foreach ((Renderer surface, Material _, Material ours) in worn)
+                if (surface != null && !IsOurs(surface.sharedMaterial)) surface.sharedMaterial = ours;
+        coating.Refresh(worn.Select(w => w.Surface), livery);
+    }
+
+    private void OnDestroy()
+    {
+        foreach (UnityEngine.Object thing in made) Destroy(thing);
+    }
+}
+
+/// <summary>Where one mod keeps its paint.</summary>
+internal abstract class Coating
+{
+    private static readonly Dictionary<string, Func<Coating>> Known = new Dictionary<string, Func<Coating>>
+    {
+        ["F35A_Vector2080"] = () => new F35(), ["PALA_KR44_Revenant"] = () => new Kr44(), ["HeavyLiftTandem1"] = () => new Goliath(),
+        ["F15E_StrikeEagle"] = () => new Eagle(), ["F15C_Eagle"] = () => new Eagle(),
+    };
+
+    /// <summary>The name that livery files use for an aircraft. The F-35A has the FS-12's, whose liveries don't fit, and the VL-85 none.</summary>
+    private static readonly Dictionary<string, string> Tags = new Dictionary<string, string>
+    {
+        ["F35A_Vector2080"] = "F-35A", ["HeavyLiftTandem1"] = "VL-85 Goliath", ["F15E_StrikeEagle"] = "F-15 Eagle", ["F15C_Eagle"] = "F-15 Eagle",
+        ["PALA_KR44_Revenant"] = "KR-44 Revenant",
+    };
+
+    internal static Coating For(string key) => key != null && Known.TryGetValue(key, out Func<Coating> make) ? make() : null;
+
+    internal static void Tag(AircraftDefinition aircraft)
+    {
+        if (aircraft != null && aircraft.jsonKey != null && Tags.TryGetValue(aircraft.jsonKey, out string tag)) aircraft.WorkshopTag = tag;
+    }
+
+    /// <returns>A painted copy, or null if this material isn't paint. Anything else it makes goes into <paramref name="made"/>.</returns>
+    internal abstract Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made);
+
+    /// <summary>For a mod that sets the picture on each surface again when it changes.</summary>
+    internal virtual void Refresh(IEnumerable<Renderer> surfaces, LiveryData livery) { }
+
+    internal virtual void Clean(Renderer surface) { }
+
+    protected static void SetPicture(Material material, Texture picture) => material.SetTexture(material.HasProperty("_BaseMap") ? "_BaseMap" : "_MainTex", picture);
+
+    /// <summary>All skin is on the first of three pictures. The rails and their supports keep the mod's paint.</summary>
+    private sealed class F35 : Coating
+    {
+        private static readonly Type Mod = AppDomain.CurrentDomain.GetAssemblies().Select(assembly => assembly.GetType("Vector2080.AggressorLivery", false)).FirstOrDefault(type => type != null);
+
+        internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
+        {
+            if (!before.HasProperty("_BaseMap")) return null;
+            Texture picture = before.GetTexture("_BaseMap");
+            if (picture == null || (picture != Skin("Originals") && picture != Skin("painted"))) return null;
+            var ours = new Material(before);
+            SetPicture(ours, livery.Texture);
+            return ours;
+        }
+
+        /// <summary>The mod fills the second list when its other livery is first used.</summary>
+        private static Texture Skin(string list) => (Mod == null ? null : AccessTools.Field(Mod, list)?.GetValue(null) as Material[])?.FirstOrDefault()?.mainTexture;
+    }
+
+    /// <summary>The modpack's own F-15 uses the game's aircraft shader, or a plain one if that wasn't found.</summary>
+    private sealed class Eagle : Coating
+    {
+        internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
+        {
+            if (!before.name.StartsWith("F-15 ", StringComparison.Ordinal) || before.name.StartsWith("F-15 cockpit", StringComparison.Ordinal)) return null;
+            var ours = new Material(before);
+            if (ours.HasProperty("_Basecolor"))
+            {
+                ours.SetTexture("_Basecolor", livery.Texture);
+                ours.SetTexture("_Livery", livery.Texture);
+            }
+            else SetPicture(ours, livery.Texture);
+            return ours;
+        }
+    }
+
+    /// <summary>
+    /// Six pictures, 1001 to 1005 and 1007. The livery file holds them in two columns and three rows, from the top left, and the
+    /// graphics card cuts them out. Small parts have one plain colour each: the livery's first for grey ones, its second for blue ones.
+    /// </summary>
+    private sealed class Kr44 : Coating
+    {
+        private const int Size = 2048, Levels = 10;
+        private const string Prefix = "144 ";
+        private static readonly string[] Tiles = { "1001", "1002", "1003", "1004", "1005", "1007" };
+        private static readonly string[] Grey = { "Fillet enamel", "R8 pylon satin", "Breakwater", "Pearl grey" }, Blue = { "Duct • enamel", "Ice blue" };
+        private readonly Dictionary<int, Texture2D> cut = new Dictionary<int, Texture2D>();
+
+        internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
+        {
+            int start = before.name.LastIndexOf(Prefix, StringComparison.Ordinal);
+            if (start < 0) return null;
+            string name = before.name.Substring(start + Prefix.Length);
+            int tile = Array.FindIndex(Tiles, t => name.StartsWith(t, StringComparison.Ordinal));
+            int colour = Grey.Any(g => name.StartsWith(g, StringComparison.Ordinal)) ? 0 : Blue.Any(b => name.StartsWith(b, StringComparison.Ordinal)) ? 1 : -1;
+            if (tile < 0 && (colour < 0 || livery.Colors == null || livery.Colors.Length <= colour)) return null;
+            var ours = new Material(before);
+            if (tile < 0) ours.SetColor(ours.HasProperty("_BaseColor") ? "_BaseColor" : "_Color", livery.Colors[colour].Color);
+            else
+            {
+                if (!cut.TryGetValue(tile, out Texture2D picture) || picture == null)
+                {
+                    cut[tile] = picture = Cut(livery.Texture, tile);
+                    made.Add(picture);
+                }
+                SetPicture(ours, picture);
+            }
+            return ours;
+        }
+
+        private static Texture2D Cut(Texture2D sheet, int tile)
+        {
+            var picture = new Texture2D(Size, Size, sheet.format, Levels, false) { name = "KR-44 " + Tiles[tile], wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear, anisoLevel = 8 };
+            picture.Apply(false, true);
+            int x = tile % 2 * Size, y = sheet.height - (tile / 2 + 1) * Size;   // pictures count from the bottom
+            for (int level = 0; level < Levels; level++)
+                Graphics.CopyTexture(sheet, 0, level, x >> level, y >> level, Size >> level, Size >> level, picture, 0, level, 0, 0);
+            return picture;
+        }
+    }
+
+    /// <summary>
+    /// The VL-85 sets a picture and a tint on each panel again whenever its damage changes. The tint is the livery's first colour,
+    /// white in ours, darkened by the damage, so only the picture has to be replaced.
+    /// </summary>
+    private sealed class Goliath : Coating
+    {
+        private static readonly int Picture = Shader.PropertyToID("_BaseMap"), Tint = Shader.PropertyToID("_BaseColor");
+        private readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
+
+        internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
+        {
+            if (!before.name.StartsWith("Goliath_skin", StringComparison.Ordinal)) return null;
+            var ours = new Material(before);
+            SetPicture(ours, livery.Texture);
+            ours.SetColor(Tint, Color.white);
+            return ours;
+        }
+
+        internal override void Refresh(IEnumerable<Renderer> surfaces, LiveryData livery)
+        {
+            foreach (Renderer surface in surfaces)
+            {
+                if (surface == null || !surface.HasPropertyBlock()) continue;
+                surface.GetPropertyBlock(block);
+                Texture now = block.GetTexture(Picture);
+                if (now == null || now == livery.Texture) continue;
+                block.SetTexture(Picture, livery.Texture);
+                surface.SetPropertyBlock(block);
+            }
+        }
+
+        /// <summary>The mod sets it again when the next livery arrives.</summary>
+        internal override void Clean(Renderer surface) => surface.SetPropertyBlock(null);
+    }
+}
+
+/// <summary>The three places in the game where a livery is listed, chosen and put on.</summary>
+[HarmonyPatch]
+internal static class Hooks
+{
+    [HarmonyPatch(typeof(LoadoutSelector), nameof(LoadoutSelector.GetLiveryOptions)), HarmonyPrefix]
+    private static void BeforeList(AircraftDefinition aircraft) => Coating.Tag(aircraft);
+
+    [HarmonyPatch(typeof(Skins), nameof(Skins.CanLoad), new[] { typeof(LiveryKey), typeof(AircraftDefinition), typeof(string), typeof(string) }, new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out })]
+    [HarmonyPrefix]
+    private static void BeforeLoad(AircraftDefinition aircraft) => Coating.Tag(aircraft);
+
+    [HarmonyPatch(typeof(LiveryBehaviour), "SetLivery"), HarmonyPostfix]
+    private static void AfterPaint(Aircraft ___aircraft, LiveryData livery) => Try(() => Coat.Wear(___aircraft, livery));
+
+    [HarmonyPatch(typeof(Aircraft), nameof(Aircraft.SetLiveryKey)), HarmonyPostfix]
+    private static void AfterChoice(Aircraft __instance) => Try(() => Coat.Chosen(__instance));
+
+    private static void Try(Action work)
+    {
+        try { work(); }
+        catch (Exception problem) { Plugin.Log.LogWarning("A livery could not be put on: " + problem); }
+    }
+}

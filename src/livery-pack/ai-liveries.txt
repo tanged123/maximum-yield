@@ -47,12 +47,16 @@ MY_OH58G_Prairie  desert  Prairie Hawk
 3833148382  sea  PALA Naval Gray (TigraO)
 MY_F35A_Sea  sea  Blue Splinter
 MY_F15_Blue  sea  Blue Aggressor
+MY_Centurion_Sea  sea  BDF Maritime Blue
+MY_Praetor_Sea  sea  BDF Maritime Blue
 MY_QS46_Ocean  sea  Ocean Digital
 
 # snow
 3264537064  snow  PALA Digital Winter (jonitro)
 3815304987  snow  PALA 124th Interceptor Sq "Gyrfalcon" (Phoenix1509)
 MY_J36_arctic  snow  Arctic Splinter
+MY_Centurion_Arctic  snow  PALA Arctic Splinter
+MY_Praetor_Arctic  snow  PALA Arctic Splinter
 MY_BT01_Arctic  snow  Arctic Splinter
 TAL_Ifrit_GlacierSplinter  snow  Glacier Splinter
 

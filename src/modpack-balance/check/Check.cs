@@ -682,8 +682,9 @@ static class Check
 
         // Pallets count by the single missile: heavy ballistic ones are too strong for a transport, unless the game has them itself.
         HardpointSet cargoBay = Station("CargoJet1", none, Option("Rapid Loong · 2 x 6 YJ-20", 54f, "yj20-pallet"),
-            Option("Rapid Loong · 4 x 6 Piledriver TBM", 50f, "tbm-pallet"), Option("Rapid Loong · 8 x 16 AGM-158", 24f, "agm158-pallet"));
-        Same("Pallets on the C-75", Offered(cargoBay), "- tbm-pallet agm158-pallet");
+            Option("Rapid Loong · 4 x 6 Piledriver TBM", 50f, "tbm-pallet"), Option("Rapid Loong · 8 x 16 AGM-158", 24f, "agm158-pallet"),
+            Option("Rapid Dragon · 5 x 9 AGM-158B JASSM-ER", 13.5f, "jassm-box"), Option("Rapid Dragon · 5 x 9 AGM-158C LRASM", 18f, "lrasm-box"));
+        Same("Pallets on the C-75", Offered(cargoBay), "- tbm-pallet agm158-pallet jassm-box lrasm-box");
 
         AccessTools.Property(typeof(GameManager), "gameState").SetValue(null, GameState.Editor);
         Same("Mission editor", Offered(station).Split(' ').Length, all.Length + 3);
@@ -1083,6 +1084,12 @@ static class Check
             Stations = new[] { Place("Cargo Bay", 1, new int[0], Pallets("AGM-158", 3, 67.5f, 47340f), Pallets("ALM-C450", 3, 36f, 23040f), Pallets("AShM-300", 3, 48f, 15840f), Store("AGM-99", 96, 120f, 43200f)), Place("Wing Pylons", 2, new int[0], atlatls) }
         };
         Same("Pallets, MC-260", string.Join("; ", LoadoutPlanner.All(chimera, ReadyJobs.Wanted["Aryx_CargoPlane1"]).Where(plan => plan.Job == "Cruise missiles").Select(plan => string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Key)))), "Rapid Loong ALM-C450 x3, AGM-99 x2");
+
+        // With the Rapid Dragon plugin both take its boxes instead: five of nine JASSM-ER, and two of six.
+        mercator.Stations[0] = Place("Cargo Bay", 1, new int[0], Pallets("RBS-15", 8, 40f, 24960f), Store("Rapid Dragon JASSM-ER", 5, 67.5f, 50445f), Store("Rapid Dragon LRASM", 5, 90f, 54000f));
+        chimera.Stations[0] = Place("Cargo Bay", 1, new int[0], Pallets("ALM-C450", 3, 36f, 23040f), Store("Rapid Dragon JASSM-ER", 2, 18f, 14052f), Store("Rapid Dragon LRASM", 2, 24f, 15000f));
+        foreach (var boxed in new[] { ("CargoJet1", mercator, "Rapid Dragon JASSM-ER x5, -"), ("Aryx_CargoPlane1", chimera, "Rapid Dragon JASSM-ER x2, AGM-99 x2") })
+            Same("Rapid Dragon, " + boxed.Item1, string.Join("; ", LoadoutPlanner.All(boxed.Item2, ReadyJobs.Wanted[boxed.Item1]).Where(plan => plan.Job == "Cruise missiles").Select(plan => string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Key)))), boxed.Item3);
 
         LoadoutPlanner.Option sparrow = Store("AIM-7M", 1, 0.395f, 231f), sidewinder = Store("AIM-9M", 1, 0.15f, 84f), napalm3 = Store("BLU-27/B Napalm", 3, 0.49f, 795f), napalm6 = Store("BLU-27/B Napalm", 6, 0.93f, 1620f),
             paveway = Store("GBU-12 Paveway II", 2, 0.21f, 454f), harm = Store("AGM-88C HARM", 1, 1.255f, 363f), iron = Store("PAB-250", 3, 0.045f, 750f), scythe1 = Store("AAM-29 Scythe", 1, 0.89f, 160f);

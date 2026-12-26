@@ -450,10 +450,10 @@ namespace ModpackBalance
             return Origin.FirstOrDefault(pair => pair.Key.StartsWith(missile, StringComparison.OrdinalIgnoreCase)).Value;
         }
 
-        /// <summary>"Rapid Loong · 3 x 15 AGM-158" is three pallets of 15 AGM-158 each. A pallet is priced as one round.</summary>
+        /// <summary>"Rapid Loong · 3 x 15 AGM-158" is three pallets of 15 AGM-158 each, and "Rapid Dragon" reads the same. A pallet is priced as one round.</summary>
         internal static bool IsPallet(string name, out int missiles, out string missile)
         {
-            Match pallet = Regex.Match(name, @"^Rapid Loong \S \d+ x (\d+) (.+)$");
+            Match pallet = Regex.Match(name, @"^Rapid (?:Loong|Dragon) \S \d+ x (\d+) (.+)$");
             missiles = pallet.Success ? int.Parse(pallet.Groups[1].Value) : 0;
             missile = pallet.Groups[2].Value;
             return pallet.Success;

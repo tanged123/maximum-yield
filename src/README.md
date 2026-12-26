@@ -40,6 +40,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `poeing-looks` | Rounder models and new paint for Poeing Pack's E-9, P-5 and YAL-1 ([details](poeing-looks/README.md)) |
 | `b52-looks` | Six repainted liveries and rounder shapes for the B-52J ([details](b52-looks/README.md)) |
 | `bomber-looks` | New liveries and finer shapes for the MRB-100 Centurion, SB-150 Praetor and B-1B Lancer ([details](bomber-looks/README.md)) |
+| `rapid-dragon` | American Rapid Dragon boxes of JASSM-ER and LRASM for the C-75 and MC-260 ([details](rapid-dragon/README.md)) |
 | `smooth-frames` | Skips wasted work in each frame, and measures which mod uses how much of it ([details](smooth-frames/README.md)) |
 | `startup-check` | Runs every plugin's start-up code outside the game to find clashes |
 

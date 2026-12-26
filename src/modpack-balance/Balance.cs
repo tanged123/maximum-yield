@@ -131,7 +131,7 @@ namespace ModpackBalance
         /// <summary>
         /// The game copies a missile's price into each rack once, while loading. Racks keep that copy, and mods add
         /// racks later, so they are brought in line here. The missile that a rack launches holds the damage.
-        /// A round of a "Rapid Loong" rack is a whole pallet, which costs as much as all the missiles on it.
+        /// A round of a "Rapid Loong" or "Rapid Dragon" rack is a whole pallet, which costs as much as all the missiles on it.
         /// </summary>
         private int SetRacks(Encyclopedia book)
         {

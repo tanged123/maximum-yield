@@ -12,6 +12,7 @@ ka50-fixes
 legacy-mod-compat
 macmillan-compat
 modpack-balance
+rapid-dragon
 ship-damage
 star-front-carriers
 startup-notices

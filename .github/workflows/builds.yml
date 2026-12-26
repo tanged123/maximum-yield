@@ -1,0 +1,30 @@
+name: Builds
+# Puts our own built plugins on the release "plugins", where the installer finds them. Building them needs the game's files,
+# so they are built elsewhere and pushed in a folder builds/ on a branch builds/<anything>. The branch is deleted afterwards.
+on:
+  push:
+    branches: [builds/**]
+permissions:
+  contents: write
+concurrency:
+  group: builds
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the builds
+        run: python3 tests/check_builds.py builds
+      - name: Add them to the release
+        run: |
+          if ! gh release view plugins > /dev/null 2>&1; then
+            gh release create plugins --target main --prerelease --title "Built plugins" \
+              --notes "Our own plugins, built. The modpack's installer downloads them. The part of a name after the last dash says which files are inside."
+          fi
+          gh release upload plugins builds/*.zip --clobber
+      - name: Delete the branch
+        run: git push origin --delete "$GITHUB_REF_NAME"

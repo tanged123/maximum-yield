@@ -1,0 +1,103 @@
+using System;
+using System.Diagnostics;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using HarmonyLib;
+
+namespace SmoothFrames
+{
+    /// <summary>
+    /// Checks the timer outside the game: patched methods still do the same, and each is charged with its own
+    /// time only.   dotnet run --project src/smooth-frames/check
+    /// </summary>
+    internal static class Check
+    {
+        private static int failures;
+
+        private static class Work
+        {
+            [MethodImpl(MethodImplOptions.NoInlining)] public static void Outer() { Spin(10); Inner(); Spin(10); }
+            [MethodImpl(MethodImplOptions.NoInlining)] public static void Inner() => Spin(30);
+
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            public static string Returns(int n)
+            {
+                if (n == 0) return "none";
+                try
+                {
+                    if (n == 1) return "one";
+                    if (n == 2) throw new InvalidOperationException();
+                }
+                catch (InvalidOperationException) { return "caught"; }
+                finally { Spin(1); }
+                return n > 5 ? "many" : "few";
+            }
+
+            [MethodImpl(MethodImplOptions.NoInlining)] public static void Throws() => throw new ArgumentException();
+
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            public static void Catches()
+            {
+                try { Throws(); }
+                catch (ArgumentException) { Spin(10); }
+            }
+
+            private static void Spin(int ms) => Meter.Clock += ms * Stopwatch.Frequency / 1000;
+        }
+
+        private static void Expect(bool right, string what)
+        {
+            Console.WriteLine((right ? "OK    " : "WRONG ") + what);
+            if (!right) failures++;
+        }
+
+        private static bool Near(int id, double ms) => Math.Abs(Meter.Ms(Meter.Frame[id]) - ms) < 0.01;
+
+        private static int Main()
+        {
+            MethodInfo[] methods = new[] { "Outer", "Inner", "Returns", "Throws", "Catches" }.Select(n => AccessTools.Method(typeof(Work), n)).ToArray();
+            Meter.Begin(methods.Length);
+            var harmony = new Harmony("check");
+            for (int i = 0; i < methods.Length; i++) TimerPatch.Install(harmony, methods[i], i);
+
+            Work.Outer();
+            Expect(Near(0, 20) && Near(1, 30) && Meter.Calls[0] == 1 && Meter.Calls[1] == 1, $"own time only: {Meter.Ms(Meter.Frame[0]):F1} and {Meter.Ms(Meter.Frame[1]):F1} ms, expected 20 and 30");
+            Meter.EndFrame();
+            Expect(Meter.Frame.All(t => t == 0) && Meter.Total[1] > 0, "a frame is added to the totals");
+            Meter.Reset();
+
+            string said = string.Join(" ", new[] { 0, 1, 2, 3, 9 }.Select(Work.Returns));
+            Expect(said == "none one caught few many" && Meter.Calls[2] == 5, "every way out of a method: " + said);
+            Meter.Reset();
+
+            Work.Catches();
+            Work.Inner();
+            double both = Meter.Ms(Meter.Frame[3] + Meter.Frame[4]);
+            Expect(Math.Abs(both - 10) < 0.01 && Near(1, 30), $"after an exception: {both:F1} and {Meter.Ms(Meter.Frame[1]):F1} ms, expected 10 and 30");
+            Meter.Reset();
+
+            var other = new Thread(Work.Outer);
+            other.Start();
+            other.Join();
+            Expect(Meter.Calls.All(c => c == 0), "other threads are left out");
+
+            // Method 0 always runs, 1 runs three frames before each wait, 2 runs at other times.
+            var suspects = new Suspects(3);
+            for (int f = 0; f < 1000; f++)
+            {
+                suspects.Ran(0);
+                if (f % 100 == 47) suspects.Ran(1);
+                if (f % 100 == 80) suspects.Ran(2);
+                if (f % 100 == 49) suspects.Happened("camera");
+                suspects.EndFrame(f % 100 == 50);
+            }
+            var (slow, found) = suspects.Find(i => "method " + i, 5);
+            Expect(slow == 10 && string.Join(", ", found.Select(x => x.Name).OrderBy(n => n)) == "camera, method 1" && found.All(x => x.OfSlow == 1 && x.OfAll < 0.07),
+                "what happens before a wait: " + string.Join(", ", found.Select(x => $"{x.Name} {x.OfSlow:P0} of waits, {x.OfAll:P0} of all")));
+            Console.WriteLine(failures == 0 ? "All right." : $"{failures} wrong.");
+            return failures == 0 ? 0 : 1;
+        }
+    }
+}

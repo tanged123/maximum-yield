@@ -1,0 +1,86 @@
+{
+  "squadron": "Jade Court",
+  "title": "No One Is Announced",
+  "unit": "3rd",
+  "designation": "3rd Low Observable Regiment, Night Section",
+  "naming": "unit",
+  "color": "#3FBF8F",
+  "emblemShape": "hexagon",
+  "introStyle": "unit",
+  "introShots": "silhouette, tails, overhead",
+  "formation": "diamond",
+  "altitude": "medium, high",
+  "mission": "hunt",
+  "tier": 3,
+  "aircraft": [
+    "J-36 Yulong"
+  ],
+  "liveryStyle": "splinter",
+  "generatedLivery": {
+    "palette": {
+      "primary": "#22312C",
+      "secondary": "#4D6B60",
+      "accent": "#3FBF8F"
+    },
+    "leaderMarkings": {
+      "style": "goldFinCap"
+    }
+  },
+  "coordinated": true,
+  "members": [
+    {
+      "callsign": "Jade 1",
+      "name": "Shen Rulan",
+      "lead": true,
+      "personality": "analytical"
+    },
+    {
+      "callsign": "Jade 2",
+      "name": "Gao Weimin",
+      "skill": 2.2,
+      "personality": "protective"
+    },
+    {
+      "callsign": "Jade 3",
+      "name": "Ren Ailing",
+      "aircraft": [
+        "J-20A Weilong"
+      ],
+      "skill": 2.2,
+      "personality": "sardonic"
+    },
+    {
+      "callsign": "Jade 4",
+      "name": "Tao Jun",
+      "aircraft": [
+        "J-20A Weilong"
+      ],
+      "skill": 2.2,
+      "personality": "cocky"
+    }
+  ],
+  "radio": {
+    "fallback": true
+  },
+  "lines": {
+    "awacs": [
+      "AWACS: I had four contacts. Now I have none. Jade Court is out there, trust your eyes."
+    ],
+    "intro": [
+      "The court is in session.",
+      "They're still looking the wrong way. Good."
+    ],
+    "dark": [
+      "Radars off. Let them wonder."
+    ],
+    "split": [
+      "Two left, two right. Close the doors."
+    ],
+    "lastMan": [
+      "Then I'll close the session myself."
+    ],
+    "defeated": [
+      "AWACS: Jade Court is gone. This time I mean shot down, not hiding."
+    ]
+  }
+}

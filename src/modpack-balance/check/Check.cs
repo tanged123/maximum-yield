@@ -1,0 +1,1238 @@
+// Runs the built plugin against the game's own code, without Unity. See ../README.md, "Check".
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.Serialization;
+using BepInEx;
+using HarmonyLib;
+using ModpackBalance;
+using UnityEngine;
+
+static class Check
+{
+    static readonly Dictionary<GameObject, object[]> parts = new Dictionary<GameObject, object[]>();
+    static readonly List<string> failures = new List<string>();
+    static Encyclopedia book;
+
+    static T New<T>() { return (T)FormatterServices.GetUninitializedObject(typeof(T)); }
+
+    static void Same(string what, object actual, object expected)
+    {
+        if (Equals(actual, expected)) return;
+        failures.Add($"{what}: {actual}, expected {expected}");
+    }
+
+    public static bool Clone(UnityEngine.Object original, ref UnityEngine.Object __result)
+    {
+        __result = (UnityEngine.Object)AccessTools.Method(typeof(object), "MemberwiseClone").Invoke(original, null);
+        return false;
+    }
+
+    static object Components(object owner, Type type)
+    {
+        object[] all = parts.TryGetValue((GameObject)owner, out object[] found) ? found : new object[0];
+        if (!type.IsArray) return all.FirstOrDefault(type.IsInstanceOfType);
+        object[] matching = all.Where(type.GetElementType().IsInstanceOfType).ToArray();
+        Array typed = Array.CreateInstance(type.GetElementType(), matching.Length);
+        matching.CopyTo(typed, 0);
+        return typed;
+    }
+
+    static AircraftDefinition Aircraft(string key, float price, int rank, AircraftParameters shared = null)
+    {
+        var made = New<AircraftDefinition>();
+        made.jsonKey = made.unitName = key;
+        made.value = price;
+        made.radarSize = 0.5f;
+        made.aircraftParameters = shared ?? New<AircraftParameters>();
+        if (shared == null) made.aircraftParameters.rankRequired = rank;
+        book.aircraft.Add(made);
+        return made;
+    }
+
+    static ShipPart Hull(float armour)
+    {
+        var part = New<ShipPart>();
+        AccessTools.Field(typeof(UnitPart), "armorProperties").SetValue(part,
+            new ArmorProperties { pierceArmor = armour, blastArmor = armour, fireArmor = 7f });
+        return part;
+    }
+
+    static WeaponMount Rack(MissileDefinition missile, float copiedPrice)
+    {
+        var info = New<WeaponInfo>();
+        info.weaponPrefab = New<GameObject>();
+        info.costPerRound = copiedPrice;
+        var body = New<Missile>();
+        AccessTools.Field(typeof(Unit), "definition").SetValue(body, missile);
+        parts[info.weaponPrefab] = new object[] { body };
+        var mount = New<WeaponMount>();
+        mount.jsonKey = "rack" + book.weaponMounts.Count;
+        mount.info = info;
+        book.weaponMounts.Add(mount);
+        return mount;
+    }
+
+    /// <summary>Only a mount whose own text and whose weapon's text are both empty gets one of ours.</summary>
+    static void CheckDescriptions()
+    {
+        Encyclopedia small = New<Encyclopedia>();
+        small.weaponMounts = new List<WeaponMount>();
+        Func<string, string, string, string, WeaponMount> make = (key, name, own, weapons) =>
+        {
+            var mount = New<WeaponMount>();
+            mount.jsonKey = key; mount.mountName = name; mount.description = own;
+            if (weapons != null) { mount.info = New<WeaponInfo>(); mount.info.description = weapons; }
+            small.weaponMounts.Add(mount);
+            return mount;
+        };
+        WeaponMount bare = make("hook1", "Tail Hook", null, null), told = make("hook2", "Tail Hook", "Author's", null);
+        WeaponMount byWeapon = make("hook3", "Tail Hook", "", "Weapon's");
+        make("unknown", "Mystery Pod", "", "");
+        Same("Descriptions filled", Descriptions.Fill(small), 1);
+        Same("Descriptions filled twice", Descriptions.Fill(small), 0);
+        Same("An empty hook has a text", string.IsNullOrEmpty(bare.description), false);
+        Same("The author's text stays", told.description, "Author's");
+        Same("The weapon's text counts", byWeapon.description, "");
+        Same("Without a description", Descriptions.Missing(small), "Mystery Pod (unknown)");
+
+        // Of two missiles with the same name, only the Su-35S's gets the corrected text.
+        WeaponMount flankers = make("Su35S_R27ER_APU27", "R-27ER (APU-27)", null, "Home-On-Jam"), packs = make("EWP_R27ER", "R-27ER", null, "The pack's");
+        flankers.info.weaponName = packs.info.weaponName = "R-27ER";
+        var missile = New<MissileDefinition>();
+        missile.jsonKey = "Su35S_R27ER"; missile.unitName = "R-27ER"; missile.description = "Home-On-Jam";
+        small.missiles = new List<MissileDefinition> { missile };
+        Same("A wrong text corrected", Descriptions.Fill(small), 1);
+        Same("In the encyclopedia and the hangar", missile.description == flankers.info.description && !missile.description.Contains("Home-On-Jam"), true);
+        Same("The pack's text stays", packs.info.description, "The pack's");
+        Same("Corrected twice", Descriptions.Fill(small), 0);
+    }
+
+    static float Rcs(string key) { return book.aircraft.First(unit => unit.jsonKey == key).radarSize; }
+    static AircraftDefinition Get(string key) { return book.aircraft.First(unit => unit.jsonKey == key); }
+
+    // Some mods write their own prices back each time the list is sorted. The plugin must still win.
+    public static void PutBack(Encyclopedia __instance)
+    {
+        foreach (AircraftDefinition aircraft in __instance.aircraft)
+            if (aircraft.jsonKey == "MiG31B") { aircraft.value = 72f; aircraft.aircraftParameters.rankRequired = 3; }
+    }
+
+    static void Start(string configFolder)
+    {
+        AccessTools.Property(typeof(Paths), nameof(Paths.ConfigPath)).SetValue(null, configFolder);
+        var plugin = (Plugin)Activator.CreateInstance(typeof(Plugin), true);
+        AccessTools.Method(typeof(Plugin), "Awake").Invoke(plugin, null);
+        AccessTools.Method(typeof(Plugin), "Start").Invoke(plugin, null);
+    }
+
+    static int Main(string[] args)
+    {
+        MethodInfo setPath = AccessTools.Method(typeof(Paths), "SetExecutablePath");
+        setPath.Invoke(null, setPath.GetParameters().Select((p, i) => i == 0 ? (object)Path.GetFullPath("game/NuclearOption.exe") : null).ToArray());
+        BepInEx.Logging.Logger.Listeners.Add(new Echo());
+        AccessTools.Field(typeof(GameObject), "Fake").SetValue(null, (Func<object, Type, object>)Components);
+
+        var test = new Harmony("check");
+        MethodInfo instantiate = typeof(UnityEngine.Object).GetMethods()
+            .First(m => m.Name == "Instantiate" && m.IsGenericMethodDefinition && m.GetParameters().Length == 1);
+        test.Patch(typeof(UnityEngine.Object).GetMethods()
+            .First(m => m.Name == "Instantiate" && !m.IsGenericMethod && m.GetParameters().Length == 1), new HarmonyMethod(typeof(Check), nameof(Clone)));
+        test.Patch(instantiate.MakeGenericMethod(typeof(UnityEngine.Object)), new HarmonyMethod(typeof(Check), nameof(Clone)));
+        test.Patch(AccessTools.Method(typeof(Encyclopedia), "SortByValue"), new HarmonyMethod(typeof(Check), nameof(PutBack)));
+
+        // The two mods whose code is changed, if they were given.
+        foreach (string dll in args.Skip(1)) Assembly.LoadFrom(Path.GetFullPath(dll));
+
+        string folder = Path.GetFullPath("config");
+        if (Directory.Exists(folder)) Directory.Delete(folder, true);
+        Directory.CreateDirectory(folder);
+
+        book = New<Encyclopedia>();
+        foreach (FieldInfo list in typeof(Encyclopedia).GetFields().Where(f => !f.IsStatic && f.FieldType.IsGenericType && f.FieldType.GetGenericTypeDefinition() == typeof(List<>)))
+            list.SetValue(book, Activator.CreateInstance(list.FieldType));
+
+        // One of every unit in the table, as its author ships it, plus vanilla ones that must stay the same.
+        AircraftDefinition ifrit = Aircraft("Multirole1", 126f, 4);
+        ifrit.radarSize = 0.0015f;
+        foreach (string key in BalanceTable.RadarCrossSection.Concat(BalanceTable.AircraftPrice).Concat(BalanceTable.AircraftRank).Select(c => c.Key).Distinct())
+        {
+            AircraftDefinition made = key == "Eroge_J36_Yulong" ? Aircraft(key, 126f, 4, ifrit.aircraftParameters) : Aircraft(key, 50f, 0);
+            foreach (Change c in BalanceTable.RadarCrossSection.Where(c => c.Key == key)) made.radarSize = c.Shipped;
+            foreach (Change c in BalanceTable.AircraftPrice.Where(c => c.Key == key)) made.value = c.Shipped;
+            if (key != "Eroge_J36_Yulong") foreach (Change c in BalanceTable.AircraftRank.Where(c => c.Key == key)) made.aircraftParameters.rankRequired = (int)c.Shipped;
+        }
+        foreach (Change c in BalanceTable.WeaponPrice)
+        {
+            var missile = New<MissileDefinition>();
+            missile.jsonKey = c.Key;
+            missile.value = c.Shipped;
+            foreach (Change size in BalanceTable.WeaponRadarCrossSection.Where(x => x.Key == c.Key)) missile.radarSize = size.Shipped;
+            book.missiles.Add(missile);
+            Rack(missile, c.Shipped);
+        }
+        var scimitar = New<MissileDefinition>();
+        scimitar.jsonKey = "AAM4";
+        scimitar.value = 2.1f;
+        book.missiles.Add(scimitar);
+        WeaponMount scimitarRack = Rack(scimitar, 2.1f);
+        for (int i = 0; i < int.Parse(args[0]); i++) Rack(scimitar, 2.1f); // as many racks as the full modpack has
+        foreach (string key in BalanceTable.ShipArmour.Select(s => s.Key).Concat(BalanceTable.ShipPrice.Select(s => s.Key)).Append("Destroyer1").Distinct())
+        {
+            var ship = New<ShipDefinition>();
+            ship.jsonKey = key;
+            ship.value = 1000f;
+            ship.armorTier = 5f;
+            ship.damageTolerance = 30f;
+            ship.unitPrefab = New<GameObject>();
+            parts[ship.unitPrefab] = Enumerable.Range(0, 5).Select(_ => (object)Hull(300f)).ToArray();
+            book.ships.Add(ship);
+        }
+
+        foreach (Change c in BalanceTable.GroundPrice)
+        {
+            // Half as vehicles and half as buildings, because either is possible.
+            bool building = book.vehicles.Count > book.buildings.Count;
+            UnitDefinition gun = building ? (UnitDefinition)New<BuildingDefinition>() : New<VehicleDefinition>();
+            gun.jsonKey = c.Key;
+            gun.value = c.Shipped;
+            gun.unitName = c.Name;
+            if (building) book.buildings.Add((BuildingDefinition)gun); else book.vehicles.Add((VehicleDefinition)gun);
+        }
+
+        WeaponMount pallet = Option("Radar pallet", 0.44085f, missile: false, weapon: "LCV25 radar truck [RK]");
+        WeaponMount changedPallet = Option("Repriced pallet", 9f, missile: false, weapon: "LCV25 radar truck [Parachute]");
+        WeaponMount otherPallet = Option("Other pallet", 0.44104f, missile: false, weapon: "LCV25 AA 23 mm [RK]");
+        book.weaponMounts.AddRange(new[] { pallet, changedPallet, otherPallet });
+
+        Start(folder);
+        MethodInfo listLoaded = AccessTools.Method(typeof(Plugin), "ListLoaded");
+        listLoaded.Invoke(null, new object[] { book });
+
+        foreach (Change c in BalanceTable.RadarCrossSection) Same(c.Name + " RCS", Rcs(c.Key), c.Value);
+        foreach (Change c in BalanceTable.AircraftPrice) Same(c.Name + " price", Get(c.Key).value, c.Value);
+        foreach (Change c in BalanceTable.AircraftRank) Same(c.Name + " rank", (float)Get(c.Key).aircraftParameters.rankRequired, c.Value);
+        foreach (Change c in BalanceTable.WeaponPrice)
+        {
+            Same(c.Name + " price", book.missiles.First(m => m.jsonKey == c.Key).value, c.Value);
+            Same(c.Name + " rack price", book.weaponMounts[Array.IndexOf(BalanceTable.WeaponPrice, c)].info.costPerRound, c.Value);
+        }
+        foreach (Change c in BalanceTable.WeaponRadarCrossSection) Same(c.Name + " RCS", book.missiles.First(m => m.jsonKey == c.Key).radarSize, c.Value);
+        foreach (Change c in BalanceTable.WeaponPierce)
+        {
+            WeaponMount rack = book.weaponMounts[Array.FindIndex(BalanceTable.WeaponPrice, x => x.Key == c.Key)];
+            Same(c.Name + " damage", AccessTools.Field(typeof(Missile), "pierceDamage").GetValue(parts[rack.info.weaponPrefab][0]), c.Value);
+        }
+        foreach (Change c in BalanceTable.GroundPrice)
+            Same(c.Name + " price", book.vehicles.Cast<UnitDefinition>().Concat(book.buildings).First(u => u.jsonKey == c.Key).value, c.Value);
+        foreach (Change c in BalanceTable.ShipPrice) Same(c.Name + " price", book.ships.First(s => s.jsonKey == c.Key).value, c.Value);
+        Same("Vehicle as cargo", Math.Abs(pallet.info.costPerRound - 12.50085f) < 0.0001f, true);
+        Same("Cargo that its author repriced", changedPallet.info.costPerRound, 9f);
+        Same("Cargo of an unchanged vehicle", otherPallet.info.costPerRound, 0.44104f);
+        Same("Vanilla Ifrit RCS", ifrit.radarSize, 0.0015f);
+        Same("Vanilla Ifrit price", ifrit.value, 126f);
+        Same("Vanilla Ifrit rank, shared with the J-36", ifrit.aircraftParameters.rankRequired, 4);
+        Same("Vanilla Scimitar rack", scimitarRack.info.costPerRound, 2.1f);
+        foreach (ShipChange s in BalanceTable.ShipArmour)
+        {
+            ShipDefinition ship = book.ships.First(x => x.jsonKey == s.Key);
+            ArmorProperties last = ((ShipPart)parts[ship.unitPrefab][4]).GetArmorProperties();
+            Same(s.Name, $"{last.pierceArmor}/{last.blastArmor}/{ship.armorTier}/{ship.damageTolerance}", s.Armour);
+            Same(s.Name + " fire armour", last.fireArmor, 7f);
+        }
+        ShipDefinition dynamo = book.ships.First(x => x.jsonKey == "Destroyer1");
+        Same("Vanilla destroyer", ((ShipPart)parts[dynamo.unitPrefab][0]).GetArmorProperties().pierceArmor, 300f);
+        Same("Sorted by price", book.aircraft.Zip(book.aircraft.Skip(1), (a, b) => a.value <= b.value).All(x => x), true);
+
+        var balance = (Balance)AccessTools.Field(typeof(Plugin), "balance").GetValue(null);
+        Same("Second run changes", balance.Apply(book), 0);
+        var watch = Stopwatch.StartNew();
+        for (int i = 0; i < 200; i++) balance.Apply(book);
+        Console.WriteLine($"One pass over {book.aircraft.Count} aircraft, {book.weaponMounts.Count} racks: {watch.Elapsed.TotalMilliseconds / 200:0.000} ms, without Unity's own cost");
+
+        // The list for the pack guide: the numbers as they are now, one line per unit and per weapon.
+        scimitarRack.info.weaponName = "Rated missile";
+        WeaponMount jdam = Rack(scimitar, 2.1f);
+        jdam.info.weaponName = "GBU-38/B JDAM (500lb)";
+        WeaponMount vikhr = Rack(scimitar, 2.1f);
+        vikhr.jsonKey = "ka50iii_APU6";
+        vikhr.RCS = 0.05f;
+        vikhr.emptyRCS = 0.02f;
+        balance.Apply(book);
+        Same("Ka-50 rack on radar", vikhr.RCS + "/" + vikhr.emptyRCS, "0.015/0.003");
+        Same("Bomb that its mod left unrated", jdam.info.effectiveness.antiSurface, 1f);
+        Same("Rated bomb is left alone", balance.Apply(book), 0);
+        scimitarRack.info.missile = true;
+        scimitarRack.info.effectiveness = new RoleIdentity { antiAir = 1f, antiMissile = 0.5f };
+        string[] units = UnitStats.Lines(book).ToArray();
+        Same("Rating of a missile in the list", units.Count(line => line.StartsWith("weapon") && line.Contains("\troles=0/1/0.5/0")), 1);
+        Same("Units listed", units.Count(line => !line.StartsWith("weapon")), book.aircraft.Count + book.ships.Count + book.vehicles.Count + book.buildings.Count);
+        Same("Unreadable units", units.Count(line => line.StartsWith("unreadable")), 0);
+        Same("YAL-1 in the list", units.First(line => line.StartsWith("aircraft\tYAL1\t")).Contains("\tprice=340\trank=6\trcs=20\t"), true);
+        Same("Destroyer in the list", units.First(line => line.StartsWith("ship\tDestroyer1\t")).Contains("\tprice=1000\tarmour=300/300\t"), true);
+
+        RankChecks();
+        LoadoutChecks(test);
+        DroneChecks();
+        NemesisChecks();
+        ReadyChecks();
+        GapChecks();
+        BastionChecks();
+        SubmarineChecks();
+
+        Type driver = Loaded("F35A.Vector", "Driver");
+        if (driver != null) Same("F-35A code patched", Harmony.GetPatchInfo(AccessTools.Method(driver, "Signature"))?.Transpilers.Count, 1);
+        if (driver != null) F35(driver);
+        if (driver != null) Same("F-35A bays patched", Harmony.GetPatchInfo(AccessTools.Method(driver, "KeepInside"))?.Postfixes.Count, 1);
+        Console.WriteLine(driver != null ? "F-35A mod: checked" : "F-35A mod: not found, skipped");
+
+        // Settings: -1 and an empty text keep the author's number, a typo is ignored, and the warning can be restored.
+        Harmony.UnpatchID(Plugin.Guid);
+        string file = Path.Combine(folder, Plugin.Guid + ".cfg");
+        string text = File.ReadAllText(file);
+        text = text.Replace("YAL-1 = 20", "YAL-1 = -1").Replace("Cyclone patrol boat = 120/168/2/4", "Cyclone patrol boat =")
+            .Replace("USS Missouri = 540/530/5/30", "USS Missouri = 540/530").Replace("Warn At Any Distance = false", "Warn At Any Distance = true")
+            .Replace("Settings Version = 8", "Settings Version = 1").Replace("E-9 Blackout = 180", "E-9 Blackout = 250").Replace("X-02S = 425", "X-02S = 350").Replace("X-02S = 7", "X-02S = 6").Replace("Add Rank 7 = true", "Add Rank 7 = false").Replace("PB-22 Trident = Bomber; Russia", "PB-22 Trident = Bomber; US, NATO")
+            .Replace("F-35A = 140", "F-35A = 170").Replace("J-20 = 4", "J-20 = 3").Replace("C-31F = Ace; Any", "C-31F = Elite; Any").Replace("CFA-44 Nosferatu = Ace; Russia", "CFA-44 Nosferatu = Ace; Japan")
+            .Replace("Grom-2, K-30M", "Grom-2").Replace("P-270 Moskit, K-30M", "P-270 Moskit, R-73");
+        File.WriteAllText(file, text);
+        Get("YAL1").radarSize = 0.0025f;
+        foreach (string key in new[] { "Cyclone_PB", "Missouri_BB" })
+        {
+            ShipDefinition ship = book.ships.First(x => x.jsonKey == key);
+            parts[ship.unitPrefab] = new object[] { Hull(300f) };
+        }
+        Start(folder);
+        listLoaded.Invoke(null, new object[] { book });
+        Same("YAL-1 set to -1", Rcs("YAL1"), 0.0025f);
+        var settings = (Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null);
+        Same("Old E-9 price replaced", settings.AircraftPrice["E9_Blackout"], 180f);
+        Same("Old X-02S price replaced", settings.AircraftPrice["X02S_StrikeWyvern"], 425f);
+        Same("Old F-35A price replaced", settings.AircraftPrice["F35A_Vector2080"], 140f);
+        Same("Changed J-20 rank kept", settings.AircraftRank["J20_NativeMinimum"], 3f);
+        Same("C-31F without rank 7", settings.AircraftRank["C31F_Transport"], 6f);
+        Same("Superplanes without rank 7", settings.AircraftRank["X02S_StrikeWyvern"], 6f);
+        Same("X-02S rank in the settings file", File.ReadAllText(file).Contains("X-02S = 7"), true);
+        Same("Old PB-22 default replaced", settings.LoadoutRules["PB22Trident"].Nations, Nation.Russia);
+        Same("Old C-31F tier replaced", settings.LoadoutRules["C31F_Transport"].Tier, Tier.Ace);
+        Same("Changed CFA-44 rule kept", settings.LoadoutRules["CFA44_Nosferatu"].Nations, Nation.Japan);
+        Same("Old Su-57 list replaced", settings.Chosen["Su57_Felon"].Contains("K-30M"), true);
+        Same("Changed Su-33 list kept", settings.Chosen["Su33_FlankerD"].Contains("K-30M"), false);
+        foreach (string key in new[] { "Cyclone_PB", "Missouri_BB" })
+            Same(key + " left alone", ((ShipPart)parts[book.ships.First(x => x.jsonKey == key).unitPrefab][0]).GetArmorProperties().pierceArmor, 300f);
+        Type warning = Loaded("ErogeWeaponPack", "PackTerminalWarning");
+        if (warning != null)
+        {
+            var pl17 = New<Missile>();
+            AccessTools.Field(typeof(Unit), "definition").SetValue(pl17, book.missiles.First(m => m.jsonKey == "PL17_Missile"));
+            MethodInfo hides = AccessTools.Method(warning, "SuppressRadarWarning");
+            Same("PL-17E warns at 50 km", hides.Invoke(null, new object[] { pl17, 50000f }), false);
+            Harmony.UnpatchID(Plugin.Guid);
+            Same("PL-17E unpatched hides at 50 km", hides.Invoke(null, new object[] { pl17, 50000f }), true);
+        }
+        Console.WriteLine(warning != null ? "Eroge Weapon Pack: checked" : "Eroge Weapon Pack: not found, skipped");
+
+        foreach (string failure in failures) Console.WriteLine("FAIL " + failure);
+        Console.WriteLine(failures.Count == 0 ? "All checks passed" : failures.Count + " failed");
+        Environment.Exit(failures.Count == 0 ? 0 : 1);
+        return 0;
+    }
+
+    // ---- loadouts ----
+
+    // The game's own list without what depends on an airbase: every option the station has.
+    public static bool Everything(HardpointSet hardpointSet, bool allowEmpty, List<WeaponMount> outAvailable)
+    {
+        outAvailable.AddRange(hardpointSet.weaponOptions.Where(mount => mount != null || allowEmpty));
+        return false;
+    }
+
+    static void RankChecks()
+    {
+        FieldInfo field = AccessTools.Field(typeof(NuclearOption.Networking.Player), "rankThresholds");
+        MethodInfo rankOf = AccessTools.Method(typeof(NuclearOption.Networking.Player), "CalculateRank");
+        MethodInfo before = AccessTools.Method(typeof(Plugin).Assembly.GetType("ModpackBalance.Ranks"), "BeforeAwake");
+        Same("Rank 7 is installed", Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(NuclearOption.Networking.Player), "Awake"))?.Prefixes.Count, 1);
+        var player = New<NuclearOption.Networking.Player>();
+        field.SetValue(player, new[] { 0f, 5f, 15f, 30f, 60f, 120f, 240f }); // as on the game's player prefab
+        before.Invoke(null, new object[] { player });
+        before.Invoke(null, new object[] { player });
+        Same("Rank scores", string.Join(" ", (float[])field.GetValue(player)), "0 5 15 30 60 120 240 360");
+        float[] reached = { 239f, 240f, 359f, 360f, 9999f };
+        Same("Ranks reached", string.Join(" ", reached.Select(score => rankOf.Invoke(player, new object[] { score }))), "5 6 6 7 7");
+        field.SetValue(player, new[] { 0f, 1f, 2f });
+        before.Invoke(null, new object[] { player });
+        Same("Another list of ranks", ((float[])field.GetValue(player)).Length, 3);
+
+        Same("Hangar, B-1B", string.Join("/", HangarInfo.Of("B1B_Lancer")), "Bomber/Elite/US");
+        Same("Hangar, Rafale", string.Join("/", HangarInfo.Of("RafaleM_AC8")), "Workhorse/Workhorse/Europe");
+        Same("Hangar, C-75", string.Join("/", HangarInfo.Of("CargoJet1")), "Elite/Elite/Boscali");
+        Same("Hangar, unknown", HangarInfo.Of("NewMod"), null);
+        Same("Facts, A-10E", string.Join("/", HangarInfo.FactsOf("A10E_Thunderbolt").Where((text, i) => i < 2 || i == 6)), "A-10E Thunderbolt II/dani/1");
+        Same("Facts, vanilla", HangarInfo.FactsOf("CargoJet1")[0], "Vanilla");
+        Same("Facts, unknown", HangarInfo.FactsOf("NewMod"), null);
+        Same("Facts, ship", string.Join("/", HangarInfo.UnitFactsOf("Missouri_BB").Take(3)), "Eroge Naval Collection/MarineRaider01/Battleship");
+        Same("Facts, launcher", HangarInfo.UnitFactsOf("cwsp_Neva")[3], "Needs an SNR-125 within 1 km.");
+        Same("Facts, weapon", HangarInfo.WeaponFactsOf("AAM-29 Scythe")[0], "Vanilla");
+        Same("Facts, no name", HangarInfo.WeaponFactsOf(null), null);
+        foreach (KeyValuePair<string, string[]> facts in GuideFacts.Aircraft) Same(facts.Key + " facts", facts.Value.Length, 8);
+        CheckHomeNations();
+    }
+
+    /// <summary>The nation that players see. Weapons go by the nations in Arsenal instead.</summary>
+    static void CheckHomeNations()
+    {
+        Same("Home, KR-67", HangarInfo.Of("Multirole1")[2], "Primeva");
+        Same("Home, Centurion", HangarInfo.Of("baanish_centurion")[2], "Boscali");
+        Same("Home, Nosferatu", HangarInfo.Of("CFA44_Nosferatu")[2], "Estovakia");
+        Same("Home, FS-12, guessed", HangarInfo.Of("Fighter1")[2], "Boscali");
+        Same("Home, UFO", HangarInfo.Of("UFO")[2], "");
+        string[] known = Arsenal.Aircraft.Select(rule => rule.Key).Concat(Arsenal.AiOnly.Keys).ToArray();
+        string[] listed = HomeNations.Of.Keys.Concat(HomeNations.Guessed.Keys).Concat(HomeNations.Nobody).ToArray();
+        foreach (string key in known) Same(key + " in the nation lists", listed.Count(other => other == key), 1);
+        Same("Nations of unknown aircraft", string.Join(" ", listed.Except(known)), "");
+    }
+
+    static RadarParams Radar(ARHSeeker seeker) => (RadarParams)AccessTools.Field(typeof(ARHSeeker), "radarParameters").GetValue(seeker);
+
+    static WeaponMount Option(string name, float price = 0.5f, string rack = null, int ammo = 1, bool nuclear = false, bool missile = true, string weapon = null)
+    {
+        var mount = New<WeaponMount>();
+        mount.mountName = name;
+        mount.jsonKey = rack ?? name;
+        mount.ammo = ammo;
+        mount.info = New<WeaponInfo>();
+        mount.info.weaponName = weapon ?? name;
+        mount.info.missile = missile;
+        mount.info.nuclear = nuclear;
+        mount.info.costPerRound = price;
+        return mount;
+    }
+
+    static HardpointSet Station(string key, WeaponMount[] own, params WeaponMount[] options)
+    {
+        var aircraft = New<Aircraft>();
+        AircraftDefinition definition = New<AircraftDefinition>();
+        definition.jsonKey = key;
+        definition.aircraftParameters = New<AircraftParameters>();
+        if (own.Length > 0)
+        {
+            var loadout = new NuclearOption.SavedMission.Loadout();
+            foreach (WeaponMount mount in own) loadout.mounts.Add(new NuclearOption.SavedMission.Loadout.Mount(mount));
+            definition.aircraftParameters.DefaultPlayerLoadout = loadout;
+        }
+        AccessTools.Field(typeof(Unit), "definition").SetValue(aircraft, definition);
+        var station = new HardpointSet { name = "station", weaponOptions = new List<WeaponMount> { null } };
+        station.weaponOptions.AddRange(options);
+        aircraft.weaponManager = New<WeaponManager>();
+        aircraft.weaponManager.hardpointSets = new[] { station };
+        // As in the hangar and in the air: the part has left the aircraft's place in the scene and only remembers it.
+        var part = New<UnitPart>();
+        part.parentUnit = aircraft;
+        station.hardpoints = new List<Hardpoint> { new Hardpoint { part = part } };
+        return station;
+    }
+
+    static string Offered(HardpointSet station)
+    {
+        var list = new List<WeaponMount>();
+        WeaponChecker.GetAvailableWeaponsNonAlloc(null, station, null, null, true, list);
+        return string.Join(" ", list.Select(mount => mount == null ? "-" : mount.jsonKey));
+    }
+
+    static void LoadoutChecks(Harmony test)
+    {
+        test.Patch(AccessTools.Method(typeof(WeaponChecker), "GetAvailableWeaponsNonAlloc"), new HarmonyMethod(typeof(Check), nameof(Everything)));
+        var none = new WeaponMount[0];
+        WeaponMount[] all =
+        {
+            Option("Piledriver TBM (20kt)", 40f, "tbm", nuclear: true), Option("AAM-29 Scythe", 0.9f, "scythe"), Option("AAM-29 Scythe", 0.9f, "scythe-copy"),
+            Option("AAM-29 Scythe", 0.9f, "scythe-x2", 2), Option("ASN4G", 45f, "asn4g", nuclear: true), Option("MICA-EM", rack: "mica"),
+            Option("R-73", rack: "r73"), Option("PL-10", rack: "pl10"), Option("AIM-9X", rack: "aim9x"), Option("AIM-9B", rack: "aim9b"),
+            Option("AGM-27 Pyre", 0.2f, "pyre"), Option("AGM-111 Nemesis", 5f, "nemesis"), Option("Modded cannon", 90f, "cannon", missile: false), Option("GTX-690", rack: "gtx")
+        };
+        Same("Rafale", Offered(Station("RafaleM_AC8", none, all)), "- tbm scythe scythe-x2 mica cannon");
+        Same("Su-57", Offered(Station("Su57_Felon", none, all)), "- tbm scythe scythe-x2 r73 cannon");
+        Same("F-22E", Offered(Station("Aryx_F22E_StrikeRaptor", none, all)), "- tbm scythe scythe-x2 aim9x pyre cannon");
+        Same("F-35A", Offered(Station("F35A_Vector2080", none, all)), "- scythe scythe-x2 aim9x cannon");
+        Same("J-20", Offered(Station("J20_NativeMinimum", none, all)), "- tbm scythe scythe-x2 pl10 cannon");
+        Same("Cricket", Offered(Station("COIN", none, all)), "- tbm scythe scythe-x2 aim9x aim9b pyre cannon");
+        Same("Alkyon", Offered(Station("FastBomber1", none, all)), "- tbm scythe scythe-x2 asn4g mica r73 pl10 aim9x pyre nemesis cannon");
+        Same("Superplane", Offered(Station("XFA27_Scarface", none, all)), "- tbm scythe scythe-x2 asn4g mica aim9x pyre nemesis cannon gtx");
+        Same("Unknown aircraft", Offered(Station("NewMod", none, all)), "- tbm scythe scythe-x2 asn4g mica r73 pl10 aim9x aim9b pyre nemesis cannon gtx");
+        Same("Own weapons", Offered(Station("RafaleM_AC8", new[] { all[2], all[4], all[6] }, all)), "- tbm scythe-copy scythe-x2 mica r73 cannon");
+        Same("Never empty", Offered(Station("RafaleM_AC8", none, all[4], all[6], all[7])), "- r73 pl10");
+        Same("Renamed", Offered(Station("F35A_Vector2080", none, Option("R-77-1 (Internal) x3", rack: "r77", ammo: 3), all[1])), "- scythe");
+        foreach (var pair in new[] { "R-77-1 (Internal) x3|R-77-1", "LEGACY: GPO-500 x2|GPO-500", "GBU-38/B JDAM (500lb) x3|GBU-38/B", "GBU-64 JDAM-ER|GBU-64 JDAM-ER", "PGM 2000|PGM 2000", "AIM-9X|AIM-9X", "|" }.Select(text => text.Split('|')))
+            Same("Base name of " + pair[0], Loadouts.BaseName(pair[0]), pair[1]);
+
+        Same("Drone on a transport", Offered(Station("CargoJet1", none, Option("Q-4D (EWAR)", 18f, "drone"), Option("AGM-111 Nemesis", 5f, "nemesis"))), "- drone");
+
+        // Quantities: the smallest and the largest, all of them for vanilla on vanilla, one from the middle in a long list.
+        WeaponMount[] racks = new[] { 1, 2, 3, 4, 6 }.Select(n => Option("IRM-S2 x" + n, rack: "irm" + n, ammo: n)).ToArray();
+        WeaponMount[] nukes = new[] { 1, 2, 4 }.Select(n => Option("GPO-N (250kt) x" + n, 28f, "nuke" + n, n, true)).ToArray();
+        foreach (WeaponMount mount in racks) mount.info.weaponName = "IRM-S2";
+        foreach (WeaponMount mount in nukes) mount.info.weaponName = "GPO-N (250kt)";
+        WeaponMount[] both = racks.Concat(nukes).ToArray();
+        Same("Quantities", Offered(Station("F35A_Vector2080", none, both)), "- irm1 irm6 nuke1");
+        Same("Quantities, bomber", Offered(Station("B1B_Lancer", none, both)), "- irm1 irm6 nuke1 nuke4");
+        Same("Quantities, vanilla", Offered(Station("Fighter1", none, both)), "- irm1 irm2 irm3 irm4 irm6 nuke1 nuke2 nuke4");
+        Same("Quantities, own", Offered(Station("F35A_Vector2080", new[] { racks[2] }, both)), "- irm1 irm3 nuke1");
+        WeaponMount[] many = Enumerable.Range(0, 45).Select(i => Option("Weapon " + i + "a", rack: "w" + i)).ToArray();
+        WeaponMount copy = Option("IRM-S2 x1", rack: "irm1-copy");
+        HardpointSet full = Station("Aryx_F22E_StrikeRaptor", none, both.Concat(many).Append(copy).ToArray());
+        Same("Long list", Offered(full).Replace(" " + string.Join(" ", many.Select(m => m.jsonKey)), ""), "- irm3 nuke1");
+        object[] small = { full, copy };
+        AccessTools.Method(typeof(LoadoutHooks), "UseTwin").Invoke(null, small);
+        Same("Copy of a spare quantity", ((WeaponMount)small[1]).jsonKey, "irm3");
+
+        // Weapons made for one aircraft, a nuclear weapon that does not say so, and a rack without a weapon.
+        WeaponMount[] special =
+        {
+            Option("Darkfire x3", rack: "darkfire"), Option("AIM-X Stratos", rack: "stratos"), Option("AAM-45 Sabre x2", rack: "sabre"),
+            Option("Tactical Laser (TLS)", rack: "laser", missile: false), Option("Rapid Loong · 3 x 21 Kh-59MK2", 30f, "kh59-pallet"),
+            Option("Rapid Loong · 3 x 15 AGM-158", 30f, "agm158-pallet"), Option("AAM-29 Scythe", rack: "scythe")
+        };
+        Same("Specials, F-16M", Offered(Station("Aryx_F16M_KingViper", none, special)), "- agm158-pallet scythe");
+        Same("Specials, F-35A", Offered(Station("F35A_Vector2080", none, special)), "- scythe");
+        Same("Specials, own", Offered(Station("F35A_Vector2080", new[] { special[0] }, special)), "- scythe");
+        Same("Specials, EA-36", Offered(Station("EA36_AC8", none, special)), "- darkfire agm158-pallet scythe");
+        Same("Specials, Huntsman", Offered(Station("NukeOps_Huntsmen", none, special)), "- stratos agm158-pallet scythe");
+        Same("Specials, superplane", Offered(Station("XFA27_Scarface", none, special)), "- darkfire stratos sabre laser agm158-pallet scythe");
+
+        FieldInfo components = AccessTools.Field(typeof(GameObject), "Fake");
+        object before = components.GetValue(null);
+        var warhead = New<Missile>();
+        AccessTools.Field(typeof(Missile), "blastYield").SetValue(warhead, 1500000f);
+        WeaponMount tiny = Option("Tiny Instrument of Death", 0.06f, "tiny");
+        tiny.info.weaponPrefab = New<GameObject>();
+        components.SetValue(null, (Func<object, Type, object>)((asked, type) => ReferenceEquals(asked, tiny.info.weaponPrefab) && type == typeof(Missile) ? warhead : null));
+        Same("Unmarked nuclear weapon", Offered(Station("COIN", none, tiny, special[6])), "- scythe");
+        Same("Unmarked nuclear weapon, bomber", Offered(Station("B1B_Lancer", none, tiny, special[6])), "- scythe");
+        Same("Unmarked nuclear weapon, Darkreach", Offered(Station("Darkreach", none, tiny, special[6])), "- tiny scythe");
+
+        // Only the three PL missiles get the weaker seeker, once.
+        var seeker = New<ARHSeeker>();
+        warhead.definition = New<MissileDefinition>();
+        components.SetValue(null, (Func<object, Type, object>)((asked, type) => !ReferenceEquals(asked, tiny.info.weaponPrefab) ? null
+            : type == typeof(Missile) ? warhead : type == typeof(ARHSeeker) ? seeker : (object)null));
+        var armed = New<Encyclopedia>();
+        armed.weaponMounts = new List<WeaponMount> { tiny };
+        foreach (string missile in new[] { "AIM174B_Missile", "PL15_Missile", "PL15_Missile" })
+        {
+            warhead.definition.jsonKey = missile;
+            bool already = Radar(seeker).maxRange == Seekers.Radar.maxRange;
+            Same("Seekers changed, " + missile, Seekers.Apply(armed), missile == "PL15_Missile" && !already ? 1 : 0);
+        }
+        Same("PL-15E seeker", Radar(seeker).dopplerFactor + "/" + AccessTools.Field(typeof(ARHSeeker), "jamTolerance").GetValue(seeker) + "/" + AccessTools.Field(typeof(ARHSeeker), "terminalRange").GetValue(seeker), "0.08/0.85/20000");
+        components.SetValue(null, before);
+
+        // Only the hypersonic missiles on ships are limited, and a launcher that is switched on again keeps what it has left.
+        FieldInfo interval = AccessTools.Field(typeof(MissileLauncher), "fireInterval");
+        var limits = new Harmony("check.shipmissiles");
+        ShipMissiles.Install(limits, 0.33f, 30f);
+        Same("Launcher patched", limits.GetPatchedMethods().Count(), 1);
+        limits.UnpatchSelf();
+        var magazines = new[]
+        {
+            Tuple.Create("YJ20_Missile_ship", 16, 6), Tuple.Create("YJ17_ship", 8, 3), Tuple.Create("YJ20_Missile_ship", 12, 4), Tuple.Create("YJ20_Missile_ship", 10, 4),
+            Tuple.Create("YJ17_ship", 24, 8), Tuple.Create("YJ18_Missile_ship", 24, 24), Tuple.Create("ENC_LRHWDarkEagle", 12, 4), Tuple.Create((string)null, 5, 5)
+        };
+        foreach (Tuple<string, int, int> magazine in magazines)
+        {
+            string key = magazine.Item1;
+            int has = magazine.Item2, keeps = magazine.Item3;
+            var launcher = New<MissileLauncher>();
+            launcher.missile = key == null ? null : New<MissileDefinition>();
+            if (key != null) launcher.missile.jsonKey = key;
+            launcher.ammo = has;
+            interval.SetValue(launcher, 0.5f);
+            MethodInfo enable = AccessTools.Method(typeof(ShipMissiles), "BeforeEnable");
+            enable.Invoke(null, new object[] { launcher });
+            enable.Invoke(null, new object[] { launcher });
+            Same($"{key} x{has}", launcher.ammo + " every " + interval.GetValue(launcher), keeps + " every " + (keeps == has ? 0.5f : 30f));
+        }
+
+        // The Dark Eagle takes the YJ-17's numbers and the Piledriver's explosion, once. Without its mod nothing happens.
+        var shelf = New<Encyclopedia>();
+        shelf.missiles = new List<MissileDefinition>();
+        Same("No Dark Eagle", DarkEagle.Apply(shelf), 0);
+        FieldInfo warheadField = AccessTools.Field(typeof(Missile), "warhead"), armorEffect = AccessTools.Field(typeof(Missile.Warhead), "armorEffect");
+        FieldInfo yield = AccessTools.Field(typeof(Missile), "blastYield"), pierce = AccessTools.Field(typeof(Missile), "pierceDamage");
+        var bodies = new List<Missile>();
+        foreach (string missile in new[] { DarkEagle.Key, DarkEagle.EffectsFrom })
+        {
+            var made = New<MissileDefinition>();
+            made.jsonKey = missile;
+            made.unitPrefab = New<GameObject>();
+            var body = New<Missile>();
+            warheadField.SetValue(body, new Missile.Warhead());
+            armorEffect.SetValue(warheadField.GetValue(body), New<GameObject>());
+            yield.SetValue(body, 20f);
+            parts[made.unitPrefab] = new object[] { body };
+            shelf.missiles.Add(made);
+            bodies.Add(body);
+        }
+        components.SetValue(null, before);
+        Same("Dark Eagle changed", DarkEagle.Apply(shelf) + "/" + DarkEagle.Apply(shelf), "1/0");
+        Same("Dark Eagle warhead", yield.GetValue(bodies[0]) + "/" + pierce.GetValue(bodies[0]), "500/3000");
+        Same("Dark Eagle explosion", ReferenceEquals(armorEffect.GetValue(warheadField.GetValue(bodies[0])), armorEffect.GetValue(warheadField.GetValue(bodies[1]))), true);
+        Same("Piledriver untouched", yield.GetValue(bodies[1]), 20f);
+
+        // The Courier and the AC-75 get no nuclear weapon, not even the game's own, in a gun or as a station's only option. The Bastion gets the game's.
+        WeaponMount strategic = Option("GPO-N (250kt)", 20f, "gpon", 27, nuclear: true), shell = Option("155 mm Nuclear Artillery", 1f, "shell", nuclear: true, missile: false);
+        shell.info.gun = true;
+        Same("Courier", Offered(Station("jp_superheavy_ground_test", none, strategic, special[6])), "- scythe");
+        Same("Bastion", Offered(Station("jp_bg280_bomber", none, strategic, special[6])), "- gpon scythe");
+        Same("Courier, own", Offered(Station("jp_superheavy_ground_test", new[] { strategic }, strategic, special[6])), "- scythe");
+        Same("Courier, nuclear only", Offered(Station("jp_superheavy_ground_test", none, strategic)), "-");
+        Same("AC-75", Offered(Station("JP_AC75", none, shell, special[6])), "- scythe");
+        Same("C-75 keeps the game's nuclear bomb", Offered(Station("CargoJet1", none, strategic, special[6])), "- gpon scythe");
+
+        WeaponMount bare = Option("Rack", rack: "bare");
+        bare.info = null;
+        Same("Rack without a weapon", Offered(Station("F35A_Vector2080", none, bare, special[6])), "- bare scythe");
+
+        // A station that nothing leads back to its aircraft loses duplicates only, until the hangar names the aircraft.
+        HardpointSet lost = Station("F35A_Vector2080", none, all);
+        Aircraft jet = (Aircraft)lost.hardpoints[0].part.parentUnit;
+        lost.hardpoints.Clear();
+        Same("Unknown owner", Offered(lost).Split(' ').Length, all.Length);
+        AccessTools.Method(typeof(LoadoutHooks), "NameAircraft").Invoke(null, new object[] { jet, lost });
+        Same("Named by the hangar", Offered(lost), "- scythe scythe-x2 aim9x cannon");
+
+        // Weapons of the mods added on 26 December: copies, anti-submarine weapons, Zircon and the answers to StarFront.
+        WeaponMount[] late =
+        {
+            Option("AIM-9X Sidewinder x2", rack: "copy9x"), Option("AIM-9X", rack: "aim9x"), Option("R-27ER", rack: "r_27er"), Option("MBDA METEOR", 1.2f, "meteor"),
+            Option("MK 54 MAKO", rack: "mako"), Option("AN/SSQ-53F x4", rack: "buoys", missile: false), Option("APR-3M ORLAN", rack: "orlan"),
+            Option("3M22 Zircon", 300f, "zircon"), Option("ASM-9A Mjolnir", 18f, "mjolnir"), Option("AAM-44 Bifrost", 14f, "bifrost")
+        };
+        Same("New weapons, F-16M", Offered(Station("Aryx_F16M_KingViper", none, late)), "- aim9x");
+        Same("New weapons, Rafale", Offered(Station("RafaleM_AC8", none, late)), "- meteor");
+        Same("New weapons, F-35A", Offered(Station("F35A_Vector2080", none, late)), "- aim9x meteor bifrost");
+        Same("New weapons, P-5", Offered(Station("P5_Mako", none, late)), "- aim9x mako buoys");
+        Same("New weapons, Wild Vepr", Offered(Station("SAH24_WildVepr", none, late)), "- buoys orlan");
+        Same("New weapons, Ifrit", Offered(Station("Multirole1", none, late)), "- mjolnir bifrost");
+        Same("New weapons, PB-22", Offered(Station("PB22Trident", none, late)), "- bifrost");
+        Same("New weapons, superplane", Offered(Station("CFA44_Nosferatu", none, late)), "- zircon mjolnir bifrost");
+
+        WeaponMount[] torpedoes =
+        {
+            Option("AAM-29 Scythe", rack: "scythe"), Option("SCT-350 'Mako' x2", 2f, "fast"), Option("Type-88 'Lemon' x4", 1.25f, "light"), Option("HT-200 'Hammerhead'", 3f, "big")
+        };
+        Same("Torpedoes, P-5", Offered(Station("P5_Mako", none, torpedoes)), "- scythe fast light big");
+        Same("Torpedoes, Darkreach", Offered(Station("Darkreach", none, torpedoes)), "- scythe fast light big");
+        Same("Torpedoes, Ifrit", Offered(Station("Multirole1", none, torpedoes)), "- scythe");
+        Same("Torpedoes, superplane", Offered(Station("CFA44_Nosferatu", none, torpedoes)), "- scythe");
+
+        BayChecks(none);
+
+        // A mod that adds an option later, and a remembered loadout that names a hidden copy.
+        HardpointSet station = Station("RafaleM_AC8", none, all);
+        Offered(station);
+        station.weaponOptions.Add(Option("Kh-29T", rack: "kh29"));
+        station.weaponOptions.Add(Option("AS-30L", rack: "as30"));
+        Same("Added later", Offered(station), "- tbm scythe scythe-x2 mica cannon as30");
+        WeaponMount swapped = station.weaponOptions[7];
+        station.weaponOptions[7] = Option("AAM-3", rack: "aam3");
+        Same("Swapped without a new count", Offered(station), "- tbm scythe scythe-x2 mica cannon as30");
+        station.weaponOptions[7] = swapped;
+        Same("The station itself", station.weaponOptions.Count, all.Length + 3);
+        object[] remembered = { station, all[2] };
+        AccessTools.Method(typeof(LoadoutHooks), "UseTwin").Invoke(null, remembered);
+        Same("Remembered copy", ((WeaponMount)remembered[1]).jsonKey, "scythe");
+
+        // The Ka-50 keeps its own weapons, even one that is outdated elsewhere, and the game's. Racks that its mod picked up by name go.
+        HardpointSet ka50 = Station("ka50_blackshark", none, Option("APU-68 / Kh-25ML x1", rack: "ka50iii_Kh25", weapon: "Kh-25ML"),
+            Option("KMGU-2 / AO x1", rack: "ka50iii_KMGU_FR", weapon: "AO"), Option("UPK-23-250", rack: "ka50iii_UPK", missile: false),
+            Option("AGM-48 x6", rack: "agm48", ammo: 6), Option("Hydra 70 x7", rack: "hydra70", ammo: 7), Option("AGM-65 Maverick", rack: "maverick"));
+        Same("Ka-50", Offered(ka50), "- ka50iii_Kh25 ka50iii_KMGU_FR ka50iii_UPK agm48");
+
+        // The Su-35S's own racks win over the weapon pack's for the same missile, whatever the rack is called and holds.
+        HardpointSet flanker = Station("Su35S", none, Option("R-77-1 (AKU-170)", rack: "Su35S_R77_1_AKU170", weapon: "R-77-1"), Option("2x R-77-1 (AKU-170 Paired)", rack: "Su35S_R77_1_Paired", weapon: "R-77-1", ammo: 2),
+            Option("R-77-1", rack: "EWP_R771"), Option("R-77-1 x2", rack: "EWP_R771_x2", ammo: 2), Option("R-27ER", rack: "EWP_R27ER"), Option("AIM-120D", rack: "EWP_AIM120D"));
+        Same("Su-35S's own racks", Offered(flanker), "- Su35S_R77_1_AKU170 Su35S_R77_1_Paired EWP_R27ER");
+
+        // Pallets count by the single missile: heavy ballistic ones are too strong for a transport, unless the game has them itself.
+        HardpointSet cargoBay = Station("CargoJet1", none, Option("Rapid Loong · 2 x 6 YJ-20", 54f, "yj20-pallet"),
+            Option("Rapid Loong · 4 x 6 Piledriver TBM", 50f, "tbm-pallet"), Option("Rapid Loong · 8 x 16 AGM-158", 24f, "agm158-pallet"));
+        Same("Pallets on the C-75", Offered(cargoBay), "- tbm-pallet agm158-pallet");
+
+        AccessTools.Property(typeof(GameManager), "gameState").SetValue(null, GameState.Editor);
+        Same("Mission editor", Offered(station).Split(' ').Length, all.Length + 3);
+        AccessTools.Property(typeof(GameManager), "gameState").SetValue(null, GameState.Menu);
+
+        foreach (string name in Arsenal.Origin.Keys.Concat(Arsenal.AceOnly)) Same(name + " is also in the vanilla list", Arsenal.Vanilla.Contains(name), false);
+        foreach (string name in Arsenal.Chosen.Values.Concat(Arsenal.ChosenAdded.Values).SelectMany(list => list.Split(',')).Concat(Arsenal.Outdated)
+                     .Concat(Arsenal.SameAs.Values).Select(name => name.Trim()).Except(Arsenal.HighEnd)
+                     .Except(new[] { "AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR" })) // fictional, for the fictional bombers
+            Same(name + " is a known real weapon", Arsenal.Origin.ContainsKey(name), true);
+        foreach (string aircraft in Arsenal.Chosen.Keys.Concat(Arsenal.VanillaAircraft).Concat(Arsenal.OnlyOn.Values.SelectMany(keys => keys))) Same(aircraft + " has a rule", Arsenal.Aircraft.Any(rule => rule.Key == aircraft), true);
+        foreach (AircraftRule rule in Arsenal.Aircraft) Same(rule.Name + " rule", LoadoutRule.TryParse(rule.Text, out _), true);
+        foreach (string bad in new[] { "", "Elite", "Elite; Mars", "99; US", "Elite; None", "Elite; 4096" }) Same("Rule " + bad, LoadoutRule.TryParse(bad, out _), false);
+
+        // The worst station seen: 800 options.
+        HardpointSet big = Station("NewMod", none, Enumerable.Range(0, 800).Select(i => Option("Weapon " + i % 80 + "a", rack: "rack" + i)).ToArray());
+        var watch = Stopwatch.StartNew();
+        Offered(big);
+        double first = watch.Elapsed.TotalMilliseconds;
+        watch.Restart();
+        for (int i = 0; i < 1000; i++) Offered(big);
+        Same("Big station", Offered(big).Split(' ').Length, 81);
+        Console.WriteLine($"A station with 800 options: first time {first:0.00} ms, then {watch.Elapsed.TotalMilliseconds / 1000:0.000} ms, without Unity's own cost");
+    }
+
+    static AircraftDefinition Carrier(string key, params HardpointSet[] stations)
+    {
+        AircraftDefinition definition = book.aircraft.FirstOrDefault(unit => unit.jsonKey == key) ?? Aircraft(key, 100f, 1);
+        var aircraft = New<Aircraft>();
+        AccessTools.Field(typeof(Unit), "definition").SetValue(aircraft, definition);
+        aircraft.weaponManager = New<WeaponManager>();
+        aircraft.weaponManager.hardpointSets = stations;
+        definition.unitPrefab = New<GameObject>();
+        parts[definition.unitPrefab] = new object[] { aircraft };
+        return definition;
+    }
+
+    static HardpointSet Rail(params string[] keys)
+    {
+        return new HardpointSet { name = "rail", weaponOptions = keys.Select(key => Encyclopedia.WeaponLookup[key]).ToList() };
+    }
+
+    static string Keys(HardpointSet station) { return string.Join(" ", station.weaponOptions.Select(mount => mount.jsonKey)); }
+
+    static void SubmarineChecks()
+    {
+        AircraftDefinition boat = Aircraft("LVT_Ohio", 836f, 0), jet = Get("Fighter1");
+        var hangar = New<Hangar>();
+        hangar.attachedUnit = New<Building>();
+        FieldInfo roster = AccessTools.Field(typeof(Hangar), "availableAircraft");
+        roster.SetValue(hangar, new[] { jet, boat });
+        AircraftDefinition[] first = Listed(hangar);
+        Same("Hangar without its boats", string.Join(" ", first.Select(a => a.jsonKey)), "Fighter1");
+        Same("Same list again", ReferenceEquals(first, Listed(hangar)), true);
+        var plain = new[] { jet };
+        roster.SetValue(hangar, plain);
+        Same("Hangar without boats is left alone", ReferenceEquals(Listed(hangar), plain), true);
+
+        Type rules = typeof(AiOnly);
+        object[] can = { boat, true };
+        AccessTools.Method(rules, "AfterCanSpawnAircraft").Invoke(null, can);
+        Same("A boat from a hangar", can[1], false);
+        can = new object[] { jet, true };
+        AccessTools.Method(rules, "AfterCanSpawnAircraft").Invoke(null, can);
+        Same("A jet from a hangar", can[1], true);
+
+        Same("Boat elsewhere", boat.NotAllowed(false), false);
+        AccessTools.Method(rules, "BeforeList").Invoke(null, null);
+        Same("Boat in the list to buy", boat.NotAllowed(false), true);
+        Same("Jet in the list to buy", jet.NotAllowed(false), false);
+        AccessTools.Method(rules, "AfterList").Invoke(null, null);
+        Same("Boat after the list", boat.NotAllowed(false), false);
+
+        var player = New<NuclearOption.Networking.Player>();
+        AccessTools.Method(typeof(NuclearOption.Networking.Player), AiOnly.Purchase).Invoke(player, new object[] { boat }); // would fail on this empty player
+        AccessTools.Method(typeof(FactionHQ), "RequestReservedAirframe").Invoke(New<FactionHQ>(), new object[] { player, boat });
+        Same("Hangar, Ohio", string.Join("/", HangarInfo.Of("LVT_Ohio")), "Bomber/Elite/US");
+        Same("Hangar, Belgorod", HangarInfo.Of("LVT_Belgorod")[2], "Russia");
+        Same("Facts, Borei", string.Join("/", HangarInfo.UnitFactsOf("LVT_Borei").Where((text, i) => i == 2 || i == 3)), "Submarine/Computer-controlled only: players can't sail it.");
+    }
+
+    static AircraftDefinition[] Listed(Hangar hangar) { return hangar.GetAvailableAircraft(); }
+
+    static void NemesisChecks()
+    {
+        // No missile inside another, and every rack inside the room that other racks of the same bay already take up.
+        var rooms = new Dictionary<string, float[]> // half the width, lowest and highest point
+        {
+            ["baanish_praetor"] = new[] { 2.33f, -1.70f, 1.17f }, ["baanish_centurion"] = new[] { 1.465f, -1.86f, 0.59f },
+            ["Darkreach"] = new[] { 0.88f, -0.83f, 0.56f }, ["FastBomber1"] = new[] { 0.88f, -0.87f, 0.52f }, ["PB22Trident"] = new[] { 0.88f, -0.84f, 0.52f }
+        };
+        foreach (NemesisRacks.Rack rack in NemesisRacks.All)
+        {
+            Vector3 size = NemesisRacks.Size;
+            float[] room = rooms[rack.Aircraft];
+            for (int i = 0; i < rack.Slots.Length; i++)
+            {
+                Vector3 a = rack.Slots[i].Middle;
+                bool inside = Math.Abs(a.x) + size.x / 2 <= room[0] && a.y - size.y / 2 >= room[1] && a.y + size.y / 2 <= room[2];
+                Same($"{rack.Key} on {rack.Aircraft}, missile {i} inside", inside, true);
+                for (int k = i + 1; k < rack.Slots.Length; k++)
+                {
+                    Vector3 b = rack.Slots[k].Middle;
+                    bool apart = Math.Abs(a.x - b.x) >= size.x || Math.Abs(a.y - b.y) >= size.y || Math.Abs(a.z - b.z) >= size.z;
+                    Same($"{rack.Key} on {rack.Aircraft}, missiles {i} and {k} apart", apart, true);
+                    Same($"{rack.Key}, {i} leaves before {k}", a.y <= b.y, true);
+                }
+            }
+        }
+        Same("Missiles per rack", string.Join(" ", NemesisRacks.All.Select(rack => rack.Slots.Length)), "16 10 10 4 4 4");
+
+        Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount>();
+        book.IndexLookup = new List<INetworkDefinition>();
+        Encyclopedia.WeaponLookup["bomb"] = Option("bomb");
+        HardpointSet inner = Rail("bomb"), outer = Rail("bomb"), fighter = Rail("bomb");
+        inner.name = "Inner Weapon Bays (Combined)";
+        outer.name = "Outer weapon bays";
+        fighter.name = "Combined Weapon Bays";
+        Carrier("Darkreach", inner, outer);
+        Carrier("Fighter1", fighter);
+        Same("Without the Nemesis", NemesisRacks.AddOptions(book), 0);
+        Encyclopedia.WeaponLookup["mpb_nemesis_x4"] = Option("AGM-111 Nemesis x4", 5f, "mpb_nemesis_x4", 4);
+        Same("Racks added", NemesisRacks.AddOptions(book), 1);
+        Same("Racks added twice", NemesisRacks.AddOptions(book), 0);
+        Same("Racks, Darkreach", Keys(inner) + "|" + Keys(outer) + "|" + Keys(fighter), "bomb mpb_nemesis_x4|bomb|bomb");
+    }
+
+    // Building the F-16XL's stores needs Unity, so here they exist already. Only their place is worked out.
+    static void GapChecks()
+    {
+        Vector3 seated = WeaponGaps.Seated(new Vector3(0f, -0.52f, 0.1f), new Vector3(0f, -0.5f, 0f), new Vector3(0.01f, -0.12f, 0f));
+        Same("Real missile on a bare wing", $"{seated.x:0.00} {seated.y:0.00} {seated.z:0.00}", "0.01 -0.14 0.10");
+        Same("New keys", WeaponGaps.Stores.Select(store => store.Key).Distinct().Count(), WeaponGaps.Stores.Length);
+        foreach (string aircraft in WeaponGaps.Stores.Select(store => store.Aircraft).Concat(WeaponGaps.Shared.Select(gap => gap.Item1)).Concat(WeaponGaps.FirstLoadout.Keys))
+            Same("Gap on a known aircraft, " + aircraft, Arsenal.Aircraft.Any(rule => rule.Key == aircraft), true);
+
+        Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount>();
+        book.IndexLookup = new List<INetworkDefinition>();
+        const string sidewinder = "mpb_f16xl_aim9x", seat = "F16XL_S_AAM1_single", exocet = "RafaleM_S_AShM1_single";
+        foreach (string key in new[] { seat, exocet, "tank" }) Encyclopedia.WeaponLookup[key] = Option(key);
+        HardpointSet tip = Rail(seat), belly = Rail("tank"), centre = Rail("tank"), wing = Rail("tank");
+        centre.name = "Centerline";
+        Carrier("F16XL", tip, belly);
+        Carrier("RafaleM_AC8", centre, wing);
+        Same("Gaps without the Eroge pack", WeaponGaps.AddOptions(book), 1);
+        Encyclopedia.WeaponLookup[sidewinder] = Option("AIM-9X", rack: sidewinder);
+        Same("Gaps, F-16XL", WeaponGaps.AddOptions(book), 1);
+        Same("Gaps filled twice", WeaponGaps.AddOptions(book), 0);
+        Same("Gaps", string.Join("|", new[] { tip, belly, centre, wing }.Select(Keys)), seat + " " + sidewinder + "|tank|tank " + exocet + "|tank");
+
+        // Names, and an old rack next to a newer one.
+        WeaponMount oldBombs = Option("LEGACY: GPO-N (250kt) x60", 28f, "baanish_centurion_gpon250legacy_60", 60, true), bombs = Option("GPO-N (250kt) x16", 28f, "bombs", 16, true),
+            oldMissiles = Option("LEGACY: AGM-99 x60", 1f, "baanish_centurion_agm99legacy_60", 60), genie = Option("AIR-2", 1f, "XFA33B_M_AIR2");
+        book.weaponMounts.AddRange(new[] { oldBombs, bombs, oldMissiles, genie });
+        Same("Racks renamed", WeaponGaps.ClearNames(book), 3);
+        Same("Racks renamed twice", WeaponGaps.ClearNames(book), 0);
+        CheckDescriptions();
+        Same("Names", oldMissiles.mountName + "|" + genie.mountName, "AGM-99 x60|AIR-2 Genie");
+        var ningbo = New<ShipDefinition>();
+        ningbo.jsonKey = "Project956EM_DD";
+        ningbo.unitName = "Type 956E Class Destroyer";
+        book.ships.Add(ningbo);
+        WeaponGaps.ClearNames(book);
+        Same("Destroyer's name", ningbo.unitName, "Type 956EM Class Destroyer");
+        book.ships.Remove(ningbo);
+        Same("Old racks", Offered(Station("baanish_centurion", new WeaponMount[0], oldBombs, bombs, oldMissiles)), "- bombs baanish_centurion_agm99legacy_60");
+
+        WeaponMount depth = Option("B57 NDB (x1)", 2.8f, "b57", nuclear: true, weapon: "B57 NDB"), scythe = Option("AAM-29 Scythe", rack: "scythe");
+        Same("Depth bomb, superplane", Offered(Station("XFA27_Scarface", new WeaponMount[0], depth, scythe)), "- scythe");
+        Same("Depth bomb, Darkreach", Offered(Station("Darkreach", new WeaponMount[0], depth, scythe)), "- b57 scythe");
+
+        // The J-36 gets its first loadout once its bays are filled, and keeps one that it has.
+        WeaponMount far = Option("PL-15E x2", rack: "far", ammo: 2, weapon: "PL-15E"), near = Option("PL-10", rack: "near");
+        HardpointSet main = Rail(), side = Rail(), pylon = Rail("tank");
+        main.name = "Left main bay"; side.name = "Left side bay"; pylon.name = "Left inner wing";
+        AircraftDefinition yulong = Carrier("Eroge_J36_Yulong", main, side, pylon);
+        AircraftParameters shared = yulong.aircraftParameters;
+        yulong.aircraftParameters = New<AircraftParameters>();
+        yulong.aircraftParameters.DefaultPlayerLoadout = new NuclearOption.SavedMission.Loadout();
+        Same("J-36 with empty bays", WeaponGaps.FillLoadouts(book).Count, 0);
+        main.weaponOptions.Add(far);
+        side.weaponOptions.Add(near);
+        Same("J-36 armed", WeaponGaps.FillLoadouts(book).Count, 1);
+        Same("J-36 first loadout", string.Join(" ", yulong.aircraftParameters.DefaultPlayerLoadout.mounts.Select(mount => mount.WeaponMount != null ? mount.WeaponMount.jsonKey : "-")), "far near -");
+        Same("J-36 armed twice", WeaponGaps.FillLoadouts(book).Count, 0);
+        yulong.aircraftParameters = shared;
+    }
+
+    static LoadoutPlanner.Option Store(string weapon, int rounds, float cost, float mass, LoadoutPlanner.Sort sort = LoadoutPlanner.Sort.Weapon)
+    {
+        return new LoadoutPlanner.Option { Key = weapon + " x" + rounds, Weapon = weapon, Rack = weapon, Rounds = rounds, Cost = cost, Mass = mass, Sort = sort };
+    }
+
+    static LoadoutPlanner.Station Place(string name, int points, int[] blocks, params LoadoutPlanner.Option[] options)
+    {
+        return new LoadoutPlanner.Station { Name = name, Points = points, Blocks = blocks, Options = options };
+    }
+
+    static string Planned(LoadoutPlanner.Craft craft, string wanted)
+    {
+        return string.Join("; ", LoadoutPlanner.All(craft, wanted).Select(plan => plan.Job + ": " + string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Key))));
+    }
+
+    static void ReadyChecks()
+    {
+        // No aircraft without a line, so that a new one can't be forgotten, and no line that asks for an unknown job.
+        foreach (AircraftRule rule in Arsenal.Aircraft) Same("Ready-made loadouts of " + rule.Name, ReadyJobs.Wanted.ContainsKey(rule.Key), true);
+        foreach (KeyValuePair<string, string> line in ReadyJobs.Wanted)
+        {
+            string[] jobs = line.Value.Split(';').Select(job => job.Split(':')[0].Trim()).ToArray();
+            Same("Jobs of " + line.Key, jobs.All(LoadoutPlanner.JobNames.Contains) && jobs.Distinct().Count() == jobs.Length && jobs.Length <= 6, true);
+            foreach (string kind in line.Value.Split(';', ':', '|', '/').Select(part => part.Trim()).Where(part => part.StartsWith("@")))
+                Same("Weapons of " + line.Key, LoadoutPlanner.Kinds.ContainsKey(kind.Substring(1)), true);
+        }
+
+        LoadoutPlanner.Option short1 = Store("MMR-S3", 1, 0.4f, 100f), scythe = Store("AAM-29 Scythe", 1, 0.9f, 160f), scythes = Store("AAM-29 Scythe", 2, 1.8f, 350f),
+            many = Store("AAM-29 Scythe", 4, 3.6f, 700f), bombs = Store("PAB-250LR", 2, 0.2f, 500f), real = Store("AIM-120D", 2, 2.6f, 330f), tank = Store("Drop Tank", 1, 0f, 900f, LoadoutPlanner.Sort.Other);
+        var jet = new LoadoutPlanner.Craft
+        {
+            Price = 60f,
+            Stations = new[]
+            {
+                Place("Internal Cannon", 1, new int[0], Store("20mm", 1, 0f, 200f, LoadoutPlanner.Sort.Gun)), Place("Inner Wing Pylons", 2, new int[0], tank, bombs, scythe, scythes, many),
+                Place("Middle Wing Pylons", 2, new int[0], tank, bombs, scythe, scythes, real), Place("Wingtips", 2, new int[0], short1)
+            }
+        };
+        Same("Mixed load", Planned(jet, "Multirole"), "Multirole: 20mm x1, PAB-250LR x2, AAM-29 Scythe x2, MMR-S3 x1");
+        Same("Same loadout once, and no weapon for the job", Planned(jet, "Air to air; Long range; Anti-ship"), "Air to air: 20mm x1, AAM-29 Scythe x2, AAM-29 Scythe x2, MMR-S3 x1");
+        Same("Named weapon", Planned(jet, "Long range: AIM-120D/@Medium"), "Long range: 20mm x1, AAM-29 Scythe x2, AIM-120D x2, MMR-S3 x1");
+        jet.Real = true;
+        Same("Real jet", Planned(jet, "Air to air"), "Air to air: 20mm x1, AAM-29 Scythe x2, AIM-120D x2, MMR-S3 x1");
+        jet.Real = false;
+        jet.Price = 16f; // 4 million for weapons
+        Same("Cheap jet's weapons cost at most a quarter of it", LoadoutPlanner.All(jet, "Air to air")[0].Cost <= 4f, true);
+        jet.Price = 60f;
+        jet.Payload = 2200f;
+        Same("Heavy load lowered", LoadoutPlanner.All(jet, "Strike")[0].Mass <= 2200f, true);
+
+        LoadoutPlanner.Option six = Store("PAB-250", 6, 0.1f, 1500f), twenty = Store("PAB-250", 20, 0.3f, 5000f);
+        var bomber = new LoadoutPlanner.Craft
+        {
+            Price = 200f, Heavy = true,
+            Stations = new[] { Place("Forward Bay", 1, new int[0], six), Place("Rear Bay", 1, new int[0], six), Place("Combined Bay", 1, new[] { 0, 1 }, twenty) }
+        };
+        Same("Bigger bay", Planned(bomber, "Bombing"), "Bombing: -, -, PAB-250 x20");
+        bomber.Stations[2].Options = new[] { six };
+        Same("Two small bays", Planned(bomber, "Bombing"), "Bombing: PAB-250 x6, PAB-250 x6, -");
+
+        // A stealth load leaves everything outside empty, even a pylon that also takes fuel tanks or jammers.
+        var hidden = new LoadoutPlanner.Craft
+        {
+            Price = 140f,
+            Stations = new[]
+            {
+                Place("Internal Cannon", 1, new int[0], Store("20mm", 1, 0f, 200f, LoadoutPlanner.Sort.Gun)), Place("Internal Weapon Bays", 2, new int[0], scythes), Place("Heater Bays", 2, new int[0], short1),
+                Place("Wing Pylons", 2, new int[0], tank, scythes, bombs), Place("Wingtip Pylons", 2, new int[0], short1, Store("Special Flare Pod", 1, 0f, 50f, LoadoutPlanner.Sort.Flares)),
+                Place("Centreline Pylon", 1, new int[0], Store("ECM Pod", 1, 0f, 200f, LoadoutPlanner.Sort.Jammer))
+            }
+        };
+        Same("Stealth", Planned(hidden, "Stealth"), "Stealth: 20mm x1, AAM-29 Scythe x2, MMR-S3 x1, -, -, -");
+
+        // A loadout carries what its name says. Glide bombs are no cruise missiles, even where a bay offers nothing else.
+        LoadoutPlanner.Option cruise = Store("ALM-C450", 30, 45f, 27000f), glide = Store("PAB-250LR", 200, 15f, 50000f), radar = Store("Kh-31P", 1, 0.7f, 600f);
+        var carrier = new LoadoutPlanner.Craft
+        {
+            Price = 450f, Heavy = true,
+            Stations = new[] { Place("Forward Bay", 1, new int[0], glide), Place("Middle Bay", 1, new int[0], cruise, glide), Place("Rear Bay", 1, new int[0], cruise, glide) }
+        };
+        Same("Cruise missiles, no glide bombs", Planned(carrier, "Cruise missiles"), "Cruise missiles: -, ALM-C450 x30, ALM-C450 x30");
+        var hunterOfRadars = new LoadoutPlanner.Craft
+        {
+            Price = 90f,
+            Stations = new[] { Place("Fuselage Pylons", 2, new int[0], many), Place("Wing Pylons", 2, new int[0], radar), Place("Wingtips", 2, new int[0], short1) }
+        };
+        Same("SEAD with few air to air missiles", Planned(hunterOfRadars, "SEAD"), "SEAD: -, Kh-31P x1, MMR-S3 x1");
+        foreach (var promise in LoadoutPlanner.Promised)
+            foreach (string kind in promise.Value.Split('|'))
+                Same(promise.Key + " promises " + kind, LoadoutPlanner.Kinds.ContainsKey(kind), true);
+
+        // Weapons of the aircraft's own mod come first, others where a station has none of them.
+        LoadoutPlanner.Option special = Store("Darkfire", 1, 5f, 500f), dart = Store("AAM-I", 1, 0.9f, 100f);
+        var super = new LoadoutPlanner.Craft
+        {
+            Price = 425f, Own = LoadoutPlanner.OwnOf("Short: AAM-I; Medium: AAM-I; Long: Darkfire"),
+            Stations = new[] { Place("Inner Wing Pylons", 2, new int[0], many, scythes, special, dart), Place("Outer Wing Pylons", 2, new int[0], short1, dart), Place("Side Rails", 2, new int[0], short1) }
+        };
+        Same("Own weapons", Planned(super, "Long range; Air to air"), "Long range: Darkfire x1, AAM-I x1, MMR-S3 x1; Air to air: AAM-I x1, AAM-I x1, MMR-S3 x1");
+        foreach (var line in ReadyJobs.Own)
+        {
+            Same("Own weapons of " + line.Key, ReadyJobs.Wanted.ContainsKey(line.Key) && LoadoutPlanner.OwnOf(line.Value).Keys.All(LoadoutPlanner.Kinds.ContainsKey), true);
+            foreach (string name in LoadoutPlanner.OwnOf(line.Value).Values.SelectMany(names => names))
+                Same("Ready-made loadouts know " + name, LoadoutPlanner.Knows(name), true);
+        }
+
+        // A radar plane's roof radar comes first even beside a gun, troops need troops, and dear guns make room for drones.
+        LoadoutPlanner.Option roof = Store("AWACS Radar", 1, 0f, 900f, LoadoutPlanner.Sort.Radar), gun = Store("30mm", 1, 2f, 900f, LoadoutPlanner.Sort.Gun),
+            laser = Store("1.1MW Laser", 1, 80f, 900f, LoadoutPlanner.Sort.Laser), drone = Store("Q-4D (Strike)", 1, 18f, 5000f), torpedo = Store("LT-324", 6, 6f, 1800f),
+            buoys = Store("SB-Hunt", 25, 0.1f, 400f), rockets = Store("AGR-24 Kingpin", 12, 0.4f, 300f), squad = Store("Troops", 8, 0f, 800f, LoadoutPlanner.Sort.Cargo),
+            full = Store("Supplies", 4, 1f, 20000f, LoadoutPlanner.Sort.Cargo), half = Store("Supplies", 2, 0.5f, 9000f, LoadoutPlanner.Sort.Cargo);
+        var giant = new LoadoutPlanner.Craft
+        {
+            Price = 300f, Heavy = true, Payload = 15000f,
+            Stations = new[] { Place("Roof", 1, new int[0], gun, roof), Place("Lower Deck", 1, new int[0], laser), Place("Rear", 1, new int[0], drone), Place("Cargo Bay", 1, new int[0], full, half) }
+        };
+        Same("AWACS", Planned(giant, "AWACS"), "AWACS: AWACS Radar x1, -, -, -");
+        Same("Drones without the dear laser", Planned(giant, "Drones"), "Drones: AWACS Radar x1, -, Q-4D (Strike) x1, -");
+        Same("Cargo that the aircraft can lift", Planned(giant, "Supplies"), "Supplies: AWACS Radar x1, -, -, Supplies x2");
+        var hunter = new LoadoutPlanner.Craft { Price = 170f, Stations = new[] { Place("Weapon Bay", 1, new int[0], torpedo, scythe), Place("Sonobuoy chutes", 1, new int[0], buoys) } };
+        Same("Submarine hunt", Planned(hunter, "Submarine hunt"), "Submarine hunt: LT-324 x6, SB-Hunt x25");
+        var helicopter = new LoadoutPlanner.Craft { Price = 30f, Stations = new[] { Place("Cargo Bay", 1, new int[0], squad), Place("Fuselage Pylon", 2, new int[0], rockets) } };
+        Same("Troops", Planned(helicopter, "Troops"), "Troops: Troops x8, AGR-24 Kingpin x12");
+        helicopter.Stations = helicopter.Stations.Skip(1).ToArray();
+        Same("No troops without a cabin", Planned(helicopter, "Troops"), "");
+
+        // The Poacher keeps guided missiles in its front bays only.
+        foreach (var bay in new[] { ("Bay Front Left", "agm14 irms1"), ("Bay Rear Left", "irms1") })
+        {
+            WeaponMount agm = Option("AGM-14 x10", rack: "agm14", weapon: "AGM-14"), infrared = Option("IRM-S1 x8", rack: "irms1", weapon: "IRM-S1");
+            HardpointSet side = Station("ms17poacher", new[] { agm }, agm, infrared);
+            side.name = bay.Item1;
+            Same("Poacher " + bay.Item1, Offered(side), "- " + bay.Item2);
+        }
+
+        // A fuel tank or tail hook is a rack without any weapon.
+        var empty = New<WeaponMount>();
+        empty.jsonKey = "tank";
+        empty.mountName = "Fuel Tank";
+        // In the game's own classes: the first loadout becomes the default, a transport keeps its cargo, nothing nuclear.
+        AircraftDefinition revoker = Carrier("Fighter1", Named("Inner Pylons", Option("GPO-N (1.5kt)", 28f, "nuke", nuclear: true), Option("AAM-29 Scythe", 0.9f, "scythe"), empty), Named("Wingtips", Option("MMR-S3", 0.4f, "short")));
+        revoker.aircraftParameters = New<AircraftParameters>();
+        var theirs = new NuclearOption.SavedMission.Loadout();
+        revoker.aircraftParameters.DefaultPlayerLoadout = theirs;
+        StandardLoadout[] ready = ReadyLoadouts.For(revoker);
+        Same("Ready-made in the game", string.Join("; ", ready.Select(entry => entry.Name + ": " + string.Join(" ", entry.loadout.mounts.Select(mount => mount.WeaponMount.jsonKey)))), "Multirole: scythe short");
+        Same("Asked twice", ReferenceEquals(ready, ReadyLoadouts.For(revoker)), true);
+        ReadyLoadouts.SetDefaults(book);
+        Same("New default", ReferenceEquals(revoker.aircraftParameters.DefaultPlayerLoadout, ready[0].loadout), true);
+        // Copying the aircraft, as mods do for theirs, keeps a loadout's saved fields only. The KR-44 needs them filled.
+        AccessTools.Field(typeof(NuclearOption.SavedMission.Loadout), "runtimeMounts").SetValue(ready[0].loadout, null);
+        Same("Default in a copy", string.Join(" ", ready[0].loadout.mounts.Select(mount => mount.WeaponMount.jsonKey)), "scythe short");
+        Same("Their default is remembered", ReferenceEquals(ReadyLoadouts.OwnDefault(revoker.aircraftParameters), theirs), true);
+        Same("Unknown aircraft", ReadyLoadouts.For(null).Length, 0);
+        // The Bastion's prefab lists a store of weapons as its last station, which the hangar and the aircraft in flight don't have.
+        AircraftDefinition bastion = Carrier("jp_bg280_bomber", Named("Forward Bay", Option("PAB-250LR", 0.1f, "bay", 20)), Named("SHGT_ArmamentCatalog", Option("PAB-250LR", 0.1f, "stored", 1)));
+        Same("The Bastion has loadouts", ReadyLoadouts.For(bastion).Length > 0, true);
+
+        // Never over the maximum takeoff weight: 10 t empty by its parts, whatever its data say, 16 t at most, 4 t of fuel.
+        WeaponMount one = Option("PAB-250LR", 0.1f, "one", 1), two = Option("PAB-250LR", 0.1f, "two", 2), four = Option("PAB-250LR", 0.1f, "four", 4);
+        one.mass = 700f; one.info.massPerRound = 700f;
+        two.mass = four.mass = 700f; two.info.massPerRound = four.info.massPerRound = 700f; // the rack's own figure forgot the other bombs
+        AircraftDefinition heavy = Carrier("SmallFighter1", Named("Left Pylon", one, two, four), Named("Right Pylon", one, two, four));
+        heavy.aircraftInfo = new AircraftInfo { emptyWeight = 5000f, maxWeight = 16000f };
+        heavy.aircraftParameters = New<AircraftParameters>();
+        heavy.aircraftParameters.DefaultFuelLevel = 1f;
+        UnitPart body = New<UnitPart>(), wing = New<UnitPart>();
+        body.mass = 8000f;
+        wing.mass = 2000f;
+        var tanks = New<FuelTank>();
+        AccessTools.Field(typeof(FuelTank), "fuelCapacity").SetValue(tanks, 4000f);
+        parts[heavy.unitPrefab] = parts[heavy.unitPrefab].Concat(new object[] { body, wing, tanks }).ToArray();
+        StandardLoadout[] light = ReadyLoadouts.For(heavy);
+        Same("Heavy jet has loadouts", light.Length > 0, true);
+        foreach (StandardLoadout entry in light)
+            Same("Takeoff weight with " + entry.Name, 10000f + 4000f * entry.FuelRatio + entry.loadout.mounts.Sum(mount => mount.WeaponMount == null ? 0f : 700f * mount.WeaponMount.ammo) <= 16000f, true);
+        ReadyLoadouts.SetDefaults(book);
+        Same("The hangar starts with the fuel of the default", heavy.aircraftParameters.DefaultFuelLevel, light[0].FuelRatio);
+        Same("Less than a full tank", light[0].FuelRatio < 1f && light[0].FuelRatio >= 0.5f, true);
+
+        WeaponMount cargo = Option("Crates", missile: false);
+        cargo.Cargo = true;
+        AircraftDefinition ibis = Carrier("UtilityHelo1", Named("Pylons", Option("AGR-24 Kingpin", 0.4f, "rockets", 4)));
+        ibis.aircraftParameters = New<AircraftParameters>();
+        var load = new NuclearOption.SavedMission.Loadout();
+        load.mounts.Add(new NuclearOption.SavedMission.Loadout.Mount(cargo));
+        ibis.aircraftParameters.DefaultPlayerLoadout = load;
+        ReadyLoadouts.SetDefaults(book);
+        Same("Transport", ReferenceEquals(ibis.aircraftParameters.DefaultPlayerLoadout, load) && ReadyLoadouts.For(ibis).Length > 0, true);
+
+        foreach (AircraftDefinition plane in book.aircraft.Where(plane => plane.unitPrefab != null))
+            foreach (StandardLoadout entry in ReadyLoadouts.For(plane))
+                Same(plane.jsonKey + " " + entry.Name + " has one entry for each station in the hangar", entry.loadout.mounts.Count,
+                    ((Aircraft)parts[plane.unitPrefab][0]).weaponManager.hardpointSets.Count(station => station.name != "SHGT_ArmamentCatalog"));
+    }
+
+    static HardpointSet Named(string name, params WeaponMount[] options)
+    {
+        return new HardpointSet { name = name, weaponOptions = options.ToList() };
+    }
+
+    static void BastionChecks()
+    {
+        // Every weapon inside the bay, none inside another, and nothing above it that leaves earlier.
+        foreach (BastionRacks.Load load in BastionRacks.All)
+            for (int bay = 0; bay < 3; bay++)
+            {
+                List<Vector3> places = BastionRacks.Places(load, bay);
+                Vector3 half = load.Size / 2f;
+                float halfLength = bay == 1 ? BastionRacks.HalfLengthCentre : BastionRacks.HalfLengthEnds;
+                Vector3Int grid = load.Grid(bay);
+                Same($"{load.Key(bay)} count", places.Count, grid.x * grid.y * grid.z);
+                Same($"{load.Key(bay)} inside", places.All(p => Math.Abs(p.x) + half.x <= BastionRacks.HalfWidth && Math.Abs(p.z) + half.z <= halfLength
+                    && p.y - half.y >= BastionRacks.Floor - 0.001f && p.y + half.y <= BastionRacks.Ceiling), true);
+                bool apart = true, order = true;
+                for (int i = 0; i < places.Count; i++)
+                    for (int k = i + 1; k < places.Count; k++)
+                    {
+                        Vector3 a = places[i], b = places[k];
+                        apart &= Math.Abs(a.x - b.x) >= load.Size.x || Math.Abs(a.y - b.y) >= load.Size.y || Math.Abs(a.z - b.z) >= load.Size.z;
+                        order &= a.y <= b.y;
+                    }
+                Same($"{load.Key(bay)} apart", apart, true);
+                Same($"{load.Key(bay)} from the bottom up", order, true);
+                Same($"{load.Key(bay)} falls clear", places.All(p => p.y + half.y - BastionRacks.Fall(load, p) < -4f), true);
+            }
+        Same("Bastion bays apart", 12.18f - BastionRacks.HalfLengthEnds >= 1.51f + BastionRacks.HalfLengthCentre && -9.16f + BastionRacks.HalfLengthEnds <= 1.51f - BastionRacks.HalfLengthCentre, true);
+        Same("Bastion keys", BastionRacks.All.SelectMany(load => new[] { load.Key(0), load.Key(1) }).Distinct().Count(), BastionRacks.All.Sum(load => load.Grid(0) == load.Grid(1) ? 1 : 2));
+        foreach (BastionRacks.Preset preset in BastionRacks.Presets)
+            Same(preset.Name + " has known bays", preset.Bays.Length == 3 && preset.Bays.All(bay => bay.StartsWith("jp_bg280g_") || BastionRacks.All.Any(load => load.Name == bay)), true);
+
+        // Doors: three bombs fired while they still open leave one after the other, and an open bay adds no wait.
+        float first = BastionRacks.ReleaseTime(10f, 0f, 1f / BastionRacks.DoorSeconds, 0f);
+        Same("First bomb waits for the doors", Math.Round(first, 2), 13.6);
+        Same("Second bomb waits for the first", Math.Round(BastionRacks.ReleaseTime(10.2f, 0.057f, 1f / BastionRacks.DoorSeconds, first + 0.12f), 2), Math.Round(first + 0.12f, 2));
+        Same("Open doors", Math.Round(BastionRacks.ReleaseTime(20f, 1f, 1f, 14f), 2), Math.Round(20f, 2));
+
+        // With its racks already known, so that no Unity objects are needed.
+        Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount>();
+        book.IndexLookup = new List<INetworkDefinition>();
+        foreach (string key in new[] { "jp_bg280_gbm_magazine1", "jp_bg280_gbm_magazine2", "jp_bg280_gbm_magazine3", "jp_bg280_gbm32", "jp_bg280_gbm_magazine3_32", "jp_bg280g_155n" })
+            Encyclopedia.WeaponLookup[key] = Option(key.Contains("155") ? "155 mm tactical shell" : "GBM-500LR x" + key.Length, 2.5f, key, key.Length);
+        HardpointSet[] bays = { Rail("jp_bg280_gbm_magazine1", "jp_bg280_gbm32"), Rail("jp_bg280_gbm_magazine2"), Rail("jp_bg280_gbm_magazine3", "jp_bg280_gbm_magazine3_32", "jp_bg280g_155n") };
+        for (int i = 0; i < 3; i++) bays[i].name = "Bay " + i;
+        AircraftDefinition bastion = Carrier(BastionRacks.Bastion, bays);
+        bastion.aircraftParameters = New<AircraftParameters>();
+        foreach (BastionRacks.Load load in BastionRacks.All.Where(load => load.Name == "gpo500" || load.Name == "agm68"))
+            for (int bay = 0; bay < 3; bay++)
+                Encyclopedia.WeaponLookup[load.Key(bay)] = Option(load.Name, 0.02f, load.Key(bay), load.Grid(bay).x);
+        Same("Bastion with unknown bays", BastionRacks.AddOptions(book), 0);
+        for (int i = 0; i < 3; i++) bays[i].name = BastionRacks.OldNames[i];
+        Same("Bastion loads added", BastionRacks.AddOptions(book), 6);
+        Same("Bastion loads added twice", BastionRacks.AddOptions(book), 0);
+        Same("Bastion bay names", string.Join(" ", bays.Select(bay => bay.name)), string.Join(" ", BastionRacks.NewNames));
+        Same("Bastion centre bay", Keys(bays[1]), "jp_bg280_gbm_magazine2 mpb_bastion_gpo500_centre mpb_bastion_agm68_centre");
+        Loadouts.Verdict verdict = new Loadouts((Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null)).Judge(bays[2], bastion);
+        Same("Bastion aft bay leaves out", string.Join(" ", verdict.Hidden.Keys.Select(mount => mount.jsonKey).OrderBy(key => key, StringComparer.Ordinal)), "jp_bg280_gbm_magazine3_32 jp_bg280g_155n");
+        Same("The small GBM rack leads to the full one", verdict.Twin[Encyclopedia.WeaponLookup["jp_bg280_gbm_magazine3_32"]].jsonKey, "jp_bg280_gbm_magazine3");
+
+        AircraftParameters parameters = bastion.aircraftParameters;
+        Same("Bastion loadouts", string.Join(", ", parameters.StandardLoadouts.Select(standard => standard.Name + (standard.disabled ? " (player)" : ""))),
+            "Carpet bombing, Tank hunting, Cruise missile strike, Anti-ship, Gunship (player)");
+        Same("Bastion starts with", string.Join(" ", parameters.DefaultPlayerLoadout.mounts.Select(mount => mount.WeaponMount.jsonKey)), "mpb_bastion_gpo500 mpb_bastion_gpo500_centre mpb_bastion_gpo500");
+    }
+
+    // Where a drone hangs needs Unity, so that part is only seen in the game.
+    static void DroneChecks()
+    {
+        Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount>();
+        const string q4d = "UCAV1_internal_A2A", bomber = "baanish_centurion_q4d_a2a_forward";
+        foreach (string key in DroneBays.Hammerheads.Concat(DroneBays.Hydras).Append(q4d).Append(bomber).Append("bomb"))
+            Encyclopedia.WeaponLookup[key] = Option(key.StartsWith("P_") ? "FQ-102 Hydra (A2A)" : "Q-4D (Strike)", 18f, key);
+        string hydras = " " + string.Join(" ", DroneBays.Hydras), all = " " + string.Join(" ", DroneBays.Hammerheads) + hydras;
+        HardpointSet front = Rail(q4d), middle = Rail("bomb"), chimera = Rail(q4d, DroneBays.Hammerheads[0]), centurion = Rail(bomber), fighter = Rail(q4d);
+        Carrier(DroneBays.Transport, front, middle);
+        Carrier("Aryx_CargoPlane1", chimera);
+        Carrier("baanish_centurion", centurion);
+        Carrier("Fighter1", fighter);
+
+        Type payload = Loaded("C31", "Payload");
+        Same("C-31F accepts drones", DroneBays.TransportReady, payload != null);
+        DroneBays.TransportReady = false;
+        DroneBays.AddOptions(book);
+        Same("C-31F without its patches", Keys(front), q4d);
+        DroneBays.TransportReady = true;
+        DroneBays.AddOptions(book);
+        Same("Drones added twice", DroneBays.AddOptions(book), 0);
+        Same("C-31F", Keys(front), q4d + all);
+        Same("C-31F middle", Keys(middle), "bomb");
+        Same("MC-260", chimera.weaponOptions.Count, 7);
+        Same("Centurion", Keys(centurion), bomber + hydras);
+        Same("Fighter", Keys(fighter), q4d);
+
+        // StarFront's answers go where one AShM-300 fits, on strong aircraft only, and nowhere without StarFront.
+        var settings = (Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null);
+        Encyclopedia.WeaponLookup[Counters.Pylon] = Option("AShM-300", 2f, Counters.Pylon);
+        HardpointSet wing = Rail(Counters.Pylon), belly = Rail("bomb"), real = Rail(Counters.Pylon), light = Rail(Counters.Pylon), raptor = Rail(Counters.Pylon);
+        Carrier("X02S_StrikeWyvern", wing, belly);
+        Carrier("F35A_Vector2080", real);
+        Carrier("Aryx_F16M_KingViper", light);
+        Carrier("Aryx_F22E_StrikeRaptor", raptor);
+        Same("Without StarFront", Counters.AddOptions(book, settings), 0);
+        foreach (string key in Counters.Racks) Encyclopedia.WeaponLookup[key] = Option("StarFront", 18f, key);
+        Same("Counters added", Counters.AddOptions(book, settings), 2);
+        Same("Counters added twice", Counters.AddOptions(book, settings), 0);
+        Same("Counters, superplane", Keys(wing) + "|" + Keys(belly), Counters.Pylon + " " + string.Join(" ", Counters.Racks) + "|bomb");
+        Same("Counters, F-16M", Keys(light), Counters.Pylon);
+        Same("Counters, F-22E", Keys(raptor), Counters.Pylon);
+        Same("Display name", DroneBays.ShortName("FQ-102 Hydra (A2A)"), "HYDRA A2A");
+
+        MountedUnit from = New<MountedUnit>(), to = New<MountedUnit>();
+        string[] rail = { "railLength", "railSpeed", "railDelay" };
+        for (int i = 0; i < rail.Length; i++) AccessTools.Field(typeof(MountedUnit), rail[i]).SetValue(from, i + 1f);
+        DroneBays.CopyRelease(from, to);
+        Same("Release", string.Join("/", rail.Select(name => AccessTools.Field(typeof(MountedUnit), name).GetValue(to))), "1/2/3");
+
+        if (payload != null)
+        {
+            foreach (string key in DroneBays.Hammerheads.Concat(DroneBays.Hydras).Append(q4d))
+            {
+                WeaponMount mount = Encyclopedia.WeaponLookup[key];
+                Same(key + " accepted", AccessTools.Method(payload, "IsDropKey").Invoke(null, new object[] { key }), true);
+                Same(key + " racks", AccessTools.Method(payload, "Racks").Invoke(null, new object[] { mount }), 4);
+            }
+            Same("Other weapon refused", AccessTools.Method(payload, "IsDropKey").Invoke(null, new object[] { "bomb" }), false);
+            Same("Hydra name", AccessTools.Method(payload, "Caption").Invoke(null, new object[] { Encyclopedia.WeaponLookup[DroneBays.Hydras[0]] }), "FQ-102 Hydra (A2A) x4");
+            MethodInfo display = AccessTools.Method(Loaded("C31", "C31Displays"), "RefreshConfiguration");
+            Same("Cockpit display patched", PatchProcessor.GetCurrentInstructions(display).Count(line => line.operand is MethodInfo called && called.Name == "Label" && called.DeclaringType == typeof(DroneBays)), 1);
+        }
+        Console.WriteLine(payload != null ? "C-31F: checked" : "C-31F: not found, skipped");
+    }
+
+    // Boxes in metres, as measured from the racks in the game's files. Measuring itself needs Unity.
+    static void BayChecks(WeaponMount[] none)
+    {
+        Same("Four AIM-120D fit", F35Bays.Fits(new Vector3(0.65f, 0.65f, 3.66f)), true);
+        Same("Two AGM-68 fit", F35Bays.Fits(new Vector3(1.04f, 0.49f, 2.47f)), true);
+        Same("Four AGM-68 are too high", F35Bays.Fits(new Vector3(1.09f, 1.05f, 2.47f)), false);
+        Same("Four IRM-S2 are too wide", F35Bays.Fits(new Vector3(1.13f, 0.23f, 2.55f)), false);
+
+        Near("Already inside", F35Bays.IntoBay(new Vector3(0.6f, -0.8f, 0f), new Vector3(1.2f, -0.3f, 2f), 1), 0f, 0f, 0f);
+        Near("Up and inwards", F35Bays.IntoBay(new Vector3(0.6f, -0.95f, 0f), new Vector3(1.48f, -0.3f, 3.15f), 1), -0.1f, 0.1f, -0.1f);
+        Near("Left bay", F35Bays.IntoBay(new Vector3(-1.48f, -0.95f, 0f), new Vector3(-0.6f, -0.3f, 2f), -1), 0.1f, 0.1f, 0f);
+        Near("Too big is centred", F35Bays.IntoBay(new Vector3(0f, -1f, 0f), new Vector3(1.2f, 0f, 2f), 1), 0.255f, 0.1f, 0f);
+
+        WeaponMount small = Option("AGM-68 x2", rack: "agm2", ammo: 2), large = Option("AGM-68 x4", rack: "agm4", ammo: 4);
+        var known = (Dictionary<WeaponMount, bool>)AccessTools.Field(typeof(F35Bays), "tooBig").GetValue(null);
+        known[small] = false;
+        known[large] = true;
+        HardpointSet wing = Station(F35Bays.Aircraft, none, small, large), bay = Station(F35Bays.Aircraft, none, small, large), other = Station("Fighter1", none, small, large);
+        bay.hardpoints[0].bayDoors = other.hardpoints[0].bayDoors = new BayDoor[2];
+        Same("F-35A bay", Offered(bay), "- agm2");
+        Same("F-35A wing", Offered(wing), "- agm2 agm4");
+        Same("Bay of another aircraft", Offered(other), "- agm2 agm4");
+    }
+
+    static void Near(string what, Vector3 actual, float x, float y, float z)
+    {
+        if (Math.Abs(actual.x - x) + Math.Abs(actual.y - y) + Math.Abs(actual.z - z) > 0.001f) failures.Add($"{what}: {actual.x}, {actual.y}, {actual.z}, expected {x}, {y}, {z}");
+    }
+
+    static Type Loaded(string assembly, string type)
+    {
+        return AppDomain.CurrentDomain.GetAssemblies().Where(a => a.GetName().Name.StartsWith(assembly))
+            .SelectMany(AccessTools.GetTypesFromAssembly).FirstOrDefault(t => t.Name == type);
+    }
+
+    // The mod's own function, run on an F-35A with no hardpoints: it must still give the clean value.
+    static void F35(Type driver)
+    {
+        var plane = New<Aircraft>();
+        var definition = New<AircraftDefinition>();
+        definition.jsonKey = "F35A_Vector2080";
+        AccessTools.Field(typeof(Unit), "definition").SetValue(plane, definition);
+        AccessTools.Method(driver, "Signature").Invoke(null, new object[] { plane });
+        Same("F-35A clean RCS", plane.RCS, 0.001f);
+        List<CodeInstruction> code = PatchProcessor.GetCurrentInstructions(AccessTools.Method(driver, "Signature"));
+        Same("F-35A per rack", code.Count(line => line.operand is float f && f == 0.01f), 1);
+        Same("F-35A cap lifted", code.Count(line => line.operand is float f && f == float.MaxValue), 1);
+    }
+
+    sealed class Echo : BepInEx.Logging.ILogListener
+    {
+        public void LogEvent(object sender, BepInEx.Logging.LogEventArgs line) { Console.WriteLine($"[{line.Level}] {line.Data}"); }
+        public void Dispose() { }
+    }
+}

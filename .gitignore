@@ -1,0 +1,6 @@
+*.py[cod]
+__pycache__/
+/dist/
+.DS_Store
+bin/
+obj/

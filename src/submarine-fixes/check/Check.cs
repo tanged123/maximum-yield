@@ -1,0 +1,101 @@
+// Runs the plugin on the real Submarine Pack and the game's code outside the game. run.sh stubs Unity's native calls first.
+// Components don't work out there, so a submarine getting its crew can only be seen in the game's log.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.Serialization;
+using HarmonyLib;
+using NuclearOption.SavedMission;
+using SubmarineFixes;
+
+internal static class Check
+{
+    private static int failures;
+
+    private static int Main(string[] folders)
+    {
+        AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+        {
+            string name = new AssemblyName(e.Name).Name;
+            return AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == name)
+                ?? folders.Select(f => Path.GetFullPath(Path.Combine(f, name + ".dll"))).Where(File.Exists).Select(Assembly.LoadFrom).FirstOrDefault();
+        };
+        Run(Assembly.LoadFrom(Path.GetFullPath(Path.Combine(folders[0], "SubmarinePack.dll"))));
+        Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
+        return failures == 0 ? 0 : 1;
+    }
+
+    private static void That(bool ok, string what)
+    {
+        Console.WriteLine((ok ? "ok    " : "FAIL  ") + what);
+        if (!ok) failures++;
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Run(Assembly mod)
+    {
+        string problem = Submarines.Install(new Harmony("check.crew"), mod);
+        That(problem == null, "the plugin knows this version's submarines" + (problem == null ? "" : ": " + problem));
+        MethodInfo spawn = typeof(Spawner).GetMethods(AccessTools.all).Single(m => m.Name == "TrySpawnAircraft" && m.GetParameters().Length == 3);
+        That(Patched(spawn), "it sees aircraft that a mission places");
+        That(Patched(AccessTools.Method(mod.GetType("Akula941.FactionSubDirector"), "SpawnPairForFaction")), "it sees the pack launch a pair");
+
+        That(Submarines.StartsSubmerged(-57f, 7f, 0f), "a boat 50 m down starts submerged");
+        That(!Submarines.StartsSubmerged(-5.5f, 7f, 0f), "one with its deck above water doesn't");
+        That(Submarines.StartsSubmerged(-1057f, 7f, -1000f), "also after the game has shifted its world");
+
+        That(!Submarines.HasSubmarines(null) && !Submarines.HasSubmarines(MissionWith("COIN")), "the pack launches its own boats in other missions");
+        That(Submarines.HasSubmarines(MissionWith("COIN", "LVT_Borei")), "but none in a mission that brings some");
+
+        Mission undertow = MissionWith("COIN");
+        undertow.ships = new List<SavedShip> { Ship("UT_Fathom") };
+        That(!Submarines.HasSubmarines(undertow), "Undertow's frigate is no submarine");
+        undertow.ships.Add(Ship("UT_Scylla"));
+        That(Submarines.HasSubmarines(undertow), "but its Scylla is");
+
+        problem = HunterWeapons.Install(new Harmony("check.weapons"), mod);
+        That(problem == null, "the plugin knows this version's weapons" + (problem == null ? "" : ": " + problem));
+        That(Patched(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes)), "it sees the unit list");
+        int calls = 0;
+        HunterWeapons.mount = _ => calls++;
+        HunterWeapons.AddToNewAircraft();
+        That(calls == 0, "nothing happens before the list was loaded");
+        var list = New<Encyclopedia>();
+        list.aircraft = new List<AircraftDefinition> { New<AircraftDefinition>() };
+        AccessTools.Method(typeof(HunterWeapons), "AfterListLoaded").Invoke(null, new object[] { list });
+        HunterWeapons.AddToNewAircraft();
+        HunterWeapons.AddToNewAircraft();
+        That(calls == 1, "the pack goes over a list once");
+        list.aircraft.Add(New<AircraftDefinition>());
+        HunterWeapons.AddToNewAircraft();
+        That(calls == 2, "and again after it has grown");
+
+        That(Submarines.Install(new Harmony("check.other"), typeof(string).Assembly) != null
+            && HunterWeapons.Install(new Harmony("check.other"), typeof(string).Assembly) != null, "a pack that has changed is left alone");
+    }
+
+    private static bool Patched(MethodBase method)
+    {
+        Patches all = Harmony.GetPatchInfo(method);
+        return all != null && all.Prefixes.Concat(all.Postfixes).Any(patch => patch.owner.StartsWith("check."));
+    }
+
+    private static T New<T>() => (T)FormatterServices.GetUninitializedObject(typeof(T));
+
+    private static SavedShip Ship(string type)
+    {
+        var ship = New<SavedShip>();
+        ship.type = type;
+        return ship;
+    }
+
+    private static Mission MissionWith(params string[] types)
+    {
+        var mission = New<Mission>();
+        mission.aircraft = types.Select(type => { var plane = New<SavedAircraft>(); plane.type = type; return plane; }).ToList();
+        return mission;
+    }
+}

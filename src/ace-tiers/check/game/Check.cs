@@ -1,0 +1,250 @@
+// Runs the built plugin against the real NO Aces High and the game's own code, without Unity. See ../../README.md, "Check".
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.Serialization;
+using BepInEx;
+using BepInEx.Bootstrap;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using HarmonyLib;
+using Newtonsoft.Json.Linq;
+using NuclearOption.SavedMission;
+using UnityEngine;
+
+static class Check
+{
+    static readonly Dictionary<GameObject, object[]> parts = new Dictionary<GameObject, object[]>();
+    static readonly List<string> failures = new List<string>();
+    static readonly List<string> lines = new List<string>();
+    static Assembly mod;
+    static Type squadron, member, spawner;
+    static Encyclopedia book;
+
+    static T New<T>() { return (T)FormatterServices.GetUninitializedObject(typeof(T)); }
+
+    static void Expect(string what, bool good)
+    {
+        if (!good && !failures.Contains(what)) failures.Add(what);
+    }
+
+    static object Components(object owner, Type type)
+    {
+        object[] all = parts.TryGetValue((GameObject)owner, out object[] found) ? found : new object[0];
+        return type.IsArray ? Array.CreateInstance(type.GetElementType(), 0) : all.FirstOrDefault(type.IsInstanceOfType);
+    }
+
+    static WeaponMount Mount(string name, int rounds, float price, bool missile = true, bool nuclear = false)
+    {
+        var info = New<WeaponInfo>();
+        info.weaponName = name;
+        info.costPerRound = price;
+        info.missile = missile;
+        info.nuclear = nuclear;
+        info.effectiveness.antiAir = 1f;
+        var mount = New<WeaponMount>();
+        mount.name = mount.jsonKey = name + rounds;
+        mount.mountName = rounds > 1 ? name + " x" + rounds : name;
+        mount.info = info;
+        mount.ammo = rounds;
+        return mount;
+    }
+
+    static HardpointSet Station(params WeaponMount[] options)
+    {
+        var set = New<HardpointSet>();
+        set.name = "station";
+        set.weaponOptions = options.ToList();
+        set.hardpoints = new List<Hardpoint> { New<Hardpoint>() };
+        set.precludingHardpointSets = new List<byte>();
+        return set;
+    }
+
+    static AircraftDefinition Jet(string key)
+    {
+        var made = New<AircraftDefinition>();
+        made.jsonKey = key;
+        made.unitName = key + " name";
+        made.aircraftParameters = New<AircraftParameters>();
+        made.unitPrefab = New<GameObject>();
+        var aircraft = New<Aircraft>();
+        aircraft.weaponManager = New<WeaponManager>();
+        aircraft.weaponManager.hardpointSets = new[]
+        {
+            Station(Mount("Tactical Laser System", 1, 0f, missile: false), Mount("AAM-36 Scimitar", 2, 2f)),
+            Station(Mount("MMR-S3", 2, 0.3f), Mount("AAM-36 Scimitar", 2, 2f), Mount("AAM-I", 2, 8f), Mount("AIR-2 Genie", 1, 3f, nuclear: true)),
+            Station(Mount("MMR-S3", 2, 0.3f), Mount("PL-16E", 2, 4.5f), Mount("Nova", 2, 9f))
+        };
+        parts[made.unitPrefab] = new object[] { aircraft };
+        book.aircraft.Add(made);
+        return made;
+    }
+
+    public static bool Book(ref Encyclopedia __result) { __result = book; return false; }
+
+    static object Get(object owner, string field) { return AccessTools.Field(owner.GetType(), field).GetValue(owner); }
+    static void Set(object owner, string field, object value) { AccessTools.Field(owner.GetType(), field).SetValue(owner, value); }
+
+    static object Squadron(int? tier, params string[] aircraft)
+    {
+        object made = Activator.CreateInstance(squadron, true);
+        Set(made, "Tier", tier);
+        if (aircraft.Length > 0) Set(made, "Aircraft", aircraft.ToList());
+        return made;
+    }
+
+    static AircraftDefinition Fly(object def)
+    {
+        return (AircraftDefinition)AccessTools.Method(spawner, "PickAirframe").Invoke(null, new[] { def });
+    }
+
+    static string[] Arm(object def, AircraftDefinition jet, bool lead)
+    {
+        object pilot = Activator.CreateInstance(member, true);
+        Set(pilot, "Callsign", "Test 1");
+        Set(pilot, "Lead", lead);
+        MethodInfo pick = AccessTools.Method(spawner, "PickLoadout");
+        object fighter = Enum.Parse(mod.GetType("NOAcesHigh.AceRole"), "Fighter");
+        var args = new object[] { def, jet, null, 0f, pilot, fighter, 0f };
+        var loadout = (Loadout)pick.Invoke(null, args);
+        return loadout.mounts.Select(mount => mount.WeaponMount == null ? null : mount.WeaponMount.info.weaponName).ToArray();
+    }
+
+    static object Setting<T>(ConfigFile config, string name, T value)
+    {
+        ConfigEntry<T> entry = config.Bind("Test", name, value);
+        AccessTools.Field(mod.GetType("NOAcesHigh.Plugin"), name).SetValue(null, entry);
+        return entry;
+    }
+
+    sealed class Echo : ILogListener
+    {
+        public void LogEvent(object sender, LogEventArgs e) { lines.Add(e.Level + ": " + e.Data); }
+        public void Dispose() { }
+    }
+
+    static int Main()
+    {
+        MethodInfo setPath = AccessTools.Method(typeof(Paths), "SetExecutablePath");
+        setPath.Invoke(null, setPath.GetParameters().Select((p, i) => i == 0 ? (object)Path.GetFullPath("game/NuclearOption.exe") : null).ToArray());
+        BepInEx.Logging.Logger.Listeners.Add(new Echo());
+        AccessTools.Field(typeof(GameObject), "Fake").SetValue(null, (Func<object, Type, object>)Components);
+        mod = Assembly.LoadFrom(Path.GetFullPath("lib/NOAcesHigh.dll"));
+        squadron = mod.GetType("NOAcesHigh.SquadronDef");
+        member = mod.GetType("NOAcesHigh.MemberDef");
+        spawner = mod.GetType("NOAcesHigh.AceSpawner");
+
+        book = New<Encyclopedia>();
+        book.aircraft = new List<AircraftDefinition>();
+        new Harmony("check").Patch(AccessTools.PropertyGetter(typeof(Encyclopedia), "i"), new HarmonyMethod(typeof(Check), "Book"));
+        string[] keys = { "Fighter1", "F16XL", "RafaleM_AC8", "Su33_FlankerD", "JF17_Thunder", "Multirole1", "Su57_Felon", "MiG31B", "X02S_StrikeWyvern", "CFA44_Nosferatu", "Untick" };
+        foreach (string key in keys) Jet(key);
+
+        var config = new ConfigFile(Path.GetFullPath("aces.cfg"), false);
+        Setting(config, "AllowedAirframes", string.Join(";", keys.Where(key => key != "MiG31B")));
+        Setting(config, "DisabledWeapons", "");
+        Setting(config, "MaxTier", 3);
+        Setting(config, "HandmadeWeight", 0f);
+        Setting(config, "RivalReturnChance", 0f);
+        AccessTools.Field(mod.GetType("NOAcesHigh.Plugin"), "Log").SetValue(null, new ManualLogSource("aces"));
+
+        var info = new BepInEx.PluginInfo();
+        AccessTools.Property(typeof(BepInEx.PluginInfo), "Instance").SetValue(info, New2(mod.GetType("NOAcesHigh.Plugin")));
+        Chainloader.PluginInfos["NOAcesHigh"] = info;
+
+        AccessTools.Property(typeof(Paths), "ConfigPath").SetValue(null, Path.GetFullPath("config"));
+        Type pluginType = Assembly.LoadFrom(Path.GetFullPath("lib/AceTiers.dll")).GetType("AceTiers.Plugin");
+        object plugin = New2(pluginType);
+        AccessTools.Field(typeof(BaseUnityPlugin), "<Logger>k__BackingField").SetValue(plugin, BepInEx.Logging.Logger.CreateLogSource("Ace Tiers"));
+        AccessTools.Field(typeof(BaseUnityPlugin), "<Config>k__BackingField").SetValue(plugin, new ConfigFile(Path.GetFullPath("tiers.cfg"), false));
+        AccessTools.Method(pluginType, "Awake").Invoke(plugin, null);
+        Expect("all five places in NO Aces High were found and patched", new Harmony("tanged123.acetiers").GetPatchedMethods().Count() == 5);
+
+        string[][] tiers = { new[] { "Fighter1", "F16XL", "RafaleM_AC8", "Su33_FlankerD", "JF17_Thunder" }, new[] { "Multirole1", "Su57_Felon" }, new[] { "X02S_StrikeWyvern", "CFA44_Nosferatu" } };
+        for (int tier = 1; tier <= 3; tier++)
+        {
+            string last = null;
+            for (int i = 0; i < 200; i++)
+            {
+                object def = Squadron(tier);
+                AircraftDefinition jet = Fly(def);
+                Expect("tier " + tier + " flies its own jets, only ticked ones", jet != null && tiers[tier - 1].Contains(jet.jsonKey));
+                Expect("no jet twice in a row", jet.jsonKey != last);
+                last = jet.jsonKey;
+                string[] leader = Arm(def, jet, true), wingman = Arm(def, jet, false);
+                Expect("never nuclear", !leader.Concat(wingman).Contains("AIR-2 Genie"));
+                Expect("super weapons on the leader of tier 3 only", leader.Contains("Tactical Laser System") == (tier == 3) && !wingman.Contains("Tactical Laser System"));
+                Expect("no boss missiles below tier 3", tier == 3 || !leader.Contains("AAM-I"));
+                Expect("nothing over the price limit below tier 3", tier == 3 || !leader.Contains("Nova"));
+                Expect("tier 1 has ordinary missiles", tier != 1 || leader.All(name => name == null || name == "MMR-S3"));
+            }
+        }
+
+        Expect("a jet asked for by name stays", Enumerable.Range(0, 20).All(_ => Fly(Squadron(3, "Fighter1")).jsonKey == "Fighter1"));
+        object ours = Squadron(3, "X02S_StrikeWyvern", "CFA44_Nosferatu");
+        Set(ours, "Handmade", true);
+        Set(ours, "Folder", "x/Grey-Wolves-modded");
+        Expect("our copies use every jet they list", Enumerable.Range(0, 20).Select(_ => Fly(ours).jsonKey).Distinct().Count() == 2);
+        Set(ours, "Folder", "x/Grey-Wolves");
+        Expect("other files keep their first jet", Enumerable.Range(0, 20).All(_ => Fly(ours).jsonKey == "X02S_StrikeWyvern"));
+
+        // The launch itself needs a mission, so only the tier is looked at: with no target side it stops right after.
+        MethodInfo spawn = AccessTools.Method(spawner, "SpawnInner");
+        Func<object, int, int?> launch = (def, index) =>
+        {
+            object[] args = spawn.GetParameters().Select(p => p.ParameterType.IsValueType ? Activator.CreateInstance(p.ParameterType) : null).ToArray();
+            args[0] = def;
+            args[Array.FindIndex(spawn.GetParameters(), p => p.Name == "encounterIndex")] = index;
+            spawn.Invoke(null, args);
+            return (int?)Get(def, "Tier");
+        };
+        var first = Enumerable.Range(0, 300).Select(_ => launch(Squadron(null), 0)).ToList();
+        var later = Enumerable.Range(0, 300).Select(_ => launch(Squadron(null), 5)).ToList();
+        Expect("first squadrons are tier 1 and 2", first.Contains(1) && first.Contains(2) && !first.Contains(3));
+        Expect("later squadrons are tier 2 and 3", later.Contains(2) && later.Contains(3) && !later.Contains(1));
+        Expect("a tier that was asked for stays", launch(Squadron(3), 0) == 3);
+
+        // What the mod would launch by itself: never a boss as the first squadron.
+        MethodInfo choice = AccessTools.Method(pluginType, "NoBossFirst");
+        Func<int, object, object> afterChoice = (launched, def) =>
+        {
+            AccessTools.Field(mod.GetType("NOAcesHigh.Encounters"), "_count").SetValue(null, launched);
+            var args = new[] { def };
+            choice.Invoke(null, args);
+            return args[0];
+        };
+        object boss = Squadron(3, "X02S_StrikeWyvern"), usual = Squadron(2);
+        Expect("a boss is replaced as the first squadron", afterChoice(0, boss) != boss && Get(afterChoice(0, boss), "Tier") == null);
+        Expect("a boss may come second", afterChoice(1, boss) == boss);
+        Expect("other squadrons may come first", afterChoice(0, usual) == usual);
+
+        // Our squadron files, read and checked by the mod itself.
+        MethodInfo validate = AccessTools.Method(mod.GetType("NOAcesHigh.SquadronCheck"), "Validate"), readRadio = AccessTools.Method(mod.GetType("NOAcesHigh.RadioScript"), "Read");
+        string[] files = Directory.GetFiles(Path.GetFullPath("squadrons"), "squadron.json", SearchOption.AllDirectories);
+        Expect("there are squadron files", files.Length > 0);
+        foreach (string file in files)
+        {
+            JObject raw = JObject.Parse(File.ReadAllText(file));
+            object def = raw.ToObject(squadron);
+            Set(def, "Folder", Path.GetDirectoryName(file));
+            Set(def, "Handmade", true);
+            var problems = new List<string>();
+            readRadio.Invoke(null, new[] { def, problems });
+            problems.AddRange((List<string>)validate.Invoke(null, new[] { def, raw }));
+            // Unity itself reads colours and pictures, and Steam knows the liveries, so those can't be judged here.
+            string[] unseen = { "is not a colour", "could not be read as an image", "workshop livery" };
+            foreach (string problem in problems.Where(problem => !unseen.Any(problem.Contains))) failures.Add(Path.GetFileName(Path.GetDirectoryName(file)) + ": " + problem);
+        }
+
+        foreach (string line in lines.Where(line => line.StartsWith("Error"))) failures.Add(line);
+        Console.WriteLine(string.Join("\n", lines.Where(line => line.Contains("Tier")).GroupBy(line => line.Substring(0, 12)).SelectMany(g => g.Take(3))));
+        foreach (string failure in failures) Console.WriteLine("FAILED: " + failure);
+        if (failures.Count == 0) Console.WriteLine("Ace Tiers with NO Aces High " + mod.GetName().Version + ": all checks passed.");
+        return failures.Count == 0 ? 0 : 1;
+    }
+
+    static object New2(Type type) { return FormatterServices.GetUninitializedObject(type); }
+}

@@ -1,0 +1,53 @@
+# Hidden Aircraft
+
+Leaves aircraft variants out of the hangar when their mod has no setting for it. The mods' files are not touched.
+
+Hidden by default:
+
+| Key | Aircraft | Mod | Why |
+| --- | --- | --- | --- |
+| `JP_C75V` | C-75V, vertical take-off | Mercator Family | Overlaps the C-75 and the Courier |
+| `JP_C75S` | C-75S, fast transport | Mercator Family | Overlaps the C-75 and the Courier |
+| `JP_KC75T` | KC-75T, propeller tanker | Mercator Family | Slower copy of the KC-75 |
+
+To change the list, edit `Keys` in `BepInEx/config/tanged123.hiddenaircraft.cfg`.
+
+It also leaves the 0.5 kt howitzer shell (`jp_bg280g_155n`) out of the BG-280 Bastion's armament organizer. The setting is
+`Hidden Weapons`. Modpack Balance hides nuclear loads in the hangar's lists, but the organizer has a catalog of its own.
+
+The Vortex and Ifrit families have their own `Variants` settings, which are used instead. They also stop those variants
+from being bought.
+
+## Vortex variants that are hidden are not built
+
+The Vortex mod builds all ten variants at every start, also the ones its settings hide. In a start with this pack the
+FS-20T, FS-20NA and FS-20EX took about 3 seconds and up to 0.8 GB. `VortexVariants.cs` skips the hidden variants that no
+other one is made from (FS-20T, NA, CHS, AHS, EX and FQ-20A). The mod then logs an error that its catalog is incomplete,
+which is expected. A mission that places one of these needs `Skip Hidden Variants` off, with a restart.
+
+**Multiplayer.** The Vortex mod starts it only when all its variants are there, and only lets players meet whose fingerprints
+of aircraft, weapons and mods match. `VortexMultiplayer.cs` lets it start without the skipped variants and adds their names
+to the fingerprint, so the host and every player need the same variants hidden and the same setting. If it is still
+refused, the box says what to change.
+
+## How it works
+
+The hangar and the mission editor's supply lists ask the game's `UnitDefinition.NotAllowed` about each aircraft. The
+plugin answers "not allowed" for the hidden ones. Placing the aircraft of a mission asks `IsAllowed` instead, which is
+left alone, so a mission that uses a hidden aircraft still works.
+
+The Bastion's catalog asks its own `IsItem` about every weapon before it lists, measures or mounts it. The plugin answers
+"no" for the hidden ones.
+
+- The Mercator's hidden aircraft are still loaded. They cost little, as they are made from the game's own C-75.
+- It does not control the AI. Equalizer has its own list of hidden variants (`HiddenVariants` in `AiMix.cs`).
+
+## Build and check
+
+```
+dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
+check/run.sh <game folder>
+```
+
+The check runs the plugin on the game's own code outside the game. It needs Mono. Pass a folder with the DLLs of the
+Courier and the Vortex as a second argument to check the Bastion and Vortex parts too.

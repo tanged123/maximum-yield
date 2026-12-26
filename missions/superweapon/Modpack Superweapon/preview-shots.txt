@@ -1,0 +1,4 @@
+# unit | degrees clockwise from its nose | camera angle above it | distance in unit lengths
+Stonehenge (duel) | 35 | 10 | 2
+Falken | 40 | 10 | 2.2
+Cruiser | 35 | 8 | 1.4

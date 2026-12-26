@@ -1,0 +1,2132 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Terrain1"
+ },
+ "missionSettings": {
+  "description": "First light over the Heartland. A Primeva column is driving down the valley to take Maris Heliport, and the only thing in its way is you.\u000b\u000bTake a helicopter from the heliport, or something slow from Maris Airport, and stop the column before it overruns the garrison. Two AH-16N Little Owls fly with you.\u000b\u000bThen go to the Dustbowl highway strip, where the column came from, and close it for good. Stay low: a radar site further south sees everything above the ridges.\u000b\u000bBring anti-tank missiles, and something for enemy helicopters. At rank 2 you also get the Wild Vepr and the Brawler, and at rank 3 the Tarantula. You can fly again after being shot down.",
+  "allowEventContent": false,
+  "Tags": [],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 1,
+  "rankMultiplier": 1.5,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 10000.0,
+  "strategicEscalationThreshold": 10000.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": 6480.0,
+     "y": 60.0,
+     "z": 9480.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.382683,
+     "z": 0.0,
+     "w": 0.92388
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 6.3,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.2,
+  "cloudAltitude": 1800.0,
+  "windSpeed": 2.0,
+  "windTurbulence": 0.0,
+  "windHeading": 60.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [
+  {
+   "type": "AH16N_LittleOwl",
+   "faction": "Boscali",
+   "UniqueName": "Owl 2",
+   "globalPosition": {
+    "x": 8300.0,
+    "y": 330.0,
+    "z": 10600.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.984808,
+    "z": 0.0,
+    "w": 0.173648
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "AGM1_quad"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AGM1_quad"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "LB_GAU19_L"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "LB_GAU19_R"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RocketPod1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RocketPod1_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 45.0
+  },
+  {
+   "type": "AH16N_LittleOwl",
+   "faction": "Boscali",
+   "UniqueName": "Owl 3",
+   "globalPosition": {
+    "x": 8500.0,
+    "y": 340.0,
+    "z": 10700.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.984808,
+    "z": 0.0,
+    "w": 0.173648
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "AGM1_quad"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AGM1_quad"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "LB_GAU19_L"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "LB_GAU19_R"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RocketPod1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RocketPod1_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 45.0
+  },
+  {
+   "type": "OH58D_Kiowa",
+   "faction": "Primeva",
+   "UniqueName": "Kiowa 1",
+   "globalPosition": {
+    "x": 12900.0,
+    "y": 420.0,
+    "z": -3200.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.173648,
+    "z": 0.0,
+    "w": -0.984808
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "Gunpod12.7mm"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AGM1_double_compact"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "IRMS1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "IRMS1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Kiowa_MMS"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 50.0
+  },
+  {
+   "type": "OH58D_Kiowa",
+   "faction": "Primeva",
+   "UniqueName": "Kiowa 2",
+   "globalPosition": {
+    "x": 13100.0,
+    "y": 430.0,
+    "z": -3400.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.173648,
+    "z": 0.0,
+    "w": -0.984808
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "Gunpod12.7mm"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AGM1_double_compact"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "IRMS1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "IRMS1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Kiowa_MMS"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 50.0
+  },
+  {
+   "type": "SAH24_WildVepr",
+   "faction": "Primeva",
+   "UniqueName": "Vepr",
+   "globalPosition": {
+    "x": 16500.0,
+    "y": 450.0,
+    "z": -10500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.422618,
+    "z": 0.0,
+    "w": -0.906308
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "SAH24_Gun30"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RocketPod1_triple"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RocketPod1_triple"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "ATGM1_quad"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "ATGM1_quad"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "IRMS1_double"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "IRMS1_double"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "IRMS1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "IRMS1_single"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.3,
+   "bravery": 10.0,
+   "startingSpeed": 60.0
+  }
+ ],
+ "vehicles": [
+  {
+   "type": "jp_afv8_dual30",
+   "faction": "Boscali",
+   "UniqueName": "Garrison 1 jp_afv8_dual30",
+   "globalPosition": {
+    "x": 8048.9,
+    "y": 12.5,
+    "z": 9857.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.669131,
+    "z": 0.0,
+    "w": 0.743145
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_APC",
+   "faction": "Boscali",
+   "UniqueName": "Garrison 2 AFV8_APC",
+   "globalPosition": {
+    "x": 6983.5,
+    "y": 13.0,
+    "z": 9765.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.725374,
+    "z": 0.0,
+    "w": -0.688355
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-FT",
+   "faction": "Boscali",
+   "UniqueName": "Garrison 3 HLT-FT",
+   "globalPosition": {
+    "x": 6556.3,
+    "y": 15.4,
+    "z": 9636.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.990268,
+    "z": 0.0,
+    "w": -0.139173
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-M",
+   "faction": "Boscali",
+   "UniqueName": "Garrison 4 HLT-M",
+   "globalPosition": {
+    "x": 6557.5,
+    "y": 15.5,
+    "z": 9622.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.97437,
+    "z": 0.0,
+    "w": -0.224951
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column 5 MBT1",
+   "globalPosition": {
+    "x": 13004.1,
+    "y": 140.0,
+    "z": -135.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.069756,
+    "z": 0.0,
+    "w": -0.997564
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 7356.0,
+      "y": 14.0,
+      "z": 9752.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column 6 Linebreaker_IFV",
+   "globalPosition": {
+    "x": 13003.4,
+    "y": 140.3,
+    "z": -210.2
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.078459,
+    "z": 0.0,
+    "w": -0.996917
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 7356.0,
+      "y": 14.0,
+      "z": 9752.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column 7 MBT1",
+   "globalPosition": {
+    "x": 13005.8,
+    "y": 138.8,
+    "z": -280.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.061049,
+    "z": 0.0,
+    "w": -0.998135
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 7356.0,
+      "y": 14.0,
+      "z": 9752.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column 8 Linebreaker_APC",
+   "globalPosition": {
+    "x": 13016.5,
+    "y": 139.5,
+    "z": -369.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.061049,
+    "z": 0.0,
+    "w": -0.998135
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 7356.0,
+      "y": 14.0,
+      "z": 9752.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "cwsp_Strela10",
+   "faction": "Primeva",
+   "UniqueName": "Column 9 cwsp_Strela10",
+   "globalPosition": {
+    "x": 13030.4,
+    "y": 141.1,
+    "z": -460.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.069756,
+    "z": 0.0,
+    "w": -0.997564
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 7356.0,
+      "y": 14.0,
+      "z": 9752.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "jp_lcv25_aa23",
+   "faction": "Primeva",
+   "UniqueName": "Column 10 jp_lcv25_aa23",
+   "globalPosition": {
+    "x": 13041.7,
+    "y": 142.1,
+    "z": -535.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.078459,
+    "z": 0.0,
+    "w": -0.996917
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 7356.0,
+      "y": 14.0,
+      "z": 9752.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Aryx_CRVL_1_Recon",
+   "faction": "Primeva",
+   "UniqueName": "Column 11 Aryx_CRVL_1_Recon",
+   "globalPosition": {
+    "x": 13066.7,
+    "y": 144.6,
+    "z": -605.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.095846,
+    "z": 0.0,
+    "w": -0.995396
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 7356.0,
+      "y": 14.0,
+      "z": 9752.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "cwsp_Shilka",
+   "faction": "Primeva",
+   "UniqueName": "Strip guard 12 cwsp_Shilka",
+   "globalPosition": {
+    "x": 13430.5,
+    "y": 146.8,
+    "z": -7739.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.156434,
+    "z": 0.0,
+    "w": 0.987688
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-MRAP",
+   "faction": "Primeva",
+   "UniqueName": "Strip guard 13 Truck2-MRAP",
+   "globalPosition": {
+    "x": 13460.2,
+    "y": 147.7,
+    "z": -7853.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.173648,
+    "z": 0.0,
+    "w": 0.984808
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-M",
+   "faction": "Primeva",
+   "UniqueName": "Strip guard 14 Truck2-M",
+   "globalPosition": {
+    "x": 13552.2,
+    "y": 146.4,
+    "z": -7767.2
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.199368,
+    "z": 0.0,
+    "w": -0.979925
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-FT",
+   "faction": "Primeva",
+   "UniqueName": "Strip guard 15 Truck2-FT",
+   "globalPosition": {
+    "x": 13543.6,
+    "y": 146.0,
+    "z": -7746.2
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.199368,
+    "z": 0.0,
+    "w": -0.979925
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Strip guard 16 Linebreaker_IFV",
+   "globalPosition": {
+    "x": 13755.7,
+    "y": 145.2,
+    "z": -8083.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.398749,
+    "z": 0.0,
+    "w": -0.91706
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Strip guard 17 Linebreaker_APC",
+   "globalPosition": {
+    "x": 13797.1,
+    "y": 146.4,
+    "z": -8120.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.398749,
+    "z": 0.0,
+    "w": -0.91706
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Emplacement1_23mm",
+   "faction": "Primeva",
+   "UniqueName": "Strip guard 18 Emplacement1_23mm",
+   "globalPosition": {
+    "x": 13098.9,
+    "y": 143.4,
+    "z": -6936.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.061049,
+    "z": 0.0,
+    "w": 0.998135
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Emplacement1_MANPADS",
+   "faction": "Primeva",
+   "UniqueName": "Strip guard 19 Emplacement1_MANPADS",
+   "globalPosition": {
+    "x": 13247.3,
+    "y": 144.9,
+    "z": -7439.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.095846,
+    "z": 0.0,
+    "w": 0.995396
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "RadarSAM1",
+   "faction": "Primeva",
+   "UniqueName": "Strip guard 20 RadarSAM1",
+   "globalPosition": {
+    "x": 10379.8,
+    "y": 105.8,
+    "z": -18313.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.008727,
+    "z": 0.0,
+    "w": 0.999962
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  }
+ ],
+ "ships": [],
+ "buildings": [
+  {
+   "type": "Helipad",
+   "faction": "Boscali",
+   "UniqueName": "Heliport 1 Helipad",
+   "globalPosition": {
+    "x": 6631.1,
+    "y": 15.3,
+    "z": 9643.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.052336,
+    "z": 0.0,
+    "w": -0.99863
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "Maris Heliport",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "VehicleDepot1",
+   "faction": "Boscali",
+   "UniqueName": "Heliport 2 VehicleDepot1",
+   "globalPosition": {
+    "x": 6742.7,
+    "y": 15.1,
+    "z": 9760.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "Maris Heliport",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "VehicleDepot1",
+   "faction": "Boscali",
+   "UniqueName": "Heliport 3 VehicleDepot1",
+   "globalPosition": {
+    "x": 6676.4,
+    "y": 15.3,
+    "z": 9755.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "Maris Heliport",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "ammoDump",
+   "faction": "Boscali",
+   "UniqueName": "Heliport 4 ammoDump",
+   "globalPosition": {
+    "x": 6542.9,
+    "y": 14.4,
+    "z": 9626.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "Maris Heliport",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "VehicleDepot1",
+   "faction": "Primeva",
+   "UniqueName": "Strip 5 VehicleDepot1",
+   "globalPosition": {
+    "x": 13470.2,
+    "y": 144.3,
+    "z": -8109.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.199368,
+    "z": 0.0,
+    "w": 0.979925
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "VehicleDepot1",
+   "faction": "Primeva",
+   "UniqueName": "Strip 6 VehicleDepot1",
+   "globalPosition": {
+    "x": 13106.8,
+    "y": 144.7,
+    "z": -7095.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.824126,
+    "z": 0.0,
+    "w": -0.566406
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "ammoDump",
+   "faction": "Primeva",
+   "UniqueName": "Strip 7 ammoDump",
+   "globalPosition": {
+    "x": 13591.4,
+    "y": 145.3,
+    "z": -7789.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.573576,
+    "z": 0.0,
+    "w": 0.819152
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  }
+ ],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": true,
+   "supplies": [
+    {
+     "UnitType": "AttackHelo1",
+     "Count": 4
+    },
+    {
+     "UnitType": "UtilityHelo1",
+     "Count": 4
+    },
+    {
+     "UnitType": "AH16N_LittleOwl",
+     "Count": 4
+    },
+    {
+     "UnitType": "OH58D_Kiowa",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_LightHelicopter1",
+     "Count": 4
+    },
+    {
+     "UnitType": "VTOLTrainer1",
+     "Count": 4
+    },
+    {
+     "UnitType": "COIN",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_PropAttacker1",
+     "Count": 4
+    },
+    {
+     "UnitType": "AH31_Kukri",
+     "Count": 4
+    },
+    {
+     "UnitType": "A10E_Thunderbolt",
+     "Count": 4
+    },
+    {
+     "UnitType": "SAH24_WildVepr",
+     "Count": 4
+    },
+    {
+     "UnitType": "QuadVTOL1",
+     "Count": 4
+    },
+    {
+     "UnitType": "CAS1",
+     "Count": 4
+    }
+   ],
+   "startingBalance": 1000.0,
+   "playerJoinAllowance": 25.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 4.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 2.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [
+     "trainer",
+     "EW1",
+     "Fighter1",
+     "SmallFighter1",
+     "Multirole1",
+     "FastBomber1",
+     "Darkreach",
+     "CargoJet1",
+     "UCAV1",
+     "Aryx_F16M_KingViper",
+     "Aryx_F22E_StrikeRaptor",
+     "Aryx_LightFighter1",
+     "Aryx_Interceptor1",
+     "Aryx_CargoPlane1",
+     "P_MiniDrone1",
+     "P_Trisurface1",
+     "A55BEvictor_Local",
+     "SuperBuccaneerS1A_Local",
+     "NukeOps_Huntsmen",
+     "1509_palafighter1",
+     "kestrel",
+     "PALA_KR44_Revenant",
+     "J20_NativeMinimum",
+     "Eroge_J36_Yulong",
+     "JF17_Thunder",
+     "F35A_Vector2080",
+     "baanish_centurion",
+     "baanish_praetor",
+     "PB22Trident",
+     "E9_Blackout",
+     "P5_Mako",
+     "YAL1",
+     "ASFX_ShindenII",
+     "CFA44_Nosferatu",
+     "X02S_StrikeWyvern",
+     "XFA27_Scarface",
+     "XFA33B_Fenrir",
+     "ADF01_FALKEN",
+     "ADFX02_Morgan",
+     "ADA01B_Adler",
+     "ADF11F_Raven",
+     "EA36_AC8",
+     "C31F_Transport",
+     "B1B_Lancer",
+     "F15EX_MTD",
+     "F15C_Eagle",
+     "F15E_StrikeEagle",
+     "F16XL",
+     "MiG31B",
+     "RafaleM_AC8",
+     "Su33_FlankerD",
+     "Su57_Felon",
+     "qs46",
+     "JP_FS20_CTOL",
+     "JP_FS20_E",
+     "JP_EF20_G",
+     "JP_KR67_B",
+     "JP_KRB67_A",
+     "JP_KR67_X2",
+     "JP_KC75",
+     "JP_AC75",
+     "jp_superheavy_ground_test",
+     "jp_bg280_bomber",
+     "BlueThunder",
+     "ka50_blackshark",
+     "MiG21K",
+     "Su25_Frogfoot",
+     "mig29_Fulcrum",
+     "mig29smt_Fulcrum",
+     "Su34_Fullback",
+     "P220Primrose",
+     "HeavyLiftTandem1",
+     "ms17poacher",
+     "B52J",
+     "UT_Angler",
+     "UT_Skua",
+     "UFO",
+     "ADF11F_WeaponUAV",
+     "Su35S",
+     "LVT_Leviathan",
+     "LVT_Borei",
+     "LVT_Ohio",
+     "LVT_Columbia",
+     "LVT_Belgorod"
+    ],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 6480.0,
+      "y": 60.0,
+      "z": 9480.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.382683,
+      "z": 0.0,
+      "w": 0.92388
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": true,
+   "supplies": [],
+   "startingBalance": 999999.0,
+   "playerJoinAllowance": 99999.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 6480.0,
+      "y": 60.0,
+      "z": 9480.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.382683,
+      "z": 0.0,
+      "w": 0.92388
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "North Boscali Airbase",
+   "DisplayName": "North Boscali Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1561.0,
+   "Center": {
+    "x": -18632.0,
+    "y": 138.8,
+    "z": 32049.0
+   },
+   "SelectionPosition": {
+    "x": -18550.0,
+    "y": 137.1,
+    "z": 32192.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "Maris Airport",
+   "DisplayName": "Maris Airport",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1473.0,
+   "Center": {
+    "x": 13042.0,
+    "y": 135.4,
+    "z": 19565.0
+   },
+   "SelectionPosition": {
+    "x": 12651.2,
+    "y": 136.3,
+    "z": 19059.4
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "K92 Highway Strip",
+   "DisplayName": "K92 Highway Strip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 746.0,
+   "Center": {
+    "x": 18756.0,
+    "y": 136.2,
+    "z": 12406.0
+   },
+   "SelectionPosition": {
+    "x": 18943.9,
+    "y": 132.8,
+    "z": 12575.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Dustbowl Highway Strip",
+   "DisplayName": "Dustbowl Highway Strip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 746.0,
+   "Center": {
+    "x": 13326.0,
+    "y": 146.1,
+    "z": -7450.0
+   },
+   "SelectionPosition": {
+    "x": 13351.4,
+    "y": 145.9,
+    "z": -7709.1
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "Sandrift Airbase",
+   "DisplayName": "Sandrift Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 975.0,
+   "Center": {
+    "x": 27807.9,
+    "y": 135.4,
+    "z": -18907.2
+   },
+   "SelectionPosition": {
+    "x": 27574.7,
+    "y": 135.4,
+    "z": -19348.6
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "Agrapol Airbase",
+   "DisplayName": "Agrapol Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1463.0,
+   "Center": {
+    "x": -1178.0,
+    "y": 140.0,
+    "z": -26941.0
+   },
+   "SelectionPosition": {
+    "x": -1300.6,
+    "y": 141.5,
+    "z": -26787.9
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Vigil Cay Naval Airbase",
+   "DisplayName": "Vigil Cay Naval Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1332.0,
+   "Center": {
+    "x": -33994.5,
+    "y": 18.4,
+    "z": -12111.0
+   },
+   "SelectionPosition": {
+    "x": -34213.6,
+    "y": 20.0,
+    "z": -12459.1
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "South Boscali General Aviation",
+   "DisplayName": "South Boscali General Aviation",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 900.0,
+   "Center": {
+    "x": -9895.2,
+    "y": 136.6,
+    "z": -6309.6
+   },
+   "SelectionPosition": {
+    "x": -10265.0,
+    "y": 136.4,
+    "z": -6532.1
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": false,
+   "faction": "Boscali",
+   "UniqueName": "Maris Heliport",
+   "DisplayName": "Maris Heliport",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1000.0,
+   "Center": {
+    "x": 6635.4,
+    "y": 17.1,
+    "z": 9529.7
+   },
+   "SelectionPosition": {
+    "x": 6625.8,
+    "y": 43.1,
+    "z": 9571.6
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [
+    {
+     "x": 6590.6,
+     "y": 14.4,
+     "z": 9680.2
+    }
+   ],
+   "ServicePoints": [
+    {
+     "x": 6637.3,
+     "y": 12.3,
+     "z": 9716.0
+    }
+   ],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Overrun",
+   "Faction": "Primeva",
+   "DisplayName": "Take the heliport",
+   "Hidden": true,
+   "Outcomes": [
+    "Say lost",
+    "Primeva wins"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.75,
+   "targetUnits": [
+    "Garrison 1 jp_afv8_dual30",
+    "Garrison 2 AFV8_APC",
+    "Garrison 3 HLT-FT",
+    "Garrison 4 HLT-M"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 14.0
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Hold",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD POINT",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 8600.0,
+      "y": 300.0,
+      "z": 8300.0
+     },
+     "Range": 500.0
+    }
+   ]
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Hold trigger",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End hold",
+    "Spawn owls",
+    "Spawn column",
+    "Say column",
+    "Fight column"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 8600.0,
+      "y": 300.0,
+      "z": 8300.0
+     },
+     "Range": 1500.0
+    }
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Column",
+   "Faction": "Boscali",
+   "DisplayName": "COLUMN",
+   "Hidden": false,
+   "Outcomes": [
+    "End defence",
+    "Say stopped",
+    "Start pause 1"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Column 5 MBT1",
+    "Column 6 Linebreaker_IFV",
+    "Column 7 MBT1",
+    "Column 8 Linebreaker_APC",
+    "Column 9 cwsp_Strela10",
+    "Column 10 jp_lcv25_aa23",
+    "Column 11 Aryx_CRVL_1_Recon"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Pause 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn hunters",
+    "Say hunters",
+    "Fight hunters"
+   ],
+   "seconds": 20.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Hunters",
+   "Faction": "Boscali",
+   "DisplayName": "KIOWA",
+   "Hidden": false,
+   "Outcomes": [
+    "End hunters",
+    "Spawn strip",
+    "Say strip",
+    "Fight strip"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Kiowa 1",
+    "Kiowa 2"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Hunters limit",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End hunters",
+    "Spawn strip",
+    "Say strip",
+    "Fight strip"
+   ],
+   "seconds": 420.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Strip",
+   "Faction": "Boscali",
+   "DisplayName": "DUSTBOWL",
+   "Hidden": false,
+   "Outcomes": [
+    "Start pause 2"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Strip 5 VehicleDepot1",
+    "Strip 6 VehicleDepot1",
+    "Strip 7 ammoDump"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Pause 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn vepr",
+    "Say vepr",
+    "Fight vepr"
+   ],
+   "seconds": 45.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Vepr hunt",
+   "Faction": "Boscali",
+   "DisplayName": "WILD VEPR",
+   "Hidden": false,
+   "Outcomes": [
+    "End vepr",
+    "Say won",
+    "Boscali wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Vepr"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Vepr limit",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End vepr",
+    "Say won",
+    "Boscali wins"
+   ],
+   "seconds": 600.0
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "Hold",
+    "Hold trigger",
+    "Overrun"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say lost",
+   "Message": "The heliport is overrun. Everyone still flying, get out of the valley.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 6.0
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "Armour is forming up on the plateau south-east of us. They want this heliport.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Get airborne and meet Owl flight at the hold point, over the mouth of the valley.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End hold",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Hold"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn owls",
+   "UnitsToSpawn": [
+    "Owl 2",
+    "Owl 3"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn column",
+   "UnitsToSpawn": [
+    "Column 5 MBT1",
+    "Column 6 Linebreaker_IFV",
+    "Column 7 MBT1",
+    "Column 8 Linebreaker_APC",
+    "Column 9 cwsp_Strela10",
+    "Column 10 jp_lcv25_aa23",
+    "Column 11 Aryx_CRVL_1_Recon"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say column",
+   "Message": "Column is moving! Tanks in front, a missile carrier near the back. Stop them on the road.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight column",
+   "objectivesToStart": [
+    "Column"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End defence",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Overrun"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say stopped",
+   "Message": "Column destroyed. The heliport is safe. Rearm if you need to.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start pause 1",
+   "objectivesToStart": [
+    "Pause 1"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn hunters",
+   "UnitsToSpawn": [
+    "Kiowa 1",
+    "Kiowa 2"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say hunters",
+   "Message": "Two helicopters coming up from Dustbowl, looking for you. Kiowas, armed.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight hunters",
+   "objectivesToStart": [
+    "Hunters",
+    "Hunters limit"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End hunters",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Hunters",
+    "Hunters limit"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn strip",
+   "UnitsToSpawn": [
+    "Strip 5 VehicleDepot1",
+    "Strip 6 VehicleDepot1",
+    "Strip 7 ammoDump",
+    "Strip guard 12 cwsp_Shilka",
+    "Strip guard 13 Truck2-MRAP",
+    "Strip guard 14 Truck2-M",
+    "Strip guard 15 Truck2-FT",
+    "Strip guard 16 Linebreaker_IFV",
+    "Strip guard 17 Linebreaker_APC",
+    "Strip guard 18 Emplacement1_23mm",
+    "Strip guard 19 Emplacement1_MANPADS",
+    "Strip guard 20 RadarSAM1"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say strip",
+   "Message": "Now their base, Dustbowl strip. Burn both depots and the ammunition. Stay low.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight strip",
+   "objectivesToStart": [
+    "Strip"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start pause 2",
+   "objectivesToStart": [
+    "Pause 2"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn vepr",
+   "UnitsToSpawn": [
+    "Vepr"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say vepr",
+   "Message": "One more, a big one: SAH-24 Wild Vepr, from the south-east. Don't fly in front of it.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight vepr",
+   "objectivesToStart": [
+    "Vepr hunt",
+    "Vepr limit"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End vepr",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Vepr hunt",
+    "Vepr limit"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say won",
+   "Message": "Dustbowl is closed and the valley is ours. Come home for breakfast.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 6.0
+  }
+ ]
+}

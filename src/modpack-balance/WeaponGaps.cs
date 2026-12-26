@@ -1,0 +1,289 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using NuclearOption.SavedMission;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace ModpackBalance
+{
+    /// <summary>
+    /// Fills the holes in an aircraft's arsenal: real weapons for jets that only had the game's fictional ones, stations
+    /// with almost nothing to choose, racks with confusing names, and a first loadout for a jet that arrives unarmed.
+    /// </summary>
+    internal static class WeaponGaps
+    {
+        /// <summary>
+        /// A real weapon for a jet that hangs its stores straight on the wing. Such a jet's mod cuts the pylon off the game's
+        /// racks and moves the missile up. The new store moves a real missile, from a rack with a pylon, by the same distance.
+        /// </summary>
+        internal sealed class Store
+        {
+            internal readonly string Key;
+            internal readonly string Aircraft;
+
+            /// <summary>The Eroge Weapon Pack's rack that holds the real missile.</summary>
+            internal readonly string Donor;
+
+            /// <summary>The game's rack that the pack made it from. Both missiles touch the same pylon.</summary>
+            internal readonly string Like;
+
+            /// <summary>The jet's own store that its mod made from the game's rack.</summary>
+            internal readonly string Seat;
+
+            internal Store(string key, string aircraft, string donor, string like, string seat)
+            {
+                Key = key;
+                Aircraft = aircraft;
+                Donor = donor;
+                Like = like;
+                Seat = seat;
+            }
+        }
+
+        /// <summary>Each is offered on every station that offers its <see cref="Store.Seat"/>.</summary>
+        internal static readonly Store[] Stores =
+        {
+            new Store("mpb_f16xl_aim9x", "F16XL", "EWP_AIM9X", "AAM1_single", "F16XL_S_AAM1_single"),
+            new Store("mpb_f16xl_aim120d", "F16XL", "EWP_AIM120D", "AAM2_single", "F16XL_S_AAM2_single"),
+            new Store("mpb_f16xl_agm88g", "F16XL", "EWP_AGM88G", "ARM1_single", "F16XL_S_ARM1_single"),
+            new Store("mpb_f16xl_gbu12", "F16XL", "EWP_GBU12", "bomb_250_single", "F16XL_S_bomb_250_single"),
+            new Store("mpb_f16xl_gbu54", "F16XL", "EWP_GBU54BUSAF", "bomb_250_glide_single", "F16XL_S_bomb_250_glide_single"),
+            new Store("mpb_asfx_aam3", "ASFX_ShindenII", "EWP_AAM3", "AAM1_single", "ASFX_W_MMR_S3"),
+            new Store("mpb_asfx_aam4", "ASFX_ShindenII", "EWP_AAM4", "AAM2_single", "ASFX_W_AAM29"),
+            new Store("mpb_asfx_asm2", "ASFX_ShindenII", "EWP_ASM2", "AShM1_single", "ASFX_W_AShM300"),
+            new Store("mpb_asfx_gbu54", "ASFX_ShindenII", "EWP_GBU54BUSAF", "bomb_250_glide_single", "ASFX_W_PAB250LR")
+        };
+
+        /// <summary>
+        /// Stations that offered too little, and stores of the same aircraft that fit there too. The Rafale's centreline had
+        /// fuel tanks and ballistic missiles. Everything here is shorter and lighter than those.
+        /// </summary>
+        internal static readonly (string Aircraft, string Station, string[] Keys)[] Shared =
+        {
+            ("RafaleM_AC8", "Centerline", new[]
+            {
+                "RafaleM_S_AShM1_single", "RafaleM_S_AShM2_single", "RafaleM_S_AGM_heavy_single", "RafaleM_S_bomb_500_single", "RafaleM_S_bomb_500_glide_single"
+            })
+        };
+
+        /// <summary>Rack names that say little or differ from the same weapon elsewhere. The key is the rack's.</summary>
+        internal static readonly Dictionary<string, string> Names = new Dictionary<string, string>
+        {
+            ["Su33_nuclearBomb1_external"] = "GPO-N (1.5kt)",
+            ["MiG31B_S_nuclearBomb1_external"] = "GPO-N (1.5kt)",
+            ["XFA33B_M_AIR2"] = "AIR-2 Genie",
+            ["jf17_yan1_quad"] = "yan-1 Escort Missile x4"
+        };
+
+        /// <summary>
+        /// Units whose name is wrong or unclear. The two destroyers have each other's name: the Eroge pack's own code calls
+        /// Project956EM_DD the Ningbo, which is a 956EM.
+        /// </summary>
+        internal static readonly Dictionary<string, string> UnitNames = new Dictionary<string, string>
+        {
+            ["Project956EM_DD"] = "Type 956EM Class Destroyer",
+            ["Project956E_DD"] = "Type 956E Class Destroyer",
+            ["ka50_blackshark"] = "Ka-50 Black Shark"
+        };
+
+        private const string OldRack = "LEGACY: ";
+
+        /// <summary>
+        /// The loadout a new pilot finds, for aircraft whose mod left it empty: per station the first of these weapons that
+        /// it offers. The J-36 stays stealthy with its bays only.
+        /// </summary>
+        internal static readonly Dictionary<string, (string Station, string[] Weapons)[]> FirstLoadout = new Dictionary<string, (string, string[])[]>
+        {
+            ["Eroge_J36_Yulong"] = new[]
+            {
+                ("main bay", new[] { "PL-15E", "PL-16E", "PL-17E", "AAM-29 Scythe" }),
+                ("side bay", new[] { "PL-10", "IRM-S2", "MMR-S3" })
+            }
+        };
+
+        private static readonly AccessTools.FieldRef<MountedMissile, MountedMissile.RailDirection> RailDirection =
+            AccessTools.FieldRefAccess<MountedMissile, MountedMissile.RailDirection>("railDirection");
+        private static readonly AccessTools.FieldRef<MountedMissile, float> RailLength = AccessTools.FieldRefAccess<MountedMissile, float>("railLength");
+        private static readonly AccessTools.FieldRef<MountedMissile, float> RailSpeed = AccessTools.FieldRefAccess<MountedMissile, float>("railSpeed");
+        private static readonly AccessTools.FieldRef<MountedMissile, float> RailDelay = AccessTools.FieldRefAccess<MountedMissile, float>("railDelay");
+
+        private static GameObject holder;
+
+        /// <summary>
+        /// Adds what is missing and returns how many options that were. Safe to repeat: mods finish their aircraft at
+        /// different times while the game loads.
+        /// </summary>
+        internal static int AddOptions(Encyclopedia book)
+        {
+            if (Encyclopedia.WeaponLookup == null || book.IndexLookup == null) return 0;
+            int added = 0;
+            foreach (Store store in Stores)
+                foreach (HardpointSet station in Stations(book, store.Aircraft).Where(station => Offers(station, store.Seat) && !Offers(station, store.Key)))
+                {
+                    WeaponMount mount = Find(book, store);
+                    if (mount == null) break;
+                    station.weaponOptions.Add(mount);
+                    added++;
+                }
+            foreach (var gap in Shared)
+                foreach (HardpointSet station in Stations(book, gap.Aircraft).Where(station => station.name == gap.Station))
+                    foreach (string key in gap.Keys.Where(key => !Offers(station, key)))
+                    {
+                        if (!Encyclopedia.WeaponLookup.TryGetValue(key, out WeaponMount mount) || mount == null) continue;
+                        station.weaponOptions.Add(mount);
+                        added++;
+                    }
+            return added;
+        }
+
+        /// <summary>Gives racks and units clear names and returns how many changed.</summary>
+        internal static int ClearNames(Encyclopedia book)
+        {
+            int changed = 0;
+            foreach (WeaponMount mount in book.weaponMounts.Where(mount => mount != null && mount.jsonKey != null && mount.mountName != null))
+            {
+                string name = Names.TryGetValue(mount.jsonKey, out string better) ? better
+                    : mount.mountName.StartsWith(OldRack, StringComparison.Ordinal) ? mount.mountName.Substring(OldRack.Length) : mount.mountName;
+                if (name == mount.mountName) continue;
+                mount.mountName = name;
+                changed++;
+            }
+            foreach (UnitDefinition unit in book.aircraft.Cast<UnitDefinition>().Concat(book.ships).Where(unit => unit != null && unit.jsonKey != null))
+            {
+                if (!UnitNames.TryGetValue(unit.jsonKey, out string name) || name == unit.unitName) continue;
+                unit.unitName = name;
+                changed++;
+            }
+            return changed;
+        }
+
+        /// <summary>Fills the loadouts in <see cref="FirstLoadout"/> that are still empty, and names the aircraft it armed.</summary>
+        internal static List<string> FillLoadouts(Encyclopedia book)
+        {
+            var armed = new List<string>();
+            foreach (AircraftDefinition definition in book.aircraft.Where(a => a != null && a.jsonKey != null && a.aircraftParameters != null))
+            {
+                AircraftParameters parameters = definition.aircraftParameters;
+                if (!FirstLoadout.TryGetValue(definition.jsonKey, out var wanted)) continue;
+                HardpointSet[] stations = Stations(book, definition.jsonKey);
+                if (HasWeapon(parameters.DefaultPlayerLoadout) && parameters.DefaultPlayerLoadout.mounts.Count == stations.Length) continue;
+                // The J-36's mod shares these settings with the Ifrit until its rank is set.
+                if (book.aircraft.Any(other => other != null && other != definition && other.aircraftParameters == parameters)) continue;
+                List<Loadout.Mount> mounts = stations.Select(station => new Loadout.Mount(Pick(station, wanted))).ToList();
+                if (mounts.All(mount => mount.WeaponMount == null)) continue; // the bays are filled later while the game loads
+                parameters.DefaultPlayerLoadout = ReadyLoadouts.Copyable(new Loadout(mounts));
+                armed.Add(definition.unitName);
+            }
+            return armed;
+        }
+
+        /// <summary>An older rack of a weapon that the aircraft also has on newer ones, such as the Centurion's 60 nuclear bombs.</summary>
+        internal static bool IsOldRack(WeaponMount mount)
+        {
+            return mount.jsonKey != null && mount.jsonKey.Contains("legacy_");
+        }
+
+        internal static bool HasWeapon(Loadout loadout)
+        {
+            return loadout != null && loadout.mounts.Any(mount => mount.WeaponMount != null);
+        }
+
+        private static WeaponMount Pick(HardpointSet station, (string Station, string[] Weapons)[] wanted)
+        {
+            string[] weapons = wanted.Where(entry => station.name != null && station.name.EndsWith(entry.Station, StringComparison.Ordinal)).Select(entry => entry.Weapons).FirstOrDefault();
+            if (weapons == null || station.weaponOptions == null) return null;
+            return weapons.Select(weapon => station.weaponOptions.FirstOrDefault(mount => mount != null && mount.info != null && Loadouts.BaseName(mount.info.weaponName) == weapon))
+                .FirstOrDefault(mount => mount != null);
+        }
+
+        private static HardpointSet[] Stations(Encyclopedia book, string key)
+        {
+            AircraftDefinition definition = book.aircraft.FirstOrDefault(a => a != null && a.jsonKey == key);
+            if (definition == null || definition.unitPrefab == null || !definition.unitPrefab.TryGetComponent(out Aircraft aircraft) || aircraft.weaponManager == null) return Array.Empty<HardpointSet>();
+            return aircraft.weaponManager.hardpointSets;
+        }
+
+        private static bool Offers(HardpointSet station, string key)
+        {
+            return station?.weaponOptions != null && station.weaponOptions.Any(mount => mount != null && mount.jsonKey == key);
+        }
+
+        private static WeaponMount Find(Encyclopedia book, Store store)
+        {
+            if (Encyclopedia.WeaponLookup.TryGetValue(store.Key, out WeaponMount known) && known != null) return known;
+            WeaponMount donor = Rack(store.Donor), like = Rack(store.Like), seat = Rack(store.Seat);
+            if (donor == null || like == null || seat == null) return null;
+            WeaponMount mount = Build(store.Key, donor, like, seat);
+            if (mount == null) return null;
+            book.weaponMounts.Add(mount);
+            Encyclopedia.WeaponLookup.Add(store.Key, mount);
+            // Saved games and other players name a weapon by its place in this list.
+            ((INetworkDefinition)mount).LookupIndex = book.IndexLookup.Count;
+            book.IndexLookup.Add(mount);
+            return mount;
+        }
+
+        private static WeaponMount Rack(string key)
+        {
+            return Encyclopedia.WeaponLookup.TryGetValue(key, out WeaponMount mount) && mount != null && mount.prefab != null ? mount : null;
+        }
+
+        private static WeaponMount Build(string key, WeaponMount donor, WeaponMount like, WeaponMount seat)
+        {
+            MountedMissile real = Missile(donor), stock = Missile(like), own = Missile(seat);
+            if (real == null || real.info == null || stock == null || own == null) return null;
+            if (holder == null)
+            {
+                // Switched off, so that the stores in it stay parts to copy and never act as weapons themselves.
+                holder = new GameObject("ModpackBalance stores");
+                holder.SetActive(false);
+                Object.DontDestroyOnLoad(holder);
+            }
+            var body = new GameObject(key);
+            body.transform.SetParent(holder.transform, false);
+            GameObject copy = Object.Instantiate(real.gameObject, body.transform, false);
+            copy.name = key + "_store";
+            copy.transform.localRotation = Turn(donor, real);
+            copy.transform.localPosition = Seated(Place(donor, real), Place(like, stock), Place(seat, own));
+            MountedMissile mounted = copy.GetComponent<MountedMissile>();
+            mounted.info = real.info;
+            mounted.ammo = 1;
+            RailDirection(mounted) = RailDirection(own);
+            RailLength(mounted) = RailLength(own);
+            RailSpeed(mounted) = RailSpeed(own);
+            RailDelay(mounted) = RailDelay(own);
+
+            // The jet's own store brings the flags, and the drag and weight of a store without a pylon.
+            WeaponMount mount = Object.Instantiate(seat);
+            mount.name = mount.jsonKey = key;
+            mount.prefab = body;
+            mount.info = real.info;
+            mount.ammo = 1;
+            mount.Initialize(); // names it and works out its weight
+            return mount;
+        }
+
+        /// <summary>Where the real missile goes: as far from the jet's own missile as it was from the game's.</summary>
+        internal static Vector3 Seated(Vector3 real, Vector3 stock, Vector3 own)
+        {
+            return own + (real - stock);
+        }
+
+        private static MountedMissile Missile(WeaponMount mount)
+        {
+            return mount.prefab.GetComponentInChildren<MountedMissile>(true);
+        }
+
+        private static Vector3 Place(WeaponMount mount, MountedMissile missile)
+        {
+            return mount.prefab.transform.InverseTransformPoint(missile.transform.position);
+        }
+
+        private static Quaternion Turn(WeaponMount mount, MountedMissile missile)
+        {
+            return Quaternion.Inverse(mount.prefab.transform.rotation) * missile.transform.rotation;
+        }
+    }
+}

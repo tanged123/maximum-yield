@@ -1,0 +1,125 @@
+// Runs the plugin on the game's real unit list outside the game. run.sh stubs Unity's native calls first.
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.Serialization;
+using HarmonyLib;
+using System.Collections.Generic;
+using UnityEngine;
+using VanillaMarkers;
+
+internal static class Check
+{
+    private static int failures;
+
+    private static int Main(string[] folders)
+    {
+        AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+        {
+            string name = new AssemblyName(e.Name).Name;
+            return AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == name)
+                ?? folders.Select(f => Path.GetFullPath(Path.Combine(f, name + ".dll"))).Where(File.Exists).Select(Assembly.LoadFrom).FirstOrDefault();
+        };
+        Run();
+        Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
+        return failures == 0 ? 0 : 1;
+    }
+
+    private static void That(bool ok, string what)
+    {
+        Console.WriteLine((ok ? "ok    " : "FAIL  ") + what);
+        if (!ok) failures++;
+    }
+
+    private static readonly Dictionary<Sprite, string> names = new Dictionary<Sprite, string>();
+    private static readonly List<UnitDefinition> boats = new List<UnitDefinition>(), carriers = new List<UnitDefinition>();
+    private static AircraftDefinition j20, boat;
+
+    /// <summary>Many mods do this: they add their aircraft once the game has loaded its list.</summary>
+    private static void AddLate(Encyclopedia __instance)
+    {
+        __instance.aircraft.Add(j20);
+        __instance.aircraft.Add(boat);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Run()
+    {
+        Markers.NameOf = sprite => names[sprite];
+        Markers.IsSubmarine = boats.Contains;
+        Markers.HasAirbase = carriers.Contains;
+
+        Sprite plane = Picture("hudIcon_aircraft"), shipFriend = Picture("hudIcon_ship_friendly"), shipEnemy = Picture("hudIcon_ship_hostile"),
+            deckFriend = Picture("hudIcon_carrier_friendly"), deckEnemy = Picture("hudIcon_carrier_hostile"), missile = Picture("hudIcon_missile"),
+            samFriend = Picture("hudIcon_sam_friendly"), samEnemy = Picture("hudIcon_sam_hostile"),
+            truck = Picture("mapIcon_vehicle"), rocket = Picture("incomingMissile"), outline = Picture("J20_Icon"), own = Picture("somebody's drawing");
+
+        // Buildings are the one kind that the game can list without a prefab, so they carry its pictures here.
+        var book = New<Encyclopedia>();
+        foreach (FieldInfo list in typeof(Encyclopedia).GetFields().Where(f => !f.IsStatic && typeof(System.Collections.IList).IsAssignableFrom(f.FieldType)))
+            list.SetValue(book, Activator.CreateInstance(list.FieldType));
+        int n = 0;
+        foreach (Sprite[] p in new[] { new[] { plane, plane, truck }, new[] { shipFriend, shipEnemy, rocket }, new[] { deckFriend, deckEnemy, null }, new[] { missile, missile, null }, new[] { samFriend, samEnemy, null } })
+            book.buildings.Add(Unit<BuildingDefinition>("vanilla" + n++, p[0], p[1], p[2]));
+        j20 = Unit<AircraftDefinition>("J-20A", outline, outline, outline);
+        boat = Unit<AircraftDefinition>("Borei", own, own, own);
+        boats.Add(boat);
+
+        var harmony = new Harmony("check");
+        MethodInfo load = AccessTools.Method(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes);
+        harmony.Patch(load, postfix: new HarmonyMethod(typeof(Check), nameof(AddLate)));
+        Plugin.Install(harmony);
+        load.Invoke(book, null);
+
+        That(j20.friendlyIcon == plane && j20.hostileIcon == plane, "the J-20 gets the game's aircraft marker");
+        That(j20.mapIcon == outline, "and keeps its outline on the map");
+        That(boat.friendlyIcon == shipFriend && boat.hostileIcon == shipEnemy, "a submarine gets the ship markers");
+        That(book.buildings[0].friendlyIcon == plane && book.buildings[4].hostileIcon == samEnemy, "the game's own units stay as they are");
+
+        var flying = Unit<ShipDefinition>("Aigaion", own, own, own);
+        carriers.Add(flying);
+        That(Markers.Apply(flying) && flying.friendlyIcon == deckFriend && flying.hostileIcon == deckEnemy, "a flying carrier gets the carrier markers");
+        That(!Markers.Apply(flying), "a second look changes nothing");
+
+        var bomb = Unit<MissileDefinition>("Bomb", own, own, own);
+        That(Markers.Apply(bomb) && bomb.hostileIcon == missile && bomb.mapIcon == rocket && bomb.iconSize == 0.5f, "a missile gets the missile pictures at their size");
+
+        var launcher = Unit<VehicleDefinition>("Launcher", own, samEnemy, own);
+        launcher.code = "SAM R";
+        That(Markers.Apply(launcher) && launcher.friendlyIcon == samFriend && launcher.hostileIcon == samEnemy && launcher.mapIcon == truck, "a launcher gets the launcher marker");
+
+        var copy = Unit<VehicleDefinition>("Copy", Picture("hudIcon_sam_friendly"), samEnemy, truck);
+        copy.code = "MBT";
+        That(Markers.Apply(copy) && copy.friendlyIcon == samFriend, "a mod's copy of a marker is swapped for the same one of the game");
+
+        var tent = Unit<BuildingDefinition>("Tent", shipFriend, shipEnemy, own);
+        That(Markers.Apply(tent) && tent.mapIcon == null, "a building becomes a rectangle on the map");
+        That(!Markers.Apply(Unit<BuildingDefinition>("Rock", null, null, null)), "a unit without a picture stays without");
+        That(!Markers.Apply(null), "no unit does no harm");
+
+        var tank = Unit<VehicleDefinition>("Tank", own, own, truck);
+        tank.code = "MBT";
+        That(!Markers.Apply(tank) && tank.friendlyIcon == own, "a marker that the game no longer has leaves the unit alone");
+    }
+
+    private static T New<T>() => (T)FormatterServices.GetUninitializedObject(typeof(T));
+
+    private static Sprite Picture(string name)
+    {
+        var sprite = New<Sprite>();
+        names[sprite] = name;
+        return sprite;
+    }
+
+    private static T Unit<T>(string name, Sprite friendly, Sprite hostile, Sprite map) where T : UnitDefinition
+    {
+        var unit = New<T>();
+        unit.jsonKey = unit.unitName = name;
+        unit.friendlyIcon = friendly;
+        unit.hostileIcon = hostile;
+        unit.mapIcon = map;
+        return unit;
+    }
+}

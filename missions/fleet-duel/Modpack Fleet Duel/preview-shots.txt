@@ -1,0 +1,5 @@
+# unit | degrees clockwise from its nose | camera angle above it | distance in unit lengths
+BDFS Missouri | 35 | 7 | 1.3
+PNS Yamato | 330 | 7 | 1.3
+BDFS Resolute | 140 | 14 | 1.4
+PNS Taihang | 40 | 12 | 1.4

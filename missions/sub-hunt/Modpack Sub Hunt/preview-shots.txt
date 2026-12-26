@@ -1,0 +1,5 @@
+# unit | degrees clockwise from its nose | camera angle above it | distance in unit lengths
+Akula | 40 | 10 | 1.4
+Borei | 40 | 10 | 1.4
+Atlas | 35 | 8 | 1.4
+Corvette | 35 | 8 | 1.5

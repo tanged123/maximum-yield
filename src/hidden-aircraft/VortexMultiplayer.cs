@@ -1,0 +1,87 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Security.Cryptography;
+using System.Text;
+using HarmonyLib;
+
+namespace HiddenAircraft;
+
+/// <summary>
+/// The Vortex mod only starts multiplayer when all its variants are there, and only lets players meet whose fingerprints
+/// match. A fingerprint covers every aircraft, weapon and mod with its version. Here a variant that was left out no longer
+/// stops it, and the names of the ones left out go into the fingerprint, so only players who left out the same can meet.
+/// </summary>
+internal static class VortexMultiplayer
+{
+    private const string Space = "Japensou.NuclearOption.VortexConventional.";
+    private const int VariantsAskedFor = 7;
+
+    /// <summary>Returns what went wrong, or null. When something did, the Vortex mod's own check is as it was.</summary>
+    internal static string Install(Harmony harmony, Assembly mod)
+    {
+        MethodInfo create = AccessTools.DeclaredMethod(mod.GetType(Space + "Fs20NetworkSignature"), "Create");
+        MethodInfo include = AccessTools.DeclaredMethod(mod.GetType("Fs20ENetwork"), "IncludeAircraftContract", new[] { typeof(byte[]), typeof(string), typeof(int) });
+        MethodInfo refuse = AccessTools.DeclaredMethod(mod.GetType(Space + "Fs20Multiplayer"), "ShowCheckFailure", new[] { typeof(int), typeof(string) });
+        if (create == null || include == null || refuse == null) return "multiplayer needs Skip Hidden Variants off, as the mod's multiplayer check has changed";
+
+        HarmonyMethod Mine(string name) => new HarmonyMethod(typeof(VortexMultiplayer), name);
+        // First the explanations, so that they are there even if the rest doesn't fit.
+        harmony.Patch(create, finalizer: Mine(nameof(Explain)));
+        harmony.Patch(refuse, prefix: Mine(nameof(ExplainMismatch)));
+        try { harmony.Patch(create, transpiler: Mine(nameof(AllowSkipped)), postfix: Mine(nameof(AddSkipped))); }
+        catch (Exception e) { return "multiplayer needs Skip Hidden Variants off: " + (e.InnerException ?? e).Message; }
+        harmony.Patch(include, prefix: Mine(nameof(LeaveOut)));
+        return null;
+    }
+
+    private static IEnumerable<CodeInstruction> AllowSkipped(IEnumerable<CodeInstruction> instructions)
+    {
+        MethodInfo contains = AccessTools.Method(typeof(Dictionary<string, UnitDefinition>), nameof(Dictionary<string, UnitDefinition>.ContainsKey));
+        MethodInfo mine = AccessTools.Method(typeof(VortexMultiplayer), nameof(ThereOrSkipped));
+        List<CodeInstruction> code = instructions.ToList();
+        int found = 0;
+        foreach (CodeInstruction instruction in code)
+        {
+            if (!instruction.Calls(contains)) continue;
+            instruction.opcode = OpCodes.Call;
+            instruction.operand = mine;
+            found++;
+        }
+        if (found != VariantsAskedFor) throw new InvalidOperationException($"it asks for {found} variants, not {VariantsAskedFor}");
+        return code;
+    }
+
+    private static bool ThereOrSkipped(Dictionary<string, UnitDefinition> units, string key) => units.ContainsKey(key) || VortexVariants.IsSkipped(key);
+
+    /// <summary>The FS-20EX has a part of its own in the fingerprint, which can't be made without it.</summary>
+    private static bool LeaveOut(byte[] __0, string __1, ref byte[] __result)
+    {
+        if (!VortexVariants.IsSkipped(__1)) return true;
+        __result = __0;
+        return false;
+    }
+
+    private static void AddSkipped(ref byte[] __result)
+    {
+        if (__result == null || VortexVariants.Skipped.Count == 0) return;
+        byte[] names = Encoding.UTF8.GetBytes("variants left out:" + string.Join(",", VortexVariants.Skipped));
+        using SHA256 hash = SHA256.Create();
+        __result = hash.ComputeHash(__result.Concat(names).ToArray());
+    }
+
+    /// <summary>The Vortex mod shows this message in a box when hosting or joining fails.</summary>
+    private static Exception Explain(Exception __exception) =>
+        __exception == null || VortexVariants.Skipped.Count == 0 ? __exception : new InvalidOperationException(
+            __exception.Message + "\nThis pack doesn't load the FS-20 variants you have hidden. If that is the reason, turn off \"Skip Hidden Variants\" "
+            + "in the Hidden Aircraft settings, restart the game and try again.", __exception);
+
+    private static void ExplainMismatch(ref string __1)
+    {
+        if (VortexVariants.Skipped.Count > 0)
+            __1 += "\nThis pack doesn't load the FS-20 variants you have hidden. The host and every player need the same ones hidden and the same "
+                + "\"Skip Hidden Variants\" in the Hidden Aircraft settings. Restart the game after changing it.";
+    }
+}

@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that everything here may be public
+        run: python3 tests/check_public.py
+      - name: Check the missions
+        run: python3 tests/check_mission.py
+      - name: Check that the pack guide matches the balance tables
+        run: python3 tools/pack-guide/build.py --check
+      - name: Check the named ace squadrons
+        run: python3 src/ace-tiers/check/squadrons.py
+      - name: Check the rules for ace tiers
+        run: dotnet run --project src/ace-tiers/check/rules
+      - name: Check which aircraft fit which airbase
+        run: dotnet run --project src/airfield-limits/check/rules
+      - name: Check the rules for unit markers
+        run: dotnet run --project src/vanilla-markers/check/rules
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # The patching library's helper file doesn't load on the Linux runner.
+      - name: Check the frame timer
+        run: dotnet run --project src/smooth-frames/check

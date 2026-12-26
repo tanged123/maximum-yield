@@ -1,0 +1,2817 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Terrain_naval"
+ },
+ "missionSettings": {
+  "description": "Two carrier groups, three islands between them, and nobody is going home early.\u000b\u000bTake Hogshead, Feldspar and Bifurca, and sink Primeva's carrier Taihang off Harmony Sands. The order is up to you. Destroy most of an island's garrison and our marines land and take the airbase, which you can then fly from.\u000b\u000bBoth sides launch aircraft all the time: a few light ones at first, more and heavier ones with every island. Bomb the factories at Harmony Sands and fewer of theirs come back.\u000b\u000bIf our carrier Resolute sinks, the war is lost. Land-based jets such as the F-16M can't use it, so find those at our airfields. You start with eleven types of aircraft and earn better ones, up to three superplanes. You can fly again after being shot down.",
+  "allowEventContent": false,
+  "Tags": [],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 3,
+  "rankMultiplier": 1.5,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 10000.0,
+  "strategicEscalationThreshold": 10000.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": 51400.0,
+     "y": 130.0,
+     "z": 36900.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.5,
+     "z": 0.0,
+     "w": -0.866025
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 7.5,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.3,
+  "cloudAltitude": 2400.0,
+  "windSpeed": 3.0,
+  "windTurbulence": 0.0,
+  "windHeading": 90.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [
+  {
+   "type": "Eroge_J36_Yulong",
+   "faction": "Primeva",
+   "UniqueName": "Yulong 1",
+   "globalPosition": {
+    "x": 20000.0,
+    "y": 6000.0,
+    "z": 45000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.788011,
+    "z": 0.0,
+    "w": 0.615661
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.2,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "Eroge_J36_Yulong",
+   "faction": "Primeva",
+   "UniqueName": "Yulong 2",
+   "globalPosition": {
+    "x": 20000.0,
+    "y": 6200.0,
+    "z": 47000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.788011,
+    "z": 0.0,
+    "w": 0.615661
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.2,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  }
+ ],
+ "vehicles": [
+  {
+   "type": "AFV8_SAM",
+   "faction": "Boscali",
+   "UniqueName": "Opal guard 1",
+   "globalPosition": {
+    "x": 41894.5,
+    "y": 11.5,
+    "z": -948.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "SPAAG1",
+   "faction": "Boscali",
+   "UniqueName": "Opal guard 2",
+   "globalPosition": {
+    "x": 41553.3,
+    "y": 10.6,
+    "z": -1047.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.66262,
+    "z": 0.0,
+    "w": -0.748956
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "RadarSAM1",
+   "faction": "Primeva",
+   "UniqueName": "Hogshead garrison 1",
+   "globalPosition": {
+    "x": -13042.0,
+    "y": 11.5,
+    "z": 31105.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.224951,
+    "z": 0.0,
+    "w": 0.97437
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_SAM",
+   "faction": "Primeva",
+   "UniqueName": "Hogshead garrison 2",
+   "globalPosition": {
+    "x": -13629.0,
+    "y": 11.2,
+    "z": 30069.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.96363,
+    "z": 0.0,
+    "w": 0.267238
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "SPAAG2",
+   "faction": "Primeva",
+   "UniqueName": "Hogshead garrison 3",
+   "globalPosition": {
+    "x": -13894.0,
+    "y": 11.3,
+    "z": 30639.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.766044,
+    "z": 0.0,
+    "w": 0.642788
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Aryx_ADLT_01",
+   "faction": "Primeva",
+   "UniqueName": "Hogshead garrison 4",
+   "globalPosition": {
+    "x": -13300.0,
+    "y": 11.8,
+    "z": 31415.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.965926,
+    "z": 0.0,
+    "w": -0.258819
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "MBT",
+   "faction": "Boscali",
+   "UniqueName": "Hogshead marines 1",
+   "globalPosition": {
+    "x": -13453.0,
+    "y": 12.4,
+    "z": 30824.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.669131,
+    "z": 0.0,
+    "w": -0.743145
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 10
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "Hogshead marines 2",
+   "globalPosition": {
+    "x": -13446.0,
+    "y": 12.3,
+    "z": 30760.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.5,
+    "z": 0.0,
+    "w": 0.866025
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 10
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_SAM",
+   "faction": "Boscali",
+   "UniqueName": "Hogshead marines 3",
+   "globalPosition": {
+    "x": -13474.0,
+    "y": 12.6,
+    "z": 30860.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.636078,
+    "z": 0.0,
+    "w": 0.771625
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 10
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "cwsp_Osa",
+   "faction": "Primeva",
+   "UniqueName": "Feldspar garrison 1",
+   "globalPosition": {
+    "x": 3570.0,
+    "y": 10.0,
+    "z": 4633.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.5,
+    "z": 0.0,
+    "w": 0.866025
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "RadarSAM1",
+   "faction": "Primeva",
+   "UniqueName": "Feldspar garrison 2",
+   "globalPosition": {
+    "x": 1841.0,
+    "y": 10.8,
+    "z": 3588.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.798636,
+    "z": 0.0,
+    "w": 0.601815
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Aryx_ADLT_01",
+   "faction": "Primeva",
+   "UniqueName": "Feldspar garrison 3",
+   "globalPosition": {
+    "x": 3453.0,
+    "y": 9.9,
+    "z": 4439.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.5,
+    "z": 0.0,
+    "w": 0.866025
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "MBT",
+   "faction": "Boscali",
+   "UniqueName": "Feldspar marines 1",
+   "globalPosition": {
+    "x": 978.0,
+    "y": 9.5,
+    "z": 4339.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.5,
+    "z": 0.0,
+    "w": 0.866025
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 10
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "Feldspar marines 2",
+   "globalPosition": {
+    "x": 925.0,
+    "y": 9.4,
+    "z": 4429.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.5,
+    "z": 0.0,
+    "w": 0.866025
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 10
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Aryx_CRVL_1_Recon",
+   "faction": "Boscali",
+   "UniqueName": "Feldspar marines 3",
+   "globalPosition": {
+    "x": 1015.0,
+    "y": 9.0,
+    "z": 4284.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.5,
+    "z": 0.0,
+    "w": 0.866025
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 10
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "jp_afv8_madgms",
+   "faction": "Boscali",
+   "UniqueName": "Feldspar marines 4",
+   "globalPosition": {
+    "x": 1088.0,
+    "y": 9.9,
+    "z": 4158.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.5,
+    "z": 0.0,
+    "w": 0.866025
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 10
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "cwsp_Buk",
+   "faction": "Primeva",
+   "UniqueName": "Bifurca garrison 1",
+   "globalPosition": {
+    "x": -38203.0,
+    "y": 14.9,
+    "z": 11262.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.67559,
+    "z": 0.0,
+    "w": 0.737277
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "SPAAG2",
+   "faction": "Primeva",
+   "UniqueName": "Bifurca garrison 2",
+   "globalPosition": {
+    "x": -38055.0,
+    "y": 14.1,
+    "z": 11084.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.66262,
+    "z": 0.0,
+    "w": 0.748956
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "jp_linebreaker_sam_t",
+   "faction": "Primeva",
+   "UniqueName": "Bifurca garrison 3",
+   "globalPosition": {
+    "x": -38285.0,
+    "y": 17.3,
+    "z": 11377.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.92388,
+    "z": 0.0,
+    "w": 0.382683
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "MBT",
+   "faction": "Boscali",
+   "UniqueName": "Bifurca marines 1",
+   "globalPosition": {
+    "x": -38010.0,
+    "y": 14.0,
+    "z": 11291.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.997564,
+    "z": 0.0,
+    "w": 0.069756
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 10
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "Bifurca marines 2",
+   "globalPosition": {
+    "x": -38157.0,
+    "y": 14.3,
+    "z": 11290.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 10
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "jp_afv8_madgms",
+   "faction": "Boscali",
+   "UniqueName": "Bifurca marines 3",
+   "globalPosition": {
+    "x": -37384.0,
+    "y": 13.4,
+    "z": 11433.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.382683,
+    "z": 0.0,
+    "w": -0.92388
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 10
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  }
+ ],
+ "ships": [
+  {
+   "type": "Aryx_Supercarrier1",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Resolute",
+   "globalPosition": {
+    "x": 50828.0,
+    "y": 8.8,
+    "z": 37408.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.788011,
+    "z": 0.0,
+    "w": -0.615661
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Ticonderoga_CG",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Ticonderoga",
+   "globalPosition": {
+    "x": 49428.0,
+    "y": 10.2,
+    "z": 37065.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.782608,
+    "z": 0.0,
+    "w": -0.622515
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Gravely_DD",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Gravely",
+   "globalPosition": {
+    "x": 51694.0,
+    "y": 8.8,
+    "z": 38025.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.777146,
+    "z": 0.0,
+    "w": -0.62932
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Constellation_FFG",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Constellation",
+   "globalPosition": {
+    "x": 51961.0,
+    "y": 6.7,
+    "z": 37312.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": -0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Reasonix_Carrier004_Graybox",
+   "faction": "Primeva",
+   "UniqueName": "PNS Taihang",
+   "globalPosition": {
+    "x": -63686.0,
+    "y": 8.8,
+    "z": 35711.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.819152,
+    "z": 0.0,
+    "w": 0.573576
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Type055_DD",
+   "faction": "Primeva",
+   "UniqueName": "PNS Nanchang",
+   "globalPosition": {
+    "x": -62792.0,
+    "y": 8.4,
+    "z": 35391.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.814116,
+    "z": 0.0,
+    "w": 0.580703
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Type052D_DD",
+   "faction": "Primeva",
+   "UniqueName": "PNS Kunming",
+   "globalPosition": {
+    "x": -63833.0,
+    "y": 7.3,
+    "z": 34954.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.829038,
+    "z": 0.0,
+    "w": 0.559193
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Type054B_FFG",
+   "faction": "Primeva",
+   "UniqueName": "PNS Luohe",
+   "globalPosition": {
+    "x": -64753.0,
+    "y": 6.6,
+    "z": 36529.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.829038,
+    "z": 0.0,
+    "w": 0.559193
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Type056A_Corvette",
+   "faction": "Primeva",
+   "UniqueName": "Hogshead corvette",
+   "globalPosition": {
+    "x": -16225.0,
+    "y": 4.0,
+    "z": 30970.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.945519,
+    "z": 0.0,
+    "w": 0.325568
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Type056A_Corvette",
+   "faction": "Primeva",
+   "UniqueName": "Bifurca corvette",
+   "globalPosition": {
+    "x": -38505.0,
+    "y": 4.0,
+    "z": 14509.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.325568,
+    "z": 0.0,
+    "w": 0.945519
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Type022E_PB",
+   "faction": "Primeva",
+   "UniqueName": "Bifurca missile boat",
+   "globalPosition": {
+    "x": -37826.0,
+    "y": 1.4,
+    "z": 6946.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.608761,
+    "z": 0.0,
+    "w": 0.793353
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  }
+ ],
+ "buildings": [
+  {
+   "type": "factory_large",
+   "faction": "Boscali",
+   "UniqueName": "Boscali factory 1",
+   "globalPosition": {
+    "x": 69203.2,
+    "y": 20.5,
+    "z": 26810.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.53509,
+    "z": 0.0,
+    "w": 0.844795
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "Fighter1",
+    "productionTime": 300.0
+   }
+  },
+  {
+   "type": "factory_large",
+   "faction": "Boscali",
+   "UniqueName": "Boscali factory 2",
+   "globalPosition": {
+    "x": 69430.0,
+    "y": 20.7,
+    "z": 26853.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.21644,
+    "z": 0.0,
+    "w": -0.976296
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "CAS1",
+    "productionTime": 300.0
+   }
+  },
+  {
+   "type": "factory_large",
+   "faction": "Boscali",
+   "UniqueName": "Boscali factory 3",
+   "globalPosition": {
+    "x": 68988.4,
+    "y": 20.5,
+    "z": 26886.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.542442,
+    "z": 0.0,
+    "w": 0.840094
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "SmallFighter1",
+    "productionTime": 300.0
+   }
+  },
+  {
+   "type": "factory_large",
+   "faction": "Primeva",
+   "UniqueName": "Primeva factory 1",
+   "globalPosition": {
+    "x": -75621.5,
+    "y": 17.2,
+    "z": 33534.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.92388,
+    "z": 0.0,
+    "w": -0.382683
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "Fighter1",
+    "productionTime": 300.0
+   }
+  },
+  {
+   "type": "factory_large",
+   "faction": "Primeva",
+   "UniqueName": "Primeva factory 2",
+   "globalPosition": {
+    "x": -75444.9,
+    "y": 16.7,
+    "z": 33358.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.92388,
+    "z": 0.0,
+    "w": -0.382683
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "CAS1",
+    "productionTime": 300.0
+   }
+  },
+  {
+   "type": "factory_large",
+   "faction": "Primeva",
+   "UniqueName": "Primeva factory 3",
+   "globalPosition": {
+    "x": -76567.0,
+    "y": 22.3,
+    "z": 33855.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.38107,
+    "z": 0.0,
+    "w": 0.924546
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "SmallFighter1",
+    "productionTime": 300.0
+   }
+  },
+  {
+   "type": "Emplacement1_23mm",
+   "faction": "Primeva",
+   "UniqueName": "Feldspar emplacement 1",
+   "globalPosition": {
+    "x": 1277.1,
+    "y": 7.8,
+    "z": 4691.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.325568,
+    "z": 0.0,
+    "w": 0.945519
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_23mm",
+   "faction": "Primeva",
+   "UniqueName": "Feldspar emplacement 2",
+   "globalPosition": {
+    "x": 3614.0,
+    "y": 8.9,
+    "z": 3455.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.970296,
+    "z": 0.0,
+    "w": 0.241922
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_23mm",
+   "faction": "Primeva",
+   "UniqueName": "Feldspar emplacement 3",
+   "globalPosition": {
+    "x": 818.4,
+    "y": 6.8,
+    "z": 4679.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.566406,
+    "z": 0.0,
+    "w": -0.824126
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_MANPADS",
+   "faction": "Primeva",
+   "UniqueName": "Feldspar emplacement 4",
+   "globalPosition": {
+    "x": 2698.7,
+    "y": 6.4,
+    "z": 4976.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.061049,
+    "z": 0.0,
+    "w": 0.998135
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_MANPADS",
+   "faction": "Primeva",
+   "UniqueName": "Feldspar emplacement 5",
+   "globalPosition": {
+    "x": 651.1,
+    "y": 8.0,
+    "z": 3941.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.544639,
+    "z": 0.0,
+    "w": -0.838671
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  }
+ ],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": true,
+   "supplies": [
+    {
+     "UnitType": "Fighter1",
+     "Count": 14
+    },
+    {
+     "UnitType": "SmallFighter1",
+     "Count": 10
+    },
+    {
+     "UnitType": "CAS1",
+     "Count": 12
+    },
+    {
+     "UnitType": "AttackHelo1",
+     "Count": 8
+    },
+    {
+     "UnitType": "UtilityHelo1",
+     "Count": 6
+    },
+    {
+     "UnitType": "QuadVTOL1",
+     "Count": 6
+    },
+    {
+     "UnitType": "SuperBuccaneerS1A_Local",
+     "Count": 6
+    },
+    {
+     "UnitType": "Aryx_F16M_KingViper",
+     "Count": 6
+    },
+    {
+     "UnitType": "F16XL",
+     "Count": 6
+    },
+    {
+     "UnitType": "RafaleM_AC8",
+     "Count": 6
+    },
+    {
+     "UnitType": "P5_Mako",
+     "Count": 6
+    },
+    {
+     "UnitType": "Multirole1",
+     "Count": 6
+    },
+    {
+     "UnitType": "F15EX_MTD",
+     "Count": 6
+    },
+    {
+     "UnitType": "EW1",
+     "Count": 6
+    },
+    {
+     "UnitType": "PB22Trident",
+     "Count": 6
+    },
+    {
+     "UnitType": "A55BEvictor_Local",
+     "Count": 6
+    },
+    {
+     "UnitType": "ASFX_ShindenII",
+     "Count": 6
+    },
+    {
+     "UnitType": "Aryx_CargoPlane1",
+     "Count": 6
+    },
+    {
+     "UnitType": "F35A_Vector2080",
+     "Count": 6
+    },
+    {
+     "UnitType": "Aryx_F22E_StrikeRaptor",
+     "Count": 6
+    },
+    {
+     "UnitType": "Aryx_Interceptor1",
+     "Count": 6
+    },
+    {
+     "UnitType": "B1B_Lancer",
+     "Count": 6
+    },
+    {
+     "UnitType": "FastBomber1",
+     "Count": 6
+    },
+    {
+     "UnitType": "EA36_AC8",
+     "Count": 6
+    },
+    {
+     "UnitType": "X02S_StrikeWyvern",
+     "Count": 1
+    },
+    {
+     "UnitType": "ADFX02_Morgan",
+     "Count": 1
+    },
+    {
+     "UnitType": "ADA01B_Adler",
+     "Count": 1
+    }
+   ],
+   "startingBalance": 1000.0,
+   "playerJoinAllowance": 60.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 4.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 2.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 6,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 3,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [
+     "COIN",
+     "trainer",
+     "VTOLTrainer1",
+     "Darkreach",
+     "CargoJet1",
+     "UCAV1",
+     "Aryx_LightFighter1",
+     "Aryx_PropAttacker1",
+     "Aryx_LightHelicopter1",
+     "P_MiniDrone1",
+     "P_Trisurface1",
+     "NukeOps_Huntsmen",
+     "SAH24_WildVepr",
+     "1509_palafighter1",
+     "kestrel",
+     "PALA_KR44_Revenant",
+     "J20_NativeMinimum",
+     "Eroge_J36_Yulong",
+     "JF17_Thunder",
+     "baanish_centurion",
+     "baanish_praetor",
+     "AH16N_LittleOwl",
+     "OH58D_Kiowa",
+     "E9_Blackout",
+     "YAL1",
+     "CFA44_Nosferatu",
+     "XFA27_Scarface",
+     "XFA33B_Fenrir",
+     "ADF01_FALKEN",
+     "ADF11F_Raven",
+     "C31F_Transport",
+     "F15C_Eagle",
+     "F15E_StrikeEagle",
+     "MiG31B",
+     "Su33_FlankerD",
+     "Su57_Felon",
+     "qs46",
+     "A10E_Thunderbolt",
+     "AH31_Kukri",
+     "JP_FS20_CTOL",
+     "JP_FS20_E",
+     "JP_EF20_G",
+     "JP_KR67_B",
+     "JP_KRB67_A",
+     "JP_KR67_X2",
+     "JP_KC75",
+     "JP_AC75",
+     "jp_superheavy_ground_test",
+     "jp_bg280_bomber",
+     "BlueThunder",
+     "ka50_blackshark",
+     "MiG21K",
+     "Su25_Frogfoot",
+     "mig29_Fulcrum",
+     "mig29smt_Fulcrum",
+     "Su34_Fullback",
+     "P220Primrose",
+     "HeavyLiftTandem1",
+     "ms17poacher",
+     "B52J",
+     "UT_Angler",
+     "UT_Skua",
+     "UFO",
+     "ADF11F_WeaponUAV",
+     "Su35S",
+     "LVT_Leviathan",
+     "LVT_Borei",
+     "LVT_Ohio",
+     "LVT_Columbia",
+     "LVT_Belgorod"
+    ],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 51400.0,
+      "y": 130.0,
+      "z": 36900.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.5,
+      "z": 0.0,
+      "w": -0.866025
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": true,
+   "supplies": [
+    {
+     "UnitType": "COIN",
+     "Count": 4
+    },
+    {
+     "UnitType": "trainer",
+     "Count": 5
+    },
+    {
+     "UnitType": "CAS1",
+     "Count": 5
+    },
+    {
+     "UnitType": "Fighter1",
+     "Count": 6
+    },
+    {
+     "UnitType": "AttackHelo1",
+     "Count": 2
+    }
+   ],
+   "startingBalance": 999999.0,
+   "playerJoinAllowance": 99999.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 3,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": -63000.0,
+      "y": 130.0,
+      "z": 35000.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.5,
+      "z": 0.0,
+      "w": 0.866025
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "City Airport",
+   "DisplayName": "Feldspar International Airport",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2100.0,
+   "Center": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "SelectionPosition": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "SE Airbase",
+   "DisplayName": "SE Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2600.0,
+   "Center": {
+    "x": 74648.0,
+    "y": 0.0,
+    "z": -28520.0
+   },
+   "SelectionPosition": {
+    "x": 73798.7,
+    "y": 13.29,
+    "z": -30105.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "NW Airbase",
+   "DisplayName": "Harmony Sands Airstrip",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2283.0,
+   "Center": {
+    "x": -75861.84,
+    "y": 13.6,
+    "z": 33605.49
+   },
+   "SelectionPosition": {
+    "x": -76375.84,
+    "y": 10.97,
+    "z": 33652.69
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "Island7 Airstrip",
+   "DisplayName": "Bifurca Airport",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 713.0,
+   "Center": {
+    "x": -37929.88,
+    "y": 14.6,
+    "z": 11240.94
+   },
+   "SelectionPosition": {
+    "x": -38201.08,
+    "y": 14.6,
+    "z": 11257.04
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "Island9 Airstrip",
+   "DisplayName": "Hogshead Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1100.0,
+   "Center": {
+    "x": -13454.6,
+    "y": 11.0,
+    "z": 30503.2
+   },
+   "SelectionPosition": {
+    "x": -13327.36,
+    "y": 11.04,
+    "z": 31289.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island14 Airstrip",
+   "DisplayName": "Island14 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1032.0,
+   "Center": {
+    "x": 55365.0,
+    "y": 10.0,
+    "z": -27038.0
+   },
+   "SelectionPosition": {
+    "x": 55121.8,
+    "y": 9.84,
+    "z": -27373.5
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "SW Airbase",
+   "DisplayName": "SW Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1394.0,
+   "Center": {
+    "x": -74591.8,
+    "y": 12.5,
+    "z": -28639.36
+   },
+   "SelectionPosition": {
+    "x": -75528.51,
+    "y": 9.38,
+    "z": -28557.09
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "NE Airbase",
+   "DisplayName": "Cliffline Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1592.0,
+   "Center": {
+    "x": 69687.6,
+    "y": 11.58,
+    "z": 26056.8
+   },
+   "SelectionPosition": {
+    "x": 70792.99,
+    "y": 7.73,
+    "z": 26749.83
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "Island5 Airstrip",
+   "DisplayName": "Opal Airport",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 879.0,
+   "Center": {
+    "x": 42140.1,
+    "y": 9.64,
+    "z": -213.2
+   },
+   "SelectionPosition": {
+    "x": 42324.8,
+    "y": 6.65,
+    "z": 95.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1"
+   ],
+   "seconds": 5.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 16.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Sink Resolute",
+   "Faction": "Primeva",
+   "DisplayName": "Sink the carrier",
+   "Hidden": true,
+   "Outcomes": [
+    "Say lost",
+    "Primeva wins"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 1.0,
+   "targetUnits": [
+    "BDFS Resolute"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Hold Opal",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Island5 Airstrip"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Hogshead garrison",
+   "Faction": "Boscali",
+   "DisplayName": "HOGSHEAD",
+   "Hidden": false,
+   "Outcomes": [
+    "Land Hogshead",
+    "Say landing Hogshead"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.7,
+   "targetUnits": [
+    "Hogshead garrison 1",
+    "Hogshead garrison 2",
+    "Hogshead garrison 3",
+    "Hogshead garrison 4"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Take Hogshead",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Hogshead",
+    "Land Hogshead",
+    "Say taken Hogshead",
+    "Contest Hogshead",
+    "Check war"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Island9 Airstrip"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Retake Hogshead",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Island9 Airstrip"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Feldspar garrison",
+   "Faction": "Boscali",
+   "DisplayName": "FELDSPAR",
+   "Hidden": false,
+   "Outcomes": [
+    "Land Feldspar",
+    "Say landing Feldspar"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.7,
+   "targetUnits": [
+    "Feldspar garrison 1",
+    "Feldspar garrison 2",
+    "Feldspar garrison 3",
+    "Feldspar emplacement 1",
+    "Feldspar emplacement 2",
+    "Feldspar emplacement 3",
+    "Feldspar emplacement 4",
+    "Feldspar emplacement 5"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Take Feldspar",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Feldspar",
+    "Land Feldspar",
+    "Say taken Feldspar",
+    "Contest Feldspar",
+    "Check war"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "City Airport"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Retake Feldspar",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "City Airport"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Bifurca garrison",
+   "Faction": "Boscali",
+   "DisplayName": "BIFURCA",
+   "Hidden": false,
+   "Outcomes": [
+    "Land Bifurca",
+    "Say landing Bifurca"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.7,
+   "targetUnits": [
+    "Bifurca garrison 1",
+    "Bifurca garrison 2",
+    "Bifurca garrison 3"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Take Bifurca",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Bifurca",
+    "Land Bifurca",
+    "Say taken Bifurca",
+    "Contest Bifurca",
+    "Check war"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Island7 Airstrip"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Retake Bifurca",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Island7 Airstrip"
+   ]
+  },
+  {
+   "Type": "CompleteOtherObjective",
+   "UniqueName": "First island",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End first step",
+    "Step 1 launches",
+    "Step 1 Boscali factory 1",
+    "Step 1 Boscali factory 2",
+    "Step 1 Boscali factory 3",
+    "Step 1 Primeva factory 1",
+    "Step 1 Primeva factory 2",
+    "Step 1 Primeva factory 3",
+    "Say first step"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.3,
+   "targetObjectives": [
+    "Take Hogshead",
+    "Take Feldspar",
+    "Take Bifurca"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "First island limit",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End first step",
+    "Step 1 launches",
+    "Step 1 Boscali factory 1",
+    "Step 1 Boscali factory 2",
+    "Step 1 Boscali factory 3",
+    "Step 1 Primeva factory 1",
+    "Step 1 Primeva factory 2",
+    "Step 1 Primeva factory 3",
+    "Say first step"
+   ],
+   "seconds": 900.0
+  },
+  {
+   "Type": "CompleteOtherObjective",
+   "UniqueName": "Two islands",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Raid is coming",
+    "Step 2 launches",
+    "Step 2 Boscali factory 1",
+    "Step 2 Boscali factory 2",
+    "Step 2 Boscali factory 3",
+    "Step 2 Primeva factory 1",
+    "Step 2 Primeva factory 2",
+    "Step 2 Primeva factory 3"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.6,
+   "targetObjectives": [
+    "Take Hogshead",
+    "Take Feldspar",
+    "Take Bifurca"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Raid delay",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn raid",
+    "Say raid",
+    "Hunt raid"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Raid down",
+   "Faction": "Boscali",
+   "DisplayName": "J-36",
+   "Hidden": false,
+   "Outcomes": [
+    "Say raid down"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Yulong 1",
+    "Yulong 2"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Bomb factories",
+   "Faction": "Boscali",
+   "DisplayName": "FACTORY",
+   "Hidden": false,
+   "Outcomes": [
+    "Say factories"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Primeva factory 1",
+    "Primeva factory 2",
+    "Primeva factory 3"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Sink Taihang",
+   "Faction": "Boscali",
+   "DisplayName": "TAIHANG",
+   "Hidden": false,
+   "Outcomes": [
+    "Say Taihang",
+    "Check war"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "PNS Taihang"
+   ]
+  },
+  {
+   "Type": "CompleteOtherObjective",
+   "UniqueName": "War won",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End war",
+    "Say won",
+    "Boscali wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetObjectives": [
+    "Take Hogshead",
+    "Take Feldspar",
+    "Take Bifurca",
+    "Sink Taihang"
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "Sink Resolute",
+    "Hold Opal",
+    "Sink Taihang",
+    "Bomb factories",
+    "First island",
+    "First island limit",
+    "Hogshead garrison",
+    "Feldspar garrison",
+    "Bifurca garrison",
+    "Take Hogshead",
+    "Take Feldspar",
+    "Take Bifurca"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "Resolute: three islands lie between us and Taihang. Hogshead and Feldspar are closest.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Resolute: clear the garrisons and the marines go ashore. Good hunting.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say lost",
+   "Message": "Resolute is going down. We have lost the archipelago.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 6.0
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Land Hogshead",
+   "UnitsToSpawn": [
+    "Hogshead marines 1",
+    "Hogshead marines 2",
+    "Hogshead marines 3"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say landing Hogshead",
+   "Message": "Marines: going ashore at Hogshead. Keep them off us.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Hogshead",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Hogshead garrison"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say taken Hogshead",
+   "Message": "Marines: Hogshead Airbase is ours. You can land here.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Contest Hogshead",
+   "objectivesToStart": [
+    "Retake Hogshead"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Land Feldspar",
+   "UnitsToSpawn": [
+    "Feldspar marines 1",
+    "Feldspar marines 2",
+    "Feldspar marines 3",
+    "Feldspar marines 4"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say landing Feldspar",
+   "Message": "Marines: going ashore at Feldspar. Keep them off us.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Feldspar",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Feldspar garrison"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say taken Feldspar",
+   "Message": "Marines: Feldspar International Airport is ours. You can land here.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Contest Feldspar",
+   "objectivesToStart": [
+    "Retake Feldspar"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Land Bifurca",
+   "UnitsToSpawn": [
+    "Bifurca marines 1",
+    "Bifurca marines 2",
+    "Bifurca marines 3"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say landing Bifurca",
+   "Message": "Marines: going ashore at Bifurca. Keep them off us.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Bifurca",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Bifurca garrison"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say taken Bifurca",
+   "Message": "Marines: Bifurca Airport is ours. You can land here.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Contest Bifurca",
+   "objectivesToStart": [
+    "Retake Bifurca"
+   ]
+  },
+  {
+   "Type": "ModifyFaction",
+   "UniqueName": "Step 1 launches",
+   "bothFactions": true,
+   "aiAircraftLimit": {
+    "IsOverride": true,
+    "Value": 5.0
+   }
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 1 Boscali factory 1",
+   "UnitsToModify": [
+    "Boscali factory 1"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "Multirole1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 1 Boscali factory 2",
+   "UnitsToModify": [
+    "Boscali factory 2"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "CAS1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 1 Boscali factory 3",
+   "UnitsToModify": [
+    "Boscali factory 3"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "SmallFighter1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 1 Primeva factory 1",
+   "UnitsToModify": [
+    "Primeva factory 1"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "Multirole1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 1 Primeva factory 2",
+   "UnitsToModify": [
+    "Primeva factory 2"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "CAS1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 1 Primeva factory 3",
+   "UnitsToModify": [
+    "Primeva factory 3"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "SmallFighter1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End first step",
+   "options": "Stop",
+   "objectivesToStart": [
+    "First island",
+    "First island limit"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say first step",
+   "Message": "Resolute: radar shows more of them taking off, and bigger ones. So are we.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ModifyFaction",
+   "UniqueName": "Step 2 launches",
+   "bothFactions": true,
+   "aiAircraftLimit": {
+    "IsOverride": true,
+    "Value": 6.0
+   }
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 2 Boscali factory 1",
+   "UnitsToModify": [
+    "Boscali factory 1"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "Multirole1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 2 Boscali factory 2",
+   "UnitsToModify": [
+    "Boscali factory 2"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "FastBomber1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 2 Boscali factory 3",
+   "UnitsToModify": [
+    "Boscali factory 3"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "EW1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 2 Primeva factory 1",
+   "UnitsToModify": [
+    "Primeva factory 1"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "Multirole1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 2 Primeva factory 2",
+   "UnitsToModify": [
+    "Primeva factory 2"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "FastBomber1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "ModifyFactory",
+   "UniqueName": "Step 2 Primeva factory 3",
+   "UnitsToModify": [
+    "Primeva factory 3"
+   ],
+   "productionType": {
+    "IsOverride": true,
+    "Value": "EW1"
+   },
+   "productionTime": {
+    "IsOverride": true,
+    "Value": 240.0
+   },
+   "productionChangeType": "Set"
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Raid is coming",
+   "objectivesToStart": [
+    "Raid delay"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn raid",
+   "UnitsToSpawn": [
+    "Yulong 1",
+    "Yulong 2"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say raid",
+   "Message": "Resolute: two J-36s from the west with anti-ship missiles, coming for us. Stop them!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Hunt raid",
+   "objectivesToStart": [
+    "Raid down"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say raid down",
+   "Message": "Resolute: both J-36s are down. Thank you.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say factories",
+   "Message": "Their aircraft factories are burning. What they have now is all they get.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Taihang",
+   "Message": "Taihang is sinking! Take the islands and it is over.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Check war",
+   "objectivesToStart": [
+    "Two islands",
+    "War won"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End war",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Sink Resolute",
+    "Raid delay"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say won",
+   "Message": "Resolute: that was the last of them. The archipelago is ours. Come home, all of you.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 6.0
+  }
+ ]
+}

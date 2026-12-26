@@ -1,0 +1,71 @@
+# Carrier Fixes
+
+Carrier handling fixes for modded ships and jets. The other mods' files are not touched.
+
+| Fix | Cause |
+| --- | --- |
+| Landing gear no longer collapses at the catapults of the Type 004 and Charles de Gaulle | Both ships switch on an invisible trigger box around each catapult's start. Landing gear counts triggers as ground, so a wheel rolling in is pushed up by about half a metre, more than most gear can take. The FS-41 mod's own carriers keep that box off, and its catapults work without it. |
+| The F-35A spawns with its arrestor hook up | The mod lowers the hook whenever the jet appears with its gear down, and raises it after five seconds on the ground. Until then it drags and sparks. It still comes down for landing. |
+| An F-35A nobody has sat in shows its nose gear and canopy glass | The mod thinks it is seen from the cockpit while any of the FS-12's interior parts is on, and leaves those pieces to the cockpit camera. One such part is on from the start, so they were missing in the encyclopedia and on AI aircraft. |
+| The J-36's landing gear breaks as late as the game's own | Its struts may compress only 0.2 m. That holds its weight, but the main gear breaks at a touchdown of about 4 m/s. The limit is now 0.4 m, which gives 8 to 9 m/s, like the FS-12. |
+| Aircraft no longer lose undamaged parts during and after the Aces High intro | The game centres the world on the camera. An aircraft of separate parts on breakable joints shakes itself apart 60 km from it. The game makes other aircraft one body at 22 km, but not at once, and never the player's. Beyond 22 km, joints now cannot break unless something hits the aircraft. |
+| A J-20 keeps its flight controls while its joints cannot break | The J-20 checks its own joints and switches its controls off for good when one is stronger than its author made it. Up to 1.3.0 the fix above set that off, and AI J-20s dived into the sea with the stick pulled. The check now waits until the joints are back to normal. |
+| A log line when a wheel of your own aircraft breaks | Says what the wheel stood on and how far it was compressed. The game itself logs nothing. |
+
+Each has a setting in `BepInEx/config/tanged123.carrierfixes.cfg`. A mod that is missing or has changed is skipped
+with a line in the log.
+
+## Which jets are affected
+
+A wheel breaks when its strut compresses further than its limit. These are the main wheels at maximum takeoff weight,
+standing still, calculated from the mods' own numbers:
+
+| Aircraft | Weight | Compressed | Limit |
+| --- | --- | --- | --- |
+| F-35A (gear of the FS-12) | 16 t | 0.17 m | 0.60 m |
+| Rafale M | 24.5 t | 0.14 m | 0.68 m |
+| Su-33M | 33 t | 0.18 m | 0.84 m |
+| EA-36 | 37 t | 0.11 m | 0.70 m |
+| ASF-X | 26.5 t | 0.17 m | 0.68 m |
+| XFA-27 | 33 t | 0.14 m | 0.68 m |
+| X-02S | 40 t | 0.18 m | 0.88 m |
+| ADFX-02 | 39.5 t | 0.11 m | 0.70 m |
+| CFA-44 (gear of the KR-67) | 40 t | 0.35 m | 0.70 m |
+| XFA-33 | 45 t | 0.16 m | 0.50 m |
+| J-20 | 37 t | 0.13 m | 0.70 m |
+| J-36 | 52 t | 0.09 m | 0.19 m (0.40 m with this plugin) |
+| FR-80 | 26.5 t | 0.07 m | 0.70 m |
+| Kestrel | 8 t | 0.12 m | 0.65 m |
+| KR-44 (gear of the KR-67) | 35 t | 0.31 m | 0.70 m |
+
+None is too heavy for its gear. With another 0.5 m from the box, the F-35A, CFA-44, KR-44, XFA-33 and J-36 are over the limit, the
+Rafale M, ASF-X, XFA-27, EA-36, ADFX-02, J-20, FR-80 and Kestrel have 1 to 13 cm left, which any bounce uses up, and only the Su-33M
+and X-02S have some room. Nose wheels are similar: the F-35A's limit is 0.50 m, so its nose wheel broke first. The game's
+own jets have the same limits as the F-35A, CFA-44 and KR-44, so they are affected too.
+
+## Parts lost far from the camera
+
+On Dec 26 an undamaged F-35A lost parts only during Aces High intros, when the camera was about 60 km away. When an intro
+ended and the camera returned to the player, four aircraft of the squadron it had shown lost undamaged parts too. So the
+distance from the camera breaks them, not the aircraft or its load. The highest load measured on the F-35A was 174 kN, on
+a cheek joint that holds 100 kN. Rounded positions are the likely reason, but a model of the FS-12's joints with
+positions rounded as at 60 km gives only about 10 kN.
+
+After each such spell the plugin logs the highest joint load of your aircraft, and of any other that was overloaded.
+
+## Other modded carriers
+
+| Carrier | Catapults |
+| --- | --- |
+| Penumbra, and the FS-41 mod's light carrier | The same catapults with the box already off. The deck is level with the track to within 4 cm. |
+| Aethel (ship pack) | Its own catapults, which need their trigger box. It floats 2 m above the track, out of the wheels' reach. |
+| Devotion (Aryx Naval Expansion) | None |
+
+## Build and check
+
+```
+dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
+```
+
+`check/run.sh <game folder>` builds the plugin and runs it against the code of the installed FS-41, F-35A and J-20 mods outside
+the game. It needs `mono`, `mcs` and `dotnet`. It does not cover the physics of a real deck.

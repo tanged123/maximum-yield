@@ -1,0 +1,1889 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Terrain_naval"
+ },
+ "missionSettings": {
+  "description": "Three supply ships are on their way to Ashwood, and Primeva's submarines are waiting for them. Find the submarines and sink them before they sink two of your ships.\u000b\u000bYour radar can't see a submarine that is submerged. This is how to find one:\u000b1. Load AN/SSQ-53F sonobuoys and MK 54 torpedoes. The P-5 Mako is the plane for this. The UH-90 Ibis, the SAH-46 Chicane and other helicopters carry them too.\u000b2. Fly to the search area and drop a buoy. It listens for four minutes. Drop the next one a few kilometres on.\u000b3. A buoy that hears a submarine puts it on your map. Select it, fly close and drop a torpedo ahead of it.\u000b\u000bSubmarines give themselves away when they fire. Headquarters will help if you can't find one.\u000b\u000bThe first submarine is alone. After it there are two, and one of them has anti-ship missiles. The last one is the Belgorod, with a corvette and two fighters. You can fly again after being shot down.",
+  "allowEventContent": false,
+  "Tags": [],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 3,
+  "rankMultiplier": 1.5,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 10000.0,
+  "strategicEscalationThreshold": 10000.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": 43000.0,
+     "y": 250.0,
+     "z": -51500.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.382683,
+     "z": 0.0,
+     "w": 0.92388
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 16.5,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.3,
+  "cloudAltitude": 2200.0,
+  "windSpeed": 4.0,
+  "windTurbulence": 0.0,
+  "windHeading": 90.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [
+  {
+   "type": "LVT_Leviathan",
+   "faction": "Primeva",
+   "UniqueName": "Akula",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": -57.0,
+    "z": -53000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "LV_Akula_T0_Fizik"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "LV_Akula_T1_Fizik"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 0.0
+  },
+  {
+   "type": "LVT_Borei",
+   "faction": "Primeva",
+   "UniqueName": "Borei",
+   "globalPosition": {
+    "x": 53000.0,
+    "y": -57.0,
+    "z": -61000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "LV_Borei_V0_Kalibr_NK"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "LV_Borei_T0_Fizik"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 0.0
+  },
+  {
+   "type": "LVT_Leviathan",
+   "faction": "Primeva",
+   "UniqueName": "Second Akula",
+   "globalPosition": {
+    "x": 61000.0,
+    "y": -57.0,
+    "z": -60500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "LV_Akula_T0_Fizik"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "LV_Akula_T1_Fizik"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 0.0
+  },
+  {
+   "type": "LVT_Belgorod",
+   "faction": "Primeva",
+   "UniqueName": "Belgorod",
+   "globalPosition": {
+    "x": 67000.0,
+    "y": -57.0,
+    "z": -59000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.258819,
+    "z": 0.0,
+    "w": -0.965926
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "LV_Belgorod_T0_Fizik_3"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "LV_Belgorod_T1_Kit"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 0.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 2",
+   "globalPosition": {
+    "x": 74000.0,
+    "y": 3200.0,
+    "z": -40000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.984808,
+    "z": 0.0,
+    "w": -0.173648
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 3",
+   "globalPosition": {
+    "x": 75500.0,
+    "y": 3200.0,
+    "z": -40000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.984808,
+    "z": 0.0,
+    "w": -0.173648
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "Su33_FlankerD",
+   "faction": "Primeva",
+   "UniqueName": "Flanker 1",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 5000.0,
+    "z": -92000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.087156,
+    "z": 0.0,
+    "w": 0.996195
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "Su33_30MM_AUTOCANNON"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "Su33_FlankerD",
+   "faction": "Primeva",
+   "UniqueName": "Flanker 2",
+   "globalPosition": {
+    "x": 64000.0,
+    "y": 5000.0,
+    "z": -92000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.087156,
+    "z": 0.0,
+    "w": 0.996195
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "Su33_30MM_AUTOCANNON"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  }
+ ],
+ "vehicles": [],
+ "ships": [
+  {
+   "type": "Aryx_SupplyShip1",
+   "faction": "Boscali",
+   "UniqueName": "Atlas",
+   "globalPosition": {
+    "x": 44000.0,
+    "y": 5.0,
+    "z": -50000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 71000.0,
+      "y": 0.0,
+      "z": -50000.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Aryx_SupplyShip1",
+   "faction": "Boscali",
+   "UniqueName": "Hyperion",
+   "globalPosition": {
+    "x": 42800.0,
+    "y": 5.0,
+    "z": -49200.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 69800.0,
+      "y": 0.0,
+      "z": -49200.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Aryx_SupplyShip1",
+   "faction": "Boscali",
+   "UniqueName": "Prometheus",
+   "globalPosition": {
+    "x": 42800.0,
+    "y": 5.0,
+    "z": -50800.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 69800.0,
+      "y": 0.0,
+      "z": -50800.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Type056A_Corvette",
+   "faction": "Primeva",
+   "UniqueName": "Corvette",
+   "globalPosition": {
+    "x": 70000.0,
+    "y": 4.0,
+    "z": -62000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  }
+ ],
+ "buildings": [],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": true,
+   "supplies": [
+    {
+     "UnitType": "P5_Mako",
+     "Count": 4
+    },
+    {
+     "UnitType": "UtilityHelo1",
+     "Count": 4
+    },
+    {
+     "UnitType": "AttackHelo1",
+     "Count": 4
+    },
+    {
+     "UnitType": "QuadVTOL1",
+     "Count": 4
+    },
+    {
+     "UnitType": "OH58D_Kiowa",
+     "Count": 4
+    },
+    {
+     "UnitType": "AH16N_LittleOwl",
+     "Count": 4
+    },
+    {
+     "UnitType": "SAH24_WildVepr",
+     "Count": 4
+    },
+    {
+     "UnitType": "SuperBuccaneerS1A_Local",
+     "Count": 4
+    },
+    {
+     "UnitType": "RafaleM_AC8",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_CargoPlane1",
+     "Count": 4
+    },
+    {
+     "UnitType": "PB22Trident",
+     "Count": 4
+    }
+   ],
+   "startingBalance": 1000.0,
+   "playerJoinAllowance": 60.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 4.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 2.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [
+     "COIN",
+     "trainer",
+     "VTOLTrainer1",
+     "CAS1",
+     "EW1",
+     "Fighter1",
+     "SmallFighter1",
+     "Multirole1",
+     "FastBomber1",
+     "Darkreach",
+     "CargoJet1",
+     "UCAV1",
+     "Aryx_F16M_KingViper",
+     "Aryx_F22E_StrikeRaptor",
+     "Aryx_LightFighter1",
+     "Aryx_Interceptor1",
+     "Aryx_PropAttacker1",
+     "Aryx_LightHelicopter1",
+     "P_MiniDrone1",
+     "P_Trisurface1",
+     "A55BEvictor_Local",
+     "NukeOps_Huntsmen",
+     "1509_palafighter1",
+     "kestrel",
+     "PALA_KR44_Revenant",
+     "J20_NativeMinimum",
+     "Eroge_J36_Yulong",
+     "JF17_Thunder",
+     "F35A_Vector2080",
+     "baanish_centurion",
+     "baanish_praetor",
+     "E9_Blackout",
+     "YAL1",
+     "ASFX_ShindenII",
+     "CFA44_Nosferatu",
+     "X02S_StrikeWyvern",
+     "XFA27_Scarface",
+     "XFA33B_Fenrir",
+     "ADF01_FALKEN",
+     "ADFX02_Morgan",
+     "ADA01B_Adler",
+     "ADF11F_Raven",
+     "EA36_AC8",
+     "C31F_Transport",
+     "B1B_Lancer",
+     "F15EX_MTD",
+     "F15C_Eagle",
+     "F15E_StrikeEagle",
+     "F16XL",
+     "MiG31B",
+     "Su33_FlankerD",
+     "Su57_Felon",
+     "qs46",
+     "A10E_Thunderbolt",
+     "AH31_Kukri",
+     "JP_FS20_CTOL",
+     "JP_FS20_E",
+     "JP_EF20_G",
+     "JP_KR67_B",
+     "JP_KRB67_A",
+     "JP_KR67_X2",
+     "JP_KC75",
+     "JP_AC75",
+     "jp_superheavy_ground_test",
+     "jp_bg280_bomber",
+     "BlueThunder",
+     "ka50_blackshark",
+     "MiG21K",
+     "Su25_Frogfoot",
+     "mig29_Fulcrum",
+     "mig29smt_Fulcrum",
+     "Su34_Fullback",
+     "P220Primrose",
+     "HeavyLiftTandem1",
+     "ms17poacher",
+     "B52J",
+     "UT_Angler",
+     "UT_Skua",
+     "UFO",
+     "ADF11F_WeaponUAV",
+     "Su35S",
+     "LVT_Leviathan",
+     "LVT_Borei",
+     "LVT_Ohio",
+     "LVT_Columbia",
+     "LVT_Belgorod"
+    ],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 43000.0,
+      "y": 250.0,
+      "z": -51500.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.382683,
+      "z": 0.0,
+      "w": 0.92388
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": true,
+   "supplies": [],
+   "startingBalance": 999999.0,
+   "playerJoinAllowance": 99999.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 43000.0,
+      "y": 250.0,
+      "z": -51500.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.382683,
+      "z": 0.0,
+      "w": 0.92388
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "City Airport",
+   "DisplayName": "City Airport",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2100.0,
+   "Center": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "SelectionPosition": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "SE Airbase",
+   "DisplayName": "Ashwood Air Base",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2600.0,
+   "Center": {
+    "x": 74648.0,
+    "y": 0.0,
+    "z": -28520.0
+   },
+   "SelectionPosition": {
+    "x": 73798.7,
+    "y": 13.29,
+    "z": -30105.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NW Airbase",
+   "DisplayName": "NW Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2283.0,
+   "Center": {
+    "x": -75861.84,
+    "y": 13.6,
+    "z": 33605.49
+   },
+   "SelectionPosition": {
+    "x": -76375.84,
+    "y": 10.97,
+    "z": 33652.69
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island7 Airstrip",
+   "DisplayName": "Island7 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 713.0,
+   "Center": {
+    "x": -37929.88,
+    "y": 14.6,
+    "z": 11240.94
+   },
+   "SelectionPosition": {
+    "x": -38201.08,
+    "y": 14.6,
+    "z": 11257.04
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island9 Airstrip",
+   "DisplayName": "Island9 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1100.0,
+   "Center": {
+    "x": -13454.6,
+    "y": 11.0,
+    "z": 30503.2
+   },
+   "SelectionPosition": {
+    "x": -13327.36,
+    "y": 11.04,
+    "z": 31289.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island14 Airstrip",
+   "DisplayName": "Island14 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1032.0,
+   "Center": {
+    "x": 55365.0,
+    "y": 10.0,
+    "z": -27038.0
+   },
+   "SelectionPosition": {
+    "x": 55121.8,
+    "y": 9.84,
+    "z": -27373.5
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "SW Airbase",
+   "DisplayName": "SW Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1394.0,
+   "Center": {
+    "x": -74591.8,
+    "y": 12.5,
+    "z": -28639.36
+   },
+   "SelectionPosition": {
+    "x": -75528.51,
+    "y": 9.38,
+    "z": -28557.09
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NE Airbase",
+   "DisplayName": "NE Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1592.0,
+   "Center": {
+    "x": 69687.6,
+    "y": 11.58,
+    "z": 26056.8
+   },
+   "SelectionPosition": {
+    "x": 70792.99,
+    "y": 7.73,
+    "z": 26749.83
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island5 Airstrip",
+   "DisplayName": "Island5 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 879.0,
+   "Center": {
+    "x": 42140.1,
+    "y": 9.64,
+    "z": -213.2
+   },
+   "SelectionPosition": {
+    "x": 42324.8,
+    "y": 6.65,
+    "z": 95.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin",
+    "Spawn first"
+   ]
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "First area",
+   "Faction": "Boscali",
+   "DisplayName": "SEARCH AREA",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 60000.0,
+      "y": 300.0,
+      "z": -51500.0
+     },
+     "Range": 1500.0
+    }
+   ]
+  },
+  {
+   "Type": "SpotUnit",
+   "UniqueName": "Find Akula",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Akula tip",
+    "Say found Akula",
+    "Show Akula"
+   ],
+   "completeOrder": "CompleteAny",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Akula"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Akula tip",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Akula tip",
+    "Show Akula"
+   ],
+   "seconds": 420.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Sink Akula",
+   "Faction": "Boscali",
+   "DisplayName": "AKULA",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Akula"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Akula gone",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Akula tip"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Akula"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "First sunk",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End First",
+    "Say pair",
+    "Pair delay"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Akula"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 14.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Convoy sinks",
+   "Faction": "Primeva",
+   "DisplayName": "Sink the convoy",
+   "Hidden": true,
+   "Outcomes": [
+    "Say lost",
+    "Primeva wins"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.6,
+   "targetUnits": [
+    "Atlas",
+    "Hyperion",
+    "Prometheus"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Protect",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say hit"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.1,
+   "targetUnits": [
+    "Atlas",
+    "Hyperion",
+    "Prometheus"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Pair wait",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn pair",
+    "Say pair here",
+    "Hunt pair"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Pair area",
+   "Faction": "Boscali",
+   "DisplayName": "SEARCH AREA",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 57000.0,
+      "y": 300.0,
+      "z": -60000.0
+     },
+     "Range": 1500.0
+    }
+   ]
+  },
+  {
+   "Type": "SpotUnit",
+   "UniqueName": "Find Borei",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Borei tip",
+    "Say found Borei",
+    "Show Borei"
+   ],
+   "completeOrder": "CompleteAny",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Borei"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Borei tip",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Borei tip",
+    "Show Borei"
+   ],
+   "seconds": 420.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Sink Borei",
+   "Faction": "Boscali",
+   "DisplayName": "BOREI",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Borei"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Borei gone",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Borei tip"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Borei"
+   ]
+  },
+  {
+   "Type": "SpotUnit",
+   "UniqueName": "Find Second Akula",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Second Akula tip",
+    "Say found Second Akula",
+    "Show Second Akula"
+   ],
+   "completeOrder": "CompleteAny",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Second Akula"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Second Akula tip",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Second Akula tip",
+    "Show Second Akula"
+   ],
+   "seconds": 420.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Sink Second Akula",
+   "Faction": "Boscali",
+   "DisplayName": "SECOND AKULA",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Second Akula"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Second Akula gone",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Second Akula tip"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Second Akula"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Pair sunk",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Pair",
+    "Say last",
+    "Last delay"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Borei",
+    "Second Akula"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Last wait",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn last",
+    "Spawn escort",
+    "Spawn wingmen",
+    "Spawn flankers",
+    "Say last here",
+    "Hunt last"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Last area",
+   "Faction": "Boscali",
+   "DisplayName": "SEARCH AREA",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 65500.0,
+      "y": 300.0,
+      "z": -57500.0
+     },
+     "Range": 1500.0
+    }
+   ]
+  },
+  {
+   "Type": "SpotUnit",
+   "UniqueName": "Find Belgorod",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Belgorod tip",
+    "Say found Belgorod",
+    "Show Belgorod"
+   ],
+   "completeOrder": "CompleteAny",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Belgorod"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Belgorod tip",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Belgorod tip",
+    "Show Belgorod"
+   ],
+   "seconds": 420.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Sink Belgorod",
+   "Faction": "Boscali",
+   "DisplayName": "BELGOROD",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Belgorod"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Belgorod gone",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Belgorod tip"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Belgorod"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Last sunk",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Last",
+    "Say won",
+    "Boscali wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Belgorod"
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn first",
+   "UnitsToSpawn": [
+    "Akula"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Show Akula",
+   "objectivesToStart": [
+    "Sink Akula"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Akula tip",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Akula tip"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say found Akula",
+   "Message": "Contact! That's the Akula. Drop your torpedo ahead of it.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Akula tip",
+   "Message": "Headquarters: we have a position for Akula. It's on your map.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End First",
+   "options": "Stop",
+   "objectivesToStart": [
+    "First area"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "Convoy sinks",
+    "Protect",
+    "First area",
+    "First sunk",
+    "Find Akula",
+    "Akula tip",
+    "Akula gone"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "Atlas: convoy to Ashwood, three ships, course east. We hear there's a submarine about.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Load sonobuoys and MK 54 torpedoes. Drop the first buoy in the search area.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say lost",
+   "Message": "A second ship is going down. The convoy is finished.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 6.0
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say hit",
+   "Message": "We've lost a ship! One more and the convoy is finished.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say pair",
+   "Message": "She's breaking up. Good hunting! Rearm while it's quiet, there will be more.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Pair delay",
+   "objectivesToStart": [
+    "Pair wait"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn pair",
+   "UnitsToSpawn": [
+    "Borei",
+    "Second Akula"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say pair here",
+   "Message": "Two more submarines, south of the convoy. One of them carries anti-ship missiles.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Show Borei",
+   "objectivesToStart": [
+    "Sink Borei"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Borei tip",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Borei tip"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say found Borei",
+   "Message": "Contact! We have the Borei.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Borei tip",
+   "Message": "Headquarters: we have a position for Borei. It's on your map.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Show Second Akula",
+   "objectivesToStart": [
+    "Sink Second Akula"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Second Akula tip",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Second Akula tip"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say found Second Akula",
+   "Message": "Contact! We have the Second Akula.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Second Akula tip",
+   "Message": "Headquarters: we have a position for Second Akula. It's on your map.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Pair",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Pair area"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Hunt pair",
+   "objectivesToStart": [
+    "Pair area",
+    "Pair sunk",
+    "Find Borei",
+    "Borei tip",
+    "Borei gone",
+    "Find Second Akula",
+    "Second Akula tip",
+    "Second Akula gone"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say last",
+   "Message": "Both sunk! Rearm. Something big is coming up from the south.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Last delay",
+   "objectivesToStart": [
+    "Last wait"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn last",
+   "UnitsToSpawn": [
+    "Belgorod"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn escort",
+   "UnitsToSpawn": [
+    "Corvette"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn wingmen",
+   "UnitsToSpawn": [
+    "Saber 2",
+    "Saber 3"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn flankers",
+   "UnitsToSpawn": [
+    "Flanker 1",
+    "Flanker 2"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say last here",
+   "Message": "It's the Belgorod, with a corvette and two Su-33s. Saber flight will keep them busy.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Show Belgorod",
+   "objectivesToStart": [
+    "Sink Belgorod"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Belgorod tip",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Belgorod tip"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say found Belgorod",
+   "Message": "Contact! That's the Belgorod. Sink it and we're home.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Belgorod tip",
+   "Message": "Headquarters: we have a position for Belgorod. It's on your map.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Last",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Last area"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Hunt last",
+   "objectivesToStart": [
+    "Last area",
+    "Last sunk",
+    "Find Belgorod",
+    "Belgorod tip",
+    "Belgorod gone"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say won",
+   "Message": "Atlas: that was the last of them. The way to Ashwood is clear. Thank you!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 6.0
+  }
+ ]
+}

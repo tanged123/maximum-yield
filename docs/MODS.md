@@ -1,0 +1,111 @@
+# Mods in the pack
+
+Every mod belongs to its author. None of them is hosted here: the links go to the authors' own pages.
+
+| Mod | Version | What it is for | Licence |
+| --- | --- | --- | --- |
+| [BepInEx (mod loader)](https://github.com/BepInEx/BepInEx) | 5.4.23.4 | Loads every plugin. | LGPL-2.1 |
+| [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) | 2.2.2 | Loads modded aircraft and vehicles. | MIT |
+| [Configuration Manager](https://github.com/BepInEx/BepInEx.ConfigurationManager) | 18.4.1 | In-game settings window (F1). | LGPL-3.0 |
+| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 169 | HUD, menus, mouse flight, cameras and lock overhaul. | None published |
+| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.6.7 | Puts modded units into factory supply and sets the AI factions' aircraft mix. | None published |
+| [Ace Combat Reloads](https://github.com/tanged123/Ace-Combat-Style-Reloads-For-Nuclear-Option) | 1.3.1 | Ace Combat style missile reloads. | None published |
+| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.2.1 | Makes mods built for game version 0.34 work on 0.35, such as ShipPack, KR-33, Kestrel, MiG-21K and Su-25. | Ours |
+| [Huntsman Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/huntsman-fixes) | 1.3.0 | Fixes the FR-80's log flood and its dashed tow cable. | Ours |
+| [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.2.0 | Gives the B-1B, F-15EX, JF-17 and Rafale M the game's own takeoff music. | Ours |
+| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.25.0 | Corrects stats that mods copied from vanilla units. | Ours |
+| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.3.1 | Stops landing gear collapsing at the Type 004's and Charles de Gaulle's catapults, and the F-35A's hook sparking on spawn. | Ours |
+| F-15 Eagle and Strike Eagle | 2.0.2 | F-15C and F-15E. Needs the Macmillan F-15EX/MTD, Modpack Balance 1.16.0 and all five .gz files beside the DLL. | Ours, with a model by someone else |
+| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.1.2 | Gives harder NO Aces High squadrons better jets and weapons. | Ours |
+| [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.3.1 | Stops two false Blueprinter messages at startup. Needs Blueprinter. | Ours |
+| [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | Lets reloaded drones be launched again. | Ours |
+| [Ship Damage](https://github.com/tanged123/maximum-yield/tree/main/src/ship-damage) | 1.1.0 | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns. | Ours |
+| [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.10.0 | Skips a warning that slowed every frame, and can measure what costs frame time. | Ours |
+| Fast Start | 1.2.0 | Makes the game start faster. | Ours |
+| Lean Memory | 1.4.0 | Makes the pack take less memory. | Ours |
+| Eroge Compat | 1.0.1 | Helper that the J-36 and Type 004 ports need. | Ours |
+| [Macmillan Compat](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-compat) | 1.5.0 | Lets Praetor and the Macmillan aircraft load together, and applies the YAL-1's laser rules. | Ours |
+| Enemy ace voices | 2026-12-26, for NO Aces High 1.7.0 | Voices for NO Aces High's squadrons, played by NOWT. | Ours |
+| [WSO Yappinator (0.35 port) and Prez voice pack](https://github.com/nikkorap/NO-WSO-Yappinator) | 2.3.1 | Your back-seater's voice. | None published |
+| [NO Aces High](https://github.com/MusketGolfer/NO-Aces-High) | 1.7.0 | Enemy ace squadrons. | MIT |
+| [Overwatch radio](https://github.com/tommad/OVERWATCH) | 1.12.0 | Friendly pilots, tower and AWACS on the radio. | MIT for the code only |
+| [Overwatch voice recordings](https://github.com/tommad/OVERWATCH) | 1.11 T5 (1.1.5.35) | The recordings Overwatch plays. Must match the Overwatch version exactly. | Not known |
+| [Client Effects & Weather](https://github.com/Kelly-D-Ripper/Kellys-Client-Effects) | 0.8.8 | Weather, cockpit and audio effects. | None published |
+| [NO_Optimisation (0.35 port)](https://github.com/tanged123/NO_Optimisation) | 0.35.0.0 | Performance patches. | MIT |
+| [KaceyTronic RWR](https://github.com/KcTries/KaceyTronic-RWR) | 1.6.0 | Radar warning data (NOWT hides its display). | None published |
+| [NOSMR](https://github.com/RaylaValdez/NOSMR) | 1.2.5 | Tells other players' mod manager which mods the host runs. | None published |
+| [F-16M King Viper](https://github.com/Aryx3D/Aryx-F-16M) | 1.2.8 | Aircraft, ship or weapon pack. | None published |
+| [F-22E Strike Raptor](https://github.com/Aryx3D/Aryx_F22E_StrikeRaptor) | 1.0.6 | Aircraft, ship or weapon pack. | None published |
+| [F-99 Shrike](https://github.com/Aryx3D/Aryx-s-F-99-Shrike) | 1.1.8 | Aircraft, ship or weapon pack. | None published |
+| [FS-41 Eclipse](https://github.com/Aryx3D/Aryx-s-FS-41-Eclipse) | 1.2.5 | Aircraft, ship or weapon pack. | None published |
+| [MC-260 Chimera](https://github.com/Aryx3D/Aryx-MC260-Chimera) | 1.2.9 | Aircraft, ship or weapon pack. | None published |
+| [Naval Expansion](https://github.com/Aryx3D/Aryx-Naval-Expansion) | 1.0.5 | Aircraft, ship or weapon pack. | None published |
+| [OA-27 Cavalier](https://github.com/Aryx3D/Aryx-OA-27-Cavalier) | 1.0.4 | Aircraft, ship or weapon pack. | None published |
+| [RAH-72 Knockout](https://github.com/Aryx3D/Aryx-RAH-72-Knockout) | 1.1.4 | Aircraft, ship or weapon pack. | None published |
+| [Aryx Weapons Pack](https://github.com/Aryx3D/AryxWeaponryPack) | 1.1.4 | Aircraft, ship or weapon pack. | None published |
+| [Hydra](https://github.com/Primeva2082/hydra) | 1.0.1 (the plugin calls itself 1.1.0) | Aircraft. | Apache-2.0 |
+| [FS-3 Ternion](https://github.com/Primeva2082/ternion) | 1.1.1 | Aircraft. | None published |
+| [Expansion 2082](https://github.com/Primeva2082/Expansion2082) | 1.0.3 | Weapons and units. | None published |
+| [A-55B Evictor](https://github.com/MangoHabanero99/A55B-Evictor) | 1.0.5 | Aircraft. | All rights reserved |
+| [SB-3 Super Buccaneer](https://github.com/MangoHabanero99/SB3-Super-Buccaneer) | 1.4.1 | Aircraft. | All rights reserved |
+| [FR-80 Huntsman](https://github.com/oxygenwalrus/FR-80-Huntsman) | 0.5.35 | Aircraft. | MIT for the code |
+| [SAH-24 Wild Vepr](https://github.com/HoneyCEP/sah24-wild-vepr) | 0.5.5 | Helicopter. | Own terms, see its page |
+| [AH-16N Little Owl](https://github.com/Talon-One-Fighter-Squadron/AH-16N-Little-Owl) | 1.0.8.42 | Scout helicopter. | None published |
+| [MRB-100 Centurion](https://github.com/baanish/MRB-100-Centurion) | 0.5.3 | Bomber. | MIT |
+| [SB-150 Praetor](https://github.com/baanish/SB-150-Praetor) | 0.1.1 | Bomber by baanish. Needs Centurion 0.5.1 or later. | MIT |
+| [Baanish Armory](https://github.com/baanish/baanish-armory) | 0.8.1 | Weapons (SAAM-18 Karambit). | MIT |
+| [PB-22 Trident](https://github.com/NicksSoftwareFun/Nuclear-Option-PB-22-Trident-Aircraft-Mod) | 1.3.0 | Seaplane bomber. | MIT |
+| [KR-44 Revenant](https://github.com/XBarni999/KR-44-Revenant) | 1.2.1 | Aircraft. | None published |
+| [KR-33](https://github.com/phoenix15099/KR-33) | 1.0.2 | Aircraft by phoenix15099. Needs Legacy Mod Compat. | None published |
+| [NO_1509 ShipPack](https://github.com/phoenix15099/NO_1509_ShipPack) | 0.2.1 | Ships by phoenix15099. Needs Legacy Mod Compat. | None published |
+| [FQ-106 Kestrel](https://github.com/nikkorap/NOKestrel) | 2.4.0 | Aircraft by nikkorap. Needs Legacy Mod Compat. | None published |
+| [Macmillan-Albastru-Electrice (Ace Combat aircraft)](https://github.com/yamato2199/Macmillan-Albastru-Electrice) | 2.0.86 | Ace Combat superplanes. | None published |
+| [Macmillan jets: Rafale M 1.0.13, F-16XL 1.0.9, B-1B 1.1.6, Su-57 1.1.10, F-15EX/MTD 1.2.23, Su-33M 1.0.26, MiG-31B 2.0.10](https://github.com/yamato2199) | see the names | Real-world jets by the Macmillan author. | Not known |
+| F-35A Vector and drone wingmen | wingman 0.4.0 | Aircraft. | Not known |
+| JF-17 Thunder | 1.0.0 | Aircraft, with its 0.35 fix. | Not known |
+| [OH-58G Kiowa Chief](https://github.com/KcTries/OH-58G-Kiowa-Chief) | 1.0.1 | Scout helicopter. Needs Blueprinter. | None published |
+| BT-01 Thunderbolt | 2.32.0 | Two-seat attack helicopter. Needs Blueprinter. | Not known |
+| Ka-50 | 0.9.2 | Attack helicopter with its own flight physics. Needs Blueprinter and Ka-50 Fixes. | Not known |
+| Courier Fixes | 1.0.1 | Stronger landing gear, normal cargo loading and engine sounds for the JFD-28 Courier and BG-280 Bastion. | Ours |
+| [Cockpit Glass](https://github.com/tanged123/maximum-yield/tree/main/src/cockpit-glass) | 1.1.0 | Clears the fogged canopies of the Kukri and J-36 in the cockpit view. | Ours |
+| [Ka-50 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/ka50-fixes) | 1.4.0 | Makes the Ka-50 follow the same rules as the pack's other helicopters. Does nothing without it. | Ours |
+| [Poeing Pack (E-9, P-5, YAL-1)](https://github.com/neurotecgamerpl/NO-Poeing-Pack) | 1.0.5 | Large support jets. The YAL-1's laser needs Macmillan Compat 1.1.0 here. | GPL-3.0 |
+| [QS-46 Vandal](https://github.com/bingusbelovd/qs46-vandal) | 1.5.0 | Unmanned tiltrotor that folds its blades and flies on jets. | MIT |
+| Cargo CCIP / CCRP Reticle | 1.0.0 | Shows where dropped cargo will land. | Not known |
+| A-10E Thunderbolt II | 1.0.0 | A modern A-10. Needs Legacy Mod Compat. | Not known |
+| AH-31 Kukri | 1.1.1 | Attack helicopter. Needs Legacy Mod Compat. | Not known |
+| [MiG-21K Koshchei](https://github.com/kyleisred/mig-21k-koschei) | 1.0.1 | Cheap Russian fighter for rank 1. Needs Legacy Mod Compat. | None published |
+| [Su-25 Frogfoot](https://github.com/Braianvladzgrid/su25-frogfoot-nuclear-option) | 0.1.4 | Russian ground attack aircraft. Needs Legacy Mod Compat. | GPL-3.0 |
+| [MiG-29 Fulcrum](https://github.com/IornMan1213/MiG29-NuclearOption) | 0.9.7 | Russian fighter. | MIT code, CC BY-NC-SA 4.0 model |
+| [MiG-29SMT](https://github.com/IornMan1213/MiG29SMT-NuclearOption) | 0.3.1 | The newer MiG-29, for air and ground targets. | MIT code, CC BY-NC-SA 4.0 model |
+| [Su-34 Fullback](https://github.com/nonze-inz8/su-34-fullback) | 2.0.0 | Russian strike aircraft. | MIT |
+| [B-52J Stratofortress](https://github.com/IornMan1213/NO-B52) | 0.9.2 | Heavy bomber. Airfield Limits puts it in the large hangar. | MIT code, CC BY 4.0 model |
+| [P220 Primrose](https://github.com/NicksSoftwareFun/Nuclear-Option-P220-Primrose-Aircraft-Mod) | 1.1.1 | Radar plane. | MIT |
+| [VL-85 Goliath](https://github.com/bobcards/VL-85-Goliath) | 0.6.9 | Heavy-lift helicopter. Its author calls it a test version. | MIT |
+| [MS-17 Poacher](https://github.com/bingusbelovd/ms17poacher) | 1.1.2 | Unmanned twin-hull carrier aircraft. | MIT code, CC BY 4.0 model |
+| Multi-Missile | 1.5.0 | Missile pack by KingWixly. Needs Legacy Mod Compat. | Not known |
+| [Cold War SAM Pack](https://github.com/neurotecgamerpl/NO-Cold-War-SAM-Pack) | 1.2.1 | Cold War air defence vehicles and radars. | GPL-3.0 |
+| [Cold War Naval Pack](https://github.com/neurotecgamerpl/NO-Cold-War-Naval-Pack) | 1.0.0 | Six Cold War ships. Needs the Cold War SAM Pack's missiles. | GPL-3.0 |
+| General's GroundEx1 | 1.0.1 | More ground vehicles. Needs Legacy Mod Compat 1.1.3 or later. | Not known |
+| [Jp.T Ground Units Pack](https://github.com/jptecr2314/Ground-Units-Pack) | 0.1.7 | More ground vehicles. Needs Macmillan Compat 1.3.0 or later; older versions break mouse aim. | None published |
+| [FS-20 Vortex Family](https://github.com/jptecr2314/FS-20-Vortex-Family) | 0.8 | Versions of the FS-20 Vortex. Needs Blueprinter. | MIT for the author's own work |
+| [KR-67 Ifrit Family](https://github.com/jptecr2314/KR-67-Ifrit-Family) | 0.1.14, compiled for this modpack | Versions of the KR-67 Ifrit. The 0.1.14 download is source only, so these four DLLs are our build, with the assets of 0.1.12. All four are needed. | None published |
+| [Mercator Family](https://github.com/jptecr2314/Mercator-Family) | 0.1.4.5 | Versions of the Mercator. Needs Blueprinter. | MIT for the author's own work |
+| [JFD-28 Courier and BG-280 Bastion](https://github.com/jptecr2314/NO-JFD-28-Courier) | 0.4.1 | Aircraft. Needs the Jp.T Ground Units Pack, which holds a file they share. Turns itself off after any game update, and is single player only. | None published |
+| [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.2.0 | Hides aircraft versions that the modpack leaves out. | Ours |
+| [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | Gives modded units the game's own HUD and map markers. | Ours |
+| [Mission Pictures](https://github.com/tanged123/maximum-yield/tree/main/src/mission-pictures) | 1.1.0 | Shows a briefing map for every mission in the mission lists. | Ours |
+| [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.2.0 | Modded aircraft only fly from airfields that are big enough for them. | Ours |
+| Submarine Pack | 2.0.0 | Submarines, sailed by the computer. | Not known |
+| [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.1.0 | Gives a mission's submarines their crews, and later aircraft the sonobuoys and torpedoes. Needs the Submarine Pack. | Ours |
+| [StarFront](https://github.com/baanish/Star-Front) | 0.1.5 | Radar satellites, orbital strikes and a missile that reaches them. | MIT |
+| [Star Front Carriers](https://github.com/tanged123/maximum-yield/tree/main/src/star-front-carriers) | 1.1.0 | Lets seven superplanes carry the missile that reaches satellites. Needs StarFront. | Ours |
+| Gunmageddon | 0.0.44 | Giant guns for missions. Needs Macmillan Compat 1.4.1 or later; older versions break mouse aim. | Not known |
+| Gunmageddon Expansion | 1.3.0, for game version 0.35 | More guns for Gunmageddon, and the parts that make it work on 0.35. Needs exactly one original Gunmageddon file. | Not known |
+| [Stonehenge Duel](https://github.com/tanged123/maximum-yield/tree/main/src/stonehenge-duel) | 1.0.0 | Makes Gunmageddon's Stonehenge gun beatable in missions that ask for it. Needs Gunmageddon. | Ours |
+| [Torpedo (0.35 port)](https://github.com/SonPamungkas/torpedo) | 1.1.2 | Four torpedoes for aircraft that can also sink submarines. | None published |
+| [J-20B Weilong](https://github.com/MarineRaider01/J-20B-Weilong-Test) | 0.1.0 | Aircraft. | None published |
+| [J-36 Yulong (0.35 port)](https://github.com/MarineRaider01/Eroge-J-36-Yulong) | 0.0.17 | Aircraft. Needs Eroge Compat. | None published |
+| [Type 004 carrier (0.35 port)](https://github.com/MarineRaider01/Eroge-Type-004-Supercarrier) | 0.0.3 | Carrier. Needs Eroge Compat and the FS-41 Eclipse. | None published |
+| [Eroge Naval Collection](https://github.com/MarineRaider01/Eroge-s-Naval-Collection) | 0.2.1 | 28 ships. Needs the FS-41 Eclipse. | None published |
+| [Eroge Weapon Pack](https://github.com/MarineRaider01) | 0.3.6.1 | Weapons for the Eroge mods. | Not known |

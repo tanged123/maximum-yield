@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using BepInEx;
+using BepInEx.Logging;
+using HarmonyLib;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace VanillaMarkers;
+
+/// <summary>
+/// Gives modded units the game's own markers on the HUD and the map. The rules are in <see cref="MarkerRules"/>. The
+/// other mods' files stay as their authors made them.
+/// </summary>
+[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.0.0")]
+public sealed class Plugin : BaseUnityPlugin
+{
+    private static ManualLogSource log;
+    private static Encyclopedia book;
+
+    private void Awake()
+    {
+        log = Logger;
+        if (!Config.Bind("Vanilla Markers", "Enabled", true,
+            "Modded units use the game's own markers on the HUD and the map instead of pictures from their mod. Needs a restart.").Value) return;
+        Install(new Harmony(Info.Metadata.GUID));
+        SceneManager.sceneLoaded += (_, _) => Sweep();
+    }
+
+    internal static void Install(Harmony harmony)
+    {
+        // Mods add their units while the game loads this list, before and after. The game's own are read first of all.
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes),
+            prefix: Hook(nameof(BeforeLoad), int.MaxValue), postfix: Hook(nameof(AfterLoad), int.MinValue));
+        // Catches units that a mod adds or changes later. The 3D HUD reads the definition itself, every frame.
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(UnitMapIcon), nameof(UnitMapIcon.SetIcon)), prefix: Hook(nameof(BeforeMarker), int.MaxValue));
+        harmony.Patch(AccessTools.DeclaredConstructor(typeof(HUDUnitMarker), new[] { typeof(Unit), typeof(Image) }), prefix: Hook(nameof(BeforeMarker), int.MaxValue));
+    }
+
+    private static HarmonyMethod Hook(string name, int priority) => new HarmonyMethod(typeof(Plugin), name) { priority = priority };
+
+    private static void BeforeLoad(Encyclopedia __instance) => Guard(() => Markers.Learn(__instance));
+
+    private static void AfterLoad(Encyclopedia __instance)
+    {
+        book = __instance;
+        Sweep();
+    }
+
+    private static void Sweep()
+    {
+        if (book != null) Guard(() => Report(Markers.ApplyAll(book)));
+    }
+
+    private static void BeforeMarker(Unit unit)
+    {
+        if (unit is null) return;
+        UnitDefinition definition = unit.definition;
+        Guard(() => { if (Markers.Apply(definition)) Report(new List<string> { definition.unitName }); });
+    }
+
+    private static void Report(List<string> changed)
+    {
+        if (changed.Count > 0) log?.LogInfo($"The game's own markers for {changed.Count}: {string.Join(", ", changed)}");
+    }
+
+    /// <summary>A marker is never worth stopping the game's loading or a spawn for.</summary>
+    private static void Guard(Action action)
+    {
+        try { action(); }
+        catch (Exception e) { log?.LogError($"Markers left as they are: {e}"); }
+    }
+}

@@ -1,0 +1,4 @@
+# unit | degrees clockwise from its nose | camera angle above it | distance in unit lengths
+BAFTAN RADAR 10 cwsp_S300P | 40 | 15 | 4
+Target 1 enrichmentPlant1 | 30 | 18 | 2.5
+Weasel 2 | 145 | 10 | 2.2

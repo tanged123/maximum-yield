@@ -1,0 +1,97 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace VanillaMarkers;
+
+/// <summary>Puts the game's own marker pictures into the definitions of units that came with others.</summary>
+internal static class Markers
+{
+    /// <summary>The game's pictures by name.</summary>
+    private static readonly Dictionary<string, Sprite> known = new Dictionary<string, Sprite>();
+
+    // Replaced by the check, which runs without Unity.
+    internal static Func<Sprite, string> NameOf = sprite => sprite.name;
+    internal static Func<UnitDefinition, bool> IsSubmarine = unit => unit.unitPrefab != null && unit.unitPrefab.GetComponent("SubController") != null;
+    internal static Func<UnitDefinition, bool> HasAirbase = unit => unit.unitPrefab != null && unit.unitPrefab.GetComponentInChildren<Airbase>(true) != null;
+
+    internal static bool Ready => known.Count > 0;
+
+    /// <summary>Call before mods add their units. What is known stays, so a mod's copy never takes the place of the original.</summary>
+    internal static void Learn(Encyclopedia book)
+    {
+        foreach (UnitDefinition unit in Units(book))
+        {
+            Learn(unit.friendlyIcon, MarkerRules.IsHudMarker);
+            Learn(unit.hostileIcon, MarkerRules.IsHudMarker);
+            Learn(unit.mapIcon, MarkerRules.IsSharedMap);
+        }
+    }
+
+    private static void Learn(Sprite sprite, Func<string, bool> isVanilla)
+    {
+        if (sprite == null) return;
+        string name = NameOf(sprite);
+        if (isVanilla(name) && (!known.TryGetValue(name, out Sprite old) || old == null)) known[name] = sprite;
+    }
+
+    /// <summary>Returns the names of the units that were changed.</summary>
+    internal static List<string> ApplyAll(Encyclopedia book) => Units(book).Where(Apply).Select(unit => unit.unitName).ToList();
+
+    /// <summary>Returns whether anything was changed. Units without a picture stay without one.</summary>
+    internal static bool Apply(UnitDefinition unit)
+    {
+        if (unit == null || !Ready) return false;
+        bool friendly = IsForeign(unit.friendlyIcon), hostile = IsForeign(unit.hostileIcon), map = IsForeign(unit.mapIcon);
+        if (!friendly && !hostile && !map) return false;
+
+        UnitKind kind = KindOf(unit);
+        bool changed = false;
+        if (friendly || hostile)
+        {
+            string marker = MarkerRules.Hud(kind, unit.code, unit.roleIdentity.antiAir, unit.roleIdentity.antiSurface, unit.typeIdentity.radar);
+            if (friendly) changed |= Replace(ref unit.friendlyIcon, MarkerRules.ForSide(marker, hostile: false));
+            if (hostile) changed |= Replace(ref unit.hostileIcon, MarkerRules.ForSide(marker, hostile: true));
+            if (changed) unit.iconSize = MarkerRules.Size(kind);
+        }
+        if (map && !MarkerRules.HasOwnMapPicture(kind) && Replace(ref unit.mapIcon, MarkerRules.Map(kind)))
+        {
+            unit.mapIconSize = MarkerRules.Size(kind);
+            changed = true;
+        }
+        return changed;
+    }
+
+    private static bool IsForeign(Sprite sprite) =>
+        sprite != null && !(known.TryGetValue(NameOf(sprite) ?? "", out Sprite original) && original == sprite);
+
+    /// <summary>A copy of one of the game's pictures is swapped for the original. Anything else gets the wanted one.</summary>
+    private static bool Replace(ref Sprite sprite, string wanted)
+    {
+        if (known.TryGetValue(NameOf(sprite) ?? "", out Sprite original)) sprite = original;
+        else if (wanted == null) sprite = null;
+        else if (known.TryGetValue(wanted, out Sprite vanilla)) sprite = vanilla;
+        else return false;
+        return true;
+    }
+
+    private static UnitKind KindOf(UnitDefinition unit)
+    {
+        switch (unit)
+        {
+            case AircraftDefinition _: return IsSubmarine(unit) ? UnitKind.Submarine : UnitKind.Aircraft;
+            case MissileDefinition _: return UnitKind.Missile;
+            case ShipDefinition _: return HasAirbase(unit) ? UnitKind.Carrier : UnitKind.Ship;
+            case VehicleDefinition _: return UnitKind.Vehicle;
+            case BuildingDefinition _: return UnitKind.Building;
+            default: return UnitKind.Other;
+        }
+    }
+
+    private static IEnumerable<UnitDefinition> Units(Encyclopedia book)
+    {
+        IEnumerable<UnitDefinition>[] lists = { book.aircraft, book.vehicles, book.missiles, book.buildings, book.ships, book.otherUnits };
+        return lists.Where(list => list != null).SelectMany(list => list).Where(unit => unit != null);
+    }
+}

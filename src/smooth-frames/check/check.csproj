@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <DefineConstants>$(DefineConstants);CHECK</DefineConstants>
+    <RootNamespace>SmoothFrames</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Meter.cs" />
+    <Compile Include="../TimerPatch.cs" />
+    <Compile Include="../Suspects.cs" />
+    <PackageReference Include="HarmonyX" Version="2.14.0" />
+  </ItemGroup>
+</Project>

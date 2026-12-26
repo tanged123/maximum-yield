@@ -1,0 +1,4 @@
+# unit | degrees clockwise from its nose | camera angle above it | distance in unit lengths
+Owl 2 | 40 | 8 | 2.5
+Column 5 MBT1 | 35 | 14 | 5
+Kiowa 1 | 35 | 6 | 2.5

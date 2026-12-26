@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>MacmillanCompat</AssemblyName>
+    <RootNamespace>MacmillanCompat</RootNamespace>
+    <Version>1.5.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <!-- Pass -p:GameDir=<Nuclear Option folder>/ -->
+    <Managed>$(GameDir)NuclearOption_Data/Managed/</Managed>
+    <BepInExCore>$(GameDir)BepInEx/core/</BepInExCore>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx" HintPath="$(BepInExCore)BepInEx.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(BepInExCore)0Harmony.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(Managed)Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Mirage" HintPath="$(Managed)Mirage.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(Managed)UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(Managed)UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(Managed)UnityEngine.PhysicsModule.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

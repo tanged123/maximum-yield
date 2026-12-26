@@ -1,0 +1,226 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using BepInEx;
+using BepInEx.Bootstrap;
+using BepInEx.Logging;
+using HarmonyLib;
+using Newtonsoft.Json.Linq;
+using NuclearOption.SavedMission;
+
+namespace AceTiers
+{
+    /// <summary>
+    /// Makes the tier of a NO Aces High squadron decide what it flies and carries. By itself the mod uses the tier for
+    /// skill only, and picks jet and weapons without looking at it. Nothing runs between launches.
+    /// </summary>
+    [BepInPlugin(Guid, "Ace Tiers", "1.1.3")]
+    [BepInDependency(AcesHighGuid)]
+    public class Plugin : BaseUnityPlugin
+    {
+        public const string Guid = "tanged123.acetiers";
+        private const string AcesHighGuid = "NOAcesHigh";
+
+        /// <summary>Our copies of hand-made squadrons list equal choices. In other files the first jet is meant and the rest stand in for it.</summary>
+        private const string OurCopies = "-modded";
+        private const string J20 = "J20_NativeMinimum";
+        private const int Remembered = 4;
+
+        private static ManualLogSource log;
+        private static Settings settings;
+        private static AcesHigh aces;
+        private static readonly Random random = new Random();
+        private static readonly List<string> recent = new List<string>();
+
+        private void Awake()
+        {
+            log = Logger;
+            settings = new Settings(Config);
+            try
+            {
+                aces = new AcesHigh(Chainloader.PluginInfos[AcesHighGuid].Instance.GetType().Assembly);
+                var harmony = new Harmony(Guid);
+                harmony.Patch(aces.PickSquadron, postfix: new HarmonyMethod(typeof(Plugin), nameof(NoBossFirst)));
+                harmony.Patch(aces.SpawnInner, prefix: new HarmonyMethod(typeof(Plugin), nameof(ChooseTier)));
+                harmony.Patch(aces.PickAirframe, prefix: new HarmonyMethod(typeof(Plugin), nameof(ChooseJet)));
+                harmony.Patch(aces.PickLoadout, prefix: new HarmonyMethod(typeof(Plugin), nameof(ChooseWeapons)));
+                harmony.Patch(aces.BoostFlares, prefix: new HarmonyMethod(typeof(Plugin), nameof(AddJ20Flares)));
+                log.LogInfo("Ace squadrons get their jets and weapons by tier.");
+            }
+            catch (Exception ex)
+            {
+                new Harmony(Guid).UnpatchSelf();
+                log.LogError($"This version of NO Aces High is not known, so its squadrons stay as they are: {ex}");
+            }
+        }
+
+        /// <summary>
+        /// The J-20 refuses to start its flare doors when its flare capacity is not its own, and the mod raises that together
+        /// with the number of flares. So an ace J-20 gets the extra flares only.
+        /// </summary>
+        /// <returns>False for a J-20, which skips the mod's own way.</returns>
+        private static bool AddJ20Flares(Aircraft aircraft, float multiplier)
+        {
+            try
+            {
+                if (aircraft == null || aircraft.definition == null || aircraft.definition.jsonKey != J20 || multiplier <= 1f) return true;
+                foreach (FlareEjector ejector in aircraft.GetComponentsInChildren<FlareEjector>(true))
+                    ejector.ammo = (int)Math.Round(ejector.ammo * multiplier);
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Report(ex);
+                return true;
+            }
+        }
+
+        private static void NoBossFirst(ref object __result)
+        {
+            try
+            {
+                if (!settings.LaterBosses || __result == null) return;
+                if ((aces.Tier(__result) ?? 1) > SquadronRules.HighestTier(aces.Launched)) __result = aces.NewSquadron();
+            }
+            catch (Exception ex) { Report(ex); }
+        }
+
+        private static void ChooseTier(object def, int encounterIndex)
+        {
+            try
+            {
+                if (aces.Tier(def) != null || aces.Handmade(def)) return;
+                aces.SetTier(def, SquadronRules.RollTier(encounterIndex, Math.Max(1, Math.Min(aces.MaxTier, 3)), random.NextDouble() * 100));
+            }
+            catch (Exception ex) { Report(ex); }
+        }
+
+        /// <returns>False when a jet was chosen here, which skips the mod's own choice.</returns>
+        private static bool ChooseJet(object def, ref AircraftDefinition __result)
+        {
+            try
+            {
+                AircraftDefinition jet = Jet(def);
+                if (jet == null) return true;
+                __result = jet;
+                recent.Remove(jet.jsonKey);
+                recent.Add(jet.jsonKey);
+                if (recent.Count > Remembered) recent.RemoveAt(0);
+                log.LogInfo($"Tier {aces.Tier(def)?.ToString() ?? "not set"}: {jet.unitName}.");
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Report(ex);
+                return true;
+            }
+        }
+
+        private static AircraftDefinition Jet(object def)
+        {
+            List<string> named = aces.Aircraft(def);
+            bool listed = named != null && named.Count > 0;
+            if (aces.Handmade(def))
+                return listed && aces.Folder(def).EndsWith(OurCopies, StringComparison.OrdinalIgnoreCase) ? OneOf(Installed(named)) : null;
+
+            int tier = Clamp(aces.Tier(def) ?? 1);
+            // A returning squadron keeps its jet, unless it has moved up a tier since. A jet asked for by name always stays.
+            if (listed && !(aces.Returning(def) && !Installed(named).Any(jet => TierOf(jet) == tier))) return null;
+            return OneOf(Installed(settings.Jets(tier)).Where(aces.Allowed));
+        }
+
+        private static AircraftDefinition OneOf(IEnumerable<AircraftDefinition> jets)
+        {
+            var byKey = jets.GroupBy(jet => jet.jsonKey).ToDictionary(group => group.Key, group => group.First());
+            string key = SquadronRules.PickJet(byKey.Keys.ToList(), recent, random);
+            return key == null ? null : byKey[key];
+        }
+
+        private static IEnumerable<AircraftDefinition> Installed(IEnumerable<string> names)
+        {
+            var all = Encyclopedia.i.aircraft.Where(jet => jet != null && jet.unitPrefab != null && !string.IsNullOrEmpty(jet.jsonKey)).ToList();
+            return names.Select(name => all.FirstOrDefault(jet => Is(jet.jsonKey, name) || Is(jet.unitName, name))).Where(jet => jet != null);
+        }
+
+        private static bool Is(string one, string other) => string.Equals(one, other, StringComparison.OrdinalIgnoreCase);
+
+        private static int Clamp(int tier) => Math.Max(1, Math.Min(tier, 3));
+
+        /// <summary>0 for a jet that is in none of the lists.</summary>
+        private static int TierOf(AircraftDefinition jet) =>
+            Enumerable.Range(1, 3).FirstOrDefault(tier => settings.Jets(tier).Contains(jet.jsonKey, StringComparer.OrdinalIgnoreCase));
+
+        /// <returns>False when weapons were chosen here, which skips the mod's own choice.</returns>
+        private static bool ChooseWeapons(object def, AircraftDefinition airframe, FactionHQ enemy, ref float fuel, object member, object role, ref Loadout __result)
+        {
+            try
+            {
+                // Attack missions need the mod's own choice of bombs and anti-radar missiles.
+                if (member == null || !(role.ToString() is "Fighter" or "Escort")) return true;
+                if (WrittenByHand(aces.MemberLoadout(member)) || WrittenByHand(aces.Loadout(def))) return true;
+                int jetTier = TierOf(airframe);
+                if (aces.Handmade(def) && jetTier == 0) return true;
+                int tier = Clamp(aces.Handmade(def) ? jetTier : aces.Tier(def) ?? 1);
+
+                if (!airframe.unitPrefab.TryGetComponent(out Aircraft aircraft)) return true;
+                HardpointSet[] sets = aircraft.weaponManager.hardpointSets;
+                WeaponLimits limits = settings.Limits(tier, aces.Lead(member));
+                Option[] load = WeaponRules.Load(sets.Select((set, i) => Read(set, i, airframe, enemy, limits)).ToList(), limits, random);
+                if (load == null || !load.Any(option => option != null && (option.AirMissile || limits.Super.Contains(option.Name)))) return true;
+
+                var loadout = new Loadout();
+                foreach (Option option in load) loadout.mounts.Add(Loadout.Mount.FromWeaponMountSafe((WeaponMount)option?.Mount));
+                fuel = Fuel(aces.MemberLoadout(member)) ?? Fuel(aces.Loadout(def)) ?? airframe.aircraftParameters.DefaultFuelLevel;
+                __result = loadout;
+                log.LogInfo($"Tier {tier}, {aces.Callsign(member)}{(aces.Lead(member) ? " (leader)" : "")}, {airframe.unitName}: " +
+                    string.Join(", ", load.Where(option => option != null).GroupBy(option => option.Name).Select(same => $"{same.Key} x{same.Sum(option => option.Rounds)}")) + ".");
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Report(ex);
+                return true;
+            }
+        }
+
+        /// <summary>A squadron file can name a loadout or fill stations. One that only sets the fuel leaves the weapons open.</summary>
+        private static bool WrittenByHand(JToken loadout)
+        {
+            if (loadout == null || loadout.Type == JTokenType.Null) return false;
+            if (!(loadout is JObject built)) return !Is(loadout.ToString(), "default");
+            return built["base"] != null || built["stations"] != null || built["cargo"] != null;
+        }
+
+        private static float? Fuel(JToken loadout) => loadout is JObject built ? (float?)built["fuel"] : null;
+
+        private static Station Read(HardpointSet set, int index, AircraftDefinition airframe, FactionHQ side, WeaponLimits limits)
+        {
+            var station = new Station { MirrorsPrevious = set.SymmetryWithPrev && index > 0 };
+            foreach (byte other in set.precludingHardpointSets ?? new List<byte>()) station.Excludes.Add(other);
+            // The game's own question, so whatever Modpack Balance or the mission holds back is left out here too.
+            var offered = new List<WeaponMount>();
+            WeaponChecker.GetAvailableWeaponsNonAlloc(null, set, null, side, false, offered);
+            foreach (WeaponMount mount in offered)
+            {
+                WeaponInfo info = mount == null ? null : mount.info;
+                if (info == null || info.nuclear || info.cargo || mount.Cargo || mount.Troops || !aces.Allowed(airframe, mount)) continue;
+                string rack = Regex.Replace(mount.mountName ?? "", @"\s+x\d+$", "");
+                station.Options.Add(new Option
+                {
+                    Mount = mount,
+                    Name = limits.Super.Contains(rack) || limits.Never.Contains(rack) ? rack : info.weaponName ?? rack,
+                    Rounds = Math.Max(1, mount.ammo) * Math.Max(1, set.hardpoints.Count),
+                    Price = info.costPerRound,
+                    AirMissile = aces.IsAirMissile(info),
+                    Radar = aces.IsRadarMissile(info),
+                    Gun = info.gun,
+                    AntiAir = info.effectiveness.antiAir > 0f
+                });
+            }
+            return station;
+        }
+
+        private static void Report(Exception ex) => log.LogError($"Left this choice to NO Aces High: {ex}");
+    }
+}

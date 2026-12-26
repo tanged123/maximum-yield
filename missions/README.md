@@ -1,0 +1,50 @@
+# Missions
+
+Each folder holds one mission: `build.py` writes it, `README.md` describes it. `parts.py` has what they share, and
+`tests/check_mission.py` checks them all.
+
+## What each mission starts you with
+
+The [Test Range](test-range/README.md) unlocks everything. The others start you with a short list, and you earn the rest.
+
+| Mission | Rank | Money | Free at the start | Free later |
+| --- | --- | --- | --- | --- |
+| [Bomber Intercept](bomber-intercept/README.md) | 4 | 40M | Eight fighters, from the FS-12 to the ASF-X Shinden II | F-22E and FS-41 Eclipse at rank 5 |
+| [Fleet Duel](fleet-duel/README.md) | 4 | 80M | Seven strike jets and fighters, the PB-22 Trident, the B-1B, the EW-25 | F-22E at rank 5, one X-02S at rank 7 |
+| [Fleet Strike](fleet-strike/README.md) | 4 | 80M | Six strike jets, the PB-22 Trident, the B-1B, the P-5 Mako, the EW-25 | AB-4 at rank 5, one ADFX-02 at rank 7 |
+| [Iron Curtain](iron-curtain/README.md) | 5 | 80M | EA-36, EW-25, A-55B, F-35A, F-22E, four fighters, A-19, VT-7 | Nothing |
+| [Low and Slow](low-and-slow/README.md) | 1 | 25M | Six helicopters, the A-10E, the VT-7, the CI-22 and the OA-27 | Wild Vepr and A-19 at rank 2, VL-49 at rank 3 |
+| [Sub Hunt](sub-hunt/README.md) | 3 | 60M | P-5 Mako, five helicopters, the VL-49, two strike jets | MC-260 and PB-22 Trident at rank 4 |
+| [Superweapon](superweapon/README.md) | 5 | 80M | F-22E, F-35A, EA-36 and five more jets | One X-02S and one ADFX-02 at rank 7 |
+| [Airlift](airlift/README.md) | 6 | 100M | Courier, C-75, MC-260 and VL-49 for cargo; A-10E, A-19, FS-12 and F-15EX | Nothing |
+| [Ignus War](ignus-war/README.md) | 3 | 60M | Eleven types, from helicopters to the Rafale M | Thirteen more at ranks 4 and 5, three superplanes at rank 7 |
+
+- There are four of each aircraft for everyone together, six in Ignus War, and one of each superplane.
+- An aircraft is free once you have its rank. You can also buy one earlier, at its full price.
+- Money pays for weapons. You earn more with every kill, and a little every half minute.
+- No nuclear weapons, and no "???".
+
+Ranks and prices come from [Modpack Balance](../src/modpack-balance). When a rank changes there, check the lists here.
+
+The bans need Equalizer 2.6.0 or newer. Older versions lift them for modded aircraft when the mission loads.
+
+## Pictures
+
+In the modpack, each mission's folder has a `preview.jpg` for the mission lists, shown by the
+[Mission Pictures](../src/mission-pictures/README.md) plugin. They are maps with the bases and units of both
+sides, drawn over the game's own map, so they aren't in this repository.
+To draw one for a new mission, or again after moving units, see [tools/mission-maps](../tools/mission-maps/README.md).
+
+## Packs that aren't installed yet
+
+`PACKS_IN` in `parts.py` lists the packs whose units the missions may use. A mission that names a unit of a missing mod
+is broken, so add a pack only once the game has loaded it, then run every `build.py`. `tests/check_mission.py` also
+plays every mission with all packs in.
+
+## Adding a new aircraft mod
+
+Add its key to `MODDED_AIRCRAFT` in `parts.py`, or to `OTHER_AIRCRAFT` while its mod isn't installed yet. Then run every
+`build.py`. Until that is done, the new aircraft can show up in every mission, because the Equalizer mod gives out
+modded aircraft by itself and a mission can only ban the keys it knows. To offer it in a mission, add it to that
+mission's `FREE` or `LATER` list. Check that one of the player's airbases has a hangar the aircraft's mod uses: the B-1B,
+for example, needs a medium hangar, and the mountain bases in Iron Curtain have none.

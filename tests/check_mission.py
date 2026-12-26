@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""Check that each generated mission matches its script, that its names resolve, and that it can be played to an end."""
+import importlib.util
+import json
+import math
+import sys
+from pathlib import Path
+
+MISSIONS = Path(__file__).resolve().parent.parent / "missions"
+LARGEST_RING = 1500
+sys.path.insert(0, str(MISSIONS))
+import parts  # noqa: E402
+
+
+def load(script):
+    spec = importlib.util.spec_from_file_location(script.parent.name.replace("-", "_"), script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def check_any(module, mission):
+    """What holds for every mission."""
+    errors = []
+    if mission != module.build():
+        errors.append("the mission differs from its script: run its build.py")
+    if json.loads((module.OUT / "meta.json").read_text("utf-8")) != {"FileName": module.OUT.name}:
+        errors.append("meta.json must name the mission file")
+
+    def names(*lists):
+        found = [item["UniqueName"] for key in lists for item in mission[key]]
+        errors.extend(f"{name} is used twice" for name in sorted({n for n in found if found.count(n) > 1}))
+        return set(found)
+
+    known = {"unit": names("aircraft", "ships", "vehicles", "buildings"), "objective": names("objectives"),
+             "outcome": names("outcomes"), "airbase": names("airbases")}
+
+    def resolve(owner, kind, used):
+        errors.extend(f"{owner}: no {kind} {name}" for name in used if name not in known[kind])
+
+    for item in mission["outcomes"]:
+        resolve(item["UniqueName"], "unit", item.get("UnitsToSpawn", []) + item.get("UnitsToModify", []))
+        resolve(item["UniqueName"], "objective", item.get("objectivesToStart", []))
+    for item in mission["objectives"]:
+        resolve(item["UniqueName"], "outcome", item["Outcomes"])
+        resolve(item["UniqueName"], "unit", item.get("targetUnits", []))
+        resolve(item["UniqueName"], "objective", item.get("targetObjectives", []))
+        resolve(item["UniqueName"], "airbase", item.get("targetAirbases", []))
+        ranges = [point["Range"] for point in item.get("waypoints", [])]
+        if ranges and not item["Hidden"] and max(ranges) > LARGEST_RING:
+            errors.append(f"{item['UniqueName']}: a marker this wide draws a huge ring on the HUD")
+    scripted = module.OUT.name != "Modpack Ignus War"  # there the game itself launches both sides' aircraft
+    if scripted and any(faction["AIAircraftLimit"] for faction in mission["factions"]):
+        errors.append("AIAircraftLimit must be 0 on both sides, or aircraft take off that the script doesn't know of")
+    alone = module.OUT.name == "Modpack Test Range"  # NOWT's range menu is for one player
+    if mission["missionSettings"]["playerMode"] != ("Singleplayer" if alone else "SingleAndMultiplayer"):
+        errors.append("playerMode is wrong: the game offers co-op missions in multiplayer only with this set")
+    return errors, {name for item in mission["outcomes"] for name in item.get("UnitsToSpawn", [])}, known["unit"]
+
+
+def check_range(mission, spawned, units):
+    always = units - spawned
+    if always != {name for name in units if name.startswith("TR_home_")}:
+        return [f"only the home carriers may be there from the start, not {sorted(always)}"]
+    return []
+
+
+def play(mission, kills, seconds=7200, finds=lambda name, age: True, delivers=()):
+    """Runs the mission's objectives by the game's rules, a second at a time. kills(name, age) says whether a unit has
+    been destroyed and finds(name, age) whether the player's side has found it, age being the seconds since it
+    appeared; the player reaches every waypoint after two minutes. delivers lists cargo drops: the airbase and the second at which
+    it falls to the player's side, if nobody holds it.
+    Returns the side that wins, or None, and the most aircraft that were in the air together."""
+    objectives = {item["UniqueName"]: item for item in mission["objectives"]}
+    outcomes = {item["UniqueName"]: item for item in mission["outcomes"]}
+    later = {name for item in outcomes.values() for name in item.get("UnitsToSpawn", [])}
+    fliers = {item["UniqueName"] for item in mission["aircraft"]}
+    born = {item["UniqueName"]: 0 for key in ("aircraft", "ships", "vehicles", "buildings") for item in mission[key]
+            if item["UniqueName"] not in later}
+    ground = {item["UniqueName"]: item for item in mission["vehicles"]}
+    bases = {item["UniqueName"]: item for item in mission["airbases"]}
+    holder = {name: base["faction"] for name, base in bases.items()}
+    status, started, winner, most = dict.fromkeys(objectives, "waiting"), {}, [], 0
+
+    def dead(name, now):
+        return name in born and kills(name, now - born[name])
+
+    def capture(now):
+        """An airbase goes to the only side with capturing vehicles in its range, once they have been there a minute."""
+        for name, base in bases.items():
+            there = {item["faction"] for key, item in ground.items()
+                     if key in born and now - born[key] > 60 and not dead(key, now)
+                     and item["CaptureStrength"]["Value"] > 0
+                     and math.dist([item["globalPosition"][axis] for axis in "xz"],
+                                   [base["Center"][axis] for axis in "xz"]) < base["CaptureRange"]}
+            if base["Capturable"] and not base["Disabled"] and len(there) == 1:
+                holder[name] = there.pop()
+            if (name, now) in delivers and base["Capturable"] and holder[name] == parts.NEUTRAL:
+                holder[name] = "Boscali"
+
+    def finish(name, now):
+        if status[name] == "complete":
+            return
+        status[name] = "complete"
+        for outcome in (outcomes[key] for key in objectives[name]["Outcomes"]):
+            if outcome["Type"] == "StartObjective":
+                for target in outcome["objectivesToStart"]:
+                    if status[target] == "waiting":  # the game starts an objective once only
+                        status[target], started[target] = "running", now
+            elif outcome["Type"] == "StopOrCompleteObjective":
+                for target in outcome["objectivesToStart"]:
+                    status[target] = "complete"  # stopped, so its own outcomes don't happen
+            elif outcome["Type"] == "SpawnUnit":
+                for unit in outcome["UnitsToSpawn"]:
+                    born.setdefault(unit, now)
+            elif outcome["Type"] == "EndGame":
+                winner.append(objectives[name]["Faction"])
+
+    def done(item, now):
+        kind, age = item["Type"], now - started[item["UniqueName"]]
+        if kind == "WaitSeconds":
+            return age > item["seconds"]
+        if kind == "ReachWaypoints":
+            return age >= 120
+        if kind == "None":
+            return True
+        if kind == "CaptureAirbase":
+            return all(holder[name] == item["Faction"] for name in item["targetAirbases"])
+        parts = ([dead(name, now) for name in item["targetUnits"]] if kind == "DestroyUnits"
+                 else [name in born and finds(name, now - born[name]) for name in item["targetUnits"]]
+                 if kind == "SpotUnit" else [status[name] == "complete" for name in item["targetObjectives"]])
+        needed = {"CompleteAny": 1, "CompleteAll": len(parts),
+                  "CompleteSome": max(1, math.ceil(len(parts) * item["completeSomePercent"]))}[item["completeOrder"]]
+        return sum(parts) >= needed
+
+    status["Mission Start"], started["Mission Start"] = "running", 0
+    for now in range(seconds):
+        capture(now)
+        ready = [name for name, state in status.items() if state == "running" and done(objectives[name], now)]
+        for name in ready:
+            finish(name, now)
+        most = max(most, sum(1 for name in fliers & set(born) if not dead(name, now)))
+        if winner:
+            break
+    return (winner[0] if winner else None), most
+
+
+def check_outcomes(mission, cases, most_aircraft):
+    """cases: description -> (kills for play(), the side that must win, cargo drops for play() if any)."""
+    errors = []
+    for case, (kills, expected, *delivers) in cases.items():
+        winner, most = play(mission, kills, delivers=delivers)
+        if winner != expected:
+            errors.append(f"when {case}, {winner} wins instead of {expected}")
+        if most > most_aircraft:
+            errors.append(f"when {case}, {most} aircraft are up at once, more than {most_aircraft}")
+    return errors
+
+
+def check_intercept(mission, spawned, units):
+    enemies = {item["UniqueName"] for item in mission["aircraft"] if item["faction"] == "Primeva"}
+    depot = {item["UniqueName"] for item in mission["buildings"]}
+    bombers = {name for name in enemies if name.startswith("Lancer")}
+    cases = {
+        "you shoot everything down": (lambda name, age: name in enemies and age > 90, "Boscali"),
+        "you shoot them down at once": (lambda name, age: name in enemies, "Boscali"),
+        "nobody shoots anything": (lambda name, age: False, "Boscali"),
+        "you only get the bombers": (lambda name, age: name in bombers and age > 90, "Boscali"),
+        "the depot burns": (lambda name, age: name in depot and age > 600, "Primeva"),
+    }
+    errors = check_outcomes(mission, cases, 13)
+    if units - spawned != {item["UniqueName"] for key in ("buildings", "vehicles") for item in mission[key]}:
+        errors.append("only the depot may be there from the start")
+    return errors
+
+
+def check_curtain(mission, spawned, units):
+    plant = {item["UniqueName"] for item in mission["buildings"]}
+    vehicles = {item["UniqueName"] for item in mission["vehicles"]}
+    door = {name for name in vehicles if name.startswith(("BAFTAN", "ACHERNAR"))}
+    enemies = vehicles | {item["UniqueName"] for item in mission["aircraft"] if item["faction"] == "Primeva"}
+    errors = check_outcomes(mission, {
+        "you destroy everything": (lambda name, age: name in enemies | plant and age > 300, "Boscali"),
+        "you only destroy the plant": (lambda name, age: name in plant and age > 600, "Boscali"),
+        "you open the door for the bombers": (lambda name, age: name in door and age > 300
+                                              or name in plant and age > 900, "Boscali"),
+        "you leave the store standing": (lambda name, age: name in enemies | plant and "Bunker" not in name, "Primeva"),
+        "nobody shoots anything": (lambda name, age: False, "Primeva"),
+    }, 8)
+    if units - spawned != plant | vehicles:
+        errors.append("only the air defences and the plant may be there from the start")
+    return errors
+
+
+def check_slow(mission, spawned, units):
+    enemies = {item["UniqueName"] for key in ("aircraft", "vehicles", "buildings") for item in mission[key]
+               if item["faction"] == "Primeva"}
+    fliers = {item["UniqueName"] for item in mission["aircraft"]}
+    errors = check_outcomes(mission, {
+        "you destroy everything": (lambda name, age: name in enemies and age > 200, "Boscali"),
+        "you destroy everything at once": (lambda name, age: name in enemies, "Boscali"),
+        "their helicopters run away": (lambda name, age: name in enemies - fliers and age > 200, "Boscali"),
+        "the garrison is overrun": (lambda name, age: name.startswith("Garrison") and age > 600, "Primeva"),
+        "nobody shoots anything": (lambda name, age: False, None),  # the column then stands at the heliport, fighting
+    }, 5)
+    if not enemies <= spawned:
+        errors.append("nothing of Primeva's may be there from the start")
+    return errors
+
+
+def check_fleet(mission, spawned, units):
+    fleets = {side: [item["UniqueName"] for item in mission["ships"] if item["faction"] == side]
+              for side in ("Boscali", "Primeva")}
+    carrier, flagship, *escorts = fleets["Primeva"]
+    wave = [name for name in ("PNS Frunze", "PNS Sarych") if name in units]  # with the Cold War Naval Pack
+    escorts = [name for name in escorts if name not in wave]
+    enough = {carrier, *escorts[:3], *wave[:1]}
+    errors = check_outcomes(mission, {
+        "you sink their fleet": (lambda name, age: name in fleets["Primeva"] and age > 600, "Boscali"),
+        "you leave the battleship": (lambda name, age: name in enough and age > 900, "Boscali"),
+        "you sink the escorts first": (lambda name, age: name in enough and age > (900 if name == carrier else 300),
+                                       "Boscali"),
+        "you only sink the carrier": (lambda name, age: name == carrier, None),  # the battle goes on
+        "the cruiser gets away": (lambda name, age: name in enough - set(wave), None if wave else "Boscali"),
+        "your carrier sinks": (lambda name, age: name == fleets["Boscali"][0] and age > 600, "Primeva"),
+    }, 7)
+    if units - spawned != {name for fleet in fleets.values() for name in fleet if name not in {"Raider", *wave}}:
+        errors.append("the two fleets, and nothing else, must be there from the start")
+    return errors
+
+
+def check_superweapon(mission, spawned, units):
+    there = {item["UniqueName"] for key in ("buildings", "vehicles", "ships") for item in mission[key]}
+    battery = {name for name in there if name.startswith(("Battery", "Stonehenge"))}
+    aces = {item["UniqueName"] for item in mission["aircraft"] if item["faction"] == "Primeva"}
+    errors = check_outcomes(mission, {
+        "you destroy everything": (lambda name, age: name in there | aces and age > 300, "Boscali"),
+        "you only destroy the battery": (lambda name, age: name in battery and age > 900, "Boscali"),
+        "you only sink the ships": (lambda name, age: name in there - battery, "Primeva"),
+        "nobody shoots anything": (lambda name, age: False, "Primeva"),
+    }, 5)
+    if units - spawned != there:
+        errors.append("the island and the ships, and nothing else, must be there from the start")
+    for item in mission["buildings"]:
+        if item["type"].endswith("_Stonehenge") and not item["UniqueName"].endswith("(duel)"):
+            errors.append("Stonehenge's name must end in (duel), or our plugin lets it fire at will")
+    return errors
+
+
+def check_strike(mission, spawned, units):
+    ships = {item["UniqueName"] for item in mission["ships"]}
+    left_out = {"Liren", "Destroyer 1"}  # one of each of the first two groups may get away
+    errors = check_outcomes(mission, {
+        "you sink everything": (lambda name, age: name in ships and age > 300, "Boscali"),
+        "you sink them at once": (lambda name, age: name in ships, "Boscali"),
+        "two ships get away": (lambda name, age: name in ships - left_out and age > 600, "Boscali"),
+        "you never find the flagship": (lambda name, age: name in ships and name != "Super Alsace", "Primeva"),
+        "nobody shoots anything": (lambda name, age: False, "Primeva"),
+    }, 8)
+    if units != spawned:
+        errors.append("no unit may be there from the start")
+    return errors
+
+
+def check_war(mission, spawned, units):
+    enemies = {item["UniqueName"] for key in ("ships", "vehicles", "buildings", "aircraft") for item in mission[key]
+               if item["faction"] == "Primeva"}
+    marines = {name for name in units if " marines " in name}
+    carrier = "PNS Taihang"
+    errors = check_outcomes(mission, {
+        "you destroy everything": (lambda name, age: name in enemies and age > 600, "Boscali"),
+        "you sink the carrier first": (lambda name, age: name in enemies and age > (60 if name == carrier else 1800),
+                                       "Boscali"),
+        "you take the islands first": (lambda name, age: name in enemies and age > (3600 if name == carrier else 300),
+                                       "Boscali"),
+        "you leave the carrier": (lambda name, age: name in enemies - {carrier} and age > 600, None),  # it goes on
+        "you leave an island": (lambda name, age: name in enemies and "Bifurca" not in name, None),
+        "the marines all die": (lambda name, age: name in enemies | marines, None),
+        "your carrier sinks": (lambda name, age: name == "BDFS Resolute" and age > 600, "Primeva"),
+        "nobody shoots anything": (lambda name, age: False, None),
+    }, 2)
+    if spawned != marines | {"Yulong 1", "Yulong 2"}:
+        errors.append("everything but the marines and the raid must be there from the start")
+    stock = {side["factionName"]: side for side in mission["factions"]}
+    # The game's own pilots take an aircraft only while there are more than reserveAirframes of it.
+    spare = {item["UnitType"] for item in stock["Boscali"]["supplies"]
+             if item["Count"] > stock["Boscali"]["reserveAirframes"]}
+    if not spare <= set(parts.VANILLA_AIRCRAFT):
+        errors.append("the game's own pilots would take aircraft that are meant for players")
+    heavy = {"Multirole1", "EW1", "FastBomber1", "Darkreach", "CargoJet1"}
+    if heavy & (spare | {item["UnitType"] for item in stock["Primeva"]["supplies"]}):
+        errors.append("the war must start light: heavy aircraft come from the factories later")
+    return errors
+
+
+def check_hunt(mission, spawned, units):
+    boats = {item["UniqueName"]: item for item in mission["aircraft"] if item["type"].startswith("LVT_")}
+    convoy = [item["UniqueName"] for item in mission["ships"] if item["faction"] == "Boscali"]
+    errors = check_outcomes(mission, {
+        "you sink every submarine": (lambda name, age: name in boats and age > 600, "Boscali"),
+        "you sink them at once": (lambda name, age: name in boats, "Boscali"),
+        "one ship is lost": (lambda name, age: name in boats and age > 600 or name == convoy[0], "Boscali"),
+        "two ships are lost": (lambda name, age: name in convoy[:2] and age > 600, "Primeva"),
+        "the last submarine gets away": (lambda name, age: name in list(boats)[:-1] and age > 600, None),
+        "nobody shoots anything": (lambda name, age: False, None),  # the hunt goes on
+    }, 8)
+    winner, _ = play(mission, lambda name, age: name in boats and age > 1200, finds=lambda name, age: False)
+    if winner != "Boscali":
+        errors.append("submarines that are sunk without being found must count too")
+    if units - spawned != set(convoy):
+        errors.append("the convoy, and nothing else, must be there from the start")
+    nuclear = ("Bulava", "Sineva", "Bark", "Orion", "Ladoga", "Poseidon", "Sturgeon", "Burevestnik", "Compact")
+    for name, boat in boats.items():
+        weapons = [weapon.get("Key") for weapon in boat["savedLoadout"]["Selected"]]
+        if boat["globalPosition"]["y"] > -40 or boat["startingSpeed"]:
+            errors.append(f"{name} must start deep and at rest, or it is seen from the start")
+        if len(weapons) != (2 if boat["type"] == "LVT_Belgorod" else 4) or not any(weapons):
+            errors.append(f"{name} needs one weapon per station, or it takes its standard, nuclear loadout")
+        errors.extend(f"{name} carries {weapon}" for weapon in weapons if weapon and any(n in weapon for n in nuclear))
+    return errors
+
+
+def check_airlift(mission, spawned, units):
+    """Cargo has to be loadable at home, and only a delivery may take the two strips."""
+    south, dustbowl = "South Boscali General Aviation", "Dustbowl Highway Strip"
+    column = {item["UniqueName"] for item in mission["vehicles"] if item["faction"] == "Primeva"}
+    enemies = column | {item["UniqueName"] for item in mission["aircraft"] if item["faction"] == "Primeva"}
+    both = [(south, 600), (dustbowl, 1500)]
+    errors = check_outcomes(mission, {
+        "you deliver twice and beat the attack": (lambda name, age: name in enemies and age > 300, "Boscali", *both),
+        "you deliver twice and the column gets stuck": (lambda name, age: False, "Boscali", *both),
+        "you supply Dustbowl only at the last minute": (lambda name, age: name in enemies and age > 300, "Boscali",
+                                                        (south, 600), (dustbowl, 2990)),
+        "you only supply South Boscali": (lambda name, age: name in enemies and age > 300, "Primeva", (south, 600)),
+        "you deliver nothing": (lambda name, age: False, "Primeva"),
+    }, 10)
+    bases = {item["UniqueName"]: item for item in mission["airbases"]}
+    home = "North Boscali Airbase"
+    if not any(item["type"] == "VehicleDepot1" and item["Airbase"] == home for item in mission["buildings"]):
+        errors.append("cargo can only be loaded where a vehicle depot belongs to the airbase")
+    if not next(side for side in mission["factions"] if side["factionName"] == "Boscali")["ignoreCargoSupply"]:
+        errors.append("without a stock of vehicles there is nothing to load")
+    for name in (south, dustbowl):
+        if bases[name]["faction"] != parts.NEUTRAL or bases[name]["Disabled"] or not bases[name]["Capturable"]:
+            errors.append(f"{name} must be open, held by nobody and capturable")
+    if any(item["CaptureStrength"]["Value"] for item in mission["vehicles"] if item["faction"] == "Boscali"):
+        errors.append("the vehicles that wait at the strips must not take them")
+    if spawned & column != column:
+        errors.append("the column may only appear after the deliveries")
+    return errors
+
+
+def check_limits(mission):
+    """A story mission starts with a short list of aircraft, little money and no nuclear weapons."""
+    errors, settings = [], mission["missionSettings"]
+    side = next(faction for faction in mission["factions"] if not faction["preventJoin"])
+    stocked, banned = {entry["UnitType"] for entry in side["supplies"]}, set(side["restrictions"]["aircraft"])
+    known = set(parts.VANILLA_AIRCRAFT + parts.MODDED_AIRCRAFT + parts.OTHER_AIRCRAFT)
+    if stocked & banned or stocked | banned != known:
+        wrong = (stocked & banned) | (stocked | banned) ^ known
+        errors.append(f"in stock or banned, not both or neither: {sorted(wrong)}")
+    if "UFO" not in banned or settings["allowEventContent"]:
+        errors.append("the UFO belongs in the test range only")
+    if len(stocked) > 30:
+        errors.append(f"{len(stocked)} types of aircraft are too many to be a choice")
+    short = len(stocked) <= 8  # then a higher rank only makes one special aircraft free
+    if (settings["playerStartingRank"] > (6 if short else 5) or side["playerJoinAllowance"] > 100
+            or side["startingBalance"] > 1500):
+        errors.append("the start leaves nothing to earn: rank up to 5 (6 with a short list), money up to 100, "
+                      "side's funds up to 1500")
+    if side["startingWarheads"] or min(settings["nuclearEscalationThreshold"],
+                                       settings["strategicEscalationThreshold"]) < 10000:
+        errors.append("nuclear weapons must stay locked")
+    return errors
+
+
+def check_pictures(folder, mission):
+    """A small JPEG for the mission lists, and photo shots that name units of this mission."""
+    picture, shots = folder / "preview.jpg", folder / "preview-shots.txt"
+    errors = []  # the pictures are drawn over the game's own map, so they are only in the modpack itself
+    if picture.is_file() and picture.stat().st_size >= 200_000:
+        errors.append("preview.jpg must stay below 200 kB")
+    names = {item["UniqueName"] for kind in ("aircraft", "ships", "vehicles", "buildings") for item in mission[kind]}
+    lines = shots.read_text("utf-8").splitlines() if shots.is_file() else []
+    for line in lines:
+        if line and not line.startswith("#") and line.split("|")[0].strip() not in names:
+            errors.append(f"preview-shots.txt names a unit that isn't there: {line}")
+    return errors
+
+
+CHECKS = {"test-range": check_range, "bomber-intercept": check_intercept, "iron-curtain": check_curtain,
+          "low-and-slow": check_slow, "fleet-duel": check_fleet,
+          "superweapon": check_superweapon, "fleet-strike": check_strike,
+          "ignus-war": check_war, "sub-hunt": check_hunt, "airlift": check_airlift}
+
+
+def check_with_packs(script):
+    """A mission must also work with the units of the packs that aren't in the game yet."""
+    now = parts.PACKS_IN
+    parts.PACKS_IN = list(parts.PACKS)
+    try:
+        module = load(script)
+        mission = module.build()
+        errors, spawned, units = check_any(module, mission)
+        errors += CHECKS[script.parent.name](mission, spawned, units)
+    finally:
+        parts.PACKS_IN = now
+    return [f"with all packs in: {error}" for error in errors if "run its build.py" not in error]
+
+
+def main():
+    failed = False
+    for script in sorted(MISSIONS.glob("*/build.py")):
+        module = load(script)
+        mission = json.loads((module.OUT / f"{module.OUT.name}.json").read_text("utf-8"))
+        errors, spawned, units = check_any(module, mission)
+        errors += CHECKS[script.parent.name](mission, spawned, units)
+        errors += check_pictures(module.OUT, mission)
+        if script.parent.name != "test-range":
+            errors += check_limits(mission)
+        if len(parts.PACKS_IN) < len(parts.PACKS):
+            errors += check_with_packs(script)
+        failed |= bool(errors)
+        print(f"{module.OUT.name}: " + ("\n  ".join(["wrong", *errors]) if errors else
+              f"fine, {len(units)} units, {len(mission['objectives'])} objectives"))
+    return failed
+
+
+if __name__ == "__main__":
+    sys.exit(main())

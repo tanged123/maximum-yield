@@ -1,0 +1,33 @@
+# Contributing
+
+## What may go in
+
+Everyone can read this repository, and nothing can be taken back from it. So only our own work goes in. These stay out:
+
+- Other people's mods, whole or in part, and changed or ported copies of them, unless their licence allows it. Then their
+  licence text goes in beside the files.
+- Models, paint and shapes made from another mod's or the game's files. The script that makes them may be here.
+- Voice recordings, the game's own files and missions, and pictures drawn over the game's maps.
+- Names of people, paths on somebody's PC, and passwords. That includes commit messages and pull requests.
+
+If in doubt, leave it out. `tests/check_public.py` finds the plain cases. A new picture, font or other binary file has to
+be added to its list on purpose.
+
+## Checks
+
+GitHub runs these on every pull request. They need Python 3 and the .NET SDK, but not the game:
+
+```
+python3 tests/check_public.py
+python3 tests/check_mission.py
+python3 tools/pack-guide/build.py --check
+python3 src/ace-tiers/check/squadrons.py
+dotnet run --project src/ace-tiers/check/rules
+dotnet run --project src/airfield-limits/check/rules
+dotnet run --project src/vanilla-markers/check/rules
+```
+
+The check of `smooth-frames` needs Windows. Most plugins also have a `check/run.sh` that runs them on the
+game's real code. It needs an installed game, so it can't run on GitHub.
+
+After changing a balance table, run `python3 tools/pack-guide/build.py` and commit what it writes.

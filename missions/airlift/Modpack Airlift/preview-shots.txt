@@ -1,0 +1,4 @@
+# unit | degrees clockwise from its nose | camera angle above it | distance in unit lengths
+Shield 1 | 40 | 8 | 2.5
+Column 1 MBT1 | 35 | 14 | 5
+South unit 1 | 35 | 10 | 5

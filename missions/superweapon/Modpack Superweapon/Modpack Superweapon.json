@@ -1,0 +1,1727 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Terrain_naval"
+ },
+ "missionSettings": {
+  "description": "A storm over the Ignus Archipelago. Primeva has taken Ashwood island and has brought the great gun Stonehenge back to life. In thirty minutes our landing fleet has to go through the strait, right under it.\u000b\u000bTake a jet from the northern air base and fly to the entry point, where two Rafale Ms join you. Three warships hold the strait. You can fight them, or pass them low, under the cloud.\u000b\u000bStonehenge fires nuclear airbursts at any pilot it can see. It is blind below 600 metres. Above that you get two radio warnings: ten seconds before the shot it starts to aim, so dive. Five seconds before the shot its aim is fixed, so turn hard and leave that spot. Without its fire-control bunker it shoots half as often.\u000b\u000bDestroy Stonehenge, its fire-control bunker and the heavy battery next to it. Then stay alive: Primeva keeps its best pilots for whoever manages that.\u000b\u000bBring heavy or long-range weapons for the guns, and missiles for the pilots. At rank 7 there is an X-02S and an ADFX-02 to meet them with. You can fly again after being shot down.",
+  "allowEventContent": false,
+  "Tags": [],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 5,
+  "rankMultiplier": 2.0,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 10000.0,
+  "strategicEscalationThreshold": 10000.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": 70800.0,
+     "y": 300.0,
+     "z": 27200.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.984808,
+     "z": 0.0,
+     "w": -0.173648
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 16.5,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.8,
+  "cloudAltitude": 1300.0,
+  "windSpeed": 9.0,
+  "windTurbulence": 0.3,
+  "windHeading": 240.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 2",
+   "globalPosition": {
+    "x": 69000.0,
+    "y": 2700.0,
+    "z": 15500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.953717,
+    "z": 0.0,
+    "w": -0.300706
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 3",
+   "globalPosition": {
+    "x": 71000.0,
+    "y": 2700.0,
+    "z": 14500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.953717,
+    "z": 0.0,
+    "w": -0.300706
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "ADF01_FALKEN",
+   "faction": "Primeva",
+   "UniqueName": "Falken",
+   "globalPosition": {
+    "x": 28000.0,
+    "y": 6000.0,
+    "z": -24000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": 0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "ADF01_Cannon_20mm"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "ADF01_TLS"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM3_single_internal"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.5,
+   "bravery": 10.0,
+   "startingSpeed": 260.0
+  },
+  {
+   "type": "XFA27_Scarface",
+   "faction": "Primeva",
+   "UniqueName": "Scarface 1",
+   "globalPosition": {
+    "x": 27000.0,
+    "y": 5600.0,
+    "z": -22500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": 0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "XFA27_MSTM_x2"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "XFA27_MSTM_x2"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "XFA27_Nac_AAM2_double"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.2,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "XFA27_Scarface",
+   "faction": "Primeva",
+   "UniqueName": "Scarface 2",
+   "globalPosition": {
+    "x": 27000.0,
+    "y": 5600.0,
+    "z": -25500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": 0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "XFA27_MSTM_x2"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "XFA27_MSTM_x2"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "XFA27_Nac_AAM2_double"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.2,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  }
+ ],
+ "vehicles": [
+  {
+   "type": "RadarSAM1",
+   "faction": "Primeva",
+   "UniqueName": "Ashwood 1 RadarSAM1",
+   "globalPosition": {
+    "x": 53700.0,
+    "y": 11.3,
+    "z": -29900.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_SAM",
+   "faction": "Primeva",
+   "UniqueName": "Ashwood 2 Linebreaker_SAM",
+   "globalPosition": {
+    "x": 53620.0,
+    "y": 11.100000000000001,
+    "z": -29960.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "SPAAG2",
+   "faction": "Primeva",
+   "UniqueName": "Ashwood 3 SPAAG2",
+   "globalPosition": {
+    "x": 53780.0,
+    "y": 11.100000000000001,
+    "z": -29960.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Aryx_ADLT_01",
+   "faction": "Primeva",
+   "UniqueName": "Ashwood 4 Aryx_ADLT_01",
+   "globalPosition": {
+    "x": 54980.0,
+    "y": 11.100000000000001,
+    "z": -29900.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_SAM",
+   "faction": "Primeva",
+   "UniqueName": "Ashwood 5 Linebreaker_SAM",
+   "globalPosition": {
+    "x": 54900.0,
+    "y": 11.100000000000001,
+    "z": -28600.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "SPAAG1",
+   "faction": "Primeva",
+   "UniqueName": "Ashwood 6 SPAAG1",
+   "globalPosition": {
+    "x": 54740.0,
+    "y": 11.100000000000001,
+    "z": -28600.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  }
+ ],
+ "ships": [
+  {
+   "type": "P_Cruiser1",
+   "faction": "Primeva",
+   "UniqueName": "Cruiser",
+   "globalPosition": {
+    "x": 58000.0,
+    "y": 8.8,
+    "z": -8000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Project956E_DD",
+   "faction": "Primeva",
+   "UniqueName": "Destroyer",
+   "globalPosition": {
+    "x": 58000.0,
+    "y": 7.8,
+    "z": -7100.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AdmiralGorshkov_FFG",
+   "faction": "Primeva",
+   "UniqueName": "Frigate",
+   "globalPosition": {
+    "x": 58000.0,
+    "y": 7.6,
+    "z": -8900.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  }
+ ],
+ "buildings": [
+  {
+   "type": "Gunmaggedon_R230N_Stonehenge",
+   "faction": "Primeva",
+   "UniqueName": "Stonehenge (duel)",
+   "globalPosition": {
+    "x": 54720.0,
+    "y": 9.8,
+    "z": -28150.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Gunmaggedon_Stonehenge_JammingFacility",
+   "faction": "Primeva",
+   "UniqueName": "Battery 2 Gunmaggedon_Stonehenge_JammingFacility",
+   "globalPosition": {
+    "x": 54420.0,
+    "y": 9.8,
+    "z": -29300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "1509_406buildingarty",
+   "faction": "Primeva",
+   "UniqueName": "Battery 3 1509_406buildingarty",
+   "globalPosition": {
+    "x": 54480.0,
+    "y": 15.8,
+    "z": -28150.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "R6_launcher",
+   "faction": "Primeva",
+   "UniqueName": "Ashwood 4 R6_launcher",
+   "globalPosition": {
+    "x": 54600.0,
+    "y": 13.8,
+    "z": -28150.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "radarStation1",
+   "faction": "Primeva",
+   "UniqueName": "Ashwood 5 radarStation1",
+   "globalPosition": {
+    "x": 54550.0,
+    "y": 20.1,
+    "z": -29300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Gunmaggedon_R110",
+   "faction": "Primeva",
+   "UniqueName": "Ashwood 6 Gunmaggedon_R110",
+   "globalPosition": {
+    "x": 54600.0,
+    "y": 9.8,
+    "z": -29050.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "ammunitionBunker",
+   "faction": "Primeva",
+   "UniqueName": "Ashwood 7 ammunitionBunker",
+   "globalPosition": {
+    "x": 54150.0,
+    "y": 8.3,
+    "z": -29180.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "guardTower1",
+   "faction": "Primeva",
+   "UniqueName": "Ashwood 8 guardTower1",
+   "globalPosition": {
+    "x": 54550.0,
+    "y": 19.4,
+    "z": -29180.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  }
+ ],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": true,
+   "supplies": [
+    {
+     "UnitType": "RafaleM_AC8",
+     "Count": 4
+    },
+    {
+     "UnitType": "F15EX_MTD",
+     "Count": 4
+    },
+    {
+     "UnitType": "Multirole1",
+     "Count": 4
+    },
+    {
+     "UnitType": "A55BEvictor_Local",
+     "Count": 4
+    },
+    {
+     "UnitType": "ASFX_ShindenII",
+     "Count": 4
+    },
+    {
+     "UnitType": "EA36_AC8",
+     "Count": 4
+    },
+    {
+     "UnitType": "F35A_Vector2080",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_F22E_StrikeRaptor",
+     "Count": 4
+    },
+    {
+     "UnitType": "X02S_StrikeWyvern",
+     "Count": 1
+    },
+    {
+     "UnitType": "ADFX02_Morgan",
+     "Count": 1
+    }
+   ],
+   "startingBalance": 1000.0,
+   "playerJoinAllowance": 80.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 4.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 2.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [
+     "COIN",
+     "trainer",
+     "VTOLTrainer1",
+     "AttackHelo1",
+     "UtilityHelo1",
+     "QuadVTOL1",
+     "CAS1",
+     "EW1",
+     "Fighter1",
+     "SmallFighter1",
+     "FastBomber1",
+     "Darkreach",
+     "CargoJet1",
+     "UCAV1",
+     "Aryx_F16M_KingViper",
+     "Aryx_LightFighter1",
+     "Aryx_Interceptor1",
+     "Aryx_CargoPlane1",
+     "Aryx_PropAttacker1",
+     "Aryx_LightHelicopter1",
+     "P_MiniDrone1",
+     "P_Trisurface1",
+     "SuperBuccaneerS1A_Local",
+     "NukeOps_Huntsmen",
+     "SAH24_WildVepr",
+     "1509_palafighter1",
+     "kestrel",
+     "PALA_KR44_Revenant",
+     "J20_NativeMinimum",
+     "Eroge_J36_Yulong",
+     "JF17_Thunder",
+     "baanish_centurion",
+     "baanish_praetor",
+     "AH16N_LittleOwl",
+     "PB22Trident",
+     "OH58D_Kiowa",
+     "E9_Blackout",
+     "P5_Mako",
+     "YAL1",
+     "CFA44_Nosferatu",
+     "XFA27_Scarface",
+     "XFA33B_Fenrir",
+     "ADF01_FALKEN",
+     "ADA01B_Adler",
+     "ADF11F_Raven",
+     "C31F_Transport",
+     "B1B_Lancer",
+     "F15C_Eagle",
+     "F15E_StrikeEagle",
+     "F16XL",
+     "MiG31B",
+     "Su33_FlankerD",
+     "Su57_Felon",
+     "qs46",
+     "A10E_Thunderbolt",
+     "AH31_Kukri",
+     "JP_FS20_CTOL",
+     "JP_FS20_E",
+     "JP_EF20_G",
+     "JP_KR67_B",
+     "JP_KRB67_A",
+     "JP_KR67_X2",
+     "JP_KC75",
+     "JP_AC75",
+     "jp_superheavy_ground_test",
+     "jp_bg280_bomber",
+     "BlueThunder",
+     "ka50_blackshark",
+     "MiG21K",
+     "Su25_Frogfoot",
+     "mig29_Fulcrum",
+     "mig29smt_Fulcrum",
+     "Su34_Fullback",
+     "P220Primrose",
+     "HeavyLiftTandem1",
+     "ms17poacher",
+     "B52J",
+     "UT_Angler",
+     "UT_Skua",
+     "UFO",
+     "ADF11F_WeaponUAV",
+     "Su35S",
+     "LVT_Leviathan",
+     "LVT_Borei",
+     "LVT_Ohio",
+     "LVT_Columbia",
+     "LVT_Belgorod"
+    ],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 70800.0,
+      "y": 300.0,
+      "z": 27200.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.984808,
+      "z": 0.0,
+      "w": -0.173648
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": true,
+   "supplies": [],
+   "startingBalance": 999999.0,
+   "playerJoinAllowance": 99999.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 70800.0,
+      "y": 300.0,
+      "z": 27200.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.984808,
+      "z": 0.0,
+      "w": -0.173648
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "City Airport",
+   "DisplayName": "City Airport",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2100.0,
+   "Center": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "SelectionPosition": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "SE Airbase",
+   "DisplayName": "SE Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2600.0,
+   "Center": {
+    "x": 74648.0,
+    "y": 0.0,
+    "z": -28520.0
+   },
+   "SelectionPosition": {
+    "x": 73798.7,
+    "y": 13.29,
+    "z": -30105.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NW Airbase",
+   "DisplayName": "NW Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2283.0,
+   "Center": {
+    "x": -75861.84,
+    "y": 13.6,
+    "z": 33605.49
+   },
+   "SelectionPosition": {
+    "x": -76375.84,
+    "y": 10.97,
+    "z": 33652.69
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island7 Airstrip",
+   "DisplayName": "Island7 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 713.0,
+   "Center": {
+    "x": -37929.88,
+    "y": 14.6,
+    "z": 11240.94
+   },
+   "SelectionPosition": {
+    "x": -38201.08,
+    "y": 14.6,
+    "z": 11257.04
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island9 Airstrip",
+   "DisplayName": "Island9 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1100.0,
+   "Center": {
+    "x": -13454.6,
+    "y": 11.0,
+    "z": 30503.2
+   },
+   "SelectionPosition": {
+    "x": -13327.36,
+    "y": 11.04,
+    "z": 31289.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island14 Airstrip",
+   "DisplayName": "Island14 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1032.0,
+   "Center": {
+    "x": 55365.0,
+    "y": 10.0,
+    "z": -27038.0
+   },
+   "SelectionPosition": {
+    "x": 55121.8,
+    "y": 9.84,
+    "z": -27373.5
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "SW Airbase",
+   "DisplayName": "SW Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1394.0,
+   "Center": {
+    "x": -74591.8,
+    "y": 12.5,
+    "z": -28639.36
+   },
+   "SelectionPosition": {
+    "x": -75528.51,
+    "y": 9.38,
+    "z": -28557.09
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "NE Airbase",
+   "DisplayName": "NE Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1592.0,
+   "Center": {
+    "x": 69687.6,
+    "y": 11.58,
+    "z": 26056.8
+   },
+   "SelectionPosition": {
+    "x": 70792.99,
+    "y": 7.73,
+    "z": 26749.83
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island5 Airstrip",
+   "DisplayName": "Island5 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 879.0,
+   "Center": {
+    "x": 42140.1,
+    "y": 9.64,
+    "z": -213.2
+   },
+   "SelectionPosition": {
+    "x": 42324.8,
+    "y": 6.65,
+    "z": 95.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Loading",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Disarm"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Awake",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say awake"
+   ],
+   "seconds": 8.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Armed",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Arm"
+   ],
+   "seconds": 20.0
+  },
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 14.0
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Entry",
+   "Faction": "Boscali",
+   "DisplayName": "ENTRY POINT",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 64500.0,
+      "y": 2500.0,
+      "z": 13000.0
+     },
+     "Range": 1500.0
+    }
+   ]
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Entry trigger",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End entry",
+    "Spawn wingmen",
+    "Say go",
+    "Open the hunt"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 64500.0,
+      "y": 2500.0,
+      "z": 13000.0
+     },
+     "Range": 6000.0
+    }
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Battery",
+   "Faction": "Boscali",
+   "DisplayName": "STONEHENGE",
+   "Hidden": false,
+   "Outcomes": [
+    "End hunt",
+    "Say battery",
+    "Start pause"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Stonehenge (duel)",
+    "Battery 2 Gunmaggedon_Stonehenge_JammingFacility",
+    "Battery 3 1509_406buildingarty"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Strait",
+   "Faction": "Boscali",
+   "DisplayName": "WARSHIP",
+   "Hidden": false,
+   "Outcomes": [
+    "Say strait"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Cruiser",
+    "Destroyer",
+    "Frigate"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Warning",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say warning"
+   ],
+   "seconds": 1200.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Fleet arrives",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say late",
+    "Primeva wins"
+   ],
+   "seconds": 1800.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Pause",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn aces",
+    "Say aces",
+    "Fight aces"
+   ],
+   "seconds": 12.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Aces",
+   "Faction": "Boscali",
+   "DisplayName": "ACE",
+   "Hidden": false,
+   "Outcomes": [
+    "End aces",
+    "Say won",
+    "Boscali wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Falken",
+    "Scarface 1",
+    "Scarface 2"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Aces limit",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End aces",
+    "Say won",
+    "Boscali wins"
+   ],
+   "seconds": 600.0
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "ModifyUnit",
+   "UniqueName": "Disarm",
+   "UnitsToModify": [
+    "Stonehenge (duel)"
+   ],
+   "ammoLevel": {
+    "IsOverride": true,
+    "Value": 0.0
+   }
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say awake",
+   "Message": "Stonehenge is awake! Stay below 600 metres and it can't see you.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ModifyUnit",
+   "UniqueName": "Arm",
+   "UnitsToModify": [
+    "Stonehenge (duel)"
+   ],
+   "ammoLevel": {
+    "IsOverride": true,
+    "Value": 1.0
+   }
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "Entry",
+    "Entry trigger",
+    "Loading"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "They have Stonehenge working again. It can swat us out of the sky from seventy-five kilometres away.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Meet Saber flight at the entry point, then south through the strait.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End entry",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Entry"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn wingmen",
+   "UnitsToSpawn": [
+    "Saber 2",
+    "Saber 3"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say go",
+   "Message": "Saber 2: with you. We take the ships. You go for the gun. Stay low.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Open the hunt",
+   "objectivesToStart": [
+    "Battery",
+    "Strait",
+    "Warning",
+    "Fleet arrives",
+    "Awake",
+    "Armed"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say strait",
+   "Message": "All three warships are gone. The strait itself is clear.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say warning",
+   "Message": "The fleet is ten minutes out, and that gun is still standing.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say late",
+   "Message": "The fleet is turning back under fire. We were too slow.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 6.0
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End hunt",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Strait",
+    "Warning",
+    "Fleet arrives"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say battery",
+   "Message": "Stonehenge is burning! Signal the fleet: the strait is open.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start pause",
+   "objectivesToStart": [
+    "Pause"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn aces",
+   "UnitsToSpawn": [
+    "Falken",
+    "Scarface 1",
+    "Scarface 2"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say aces",
+   "Message": "Three contacts from the west, very fast. An ADF-01 and two XFA-27s. They are here for you.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight aces",
+   "objectivesToStart": [
+    "Aces",
+    "Aces limit"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End aces",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Aces",
+    "Aces limit"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say won",
+   "Message": "The sky is ours and the fleet is through. They will tell stories about this one.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 6.0
+  }
+ ]
+}

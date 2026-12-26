@@ -1,0 +1,80 @@
+{
+  "squadron": "Saint Elmo",
+  "title": "Fire on the Mast",
+  "unit": "11th",
+  "designation": "11th Directed Energy Trials Flight",
+  "naming": "unit",
+  "color": "#7FD4FF",
+  "emblemShape": "sunburst",
+  "introStyle": "stamp",
+  "introShots": "lead, nose, silhouette",
+  "formation": "vic",
+  "altitude": "medium",
+  "mission": "hunt",
+  "tier": 3,
+  "aircraft": [
+    "ADA-01B ADLER"
+  ],
+  "liveryStyle": "air-superiority",
+  "generatedLivery": {
+    "palette": {
+      "primary": "#E4EAF0",
+      "secondary": "#5C7285",
+      "accent": "#7FD4FF"
+    },
+    "leaderMarkings": {
+      "style": "goldFinCap"
+    }
+  },
+  "members": [
+    {
+      "callsign": "Elmo",
+      "name": "Marguerite Sable",
+      "lead": true,
+      "skill": 2.7,
+      "personality": "fanatical"
+    },
+    {
+      "callsign": "Lantern",
+      "name": "Idris Holm",
+      "aircraft": [
+        "ASF-X Shinden II"
+      ],
+      "skill": 2.2,
+      "personality": "protective"
+    },
+    {
+      "callsign": "Beacon",
+      "name": "Yuna Castell",
+      "aircraft": [
+        "ASF-X Shinden II"
+      ],
+      "skill": 2.2,
+      "personality": "professional"
+    }
+  ],
+  "radio": {
+    "fallback": true
+  },
+  "lines": {
+    "awacs": [
+      "AWACS: Saint Elmo is inbound. The big one carries a laser. Don't fly straight in front of it."
+    ],
+    "intro": [
+      "Look for the light. Everyone does, in the end.",
+      "Lantern, Beacon, keep them busy. I need them to hold still."
+    ],
+    "cover": [
+      "Stay off her. She's charging."
+    ],
+    "leadDown": [
+      "The light's gone out. Elmo is down."
+    ],
+    "lastMan": [
+      "One small light left. Come and get it."
+    ],
+    "defeated": [
+      "AWACS: Saint Elmo is down. The light over there is just wreckage."
+    ]
+  }
+}

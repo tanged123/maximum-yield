@@ -1,0 +1,40 @@
+# Source
+
+Code that is part of the pack and has no repo of its own. The other home-made parts have one:
+[NOWT](https://github.com/tanged123/nowt),
+[Equalizer](https://github.com/tanged123/equalizer-mod),
+[Ace Combat Reloads](https://github.com/tanged123/Ace-Combat-Style-Reloads-For-Nuclear-Option) and
+[NO_Optimisation](https://github.com/tanged123/NO_Optimisation).
+
+| Folder | What it is |
+| --- | --- |
+| `legacy-mod-compat` | Makes ShipPack, KR-33 and Kestrel work on 0.35 |
+| `macmillan-compat` | Lets Praetor, the Macmillan aircraft, the Poeing Pack's YAL-1 and the Jp.T Ground Units Pack load together |
+| `huntsman-fixes` | Fixes for the FR-80, with a note for its author |
+| `ka50-fixes` | Gives the Ka-50 the same stock and hangars as other helicopters, keeps the computer from launching it, stands it on its wheels in the hangar view, gives it a helicopter's sounds, and makes its textures smaller ([details](ka50-fixes/README.md)) |
+| `cockpit-glass` | Makes the canopies of the Kukri and J-36 see-through again from the pilot's seat ([details](cockpit-glass/README.md)) |
+| `carrier-fixes` | Stops landing gear collapsing on modded carriers, and the F-35A's hook sparking ([details](carrier-fixes/README.md)) |
+| `modpack-balance` | Corrects stats that mods copied from vanilla and limits modded weapons to aircraft they fit, with settings ([details](modpack-balance/README.md)) |
+| `ace-tiers` | Makes the tier of an enemy ace squadron decide its jets and weapons ([details](ace-tiers/README.md)) |
+| `startup-notices` | Removes the causes of two Blueprinter messages at startup ([details](startup-notices/README.md)) |
+| `drone-reloads` | Lets reloaded drones be launched again and limits the spares ([details](drone-reloads/README.md)) |
+| `ship-damage` | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns ([details](ship-damage/README.md)) |
+| `submarine-fixes` | Gives a mission's submarines a crew, and later aircraft their sonobuoys and torpedoes ([details](submarine-fixes/README.md)) |
+| `undertow-compat` | Joins Undertow and the Submarine Pack: one sonar picture, shared weapons, and nobody sails a submarine ([details](undertow-compat/README.md)) |
+| `hidden-aircraft` | Leaves the aircraft variants that this modpack cuts out of the hangar ([details](hidden-aircraft/README.md)) |
+| `airfield-limits` | Keeps modded aircraft out of airfields that are too small for them, and land-based ones off ships ([details](airfield-limits/README.md)) |
+| `takeoff-music` | Chooses the takeoff music per aircraft ([details](takeoff-music/README.md)) |
+| `vanilla-markers` | Gives modded units the game's own markers on the HUD and the map ([details](vanilla-markers/README.md)) |
+| `vanilla-weapons` | Takes away the messages and launch rules that some mods add to ordinary missiles ([details](vanilla-weapons/README.md)) |
+| `stonehenge-duel` | Makes Gunmageddon's Stonehenge slow, announced and blind to low flyers in missions that ask for it ([details](stonehenge-duel/README.md)) |
+| `mission-pictures` | Shows a briefing map for every mission in the mission lists ([details](mission-pictures/README.md)) |
+| `smooth-frames` | Skips wasted work in each frame, and measures which mod uses how much of it ([details](smooth-frames/README.md)) |
+| `startup-check` | Runs every plugin's start-up code outside the game to find clashes |
+
+The plugins build against an installed game:
+
+```
+dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
+```
+
+The scripts in `startup-check` are kept as they were used. The paths in them need changing first.

@@ -1,0 +1,89 @@
+{
+  "squadron": "Pale Riders",
+  "title": "Four Were Sent",
+  "unit": "0th",
+  "designation": "Unit Zero, Final Sanction Flight",
+  "naming": "unit",
+  "color": "#D8D2C0",
+  "emblemShape": "cross",
+  "introStyle": "pw-boss",
+  "introShots": "headon, bombburst, nose",
+  "formation": "fingerfour",
+  "altitude": "medium, high",
+  "mission": "hunt",
+  "tier": 3,
+  "aircraft": [
+    "X-02S Strike Wyvern"
+  ],
+  "liveryStyle": "splinter",
+  "generatedLivery": {
+    "palette": {
+      "primary": "#C9C3B4",
+      "secondary": "#2A2A2C",
+      "accent": "#8E1F1F"
+    },
+    "leaderMarkings": {
+      "style": "goldFinCap"
+    }
+  },
+  "members": [
+    {
+      "callsign": "Pale",
+      "name": "Ansel Mourne",
+      "lead": true,
+      "skill": 2.7,
+      "personality": "veteran"
+    },
+    {
+      "callsign": "White",
+      "name": "Corinne Vale",
+      "aircraft": [
+        "CFA-44 Nosferatu"
+      ],
+      "skill": 2.2,
+      "personality": "cocky"
+    },
+    {
+      "callsign": "Red",
+      "name": "Bastian Rook",
+      "aircraft": [
+        "ADFX-02 Morgan"
+      ],
+      "skill": 2.2,
+      "personality": "aggressive"
+    },
+    {
+      "callsign": "Black",
+      "name": "Odile Grau",
+      "aircraft": [
+        "XFA-27 Scarface"
+      ],
+      "skill": 2.2,
+      "personality": "fanatical"
+    }
+  ],
+  "radio": {
+    "fallback": true
+  },
+  "lines": {
+    "awacs": [
+      "AWACS: All aircraft, the Pale Riders are here. Four jets, four different types. Nobody has to stay for this."
+    ],
+    "intro": [
+      "White, Red, Black. Come and see.",
+      "Four seals. Yours is the last one."
+    ],
+    "firstLoss": [
+      "One horse without a rider. Keep going."
+    ],
+    "leadDown": [
+      "Pale is down. That was not in the book."
+    ],
+    "lastMan": [
+      "I can still finish it. One is enough."
+    ],
+    "defeated": [
+      "AWACS: That was the last of the Pale Riders. I can't believe I get to say that."
+    ]
+  }
+}

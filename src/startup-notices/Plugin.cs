@@ -1,0 +1,45 @@
+using System;
+using BepInEx;
+using BepInEx.Logging;
+using HarmonyLib;
+
+namespace StartupNotices;
+
+/// <summary>
+/// Removes the causes of two Blueprinter messages, "Outdated mods" and "Error flood detected".
+/// Both checks stay on, so a mod that is really outdated or really floods the log is still reported.
+/// </summary>
+[BepInPlugin(Guid, "Startup Notices", "1.3.1")]
+[BepInDependency("com.nikkorap.blueprinter")]
+[BepInDependency(TransportMeshes.ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(SubmarineDirector.ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
+public sealed class Plugin : BaseUnityPlugin
+{
+    public const string Guid = "tanged123.startupnotices";
+
+    internal static ManualLogSource Log = null!;
+
+    private void Awake()
+    {
+        Log = Logger;
+        var harmony = new Harmony(Guid);
+        Apply("the outdated mods check", () => OutdatedCheck.Install(harmony));
+        Apply("the C-31F's meshes", () => TransportMeshes.Install(harmony));
+        Apply("the missing recent missions", () => RecentMissions.Install(harmony));
+        Apply("the AI submarine manager", () => SubmarineDirector.Install(harmony));
+        Apply("the count of a few errors as a flood", () => FloodCount.Install(harmony));
+    }
+
+    private static void Apply(string what, Action install)
+    {
+        try
+        {
+            install();
+        }
+        catch (Exception ex)
+        {
+            // Without the fix the message appears again, nothing worse.
+            Log.LogWarning($"Could not fix {what}: {ex}");
+        }
+    }
+}

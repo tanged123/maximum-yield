@@ -1,0 +1,38 @@
+# Legacy Mod Compat
+
+Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' files stay unmodified.
+
+| Mod | Version | What breaks on 0.35 without this plugin |
+|---|---|---|
+| NO_1509 ShipPack | 0.2.1 | ships cannot rearm, missing hit effects |
+| KR-33 Agni | 1.0.2 | engine sounds, warnings, default loadout |
+| FQ-106 Kestrel | 2.4.0 | engine sounds, warnings, default loadout |
+| A-10E Thunderbolt II | 1.0.0 | engine sounds, warnings, default loadout, AI flies it unarmed, **radar warnings break detection for the whole battle** |
+| AH-31 Kukri | 1.1.1 | **no engine power**, sounds, warnings, canopy glass, no AI loadout |
+| MiG-21K Koshchei | 1.0.1 | engine sounds, warnings, default loadout, AI flies it unarmed, missing hit effects |
+| Su-25 Frogfoot | 0.1.4 (its file says 0.1.0) | engine sounds, warnings, default loadout, AI flies it unarmed, missing hit effects |
+| Multi-Missile | 1.5.0 | heat seekers lose all flare resistance, missing water effects |
+| General's GroundEx1 | 1.0.1 | Antlion railgun has no hit effects on ground or concrete, wrong tyre and hull grip, its wreck stops network setup at mission start, floats 0.8 m above the ground while standing still |
+| Gunmageddon | 0.0.44, with or without Expansion 1.3.0 | missing hit effects. Its own 0.35 plugin fixes the rest |
+
+## How it works
+1. `AssetRenames` redirects renamed game assets while Blueprinter links a mod, for the bundles listed there only.
+2. `PrefabRepairs` runs once Blueprinter is done. It fills fields that 0.35 added or renamed, with values borrowed from a
+   vanilla aircraft. It only touches empty fields, so an official 0.35 release of a mod is left alone. It also switches
+   off the lights that float beside the ADF-11F's Weapon UAV, which are left over from the drone it was copied from.
+3. `WarheadEffects` works for missiles of every mod. When a warhead lacks the explosion for ground, armour or water, the
+   game breaks off its detonation and small warheads do no blast damage. It gets another of its own explosions instead,
+   and the log names it once (`<missile> lacks explosions for: ...`).
+4. `Lifeboats` keeps the lifeboats of Client Effects & Weather to ships that sink. Without it, one also appeared after
+   leaving a ship's encyclopedia page.
+
+## Covering another mod
+- Add its Unity bundle name to `AssetRenames.Bundles`, and any missing asset to `Renamed`.
+- Add an `AircraftFix` for each aircraft. `Donor` gives the HUD and warnings, `EngineDonor` the engine sounds if the
+  donor has another kind of engine.
+- Add the mod's name and version to `CoveredMods` in `src/startup-notices/OutdatedCheck.cs`.
+
+## Build
+`dotnet build -c Release "-p:GameDir=<game folder>/"`
+
+After a launch, `BepInEx/LogOutput.log` has one `Checked <key>` line for each repaired aircraft, missile or mount.

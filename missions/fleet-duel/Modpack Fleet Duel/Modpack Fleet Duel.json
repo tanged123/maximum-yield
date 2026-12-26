@@ -1,0 +1,2013 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Terrain_naval"
+ },
+ "missionSettings": {
+  "description": "Two carrier groups have found each other in the south of the Ignus Archipelago. Seven ships a side, and only one group goes home.\u000b\u000bFly from the supercarrier Resolute, or from Ashwood Air Base behind it. Land-based jets such as the F-15EX and the F-35A are at Ashwood only. Your fleet fights beside you: Missouri leads the van, with Ticonderoga around the carrier.\u000b\u000bSink the Type 004 carrier Taihang and three of its six escorts. The battleship Yamato takes a lot of killing, so it can wait. If Resolute goes down, the battle is lost.\u000b\u000bBring anti-ship missiles, and keep something for the aircraft that come for Resolute. Sinking ships brings rank and money: the F-22E at rank 5, and one X-02S at rank 7. You can fly again after being shot down.",
+  "allowEventContent": false,
+  "Tags": [],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 4,
+  "rankMultiplier": 2.0,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 10000.0,
+  "strategicEscalationThreshold": 10000.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": 41400.0,
+     "y": 120.0,
+     "z": -36500.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.5,
+     "z": 0.0,
+     "w": -0.866025
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 9.0,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.25,
+  "cloudAltitude": 2800.0,
+  "windSpeed": 3.0,
+  "windTurbulence": 0.0,
+  "windHeading": 270.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 2",
+   "globalPosition": {
+    "x": 34000.0,
+    "y": 3200.0,
+    "z": -35500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 3",
+   "globalPosition": {
+    "x": 34000.0,
+    "y": 3200.0,
+    "z": -37500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "Su33_FlankerD",
+   "faction": "Primeva",
+   "UniqueName": "Flanker 1",
+   "globalPosition": {
+    "x": -14000.0,
+    "y": 5000.0,
+    "z": -35000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "Su33_30MM_AUTOCANNON"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "Su33_FlankerD",
+   "faction": "Primeva",
+   "UniqueName": "Flanker 2",
+   "globalPosition": {
+    "x": -14000.0,
+    "y": 5000.0,
+    "z": -38000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "Su33_30MM_AUTOCANNON"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "Eroge_J36_Yulong",
+   "faction": "Primeva",
+   "UniqueName": "Yulong 1",
+   "globalPosition": {
+    "x": -24000.0,
+    "y": 6000.0,
+    "z": -35500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.2,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "Eroge_J36_Yulong",
+   "faction": "Primeva",
+   "UniqueName": "Yulong 2",
+   "globalPosition": {
+    "x": -24500.0,
+    "y": 6200.0,
+    "z": -37500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.2,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "Su33_FlankerD",
+   "faction": "Primeva",
+   "UniqueName": "Flanker 3",
+   "globalPosition": {
+    "x": -22000.0,
+    "y": 6500.0,
+    "z": -36500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "Su33_30MM_AUTOCANNON"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su33_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  }
+ ],
+ "vehicles": [],
+ "ships": [
+  {
+   "type": "Aryx_Supercarrier1",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Resolute",
+   "globalPosition": {
+    "x": 40942.6,
+    "y": 8.8,
+    "z": -36095.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Missouri_BB",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Missouri",
+   "globalPosition": {
+    "x": 26196.6,
+    "y": 10.3,
+    "z": -40227.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.700909,
+    "z": 0.0,
+    "w": -0.71325
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Ticonderoga_CG",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Ticonderoga",
+   "globalPosition": {
+    "x": 41045.7,
+    "y": 10.2,
+    "z": -38228.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.700909,
+    "z": 0.0,
+    "w": -0.71325
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Gravely_DD",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Gravely",
+   "globalPosition": {
+    "x": 40913.6,
+    "y": 8.8,
+    "z": -34949.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.71325,
+    "z": 0.0,
+    "w": -0.700909
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Takanami_DD",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Takanami",
+   "globalPosition": {
+    "x": 42861.7,
+    "y": 7.7,
+    "z": -37289.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.700909,
+    "z": 0.0,
+    "w": -0.71325
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Constellation_FFG",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Constellation",
+   "globalPosition": {
+    "x": 21848.0,
+    "y": 6.7,
+    "z": -44494.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.642788,
+    "z": 0.0,
+    "w": -0.766044
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Mogami_FFG",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Mogami",
+   "globalPosition": {
+    "x": 30325.0,
+    "y": 6.2,
+    "z": -26970.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Reasonix_Carrier004_Graybox",
+   "faction": "Primeva",
+   "UniqueName": "PNS Taihang",
+   "globalPosition": {
+    "x": -44692.5,
+    "y": 8.8,
+    "z": -36468.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.71934,
+    "z": 0.0,
+    "w": 0.694658
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "YamatoAegis_BB",
+   "faction": "Primeva",
+   "UniqueName": "PNS Yamato",
+   "globalPosition": {
+    "x": -39632.9,
+    "y": 11.5,
+    "z": -38577.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.688355,
+    "z": 0.0,
+    "w": 0.725374
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Type055_DD",
+   "faction": "Primeva",
+   "UniqueName": "PNS Nanchang",
+   "globalPosition": {
+    "x": -45787.8,
+    "y": 8.4,
+    "z": -40423.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": 0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Type052D_DD",
+   "faction": "Primeva",
+   "UniqueName": "PNS Kunming",
+   "globalPosition": {
+    "x": -45816.2,
+    "y": 7.3,
+    "z": -32683.2
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.71934,
+    "z": 0.0,
+    "w": 0.694658
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Type054B_FFG",
+   "faction": "Primeva",
+   "UniqueName": "PNS Luohe",
+   "globalPosition": {
+    "x": -35019.6,
+    "y": 6.6,
+    "z": -34318.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.725374,
+    "z": 0.0,
+    "w": 0.688355
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Project956EM_DD",
+   "faction": "Primeva",
+   "UniqueName": "PNS Taizhou",
+   "globalPosition": {
+    "x": -35401.2,
+    "y": 8.1,
+    "z": -40614.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.731354,
+    "z": 0.0,
+    "w": 0.681998
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "Type056A_Corvette",
+   "faction": "Primeva",
+   "UniqueName": "PNS Bengbu",
+   "globalPosition": {
+    "x": -31763.8,
+    "y": 4.0,
+    "z": -37661.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.731354,
+    "z": 0.0,
+    "w": 0.681998
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "P_Ekranoplan1",
+   "faction": "Primeva",
+   "UniqueName": "Raider",
+   "globalPosition": {
+    "x": 55530.9,
+    "y": 2.0,
+    "z": -49693.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.438371,
+    "z": 0.0,
+    "w": -0.898794
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 43500.0,
+      "y": 2.0,
+      "z": -39000.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "cwnp_Orlan1144",
+   "faction": "Primeva",
+   "UniqueName": "PNS Frunze",
+   "globalPosition": {
+    "x": -45250.0,
+    "y": 7.1,
+    "z": -34570.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.71934,
+    "z": 0.0,
+    "w": 0.694658
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  },
+  {
+   "type": "cwnp_Sarych956",
+   "faction": "Primeva",
+   "UniqueName": "PNS Sarych",
+   "globalPosition": {
+    "x": -45240.0,
+    "y": 7.1,
+    "z": -38450.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.71934,
+    "z": 0.0,
+    "w": 0.694658
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": []
+  }
+ ],
+ "buildings": [],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": true,
+   "supplies": [
+    {
+     "UnitType": "SmallFighter1",
+     "Count": 4
+    },
+    {
+     "UnitType": "SuperBuccaneerS1A_Local",
+     "Count": 4
+    },
+    {
+     "UnitType": "RafaleM_AC8",
+     "Count": 4
+    },
+    {
+     "UnitType": "F15EX_MTD",
+     "Count": 4
+    },
+    {
+     "UnitType": "Multirole1",
+     "Count": 4
+    },
+    {
+     "UnitType": "A55BEvictor_Local",
+     "Count": 4
+    },
+    {
+     "UnitType": "PB22Trident",
+     "Count": 4
+    },
+    {
+     "UnitType": "EW1",
+     "Count": 4
+    },
+    {
+     "UnitType": "F35A_Vector2080",
+     "Count": 4
+    },
+    {
+     "UnitType": "B1B_Lancer",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_F22E_StrikeRaptor",
+     "Count": 4
+    },
+    {
+     "UnitType": "X02S_StrikeWyvern",
+     "Count": 1
+    }
+   ],
+   "startingBalance": 1000.0,
+   "playerJoinAllowance": 80.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 4.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 2.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [
+     "COIN",
+     "trainer",
+     "VTOLTrainer1",
+     "AttackHelo1",
+     "UtilityHelo1",
+     "QuadVTOL1",
+     "CAS1",
+     "Fighter1",
+     "FastBomber1",
+     "Darkreach",
+     "CargoJet1",
+     "UCAV1",
+     "Aryx_F16M_KingViper",
+     "Aryx_LightFighter1",
+     "Aryx_Interceptor1",
+     "Aryx_CargoPlane1",
+     "Aryx_PropAttacker1",
+     "Aryx_LightHelicopter1",
+     "P_MiniDrone1",
+     "P_Trisurface1",
+     "NukeOps_Huntsmen",
+     "SAH24_WildVepr",
+     "1509_palafighter1",
+     "kestrel",
+     "PALA_KR44_Revenant",
+     "J20_NativeMinimum",
+     "Eroge_J36_Yulong",
+     "JF17_Thunder",
+     "baanish_centurion",
+     "baanish_praetor",
+     "AH16N_LittleOwl",
+     "OH58D_Kiowa",
+     "E9_Blackout",
+     "P5_Mako",
+     "YAL1",
+     "ASFX_ShindenII",
+     "CFA44_Nosferatu",
+     "XFA27_Scarface",
+     "XFA33B_Fenrir",
+     "ADF01_FALKEN",
+     "ADFX02_Morgan",
+     "ADA01B_Adler",
+     "ADF11F_Raven",
+     "EA36_AC8",
+     "C31F_Transport",
+     "F15C_Eagle",
+     "F15E_StrikeEagle",
+     "F16XL",
+     "MiG31B",
+     "Su33_FlankerD",
+     "Su57_Felon",
+     "qs46",
+     "A10E_Thunderbolt",
+     "AH31_Kukri",
+     "JP_FS20_CTOL",
+     "JP_FS20_E",
+     "JP_EF20_G",
+     "JP_KR67_B",
+     "JP_KRB67_A",
+     "JP_KR67_X2",
+     "JP_KC75",
+     "JP_AC75",
+     "jp_superheavy_ground_test",
+     "jp_bg280_bomber",
+     "BlueThunder",
+     "ka50_blackshark",
+     "MiG21K",
+     "Su25_Frogfoot",
+     "mig29_Fulcrum",
+     "mig29smt_Fulcrum",
+     "Su34_Fullback",
+     "P220Primrose",
+     "HeavyLiftTandem1",
+     "ms17poacher",
+     "B52J",
+     "UT_Angler",
+     "UT_Skua",
+     "UFO",
+     "ADF11F_WeaponUAV",
+     "Su35S",
+     "LVT_Leviathan",
+     "LVT_Borei",
+     "LVT_Ohio",
+     "LVT_Columbia",
+     "LVT_Belgorod"
+    ],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 41400.0,
+      "y": 120.0,
+      "z": -36500.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.5,
+      "z": 0.0,
+      "w": -0.866025
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": true,
+   "supplies": [],
+   "startingBalance": 999999.0,
+   "playerJoinAllowance": 99999.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 41400.0,
+      "y": 120.0,
+      "z": -36500.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.5,
+      "z": 0.0,
+      "w": -0.866025
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "City Airport",
+   "DisplayName": "City Airport",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2100.0,
+   "Center": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "SelectionPosition": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "SE Airbase",
+   "DisplayName": "Ashwood Air Base",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2600.0,
+   "Center": {
+    "x": 74648.0,
+    "y": 0.0,
+    "z": -28520.0
+   },
+   "SelectionPosition": {
+    "x": 73798.7,
+    "y": 13.29,
+    "z": -30105.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NW Airbase",
+   "DisplayName": "NW Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2283.0,
+   "Center": {
+    "x": -75861.84,
+    "y": 13.6,
+    "z": 33605.49
+   },
+   "SelectionPosition": {
+    "x": -76375.84,
+    "y": 10.97,
+    "z": 33652.69
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island7 Airstrip",
+   "DisplayName": "Island7 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 713.0,
+   "Center": {
+    "x": -37929.88,
+    "y": 14.6,
+    "z": 11240.94
+   },
+   "SelectionPosition": {
+    "x": -38201.08,
+    "y": 14.6,
+    "z": 11257.04
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island9 Airstrip",
+   "DisplayName": "Island9 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1100.0,
+   "Center": {
+    "x": -13454.6,
+    "y": 11.0,
+    "z": 30503.2
+   },
+   "SelectionPosition": {
+    "x": -13327.36,
+    "y": 11.04,
+    "z": 31289.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island14 Airstrip",
+   "DisplayName": "Island14 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1032.0,
+   "Center": {
+    "x": 55365.0,
+    "y": 10.0,
+    "z": -27038.0
+   },
+   "SelectionPosition": {
+    "x": 55121.8,
+    "y": 9.84,
+    "z": -27373.5
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "SW Airbase",
+   "DisplayName": "SW Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1394.0,
+   "Center": {
+    "x": -74591.8,
+    "y": 12.5,
+    "z": -28639.36
+   },
+   "SelectionPosition": {
+    "x": -75528.51,
+    "y": 9.38,
+    "z": -28557.09
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NE Airbase",
+   "DisplayName": "NE Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1592.0,
+   "Center": {
+    "x": 69687.6,
+    "y": 11.58,
+    "z": 26056.8
+   },
+   "SelectionPosition": {
+    "x": 70792.99,
+    "y": 7.73,
+    "z": 26749.83
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island5 Airstrip",
+   "DisplayName": "Island5 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 879.0,
+   "Center": {
+    "x": 42140.1,
+    "y": 9.64,
+    "z": -213.2
+   },
+   "SelectionPosition": {
+    "x": 42324.8,
+    "y": 6.65,
+    "z": 95.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Sink Resolute",
+   "Faction": "Primeva",
+   "DisplayName": "Sink the carrier",
+   "Hidden": true,
+   "Outcomes": [
+    "Say lost",
+    "Primeva wins"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 1.0,
+   "targetUnits": [
+    "BDFS Resolute"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1",
+    "Second wave"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 14.0
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Picket",
+   "Faction": "Boscali",
+   "DisplayName": "PICKET POINT",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 28000.0,
+      "y": 3000.0,
+      "z": -36500.0
+     },
+     "Range": 1500.0
+    }
+   ]
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Picket trigger",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End picket",
+    "Spawn wingmen",
+    "Spawn patrol",
+    "Say patrol",
+    "Start raids"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 28000.0,
+      "y": 3000.0,
+      "z": -36500.0
+     },
+     "Range": 6000.0
+    }
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Strike delay",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn strike",
+    "Say strike",
+    "Hunt strike"
+   ],
+   "seconds": 240.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Strike down",
+   "Faction": "Boscali",
+   "DisplayName": "J-36",
+   "Hidden": false,
+   "Outcomes": [
+    "Say strike down"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Yulong 1",
+    "Yulong 2"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Raider delay",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn raider",
+    "Say raider",
+    "Hunt raider"
+   ],
+   "seconds": 540.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Raider down",
+   "Faction": "Boscali",
+   "DisplayName": "EKRANOPLAN",
+   "Hidden": false,
+   "Outcomes": [
+    "Say raider down"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Raider"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Sink Taihang",
+   "Faction": "Boscali",
+   "DisplayName": "TAIHANG",
+   "Hidden": false,
+   "Outcomes": [
+    "Say Taihang",
+    "Check fleet"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "PNS Taihang"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Sink escorts",
+   "Faction": "Boscali",
+   "DisplayName": "ESCORT",
+   "Hidden": false,
+   "Outcomes": [
+    "Say escorts",
+    "Check fleet"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "PNS Yamato",
+    "PNS Nanchang",
+    "PNS Kunming",
+    "PNS Luohe",
+    "PNS Taizhou",
+    "PNS Bengbu"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Yamato sinks",
+   "Faction": "Boscali",
+   "DisplayName": "YAMATO",
+   "Hidden": false,
+   "Outcomes": [
+    "Say Yamato"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "PNS Yamato"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Missouri sinks",
+   "Faction": "Primeva",
+   "DisplayName": "Sink the battleship",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Missouri"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 1.0,
+   "targetUnits": [
+    "BDFS Missouri"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "First losses",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn second wave",
+    "Say second wave",
+    "Hunt the cruiser"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.3,
+   "targetUnits": [
+    "PNS Yamato",
+    "PNS Nanchang",
+    "PNS Kunming",
+    "PNS Luohe",
+    "PNS Taizhou",
+    "PNS Bengbu"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Sink the cruiser",
+   "Faction": "Boscali",
+   "DisplayName": "FRUNZE",
+   "Hidden": false,
+   "Outcomes": [
+    "Say cruiser",
+    "Check fleet"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "PNS Frunze"
+   ]
+  },
+  {
+   "Type": "CompleteOtherObjective",
+   "UniqueName": "Fleet beaten",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End battle",
+    "Say won",
+    "Boscali wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetObjectives": [
+    "Sink Taihang",
+    "Sink escorts",
+    "Sink the cruiser"
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "Picket",
+    "Picket trigger",
+    "Sink Resolute",
+    "Sink Taihang",
+    "Sink escorts",
+    "Yamato sinks",
+    "Missouri sinks"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say lost",
+   "Message": "Resolute is going down. All aircraft, divert to Ashwood.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 6.0
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "Resolute: enemy carrier group, eighty kilometres west and closing. All stations ready.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Resolute: launch when ready. Saber flight will meet you at the picket point.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End picket",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Picket"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn wingmen",
+   "UnitsToSpawn": [
+    "Saber 2",
+    "Saber 3"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn patrol",
+   "UnitsToSpawn": [
+    "Flanker 1",
+    "Flanker 2"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say patrol",
+   "Message": "Saber 2: with you. Two Su-33s ahead, that's their patrol. Clear them, then the ships.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start raids",
+   "objectivesToStart": [
+    "Strike delay",
+    "Raider delay"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn strike",
+   "UnitsToSpawn": [
+    "Yulong 1",
+    "Yulong 2",
+    "Flanker 3"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say strike",
+   "Message": "Resolute: two J-36s inbound with anti-ship missiles. We need fighters over here!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Hunt strike",
+   "objectivesToStart": [
+    "Strike down"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say strike down",
+   "Message": "Resolute: both J-36s are down. Thank you.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn raider",
+   "UnitsToSpawn": [
+    "Raider"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say raider",
+   "Message": "Resolute: fast surface contact behind us, south-east! It's an ekranoplan. Stop it!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Hunt raider",
+   "objectivesToStart": [
+    "Raider down"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say raider down",
+   "Message": "Resolute: ekranoplan destroyed. That was close.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Taihang",
+   "Message": "Taihang is sinking! Their aircraft have nowhere to land.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say escorts",
+   "Message": "Half their escort is gone. The screen is open.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Yamato",
+   "Message": "Yamato has blown up! Nobody will believe this at home.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Missouri",
+   "Message": "We have lost Missouri. Keep fighting.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Second wave",
+   "objectivesToStart": [
+    "First losses"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn second wave",
+   "UnitsToSpawn": [
+    "PNS Frunze",
+    "PNS Sarych"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say second wave",
+   "Message": "Resolute: two more ships behind Taihang. One is Frunze, their nuclear cruiser, with twenty big missiles. She has to go too.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Hunt the cruiser",
+   "objectivesToStart": [
+    "Sink the cruiser"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say cruiser",
+   "Message": "Frunze is burning from end to end. That was their last card.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Check fleet",
+   "objectivesToStart": [
+    "Fleet beaten"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End battle",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Sink Resolute",
+    "Strike delay",
+    "Raider delay"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say won",
+   "Message": "Resolute: they are turning away. The sea is ours. Come home, all of you.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 6.0
+  }
+ ]
+}

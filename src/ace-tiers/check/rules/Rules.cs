@@ -1,0 +1,109 @@
+// Tests the plugin's rules without the game: dotnet run --project src/ace-tiers/check/rules
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using AceTiers;
+
+static class Rules
+{
+    const int Tries = 2000;
+    static readonly Random random = new Random(1);
+    static readonly List<string> failures = new List<string>();
+
+    static void Check(string what, bool good)
+    {
+        if (!good && !failures.Contains(what)) failures.Add(what);
+    }
+
+    static Option Missile(string name, int rounds, float price, bool radar = true) =>
+        new Option { Name = name, Rounds = rounds, Price = price, AirMissile = true, Radar = radar, AntiAir = true };
+
+    static Option Super(string name) => new Option { Name = name, Rounds = 1, AntiAir = true };
+
+    static Station Carries(params Option[] options)
+    {
+        var station = new Station();
+        station.Options.AddRange(options);
+        return station;
+    }
+
+    static WeaponLimits Limits(int missiles, bool best = false, float price = float.PositiveInfinity, string never = "", string super = "")
+    {
+        var limits = new WeaponLimits { MostMissiles = missiles, Best = best, HighestPrice = price };
+        limits.Never.UnionWith(never.Split(',', StringSplitOptions.RemoveEmptyEntries));
+        limits.Super.UnionWith(super.Split(',', StringSplitOptions.RemoveEmptyEntries));
+        return limits;
+    }
+
+    static void Tiers()
+    {
+        foreach (int[] odds in SquadronRules.Odds) Check("the odds add up to 100", odds.Sum() == 100);
+        double Share(int launched, int tier) => Enumerable.Range(0, 100).Count(roll => SquadronRules.RollTier(launched, 3, roll) == tier) / 100.0;
+        Check("no boss first", Share(0, 3) == 0 && SquadronRules.HighestTier(0) == 2);
+        Check("bosses from the second squadron on", Share(1, 3) == 0.15 && SquadronRules.HighestTier(1) == 3);
+        Check("late squadrons are never tier 1", Share(3, 1) == 0 && Share(50, 1) == 0 && Share(50, 3) == 0.6);
+        Check("the mod's own highest tier holds", Enumerable.Range(0, 100).All(roll => SquadronRules.RollTier(9, 1, roll) == 1));
+    }
+
+    static void Jets()
+    {
+        var jets = new[] { "a", "b", "c", "d", "e", "f" };
+        var recent = new List<string>();
+        for (int i = 0; i < Tries; i++)
+        {
+            string jet = SquadronRules.PickJet(jets, recent, random);
+            Check("a jet does not come back within four squadrons", !recent.Contains(jet));
+            recent.Add(jet);
+            if (recent.Count > 4) recent.RemoveAt(0);
+        }
+        Check("when all were flown lately, the oldest returns", SquadronRules.PickJet(new[] { "a", "b" }, new[] { "b", "a" }, random) == "b");
+        Check("no jets, no pick", SquadronRules.PickJet(new string[0], recent, random) == null);
+    }
+
+    static void Weapons()
+    {
+        for (int i = 0; i < Tries; i++)
+        {
+            Station Wing() => Carries(Missile("cheap", 2, 0.5f), Missile("cheap", 4, 0.5f), Missile("good", 2, 2f), Missile("best", 4, 4f), Missile("heat", 2, 0.3f, radar: false));
+            Option[] low = WeaponRules.Load(new[] { Wing(), Wing(), Wing(), Wing() }, Limits(6, price: 3f, never: "good"), random);
+            Check("tier 1 keeps to its price", low.All(option => option == null || option.Price <= 3f));
+            Check("tier 1 leaves out what is held back", low.All(option => option == null || option.Name != "good"));
+            Check("the number of missiles is limited", low.Sum(option => option?.Rounds ?? 0) <= 6);
+            Check("both kinds of seeker", low.Any(option => option?.Radar == true) && low.Any(option => option?.Radar == false));
+
+            Option[] high = WeaponRules.Load(new[] { Wing(), Wing(), Wing() }, Limits(20, best: true), random);
+            Check("higher tiers take the strongest", high.Where(option => option.Radar).All(option => option.Name != "cheap"));
+
+            Station Bay() => Carries(Super("laser"), Super("railgun"), Missile("best", 2, 4f));
+            Option[] boss = WeaponRules.Load(new[] { Bay(), Bay(), Bay(), Bay(), Bay() }, Limits(20, best: true, super: "laser,railgun"), random);
+            Check("a boss brings different super weapons", boss.Count(o => o.Name == "laser") == 2 && boss.Count(o => o.Name == "railgun") == 2 && boss.Count(o => o.Name == "best") == 1);
+            Option[] wingman = WeaponRules.Load(new[] { Bay(), Bay() }, Limits(20, best: true, never: "laser,railgun"), random);
+            Check("a wingman does not", wingman.All(o => o.Name == "best"));
+
+            Station whole = Carries(Super("railgun"), Missile("best", 2, 4f)), front = Carries(Missile("best", 2, 4f));
+            whole.Excludes.Add(1);
+            Option[] bays = WeaponRules.Load(new[] { whole, front }, Limits(20, super: "railgun"), random);
+            Check("a blocked bay stays empty", bays[0].Name == "railgun" && bays[1] == null);
+            Option[] turned = WeaponRules.Load(new[] { front, front, whole }, Limits(20), random);
+            Check("a bay that blocks another stays empty", turned[2] == null || turned[1] == null);
+
+            Station right = Wing();
+            right.MirrorsPrevious = true;
+            Option[] pair = WeaponRules.Load(new[] { Wing(), right }, Limits(20), random);
+            Check("both sides carry the same", pair[0].Name == pair[1].Name && pair[0].Rounds == pair[1].Rounds);
+        }
+        var gun = new Option { Name = "gun", Rounds = 500, Gun = true, AntiAir = true };
+        Check("the gun is loaded", WeaponRules.Load(new[] { Carries(gun), Carries(Missile("cheap", 2, 1f)) }, Limits(6), random)[0] == gun);
+        Check("nothing to fight with", WeaponRules.Load(new[] { Carries(), Carries(new Option { Name = "bomb" }) }, Limits(6), random) == null);
+    }
+
+    static int Main()
+    {
+        Tiers();
+        Jets();
+        Weapons();
+        foreach (string failure in failures) Console.WriteLine("FAILED: " + failure);
+        if (failures.Count == 0) Console.WriteLine("Ace Tiers rules: all checks passed.");
+        return failures.Count == 0 ? 0 : 1;
+    }
+}

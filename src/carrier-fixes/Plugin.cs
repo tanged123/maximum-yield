@@ -1,0 +1,85 @@
+using System;
+using System.Reflection;
+using BepInEx;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using HarmonyLib;
+
+namespace CarrierFixes;
+
+/// <summary>Carrier handling fixes for modded ships and jets that leave their authors' files untouched.</summary>
+[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.3.1")]
+[BepInDependency("Aryx_NavalInterceptor1", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("vector2080.fs12", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("reasonix.j20.single-dll", BepInDependency.DependencyFlags.SoftDependency)]
+public sealed class Plugin : BaseUnityPlugin
+{
+    internal static ManualLogSource Log;
+    internal static ConfigEntry<bool> SolidCatapultBoxes;
+    internal static ConfigEntry<bool> HookUpOnDeck;
+    internal static ConfigEntry<bool> WholeF35Outside;
+    internal static ConfigEntry<bool> StrongerJ36Gear;
+    internal static ConfigEntry<bool> HoldJointsWhenFar;
+    internal static ConfigEntry<bool> LogGearBreaks;
+
+    private void Awake()
+    {
+        SolidCatapultBoxes = Config.Bind("Catapults", "Stop catapults breaking landing gear", true,
+            "Switches off the invisible box around each catapult's start on the Type 004 and Charles de Gaulle, which wheels hit as if it were a half-metre step. Applies to carriers that appear after the change.");
+        HookUpOnDeck = Config.Bind("F-35A", "Start with the hook up", true,
+            "Keeps the F-35A's arrestor hook up when it spawns on a deck or runway, so it does not drag and spark. It still comes down for landing.");
+        WholeF35Outside = Config.Bind("F-35A", "Show nose gear and canopy from outside", true,
+            "Shows the nose gear and canopy glass of an F-35A that nobody has sat in, such as in the encyclopedia or flown by the AI. Applies to aircraft that appear after the change.");
+        StrongerJ36Gear = Config.Bind("J-36", "Stronger landing gear", true,
+            "Lets the J-36's landing gear compress 0.4 m before it breaks, instead of 0.2 m, so it survives touchdowns as hard as the game's own jets do. Applies to aircraft that spawn after the change.");
+        HoldJointsWhenFar = Config.Bind("Cutscenes", "Keep aircraft whole while the camera is far away", true,
+            "Stops undamaged parts breaking off aircraft more than 22 km from the camera, such as yours during the Aces High intro and the aces just after it. Hits still break parts.");
+        LogGearBreaks = Config.Bind("Log", "Log broken landing gear", true,
+            "Writes one line when a wheel of your own aircraft breaks, saying what it was standing on.");
+
+        Apply(new Harmony("tanged123.carrierfixes"), Logger);
+    }
+
+    internal static void Apply(Harmony harmony, ManualLogSource log)
+    {
+        Log = log;
+        Patch(typeof(LandingGear), nameof(LandingGear), "BreakWheel", typeof(GearLog), prefix: nameof(GearLog.BeforeBreak));
+        Patch(typeof(LandingGear), nameof(LandingGear), "Awake", typeof(GearLimit), postfix: nameof(GearLimit.AfterAwake));
+        Patch(typeof(Aircraft), nameof(Aircraft), "LocalSimFixedUpdate", typeof(JointHold), postfix: nameof(JointHold.AfterLocalSimStep));
+        Patch(typeof(AeroPart), nameof(AeroPart), "ApplyDamage", typeof(JointHold), postfix: nameof(JointHold.AfterDamage));
+        Patch(AccessTools.TypeByName("Aryx_NavalInterceptor1.AryxAircraftCatapult"), "Aryx catapult", "Start",
+            typeof(CatapultBox), postfix: nameof(CatapultBox.AfterStart));
+        Patch(AccessTools.TypeByName("Vector2080.Driver"), "F-35A", "MoveHook",
+            typeof(DeckHook), prefix: nameof(DeckHook.BeforeMoveHook));
+        Patch(AccessTools.TypeByName("Vector2080.Driver"), "F-35A", "Start",
+            typeof(CockpitView), postfix: nameof(CockpitView.AfterStart));
+        Patch(AccessTools.TypeByName("Reasonix.J20.AeroControl.NativeAssemblyContacts025"), "J-20", "Refresh",
+            typeof(J20Contacts), prefix: nameof(J20Contacts.BeforeRefresh));
+
+        void Patch(Type type, string name, string method, Type owner, string prefix = null, string postfix = null)
+        {
+            try
+            {
+                if (type == null)
+                {
+                    log.LogInfo($"{name} is not installed; its fix is not needed.");
+                    return;
+                }
+                MethodInfo target = AccessTools.DeclaredMethod(type, method);
+                if (target == null)
+                {
+                    log.LogWarning($"{name}: {method} not found in this version; that fix is off.");
+                    return;
+                }
+                harmony.Patch(target,
+                    prefix == null ? null : new HarmonyMethod(owner, prefix),
+                    postfix == null ? null : new HarmonyMethod(owner, postfix));
+                log.LogInfo($"{name}: patched {method}");
+            }
+            catch (Exception e)
+            {
+                log.LogWarning($"{name}: {method} could not be patched; that fix is off: {e.Message}");
+            }
+        }
+    }
+}

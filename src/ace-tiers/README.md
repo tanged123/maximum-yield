@@ -1,0 +1,80 @@
+# Ace Tiers
+
+NO Aces High gives every squadron a tier from 1 to 3, but uses it only for how well the pilots fly. Jet and weapons
+are picked at random. This plugin (`BepInEx/plugins/AceTiers/AceTiers.dll`) makes the tier decide those too. It does
+not change NO Aces High's own file.
+
+| Tier | Jets | Weapons |
+| --- | --- | --- |
+| 1 | Ordinary fighters: F-16M, F-16XL, F-15D, KR-33, Rafale M, Su-33M, FS-12, JF-17, F-99, MiG-29, MiG-29SMT | At most 6 ordinary missiles. The best ones (AAM-36, AIM-120D, PL-15E and so on) are held back. |
+| 2 | Advanced and elite jets: FS-20, F-15EX, F-15E, Su-34, Su-35S, MiG-31B, KR-44, FS-3, Su-57, KR-67, F-22E, F-35A, J-20, FS-41, Shinden II, J-36 | At most 12 of the best missiles below 5 million each |
+| 3 | Superplanes: CFA-44, XFA-27, ADF-01, ADFX-02, X-02S, XFA-33B, ADA-01B, ADF-11F | The leader has its jet's super weapons (lasers, railguns, ADMM, MSTM, the ADF-11F's Weapon UAVs). Everyone has up to 16 missiles, AAM-I and Darkfire included. |
+
+Nuclear weapons and UAV-45 drones are never picked. The jet tiers follow Modpack Balance (`Arsenal.cs`), and the
+weapons are the ones that the hangar would offer, so its limits hold here as well.
+
+## Which tier comes when
+
+| Squadron of the mission | Tier 1 | Tier 2 | Tier 3 |
+| --- | --- | --- | --- |
+| First | 75% | 25% | never |
+| Second | 35% | 50% | 15% |
+| Third | 10% | 55% | 35% |
+| Later | never | 40% | 60% |
+
+- "Never" for the first holds for hand-made and returning squadrons too. A squadron you call yourself always comes.
+- The last four jets are not used again until the others have had their turn.
+- A squadron that returns keeps its jet, unless it has moved up a tier.
+- Hand-made squadrons keep their own jets and weapons. Only our copies (folders ending in `-modded`) choose freely
+  among the jets they list. If such a jet is in a tier above, it gets that tier's weapons.
+- Attack missions keep NO Aces High's choice of bombs and anti-radar missiles.
+
+- The J-36, ADA-01B and ADF-11F are in the lists for their weapons only. They aren't ticked in NO Aces High, so only
+  named squadrons fly them.
+
+Lists, limits and switches are in `BepInEx/config/tanged123.acetiers.cfg`. A new jet needs its key there and has to be
+ticked in NO Aces High. For each launch, `LogOutput.log` says which tier, jet and weapons were picked.
+
+If a new version of NO Aces High changes the parts that this uses, the log says so and the squadrons are as its author
+made them.
+
+## Named squadrons
+
+`squadrons/` holds the hand-made squadrons, one folder each. They go into `BepInEx/config/NOAcesHigh/Squadrons`. All are
+tier 3, so none of them comes first in a mission.
+
+| Squadron | Leader | Others | How they fight |
+| --- | --- | --- | --- |
+| Cathedral | ADF-11F Raven with laser and two Weapon UAVs | One more Raven, four FQ-106 Kestrels | Machines that fire in one timed salvo |
+| Leviathan | SB-150 Praetor bomber | Two EA-36, four FQ-106 Kestrels | Its two lasers shoot down missiles. The rest is escort: down the Praetor and they are beaten. |
+| Black Meridian | FR-80 Huntsman | One more FR-80, two MiG-31B | High and fast, with very long shots fired together |
+| Jade Court | J-36 | One more J-36, two J-20 | Stealth jets that share their targets |
+| Pale Riders | X-02S | CFA-44, ADFX-02, XFA-27 | Four different superplanes |
+| Saint Elmo | ADA-01B with laser | Two Shinden II | The wingmen keep you busy while the laser lines up |
+| Umbra Solis | XFA-33B | Three FS-41 | |
+| Grey Wolves | One of XFA-33B, XFA-27, CFA-44 | The same jet, two of them | |
+| Vermilion Team | One of ADF-01, ADFX-02, XFA-27 | The same jet, three of them | Timed salvos |
+| MISTER X | X-02S | Alone | |
+
+Six of them are copies of NO Aces High's own squadrons. The originals stay switched off in its settings
+(`ExcludedSquadrons`). After an update of the mod, compare the copies with its new files. Pilots with weapons written
+in the file keep those; the others get theirs by the rules above.
+
+## For other mods
+
+`Encounters.DebugSpawnNow` with a new `SquadronDef` that has only `Tier` set calls a random squadron of that tier.
+With `Aircraft` set as well, that jet is used and only the weapons follow the tier. NOWT's test range does this.
+
+## Check
+
+`check/rules` tests the rules without the game and runs in CI:
+
+```
+dotnet run --project src/ace-tiers/check/rules
+```
+
+`check/squadrons.py` checks the squadron files, also in CI. Give it `BepInEx/ModpackBalance-loadouts.txt` to check their
+aircraft, stations and weapons too.
+
+`check/game/run.sh <game folder>` runs the built plugin against the installed NO Aces High, with Unity replaced by
+stand-ins, and has the mod read our squadron files. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.

@@ -1,0 +1,5 @@
+# unit | degrees clockwise from its nose | camera angle above it | distance in unit lengths
+TR_bb1_YamatoAegis_BB | 35 | 9 | 1.6
+TR_bb1_SuperAlsace_BB | 325 | 9 | 1.6
+TR_us_Ticonderoga_CG | 40 | 14 | 3
+TR_home_Aryx_Supercarrier1 | 140 | 16 | 1.4

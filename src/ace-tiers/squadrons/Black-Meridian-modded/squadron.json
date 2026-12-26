@@ -1,0 +1,115 @@
+{
+  "squadron": "Black Meridian",
+  "title": "The Line You Don't Cross",
+  "unit": "90th",
+  "designation": "90th High Altitude Interceptor Wing",
+  "naming": "unit",
+  "color": "#6C7BD9",
+  "emblemShape": "delta",
+  "introStyle": "caution",
+  "introShots": "distant, silhouette, headon",
+  "formation": "fingerfour",
+  "altitude": "high",
+  "mission": "hunt",
+  "tier": 3,
+  "aircraft": [
+    "FR-80 Huntsman"
+  ],
+  "liveryStyle": "air-superiority",
+  "generatedLivery": {
+    "palette": {
+      "primary": "#1B1E2B",
+      "secondary": "#39406B",
+      "accent": "#8FA0FF"
+    },
+    "leaderMarkings": {
+      "style": "goldFinCap"
+    }
+  },
+  "coordinated": true,
+  "members": [
+    {
+      "callsign": "Meridian 1",
+      "name": "Tomas Reinholt",
+      "lead": true,
+      "personality": "taciturn",
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "Heater Wide": "AIM-Y Archangel x2",
+          "Heater Long": "empty",
+          "Forward Bays": "AIM-X Stratos x4",
+          "Rear Bays": "AAM-29 Scythe x6",
+          "Whole Bay": "empty",
+          "Inner Wing Pylons": "empty",
+          "Outer Wing Pylons": "empty",
+          "Hades Missiles Defence": "120kw Medusa Laser",
+          "Tail Hook": "empty"
+        }
+      }
+    },
+    {
+      "callsign": "Meridian 2",
+      "name": "Edda Falk",
+      "skill": 2.2,
+      "personality": "professional",
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "Heater Wide": "AIM-Y Archangel x2",
+          "Heater Long": "empty",
+          "Forward Bays": "AIM-X Stratos x4",
+          "Rear Bays": "AAM-29 Scythe x6",
+          "Whole Bay": "empty",
+          "Inner Wing Pylons": "empty",
+          "Outer Wing Pylons": "empty",
+          "Hades Missiles Defence": "empty",
+          "Tail Hook": "empty"
+        }
+      }
+    },
+    {
+      "callsign": "Meridian 3",
+      "name": "Pavel Drozd",
+      "aircraft": [
+        "MiG-31B Foxhound"
+      ],
+      "skill": 2.0,
+      "personality": "aggressive"
+    },
+    {
+      "callsign": "Meridian 4",
+      "name": "Lena Aster",
+      "aircraft": [
+        "MiG-31B Foxhound"
+      ],
+      "skill": 2.0,
+      "personality": "nervous"
+    }
+  ],
+  "radio": {
+    "fallback": true
+  },
+  "lines": {
+    "awacs": [
+      "AWACS: Four contacts, very high and very fast. That's Black Meridian. Get low and make them come down to you."
+    ],
+    "intro": [
+      "You're under the line. Turn around.",
+      "Range is good. It has been good for a while."
+    ],
+    "salvo": [
+      "All of them, on my mark. Mark.",
+      "Long shot. Take it together."
+    ],
+    "leadDown": [
+      "Meridian 1 is below the line. He never comes below the line."
+    ],
+    "lastMan": [
+      "It's just me up here. It's so quiet up here."
+    ],
+    "defeated": [
+      "AWACS: Black Meridian is down, all four. You can climb again."
+    ]
+  }
+}

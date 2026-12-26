@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Check the squadron files in squadrons/.
+
+Usage: check/squadrons.py [ModpackBalance-loadouts.txt]
+
+With the list that Modpack Balance writes into the game's BepInEx folder, it also checks that every aircraft is
+installed and that every weapon in a hand-written loadout fits its station and is on offer there.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+FOLDER = Path(__file__).resolve().parent.parent / "squadrons"
+HELD_BACK = ("nuclear", "duplicate", "outdated", "too strong", "not chosen")
+
+
+def read_arsenal(path):
+    """{aircraft name: {station: {weapon, ...}}}"""
+    arsenal, stations, weapons = {}, None, None
+    for line in Path(path).read_text("utf-8").splitlines():
+        if heading := re.fullmatch(r"=== (.+) \((\S+)\)", line):
+            stations = arsenal[heading[1]] = {}
+        elif line.startswith("=== "):
+            stations = None
+        elif stations is None or not line.strip():
+            continue
+        elif not line.startswith(" "):
+            weapons = stations[line.rpartition(": ")[0]] = set()
+        elif not line.strip().startswith(HELD_BACK):
+            weapons.update(re.findall(r"(?:: |, )((?:(?!, |: ).)+?) \[[^\]]+\]", line))
+    return arsenal
+
+
+def check(folder, squadron, arsenal):
+    members = squadron["members"]
+    names = [member["callsign"] for member in members]
+    if not folder.name.endswith("-modded"):
+        yield "the folder's name has to end in -modded"
+    if squadron.get("tier") != 3:
+        yield "a named squadron is a boss, so its tier is 3"
+    if len(set(names)) != len(names):
+        yield "two pilots share a callsign"
+    if sum(member.get("lead", False) for member in members) != 1:
+        yield "it needs exactly one leader"
+    text = json.dumps(squadron)
+    for word in re.findall(r'"(?:speaker|flying|lost|subject)": "([^"]+)"', text):
+        if word[0].isupper() and word not in names and not word.endswith((" Control", " Command")):
+            yield f"the radio script names {word}, who is not in the squadron"
+    if arsenal is None:
+        return
+    for member in members:
+        jets = member.get("aircraft") or squadron["aircraft"]
+        for jet in jets:
+            if jet not in arsenal:
+                yield f"{member['callsign']}: no aircraft is called {jet}"
+        loadouts = [package["loadout"] for package in member.get("packages", [])]
+        loadouts.append(member.get("loadout") or squadron.get("loadout") or {})
+        for station, weapon in ((s, w) for loadout in loadouts for s, w in loadout.get("stations", {}).items()):
+            fits = arsenal.get(jets[0], {}).get(station)
+            if fits is None:
+                yield f"{member['callsign']}: the {jets[0]} has no station {station}"
+            elif weapon != "empty" and weapon not in fits:
+                yield f"{member['callsign']}: {station} doesn't offer {weapon}"
+
+
+def main():
+    arsenal = read_arsenal(sys.argv[1]) if len(sys.argv) > 1 else None
+    files = sorted(FOLDER.glob("*/squadron.json"))
+    squadrons = {file.parent: json.loads(file.read_text("utf-8")) for file in files}
+    errors = [f"{folder.name}: {error}" for folder, squadron in squadrons.items() for error in check(folder, squadron, arsenal)]
+    titles = [squadron["squadron"] for squadron in squadrons.values()]
+    if len(set(titles)) != len(titles):
+        errors.append("two squadrons share a name")
+    print("\n".join(errors) or f"{len(files)} squadrons are fine")
+    return bool(errors) or not files
+
+
+if __name__ == "__main__":
+    sys.exit(main())

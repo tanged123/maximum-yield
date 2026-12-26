@@ -1,0 +1,466 @@
+{
+  "squadron": "Grey Wolves",
+  "title": "The Wolves of the North",
+  "color": "#9AA5B1",
+  "emblemShape": "shield",
+  "introStyle": "pw-boss",
+  "tier": 3,
+  "unit": "12th",
+  "designation": "12th Northern Patrol Flight",
+  "naming": "unit",
+  "emblem": "north-star.png, three-voices.png, winter-watch.png, courier.png",
+  "introShots": "headon, escort, peeloff",
+  "formation": "vic, echelonleft",
+  "altitude": "medium, high",
+  "mission": "hunt",
+  "wingmen": "free",
+  "aircraft": [
+    "XFA-33B Fenrir",
+    "XFA-27 Scarface",
+    "CFA-44 Nosferatu"
+  ],
+  "liveryStyle": "splinter",
+  "generatedLivery": {
+    "palette": {
+      "primary": "#8A96A3",
+      "secondary": "#3E4954",
+      "accent": "#DCE6EE"
+    },
+    "emblem": {
+      "orientation": "forward",
+      "facing": {
+        "north-star.png": "left",
+        "three-voices.png": "right",
+        "winter-watch.png": "left",
+        "courier.png": "left"
+      }
+    },
+    "leaderMarkings": {
+      "style": "goldFinCap"
+    }
+  },
+  "loadout": {
+    "fuel": 0.9
+  },
+  "members": [
+    {
+      "callsign": "Wolf 1",
+      "name": "Viktor Halden",
+      "lead": true,
+      "personality": "veteran",
+      "composure": 0.9
+    },
+    {
+      "callsign": "Wolf 2",
+      "name": "Anya Sokolova",
+      "skill": 2.4,
+      "personality": "protective",
+      "composure": 0.85,
+      "verbosity": 0.65,
+      "lines": {
+        "evade": [
+          {
+            "text": "Still here, Viktor.",
+            "conditions": {
+              "flying": "Wolf 1"
+            }
+          },
+          {
+            "text": "Clean. Where's Three?",
+            "conditions": {
+              "flying": "Wolf 3"
+            }
+          },
+          {
+            "text": "Clean. Nobody left to tell.",
+            "conditions": {
+              "lastSurvivor": true
+            }
+          }
+        ],
+        "leadDown": [
+          "Viktor?!",
+          "Wolf One, answer me!"
+        ],
+        "newLead": [
+          "All Wolves, Two has the lead. Form on me."
+        ],
+        "lastMan": [
+          {
+            "text": "Wolf flight, check in. ...Check in.",
+            "weight": 2
+          },
+          "Just me, then. I'll carry it home."
+        ]
+      }
+    },
+    {
+      "callsign": "Wolf 3",
+      "name": "Mika Venn",
+      "loadout": {
+        "fuel": 1.0
+      },
+      "personality": "nervous",
+      "composure": 0.45,
+      "lines": {
+        "evade": [
+          "That was my left wing. Nearly.",
+          {
+            "text": "How many of those does {target} have?",
+            "weight": 2,
+            "conditions": {
+              "lossesMin": 1
+            }
+          }
+        ],
+        "leadDown": [
+          {
+            "text": "Halden? ...Anya, there's no answer.",
+            "conditions": {
+              "flying": "Wolf 2"
+            }
+          }
+        ],
+        "lastMan": [
+          "Hello? Anya? ...Anyone?"
+        ]
+      }
+    }
+  ],
+  "lines": {
+    "awacs": [
+      "AWACS: {target}, watch the gap between those contacts. The Grey Wolves leave it there for you.",
+      "AWACS: Grey Wolves inbound. If you see Halden, look for the one you haven't seen yet."
+    ],
+    "awacsRematch": [
+      "AWACS: Grey Wolves again. Check the edges of your scope."
+    ],
+    "awacsGrudge": [
+      "AWACS: Grey Wolves again. They still have {fallen} on the duty board."
+    ],
+    "allied": [
+      "North Control: {designation}, cleared for launch. Bring everybody home.",
+      "{faction} Control: {unit} cleared. Good hunting, {squadron}."
+    ],
+    "alliedSupport": [
+      "North Control: Grey Wolves, our people are getting chewed up by {target}. Get in there."
+    ],
+    "intro": [
+      "Wolves, same rule as home. Nobody crosses the ridge alone.",
+      "All right, {target}. Let's see who gets the last word on the way home."
+    ],
+    "introRematch": [
+      "Meeting number {meetings}. One of us ought to be getting good at this."
+    ],
+    "introGrudge": [
+      "I took {fallen} off the board this morning. I left you on it."
+    ],
+    "introSupport": [
+      "Friendly flight, keep going. We'll take {target} off your hands."
+    ],
+    "break": [
+      "Wolves, open the gate.",
+      "Spread out. Leave the middle clear."
+    ],
+    "snap": [
+      "Took the shot.",
+      "Had a sliver. Took it."
+    ],
+    "parthian": [
+      "Still had the angle.",
+      "Caught you looking back."
+    ],
+    "evade": [
+      "Clear. Anybody see the shooter?",
+      "That one took some paint.",
+      "Clean. Back in."
+    ],
+    "overshoot": [
+      "Through you go.",
+      "Too eager. Rolling in behind."
+    ],
+    "cover": [
+      "Bring them past me. I'll meet you halfway.",
+      "Keep coming. I see your tail."
+    ],
+    "pincer": [
+      "I'll take the far side. Shut the gate behind me."
+    ],
+    "intercept": [
+      "Clipped it. Keep moving."
+    ],
+    "dark": [
+      "Lights out. Count the seconds."
+    ],
+    "salvo": [
+      "Let them hear one warning. Send the lot."
+    ],
+    "split": [
+      "{callsign}, peeling off. Keep a place for me."
+    ],
+    "splitThreat": [
+      "Someone's riding you. I'll take them."
+    ],
+    "rejoin": [
+      "Coming back in. Mind your wing."
+    ],
+    "winchester": [
+      "{callsign}, empty. I'll get the stove going."
+    ],
+    "bingo": [
+      "{callsign}, just enough to get back over the ridge."
+    ],
+    "splash": [
+      "Got one. Count the rest.",
+      "One down. Check your mirrors."
+    ],
+    "aceKill": [
+      "That's one of {rival}. They're still dangerous."
+    ],
+    "duel": [
+      "{rival}. Well, somebody got tired of waiting."
+    ],
+    "duelSupport": [
+      "{rival}, this is Wolf flight. Those are our people down there."
+    ],
+    "wingmanDown": [
+      "{callsign}, come in. Just key the mike if you can.",
+      "Lost {callsign}. Mark where they went in."
+    ],
+    "leadDown": [
+      "Wolf One's down. Who saw a chute?",
+      "I lost Halden. Close up on me."
+    ],
+    "defeated": [
+      "AWACS: Grey Wolves are off the board. Marking their last positions for rescue."
+    ],
+    "defeatedSupport": [
+      "AWACS: We've lost the Wolves. They're through to us again."
+    ],
+    "withdraw": [
+      "Wolves, home. We'll count noses over the ridge.",
+      "Let it go. I want to see landing lights ahead of me."
+    ],
+    "chatterIngress": [
+      "Who left the kettle on this time?",
+      "You can see the old road from up here.",
+      "Same bet as yesterday. Last one down washes up.",
+      "Funny how far south you can go and still hear North Control.",
+      "{callsign}, radio check. This is {pilot}.",
+      "Same old {country} weather. Clears up just as we leave."
+    ],
+    "chatterIngressRematch": [
+      "I kept the tape from last time. Didn't get much sleep."
+    ],
+    "chatterIngressGrudge": [
+      "They painted over the name on the locker. You can still read it. {fallen}."
+    ],
+    "chatterFight": [
+      "Easy on the radio. I need to hear the warning tone.",
+      "Keep a little speed for the trip home.",
+      "Check your blind side before you follow me in.",
+      "Anyone picking up that {foe} transmission?"
+    ],
+    "chatterFightGrudge": [
+      "Leave some room. Losing {fallen} was enough."
+    ],
+    "chatterFightSupport": [
+      "Friendlies, give us a little room here.",
+      "All {faction} flights, call your position before you cross us."
+    ],
+    "chatter": [
+      "Watch the weather over the ridge."
+    ],
+    "awacsCas": [
+      "AWACS: Grey Wolves coming in low to work over our ground forces."
+    ],
+    "awacsStrike": [
+      "AWACS: Grey Wolves on a strike run. Watch {objective}."
+    ],
+    "introCas": [
+      "Wolves, the people down there called twice. Let's get them some room."
+    ],
+    "introStrike": [
+      "One pass on {objective}, then we count noses."
+    ],
+    "breakGround": [
+      "Hunters out front. Keep the road home open."
+    ],
+    "lowIngress": [
+      "Down into the folds. Watch the treetops."
+    ],
+    "hold": [
+      "Holding here. Somebody turn that radar off."
+    ],
+    "rifle": [
+      "Rifle. Coming off the run."
+    ],
+    "magnum": [
+      "Magnum. Eyes on the next one."
+    ],
+    "escort": [
+      "Leave the strikers alone. Come play with me."
+    ],
+    "groundKill": [
+      "That's one less for the ground crews to worry about."
+    ],
+    "radarKill": [
+      "Radar's quiet. You've got a window."
+    ],
+    "shipKill": [
+      "Ship's gone. Clear the water."
+    ],
+    "winchesterGround": [
+      "{callsign}, racks clean. Heading back."
+    ],
+    "withdrawGround": [
+      "Wolves, off the target. Let's get across the ridge."
+    ],
+    "defeatedGround": [
+      "AWACS: The Wolves are down. Ground control, check in."
+    ],
+    "chatterFightGround": [
+      "Watch the little ones. The tracers are hard to see in daylight."
+    ],
+    "awacsHelo": [
+      "AWACS: Wolves down in the weeds. Look for rotor wash."
+    ],
+    "introHelo": [
+      "Wolves, mind the wires. Let's get our people out."
+    ],
+    "vitalArrived": [
+      "Fifteen out. Keep that lane clear."
+    ],
+    "vitalDown": [
+      "We lost the heavy. Everybody get clear."
+    ],
+    "chatterIngressSupport": [
+      "They used to call us {title}. Today we answer to whoever needs us."
+    ],
+    "alliedRematch": [
+      "North Control: The {factionLong} has assigned this one to {squadron}."
+    ],
+    "alliedGrudge": [
+      "North Control: The {foeLong} has seen you before. Mind your way home."
+    ]
+  },
+  "conversations": {
+    "chatterIngress": [
+      {
+        "id": "first_pass",
+        "conditions": {
+          "met": true
+        },
+        "turns": [
+          {
+            "speaker": "Wolf 2",
+            "text": "That's the one, Viktor."
+          },
+          {
+            "speaker": "Wolf 1",
+            "delay": 0.9,
+            "text": "I know."
+          },
+          {
+            "speaker": "Wolf 2",
+            "delay": 1.0,
+            "text": "Give me the first pass."
+          },
+          {
+            "speaker": "Wolf 1",
+            "delay": 1.6,
+            "text": "...Granted."
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Wolf 1",
+            "delay": 0.2,
+            "text": "They heard you. Go."
+          }
+        ]
+      },
+      {
+        "id": "gun_camera",
+        "conditions": {
+          "met": false
+        },
+        "roles": {
+          "rookie": "Wolf 3",
+          "veteran": "Wolf 2"
+        },
+        "turns": [
+          {
+            "speaker": "rookie",
+            "text": "Anybody actually seen {target} fly?"
+          },
+          {
+            "speaker": "veteran",
+            "delay": 1.4,
+            "text": "I saw the gun camera footage."
+          },
+          {
+            "speaker": "rookie",
+            "delay": 0.9,
+            "text": "And?"
+          },
+          {
+            "speaker": "veteran",
+            "delay": 1.8,
+            "text": "Keep your speed up."
+          }
+        ],
+        "onSpeakerLost": [
+          {
+            "speaker": "rookie",
+            "delay": 0.8,
+            "text": "...Two?"
+          },
+          {
+            "speaker": "lead",
+            "delay": 0.3,
+            "text": "Three, break! BREAK!"
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "lead",
+            "delay": 0.2,
+            "text": "You're about to find out. Eyes up."
+          }
+        ]
+      }
+    ],
+    "chatterFight": [
+      {
+        "id": "count_off",
+        "conditions": {
+          "alive": 3
+        },
+        "turns": [
+          {
+            "speaker": "Wolf 1",
+            "text": "Count off."
+          },
+          {
+            "speaker": "Wolf 2",
+            "delay": 0.4,
+            "text": "Two."
+          },
+          {
+            "speaker": "Wolf 3",
+            "delay": 0.4,
+            "text": "Three. Still three."
+          }
+        ],
+        "onSpeakerLost": [
+          {
+            "speaker": "Wolf 1",
+            "delay": 0.8,
+            "text": "Say again? ...Say again."
+          }
+        ]
+      }
+    ]
+  }
+}

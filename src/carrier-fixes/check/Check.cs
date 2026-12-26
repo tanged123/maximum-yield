@@ -1,0 +1,228 @@
+// Runs the plugin's patches on the real FS-41 and F-35A code outside the game. Unity's native calls must be stubbed
+// first with startup-check/Stub.cs. See ../README.md for the commands.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.Serialization;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using CarrierFixes;
+using HarmonyLib;
+using UnityEngine;
+
+internal static class Check
+{
+    private static readonly HashSet<object> Enabled = new HashSet<object>();
+    private static readonly HashSet<object> Triggers = new HashSet<object>();
+    private static readonly Dictionary<object, float[]> Limits = new Dictionary<object, float[]>(); // Force, torque.
+    private static readonly List<string> Warnings = new List<string>();
+    private static float speed;
+    private static int failures;
+
+    // args: folders to load DLLs from, then the FS-41, F-35A and J-20 DLLs.
+    private static int Main(string[] args)
+    {
+        string[] folders = args.Where(Directory.Exists).ToArray();
+        AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+        {
+            string name = new AssemblyName(e.Name).Name;
+            return AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == name)
+                ?? folders.Select(f => Path.Combine(f, name + ".dll")).Where(File.Exists).Select(Assembly.LoadFrom).FirstOrDefault();
+        };
+        foreach (string dll in args.Where(File.Exists))
+            LoadParts(Assembly.LoadFrom(dll));
+        Run();
+        Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
+        return failures == 0 ? 0 : 1;
+    }
+
+    /// <summary>The J-20 mod is one DLL that carries its plugins inside.</summary>
+    private static void LoadParts(Assembly mod)
+    {
+        foreach (string name in mod.GetManifestResourceNames().Where(n => n.StartsWith("J20.Runtime.") && n.EndsWith(".dll")))
+            using (Stream stream = mod.GetManifestResourceStream(name))
+            using (var bytes = new MemoryStream())
+            {
+                stream.CopyTo(bytes);
+                Assembly.Load(bytes.ToArray());
+            }
+    }
+
+    private static void Run()
+    {
+        var log = new ManualLogSource("check");
+        log.LogEvent += (_, e) =>
+        {
+            Console.WriteLine("  " + e.Level + ": " + e.Data);
+            if (e.Level != LogLevel.Info) Warnings.Add(e.Data.ToString());
+        };
+        // BepInEx's settings need to know a game folder; nothing is written there that outlives run.sh.
+        MethodInfo setPath = AccessTools.Method(typeof(BepInEx.Paths), "SetExecutablePath");
+        setPath.Invoke(null, setPath.GetParameters().Select((_, i) => i == 0 ? (object)Path.GetFullPath("NuclearOption.exe") : null).ToArray());
+        var config = new ConfigFile(Path.GetFullPath("check.cfg"), false);
+        Plugin.SolidCatapultBoxes = config.Bind("a", "a", true);
+        Plugin.HookUpOnDeck = config.Bind("a", "b", true);
+        Plugin.WholeF35Outside = config.Bind("a", "f", true);
+        Plugin.StrongerJ36Gear = config.Bind("a", "d", true);
+        Plugin.HoldJointsWhenFar = config.Bind("a", "e", true);
+        Plugin.LogGearBreaks = config.Bind("a", "c", true);
+        FakeUnity();
+        Plugin.Apply(new Harmony("check.fixes"), log);
+        That(Warnings.Count == 0, "every patch finds its method and fields");
+
+        That(HookAfter(1, 0f, 0f) == 0f, "F-35A on deck: hook stays up at spawn");
+        Plugin.HookUpOnDeck.Value = false;
+        That(HookAfter(1, 0f, 0f) > 0.9f, "setting off: hook starts down, as the mod's author made it");
+        Plugin.HookUpOnDeck.Value = true;
+        That(HookAfter(200, 100f, 70f) == 1f, "F-35A flying with gear down: hook comes down");
+
+        That(LimitAfterAwake("Eroge_J36_Yulong", 0.19f) == 0.4f, "J-36: gear limit raised");
+        That(LimitAfterAwake("Eroge_J36_Yulong", 0.6f) == 0.6f, "J-36: a higher limit is kept");
+        That(LimitAfterAwake("Fighter1", 0.19f) == 0.19f, "other jets: gear limit unchanged");
+
+        That(!OnAfterStart(new BoxCollider(), trigger: true), "enabled trigger box is switched off");
+        That(OnAfterStart(new BoxCollider(), trigger: false), "solid box is left alone");
+        That(OnAfterStart(new SphereCollider(), trigger: true), "other shapes are left alone");
+
+        CheckJoints();
+        CheckJ20();
+
+        That(!InteriorOnAfterStart(), "F-35A seen from outside: interior off, so the nose gear and canopy show");
+        Plugin.WholeF35Outside.Value = false;
+        That(InteriorOnAfterStart(), "setting off: interior left on");
+    }
+
+    private static bool InteriorOnAfterStart()
+    {
+        var glass = new MeshRenderer();
+        glass.enabled = true;
+        CockpitView.AfterStart((Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft)), new Renderer[] { null, glass });
+        return glass.enabled;
+    }
+
+    private static void CheckJoints()
+    {
+        Joint healthy = NewJoint(100f), hit = NewJoint(200f), cut = NewJoint(300f), unbreakable = NewJoint(float.PositiveInfinity);
+        var all = new List<Joint> { healthy, hit, cut, unbreakable };
+        var joints = new PartJoint[all.Count];
+        for (int i = 0; i < joints.Length; i++)
+            joints[i] = new PartJoint { joint = all[i] };
+        var held = new HeldJoints();
+        held.Hold(joints);
+        That(all.Cast<object>().All(j => float.IsInfinity(Limits[j][0]) && float.IsInfinity(Limits[j][1])), "camera far: no joint can break");
+        Limits[hit] = new[] { 50f, 60f };
+        Limits[cut] = new[] { 0f, 0f };
+        held.Hold(joints);
+        That(float.IsInfinity(Limits[hit][0]), "camera far: a damaged joint is held again");
+        That(Limits[cut][0] == 0f, "camera far: a joint the game cuts stays cut");
+        held.Release();
+        That(Limits[healthy][0] == 100f && Limits[healthy][1] == 100f, "camera back: limits as before");
+        That(Limits[hit][0] == 50f && Limits[hit][1] == 60f, "camera back: a joint damaged meanwhile keeps its weaker limits");
+        That(Limits[cut][0] == 0f && float.IsInfinity(Limits[unbreakable][0]), "camera back: cut and unbreakable joints unchanged");
+    }
+
+    /// <summary>Runs the J-20's own check on an empty object: it throws at once if it runs at all.</summary>
+    private static void CheckJ20()
+    {
+        Type type = AccessTools.TypeByName("Reasonix.J20.AeroControl.NativeAssemblyContacts025");
+        object contacts = FormatterServices.GetUninitializedObject(type);
+        var jet = (Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft));
+        AccessTools.Field(type, "aircraft").SetValue(contacts, jet);
+        Func<bool> runs = () =>
+        {
+            try { AccessTools.Method(type, "Refresh").Invoke(contacts, null); return false; }
+            catch (TargetInvocationException) { return true; }
+        };
+        That(runs(), "J-20 near the camera: it checks its joints itself");
+        var held = (System.Collections.IDictionary)AccessTools.Field(typeof(JointHold), "Held").GetValue(null);
+        held[jet] = new HeldJoints();
+        That(!runs(), "J-20 far from the camera: the check waits, so it keeps its controls");
+        held.Remove(jet);
+        That(runs(), "J-20 near again: the check goes on");
+    }
+
+    private static Joint NewJoint(float limit)
+    {
+        var joint = new FixedJoint();
+        Limits[joint] = new[] { limit, limit };
+        return joint;
+    }
+
+    /// <summary>Hook position (0 up, 1 down) after some 0.02 s steps, for a jet with its gear down.</summary>
+    private static float HookAfter(int steps, float height, float jetSpeed)
+    {
+        Type type = AccessTools.TypeByName("Vector2080.Driver");
+        object driver = FormatterServices.GetUninitializedObject(type);
+        var jet = (Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft));
+        jet.gearDeployed = true;
+        jet.radarAlt = height;
+        jet.speed = speed = jetSpeed;
+        AccessTools.Field(type, "ac").SetValue(driver, jet);
+        MethodInfo move = AccessTools.Method(type, "MoveHook");
+        for (int i = 0; i < steps; i++)
+            move.Invoke(driver, new object[] { 0.02f });
+        return (float)AccessTools.Field(type, "hookDown").GetValue(driver);
+    }
+
+    private static float LimitAfterAwake(string key, float limit)
+    {
+        var jet = (Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft));
+        var definition = (AircraftDefinition)FormatterServices.GetUninitializedObject(typeof(AircraftDefinition));
+        definition.jsonKey = key;
+        ((Unit)jet).definition = definition;
+        GearLimit.AfterAwake(jet, ref limit);
+        return limit;
+    }
+
+    /// <summary>Whether the collider is still on after the catapult's Start fix.</summary>
+    private static bool OnAfterStart(Collider box, bool trigger)
+    {
+        Enabled.Add(box);
+        if (trigger) Triggers.Add(box);
+        CatapultBox.AfterStart(new MonoBehaviour(), box);
+        return box.enabled;
+    }
+
+    private static void FakeUnity()
+    {
+        var harmony = new Harmony("check.fakes");
+        Action<MethodInfo, string> Fake = (target, with) => harmony.Patch(target, new HarmonyMethod(typeof(Check), with));
+        Fake(AccessTools.PropertyGetter(typeof(Collider), "enabled"), nameof(GetEnabled));
+        Fake(AccessTools.PropertySetter(typeof(Collider), "enabled"), nameof(SetEnabled));
+        Fake(AccessTools.PropertyGetter(typeof(Renderer), "enabled"), nameof(GetEnabled));
+        Fake(AccessTools.PropertySetter(typeof(Renderer), "enabled"), nameof(SetEnabled));
+        Fake(AccessTools.PropertyGetter(typeof(Collider), "isTrigger"), nameof(GetTrigger));
+        Fake(AccessTools.PropertyGetter(typeof(Rigidbody), "linearVelocity"), nameof(GetVelocity));
+        Fake(AccessTools.PropertyGetter(typeof(Component), "transform"), nameof(GetTransform));
+        Fake(AccessTools.PropertyGetter(typeof(Transform), "root"), nameof(GetTransform));
+        Fake(AccessTools.PropertyGetter(typeof(UnityEngine.Object), "name"), nameof(GetName));
+        Fake(AccessTools.PropertyGetter(typeof(Joint), "breakForce"), nameof(GetForce));
+        Fake(AccessTools.PropertySetter(typeof(Joint), "breakForce"), nameof(SetForce));
+        Fake(AccessTools.PropertyGetter(typeof(Joint), "breakTorque"), nameof(GetTorque));
+        Fake(AccessTools.PropertySetter(typeof(Joint), "breakTorque"), nameof(SetTorque));
+        Fake(AccessTools.PropertyGetter(typeof(Joint), "currentForce"), nameof(GetVelocity));
+        Fake(AccessTools.Method(typeof(UnityEngine.Object), "op_Equality"), nameof(SameObject));
+        Fake(AccessTools.Method(typeof(Aircraft), "IsLanded"), nameof(GetLanded));
+    }
+
+    private static bool GetEnabled(object __instance, ref bool __result) { __result = Enabled.Contains(__instance); return false; }
+    private static bool SetEnabled(object __instance, bool value) { if (value) Enabled.Add(__instance); else Enabled.Remove(__instance); return false; }
+    private static bool GetTrigger(object __instance, ref bool __result) { __result = Triggers.Contains(__instance); return false; }
+    private static bool GetTransform(ref Transform __result) { __result = (Transform)FormatterServices.GetUninitializedObject(typeof(Transform)); return false; }
+    private static bool GetName(ref string __result) { __result = "fake"; return false; }
+    private static bool GetVelocity(ref Vector3 __result) { __result = new Vector3(0f, 0f, speed); return false; }
+    private static bool GetForce(object __instance, ref float __result) { __result = Limits[__instance][0]; return false; }
+    private static bool SetForce(object __instance, float value) { Limits[__instance][0] = value; return false; }
+    private static bool GetTorque(object __instance, ref float __result) { __result = Limits[__instance][1]; return false; }
+    private static bool SetTorque(object __instance, float value) { Limits[__instance][1] = value; return false; }
+    private static bool SameObject(object x, object y, ref bool __result) { __result = ReferenceEquals(x, y); return false; }
+    private static bool GetLanded(ref bool __result) { __result = speed < 1f; return false; }
+
+    private static void That(bool ok, string what)
+    {
+        Console.WriteLine((ok ? "ok    " : "FAIL  ") + what);
+        if (!ok) failures++;
+    }
+}

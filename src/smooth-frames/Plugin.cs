@@ -1,0 +1,90 @@
+using System;
+using System.IO;
+using System.Reflection;
+using BepInEx;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using HarmonyLib;
+using UnityEngine.Rendering.Universal;
+
+namespace SmoothFrames
+{
+    /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.17.0")]
+    [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
+    public sealed class Plugin : BaseUnityPlugin
+    {
+        internal static ManualLogSource Log;
+        private Harmony harmony;
+
+        private void Awake()
+        {
+            Log = Logger;
+            ConfigEntry<bool> measure = Config.Bind("Measuring", "Measure Next Flight", false,
+                "Time every mod during the next flight and write BepInEx/frame-cost.log. Costs a little frame rate, and turns itself off after ten minutes of flight.");
+            harmony = new Harmony("tanged123.smoothframes");
+            try
+            {
+                harmony.Patch(
+                    AccessTools.Method(typeof(ScriptableRenderPass), nameof(ScriptableRenderPass.RecordRenderGraph)),
+                    prefix: new HarmonyMethod(typeof(Plugin), nameof(SkipWarning)));
+            }
+            catch (Exception e) { Log.LogWarning("Drawing steps that do nothing still write to the log every frame. " + e.Message); }
+            try { LighterModels.Install(harmony, Path.GetDirectoryName(Info.Location)); }
+            catch (Exception e) { Log.LogWarning("Lighter models: not used. " + e.Message); }
+            if (Config.Bind("Sound", "Quiet While Loading", true,
+                    "Turn the sound off while the loading screen shows. Otherwise it repeats the last moment each time the game stands still.").Value)
+            {
+                try { LoadingSound.Install(harmony, gameObject); }
+                catch (Exception e) { Log.LogWarning("Sound stays on while loading. " + e.Message); }
+            }
+            if (Config.Bind("Reflections", "Redraw Only When The Sky Changes", true,
+                    "The game redraws what shiny surfaces reflect once a second, which makes two frames late each time. With this on it does so when the sun, weather or your height near the clouds changes, and otherwise every ten seconds.").Value)
+            {
+                try { Reflections.Install(harmony); }
+                catch (Exception e) { Log.LogWarning("Reflections are still redrawn every second. " + e.Message); }
+            }
+            if (Config.Bind("World", "Move The World Half As Often", true,
+                    "As you fly, the game keeps moving the whole world back to its centre, about 17 ms each time. With this on it waits until you are 2 km away instead of 1 km.").Value)
+            {
+                try { WorldShift.Install(harmony); }
+                catch (Exception e) { Log.LogWarning("The world still moves every kilometre. " + e.Message); }
+            }
+            try { PartWarnings.Install(harmony); }
+            catch (Exception e) { Log.LogWarning("The game's errors about far away parts are still all written. " + e.Message); }
+            gameObject.AddComponent<PointerErrors>();
+            if (measure.Value) gameObject.AddComponent<FrameCost>().Done = () => measure.Value = false;
+        }
+
+        // Every plugin is loaded by now, and none has had its first Update.
+        private void Start()
+        {
+            try { SceneSearch.Install(harmony); }
+            catch (Exception e) { Log.LogWarning("Mods that search the whole scene still do. " + e.Message); }
+            try { UnderwaterScans.Install(harmony); }
+            catch (Exception e) { Log.LogWarning("Undertow still searches the whole scene under water. " + e); }
+            try { BayDoorBoxes.Install(harmony); }
+            catch (Exception e) { Log.LogWarning("Each new Bastion still stops the game while its bay is measured. " + e); }
+        }
+
+        /// <summary>
+        /// Changes a method's code. A change that doesn't fit is taken back: it would otherwise stay on the list, and make
+        /// every later change of that method fail, by any mod.
+        /// </summary>
+        internal static void Rewrite(Harmony harmony, MethodBase method, Type type, string change)
+        {
+            try { harmony.Patch(method, transpiler: new HarmonyMethod(type, change)); }
+            catch (Exception e)
+            {
+                harmony.Unpatch(method, AccessTools.Method(type, change));
+                throw new NotSupportedException($"{method.DeclaringType?.Name}.{method.Name} could not be changed: {e.GetBaseException().Message}", e);
+            }
+        }
+
+        /// <summary>
+        /// Unity calls this for a drawing step written for its old renderer, which it no longer runs. All it does is
+        /// write the same warning to the log, every frame for every camera (Unified Better Night's street light haze).
+        /// </summary>
+        private static bool SkipWarning() => false;
+    }
+}

@@ -1,0 +1,70 @@
+# Smooth Frames
+
+A plugin (`BepInEx/plugins/SmoothFrames/SmoothFrames.dll`) for frame rate, in seven parts.
+
+**Fixes.** Drawing steps written for Unity's old renderer no longer run, but each wrote the same warning to the log in
+every frame. In one flight Unified Better Night's street light haze did so 21,161 times. The warning is skipped; the
+picture is the same, because the step already drew nothing.
+
+**Scene searches.** Unity's `FindObjectsOfType` walks every object in memory, about 11 ms with this many mods. The J-20
+did that four times a second, the PB-22 and both MiG-29s every two seconds, each time a visible hitch; the submarine pack does it every
+second and a half. In those methods the call now answers from a list of the aircraft, ships, airbases, downwash effects
+and flight HUDs that exist (`SceneSearch.cs`; add a mod's method to `Searchers` to cover it). Twice after each scene load
+the answer is compared with Unity's own; if they ever differ, that kind goes back to Unity's search and the log says so.
+
+**Under water.** While a camera is under water, Undertow looks for all smoke, trails, lines, lights and lens flares, to hide
+those above the surface: five searches at once, about 18 ms together, up to seven times a second. It now does one of them at
+a time and remembers the others, so something new above the water is hidden up to a second later (`UnderwaterScans.cs`).
+
+**New Bastions.** For each new BG-280 Bastion, in the menu, at the loadout check and when one spawns, the Courier mod goes
+through every point of its bay doors at 101 positions. Now each door is measured once and its box shifted (`BayDoorBoxes`).
+
+**Reflections.** Once a second the game redraws the sky picture that shiny surfaces reflect, and each redraw makes a
+frame about 4 frames later and another about 40 frames later wait 20 to 40 ms. Measured by leaving it out in every second
+stretch of ten seconds: 477 slow frames in 300 s with the redraw, 219 in 300 s without. Now it is redrawn when the sun,
+the weather or the camera's height near the clouds has changed, and otherwise every ten seconds. The sun's brightness doesn't count: the weather mod dims it under every cloud,
+which caused up to 56 redraws a minute (`Reflections.cs`, setting
+`Redraw Only When The Sky Changes`).
+
+**Moving the world.** When the camera is 1,024 m from the centre of the scene, the game moves everything back under it,
+about 17 ms each time and every 4 to 8 seconds in a fast jet. It now waits for 2,048 m, so this happens half as often
+(`WorldShift.cs`, setting `Move The World Half As Often`).
+
+**Errors about far away parts.** In simplified flight, which the game uses for distant aircraft, it writes an error for
+every part whose lift acts too far from the aircraft's middle, at every physics step. The J-36 wrote 193,000 of them (50 MB)
+in one flight. The lift is applied either way, so only the first ten are written now (`PartWarnings.cs`).
+
+**Quiet while loading.** Loading a mission stops the game for up to about a second at a time, and the sound system then
+repeats its last moment, like in a crash. All sound is off while the loading screen shows and fades back in once the game
+runs evenly (`LoadingSound.cs`, setting `Quiet While Loading`). The log says how long the game and the sound stood still.
+In the first two loads measured the sound system itself never stood still, so what makes the music stutter isn't known yet.
+
+**Lighter models.** A model with far more triangles than can be seen costs frame rate every time it is drawn, shadows
+included. `models/simplify.py` makes a lighter version offline, and the plugin puts it in place of the original once the
+packs are loaded. So far there is one: Multi-Missile's CUDA has 202,022 triangles and no simpler version for a distance;
+the lighter one has 43,975, and no surface moves by more than about 1 mm. The model files aren't in this repository, as
+they are made from the mod's own.
+
+**Measuring.** Set `Measure Next Flight` to true in `BepInEx/config/tanged123.smoothframes.cfg`, start the game and fly.
+About a minute after the menu appears, every method that mods and the game run each frame gets a timer: Unity messages
+such as `Update`, coroutines, drawing steps, and the mods' changes to the game's methods. That takes about a minute and a half, in which the menu runs at about half its frame rate. `BepInEx/frame-cost.log` then
+gets a table once a minute of flight, and lines for each much slower frame with what took longest in it. The steps Unity
+itself runs, such as physics, drawing and waiting, are timed too, and a slow frame's line has the time of the graphics card and
+of the drawing thread. Each camera has a line too (`Cameras.cs`), as every extra view draws the scene again. NOWT's battle behind the main menu gets its own reports, every 15 seconds, and doesn't count towards the ten minutes. After ten
+minutes of flight the setting turns itself off; the timers go away with the next start.
+
+Many slow frames show no script at fault: the game only waits. `Suspects.cs` compares what ran just before those frames
+(methods, cameras, memory given to the graphics card) with what runs before any frame, and lists the likeliest causes. `Contacts.cs` counts which objects touch in the physics steps. `Creations.cs` adds who made meshes, buffers and
+render textures, and which objects and effects started, and each slow frame's lines show how the graphics memory changed in the frames up to it.
+
+Each minute's table also lists what is drawn at that moment: the units and the models with the most triangles
+(`Content.cs`). `BepInEx/content-sizes.log` lists every texture and model above half a megabyte with the first object
+that wears it, once, when measuring begins.
+
+Each method is charged only with its own time. Very short methods look a little slower than they are, because of the
+timer. Unity's own steps include the scripts that run in them.
+
+**Memory pointer errors.** Unity sometimes writes many "Invalid memory pointer" errors while the view is in a cockpit
+(`PointerErrors.cs`). The plugin doesn't stop them; it logs which lines, trails and particles were drawn when they began.
+
+`check/` tests the timer outside the game: `dotnet run --project src/smooth-frames/check`.

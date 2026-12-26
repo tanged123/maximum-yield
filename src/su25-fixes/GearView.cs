@@ -64,6 +64,13 @@ internal sealed class GearView : MonoBehaviour
             if (side == 'L' || side == 'B') view.Add(view.legs[1], left, model, mesh, worn);
             if (side == 'R' || side == 'B') view.Add(view.legs[2], right, model, mesh, worn);
         }
+        // Legs, bays and doors go with the part that carries them when that breaks off.
+        LandingGear[] carried = aircraft.GetComponentsInChildren<LandingGear>(true);
+        foreach ((Leg leg, Transform holder) in view.legs.Zip(new[] { nose, left, right }, (leg, holder) => (leg, holder)))
+        {
+            AeroPart carrier = carried.FirstOrDefault(gear => gear.name == leg.Contact)?.GetComponentInParent<AeroPart>(true);
+            if (carrier != null) holder.SetParent(carrier.transform, true);
+        }
         int hidden = 0;
         IEnumerable<MeshRenderer> gone = old.GetComponentsInChildren<MeshRenderer>(true)
             .Concat(outside.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.name.StartsWith("GearBox", StringComparison.Ordinal)))

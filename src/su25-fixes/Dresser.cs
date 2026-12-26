@@ -19,6 +19,7 @@ internal static class Dresser
         if (!Ours(__instance)) return;
         if (Plugin.NewShapes.Value) Try("shapes", () => Shapes.Change(__instance));
         if (Plugin.NewGear.Value) Try("landing gear", () => GearView.Attach(__instance));
+        if (Plugin.NewShapes.Value) Try("breakup", () => Breakup.Attach(__instance));
         if (Plugin.NewSkin.Value) Try("skin", () => Skin.Connect(__instance));
     }
 

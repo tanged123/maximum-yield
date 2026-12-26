@@ -17,8 +17,14 @@ using Plugin = Su25Fixes.Plugin;
 
 internal static class Check
 {
-    /// <summary>The game's parts of the Su-25 0.1.0 that liveries and damage reach.</summary>
-    private static readonly string[] Parts = { "fuselage_F", "tail", "hstab_L", "hstab_R", "wing1_L", "wing1_R", "wing2_L", "wing2_R", "wing3_L", "wing3_R" };
+    /// <summary>The game's parts of the Su-25 0.1.0 that something visible hangs on, the middle of the aircraft first.</summary>
+    private static readonly string[] Parts = { "", "nose", "cockpit", "fuselage_F", "fuselage_R", "tail", "vstab_R", "hstab_L", "hstab_R", "wing1_L", "wing1_R", "wing2_L", "wing2_R", "wing3_L", "wing3_R", "wingtip_L", "wingtip_R", "engine_L", "engine_R" };
+
+    /// <summary>What the mod wears on its outside. A star stands for Left and Right.</summary>
+    private static readonly string[] Outside = ("Fuselage Tail Cockpit CanopyArch CanopyArchInner CanopyGlass FrontArch FrontArchInner FrontGlass AntennasFuselage AntennasNose AntennasTail Chaffs Gun Optics Ladder LadderExtract Step "
+        + "GearBoxNose LightRed LightGreen Wing* Engine* EngineIntakes* EngineNozzle* EngineExhaust* Flares* Intake* Turbine* GearBox* HorizontalStabilizer* Airbrake* AirbrakeUp1* AirbrakeUp2* AirbrakeDown1* AirbrakeDown2* "
+        + "LightBoxLanding* LightLanding* Pylon1* Pylon2* Pylon3* Pylon4* Pylon5* Slat1* Slat2* Slat3* Slat4* Slat5*")
+        .Split(' ').SelectMany(n => n.EndsWith("*") ? new[] { n.TrimEnd('*') + "Left", n.TrimEnd('*') + "Right" } : new[] { n }).ToArray();
 
     private static int failures;
 
@@ -31,6 +37,7 @@ internal static class Check
         };
         Pictures();
         Shapes_();
+        Pieces();
         Movement();
         Clock();
         Game();
@@ -64,7 +71,7 @@ internal static class Check
     private static void Shapes_()
     {
         Data.Model[] hull = Data.ReadModels(Data.Unpack("hull.bin")), gear = Data.ReadModels(Data.Unpack("gear.bin"));
-        That(hull.Select(m => m.Name).Distinct().Count() == 12 && hull.Length == 12, "twelve shapes for the hull");
+        That(hull.Count(m => m.Part == Breakup.Whole) == 8 && hull.Select(m => m.Name).Distinct().Count() == hull.Length - hull.Count(m => m.Name.StartsWith(Breakup.Inside)) + hull.Where(m => m.Name.StartsWith(Breakup.Inside)).Select(m => m.Name).Distinct().Count(), "eight whole shapes, and every piece has its own name");
         That(gear.All(m => "NLRB".IndexOf(m.Name[m.Name.Length - 1]) >= 0) && gear.Select(m => m.Name).Distinct().Count() == gear.Length, "every part of the gear has its side and its own name");
         That(gear.Count(m => m.Skin) == 8, "eight doors wear the aircraft's skin");
         foreach (Data.Model model in hull.Concat(gear))
@@ -76,7 +83,7 @@ internal static class Check
                 Vector3 a = model.Points[model.Faces[i]], face = Vector3.Cross(model.Points[model.Faces[i + 1]] - a, model.Points[model.Faces[i + 2]] - a);
                 if (face.magnitude > 1e-9f && Vector3.Dot(face / face.magnitude, model.Normals[model.Faces[i]] + model.Normals[model.Faces[i + 1]] + model.Normals[model.Faces[i + 2]]) < -.3f) wrong++;
             }
-            bool numbers = model.Points.Concat(model.Normals).All(v => !float.IsNaN(v.x + v.y + v.z) && v.magnitude < 12f) && model.Places.All(p => p.x > -.01f && p.x < 1.01f && p.y > -.01f && p.y < 1.01f);
+            bool numbers = model.Points.Concat(model.Normals).All(v => !float.IsNaN(v.x + v.y + v.z) && v.magnitude < 12f) && (model.Name.StartsWith(Breakup.Inside, StringComparison.Ordinal) || model.Places.All(p => p.x > -.01f && p.x < 1.01f && p.y > -.01f && p.y < 1.01f));
             // A wheel's faces also have to look away from the middle of the tyre's own ring. If both they and their normals were turned
             // round, the check above would not notice, and the game would draw the tyre inside out.
             if (model.Part.EndsWith("heel", StringComparison.Ordinal) && model.Name.StartsWith("Wheel", StringComparison.Ordinal)) That(Volume(model) > 0f, $"{model.Name}: the outside of the tyre faces out");
@@ -84,6 +91,36 @@ internal static class Check
             That(whole && numbers && wrong <= total / 50, $"{model.Name}: {total} whole faces, {wrong} look away from their lit side");
         }
     }
+
+    /// <summary>What comes off with which of the game's parts, and that both sides of a cut show their insides when it opens.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Pieces()
+    {
+        That(Outside.Length == 75, $"{Outside.Length} visible shapes in the mod");
+        That(Outside.All(n => Parts.Contains(Skin.PlaceOf(n))), "every visible shape hangs on one of the game's parts");
+        Data.Model[] pieces = Data.ReadModels(Data.Unpack("hull.bin")).Where(m => m.Part != Breakup.Whole).ToArray();
+        Data.Model[] skins = pieces.Where(m => m.Skin).ToArray(), insides = pieces.Where(m => !m.Skin).ToArray();
+        That(pieces.All(m => Parts.Contains(m.Part)), "every piece hangs on one of the game's parts");
+        That(skins.All(m => Outside.Contains(Breakup.Source(m.Name)) && m.Name == Breakup.Source(m.Name) + Breakup.Cut + m.Part), "and was cut from a shape of the mod");
+        That(insides.Select(m => m.Part).Distinct().Count() == insides.Length && skins.All(m => insides.Any(i => i.Part == m.Part)), $"all {insides.Length} parts that are cut are closed inside");
+        That(insides.All(i => Breakup.Hiding(i.Name).All(n => Parts.Contains(n) && n != i.Part)), "every inside is hidden by other parts of the game");
+        foreach (string pair in new[] { "nose cockpit", "cockpit fuselage_F", "fuselage_R tail", "tail vstab_R", "wing1_L wing2_L", "wing2_L wing3_L", "wing1_R wing2_R", "wing2_R wing3_R", "wing1_L engine_L", "wing1_R engine_R", "hstab_L tail", "fuselage_F wing1_L" })
+        {
+            string[] ends = pair.Split(' ');
+            // The tail's sides are whole where a tailplane was, so only the tailplane has an open end there.
+            bool one = Opens(insides, ends[0], ends[1]), other = ends[0].StartsWith("hstab") || Opens(insides, ends[1], ends[0]);
+            That(one && other, $"{ends[0]} and {ends[1]}: open ends show when they part");
+        }
+        // Both sides of a cut follow the same line, so each skin's edge there lies on the other's.
+        foreach (var cut in new[] { ("Fuselage|nose", "Fuselage|cockpit"), ("Fuselage|tail", "Fuselage|fuselage_R"), ("Tail|tail", "Tail|vstab_R"), ("WingLeft|wing2_L", "WingLeft|wing3_L"), ("WingRight|wing1_R", "WingRight|wing2_R"), ("EngineLeft|engine_L", "EngineLeft|wing1_L") })
+        {
+            var first = new HashSet<Vector3>(skins.Single(m => m.Name == cut.Item1).Points);
+            int shared = skins.Single(m => m.Name == cut.Item2).Points.Distinct().Count(first.Contains);
+            That(shared > 60, $"{cut.Item1} and {cut.Item2} meet without a gap, at {shared} points");
+        }
+    }
+
+    private static bool Opens(Data.Model[] insides, string part, string lost) => insides.Any(i => i.Part == part && Breakup.Hiding(i.Name).Contains(lost));
 
     /// <summary>Above zero if a shape's faces, seen from outside, run the way that Unity draws (clockwise). A tyre is open only towards its hub.</summary>
     private static float Volume(Data.Model model)
@@ -163,6 +200,7 @@ internal static class Check
         {
             RuntimeHelpers.RunClassConstructor(typeof(GearView).TypeHandle);
             RuntimeHelpers.RunClassConstructor(typeof(Skin).TypeHandle);
+            RuntimeHelpers.RunClassConstructor(typeof(Breakup).TypeHandle);
         }
         catch (Exception problem)
         {
@@ -170,9 +208,7 @@ internal static class Check
             Console.WriteLine(problem);
         }
         That(found, "the game still has every field that the plugin reads");
-        string[] names = { "Fuselage", "Tail", "AntennasTail", "AntennasNose", "CanopyArch", "WingLeft", "WingRight", "Slat5Right", "Pylon1Left", "EngineLeft", "EngineNozzleRight", "IntakeRight", "TurbineLeft", "HorizontalStabilizerRight", "AirbrakeUp1Left", "GearDoorUpRight", "GearDoorNoseBackLeft", "LightBoxLandingLeft", "Chaffs", "Gun", "Step" };
-        That(names.All(n => Parts.Contains(Skin.PlaceOf(n))), "every visible part belongs to one of the game's");
-        That(Skin.PlaceOf("WingRight") == "wing2_R" && Skin.PlaceOf("GearDoorNoseBackLeft") == "fuselage_F" && Skin.PlaceOf("AntennasTail") == "tail" && Skin.PlaceOf("GearDoorUpRight") == "wing1_R", "on its own side");
+        That(Skin.PlaceOf("WingRight") == "wing2_R" && Skin.PlaceOf("GearDoorNoseBackLeft") == "cockpit" && Skin.PlaceOf("AntennasTail") == "tail" && Skin.PlaceOf("GearDoorUpRight") == "wing1_R", "a part is on its own side");
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

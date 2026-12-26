@@ -5,7 +5,7 @@ import sys
 
 WORK = os.environ['LOOKS_WORK']
 from render import *
-d,name,vs=sys.argv[1:4]; q=f'{WORK}/{d}/new/'; c=WORK+'/centurion/new/'; L={'gray':'bdf_matte_gray','green':'bdf_forest_green','black':'pala_matte_black','desert':'pala_desert_camo'}[name]
+d,name,vs=sys.argv[1:4]; q=f'{WORK}/{d}/new/'; c=WORK+'/centurion/new/'; L={'gray':'bdf_matte_gray','green':'bdf_forest_green','black':'pala_matte_black','desert':'pala_desert_camo','navy':'bdf_matte_gray','arctic':'pala_matte_black'}[name]
 ao=lambda d:modset(d,L)[3]
 import os
 xs=pickle.load(open(f'{WORK}/{d}/shaped.pkl','rb')) if len(sys.argv)<5 else None

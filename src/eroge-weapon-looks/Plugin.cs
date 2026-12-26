@@ -9,8 +9,8 @@ using UnityEngine;
 
 namespace ErogeWeaponLooks;
 
-/// <summary>New models and paint for eight weapons of Eroge Weapon Pack (checked with 0.3.6.1). The pack's own file isn't touched.</summary>
-[BepInPlugin(Guid, "Eroge Weapon Looks", "1.0.0")]
+/// <summary>New models and paint for fifteen weapons of Eroge Weapon Pack (checked with 0.3.6.1). The pack's own file isn't touched.</summary>
+[BepInPlugin(Guid, "Eroge Weapon Looks", "1.1.0")]
 [BepInDependency(PackGuid)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -25,7 +25,7 @@ public sealed class Plugin : BaseUnityPlugin
     private void Awake()
     {
         log = Logger;
-        if (!Config.Bind("Looks", "New models", true, "New models and paint for the AGM-158, RBS-15, Stratus, ASN4G, P-500, P-270, YJ-15 and BrahMos. Off: the pack's own. Takes effect at the next start.").Value) return;
+        if (!Config.Bind("Looks", "New models", true, "New models and paint for the AGM-158, RBS-15, Stratus, ASN4G, P-500, P-270, YJ-15, BrahMos, CM-102, CM-401, YJ-17, YJ-19, YJ-20, YJ-20A and PL-16. Off: the pack's own. Takes effect at the next start.").Value) return;
         try
         {
             Hook(new Harmony(Guid), Chainloader.PluginInfos[PackGuid].Instance.GetType().Assembly);

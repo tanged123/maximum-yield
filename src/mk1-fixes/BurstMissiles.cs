@@ -23,7 +23,7 @@ internal static class BurstMissiles
         launcher = mod.GetType("PWMk1.Weapons.BMLWeapon");
         fire = launcher == null ? null : AccessTools.DeclaredMethod(launcher, "Fire");
         if (fire == null) return "no BMLWeapon.Fire";
-        return AccessTools.DeclaredMethod(launcher, "GetReloadProgress") != null ? "BMLWeapon has its own reload" : null;
+        return launcher.GetMethod("GetReloadProgress", AccessTools.allDeclared) != null ? "BMLWeapon has its own reload" : null;
     }
 
     internal static void Install(Harmony harmony)

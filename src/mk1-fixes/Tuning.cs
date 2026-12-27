@@ -12,6 +12,9 @@ namespace Mk1Fixes;
 internal static class Tuning
 {
     internal const string RailgunMount = "pwmk1_RG_single", BurstMount = "pwmk1_BML", BombMount = "pwmk1_EUFB_single", MissileMount = "pwmk1_RAM45D";
+    /// <summary>The game's own large and small jet fighters, by prefab. The first one with a turbine sound lends it.</summary>
+    private static readonly string[] SoundDonors = { "Multirole1", "Fighter1", "SmallFighter1" };
+
     private const string BurstMissile = "pwmk1_BML_Submissile";
 
     /// <summary>Launch cells used at once in each of the four banks, and salvos carried.</summary>
@@ -104,7 +107,7 @@ internal static class Tuning
             FieldInfo field = AccessTools.Field(Types[number.Component], number.Field);
             if (field == null || field.FieldType != number.Value.GetType()) return $"no {number.Component}.{number.Field}";
         }
-        return null;
+        return AccessTools.Field(Types["PWMk1.PWTurbojet"], "turbineAudio")?.FieldType == typeof(AudioSource) ? null : "no PWMk1.PWTurbojet.turbineAudio";
     }
 
     /// <summary>
@@ -159,10 +162,30 @@ internal static class Tuning
         Weapons.Describe(Mount(book, RailgunMount), Mount(book, BurstMount), Mount(book, BombMount), Mount(book, MissileMount));
         // It hovers with its skids out, so short fields and ships suit it too (Airfield Limits asks).
         if (aircraft.aircraftParameters != null) aircraft.aircraftParameters.verticalLanding = true;
+        GiveTurbineSound(aircraft.unitPrefab, book);
         if (!Plugin.OwnDisplays) HideDisplays(aircraft.aircraftParameters?.HUDExtras);
         int dressed = Skids.Dress(aircraft.unitPrefab);
         if (!reported) Plugin.Log?.LogInfo($"{changed} of the Mk.1's numbers set, {dressed} of {Skids.Parts} parts of its legs dressed");
         reported = true;
+    }
+
+    /// <summary>
+    /// The engines whine with the game's compass_turbine, which 0.35 no longer has. They get the turbine of one of the
+    /// game's own fighters instead. The mod's engine sets its pitch from the engine's speed.
+    /// </summary>
+    private static void GiveTurbineSound(GameObject prefab, Encyclopedia book)
+    {
+        if (prefab == null) return;
+        AccessTools.FieldRef<Turbojet, AudioClip> spool = AccessTools.FieldRefAccess<Turbojet, AudioClip>("exteriorSpoolSound");
+        AudioClip turbine = SoundDonors
+            .Select(donor => book.aircraft.Find(unit => unit != null && unit.unitPrefab != null && unit.unitPrefab.name == donor))
+            .Where(unit => unit != null)
+            .SelectMany(unit => unit.unitPrefab.GetComponentsInChildren<Turbojet>(true))
+            .Select(engine => spool(engine)).FirstOrDefault(clip => clip != null);
+        if (turbine == null) Plugin.Log?.LogWarning("The Mk.1's turbines stay silent: none of the game's fighters has a turbine sound");
+        else
+            foreach (Component own in prefab.GetComponentsInChildren(Types["PWMk1.PWTurbojet"], true))
+                if (AccessTools.Field(own.GetType(), "turbineAudio").GetValue(own) is AudioSource source && source != null && source.clip == null) source.clip = turbine;
     }
 
     private static WeaponMount Mount(Encyclopedia book, string key) => book.weaponMounts.Find(mount => mount != null && mount.jsonKey == key);

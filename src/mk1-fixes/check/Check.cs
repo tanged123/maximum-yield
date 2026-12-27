@@ -92,6 +92,7 @@ internal static class Check
         CheckLaunch();
         CheckSkids();
         CheckWaiting();
+        That(HarmonyLib.AccessTools.Field(typeof(Turbojet), "exteriorSpoolSound")?.FieldType == typeof(AudioClip), "the game's engine has a turbine sound to lend");
     }
 
     private static void CheckNumbers(Assembly mod)

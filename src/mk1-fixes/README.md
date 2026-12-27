@@ -13,6 +13,8 @@ then, `SetCockpitSounds`, and the mod's own engine class doesn't have it, so Mon
 mend that. `Mk1Patcher.dll` goes into `BepInEx/patchers`, and when BepInEx loads `PWMk1.dll`, it writes a copy with the
 method added to `BepInEx/cache/Mk1Fixes` and loads the copy. A version of the mod that has the method is left alone.
 
+Its engines' turbine sound is gone from the game too, so they get the one of the game's own fighters.
+
 The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Legacy Mod Compat](../legacy-mod-compat).
 
 **It ends every fight in seconds**, on purpose, as its author says. The other superplanes are the measure here:

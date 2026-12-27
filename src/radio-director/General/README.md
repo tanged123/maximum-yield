@@ -34,9 +34,20 @@ for support, so none of those are here.
 An event's `kind` says who has been found to speak: `aircraft`, `vehicle`, `ship`, or `command` for a command post. The table
 in `Tell.cs` lists who may speak about what. `check/battle` tests the rules, and that every event has lines.
 
+## Seeing it as well
+
+`Radio.Reported` tells other plugins about the events that deserve an alert and a mark on the map: `base.taken`, `base.lost`,
+`super.ours`, `super.theirs`, `super.down`, `ship.lost`, `aces.arrive` and `aces.defeated`. It comes for every one of them, while
+the voices say one line for a burst.
+
 ## The RTS mode
 
 With [Theater Command](https://github.com/tanged123/theater-command) 0.12.0 or later, the unit that gets an order answers it, an
 operations room reports what is built, bought, lost or can't be paid, and the enemy commander has something to say now and then.
 `RtsWatch.cs` listens to its `CommandFeed`, and `RtsWords.cs` turns its words into the events of `packs/rts`. A burst of orders
-gets one answer.
+gets one answer, and so does a burst of research, buildings or purchases. Routine reports, such as a finished building, are only
+spoken into silence. Every eight minutes the operations room says how the battle goes.
+
+From Theater Command 0.20.0 on a line can name what it is about: `CommandFeed.Subject` is the research or the building, and
+`RtsWords.cs` sorts them into kinds. The script's `when.text` is that kind, or the kind of unit that speaks: `tank`, `gun`, `sam`,
+`truck`, `jet`, `heli`, `ship` or `sub`. Captions use the unit's name on the RTS mode's own screens, `CommandFeed.NameOf`.

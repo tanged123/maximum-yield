@@ -56,12 +56,19 @@ public sealed class Director
     private readonly Dictionary<Script.Trigger, int> seen = new Dictionary<Script.Trigger, int>();
     private readonly HashSet<Script.Trigger> played = new HashSet<Script.Trigger>();
     private readonly Dictionary<object, float> rests = new Dictionary<object, float>(); // by trigger, or by group name
-    private readonly Dictionary<Script.Trigger, List<string>> lately = new Dictionary<Script.Trigger, List<string>>();
+    private readonly HashSet<string> heard = new HashSet<string>(); // exchanges, by their lines
+    private readonly Dictionary<Script.Trigger, Queue<string>> lately = new Dictionary<Script.Trigger, Queue<string>>();
     private readonly List<Exchange> queue = new List<Exchange>();
     private Exchange current;
     private float quietSince = float.NegativeInfinity;
 
     public Director(int seed) => random = new Random(seed);
+
+    /// <summary>The exchanges that wait until the others of their trigger were heard: to keep from one session to the next.</summary>
+    public IReadOnlyCollection<string> Heard => heard;
+
+    /// <summary>What an earlier session kept of <see cref="Heard"/>.</summary>
+    public void Remember(IEnumerable<string> exchanges) => heard.UnionWith(exchanges);
 
     /// <summary>While a mission has this flag up, packs for every mission keep quiet.</summary>
     public const string Quiet = "quiet";
@@ -182,18 +189,25 @@ public sealed class Director
         return new Cue(e.Script, line, voice, role == 0 && voice != null ? e.Caller : null, e.Trigger.Priority);
     }
 
-    /// <summary>One of a trigger's exchanges. The ones played last rest, half of them at a time.</summary>
+    /// <summary>
+    /// One of a trigger's exchanges, like a card from a shuffled deck: none comes back before all the others were heard, and
+    /// the second half of a round isn't in the first draws of the next.
+    /// </summary>
     private string[] Pick(Script.Trigger trigger)
     {
         if (trigger.Play.Length == 1) return trigger.Play[0];
-        if (!lately.TryGetValue(trigger, out List<string> said)) lately[trigger] = said = new List<string>();
-        string Key(string[] exchange) => string.Join("|", exchange);
-        var fresh = trigger.Play.Where(p => !said.Contains(Key(p))).ToList();
-        string[] choice = fresh[random.Next(fresh.Count)];
-        said.Add(Key(choice));
-        if (said.Count > trigger.Play.Length / 2) said.RemoveAt(0);
+        if (!lately.TryGetValue(trigger, out Queue<string> recent)) lately[trigger] = recent = new Queue<string>();
+        if (trigger.Play.All(p => heard.Contains(Key(p)))) heard.ExceptWith(trigger.Play.Select(Key));
+        string[][] fresh = trigger.Play.Where(p => !heard.Contains(Key(p))).ToArray(), rested = fresh.Where(p => !recent.Contains(Key(p))).ToArray();
+        if (rested.Length > 0) fresh = rested; // an exchange of two triggers can be heard in one and recent in the other
+        string[] choice = fresh[random.Next(fresh.Length)];
+        heard.Add(Key(choice));
+        recent.Enqueue(Key(choice));
+        if (recent.Count > trigger.Play.Length / 2) recent.Dequeue();
         return choice;
     }
+
+    private static string Key(string[] exchange) => string.Join("|", exchange);
 
     private static float Patience(Script.Trigger trigger) => trigger.Stale > 0f ? trigger.Stale : trigger.Priority switch
     {

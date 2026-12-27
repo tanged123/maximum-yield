@@ -24,6 +24,8 @@ namespace RadioDirector.Battlefield
         private static Func<Unit, bool> isAce;
         private static PropertyInfo live, aliveCount;
         private static FieldInfo targetHQ;
+        private static PropertyInfo lead; // these three only make a report more precise
+        private static FieldInfo squadronName, leaderAircraft;
         private static readonly Dictionary<object, Seen> squadrons = new Dictionary<object, Seen>();
         private static readonly List<object> gone = new List<object>();
 
@@ -38,6 +40,9 @@ namespace RadioDirector.Battlefield
             live = AccessTools.Property(encounters, "Live");
             aliveCount = AccessTools.Property(encounter, "AliveCount");
             targetHQ = AccessTools.Field(encounter, "TargetHQ");
+            lead = AccessTools.Property(encounter, "LeadMember");
+            squadronName = AccessTools.Field(encounter, "SquadronName");
+            if (lead != null) leaderAircraft = AccessTools.Field(lead.PropertyType, "Aircraft");
             if (ace != null) isAce = (Func<Unit, bool>)Delegate.CreateDelegate(typeof(Func<Unit, bool>), ace);
             if (isAce == null || live == null || aliveCount == null || targetHQ == null)
             {
@@ -50,6 +55,13 @@ namespace RadioDirector.Battlefield
         {
             if (!looked) Bind();
             return unit != null && isAce != null && isAce(unit);
+        }
+
+        private static void Report(string name, object encounter)
+        {
+            object leader = lead?.GetValue(encounter);
+            var aircraft = leader == null ? null : leaderAircraft?.GetValue(leader) as Aircraft;
+            Tell.Report(name, squadronName?.GetValue(encounter) as string, aircraft != null ? aircraft : null);
         }
 
         /// <summary>Compares the squadrons in the air with a second ago.</summary>
@@ -68,15 +80,17 @@ namespace RadioDirector.Battlefield
                     squadrons[encounter] = new Seen { Alive = alive, HuntsUs = huntsUs, Here = true };
                     if (huntsUs)
                     {
-                        Tell.About("aces.arrive");
+                        Report("aces.arrive", encounter);
                         Tell.About("enemy.aces");
                     }
                     continue;
                 }
                 seen.Here = true;
+                seen.HuntsUs = huntsUs; // a spectator may follow the other side by now
                 if (alive < seen.Alive && huntsUs)
                 {
-                    Tell.About(alive > 0 ? "aces.down" : "aces.defeated");
+                    if (alive > 0) Tell.About("aces.down");
+                    else Report("aces.defeated", encounter);
                     Tell.About("enemy.acesdown");
                 }
                 seen.Alive = alive;

@@ -35,7 +35,7 @@ The game draws every vehicle on the map as the same box, and mods add ship and a
 black square. The hangar, the encyclopedia and the RTS mode show the same pictures in their lists. So the plugin replaces them:
 
 - Vehicles, emplaced guns, ships and supply containers get one of 51 solid symbols by type: tank, anti-aircraft gun, radar, frigate and so on.
-  The game's own units get them too. `MapSymbols.cs` lists which unit gets which. A unit that isn't listed goes by the
+  The game's own units get them too. `symbol` in a unit's [record](../../units/README.md) says which it gets. A unit without a record goes by the
   type it shows, then by what it is armed against.
 - Aircraft keep their outline, but white on a clear ground, centred, and all of one size in lists. On the map they stay as large
   as they were.

@@ -21,7 +21,7 @@ or one of the game's 15 tracks. A change applies at the next takeoff.
 
 The game asks for the track in `Aircraft.CheckRadarAlt`, and the plugin swaps it there. It never asks for an aircraft
 without a track, so the last three in the table are given one. To cover another silent aircraft, add it to
-`Tracks.Silent`.
+`takeoff_music` in its [record](../../units/README.md).
 
 ## Build and check
 

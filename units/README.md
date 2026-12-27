@@ -40,6 +40,9 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 
 | Field | Meaning |
 | --- | --- |
+| `ace_tier` | Needed for fighters and superplanes: 1, 2 or 3 as in [Ace Tiers](../src/ace-tiers/README.md), or 0 if no ace flies it |
+| `takeoff_music` | The game's aircraft whose track it gets instead of its own |
+| `no_own_music` | `true` if its mod brings no track, so that `takeoff_music` only fills the gap |
 | `kind` | Only for what isn't an ordinary aircraft: `submarine` (computer only), `weapon` (a drone that is fired like a missile) or `hidden` (a variant that the pack hides). These need fewer fields. |
 | `rename` | `true` if the mod calls it something else, so that Modpack Balance has to rename it |
 | `code` | A short code to show instead of the mod's |
@@ -62,6 +65,17 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 | `skin_names` | Other names that player-made skins for it go by |
 | `in_guide` | `false` to leave it out of the public guide |
 
+Where it may fly from ([Airfield Limits](../src/airfield-limits/README.md)):
+
+| Field | Meaning |
+| --- | --- |
+| `from_ships` | Whether it flies from ships. The guide shows it. Leave it out if nobody knows yet. |
+| `tail_hook` | Whether a tail hook can be selected for it, for aircraft that a mod offers on some ship |
+| `hook_misleads` | `true` if `from_ships` differs from what the tail hook says. The plugin goes by the hook, so it has to be told. |
+| `lands_vertically` | `true` if it needs no hook and no runway |
+| `span`, `takeoff`, `hangars` | Its measures in metres and the hangars its mod puts it in. The plugin reads them from the game. Here they are for the check that every aircraft keeps enough airbases. |
+| `large_hangar_only` | `true` if it doesn't fit a medium hangar although it is less than 60 m wide |
+
 Radar signatures: the distance at which a radar sees an aircraft follows the fourth root of `radar_size`. In the game itself the
 FS-20 has 0.001, the FS-12 0.08, the A-19 0.6, the C-75 20, and helicopters 0.02 to 0.03.
 
@@ -71,6 +85,7 @@ FS-20 has 0.001, the FS-12 0.08, the A-19 0.6, the C-75 20, and helicopters 0.02
 | --- | --- |
 | `name`, `mod` | Needed, as for aircraft |
 | `class` | Needed: its kind in the guide, such as `Frigate` or `Radar SAM`. `tools/units/units.py` lists them. |
+| `symbol` | Needed: its map symbol, one of [`symbols.txt`](../src/vanilla-markers/symbols/symbols.txt) |
 | `rename` | `true` if the mod calls it something else |
 | `price` | A price we changed, as for aircraft. For a vehicle it also sets what a kill pays and how much the AI wants the target. |
 | `armour` | Ships only: the hull armour we gave it, as `"pierce/blast/tier/toughness"` |

@@ -239,8 +239,6 @@
     "Stealth Pod PAB-250": "aryx-f22e",
     "Stealth Pod PAB-80LR": "aryx-f22e"
   },
-"on_ships": ["AttackHelo1", "UtilityHelo1", "COIN", "trainer", "VTOLTrainer1", "SmallFighter1", "Multirole1", "EW1", "QuadVTOL1", "BlueThunder", "ka50_blackshark"],
-"ships_unknown": ["XFA33B_Fenrir"],
 "missions": {
   "Test Range": "Try everything in the pack. Nothing shoots until you ask for it, except in one live fire area.",
   "Bomber Intercept": "Stop a B-1B raid on a fuel depot at dusk, then face a CFA-44.",

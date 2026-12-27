@@ -17,7 +17,7 @@ internal static class LargeHangar
     /// <summary>Puts them on the hangar's own list, once. Later questions find them there.</summary>
     internal static AircraftDefinition[] WithGuests(AircraftDefinition[] roster)
     {
-        foreach (string key in AirfieldRules.LargeHangarOnly)
+        foreach (string key in UnitTables.LargeHangarOnly)
         {
             if (Array.Exists(roster, aircraft => aircraft != null && aircraft.jsonKey == key)) continue;
             if (Encyclopedia.Lookup != null && Encyclopedia.Lookup.TryGetValue(key, out UnitDefinition unit)

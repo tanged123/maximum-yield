@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 FOLDER = ROOT / "units"
 GUIDE = ROOT / "tools" / "pack-guide"
+SYMBOLS = set((ROOT / "src" / "vanilla-markers" / "symbols" / "symbols.txt").read_text(encoding="utf-8").split())
+HANGARS = ("Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium")
 
 NATIONS = {"US", "Europe", "Russia", "China", "Japan",  # real ones
            "Boscali", "Primeva",  # the game's
@@ -49,6 +51,18 @@ def flag(value):
 
 def no(value):
     return None if value is False else "can only be false: leave it out otherwise"
+
+
+def yes_or_no(value):
+    return None if isinstance(value, bool) else "must be true or false"
+
+
+def metres(value):
+    return None if not isinstance(value, bool) and isinstance(value, (int, float)) and value >= 0 else "must be a length in metres"
+
+
+def ace_tier(value):
+    return None if not isinstance(value, bool) and value in (0, 1, 2, 3) else "must be 1, 2 or 3, or 0 for no aces in it"
 
 
 def one_of(allowed):
@@ -120,6 +134,9 @@ AIRCRAFT = {
     "carries": weapons, "carries_added": weapons, "never_carries": texts, "not_on_station": table_of(texts),
     "no_nuclear": flag, "ignore_author_loadouts": flag, "own_racks": text,
     "borrowed_skins": flag, "skin_names": texts,
+    "ace_tier": ace_tier, "takeoff_music": text, "no_own_music": flag,
+    "from_ships": yes_or_no, "tail_hook": yes_or_no, "hook_misleads": flag, "lands_vertically": flag,
+    "span": metres, "takeoff": metres, "hangars": some_of(HANGARS), "large_hangar_only": flag,
     "why": text, "note": text, "drones": text, "in_guide": no,
 }
 # What a record can't do without, by its kind. None is an ordinary aircraft, which players find in the hangar.
@@ -131,9 +148,11 @@ AIRCRAFT_NEEDS = {
 }
 
 
-SHIP = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "price": changed, "armour": armour, "why": text, "note": text}
-VEHICLE = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(VEHICLE_CLASSES), "price": changed, "why": text, "note": text}
-NEEDS = {None: {"name", "mod", "class"}}
+SHIP = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "symbol": one_of(SYMBOLS),
+        "price": changed, "armour": armour, "why": text, "note": text}
+VEHICLE = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(VEHICLE_CLASSES), "symbol": one_of(SYMBOLS),
+           "price": changed, "why": text, "note": text}
+NEEDS = {None: {"name", "mod", "class", "symbol"}}
 
 # The files in units/: what a record may hold, and what it needs.
 FILES = {"aircraft": (AIRCRAFT, AIRCRAFT_NEEDS), "ships": (SHIP, NEEDS), "vehicles": (VEHICLE, NEEDS)}
@@ -150,6 +169,12 @@ def problems_of(record, fields, needs):
             yield f"{field} {problem}"
     if "carries_added" in record and "carries" not in record:
         yield "carries_added needs carries"
+    if record.get("group") in ("Fighters", "Superplanes") and "ace_tier" not in record:
+        yield "ace_tier is missing, which every fighter and superplane needs"
+    if "no_own_music" in record and "takeoff_music" not in record:
+        yield "no_own_music needs takeoff_music"
+    if "hook_misleads" in record and "from_ships" not in record:
+        yield "hook_misleads needs from_ships"
     if "code" in record and "rename" in record and not str(record["name"]).startswith(str(record["code"])):
         yield "code must be the start of the name"
 
@@ -176,6 +201,9 @@ def problems(records, mods, reported):
         homes.setdefault(key, []).append(file)
     found += [f"{key} is in {' and '.join(files)}: a unit has one record" for key, files in homes.items() if len(files) > 1]
     known = {key: record for _, key, record in everything}
+    tracks = {record.get("name") for record in known.values() if record.get("mod") == "game"}
+    found += [f"{file}, {key}: takeoff_music must be the name of one of the game's aircraft"
+              for file, key, record in everything if "takeoff_music" in record and record["takeoff_music"] not in tracks]
     for file, names in reported.items():
         for key, name in names.items():
             if key not in known:  # the game reports submarines as ships, but builds some as aircraft

@@ -7,246 +7,295 @@
 name = "AFV6 AA"
 mod = "game"
 class = "Air defence gun"
+symbol = "sam_ir"
 
 [6x6_1_APC]
 name = "AFV6 APC"
 mod = "game"
 class = "Troop carrier"
+symbol = "apc"
 
 [6x6_1_AT]
 name = "AFV6 AT"
 mod = "game"
 class = "Anti-tank"
+symbol = "anti_tank"
 
 [6x6_1_IFV]
 name = "AFV6 IFV"
 mod = "game"
 class = "Fighting vehicle"
+symbol = "ifv"
 
 [AFV8_APC]
 name = "AFV8 APC"
 mod = "game"
 class = "Troop carrier"
+symbol = "apc"
 
 [AFV8_IFV]
 name = "AFV8 IFV"
 mod = "game"
 class = "Fighting vehicle"
+symbol = "ifv"
 
 [AFV8_SAM]
 name = "AFV8 Mobile Air Defense"
 mod = "game"
 class = "Infrared SAM"
+symbol = "sam_ir"
 
 [SPAAG1]
 name = "AeroSentry SPAAG"
 mod = "game"
 class = "Air defence gun"
+symbol = "aa_gun"
 
 [SAMTurret1]
 name = "Boltstrike RAM45 Launcher"
 mod = "game"
 class = "Radar SAM"
+symbol = "sam_fixed"
 
 [SPAAG2]
 name = "FGA-57 Anvil"
 mod = "game"
 class = "Air defence gun"
+symbol = "aa_gun"
 
 [HLT-E]
 name = "HLT CEV"
 mod = "game"
 class = "Engineer"
+symbol = "engineer"
 
 [HLT-FC]
 name = "HLT Fire Control"
 mod = "game"
 class = "Fire control"
+symbol = "command"
 
 [HLT-L]
 name = "HLT Flatbed"
 mod = "game"
 class = "Supply"
+symbol = "supply"
 
 [HLT-FT]
 name = "HLT Fuel Tanker"
 mod = "game"
 class = "Supply"
+symbol = "fuel"
 
 [HLT-MART]
 name = "HLT Mobile Artillery"
 mod = "game"
 class = "Artillery"
+symbol = "artillery"
 
 [HLT-M]
 name = "HLT Munitions Truck"
 mod = "game"
 class = "Supply"
+symbol = "ammo"
 
 [HLT-TBM-N]
 name = "HLT Nuclear TBM Launcher"
 mod = "game"
 class = "Ballistic missiles"
+symbol = "ballistic_missile"
 
 [HLT-R]
 name = "HLT Radar Truck"
 mod = "game"
 class = "Radar"
+symbol = "radar"
 
 [HLT-TBM]
 name = "HLT TBM Launcher"
 mod = "game"
 class = "Ballistic missiles"
+symbol = "ballistic_missile"
 
 [HLT-T]
 name = "HLT Tractor"
 mod = "game"
 class = "Supply"
+symbol = "supply"
 
 [CRAMTrailer1]
 name = "HLT-CRAM"
 mod = "game"
 class = "Air defence gun"
+symbol = "aa_gun_fixed"
 
 [LaserTrailer1]
 name = "HLT-HEL"
 mod = "game"
 class = "Laser defence"
+symbol = "laser"
 
 [UGV1_grenade]
 name = "Hexhound GMG"
 mod = "game"
 class = "Ground drone"
+symbol = "robot"
 
 [UGV1_SAM]
 name = "Hexhound SAM"
 mod = "game"
 class = "Ground drone"
+symbol = "sam_ir"
 
 [LightTruck1_AA]
 name = "LCV25 AA"
 mod = "game"
 class = "Light vehicle"
+symbol = "aa_gun"
 
 [LightTruck1_AT]
 name = "LCV25 AT"
 mod = "game"
 class = "Light vehicle"
+symbol = "anti_tank"
 
 [LCV45]
 name = "LCV45 Recon Truck"
 mod = "game"
 class = "Light vehicle"
+symbol = "recon"
 
 [Linebreaker_APC]
 name = "Linebreaker APC"
 mod = "game"
 class = "Troop carrier"
+symbol = "apc"
 
 [Linebreaker_IFV]
 name = "Linebreaker IFV"
 mod = "game"
 class = "Fighting vehicle"
+symbol = "ifv"
 
 [Linebreaker_SAM]
 name = "Linebreaker SAM"
 mod = "game"
 class = "Infrared SAM"
+symbol = "sam_ir"
 
 [UGVDozer1]
 name = "M12 Jackknife"
 mod = "game"
 class = "Engineer"
+symbol = "engineer"
 
 [Truck2-TBM]
 name = "MSV Ballistic Missile Launcher"
 mod = "game"
 class = "Ballistic missiles"
+symbol = "ballistic_missile"
 
 [Truck2-CRAM]
 name = "MSV CRAM"
 mod = "game"
 class = "Air defence gun"
+symbol = "aa_gun"
 
 [Truck2-FC]
 name = "MSV Fire Control"
 mod = "game"
 class = "Fire control"
+symbol = "command"
 
 [Truck2-L]
 name = "MSV Flatbed"
 mod = "game"
 class = "Supply"
+symbol = "supply"
 
 [Truck2-FT]
 name = "MSV Fuel Tanker"
 mod = "game"
 class = "Supply"
+symbol = "fuel"
 
 [Truck2-LADS]
 name = "MSV LADS"
 mod = "game"
 class = "Laser defence"
+symbol = "laser"
 
 [Truck2-MLRS]
 name = "MSV MLRS"
 mod = "game"
 class = "Artillery"
+symbol = "rocket_artillery"
 
 [Truck2-MRAP]
 name = "MSV MRAP"
 mod = "game"
 class = "Light vehicle"
+symbol = "recon"
 
 [Truck2-M]
 name = "MSV Munitions"
 mod = "game"
 class = "Supply"
+symbol = "ammo"
 
 [Truck2-TBM-N]
 name = "MSV Nuclear Ballistic Missile Launcher"
 mod = "game"
 class = "Ballistic missiles"
+symbol = "ballistic_missile"
 
 [Truck2-RSAM]
 name = "MSV R9 Stratolance Launcher"
 mod = "game"
 class = "Radar SAM"
+symbol = "sam_radar"
 
 [Truck2-R]
 name = "MSV Radar"
 mod = "game"
 class = "Radar"
+symbol = "radar"
 
 [Truck2-T]
 name = "MSV Tractor"
 mod = "game"
 class = "Supply"
+symbol = "supply"
 
 [RadarContainer1]
 name = "Radar Container"
 mod = "game"
 class = "Radar"
+symbol = "radar_fixed"
 
 [MBT1]
 name = "Spearhead MBT"
 mod = "game"
 class = "Tank"
+symbol = "tank"
 
 [SAMTrailer1]
 name = "StratoLance R9 Launcher"
 mod = "game"
 class = "Radar SAM"
+symbol = "sam_fixed"
 
 [RadarSAM1]
 name = "T9K41 Boltstrike"
 mod = "game"
 class = "Radar SAM"
+symbol = "sam_radar"
 
 [MBT]
 name = "Type-12 MBT"
 mod = "game"
 class = "Tank"
+symbol = "tank"
 
 # ---- MC-260 Chimera
 
@@ -254,56 +303,67 @@ class = "Tank"
 name = "CRV-L Serval Mortar"
 mod = "aryx-mc260"
 class = "Light vehicle"
+symbol = "mortar"
 
 [Aryx_CRVL_1_Recon]
 name = "CRV-L Serval Recon"
 mod = "aryx-mc260"
 class = "Light vehicle"
+symbol = "recon"
 
 [Aryx_ADLT_01]
 name = "FRCV-105 LT"
 mod = "aryx-mc260"
 class = "Fighting vehicle"
+symbol = "tank"
 
 [Aryx_FRCV_Artillery]
 name = "FRCV-SPG"
 mod = "aryx-mc260"
 class = "Fighting vehicle"
+symbol = "artillery"
 
 [Aryx_MC260_HLT-ML]
 name = "HLT Light Munitions Truck"
 mod = "aryx-mc260"
 class = "Supply"
+symbol = "ammo"
 
 [Aryx_MC260_R9SAMLauncher]
 name = "R9 Stratolance SAM Launcher"
 mod = "aryx-mc260"
 class = "Radar SAM"
+symbol = "sam_radar"
 
 [MC260_SAMTurret1]
 name = "RAM45 SAM Launcher"
 mod = "aryx-mc260"
 class = "Radar SAM"
+symbol = "sam_fixed"
 
 [MC260_RadarContainer]
 name = "Radar Container"
 mod = "aryx-mc260"
 class = "Radar"
+symbol = "radar_fixed"
 
 [Aryx_MC260_IRSAM_Turret]
 name = "SLMMR-A3 SAM"
 mod = "aryx-mc260"
 class = "Infrared SAM"
+symbol = "sam_fixed"
 
 [MC260_AAGunContainer_35]
 name = "Sky Sentry AAA"
 mod = "aryx-mc260"
 class = "Air defence gun"
+symbol = "aa_gun_fixed"
 
 [Aryx_HeavyCEV]
 name = "Type-12 CEV"
 mod = "aryx-mc260"
 class = "Engineer"
+symbol = "engineer"
 
 # ---- Aryx Weapons Pack
 
@@ -311,16 +371,19 @@ class = "Engineer"
 name = "HLT High Altitude Intercept Launcher"
 mod = "aryx-weaponpack"
 class = "Radar SAM"
+symbol = "sam_radar"
 
 [Aryx_HLT_HSM]
 name = "HLT Hypersonic Missile Launcher"
 mod = "aryx-weaponpack"
 class = "Ballistic missiles"
+symbol = "ballistic_missile"
 
 [Aryx_HLT_HSM_Nuke]
 name = "HLT Hypersonic Nuclear Missile Launcher"
 mod = "aryx-weaponpack"
 class = "Ballistic missiles"
+symbol = "ballistic_missile"
 
 # ---- Tank Pack, made for this pack
 
@@ -328,66 +391,79 @@ class = "Ballistic missiles"
 name = "Leopard 1A5"
 mod = "tank-pack"
 class = "Tank"
+symbol = "tank"
 
 [TankPack_Gremlin]
 name = "M15 Gremlin"
 mod = "tank-pack"
 class = "Ground drone"
+symbol = "robot"
 
 [TankPack_M1A2]
 name = "M1A2 Abrams"
 mod = "tank-pack"
 class = "Tank"
+symbol = "tank"
 
 [TankPack_BrahMos]
 name = "MSV BrahMos Launcher"
 mod = "tank-pack"
 class = "Anti-ship missiles"
+symbol = "cruise_missile"
 
 [TankPack_Shahed]
 name = "MSV Shahed Launcher"
 mod = "tank-pack"
 class = "Attack drones"
+symbol = "drone_launcher"
 
 [TankPack_Pereh]
 name = "Pereh"
 mod = "tank-pack"
 class = "Anti-tank"
+symbol = "anti_tank"
 
 [TankPack_T72B3]
 name = "T-72B3"
 mod = "tank-pack"
 class = "Tank"
+symbol = "tank"
 
 [TankPack_T90M]
 name = "T-90M"
 mod = "tank-pack"
 class = "Tank"
+symbol = "tank"
 
 [TankPack_TOS1A]
 name = "TOS-1A"
 mod = "tank-pack"
 class = "Artillery"
+symbol = "rocket_artillery"
 
 [TankPack_Railgun]
 name = "Type-17 Railgun TD"
 mod = "tank-pack"
 class = "Anti-tank"
+symbol = "tank_destroyer"
 
 [TankPack_Behemoth]
 name = "Type-20 Heavy Tank"
 mod = "tank-pack"
 class = "Tank"
+symbol = "heavy_tank"
 
 [TankPack_VanguardDrones]
 name = "Vanguard C-UAS"
 mod = "tank-pack"
 class = "Interceptor drones"
+symbol = "sam_ir"
 
 [TankPack_VanguardLaser]
 name = "Vanguard LADS"
 mod = "tank-pack"
 class = "Laser defence"
+symbol = "laser"
 
 # ---- Jp.T Ground Units Pack
 #
@@ -398,6 +474,7 @@ class = "Laser defence"
 name = "AFV8 EW"
 mod = "jpt-ground"
 class = "Jammer"
+symbol = "jammer"
 
 [afv8_glcm75]
 name = "AFV8 GLCM-225"
@@ -405,6 +482,7 @@ mod = "jpt-ground"
 class = "Cruise missiles"
 price = { ours = 15.7, author = 5.2 }
 why = "Eight cruise missiles for the price of a troop carrier. Now it costs as much as a ballistic missile launcher."
+symbol = "cruise_missile"
 
 [jp_afv8_gmc]
 name = "AFV8 GMC"
@@ -412,11 +490,13 @@ mod = "jpt-ground"
 class = "Artillery"
 price = { ours = 9.5, author = 5.2 }
 why = "It carries a tank gun, but had the price of a troop carrier."
+symbol = "artillery"
 
 [jp_afv8_lsv]
 name = "AFV8 LSV"
 mod = "jpt-ground"
 class = "Supply"
+symbol = "supply"
 
 [jp_afv8_madgms]
 name = "AFV8 MADGMS"
@@ -424,6 +504,7 @@ mod = "jpt-ground"
 class = "Infrared SAM"
 price = { ours = 9.5, author = 7.5 }
 why = "It adds a 35 mm gun to the vehicle it is built on, but cost the same."
+symbol = "sam_ir"
 
 [JP_AFV8_NL98]
 name = "AFV8 MLRADS"
@@ -431,6 +512,7 @@ mod = "jpt-ground"
 class = "Radar SAM"
 price = { ours = 14, author = 7.5 }
 why = "A radar SAM with a 50 km reach, sold at the price of the short-range vehicle it is built on."
+symbol = "sam_radar"
 
 [jp_afv8_mrls60]
 name = "AFV8 MLRS"
@@ -438,6 +520,7 @@ mod = "jpt-ground"
 class = "Artillery"
 price = { ours = 11, author = 5.2 }
 why = "A rocket launcher that had the price of a troop carrier."
+symbol = "rocket_artillery"
 
 [jp_afv8_mlrs_lr]
 name = "AFV8 MLRS (LR)"
@@ -446,6 +529,7 @@ mod = "jpt-ground"
 class = "Artillery"
 price = { ours = 13, author = 5.2 }
 why = "A long-range rocket launcher that had the price of a troop carrier."
+symbol = "rocket_artillery"
 
 [jp_afv8_rgm98]
 name = "AFV8 RGM-98"
@@ -453,11 +537,13 @@ mod = "jpt-ground"
 class = "Cruise missiles"
 price = { ours = 11, author = 7.5 }
 why = "It launches missiles over 30 km, so it costs as much as the game's rocket launcher."
+symbol = "cruise_missile"
 
 [jp_afv8_recon]
 name = "AFV8 Recon"
 mod = "jpt-ground"
 class = "Reconnaissance"
+symbol = "recon"
 
 [JP_AFV8_SPG127]
 name = "AFV8 SPG 127 mm"
@@ -466,34 +552,40 @@ mod = "jpt-ground"
 class = "Artillery"
 price = { ours = 12, author = 7.4 }
 why = "A guided gun with a 25 km reach, close to the game's mobile artillery."
+symbol = "artillery"
 
 [jp_afv8_dual30]
 name = "AFV8 Terminator 30 mm"
 rename = true
 mod = "jpt-ground"
 class = "Fighting vehicle"
+symbol = "ifv"
 
 [jp_aerosentry_57_2]
 name = "AeroSentry Twin 57 mm"
 rename = true
 mod = "jpt-ground"
 class = "Air defence gun"
+symbol = "aa_gun"
 
 [jp_anvil_30]
 name = "FGA-30 Anvil"
 mod = "jpt-ground"
 class = "Air defence gun"
+symbol = "aa_gun"
 
 [jp_anvil_twin57]
 name = "FGA-57 Anvil Twin"
 mod = "jpt-ground"
 class = "Air defence gun"
+symbol = "aa_gun"
 
 [jp_lcv25_aa23]
 name = "LCV25 AA 23 mm"
 rename = true
 mod = "jpt-ground"
 class = "Air defence gun"
+symbol = "aa_gun"
 
 [jp_lcv25_radar]
 name = "LCV25 Radar"
@@ -502,6 +594,7 @@ mod = "jpt-ground"
 class = "Radar"
 price = { ours = 12.5, author = 0.44 }
 why = "A radar for the price of a light truck. Now it costs as much as the game's cheapest radar."
+symbol = "radar"
 
 [jp_lcv45_anvil57]
 name = "LCV45 Anvil 57 mm"
@@ -509,6 +602,7 @@ mod = "jpt-ground"
 class = "Air defence gun"
 price = { ours = 6, author = 2.5 }
 why = "It carries the 57 mm gun of the Anvil, which costs 9M, on a light truck."
+symbol = "aa_gun"
 
 [jp_lcv45_mmr_s3]
 name = "LCV45 MMR-S3"
@@ -516,6 +610,7 @@ mod = "jpt-ground"
 class = "Radar SAM"
 price = { ours = 7, author = 2.5 }
 why = "Eighteen radar missiles on a light truck. Now it costs as much as the game's small SAM launcher."
+symbol = "sam_radar"
 
 [jp_linebreaker_sam_t]
 name = "Linebreaker SAM-T"
@@ -523,6 +618,7 @@ mod = "jpt-ground"
 class = "Infrared SAM"
 price = { ours = 11.5, author = 9.5 }
 why = "It adds a 35 mm gun to the vehicle it is built on, but cost the same."
+symbol = "sam_ir"
 
 # ---- Cold War SAM Pack
 #
@@ -533,26 +629,31 @@ why = "It adds a 35 mm gun to the vehicle it is built on, but cost the same."
 name = "36D6 Tin Shield"
 mod = "cold-war-sam"
 class = "Radar"
+symbol = "radar_fixed"
 
 [cwsp_SquarePair]
 name = "5N62 Square Pair (S-200)"
 mod = "cold-war-sam"
 class = "Fire control"
+symbol = "command"
 
 [cwsp_ClamShell]
 name = "76N6 Clam Shell"
 mod = "cold-war-sam"
 class = "Radar"
+symbol = "radar_fixed"
 
 [cwsp_Osa]
 name = "9K33 Osa"
 mod = "cold-war-sam"
 class = "Radar SAM"
+symbol = "sam_radar"
 
 [cwsp_Strela10]
 name = "9K35 Strela-10"
 mod = "cold-war-sam"
 class = "Infrared SAM"
+symbol = "sam_ir"
 
 [cwsp_Buk]
 name = "9K37 Buk"
@@ -560,11 +661,13 @@ mod = "cold-war-sam"
 class = "Radar SAM"
 price = { ours = 12.5, author = 7.5 }
 why = "It was priced like the short-range Osa. It does the job of the Boltstrike."
+symbol = "sam_radar"
 
 [cwsp_BukRadar]
 name = "9S18 (Buk)"
 mod = "cold-war-sam"
 class = "Radar"
+symbol = "radar"
 
 [cwsp_Adats]
 name = "ADATS"
@@ -572,36 +675,42 @@ mod = "cold-war-sam"
 class = "Radar SAM"
 price = { ours = 9.5, author = 7.5 }
 why = "Its own radar and 16 missiles are worth more than an Osa."
+symbol = "sam_radar"
 
 [cwsp_HPIR]
 name = "HLT AN/MPQ-46 HPIR (MIM-23)"
 rename = true
 mod = "cold-war-sam"
 class = "Fire control"
+symbol = "command"
 
 [cwsp_PAR]
 name = "HLT AN/MPQ-50 PAR (MIM-23)"
 rename = true
 mod = "cold-war-sam"
 class = "Radar"
+symbol = "radar"
 
 [cwsp_MPQ53]
 name = "HLT AN/MPQ-53 (Patriot)"
 rename = true
 mod = "cold-war-sam"
 class = "Fire control"
+symbol = "command"
 
 [cwsp_CWAR]
 name = "HLT AN/MPQ-62 CWAR (MIM-23)"
 rename = true
 mod = "cold-war-sam"
 class = "Radar"
+symbol = "radar"
 
 [cwsp_TPS77]
 name = "HLT AN/TPS-77"
 rename = true
 mod = "cold-war-sam"
 class = "Radar"
+symbol = "radar"
 
 [cwsp_Hawk]
 name = "HLT MIM-23 Hawk Launcher"
@@ -609,6 +718,7 @@ rename = true
 mod = "cold-war-sam"
 class = "Radar SAM"
 note = "Needs an AN/MPQ-46 HPIR within 1 km."
+symbol = "sam_radar"
 
 [cwsp_PAC1]
 name = "HLT PAC-1 Patriot Launcher"
@@ -618,6 +728,7 @@ class = "Radar SAM"
 price = { ours = 14, author = 12.5 }
 why = "70 km of range."
 note = "Needs an AN/MPQ-53 within 1 km."
+symbol = "sam_radar"
 
 [cwsp_PAC2]
 name = "HLT PAC-2 Patriot Launcher"
@@ -627,24 +738,28 @@ class = "Radar SAM"
 price = { ours = 20, author = 12.5 }
 why = "160 km of range, for the price of a 30 km launcher."
 note = "Needs an AN/MPQ-53 within 1 km."
+symbol = "sam_radar"
 
 [cwsp_FlapLid]
 name = "MSV 5N63S Flap Lid (S-300P)"
 rename = true
 mod = "cold-war-sam"
 class = "Fire control"
+symbol = "command"
 
 [cwsp_P12]
 name = "MSV P-12"
 rename = true
 mod = "cold-war-sam"
 class = "Radar"
+symbol = "radar"
 
 [cwsp_P15]
 name = "MSV P-15"
 rename = true
 mod = "cold-war-sam"
 class = "Radar"
+symbol = "radar"
 
 [cwsp_S300P]
 name = "MSV S-300P Launcher"
@@ -654,16 +769,19 @@ class = "Radar SAM"
 price = { ours = 15, author = 12.5 }
 why = "85 km of range."
 note = "Needs a Flap Lid within 1 km. A Tin Shield radar extends its range."
+symbol = "sam_radar"
 
 [cwsp_P35]
 name = "P-35"
 mod = "cold-war-sam"
 class = "Radar"
+symbol = "radar_fixed"
 
 [cwsp_PRV17]
 name = "PRV-17 (S-200)"
 mod = "cold-war-sam"
 class = "Radar"
+symbol = "radar_fixed"
 
 [cwsp_Neva]
 name = "S-125 Launcher"
@@ -672,6 +790,7 @@ class = "Radar SAM"
 price = { ours = 10, author = 12.5 }
 why = "30 km of range is worth less than the Hawk's 40 km."
 note = "Needs an SNR-125 within 1 km."
+symbol = "sam_fixed"
 
 [cwsp_Gammon]
 name = "S-200 Launcher"
@@ -681,27 +800,32 @@ class = "Radar SAM"
 price = { ours = 15, author = 12.5 }
 why = "200 km of range, but only one missile and nothing below 300 m."
 note = "Needs a Square Pair within 1 km. A P-35 radar extends its range."
+symbol = "sam_fixed"
 
 [cwsp_Launcher]
 name = "S-75 Launcher"
 mod = "cold-war-sam"
 class = "Radar SAM"
 note = "Needs an SNR-75 within 1 km. A P-12, P-15 or P-35 radar extends its range."
+symbol = "sam_fixed"
 
 [cwsp_SNR125]
 name = "SNR-125 (S-125)"
 mod = "cold-war-sam"
 class = "Fire control"
+symbol = "command"
 
 [cwsp_Director]
 name = "SNR-75 (S-75)"
 mod = "cold-war-sam"
 class = "Fire control"
+symbol = "command"
 
 [cwsp_Shilka]
 name = "ZSU-23-4 Shilka"
 mod = "cold-war-sam"
 class = "Air defence gun"
+symbol = "aa_gun"
 
 # ---- General's GroundEx1
 
@@ -709,6 +833,7 @@ class = "Air defence gun"
 name = "Antlion Heavy SPRG"
 mod = "ground-ex"
 class = "Artillery"
+symbol = "artillery"
 
 # ---- Gunmageddon
 #
@@ -722,6 +847,7 @@ rename = true
 mod = "gunmageddon"
 class = "Gun emplacement"
 price = { ours = 1.2, author = 0.25 }
+symbol = "gun"
 
 [Gunmaggedon_C127A]
 name = "C-127A Gun"
@@ -729,6 +855,7 @@ rename = true
 mod = "gunmageddon"
 class = "Gun emplacement"
 price = { ours = 1.2, author = 0.25 }
+symbol = "gun"
 
 [Gunmaggedon_C127B]
 name = "C-127B Gun"
@@ -736,6 +863,7 @@ rename = true
 mod = "gunmageddon"
 class = "Gun emplacement"
 price = { ours = 1.2, author = 0.25 }
+symbol = "gun"
 
 [Gunmaggedon_C127C]
 name = "C-127C Gun"
@@ -743,6 +871,7 @@ rename = true
 mod = "gunmageddon"
 class = "Gun emplacement"
 price = { ours = 1.2, author = 0.25 }
+symbol = "gun"
 
 [Gunmaggedon_C127T]
 name = "C-127T Gun"
@@ -750,6 +879,7 @@ rename = true
 mod = "gunmageddon"
 class = "Gun emplacement"
 price = { ours = 1.2, author = 0.25 }
+symbol = "gun"
 
 [Emplacement_203mmCoastalGun]
 name = "CD-203 Coastal Gun"
@@ -757,6 +887,7 @@ rename = true
 mod = "gunmageddon"
 class = "Gun emplacement"
 price = { ours = 4, author = 0.25 }
+symbol = "gun"
 
 [Emplacement_203mmCoastalGun_SPECIAL]
 name = "CD-203S Coastal Gun"
@@ -764,6 +895,7 @@ rename = true
 mod = "gunmageddon"
 class = "Gun emplacement"
 price = { ours = 4, author = 0.25 }
+symbol = "gun"
 
 [Gunmaggedon_DP127]
 name = "DP-127 Gun"
@@ -771,6 +903,7 @@ rename = true
 mod = "gunmageddon"
 class = "Gun emplacement"
 price = { ours = 1.2, author = 0.25 }
+symbol = "gun"
 
 [Gunmaggedon_F120_AA]
 name = "F-120 AA Gun"
@@ -778,6 +911,7 @@ rename = true
 mod = "gunmageddon"
 class = "Air defence gun"
 price = { ours = 1.5, author = 10.5 }
+symbol = "aa_gun_fixed"
 
 [Gunmaggedon_F120S_AA]
 name = "F-120S AA Gun"
@@ -785,6 +919,7 @@ rename = true
 mod = "gunmageddon"
 class = "Air defence gun"
 price = { ours = 1.5, author = 10.5 }
+symbol = "aa_gun_fixed"
 
 [Gunmaggedon_F88_AA]
 name = "F-88 AA Gun"
@@ -792,6 +927,7 @@ rename = true
 mod = "gunmageddon"
 class = "Air defence gun"
 price = { ours = 1, author = 10.5 }
+symbol = "aa_gun_fixed"
 
 [Gunmaggedon_L25_AA]
 name = "L-25 AA Gun"
@@ -799,6 +935,7 @@ rename = true
 mod = "gunmageddon"
 class = "Air defence gun"
 price = { ours = 0.5, author = 10.5 }
+symbol = "aa_gun_fixed"
 
 [Gunmaggedon_L40_AA]
 name = "L-40 AA Gun"
@@ -806,6 +943,7 @@ rename = true
 mod = "gunmageddon"
 class = "Air defence gun"
 price = { ours = 0.5, author = 10.5 }
+symbol = "aa_gun_fixed"
 
 [Gunmaggedon_R110]
 name = "R-110 Railgun"
@@ -813,6 +951,7 @@ rename = true
 mod = "gunmageddon"
 class = "Railgun, anti-air"
 price = { ours = 40, author = 0.25 }
+symbol = "railgun"
 
 [Gunmaggedon_R230N_X5]
 name = "R-1200 Railgun"
@@ -820,6 +959,7 @@ rename = true
 mod = "gunmageddon"
 class = "Railgun, anti-air"
 price = { ours = 200, author = 0.25 }
+symbol = "super_gun"
 
 [Gunmaggedon_R1200K]
 name = "R-1200K Railgun"
@@ -827,6 +967,7 @@ rename = true
 mod = "gunmageddon"
 class = "Railgun, anti-air"
 price = { ours = 800, author = 0.25 }
+symbol = "super_gun"
 
 [Gunmaggedon_R230]
 name = "R-230 Railgun"
@@ -834,6 +975,7 @@ rename = true
 mod = "gunmageddon"
 class = "Railgun, anti-air"
 price = { ours = 40, author = 0.25 }
+symbol = "railgun"
 
 [Gunmaggedon_R230N]
 name = "R-230N Railgun"
@@ -841,6 +983,7 @@ rename = true
 mod = "gunmageddon"
 class = "Railgun, anti-air"
 price = { ours = 200, author = 0.25 }
+symbol = "railgun"
 
 [Gunmaggedon_R230NL]
 name = "R-230N-L Railgun"
@@ -848,6 +991,7 @@ rename = true
 mod = "gunmageddon"
 class = "Railgun, anti-air"
 price = { ours = 200, author = 0.25 }
+symbol = "railgun"
 
 [Gunmaggedon_R110AT]
 name = "R-350AT Railgun"
@@ -855,6 +999,7 @@ rename = true
 mod = "gunmageddon"
 class = "Railgun, anti-surface"
 price = { ours = 40, author = 0.25 }
+symbol = "railgun"
 
 [Gunmaggedon_R90]
 name = "R-90 Railgun"
@@ -862,6 +1007,7 @@ rename = true
 mod = "gunmageddon"
 class = "Railgun, anti-air"
 price = { ours = 40, author = 0.25 }
+symbol = "railgun"
 
 [Gunmaggedon_R9999]
 name = "R-9999 Railgun"
@@ -869,12 +1015,14 @@ rename = true
 mod = "gunmageddon"
 class = "Railgun, anti-air"
 price = { ours = 800, author = 0.25 }
+symbol = "super_gun"
 
 [Gunmaggedon_RCWS145]
 name = "RCWS-14.5"
 mod = "gunmageddon"
 class = "Gun emplacement"
 price = { ours = 0.25, author = 500 }
+symbol = "gun"
 
 [Gunmaggedon_R230_HE]
 name = "RG-350 Railgun"
@@ -882,6 +1030,7 @@ rename = true
 mod = "gunmageddon"
 class = "Railgun, anti-surface"
 price = { ours = 40, author = 0.25 }
+symbol = "railgun"
 
 [Gunmaggedon_Searchlight]
 name = "SL-1 Searchlight"
@@ -889,12 +1038,14 @@ rename = true
 mod = "gunmageddon"
 class = "Other"
 price = { ours = 0.1, author = 10.5 }
+symbol = "searchlight"
 
 [Gunmaggedon_R230N_Stonehenge]
 name = "Stonehenge"
 mod = "gunmageddon"
 class = "Railgun, anti-air"
 price = { ours = 800, author = 0.25 }
+symbol = "super_gun"
 
 [Gunmaggedon_Stonehenge_JammingFacility]
 name = "Stonehenge Fire Control"
@@ -902,6 +1053,7 @@ rename = true
 mod = "gunmageddon"
 class = "Railgun fire control"
 price = { ours = 60, author = 20 }
+symbol = "command"
 
 # ---- MS-17 Poacher
 
@@ -909,8 +1061,10 @@ price = { ours = 60, author = 20 }
 name = "Mk. 21 DDU"
 mod = "poacher"
 class = "Other"
+symbol = "supply"
 
 [ms17poacher_springgun]
 name = "SG-155 Spring Gun"
 mod = "poacher"
 class = "Other"
+symbol = "gun"

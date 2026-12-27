@@ -8,7 +8,7 @@ import units
 
 GOOD = {
     "name": "F-1 Example", "mod": "example", "group": "Fighters", "ai": "common", "nation": "US",
-    "tier": "Workhorse", "weapons_of": ["US", "NATO"], "loadouts": ["Air to air", "Strike: GBU-12"],
+    "tier": "Workhorse", "weapons_of": ["US", "NATO"], "loadouts": ["Air to air", "Strike: GBU-12"], "ace_tier": 1,
 }
 
 
@@ -69,6 +69,16 @@ class Records(unittest.TestCase):
         self.broken("earlier", price={"ours": 10, "author": 20, "earlier": 10})
         self.broken("whole ranks", rank={"ours": 8, "author": 5})
 
+    def test_what_belongs_together(self):
+        self.assertEqual(found({**{name: value for name, value in GOOD.items() if name != "ace_tier"}}),
+                         ["aircraft, Example1: ace_tier is missing, which every fighter and superplane needs"])
+        self.broken("must be 1, 2 or 3", ace_tier=4)
+        self.broken("needs from_ships", hook_misleads=True)
+        self.broken("needs takeoff_music", no_own_music=True)
+        self.broken("one of the game's aircraft", takeoff_music="F-1 Example")
+        self.broken("must be one of", hangars=["Garage"])
+        self.broken("length in metres", span="12 m")
+
     def test_flags_are_left_out_when_they_do_not_apply(self):
         self.broken("leave it out", heavy=False)
         self.broken("leave it out", in_guide=True)
@@ -86,7 +96,7 @@ class Records(unittest.TestCase):
 
 
 class ShipsAndVehicles(unittest.TestCase):
-    SHIP = {"name": "Example Class Frigate", "mod": "example", "class": "Frigate"}
+    SHIP = {"name": "Example Class Frigate", "mod": "example", "class": "Frigate", "symbol": "frigate"}
 
     def ship(self, **fields):
         return units.problems({"ships": {"Ship1": {**self.SHIP, **fields}}}, ["example"], {})
@@ -95,7 +105,7 @@ class ShipsAndVehicles(unittest.TestCase):
         self.assertEqual(self.ship(price={"ours": 800, "author": 1350}, armour="188/213/4/30"), [])
 
     def test_a_ships_mistakes(self):
-        for says, fields in (("must be one of", {"class": "Dinghy"}), ("pierce/blast", {"armour": "188/213/4"}), ("not a field", {"tier": "Ace"})):
+        for says, fields in (("must be one of", {"class": "Dinghy"}), ("pierce/blast", {"armour": "188/213/4"}), ("not a field", {"tier": "Ace"}), ("must be one of", {"symbol": "rowing_boat"})):
             [problem] = self.ship(**fields)
             self.assertIn("ships, Ship1", problem)
             self.assertIn(says, problem)
@@ -128,6 +138,22 @@ class Tables(unittest.TestCase):
                     '["Example1"] = "US",',
                     '["Example1"] = "Air to air; Strike: GBU-12",'):
             self.assertIn(row, code)
+
+    def test_ships_and_hooks(self):
+        def plane(**fields):
+            return {**GOOD, **fields}
+
+        code = build.airfield_limits({"aircraft": {
+            "Hooked": plane(from_ships=True, tail_hook=True), "Drone": plane(from_ships=True, hook_misleads=True),
+            "Landlubber": plane(from_ships=False, hook_misleads=True)}})
+        self.assertNotIn("Hooked", code)  # the plugin sees the hook by itself
+        carrier, land = code.split("CarrierBased =")[1].split("LandBased =")
+        self.assertIn('"Drone"', carrier)
+        self.assertIn('"Landlubber"', land)
+
+    def test_units_that_share_a_symbol(self):
+        code = build.vanilla_markers({"vehicles": {"A": {"symbol": "tank"}, "B": {"symbol": "tank"}}, "ships": {}})
+        self.assertIn('["tank"] = "A B",', code)
 
     def test_a_hidden_variant_gets_no_rule(self):
         self.assertNotIn("AircraftRule(", code := build.modpack_balance({"aircraft": {"Example1": {"name": "F-1", "mod": "example", "kind": "hidden"}}, "ships": {}, "vehicles": {}}), code)

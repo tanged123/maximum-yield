@@ -5,6 +5,7 @@
   "designation": "3rd Low Observable Regiment, Night Section",
   "naming": "unit",
   "color": "#3FBF8F",
+  "emblem": "emblem.png",
   "emblemShape": "hexagon",
   "introStyle": "unit",
   "introShots": "silhouette, tails, overhead",
@@ -32,13 +33,205 @@
       "callsign": "Jade 1",
       "name": "Shen Rulan",
       "lead": true,
-      "personality": "analytical"
+      "personality": "analytical",
+      "lines": {
+        "intro": [
+          "The court is in session.",
+          "They're still looking the wrong way. Good.",
+          "You have been in front of us for six minutes. Thank you."
+        ],
+        "introRematch": [
+          "You turned left last time. Shall we begin there?"
+        ],
+        "introGrudge": [
+          "One seat in this court is empty. You will explain why."
+        ],
+        "introSupport": [
+          "We have the aces. Please keep moving, you make a good lamp."
+        ],
+        "break": [
+          "Doors open. Begin.",
+          "Everyone knows their place. Take it."
+        ],
+        "split": [
+          "Two left, two right. Close the doors."
+        ],
+        "rejoin": [
+          "Come back in. Quietly."
+        ],
+        "salvo": [
+          "All four, one target. Now.",
+          "One verdict. Send it."
+        ],
+        "dark": [
+          "Radars off. Let them wonder.",
+          "Put out the lamps."
+        ],
+        "duel": [
+          "Another court. How interesting. Watch who speaks first."
+        ],
+        "duelSupport": [
+          "Their lead looks right before he turns. Use it."
+        ],
+        "snap": [
+          "A small question."
+        ],
+        "parthian": [
+          "You assumed I was leaving."
+        ],
+        "evade": [
+          "Expected.",
+          "He waited too long. Note that."
+        ],
+        "overshoot": [
+          "You have arrived early."
+        ],
+        "cover": [
+          {
+            "text": "Jun, turn into me. Now.",
+            "conditions": {
+              "flying": "Jade 4"
+            }
+          },
+          {
+            "text": "Weimin, he sees only you. Hold him there.",
+            "conditions": {
+              "flying": "Jade 2"
+            }
+          }
+        ],
+        "pincer": [
+          "I will stand on his left. He never checks it."
+        ],
+        "intercept": [
+          "Overruled."
+        ],
+        "splash": [
+          "Case closed.",
+          "He never asked where we were."
+        ],
+        "memberDamaged": [
+          "The skin is torn. He will see me now."
+        ],
+        "memberSaved": [
+          "Well judged. Thank you."
+        ],
+        "failedAttack": [
+          "I have made the same mistake four times. Change everything."
+        ],
+        "playerDamaged": [
+          "There. Now he flies differently."
+        ],
+        "wingmanDown": [
+          "One seat empty. Do not look at it."
+        ],
+        "lastMan": [
+          "Then I'll close the session myself."
+        ],
+        "winchester": [
+          "I have no more arguments. Leaving."
+        ],
+        "bingo": [
+          "Fuel is a fact. We go."
+        ],
+        "withdraw": [
+          "Adjourned. We'll hear the rest another day."
+        ],
+        "chatterFight": [
+          "He breathes in before he pulls. You can hear it in the turn."
+        ]
+      }
     },
     {
       "callsign": "Jade 2",
       "name": "Gao Weimin",
       "skill": 2.2,
-      "personality": "protective"
+      "personality": "protective",
+      "lines": {
+        "break": [
+          "Going left. Stay where I can find you."
+        ],
+        "snap": [
+          "Keep your head down."
+        ],
+        "parthian": [
+          "Don't follow us."
+        ],
+        "evade": [
+          "I'm fine. How is everyone?",
+          {
+            "text": "Clear. Ailing, check your tail.",
+            "conditions": {
+              "flying": "Jade 3"
+            }
+          }
+        ],
+        "overshoot": [
+          "He's past me. Careful, he's angry."
+        ],
+        "cover": [
+          {
+            "text": "Jun, I'm between you and him. Go.",
+            "conditions": {
+              "flying": "Jade 4"
+            }
+          },
+          {
+            "text": "Nobody touches her.",
+            "conditions": {
+              "flying": "Jade 3"
+            }
+          }
+        ],
+        "pincer": [
+          "I'm where I should be. Are you?"
+        ],
+        "splash": [
+          "He's down. I hope he got out.",
+          "That one won't bother you again."
+        ],
+        "memberDamaged": [
+          "It's only the wing. Look after yourselves."
+        ],
+        "memberSaved": [
+          "You came back for me. You shouldn't have. Thank you."
+        ],
+        "failedAttack": [
+          "It's all right. Again. Slowly."
+        ],
+        "playerDamaged": [
+          "He's hurt. That makes him dangerous."
+        ],
+        "wingmanDown": [
+          "I was supposed to be there.",
+          "I counted four this morning."
+        ],
+        "leadDown": [
+          "Rulan? Rulan, please.",
+          {
+            "text": "The judge is down. Stay with me, both of you.",
+            "conditions": {
+              "flying": "Jade 3",
+              "aliveMin": 3
+            }
+          }
+        ],
+        "newLead": [
+          "I have the court. We leave together or not at all."
+        ],
+        "lastMan": [
+          "No one left to guard. I don't know how to do this part."
+        ],
+        "winchester": [
+          "I'm empty, but I can still stand in the way."
+        ],
+        "bingo": [
+          "I'm low. I hate leaving first."
+        ],
+        "chatterFight": [
+          "Everyone still here? Say yes."
+        ]
+      }
     },
     {
       "callsign": "Jade 3",
@@ -47,7 +240,81 @@
         "J-20A Weilong"
       ],
       "skill": 2.2,
-      "personality": "sardonic"
+      "personality": "sardonic",
+      "lines": {
+        "break": [
+          "Oh good, exercise.",
+          "Going right. Try to look surprised, everyone."
+        ],
+        "snap": [
+          "Catch."
+        ],
+        "parthian": [
+          "Is he still there? How loyal."
+        ],
+        "evade": [
+          "How rude.",
+          "It had my name on it. Misspelled."
+        ],
+        "overshoot": [
+          "After you. I insist."
+        ],
+        "cover": [
+          {
+            "text": "Jun, that's a missile, not an admirer. Break!",
+            "conditions": {
+              "flying": "Jade 4"
+            }
+          },
+          {
+            "text": "Weimin, for once, let someone save you.",
+            "conditions": {
+              "flying": "Jade 2"
+            }
+          }
+        ],
+        "pincer": [
+          "He's looking at me. They always do."
+        ],
+        "splash": [
+          "And he had such nice manners.",
+          "Struck from the record."
+        ],
+        "memberDamaged": [
+          "I've been scratched. Stealth is now a state of mind."
+        ],
+        "memberSaved": [
+          "Fine. You may bring it up twice."
+        ],
+        "failedAttack": [
+          "Maybe he's a hologram."
+        ],
+        "playerDamaged": [
+          "That looked expensive."
+        ],
+        "wingmanDown": [
+          "Not funny. Somebody say it isn't true.",
+          "I had a joke for landing. I'll keep it."
+        ],
+        "leadDown": [
+          "She never lost an argument. Not one."
+        ],
+        "newLead": [
+          "I suppose it's me. All rise."
+        ],
+        "lastMan": [
+          "No audience. Then I'll be brief."
+        ],
+        "winchester": [
+          "Nothing left but charm."
+        ],
+        "bingo": [
+          "Low fuel. Tragic. Goodbye."
+        ],
+        "chatterFight": [
+          "Invisible for nine hundred million, and I still have to turn."
+        ]
+      }
     },
     {
       "callsign": "Jade 4",
@@ -56,31 +323,317 @@
         "J-20A Weilong"
       ],
       "skill": 2.2,
-      "personality": "cocky"
+      "personality": "cocky",
+      "lines": {
+        "break": [
+          "Watch the left side! That's where the show is!"
+        ],
+        "snap": [
+          "Too easy!"
+        ],
+        "parthian": [
+          "I don't even need to turn round!"
+        ],
+        "evade": [
+          "Did you see that? Please say you saw that!",
+          "Can't hit what you can't see!"
+        ],
+        "overshoot": [
+          "Missed me, now I'm behind you!"
+        ],
+        "cover": [
+          {
+            "text": "Weimin, I've got him! My turn to save you!",
+            "conditions": {
+              "flying": "Jade 2"
+            }
+          },
+          {
+            "text": "Move, Ailing, you're in my picture!",
+            "conditions": {
+              "flying": "Jade 3"
+            }
+          }
+        ],
+        "pincer": [
+          "I'll be the pretty one, you be the other one."
+        ],
+        "splash": [
+          "Guilty!",
+          "That's mine! Write it down!"
+        ],
+        "memberDamaged": [
+          "Okay. Okay, that one saw me."
+        ],
+        "memberSaved": [
+          "I had him. I did. Thank you."
+        ],
+        "failedAttack": [
+          "Is my seeker broken? It has to be broken."
+        ],
+        "playerDamaged": [
+          "Look at him smoke! You're welcome!"
+        ],
+        "wingmanDown": [
+          "Get up. Come on, get up.",
+          "They can't see us. They can't see us, how did they..."
+        ],
+        "leadDown": [
+          "She was right there. I was talking to her."
+        ],
+        "newLead": [
+          "Me? All right. All right, follow me."
+        ],
+        "lastMan": [
+          "Nobody watching. Then I can do it properly."
+        ],
+        "winchester": [
+          "I'm out. Somebody lend me two."
+        ],
+        "bingo": [
+          "Fuel's low. I was only getting started!"
+        ],
+        "chatterFight": [
+          "One day they'll build one that hides my voice too."
+        ]
+      }
     }
   ],
   "radio": {
-    "fallback": true
+    "fallback": false,
+    "personalityLines": false,
+    "conversations": false
   },
   "lines": {
     "awacs": [
-      "AWACS: I had four contacts. Now I have none. Jade Court is out there, trust your eyes."
+      "AWACS: I had four contacts. Now I have none. Jade Court is out there, trust your eyes.",
+      "AWACS: My screen is clean, and I don't like it. That's how Jade Court looks.",
+      "AWACS: Something just crossed in front of the clouds. It isn't on radar. Jade Court."
     ],
-    "intro": [
-      "The court is in session.",
-      "They're still looking the wrong way. Good."
+    "awacsRematch": [
+      "AWACS: Nothing on the scope, same nothing as last time. Jade Court is back.",
+      "AWACS: Jade Court again. They know how you turn now."
     ],
-    "dark": [
-      "Radars off. Let them wonder."
+    "awacsGrudge": [
+      "AWACS: Jade Court has come back short of a pilot. They won't be playing today."
     ],
-    "split": [
-      "Two left, two right. Close the doors."
+    "allied": [
+      "Night Control: The Third Regiment is airborne. You will not see them. That is correct.",
+      "Night Control: Jade Court is out. Do not call their position on this channel."
     ],
-    "lastMan": [
-      "Then I'll close the session myself."
+    "alliedSupport": [
+      "Night Control: Jade Court is behind the aces already. Keep them looking at you."
     ],
     "defeated": [
-      "AWACS: Jade Court is gone. This time I mean shot down, not hiding."
+      "AWACS: Jade Court is gone. This time I mean shot down, not hiding.",
+      "AWACS: Four wrecks, and I can see every one of them. That was Jade Court."
+    ],
+    "defeatedSupport": [
+      "AWACS: We've lost Jade Court. I had only just found them."
     ]
+  },
+  "conversations": {
+    "chatterIngress": [
+      {
+        "id": "seen",
+        "conditions": {
+          "aliveMin": 4,
+          "support": false,
+          "grudge": false
+        },
+        "turns": [
+          {
+            "speaker": "Jade 4",
+            "text": "Has he seen us?"
+          },
+          {
+            "speaker": "Jade 3",
+            "text": "He's looking straight at you, Jun.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 4",
+            "text": "And?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 3",
+            "text": "He's admiring the clouds.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Jade 1",
+            "text": "He has seen us now."
+          }
+        ]
+      },
+      {
+        "id": "tea",
+        "conditions": {
+          "aliveMin": 4,
+          "support": false,
+          "grudge": false
+        },
+        "turns": [
+          {
+            "speaker": "Jade 2",
+            "text": "Did everyone eat?"
+          },
+          {
+            "speaker": "Jade 3",
+            "text": "Yes, mother.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 4",
+            "text": "I had a plum.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 2",
+            "text": "One plum?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 1",
+            "text": "He will eat when we land. Radars off.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Jade 2",
+            "text": "We'll talk about the plum."
+          }
+        ]
+      },
+      {
+        "id": "bet",
+        "conditions": {
+          "aliveMin": 3,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Jade 4",
+            "text": "I say left."
+          },
+          {
+            "speaker": "Jade 3",
+            "text": "Right. He's right-handed.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 4",
+            "text": "You can't know that.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 1",
+            "text": "He waved at his crew chief. Right.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Jade 1",
+            "text": "Now we find out."
+          }
+        ]
+      },
+      {
+        "id": "empty_seat",
+        "conditions": {
+          "grudge": true
+        },
+        "turns": [
+          {
+            "speaker": "Jade 3",
+            "text": "I still set out four cups."
+          },
+          {
+            "speaker": "Jade 2",
+            "text": "So did I.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 1",
+            "text": "Leave them. We'll need the count right.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Jade 1",
+            "text": "For the fourth cup. Begin."
+          }
+        ]
+      }
+    ],
+    "chatterFight": [
+      {
+        "id": "whisper",
+        "conditions": {
+          "aliveMin": 3,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Jade 4",
+            "text": "Why are we whispering?"
+          },
+          {
+            "speaker": "Jade 3",
+            "text": "He's very close.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 4",
+            "text": "He can't hear us.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 1",
+            "text": "I can.",
+            "delay": 0.5
+          }
+        ]
+      },
+      {
+        "id": "two_seats",
+        "conditions": {
+          "aliveMax": 2,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Jade 2",
+            "text": "Stay on my wing."
+          },
+          {
+            "speaker": "Jade 4",
+            "text": "Is that an order?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 2",
+            "text": "It's a request.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Jade 4",
+            "text": "Then yes.",
+            "delay": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
   }
 }

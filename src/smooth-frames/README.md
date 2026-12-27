@@ -24,6 +24,10 @@ by a hundredth of a millimetre, so in every frame while the plane rolls. One F-4
 models are now redone when a strut has moved about one pixel on the screen; the wheels still move in every frame
 (`PhantomGear.cs`).
 
+**The sharper Brawler and Vagrant.** When one first appears, its mod makes an empty texture of up to 8192 x 8192 for its
+paint, which Unity fills while the game waits, and then reads the paint over it in the background. The filling is left
+out (`SharpPaints.cs`). Those frames took 82 to 150 ms in an RTS match; how much of that was the filling isn't measured yet.
+
 **Reflections.** Once a second the game redraws the sky picture that shiny surfaces reflect, and each redraw makes a
 frame about 4 frames later and another about 40 frames later wait 20 to 40 ms. Measured by leaving it out in every second
 stretch of ten seconds: 477 slow frames in 300 s with the redraw, 219 in 300 s without. Now it is redrawn when the sun,

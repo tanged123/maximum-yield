@@ -17,10 +17,19 @@ internal static class WheelBalance
 {
     private const int Shown = 5;
 
+    /// <summary>Wheels this close to the middle of the aircraft, in metres, stand on it.</summary>
+    private const float OnMiddle = 0.05f;
+
+    /// <summary>How the encyclopedia shows every aircraft.</summary>
+    private const string EmptyTanks = "empty tanks";
+
     private static readonly AccessTools.FieldRef<LandingGear, Transform> CastPoint = AccessTools.FieldRefAccess<LandingGear, Transform>("castPoint");
     private static readonly AccessTools.FieldRef<LandingGear, GameObject> BumpStop = AccessTools.FieldRefAccess<LandingGear, GameObject>("bumpStop");
     private static readonly AccessTools.FieldRef<LandingGear, float> Travel = AccessTools.FieldRefAccess<LandingGear, float>("suspensionTravel");
     private static readonly AccessTools.FieldRef<FuelTank, float> Capacity = AccessTools.FieldRefAccess<FuelTank, float>("fuelCapacity");
+    private static readonly AccessTools.FieldRef<FuelTank, UnitPart> TankPart = AccessTools.FieldRefAccess<FuelTank, UnitPart>("part");
+    private static readonly AccessTools.FieldRef<LandingGear, Transform> Hinge = AccessTools.FieldRefAccess<LandingGear, Transform>("gearHinge");
+    private static readonly AccessTools.FieldRef<LandingGear, Vector3> HingeDown = AccessTools.FieldRefAccess<LandingGear, Vector3>("hingeBaseAngles");
 
     private static readonly HashSet<string> Checked = new HashSet<string>();
     private static Encyclopedia book;
@@ -79,25 +88,27 @@ internal static class WheelBalance
         Plugin.Log.LogInfo($"Balance over the wheels: {worst.Count} aircraft checked, least room: "
             + string.Join(", ", worst.Take(Shown).Select(w => $"{w.Name} {w.Case.Ahead:0.00} m ({w.Case.Load})")));
         foreach ((string name, Case c) in worst.Where(w => w.Case.Ahead < 0f))
-            Plugin.Log.LogWarning($"{name} sits on its tail far from the camera and in the encyclopedia: its weight is {-c.Ahead:0.00} m behind the main wheels ({c.Load}).");
+            Plugin.Log.LogWarning($"{name} sits on its tail far from the camera{(c.Load == EmptyTanks ? " and in the encyclopedia" : "")}: its weight is {-c.Ahead:0.00} m behind the main wheels ({c.Load}).");
     }
 
     private static IEnumerable<Case> Cases(AircraftDefinition definition)
     {
         var aircraft = definition.unitPrefab.GetComponent<Aircraft>();
         if (aircraft == null) yield break;
-        float[] wheels = aircraft.GetComponentsInChildren<LandingGear>(true).Select(gear => WheelAt(aircraft, gear)).ToArray();
+        Vector3[] wheels = aircraft.GetComponentsInChildren<LandingGear>(true).Select(gear => WheelAt(aircraft, gear)).ToArray();
         if (wheels.Length < 3) yield break;
-        float main = MainWheels(wheels);
+        float main = RearEdge(wheels);
 
         var places = new Dictionary<UnitPart, float>();
         foreach (UnitPart part in aircraft.GetComponentsInChildren<UnitPart>(true))
             places[part] = PartWeights.FarCentre(aircraft, definition.jsonKey, part).z;
         Weight[] empty = places.Select(p => new Weight(p.Key.mass, p.Value)).ToArray();
         Weight[] fuel = aircraft.GetComponentsInChildren<FuelTank>(true)
-            .Select(tank => new Weight(Capacity(tank), places.TryGetValue(tank.GetComponent<UnitPart>(), out float at) ? at : 0f)).ToArray();
+            .Select(tank => (Mass: Capacity(tank), Part: TankPart(tank) != null ? TankPart(tank) : tank.GetComponent<UnitPart>()))
+            .Where(tank => tank.Part != null && places.ContainsKey(tank.Part))
+            .Select(tank => new Weight(tank.Mass, places[tank.Part])).ToArray();
 
-        yield return new Case("empty tanks", Centre(empty) - main);
+        yield return new Case(EmptyTanks, Centre(empty) - main);
         yield return new Case("full tanks", Centre(empty.Concat(fuel)) - main);
 
         HardpointSet[] stations = aircraft.weaponManager == null ? null : aircraft.weaponManager.hardpointSets;
@@ -106,30 +117,68 @@ internal static class WheelBalance
         foreach (StandardLoadout loadout in ready)
         {
             if (loadout == null || loadout.disabled || loadout.loadout == null) continue;
-            IEnumerable<Weight> weapons = stations.Zip(loadout.loadout.mounts, (station, mount) => (station, mount.WeaponMount))
-                .Where(s => s.WeaponMount != null)
+            IEnumerable<Weight> weapons = stations.Zip(loadout.loadout.mounts, (station, mount) => (station, mount))
+                .Where(s => s.mount.WeaponMount != null)
                 .SelectMany(s => s.station.hardpoints.Where(point => point.part != null && places.ContainsKey(point.part))
-                    .Select(point => new Weight(s.WeaponMount.mass, places[point.part])));
+                    .Select(point => new Weight(LoadMass(s.mount), places[point.part])));
             yield return new Case($"{loadout.Name}, {loadout.FuelRatio * 100f:0}% fuel",
                 Centre(empty.Concat(fuel.Select(f => new Weight(f.Mass * loadout.FuelRatio, f.At))).Concat(weapons)) - main);
         }
     }
 
-    /// <summary>How far forward a wheel touches the ground, with its leg fully out.</summary>
-    private static float WheelAt(Aircraft aircraft, LandingGear gear)
+    /// <summary>
+    /// What a load weighs when it hangs on one hardpoint, added up as the game does. The mount's own mass can't be used: on cargo,
+    /// troops and rocket boosters it is a placeholder of 20 t.
+    /// </summary>
+    private static float LoadMass(Loadout.Mount mount)
+    {
+        WeaponMount rack = mount.WeaponMount;
+        if (mount.CargoLoad != null)
+            return rack.emptyMass + mount.CargoLoad.CarriedUnits.Sum(key => Encyclopedia.Lookup.TryGetValue(key, out UnitDefinition unit) ? unit.mass : 0f);
+        if (rack.prefab == null) return rack.emptyMass;
+        return rack.emptyMass + rack.prefab.GetComponentsInChildren<Weapon>(true).Sum(weapon => WeaponMass(weapon, rack));
+    }
+
+    private static float WeaponMass(Weapon weapon, WeaponMount rack)
+    {
+        if (weapon is MountedUnit drone) return drone.definition.unitPrefab.GetComponent<Unit>().GetPrefabMass();
+        if (weapon.info == null) return 0f;
+        if (weapon is MountedMissile || weapon is MountedJATO) return weapon.info.massPerRound;
+        if (weapon is Gun gun) return gun.GetFullAmmo() * weapon.info.massPerRound;
+        if (weapon is MountedTroops troops) return troops.GetAmmoTotal() * weapon.info.massPerRound + rack.emptyMass; // The game counts it twice.
+        return 0f;
+    }
+
+    /// <summary>Where a wheel touches the ground, seen from the aircraft, with its leg down and fully out.</summary>
+    private static Vector3 WheelAt(Aircraft aircraft, LandingGear gear)
     {
         Transform leg = CastPoint(gear) != null ? CastPoint(gear) : BumpStop(gear).transform;
-        return aircraft.transform.InverseTransformPoint(leg.position - leg.up * Travel(gear)).z;
+        Vector3 wheel = leg.position - leg.up * Travel(gear);
+        // Some aircraft, such as the Q-4D, are stored with their gear up. Then the gear holds the angle of its hinge when down.
+        if (HingeDown(gear) != Vector3.zero)
+        {
+            Transform hinge = Hinge(gear);
+            Vector3 fromHinge = Vector3.Scale(hinge.localScale, hinge.InverseTransformPoint(wheel));
+            wheel = hinge.parent.TransformPoint(hinge.localPosition + Quaternion.Euler(HingeDown(gear)) * fromHinge);
+        }
+        return aircraft.transform.InverseTransformPoint(wheel);
     }
 
     /// <summary>
-    /// The place of the rear wheels: the mean of all in the rear half of the wheelbase. On an aircraft with a tail wheel that is
-    /// the tail wheel, which its weight can't be behind.
+    /// How far forward the line is over which the aircraft would tip back: the rearmost line between a wheel on the left and one
+    /// on the right, where it crosses the middle of the aircraft. Wheels in front of it, as on a gear with two rows, don't count.
     /// </summary>
-    internal static float MainWheels(float[] wheels)
+    internal static float RearEdge(Vector3[] wheels)
     {
-        float middle = (wheels.Min() + wheels.Max()) / 2f;
-        return wheels.Where(at => at <= middle).Average();
+        float edge = float.PositiveInfinity;
+        foreach (Vector3 left in wheels.Where(w => w.x <= OnMiddle))
+            foreach (Vector3 right in wheels.Where(w => w.x >= -OnMiddle))
+            {
+                float width = right.x - left.x;
+                float at = width <= OnMiddle ? Math.Min(left.z, right.z) : Mathf.Lerp(left.z, right.z, -left.x / width);
+                edge = Math.Min(edge, at);
+            }
+        return edge;
     }
 
     internal static float Centre(IEnumerable<Weight> weights)

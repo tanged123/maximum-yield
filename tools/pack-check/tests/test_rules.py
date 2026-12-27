@@ -57,6 +57,11 @@ class Units(unittest.TestCase):
     def test_internal_name(self):
         self.assertIn(("N1", "F-99_LEGACY"), self.new(lambda d: self.modded(d).update(name="F-99_LEGACY")))
 
+    def test_tables_that_are_out_of_date(self):
+        fails = (sys.executable, "-c", "import sys; sys.exit('Out of date: UnitTables.cs')")
+        self.assertEqual([str(finding) for finding in unit_rules.old_tables(fails)], ["A1: Out of date: UnitTables.cs"])
+        self.assertEqual(list(unit_rules.old_tables((sys.executable, "-c", ""))), [])
+
     def test_aircraft_without_the_games_weapons(self):
         record = {"name": "Some Jet", "never_carries": ["AGM-99"]}
         self.assertEqual(rules(unit_rules.fewer_weapons({"SomeJet": record})), [("W1", "Some Jet")])

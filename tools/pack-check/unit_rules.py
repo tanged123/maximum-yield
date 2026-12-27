@@ -1,6 +1,7 @@
 """Rules for aircraft, ships, vehicles and weapons, on the numbers that the pack guide shows."""
 import re
 import statistics
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -30,6 +31,15 @@ def collect():
     """The units as the guide shows them. The only place that knows where they come from."""
     data, warnings = build.collect()
     return data, warnings
+
+
+def old_tables(command=(sys.executable, str(Path(units.__file__).with_name("build.py")), "--check")):
+    """Tables in the plugins that no longer match the records in units/. Equalizer's is only looked at if that repository is checked
+    out beside this one, which it isn't on GitHub."""
+    done = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+    if done.returncode:
+        text = (done.stderr or done.stdout).strip()
+        yield Finding("A1", "UnitTables", text, text)
 
 
 def check(data, warnings=()):

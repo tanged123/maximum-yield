@@ -1,10 +1,10 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
+using MaximumYield.Shared;
 
 namespace MacmillanLooks;
 
@@ -30,6 +30,8 @@ public sealed class Plugin : BaseUnityPlugin
             ConfigEntry<bool> wanted = Config.Bind("Looks", jet.Name, true, $"Rounder shapes and sharper paint for the {jet.Name}. Off: the mod's own look. Takes effect at the next start.");
             if (wanted.Value) Look.Install(harmony, jet);
         }
+        // The runtime compiles our methods at their first call, which would hold up the first aircraft.
+        MissionLoading.Prepare(harmony, MissionLoading.Compile(typeof(Plugin).Assembly), line => Log.LogInfo("Code " + line), problem => Log.LogWarning($"The first aircraft takes longer: {problem}"));
     }
 
     /// <summary>Stops one part after a problem, so that a changed mod or game costs the looks and nothing else.</summary>

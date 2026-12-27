@@ -15,6 +15,7 @@
   <ItemGroup>
     <!-- check/ is a separate console program that runs this plugin outside the game. -->
     <Compile Remove="check/**" />
+    <Compile Include="$(Shared)MissionLoading.cs" />
     <Compile Include="$(Shared)PackedPicture.cs" />
     <InternalsVisibleTo Include="check" />
     <Reference Include="$(GameDir)BepInEx/core/BepInEx.dll" Private="false" />

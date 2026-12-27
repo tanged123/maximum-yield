@@ -111,15 +111,23 @@ internal static class Look
     /// </summary>
     private static bool BeforeSkin(int id, string key, string name, int expected, Renderer[] ___meshes, Dictionary<string, AeroPart> ___parts, Dictionary<int, Vector3[]> ___positions)
     {
-        if (!___parts.TryGetValue(key, out AeroPart owner)) return true;
-        foreach (Renderer renderer in ___meshes)
+        try
         {
-            if (renderer.name != name || renderer.GetComponentInParent<AeroPart>(true) != owner || !renderer.TryGetComponent(out MeshFilter filter)) continue;
-            Mesh mesh = filter.sharedMesh;
-            if (mesh == null || !originals.TryGetValue(mesh, out Vector3[] points) || points.Length != expected) continue;
-            Matrix4x4 place = owner.transform.worldToLocalMatrix * renderer.transform.localToWorldMatrix;
-            ___positions.Add(id, Array.ConvertAll(points, point => place.MultiplyPoint3x4(point)));
-            return false;
+            if (!___parts.TryGetValue(key, out AeroPart owner)) return true;
+            foreach (Renderer renderer in ___meshes)
+            {
+                if (renderer.name != name || renderer.GetComponentInParent<AeroPart>(true) != owner || !renderer.TryGetComponent(out MeshFilter filter)) continue;
+                Mesh mesh = filter.sharedMesh;
+                if (mesh == null || !originals.TryGetValue(mesh, out Vector3[] points) || points.Length != expected) continue;
+                Matrix4x4 place = owner.transform.worldToLocalMatrix * renderer.transform.localToWorldMatrix;
+                ___positions[id] = Array.ConvertAll(points, point => place.MultiplyPoint3x4(point));
+                return false;
+            }
+        }
+        catch (Exception problem)
+        {
+            // The mod then finds that the part isn't its own, and leaves the closing faces out.
+            Plugin.Report("The faces that close a break", problem);
         }
         return true;
     }

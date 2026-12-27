@@ -16,7 +16,7 @@ internal static class Debris
     internal static readonly HashSet<string> Without = new HashSet<string>(StringComparer.Ordinal)
     {
         "B52J", "Eroge_J36_Yulong", "Aryx_F16M_KingViper", "Aryx_LightFighter1", "Aryx_PropAttacker1", "Aryx_CargoPlane1",
-        "PB22Trident", "kestrel", "OH58D_Kiowa", "AH16N_LittleOwl",
+        "PB22Trident", "kestrel", "OH58D_Kiowa", "AH16N_LittleOwl", "PWMK1",
     };
 
     /// <summary>The game's own parts with less than this share of the aircraft's weight throw nothing.</summary>

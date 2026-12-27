@@ -7,7 +7,7 @@ using HarmonyLib;
 namespace PlaneBreakup;
 
 /// <summary>Modded aircraft that come apart like the game's own. The mods' files are not touched, and neither is what an aircraft withstands.</summary>
-[BepInPlugin(Guid, "Plane Breakup", "1.0.0")]
+[BepInPlugin(Guid, "Plane Breakup", "1.0.1")]
 [BepInDependency(Flanker.Mod, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

@@ -6,9 +6,9 @@ mods' own files are not changed. The Su-25 has the same in [Su-25 Fixes](../su25
 - **Su-35S**: the game breaks 34 parts off this aircraft, but the hull, the tail and each wing of the mod are one shape. The hull
   never came apart, and a lost wingtip took the whole wing with it. Now nose, cockpit, hull, air intakes, engines, fins, tail boom
   and three sections of each wing come off on their own, along torn edges, with bulkheads and broken beams inside.
-- **Debris**: in the game, 8 to 43 parts of an aircraft throw a cloud of fragments when they break off. Ten modded aircraft throw
-  none or almost none: B-52J, J-36, F-16M, F-99, OA-27, MC-260, PB-22, FQ-106, OH-58G and AH-16N. Their heavier parts throw the
-  game's fragments now, in the size the game gives to parts of that weight.
+- **Debris**: in the game, 8 to 43 parts of an aircraft throw a cloud of fragments when they break off. Eleven modded aircraft throw
+  none or almost none: B-52J, J-36, F-16M, F-99, OA-27, MC-260, PB-22, FQ-106, OH-58G, AH-16N and PW-Mk.I. Their heavier parts
+  throw the game's fragments now, in the size the game gives to parts of that weight.
 
 Each has a switch in `BepInEx/config/tanged123.planebreakup.cfg`, which takes effect at the next start.
 
@@ -22,7 +22,7 @@ is gone. The pieces take about 9 MB of graphics memory once a Su-35S has flown.
 `Debris.cs` only touches the aircraft on its list, and leaves them alone once a new version of the mod brings its own debris.
 
 `BepInEx/LogOutput.log` says `Su-35S: comes apart in 36 pieces` for the first one in the air, and how many parts throw debris for each
-of the ten. If a new version of the mod doesn't fit, a line says what is missing, and the mod's own breakup stays.
+of the eleven. If a new version of the mod doesn't fit, a line says what is missing, and the mod's own breakup stays.
 
 ## Building
 

@@ -16,7 +16,7 @@ namespace AceTiers
     /// skill only, and picks jet and weapons without looking at it. Also keeps attackers in the fight while they have
     /// missiles, tells apart who left and who was shot down, and gives squadrons intros of their own.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.3.0")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.3.1")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {

@@ -1,5 +1,5 @@
 {
-"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "tank-pack"]},
+"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "tank-pack", "nightjar"]},
 "mods": {
     "game": ["Vanilla", "Shockfront Studios", "", ["game_res"]],
     "aryx-f16m": ["F-16M King Viper", "Aryx3D", "https://github.com/Aryx3D/Aryx-F-16M", ["Aryx_F16M"]],
@@ -60,6 +60,7 @@
     "mig29smt": ["MiG-29SMT", "IornMan1213", "", ["mig29smt_"]],
     "su34": ["Su-34 Fullback", "nonze-inz8", "", ["Su34_"]],
     "yf23": ["YF-23 Black Widow II, rebuilt from QL81's mod", "QL81", "", []],
+    "nightjar": ["FR-88 Nightjar, built from the FR-80 Huntsman", "oxygenwalrus and tanged123", "https://github.com/tanged123/maximum-yield/tree/main/src/nightjar", ["MY_"]],
     "su35": ["Su-35S Flanker-E", "M58A3-MICLIC", "https://github.com/M58A3-MICLIC/Su-35S-Flanker-E", ["Su35S_"]],
     "p220": ["P220 Primrose", "NicksSoftwareFun", "", ["P220"]],
     "goliath": ["VL-85 Goliath", "bobcards", "", []],

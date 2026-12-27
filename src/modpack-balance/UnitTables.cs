@@ -316,6 +316,7 @@ namespace ModpackBalance
             new AircraftRule("ADFX02_Morgan", "ADFX-02 Morgan", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("ADF11F_Raven", "ADF-11F Raven", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("XFA33B_Fenrir", "XFA-33B Fenrir", Tier.Ace, "US, NATO, France, Europe"),
+            new AircraftRule("MY_FR88_Nightjar", "FR-88 Nightjar", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("PWMK1", "PW-Mk.I", Tier.Ace, "US, NATO, France, Europe"),
         };
 
@@ -446,6 +447,7 @@ namespace ModpackBalance
             ["ADFX02_Morgan"] = "Belka",
             ["ADF11F_Raven"] = "Erusea",
             ["XFA33B_Fenrir"] = "Leasath",
+            ["MY_FR88_Nightjar"] = "Boscali",
             ["PWMK1"] = "Pacific Federation",
             ["LVT_Belgorod"] = "Russia",
             ["LVT_Borei"] = "Russia",
@@ -551,6 +553,7 @@ namespace ModpackBalance
             ["ADFX02_Morgan"] = "Superplanes",
             ["ADF11F_Raven"] = "Superplanes",
             ["XFA33B_Fenrir"] = "Superplanes",
+            ["MY_FR88_Nightjar"] = "Superplanes",
             ["PWMK1"] = "Superplanes",
         };
 
@@ -730,6 +733,7 @@ namespace ModpackBalance
             ["ADFX02_Morgan"] = "Long range: @Long; Air to air; Strike; Anti-ship",
             ["ADF11F_Raven"] = "Long range; Air to air; Strike; Anti-ship",
             ["XFA33B_Fenrir"] = "Long range; Air to air; Strike; Anti-ship",
+            ["MY_FR88_Nightjar"] = "Air to air; Strike; Long range; Anti-ship",
             ["PWMK1"] = "Multirole: Cordium Railgun | BML-U Burst Missile Launcher | RAM-45D",
         };
 
@@ -797,6 +801,7 @@ namespace ModpackBalance
             ["ADFX02_Morgan"] = "Short: AAM-I; Medium: AAM-I; Long: Darkfire; Antiship: Starfire; Guided: UAV-45 Malgebolg; Glide: UAV-45 Malgebolg",
             ["ADF11F_Raven"] = "Long: Weapon UAV (PLSL)",
             ["XFA33B_Fenrir"] = "Long: Darkfire; Antiship: Starfire; Glide: LSWM",
+            ["MY_FR88_Nightjar"] = "Short: AIM-Y Archangel; Medium: AIM-X Stratos/AIM-Y Archangel; Long: AIM-X Stratos; Glide: AGM-X Maul/AGM-X Maul-250; Guided: AGM-X Maul-250/AGM-X Maul; Antiship: AShM-X Sea Wraith",
         };
 
         /// <summary>The names of units whose mod calls them something else.</summary>

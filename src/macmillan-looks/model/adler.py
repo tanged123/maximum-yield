@@ -8,7 +8,7 @@ import smooth
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-from seams import door, teeth
+from seams import door, frame, hatch, teeth
 
 NAME = 'ada01'
 GROUPS = ('ADA01B_Airframe', 'ADA01B_GearOn', 'ADA01B_GearOff')
@@ -99,7 +99,7 @@ PIXEL = .0072          # metres on the aircraft for each of the sheet's 4096
 MIDDLE = 1583.5          # the column of the sheet that the hull's upper side is mirrored about
 REDRAWN = [(1206, 520, 1278, 642), (850, 1554, 922, 1674)]          # the blurred warning beside the cockpit
 FITTINGS = [(2640, 400, 3060, 600)]          # bare metal among the hull's faces: x0 y0 x1 y1 on the sheet
-DIRT = 1.25          # how strongly the dirt on the plain livery shows on all of them
+DIRT = .7          # how strongly the dirt on the plain livery shows on all of them
 DRAWINGS = []          # liveries to read the lines from together, where the plain one alone doesn't show them well
 SMOOTH = True
 BLUR = 0
@@ -137,8 +137,27 @@ FLANK = [
     [(-3.8, .52), (-1.6, .52), (-1.45, .68), (0., .68)],
 ]
 FINS = [[(-3.42, 3.), (-4.22, 1.)], [(-1.55, 1.1), (-2.95, 2.45), (-3.6, 2.48)]]
+UPPER += [
+    teeth(-1.5, 1.05, 2.95, .1, .22), hatch(4.7, 1.15, .8, .42, toothed=True), hatch(2.65, 1.6, .9, .5, toothed=True),
+    hatch(2.7, .38, .8, .34), hatch(.75, 2.35, .7, .4), hatch(-.7, 1.75, .8, .42, toothed=True), hatch(-2.3, 2.35, .7, .36), hatch(-5.3, .3, .8, .32),
+]
+LOWER += [hatch(9.4, .2, .8, .26), hatch(4.7, 1.02, .7, .3), hatch(2.6, 1.02, .7, .3), hatch(-.9, 1.32, .6, .24), hatch(-3.4, 1.28, .7, .26, toothed=True)]
+FLANK += [
+    hatch(11.8, -.08, .7, .26), hatch(9.7, .3, .8, .32, toothed=True), hatch(4.3, .72, .8, .32, toothed=True),
+    hatch(6.2, -1., .8, .34, toothed=True), hatch(4.6, -1.22, .8, .32), hatch(3.4, -1.15, .5, .24), hatch(-.6, .42, .6, .2),
+]
+FINS += [hatch(-3., 2., .6, .3), hatch(-4.3, .55, .5, .22)]
+WING += [          # between the spars, along the wing
+    hatch(-.75, 6.3, .9, .36, 120), hatch(-2.2, 8.8, .9, .36, 120), hatch(-1.95, 6.3, .8, .34, 120, True), hatch(-3.25, 8.6, .8, .34, 120, True),
+    hatch(-4.3, 11.9, .6, .3, 120), frame(-7.1, 3.9, 5.38), hatch(-6.4, 4.5, .6, .3), [(-1.1, 7.75), (-2.12, 7.75)], [(-4.12, 13.05), (-5.3, 12.6)],
+]
+SENSORS = [
+    ('side', 'nose|cockpit|fuselage', [hatch(10.6, .02, .5, .1)]), ('side', BODY, [hatch(5.4, -.78, .42, .1)]),
+    ('above', BODY, [hatch(3.3, 2.55, .42, .1, 148)]), ('below', BODY, [hatch(8.3, .2, .5, .12)]),
+]
+EDGES = [('above', AIR, .13), ('side', 'tail_|rudder', .1)]
 LAID = [
-    ('around', 'nose|cockpit', .55, [teeth(11., 0, 3.14, .12, .3)]),          # the radome
+    ('around', 'nose|cockpit', .55, [teeth(11., 0, 3.14, .12, .3), frame(12.7, 0, 3.14)]),          # the radome
     ('above', AIR, .55, WING), ('below', AIR, .55, WING), ('above', BODY, .55, UPPER + WING[:1]), ('below', BODY, .55, LOWER + WING[:1]), ('side', BODY, .55, FLANK),
     ('side', 'tail_|rudder', .55, FINS),
 ]

@@ -149,6 +149,7 @@ static class Check
         Setting(config, "MaxTier", 3);
         Setting(config, "HandmadeWeight", 0f);
         Setting(config, "RivalReturnChance", 0f);
+        Setting(config, "RetreatFuel", 0.15f);
         AccessTools.Field(mod.GetType("NOAcesHigh.Plugin"), "Log").SetValue(null, new ManualLogSource("aces"));
 
         var info = new BepInEx.PluginInfo();
@@ -281,6 +282,19 @@ static class Check
         leave.Invoke(null, new object[] { jets[1] });
         Expect("an ace that left is not lost", !(bool)Get(Pilots(flight)[0], "Alive"));
         Expect("an ace that was shot down is", (bool)Get(Pilots(flight)[1], "Alive"));
+
+        // The same through the mod's own steps, so that the patches are what decides.
+        Type tactics = mod.GetType("NOAcesHigh.AceTactics"), encounters = mod.GetType("NOAcesHigh.Encounters");
+        MethodInfo checkRetreat = AccessTools.Method(tactics, "CheckRetreat"), prune = AccessTools.Method(encounters, "PruneLost"), despawn = AccessTools.Method(encounters, "Despawn");
+        flight = Flight(out jets, 4, 4);
+        checkRetreat.Invoke(null, new object[] { jets[0] });
+        Expect("the mod itself keeps an attacker with missiles", Get(Pilots(flight)[0], "Role").ToString() == "Fighter" && !lines.Any(line => line.Contains("retreating")));
+        checkRetreat.Invoke(null, new object[] { jets[0] });
+        Expect("and does not send it home at the next look", !lines.Any(line => line.Contains("retreating")));
+        despawn.Invoke(null, new object[] { jets[0], "Test 1" });
+        jets[0].disabled = true;
+        prune.Invoke(null, new[] { flight });
+        Expect("the mod does not report an ace that left as down", !lines.Any(line => line.Contains("Ace down")));
     }
 
     static List<object> Pilots(object flight) { return ((IEnumerable)Get(flight, "Members")).Cast<object>().ToList(); }

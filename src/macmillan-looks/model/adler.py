@@ -1,6 +1,8 @@
 """The ADA-01B Adler."""
+import pickle
 import re
 
+import archive
 import numpy as np
 import smooth
 from scipy.sparse import coo_matrix
@@ -12,6 +14,10 @@ GROUPS = ('ADA01B_Airframe', 'ADA01B_GearOn', 'ADA01B_GearOff')
 SKIN = ('ADLER_Body', 'ADLER_Body_Metal')
 # These keep the mod's shape: a curve on a flap or beside it would open a gap, and the mod works out how a control surface steers from its mesh.
 STILL = re.compile('wing[12]_|wingtip|slat|flap|aileron|elevator|[Rr]udder|Pylon|GearOff|Airbrake')
+
+
+def parts():
+    return archive.placed(pickle.load(open(f'{archive.WORK}/{NAME}/acts.pkl', 'rb')), GROUPS)
 
 
 def uneven(xs, near=.004):
@@ -88,9 +94,12 @@ def shaped(xs):
 
 # ---- paint (skin.py) ----
 PLAIN, RELIEF, GLOSS = 'liv_UNF_Gunmetal.png', 'airframe_normal.png', 'met_UNF_Gunmetal.png'
+PIXEL = .0072          # metres on the aircraft for each of the sheet's 4096
 MIDDLE = 1583.5          # the column of the sheet that the hull's upper side is mirrored about
 REDRAWN = [(1206, 520, 1278, 642), (850, 1554, 922, 1674)]          # the blurred warning beside the cockpit
 FITTINGS = [(2640, 400, 3060, 600)]          # bare metal among the hull's faces: x0 y0 x1 y1 on the sheet
+DIRT = 1.25          # how strongly the dirt on the plain livery shows on all of them
+DRAWINGS = []          # liveries to read the lines from together, where they are clean but faint
 FAINT = .03, .085          # how much darker than the paint a line must be: to go on, and to begin
 LIVERIES = {
     'gunmetal': ('liv_UNF_Gunmetal.png', dict(grime=(.10, .105, .11), ink=(.80, .81, .80), plates=.085, dirt=.8)),
@@ -98,6 +107,11 @@ LIVERIES = {
     'woodland': ('liv_Woodland_Desert.png', dict(grime=(.11, .11, .08), ink=(.78, .77, .70), plates=.045, dirt=1.)),
     'vanquish': ('liv_Vanquish_ZOE.png', dict(grime=(.15, .05, .05), ink=(.86, .84, .80), plates=.045, dirt=.7)),
 }
+
+
+def written(file):
+    """Dark lettering, which would pass for panel lines. There is none here."""
+    return False
 
 
 def regions(h):

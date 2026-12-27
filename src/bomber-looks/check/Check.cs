@@ -54,6 +54,7 @@ internal static class Check
         foreach (Look look in Look.All)
         {
             foreach (string file in look.Liveries.Values.Concat(new[] { look.Relief, look.Gloss })) Whole(file);
+            if (look.Shapes == null) continue;
             Data.Addition[] additions = Data.ReadAdditions(Data.Unpack(look.Shapes));
             That(additions.Length > 10 && additions.Select(a => a.Path).Distinct().Count() == additions.Length, $"{look.Shapes}: {additions.Length} parts, each once");
             foreach (Data.Addition one in additions)
@@ -253,6 +254,23 @@ internal static class Check
             That(Fakes.Of(hull).ContainsKey("_Normal") && Fakes.Of(wing)["_Normal"] == Fakes.Of(hull)["_Normal"] && Fakes.Of(wing).ContainsKey("_Metallic"), where + "with our relief and gloss");
             That(!Fakes.Of(bay).ContainsKey("_Normal"), where + "the gear keeps its own");
         }
+
+        foreach (string name in Look.Trident.Liveries.Keys)
+        {
+            Material skin = Fakes.Paint("PB22_skin (Instance)"), pit = Fakes.Paint("PB22_cockpit (Instance)");
+            LiveryData livery = Fakes.Livery(name);
+            Texture2D mods = livery.Texture;
+            Look.Trident.On = false;
+            Wear(Fakes.Aircraft(true, new[] { skin, pit }, new Material[0]), livery);
+            Finish();
+            bool off = livery.Texture == mods && !Fakes.Of(skin).ContainsKey("_Normal");
+            Look.Trident.On = true;
+            Wear(Fakes.Aircraft(true, new[] { skin, pit }, new Material[0]), livery);
+            Finish();
+            That(off && livery.Texture != mods && Fakes.Of(skin)["_Livery"] == livery.Texture && Fakes.Of(skin).ContainsKey("_Normal") && Fakes.Of(skin).ContainsKey("_Metallic") && !Fakes.Of(pit).ContainsKey("_Normal"),
+                $"{name}: the hull wears ours, the cockpit keeps its own, and the switch leaves the mod's");
+        }
+        That(!Look.WithShapes.Contains(Look.Trident) && Look.WithShapes.Count() == 2, "the PB-22 keeps the mod's shapes");
 
         Material other = Fakes.Paint("Centurion_skin (Instance)");
         LiveryData theirs = Fakes.Livery("SomeWorkshopLivery");

@@ -1,11 +1,10 @@
-"""Paints a Macmillan jet anew: python skin.py <aircraft> <map|art|relief|gloss|livery>...
+"""Paints an aircraft anew: python skin.py <aircraft> <map|art|relief|gloss|livery>...
 
-The mods' sheets are 2048 pixels with faint, soft lines. These are 4096: the mod's own panel lines are drawn again sharp and get depth,
+The mods' sheets are often 2048 pixels with faint, soft lines. These are 4096: the mod's own panel lines are drawn again sharp and get depth,
 and rivets, plates, stencils and wear are added in metres on the aircraft. Where everything lies on the sheet stays the same.
 "map" must run first (after any change of shape), then "art"."""
 import importlib
 import os
-import pickle
 import sys
 
 import numpy as np
@@ -13,7 +12,6 @@ from PIL import Image
 from scipy import ndimage as nd
 from scipy.spatial import cKDTree
 
-import archive
 from b1paint import big, drawn
 from lines import draw, strokes
 from paint import S, line, mix, noise, rows, stamp, step, text
@@ -31,16 +29,16 @@ def place(plane):
     pos, nor = np.zeros((S, S, 3), 'f4'), np.zeros((S, S, 3), 'f4')
     part, shared, hull = np.zeros((S, S), 'i2'), np.zeros((S, S), 'u1'), np.zeros((S, S), bool)
     names = ['']
-    parts = archive.placed(pickle.load(open(f'{WORK}/{plane.NAME}/acts.pkl', 'rb')), plane.GROUPS)
+    parts = plane.parts()
     # paint first: where a fitting shares a spot with the hull, the hull decides
-    for x in sorted((x for x in parts if x['mats'][0] in plane.SKIN), key=lambda x: x['mats'][0] != plane.SKIN[0]):
+    painted = [(x, mat, t) for x in parts for mat, t in zip(x['mats'], x['tris']) if mat in plane.SKIN]
+    for x, mat, t in sorted(painted, key=lambda one: one[1] != plane.SKIN[0]):
         names.append(x['path'])
         world = x['v'] @ x['m'][:3, :3].T + x['m'][:3, 3]
         normal = smooth_unit(x['n'] @ np.linalg.inv(x['m'][:3, :3]))
-        t = x['tris'][0]
         before = part == 0
         ras(world[t], normal[t], x['uv'][t] % 1.0000001, len(names) - 1, pos, nor, part, shared, S)
-        if x['mats'][0] == plane.SKIN[0]:
+        if mat == plane.SKIN[0]:
             hull |= before & (part != 0)
     np.savez(f'{WORK}/{plane.NAME}/map.npz', pos=pos, nor=smooth_unit(nor).astype('f2'), part=part, shared=shared, hull=hull, names=np.array(names))
     print('used', (part != 0).mean().round(3), 'hull', hull.mean().round(3), 'on several places', (shared > 0).mean().round(3))
@@ -72,7 +70,7 @@ def colours(plane, livery):
     ratio = (a + 4) / (flat + 4)
     chroma = (a - a.mean(2, keepdims=True)) - (flat - flat.mean(2, keepdims=True))
     marks = (ratio.mean(2) > 1.22) | (np.abs(chroma).max(2) > 14)
-    return a, flat, nd.binary_dilation(nd.binary_opening(marks, iterations=1) | (ratio.mean(2) > 1.5), iterations=1)
+    return a, flat, nd.binary_dilation(nd.binary_opening(marks, iterations=1) | (ratio.mean(2) > 1.5), iterations=1) | plane.written(livery)
 
 
 def redrawn(plane, ratio):
@@ -91,6 +89,26 @@ def redrawn(plane, ratio):
     return lines
 
 
+def common(plane):
+    """The mod's lines where its drawing is clean but faint: what is dark in several liveries at the same place. Lettering and the edges
+    of a camouflage differ between them, so they drop out. Only the darkest middle of each line counts,
+    which makes it thin and sharp."""
+    m = np.load(f'{WORK}/{plane.NAME}/map.npz')
+    dark = 1.
+    for name in plane.DRAWINGS:
+        tone = np.asarray(sheet(plane, name).convert('L'), 'f4')
+        dark = np.minimum(dark, 1 - (tone + 2) / (nd.median_filter(tone, 13) + 2))
+    dark = np.where(plane.written(plane.PLAIN), 0, dark).clip(0)
+    dark = (1 - drawn(1 - dark)).clip(0)
+    most = nd.maximum_filter(dark, 5)
+    lines = step(.6, .9, dark / np.maximum(most, 1e-4)) * step(*plane.FAINT, most) * (.4 + .5 * step(.05, .16, most))
+    lines = nd.grey_closing(lines, 7)          # where two lines cross it is darker, which thins them out beside the crossing
+    blots, count = nd.label(lines > .1, np.ones((3, 3)))
+    size = np.bincount(blots.ravel(), minlength=count + 1)
+    size[0] = 0
+    return (lines * (size[blots] > 110) * m['hull']).astype('f4')
+
+
 def art(plane):
     """Reads the mod's drawing: panel lines, dirt and marks."""
     m = np.load(f'{WORK}/{plane.NAME}/map.npz')
@@ -105,7 +123,7 @@ def art(plane):
     ratio = a.mean(2) / np.maximum(nd.gaussian_filter(np.where(solid | marks, base.mean(), a.mean(2)), 14), 1)
     ratio[solid | marks] = 1
     dirt = nd.gaussian_filter(np.where(solid | marks, base.mean(), a.mean(2)), 1.6) / base.mean()
-    lines = redrawn(plane, ratio)
+    lines = common(plane) if plane.DRAWINGS else redrawn(plane, ratio)
     np.savez(f'{WORK}/{plane.NAME}/art.npz', lines=lines.astype('f2'), dirt=np.asarray(Image.fromarray(dirt.astype('f4')).resize((S, S), Image.BICUBIC)).astype('f2'),
              solid=big(bare * 255.).clip(0, 255).astype('u1'), base=base)
     print('lines', (lines > .3).mean().round(4), 'solid', bare.mean().round(3), 'base', base)
@@ -191,8 +209,7 @@ def save(plane, name, image):
 def relief(plane, h):
     height = -.0075 * h.lines - .003 * h.shade - .0045 * h.seam + .0013 * h.rivets + .0012 * h.tone * h.hull + .0008 * h.wear * h.hull
     height = nd.gaussian_filter(h.image(height), .7)
-    metre = .0072
-    down, right = np.gradient(height, metre)
+    down, right = np.gradient(height, plane.PIXEL)
     inside = nd.binary_erosion(h.use, iterations=2)
     old = big(np.asarray(sheet(plane, plane.RELIEF)), False) / 127.5 - 1
     keep = 1 - .75 * h.image(h.hull)          # the mod's own relief has the same lines, but soft
@@ -221,7 +238,7 @@ def livery(plane, h, name):
     paint = (big(flat).clip(0, 255) / 255)[h.at]
     grime = np.array(look['grime'], 'f4')
     colour = plane.marks(h, paint, look, stamp, text)
-    worn = 1 + (h.dirt - 1) * 1.25
+    worn = 1 + (h.dirt - 1) * plane.DIRT
     colour = colour * (worn * (1 + look['plates'] * h.tone + .05 * h.wear + .025 * h.grain))[:, None]
     colour = mix(colour, grime, np.clip(.66 * h.lines + .26 * h.shade + .42 * h.seam + .24 * h.rivets, 0, .88))
     runs = step(.1, .5, noise(h.x * 3.6, h.y * 3.6, h.z / 2.4, 13))

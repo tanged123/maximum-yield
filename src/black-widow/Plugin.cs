@@ -15,7 +15,7 @@ namespace BlackWidow;
 /// If a game update changes the KR-67, or a file of the model is missing, building fails with a line in the log and only this
 /// aircraft is missing.
 /// </summary>
-[BepInPlugin(Guid, "YF-23 Black Widow II", "1.0.1")]
+[BepInPlugin(Guid, "YF-23 Black Widow II", "1.0.2")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -28,6 +28,9 @@ public sealed class Plugin : BaseUnityPlugin
 
     private static string folder;
     private static bool packsLoaded, failed;
+
+    /// <summary>The game's list, from the moment it has loaded. Asking the game for it any earlier than that fails.</summary>
+    private static Encyclopedia book;
 
     private void Awake()
     {
@@ -47,13 +50,8 @@ public sealed class Plugin : BaseUnityPlugin
     {
         if (state != Api.State.Ready && state != Api.State.Failed) return;
         Api.StateChanged -= BlueprinterChanged;
-        PacksLoaded(Encyclopedia.i);
-    }
-
-    internal static void PacksLoaded(Encyclopedia book)
-    {
         packsLoaded = true;
-        ListLoaded(book);
+        Enter();
     }
 
     internal static void Apply(Harmony harmony)
@@ -65,39 +63,48 @@ public sealed class Plugin : BaseUnityPlugin
 
     private static void ListLoaded(Encyclopedia __instance)
     {
-        // The game can load its list again. The aircraft is then still in it, or has to be entered again.
-        if (failed || !packsLoaded) return;
-        if (Encyclopedia.Lookup.TryGetValue(Widow.Key, out UnitDefinition listed))
-        {
-            if (listed == Built) return;
-            failed = true;
-            Log.LogWarning("Another mod already brings a YF-23. Remove one of the two; this one stays out.");
-            return;
-        }
-        if (Built == null && !Build()) return;
-        Register(__instance, Built);
+        book = __instance;
+        Enter();
     }
 
-    private static bool Build()
+    /// <summary>
+    /// Builds the aircraft and enters it in the game's list, once both the list and the packs are there. The game and Blueprinter
+    /// call this in the middle of their start-up, which an error would stop for good, so none may leave here.
+    /// </summary>
+    private static void Enter()
     {
+        if (failed || !packsLoaded || book == null) return;
         try
         {
-            var watch = Stopwatch.StartNew();
-            if (!Encyclopedia.Lookup.TryGetValue(Widow.IfritKey, out UnitDefinition found) || !(found is AircraftDefinition ifrit))
-                throw new InvalidOperationException("the KR-67 is not in the game's list");
-            Built = Widow.Build(ifrit, folder);
-            Log.LogInfo($"{Built.unitName} built in {watch.Elapsed.TotalMilliseconds:0} ms.");
-            return true;
+            // The game can load its list again. The aircraft is then still in it, or has to be entered again.
+            if (Encyclopedia.Lookup.TryGetValue(Widow.Key, out UnitDefinition listed))
+            {
+                if (listed == Built) return;
+                failed = true;
+                Log.LogWarning("Another mod already brings a YF-23. Remove one of the two; this one stays out.");
+                return;
+            }
+            if (Built == null) Built = Build();
+            Register(Built);
         }
         catch (Exception problem)
         {
             failed = true;
             Log.LogError($"No YF-23: {problem}");
-            return false;
         }
     }
 
-    private static void Register(Encyclopedia book, AircraftDefinition aircraft)
+    private static AircraftDefinition Build()
+    {
+        var watch = Stopwatch.StartNew();
+        if (!Encyclopedia.Lookup.TryGetValue(Widow.IfritKey, out UnitDefinition found) || !(found is AircraftDefinition ifrit))
+            throw new InvalidOperationException("the KR-67 is not in the game's list");
+        AircraftDefinition aircraft = Widow.Build(ifrit, folder);
+        Log.LogInfo($"{aircraft.unitName} built in {watch.Elapsed.TotalMilliseconds:0} ms.");
+        return aircraft;
+    }
+
+    private static void Register(AircraftDefinition aircraft)
     {
         aircraft.mass = Handling.EmptyMass;
         ((INetworkDefinition)aircraft).LookupIndex = book.IndexLookup.Count;

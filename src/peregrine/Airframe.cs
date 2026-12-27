@@ -28,15 +28,15 @@ internal sealed class Airframe
     private const string Canopy = "NX_Canopy_Frame", Screens = "dome";
 
     /// <summary>What our wings take the place of: the Huntsman's skin there, our own longer wing on it, and what is inside the flaps that
-    /// end earlier than they did.</summary>
+    /// end earlier than they did, and a seal between two of them that would show beside the hull's rounded corner.</summary>
     private static readonly Regex WingSkin = new Regex(
         @"^(NX_(Wing_(Root|Mid|Outer|LERX)|Elevon_(Inner|Outer|OuterUpper|OuterLower)|Slat_(Inner|Mid|Outer)|Tiperon)_[LR](_Mesh)?"
-        + @"|(CS_Elevon_Outer(Upper|Lower)|FOLD_Tiperon)_[LR] FR-88|NX_Elevon_\w+_CSTR|NX_Struct_Honey_Elevon_\w+)$");
+        + @"|(CS_Elevon_Outer(Upper|Lower)|FOLD_Tiperon)_[LR] FR-88|NX_Elevon_\w+_CSTR|NX_Struct_Honey_Elevon_\w+|NX_Seal_Wing_Mid_[LR])$");
 
     /// <summary>What else the Huntsman's wings are made of. It doesn't turn, so it can't be seen during a sweep.</summary>
     private static readonly Regex InsideWing = new Regex(
         @"^(NX_(Wing_(Root|Mid|Outer|LERX)|Slat_(Inner|Mid|Outer)|Tiperon)_[LR](_Mesh)?_(CAP|[CP]STRB?)|NX_(Wing|Elevon|Slat|Tiperon)_\w+_LOD1"
-        + @"|NX_Seal_Wing_\w+|NX_Struct_(Wing|Honey|Hyd)\w+)$");
+        + @"|NX_Seal_Wing_(Root|Outer)_[LR]|NX_Struct_(Wing|Honey|Hyd)\w+)$");
 
     /// <summary>These move by themselves while the wings are spread.</summary>
     private static readonly Regex Flap = new Regex("^(NX_(Elevon|Slat|Tiperon)|CS_Elevon|FOLD_Tiperon)_");

@@ -1,0 +1,216 @@
+// Runs the plugin on the game's real cockpit code outside the game, with stand-ins for Unity's materials.
+// run.sh stubs Unity's native calls first.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.Serialization;
+using System.Text;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using LegacyModCompat;
+using HarmonyLib;
+using UnityEngine;
+using Plugin = LegacyModCompat.Plugin;
+
+internal static class Check
+{
+    private const string InsideGlass = "Shader Graphs/canopy_int", OutsideGlass = "Shader Graphs/glass";
+    private static readonly Color Chicane = new Color(0.18f, 0.25f, 0.24f, 0.25f), White = new Color(1, 1, 1, 1);
+
+    private static int failures;
+
+    private static int Main(string[] args)
+    {
+        AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+        {
+            string file = Path.GetFullPath(Path.Combine("lib", new AssemblyName(e.Name).Name + ".dll"));
+            return File.Exists(file) ? Assembly.LoadFrom(file) : null;
+        };
+        Run(args[0]);
+        Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
+        return failures == 0 ? 0 : 1;
+    }
+
+    private static void That(bool ok, string what)
+    {
+        Console.WriteLine((ok ? "ok    " : "FAIL  ") + what);
+        if (!ok) failures++;
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Run(string resources)
+    {
+        // Some machines only have the game's code, not its big files.
+        byte[] assets = File.Exists(resources) ? File.ReadAllBytes(resources) : null;
+        if (assets == null) Console.WriteLine("NOT CHECKED: whether the game's shaders have what the repair copies, because " + resources + " is missing");
+        else foreach (string property in GlassRepair.Numbers.Concat(GlassRepair.SharedPictures).Append(GlassRepair.Colour).Append(InsideGlass))
+            That(assets.AsSpan().IndexOf(Encoding.ASCII.GetBytes(property)) >= 0, "the game's shaders have " + property);
+
+        Fakes.Install();
+        AccessTools.Field(typeof(Plugin), "Log").SetValue(null, new ManualLogSource("check"));
+        AccessTools.PropertySetter(typeof(BepInEx.Paths), "BepInExConfigPath").Invoke(null, new object[] { Path.GetFullPath("bepinex.cfg") });
+        Settings();
+        ConfigEntry<bool> hide = CanopyGlass.Hide;
+
+        Material donor = Fakes.Glass(InsideGlass, Chicane, 16f, "dirt");
+        AircraftDefinition definition = New<AircraftDefinition>();
+        definition.unitPrefab = Fakes.Model("AttackHelo1", donor);
+        Encyclopedia encyclopedia = New<Encyclopedia>();
+        encyclopedia.aircraft = new List<AircraftDefinition> { null, definition };
+        Fakes.Encyclopedia = encyclopedia;
+
+        Material foggy = Fakes.Glass(InsideGlass, White, 6f, null), clear = Fakes.Glass(InsideGlass, new Color(0.3f, 0.2f, 0.1f, 0.35f), 6f, null),
+            outside = Fakes.Glass(OutsideGlass, White, 6f, null), dirty = Fakes.Glass(InsideGlass, White, 6f, "own dirt");
+        // As in flight: the cockpit has been detached, so only the game's own list still leads to its renderers.
+        Renderer foggyPane = Fakes.Pane(foggy, null), clearPane = Fakes.Pane(clear), otherPane = Fakes.Pane(outside, dirty);
+        Aircraft aircraft = InCockpit(foggyPane, null, clearPane, otherPane);
+
+        aircraft.SetCockpitRenderers(false);
+        That(Fakes.Of(foggy).Colour == White, "nothing changes when the camera leaves a cockpit");
+        aircraft.SetCockpitRenderers(true);
+        That(Fakes.Of(foggy).Colour == Chicane, "foggy glass gets the Chicane's colour");
+        That(GlassRepair.Numbers.All(n => Fakes.Of(foggy).Numbers[n] == 16f), "and its numbers");
+        That(GlassRepair.SharedPictures.All(p => Fakes.Of(foggy).Pictures[p] == Fakes.Of(donor).Pictures[p]), "and the pictures it lacks");
+        That(GlassRepair.SharedPictures.All(p => Fakes.Of(dirty).Pictures[p] != Fakes.Of(donor).Pictures[p]), "pictures it has are kept");
+        That(Fakes.Of(clear).Colour.a == 0.35f && Fakes.Of(clear).Numbers["_PowerMin"] == 6f, "glass that is already clear is left alone");
+        That(Fakes.Of(outside).Colour == White, "so are other shaders");
+        That(Fakes.Of(donor).Colour == Chicane, "and the Chicane");
+        That(Fakes.Shown.Contains(foggyPane), "the glass is shown");
+
+        hide.Value = true;
+        aircraft.SetCockpitRenderers(true);
+        That(!Fakes.Shown.Contains(foggyPane) && !Fakes.Shown.Contains(otherPane), "the setting hides repaired glass");
+        That(Fakes.Shown.Contains(clearPane), "but no other");
+        hide.Value = false;
+        aircraft.SetCockpitRenderers(true);
+        That(Fakes.Shown.Contains(foggyPane), "and shows it again when switched off");
+
+        Material orphan = Fakes.Glass(InsideGlass, White, 6f, null);
+        encyclopedia.aircraft.Clear();
+        Renderer orphanPane = Fakes.Pane(orphan);
+        InCockpit(orphanPane).SetCockpitRenderers(true);
+        That(Fakes.Of(orphan).Colour == White && Fakes.Shown.Contains(orphanPane), "without the Chicane the cockpit still opens, unrepaired");
+    }
+
+    /// <summary>Installs the repair, with and without settings of the plugin that did it before.</summary>
+    private static void Settings()
+    {
+        var harmony = new Harmony("check");
+        Func<string, string, bool> start = (folder, before) =>
+        {
+            Directory.CreateDirectory(folder);
+            string old = Path.Combine(folder, "tanged123.cockpitglass.cfg");
+            if (before != null) File.WriteAllText(old, before);
+            harmony.UnpatchSelf();
+            CanopyGlass.Install(harmony, new ConfigFile(Path.GetFullPath(Path.Combine(folder, "tanged123.legacymodcompat.cfg")), false));
+            That(before == null || File.ReadAllText(old) == before, folder + ": the earlier plugin's file stays as it was");
+            return CanopyGlass.Hide.Value;
+        };
+        const string hidden = "[Glass]\n\nHide Repaired Glass = true\n";
+        That(start("changed", hidden), "a changed setting of the earlier plugin carries over");
+        CanopyGlass.Hide.Value = false;
+        That(!start("changed", hidden), "but only at the first start");
+        That(!start("unchanged", "[Glass]\n\nHide Repaired Glass = false\n"), "an unchanged one changes nothing");
+        That(!start("new", null), "without the earlier plugin the glass is shown");
+    }
+
+    private static Aircraft InCockpit(params Renderer[] cockpit)
+    {
+        Aircraft aircraft = New<Aircraft>();
+        AccessTools.Field(typeof(Aircraft), "cockpitRenderers").SetValue(aircraft, cockpit);
+        AccessTools.Field(typeof(Aircraft), "exteriorRenderers").SetValue(aircraft, new Renderer[0]);
+        return aircraft;
+    }
+
+    private static T New<T>() => (T)FormatterServices.GetUninitializedObject(typeof(T));
+
+    /// <summary>Keeps the values that Unity would hold natively.</summary>
+    private static class Fakes
+    {
+        internal sealed class Values
+        {
+            internal Shader Shader;
+            internal Color Colour;
+            internal readonly Dictionary<string, float> Numbers = new Dictionary<string, float>();
+            internal readonly Dictionary<string, Texture> Pictures = new Dictionary<string, Texture>();
+        }
+
+        private static readonly Dictionary<object, Values> Materials = new Dictionary<object, Values>(new ByReference());
+        private static readonly Dictionary<object, string> Names = new Dictionary<object, string>(new ByReference());
+        private static readonly Dictionary<object, Renderer[]> Models = new Dictionary<object, Renderer[]>(new ByReference());
+        private static readonly Dictionary<object, Material[]> Panes = new Dictionary<object, Material[]>(new ByReference());
+
+        internal static readonly HashSet<object> Shown = new HashSet<object>(new ByReference());
+
+        internal static Encyclopedia Encyclopedia;
+
+        internal static Values Of(Material material) => Materials[material];
+
+        internal static Material Glass(string shader, Color colour, float number, string picture)
+        {
+            var values = new Values { Shader = New<Shader>(), Colour = colour };
+            Names[values.Shader] = shader;
+            foreach (string name in GlassRepair.Numbers) values.Numbers[name] = number;
+            foreach (string name in GlassRepair.SharedPictures) values.Pictures[name] = picture == null ? null : New<Texture2D>();
+            Material material = New<Material>();
+            Materials[material] = values;
+            return material;
+        }
+
+        internal static GameObject Model(string name, params Material[] materials)
+        {
+            GameObject model = New<GameObject>();
+            Names[model] = name;
+            Models[model] = new[] { Pane(materials) };
+            return model;
+        }
+
+        internal static Renderer Pane(params Material[] materials)
+        {
+            Renderer pane = New<MeshRenderer>();
+            Panes[pane] = materials;
+            return pane;
+        }
+
+        internal static void Install()
+        {
+            typeof(GameObject).GetField("Fake").SetValue(null, (Func<object, Type, object>)((model, wanted) =>
+                wanted == typeof(Renderer[]) ? Models.TryGetValue(model, out Renderer[] renderers) ? renderers : new Renderer[0] : null));
+            var harmony = new Harmony("fakes");
+            Action<MethodInfo, string> Fake = (method, with) => harmony.Patch(method, new HarmonyMethod(typeof(Fakes), with));
+            Type m = typeof(Material);
+            Fake(AccessTools.PropertyGetter(typeof(Encyclopedia), "i"), nameof(TheEncyclopedia));
+            Fake(AccessTools.PropertyGetter(typeof(Renderer), "sharedMaterials"), nameof(SharedMaterials));
+            Fake(AccessTools.PropertySetter(typeof(Renderer), "enabled"), nameof(Enable));
+            Fake(AccessTools.PropertyGetter(typeof(UnityEngine.Object), "name"), nameof(Name));
+            Fake(AccessTools.PropertyGetter(m, "shader"), nameof(ShaderOf));
+            Fake(AccessTools.Method(m, "GetColor", new[] { typeof(string) }), nameof(GetColor));
+            Fake(AccessTools.Method(m, "SetColor", new[] { typeof(string), typeof(Color) }), nameof(SetColor));
+            Fake(AccessTools.Method(m, "GetFloat", new[] { typeof(string) }), nameof(GetFloat));
+            Fake(AccessTools.Method(m, "SetFloat", new[] { typeof(string), typeof(float) }), nameof(SetFloat));
+            Fake(AccessTools.Method(m, "GetTexture", new[] { typeof(string) }), nameof(GetTexture));
+            Fake(AccessTools.Method(m, "SetTexture", new[] { typeof(string), typeof(Texture) }), nameof(SetTexture));
+        }
+
+        private static bool TheEncyclopedia(ref Encyclopedia __result) { __result = Encyclopedia; return false; }
+        private static bool SharedMaterials(Renderer __instance, ref Material[] __result) { __result = Panes[__instance]; return false; }
+        private static bool Enable(Renderer __instance, bool value) { if (value) Shown.Add(__instance); else Shown.Remove(__instance); return false; }
+        private static bool Name(object __instance, ref string __result) { Names.TryGetValue(__instance, out __result); return false; }
+        private static bool ShaderOf(Material __instance, ref Shader __result) { __result = Of(__instance).Shader; return false; }
+        private static bool GetColor(Material __instance, ref Color __result) { __result = Of(__instance).Colour; return false; }
+        private static bool SetColor(Material __instance, Color value) { Of(__instance).Colour = value; return false; }
+        private static bool GetFloat(Material __instance, string name, ref float __result) { __result = Of(__instance).Numbers[name]; return false; }
+        private static bool SetFloat(Material __instance, string name, float value) { Of(__instance).Numbers[name] = value; return false; }
+        private static bool GetTexture(Material __instance, string name, ref Texture __result) { __result = Of(__instance).Pictures[name]; return false; }
+        private static bool SetTexture(Material __instance, string name, Texture value) { Of(__instance).Pictures[name] = value; return false; }
+
+        private sealed class ByReference : IEqualityComparer<object>
+        {
+            bool IEqualityComparer<object>.Equals(object a, object b) => ReferenceEquals(a, b);
+            int IEqualityComparer<object>.GetHashCode(object o) => RuntimeHelpers.GetHashCode(o);
+        }
+    }
+}

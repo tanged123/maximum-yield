@@ -8,7 +8,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 
 | Folder | What it is |
 | --- | --- |
-| `legacy-mod-compat` | Makes ShipPack, KR-33 and Kestrel work on 0.35 |
+| `legacy-mod-compat` | Makes ShipPack, KR-33, Kestrel and other mods built for 0.34 work on 0.35, and fogged canopies see-through ([details](legacy-mod-compat/README.md)) |
 | `macmillan-compat` | Lets Praetor, the Macmillan aircraft, the Poeing Pack's YAL-1 and the Jp.T Ground Units Pack load together |
 | `huntsman-fixes` | Fixes for the FR-80, with a note for its author |
 | `ka50-fixes` | Gives the Ka-50 the same stock and hangars as other helicopters, keeps the computer from launching it, stands it on its wheels in the hangar view, gives it a helicopter's sounds, and makes its textures smaller ([details](ka50-fixes/README.md)) |

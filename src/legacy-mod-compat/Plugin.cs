@@ -1,5 +1,6 @@
 using System;
 using BepInEx;
+using BepInEx.Bootstrap;
 using BepInEx.Logging;
 using Blueprinter;
 using HarmonyLib;
@@ -16,11 +17,14 @@ namespace LegacyModCompat
     /// <see cref="WarheadEffects"/> covers missiles of any mod that lack an explosion effect.
     /// <see cref="Lifeboats"/> keeps another mod's lifeboats to ships that sank.
     /// <see cref="DestroyedTurrets"/> stops destroyed turrets from choosing targets, for mods that add to that choice.
+    /// <see cref="CanopyGlass"/> clears canopies that 0.35 shows fogged from the pilot's seat, in aircraft of any mod.
     /// Repairs only touch fields that are still empty, and joints 0.35 reads differently, so an official 0.35 release of a
     /// mod is left alone.
     /// </summary>
-    [BepInPlugin(Guid, "Legacy Mod Compat", "1.3.0")]
+    [BepInPlugin(Guid, "Legacy Mod Compat", "1.4.0")]
     [BepInDependency("com.nikkorap.blueprinter")]
+    // Only for the order: an earlier plugin that does the same has to be there already when this one looks for it.
+    [BepInDependency(CanopyGlass.Before, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "tanged123.legacymodcompat";
@@ -56,6 +60,16 @@ namespace LegacyModCompat
             catch (Exception ex)
             {
                 Log.LogError($"Destroyed turrets of modded ships may still cause errors: {ex}");
+            }
+
+            try
+            {
+                if (Chainloader.PluginInfos.ContainsKey(CanopyGlass.Before)) Log.LogInfo("Cockpit Glass is still installed and clears the canopies");
+                else CanopyGlass.Install(new Harmony(Guid), Config);
+            }
+            catch (Exception ex)
+            {
+                Log.LogError($"Fogged canopies stay as their mods made them: {ex}");
             }
 
             Api.StateChanged += OnBlueprinterState;

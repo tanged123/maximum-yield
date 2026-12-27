@@ -12,7 +12,8 @@ request when you depart from one.
 ## Feel
 
 **F1. Nothing the game wouldn't have. [check]** A mod or plugin brings no extra keys, screen messages, menus or special steps.
-At most it has a plain setting.
+At most it has a plain setting. The one exception: a key for an aircraft's own system that the game has no key for, such as the
+SH-52's sonar.
 *Good:* the sharper Chicane is an on/off setting. *Bad:* a key to compare it with the original in flight.
 
 **F2. Ordinary weapons behave like the game's.** They use its aiming, guidance, flares and jamming. Only weapons whose behaviour is the
@@ -90,7 +91,8 @@ wait for nobody. Captions are top left. Lines don't repeat, and a spoken report 
 players wear. Weak ones are reworked in our own plugin.
 *Good:* round barrels and real wheels for Gunmageddon's guns. *Bad:* a missile in one flat colour beside a detailed jet.
 
-**L2. Detail follows role and age.** Stealth aircraft, superplanes and stealth missiles are smooth: no rivets, few thin and faint seams, nearly
+**L2. Detail follows role and age.** Superplanes, stealth missiles and every aircraft whose first ready-made loadout is Stealth
+([`ReadyJobs.cs`](../src/modpack-balance/ReadyJobs.cs)) are smooth: no rivets, few thin and faint seams, nearly
 even paint, few small stencils. Not blank either, or they look like plastic. Everything else keeps its lines and rivets. Cold War
 designs may look worn, modern ones cleaner, futuristic ones cleanest.
 *Good:* a smooth YF-23 beside a PB-22 that keeps its panel lines. *Bad:* dark seams and rivets all over a superplane.
@@ -140,7 +142,8 @@ numbers, except those listed in the README.
 ## Loadouts
 
 **W1. A proper arsenal for every armed unit. [check]** Enough weapons to choose from, and only ones that fit its nation, strength and role. Real
-jets carry their real weapons, and the game's own weapons stay available. No empty stations or empty first loadout.
+jets carry their real weapons, and the game's own weapons stay available. Only the F-4E and MiG-21K, cheap old jets of rank 1, go without
+the Scimitar and the heavy missiles, and nothing is offered that doesn't fit a bay. No empty stations or empty first loadout.
 *Good:* the F-16XL has real Sidewinders. *Bad:* 170 choices in one bay. [Loadout rules](../src/modpack-balance/README.md#loadouts)
 
 **W2. Super weapons stay with bombers and superplanes. [check]** Anti-submarine weapons stay with those who hunt submarines.
@@ -185,7 +188,8 @@ the mission loads.
 *Good:* a bomber's shapes are ready before it appears. *Bad:* a search for a menu twice a second.
 
 **P2. Memory is saved by compressing, not by loading late. [check]** Large pictures are compressed with a small loss. Load time and memory are
-measured with every group of mods.
+measured with every group of mods. A mod that adds more than 2 seconds of loading or 0.3 GB of memory is slimmed down, or the owner sees
+the cost first.
 *Good:* the F-4E's pictures went from 447 to 32 MB. *Bad:* textures that arrive after the aircraft does.
 
 **P3. A fault stays small.** Start-up code of a plugin catches its own errors, says so in the log and leaves the game's version in place. It
@@ -198,13 +202,3 @@ alone. After the next start, read the log before calling it done.
 
 **P5. Only our own work goes public. [check]** No other author's files, no names of people, no paths on somebody's PC.
 *Good:* the script that repaints a model. *Bad:* the repainted model. [Contributing](../CONTRIBUTING.md)
-
-## Not decided yet
-
-These have no rule. The line says what the pack does today.
-
-1. **The game's weapons on old jets.** W1 says they are always available, but the F-4E and MiG-21K go without the Scimitar and the heavy missiles.
-2. **Keys for an aircraft's own systems.** F1 allows none, but a few aircraft keep keys for something the game has no key for, such as the MiG-29's
-   infrared search and the SH-52's sonar.
-3. **Who counts as smooth.** L2 has no list. So far it was judged one aircraft at a time.
-4. **A budget for load time and memory.** P2 asks to measure, but sets no limit.

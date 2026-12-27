@@ -29,17 +29,18 @@ internal static class Skin
 
     internal static IEnumerable<string> Files => Pictures.Select(picture => picture.file);
 
-    /// <summary>The work while the first mission loads. Nothing changes until all pictures are there, because they only fit each other.</summary>
+    internal static bool Installed => Model != null;
+
+    /// <summary>What every J-36 is copied from.</summary>
+    private static GameObject Model =>
+        Encyclopedia.Lookup != null && Encyclopedia.Lookup.TryGetValue(AircraftKey, out UnitDefinition unit) ? unit.unitPrefab : null;
+
+    /// <summary>The work while the first mission after <see cref="Plugin.WhenModsAreIn"/> loads. Nothing changes until all pictures are there, because they only fit each other.</summary>
     internal static IEnumerable<bool> Steps(string folder)
     {
-        if (!Encyclopedia.Lookup.TryGetValue(AircraftKey, out UnitDefinition unit) || !(unit is AircraftDefinition definition) || !definition.unitPrefab)
-        {
-            Plugin.Log.LogInfo("No J-36 installed");
-            yield break;
-        }
         var ours = new Dictionary<string, Texture2D>();
         foreach (bool worked in Load(folder, ours)) yield return worked;
-        Plugin.Log.LogInfo($"J-36 skin: {Dress(definition.unitPrefab.GetComponentsInChildren<Renderer>(true).SelectMany(renderer => renderer.sharedMaterials), ours)} materials changed");
+        Plugin.Log.LogInfo($"J-36 skin: {Dress(Model.GetComponentsInChildren<Renderer>(true).SelectMany(renderer => renderer.sharedMaterials), ours)} materials changed");
         Ready = ours;
     }
 

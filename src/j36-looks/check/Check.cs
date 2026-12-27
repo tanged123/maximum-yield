@@ -9,6 +9,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using System.Threading;
+using Api = Blueprinter.Api;
 using HarmonyLib;
 using J36Looks;
 using MaximumYield.Shared;
@@ -58,6 +59,24 @@ internal static class Check
         catch (InvalidOperationException) { said = true; }
         That(said, "a changed mod is reported");
 
+        // The battle behind the main menu loads first, then Blueprinter adds the J-36 and says it is ready.
+        int begun = 0;
+        Encyclopedia.Lookup = new Dictionary<string, UnitDefinition>();
+        J36Looks.Plugin.WhenModsAreIn(() => { begun++; That(Skin.Installed, "the J-36 is there when the plugin looks for it"); });
+        That(begun == 0 && !Skin.Installed, "it doesn't look before Blueprinter is done");
+        Blueprinters(Api.State.ApplyingOps);
+        That(begun == 0, "nor while it is at work");
+        AircraftDefinition definition = New<AircraftDefinition>();
+        definition.unitPrefab = New<GameObject>();
+        Fakes.Alive(definition.unitPrefab);
+        Encyclopedia.Lookup["Eroge_J36_Yulong"] = definition;
+        Blueprinters(Api.State.Ready);
+        Blueprinters(Api.State.ApplyingOps);
+        Blueprinters(Api.State.Ready);
+        That(begun == 1, "it looks once");
+        J36Looks.Plugin.WhenModsAreIn(() => begun++);
+        That(begun == 2, "it looks at once if Blueprinter was done earlier");
+
         Skin.Install(new Harmony("check"));
         LiveryData early = Fakes.Livery(Colour);
         Texture2D theirs = early.Texture;
@@ -76,6 +95,8 @@ internal static class Check
         That(other.Texture == theirs, "a livery from elsewhere stays");
         That(AccessTools.Method(typeof(GameManager), nameof(GameManager.SetGameState)).GetParameters().Single().Name == "gameState", "the game still says when a mission starts to load");
     }
+
+    private static void Blueprinters(Api.State state) => AccessTools.Method(typeof(Api), "SetState").Invoke(null, new object[] { state });
 
     private static void Whole(string file)
     {
@@ -96,6 +117,9 @@ internal static class Check
         private static readonly Dictionary<object, string> names = new Dictionary<object, string>(new ByReference());
 
         internal static Dictionary<string, Texture> Of(Material material) => materials[material];
+
+        /// <summary>Unity calls an object null once its native half is gone, and these never had one.</summary>
+        internal static void Alive(UnityEngine.Object thing) => AccessTools.Field(typeof(UnityEngine.Object), "m_CachedPtr").SetValue(thing, new IntPtr(1));
 
         internal static Material Paint(params (string slot, string picture)[] worn)
         {

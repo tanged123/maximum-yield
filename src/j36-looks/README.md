@@ -9,12 +9,13 @@ A smoother skin for the J-36 Yulong, as a stealth aircraft has it. The mod's own
 
 ## How it works
 
-All skin materials of the J-36 share three pictures for relief, shade and gloss. While the first mission loads, the plugin puts its own in
-their place on the model that every J-36 is copied from. The mod's two liveries get theirs when an aircraft first wears one.
-Nothing is done per frame. The pictures are unpacked in the background and take 28 MB of graphics memory.
+All skin materials of the J-36 share three pictures for relief, shade and gloss. While your first mission loads, the plugin puts its own in
+their place on the model that every J-36 is copied from. It gets ready once Blueprinter has added the J-36: the battle behind the main menu
+loads earlier than that. The mod's two liveries get theirs when an aircraft first wears one. Nothing is done per frame. The pictures are
+unpacked in the background and take 28 MB of graphics memory.
 
-`BepInEx/LogOutput.log` says `J-36 skin: N materials changed`. If a file is missing or the mod has changed its materials, it says
-`The J-36 keeps its own skin` and the reason. Made for version 0.0.17 of the mod.
+`BepInEx/LogOutput.log` says `J-36 found` in the menu, and `J-36 skin: N materials changed` when a mission has loaded. If a file is missing
+or the mod has changed its materials, it says `The J-36 keeps its own skin` and the reason. Made for version 0.0.17 of the mod.
 
 ## Settings
 

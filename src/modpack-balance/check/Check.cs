@@ -216,6 +216,27 @@ static class Check
         sixfold.mountName = "YJ-20 ASBM x6";
         sixfold.ammo = 6;
 
+        // Copies of one weapon: the author's range, a pallet of the YJ-17 with a stale one, two lasers and the B-52J's JSOW.
+        var ranged = new Dictionary<Change, WeaponMount>();
+        foreach (Change c in BalanceTable.WeaponRange)
+        {
+            var missile = New<MissileDefinition>();
+            missile.jsonKey = c.Key;
+            ranged[c] = Rack(missile, 1f);
+            ranged[c].info.targetRequirements.maxRange = c.Shipped * 1000f;
+        }
+        WeaponMount mercatorLaser = Option("1.1MW Laser", rack: "laser_CargoJet1", missile: false), falconLaser = Option("Z.O.E. Tactical Laser System", rack: "ADF01_TLS", missile: false),
+            otherLaser = Option("120kw Laser", rack: "laser_EW1", missile: false);
+        mercatorLaser.info.targetRequirements.maxRange = 150000f;
+        falconLaser.info.targetRequirements.maxRange = otherLaser.info.targetRequirements.maxRange = 15000f;
+        MissileDefinition jsow = book.missiles.First(m => m.jsonKey == "B52_AGM154");
+        jsow.unitName = "AGM-154 JSOW";
+        WeaponMount ownJsow = Option("AGM-154 JSOW x6 (HSAB)", rack: "B52_AGM154_hsabx6", weapon: "AGM-154 JSOW"), sharedJsow = Option("AGM-154 JSOW x6", rack: "EWP_AGM154_x6", weapon: "AGM-154 JSOW");
+        ownJsow.info.targetRequirements.maxRange = 10000f;
+        sharedJsow.info.targetRequirements.maxRange = 105000f;
+        book.weaponMounts.AddRange(new[] { mercatorLaser, falconLaser, otherLaser, ownJsow, sharedJsow });
+        Same("Copies with other numbers are named", UnitStats.Copies(book).Any(line => line.StartsWith("AGM-154 JSOW (B52_AGM154_hsabx6") && line.Contains(" / EWP_AGM154_x6 ")), true);
+
         Start(folder);
         MethodInfo listLoaded = AccessTools.Method(typeof(Plugin), "ListLoaded");
         listLoaded.Invoke(null, new object[] { book });
@@ -239,6 +260,12 @@ static class Check
             WeaponMount rack = book.weaponMounts[Array.FindIndex(BalanceTable.WeaponPrice, x => x.Key == c.Key)];
             Same(c.Name + " blast", AccessTools.Field(typeof(Missile), "blastYield").GetValue(parts[rack.info.weaponPrefab][0]), c.Value);
         }
+        foreach (Change c in BalanceTable.WeaponRange) Same(c.Name + " range", ranged[c].info.targetRequirements.maxRange, c.Value * 1000f);
+        Same("Superplane laser", falconLaser.info.targetRequirements.maxRange, 150000f);
+        Same("Other laser", otherLaser.info.targetRequirements.maxRange, 15000f);
+        Same("Two JSOWs", string.Join("|", ownJsow.mountName, ownJsow.info.weaponName, jsow.unitName, sharedJsow.mountName, sharedJsow.info.weaponName),
+            "AGM-154A JSOW x6 (HSAB)|AGM-154A JSOW|AGM-154A JSOW|AGM-154 JSOW x6|AGM-154 JSOW");
+        Same("JSOW copies told apart", UnitStats.Copies(book).Any(line => line.Contains("JSOW")), false);
         foreach (string[] twins in new[] { new[] { "B52_GBU31", "dani_hugebomb2k_jdam" }, new[] { "B52_GBU38", "dani_largebomb500_jdam" },
             new[] { "r_27er", "Su35S_R27ER" }, new[] { "mig29_R73", "mig29smt_R73" }, new[] { "mig29smt_Kh31P", "Su35S_Kh31PD" } })
             Same("One price: " + twins[0], BalanceTable.WeaponPrice.First(c => c.Key == twins[0]).Value, BalanceTable.WeaponPrice.First(c => c.Key == twins[1]).Value);

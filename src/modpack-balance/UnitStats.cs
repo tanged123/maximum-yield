@@ -32,6 +32,8 @@ namespace ModpackBalance
                 var watch = Stopwatch.StartNew();
                 File.WriteAllLines(ReportFile, Lines(book));
                 Plugin.Log.LogInfo($"Unit numbers listed in {ReportFile}, took {watch.Elapsed.TotalMilliseconds:0.0} ms.");
+                string copies = string.Join("; ", Copies(book));
+                if (copies.Length > 0) Plugin.Log.LogInfo($"One name, different numbers: {copies}.");
             }
             catch (Exception ex)
             {
@@ -55,6 +57,18 @@ namespace ModpackBalance
             foreach (WeaponMount mount in book.weaponMounts ?? new List<WeaponMount>())
                 if (mount != null && mount.info != null && !string.IsNullOrEmpty(mount.info.weaponName) && weapons.Add(mount.info.weaponName))
                     yield return Weapon(mount.info);
+        }
+
+        /// <summary>Weapons that share a name but not their numbers. The list above shows only the first of them.</summary>
+        internal static IEnumerable<string> Copies(Encyclopedia book)
+        {
+            return (book.weaponMounts ?? new List<WeaponMount>())
+                .Where(mount => mount != null && mount.info != null && !string.IsNullOrEmpty(mount.info.weaponName))
+                .GroupBy(mount => mount.info.weaponName)
+                .Select(copies => (Name: copies.Key, Kinds: copies.GroupBy(mount => Weapon(mount.info)).ToArray()))
+                .Where(weapon => weapon.Kinds.Length > 1)
+                .Select(weapon => weapon.Name + " (" + string.Join(" / ", weapon.Kinds.Select(kind =>
+                    kind.First().jsonKey + " " + string.Join(" ", kind.Key.Split('\t').Skip(3)))) + ")");
         }
 
         /// <summary>One mod's broken unit must not cost the rest of the list.</summary>

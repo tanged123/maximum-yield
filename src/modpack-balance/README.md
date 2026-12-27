@@ -257,7 +257,18 @@ weapons most aircraft carry.
 B-52J and 925 on other jets, 385 for the 1000 lb and 200 for the 500 lb one. The B-52J's own JSOW stays cheaper than the
 shared one, 0.3M against 0.5M, because it is dropped from 10 km instead of 105.
 
-The names stay as their authors wrote them: loadouts, pictures and new models of other mods look weapons up by name.
+The names stay as their authors wrote them: loadouts, pictures and new models of other mods look weapons up by name. The
+B-52J's JSOW is the exception. It is a different weapon from the shared one, so it is now the AGM-154A JSOW.
+
+Copies of one weapon also have one range (`WeaponRange`, in km). The AI and the hangar go by it:
+
+| Weapon | Was | Now |
+| --- | --- | --- |
+| YJ-17, YJ-20A TNBM | 230 or 600, depending on the rack and the start | 230, which their pack sets itself |
+| AAM-I, ADMM Pod | none until a player looked at them in the hangar | 18.3 and 66.4, which their mod works out then |
+| Lasers of the CFA-44, ADF-01, ADF-11F and ADFX-02 | 15 or less until one was mounted, then 150 | 150, like the Mercator's laser that they copy |
+
+After a change, look for `One name, different numbers` in the log. It lists the weapons that still have copies with other numbers.
 
 ## Bastion
 

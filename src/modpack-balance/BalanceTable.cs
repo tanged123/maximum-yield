@@ -236,7 +236,7 @@ namespace ModpackBalance
             // No twin, but twice as heavy as the GBU-31 and made for bunkers, so it can't be the cheaper one.
             new Change("B52_GBU28", "GBU-28", 0.3f, 0.15f),
             // Less than the other JSOW's 0.5: it is dropped from 10 km, not 105.
-            new Change("B52_AGM154", "AGM-154 JSOW (B-52J)", 0.3f, 0.06f),
+            new Change("B52_AGM154", "AGM-154A JSOW", 0.3f, 0.06f),
             new Change("aim_9m_addon", "AIM-9M Sidewinder", 0.15f, 0.42f),
             new Change("aim_9x_sidewinder", "AIM-9X Sidewinder", 0.25f, 0.55f),
             new Change("aim_120d_amraam", "AIM-120D AMRAAM", 1.32f, 0.9f),
@@ -277,8 +277,23 @@ namespace ModpackBalance
             new Change("B52_GBU10", "GBU-10 Paveway II", 755f, 400f),
             new Change("dani_bigbomb1k_jdam", "GBU-32B JDAM (1000lb)", 385f, 468f),
             new Change("dani_largebomb500_jdam", "GBU-38/B JDAM (500lb)", 200f, 350f),
-            new Change("B52_AGM154", "AGM-154 JSOW (B-52J)", 242f, 80f),
+            new Change("B52_AGM154", "AGM-154A JSOW", 242f, 80f),
         };
+
+        /// <summary>
+        /// How far away the weapon may be fired, in km. The game's AI and hangar go by it. The YJ-17 and YJ-20A said 600 until
+        /// their pack had set 230, which a rack made too early never got. The last two said nothing until a player had looked
+        /// at them in the hangar, so AI pilots saw no use for them. Their number is the one that their mod works out then.
+        /// </summary>
+        internal static readonly Change[] WeaponRange =
+        {
+            new Change("YJ17", "YJ-17", 230f, 600f),
+            new Change("YJ20A_Missile", "YJ-20A TNBM", 230f, 600f),
+            new Change("CFA44_AAMI", "AAM-I", 18.3f, 0f),
+            new Change("CFA44_ADMM", "ADMM Pod", 66.4f, 0f),
+        };
+
+        internal static readonly HashSet<string> SuperplaneLasers = new HashSet<string> { "ADF01_TLS", "ADF11F_TLS", "ADFX02_TLS", "CFA44_TLS" };
 
         /// <summary>The Nemesis was 16 times as large on radar as an AShM-300, so ships saw it from twice as far away.</summary>
         internal static readonly Change[] WeaponRadarCrossSection =

@@ -63,7 +63,7 @@ namespace ModpackBalance
             {
                 "AIM-7M", "AIM-9B", "AIM-54C", "AIM-174B", "GBU-39 SDB", "GBU-53/B SDB II", "GBU-62 LJDAM-ER",
                 "GBU-64 JDAM-ER", "AGM-12C Bullpup", "AGM-62A Walleye II", "AGM-84H SLAM-ER", "AGM-88G AARGM-ER",
-                "AGM-122 Sidearm", "AGM-130A-12", "AGM-154 JSOW", "AGM-158 JASSM", "AIM-160X SACM", "AIM-9Z Sidewinder II",
+                "AGM-122 Sidearm", "AGM-130A-12", "AGM-154 JSOW", "AGM-154A JSOW", "AGM-158 JASSM", "AIM-160X SACM", "AIM-9Z Sidewinder II",
                 "HAAWC MK 54",
                 "Mk 82", "Mk 84", "CBU-87 CEM", "GBU-28", "GBU-31 JDAM", "GBU-38 JDAM", "AGM-158B JASSM-ER", "AGM-158C LRASM",
                 "ADM-160B MALD", "ADM-160C MALD-J", "Mk 62 Quickstrike", "Mk 65 Quickstrike", "AGM-86B ALCM", "B83", "AN/ASQ-153 Pave Spike", "BLU-27/B Napalm"
@@ -357,7 +357,7 @@ namespace ModpackBalance
             ["Su35S"] = "R-74M2, R-77-1, R-27ER, R-27ET, Kh-31PD, Kh-31AD, Kh-38MT, Kh-58UShK, Kh-59M, Kh-59MK, Kh-59MK2, Kh-69, Kh-69 Cluster, " +
                 "Grom-1, Grom-2, KAB-250LG, KAB-500Kr-M, KAB-500LG, UPAB-1500B",
             // One weapon for each job out of the 32 its mod offers per station.
-            ["B52J"] = "Mk 82, Mk 84, CBU-87 CEM, GBU-28, GBU-31 JDAM, GBU-38 JDAM, AGM-154 JSOW, AGM-158B JASSM-ER, AGM-158C LRASM, " +
+            ["B52J"] = "Mk 82, Mk 84, CBU-87 CEM, GBU-28, GBU-31 JDAM, GBU-38 JDAM, AGM-154A JSOW, AGM-158B JASSM-ER, AGM-158C LRASM, " +
                 "ADM-160B MALD, ADM-160C MALD-J, Mk 62 Quickstrike, Mk 65 Quickstrike, AGM-86B ALCM, B83",
             // Fictional, but its mod adds single real missiles below the wings that its bays do better.
             ["jp_bg280_bomber"] = "AGM-111 Nemesis, PAB-3000LR, PGM-400LR, AGM-158 JASSM",

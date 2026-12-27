@@ -1083,6 +1083,20 @@ static class Check
         };
         Same("Stealth", Planned(hidden, "Stealth"), "Stealth: 20mm x1, AAM-29 Scythe x2, MMR-S3 x1, -, -, -");
 
+        // The AC-75 takes the guns its line names, not the first of each bay.
+        Func<string, int, float, LoadoutPlanner.Option> bayGun = (name, rounds, mass) => Store(name, rounds, 1f, mass, LoadoutPlanner.Sort.Gun);
+        var gunship = new LoadoutPlanner.Craft
+        {
+            Price = 352f, Heavy = true, Payload = 90000f,
+            Stations = new[]
+            {
+                Place("Gun Bay / Fwd", 1, new int[0], bayGun("20 mm Rotary", 4500, 1765f), bayGun("25 mm Autocannon", 3000, 1750f), bayGun("30 mm Rotary", 2700, 1900f)),
+                Place("Gun Bay / Aft", 1, new int[0], bayGun("155 mm Railgun", 72, 9900f), bayGun("120 mm Howitzer", 120, 6510f)),
+                Place("Dorsal Mount", 1, new int[0], Store("AESA Radar", 1, 45f, 2000f, LoadoutPlanner.Sort.Radar))
+            }
+        };
+        Same("AC-75's guns", Planned(gunship, UnitTables.Wanted["JP_AC75"]).Split(';')[0], "Gunship: 30 mm Rotary x2700, 120 mm Howitzer x120, AESA Radar x1");
+
         // A loadout carries what its name says. Glide bombs are no cruise missiles, even where a bay offers nothing else.
         LoadoutPlanner.Option cruise = Store("ALM-C450", 30, 45f, 27000f), glide = Store("PAB-250LR", 200, 15f, 50000f), radar = Store("Kh-31P", 1, 0.7f, 600f);
         var carrier = new LoadoutPlanner.Craft

@@ -100,8 +100,8 @@ open = true
 [[exception]]
 rule = "N1"
 about = "weapon names"
-facts = "120 mm Howitzer  (40), 155 mm Guided Artillery  (30), 155 mm Railgun  (24), 20 mm Rotary  (1500), 25 mm Autocannon  (1000), 30 mm Rotary  (900), 35 mm Autocannon  (360), 57 mm Cannon  (180), 76 mm Guided Cannon  (100)"
-why = "The ship pack's guns have two spaces before the count of rounds."
+facts = "120 mm Howitzer  (120), 155 mm Guided Artillery  (90), 155 mm Railgun  (72), 20 mm Rotary  (4500), 25 mm Autocannon  (3000), 30 mm Rotary  (2700), 35 mm Autocannon  (1080)"
+why = "The AC-75's mod writes two spaces before the count of rounds."
 open = true
 
 [[exception]]

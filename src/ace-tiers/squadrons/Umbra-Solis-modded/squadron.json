@@ -11,6 +11,11 @@
   "introStyle": "unit",
   "introShots": "nose, silhouette, overhead",
   "formation": "diamond",
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
+  },
   "tier": 3,
   "aircraft": [
     "FS-41 Eclipse"

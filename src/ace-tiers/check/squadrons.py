@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 
 FOLDER = Path(__file__).resolve().parent.parent / "squadrons"
+# With the mod's own lines switched off, a pilot without these is silent at the moments that happen in every fight.
+EVERY_PILOT = {"evade", "snap", "splash", "wingmanDown"}
 HELD_BACK = ("nuclear", "duplicate", "outdated", "too strong", "not chosen")
 
 
@@ -43,6 +45,16 @@ def check(folder, squadron, arsenal):
         yield "two pilots share a callsign"
     if sum(member.get("lead", False) for member in members) != 1:
         yield "it needs exactly one leader"
+    pictures = [picture.strip() for picture in squadron.get("emblem", "").split(",")]
+    if not any((folder / picture).is_file() for picture in pictures):
+        yield "none of its emblem pictures is there"
+    if set(squadron.get("music", {})) != {"intro", "loop", "outro"}:
+        yield "it needs music for the intro, the fight and the end"
+    if squadron.get("radio", {}).get("fallback") is False:
+        for member in members:
+            needed = EVERY_PILOT if len(members) > 1 else EVERY_PILOT - {"wingmanDown"}
+            if missing := needed - set(member.get("lines", {})) - set(squadron["lines"]):
+                yield f"{member['callsign']} has nothing to say for {', '.join(sorted(missing))}"
     text = json.dumps(squadron)
     for word in re.findall(r'"(?:speaker|flying|lost|subject)": "([^"]+)"', text):
         if word[0].isupper() and word not in names and not word.endswith((" Control", " Command")):

@@ -17,11 +17,14 @@ internal static class Check
     private static readonly HashSet<object> Enabled = new HashSet<object>();
     private static readonly HashSet<object> Triggers = new HashSet<object>();
     private static readonly Dictionary<object, float[]> Limits = new Dictionary<object, float[]>(); // Force, torque.
+    private static readonly Dictionary<object, string> Names = new Dictionary<object, string>();
+    private static readonly Dictionary<object, Vector3> Positions = new Dictionary<object, Vector3>();
+    private static readonly Vector3 HullAt = new Vector3(1f, 2f, 3f);
     private static readonly List<string> Warnings = new List<string>();
     private static float speed;
     private static int failures;
 
-    // args: folders to load DLLs from, then the FS-41, F-35A and J-20 DLLs.
+    // args: folders to load DLLs from, then the FS-41, F-35A, J-20 and Eroge Naval Collection DLLs.
     private static int Main(string[] args)
     {
         string[] folders = args.Where(Directory.Exists).ToArray();
@@ -68,6 +71,7 @@ internal static class Check
         Plugin.StrongerJ36Gear = config.Bind("a", "d", true);
         Plugin.HoldJointsWhenFar = config.Bind("a", "e", true);
         Plugin.RestStowedHook = config.Bind("a", "g", true);
+        Plugin.LightsOnHull = config.Bind("a", "h", true);
         Plugin.LogGearBreaks = config.Bind("a", "c", true);
         FakeUnity();
         Plugin.Apply(new Harmony("check.fixes"), log);
@@ -95,6 +99,7 @@ internal static class Check
 
         CheckJoints();
         CheckJ20();
+        CheckLights();
 
         That(!InteriorOnAfterStart(), "F-35A seen from outside: interior off, so the nose gear and canopy show");
         Plugin.WholeF35Outside.Value = false;
@@ -148,6 +153,26 @@ internal static class Check
         That(!runs(), "J-20 far from the camera: the check waits, so it keeps its controls");
         held.Remove(jet);
         That(runs(), "J-20 near again: the check goes on");
+    }
+
+    private static void CheckLights()
+    {
+        Transform hull = NewPart("R91Damage"), other = NewPart("mast");
+        Transform[] lights = ShipLights.Places.Keys.Select(NewPart).ToArray();
+        ShipLights.Place(hull, lights.Skip(1).Append(other));
+        That(Positions.Count == 0, "Charles de Gaulle with a light missing: nothing moves");
+        ShipLights.Place(null, lights);
+        That(Positions.Count == 0, "Charles de Gaulle without the new hull: nothing moves");
+        ShipLights.Place(hull, lights.Append(other));
+        That(lights.All(l => Positions[l] == ShipLights.Places[l.name] + HullAt) && !Positions.ContainsKey(other),
+            "Charles de Gaulle: the four lights, and nothing else, move to their places on the hull");
+    }
+
+    private static Transform NewPart(string name)
+    {
+        var part = (Transform)FormatterServices.GetUninitializedObject(typeof(Transform));
+        Names[part] = name;
+        return part;
     }
 
     private static Joint NewJoint(float limit)
@@ -216,6 +241,8 @@ internal static class Check
         Fake(AccessTools.PropertyGetter(typeof(Component), "transform"), nameof(GetTransform));
         Fake(AccessTools.PropertyGetter(typeof(Transform), "root"), nameof(GetTransform));
         Fake(AccessTools.PropertyGetter(typeof(UnityEngine.Object), "name"), nameof(GetName));
+        Fake(AccessTools.Method(typeof(Transform), "TransformPoint", new[] { typeof(Vector3) }), nameof(GetPoint));
+        Fake(AccessTools.PropertySetter(typeof(Transform), "position"), nameof(SetPosition));
         Fake(AccessTools.PropertyGetter(typeof(Joint), "breakForce"), nameof(GetForce));
         Fake(AccessTools.PropertySetter(typeof(Joint), "breakForce"), nameof(SetForce));
         Fake(AccessTools.PropertyGetter(typeof(Joint), "breakTorque"), nameof(GetTorque));
@@ -229,7 +256,9 @@ internal static class Check
     private static bool SetEnabled(object __instance, bool value) { if (value) Enabled.Add(__instance); else Enabled.Remove(__instance); return false; }
     private static bool GetTrigger(object __instance, ref bool __result) { __result = Triggers.Contains(__instance); return false; }
     private static bool GetTransform(ref Transform __result) { __result = (Transform)FormatterServices.GetUninitializedObject(typeof(Transform)); return false; }
-    private static bool GetName(ref string __result) { __result = "fake"; return false; }
+    private static bool GetName(object __instance, ref string __result) { __result = Names.TryGetValue(__instance, out string name) ? name : "fake"; return false; }
+    private static bool GetPoint(Vector3 position, ref Vector3 __result) { __result = position + HullAt; return false; }
+    private static bool SetPosition(object __instance, Vector3 value) { Positions[__instance] = value; return false; }
     private static bool GetVelocity(ref Vector3 __result) { __result = new Vector3(0f, 0f, speed); return false; }
     private static bool GetForce(object __instance, ref float __result) { __result = Limits[__instance][0]; return false; }
     private static bool SetForce(object __instance, float value) { Limits[__instance][0] = value; return false; }

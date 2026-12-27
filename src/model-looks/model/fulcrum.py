@@ -38,7 +38,6 @@ def r73():
         c.band(.520, .022, SCARLET)
         c.band(-.760, .030, BROWN)
         for a in (0, 1):
-            c.text("Р-73", .30, S(a, 8), .040)
             c.panel(.965, S(a, 0), .16, .060, .008)
             c.lines(["ЗАВ. № 73-0418", "НЕ НАГРУЖАТЬ"], -.12, S(a, 6), .010)
         labels(c, S, ((.62, 12, "triangle"), (.02, -14, "label"), (-.45, 10, "cross"), (-.72, 0, "label"), (-1.10, 0, "panel")))
@@ -81,10 +80,9 @@ def r27(infrared):
         c.band(z(.32), .028, SCARLET)
         c.band(z(-.86), .040, BROWN)
         for a in (0, 1):
-            c.text("Р-27Т" if infrared else "Р-27Р", z(-.02), S(a, 10), .055)
             c.panel(z(1.25), S(a, 12), .17, .075, .010)
             if not infrared: c.panel(-.68, S(a, -14), .22, .080, .010)
-            c.lines(["ИЗД. 470-3" if infrared else "ИЗД. 470-1", "СЕРИЯ 04 № 1183"], -.56 if infrared else -.44, S(a, 14), .012)
+            c.lines(["СЕРИЯ 04 № 1183"], -.56 if infrared else -.44, S(a, 14), .012)
         labels(c, S, ((z(.58), 24, "triangle"), (z(.22), -12, "label"), (z(-.16), -16, "cross"), (-.60, -16, "label"), (z(-1.45), 0, "panel"))[:5 if infrared else 3])
         tube(c, m_end + .001, .088)
 
@@ -112,8 +110,7 @@ def r60():
         c.band(.56, .018, INK)
         c.band(-.50, .022, BROWN)
         for a in (0, 1):
-            c.text("Р-60М", .15, S(a, 8), .030)
-            c.lines(["ИЗД. 62М", "№ 60-2217"], -.10, S(a, 8), .009)
+            c.lines(["№ 60-2217"], -.10, S(a, 8), .009)
         labels(c, S, ((.48, 10, "triangle"), (-.28, -10, "label"), (-.72, 0, "cross")))
         tube(c, -1.0445, .044)
 
@@ -189,7 +186,6 @@ def paint_decoys(canvas):
     for z, b in ((.55, .04), (.20, 0), (-.62, .04)): c.seam(z, b, -1)
     for a in (1, 0):
         for k in range(8): c.panel(.08 - k * .085, side(a, 0), .060, .060, .004, "sunk")
-        c.text("АСО", .40, side(a, 6), .028)
         c.label(.28, side(a, 0), .045, .025)
     return c.finish(1.1, 1.2)
 
@@ -234,7 +230,6 @@ def tanks():
         c.band(.82, .035, SCARLET)
         for a in (0, 1):
             S = lambda up: side(a, up)
-            c.text("ПТБ-1500" if big else "ПТБ-1150", .02, S(12), .085)
             c.lines(["ТОПЛИВО Т-1  ТС-1", "НЕ СТАНОВИТЬСЯ"], -.02, S(-4), .024)
             c.panel(-.85, S(-8), .26, .18, .03)
             c.crossbox(.60, S(-16), .06)

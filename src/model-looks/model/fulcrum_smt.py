@@ -84,13 +84,12 @@ def r77():
         c.band(.68, .028, SCARLET)
         c.band(-.62, .034, BROWN)
         for a in (0, 1):
-            c.text("Р-77", .28, S(a, 12), .052)
             c.panel(.90, S(a, 0), .13, .070, .010)
-            c.lines(["ИЗД. 170-1", "СЕРИЯ 02 № 0771"], -.12, S(a, 14), .012)
+            c.lines(["СЕРИЯ 02 № 0771"], -.12, S(a, 14), .012)
         labels(c, S, ((.46, 14, "triangle"), (.06, -12, "label"), (-.42, -14, "cross"), (-.80, 14, "label"), (-1.30, 0, "panel")))
         tube(c, -1.799, .068)
 
-    return m, paint_missile("R-77", PALE, body, dict(strake=FIN), small=(.36, .36, .36)), {"missile": "MiG29_R77"}
+    return m, paint_missile("R-77", PALE, body, dict(strake=FIN), small=(.36, .36, .36), age="modern"), {"missile": "MiG29_R77"}
 
 
 def kh29():
@@ -114,10 +113,9 @@ def kh29():
         c.band(.62, .030, SCARLET)
         c.band(-.62, .045, BROWN)
         for a in (0, 1):
-            c.text("Х-29Л", .36, S(a, 14), .070)
             c.panel(1.44, S(a, 0), .16, .10, .012)
             c.panel(-.32, S(a, -12), .26, .13, .015)
-            c.lines(["ИЗД. 63", "ЗАВ. № 29-1406", "НЕ НАГРУЖАТЬ"], -.12, S(a, 18), .016)
+            c.lines(["ЗАВ. № 29-1406", "НЕ НАГРУЖАТЬ"], -.12, S(a, 18), .016)
         labels(c, S, ((.50, -16, "triangle"), (.24, -16, "label"), (-.50, 20, "cross"), (-1.05, 0, "label"), (-1.40, 0, "panel")))
         tube(c, -1.949, .118)
 
@@ -147,7 +145,6 @@ def kh31():
         c.band(.84, .030, SCARLET)
         c.band(-1.60, .045, BROWN)
         for a in (0, 1):
-            c.text("Х-31П", 1.15, S(a, 0), .060)
             c.panel(.72, S(a, 26), .14, .10, .012)
         labels(c, S, ((1.50, 0, "triangle"), (.90, -24, "label"), (.48, 30, "cross"), (-1.20, 40, "label")))
         tube(c, -2.349, .124)
@@ -188,7 +185,6 @@ def kab500():
         c.band(.74, .040, YELLOW)
         c.band(-.78, .035, BROWN)
         for a in (0, 1):
-            c.text("КАБ-500Л", .30, S(a, 14), .066, (.86, .86, .82))
             c.panel(1.00, S(a, 0), .13, .09, .012)
             c.panel(-1.20, S(a, 0), .15, .09, .012)
             c.lines(["МАССА 525 КГ", "ПАРТИЯ 11-88"], -.26, S(a, 16), .020, (.80, .80, .76))

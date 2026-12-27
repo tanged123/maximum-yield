@@ -24,14 +24,17 @@ changes in a mod's next version simply keeps its own look. The file is read and 
 - The wheels are our own, with one sheet of 1024 x 1024 in two greens. All of it takes about 4 MB of graphics memory.
 - The MiG-29's weapons are wholly our own and take 260 to 2,000 triangles each. Six sheets take about 24 MB of graphics memory.
 - The MiG-29SMT's take 390 to 2,700 triangles each. Five sheets take about 21 MB.
-- The B-52J's take 1,200 to 2,100 triangles each, about 45 MB for 17 sheets. Weapons that share an old model share the new one, so
-  their lettering names no variant. Part of the shade is in the colour, because the mod's paint has no picture of ours for it.
+- The B-52J's take 1,200 to 2,100 triangles each, about 45 MB for 17 sheets. Weapons that share an old model share the new one.
+  The AGM-158, AGM-129, AGM-181 and ADM-160 are stealthy, so they have smooth skins with hardly visible seams. Part of the shade is in the colour, because the mod's paint has no picture of ours for it.
 - The Destrier's large turret takes 6,900 triangles with its guns, up from 1,500, and the small one 3,900, up from 700. Two sheets take
   about 17 MB. The turrets keep the game's ship material, so they still show damage. Its shapes for a distance are the mod's.
 
 `BepInEx/LogOutput.log` says `Gunmageddon: N of 115 new models in M places`. Without the Expansion N is smaller.
 For the MiG-29 it says `MiG-29: 14 of 14 new models in M places`, for the MiG-29SMT `MiG-29SMT: 8 of 8 new models in M places`, for the B-52J `B-52J: 31 of 31 new models in M places`,
 and for the Destrier `1509 Ship Pack: 7 of 7 new models in M places`.
+
+No weapon has its name painted on, only small lot numbers and warnings. The tools in `../eroge-weapon-looks/model/forge.py` say how much
+detail stealthy, old, modern and new weapons get.
 
 ## Settings
 

@@ -23,20 +23,20 @@ def nozzle(end, radius, mouth, depth=.12):
     return [(end, radius), "hard", (end, mouth), "hard", (end + depth, mouth * .62), "hard", (end + depth, .001)]
 
 
-def paint_missile(name, base, body, fins, glass=None, small=GREY):
-    """A painter: body(c, S) adds what is special, S(a, up) being the angle a little above the middle of the left (1) or right (0) side."""
+def paint_missile(name, base, body, fins, small=GREY, **skin):
+    """A painter, skin being stealth=True or an age for the canvas: body(c, S) adds what is special, S(a, up) being the angle a little above the middle of the left (1) or right (0) side."""
 
     def paint(island, canvas):
         if island.kind == "fin":
-            c = canvas(base=fins.get(island.name, base), smooth=.45)
+            c = canvas(base=fins.get(island.name, base), smooth=.45, **skin)
             c.finedge(k=1.2)
-            if island.w > .3: c.panel(np.mean(c.Z[c.h // 2]), island.h * .35 + c.A.min(), island.w * .3, island.h * .22, .006)
+            if island.w > .3 and not skin: c.panel(np.mean(c.Z[c.h // 2]), island.h * .35 + c.A.min(), island.w * .3, island.h * .22, .006)
             return c.finish(1.2, 1.1)
         if island.name != "body":
             c = canvas(base=small, smooth=.45)
             c.wear += .25
             return c.finish(1.2)
-        c = canvas(base=base, smooth=.5)
+        c = canvas(base=base, smooth=.5, **skin)
         body(c, side)
         return c.finish(.8, 1.1)
 

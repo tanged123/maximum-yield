@@ -47,16 +47,13 @@ def dome(z0, z1, r, n=8, blunt=.001):
 def closed(end, r): return ["hard", (end, r * .55), "hard", (end + .03, r * .5), "hard", (end + .03, .001)]
 
 
-def bomb(base, body, fin=None, small=GREY):
-    return paint_missile("", base, body, {name: fin or base for name in ("tail", "canard", "wing", "strake")}, small=small)
+def bomb(base, body, fin=None, small=GREY, **skin):
+    return paint_missile("", base, body, {name: fin or base for name in ("tail", "canard", "wing", "strake")}, small=small, **skin)
 
 
-def marks(c, S, big, size, z, lines, up=8, ink=INK):
-    """A name on both sides, with its middle at z, and small print behind it."""
-    small = max(size * .30, .010)
-    for a in (0, 1):
-        wide = c.text(big, z, S(a, up), size, ink)
-        if lines: c.lines(lines, z - wide / 2 - small * (max(map(len, lines)) * .58 + 2.5), S(a, up), small, ink)
+def lot(c, S, z, lines, size=.014, up=8):
+    """The filling and lot number of a bomb, small, on both sides."""
+    for a in (0, 1): c.lines(lines, z, S(a, up), size, STENCIL)
 
 
 def general_purpose(old):
@@ -76,7 +73,7 @@ def general_purpose(old):
         c.zone(-.601, -9, DRAB)
         seams(c, ((1.02, 0), (-.601, .05), (-1.02, 0)))
         c.band(.80, .055)
-        marks(c, S, "TRITONAL", .036, .30, ["BOMB GP  LOT 04-H", "NET EXPL WT"], ink=STENCIL)
+        lot(c, S, .30, ["TRITONAL", "LOT 04-H"])
         labels(c, S, ((.60, 12, "label"), (-.34, -8, "cross"), (-.48, 8, "triangle"), (-.80, 0, "panel")))
         c.panel(0, 90, .09, .07, .03, "plate")
         inside(c, -1.105)
@@ -96,7 +93,7 @@ def bottom_mine(old):
         c.zone(-.872, -9, BARE, .5, .6)
         seams(c, ((1.18, .06), (.55, .07), (-.45, .07), (-.80, .05), (-1.10, .05)))
         c.band(.86, .07)
-        marks(c, S, "MINE", .085, .22, ["BOTTOM  INFLUENCE", "MK 71 TDD", "LOT 11-B"], ink=STENCIL)
+        lot(c, S, .22, ["LOT 11-B"], .022)
         labels(c, S, ((.70, 6, "label"), (-.60, 8, "triangle"), (-.62, -10, "cross")))
         for a in (0, 1): c.panel(.40, S(a, -20), .22, .14, .03)
         for z in (.70, -.62): c.panel(z, 270, .20, .20, .10, "plate")
@@ -119,7 +116,7 @@ def m117(old):
         c.zone(-.601, -9, DRAB)
         seams(c, ((-.601, .06), (.98, 0)))
         c.band(.70, .06)
-        marks(c, S, "BOMB GP 750", .040, .22, ["M117  TRITONAL", "LOT 68-02"], ink=STENCIL)
+        lot(c, S, .22, ["TRITONAL", "LOT 68-02"])
         labels(c, S, ((.52, -16, "label"), (-.34, 6, "triangle"), (-.46, -8, "cross")))
         inside(c, -1.075)
 
@@ -155,7 +152,7 @@ def dispenser(old):
         seams(c, ((1.02, 0), (.72, .06), (-.76, .05), (-1.06, 0)))
         if front:
             c.band(.80, .055)
-            marks(c, S, "CLUSTER", .040, .46, ["DISPENSER AND BOMB", "SUU-66/B  LOT 02"], 16, STENCIL)
+            lot(c, S, .46, ["LOT 02"], up=16)
             labels(c, S, ((.60, -14, "label"), (.12, -14, "cross")))
             c.panel(.95, 90, .10, .07, .02)
         else:
@@ -184,16 +181,15 @@ def jdam(old):
         seams(c, ((1.08, 0), (-.571, .05), (-.88, .045), (-1.10, 0)))
         c.band(.86, .05)
         for a in (0, 1):
-            c.text("GUIDED BOMB", .54, S(a, 24), .024, STENCIL)
             c.panel(-.72, S(a, 0), .13, .06, .01)
         labels(c, S, ((.66, 6, "label"), (-.46, 24, "triangle"), (-.46, -20, "cross"), (-1.0, 0, "label")))
         c.panel(-.74, 90, .12, .05, .02, "plate", LIGHT)
         inside(c, -1.19)
 
-    return m, bomb(OLIVE, body, HULL, BARE)
+    return m, bomb(OLIVE, body, HULL, BARE, age="modern")
 
 
-def silver(name, ends, body, tail, lug, finset, warn, size):
+def silver(name, ends, body, tail, lug, finset):
     """The nuclear bombs: bare metal grey, a dark nose and few words."""
     m = Model()
     st = rounds([*body, "hard", (tail[0][0] - .002, tail[0][1] - .004), *tail[1:], *closed(-ends, tail[-1][1])], 7)
@@ -205,7 +201,6 @@ def silver(name, ends, body, tail, lug, finset, warn, size):
         c.zone(body[-3][0] + (ends - body[-3][0]) * (.32 if ends < 1.9 else .72), 9, (.24, .245, .25), .4)
         seams(c, ((body[-3][0] - .04, .07), (body[-2][0] - .30, 0), (tail[0][0] - .001, .06), (body[-3][0] * .4, .07)))
         c.band(body[-3][0] - .14, .035, SCARLET)
-        marks(c, S, warn, size, body[-3][0] * .4 - .15 - size * 2, ["HANDLE", "WITH CARE"])
         labels(c, S, ((body[-3][0] - .28, 4, "label"), (tail[0][0] + .22, 8, "triangle"), (tail[0][0] + .20, -10, "cross")))
         for a in (0, 1): c.panel(tail[0][0] + .44, S(a, -4), .20, .10, .02)
         c.panel(.55, 90, .16, .10, .02)
@@ -217,18 +212,18 @@ def silver(name, ends, body, tail, lug, finset, warn, size):
 def b83(old):
     front = [(1.835, .001), (1.832, .046), (1.79, .092), (1.73, .135), (1.63, .168), (1.53, .190), (1.43, .205), (1.33, .217), (1.23, .224), (1.13, .229), (1.03, .230), (0, .230), (-1.32, .230)]
     return silver("B83", 1.835, front, [(-1.32, .230), (-1.45, .225), (-1.58, .210), (-1.71, .187), (-1.834, .161)], (.267, .22, (.175, -.175)),
-                  ([(.15, -1.34, -1.83, .018), (.28, -1.50, -1.82, .012), (.361, -1.60, -1.81, .006)], CROSS), "B83", .075)
+                  ([(.15, -1.34, -1.83, .018), (.28, -1.50, -1.82, .012), (.361, -1.60, -1.81, .006)], CROSS))
 
 
 def b61(old):
     front = [(1.79, .001), (1.788, .033), (1.74, .066), (1.66, .097), (1.52, .120), (1.39, .136), (1.25, .147), (1.12, .155), (.98, .161), (.85, .164), (.72, .165), (0, .165), (-1.36, .165)]
     return silver("B61", 1.79, front, [(-1.36, .165), (-1.47, .162), (-1.57, .153), (-1.68, .140), (-1.789, .124)], (.203, .155, (.175, -.175)),
-                  ([(.11, -1.37, -1.79, .014), (.22, -1.50, -1.785, .010), (.294, -1.60, -1.78, .005)], CROSS), "B61", .060)
+                  ([(.11, -1.37, -1.79, .014), (.22, -1.50, -1.785, .010), (.294, -1.60, -1.78, .005)], CROSS))
 
 
 def b53(old):
     return silver("B53", 1.905, [*dome(1.43, 1.905, .635, 11)[:-1], (1.43, .635), (.10, .635), (-1.22, .635)], [(-1.22, .635), (-1.45, .600), (-1.70, .548), (-1.904, .495)],
-                  (.672, .61, (.385, -.385)), ([(.48, -1.36, -1.90, .030), (.62, -1.46, -1.89, .022), (.741, -1.55, -1.88, .010)], CROSS), "B53", .16)
+                  (.672, .61, (.385, -.385)), ([(.48, -1.36, -1.90, .030), (.62, -1.46, -1.89, .022), (.741, -1.55, -1.88, .010)], CROSS))
 
 
 def paveway(old):
@@ -261,7 +256,7 @@ def paveway(old):
         c.zone(-z + .305, -9, HULL, .45)
         seams(c, ((z - .20, .06), (-z + .305, .055), (.0 if not long else 1.2, 0), (-z + .10, 0)))
         c.band(z - .32, .06)
-        marks(c, S, "LASER GUIDED", .055 if not long else .045, .95 if not long else 1.45, ["BOMB PENETRATOR", "LOT 91-G"], ink=STENCIL)
+        lot(c, S, .95 if not long else 1.45, ["LOT 91-G"], .018)
         labels(c, S, ((z - .55, -14, "label"), (-.55, 12, "triangle"), (-.75, -10, "cross"), (-1.05, 4, "label")))
         inside(c, -z)
 
@@ -300,7 +295,6 @@ def agm142(old):
         seams(c, ((2.20, .05), (1.66, .07), (1.15, .07), (-1.02, .07), (-1.90, .07), (-2.30, 0)))
         c.band(1.52, .06)
         c.band(-1.30, .06, BROWN)
-        marks(c, S, "HAVE NAP", .085, 1.36 - .45, ["MISSILE GUIDED", "AIR TO GROUND"], 20)
         labels(c, S, ((1.85, 10, "label"), (1.40, -14, "triangle"), (-1.15, 12, "label"), (-1.55, 8, "cross"), (-1.72, -10, "triangle")))
         for a in (0, 1):
             c.panel(1.90, S(a, -12), .24, .12, .02)
@@ -324,7 +318,6 @@ def agm69(old):
         seams(c, ((1.86, .06), (1.20, .07), (-1.55, .07), (-2.12, .05)))
         c.band(1.42, .05)
         c.band(-1.36, .05, BROWN)
-        marks(c, S, "SRAM", .080, .72, ["WARNING ROCKET MOTOR", "DO NOT LIFT HERE"])
         labels(c, S, ((1.55, 4, "label"), (1.02, -10, "triangle"), (-.62, 8, "label"), (-1.15, -8, "cross"), (-1.75, 4, "panel")))
         for a in (0, 1): c.panel(1.05, S(a, 14), .22, .10, .02)
         c.long(270, 1.10, -1.45)
@@ -350,7 +343,6 @@ def agm84(old):
         seams(c, ((1.40, .05), (1.02, .055), (.60, .055), (-.32, .055), (-1.02, .055), (-1.50, .055), (-1.76, 0)))
         c.band(.78, .045)
         c.band(-1.32, .045, BROWN)
-        marks(c, S, "HARPOON", .050, .54, ["ANTISHIP MISSILE", "INERT WHEN SAFE"], 22)
         labels(c, S, ((1.22, 6, "label"), (.70, -18, "triangle"), (-.55, 14, "label"), (-.72, 20, "cross"), (-1.10, 16, "triangle")))
         for a in (0, 1): c.panel(-.62, S(a, -2), .22, .09, .015)
         c.panel(1.20, 90, .16, .09, .02)
@@ -360,7 +352,7 @@ def agm84(old):
     return m, darkened(painter, inlet=HULL)
 
 
-def darkened(painter, **boxes):
+def darkened(painter, stealth=False, **boxes):
     """Paints an inlet's box in the colour given and the hole at its front black."""
 
     def paint(island, canvas):
@@ -368,7 +360,7 @@ def darkened(painter, **boxes):
             c = canvas(base=VOID, smooth=.2)
             return c
         if island.name not in boxes: return painter(island, canvas)
-        c = canvas(base=boxes[island.name], smooth=.45)
+        c = canvas(base=boxes[island.name], smooth=.45, stealth=stealth)
         z0, z1 = c.Z.min(), c.Z.max()
         seams(c, ((z1 - .05, .04), ((z0 + z1) / 2, .04)))
         return c.finish(1.1, 1.2)
@@ -411,8 +403,8 @@ def stealth(name, old, stations, point, wings, tail, inlet, middle, body_paint, 
     share = None
     x, z0, z1 = slot
     for s in (1, -1): share = m.loft(name + " folded", [box(z1, .006, .012, -.012, .003, s * x), box(z0, .006, .012, -.012, .003, s * x)], "hole", share=share, plain=True)
-    painter = paint_missile("", colours[0], body_paint, dict(wing=colours[1], tail=colours[1]), small=BARE)
-    return m, darkened(painter, inlet=colours[1])
+    painter = paint_missile("", colours[0], body_paint, dict(wing=colours[1], tail=colours[1]), small=BARE, stealth=True)
+    return m, darkened(painter, True, inlet=colours[1])
 
 
 def agm129(old):
@@ -421,14 +413,9 @@ def agm129(old):
 
     def body(c, S):
         c.zone(2.60, 9, (.30, .31, .32), .40)
-        seams(c, ((2.60, .07), (1.75, .08), (.85, .08), (-.55, .08), (-1.95, .08), (-2.70, .07)))
-        marks(c, S, "CRUISE MISSILE", .060, 1.30, ["ADVANCED  UNIT 07", "NO STEP"], 14)
-        labels(c, S, ((2.20, 10, "label"), (.20, 12, "label"), (-.90, 14, "cross"), (-1.15, 14, "triangle"), (-2.30, 10, "label")))
-        for a in (0, 1):
-            c.panel(2.10, S(a, 26), .30, .16, .02)
-            c.panel(-1.40, S(a, 22), .40, .18, .02)
-        for z in (1.35, .20, -1.10, -2.30): c.panel(z, 90, .42, .20, .03)
-        for z in (1.40, .60): c.panel(z, 270, .50, .24, .03)
+        seams(c, ((2.60, 0), (.85, 0), (-.55, 0), (-2.70, 0)))
+        labels(c, S, ((2.20, 10, "label"),))
+        c.panel(.60, 270, .50, .24, .03)
         inside(c, -3.172)
 
     return stealth("AGM129", old, st, nose(3.174, -.072), [(.33, .62, -.27, .036), (.60, .74, -.10, .030), (1.10, .95, .32, .020), (1.55, 1.15, .68, .008)],
@@ -442,14 +429,9 @@ def agm181(old):
 
     def body(c, S):
         c.zone(2.50, 9, (.18, .185, .195), .38)
-        seams(c, ((2.50, .07), (1.65, .08), (.72, .08), (-.62, .08), (-2.05, .08), (-2.68, .07)))
-        marks(c, S, "LRSO", .080, 1.20, ["LONG RANGE STANDOFF", "NO STEP"], 14)
-        labels(c, S, ((2.10, 10, "label"), (.20, 12, "label"), (-.90, 14, "cross"), (-1.15, 14, "triangle"), (-2.30, 10, "label")))
-        for a in (0, 1):
-            c.panel(2.00, S(a, 24), .30, .15, .02)
-            c.panel(-1.40, S(a, 20), .40, .16, .02)
-        for z in (1.35, .20, -.55): c.panel(z, 90, .42, .20, .03)
-        for z in (1.40, .20, -1.30): c.panel(z, 270, .50, .24, .03)
+        seams(c, ((2.50, 0), (.72, 0), (-.62, 0), (-2.68, 0)))
+        labels(c, S, ((2.10, 10, "label"),))
+        c.panel(.20, 270, .50, .24, .03)
         inside(c, -3.148)
 
     return stealth("AGM181", old, st, nose(3.15, -.062), [(.35, .42, -.50, .036), (.70, .24, -.56, .026), (1.40, -.20, -.69, .008)],
@@ -463,12 +445,9 @@ def adm160(old):
 
     def body(c, S):
         c.zone(1.10, 9, (.36, .37, .38), .4)
-        seams(c, ((1.10, .045), (.62, .05), (-.10, .05), (-.62, .05), (-1.10, .045)))
+        seams(c, ((1.10, 0), (-.10, 0), (-1.10, 0)))
         c.band(.76, .03, (.72, .36, .10))
-        marks(c, S, "DECOY", .036, .46, ["MALD", "SERIAL 0417"], 10)
-        labels(c, S, ((.92, 6, "label"), (-.30, 8, "cross"), (-.42, 8, "triangle"), (-.78, 6, "label")))
-        for z in (.40, -.36): c.panel(z, 90, .20, .09, .015)
-        c.panel(.30, 270, .24, .10, .015)
+        labels(c, S, ((.92, 6, "label"),))
         inside(c, -1.424)
 
     return stealth("ADM160", old, st, nose(1.426, -.032), [(.13, .36, .06, .020), (.45, .28, .06, .014), (.85, .20, .05, .005)],
@@ -492,12 +471,8 @@ def jassm(old):
 
     def paint(island, canvas):
         if island.name not in ("sweep", "fin"): return painter(island, canvas)
-        c = canvas(base=(.36, .375, .395), smooth=.46)
+        c = canvas(base=(.36, .375, .395), smooth=.46, stealth=True)
         c.finedge()
-        if island.name == "fin": c.panel(-1.92, .33, .22, .12, .01)
-        else:
-            c.text("NO STEP", -.10, .62, .030, INK, .6)
-            for a in (.45, .95): c.panel(.10 - a * .55, a, .16, .10, .01)
         return c.finish()
 
     return m, paint
@@ -534,8 +509,8 @@ def agm86(old):
         c.zone(-3.02, -9, BARE, .5, .6)
         seams(c, ((2.86, .06), (2.05, .08), (1.30, .08), (.45, .08), (-.55, .08), (-1.40, .08), (-2.20, .08), (-2.78, .07)))
         c.band(1.72, .05)
-        if c.Z.max() > 2: marks(c, S, "CRUISE", .085, 1.62 - .12, [], 6)
-        if -1 < c.Z.mean() < 1: marks(c, S, "NO STEP", .050, .10, ["AIR LAUNCHED CRUISE MISSILE", "LIFT AT FRAMES ONLY"], 14)
+        if -1 < c.Z.mean() < 1:
+            for a in (0, 1): c.text("NO STEP", .10, S(a, 14), .030, k=.7)
         labels(c, S, ((2.45, 4, "label"), (1.15, 12, "triangle"), (.70, 16, "label"), (-.80, 14, "cross"), (-1.20, 10, "triangle"), (-1.85, 8, "label"), (-2.45, 0, "label")))
         for a in (0, 1):
             c.panel(2.30, S(a, 2), .30, .20, .02)

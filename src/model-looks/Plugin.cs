@@ -11,7 +11,7 @@ using HarmonyLib;
 namespace ModelLooks;
 
 /// <summary>Finer shapes and paint for the weakest models of several mods. The mods' own files aren't touched.</summary>
-[BepInPlugin(Guid, "Model Looks", "1.4.0")]
+[BepInPlugin(Guid, "Model Looks", "1.5.0")]
 [BepInDependency(BlueprinterGuid)]
 public sealed class Plugin : BaseUnityPlugin
 {

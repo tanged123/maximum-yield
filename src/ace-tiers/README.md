@@ -122,4 +122,4 @@ dotnet run --project src/ace-tiers/check/rules
 aircraft, stations and weapons too.
 
 `check/game/run.sh <game folder>` runs the built plugin against the installed NO Aces High, with Unity replaced by
-stand-ins, and has the mod read our squadron files. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.
+stand-ins, lets the mod itself decide whether an attacker leaves, and has it read our squadron files. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.

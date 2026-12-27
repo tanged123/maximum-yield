@@ -10,6 +10,7 @@ without removing anything. Each part has a switch in `BepInEx/config/tanged123.l
 | Shrink J-20 Textures | The J-20's damage textures are saved uncompressed and with a second copy for scripts that nothing reads. | 1.2 GB |
 | Stream Pack Textures | Unity can load a texture only as sharp as the cameras can show it, but only if its author ticked a box, and hardly any mod does. This ticks it for every Blueprinter pack, new ones included. | 4 GB, measured |
 | Lighter F-4E | The F-4E Phantom II unpacks its text models, pictures and voice clips from its DLL on every start. See below. | about 1 GB |
+| Keep Su-34 Pictures | The Su-34 unpacks and compresses its paint on every start, and each further paint scheme in flight. See below. | none; it saves time |
 
 The first start compresses the pictures and keeps them in `BepInEx/cache/LeanMemory`, so it takes longer. Later
 starts read those files. The folder can be deleted at any time; a changed picture gets a new file by itself.
@@ -64,3 +65,10 @@ Version 1.4.8 of that mod took 12 seconds of every start and 2.2 GB. `Phantom.cs
 - **Models:** 26 MB of text is read line by line. The first start keeps the finished models in `BepInEx/cache/LeanMemory/f4e-<version>`,
   number for number, and later starts read those. A model file that lies beside the mod's DLL is still preferred.
 - **Voice:** its 447 voice clips are only loaded while `EnableWsoVoice` in the mod's own settings is on.
+
+## The Su-34
+
+Version 2.0.0 of that mod carries its pictures as JPEG and PNG. The game unpacks and compresses them on every start, and each
+paint scheme of 4096 x 4096 again the first time a Su-34 flies in it: 475 ms in which nothing moves, measured in an RTS match.
+`FinishedPictures.cs` keeps the finished pictures in `BepInEx/cache/LeanMemory/su34-<version>`, byte for byte what the mod
+makes, and reads those from the second time on (11 MB for a paint scheme). They look and weigh the same as before.

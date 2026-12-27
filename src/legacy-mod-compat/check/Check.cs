@@ -52,6 +52,57 @@ internal static class Check
         That(Asked("a55bevictor", "Metal", surface).type == surface, "the A-55B, which has no metal airframe, is left alone");
     }
 
+    /// <summary>What the game takes a modded airframe for, by the surface that its bullets and collisions ask about.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Surfaces()
+    {
+        PhysicsMaterial metal = New<PhysicsMaterial>(), terrain = New<PhysicsMaterial>();
+        AudioClip thud = New<AudioClip>(), own = New<AudioClip>();
+        AccessTools.Field(typeof(MetalSkin), "metal").SetValue(null, metal);
+        AccessTools.Field(typeof(MetalSkin), "sound").SetValue(null, thud);
+        MethodInfo trace = AccessTools.Method(typeof(BulletSim.Bullet), "TrajectoryTrace"), asked = AccessTools.PropertyGetter(typeof(Collider), "sharedMaterial"),
+            answered = AccessTools.Method(typeof(MetalSkin), "Surface");
+        var before = PatchProcessor.GetOriginalInstructions(trace);
+        new Harmony("surfaces").PatchAll(typeof(MetalSkin));
+        var after = PatchProcessor.GetCurrentInstructions(trace);
+        That(before.Count(c => c.Calls(asked)) > 0 && after.Count(c => c.Calls(answered)) == before.Count(c => c.Calls(asked)) && !after.Any(c => c.Calls(asked)),
+            "bullets ask the plugin what they hit");
+
+        Fakes.InstallSurfaces();
+        FieldInfo fake = typeof(GameObject).GetField("Fake");
+        object earlier = fake.GetValue(null);
+        AeroPart part = New<AeroPart>();
+        bool airframe = true;
+        fake.SetValue(null, (Func<object, Type, object>)((model, wanted) => wanted == typeof(AeroPart) && airframe ? part : null));
+        Collider bare = New<BoxCollider>(), ground = New<BoxCollider>();
+        Fakes.Surface[ground] = terrain;
+        That(MetalSkin.Surface(bare) == metal, "an airframe part without a material counts as metal");
+        That(MetalSkin.Surface(ground) == terrain, "a material of its own is kept");
+        airframe = false;
+        That(MetalSkin.Surface(bare) == null, "concrete stays concrete");
+
+        MethodInfo collide = AccessTools.Method(typeof(AeroPart), "OnCollisionEnter");
+        That(PatchProcessor.GetCurrentInstructions(collide).Count(c => c.Calls(AccessTools.Method(typeof(MetalSkin), "SurfaceInCollision"))) == 1
+            && PatchProcessor.GetCurrentInstructions(collide).Count(c => c.Calls(asked)) == PatchProcessor.GetOriginalInstructions(collide).Count(c => c.Calls(asked)) - 1,
+            "a part that hits something asks the plugin about itself, and the game about the other");
+        airframe = true;
+        part.parentUnit = New<Aircraft>();
+        part.parentUnit.definition = New<AircraftDefinition>();
+        part.parentUnit.definition.jsonKey = MetalSkin.Scrapes.First();
+        That(MetalSkin.OwnSurface(bare, true) == metal, "an aircraft on the list scrapes along the ground as metal");
+        That(MetalSkin.OwnSurface(bare, false) == null, "but its own racks and bombs don't damage it");
+        part.parentUnit.definition.jsonKey = "Centurion";
+        That(MetalSkin.OwnSurface(bare, true) == null, "an aircraft that isn't on the list takes no scraping damage");
+        airframe = false;
+        That(MetalSkin.OwnSurface(bare, true) == null, "nor do wheels");
+        fake.SetValue(null, earlier);
+
+        FieldInfo sound = AccessTools.Field(typeof(UnitPart), "hitSound");
+        That(MetalSkin.GiveSound(part) && (AudioClip)sound.GetValue(part) == thud, "a part without a hit sound gets the game's");
+        sound.SetValue(part, own);
+        That(!MetalSkin.GiveSound(part) && (AudioClip)sound.GetValue(part) == own, "its own sound is kept");
+    }
+
     private static AssetRef Asked(string bundle, string name, string type)
     {
         AssetPatch patch = new AssetPatch { GameAsset = new LocationRef { asset = new AssetRef { name = name, type = type } } };
@@ -72,6 +123,7 @@ internal static class Check
         Fakes.Install();
         AccessTools.Field(typeof(Plugin), "Log").SetValue(null, new ManualLogSource("check"));
         AccessTools.PropertySetter(typeof(BepInEx.Paths), "BepInExConfigPath").Invoke(null, new object[] { Path.GetFullPath("bepinex.cfg") });
+        Surfaces();
         Settings();
         ConfigEntry<bool> hide = CanopyGlass.Hide;
 
@@ -166,6 +218,15 @@ internal static class Check
         internal static readonly HashSet<object> Shown = new HashSet<object>(new ByReference());
 
         internal static Encyclopedia Encyclopedia;
+
+        internal static readonly Dictionary<object, PhysicsMaterial> Surface = new Dictionary<object, PhysicsMaterial>(new ByReference());
+
+        internal static void InstallSurfaces()
+        {
+            new Harmony("fakes").Patch(AccessTools.PropertyGetter(typeof(Collider), "sharedMaterial"), new HarmonyMethod(typeof(Fakes), nameof(SurfaceOf)));
+        }
+
+        private static bool SurfaceOf(Collider __instance, ref PhysicsMaterial __result) { Surface.TryGetValue(__instance, out __result); return false; }
 
         internal static Values Of(Material material) => Materials[material];
 

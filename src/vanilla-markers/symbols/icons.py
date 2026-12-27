@@ -58,6 +58,11 @@ V['sam_fixed']=[(A,line('M10 60 L54 60',5)),(A,line('M32 60 V50',10))]+[(A,msl(x
 V['radar_fixed']=[(A,r(14,50,36,9,2)),(A,r(28,34,8,18)),(A,p('M8 14 Q32 30 56 14 L56 22 Q32 39 8 22 Z'))]
 V['mortar']=wheels()+[(C,c(32,36,12.5)),(A,c(32,36,9)),(C,c(32,36,4.5))]
 # --- ships ---
+# --- cargo: a container seen from the side, its load cut out of it ---
+def crate(*load): return [(A,r(5,13,54,38,3)),(C,r(11,10,3,44)),(C,r(50,10,3,44))]+[(C,s) for s in load]
+V['ammo_crate']=crate(*(p(f'M{x} 19 Q{x+4} 24 {x+4} 29 V45 H{x-4} V29 Q{x-4} 24 {x} 19 Z') for x in (20.5,32,43.5)))
+V['fuel_crate']=crate(p('M32 17 Q42 29 42 35 A10 10 0 0 1 22 35 Q22 29 32 17 Z'))
+V['naval_crate']=crate(line('M32 24 V46',4),line('M25 28 H39',3.5),c(32,21,4),line('M19.500 34 Q21 45.500 32 45.500 Q43 45.500 44.500 34',4))
 S={}
 def hull(l,w,bow=.34,stern=.75,y=None):
     t=32-l/2 if y is None else y; b=t+l; h=w/2

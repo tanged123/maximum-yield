@@ -18,6 +18,7 @@ A unit that already has one of the game's markers is left alone. The others get 
 | Missile, bomb, shell | The game's missile marker | The game's missile |
 | Vehicle | By the type it shows, such as MBT or SAM R, otherwise by what it is armed against | The symbol of its type |
 | Emplaced gun or launcher | The same | The symbol of its type |
+| Container or pallet of ammunition or fuel | Building | The symbol of its load |
 | Building | By the type it shows, otherwise radar or building | A rectangle of its size |
 
 - Aircraft keep their outlines on the map because the game gives each of its own one too.
@@ -33,7 +34,7 @@ unit that was changed.
 The game draws every vehicle on the map as the same box, and mods add ship and aircraft pictures of different sizes, some on a
 black square. The hangar, the encyclopedia and the RTS mode show the same pictures in their lists. So the plugin replaces them:
 
-- Vehicles, emplaced guns and ships get one of 48 solid symbols by type: tank, anti-aircraft gun, radar, frigate and so on.
+- Vehicles, emplaced guns, ships and supply containers get one of 51 solid symbols by type: tank, anti-aircraft gun, radar, frigate and so on.
   The game's own units get them too. `MapSymbols.cs` lists which unit gets which. A unit that isn't listed goes by the
   type it shows, then by what it is armed against.
 - Aircraft keep their outline, but white on a clear ground, centred, and all of one size in lists. On the map they stay as large

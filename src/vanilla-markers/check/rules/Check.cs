@@ -58,6 +58,10 @@ Symbol("radar", UnitKind.Vehicle, "a new mod's radar", null, 0, 0, 1);
 Symbol("supply", UnitKind.Vehicle, null);
 Symbol(null, UnitKind.Aircraft, "COIN");
 Symbol(null, UnitKind.Building, "factory_large", "RDR");
+Symbol("ammo_crate", UnitKind.Other, "MunitionsPallet1", "CTNR");
+Symbol("naval_crate", UnitKind.Other, "NavalSupplyContainer1", "CTNR");
+Symbol("fuel_crate", UnitKind.Other, "FuelContainer3", "FUEL");
+Symbol(null, UnitKind.Other, "ContainerStack1", "OBJ");
 Symbol("aa_gun_fixed", UnitKind.Building, "Emplacement1_23mm", "AAA");
 
 using (var reader = new StreamReader(typeof(MapSymbols).Assembly.GetManifestResourceStream("symbols.txt")!))

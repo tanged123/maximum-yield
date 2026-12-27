@@ -39,13 +39,13 @@ internal static class Markers
     /// <summary>Returns the names of the units that were changed.</summary>
     internal static List<string> ApplyAll(Encyclopedia book) => Units(book).Where(Apply).Select(unit => unit.unitName).ToList();
 
-    /// <summary>Returns whether anything was changed. Units without a picture stay without one, except emplaced guns on the map.</summary>
+    /// <summary>Returns whether anything was changed. Units without a picture stay without one, except those that have a map symbol.</summary>
     internal static bool Apply(UnitDefinition unit)
     {
         if (unit == null || !Ready) return false;
         bool friendly = IsForeign(unit.friendlyIcon), hostile = IsForeign(unit.hostileIcon);
         // The game has emplaced guns without a map picture. With the symbols they get one.
-        bool map = !MapPictures.IsOurs(unit.mapIcon) && (MapPictures.Ready && (unit.mapIcon != null || unit is BuildingDefinition) || IsForeign(unit.mapIcon));
+        bool map = !MapPictures.IsOurs(unit.mapIcon) && (MapPictures.Ready || IsForeign(unit.mapIcon));
         if (!friendly && !hostile && !map) return false;
 
         UnitKind kind = KindOf(unit);
@@ -73,13 +73,14 @@ internal static class Markers
         if (!MapPictures.Ready) return false;
         if (kind == UnitKind.Aircraft)
         {
+            if (unit.mapIcon == null) return false;
             MapPictures.Outline outline = MapPictures.OutlineOf(unit.mapIcon);
             if (outline.Sprite == unit.mapIcon) return false;
             unit.mapIcon = outline.Sprite;
             unit.mapIconSize *= outline.Scale;
             return true;
         }
-        string name = MapSymbols.For(kind, unit.jsonKey, unit.code, unit.roleIdentity.antiAir, unit.roleIdentity.antiSurface, unit.typeIdentity.radar);
+        string name = MapSymbols.For(kind, unit.jsonKey, unit.code, unit.roleIdentity.antiAir, unit.roleIdentity.antiSurface, unit.typeIdentity.radar, unit.unitName);
         Sprite symbol = name == null ? null : MapPictures.Symbol(name);
         if (symbol == null) return false;
         unit.mapIcon = symbol;

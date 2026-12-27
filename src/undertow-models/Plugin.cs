@@ -10,7 +10,7 @@ using HarmonyLib;
 namespace UndertowModels;
 
 /// <summary>Better looking models for Undertow (com.undertow.core, checked with 0.11.1). The mod's files aren't touched.</summary>
-[BepInPlugin(Guid, "Undertow Models", "1.3.0")]
+[BepInPlugin(Guid, "Undertow Models", "1.4.0")]
 [BepInDependency(UndertowGuid)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -31,6 +31,7 @@ public sealed class Plugin : BaseUnityPlugin
         bool weapons = Config.Bind("Models", "Weapons", true, "Round shading and finer paint for torpedoes, depth charges, missiles and decoys, and a new parachute and sonobuoy.").Value;
         bool aircraft = Config.Bind("Models", "Aircraft", true, "New hulls and paint for the SH-52 and the MR-7.").Value;
         bool boats = Config.Bind("Models", "Submarines", true, "New hulls and paint for the Murmur, Scylla, Warden and Maelstrom, whole and broken.").Value;
+        bool cockpits = Config.Bind("Speed", "Prepare cockpits", true, "Read the cockpits of the SH-52 and the MR-7 while the mission loads, not when the first one takes off, and fit them only in aircraft you look out of.").Value;
         Assembly undertow = Chainloader.PluginInfos[UndertowGuid].Instance.GetType().Assembly;
         string folder = Path.GetDirectoryName(Info.Location);
         var harmony = new Harmony(Guid);
@@ -41,6 +42,7 @@ public sealed class Plugin : BaseUnityPlugin
         }
         if (aircraft) Try("aircraft keep their old look", () => Airframes.Install(harmony, undertow, folder));
         if (boats) Try("submarines keep their old look", () => Boats.Install(harmony, undertow, folder));
+        if (cockpits) Try("its cockpits are still read in flight", () => Cockpits.Install(harmony, undertow));
     }
 
     /// <summary>A later version of Undertow may lack what a part needs. That part is then left out and the rest still works.</summary>

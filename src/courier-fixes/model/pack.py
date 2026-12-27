@@ -28,6 +28,18 @@ def texture(image, kind):
     return struct.pack("<BHI", kind, size, len(data)) + data
 
 
+def colour(image):
+    """As texture does, but BC7: the simpler format gives pale paint pink and blue patches."""
+    data, w = b"", image.width
+    image = image.transpose(Image.FLIP_TOP_BOTTOM)
+    while w >= 1:
+        a = np.asarray(image if w == image.width else image.resize((w, w), Image.BOX))
+        a = a if w >= 4 else np.tile(a[:1, :1], (4, 4, 1))
+        data += etcpak.compress_bc7(np.ascontiguousarray(a).tobytes(), max(w, 4), max(w, 4), None)
+        w //= 2
+    return struct.pack("<BHI", 7, image.width, len(data)) + data
+
+
 def relief(image):
     """A normal map with its x in the alpha and its y in the green, which keeps the most detail."""
     r = np.asarray(image.convert("RGBA"))

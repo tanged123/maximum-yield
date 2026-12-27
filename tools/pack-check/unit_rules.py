@@ -8,7 +8,7 @@ from pathlib import Path
 from findings import Finding
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pack-guide"))
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "units"))
+sys.path.append(str(Path(__file__).resolve().parents[1] / "units"))  # behind pack-guide, because both have a build.py
 import build  # noqa: E402
 import units  # noqa: E402
 

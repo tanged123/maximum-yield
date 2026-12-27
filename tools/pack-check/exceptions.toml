@@ -163,16 +163,6 @@ why = "NOWT's key works only with One Lock At A Time on, which the pack leaves o
 
 [[exception]]
 rule = "B3-game"
-about = [
-    "GBU-12 Paveway II", "Grom-2", "KAB-500L", "Kh-31P", "Kh-38MT", "Kh-58UShK", "Kh-59MK2",
-    "R-27ER", "R-27ET", "R-27R",
-    "R-73", "R-77-1", "YJ-91",
-]
-why = "Modpack Balance 1.57.0 gives the copies one price and range. Take the entry out once a start of the game shows that."
-open = true
-
-[[exception]]
-rule = "B3-game"
 about = "MK 54 MAKO"
 why = "The one with 15 km is fired from the submarine Ohio's tubes, which only the computer uses. The other is dropped from aircraft."
 

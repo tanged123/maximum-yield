@@ -10,7 +10,7 @@ using MaximumYield.Shared;
 namespace BomberLooks;
 
 /// <summary>New liveries and finer fittings for big modded bombers. The mods' files are not touched.</summary>
-[BepInPlugin(Guid, "Bomber Looks", "1.4.0")]
+[BepInPlugin(Guid, "Bomber Looks", "1.4.1")]
 [BepInDependency(Lancer.Mod, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -31,14 +31,29 @@ public sealed class Plugin : BaseUnityPlugin
         if (!paint.Value) return;
         Look.Trident.On = trident.Value;
         var harmony = new Harmony(Guid);
-        harmony.PatchAll(typeof(Paint));
-        if (shapes.Value)
+        Try("The paint", () => harmony.PatchAll(typeof(Paint)));
+        bool fittings = shapes.Value && Try("The fittings", () =>
         {
-            Shapes.Prepare();
+            Shapes.ReadFiles();
             harmony.PatchAll(typeof(Shapes));
-        }
+        });
         Lancer.Install(harmony, shapes.Value);
-        MissionLoading.Prepare(harmony, Steps(shapes.Value), line => Log.LogInfo("Shapes " + line), problem => Log.LogWarning($"Shapes couldn't be prepared, the first aircraft takes longer: {problem}"));
+        Try("The work ahead", () => MissionLoading.Prepare(harmony, Steps(fittings), line => Log.LogInfo("Shapes " + line), problem => Log.LogWarning($"Shapes couldn't be prepared, the first aircraft takes longer: {problem}")));
+    }
+
+    /// <summary>Starts one part. If it fails, the others still start.</summary>
+    private static bool Try(string part, Action start)
+    {
+        try
+        {
+            start();
+            return true;
+        }
+        catch (Exception problem)
+        {
+            Report(part, problem);
+            return false;
+        }
     }
 
     /// <summary>What the first aircraft would otherwise hold up the game for. The pictures are too big to load for nothing, so they wait for one.</summary>

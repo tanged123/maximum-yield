@@ -103,7 +103,44 @@ internal static class Check
         tank.code = "MBT";
         That(!Markers.Apply(tank) && tank.friendlyIcon == own, "a marker that the game no longer has leaves the unit alone");
 
+        CheckSymbols(truck, own, plane, samEnemy);
         CheckWeaponScreen();
+    }
+
+    /// <summary>The same units with the map symbols on. Pictures stand in for the ones that Unity would make.</summary>
+    private static void CheckSymbols(Sprite square, Sprite drawing, Sprite plane, Sprite launcherMarker)
+    {
+        Sprite tankSymbol = Picture("mapSymbol_tank"), carrierSymbol = Picture("mapSymbol_carrier"), clean = Picture("clean"), broken = Picture("broken");
+        MapPictures.Add("tank", tankSymbol);
+        MapPictures.Add("carrier", carrierSymbol);
+        MapPictures.Clean = sprite => sprite == broken ? throw new InvalidOperationException() : new MapPictures.Outline(clean, 0.5f);
+
+        var tank = Unit<VehicleDefinition>("Tank", launcherMarker, launcherMarker, square);
+        tank.code = "MBT";
+        That(Markers.Apply(tank) && tank.mapIcon == tankSymbol && tank.friendlyIcon == launcherMarker, "the game's tank gets the tank symbol on the map only");
+        That(!Markers.Apply(tank) && tank.mapIcon == tankSymbol, "a second look changes nothing");
+
+        var ship = Unit<ShipDefinition>("Carrier", launcherMarker, launcherMarker, drawing);
+        carriers.Add(ship);
+        That(Markers.Apply(ship) && ship.mapIcon == carrierSymbol, "a carrier gets the carrier symbol");
+
+        var jet = Unit<AircraftDefinition>("Jet", plane, plane, drawing);
+        jet.mapIconSize = 2f;
+        That(Markers.Apply(jet) && jet.mapIcon == clean && jet.mapIconSize == 1f, "an aircraft gets its cleaned outline at the same size on the map");
+        That(!Markers.Apply(jet) && jet.mapIconSize == 1f, "and only once");
+
+        var odd = Unit<AircraftDefinition>("Odd", plane, plane, broken);
+        That(!Markers.Apply(odd) && odd.mapIcon == broken, "an outline that can't be read stays");
+
+        var radar = Unit<VehicleDefinition>("Radar", launcherMarker, launcherMarker, drawing);
+        radar.code = "RDR";
+        That(Markers.Apply(radar) && radar.mapIcon == square, "without its symbol a vehicle still gets the game's square");
+        var hut = Unit<BuildingDefinition>("Hut", launcherMarker, launcherMarker, drawing);
+        That(Markers.Apply(hut) && hut.mapIcon == null, "buildings stay rectangles");
+        MapPictures.Add("aa_gun_fixed", tankSymbol);
+        var gun = Unit<BuildingDefinition>("Gun", launcherMarker, launcherMarker, null);
+        gun.jsonKey = "Emplacement1_23mm";
+        That(Markers.Apply(gun) && gun.mapIcon == tankSymbol && !Markers.Apply(gun), "an emplaced gun gets its symbol, though it is a building without a picture");
     }
 
     /// <summary>

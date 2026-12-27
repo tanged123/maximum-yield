@@ -26,15 +26,19 @@ for path in sorted(glob.glob(os.path.join(sys.argv[2], "*.bundle"))):
     after = UnityPy.load(path)
     old, new = objects(before), objects(after)
     good = old.keys() == new.keys() and resources(before) == resources(after)
-    marked = 0
+    marked = songs = 0
     for key in old if good else ():
         if old[key].get_raw_data() == new[key].get_raw_data():
             continue
-        marked += 1
         a, b = old[key].read_typetree(), new[key].read_typetree()
+        if old[key].type.name == "AudioClip":
+            songs += 1
+            good &= a.pop("m_LoadType") == 0 and b.pop("m_LoadType") == 1 and a["m_Length"] >= 60 and a == b
+            continue
+        marked += 1
         good &= not a.get("m_StreamingMipmaps", True) and b.pop("m_StreamingMipmaps")
         a.pop("m_StreamingMipmaps", None)
         good &= a == b
-    print(os.path.basename(path), marked, "textures marked,", "nothing else changed" if good else "OTHER CHANGES")
+    print(os.path.basename(path), marked, "textures and", songs, "songs marked,", "nothing else changed" if good else "OTHER CHANGES")
     failed |= not good
 sys.exit(failed)

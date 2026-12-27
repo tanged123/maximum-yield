@@ -27,6 +27,9 @@ one byte per texture, and only for textures of 512 x 512 and up that ordinary mo
 The game's paint schemes count as worn. Particles, icons, decals and menus keep theirs at full size, as do
 textures that scripts may read. It took 5.5 seconds for all 31 packs; later only new or changed ones are looked at.
 
+Since 1.10.0 it also marks songs of a minute and more that a pack would unpack into memory whole, so that they stay
+compressed and are unpacked while they play: a sixth of the memory, with the same sound. Six takeoff songs held 137 MB.
+
 In the game, a texture loads at a quarter of its width and height and gets sharper when a camera comes close.
 Unseen ones are dropped to that size again when the room for them is full. The room follows what is in view: Unity's own
 figure for that plus 384 MB, at least 1024 MB and at most `Streaming Room MB` (2048). Before 1.5.0 it was always 2048, which

@@ -14,13 +14,13 @@ namespace LeanMemory
 {
     /// <summary>
     /// Unity can load a texture only as sharp as the cameras can show it, if the texture is marked for that when it is
-    /// built. Hardly any mod does. This marks the textures of every pack in Blueprinter's cache, which is a copy that
+    /// built. Hardly any mod does. This marks the textures, and the songs, of every pack in Blueprinter's cache, which is a copy that
     /// Blueprinter makes itself, before Blueprinter loads them, and turns the feature on in the game.
     /// Without this plugin the marks do nothing.
     /// </summary>
     internal static class Streaming
     {
-        private const string Format = "2"; // raise it to look at every pack again
+        private const string Format = "3"; // raise it to look at every pack again
         private const int MostStepsDown = 2; // a texture never drops below a quarter of its width and height
         private const float Megabyte = 1 << 20;
         private const int SmallestRoom = 1024; // megabytes
@@ -67,19 +67,21 @@ namespace LeanMemory
             List<string> waiting = packs.Where(path => !done.Contains(Identity(path))).ToList();
             if (waiting.Count == 0) return;
 
-            int textures = 0;
-            long bytes = 0;
+            int textures = 0, songs = 0;
+            long bytes = 0, songBytes = 0;
             Parallel.ForEach(waiting, new ParallelOptions { MaxDegreeOfParallelism = 4 }, path =>
             {
                 string copy = path + ".leanmemory";
                 try
                 {
                     PackTextures.Result result = PackTextures.Mark(path, copy);
-                    if (result.Textures == 0) return;
+                    if (result.Textures + result.Songs == 0) return;
                     File.Delete(path);
                     File.Move(copy, path);
                     Interlocked.Add(ref textures, result.Textures);
                     Interlocked.Add(ref bytes, result.Bytes);
+                    Interlocked.Add(ref songs, result.Songs);
+                    Interlocked.Add(ref songBytes, result.SongBytes);
                 }
                 catch (Exception e)
                 {
@@ -92,7 +94,7 @@ namespace LeanMemory
             });
             // Packs that could not be marked are listed too: trying again at every start would not help them.
             File.WriteAllLines(donePath, Seen.Where(File.Exists).Select(Identity));
-            Plugin.Log.LogInfo("Streaming: marked " + textures + " textures (" + (bytes >> 20) + " MB at full size) in " + waiting.Count
+            Plugin.Log.LogInfo("Streaming: marked " + textures + " textures (" + (bytes >> 20) + " MB at full size) and " + songs + " songs (" + (songBytes >> 20) + " MB unpacked) in " + waiting.Count
                 + " new or changed packs, took " + clock.ElapsedMilliseconds + " ms. Later starts skip this.");
         }
 

@@ -34,8 +34,7 @@ def collect():
 
 
 def old_tables(command=(sys.executable, str(Path(units.__file__).with_name("build.py")), "--check")):
-    """Tables in the plugins that no longer match the records in units/. Equalizer's is only looked at if that repository is checked
-    out beside this one, which it isn't on GitHub."""
+    """Tables in the plugins that no longer match the records in units/. Equalizer's has to be checked out beside this repository."""
     done = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
     if done.returncode:
         text = (done.stderr or done.stdout).strip()

@@ -5,7 +5,7 @@
     python3 tools/units/build.py --check    fail if a record is wrong or a file is out of date (CI)
 
 A plugin's file changes only when something in it does, so a changed file means that this plugin needs a new version.
-Equalizer has a repository of its own. Its file is written, or checked, if that is checked out beside this one.
+Equalizer has a repository of its own. Its file is written if that is checked out beside this one, and --check needs it there.
 """
 import json
 import re
@@ -244,6 +244,7 @@ def equalizer(records):
 
 
 def main():
+    checking = "--check" in sys.argv
     records = units.load()
     outputs = {
         SRC / "modpack-balance" / "UnitTables.cs": modpack_balance(records),
@@ -256,13 +257,16 @@ def main():
     }
     if EQUALIZER.is_dir():
         outputs[EQUALIZER / "UnitTables.cs"] = equalizer(records)
+    elif checking:
+        sys.exit("Equalizer's table can't be checked. Run git clone https://github.com/tanged123/equalizer-mod beside this repository.")
     else:
         print("Equalizer isn't checked out beside this repository, so its table was left alone.")
-    if "--check" in sys.argv:
+    if checking:
         old = [str(path.relative_to(units.ROOT.parent)) for path, content in outputs.items()
                if not path.exists() or path.read_text(encoding="utf-8") != content]
         if old:
-            sys.exit(f"Out of date: {', '.join(old)}. Run python3 tools/units/build.py and commit what it writes.")
+            sys.exit(f"Out of date: {', '.join(old)}. Run python3 tools/units/build.py and commit what it writes. "
+                     "For Equalizer, first pull its newest main.")
         print(f"{sum(map(len, records.values()))} records are complete, and the plugins' tables match them.")
         return
     for path, content in outputs.items():

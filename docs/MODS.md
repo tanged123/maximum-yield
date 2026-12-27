@@ -135,30 +135,19 @@ These are being tested and may still change or be left out of the next version.
 
 | Mod | Version | What it is for | Licence |
 | --- | --- | --- | --- |
-| [Cockpit Glass](https://github.com/tanged123/maximum-yield/tree/main/src/cockpit-glass) | 1.1.0 | Clears the fogged canopies of the Kukri and J-36 in the cockpit view. | Ours |
 | [Vanilla Weapons](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-weapons) | 1.2.0 | Makes modded missiles, flares and gunsights follow the game's own rules. | Ours |
 | [Rapid Dragon](https://github.com/tanged123/maximum-yield/tree/main/src/rapid-dragon) | 1.1.1 | Boxes of cruise missiles that cargo planes drop. | Ours |
 | [Undertow Compat](https://github.com/tanged123/maximum-yield/tree/main/src/undertow-compat) | 1.2.0 | Joins Undertow and the Submarine Pack. | Ours |
-| [Undertow Models](https://github.com/tanged123/maximum-yield/tree/main/src/undertow-models) | 1.4.0 | Smoother models and finer paint for Undertow's weapons, aircraft and submarines. | Ours |
+| [Looks](https://github.com/tanged123/maximum-yield/tree/main/src/looks) | 1.3.1 | New models and paint for modded aircraft, ships and weapons, among them the B-52J, B-1B, Centurion, Praetor, PB-22, Adler, Scarface, KR-44, J-36, P220, Su-25, Poeing Pack and Undertow. One plugin in place of eleven. | Ours, but made from those mods' own models and paint, so their licences apply |
 | [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.3.1 | More liveries, and military paint for computer-flown aircraft. | Ours |
-| [Bomber Looks](https://github.com/tanged123/maximum-yield/tree/main/src/bomber-looks) | 1.4.2 | New liveries and finer shapes for the Centurion, Praetor and B-1B, and sharper paint for the PB-22 Trident. | Ours |
-| [B-52 Looks](https://github.com/tanged123/maximum-yield/tree/main/src/b52-looks) | 1.1.0 | Six repainted liveries and rounder shapes for the B-52J. | Ours |
-| [Poeing Looks](https://github.com/tanged123/maximum-yield/tree/main/src/poeing-looks) | 1.1.2 | Rounder models and new paint for the E-9, P-5 and YAL-1. | Ours |
-| [P220 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/p220-fixes) | 1.2.0 | New paint, engines, wheels and landing gear covers for the P220. | Ours |
-| [Su-25 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/su25-fixes) | 1.1.1 | New skin, shapes and landing gear for the Su-25, which also breaks apart when shot down. | Ours |
-| [Mk.1 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/mk1-fixes) | 1.2.0 | Makes the Project Wingman Mk.1 run on game version 0.35, and brings its weapons and speed in line with the other superplanes. Finishes its landing legs. Does nothing without it. | Ours |
-| [Eroge Weapon Looks](https://github.com/tanged123/maximum-yield/tree/main/src/eroge-weapon-looks) | 1.2.0 | New models and paint for fifteen weapons of Eroge Weapon Pack. | Ours |
-| [Model Looks](https://github.com/tanged123/maximum-yield/tree/main/src/model-looks) | 1.6.1 | New models for Gunmageddon's guns, the weapons of the MiG-29, MiG-29SMT and B-52J, the Destrier's turrets and the MC-260's ground vehicles. | Ours, but some round parts start from those mods' models |
-| [Macmillan Looks](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-looks) | 1.2.0 | Rounder shapes for the ADA-01B Adler, and smoother paint for it and the XFA-27 Scarface. | Ours, but made from the Macmillan pack's models and paint |
-| [KR-44 Looks](https://github.com/tanged123/maximum-yield/tree/main/src/kr44-looks) | 1.0.1 | Slimmer nose, rounder hull and sharper paint for the KR-44 Revenant. | Ours, but made from that mod's model and paint |
-| [J-36 Looks](https://github.com/tanged123/maximum-yield/tree/main/src/j36-looks) | 1.0.1 | A smoother skin for the J-36. | Ours, but made from that mod's paint |
-| [Tank Pack](https://github.com/tanged123/maximum-yield/tree/main/src/tank-pack) | 1.0.4 | Thirteen ground vehicles, from the M1A2 Abrams and T-72B3 to a drone carrier and a railgun tank destroyer. Six borrow weapons from other mods. | Ours |
+| [Mk.1 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/mk1-fixes) | 1.3.0 | Makes the Project Wingman Mk.1 run on game version 0.35, and brings its weapons and speed in line with the other superplanes. Finishes its landing legs. Does nothing without it. | Ours |
+| [Tank Pack](https://github.com/tanged123/maximum-yield/tree/main/src/tank-pack) | 1.0.5 | Thirteen ground vehicles, from the M1A2 Abrams and T-72B3 to a drone carrier and a railgun tank destroyer. Six borrow weapons from other mods. | Ours |
 | [New Maps](https://github.com/tanged123/maximum-yield/tree/main/src/new-maps) | 1.0.0 | Three more maps: Marisol Islands, Hvitsund and Kaizen, each with a war. From [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar. | Our plugin with its code (MIT). The maps are the author's. |
 | [Tsunami](https://github.com/tanged123/maximum-yield/tree/main/src/tsunami) | 1.0.0 | A wave after a nuclear blast at sea. | Ours |
 | [Far Horizon](https://github.com/tanged123/maximum-yield/tree/main/src/far-horizon) | 1.1.0 | Draws forests three times as far, and hides the straight edge of the sea from very high up. The forests are from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar (MIT). | Ours |
-| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.1.2 | Spoken stories for eight missions, and pilots, ships and ground units that react on the radio. The recordings are not in this repository. | Ours |
-| [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.2.3 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
-| [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.2 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
+| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.3.2 | Spoken stories for eight missions, and pilots, ships and ground units that react on the radio. The recordings are not in this repository. | Ours |
+| [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.2.4 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
+| [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.3 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
 | Theater Command | 0.34.0 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
 
 ### Updated since 1.0.0
@@ -167,26 +156,27 @@ These mods are in version 1.0.0 too, and are newer now.
 
 | Mod | In 1.0.0 | Now |
 | --- | --- | --- |
-| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 169 | fork, main at PR 228 |
-| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.6.7 | 2.7.14 |
+| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 169 | fork, main at PR 250 |
+| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.6.7 | 2.7.17 |
 | [Ace Combat Reloads](https://github.com/tanged123/Ace-Combat-Style-Reloads-For-Nuclear-Option) | 1.3.1 | 1.4.2 |
-| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.1.8 | 1.3.0 |
-| [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.1.0 | 1.2.1 |
-| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.25.0 | 1.59.0 |
-| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.1.1 | 1.2.4 |
+| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.1.8 | 1.6.0 |
+| [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.1.0 | 1.3.0 |
+| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.25.0 | 1.63.0 |
+| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.1.1 | 1.2.6 |
 | [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.3.0 | 1.5.0 |
-| [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.10.0 | 1.26.0 |
+| [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.10.0 | 1.26.1 |
 | Fast Start | 1.2.0 | 1.10.0 |
 | Lean Memory | 1.4.0 | 1.11.0 |
 | [Macmillan Compat](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-compat) | 1.4.1 | 1.5.0 |
 | [A-55B Evictor](https://github.com/MangoHabanero99/A55B-Evictor) | 1.0.5 | 1.0.6 |
 | Courier Fixes | 1.0.1 | 1.6.0 |
+| [F-16M King Viper](https://github.com/Aryx3D/Aryx-F-16M) | 1.2.8 | 1.2.9 |
 | [QS-46 Vandal](https://github.com/bingusbelovd/qs46-vandal) | 1.5.0 | 1.5.1 |
-| [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | 1.3.0 |
+| [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | 1.4.0 |
 | [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | 1.3.1 |
 | [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.0.0 | 1.3.1 |
-| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.3.1 | 1.5.0 |
-| [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.2.0 | 1.4.0 |
+| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.3.1 | 1.8.0 |
+| [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.2.0 | 1.4.1 |
 | [Ka-50 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/ka50-fixes) | 1.4.0 | 1.5.0 |
 | [Mercator Family](https://github.com/jptecr2314/Mercator-Family) | 0.1.4.5 | 0.1.5.1 |
 | [FS-20 Vortex Family](https://github.com/jptecr2314/FS-20-Vortex-Family) | 0.8 | 0.8.2, without its Pathfinder folder |

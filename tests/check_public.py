@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BINARIES = [r"src/ace-tiers/squadrons/[^/]+/[\w-]+\.png",
             r"src/far-horizon/forests/trees\.bundle",
             r"src/courier-fixes/(?:gear|engine|skin)\.bin", r"src/(?:ace-tiers|fast-start)/(?:fonts|emblems)/[\w-]+\.ttf",
-             r"src/looks/undertow/small\.bin", r"tools/mission-maps/\w+-\w+\.ttf",
+            r"src/looks/undertow/small\.bin", r"tools/mission-maps/\w+-\w+\.ttf",
             r"src/vanilla-markers/symbols/symbols\.png",
             r"src/peregrine/model/(?:parts\.npz|plan\.png)"]
 FORBIDDEN = {

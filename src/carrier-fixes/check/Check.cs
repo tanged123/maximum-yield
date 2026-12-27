@@ -15,6 +15,7 @@ using UnityEngine;
 internal static class Check
 {
     private static readonly HashSet<object> Enabled = new HashSet<object>();
+    private static readonly HashSet<object> Lost = new HashSet<object>();
     private static readonly HashSet<object> Triggers = new HashSet<object>();
     private static readonly Dictionary<object, float[]> Limits = new Dictionary<object, float[]>(); // Force, torque.
     private static readonly Dictionary<object, string> Names = new Dictionary<object, string>();
@@ -66,6 +67,7 @@ internal static class Check
         setPath.Invoke(null, setPath.GetParameters().Select((_, i) => i == 0 ? (object)Path.GetFullPath("NuclearOption.exe") : null).ToArray());
         var config = new ConfigFile(Path.GetFullPath("check.cfg"), false);
         Plugin.SolidCatapultBoxes = config.Bind("a", "a", true);
+        Plugin.CalmCatapultPilots = config.Bind("a", "l", true);
         Plugin.HookUpOnDeck = config.Bind("a", "b", true);
         Plugin.WholeF35Outside = config.Bind("a", "f", true);
         Plugin.StrongerJ36Gear = config.Bind("a", "d", true);
@@ -110,6 +112,7 @@ internal static class Check
         That(OnAfterStart(new BoxCollider(), trigger: false), "solid box is left alone");
         That(OnAfterStart(new SphereCollider(), trigger: true), "other shapes are left alone");
 
+        CheckCatapultPilots();
         CheckJoints();
         CheckJ20();
         CheckLights();
@@ -126,6 +129,70 @@ internal static class Check
         glass.enabled = true;
         CockpitView.AfterStart((Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft)), new Renderer[] { null, glass });
         return glass.enabled;
+    }
+
+    private static void CheckCatapultPilots()
+    {
+        Type taxi = AccessTools.TypeByName("Aryx_NavalInterceptor1.AryxAIPilotCatapultTaxiState");
+        Type takeoff = AccessTools.TypeByName("Aryx_NavalInterceptor1.AryxAIPilotCatapultTakeoffState");
+        foreach (Type state in new[] { taxi, takeoff })
+        {
+            string[] asks = CatapultPilot.AskOnlyWhatMatters(PatchProcessor.GetOriginalInstructions(AccessTools.Method(state, "FixedUpdateState")), AccessTools.Method(state, "FixedUpdateState"))
+                .Where(c => c.operand is MethodInfo m && m.DeclaringType == typeof(CatapultPilot)).Select(c => ((MethodInfo)c.operand).Name).ToArray();
+            That(asks.SequenceEqual(state == taxi ? new[] { "NeededCockpit", "LostShare" } : new[] { "LostShare" }), state.Name + ": its questions about damage go through the plugin");
+        }
+
+        var bump = new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f };
+        That(!GivesUpAfter(taxi, bump), "catapult pilot: a bump on deck doesn't matter");
+        That(GivesUpAfter(taxi, new UnitPart.OnApplyDamage { impactDamage = 60f, hitPoints = 40f }), "catapult pilot: a badly damaged cockpit does");
+        That(GivesUpAfter(taxi, new UnitPart.OnApplyDamage { pierceDamage = 20f, hitPoints = 80f }), "catapult pilot: a hit by a weapon does");
+        That(!GivesUpAfter(taxi, new UnitPart.OnApplyDamage { blastDamage = 0.2f, hitPoints = 99.8f }), "catapult pilot: a shell that fell far away doesn't");
+        That(GivesUpAfter(taxi, new UnitPart.OnApplyDamage { impactDamage = 1f, hitPoints = 99f, detached = true }), "catapult pilot: a cockpit that came off does");
+
+        That(LostShareWith(1f, 0f) == 0f, "catapult pilot: a lost cover of 1 kg doesn't matter");
+        That(LostShareWith(900f, 0f) > 0f && LostShareWith(20f, 5f) > 0f, "catapult pilot: a lost engine or wing does");
+        That(CatapultPilot.NeededCockpit() == 50f, "catapult pilot: a scratched cockpit is good enough");
+
+        Plugin.CalmCatapultPilots.Value = false;
+        That(GivesUpAfter(taxi, bump) && LostShareWith(1f, 0f) > 0f && CatapultPilot.NeededCockpit() == 100f, "setting off: they are the mod's own pilots again");
+        Plugin.CalmCatapultPilots.Value = true;
+    }
+
+    /// <summary>Whether the mod's own taxiing pilot wants to leave after this damage.</summary>
+    private static bool GivesUpAfter(Type type, UnitPart.OnApplyDamage damage)
+    {
+        object state = FormatterServices.GetUninitializedObject(type);
+        AccessTools.Field(type, "aircraft").SetValue(state, NewJet());
+        AccessTools.Method(type, "Taxi_OnTakeDamage").Invoke(state, new object[] { damage });
+        return (bool)AccessTools.Field(type, "disembarking").GetValue(state);
+    }
+
+    /// <summary>What the pilot is told about a jet of 10 t with 50 square metres of wing that lost one part more.</summary>
+    private static float LostShareWith(float mass, float wing)
+    {
+        Aircraft jet = NewJet();
+        jet.partLookup = new List<UnitPart> { NewAeroPart(10000f, 50f, false), NewAeroPart(mass, wing, true) };
+        var tracker = (PartDamageTracker)FormatterServices.GetUninitializedObject(typeof(PartDamageTracker));
+        AccessTools.Field(typeof(PartDamageTracker), "aircraft").SetValue(tracker, jet);
+        AccessTools.Field(typeof(PartDamageTracker), "detachedRatio").SetValue(tracker, 0.5f);
+        return CatapultPilot.LostShare(tracker);
+    }
+
+    private static AeroPart NewAeroPart(float mass, float wing, bool isLost)
+    {
+        var part = (AeroPart)FormatterServices.GetUninitializedObject(typeof(AeroPart));
+        part.mass = mass;
+        AccessTools.Field(typeof(AeroPart), "wingArea").SetValue(part, wing);
+        if (isLost) Lost.Add(part);
+        return part;
+    }
+
+    private static Aircraft NewJet()
+    {
+        var jet = (Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft));
+        ((Unit)jet).definition = (AircraftDefinition)FormatterServices.GetUninitializedObject(typeof(AircraftDefinition));
+        jet.cockpit = (AeroPart)FormatterServices.GetUninitializedObject(typeof(AeroPart));
+        return jet;
     }
 
     private static void CheckJoints()
@@ -302,11 +369,17 @@ internal static class Check
         Fake(AccessTools.PropertySetter(typeof(Joint), "breakTorque"), nameof(SetTorque));
         Fake(AccessTools.PropertyGetter(typeof(Joint), "currentForce"), nameof(GetVelocity));
         Fake(AccessTools.Method(typeof(UnityEngine.Object), "op_Equality"), nameof(SameObject));
+        Fake(AccessTools.PropertyGetter(typeof(Aircraft), "NetworkspawningHangar"), nameof(GetNothing));
+        Fake(AccessTools.Method(typeof(UnitPart), "IsDetached"), nameof(GetLost));
+        Fake(AccessTools.PropertyGetter(typeof(Time), "timeSinceLevelLoad"), nameof(GetZero));
         Fake(AccessTools.Method(typeof(Aircraft), "IsLanded"), nameof(GetLanded));
     }
 
     private static bool GetEnabled(object __instance, ref bool __result) { __result = Enabled.Contains(__instance); return false; }
     private static bool SetEnabled(object __instance, bool value) { if (value) Enabled.Add(__instance); else Enabled.Remove(__instance); return false; }
+    private static bool GetLost(object __instance, ref bool __result) { __result = Lost.Contains(__instance); return false; }
+    private static bool GetNothing(ref Hangar __result) { __result = null; return false; }
+    private static bool GetZero(ref float __result) { __result = 0f; return false; }
     private static bool GetTrigger(object __instance, ref bool __result) { __result = Triggers.Contains(__instance); return false; }
     private static bool GetTransform(ref Transform __result) { __result = (Transform)FormatterServices.GetUninitializedObject(typeof(Transform)); return false; }
     private static bool GetName(object __instance, ref string __result) { __result = Names.TryGetValue(__instance, out string name) ? name : "fake"; return false; }

@@ -10,6 +10,7 @@ names, hit areas and damage.
 | MiG-29SMT | New models and paint for the R-77, Kh-29L, Kh-31P, KAB-500L, their racks and the decoy pod. The weapons it shares with the MiG-29 get that mod's new models. Checked with 0.3.1. |
 | B-52J | New models and paint for its bombs, mines and missiles, in place of plain shapes in flat colours. The AGM-154, GBU-12 and GBU-31 keep their own, which have proper paint. Checked with 0.9.2. |
 | 1509 Ship Pack | New gun turrets for the Destrier battleship, three large and four small, and for the coastal batteries with the same guns. Hull and bridge stay as they are. Checked with 0.2.1. |
+| MC-260 Chimera | Round wheels, barrels and posts for its ground vehicles: the Serval and its mortar carrier, the tank, the howitzer, the engineer vehicle and the launchers, wrecks included. The aircraft stays as it is. Checked with 1.2.9. |
 
 ## How it works
 
@@ -28,18 +29,20 @@ changes in a mod's next version simply keeps its own look. The file is read and 
   The AGM-158, AGM-129, AGM-181 and ADM-160 are stealthy, so they have smooth skins with hardly visible seams. Part of the shade is in the colour, because the mod's paint has no picture of ours for it.
 - The Destrier's large turret takes 6,900 triangles with its guns, up from 1,500, and the small one 3,900, up from 700. Two sheets take
   about 17 MB. The turrets keep the game's ship material, so they still show damage. Its shapes for a distance are the mod's.
+- The MC-260's vehicles keep their own paint. They take 3,500 to 9,300 triangles, up from 3,100 to 7,000.
 
 `BepInEx/LogOutput.log` says `Gunmageddon: N of 115 new models in M places`. Without the Expansion N is smaller.
 For the MiG-29 it says `MiG-29: 14 of 14 new models in M places`, for the MiG-29SMT `MiG-29SMT: 8 of 8 new models in M places`, for the B-52J `B-52J: 31 of 31 new models in M places`,
-and for the Destrier `1509 Ship Pack: 7 of 7 new models in M places`.
+for the Destrier `1509 Ship Pack: 7 of 7 new models in M places`,
+and for the MC-260 `MC-260 ground vehicles: 17 of 17 new models in M places`.
 
 No weapon has its name painted on, only small lot numbers and warnings. The tools in `../eroge-weapon-looks/model/forge.py` say how much
 detail stealthy, old, modern and new weapons get.
 
 ## Settings
 
-`BepInEx/config/tanged123.modellooks.cfg` has a switch for each mod, `Gunmageddon`, `MiG-29 weapons`, `MiG-29SMT weapons`, `B-52J weapons` and
-`Destrier turrets`. They take effect at the next start.
+`BepInEx/config/tanged123.modellooks.cfg` has a switch for each mod, `Gunmageddon`, `MiG-29 weapons`, `MiG-29SMT weapons`, `B-52J weapons`,
+`Destrier turrets` and `MC-260 ground vehicles`. They take effect at the next start.
 
 ## Build and check
 
@@ -50,6 +53,7 @@ python3 -I model/fulcrum.py <the MiG-29's .nobp file> <plugin folder>
 python3 -I model/fulcrum_smt.py <the MiG-29SMT's .nobp file> <plugin folder>
 python3 -I model/stratofortress.py <the B-52J's .nobp file> <plugin folder>
 python3 -I model/phoenix.py <the 1509 Ship Pack's .nobp file> <plugin folder>
+python3 -I model/aryx.py <the MC-260's DLL> <plugin folder>
 check/run.sh <game folder> <Blueprinter DLL> <plugin folder>
 ```
 
@@ -57,10 +61,12 @@ The plugin's folder holds `ModelLooks.dll` and a `.looks` file for each mod. The
 `guns.py` rounds the mod's own parts, takes 15 seconds and needs Python with `numpy`, `scipy`, `Pillow`, `UnityPy` and `etcpak`.
 `fulcrum.py` and `fulcrum_smt.py` take only sizes from the mod, need `bpy` as well and take about a minute each.
 `stratofortress.py` works in the same way and takes about three, `phoenix.py` about one.
+`aryx.py` rounds parts as `guns.py` does.
 
 | Script | What it does |
 | --- | --- |
 | `model/guns.py` | Gunmageddon's guns: which parts become round, and where the wheels go |
+| `model/aryx.py` | The ground vehicles that come with the MC-260 |
 | `model/roundness.py` | Finds the rings of points in a mesh that stand for circles, and makes them round |
 | `model/wheel.py` | The wheel and its paint |
 | `model/fulcrum.py` | The MiG-29's weapons |

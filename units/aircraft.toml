@@ -2007,6 +2007,26 @@ takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
 in_missions = false  # not installed yet
 
+[BS_Nightjar]
+name = "XF-72 Nightjar"
+group = "Superplanes"
+mod = "nightjar"
+ai = "ace"
+ai_jobs = ["fighter"]
+callsign = "Ember"
+nation = "Boscali"  # Boscali Summer gives it to that side
+nation_guessed = true
+tier = "Ace"
+weapons_of = ["US", "NATO", "France", "Europe"]
+loadouts = ["Long range", "Air to air", "Strike"]
+note = "Its speed comes with height: 1,600 km/h at sea level, 5,000 km/h at 20 km, for as long as the fuel lasts. Its weapons stay locked above 2,900 km/h, and the hotter its skin gets, the further away infrared missiles see it."
+ace_tier = 3
+from_ships = false
+span = 11.8
+takeoff = 1200
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the KR-67 is offered
+in_missions = false  # not installed yet
+
 # ---- One weapon for each station, apart from the nuclear bomb. The names are from Mk.1 Fixes.
 
 [PWMK1]

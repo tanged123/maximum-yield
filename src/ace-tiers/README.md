@@ -60,6 +60,7 @@ Tier 3:
 | Grey Wolves | One of XFA-33B, XFA-27, CFA-44 | The same jet, two of them | |
 | Vermilion Team | One of ADF-01, ADFX-02, XFA-27 | The same jet, three of them | Timed salvos |
 | MISTER X | X-02S | Alone | |
+| Archer | FR-88 Peregrine with lasers and micromissiles | Four FR-80 Huntsman | The hardest: skilled pilots who fire together. Without the [Peregrine](../peregrine) installed it does not fly. |
 
 Tiers 1 and 2:
 
@@ -72,8 +73,8 @@ Tiers 1 and 2:
 
 Switchboard's leader isn't an E-9, which carries no weapons: NO Aces High sends an ace home that has none left.
 
-Each has its own radio lines, conversations and emblem. In the eight that aren't from NO Aces High (the four of tiers 1 and 2,
-Black Meridian, Jade Court, Pale Riders and Saint Elmo) every pilot has their own lines, and the mod's general ones are switched off (`radio`). So a line that is added or
+Each has its own radio lines, conversations and emblem. In the nine that aren't from NO Aces High (the four of tiers 1 and 2,
+Archer, Black Meridian, Jade Court, Pale Riders and Saint Elmo) every pilot has their own lines, and the mod's general ones are switched off (`radio`). So a line that is added or
 changed there stays text only until it is recorded.
 
 Six of them are copies of NO Aces High's own squadrons. The originals stay switched off in its settings
@@ -90,6 +91,7 @@ and even loudness.
 
 | Squadron | Track |
 | --- | --- |
+| Archer | [Ambush](https://www.scottbuckley.com.au/library/ambush/) |
 | Black Meridian | [Escape Velocity](https://www.scottbuckley.com.au/library/escape-velocity/) |
 | Cathedral | [Machina](https://www.scottbuckley.com.au/library/machina/) |
 | Even Odds | [Race the Sun](https://www.scottbuckley.com.au/library/race-the-sun/) |

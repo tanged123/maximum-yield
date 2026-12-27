@@ -24,7 +24,7 @@ SECTIONS = {"aircraft": "aircraft", "weapon": "weapons", "ship": "ships", "vehic
 # The numbers that a record can change: {(kind, the report's name for it): the record's}
 CHANGED = {("aircraft", "price"): "price", ("aircraft", "rank"): "rank", ("aircraft", "rcs"): "radar_size",
            ("ship", "price"): "price", ("ship", "armour"): "armour", ("vehicle", "price"): "price"}
-TEXT = {"armour", "code", "roles"}
+TEXT = {"armour", "code", "roles", "yield"}
 # The E-9's dish is a radar that hangs on a pylon, so the game's own number for the aircraft is only its nose radar.
 # R-27ER is the Multi-Missile copy there, which we hide.
 # The game lists one of several drop tanks of that name, and which one changes from start to start.
@@ -36,15 +36,14 @@ NOT_STATIONS = {"SHGT_ArmamentCatalog"}
 
 # The loadout report shortens some names, and the guide lists a weapon once.
 SAME = {"AAM-29": "AAM-29 Scythe", "AAM-36": "AAM-36 Scimitar", "AGR-18": "AGR-18 Lynchpin", "AGR-24": "AGR-24 Kingpin",
-        "AIR-2": "AIR-2 Genie", "ASHM-300": "AShM-300", "DARKFIRE": "Darkfire", "STARFIRE": "Starfire",
-        "GPO-N 1.5kt": "GPO-N (1.5kt)", "GPO-N 250kt": "GPO-N (250kt)", "Tusko-B": "Tusko-B (HE)",
-        "DCB-N15 ×1 (15 kt)": "DCB-N15 (15kt)", "DCB-N15 ×2 (15 kt)": "DCB-N15 (15kt)", "DCB-N15 ×4 (15 kt)": "DCB-N15 (15kt)"}
+        "AIR-2": "AIR-2 Genie (1.5kt)", "ASHM-300": "AShM-300", "DARKFIRE": "Darkfire", "STARFIRE": "Starfire",
+        "Tusko-B": "Tusko-B (HE)"}
 # Weapons whose rack has another name than the weapon in the units file.
 UNIT_NAMES = {"Chin Laser 80kW": "Chin Laser Cannon", "QS-46 Vandal (AGM-48 x21)": "QS-46 (AGM-48)", "QS-46 Vandal (Anti-Armor)": "QS-46 (ARMOR)",
               "QS-46 Vandal (Bombing)": "QS-46 (BOMBS)", "QS-46 Vandal (Multirole)": "QS-46 (MULTI)", "QS-46 Vandal (Stand-off)": "QS-46 (GLIDE)",
               "LT-324": "LT-324 ASW torpedo", "LT-324G": "LT-324G glide ASW torpedo", "DCB-200": "DCB-200 depth charge",
               "DCB-500": "DCB-500 depth charge", "DCB-1500": "DCB-1500 depth charge", "DCB-C6": "DCB-C6 depth charge",
-              "DCB-N15 (15kt)": "DCB-N15 nuclear depth bomb", "SB-P": "SB-P ×8", "SB-A": "SB-A ×8", "SB-Mix": "SB-Mix ×16", "SB-Hunt": "SB-Hunt ×25",
+              "SB-P": "SB-P ×8", "SB-A": "SB-A ×8", "SB-Mix": "SB-Mix ×16", "SB-Hunt": "SB-Hunt ×25",
               "2A42 30 mm (460)": "2A42", "UPK-23-250": "GSh-23L"}
 
 
@@ -185,8 +184,10 @@ def broken_promises(lines, report, units):
             if job not in promised:
                 continue
             right = promised[job] | more.get((plane["key"], job), set())
-            meant = {name: count for name, count in carried if name in right}
-            other = {name: count for name, count in carried if name not in right and name in mass}
+            # The game shows a nuclear weapon's yield, and the records may name it without.
+            fits = lambda name: name in right or re.sub(r" \([\d.]+[kM]t\)$", "", name) in right
+            meant = {name: count for name, count in carried if fits(name)}
+            other = {name: count for name, count in carried if not fits(name) and name in mass}
             if meant and not weigh(meant, mass):
                 continue  # the mod doesn't say what its weapon weighs
             if sum(other.values()) > sum(meant.values()) and 0.8 * weigh(other, mass) > weigh(meant, mass):

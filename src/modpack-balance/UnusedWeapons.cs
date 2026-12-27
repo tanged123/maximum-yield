@@ -33,6 +33,8 @@ namespace ModpackBalance
                 {
                     var watch = Stopwatch.StartNew();
                     unused = Find(book);
+                    unused.UnionWith(book.missiles.Where(copy => copy != null && copy.jsonKey != null && Copies.TryGetValue(copy.jsonKey, out string shown)
+                        && book.missiles.Any(missile => missile != null && missile.jsonKey == shown && !unused.Contains(missile))).ToArray());
                     checkedFor = (book.missiles.Count, book.weaponMounts.Count);
                     Plugin.Log.LogInfo($"Encyclopedia: {unused.Count} of {book.missiles.Count} missiles and bombs left out, nothing in the pack carries them, took {watch.Elapsed.TotalMilliseconds:0} ms: "
                         + string.Join(", ", unused.Select(missile => missile.unitName).OrderBy(name => name, StringComparer.Ordinal)));
@@ -49,6 +51,9 @@ namespace ModpackBalance
         {
             if (__state != null) Encyclopedia.i.missiles = __state;
         }
+
+        /// <summary>The same weapon a second time, from another aircraft's mod, by key: the one that the encyclopedia shows.</summary>
+        private static readonly Dictionary<string, string> Copies = new Dictionary<string, string> { { "ADA01B_MPBM", "ADFX02_MPBM" } };
 
         /// <summary>A missile that is on no rack at all is never unused: it may be the warhead of another one.</summary>
         internal static HashSet<MissileDefinition> Find(Encyclopedia book)

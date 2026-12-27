@@ -335,8 +335,14 @@ namespace ModpackBalance
         /// <summary>The same few hundred names are asked for on every station of every aircraft.</summary>
         private static readonly Dictionary<string, string> baseNames = new Dictionary<string, string>();
 
-        /// <summary>"R-77-1 (Internal) x3" is an R-77-1, and "GBU-38/B JDAM (500lb)" a GBU-38/B.</summary>
+        /// <summary>The name in the weapon tables: without the rack's quantity, and as the mod wrote it if we changed it.</summary>
         internal static string BaseName(string name)
+        {
+            return NuclearNames.GivenByMod(PlainName(name));
+        }
+
+        /// <summary>"R-77-1 (Internal) x3" is an R-77-1, and "GBU-38/B JDAM (500lb)" a GBU-38/B.</summary>
+        internal static string PlainName(string name)
         {
             if (string.IsNullOrEmpty(name)) return "";
             if (baseNames.TryGetValue(name, out string known)) return known;

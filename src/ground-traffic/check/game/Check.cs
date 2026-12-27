@@ -129,6 +129,8 @@ internal static class Check
         That(onRunway < tail - 3f, "on the runway the nose stays well below it");
         That(TakeoffPitch.HighestNose(tail, 4.5f, 1f) > onRunway, "and may rise with the height");
         That(TakeoffPitch.HighestNose(tail, 4.5f, 5f) < 15f && TakeoffPitch.HighestNose(tail, 4.5f, 75f) > 18f, "but not at once");
+        That(TakeoffPitch.WheelHeight(0.2f, 9f, 1.27f) < 0.01f, "a raised nose doesn't count as height while the wheels are on the runway");
+        That(TakeoffPitch.WheelHeight(5f, 9f, 1.27f) > 4.7f, "in the air the height counts");
         That(TakeoffPitch.Pitch(-1f, 0f, 0f, onRunway) == -1f, "with the nose down the pilot pulls as hard as before");
         That(TakeoffPitch.Pitch(-1f, 5f, 0f, onRunway) > -1f, "near the limit less");
         That(TakeoffPitch.Pitch(-1f, 5f, 10f, onRunway) > 0f, "and pushes if the nose rises fast");

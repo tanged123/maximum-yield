@@ -77,7 +77,7 @@ namespace ModpackBalance
         /// </summary>
         public static string[] WeaponFactsOf(string weaponName)
         {
-            return Find(GuideFacts.Weapons, weaponName);
+            return Find(GuideFacts.Weapons, weaponName) ?? Find(GuideFacts.Weapons, Loadouts.BaseName(weaponName));
         }
 
         private static string[] Find(Dictionary<string, string[]> table, string key)

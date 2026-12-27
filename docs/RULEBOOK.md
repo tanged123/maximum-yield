@@ -120,6 +120,12 @@ that players see is separate from the one that decides on weapons.
 *Good:* the Su-25 is Russian, an Ace Combat jet Belkan. *Bad:* an invented jet listed as American because it looks it.
 [Nations](../src/modpack-balance/README.md#the-nation-players-see)
 
+**N3. A nuclear weapon shows its yield in its name.** Written as the game does: "(20kt)", "(1.2Mt)" from 1,000 kt up, "(3x 150kt)" for
+several warheads. It is the yield of the blast in the game, not the one in the mod's text. Modpack Balance adds it by itself; only a
+missile with several warheads needs a line. The one name of the game's own that gets it is the AIR-2 Genie's.
+*Good:* "B61 (340kt)". *Bad:* "3N22 Zircon 250kt", or "380 kt" in the text of a missile that bursts with 0.38 kt.
+[`NuclearNames.cs`](../src/modpack-balance/NuclearNames.cs)
+
 ## Balance
 
 **B1. Start from the game's prices, then the nearest unit in the pack. [check]** A price is about what a player has earned by that rank in a

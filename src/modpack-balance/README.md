@@ -222,6 +222,20 @@ and how many of its AI loadouts hold a weapon, which shows the next aircraft tha
 A mount without any description gets one from `Descriptions.cs`: the tail hooks of modded jets and the KR-33's gun. A text
 by the author stays, with one exception: the Su-35S's R-27ER promised Home-On-Jam, which Vanilla Weapons takes away. `Clear Names` turns this off too. The log names mounts that still have none ("Without a description").
 
+## Nuclear weapons
+
+`NuclearNames.cs` puts the yield of every nuclear weapon into its name, in the encyclopedia, the hangar and everywhere else:
+"B61 (340kt)", "B83 (1.2Mt)", "SLB-36 (3x 150kt)". It reads what the game uses for the blast (`Missile.blastYield`, or the explosion's
+own yield where that is 200 kg or less), so a new weapon gets it without a change here. A weapon counts as nuclear if its mod says so
+or if it is stronger than 100 tons of TNT. Missiles with several warheads are listed in `Several`.
+
+A mod's text can differ. The Submarine Pack promises 380 to 600 kt for its ballistic missiles, but takes tons for kilograms: they
+burst with a thousandth of that, or split into three to six warheads of 0.12 kt.
+
+The weapon tables, `Always Allow` and the lists of chosen weapons go on using the names that the mods gave (`Loadouts.BaseName`). Short
+names stay, because mods look up their weapons by them; NOWT adds the yield on its HUD. The two MPBMs of the superplanes are one entry
+in the encyclopedia. `Clear Names` turns the names off.
+
 ## Nemesis
 
 The AGM-111 Nemesis cost as much as four AShM-300 for about twice the damage of one, and was easier to shoot down.

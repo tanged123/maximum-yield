@@ -16,7 +16,7 @@ namespace AceTiers
     /// skill only, and picks jet and weapons without looking at it. Also keeps attackers in the fight while they have
     /// missiles, and tells apart who left and who was shot down.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.2.3")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.2.4")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -253,10 +253,13 @@ namespace AceTiers
                 WeaponInfo info = mount == null ? null : mount.info;
                 if (info == null || info.nuclear || info.cargo || mount.Cargo || mount.Troops || !aces.Allowed(airframe, mount)) continue;
                 string rack = Regex.Replace(mount.mountName ?? "", @"\s+x\d+$", "");
+                // Modpack Balance adds the yield to a nuclear weapon's name, and the settings may name it without.
+                string plain = Regex.Replace(rack, @"\s*\([\d.]+[kM]t\)$", "");
+                bool Listed(string name) => limits.Super.Contains(name) || limits.Never.Contains(name);
                 station.Options.Add(new Option
                 {
                     Mount = mount,
-                    Name = limits.Super.Contains(rack) || limits.Never.Contains(rack) ? rack : info.weaponName ?? rack,
+                    Name = Listed(rack) ? rack : Listed(plain) ? plain : info.weaponName ?? rack,
                     Rounds = Math.Max(1, mount.ammo) * Math.Max(1, set.hardpoints.Count),
                     Price = info.costPerRound,
                     AirMissile = aces.IsAirMissile(info),

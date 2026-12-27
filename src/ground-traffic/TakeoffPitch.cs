@@ -36,10 +36,14 @@ internal static class TakeoffPitch
         /// <summary>How far the nose can rise on the runway, in degrees, and how far behind the wheels the lowest part is.</summary>
         internal readonly float Angle, Arm;
 
-        internal Tail(float angle, float arm)
+        /// <summary>How far the wheels are behind the origin of the aircraft.</summary>
+        internal readonly float Wheels;
+
+        internal Tail(float angle, float arm, float wheels)
         {
             Angle = angle;
             Arm = arm;
+            Wheels = wheels;
         }
     }
 
@@ -66,12 +70,30 @@ internal static class TakeoffPitch
         if (current == null || aircraft != current) return;
         ControlInputs inputs = aircraft.GetInputs();
         if (inputs.pitch >= 0f) return;
-        Transform body = aircraft.transform;
-        float nose = Mathf.Asin(Mathf.Clamp(body.forward.y, -1f, 1f)) * Mathf.Rad2Deg;
-        float rising = -body.InverseTransformDirection(aircraft.rb.angularVelocity).x * Mathf.Rad2Deg;
+        float nose = Nose(aircraft);
+        float rising = -aircraft.transform.InverseTransformDirection(aircraft.rb.angularVelocity).x * Mathf.Rad2Deg;
         Tail tail = Find(aircraft);
-        inputs.pitch = Pitch(inputs.pitch, nose, rising, HighestNose(tail.Angle, tail.Arm, aircraft.radarAlt));
+        inputs.pitch = Pitch(inputs.pitch, nose, rising, HighestNose(tail.Angle, tail.Arm, WheelHeight(aircraft.radarAlt, nose, tail.Wheels)));
     }
+
+    /// <summary>For the log: how an aircraft lies that hit something on its take-off run. Empty for all others.</summary>
+    internal static string Describe(Aircraft aircraft)
+    {
+        if (aircraft.pilots == null || aircraft.pilots.Length == 0 || !(aircraft.pilots[0].currentState is AIPilotTakeoffState)) return "";
+        Transform body = aircraft.transform;
+        Vector3 velocity = body.InverseTransformDirection(aircraft.rb.linearVelocity);
+        float bank = Mathf.Asin(Mathf.Clamp(body.right.y, -1f, 1f)) * Mathf.Rad2Deg;
+        return $", nose {Nose(aircraft):0.0} degrees up, bank {bank:0.0}, {velocity.x:0.0} m/s sideways, {aircraft.radarAlt:0.0} m up, pitch input {aircraft.GetInputs().pitch:0.0}";
+    }
+
+    private static float Nose(Aircraft aircraft) => Mathf.Asin(Mathf.Clamp(aircraft.transform.forward.y, -1f, 1f)) * Mathf.Rad2Deg;
+
+    /// <summary>
+    /// The game measures the height at the aircraft's origin. That is ahead of the main wheels, so it rises with the nose
+    /// while they are still on the runway.
+    /// </summary>
+    internal static float WheelHeight(float height, float nose, float wheelsBehind) =>
+        Mathf.Max(height - wheelsBehind * Mathf.Sin(nose * Mathf.Deg2Rad), 0f);
 
     /// <summary>The highest nose, in degrees, at this height of the wheels above the runway.</summary>
     internal static float HighestNose(float tailAngle, float tailArm, float height) =>
@@ -105,7 +127,7 @@ internal static class TakeoffPitch
                 wheels = Mathf.Min(wheels, body.InverseTransformPoint(gear.transform.position).z);
         }
         float angle = MostTailAngle, arm = aircraft.definition.length * 0.3f;
-        if (wheels == float.MaxValue) return new Tail(LeastTailAngle, arm);
+        if (wheels == float.MaxValue) return new Tail(LeastTailAngle, arm, 0f);
         foreach (UnitPart part in aircraft.partLookup)
         {
             if (part == null || part.IsDetached() || !part.TryGetComponent(out MeshCollider hull) || !hull.enabled || hull.sharedMesh == null) continue;
@@ -120,6 +142,6 @@ internal static class TakeoffPitch
                 arm = behind;
             }
         }
-        return new Tail(Mathf.Max(angle, LeastTailAngle), arm);
+        return new Tail(Mathf.Max(angle, LeastTailAngle), arm, -wheels);
     }
 }

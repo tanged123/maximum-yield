@@ -333,7 +333,11 @@ static class Check
             }
             foreach (object shown in (IEnumerable)Get(intro, "Shots"))
                 foreach (string point in new[] { "From", "To" })
-                    Expect(name + "'s camera keeps out of the jets", Get(shown, "Pilot") == null || ((Vector3)Get(shown, point)).magnitude > 0.65f);
+                {
+                    // Offsets are in jet lengths. A jet is flat, so a camera above or below it may come twice as close.
+                    var at = (Vector3)Get(shown, point);
+                    Expect(name + "'s camera keeps out of the jets", Get(shown, "Pilot") == null || new Vector3(at.x, at.y * 2f, at.z).magnitude > 0.65f);
+                }
         }
         Console.WriteLine(intros + " squadrons have an intro of their own");
     }

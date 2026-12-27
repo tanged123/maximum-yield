@@ -1,0 +1,16 @@
+{
+  "beat": 1.412,
+  "firstBeat": 0.2,
+  "shots": [
+    { "beats": 2, "from": [-1.6, -0.35, 1.1], "to": [-1.4, -0.3, 1.3], "look": [0, 0, 0], "view": [24, 22] },
+    { "beats": 1, "pilot": "Vermilion IV", "stays": true, "from": [-2.1, -0.4, 0.5], "look": [0, -0.08, 0.05], "view": [24, 20], "tilt": [-4, 4], "name": true },
+    { "beats": 1, "pilot": "Vermilion III", "from": [1.25, 0.02, 0.3], "to": [1.2, 0.04, -0.05], "look": [0, -0.13, 0.02], "view": [46, 46], "name": true },
+    { "beats": 1, "pilot": "Vermilion II", "from": [-0.78, 0.55, 0.68], "to": [-0.7, 0.6, 0.5], "look": [0, -0.16, 0.2], "view": [48, 48], "tilt": [-6, -10], "name": true },
+    { "beats": 2, "pilot": "Vermilion I", "from": [-0.5, -0.14, 0.9], "to": [-0.32, -0.12, 0.92], "look": [0, -0.07, 0.12], "view": [42, 40], "tilt": [-6, -3], "name": true },
+    { "beats": 3, "pilot": "Vermilion I", "from": [-0.6, 0.04, 0.85], "to": [-0.74, 0.04, 1.05], "look": [0.12, -0.24, -0.35], "view": [50, 50] }
+  ],
+  "card": 7,
+  "radio": [
+    { "at": 0.3, "pilot": "Vermilion I", "text": "All stations, this is Vermilion I. You're relieved. We'll take it from here." }
+  ]
+}

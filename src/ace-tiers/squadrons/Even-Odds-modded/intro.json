@@ -1,0 +1,14 @@
+{
+  "beat": 1.46,
+  "firstBeat": 0.62,
+  "shots": [
+    { "beats": 2, "from": [-1.5, -0.2, 1.2], "to": [-1.3, -0.18, 1.35], "look": [0, 0, 0], "view": [30, 29] },
+    { "beats": 1.5, "pilot": "Heads", "from": [0.36, 0.2, 1.1], "to": [0.16, 0.16, 0.88], "look": [0, -0.1, 0.2], "view": [38, 34], "name": true },
+    { "beats": 1.5, "pilot": "Tails", "from": [-0.36, 0.2, 1.1], "to": [-0.16, 0.16, 0.88], "look": [0, -0.1, 0.2], "view": [38, 34], "name": true },
+    { "beats": 3, "pilot": "Heads", "from": [-0.6, 0.04, 0.75], "to": [-0.75, 0.03, 0.95], "look": [0.9, -0.45, -0.45], "view": [56, 58] }
+  ],
+  "card": 5,
+  "radio": [
+    { "at": 0.3, "pilot": "Heads", "text": "Heads. I go first." }
+  ]
+}

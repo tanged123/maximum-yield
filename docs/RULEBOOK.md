@@ -4,7 +4,8 @@ What makes about a hundred mods feel like one game. Read it before adding or cha
 request when you depart from one.
 
 - Each rule has a fixed number that checks, skills and pull requests refer to. A dropped rule's number isn't used again.
-- **[check]** marks a rule that a program can test, at least in part. The others need somebody to look.
+- **[check]** marks a rule that a program can test, at least in part. The others need somebody to look. The
+  [pack check](../tools/pack-check/README.md) tests most of them and holds the limits, such as how far a price may be from similar units.
 - The linked page has the details. If it disagrees with this one about a number, the linked page is right.
 
 **The measure is the game itself.** When a rule doesn't cover something, do what the game does for its nearest unit.
@@ -156,10 +157,10 @@ transport starts with cargo, a radar plane as AWACS. A loadout carries what its 
 **W4. Stealth means bays only, and comes first on stealth aircraft. [check]** An aircraft's own weapons come before shared ones.
 *Good:* the YF-23 starts with nothing under its wings. *Bad:* a "Stealth" loadout with a pod outside.
 
-**W5. Every weapon can be judged in the hangar. [check]** It has a picture, a description, its real blast and a type.
+**W5. Every weapon can be judged in the hangar.** It has a picture, a description, its real blast and a type.
 *Good:* a tail hook with a sentence on what it is for. *Bad:* an empty box.
 
-**W6. Spare rounds follow the load. [check]** The aim is about two full loads. Listed exceptions, such as the Mjolnir with one and no spares, stay.
+**W6. Spare rounds follow the load.** The aim is about two full loads. Listed exceptions, such as the Mjolnir with one and no spares, stay.
 *Good:* 2 torpedoes and 4 spares. *Bad:* 2 torpedoes and 32 spares.
 
 ## The computer's side

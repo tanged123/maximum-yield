@@ -46,8 +46,11 @@ It needs Python 3.11, and the .NET SDK for `--plugins`. It ends with 1 if there 
 | Clash | A method of the game that one mod rewrites while another rewrites or skips it, if one of the two is ours |
 | Log | A start that hangs, lines that a healthy session has and this one hasn't, known bad lines, warnings and errors that aren't known |
 
-It can't judge looks, and it doesn't cover W5, W6, I1, I3, E1, S2 or anything that only shows in flight. It doesn't see every clash either:
-a mod that works out its target while it runs stays unknown.
+It can't judge looks or anything that only shows in flight. Other checks test some rules: `src/vanilla-markers/check` I1 and I3,
+`src/vanilla-weapons/check/game` E1, `src/airfield-limits/check` A3, `tests/check_mission.py` A4, `tests/check_public.py` P5, and NOWT's own
+tests S2.
+
+It doesn't see every clash: a mod that works out its target while it runs stays unknown.
 
 ## Something it reports is fine
 

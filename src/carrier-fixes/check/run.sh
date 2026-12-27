@@ -14,4 +14,4 @@ cp "$game/NuclearOption_Data/Managed/netstandard.dll" lib
 mcs -langversion:latest -out:check.exe \
   -r:CarrierFixes.dll,BepInEx.dll,0Harmony.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/UnityEngine.PhysicsModule.dll,lib/Assembly-CSharp.dll,lib/Mirage.dll \
   -r:lib/netstandard.dll "$here/Check.cs"
-MONO_PATH=lib mono check.exe lib . "$game"/BepInEx/plugins/com.nikkorap.blueprinter/addons/aryx.fs41/Aryx_FS-41*.dll "$game"/BepInEx/plugins/F35A/F35A.Vector.dll "$game"/BepInEx/plugins/ErogeJ20B/Eroge_J20?_Weilong_*.dll
+MONO_PATH=lib mono check.exe lib . "$game"/BepInEx/plugins/com.nikkorap.blueprinter/addons/aryx.fs41/Aryx_FS-41*.dll "$game"/BepInEx/plugins/F35A/F35A.Vector.dll "$game"/BepInEx/plugins/ErogeJ20B/Eroge_J20?_Weilong_*.dll "$game"/BepInEx/plugins/ErogeNavalCollection/*.dll

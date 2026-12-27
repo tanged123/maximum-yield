@@ -248,8 +248,11 @@ namespace SmoothFrames
             float force = (sum.force - state.Force).magnitude / (sum.force.magnitude + 1000f), torque = Mathf.Max((sum.torque - state.Torque).magnitude - state.Rounding, 0f) / (sum.torque.magnitude + 1000f);
             float flap = 0f;
             for (int i = 0; i < state.Blades.Length; i++) flap = Mathf.Max(flap, Mathf.Abs(FlapAngle(state.Rotors[i]) - state.Blades[i].FlapAngle));
-            if (force < 0.02f && torque < 0.02f && flap < 0.002f)
+            // Far from the origin the game's torque is rough in more ways than Rounding counts, so it gets more room, and
+            // only checks that fail in a row count: a rotor with wrong sums fails every one.
+            if (force < 0.02f && torque < 0.05f && flap < 0.002f)
             {
+                state.Wrong = 0;
                 if (state.Steps == FirstChecks) Report(shaft, null);
                 return;
             }

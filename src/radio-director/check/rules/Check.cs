@@ -151,6 +151,34 @@ Is("until a squadron is gone for a minute", names.For("late", false, 61f), given
 names.For("type1", false, 61f);
 Is("and it returns under another name", names.For("type0", false, 62.5f), given[2]);
 
+// Pilots: Viper 1-1 and Colt 1-1 are the same person, Viper 2-1 is another.
+const string Pilots = """
+    {"join": "join.ogg", "calm": ["up"],
+     "callsigns": {"Viper 1-1": {"voice": "a", "text": "Viper one-one", "calm": "v11c", "fight": "v11f"},
+                   "Colt 1-1": {"voice": "a", "text": "Colt one-one", "calm": "c11c", "fight": "c11f"},
+                   "Viper 2-1": {"voice": "b", "text": "Viper two-one", "calm": "v21c", "fight": "v21f"}},
+     "voices": {"a": {"up": [{"file": "u", "text": "Up."}], "fox": [{"file": "1", "text": "1"}, {"file": "2", "text": "2"}, {"file": "3", "text": "3"}]},
+                "b": {"up": [{"file": "w", "text": "Wheels up."}]}}}
+    """;
+var pack = PilotPack.Parse(Pilots, new Random(1));
+string Says(string callsign, string occasion) => pack.Next(callsign, occasion, out var call) ? $"{call.Name.File} {call.Name.Text} {call.Phrase.File}" : "nothing";
+Is("a routine call is calm", Says("Viper 1-1", "up"), "v11c Viper one-one u");
+Is("each pilot has own words", Says("Viper 2-1", "up"), "v21c Viper two-one w");
+Is("a call in a fight isn't", Says("Viper 1-1", "fox").Substring(0, 4), "v11f");
+Is("an event without a phrase", Says("Viper 2-1", "fox") + " " + pack.Has("Viper 2-1", "fox"), "nothing False");
+Is("an unknown callsign", Says("Nomad 1-1", "up") + " " + pack.Knows("Nomad 1-1") + " " + pack.Knows(null), "nothing False False");
+pack = PilotPack.Parse(Pilots, new Random(2));
+var fox = Enumerable.Range(0, 300).Select(i => Says(i % 2 == 0 ? "Viper 1-1" : "Colt 1-1", "fox").Last()).ToArray();
+Is("a pilot says everything before repeating, under both names", Enumerable.Range(0, 100).All(i => fox.Skip(3 * i).Take(3).Distinct().Count() == 3).ToString(), "True");
+Is("and never the same twice in a row", Enumerable.Range(1, 299).Any(i => fox[i] == fox[i - 1]).ToString(), "False");
+foreach (string broken in new[] { "{}", Pilots.Replace("\"b\": {", "\"c\": {") })
+    try
+    {
+        PilotPack.Parse(broken, new Random());
+        Is("a broken list of pilots", broken, "refused");
+    }
+    catch (InvalidDataException) { }
+
 // The stories themselves must at least read.
 foreach (string file in args.Length > 0 ? Directory.GetFiles(args[0], "story.json", SearchOption.AllDirectories) : Array.Empty<string>())
     try

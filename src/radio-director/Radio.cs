@@ -33,6 +33,12 @@ public static class Radio
     /// <summary>Tells the scripts about an event. Returns true if one of them speaks a mission's message.</summary>
     public static bool Raise(in Happening happening) => Speech.On && Speech.Director.Raise(happening, Speech.Clock);
 
+    /// <summary>
+    /// Whether the pilot with this callsign ("Viper 2-1") speaks with a voice of ours on Overwatch's radio, for whoever
+    /// changes the sound of Overwatch's own.
+    /// </summary>
+    public static bool HasOwnVoice(string callsign) => Battlefield.PilotVoices.Knows(callsign);
+
     internal static void Report(string what, string about, Unit unit, UnityEngine.Vector3 place)
     {
         if (Reported == null) return;

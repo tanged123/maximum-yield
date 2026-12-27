@@ -68,6 +68,7 @@ loads, it writes them into the definitions of units with other pictures. It also
 definitions that a mod adds or changes later. The rules are in `MarkerRules.cs` and
 `MapSymbols.cs`, and `OutlineShape.cs` cleans the outlines.
 `MapMark.cs` draws the dark edges, and `MapMarks.cs` puts them on the game's map.
+Another plugin can get a unit's picture with the dark edge from `VanillaMarkers.MapIcons.WithDarkEdge`.
 
 ## Build and check
 

@@ -17,10 +17,11 @@ This repository and the guide are ahead of that version. Added since, still bein
 - **Aircraft:** MiG-21K, F-4E Phantom II, YF-23 Black Widow II, PW-Mk.I, Su-25, MiG-29 and MiG-29SMT, Su-34, Su-35S, B-52J, P220 Primrose, VL-85 Goliath, MS-17 Poacher
 - **On land:** thirteen tanks and other vehicles of our own, such as the M1A2 Abrams, T-90M and a railgun tank destroyer
 - **At sea:** Undertow's submarine hunters and submarines, and a tsunami after a nuclear blast
-- **Looks:** new models or paint for the Su-25, B-52J, B-1B, Centurion, Praetor, P220, the Poeing Pack and the Eroge weapons, and a
-  set of new liveries
+- **Looks:** new models or paint for the Su-25, B-52J, B-1B, Centurion, Praetor, P220, KR-44, ADA-01B and XFA-27, the
+  Poeing Pack and the Eroge weapons, and a set of new liveries
 - **Weapons:** Rapid Dragon, boxes of cruise missiles that cargo planes drop
 - **Missions:** Theater Command, a real-time strategy mode with its own missions
+- **Radio:** spoken stories for eight missions, and pilots, ships and ground units that react to the battle
 - **Computer pilots:** they take turns on runways and taxiways, so airfields no longer jam
 
 The [mod list](docs/MODS.md) says which mod is in which of the two.

@@ -59,8 +59,11 @@ namespace SmoothFrames
                 if (Harmony.GetPatchInfo(AccessTools.Method(typeof(SwashRotor), name)) is HarmonyLib.Patches patches && patches.Owners.Any())
                     throw new NotSupportedException($"{string.Join(", ", patches.Owners)} changes SwashRotor.{name}");
             MethodInfo physics = AccessTools.Method(typeof(RotorShaft), "RotorPhysics");
-            if (Harmony.GetPatchInfo(physics)?.Transpilers.Count > 0) throw new NotSupportedException("another mod changes RotorShaft.RotorPhysics");
-            Plugin.Rewrite(harmony, physics, typeof(Rotors), nameof(AddRun));
+            string others = Harmony.GetPatchInfo(physics) is HarmonyLib.Patches physicsPatches
+                ? string.Join(", ", physicsPatches.Transpilers.Select(p => p.owner).Distinct()) : "";
+            try { Plugin.Rewrite(harmony, physics, typeof(Rotors), nameof(AddRun)); }
+            catch (NotSupportedException e) when (others != "") { throw new NotSupportedException($"{others} changes RotorShaft.RotorPhysics too. {e.Message}", e); }
+            if (others != "") Plugin.Log.LogInfo($"RotorShaft.RotorPhysics is also changed by {others}, but not the loop over the blades.");
             usable = true;
         }
 
@@ -75,6 +78,9 @@ namespace SmoothFrames
             if (end < turned + 4 || steps[turned + 1].opcode != OpCodes.Ldc_R4 || steps[turned + 2].opcode != OpCodes.Stloc_3 || steps[turned + 3].opcode != OpCodes.Ldc_I4_0
                 || steps[end].opcode != OpCodes.Ldarg_0 || !steps.Skip(turned).Take(end - turned).Any(s => s.LoadsField(hub)))
                 throw new NotSupportedException("the game's loop looks different");
+            // What another mod adds to the loop would be skipped with it.
+            MethodInfo added = steps.Skip(turned).Take(end - turned).Select(s => s.operand).OfType<MethodInfo>().FirstOrDefault(m => !OfTheGame(m));
+            if (added != null) throw new NotSupportedException($"the loop calls {added.DeclaringType?.FullName}.{added.Name}");
 
             steps.InsertRange(end, new[]
             {
@@ -92,6 +98,9 @@ namespace SmoothFrames
             });
             return steps;
         }
+
+        private static bool OfTheGame(MethodInfo method) => method.DeclaringType != null
+            && (method.DeclaringType.Assembly == typeof(RotorShaft).Assembly || method.DeclaringType.Assembly.GetName().Name.StartsWith("UnityEngine", StringComparison.Ordinal));
 
         /// <summary>Does the loop's work and returns the number of parts, so that none are left, or returns 0 to let the game do them.</summary>
         private static int PartsDone(RotorShaft shaft, Vector3 air, float deltaTime) => Run(shaft, air, deltaTime) ? Parts(shaft) : 0;

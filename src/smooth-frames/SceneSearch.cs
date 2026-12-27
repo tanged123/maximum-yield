@@ -23,6 +23,7 @@ namespace SmoothFrames
         private static readonly (string Type, string Message)[] Kinds =
         {
             ("Aircraft", "Awake"), ("Ship", "Awake"), ("Airbase", "Awake"), ("Downwash", "Awake"), ("FlightHud", "Awake"),
+            ("PilotDismounted", "Awake"),
             ("AircraftSelectionMenu", "OnEnable"),
             ("Centurion.CenturionSystems", "BindWingPodCapacitor"), // called as soon as the mod has made one
         };
@@ -40,6 +41,7 @@ namespace SmoothFrames
             ("Overwatch.Game.WeaponPatchHelpers", "IsLocalPlayerAircraft"), // when an AI aircraft fires or rearms while there is no HUD
             ("Undertow.Content.SurfaceHangarDoor", "MenuPreview"), // Undertow's ships: twice a second each, whenever the hangar menu isn't there
             ("Undertow.Content.SurfaceFittings", "AircraftSelectionOpen"),
+            ("SuperBuccaneerS1A.Systems", "UpdateEjectionClearance"), // Super Buccaneer: ten times a second for ten seconds after its crew ejects
             ("Centurion.DroneRelease", "CarrierAbove"), // Centurion: when an AI pilot changes its mind
         };
 

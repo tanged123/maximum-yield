@@ -45,7 +45,8 @@ internal static class Patches
         Patch(typeof(AIPilotTaxiState), "FixedUpdateState", null, nameof(AfterTaxi));
         Patch(typeof(AIPilotTaxiState), "CheckObstacles", nameof(BeforeCheckObstacles), null);
         Patch(typeof(AIPilotTaxiState), "Taxi_OnTakeDamage", nameof(BeforeTaxiDamage), null);
-        Patch(typeof(AIPilotTakeoffState), "FixedUpdateState", nameof(BeforeTakeoff), null);
+        Patch(typeof(AIPilotTakeoffState), "FixedUpdateState", nameof(BeforeTakeoff), nameof(AfterTakeoff));
+        Patch(typeof(Aircraft), nameof(Aircraft.FilterInputs), nameof(BeforeFilterInputs), null);
         Patch(typeof(AIPilotTakeoffState), "Takeoff_OnTakeDamage", nameof(BeforeTakeoffDamage), null);
         Patch(typeof(AIHeloTakeoffState), "FixedUpdateState", nameof(BeforeHelicopterTakeoff), null);
         Patch(typeof(AIHeloTakeoffState), "Takeoff_OnTakeDamage", nameof(BeforeHelicopterDamage), null);
@@ -142,6 +143,7 @@ internal static class Patches
         if (!Plugin.IsOn) return true;
         bool carriesOn = !__0.detached && __0.hitPoints >= SoundHull;
         Report(__0, ___aircraft, "taking off", carriesOn);
+        if (__0.impactDamage > 0f && ___aircraft.pilots?.Length > 0 && ___aircraft.pilots[0].currentState is AIPilotTakeoffState) TakeoffPitch.AfterBump(___aircraft);
         return !carriesOn;
     }
 
@@ -171,7 +173,10 @@ internal static class Patches
     /// <summary>Holds an aircraft at the start of its runway until it may go.</summary>
     private static bool BeforeTakeoff(Pilot pilot, Airbase ___airbase, ref float ___stuckTimer)
     {
-        if (!Plugin.IsOn || pilot.aircraft == null || pilot.aircraft.radarAlt > 1f) return true;
+        if (!Plugin.IsOn || pilot.aircraft == null) return true;
+        // On a ship the deck ends long before a tail matters, and a ramp raises the nose by itself.
+        if (___airbase != null && !___airbase.AttachedAirbase) TakeoffPitch.Begin(pilot.aircraft);
+        if (pilot.aircraft.radarAlt > 1f) return true;
         Mover mover = Tower.For(___airbase)?.Direct(pilot.aircraft);
         if (mover == null || mover.Phase != Phase.TakingOff || mover.MayRoll) return true;
         ControlInputs inputs = pilot.aircraft.GetInputs();
@@ -180,6 +185,10 @@ internal static class Patches
         ___stuckTimer = 0f;
         return false;
     }
+
+    private static void AfterTakeoff() => TakeoffPitch.End();
+
+    private static void BeforeFilterInputs(Aircraft __instance) => TakeoffPitch.Limit(__instance);
 
     /// <summary>
     /// A pilot in combat takes an aircraft that stands on the ground for a wreck, and leaves within five seconds. The

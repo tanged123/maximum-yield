@@ -21,6 +21,7 @@ import make
 from kit import rot
 
 NAMES = ["abrams", "leopard", "t90m", "t72b3", "tos1a", "pereh", "brahmos", "shahed", "escort", "hive", "railgun", "behemoth", "tankette", "tankette_primeva"]  # fmt: skip
+PEAK = 0.15  # metres the hull's shape for hits reaches over the vehicle's own zero, at least
 FAR = dict(chassis=420, turret=190, gun=90, barrel=24)  # triangles of the far shapes; other parts are left out from afar
 
 # Versions of etcpak differ in which colour comes first. In a block of plain red, one of the two colours must be F800.
@@ -61,8 +62,9 @@ def level(name, meshes, gun):
         meshes["gun"] = dict(m, v=(m["v"] - gun) @ back.T + gun, n=m["n"] @ back.T)
 
 
-def solid(mesh):
-    """a plain closed shape round a part, for hits. Guns and aerials have little surface and are left out."""
+def solid(mesh, over=None):
+    """A plain closed shape round a part, for hits. Guns and aerials have little surface and are left out.
+    over: a point that has to lie inside; if it doesn't, the shape gets a small peak there."""
     a, b, c = (mesh["v"][mesh["t"][:, i]] for i in range(3))
     area = np.linalg.norm(np.cross(b - a, c - a), axis=1)
     middle = (a + b + c) / 3
@@ -78,6 +80,10 @@ def solid(mesh):
     side = np.sqrt(1 - up**2)
     P = np.unique(P[np.argmax(P @ np.array([side * np.cos(turn), up, side * np.sin(turn)]), axis=0)], axis=0)
     h = ConvexHull(P)
+    if over is not None and (h.equations[:, :3] @ over + h.equations[:, 3]).max() > 0:
+        P = np.vstack([P, over])
+        P = P[ConvexHull(P).vertices]
+        h = ConvexHull(P)
     t = h.simplices.copy()
     n = np.cross(P[t[:, 1]] - P[t[:, 0]], P[t[:, 2]] - P[t[:, 0]])
     inward = (n * h.equations[:, :3]).sum(1) < 0
@@ -184,7 +190,10 @@ def export(name, made, out):
     data += bytes([len(points)]) + b"".join(struct.pack("<3f", *p) for p in points)
     near = [shape(n, m, where.get(n, np.zeros(3))) for n, m in meshes.items()]
     far = [shape(n, simpler(meshes[n], FAR[n]), where[n]) for n in FAR if n in meshes]
-    solids = [shape(n, solid(meshes[n]), where[n]) for n in ("chassis", "turret", "gun") if n in meshes]
+    # The game looks for the ground straight down from the vehicle's own zero. Only a line that starts inside the hull's
+    # shape passes it. One that starts above it finds the hull, and the springs then lift the vehicle into the sky.
+    inside = dict(chassis=np.array([0, PEAK, 0]))
+    solids = [shape(n, solid(meshes[n], inside.get(n)), where[n]) for n in ("chassis", "turret", "gun") if n in meshes]
     for group in (near, far, solids):
         data += bytes([len(group)]) + b"".join(group)
     # The colour keeps the full sheet. The others are smooth enough for half of it, which saves two thirds of the memory.

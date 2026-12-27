@@ -54,4 +54,4 @@ so git ignores the `data` folder.
 ## Checking
 
 `check/run.sh <game folder>` runs the plugin's code outside the game. It checks that the game still has every private field, that the hooks fit, and that
-each vehicle has all its parts, stands on its tracks and has a clear line of fire to all sides.
+each vehicle has all its parts, stands on its tracks, can't take its own hull for the ground and has a clear line of fire to all sides.

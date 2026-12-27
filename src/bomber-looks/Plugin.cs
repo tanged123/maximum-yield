@@ -1,14 +1,16 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
+using MaximumYield.Shared;
 
 namespace BomberLooks;
 
 /// <summary>New liveries and finer fittings for big modded bombers. The mods' files are not touched.</summary>
-[BepInPlugin(Guid, "Bomber Looks", "1.2.3")]
+[BepInPlugin(Guid, "Bomber Looks", "1.2.4")]
 [BepInDependency(Lancer.Mod, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -28,8 +30,20 @@ public sealed class Plugin : BaseUnityPlugin
         if (!paint.Value) return;
         var harmony = new Harmony(Guid);
         harmony.PatchAll(typeof(Paint));
-        if (shapes.Value) harmony.PatchAll(typeof(Shapes));
+        if (shapes.Value)
+        {
+            Shapes.Prepare();
+            harmony.PatchAll(typeof(Shapes));
+        }
         Lancer.Install(harmony, shapes.Value);
+        MissionLoading.Prepare(harmony, Steps(shapes.Value), line => Log.LogInfo("Shapes " + line), problem => Log.LogWarning($"Shapes couldn't be prepared, the first aircraft takes longer: {problem}"));
+    }
+
+    /// <summary>What the first aircraft would otherwise hold up the game for. The pictures are too big to load for nothing, so they wait for one.</summary>
+    private static IEnumerable<bool> Steps(bool shapes)
+    {
+        if (shapes) foreach (bool ready in Shapes.Steps()) yield return ready;
+        foreach (bool ready in MissionLoading.Compile(typeof(Plugin).Assembly)) yield return ready;
     }
 
     /// <summary>Stops one part after a problem, so that a changed mod or game costs the looks and nothing else.</summary>

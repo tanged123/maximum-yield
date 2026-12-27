@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using HarmonyLib;
 using UnityEngine;
 
@@ -12,11 +13,38 @@ namespace BomberLooks;
 /// </summary>
 internal static class Shapes
 {
-    private static readonly Dictionary<string, Dictionary<string, Data.Addition>> additions = new Dictionary<string, Dictionary<string, Data.Addition>>();
+    private static readonly Dictionary<string, Task<Data.Addition[]>> additions = new Dictionary<string, Task<Data.Addition[]>>();
+    private static readonly HashSet<string> reported = new HashSet<string>();
 
     /// <summary>The finished meshes, which every aircraft of a kind shares. Left and right parts may start from the same mesh of the mod.</summary>
     private static readonly Dictionary<(Mesh, Data.Addition), Mesh> finished = new Dictionary<(Mesh, Data.Addition), Mesh>();
     private static bool stopped;
+
+    /// <summary>Reads the files in the background.</summary>
+    internal static void Prepare()
+    {
+        foreach (Look look in Look.All) additions.Add(look.Key, Task.Run(() => Data.ReadAdditions(Data.Unpack(look.Shapes))));
+    }
+
+    /// <summary>
+    /// Makes the meshes while a mission loads, one a step, so that the first aircraft of a kind doesn't hold up the game. They
+    /// are made from the aircraft in the game's encyclopedia, whose meshes every aircraft of the kind shares.
+    /// </summary>
+    internal static IEnumerable<bool> Steps()
+    {
+        foreach (Look look in Look.All)
+        {
+            while (!additions[look.Key].IsCompleted) yield return false;
+            AircraftDefinition aircraft = Encyclopedia.i.aircraft.FirstOrDefault(a => a != null && a.jsonKey == look.Key);
+            if (aircraft == null || aircraft.unitPrefab == null) continue;
+            foreach (Data.Addition addition in additions[look.Key].GetAwaiter().GetResult())
+                if (Fits(Part(aircraft.unitPrefab.transform, addition), addition, out MeshFilter filter))
+                {
+                    Finished(filter.sharedMesh, addition);
+                    yield return true;
+                }
+        }
+    }
 
     [HarmonyPatch(typeof(Aircraft), nameof(Aircraft.Awake))]
     [HarmonyPostfix]
@@ -27,13 +55,11 @@ internal static class Shapes
         {
             Look look = Look.Of(__instance);
             if (look == null) return;
-            bool first = !additions.ContainsKey(look.Key);
-            if (first) additions.Add(look.Key, Data.ReadAdditions(Data.Unpack(look.Shapes)).ToDictionary(a => a.Path));
+            Data.Addition[] all = additions[look.Key].GetAwaiter().GetResult();
             Transform root = __instance.transform;
-            string[] left = additions[look.Key].Values.Where(a => !Change(a.Path.Length == 0 ? root : root.Find(a.Path), a)).Select(a => a.Path.Length == 0 ? root.name : a.Path).ToArray();
+            string[] left = all.Where(a => !Change(Part(root, a), a)).Select(a => a.Path.Length == 0 ? root.name : a.Path).ToArray();
             if (look == Look.Praetor) NoseLeg(root);
-            int all = additions[look.Key].Count;
-            if (first) Plugin.Log.LogInfo($"{look.Files} shapes: {all - left.Length} of {all} parts changed" + (left.Length > 0 ? ", not " + string.Join(", ", left) : ""));
+            if (reported.Add(look.Key)) Plugin.Log.LogInfo($"{look.Files} shapes: {all.Length - left.Length} of {all.Length} parts changed" + (left.Length > 0 ? ", not " + string.Join(", ", left) : ""));
         }
         catch (Exception problem)
         {
@@ -42,15 +68,28 @@ internal static class Shapes
         }
     }
 
+    private static Transform Part(Transform root, Data.Addition addition) => addition.Path.Length == 0 ? root : root.Find(addition.Path);
+
     private static bool Change(Transform part, Data.Addition addition)
     {
-        if (part == null || !part.TryGetComponent(out MeshFilter filter)) return false;
-        Mesh old = filter.sharedMesh;
-        // Another version of the mod may have changed the part, and our fittings would hang in the air.
-        if (old == null || !old.isReadable || old.vertexCount != addition.Before || addition.Material >= old.subMeshCount) return false;
-        if (!finished.TryGetValue((old, addition), out Mesh mesh)) finished.Add((old, addition), mesh = Join(old, addition));
-        filter.sharedMesh = mesh;
+        if (!Fits(part, addition, out MeshFilter filter)) return false;
+        filter.sharedMesh = Finished(filter.sharedMesh, addition);
         return true;
+    }
+
+    /// <summary>Another version of the mod may have changed the part, and our fittings would hang in the air.</summary>
+    private static bool Fits(Transform part, Data.Addition addition, out MeshFilter filter)
+    {
+        filter = null;
+        if (part == null || !part.TryGetComponent(out filter)) return false;
+        Mesh old = filter.sharedMesh;
+        return old != null && old.isReadable && old.vertexCount == addition.Before && addition.Material < old.subMeshCount;
+    }
+
+    private static Mesh Finished(Mesh old, Data.Addition addition)
+    {
+        if (!finished.TryGetValue((old, addition), out Mesh mesh)) finished.Add((old, addition), mesh = Join(old, addition));
+        return mesh;
     }
 
     private static Mesh Join(Mesh old, Data.Addition addition)
@@ -85,6 +124,7 @@ internal static class Shapes
         for (int m = 0; m < old.subMeshCount; m++)
             mesh.SetTriangles(m == addition.Material ? worn.Concat(addition.Faces.Select(i => i + addition.Before)).ToArray() : old.GetTriangles(m), m, false);
         mesh.RecalculateBounds();
+        mesh.UploadMeshData(false);
         return mesh;
     }
 

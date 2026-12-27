@@ -42,7 +42,13 @@ The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Leg
 
 ## Its look
 
-The body, paint and cockpit are good and stay. The three landing legs were four plain light grey tubes each, and the hind ones
+`Looks.cs` mends what stood out at first sight. Behind parked engines the mod threw hundreds of glowing balls a second, twice over,
+and 0.35 wrote an error for each engine in every picture because of the way they swirl. Only a restrained glow in the nozzles is left.
+The paint mirrored the sun and gets an even satin finish, and the canopy, which let 93 % through and looked open, a smoke tint.
+The feet became solid before the animation had moved them down, so the aircraft dropped onto its belly when it appeared; now the
+legs are out at once.
+
+The three landing legs were four plain light grey tubes each, and the hind ones
 ended 20 cm above the covers they stand on. `Skids.cs` builds struts with braces and hydraulic lines, polished pistons,
 bolted axles and feet that reach the covers, and gives the covers a dark inner side. The animation, the painted covers and what touches the
 ground are the author's.

@@ -91,6 +91,7 @@ internal static class Check
         CheckFlight(mod);
         CheckLaunch();
         CheckSkids();
+        CheckLooks(mod);
         CheckWaiting();
         That(HarmonyLib.AccessTools.Field(typeof(Turbojet), "exteriorSpoolSound")?.FieldType == typeof(AudioClip), "the game's engine has a turbine sound to lend");
     }
@@ -189,6 +190,19 @@ internal static class Check
         book.aircraft = null;
         Tuning.ListLoaded(book);
         That(true, "an error doesn't reach the game's own loading");
+    }
+
+    private static void CheckLooks(Assembly mod)
+    {
+        Type type = mod.GetType("PWMk1.VFX.AircraftTrailFX");
+        FieldInfo balls = AccessTools.Field(type, "enableCordiumEmbers"), glow = AccessTools.Field(type, "afterburnerScale");
+        object effect = New(type);
+        balls.SetValue(effect, true);
+        glow.SetValue(effect, 1f);
+        Looks.Calm(effect, true);
+        That(!(bool)balls.GetValue(effect), "the engines throw no glowing balls");
+        That(Near((float)glow.GetValue(effect), Looks.Glow), "the glow in the nozzles is restrained");
+        That(Patches(AccessTools.DeclaredMethod(mod.GetType("PWMk1.PWLandingGearAnimator"), "SnapExtended"), "check") == 1, "the legs are out before the feet are solid");
     }
 
     private static void CheckSkids()

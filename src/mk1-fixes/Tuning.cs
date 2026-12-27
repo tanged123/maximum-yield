@@ -165,7 +165,8 @@ internal static class Tuning
         GiveTurbineSound(aircraft.unitPrefab, book);
         if (!Plugin.OwnDisplays) HideDisplays(aircraft.aircraftParameters?.HUDExtras);
         int dressed = Skids.Dress(aircraft.unitPrefab);
-        if (!reported) Plugin.Log?.LogInfo($"{changed} of the Mk.1's numbers set, {dressed} of {Skids.Parts} parts of its legs dressed");
+        Looks.Change(aircraft.unitPrefab);
+        if (!reported) Plugin.Log?.LogInfo($"{changed} of the Mk.1's numbers set, {dressed} of {Skids.Parts} parts of its legs dressed, engine effects calmed");
         reported = true;
     }
 

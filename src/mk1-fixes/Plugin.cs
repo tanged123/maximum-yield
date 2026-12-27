@@ -13,7 +13,7 @@ namespace Mk1Fixes;
 /// other aircraft would notice, and <see cref="Skids"/> finishes its landing legs. The mod was built for game version 0.34: <c>patcher/</c> makes its engines load, and Legacy
 /// Mod Compat fills in what its prefabs lack.
 /// </summary>
-[BepInPlugin(Guid, "Mk.1 Fixes", "1.1.1")]
+[BepInPlugin(Guid, "Mk.1 Fixes", "1.1.2")]
 [BepInDependency(ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

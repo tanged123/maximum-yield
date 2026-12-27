@@ -145,6 +145,18 @@ internal static class Skin
         return picture;
     }
 
+    /// <summary>The pictures, in steps for the loading screen.</summary>
+    internal static IEnumerable<bool> Steps()
+    {
+        // All three are unpacked side by side.
+        foreach (Picture picture in new[] { Get(Paint), Get(Relief), Get(Gloss) })
+        {
+            while (picture.Texture == null && !picture.Unpacked) yield return false;
+            if (picture.Texture == null) picture.Upload();
+            yield return true;
+        }
+    }
+
     /// <summary>Called every frame while pictures are on their way. Hands one a frame to the graphics card; false when all is done.</summary>
     internal static bool Continue()
     {

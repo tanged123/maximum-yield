@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace Su25Fixes;
@@ -54,6 +56,52 @@ internal static class Data
             mesh.RecalculateTangents();
             mesh.UploadMeshData(true);
             return mesh;
+        }
+
+        /// <summary>Lets go of the points and faces once the graphics card has them.</summary>
+        internal void Forget()
+        {
+            Points = Normals = null;
+            Places = null;
+            Faces = null;
+        }
+    }
+
+    /// <summary>The shapes of one file. They are read in the background and built one at a time, or all at once for an aircraft that can't wait.</summary>
+    internal sealed class Stock
+    {
+        private readonly List<(Model model, Mesh mesh)> built = new List<(Model, Mesh)>();
+        private Task<Model[]> reading;
+
+        internal Stock(string file) => reading = Task.Run(() => ReadModels(Unpack(file)));
+
+        internal bool Read => reading.IsCompleted;
+
+        internal List<(Model model, Mesh mesh)> All
+        {
+            get
+            {
+                while (BuildNext()) { }
+                return built;
+            }
+        }
+
+        /// <summary>Builds one shape. Returns false when all are there.</summary>
+        internal bool BuildNext()
+        {
+            Model[] models = reading.GetAwaiter().GetResult();
+            if (built.Count == models.Length) return false;
+            Model model = models[built.Count];
+            built.Add((model, model.Build()));
+            model.Forget();
+            return true;
+        }
+
+        /// <summary>The same as steps for the loading screen.</summary>
+        internal IEnumerable<bool> Steps()
+        {
+            while (!Read) yield return false;
+            while (BuildNext()) yield return true;
         }
     }
 

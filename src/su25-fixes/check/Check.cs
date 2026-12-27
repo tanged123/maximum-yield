@@ -11,6 +11,7 @@ using System.Runtime.Serialization;
 using System.Threading;
 using BepInEx.Logging;
 using HarmonyLib;
+using MaximumYield.Shared;
 using Su25Fixes;
 using UnityEngine;
 using Plugin = Su25Fixes.Plugin;
@@ -42,6 +43,7 @@ internal static class Check
         Clock();
         Game();
         Liveries();
+        Ahead();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -243,6 +245,33 @@ internal static class Check
         LiveryData reloaded = Fakes.Livery("Su25Camouflage");
         Before(reloaded);
         That(reloaded.Texture == own.Texture, "a livery the game loads again gets ours at once");
+    }
+
+    /// <summary>The work that is done while a mission loads, so that the first Su-25 doesn't hold up the game.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Ahead()
+    {
+        // Steps that count as 5 ms each, the third of which has to wait for something.
+        double now = 0;
+        var done = new List<int>();
+        IEnumerator<bool> work = Enumerable.Range(0, 6).Select(i =>
+        {
+            now += 5;
+            done.Add(i);
+            return i != 2;
+        }).GetEnumerator();
+        var frames = new List<int>();
+        while (MissionLoading.Run(work, () => now)) frames.Add(done.Count);
+        That(frames.SequenceEqual(new[] { 3, 6 }) && done.Count == 6, "the loading screen's work stops after its share of a frame, waits when it has to, and is done once");
+        MethodInfo state = AccessTools.Method(typeof(GameManager), nameof(GameManager.SetGameState));
+        That(state != null && state.GetParameters().Single().Name == "gameState" && AccessTools.Method(typeof(MissionLoading), "AfterStateSet").GetParameters().Single().Name == "gameState", "the game still says when a mission starts to load");
+        That(MissionLoading.Compile(typeof(Plugin).Assembly).Count() > 20, "every method of the plugin can be compiled ahead");
+        // An aircraft can come before everything is built.
+        var stock = new Data.Stock("gear.bin");
+        string[] names = Data.ReadModels(Data.Unpack("gear.bin")).Select(m => m.Name).ToArray();
+        foreach (bool ready in stock.Steps().Where(ready => ready).Take(3)) { }
+        That(stock.All.Select(shape => shape.model.Name).SequenceEqual(names) && stock.All.Select(shape => shape.mesh).Distinct().Count() == names.Length, "shapes built halfway are finished for an aircraft that comes early, each once");
+        That(stock.All.All(shape => shape.model.Points == null) && !stock.BuildNext(), "and their points don't stay in memory");
     }
 
     private static void Before(LiveryData livery) => AccessTools.Method(typeof(Skin), "BeforeLivery").Invoke(null, new object[] { livery });

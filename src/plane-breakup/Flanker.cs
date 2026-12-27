@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using BepInEx;
 using BepInEx.Bootstrap;
 using HarmonyLib;
+using MaximumYield.Shared;
 using UnityEngine;
 
 namespace PlaneBreakup;
@@ -20,9 +21,12 @@ internal static class Flanker
 {
     internal const string Mod = "com.no.su35s.flanker", Controller = "Su35SMod.Su35SRuntimeController", Binding = "BindVisualNodes", Moves = "_visualsByPartName", Outside = "Su35S_Visual";
 
+    private static readonly List<(Pieces.Piece piece, Mesh mesh)> cut = new List<(Pieces.Piece, Mesh)>();
     private static Task<Pieces.Piece[]> reading;
-    private static (Pieces.Piece piece, Mesh mesh)[] cut;
     private static FieldInfo moves;
+
+    /// <summary>Whether the mod is there and fits, so that its pieces are on their way.</summary>
+    internal static bool Found => reading != null;
 
     internal static string Patch(Harmony harmony)
     {
@@ -41,17 +45,33 @@ internal static class Flanker
         return "found";
     }
 
+    /// <summary>What the first Su-35S would otherwise hold up the game for, in steps for the loading screen.</summary>
+    internal static IEnumerable<bool> Steps()
+    {
+        while (!reading.IsCompleted) yield return false;
+        while (BuildNext()) yield return true;
+        Wreck.LoadPictures();
+        yield return true;
+        foreach (bool ready in MissionLoading.Compile(typeof(Plugin).Assembly)) yield return ready;
+    }
+
+    /// <summary>Builds one piece. Returns false when all are there.</summary>
+    private static bool BuildNext()
+    {
+        Pieces.Piece[] pieces = reading.GetAwaiter().GetResult();
+        if (cut.Count == pieces.Length) return false;
+        Pieces.Piece piece = pieces[cut.Count];
+        cut.Add((piece, piece.Build()));
+        piece.Forget();
+        return true;
+    }
+
     /// <summary>The mod has just looked up its shapes, for an aircraft that flies. The hangar's stays whole.</summary>
     private static void AfterBinding(Component __instance) => Plugin.Try("Su-35S", () => Attach(__instance));
 
     private static string Attach(Component controller)
     {
-        if (cut == null)
-        {
-            cut = reading.GetAwaiter().GetResult().Select(piece => (piece, piece.Build())).ToArray();
-            foreach ((Pieces.Piece piece, _) in cut) piece.Forget();
-            reading = null;
-        }
+        while (BuildNext()) { }
         Transform root = controller.transform, outside = root.Find(Outside);
         if (outside == null) return Outside + " is missing, nothing changed";
         var parts = new Dictionary<string, UnitPart>(StringComparer.Ordinal);
@@ -63,7 +83,7 @@ internal static class Flanker
         string missing = Missing(cut.Select(entry => entry.piece), parts.Keys, shapes.Keys);
         if (missing != null) return missing + " is missing, nothing changed";
         LeaveToUs((IDictionary)moves.GetValue(controller), new HashSet<string>(cut.Select(entry => entry.piece.Source)));
-        var wreck = new Wreck(cut, parts, shapes);
+        var wreck = new Wreck(cut.ToArray(), parts, shapes);
         foreach (string name in cut.Select(entry => entry.piece.Part).Distinct())
         {
             if (parts[name].IsDetached()) wreck.Lose(name);

@@ -17,7 +17,8 @@ Each has a switch in `BepInEx/config/tanged123.planebreakup.cfg`, which takes ef
 `Flanker.cs` waits until the mod has looked up its shapes, then takes the cut ones off the mod's list of what to move. `Wreck.cs`
 puts the pieces in their place when the first part comes off, so an undamaged Su-35S is the mod's own in every way. Each piece keeps
 to the slat, flap or hull it was cut from until the game breaks its part off. The insides are switched on when a part next to them
-is gone. The pieces take about 9 MB of graphics memory once a Su-35S has flown.
+is gone. The pieces take about 9 MB of graphics memory. They are made ready while the first mission loads
+(`../shared/MissionLoading.cs`), so the first Su-35S doesn't hold up the game. The log says `Su-35S prepared while the mission loads`.
 
 `Debris.cs` only touches the aircraft on its list, and leaves them alone once a new version of the mod brings its own debris.
 

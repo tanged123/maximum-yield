@@ -76,7 +76,8 @@ internal static class Breakup
             if (inside != null) inside.SetActive(true);
     }
 
-    private static Material Torn()
+    /// <summary>The insides' metal. Made while the mission loads, or by the first aircraft.</summary>
+    internal static Material Torn()
     {
         if (torn != null) return torn;
         Shader shader = Shader.Find("Universal Render Pipeline/Lit") ?? throw new InvalidOperationException("the game has no Lit shader");

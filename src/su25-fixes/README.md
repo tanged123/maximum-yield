@@ -21,8 +21,11 @@ The layout of the skin sheet is the mod's, so every livery made for the Su-25 fi
 
 When a Su-25 appears, the plugin gives the mod's visible parts the game's own aircraft material and tells the game's parts about
 them, so that liveries and damage reach them. It changes the picture of the mod's own livery, `Su25Camouflage`, and leaves all
-others alone. The pictures are unpacked in the background and handed to the graphics card one a frame. They take about 57 MB of
-graphics memory, and only once a Su-25 has appeared.
+others alone. The pictures take about 57 MB of graphics memory.
+
+Pictures and shapes are unpacked in the background, and made ready while the first mission loads (`../shared/MissionLoading.cs`), so the
+first Su-25 doesn't hold up the game. The log says `Su-25 prepared while the mission loads`. A Su-25 that appears earlier, in the hangar
+for example, makes them ready itself.
 
 That material is a copy of another aircraft's, so every picture drawn for that aircraft's layout is replaced, its baked shading
 (`_AO`) with plain white. Left in place, it blackens the skin wherever the sun doesn't reach.

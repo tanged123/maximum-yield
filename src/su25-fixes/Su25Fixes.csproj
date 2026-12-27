@@ -4,17 +4,20 @@
     <AssemblyName>Su25Fixes</AssemblyName>
     <RootNamespace>Su25Fixes</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <DebugType>none</DebugType>
     <!-- Override with -p:GameDir=... ; must end with a slash. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>
     <Managed>$(GameDir)NuclearOption_Data/Managed/</Managed>
     <!-- Shapes and paint made from the mod's own model by model/export.py. Not in this repository. Override with -p:DataDir=... ; must end with a slash. -->
     <DataDir Condition="'$(DataDir)' == ''">$(MSBuildProjectDirectory)/data/</DataDir>
+    <!-- Code that several plugins include. check/run.sh builds a copy of this folder, so it says where that is. -->
+    <Shared Condition="'$(Shared)' == ''">$(MSBuildProjectDirectory)/../shared/</Shared>
   </PropertyGroup>
   <ItemGroup>
     <!-- check/ is a separate console program that runs this plugin outside the game. -->
     <Compile Remove="check/**" />
+    <Compile Include="$(Shared)MissionLoading.cs" />
     <!-- Written by model/export.py. -->
     <EmbeddedResource Include="$(DataDir)*.bin" Exclude="$(DataDir)poses.bin" LogicalName="%(Filename)%(Extension)" />
     <InternalsVisibleTo Include="check" />

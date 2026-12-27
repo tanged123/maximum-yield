@@ -339,9 +339,9 @@ def stamp(p, n, picture, centre, right, up, size, reach=.5):
 
 LIVERIES = {
     # base, second, third, lower side, nose, accent, seam strength
-    'monarch': dict(base=(.52, .535, .55), second=(.33, .35, .375), third=(.17, .18, .195), low=(.45, .465, .485), nose=(.14, .15, .165), accent=(.86, .40, .06), mark=(.74, .50, .12)),
+    'monarch': dict(base=(.435, .45, .465), second=(.275, .29, .315), third=(.14, .15, .165), low=(.38, .395, .415), nose=(.14, .15, .165), accent=(.86, .40, .06), mark=(.74, .50, .12)),
     'variation': dict(base=(.52, .575, .64), second=(.23, .30, .41), third=(.10, .125, .17), low=(.56, .60, .65), nose=(.10, .125, .17), accent=(.80, .83, .87), mark=(.86, .88, .91)),
-    'green': dict(base=(.27, .285, .27), second=(.335, .36, .20), third=(.115, .125, .12), low=(.36, .375, .365), nose=(.12, .13, .125), accent=(.70, .60, .16), mark=(.58, .60, .50), camo=((.245, .29, .165), (.18, .195, .185))),
+    'green': dict(base=(.27, .285, .27), second=(.30, .31, .20), third=(.115, .125, .12), low=(.36, .375, .365), nose=(.12, .13, .125), accent=(.70, .60, .16), mark=(.58, .60, .50), camo=((.255, .275, .175), (.175, .185, .18))),
     'navy': dict(base=(.21, .30, .44), second=(.10, .155, .27), third=(.06, .085, .14), low=(.45, .53, .62), nose=(.075, .10, .16), accent=(.80, .85, .90), mark=(.80, .85, .90), camo=((.33, .45, .60), (.10, .155, .27))),
     'crimson': dict(base=(.115, .105, .11), second=(.33, .032, .035), third=(.055, .05, .055), low=(.15, .14, .145), nose=(.33, .032, .035), accent=(.90, .22, .06), mark=(.72, .70, .68)),
 }
@@ -477,11 +477,13 @@ def paint(shapes, shade, folder, size=4096, only=None):
                 on = (n @ facing.astype(np.float32) > .4)
                 light = np.mean(c['base']) < .35
                 put(on, text(words), (.62, .64, .66) if light else (.13, .14, .15), centre, right, up, high, .25, .75)
+        # On dark paint the same difference is harder to see.
+        faint = float(np.clip(.42 / np.mean(c['base']), 1, 3.2))
         # Shades of the panels, very soft clouds, and the seams last.
-        rgb *= (1 + layers['tone'] * 1.6 + (cloud - .5) * .07 + (streaks - .5) * .05 + layers['tape'] * (1 - layers['dark']) * .055)[..., None]
+        rgb *= (1 + layers['tone'] * 1.6 * faint + (cloud - .5) * .07 + (streaks - .5) * .05 + layers['tape'] * (1 - layers['dark']) * .06 * faint)[..., None]
         rgb *= (1 - layers['seam'] * .50)[..., None]
         bright = layers['raised'] * tray
-        rgb *= (1 + bright * .9)[..., None]
+        rgb *= (1 + bright * (.6 + .4 * faint))[..., None]
         save(folder, name, full(np.clip(rgb, 0, 1)), owner)
 
 

@@ -28,6 +28,15 @@ internal static class TakeoffPitch
     /// <summary>A bump this fast on the take-off run is the tail, not the hangar or a kerb.</summary>
     private const float TailStrikeSpeed = 30f;
 
+    /// <summary>
+    /// The pilot doesn't pull before this share of the take-off speed. At 70%, where the game's pilots start, such a jet is
+    /// still far from flying, and MiG-29s were wrecked just there even with the nose limited.
+    /// </summary>
+    private const float PullFrom = 1.1f;
+
+    /// <summary>That holds up to this height, in case a jet hops. Above it the pilot may need to climb.</summary>
+    private const float HopHeight = 10f;
+
     /// <summary>Types that need this, by the game's key. Any other type joins when the first of it touches with its tail.</summary>
     private static readonly HashSet<string> careful = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum" };
 
@@ -55,7 +64,15 @@ internal static class TakeoffPitch
     internal static void Begin(Aircraft aircraft) =>
         current = careful.Contains(aircraft.definition.jsonKey) && !aircraft.GetAircraftParameters().verticalLanding ? aircraft : null;
 
-    internal static void End() => current = null;
+    internal static void End()
+    {
+        if (current != null)
+        {
+            float nose = Nose(current);
+            TakeoffRecorder.Sample(current, nose, WheelHeight(current.radarAlt, nose, Find(current).Wheels));
+        }
+        current = null;
+    }
 
     /// <summary>To be called when an aircraft is damaged on its take-off run by something that isn't a weapon.</summary>
     internal static void AfterBump(Aircraft aircraft)
@@ -73,7 +90,9 @@ internal static class TakeoffPitch
         float nose = Nose(aircraft);
         float rising = -aircraft.transform.InverseTransformDirection(aircraft.rb.angularVelocity).x * Mathf.Rad2Deg;
         Tail tail = Find(aircraft);
-        inputs.pitch = Pitch(inputs.pitch, nose, rising, HighestNose(tail.Angle, tail.Arm, WheelHeight(aircraft.radarAlt, nose, tail.Wheels)));
+        float height = WheelHeight(aircraft.radarAlt, nose, tail.Wheels);
+        float wanted = MayPull(aircraft.speed, aircraft.GetAircraftParameters().takeoffSpeed, height) ? inputs.pitch : 0f;
+        inputs.pitch = Pitch(wanted, nose, rising, HighestNose(tail.Angle, tail.Arm, height));
     }
 
     /// <summary>For the log: how an aircraft lies that hit something on its take-off run. Empty for all others.</summary>
@@ -94,6 +113,9 @@ internal static class TakeoffPitch
     /// </summary>
     internal static float WheelHeight(float height, float nose, float wheelsBehind) =>
         Mathf.Max(height - wheelsBehind * Mathf.Sin(nose * Mathf.Deg2Rad), 0f);
+
+    /// <summary>Whether the jet is fast enough to lift its nose, or so high that it has to be left to the pilot.</summary>
+    internal static bool MayPull(float speed, float takeoffSpeed, float height) => speed >= takeoffSpeed * PullFrom || height > HopHeight;
 
     /// <summary>The highest nose, in degrees, at this height of the wheels above the runway.</summary>
     internal static float HighestNose(float tailAngle, float tailArm, float height) =>

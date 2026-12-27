@@ -2,21 +2,19 @@
 Without names it packs everything."""
 import importlib
 import os
-import pickle
 import struct
 import sys
 
 import numpy as np
 from PIL import Image
 
-import archive
 import pack
 from skin import WORK
 
 
 def shapes(plane):
     """The rounded parts, whole."""
-    old = archive.placed(pickle.load(open(f'{WORK}/{plane.NAME}/acts.pkl', 'rb')), plane.GROUPS)
+    old = plane.parts()
     text = lambda t: struct.pack('<B', len(t.encode())) + t.encode()          # the length is one byte, as C#'s BinaryReader wants for short names
     made = []
     for x, y in zip(old, plane.shaped(old)):

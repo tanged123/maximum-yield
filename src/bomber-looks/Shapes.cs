@@ -23,7 +23,7 @@ internal static class Shapes
     /// <summary>Reads the files in the background.</summary>
     internal static void Prepare()
     {
-        foreach (Look look in Look.All) additions.Add(look.Key, Task.Run(() => Data.ReadAdditions(Data.Unpack(look.Shapes))));
+        foreach (Look look in Look.WithShapes) additions.Add(look.Key, Task.Run(() => Data.ReadAdditions(Data.Unpack(look.Shapes))));
     }
 
     /// <summary>
@@ -32,7 +32,7 @@ internal static class Shapes
     /// </summary>
     internal static IEnumerable<bool> Steps()
     {
-        foreach (Look look in Look.All)
+        foreach (Look look in Look.WithShapes)
         {
             while (!additions[look.Key].IsCompleted) yield return false;
             AircraftDefinition aircraft = Encyclopedia.i.aircraft.FirstOrDefault(a => a != null && a.jsonKey == look.Key);
@@ -54,7 +54,7 @@ internal static class Shapes
         try
         {
             Look look = Look.Of(__instance);
-            if (look == null) return;
+            if (look == null || !additions.ContainsKey(look.Key)) return;
             Data.Addition[] all = additions[look.Key].GetAwaiter().GetResult();
             Transform root = __instance.transform;
             string[] left = all.Where(a => !Change(Part(root, a), a)).Select(a => a.Path.Length == 0 ? root.name : a.Path).ToArray();

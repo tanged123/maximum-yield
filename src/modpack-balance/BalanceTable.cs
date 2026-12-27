@@ -221,6 +221,63 @@ namespace ModpackBalance
             new Change("Su35S_UPAB1500B", "UPAB-1500B", 0.485f, 0.06f),
             new Change("Su35S_Kh58UShK", "Kh-58UShK", 1.2f, 0.68f),
             new Change("Su35S_R27ET", "R-27ET", 0.495f, 0.36f),
+
+            // One price for one real weapon. Several mods bring the same bomb or missile, often with the price of the vanilla
+            // weapon they copied it from. They now cost what the Eroge Weapon Pack asks, because most aircraft carry those.
+            // Neither JDAM is in that pack: they cost a little less than its laser guided bombs of the same weight.
+            new Change("B52_GBU31", "GBU-31 JDAM", 0.2f, 2.5f),
+            new Change("dani_hugebomb2k_jdam", "GBU-31V2/B JDAM (2000lb)", 0.2f, 0.01f),
+            new Change("dani_bigbomb1k_jdam", "GBU-32B JDAM (1000lb)", 0.15f, 0.0075f),
+            new Change("B52_GBU38", "GBU-38 JDAM", 0.1f, 0.105f),
+            new Change("dani_largebomb500_jdam", "GBU-38/B JDAM (500lb)", 0.1f, 0.00925f),
+            new Change("B52_GBU10", "GBU-10 Paveway II", 0.205f, 2.5f),
+            new Change("B52_GBU12", "GBU-12 Paveway II (B-52J)", 0.065f, 0.105f),
+            new Change("B52_GBU54", "GBU-54 Laser JDAM", 0.12f, 0.105f),
+            // No twin, but twice as heavy as the GBU-31 and made for bunkers, so it can't be the cheaper one.
+            new Change("B52_GBU28", "GBU-28", 0.3f, 0.15f),
+            // Less than the other JSOW's 0.5: it is dropped from 10 km, not 105.
+            new Change("B52_AGM154", "AGM-154 JSOW (B-52J)", 0.3f, 0.06f),
+            new Change("aim_9m_addon", "AIM-9M Sidewinder", 0.15f, 0.42f),
+            new Change("aim_9x_sidewinder", "AIM-9X Sidewinder", 0.25f, 0.55f),
+            new Change("aim_120d_amraam", "AIM-120D AMRAAM", 1.32f, 0.9f),
+            new Change("aim_twoiris", "AIM-2000 IRIS-T", 0.245f, 0.5f),
+            new Change("agm_84h_k_slam_er", "AGM-84K SLAM-ER", 1.25f, 1.45f),
+            new Change("brimstone", "MBDA Brimstone", 0.19f, 0.12f),
+            new Change("dani_gbu39_sdb", "GBU-39", 0.145f, 0.015f),
+            new Change("stormbreaker_sdb250", "GBU-53 StormBreaker", 0.285f, 0.045f),
+            new Change("r_27er", "R-27ER (Multi Missile)", 0.565f, 0.95f),
+            new Change("Su35S_R27ER", "R-27ER (Su-35S)", 0.565f, 0.89f),
+            new Change("Su35S_R77_1", "R-77-1 (Su-35S)", 0.815f, 0.89f),
+            new Change("Su35S_Kh31PD", "Kh-31PD", 1.095f, 0.68f),
+            new Change("mig29_R27R", "R-27R (MiG-29)", 0.335f, 0.89f),
+            new Change("mig29smt_R27R", "R-27R (MiG-29SMT)", 0.335f, 0.89f),
+            // Below the R-27R, as the pack's R-27ET is below its R-27ER.
+            new Change("mig29_R27T", "R-27T (MiG-29)", 0.295f, 0.89f),
+            new Change("mig29smt_R27T", "R-27T (MiG-29SMT)", 0.295f, 0.89f),
+            new Change("mig29_R60M", "R-60M (MiG-29)", 0.09f, 0.36f),
+            new Change("mig29smt_R60M", "R-60M (MiG-29SMT)", 0.09f, 0.36f),
+            new Change("mig29_R73", "R-73 (MiG-29)", 0.195f, 0.36f),
+            new Change("mig29smt_R73", "R-73 (MiG-29SMT)", 0.195f, 0.36f),
+            // Older and shorter ranged than the R-77-1.
+            new Change("mig29smt_R77", "R-77", 0.6f, 0.89f),
+            new Change("mig29smt_Kh31P", "Kh-31P (MiG-29SMT)", 1.095f, 0.68f),
+            new Change("mig29smt_Kh29L", "Kh-29L", 0.25f, 0.12f),
+            new Change("mig29smt_KAB500L", "KAB-500L (MiG-29SMT)", 0.095f, 2.5f),
+        };
+
+        /// <summary>
+        /// Explosive in a warhead, in kilograms. One real bomb had two strengths: the B-52J's 2000 lb JDAM 400 and the other
+        /// jets' 925, the weight of the whole bomb. The 2000 lb bombs now have what the
+        /// Eroge Weapon Pack's GBU-64 has, which is the same bomb with wings, and the smaller ones follow by weight.
+        /// </summary>
+        internal static readonly Change[] WeaponBlast =
+        {
+            new Change("B52_GBU31", "GBU-31 JDAM", 755f, 400f),
+            new Change("dani_hugebomb2k_jdam", "GBU-31V2/B JDAM (2000lb)", 755f, 925.4f),
+            new Change("B52_GBU10", "GBU-10 Paveway II", 755f, 400f),
+            new Change("dani_bigbomb1k_jdam", "GBU-32B JDAM (1000lb)", 385f, 468f),
+            new Change("dani_largebomb500_jdam", "GBU-38/B JDAM (500lb)", 200f, 350f),
+            new Change("B52_AGM154", "AGM-154 JSOW (B-52J)", 242f, 80f),
         };
 
         /// <summary>The Nemesis was 16 times as large on radar as an AShM-300, so ships saw it from twice as far away.</summary>

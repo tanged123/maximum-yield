@@ -16,6 +16,7 @@ namespace ModpackBalance
             AccessTools.FieldRefAccess<Encyclopedia, List<UnitDefinition>>("aircraftAndVehiclesCache");
 
         private static readonly AccessTools.FieldRef<Missile, float> Pierce = AccessTools.FieldRefAccess<Missile, float>("pierceDamage");
+        private static readonly AccessTools.FieldRef<Missile, float> Blast = AccessTools.FieldRefAccess<Missile, float>("blastYield");
 
         private readonly Settings settings;
         private readonly HashSet<ShipDefinition> armoured = new HashSet<ShipDefinition>();
@@ -63,7 +64,7 @@ namespace ModpackBalance
                 .Concat(Listed(book.missiles)).Concat(Listed(book.ships)).Concat(Ground(book)).Select(unit => unit.jsonKey));
             return settings.RadarCrossSection.Keys
                 .Concat(settings.AircraftPrice.Keys).Concat(settings.AircraftRank.Keys)
-                .Concat(settings.WeaponPrice.Keys).Concat(settings.WeaponRadarCrossSection.Keys).Concat(settings.WeaponPierce.Keys).Concat(settings.ShipPrice.Keys).Concat(settings.GroundPrice.Keys).Concat(settings.ShipArmour.Keys)
+                .Concat(settings.WeaponPrice.Keys).Concat(settings.WeaponRadarCrossSection.Keys).Concat(settings.WeaponPierce.Keys).Concat(settings.WeaponBlast.Keys).Concat(settings.ShipPrice.Keys).Concat(settings.GroundPrice.Keys).Concat(settings.ShipArmour.Keys)
                 .Distinct().Where(key => !known.Contains(key));
         }
 
@@ -135,7 +136,7 @@ namespace ModpackBalance
         /// </summary>
         private int SetRacks(Encyclopedia book)
         {
-            if (settings.WeaponPrice.Count + settings.WeaponPierce.Count == 0 || book.weaponMounts == null) return 0;
+            if (settings.WeaponPrice.Count + settings.WeaponPierce.Count + settings.WeaponBlast.Count == 0 || book.weaponMounts == null) return 0;
             int changed = 0;
             foreach (WeaponMount mount in book.weaponMounts)
             {
@@ -150,6 +151,7 @@ namespace ModpackBalance
                     info.costPerRound = price;
                 }
                 changed += Set(settings.WeaponPierce, key, ref Pierce(missile));
+                changed += Set(settings.WeaponBlast, key, ref Blast(missile));
             }
             return changed;
         }

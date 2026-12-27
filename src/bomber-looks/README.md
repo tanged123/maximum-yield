@@ -1,6 +1,6 @@
 # Bomber Looks
 
-New liveries and finer shapes for the MRB-100 Centurion, the SB-150 Praetor and the B-1B Lancer. The mods' own files stay as their
+New liveries and finer shapes for the MRB-100 Centurion, the SB-150 Praetor and the B-1B Lancer, and sharper liveries for the PB-22 Trident. The mods' own files stay as their
 authors made them.
 
 - **Paint**: a new picture for each livery on each aircraft. Lines and camouflage run on across doors, wing
@@ -30,6 +30,9 @@ authors made them.
 
 The B-1B's sheets are 4096 pixels instead of 1024. Its unit badges stay the mod's; the tail code, serial, stars and rescue
 arrows are drawn again.
+
+The PB-22's nine liveries keep the mod's colours, emblems and lettering. Its sheets are 4096 pixels instead of 2048: the mod's own panel
+lines and hatches are thin and sharp and lie in relief, with rivets, frames, small stencils and light wear. Its shapes are the mod's.
 
 ## How it works
 
@@ -69,7 +72,7 @@ what stopped, and the mod's own look stays.
 
 ## Settings
 
-In `BepInEx/config/tanged123.bomberlooks.cfg`, `New paint` and `New shapes` switch each part off. They take effect at the next start.
+In `BepInEx/config/tanged123.bomberlooks.cfg`, `New paint` and `New shapes` switch each part off, and `PB-22 Trident` that aircraft's paint. They take effect at the next start.
 Some fittings take their colours from a corner of the new sheets, so they need the new paint.
 
 ## Build and check
@@ -79,7 +82,7 @@ dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\commo
 check/run.sh <game folder> <folder of the .bin files>
 ```
 
-The `.bin` files (about 160 MB) are not in git. They go into a folder `data` beside `BomberLooks.dll`, and into the pack when it is
+The `.bin` files (about 250 MB) are not in git. They go into a folder `data` beside `BomberLooks.dll`, and into the pack when it is
 next recorded.
 
 `check/run.sh` runs the plugin on the game's real livery code outside the game, as the hangar's preview and as an aircraft in
@@ -117,6 +120,15 @@ python3 smooth.py                      # the rounder parts
 python3 raster.py b1b
 python3 b1paint.py layers maps dyess dark euro white
 python3 export.py <out> b1b_{dyess,dark,euro,white,relief,gloss,shapes}
+```
+
+The PB-22 is painted by the scripts of `../macmillan-looks/model`, with `trident.py` for what is its own. The names are `grey`,
+`maritime` and `lowlevel`, alone and with `_bdf` or `_pala` behind them:
+
+```
+python3 extract.py <PB22Trident.dll> $LOOKS_WORK/trident/src
+../../macmillan-looks/model/run.sh skin.py trident map art relief gloss <name>...
+../../macmillan-looks/model/run.sh export.py trident <out> relief gloss <name>...
 ```
 
 `b1b_shot.py <degrees> <livery> <view>` draws it with the wings swept to any angle.

@@ -7,6 +7,8 @@ names, hit areas and damage.
 | --- | --- |
 | Gunmageddon and its Expansion | The barrels, posts, lamps and concrete pillars of all guns are round instead of eight-sided. The guns on trailers (L-40, L-25, F-88, F-120, SL-1) get real wheels in place of eight-sided ones with white discs. Checked with 0.0.44.31 and Expansion 1.3.0. |
 | MiG-29 | New models and paint for the R-73, R-27R, R-27T and R-60M, their launch rails, both drop tanks with their pylons and the decoy pod, in place of plain white ones. Checked with 0.9.7. |
+| B-52J | New models and paint for its bombs, mines and missiles, in place of plain shapes in flat colours. The AGM-154, GBU-12 and GBU-31 keep their own, which have proper paint. Checked with 0.9.2. |
+| 1509 Ship Pack | New gun turrets for the Destrier battleship, three large and four small, and for the coastal batteries with the same guns. Hull and bridge stay as they are. Checked with 0.2.1. |
 
 ## How it works
 
@@ -20,13 +22,19 @@ changes in a mod's next version simply keeps its own look. The file is read and 
   the wheels are new: 1,536 and 320 triangles for all four.
 - The wheels are our own, with one sheet of 1024 x 1024 in two greens. All of it takes about 4 MB of graphics memory.
 - The MiG-29's weapons are wholly our own and take 260 to 2,000 triangles each. Six sheets take about 24 MB of graphics memory.
+- The B-52J's take 1,200 to 2,100 triangles each, about 45 MB for 17 sheets. Weapons that share an old model share the new one, so
+  their lettering names no variant. Part of the shade is in the colour, because the mod's paint has no picture of ours for it.
+- The Destrier's large turret takes 6,900 triangles with its guns, up from 1,500, and the small one 3,900, up from 700. Two sheets take
+  about 17 MB. The turrets keep the game's ship material, so they still show damage. Its shapes for a distance are the mod's.
 
 `BepInEx/LogOutput.log` says `Gunmageddon: N of 115 new models in M places`. Without the Expansion N is smaller.
-For the MiG-29 it says `MiG-29: 14 of 14 new models in M places`.
+For the MiG-29 it says `MiG-29: 14 of 14 new models in M places`, for the B-52J `B-52J: 31 of 31 new models in M places`,
+and for the Destrier `1509 Ship Pack: 7 of 7 new models in M places`.
 
 ## Settings
 
-`BepInEx/config/tanged123.modellooks.cfg` has a switch for each mod, `Gunmageddon` and `MiG-29 weapons`. They take effect at the next start.
+`BepInEx/config/tanged123.modellooks.cfg` has a switch for each mod, `Gunmageddon`, `MiG-29 weapons`, `B-52J weapons` and
+`Destrier turrets`. They take effect at the next start.
 
 ## Build and check
 
@@ -34,12 +42,15 @@ For the MiG-29 it says `MiG-29: 14 of 14 new models in M places`.
 dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
 python3 -I model/guns.py <Gunmageddon's .nobp file> <plugin folder>
 python3 -I model/fulcrum.py <the MiG-29's .nobp file> <plugin folder>
+python3 -I model/stratofortress.py <the B-52J's .nobp file> <plugin folder>
+python3 -I model/phoenix.py <the 1509 Ship Pack's .nobp file> <plugin folder>
 check/run.sh <game folder> <Blueprinter DLL> <plugin folder>
 ```
 
 The plugin's folder holds `ModelLooks.dll` and a `.looks` file for each mod. These files aren't in git: the scripts make them again.
 `guns.py` rounds the mod's own parts, takes 15 seconds and needs Python with `numpy`, `scipy`, `Pillow`, `UnityPy` and `etcpak`.
 `fulcrum.py` takes only sizes from the mod, needs `bpy` as well and takes about a minute.
+`stratofortress.py` works in the same way and takes about three, `phoenix.py` about one.
 
 | Script | What it does |
 | --- | --- |
@@ -47,6 +58,8 @@ The plugin's folder holds `ModelLooks.dll` and a `.looks` file for each mod. The
 | `model/roundness.py` | Finds the rings of points in a mesh that stand for circles, and makes them round |
 | `model/wheel.py` | The wheel and its paint |
 | `model/fulcrum.py` | The MiG-29's weapons |
+| `model/stratofortress.py` | The B-52J's weapons |
+| `model/phoenix.py` | The Destrier's gun turrets |
 | `model/arms.py` | Shapes and markings that all missiles and bombs share |
 | `model/own.py` | From a shape and its painter to entries for the file, with baked shade |
 | `model/bundle.py` | Reads meshes and their places from a mod's asset bundle |

@@ -24,23 +24,37 @@ internal sealed class Look
 
     internal string Relief => Files + "_relief.bin";
     internal string Gloss => Files + "_gloss.bin";
-    internal string Shapes => Files + "_shapes.bin";
+
+    /// <summary>The file with our fittings, or null for an aircraft that only gets new paint.</summary>
+    internal string Shapes;
+
+    /// <summary>Off leaves the aircraft as its mod made it.</summary>
+    internal bool On = true;
 
     internal static readonly Look Centurion = new Look
     {
-        Key = "baanish_centurion", Files = "centurion", Skin = "Centurion_skin",
+        Key = "baanish_centurion", Files = "centurion", Shapes = "centurion_shapes.bin", Skin = "Centurion_skin",
         Liveries = Named("centurion_", "MY_Centurion_", "centurion_"),
     };
 
     internal static readonly Look Praetor = new Look
     {
-        Key = "baanish_praetor", Files = "praetor", Skin = "Praetor_skin",
+        Key = "baanish_praetor", Files = "praetor", Shapes = "praetor_shapes.bin", Skin = "Praetor_skin",
         Liveries = Named("Praetor_", "MY_Praetor_", "praetor_"),
     };
 
-    internal static readonly Look[] All = { Centurion, Praetor };
+    internal static readonly Look Trident = new Look
+    {
+        Key = "PB22Trident", Files = "trident", Skin = "PB22_skin",
+        Liveries = new[] { "grey", "maritime", "lowlevel" }.SelectMany(paint => new[] { "", "_bdf", "_pala" }, (paint, owner) => paint + owner)
+            .ToDictionary(name => "PB22_livery_" + name, name => "trident_" + name + ".bin"),
+    };
 
-    /// <summary>Both aircraft have the same liveries.</summary>
+    internal static readonly Look[] All = { Centurion, Praetor, Trident };
+
+    internal static IEnumerable<Look> WithShapes => All.Where(look => look.On && look.Shapes != null);
+
+    /// <summary>The Centurion and the Praetor have the same liveries.</summary>
     private static Dictionary<string, string> Named(string asset, string pack, string file) => new Dictionary<string, string>
     {
         [asset + "bdf_matte_gray"] = file + "gray.bin", [asset + "bdf_forest_green"] = file + "green.bin",
@@ -48,7 +62,7 @@ internal sealed class Look
         [pack + "Sea"] = file + "navy.bin", [pack + "Arctic"] = file + "arctic.bin",
     };
 
-    internal static Look Wearing(string livery) => All.FirstOrDefault(look => look.Liveries.ContainsKey(livery));
+    internal static Look Wearing(string livery) => All.FirstOrDefault(look => look.On && look.Liveries.ContainsKey(livery));
 
     internal static Look Of(Aircraft aircraft)
     {

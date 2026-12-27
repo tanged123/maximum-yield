@@ -18,7 +18,7 @@ The other mods' files are not touched, and only two vanilla units change: the Al
 | Rank 7 | A new rank above the game's six, for the nine superplanes, the C-31F and the UFO (see [Rank 7](#rank-7)) |
 | Drones | More of them on the C-31F, MC-260, MRB-100 Centurion and SB-150 Praetor |
 | Submarines | The five boats of the Submarine Pack are for the computer only (see [Submarines](#submarines)) |
-| Price per round | 20 weapons, 9 of them the Su-35S's own, which kept the price of the small weapon they were built from |
+| Price per round | 54 weapons. Nine of the Su-35S's own had kept the price of the small weapon they were built from, and 34 are now priced like the same weapon from another mod (see [One price for one weapon](#one-price-for-one-weapon)) |
 | AGM-111 Nemesis | Also smaller on radar, stronger against armour, and more of them in bombers (see [Nemesis](#nemesis)) |
 | PL-15E, PL-16E, PL-17E | Their radar seekers are as easy to jam and notch as the AIM-174B's from the same pack. The author's held a lock through both. Range, speed and warhead stay |
 | Hypersonic missiles on ships | A third as many YJ-17, YJ-20 and Dark Eagle, 30 seconds between launches, and a Dark Eagle that hurts ships (see [Hypersonic missiles on ships](#hypersonic-missiles-on-ships)) |
@@ -235,6 +235,29 @@ The AGM-111 Nemesis cost as much as four AShM-300 for about twice the damage of 
 `NemesisRacks.cs` builds the racks from the weapon's own and places them in room that other racks of the same bay already
 use. The smaller racks stay selectable. Fighters keep theirs, because more would stick out. The price stays at 5M because
 ordinary AI and aircraft below `Bomber` may not carry anything from there up. `More Nemesis Missiles` turns the racks off.
+
+## One price for one weapon
+
+Several mods bring the same real weapon, each with the price of whatever vanilla weapon it was copied from. A 2000 lb JDAM
+cost 2.5M on the B-52J and 0.01M on other jets. They now cost the same everywhere, going by the Eroge Weapon Pack, whose
+weapons most aircraft carry.
+
+| Weapon | Was | Now |
+| --- | --- | --- |
+| 2000 lb JDAM: B-52J, others | 2.5M, 0.01M | 0.2M |
+| 1000 lb JDAM | 0.0075M | 0.15M |
+| 500 lb JDAM: B-52J, others | 0.105M, 0.009M | 0.1M |
+| KAB-500L of the MiG-29SMT | 2.5M | 0.095M |
+| R-27R and R-27T of the MiG-29s | 0.89M | 0.335M and 0.295M |
+| R-60M and R-73 of the MiG-29s | 0.36M | 0.09M and 0.195M |
+| Kh-31P of the MiG-29SMT, Kh-31PD of the Su-35S | 0.68M | 1.095M |
+| AIM-9M, AIM-9X, AIM-120D of the Multi Missile pack | 0.42M, 0.55M, 0.9M | 0.15M, 0.25M, 1.32M |
+
+`BalanceTable.cs` has the full list. The JDAMs also have one warhead now: 755 kg for the 2000 lb bomb, which had 400 on the
+B-52J and 925 on other jets, 385 for the 1000 lb and 200 for the 500 lb one. The B-52J's own JSOW stays cheaper than the
+shared one, 0.3M against 0.5M, because it is dropped from 10 km instead of 105.
+
+The names stay as their authors wrote them: loadouts, pictures and new models of other mods look weapons up by name.
 
 ## Bastion
 

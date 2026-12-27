@@ -1,0 +1,79 @@
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using BepInEx;
+using BepInEx.Bootstrap;
+using BepInEx.Logging;
+using HarmonyLib;
+using Looks.B52j;
+using Looks.Bombers;
+using Looks.ErogeWeapons;
+using Looks.J36;
+using Looks.Jets;
+using Looks.Kr44;
+using Looks.Models;
+using Looks.Poeing;
+using Looks.Undertow;
+using MaximumYield.Shared;
+
+namespace Looks;
+
+/// <summary>New shapes and paint for the pack's modded aircraft, weapons and vehicles. The mods' own files are not touched.</summary>
+[BepInPlugin(Guid, "Looks", "1.0.0")]
+[BepInDependency("com.nikkorap.blueprinter")]
+// Looks load after the mods they change, and after the earlier plugins that they replace, to notice them.
+[BepInDependency(StratofortressLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(JetLook.LancerId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(JetLook.AdlerId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(JetLook.ScarfaceId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(RevenantLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(PoeingLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(ErogeWeaponsLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(UndertowLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(StratofortressLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(BomberLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(JetLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(RevenantLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(YulongLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(PoeingLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(ErogeWeaponsLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(ModelsLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(UndertowLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
+public sealed class Plugin : BaseUnityPlugin
+{
+    internal const string Guid = "tanged123.looks";
+
+    internal static ManualLogSource Log;
+
+    /// <summary>For the patches that several looks use together. They stay when one of these looks can't start.</summary>
+    internal static readonly Harmony Shared = new Harmony(Guid);
+
+    /// <summary>Every look there is. A new one needs a class, a line here, and its folder in data/.</summary>
+    internal static Look[] All() => new Look[]
+    {
+        new StratofortressLook(),
+        BomberLook.Centurion(), BomberLook.Praetor(), BomberLook.Trident(),
+        JetLook.Lancer(), JetLook.Adler(), JetLook.Scarface(),
+        new RevenantLook(),
+        new YulongLook(),
+        new PoeingLook(),
+        new ErogeWeaponsLook(),
+        new ModelsLook(),
+        new UndertowLook(),
+    };
+
+    private void Awake()
+    {
+        Log = Logger;
+        Look[] all = All();
+        Switch.Read(Config, all.SelectMany(look => look.Switches));
+        string data = Path.Combine(Path.GetDirectoryName(Info.Location), "data");
+        Look[] started = all.Where(look => Starter.Begin(look, data, CodeOf)).ToArray();
+        Logger.LogInfo($"New looks for: {string.Join(", ", started.Select(look => look.Name))}");
+        Starter.Follow(started, () => MissionLoading.Prepare(Shared, Starter.Steps(started), line => Logger.LogInfo("Looks " + line),
+            problem => Logger.LogWarning($"The first aircraft take longer: {problem}")));
+    }
+
+    private static Assembly CodeOf(string plugin) =>
+        Chainloader.PluginInfos.TryGetValue(plugin, out PluginInfo info) && info.Instance != null ? info.Instance.GetType().Assembly : null;
+}

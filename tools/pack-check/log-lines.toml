@@ -103,6 +103,7 @@ name = "Plane Breakup"
 good = [
     { line = "Su-35S: (found|comes apart in \\d+ pieces)" },
     { line = "Su-35S prepared while the mission loads", since = "1.0.2" },
+    { line = "MiG-29s: bullet holes show on tailplanes", since = "1.0.4" },
 ]
 bad = ["nothing changed"]
 
@@ -369,4 +370,5 @@ bad = ["is given up before its launch"]
 
 [[plugin]]
 name = "MiG-29 Instruments|MiG-29SMT Instruments"
-noise = [{ line = "holes: no readable skin mesh on", why = "A hit on a part whose skin is already gone: no hole is painted there. Only looks." }]
+bad = ["holes: no readable skin mesh on (stabilator|aileron|flap)"]  # Plane Breakup 1.0.4 cures these
+noise = [{ line = "holes: no readable skin mesh on (gear|canopyFrame)", why = "A hit on a wheel or the canopy's frame, which have no skin to paint a hole on. Only looks." }]

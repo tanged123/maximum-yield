@@ -7,6 +7,12 @@ mod=$(find -L "$game/BepInEx/plugins" -name 'Su-35S_*.dll' -print -quit)
 [ -n "$mod" ] || { echo "The Su-35S is not in $game"; exit 1; }
 thunder=$(find -L "$game/BepInEx/plugins" -name 'JF17_Compat035.dll' -print -quit)
 [ -n "$thunder" ] || { echo "The JF-17 is not in $game"; exit 1; }
+holes=()
+for name in MiG29Instruments MiG29SMTInstruments; do
+  file=$(find -L "$game/BepInEx/plugins" -name "$name.dll" -print -quit)
+  [ -n "$file" ] || { echo "$name.dll is not in $game"; exit 1; }
+  holes+=("$file")
+done
 cp "$game"/BepInEx/core/*.dll "$work"
 cp -r "$here/../"*.cs "$here/../"*.csproj "$work"
 cp -r "${2:-$here/../data}" "$work/data"
@@ -19,4 +25,4 @@ cp "$game/NuclearOption_Data/Managed/netstandard.dll" lib
 mcs -langversion:latest -out:check.exe \
   -r:PlaneBreakup.dll,BepInEx.dll,0Harmony.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/UnityEngine.PhysicsModule.dll,lib/Assembly-CSharp.dll,lib/Mirage.dll \
   -r:lib/netstandard.dll "$here/Check.cs"
-MONO_PATH=lib mono check.exe "$mod" "$thunder"
+MONO_PATH=lib mono check.exe "$mod" "$thunder" "${holes[@]}"

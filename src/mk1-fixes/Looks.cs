@@ -12,7 +12,7 @@ namespace Mk1Fixes;
 internal static class Looks
 {
     private const string Effects = "PWMk1.VFX.AircraftTrailFX", Legs = "PWMk1.PWLandingGearAnimator";
-    private const string Skin = "Aircraft_PwMk1", Glass = "Canopy";
+    private const string Skin = "Aircraft_PwMk1", Glass = "Canopy", Pilot = "pilot";
 
     /// <summary>How much of the author's glow in the nozzles stays.</summary>
     internal const float Glow = 0.25f;
@@ -23,8 +23,16 @@ internal static class Looks
     /// <summary>A light smoke tint. The author's was gold and let 93 % through.</summary>
     internal static readonly Color Tint = new(0.045f, 0.05f, 0.055f, 0.5f);
 
+    /// <summary>Gloss of everything the pilot wears.</summary>
+    internal const float VisorGloss = 0.4f;
+
+    private static bool visorsDone;
     private static Type effects;
     private static FieldInfo legsAnimator;
+
+    /// <summary>The mod's class that moves the legs.</summary>
+    internal static Type LegsType => legsAnimator.DeclaringType;
+
     private static Texture2D gloss;
 
     /// <summary>Returns what this version of the mod doesn't have, or null.</summary>
@@ -38,11 +46,12 @@ internal static class Looks
         Type legs = mod.GetType(Legs);
         legsAnimator = legs == null ? null : AccessTools.Field(legs, "animator");
         if (legsAnimator?.FieldType != typeof(Animator)) return $"no {Legs}.animator";
+        if (AccessTools.Field(legs, "progress")?.FieldType != typeof(float)) return $"no {Legs}.progress";
         return AccessTools.DeclaredMethod(legs, "SnapExtended") == null ? $"no {Legs}.SnapExtended" : null;
     }
 
     internal static void Install(Harmony harmony) => harmony.Patch(
-        AccessTools.DeclaredMethod(legsAnimator.DeclaringType, "SnapExtended"), postfix: new HarmonyMethod(typeof(Looks), nameof(AfterLegsOut)));
+        AccessTools.DeclaredMethod(LegsType, "SnapExtended"), postfix: new HarmonyMethod(typeof(Looks), nameof(AfterLegsOut)));
 
     /// <summary>
     /// The feet become solid at once, but the animation only moves them down with the next picture. Until then the aircraft
@@ -63,6 +72,27 @@ internal static class Looks
                 if (material == null) continue;
                 else if (material.name == Skin && material.HasProperty("_Metallic")) material.SetTexture("_Metallic", Gloss());
                 else if (material.name == Glass) Smoke(material);
+        Renderer pilot = Array.Find(aircraft.GetComponentsInChildren<Renderer>(true), renderer => renderer.name == Pilot);
+        if (pilot != null && !visorsDone)
+        {
+            visorsDone = true;
+            pilot.sharedMaterials = Array.ConvertAll(pilot.sharedMaterials, Dull);
+        }
+    }
+
+    /// <summary>
+    /// The pilot's visor threw the sun back as a white star that covered the head. The pilot uses the game's own material, which
+    /// other aircraft share, so this one gets a copy.
+    /// </summary>
+    private static Material Dull(Material shared)
+    {
+        if (shared == null) return null;
+        var own = new Material(shared);
+        foreach (string gloss in new[] { "_Smoothness", "_GlossMapScale", "_Glossiness" })
+            if (own.HasProperty(gloss)) own.SetFloat(gloss, Mathf.Min(own.GetFloat(gloss), VisorGloss));
+        if (own.HasProperty("_SpecularHighlights")) own.SetFloat("_SpecularHighlights", 0f);
+        own.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
+        return own;
     }
 
     /// <summary>

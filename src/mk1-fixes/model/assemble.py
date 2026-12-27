@@ -19,7 +19,23 @@ STEP = .016
 NOSE = 8.3              # where the nose, a part of its own, joins the hull
 HULL_FACES = 26000      # of the right half
 SHEET = 4096            # pixels of the paint sheet; the right side lies in its lower half, the left one mirrored above it
-FINISHES = ['white', 'metal', 'chrome', 'dark', 'rubber', 'rim', 'hole', 'lamp', 'glow', 'accent', 'blue', 'steel', 'black']
+# The plain finishes of everything that isn't painted: colour, metal, roughness. Each has a cell of its own on the second sheet.
+SOLID = {
+    'white': ((0.8, 0.81, 0.82), 0, 0.5),
+    'metal': ((0.55, 0.56, 0.58), 0.9, 0.38),
+    'chrome': ((0.85, 0.86, 0.88), 1, 0.12),
+    'dark': ((0.1, 0.105, 0.115), 0.2, 0.6),
+    'rubber': ((0.07, 0.07, 0.075), 0, 0.85),
+    'rim': ((0.42, 0.44, 0.46), 0.7, 0.45),
+    'hole': ((0.02, 0.02, 0.022), 0, 0.95),
+    'lamp': ((0.95, 0.96, 1.0), 0, 0.2),
+    'glow': ((1.0, 0.42, 0.1), 0, 0.6),
+    'accent': ((0.86, 0.4, 0.06), 0, 0.5),
+    'blue': ((0.36, 0.38, 0.42), 0.9, 0.42),
+    'steel': ((0.36, 0.36, 0.38), 0.95, 0.42),
+    'black': ((0.035, 0.037, 0.042), 0, 0.6),
+}
+FINISHES = list(SOLID)
 
 # Where the glass ends, seen from the side: (z, y), from its front point along the sill to the back.
 SILL = np.array([(8.14, .60), (7.4, .765), (6.5, .83), (5.6, .965), (5.1, 1.075), (4.75, 1.17), (4.5, 1.25), (4.08, 1.62)])

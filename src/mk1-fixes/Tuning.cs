@@ -164,8 +164,9 @@ internal static class Tuning
         if (aircraft.aircraftParameters != null) aircraft.aircraftParameters.verticalLanding = true;
         GiveTurbineSound(aircraft.unitPrefab, book);
         if (!Plugin.OwnDisplays) HideDisplays(aircraft.aircraftParameters?.HUDExtras);
-        int dressed = Skids.Dress(aircraft.unitPrefab);
+        int dressed = Model.Worn ? 0 : Skids.Dress(aircraft.unitPrefab);
         Looks.Change(aircraft.unitPrefab);
+        Model.Change(aircraft.unitPrefab);
         if (!reported) Plugin.Log?.LogInfo($"{changed} of the Mk.1's numbers set, {dressed} of {Skids.Parts} parts of its legs dressed, engine effects calmed");
         reported = true;
     }

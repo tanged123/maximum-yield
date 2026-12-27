@@ -1,4 +1,4 @@
-"""The Mk.1's nozzles, intake faces, landing gear and nose probe, all in the aircraft's space, gear down, right side.
+"""The Mk.1's nozzles, intake faces and landing gear, all in the aircraft's space, gear down, right side.
 
 Every piece is points, triangles and the name of the finish it gets on the second sheet (see paint.py).
 """

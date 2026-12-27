@@ -40,7 +40,22 @@ The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Leg
 - With the skids out it holds its height when the climb key is let go. The author's lever stayed where it was left.
 - The camera for its cockpit map only runs while the map shows.
 
-## Its look
+## Its new model
+
+The aircraft gets a model and paint of our own: a hull with flat sides and clean edges, a slim pointed nose, round nozzles, real wheels
+with bays and doors, and five liveries in place of the author's five. `Model.cs` puts them on the mod's own parts, so flight,
+damage, weapons and the folding of the legs stay as they are. `Undercarriage.cs` opens the doors and turns the wheels.
+
+The scripts in `model/` make all of it from numbers: `hull.py`, `wings.py` and `mechanics.py` the shapes, `assemble.py` one model of
+about 90,000 triangles, `shade.py` and `paint.py` the paint, `export.py` the files for the plugin. The files hold a few faces of the author's
+cockpit, so they aren't in this repository. Without them, or with another version of the mod, the aircraft keeps the author's look as below.
+
+`Joints.cs` holds the hull together. The front is a 4 t body of its own and sagged on its joint, which left a gap behind the cockpit.
+The physics now works that joint out more exactly, and a dark collar inside the seam hides what is left. How it breaks apart doesn't change.
+
+The pilot's visor threw the sun back as a white star; it is dull now.
+
+## The author's look
 
 `Looks.cs` mends what stood out at first sight. Behind parked engines the mod threw hundreds of glowing balls a second, twice over,
 and 0.35 wrote an error for each engine in every picture because of the way they swirl. Only a restrained glow in the nozzles is left.
@@ -64,10 +79,12 @@ dotnet build -c Release "-p:GameDir=<game folder>/"
 dotnet build patcher -c Release "-p:GameDir=<game folder>/"
 ```
 
-`Mk1Fixes.dll` goes to `BepInEx/plugins/Mk1Fixes`, `Mk1Patcher.dll` to `BepInEx/patchers/Mk1Fixes`. Both are needed.
-The log then has `Gave the Mk.1's engines the method that game version 0.35 asks for` and `... of the Mk.1's numbers set, 18 of 18 parts of its legs dressed`.
+`Mk1Fixes.dll` and the `.bin` files of `model/export.py` go to `BepInEx/plugins/Mk1Fixes`, `Mk1Patcher.dll` to `BepInEx/patchers/Mk1Fixes`. Both DLLs are needed.
+The log then has `Gave the Mk.1's engines the method that game version 0.35 asks for` and `... of the Mk.1's numbers set, 18 of 18 parts of its legs dressed`,
+and a moment later `The Mk.1 wears its new model and paint`.
 
 ## Checks
 
-`check/run.sh <game folder> <PWMk1.dll>` runs both on the game's real code: every field that is set exists with the right
+`check/run.sh <game folder> <PWMk1.dll> [<folder of the .bin files>]` runs both on the game's real code: every field that is set exists with the right
 type, every class of the mod loads, and the hover lever, shots, salvos, prices and the shapes of the legs do what the table says.
+With the `.bin` files it also reads the model as the plugin does and checks every part of it.

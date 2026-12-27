@@ -23,6 +23,7 @@ internal static class Check
                 ?? folders.Select(f => Path.GetFullPath(Path.Combine(f, name + ".dll"))).Where(File.Exists).Select(Assembly.LoadFrom).FirstOrDefault();
         };
         Run(folders[0]);
+        Trees();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -75,5 +76,23 @@ internal static class Check
         That(told(60000f) == Haze.ThinsFrom && haze(told(60000f)) == 1f, "from 60 km up the haze is the game's own");
         on = false;
         That(told(60000f) == 60000f, "off gives back the mod's thin haze");
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Trees()
+    {
+        var harmony = new Harmony("check.trees");
+        FarHorizon.Forests.Patches.Install(harmony, () => false);
+        That(harmony.GetPatchedMethods().Count() == 3, "the game's tree drawing is hooked in three places");
+
+        // Compiling a method fails where it names something this version of the game lacks or keeps private.
+        const BindingFlags any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+        MethodBase[] ours = typeof(Haze).Assembly.GetTypes().Where(t => t.Namespace == "FarHorizon.Forests")
+            .SelectMany(t => t.GetMethods(any).Cast<MethodBase>().Concat(t.GetConstructors(any))).Where(m => !m.IsAbstract && m.GetMethodBody() != null).ToArray();
+        string broken = "";
+        foreach (MethodBase method in ours)
+            try { RuntimeHelpers.PrepareMethod(method.MethodHandle); }
+            catch (Exception e) { broken += " " + method.DeclaringType.Name + "." + method.Name + ": " + e.Message; }
+        That(ours.Length > 20 && broken == "", $"all {ours.Length} methods of the far forests fit this game" + broken);
     }
 }

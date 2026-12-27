@@ -4,7 +4,9 @@
     <AssemblyName>FarHorizon</AssemblyName>
     <RootNamespace>FarHorizon</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.0.0</Version>
+    <!-- The far forests read the tree renderer's private buffers every frame. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>1.1.0</Version>
     <DebugType>none</DebugType>
     <!-- Override with -p:GameDir=... ; must end with a slash. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>
@@ -13,6 +15,13 @@
     <!-- check/ is a separate console program that runs this plugin outside the game. -->
     <Compile Remove="check/**" />
     <InternalsVisibleTo Include="check" />
+    <EmbeddedResource Include="forests/trees.bundle" LogicalName="trees.bundle" />
+    <EmbeddedResource Include="forests/LICENSE" LogicalName="Boscali-Summer-LICENSE.txt" />
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
+    <Reference Include="$(GameDir)NuclearOption_Data/Managed/Assembly-CSharp.dll" Publicize="true" Private="false" />
+    <Reference Include="$(GameDir)NuclearOption_Data/Managed/Unity.RenderPipelines.Core.Runtime.dll" Private="false" />
+    <Reference Include="$(GameDir)NuclearOption_Data/Managed/Unity.RenderPipelines.Universal.Runtime.dll" Private="false" />
+    <Reference Include="$(GameDir)NuclearOption_Data/Managed/UnityEngine.AssetBundleModule.dll" Private="false" />
     <Reference Include="$(GameDir)BepInEx/core/BepInEx.dll" Private="false" />
     <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />
     <Reference Include="$(GameDir)NuclearOption_Data/Managed/UnityEngine.dll" Private="false" />

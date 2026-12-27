@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # Files that aren't text and were looked at before they were added.
 BINARIES = [r"src/ace-tiers/squadrons/[^/]+/[\w-]+\.png",
+            r"src/far-horizon/forests/trees\.bundle",
             r"src/courier-fixes/(?:gear|engine|skin)\.bin", r"src/fast-start/fonts/[\w-]+\.ttf",
             r"src/(?:undertow-models|looks/undertow)/small\.bin", r"tools/mission-maps/\w+-\w+\.ttf",
             r"src/vanilla-markers/symbols/symbols\.png",

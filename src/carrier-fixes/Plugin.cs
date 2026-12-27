@@ -8,7 +8,7 @@ using HarmonyLib;
 namespace CarrierFixes;
 
 /// <summary>Carrier handling fixes for modded ships and jets that leave their authors' files untouched.</summary>
-[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.4.0")]
+[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.5.0")]
 [BepInDependency("Aryx_NavalInterceptor1", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("vector2080.fs12", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("reasonix.j20.single-dll", BepInDependency.DependencyFlags.SoftDependency)]
@@ -21,6 +21,7 @@ public sealed class Plugin : BaseUnityPlugin
     internal static ConfigEntry<bool> StrongerJ36Gear;
     internal static ConfigEntry<bool> HoldJointsWhenFar;
     internal static ConfigEntry<bool> RestStowedHook;
+    internal static ConfigEntry<bool> LightsOnHull;
     internal static ConfigEntry<bool> LogGearBreaks;
 
     private void Awake()
@@ -37,6 +38,8 @@ public sealed class Plugin : BaseUnityPlugin
             "Stops undamaged parts breaking off aircraft more than 22 km from the camera, such as yours during the Aces High intro and the aces just after it. Hits still break parts.");
         RestStowedHook = Config.Bind("Tail hook", "Stop raised hooks sparking", true,
             "Stops a tail hook that is up from throwing sparks while its aircraft taxis.");
+        LightsOnHull = Config.Bind("Charles de Gaulle", "Lights on the hull", true,
+            "Puts the red and green navigation lights on the ship's bow and island. Without it, two of them hang in the air beside it. Takes effect when the game starts.");
         LogGearBreaks = Config.Bind("Log", "Log broken landing gear", true,
             "Writes one line when a wheel of your own aircraft breaks, saying what it was standing on.");
 
@@ -59,6 +62,8 @@ public sealed class Plugin : BaseUnityPlugin
             typeof(CockpitView), postfix: nameof(CockpitView.AfterStart));
         Patch(AccessTools.TypeByName("Reasonix.J20.AeroControl.NativeAssemblyContacts025"), "J-20", "Refresh",
             typeof(J20Contacts), prefix: nameof(J20Contacts.BeforeRefresh));
+        Patch(AccessTools.TypeByName("Teton.Runtime.R91Lighting"), "Charles de Gaulle", "Configure",
+            typeof(ShipLights), postfix: nameof(ShipLights.AfterFitting));
 
         void Patch(Type type, string name, string method, Type owner, string prefix = null, string postfix = null)
         {

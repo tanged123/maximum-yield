@@ -113,7 +113,7 @@ The stations themselves are not changed, only what the hangar and the AI's own c
 missions, ace squadrons and other mods keep working, and the mission editor shows everything.
 
 About 80 weapons are then offered on no aircraft at all. `UnusedWeapons.cs` leaves those missiles and bombs out of the encyclopedia,
-unless a ship, vehicle or building has them built in. They stay loaded, so nothing that uses them breaks. The log names them.
+unless a ship, vehicle or building has them built in. StarFront's rocket and satellites are left out too: they are missiles only for the game's code. All stay loaded, so nothing that uses them breaks. The log names them.
 
 Settings: `Hide Duplicate Weapons`, `Hide Unused Weapons`, `Limit Weapons By Tier`, `Limit Weapons By Nation`, `Limit Quantities`,
 `Real Jets Use Chosen Weapons`, `Always Allow` for single weapons, and one line per aircraft under `Weapon Rules` and

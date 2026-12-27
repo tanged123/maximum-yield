@@ -13,6 +13,12 @@ namespace ModpackBalance
     /// </summary>
     internal static class UnusedWeapons
     {
+        /// <summary>
+        /// StarFront's rocket, its two satellites and the rod one of them drops. They are missiles only for the game's code: nothing
+        /// carries them, they still have the Piledriver's description, and the page lays the rocket down across the hangars.
+        /// </summary>
+        private static readonly HashSet<string> Spacecraft = new HashSet<string> { "SF_Rocket", "SF_EyeballMk3", "SF_StrikeSatellite", "SF_Impactor" };
+
         private static HashSet<MissileDefinition> unused = new HashSet<MissileDefinition>();
         private static (int, int) checkedFor;
 
@@ -55,7 +61,7 @@ namespace ModpackBalance
         /// <summary>The same weapon a second time, from another aircraft's mod, by key: the one that the encyclopedia shows.</summary>
         private static readonly Dictionary<string, string> Copies = new Dictionary<string, string> { { "ADA01B_MPBM", "ADFX02_MPBM" } };
 
-        /// <summary>A missile that is on no rack at all is never unused: it may be the warhead of another one.</summary>
+        /// <summary>A missile that is on no rack at all is never unused, spacecraft aside: it may be the warhead of another one.</summary>
         internal static HashSet<MissileDefinition> Find(Encyclopedia book)
         {
             var used = new HashSet<WeaponInfo>();
@@ -75,8 +81,8 @@ namespace ModpackBalance
             var usedPrefabs = new HashSet<GameObject>(Prefabs(used));
             var usedDefinitions = new HashSet<UnitDefinition>(usedPrefabs.Select(Definition).Where(definition => definition != null));
             var onRacks = new HashSet<GameObject>(Prefabs(book.weaponMounts.Where(mount => mount != null).Select(mount => mount.info)));
-            return new HashSet<MissileDefinition>(book.missiles.Where(missile => missile != null && missile.unitPrefab != null && onRacks.Contains(missile.unitPrefab)
-                && !usedPrefabs.Contains(missile.unitPrefab) && !usedDefinitions.Contains(missile)));
+            return new HashSet<MissileDefinition>(book.missiles.Where(missile => missile != null && missile.unitPrefab != null && (Spacecraft.Contains(missile.jsonKey)
+                || onRacks.Contains(missile.unitPrefab) && !usedPrefabs.Contains(missile.unitPrefab) && !usedDefinitions.Contains(missile))));
         }
 
         private static void AddBuiltIn(HashSet<WeaponInfo> used, GameObject prefab)

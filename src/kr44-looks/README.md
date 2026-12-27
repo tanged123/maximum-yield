@@ -15,7 +15,10 @@ A slimmer nose, a rounder hull and sharper paint for the KR-44 Revenant. The mod
 
 The mod builds one model at the start of the game, and every KR-44 is a copy of it. The plugin waits for that and swaps the shapes and
 the pictures in it, so nothing is done per aircraft. The parts keep their names, places and paint sheets, which is why damage, landing
-gear and liveries work as before. When the mod asks for the colours of one of its other liveries, it gets ours.
+gear and liveries work as before.
+
+The colours of the mod's other two liveries are read when an aircraft first wears one. That happens in the background, so that it
+doesn't stop a battle, and the aircraft shows the first livery until they are there, usually for less than a second.
 
 Before it swaps shapes, the plugin compares the number of corners of each with the version it was made for (1.2.1), and leaves all of them
 alone if one differs. After any other problem the mod's own look stays too, with a warning in the log. `BepInEx/LogOutput.log`

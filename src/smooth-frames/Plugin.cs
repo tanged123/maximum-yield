@@ -10,7 +10,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.19.0")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.20.0")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -53,6 +53,9 @@ namespace SmoothFrames
             try { PartWarnings.Install(harmony); }
             catch (Exception e) { Log.LogWarning("The game's errors about far away parts are still all written. " + e.Message); }
             gameObject.AddComponent<PointerErrors>();
+            if (Config.Bind("Loading", "Compile Mods Early", true,
+                    "Prepare the mods' code in the main menu and on loading screens, instead of when the first plane of a type launches, which stops the game for a moment.").Value)
+                gameObject.AddComponent<EarlyCompile>();
             if (measure.Value) gameObject.AddComponent<FrameCost>().Done = () => measure.Value = false;
         }
 

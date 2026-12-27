@@ -25,7 +25,7 @@ namespace SmoothFrames
         /// <summary>Methods to time as well, which are called by one of those that <see cref="Find"/> looks for.</summary>
         public static readonly List<MethodBase> Others = new List<MethodBase>();
 
-        private const BindingFlags Own = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
+        internal const BindingFlags Own = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
 
         private static readonly HashSet<string> Messages = new HashSet<string>
         {
@@ -70,7 +70,7 @@ namespace SmoothFrames
         }
 
         /// <summary>The game's assembly and every assembly that isn't the game's, Unity's or BepInEx's, with the name of its mod.</summary>
-        private static Dictionary<Assembly, string> Mods()
+        internal static Dictionary<Assembly, string> Mods()
         {
             var mods = new Dictionary<Assembly, string>();
             foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
@@ -89,14 +89,14 @@ namespace SmoothFrames
         }
 
         /// <summary>Like Type.IsAssignableFrom, which overflows Mono's stack for a type in one of the mods.</summary>
-        private static bool Is(Type type, Type wanted)
+        internal static bool Is(Type type, Type wanted)
         {
             for (; type != null; type = type.BaseType)
                 if (type == wanted) return true;
             return false;
         }
 
-        private static IEnumerable<Type> TypesOf(Assembly assembly)
+        internal static IEnumerable<Type> TypesOf(Assembly assembly)
         {
             try { return assembly.GetTypes(); }
             catch (ReflectionTypeLoadException e) { return e.Types.Where(t => t != null); }

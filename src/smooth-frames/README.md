@@ -28,6 +28,12 @@ models are now redone when a strut has moved about one pixel on the screen; the 
 paint, which Unity fills while the game waits, and then reads the paint over it in the background. The filling is left
 out (`SharpPaints.cs`). Those frames took 82 to 150 ms in an RTS match; how much of that was the filling isn't measured yet.
 
+**The first plane of a type.** The game turns a mod's methods into machine code when they first run. For the Super
+Buccaneer's largest class that alone took 68 ms and for the F-4E's flight code 63 ms (measured outside the game), in the
+frame in which the plane launches. The code of all mods' components is now prepared before: 3 ms in each frame of the main
+menu and 25 ms on loading screens, never in flight. The log says how much there was (`EarlyCompile.cs`, setting
+`Compile Mods Early`). Classes that set themselves up with code of their own are left for their first use.
+
 **Reflections.** Once a second the game redraws the sky picture that shiny surfaces reflect, and each redraw makes a
 frame about 4 frames later and another about 40 frames later wait 20 to 40 ms. Measured by leaving it out in every second
 stretch of ten seconds: 477 slow frames in 300 s with the redraw, 219 in 300 s without. Now it is redrawn when the sun,

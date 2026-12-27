@@ -57,6 +57,8 @@ jobs:
         run: dotnet run --project src/peregrine/check
       - name: Check the Nightjar's model reader, speeds and flaps
         run: dotnet run --project src/nightjar/check
+      - name: Check the Sparrowhawk's model reader, tilting engines and flaps
+        run: dotnet run --project src/sparrowhawk/check
       - name: Drive a simulated Courier on its landing gear
         run: dotnet run --project src/courier-fixes/check/gear
       - name: "Radio Director: who reacts to what, and that every event has lines"

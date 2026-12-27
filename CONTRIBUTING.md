@@ -42,6 +42,7 @@ dotnet run --project src/f15-eagle/check
 dotnet run --project src/black-widow/check
 dotnet run --project src/peregrine/check
 dotnet run --project src/nightjar/check
+dotnet run --project src/sparrowhawk/check
 dotnet run --project src/courier-fixes/check/gear
 ```
 

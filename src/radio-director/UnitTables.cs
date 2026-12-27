@@ -25,6 +25,7 @@ namespace RadioDirector
             ["AH31_Kukri"] = "Gunfighter",
             ["BlueThunder"] = "Skyline",
             ["SAH24_WildVepr"] = "Tusker",
+            ["BS_RH68Sparrowhawk"] = "Cobbler",
             ["UT_Angler"] = "Kingfisher",
             ["QuadVTOL1"] = "Donkey",
             ["CAS1"] = "Bruiser",

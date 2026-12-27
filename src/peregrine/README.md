@@ -16,12 +16,19 @@ So it is the best at getting in and out, average in weapons and the worst in a t
 - **Scramjets:** above 8 km and 1,800 km/h, full throttle closes the exhausts to a slot and lights them. They burn for about 20 seconds
   and need 90 to cool. Weapons stay locked from then until it is slower than 2,900 km/h, it hardly turns, and infrared missiles see it
   from much further away. There is no key or message for it: the exhaust's tiles glow until the scramjets are ready again.
+- **Swing wings:** with the scramjets the wings turn back 21 degrees about the shoulder and slide into the hull, under plates that come
+  out first (span 22 m to 16 m). They spread again once the weapons are free. That is only for the eye: parts, colliders, lift and the
+  AI's flying stay as they are.
+- **Closed cockpit:** the canopy is part of the hull, with a few sensors. From the seat the outside is on 42 screens around the
+  Huntsman's own cockpit. Those are drawn as the seams between them, so there is no second camera to cost frame rate.
 - **Shoulder lasers:** two that fire forward and reach aircraft up to about 2 km well, and less and less up to 8 km. They take the
   place of the Huntsman's belly laser, which shot down missiles.
 - **Micromissiles:** 32 heat seekers under doors on the engines, for up to 5 km. At most four fly at the same target at a time.
 - **Bays:** the Huntsman's, with the game's own weapons and its ordinary ones. Pylons, all nuclear weapons, the Huntsman's
   Maul-P and Helios and the towed decoy are left out.
-- **Shape:** larger outer wings (22 m, folding like the Huntsman's), canards, wider inlets and exhausts, our own heat tiles, new paint.
+- **Liveries:** Prototype White, Archer (night green, for the ace squadron of that name), Black Arrow, Winter Splinter and Midnight
+  Gold. A paint's pictures (28 MB of graphics memory) load when an aircraft first wears it.
+- **Shape:** larger outer wings (22 m, folding like the Huntsman's), wider inlets and exhausts, our own heat tiles, new paint.
 
 It has no hotkeys, menus or messages of its own.
 
@@ -30,24 +37,29 @@ It has no hotkeys, menus or messages of its own.
 The Huntsman's model and paint are by Nomad, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), its code under the MIT
 licence. Changed here: inlets and exhausts are enlarged, the hull is repainted over the author's shading, parts are added, and stations,
 weapons and numbers differ. None of the author's files are in this folder. `hull.bin`, which you make from your own copy, holds the
-repainted skin.
+repainted skin, and `wings.bin` the author's wings, cut where ours turn.
 
 ## The model
 
 `model/parts.npz` holds our own shapes, right half, in the aircraft's axes (x right, y up, z ahead), and `model/plan.png` the paint as
-seen from above. The scripts need numpy, scipy, numba, Pillow, etcpak and UnityPy:
+seen from above. The scripts need numpy, scipy, numba, Pillow, etcpak, UnityPy and,
+for `wings.py`, bpy:
 
 ```
 cd model
 python3 hull.py <Nuclear Option>/<...>/NukeOps_Huntsmen.nobp <an empty folder>
 for step in paint tiles flame icon; do python3 $step.py <that folder>; done
+python3 liveries.py <that folder> <Archer's emblem, a PNG>
 python3 export.py <that folder> ../data
+python3 wings.py <that folder> ../data
 ```
 
 | File, next to `Peregrine.dll` | What it holds |
 | --- | --- |
-| `shapes.bin` | Our shapes (45,000 triangles), the flaps' movement, the doors, the missiles' places and the flame's sheets |
+| `shapes.bin` | Our shapes (48,000 triangles), the flaps' movement, the doors, the missiles' places and the flame's sheets |
 | `hull.bin`, `parts.bin`, `gloss.bin` | The paint of the Huntsman's hull and of our shapes, and how smooth those are |
+| `liveries/*_hull.bin`, `liveries/*_parts.bin` | The same two pictures for each other livery. The hulls are made over the author's shading, so they aren't in this folder either |
+| `wings.bin` | The sweeping wings at 12 stages, 19 MB unpacked. Partly made from the Huntsman's wings, so like `hull.bin` it isn't in this folder |
 | `tiles.bin`, `tiles_glow.bin`, `tiles_relief.bin` | The exhaust's heat tiles |
 | `flame.bin`, `icon.bin` | The scramjets' flame, and the mark on the map |
 
@@ -64,7 +76,9 @@ on as before.
 | `Plugin.cs`, `Superplane.cs` | Copies the Huntsman, gives the copy its name and numbers, and enters it in the game's list |
 | `PackedFile.cs`, `Shapes.cs`, `Meshes.cs` | Unpacks the files, reads them and builds the shapes |
 | `Airframe.cs`, `Warp.cs`, `Paint.cs` | Enlarges inlets and exhausts, adds our shapes to the parts beneath them, and paints |
-| `Canards.cs`, `Exhaust.cs`, `FlameSheets.cs` | What moves and glows |
+| `Liveries.cs`, `Outfit.cs` | The liveries, and putting one on an aircraft |
+| `Exhaust.cs`, `FlameSheets.cs` | The exhausts' flaps, tiles and flame |
+| `WingShapes.cs`, `WingRules.cs`, `SwingWing.cs` | The sweeping wings: their shapes, their timing, and what is drawn meanwhile |
 | `Handling.cs`, `Scramjet.cs`, `ScramRules.cs` | Speed and G limit, and the scramjets |
 | `Stores.cs`, `Lasers.cs` | Stations, loadouts and the shoulder lasers |
 | `Micromissiles.cs`, `MicroLoad.cs`, `MicroRack.cs`, `MicroBay.cs`, `SalvoRules.cs` | The micromissile, its launchers and doors, and four at most for each target |
@@ -78,5 +92,5 @@ dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\commo
 dotnet run --project check
 ```
 
-`check` tests everything that needs neither the game nor Unity: the reader, the enlarged shapes, the scramjets, the salvos and the flame.
-With `shapes.bin` as argument it checks that file too.
+`check` tests everything that needs neither the game nor Unity: the reader, the enlarged shapes, the scramjets, the wings' timing, the salvos
+and the flame. With `shapes.bin`, `wings.bin` and the folder `liveries` as arguments it checks those files too.

@@ -12,6 +12,18 @@ internal sealed class Paint
 {
     private const string HuntsmanSkin = "M_NXS_Skin";
 
+    private const string HullName = "FR-88 hull", PartsName = "FR-88 parts", FarName = "FR-88 far";
+
+    /// <summary>What a livery changes. The game copies a material for each part that is hit and adds to its name, so names tell which is which.</summary>
+    internal sealed class Coat
+    {
+        internal Material Hull, Parts, Far;
+
+        internal Material InsteadOf(Material worn) => worn.name.StartsWith(HullName, StringComparison.Ordinal) ? Hull
+            : worn.name.StartsWith(PartsName, StringComparison.Ordinal) ? Parts
+            : worn.name.StartsWith(FarName, StringComparison.Ordinal) ? Far : null;
+    }
+
     /// <summary>The red of the lit strips.</summary>
     private static readonly Color Accent = new Color(1f, .055f, .03f);
 
@@ -36,6 +48,9 @@ internal sealed class Paint
 
     /// <summary>For the Huntsman's plain grey shapes, which stand in for it far away.</summary>
     internal Material Far { get; }
+
+    /// <summary>The seams between the screens around the seat.</summary>
+    internal Material Seams { get; }
 
     internal Paint(string folder, Aircraft huntsman)
     {
@@ -80,6 +95,8 @@ internal sealed class Paint
         Far.SetColor("_BaseColor", new Color(.62f, .64f, .66f).gamma);
         Far.SetFloat("_Metallic", 0f);
         Far.SetFloat("_Smoothness", .35f);
+        Seams = Named(new Material(Far), "seams");
+        Seams.SetColor("_BaseColor", new Color(.03f, .034f, .04f).gamma);
         Flame = Additive(Read("flame"));
     }
 
@@ -148,11 +165,18 @@ internal sealed class Paint
         return Sprite.Create(picture, new Rect(0f, 0f, picture.width, picture.height), pivot, perUnit);
     }
 
-    /// <summary>There is one paint, and it is on already. The game would look for it in its own files, where it isn't.</summary>
-    internal static bool BeforeSetLivery(Aircraft __instance, LiveryKey liveryKey)
+    internal Coat Standard => new Coat { Hull = Hull, Parts = Parts, Far = Far };
+
+    /// <summary>The same surfaces in other colours.</summary>
+    internal Coat Repainted(string name, byte[] hull, byte[] parts, Color far)
     {
-        if (liveryKey.Type != LiveryKey.KeyType.Builtin || ((Unit)__instance).definition?.jsonKey != Superplane.Key) return true;
-        __instance.NetworkLiveryKey = liveryKey;
-        return false;
+        var coat = new Coat
+        {
+            Hull = Skin(Hull, "hull " + name, Picture(hull, HullName + " " + name, false)),
+            Parts = Skin(Parts, "parts " + name, Picture(parts, PartsName + " " + name, false)),
+            Far = Named(new Material(Far), "far " + name)
+        };
+        coat.Far.SetColor("_BaseColor", far);
+        return coat;
     }
 }

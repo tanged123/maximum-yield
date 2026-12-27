@@ -23,11 +23,11 @@ internal static class Superplane
     private const int Rank = 7;
 
     private const string Description =
-        "A Huntsman rebuilt around two scramjets, meant to get in, strike and be gone. High and fast at full throttle the exhausts close to a "
-        + "slot and the scramjets light: for some twenty seconds nothing keeps up with it. That burst can be seen from far away by anything "
+        "A Huntsman rebuilt around two scramjets, meant to get in, strike and be gone. High and fast at full throttle the wings "
+        + "sweep back into the hull, the exhausts close to a slot and the scramjets light: for some twenty seconds nothing keeps up with it. That burst can be seen from far away by anything "
         + "that looks for heat, its weapons stay locked until it has slowed down, and the engines then need a minute and a half to cool. Two "
         + "lasers in the shoulders fire forward, and doors on top of the engines hide thirty-two micromissiles for close range. It turns less "
-        + "tightly than any other aircraft of its class.\n\nBased on the FR-80 Huntsman by Nomad (CC BY 4.0), with changes.";
+        + "tightly than any other aircraft of its class. The cockpit is closed; its pilot sees the outside on screens.\n\nBased on the FR-80 Huntsman by Nomad (CC BY 4.0), with changes.";
 
     internal static AircraftDefinition Build(AircraftDefinition huntsman, string folder)
     {
@@ -55,7 +55,9 @@ internal static class Superplane
 
             var shapes = new Shapes(PackedFile.Take(System.IO.Path.Combine(folder, "shapes.bin")));
             var paint = new Paint(folder, aircraft);
-            var airframe = new Airframe(aircraft, shapes, paint);
+            Liveries.Prepare(paint, folder);
+            var wings = new WingShapes(PackedFile.Take(System.IO.Path.Combine(folder, "wings.bin")));
+            var airframe = new Airframe(aircraft, shapes, wings, paint);
             airframe.Dress();
             Handling.Apply(aircraft, definition.aircraftParameters);
             WeaponMount lasers = Lasers.Build(prefab.transform, templates.transform);
@@ -90,7 +92,7 @@ internal static class Superplane
         definition.aircraftParameters.name = Key + "_Parameters";
         definition.aircraftParameters.aircraftName = Name;
         definition.aircraftParameters.rankRequired = Rank;
-        definition.aircraftParameters.liveries = new System.Collections.Generic.List<AircraftParameters.Livery> { new AircraftParameters.Livery { name = "Prototype White" } };
+        definition.aircraftParameters.liveries = Liveries.Names.Select(name => new AircraftParameters.Livery { name = name }).ToList();
     }
 
     /// <summary>Enters the aircraft, its weapons and its missile in the game's list.</summary>

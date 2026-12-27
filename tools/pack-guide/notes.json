@@ -1,5 +1,5 @@
 {
-"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "tank-pack", "peregrine", "nightjar"]},
+"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "tank-pack", "peregrine", "nightjar", "sparrowhawk"]},
 "mods": {
     "game": ["Vanilla", "Shockfront Studios", "", ["game_res"]],
     "aryx-f16m": ["F-16M King Viper", "Aryx3D", "https://github.com/Aryx3D/Aryx-F-16M", ["Aryx_F16M"]],
@@ -61,6 +61,7 @@
     "su34": ["Su-34 Fullback", "nonze-inz8", "", ["Su34_"]],
     "yf23": ["YF-23 Black Widow II, rebuilt from QL81's mod", "QL81", "", []],
     "nightjar": ["XF-72 Nightjar, rebuilt from GrabowMar's Boscali Summer", "GrabowMar", "https://github.com/GrabowMar/Boscali-Summer", ["BS_"]],
+    "sparrowhawk": ["RH-68 Sparrowhawk, rebuilt from GrabowMar's Boscali Summer", "GrabowMar", "https://github.com/GrabowMar/Boscali-Summer", ["BS_RH68"]],
     "peregrine": ["FR-88 Peregrine, made for this pack from the FR-80 Huntsman", "oxygenwalrus", "", ["MY_"]],
     "su35": ["Su-35S Flanker-E", "M58A3-MICLIC", "https://github.com/M58A3-MICLIC/Su-35S-Flanker-E", ["Su35S_"]],
     "p220": ["P220 Primrose", "NicksSoftwareFun", "", ["P220"]],
@@ -77,6 +78,7 @@
   },
   "own_versions": {},
   "weapon_mods": {
+    "AIM-Y Archangel": "huntsman",
     "AGM-154A JSOW": "b52j",
     "ADM-160B MALD": "b52j",
     "ADM-160C MALD-J": "b52j",

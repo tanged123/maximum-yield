@@ -25,7 +25,7 @@ internal static class AiPaint
     /// <summary>The first rule that fits counts, so "Navy Grey" is for the sea and "Black Desert Camo" for the desert.</summary>
     private static readonly (Theme Theme, Regex Name)[] Rules =
     {
-        Rule(Theme.Show, "pride|pink|rescue|patrol|royal|link service|demonstrator|prototype|victory|half new|unpainted|demon|red reaper|yellow flight|red edge|antiflash|parade|airline"),
+        Rule(Theme.Show, "pride|pink|rescue|patrol|royal|link service|demonstrator|prototype|victory|half new|unpainted|demon|red reaper|yellow flight|red edge|antiflash|parade|airline|archer"),
         Rule(Theme.Desert, "desert|sand|arid|steppe|estepe|tan|mesa|sage"),
         Rule(Theme.Snow, "arctic|alpine|snow|winter|glacier"),
         Rule(Theme.Woodland, "woodland|forest|temperate|jungle|green|drab|olive|euro|southeast asia|low-level|tiger stripe"),

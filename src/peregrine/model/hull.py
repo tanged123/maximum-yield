@@ -1,7 +1,8 @@
 """Reads the Huntsman's hull: python3 hull.py <NukeOps_Huntsmen.nobp> <work> writes hull.npz, skin.png and ms.png there.
 
 These are the author's and stay out of the repository. hull.npz holds every triangle that wears the skin, in the aircraft's axes and
-with its place in the skin's picture, after the inlets and exhausts are enlarged as Warp.cs does it."""
+with its place in the skin's picture, after the inlets and exhausts are enlarged as Warp.cs does it. It also says which of the
+Huntsman's parts each triangle belongs to, and whether it has the hull's usual density in the picture."""
 import sys
 
 import numpy as np
@@ -34,6 +35,14 @@ def warp(v):
                      pz + wider * az + deeper * iz], 1)
 
 
+def warp_normals(v, n):
+    """How the surface faces after warp, from how three steps along the axes are stretched."""
+    step = 1e-3
+    stretched = np.stack([(warp(v + step * axis) - warp(v - step * axis)) / (2 * step) for axis in np.eye(3)], -1)
+    n = np.linalg.solve(stretched.transpose(0, 2, 1), n[..., None])[..., 0]
+    return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+
+
 def placed(transform):
     """Its own place, turn and size as a matrix."""
     p, q, s = (transform[f'm_Local{k}'] for k in ('Position', 'Rotation', 'Scale'))
@@ -50,7 +59,7 @@ def placed(transform):
 def skin_triangles(bundle):
     objects = {o.path_id: o for o in bundle.objects}
     transforms = {i: o.read_typetree() for i, o in objects.items() if o.type.name == 'Transform'}
-    places, uv, triangles, count = [], [], [], 0
+    places, normals, uv, triangles, part, names, count = [], [], [], [], [], [], 0
 
     def walk(i, above, top):
         nonlocal count
@@ -66,12 +75,16 @@ def skin_triangles(bundle):
             if mesh and any(k in objects and objects[k].read().m_Name == SKIN for k in worn):
                 h = MeshHandler(mesh.read())
                 h.process()
-                v = np.array(h.m_Vertices, float).reshape(-1, 3)
+                v = np.array(h.m_Vertices, float).reshape(-1, 3) @ here[:3, :3].T + here[:3, 3]
+                n = np.linalg.solve(here[:3, :3].T, np.array(h.m_Normals, float).reshape(len(v), -1)[:, :3].T).T
                 for k, t in zip(worn, h.get_triangles()):
                     if k in objects and objects[k].read().m_Name == SKIN and len(t):
-                        places.append(warp(v @ here[:3, :3].T + here[:3, 3]))
+                        places.append(warp(v))
+                        normals.append(warp_normals(v, n))
                         uv.append(np.array(h.m_UV0, float).reshape(len(v), -1)[:, :2])
                         triangles.append(np.array(t).reshape(-1, 3) + count)
+                        part.append(np.full(len(triangles[-1]), len(names)))
+                        names.append(body['m_Name'])
                         count += len(v)
         for child in transforms[i]['m_Children']:
             walk(child['m_PathID'], here, False)
@@ -79,7 +92,7 @@ def skin_triangles(bundle):
     for i, t in transforms.items():
         if t['m_Father']['m_PathID'] == 0 and objects[t['m_GameObject']['m_PathID']].read_typetree()['m_Name'] == 'Huntsmen':
             walk(i, None, True)
-    return np.concatenate(places), np.concatenate(uv), np.concatenate(triangles)
+    return tuple(np.concatenate(a) for a in (places, normals, uv, triangles, part)) + (names,)
 
 
 def usual(places, uv, t):
@@ -93,10 +106,10 @@ def usual(places, uv, t):
 if __name__ == '__main__':
     source, work = sys.argv[1:]
     huntsman = UnityPy.load(source)
-    v, uv, t = skin_triangles(huntsman)
+    v, n, uv, t, part, names = skin_triangles(huntsman)
     here = usual(v, uv, t)
-    np.savez(f'{work}/hull.npz', places=v.astype('f4'), uv=uv.astype('f4'), triangles=t[here].astype('i4'))
-    print(here.sum(), 'triangles,', (~here).sum(), 'left out')
+    np.savez(f'{work}/hull.npz', places=v.astype('f4'), normals=n.astype('f4'), uv=uv.astype('f4'), triangles=t.astype('i4'), usual=here, part=part, names=names)
+    print(here.sum(), 'triangles,', (~here).sum(), 'of another density')
     for o in huntsman.objects:
         if o.type.name == 'Texture2D' and o.read().m_Name in PICTURES:
             o.read().image.save(f'{work}/{PICTURES[o.read().m_Name]}.png', compress_level=1)

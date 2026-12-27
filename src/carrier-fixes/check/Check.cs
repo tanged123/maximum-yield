@@ -78,6 +78,7 @@ internal static class Check
         Plugin.LogGearBreaks = config.Bind("a", "c", true);
         Plugin.WeighPartsInPlace = config.Bind("a", "i", true);
         Plugin.LogBalance = config.Bind("a", "j", true);
+        Plugin.LiftPartsInPlace = config.Bind("a", "m", true);
         FakeUnity();
         Plugin.Apply(new Harmony("check.fixes"), log);
         That(Warnings.Count == 0, "every patch finds its method and fields");
@@ -117,6 +118,7 @@ internal static class Check
         CheckJ20();
         CheckLights();
         CheckWeights();
+        CheckLift();
 
         That(!InteriorOnAfterStart(), "F-35A seen from outside: interior off, so the nose gear and canopy show");
         Plugin.WholeF35Outside.Value = false;
@@ -275,6 +277,21 @@ internal static class Check
             parts.Select(p => At(p.Value[0] + p.Value[1] * fuel, moved ? PartWeights.Mig21Centres[p.Key].z : 0f)))) - main;
         That(ahead(false, 0f) < -0.1f, "MiG-21K as its author made it: empty, it sits on its tail");
         That(ahead(true, 0f) > 0.15f && ahead(true, 1f) > 0.4f, "MiG-21K with its weights in place: the nose wheel stays down, empty or full");
+    }
+
+    private static void CheckLift()
+    {
+        // One side of the MiG-29SMT, worked out from the mod's own file: area with the high-lift device out in square metres,
+        // then how far forward the lift acts near the camera and far from it.
+        var wing = new[]
+        {
+            new PartLift.Lift(11.8f, -0.29f, 1.10f), new PartLift.Lift(4.2f, -1.25f, -1.50f), new PartLift.Lift(1f, -2.87f, -2.43f),
+            new PartLift.Lift(1.6f, -2.49f, -2.02f), new PartLift.Lift(2f, 4.09f, 4.82f), new PartLift.Lift(3.5f, -5.55f, -4.81f),
+        };
+        That(PartLift.Shift(wing) > 0.7f, "MiG-29SMT as its author made it: far from the camera its lift moves forward");
+        That(PartLift.Shift(wing.Select(l => new PartLift.Lift(l.Area, l.Near, l.Near))) == 0f, "lift in place: it stays where it is");
+        That(PartLift.Shift(new PartLift.Lift[0]) == 0f, "an aircraft without wings has nothing to move");
+        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum" }), "only the MiG-29s have their lift moved");
     }
 
     private static WheelBalance.Weight At(float mass, float at) { return new WheelBalance.Weight(mass, at); }

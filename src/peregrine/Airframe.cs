@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -21,19 +22,37 @@ internal sealed class Airframe
 
     private static readonly AccessTools.FieldRef<UnitPart, DamageMaterial> Damage = AccessTools.FieldRefAccess<UnitPart, DamageMaterial>("damageMaterial");
 
+    private static readonly AccessTools.FieldRef<Aircraft, Renderer[]>
+        SeenFromSeat = AccessTools.FieldRefAccess<Aircraft, Renderer[]>("cockpitRenderers"), SeenFromOutside = AccessTools.FieldRefAccess<Aircraft, Renderer[]>("exteriorRenderers");
+
+    private const string Canopy = "NX_Canopy_Frame", Screens = "dome";
+
+    /// <summary>What is drawn of a wing while it is spread. During a sweep the pieces of wings.bin take its place.</summary>
+    private static readonly Regex SpreadWing = new Regex(
+        @"^(NX_(Wing_(Root|Mid|Outer|LERX)|Elevon_(Inner|Outer|OuterUpper|OuterLower)|Slat_(Inner|Mid|Outer)|Tiperon)_[LR](_Mesh)?(_LOD1|_CAP|_[CP]STRB?)?"
+        + @"|(CS_Elevon_Outer(Upper|Lower)|FOLD_Tiperon)_[LR] FR-88|NX_Seal_Wing_\w+|NX_Struct_(Wing|Honey|Hyd)\w+)$");
+
+    /// <summary>The Huntsman's lamps, a sensor and vapour trails, which go along with a sweeping wing.</summary>
+    private static readonly string[] Riders = { "NX_NavLight_", "NX_FormationLight_Wing_", "wingtip_*_nxhelper", "wingVapor_*_nxhelper", "NX_Apertures_Wing_Mid_*_Seal" };
+
+    /// <summary>Where the wing turns, on the right side.</summary>
+    private static readonly Vector3 WingPivot = new Vector3(3.0584f, 0f, -.5572f);
+
     private readonly Aircraft aircraft;
     private readonly Transform root;
     private readonly Shapes shapes;
+    private readonly WingShapes wings;
     private readonly Paint paint;
     private readonly Dictionary<string, Transform> parts = new Dictionary<string, Transform>();
 
     /// <summary>What is still drawn from far away, and what isn't.</summary>
     private readonly List<Renderer> large = new List<Renderer>(), small = new List<Renderer>();
 
-    internal Airframe(Aircraft aircraft, Shapes shapes, Paint paint)
+    internal Airframe(Aircraft aircraft, Shapes shapes, WingShapes wings, Paint paint)
     {
         this.aircraft = aircraft;
         this.shapes = shapes;
+        this.wings = wings;
         this.paint = paint;
         root = aircraft.transform;
         foreach (Transform part in root.GetComponentsInChildren<Transform>(true))
@@ -46,10 +65,11 @@ internal sealed class Airframe
         Enlarge();
         Repaint();
         AddSurfaces();
-        AddCanards();
+        CloseCockpit();
         AddBays();
-        root.gameObject.AddComponent<Scramjet>().Set(aircraft, AddExhausts());
+        root.gameObject.AddComponent<Scramjet>().Set(aircraft, AddExhausts(), new[] { AddWing("R"), AddWing("L") });
         ShowFromAfar();
+        root.gameObject.AddComponent<Outfit>().enabled = false;
     }
 
     private Transform Part(string name) =>
@@ -101,22 +121,85 @@ internal sealed class Airframe
 
     private void AddSurfaces()
     {
-        foreach (Shapes.Piece piece in shapes.Pieces.Where(piece => parts.ContainsKey(piece.Part)))
+        foreach (Shapes.Piece piece in shapes.Pieces.Where(piece => piece.Part != Canopy && parts.ContainsKey(piece.Part)))
             large.Add(Add(piece, Part(piece.Part), piece.Part + " FR-88"));
     }
 
-    private void AddCanards()
+    /// <summary>
+    /// The pilot sees the outside on screens. From outside, the canopy's glass becomes part of the hull, with a few sensors. From the
+    /// seat it stays as clear as it is, and the seams between the screens are drawn around the Huntsman's own cockpit.
+    /// </summary>
+    private void CloseCockpit()
     {
-        // Each turns about the middle of its root, on the part of the hull that carries it.
-        var pivots = new List<Transform>();
-        foreach (string side in new[] { "R", "L" })
-        {
-            Transform pivot = Pivot("Canard " + side, Part("NX_Intake_" + side), new Vector3(side == "R" ? 1.75f : -1.75f, 0f, 3.4f));
-            large.Add(Add(Own("canard_" + side), pivot, "canard " + side));
-            pivots.Add(pivot);
-        }
-        root.gameObject.AddComponent<Canards>().Set(aircraft, pivots.ToArray());
+        Transform glass = Part("NX_Canopy_Glass_Ext");
+        MeshFilter cover = glass.GetComponent<MeshFilter>();
+        cover.sharedMesh = Meshes.Cover(cover.sharedMesh);
+        Renderer painted = glass.GetComponent<Renderer>();
+        painted.sharedMaterials = new[] { paint.Parts };
+        ShowDamage(painted);
+        Renderer[] sensors = shapes.Pieces.Where(piece => piece.Part == Canopy).Select(piece => Add(piece, Part(Canopy), "canopy sensors")).ToArray();
+        small.AddRange(sensors);
+        SeenFromOutside(aircraft) = SeenFromOutside(aircraft).Concat(sensors).ToArray();
+
+        Transform screens = Pivot("Screens", Part("NX_Fuselage_Cockpit"), Vector3.zero);
+        screens.gameObject.layer = Part("NX_Canopy_Glass_Int").gameObject.layer;
+        MeshRenderer seams = Draw(screens.gameObject, Meshes.Make(Own(Screens)), paint.Seams);
+        seams.shadowCastingMode = ShadowCastingMode.Off;
+        seams.enabled = false;
+        SeenFromSeat(aircraft) = SeenFromSeat(aircraft).Append(seams).ToArray();
     }
+
+    private SwingWing AddWing(string side)
+    {
+        bool left = side == "L";
+        Renderer[] spread = new[] { "NX_Wing_Root_", "NX_Wing_LERX_" }.SelectMany(name => Part(name + side).GetComponentsInChildren<Renderer>(true))
+            .Where(renderer => SpreadWing.IsMatch(renderer.name)).Distinct().ToArray();
+        var pivots = new Dictionary<Transform, Transform>();
+        var belongs = new HashSet<UnitPart>();
+        var swept = new List<SkinnedMeshRenderer>();
+        foreach (WingShapes.Piece piece in wings.Pieces.Where(piece => piece.Side != (left ? 1 : -1)))
+        {
+            string name = piece.Part.Replace("*", side);
+            UnitPart part = Part(name).GetComponentInParent<UnitPart>(true);
+            belongs.Add(part);
+            Transform holder = Part(CarrierOf(name) + side);
+            belongs.Add(holder.GetComponent<UnitPart>());
+            if (piece.Turns) holder = PivotOn(holder);
+            var made = new GameObject("sweeping " + name) { layer = holder.gameObject.layer };
+            made.transform.SetParent(holder, false);
+            made.transform.SetPositionAndRotation(root.position, root.rotation);
+            SkinnedMeshRenderer renderer = made.AddComponent<SkinnedMeshRenderer>();
+            renderer.sharedMesh = Meshes.Bending(piece, wings.Stages, left && piece.Side == 0);
+            Bounds room = renderer.sharedMesh.bounds;
+            room.Expand(1f);
+            renderer.localBounds = room;
+            renderer.sharedMaterial = piece.OfHull ? paint.Hull : paint.Parts;
+            ShowDamage(renderer, part);
+            swept.Add(renderer);
+        }
+        large.AddRange(swept);
+
+        SwingWing.Rider[] riders = Riders.Select(name => Part(name.Contains("*") ? name.Replace("*", side) : name + side))
+            .Select(rider => new SwingWing.Rider(rider, PivotOn(rider.GetComponentInParent<UnitPart>(true).transform))).ToArray();
+        SwingWing wing = root.gameObject.AddComponent<SwingWing>();
+        wing.Set(belongs.ToArray(), spread, swept.ToArray(), pivots.Values.ToArray(), riders, left);
+        return wing;
+
+        Transform PivotOn(Transform holder)
+        {
+            if (!pivots.TryGetValue(holder, out Transform pivot))
+                pivots.Add(holder, pivot = Pivot("Sweep", holder, new Vector3(left ? -WingPivot.x : WingPivot.x, WingPivot.y, WingPivot.z)));
+            return pivot;
+        }
+    }
+
+    /// <summary>The fixed part of the wing that a piece hangs on. Flaps and slats move by themselves, which a sweeping wing's don't.</summary>
+    private static string CarrierOf(string name) =>
+        name.StartsWith("NX_Wing_LERX", StringComparison.Ordinal) ? "NX_Wing_LERX_"
+        : name.StartsWith("NX_Wing_Root", StringComparison.Ordinal) || name.StartsWith("NX_Elevon_Inner", StringComparison.Ordinal) ? "NX_Wing_Root_"
+        : name.StartsWith("NX_Wing_Mid", StringComparison.Ordinal) || name.StartsWith("NX_Slat_Inner", StringComparison.Ordinal)
+            || name.StartsWith("NX_Slat_Mid", StringComparison.Ordinal) ? "NX_Wing_Mid_"
+        : "NX_Wing_Outer_";
 
     private void AddBays()
     {
@@ -214,9 +297,10 @@ internal sealed class Airframe
     }
 
     /// <summary>Bullet holes and soot appear on it together with the part that it sits on.</summary>
-    private static void ShowDamage(Renderer renderer)
+    private static void ShowDamage(Renderer renderer) => ShowDamage(renderer, renderer.GetComponentInParent<UnitPart>(true));
+
+    private static void ShowDamage(Renderer renderer, UnitPart part)
     {
-        UnitPart part = renderer.GetComponentInParent<UnitPart>(true);
         DamageMaterial shown = part != null ? Damage(part) : null;
         if (shown == null) return;
         // The game adds the part's own surface only to an empty list.

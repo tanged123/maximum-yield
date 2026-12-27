@@ -16,6 +16,8 @@ really outdated or really floods the log is still reported. The other mods' file
 It also fixes one message that is not Blueprinter's: "the game has no mesh ... The game's own part stays for now", from
 Cosmetic Enhancement's aircraft exteriors. They make their parts from the game's own models and may start before the game
 has loaded those, which it logged 70 times for the Vortex. They now wait until the aircraft are loaded.
+The Chicane's models are now also read in the main menu, one a frame. The mod read all of them when the first Chicane
+appeared, which stopped the game for 0.4 seconds.
 
 When another 0.34 mod is made to work, add its name, version and helper plugin to `CoveredMods` in `OutdatedCheck.cs`.
 

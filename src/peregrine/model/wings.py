@@ -1,15 +1,19 @@
 """The swing wing: python3 wings.py <work> <folder> writes wings.bin there. Needs hull.npz, which hull.py leaves in <work>.
 
-With its wings spread the aircraft wears the Huntsman's own shapes. While they move, and as long as they are swept, the plugin draws
-the pieces made here instead. Each side is cut along a line from the kink of the leading edge to the corner of the trailing edge:
+The plugin always draws the pieces made here in place of the Huntsman's own skin on its wings. Each side is cut along a line from the
+kink of the leading edge to the corner of the trailing edge:
 
 - The wing outside the line is rigid. It turns about a pivot inside the hull, with a tongue that reaches in under the hull's skin.
 - The hull inside the line stays, and its skin gives way a little where the wing needs room.
-- A plate above and one below slide out of the hull over the wing before it turns. They end in a rounded lip that stands clear of it.
-- Dark strips follow the leading and the trailing edge round the bend between hull and wing.
+- A plate above and one below belong to the hull and reach out over the wing, which slides in and out beneath them. They end in a
+  rounded lip that stands clear of it.
+- Dark strips follow the leading and the trailing edge, straight and stiff, with a hard corner between hull and wing.
 
-What changes its shape is stored at a number of stages, and the game mixes neighbouring ones. The first stages move the plates, the
-others turn the wing. The pieces of the hull are the author's, cut in two, so wings.bin stays out of the repository like hull.bin.
+Flaps and slats hang on the Huntsman's own and move with them while the wings are spread. Next to the plates they end early, at a
+corner piece that stands still, so that they never hit a plate. The strips are divided in the same places.
+
+What changes its shape is stored at a number of stages, and the game mixes neighbouring ones. The pieces of the hull are the author's,
+cut in two, so wings.bin stays out of the repository like hull.bin.
 
 Everything is in the aircraft's axes and metres (x right, y up, z ahead). In plan views a point is (x, z) on the right side."""
 import os
@@ -25,16 +29,19 @@ from scipy.spatial import cKDTree
 import export
 import pack
 import paint
-from joint import (CUT, HULL_EDGE, KINK, LEAN, PIVOT, SWEEP, WING_EDGE, WING_TAIL, along_cut, along_tail, off_cut, off_tail, outside_cut, smooth,
+from joint import (CUT, HULL_EDGE, HULL_TAIL, KINK, LEAN, PIVOT, SWEEP, WING_EDGE, WING_TAIL, along_cut, along_tail, off_cut, off_tail, outside_cut, smooth,
                    tail_of_hull)
 
 LEADING, TRAILING = .46, .15                    # widths of the dark strips
+HULL_AHEAD = 'NX_Intake_*'                      # the hull in front of the wing's root, where the fixed leading strip begins
+NOSE_INSET = .047       # how far inside the corner's line the hull's own edge lies where the fixed strip begins
+NOSE_NARROWER = .085                            # the fixed one begins as wide as the dark edge painted on the hull
 TIP_NARROWER = .14                              # the leading strip narrows by this share towards the tip
+TONGUE = .42                                    # how far the wing's leading strip reaches into the hull's
 LIP, THICK = .045, .026                         # how far a plate's end stands above the wing, and how thick it is there
 
-PLATES_UNTIL = .2                               # SwingWing.cs has the same: until then the plates move, after that the wing turns
-STAGES = [(g, 0.) for g in (.15, .35, .65, 1.)] + [(1., s / 8) for s in range(1, 9)]
-FIRST = (1e-3, 0.)                              # the plates still in the hull
+# How far the wing has turned; before the first of them it is spread. Closer where the plates' ends go round their bend.
+STAGES = [.02, .035, .05, .065, .09, .125, .16, .2, .25, .31, .375, .5, .625, .75, .875, 1.]
 
 HULL, PARTS = 0, 1                              # which picture a piece wears
 STILL, MOVED = 2e-4, .01                        # smaller changes of place and direction are left out
@@ -43,6 +50,13 @@ PLACES, DIRECTIONS = 10000, 15000               # changes are stored as whole nu
 HULL_SIDE = ('NX_Wing_Root_*', 'NX_Elevon_Inner_*_Mesh', 'NX_Wing_Mid_*', 'NX_Slat_Inner_*_Mesh', 'NX_Slat_Mid_*_Mesh', 'NX_Wing_LERX_*')
 WING_SIDE = ('NX_Wing_Outer_*', 'NX_Elevon_Outer_*_Mesh', 'NX_Elevon_OuterUpper_*_Mesh', 'NX_Elevon_OuterLower_*_Mesh', 'NX_Slat_Outer_*_Mesh',
              'NX_Tiperon_*_Mesh')
+
+FLAP_ENDS = -.37, .39                           # metres outside the cut: between these the flaps beside it stand still
+FLAP_GAP = .004
+SLATS = (('Inner', .665, 2.655), ('Mid', 2.785, 4.785), ('Outer', 4.915, 7.4))     # from where to where on the wing's leading edge
+SLAT_COLUMN = 10                                # the strip bends here with the slats: the column at .226 m
+TIP = 8.24                                      # x of the wing's fold
+
 
 def tongue(z):
     """How far the wing reaches in behind the cut."""
@@ -127,11 +141,12 @@ class Piece:
     """A shape with its corners v, normals n, places in the picture uv and triangles t. side is 1, -1, or 0 for one that the game also
     draws mirrored. A turning piece belongs to the wing, but v and n are always where they are on the aircraft."""
 
-    def __init__(self, part, sheet, v, n, uv, t, side=0, turns=False):
+    def __init__(self, part, sheet, v, n, uv, t, side=0, turns=False, sweeping=False):
         self.part, self.sheet, self.v, self.n, self.uv, self.t, self.side, self.turns = part, sheet, v, n, uv, t, side, turns
+        self.sweeping = sweeping        # only there while the wing moves or is swept
 
     def like(self, **changed):
-        new = Piece(self.part, self.sheet, self.v, self.n, self.uv, self.t, self.side, self.turns)
+        new = Piece(self.part, self.sheet, self.v, self.n, self.uv, self.t, self.side, self.turns, self.sweeping)
         new.__dict__.update(changed)
         return new
 
@@ -160,6 +175,45 @@ def cut(piece, distance):
     both = [piece.like(v=np.concatenate(v), n=np.concatenate(n), uv=np.concatenate(uv), t=np.concatenate([piece.t[whole], np.array(sides[side], int).reshape(-1, 3)]))
             for side, whole in ((1, ~inner), (-1, inner & ~outer))]
     return both
+
+
+def end_wall(piece, distance):
+    """Closes a cut piece where distance(corners) is 0: from its outline there to the middle between above and below."""
+    at_cut = abs(distance(piece.v)) < 1e-5
+    edges = np.concatenate([piece.t[:, [i, (i + 1) % 3]] for i in range(3)])
+    edges = edges[at_cut[edges].all(1)]
+    if not len(edges):
+        return []
+    ends = piece.v[edges]
+    order = np.linspace(ends[..., 2].min(), ends[..., 2].max(), 60)
+    low, high = np.full(60, 9.), np.full(60, -9.)
+    for a, b in ends:
+        a, b = (a, b) if a[2] <= b[2] else (b, a)
+        here = (order >= a[2] - .03) & (order <= b[2] + .03)
+        y = np.interp(order[here], [a[2], b[2] + 1e-9], [a[1], b[1]])
+        low[here], high[here] = np.minimum(low[here], y), np.maximum(high[here], y)
+    known = high > -9
+    middle = np.interp(ends[..., 2], order[known], ((low + high) / 2)[known])
+    v = np.concatenate([ends, np.stack([ends[..., 0], middle, ends[..., 2]], -1)], 1).reshape(-1, 3)
+    a = np.arange(len(ends))[:, None] * 4
+    t = np.concatenate([a + [0, 1, 3], a + [0, 3, 2]])
+    # Seen from the side that was cut away.
+    away = np.sign(np.median(distance(piece.v)))
+    out = np.array([off_cut[0] * (-1 if piece.v[:, 0].mean() < 0 else 1), 0, off_cut[1]]) * -away
+    n = np.repeat(out[None], len(v), 0)
+    return [piece.like(sheet=PARTS, v=v, n=n, uv=on_patch(len(v), 'dark'), t=t)]
+
+
+def divided(piece, line, moving, fixed):
+    """A flap in two at this distance outside the cut: what still moves, and the corner that stands still and belongs to another part."""
+    out = []
+    for keeps, name, end in ((moving, None, line + moving * FLAP_GAP), (-moving, fixed, line)):
+        distance = lambda v: outside_cut(abs(v[:, 0]), v[:, 2]) - end
+        half = cut(piece, distance)[0 if keeps > 0 else 1]
+        if len(half.t):
+            half = tidy(half if name is None else half.like(part=name.replace('*', name_side(piece))))
+            out += [half] + end_wall(half, distance)
+    return out
 
 
 def finer(piece, where, longest):
@@ -216,6 +270,10 @@ def ribbon(part, v, up, uv, turns=False, normals_of=None):
     return Piece(part, PARTS, v.reshape(-1, 3), n.reshape(-1, 3), uv, t, turns=turns)
 
 
+def name_side(piece):
+    return '*' if piece.side == 0 else 'R' if piece.side > 0 else 'L'
+
+
 class Joint:
     def __init__(self, work):
         data = np.load(f'{work}/hull.npz')
@@ -229,20 +287,30 @@ class Joint:
         ours = [Piece(part[:-1] + '*', PARTS, v.astype(float), n.astype(float), uv, t) for part, _, v, n, uv, t in export.outer_wing(own).pieces if part.endswith('_R')]
         both = {side: {name: of_hull(name, side) for name in HULL_SIDE + WING_SIDE} for side in 'RL'}
         self.surface = list(both['R'].values()) + ours
+        self.ahead = of_hull(HULL_AHEAD, 'R')
         self.top, self.bottom = self.heights()
         self.nose_edge, self.wing_edge = self.edge_line(HULL_EDGE, -2.2, 0), self.edge_line(WING_EDGE, 0, 10.1)
 
         self.hull, self.wing = [], [p.like(turns=True) for p in ours]
         for pieces in both.values():
-            self.wing += [pieces[name].like(turns=True) for name in WING_SIDE]
+            self.wing += [self.under_ours(pieces[name], ours).like(turns=True) for name in WING_SIDE]
             for name in HULL_SIDE:
+                flap = 'Elevon' in name
                 outside = lambda v: outside_cut(abs(v[:, 0]), v[:, 2])
                 _, hull = cut(pieces[name], outside)
-                wing, _ = cut(pieces[name], lambda v: outside(v) + tongue(v[:, 2]))
+                # Behind a flap the wing must not show when that moves.
+                wing, _ = cut(pieces[name], lambda v: outside(v) + (np.minimum(tongue(v[:, 2]), -.03 - FLAP_ENDS[0]) if flap else tongue(v[:, 2])))
                 if len(hull.t):
-                    self.hull.append(tidy(finer(hull, lambda p: abs(p[:, 0]) > 2.8, .13)))
+                    for piece in divided(tidy(hull), FLAP_ENDS[0], -1, 'NX_Wing_Root_*') if flap else [hull]:
+                        self.hull.append(tidy(finer(piece, lambda p: abs(p[:, 0]) > 2.8, .13)))
                 if len(wing.t):
-                    self.wing.append(tidy(wing.like(turns=True)))
+                    self.wing.append(tidy(wing.like(turns=True, part='NX_Wing_Mid_' + name_side(pieces[name]) if flap else wing.part)))
+        self.wing = [piece for p in self.wing for piece in (divided(p, FLAP_ENDS[1], 1, 'NX_Wing_Outer_*') if 'Elevon' in p.part else [p])]
+        self.hull = [ahead_of(p, HULL_TAIL) for p in self.hull]
+        self.wing = [ahead_of(p, WING_TAIL) for p in self.wing]
+        self.hull += self.ledge(HULL_TAIL, FLAP_ENDS[0], -1, 'NX_Wing_Root_*')
+        self.wing += self.ledge(WING_TAIL, FLAP_ENDS[1], 1, 'NX_Wing_Outer_*')
+        self.edges = self.leading_strips()
         self.hinges = [self.hinge(up) for up in (1, -1)]
 
     def heights(self):
@@ -256,6 +324,27 @@ class Joint:
             height[gaps] = filled(height)[gaps]
             both.append(height)
         return both
+
+    @staticmethod
+    def under_ours(piece, ours):
+        """The Huntsman's skin a little lower where our longer wing lies on it almost at the same height."""
+        piece = finer(piece, lambda p: p[:, 2] < -5.4, .12) if 'Elevon' in piece.part else piece
+        surface, v = tree(ours), piece.v.copy()
+        plan = np.stack([abs(v[:, 0]), v[:, 2]], 1)
+        for up in (1, -1):
+            above = np.nan_to_num(up * cast(surface, plan, up), nan=9.) - up * v[:, 1]
+            here = (piece.n[:, 1] * up > .3) & (above > -.012) & (above < .005)
+            v[here, 1] += up * (above[here] - .005) * smooth((6.7 - plan[here, 0]) / .3)      # not at the drive's fairing
+        return piece.like(v=v)
+
+    def ledge(self, edge, line, way, part):
+        """A dark strip inside the wing across the gap at the end of a flap, so that nobody can look through it."""
+        end = np.array([crossing(edge, line), np.polyval(edge, crossing(edge, line))])
+        path = end - along_cut * np.linspace(.03, 1.05, 30)[:, None]
+        plan = path[:, None] + off_cut * way * np.array([-1, 3])[None, :, None] * FLAP_GAP
+        middle = (at(self.top, *path.T) + at(self.bottom, *path.T)) / 2
+        v = np.stack([plan[..., 0], np.repeat(middle[:, None], 2, 1), plan[..., 1]], -1)[~np.isnan(middle)]
+        return [ribbon(part, v, up, on_patch(len(v) * 2, 'dark'), turns=way > 0) for up in (1, -1)]
 
     def edge_line(self, angle, start, end):
         """One leading edge: its direction, the direction inwards, places along it, and how far it really lies from the straight line."""
@@ -273,7 +362,7 @@ class Joint:
 
     def hinge(self, up):
         """Where the slot in front of the inner flap runs on the hull."""
-        surface, found = tree([p for p in self.hull if p.side > 0]), []
+        surface, found = tree(self.surface), []
         for x in np.arange(3.30, 5.40, .03):
             z = np.arange(tail_of_hull(x) + .45, -5.25, .0012)
             height = up * cast(surface, np.stack([np.full_like(z, x), z], -1), up)
@@ -288,9 +377,9 @@ class Joint:
         found[:, 1] = median_filter(found[:, 1], 3, mode='nearest')
         return found
 
-    # ---- one stage: how far the plates are out, and how far the wing has turned
+    # ---- one stage: how far the wing has turned
 
-    def room(self, plates, sweep):
+    def room(self, sweep):
         """Heights of the turned wing, and how far the hull's skin has to give way for it, above and below."""
         x, z = turned(GX, GZ, -sweep)
         here = outside_cut(x, z) > -tongue(z)
@@ -300,7 +389,7 @@ class Joint:
         inwards = smooth((GX - 3.15) / .35)
 
         def give(needed):
-            needed = np.maximum(np.where(hull, np.nan_to_num(needed + .022 * plates), 0), 0) * inwards
+            needed = np.maximum(np.where(hull, np.nan_to_num(needed + .022), 0), 0) * inwards
             return gaussian_filter(maximum_filter(needed, 7), 2.2)
         return top, bottom, give(top - self.top), give(self.bottom - bottom)
 
@@ -329,7 +418,7 @@ class Joint:
             inside = binary_erosion(~np.isnan(height) & (outside_cut(GX, GZ) < -.02), np.ones((5, 5)))[here].ravel()
             y = (sign * filled(height) + give)[here] - np.minimum(.012, half * .6)
             piece = ribbon('NX_Wing_Root_*', np.stack([GX[here], y * sign, GZ[here]], -1), sign, on_patch(y.size, 'dark'))
-            out.append(piece.like(t=piece.t[inside[piece.t].all(1)]))
+            out.append(piece.like(t=piece.t[inside[piece.t].all(1)], sweeping=True))
         surface = tree([p for p in hull if p.side >= 0] + out)
         for line, sign in zip(self.hinges, (1, -1)):
             across = unit(np.gradient(line, axis=0)) @ np.array([[0, 1], [-1, 0]])
@@ -337,7 +426,7 @@ class Joint:
             width = .0042 * np.clip((len(line) - 1 - np.arange(len(line))) / 7, .05, 1)
             plan = line[:, None] + across[:, None] * (np.array([-1, 0, 1]) * width[:, None])[..., None]
             v = np.stack([plan[..., 0], np.repeat(y[:, None] * sign, 3, 1), plan[..., 1]], -1)
-            out.append(ribbon('NX_Elevon_Inner_*_Mesh', v, sign, on_patch(3 * len(line), 'dark')))
+            out.append(ribbon('NX_Wing_Root_*', v, sign, on_patch(3 * len(line), 'dark')))
         return out
 
     def turned_wing(self, sweep):
@@ -351,54 +440,106 @@ class Joint:
             out.append(p.like(v=moved(v, turn, p.side), n=directed(p.n, turn, p.side)))
         return out
 
-    def leading_path(self, sweep):
-        """The leading edge in the plan, with directions inwards: along the hull, round the bend and along the wing. The number of points
-        on each stretch never changes."""
-        forth, inwards, places, off = self.nose_edge
-        nose = KINK + forth * places[:, None] - inwards * off[:, None]
-        w = KINK + self.wing_edge[0] * self.wing_edge[2][:, None] - self.wing_edge[1] * self.wing_edge[3][:, None]
-        wing = np.stack(turned(w[:, 0], w[:, 1], sweep), 1)
-        a = HULL_EDGE + SWEEP * (1 - sweep)
-        along = np.array([np.sin(a), -np.cos(a)])
-        start = np.array(turned(*KINK, sweep))
-        across = forth[0] * along[1] - forth[1] * along[0]
-        r = start - KINK
-        corner = KINK + forth * ((r[0] * along[1] - r[1] * along[0]) / across if abs(across) > .02 else .149)
-        nose, wing = nose[(nose - corner) @ forth < -.45], wing[(wing - corner) @ along > .45]
-        k = np.linspace(0, 1, 26)[1:-1, None]
-        bend = (1 - k) ** 2 * nose[-1] + 2 * k * (1 - k) * corner + k * k * wing[0]
-        path = np.concatenate([evenly(nose, NOSE_ROWS), bend, evenly(wing, WING_ROWS)])
-        t = unit(gaussian_filter(np.gradient(path, axis=0), (3, 0), mode='nearest'))
-        return path, np.stack([t[:, 1], -t[:, 0]], 1)
+    def leading_strips(self):
+        """The dark strips on the leading edge: one fixed to the hull, one that turns with the wing and starts inside the other. Both are
+        stiff and straight, so that they meet in a hard corner. Heights are with the wing spread, as height above (or below) the middle."""
+        everything, wing = tree(self.surface + [self.ahead]), tree([p for p in self.wing if p.side >= 0])
+        out = []
+        for (forth, inwards, places, off), begin, end, step in ((self.nose_edge, -2.2, 0., .04), (self.wing_edge, -TONGUE, 10.0, .06)):
+            far = np.arange(begin, end + .001, step)
+            on_wing = begin > -1
+            if on_wing:
+                for edge in (e for _, *ends in SLATS for e in ends):
+                    far[np.argmin(abs(far - edge))] = edge
+            # The hull's own edge lies up to 5 cm further in just before the corner; the strip goes straight past that.
+            path = KINK + forth * far[:, None] - inwards * (np.interp(far, places, off) * smooth((far - .1) / .5))[:, None]
+            if not on_wing:                 # it leaves the hull's own edge flush and runs straight out to the corner
+                path += inwards * (NOSE_INSET * far / begin)[:, None]
+            depth = np.r_[.0, .006, .02, .045, np.linspace(.07, LEADING, 16)]
+            wide = 1 - TIP_NARROWER * smooth((far - far[-1] + 2.6) / 2.6) if on_wing else 1 - NOSE_NARROWER * smooth(-(far + 1.) / 1.2)
+            in_ = depth * wide[:, None] - .006
+            plan = path[:, None] + inwards * in_[..., None]
+            if not on_wing:                 # it ends along the mitre of the spread wing
+                plan += forth * (np.maximum(in_, 0) * np.tan(SWEEP / 2) * smooth((far + .5) / .5)[:, None])[..., None]
+            sides = []
+            for up in (1, -1):
+                y = whole(up * cast(everything, plan, up), depth)
+                if on_wing:
+                    own = up * cast(wing, plan, up)
+                    y = np.where(np.isnan(own) | (far < .05)[:, None], y, own)
+                    tip = np.linalg.norm(plan - PIVOT, axis=-1) > 4.2                      # the folding tip sits a little lower than the rest
+                    y = np.where(tip, maximum_filter(y, (9, 3)), y)
+                    root = np.argmin(abs(far - .1))
+                    y[:root] = y[root]
+                    soft = gaussian_filter(y, (14, 1.2), mode='nearest')
+                    y = soft + (gaussian_filter(y, (3, 0), mode='nearest') - soft) * smooth((far - 3.) / 1.5)[:, None]
+                    y -= .008 * smooth(-far / .08)[:, None]
+                else:
+                    if up < 0:              # the intake's steep side below stays bare: the strip runs into it instead of down along it
+                        y = np.minimum(y, y[:, :1] + .03 + .45 * smooth((far + .95) / .85)[:, None])
+                    y = gaussian_filter(y, (12, 1.5), mode='nearest') * smooth((far + 2.2) / .6)[:, None] + y * (1 - smooth((far + 2.2) / .6))[:, None] + (.0015 + .0025 * smooth((far + 2.2) / .5) + .010 * smooth((far + .45) / .45))[:, None]
+                sides.append(y + .003 * on_wing)
+            front = gaussian_filter((sides[0][:, 3] - sides[1][:, 3]) / 2, 2)
+            sides[0][:, 0], sides[1][:, 0] = front, -front
+            out.append((plan, sides, wide, depth, far))
+        return out
 
-    def trailing_path(self, plates, sweep):
-        """The trailing edge near the corner in the same way, and where the bend is."""
-        w0, w1 = (np.array(turned(x, np.polyval(WING_TAIL, x), sweep)) for x in (5.6, 8.1))
-        along = unit(w1 - w0)
+    def leading_line(self, sweep):
+        """The leading edge of the turned wing in the plan, with some of the hull's before it."""
+        nose, wing = (strip[0][:, 0] for strip in self.edges)
+        return np.concatenate([nose, np.stack(turned(wing[:, 0], wing[:, 1], sweep), 1)])
+
+    def trailing_path(self, sweep):
+        """The trailing edge near the corner, with directions inwards: straight along the hull and along the wing. Every row stays where it
+        is on the hull or on the wing, except beside the corner, which moves. Rows of the hull that the wing has passed wait in the corner."""
+        on_wing = lambda x: np.array(turned(x, np.polyval(WING_TAIL, x), sweep))
+        along = unit(on_wing(8.1) - on_wing(5.6))
         on_hull = np.array([3.6, tail_of_hull(3.6)])
-        corner = on_hull + along_tail * np.linalg.solve(np.array([along_tail, -along]).T, w0 - on_hull)[0]
-        round_ = .02 + .38 * smooth(plates)
-        a, b = corner - along_tail * round_, corner + along * round_
-        first = corner - along_tail * (corner[0] - 2.95) / along_tail[0]
-        k = np.linspace(0, 1, 26)[1:-1, None]
-        path = np.concatenate([np.linspace(first, a, TAIL_ROWS), (1 - k) ** 2 * a + 2 * k * (1 - k) * corner + k * k * b, np.linspace(b, np.array(turned(7.8, np.polyval(WING_TAIL, 7.8), sweep)), TAIL_ROWS)])
-        t = unit(gaussian_filter(np.gradient(path, axis=0), (2, 0), mode='nearest'))
-        return path, np.stack([-t[:, 1], t[:, 0]], 1), TAIL_ROWS + 12
+        corner = on_hull + along_tail * np.linalg.solve(np.array([along_tail, -along]).T, on_wing(5.6) - on_hull)[0]
+        mitre = unit(along_tail + along)
+        across = lambda t: np.array([-t[1], t[0]])
+        mitre = across(mitre) / (mitre @ along_tail)
+        ends = [on_hull + along_tail * (2.95 - 3.6) / along_tail[0], corner], [corner, on_wing(7.8)]
+        paths = [a + (b - a) * np.linspace(0, 1, SMOOTH_ROWS)[:, None] for a, b in ends]
+        inwards = [across(t) + (mitre - across(t)) * smooth(1 - np.linalg.norm(path - corner, axis=1) / .4)[:, None] for path, t in zip(paths, (along_tail, along))]
+        # Where the rows go: distances from the first point of each path, as shares of its length.
+        flap = crossing(HULL_TAIL, FLAP_ENDS[0])
+        x = np.concatenate([np.linspace(a, b, n) for a, b, n in zip((2.95, INNER_FLAP, min(flap, corner[0])), (INNER_FLAP, flap, corner[0]), TAIL_ROWS)])
+        hull = (np.minimum(x, corner[0]) - 2.95) / (corner[0] - 2.95)
+        length = np.linalg.norm(ends[1][1] - corner)
+        start = (on_wing(crossing(WING_TAIL, FLAP_ENDS[1])) - corner) @ along / length
+        wing = np.concatenate([np.linspace(0, max(start, 0), TAIL_ROWS[3]), np.maximum(np.linspace(start, 1, TAIL_ROWS[4]), 0)])
+        rows = np.concatenate([hull, 1 + wing]) * (SMOOTH_ROWS - 1) + np.repeat([0, 1], [len(hull), len(wing)])
+        return np.concatenate(paths), np.concatenate(inwards), rows
 
-    def plates(self, plates, sweep, heights, gives, under):
+    def plate_rows(self, inner, outer):
+        """The rows of a plate, from its inner to its outer edge, and at which sweep each of the last ones is reached. Along the trailing
+        edge they are the line of the wing's own edge at one sweep after the other, so that at every stage the plate ends exactly at one."""
+        knots = [TAIL_FROM] + [s for s in STAGES if s > TAIL_FROM]
+        sweeps = np.concatenate([[TAIL_FROM]] + [np.linspace(a, b, 9)[1:] for a, b in zip(knots, knots[1:])])
+        rows = []
+        for sweep in sweeps:
+            path = self.trailing_path(sweep)[0]
+            corner = path[SMOOTH_ROWS]
+            along = unit(path[-1] - corner)
+            start = corner + np.array([-along[1], along[0]]) * PLATE_UNDER
+            rows.append([start + along * np.linalg.solve(np.array([along, -(side[-1] - side[AT_TAIL])]).T, side[AT_TAIL] - start)[0] for side in (inner, outer)])
+        rows = np.array(rows)
+        return (*(np.concatenate([side[:AT_TAIL], rows[:, i]]) for i, side in enumerate((inner, outer))), np.r_[np.full(AT_TAIL, np.nan), sweeps])
+
+    def plates(self, sweep, heights, gives, under):
         """The hull's skin over the wing, above and below, with its rounded lip."""
-        out_by = smooth(plates)
-        root = .05 + .11 * out_by
-        inner, outer = hull_outline(-root, -root, .40), hull_outline(.012 + .35 * out_by, .004 + .12 * out_by, .45 + .35 * out_by)
+        root = .16
+        inner, outer, reached = self.plate_rows(hull_outline(-root, -root, .20), hull_outline(.362, .124, .42))
         reach = np.linalg.norm(outer - inner, axis=1)
         across = (outer - inner) / reach[:, None]
-        leading, trailing = self.leading_path(sweep)[0], self.trailing_path(plates, sweep)[0]
+        leading, trailing = self.leading_line(sweep), dense(self.trailing_path(sweep)[0])
         away = lambda path, points: cKDTree(path).query(points)[0]
         surface, out = tree(under), []
         columns = np.linspace(0, 1, PLATE_COLUMNS)
         tries = np.linspace(0, 1, 90)
         field = inner[:, None] + (outer - inner)[:, None] * tries[None, :, None]
-        taken = (away(leading, field) < LEADING - .07) | (away(trailing, field) < .05)
+        taken = (away(leading, field) < LEADING - .07) | (away(trailing, field) < PLATE_UNDER)
         beyond = (outside_cut(field[..., 0], field[..., 1]) > .02) | ((field - [4., tail_of_hull(4.)]) @ off_tail > .02)
         for height, wing, give, sign, shift in ((self.top, heights[0], gives[0], 1, paint.PLATE_TOP), (self.bottom, heights[1], gives[1], -1, paint.PLATE_BOTTOM)):
             # It ends where there is no wing under it any more, or where a dark strip begins.
@@ -406,13 +547,15 @@ class Joint:
             stop = no_wing | taken
             share = np.where(stop.any(1), tries[np.maximum(stop.argmax(1) - 1, 0)], 1.)
             shown = share * reach > np.where(np.arange(len(share)) < 170, .03, root + .01)
+            ahead = np.isfinite(reached)
+            share[ahead], shown[ahead] = 1., (reached[ahead] < sweep + 1e-6) & (sweep > 0)
             plan = inner[:, None] + (outer - inner)[:, None] * (share[:, None] * columns)[..., None]
             flat = plan[..., 0].ravel(), plan[..., 1].ravel()
             base = sign * at(filled(height), *flat).reshape(plan.shape[:2]) + gaussian_filter(at(give, *inner.T, 0.), 3)[:, None]
             above_wing = at(gaussian_filter(maximum_filter(sign * filled(wing), 9), 2.5), *flat).reshape(plan.shape[:2])
             end = plan[:, -1]
             to_strip = np.minimum(away(leading, end) - LEADING, away(trailing, end) - TRAILING)
-            lift = gaussian_filter((.001 + (LIP - .001) * smooth((to_strip - .04) / .45)) * smooth(min(1, plates * 3)), 2, mode='nearest')
+            lift = gaussian_filter(.001 + (LIP - .001) * smooth((to_strip - .04) / .45), 2, mode='nearest')
             y = base + (above_wing - base) * smooth((columns - .25) / .75)
             low = np.where(shown[:, None], highest(surface, plan, sign), -9)
             y = draped(np.maximum(y, low), low, (3, 1), shown)
@@ -427,111 +570,185 @@ class Joint:
             under_y = np.stack([np.interp(1 - back[k] / length[k], columns, y[k]) for k in range(len(y))]) - 2 * half[:, None]
             plan = np.concatenate([plan, lip, end[:, None] - across[:, None] * back[..., None]], 1)
             y = np.concatenate([y, lip_y, under_y], 1)
-            # Rows without a plate wait inside the hull.
-            plan[~shown] = inner[~shown][:, None]
-            y[~shown] = base[~shown][:, :1] - .03
+            # Rows without a plate wait on the last one that has it, so that between two stages the plate's end travels along with the
+            # corner of the wing instead of coming up through the hull. They already wear the paint of the place they will go to.
+            everywhere = np.concatenate([inner[:, None] + (outer - inner)[:, None] * columns[None, :, None],
+                                         np.repeat(outer[:, None], plan.shape[1] - PLATE_COLUMNS, 1)], 1)
+            painted = np.where(shown[:, None, None], plan, everywhere)
+            waiting = np.clip(np.arange(len(shown)), *np.flatnonzero(shown)[[0, -1]])
+            plan, y = plan[waiting], y[waiting]
             x0, x1, z0, z1 = paint.PLATE
-            worn = np.stack([np.clip(plan[..., 0], x0 + .02, x1 - .02), 0 * y, np.clip(plan[..., 1], z0 + .02, z1 - .02)], -1).reshape(-1, 3)
+            worn = np.stack([np.clip(painted[..., 0], x0 + .02, x1 - .02), 0 * y, np.clip(painted[..., 1], z0 + .02, z1 - .02)], -1).reshape(-1, 3)
             piece = ribbon('NX_Wing_Root_*', np.stack([plan[..., 0], y * sign, plan[..., 1]], -1), sign, None, normals_of=PLATE_COLUMNS)
-            chosen = np.arange(y.size).reshape(y.shape)[PLATE_KEEP].ravel()
-            coarse = ribbon('NX_Wing_Root_*', piece.v[chosen].reshape(len(PLATE_KEEP), -1, 3), sign, export.from_above(worn[chosen], shift), normals_of=PLATE_COLUMNS)
-            coarse.n = piece.n[chosen]
-            out.append(coarse)
+            chosen = np.arange(y.size).reshape(y.shape)[::2].ravel()
+            grid = [values[chosen].reshape((len(y) + 1) // 2, -1, values.shape[1]) for values in (piece.v, piece.n, export.from_above(worn, shift))]
+            v, n, uv = grid
+            plate = ribbon('NX_Wing_Root_*', v, sign, uv.reshape(-1, 2), normals_of=PLATE_COLUMNS)
+            plate.n = n.reshape(-1, 3)
+            out.append(plate)
         return out
 
-    def trailing_strip(self, plates, sweep, under):
-        path, inwards, middle = self.trailing_path(plates, sweep)
-        far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    def trailing_strip(self, sweep, under):
+        path, inwards, rows = self.trailing_path(sweep)
         depth = np.r_[0., .006, .02, .04, np.linspace(.06, TRAILING, 8)]
-        wider = 1 + .45 * smooth(plates) * np.exp(-((far - far[middle]) / .28) ** 2)
-        plan = path[:, None] + inwards[:, None] * ((depth - .004) * wider[:, None])[..., None]
+        plan = path[:, None] + inwards[:, None] * (depth - .004)[:, None]
         surface, sides = tree(under), []
         for sign in (1, -1):
             y = whole(sign * cast(surface, plan, sign), depth)
             low = highest(surface, plan, sign)
-            sides.append(draped(np.maximum(y, low), low, (5, .7)) + .003)
-        return closed(plan, sides, 2, [('NX_Wing_Root_*', False, np.s_[:TAIL_ROWS + 26]), ('NX_Wing_Outer_*', True, np.s_[TAIL_ROWS + 25:])])
+            sides.append(draped(np.maximum(y, low), low, (3, .5)) + .003)
+        for y in sides:
+            y[[SMOOTH_ROWS - 1, SMOOTH_ROWS]] = y[[SMOOTH_ROWS - 1, SMOOTH_ROWS]].mean(0)
+        middle = (sides[0][:, 2] - sides[1][:, 2]) / 2
+        sides[0][:, 0], sides[1][:, 0] = middle, -middle
+        at_rows = lambda grid: np.stack([np.interp(rows, np.arange(len(grid)), column) for column in grid.reshape(len(grid), -1).T], 1).reshape(len(rows), *grid.shape[1:])
+        plan, sides = at_rows(plan), [at_rows(y) for y in sides]
+        # Between two stages the halves part by a hair at the mitre, so the hull's half goes on a little under the wing's.
+        last = sum(TAIL_ROWS[:3]) - 1
+        plan[last] += along_tail * MITRE_OVERLAP
+        for y in sides:
+            y[last] -= .0015
+        ends = np.r_[0, np.cumsum(TAIL_ROWS)]
+        parts = ('NX_Wing_Root_*', False), ('NX_Elevon_Inner_*_Mesh', False), ('NX_Wing_Root_*', False), ('NX_Wing_Outer_*', True), ('NX_Elevon_Outer_*_Mesh', True)
+        out = closed(plan, sides, [(part, turns, np.s_[a:b], np.s_[:]) for (part, turns), a, b in zip(parts, ends, ends[1:])])
+        # The outer flap can split, and takes the strip's halves along.
+        for i, half in ((4, 'Upper'), (9, 'Lower')):
+            out[i].part = f'NX_Elevon_Outer{half}_*_Mesh'
+        return out
 
-    def leading_strip(self, sweep, pieces, plates):
-        """The strip along the leading edge, and the pieces with their front edges tucked in under it."""
-        path, inwards = self.leading_path(sweep)
-        depth = np.r_[.0, .006, .02, .045, np.linspace(.07, LEADING, 16)]
-        far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-        narrow = 1 - TIP_NARROWER * smooth((far - far[-1] + 2.6) / 2.6)
-        plan = path[:, None] + inwards[:, None] * ((depth - .006) * narrow[:, None])[..., None]
-        everything, the_wing, sides = tree([p for p in pieces if p.side >= 0]), tree([p for p in pieces if p.turns and p.side >= 0]), []
-        lower_tip = np.linalg.norm(plan - PIVOT, axis=-1) > 4.2      # the folding tip sits a little lower than the rest
-        heights = [(whole(up * cast(everything, plan, up), depth), up * cast(the_wing, plan, up)) for up in (1, -1)]
-        on_wing = np.all([~np.isnan(w[:, 4:9]).any(1) for _, w in heights], 0)[:, None]
-        for (all_, w), up in zip(heights, (1, -1)):
-            w = np.where(np.isnan(w), -9, w)
-            low = np.where(w > -9, w, all_)
-            y = np.where(on_wing, low + (all_[:, -1:] - low[:, -1:]) * smooth((depth - .06) / (LEADING - .06)), all_)
-            w = np.where(on_wing, w, -9)
-            y = gaussian_filter(np.maximum(y, np.where(lower_tip, maximum_filter(w, (9, 3)), -9)), (5, 0), mode='nearest')
-            y = np.maximum(y, np.where(lower_tip, maximum_filter(w, 3), w))
-            over = np.maximum(highest(tree(plates), plan, up) + .002 - y, 0)
-            y += gaussian_filter(maximum_filter(over, (25, 5)), (9, 1.6), mode='nearest') * smooth((depth - .05) / .05)
-            sides.append(y)
-        front = gaussian_filter((sides[0][:, 3] - sides[1][:, 3]) / 2, 4)
-        lift = .004 * smooth(far / .5)[:, None]                       # it begins flush with the paint that goes on to the nose
-        for y, up in zip(sides, (1, -1)):
-            y[:, 0] = up * front
-            y[:, 1:] += lift
+    def under_the_strips(self, sweep, pieces):
+        """The leading strips at this stage, and the pieces with their front edges tucked in under them."""
+        out, around = [], tree([p for p in pieces if p.side >= 0])
+        for plan, sides, wide, depth, far in self.edges:
+            on_wing, spread, sides = far[0] > -1, plan, [y.copy() for y in sides]
+            if on_wing:
+                plan = np.stack(turned(plan[..., 0], plan[..., 1], sweep), -1)
+                rise = LEAN * sweep * (PIVOT[1] - plan[..., 1])
+                sides = [sides[0] + rise, sides[1] - rise]
+            # Its back edge lies on whatever is beside it at the moment, within a few centimetres; the front stays as it is.
+            border = plan[:, -1:] + unit(plan[:, -1] - plan[:, 0])[:, None] * np.array([-.06, -.03, 0, .03, .06])[None, :, None]
+            deep = np.clip((sides[0] + sides[1]) * .3, 0, .03)
+            for y, up in zip(sides, (1, -1)):
+                beside = np.nan_to_num(up * cast(around, border, up), nan=-9.).max(1) + .003
+                more = gaussian_filter(maximum_filter(np.maximum(beside - y[:, -1], 0), 7), 3, mode='nearest')
+                if up < 0 and not on_wing:
+                    more *= smooth((far + .8) / .5)             # further ahead it ends inside the intake's side
+                # What is still inside the hull's strip stays low there.
+                past = (plan - KINK) @ self.nose_edge[0] if on_wing else np.ones(plan.shape[:2])
+                y += more[:, None] * smooth((depth - .05) / (LEADING - .08)) * smooth(past / .1) - deep * smooth(-past / .12)
+            path, inwards = plan[:, 0], unit(plan[:, -1] - plan[:, 0])
+            nearest, tucked = cKDTree(path), []
+            for p in pieces:
+                q = np.stack([abs(p.v[:, 0]), p.v[:, 2]], 1)
+                distance, k = nearest.query(q, distance_upper_bound=LEADING + .1)
+                k = np.where(np.isfinite(distance), k, 0)
+                inside = ((q - path[k]) * inwards[k]).sum(1) / wide[k]
+                here = np.flatnonzero(np.isfinite(distance) & (inside < LEADING - .004) & (k > 0) & (k < len(path) - 1) & ((q - KINK) @ self.nose_edge[0] > (-.02 if on_wing else -9)))
+                if len(here):
+                    v, k, inside = p.v.copy(), k[here], inside[here]
+                    back = np.maximum(.014 - inside, 0)[:, None] * inwards[k]
+                    v[here, 0] += np.where(v[here, 0] < 0, -1, 1) * back[:, 0]
+                    v[here, 2] += back[:, 1]
+                    column = np.interp(np.maximum(inside, .014) + .006, depth, np.arange(len(depth)))
+                    top, bottom = (map_coordinates(y, [k.astype(float), column], order=1) for y in sides)
+                    gap, middle = np.minimum(.010, (LEADING - inside) * .2), (top - bottom) / 2
+                    raised = np.maximum(np.minimum(-bottom + gap, middle - .0005) - v[here, 1], 0)
+                    if not on_wing:                             # and there the intake's side stays where it is
+                        raised *= 1 - smooth((raised - .02) / .05) * (1 - smooth((far[k] + .8) / .5))
+                    v[here, 1] = np.minimum(v[here, 1] + raised, np.maximum(top - gap, middle + .0005))
+                    p = p.like(v=v)
+                tucked.append(p)
+            pieces = tucked
+            if on_wing:
+                out += self.wing_strip(plan, sides, far, spread[..., 0])
+            else:
+                out += closed(plan, sides, [('NX_Wing_LERX_*', False, np.s_[:], np.s_[:])])
+                # The closed, hard end of the hull's strip, which the wing's comes out of.
+                wall = np.stack([np.stack([plan[-1, :, 0], y, plan[-1, :, 1]], -1) for y in (sides[0][-1], -sides[1][-1])])
+                end = ribbon('NX_Wing_LERX_*', wall, 1, on_patch(2 * len(depth), 'edge'))
+                end.n = np.repeat([[self.nose_edge[0][0], 0, self.nose_edge[0][1]]], 2 * len(depth), 0)
+                out.append(end)
+        return out, pieces
 
-        nearest, tucked = cKDTree(path), []
-        for p in pieces:
-            q = np.stack([abs(p.v[:, 0]), p.v[:, 2]], 1)
-            distance, k = nearest.query(q, distance_upper_bound=LEADING + .1)
-            k = np.where(np.isfinite(distance), k, 0)
-            inside = ((q - path[k]) * inwards[k]).sum(1) / narrow[k]
-            here = np.flatnonzero(np.isfinite(distance) & (inside < LEADING - .004) & (k > 0) & (k < len(path) - 1))
-            if len(here):
-                v, k, inside = p.v.copy(), k[here], inside[here]
-                back = np.maximum(.014 - inside, 0)[:, None] * inwards[k]
-                v[here, 0] += np.where(v[here, 0] < 0, -1, 1) * back[:, 0]
-                v[here, 2] += back[:, 1]
-                column = np.interp(np.maximum(inside, .014) + .006, depth, np.arange(len(depth)))
-                top, bottom = (map_coordinates(y, [k.astype(float), column], order=1) for y in sides)
-                gap, middle = np.minimum(.010, (LEADING - inside) * .2), (top - bottom) / 2
-                v[here, 1] = np.clip(v[here, 1], np.minimum(-bottom + gap, middle - .0005), np.maximum(top - gap, middle + .0005))
-                p = p.like(v=v)
-            tucked.append(p)
-        bend = NOSE_ROWS + 24
-        rows = np.r_[bend:bend + 40, bend + 40:len(path) - 1:4, len(path) - 1]
-        return closed(plan, sides, 0, [('NX_Wing_LERX_*', False, np.arange(bend + 1)), ('NX_Wing_Outer_*', True, rows)]), tucked
+    @staticmethod
+    def wing_strip(plan, sides, far, x):
+        """The wing's leading strip, divided where the slats end, where they bend, and at the fold."""
+        front, back, everything = np.s_[:SLAT_COLUMN + 1], np.s_[SLAT_COLUMN:], np.s_[:]
+        stretches, begin = [], 0
+        for name, *ends in SLATS:
+            first, last = (int(np.argmin(abs(far - e))) for e in ends)
+            carrier = 'NX_Wing_Outer_*' if name == 'Outer' else 'NX_Wing_Mid_*'
+            stretches += [(carrier, True, coarser(begin, first), everything), (f'NX_Slat_{name}_*_Mesh', True, coarser(first, last), front),
+                          (carrier, True, coarser(first, last), back)]
+            begin = last
+        stretches.append(('FOLD_Tiperon_*', True, coarser(begin, len(far) - 1), everything))
+        out = []
+        for i, piece in enumerate(closed(plan, sides, stretches)):
+            part, _, rows, columns = stretches[i % len(stretches)]
+            here = x[rows][:, columns].ravel()
+            if part.startswith('FOLD') or here.max() < TIP:
+                out.append(piece)
+                continue
+            tip, inner = cut(piece, lambda v: here - TIP)
+            out += [tidy(tip.like(part='FOLD_Tiperon_*')), tidy(inner)]
+        return out
 
-    def stage(self, plates, sweep):
+    def stage(self, sweep):
         """Every piece at this stage, always in the same order and with the same corners."""
-        top, bottom, up, down = self.room(plates, sweep)
+        top, bottom, up, down = self.room(sweep)
         hull = self.bent_hull(up, down)
         slots, wing = self.dark_slots(hull, up, down), self.turned_wing(sweep)
         right = [p for p in hull + slots + wing if p.side >= 0]
-        plate = self.plates(plates, sweep, (top, bottom), (up, down), right)
-        tail = self.trailing_strip(plates, sweep, right + plate)
-        strip, tucked = self.leading_strip(sweep, hull + slots + wing + plate, plate)
+        plate = self.plates(sweep, (top, bottom), (up, down), right)
+        tail = self.trailing_strip(sweep, right + plate)
+        strip, tucked = self.under_the_strips(sweep, hull + slots + wing + plate)
         return tucked + tail + strip
 
 
-NOSE_ROWS, WING_ROWS, TAIL_ROWS, PLATE_COLUMNS = 52, 320, 46, 18
-PLATE_KEEP = np.r_[0:260:2, 261]
+SMOOTH_ROWS = 58                                # of the trailing strip, for hull and wing each, before it is divided
+TAIL_ROWS = 10, 34, 14, 14, 40                  # hull, inner flap, corner of the hull, corner of the wing, outer flap
+INNER_FLAP = 3.47                               # x where the inner flap begins
+MITRE_OVERLAP = .006
+PLATE_COLUMNS = 18
+PLATE_UNDER = .07                               # how far from the trailing edge a plate ends, under the dark strip
+AT_TAIL = 180                                   # the row of a plate from which on it follows the trailing edge
+TAIL_FROM = .166                                # and the sweep at which the wing's edge gets there
 
 
-def evenly(path, count):
-    far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-    return np.stack([np.interp(np.linspace(0, far[-1], count), far, path[:, i]) for i in (0, 1)], 1)
+
+def ahead_of(piece, edge):
+    """The piece with nothing behind this trailing edge near the joint, where the strip is straighter than the Huntsman's own edge."""
+    v = piece.v.copy()
+    x = abs(v[:, 0])
+    limit = np.polyval(edge, x) + .014
+    v[:, 2] = np.where((x < 7.7) & (x > 2.95) & (v[:, 2] < limit), limit, v[:, 2])
+    return piece.like(v=v)
+
+
+def crossing(edge, outside):
+    """x where a trailing edge is this far outside the cut."""
+    a, b = (outside_cut(x, np.polyval(edge, x)) for x in (0., 1.))
+    return (outside - a) / (b - a)
+
+
+def dense(path):
+    return np.concatenate([path[:-1] + (path[1:] - path[:-1]) * k for k in np.linspace(0, 1, 8, endpoint=False)] + [path[-1:]])
+
+
+def coarser(first, last):
+    """Rows of the wing's leading strip: all of them near the joint, further out every fourth."""
+    rows = np.arange(first, last + 1)
+    return rows[(rows < 40) | (rows % 4 == 0) | (rows == first) | (rows == last)]
 
 
 def hull_outline(off_line, off_edge, bend):
-    """A line in the plan at these distances outside the cut and outside the hull's trailing edge, with one round corner."""
+    """A line in the plan at these distances outside the cut and outside the hull's trailing edge, with the corner cut off straight."""
     on_tail = np.array([4., tail_of_hull(4.)])
     start = CUT[0] + off_cut * off_line
     corner = start + along_cut * np.linalg.solve(np.array([along_cut, along_tail]).T, on_tail + off_tail * off_edge - start)[0]
     a, b = corner - along_cut * bend, corner - along_tail * bend
     end = on_tail + off_tail * off_edge - along_tail * ((4. - 2.95) / along_tail[0])
-    k = np.linspace(0, 1, 52)[1:-1, None]
-    return np.concatenate([start + (a - start) * np.linspace(.004, 1, 130)[:, None], (1 - k) ** 2 * a + 2 * k * (1 - k) * corner + k * k * b,
-                           b + (end - b) * np.linspace(0, 1, 82)[:, None]])
+    return np.concatenate([start + (a - start) * np.linspace(.004, 1, 130)[:, None], a + (b - a) * np.linspace(0, 1, 52)[1:-1, None], [b, end]])
 
 
 def whole(y, depth):
@@ -545,18 +762,15 @@ def whole(y, depth):
     return np.stack([np.interp(np.arange(len(y)), known, column) for column in y[known].T], 1)
 
 
-def closed(plan, sides, front, stretches):
+def closed(plan, sides, stretches):
     """The upper and lower half of an edge strip, which meet at its front, cut into stretches for hull and wing."""
-    if front:
-        middle = (sides[0][:, front] - sides[1][:, front]) / 2
-        sides[0][:, 0], sides[1][:, 0] = middle, -middle
     out = []
     for y, up in zip(sides, (1, -1)):
         v = np.stack([plan[..., 0], y * up, plan[..., 1]], -1)
         n = ribbon('', v, up, None).n.reshape(v.shape)
-        for part, turns, rows in stretches:
-            piece = ribbon(part, v[rows], up, on_patch(y[rows].size, 'edge'), turns)
-            piece.n = n[rows].reshape(-1, 3)
+        for part, turns, rows, columns in stretches:
+            piece = ribbon(part, v[rows][:, columns], up, on_patch(y[rows][:, columns].size, 'edge'), turns)
+            piece.n = n[rows][:, columns].reshape(-1, 3)
             out.append(piece)
     return out
 
@@ -592,35 +806,43 @@ def clockwise(first, last):
 def make(work):
     """The pieces at the first stage, and for each of them which corners change and how, at every other stage."""
     joint = Joint(work)
-    first = as_stored(joint.stage(*FIRST), 0)
+    first = as_stored(joint.stage(0), 0)
     later = []
-    for plates, sweep in STAGES:
-        later.append(as_stored(joint.stage(plates, sweep), sweep))
-        print(f'plates {plates:.0%}, wing {sweep:.0%}', flush=True)
+    for sweep in STAGES:
+        later.append(as_stored(joint.stage(sweep), sweep))
+        print(f'{sweep:.0%} swept', flush=True)
     out = []
     for i, piece in enumerate(first):
         stages = [stage[i] for stage in later]
         if piece.sheet == PARTS:
             piece.t = clockwise(piece, stages[-1])
-            piece.uv = stages[-1].uv     # the plates' paint has to go on from the hull's once they are out
         dv, dn = np.array([s.v - piece.v for s in stages]), np.array([s.n - piece.n for s in stages])
-        # What is the same at all stages but the first simply starts there: it is under the strips from the beginning.
-        if piece.turns and np.ptp(dv, axis=0).max(initial=0) < STILL * 5:
-            piece.v, piece.n, dv, dn = stages[-1].v, stages[-1].n, dv * 0, dn * 0
         changing = np.flatnonzero((abs(dv).max((0, 2)) > STILL) | (abs(dn).max((0, 2)) > MOVED))
         out.append((piece, changing, dv[:, changing], dn[:, changing]))
+    return joined(out)
+
+
+def joined(pieces):
+    """One piece of all that go together, because the game draws each of them by itself."""
+    together = {}
+    for entry in pieces:
+        p = entry[0]
+        together.setdefault((p.part, p.sheet, p.turns, p.sweeping, p.side), []).append(entry)
+    out = []
+    for entries in together.values():
+        starts = np.cumsum([0] + [len(p.v) for p, *_ in entries])
+        v, n, uv = (np.concatenate([getattr(p, k) for p, *_ in entries]) for k in ('v', 'n', 'uv'))
+        t = np.concatenate([p.t + start for (p, *_), start in zip(entries, starts)])
+        out.append((entries[0][0].like(v=v, n=n, uv=uv, t=t), np.concatenate([changing + start for (_, changing, *_), start in zip(entries, starts)]),
+                    np.concatenate([dv for *_, dv, _ in entries], 1), np.concatenate([dn for *_, dn in entries], 1)))
     return out
 
 
-def weight(plates, sweep):
-    return plates * PLATES_UNTIL + sweep * (1 - PLATES_UNTIL)
-
-
 def write(pieces, folder):
-    data = b'PW01' + struct.pack('<ffi', PLACES, DIRECTIONS, len(STAGES)) + np.array([weight(*s) for s in STAGES], '<f4').tobytes() + struct.pack('<i', len(pieces))
+    data = b'PW02' + struct.pack('<ffi', PLACES, DIRECTIONS, len(STAGES)) + np.array(STAGES, '<f4').tobytes() + struct.pack('<i', len(pieces))
     for p, changing, dv, dn in pieces:
         assert len(p.v) < 65536 and abs(dv * PLACES).max(initial=0) < 32767
-        data += pack.text(p.part) + struct.pack('<BBbii', p.sheet, p.turns, p.side, len(p.v), p.t.size)
+        data += pack.text(p.part) + struct.pack('<BBBbii', p.sheet, p.turns, p.sweeping, p.side, len(p.v), p.t.size)
         data += np.c_[p.v, p.n, p.uv].astype('<f4').tobytes() + p.t.astype('<u2').tobytes()
         data += struct.pack('<i', len(changing)) + changing.astype('<u2').tobytes() + np.concatenate([dv * PLACES, dn * DIRECTIONS], -1).round().astype('<i2').tobytes()
     pack.write(f'{folder}/wings.bin', data)

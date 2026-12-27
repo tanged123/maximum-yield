@@ -149,9 +149,11 @@ for (float t = 0f; t < 6f; t += step)
     sweptBefore = wingRules.Swept;
 }
 Check(Math.Abs(sweptAfter - WingRules.SweepTime) < .1f && wingRules.Swept == 0f && jump < .02f, $"the wings sweep smoothly in {sweptAfter:0.0} s, and spread again");
-Check(WingRules.Turn(0f) == 0f && WingRules.Turn(WingRules.PlatesUntil) == 0f && WingRules.Turn(1f) == 1f, "the plates move before the wing turns");
+Check(WingRules.Turn(0f) == 0f && WingRules.Turn(WingRules.FlapsUntil) == 0f && WingRules.Turn(1f) == 1f, "the wing waits for the flaps");
+Check(WingRules.Held(0f) == 0f && WingRules.Held(WingRules.FlapsUntil / 2f) is > .4f and < .6f && WingRules.Held(WingRules.FlapsUntil) == 1f && WingRules.Held(1f) == 1f,
+    "flaps come to rest gently, and stay there while the wing is swept");
 
-byte[] WingsFile(string mark = "PW01", ushort bending = 1, float lastStage = 1f, int spare = 0)
+byte[] WingsFile(string mark = "PW02", ushort bending = 1, float lastStage = 1f, int spare = 0)
 {
     using var memory = new MemoryStream();
     using (var writer = new BinaryWriter(memory, Encoding.UTF8, true))
@@ -164,6 +166,7 @@ byte[] WingsFile(string mark = "PW01", ushort bending = 1, float lastStage = 1f,
         writer.Write("NX_Wing_Root_*");
         writer.Write((byte)1);
         writer.Write((byte)1);
+        writer.Write((byte)0);
         writer.Write((sbyte)-1);
         writer.Write(3);
         writer.Write(3);
@@ -183,9 +186,9 @@ bool WingsRefused(byte[] file)
     return false;
 }
 WingShapes.Piece piece = new WingShapes(WingsFile()).Pieces.Single();
-Check(piece.Part == "NX_Wing_Root_*" && !piece.OfHull && piece.Turns && piece.Side == -1 && piece.Corners[23] == 28f, "a piece of the wing is read");
+Check(piece.Part == "NX_Wing_Root_*" && !piece.OfHull && piece.Turns && !piece.Lining && piece.Side == -1 && piece.Corners[23] == 28f, "a piece of the wing is read");
 Check(Math.Abs(piece.Bends[0][0] + .3f) < 1e-6 && Math.Abs(piece.Bends[1][5] - .08f) < 1e-6, "and how it bends");
-Check(WingsRefused(WingsFile("PW00")) && WingsRefused(WingsFile(bending: 3)) && WingsRefused(WingsFile(lastStage: .4f)) && WingsRefused(WingsFile(spare: 1))
+Check(WingsRefused(WingsFile("PW01")) && WingsRefused(WingsFile(bending: 3)) && WingsRefused(WingsFile(lastStage: .4f)) && WingsRefused(WingsFile(spare: 1))
     && WingsRefused(WingsFile()[..^3]), "broken files of the wings are refused");
 
 // ---- micromissiles
@@ -242,7 +245,9 @@ if (args.Length > 0)
 if (args.Length > 1)
 {
     var wings = new WingShapes(PackedFile.Unpack(args[1]));
-    Check(Math.Abs(wings.Stages.Min(stage => Math.Abs(stage - WingRules.PlatesUntil))) < 1e-5, "one stage is where the plates are out and the wing starts to turn");
+    Check(wings.Pieces.Where(piece => piece.Part.Contains("Slat") || piece.Part.Contains("Tiperon")).All(piece => piece.Turns), "slats and tips belong to the wing");
+    Check(new[] { "NX_Elevon_Inner_", "NX_Elevon_OuterUpper_", "NX_Elevon_OuterLower_", "NX_Slat_Inner_", "NX_Slat_Mid_", "NX_Slat_Outer_", "FOLD_Tiperon_" }
+        .All(flap => wings.Pieces.Any(piece => piece.Part.StartsWith(flap) && !piece.OfHull)), "each flap and slat has its own stretch of the dark edge");
     Check(wings.Pieces.All(piece => piece.Corners.All(float.IsFinite)), "all numbers of the wings are numbers");
     Check(wings.Pieces.Count(piece => piece.Side == 1) == wings.Pieces.Count(piece => piece.Side == -1), "both wings have the same pieces");
 }

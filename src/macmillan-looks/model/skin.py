@@ -2,7 +2,8 @@
 
 The mods' sheets are often 2048 pixels with faint, soft lines. These are 4096: the mod's own panel lines are drawn again sharp and get depth,
 and rivets, plates, stencils and wear are added in metres on the aircraft. Where everything lies on the sheet stays the same.
-A stealth aircraft or superplane has SMOOTH = True: few seams, thin and little darker than the paint, no rivets, hardly any wear.
+A stealth aircraft or superplane has SMOOTH = True: thin clear seams with a strip of tape, flush hatches, dark sensors and edges, light wear,
+and no rivets.
 "map" must run first (after any change of shape), then "art"."""
 import importlib
 import os
@@ -13,6 +14,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage as nd
 from scipy.spatial import cKDTree
+from skimage.measure import points_in_poly
 
 from b1paint import big, drawn
 from lines import draw, strokes
@@ -117,23 +119,29 @@ def sharpened(plane, ratio):
     return (lines * (size[blots] > 110) * m['hull']).astype('f4')
 
 
+def seen(view, at, facing):
+    """How far forward and how far out (or up) points lie as seen from above, below or the side, and how much their surface faces that way.
+    'around' runs around the hull: metres from its top, at 1 m from its middle. Both sides of the aircraft count as one."""
+    out = np.abs(at[:, 0])
+    across, toward = {'above': (out, facing[:, 1]), 'below': (out, -facing[:, 1]), 'side': (at[:, 1], np.abs(facing[:, 0])),
+                      'around': (np.arctan2(out, at[:, 1]), np.ones(len(at), 'f4'))}[view]
+    return np.stack([at[:, 2], across], 1), toward
+
+
 def laid(plane, ratio):
     """Lines that plane.LAID gives in metres on the aircraft, for a mod whose own are too rough to follow. They run straight on across parts,
-    and both sides match. Each group is seen from above, from below or from the side, or runs around the hull
-    (metres from its top, at 1 m from its middle), and lies on the parts whose names fit."""
+    and both sides match. Each group is seen from one view and lies on the parts whose names fit."""
     m = np.load(f'{WORK}/{plane.NAME}/map.npz')
     lines = np.zeros((S, S), 'f4')
     rows_, columns = np.nonzero(m['hull'])
     at, facing = m['pos'][rows_, columns], m['nor'][rows_, columns].astype('f4')
     names = m['names'][np.abs(m['part'][rows_, columns])]
-    across = {'above': (np.abs(at[:, 0]), facing[:, 1]), 'below': (np.abs(at[:, 0]), -facing[:, 1]), 'side': (at[:, 1], np.abs(facing[:, 0])),
-              'around': (np.arctan2(np.abs(at[:, 0]), at[:, 1]), np.ones(len(at), 'f4'))}
     found = np.zeros(len(at), 'f4')
     for view, parts, strength, strokes_ in plane.LAID:
-        v, toward = across[view]
+        flat, toward = seen(view, at, facing)
         fits = np.isin(names, [n for n in m['names'] if re.search(parts, n)]) & (toward > .35)
         here = np.nonzero(fits)[0]
-        place = np.stack([at[here, 2], v[here]], 1)
+        place = flat[here]
         for points in strokes_:
             for a, b in zip(np.array(points, 'f4'), np.array(points[1:], 'f4')):
                 near = np.nonzero(((place > np.minimum(a, b) - .03) & (place < np.maximum(a, b) + .03)).all(1))[0]
@@ -180,7 +188,7 @@ class Hull:
         near = r[self.use], c[self.use]
         self.part = np.abs(m['part'][near])
         self.names = m['names']
-        self.smooth = plane.SMOOTH
+        self.plane, self.smooth = plane, plane.SMOOTH
         self.x, self.y, self.z = m['pos'][near].T
         self.nx, self.ny, self.nz = m['nor'][near].astype('f4').T
         self.side = np.where(self.x < 0, -1, 1).astype('f4')
@@ -239,9 +247,43 @@ class Hull:
         self.shade = (nd.gaussian_filter(self.image(np.maximum(self.lines, .7 * self.seam)), 5.) * 2.6)[self.at] * self.hull          # the game's own paint darkens beside a line too
         self.wear = noise(self.x / .35, self.y / .35, self.z / 3.5, 11)          # drawn out along the flow
         self.grain = noise(self.x / .17, self.y / .17, self.z / .24, 12)
+        self.tape = self.sensor = self.edge = self.streak = np.zeros_like(self.seam)
         if self.smooth:
-            self.rivets = self.shade = np.zeros_like(self.seam)
-            self.tone, self.wear, self.grain = .4 * self.tone, .3 * self.wear, .2 * self.grain
+            self.quiet()
+
+    def quiet(self):
+        """What a stealth aircraft has instead of rivets and dirt: tape over the seams, sensors behind dark windows, and edges that swallow radar."""
+        self.rivets = np.zeros_like(self.seam)
+        self.tone, self.wear, self.grain = .75 * self.tone, .6 * self.wear, .5 * self.grain
+        drawn_ = self.image(self.lines) > .2
+        away = nd.distance_transform_edt(~drawn_)[self.at] * self.plane.PIXEL
+        self.tape = (1 - step(.026, .034, away)) * (1 - step(.1, .4, self.lines)) * self.hull
+        streaks = noise(self.x / .045, self.y / .045, self.z / .9, 14)          # thin and drawn out along the flow, close to the seams
+        self.streak = step(.05, .5, streaks) * (1 - step(.05, .45, away)) * self.hull
+        self.shade = np.zeros_like(self.seam)
+
+        at, facing = np.stack([self.x, self.y, self.z], 1), np.stack([self.nx, self.ny, self.nz], 1)
+        self.sensor = np.zeros_like(self.seam)
+        for view, parts, shapes in self.plane.SENSORS:
+            flat, toward = seen(view, at, facing)
+            here = np.nonzero(self.named(parts) & (toward > .35) & (self.hull > .5))[0]
+            for shape in shapes:
+                self.sensor[here[points_in_poly(flat[here], shape)]] = 1
+
+        self.edge = np.zeros_like(self.seam)
+        for view, parts, wide in self.plane.EDGES:
+            flat, toward = seen(view, at, facing)
+            cell = .02
+            low = flat.min(0) - 1.
+            spot = ((flat - low) / cell).astype(int)
+            outline = np.zeros(spot.max(0) + 50, bool)
+            outline[tuple(spot.T)] = True
+            if view != 'side':          # the two halves of the aircraft meet in the middle, which is no edge
+                outline[:, :int(-low[1] / cell) + 3] |= outline[:, int(-low[1] / cell) + 3][:, None]
+            outline = nd.binary_closing(outline, iterations=3)
+            rim = nd.distance_transform_edt(outline) * cell
+            depth = nd.map_coordinates(rim, ((flat - low) / cell).T, order=1)
+            self.edge = np.maximum(self.edge, (1 - step(wide - .01, wide + .01, depth)) * self.named(parts) * self.hull)
 
 
 def save(plane, name, image):
@@ -272,7 +314,7 @@ def even(flat):
 
 
 def relief(plane, h):
-    height = -(.004 if h.smooth else .0075) * h.lines - .003 * h.shade - .0045 * h.seam + .0013 * h.rivets + .0012 * h.tone * h.hull + .0008 * h.wear * h.hull
+    height = -(.006 if h.smooth else .0075) * h.lines - .003 * h.shade - .0045 * h.seam + .0013 * h.rivets + .0012 * h.tone * h.hull + .0008 * h.wear * h.hull
     height = nd.gaussian_filter(h.image(height), .7)
     down, right = np.gradient(height, plane.PIXEL)
     inside = nd.binary_erosion(h.use, iterations=2)
@@ -292,7 +334,7 @@ def gloss(plane, h):
     """Metal in the first three channels, smoothness in the last, as the game's aircraft shader reads it."""
     old = big(np.asarray(sheet(plane, plane.GLOSS, 'RGBA')), False) / 255
     metal, shine = old[..., 0][h.at], old[..., 3][h.at]
-    ours = np.clip(.36 + .045 * h.tone + .07 * h.wear + .05 * h.grain - .14 * h.lines - .08 * h.seam + .05 * h.rivets, .14, .55)
+    ours = np.clip(.36 + .045 * h.tone + .07 * h.wear + .05 * h.grain - .14 * h.lines - .08 * h.seam + .05 * h.rivets - .08 * h.edge - .05 * h.streak + .2 * h.sensor, .14, .55)
     shine = shine + (ours - shine) * h.hull
     metal = metal * (1 - .5 * h.hull)
     whole = old.copy()
@@ -311,11 +353,13 @@ def livery(plane, h, name):
         paint = (crisp(big(flat).clip(0, 255), plane.BLUR) / 255)[h.at]
     grime = np.array(look['grime'], 'f4')
     colour = plane.marks(h, paint, look, stamp, text)
-    worn = 1 + (h.dirt - 1) * plane.DIRT * (.25 if h.smooth else 1)
-    colour = colour * (worn * (1 + look['plates'] * h.tone + .05 * h.wear + .025 * h.grain))[:, None]
-    colour = mix(colour, grime, np.clip((.5 if h.smooth else .66) * h.lines + .26 * h.shade + .42 * h.seam + .24 * h.rivets, 0, .88))
+    worn = 1 + (h.dirt - 1) * plane.DIRT * (.5 if h.smooth else 1)
+    colour = colour * (worn * (1 + look['plates'] * h.tone + .05 * h.wear + .025 * h.grain + .07 * h.tape))[:, None]
+    colour = mix(colour, grime, .2 * h.edge + .12 * look['dirt'] * h.streak)
+    colour = mix(colour, grime, np.clip((.74 if h.smooth else .66) * h.lines + .26 * h.shade + .42 * h.seam + .24 * h.rivets, 0, .88))
     runs = step(.1, .5, noise(h.x * 3.6, h.y * 3.6, h.z / 2.4, 13))
-    colour = mix(colour, grime, (.03 if h.smooth else .16) * look['dirt'] * runs)
+    colour = mix(colour, grime, (.06 if h.smooth else .16) * look['dirt'] * runs)
+    colour = mix(colour, np.array([.035, .038, .043], 'f4'), .92 * h.sensor)
     kept = big(marks * 255.).clip(0, 255)[h.at] / 255
     keep = np.clip(np.maximum(np.maximum(1 - h.hull, kept), h.old), 0, 1)[:, None]
     whole[h.at] = np.clip(colour, 0, 1) * (1 - keep) + whole[h.at] * keep

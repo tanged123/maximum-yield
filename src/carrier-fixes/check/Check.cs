@@ -69,6 +69,7 @@ internal static class Check
         Plugin.HookUpOnDeck = config.Bind("a", "b", true);
         Plugin.WholeF35Outside = config.Bind("a", "f", true);
         Plugin.StrongerJ36Gear = config.Bind("a", "d", true);
+        Plugin.SturdyGear = config.Bind("a", "k", true);
         Plugin.HoldJointsWhenFar = config.Bind("a", "e", true);
         Plugin.RestStowedHook = config.Bind("a", "g", true);
         Plugin.LightsOnHull = config.Bind("a", "h", true);
@@ -94,6 +95,16 @@ internal static class Check
         That(LimitAfterAwake("Eroge_J36_Yulong", 0.19f) == 0.4f, "J-36: gear limit raised");
         That(LimitAfterAwake("Eroge_J36_Yulong", 0.6f) == 0.6f, "J-36: a higher limit is kept");
         That(LimitAfterAwake("Fighter1", 0.19f) == 0.19f, "other jets: gear limit unchanged");
+        foreach (string key in new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "A10E_Thunderbolt" })
+        {
+            Gear strong = GearAfterAwake(key, 0.7f);
+            That(Mathf.Abs(strong.Limit - 0.784f) < 0.001f && strong.Spring == 150f && strong.Damper == 15f, key + ": longer limit, stiffer springs and dampers");
+        }
+        Gear other = GearAfterAwake("Fighter1", 0.7f);
+        That(other.Limit == 0.7f && other.Spring == 100f && other.Damper == 10f, "other jets: springs unchanged");
+        Plugin.SturdyGear.Value = false;
+        That(GearAfterAwake("mig29_Fulcrum", 0.7f).Spring == 100f, "setting off: the MiG-29's gear is the mod's own");
+        Plugin.SturdyGear.Value = true;
 
         That(!OnAfterStart(new BoxCollider(), trigger: true), "enabled trigger box is switched off");
         That(OnAfterStart(new BoxCollider(), trigger: false), "solid box is left alone");
@@ -236,14 +247,23 @@ internal static class Check
         return amount == 0f && !hook.enabled;
     }
 
-    private static float LimitAfterAwake(string key, float limit)
+    private struct Gear
     {
+        internal float Limit, Spring, Damper;
+    }
+
+    private static float LimitAfterAwake(string key, float limit) => GearAfterAwake(key, limit).Limit;
+
+    /// <summary>A leg with 0.8 m of travel, a spring of 100 and a damper of 10 after the plugin's change.</summary>
+    private static Gear GearAfterAwake(string key, float limit)
+    {
+        var gear = new Gear { Limit = limit, Spring = 100f, Damper = 10f };
         var jet = (Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft));
         var definition = (AircraftDefinition)FormatterServices.GetUninitializedObject(typeof(AircraftDefinition));
         definition.jsonKey = key;
         ((Unit)jet).definition = definition;
-        GearLimit.AfterAwake(jet, ref limit);
-        return limit;
+        GearLimit.AfterAwake(jet, 0.8f, ref gear.Limit, ref gear.Spring, ref gear.Damper);
+        return gear;
     }
 
     /// <summary>Whether the collider is still on after the catapult's Start fix.</summary>

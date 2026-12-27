@@ -6,17 +6,17 @@ Better looks for the Ace Combat jets of the Macmillan pack. The mods' own files 
 
 - **Shapes**: two and a half times the triangles, 30,000 in all, so that the hull, intakes and wheels are round. Flaps, slats, ailerons, tails and
   the parts beside them keep the mod's shape, because a curve there would open gaps, and the mod works out from their size how they steer.
-- **Paint**: the mod's four liveries at 4096 pixels instead of 2048, on a smooth skin. The colours, camouflage and badges are the mod's.
+- **Paint**: the mod's four liveries at 4096 pixels instead of 2048, on a clean skin. The colours, camouflage and badges are the mod's.
 
 **XFA-27 Scarface**
 
-- **Paint**: the mod's ten liveries at 4096 pixels instead of 2048, on a smooth skin with crisp camouflage edges. The colours, numbers and
+- **Paint**: the mod's ten liveries at 4096 pixels instead of 2048, on a clean skin with crisp camouflage edges. The colours, numbers and
   emblems are the mod's.
 - **Shapes**: the mod's. The aircraft is angular by design.
 
-Both are futuristic aircraft that should be hard to see on radar, so their skin follows the game's own stealth jets: no rivets,
-hardly any wear, and seams only at doors, control surfaces and a few large joints, thin and little darker than the paint. The ends of bays and
-large joints have teeth. The mods' own sheets have two to three times as many lines, all blurred.
+Both are futuristic aircraft that should be hard to see on radar, so there are no rivets and no painted names. They aren't blank either, or they
+would look like plastic: thin clear seams with a strip of lighter tape, flush hatches with pointed or toothed ends, panels that differ slightly in
+tone, a few dark flat sensors, darker edges on wings and fins, and light streaks behind the seams.
 
 ## How it works
 
@@ -66,7 +66,8 @@ The Scarface goes the same way, without shapes: `archive.py xfa27`, `skin.py sca
 
 To add an aircraft, write a file like `model/adler.py` and an entry in `Jet.cs`; without a `Model` there, only the paint changes.
 
-`SMOOTH` in the file is for stealth and futuristic aircraft: no rivets, little wear, faint seams. Older aircraft, such as the PB-22 in
+`SMOOTH` in the file is for stealth and futuristic aircraft: no rivets and light wear, but tape along the seams, `SENSORS` and dark `EDGES`, which the
+file lists in metres. A livery marked `plain` has crisp patches already, so its stains are evened out instead of drawn sharp. Older aircraft, such as the PB-22 in
 [Bomber Looks](../bomber-looks/README.md), go without it and keep rivets, plates and wear. `LINES` says what happens to the mod's panel lines:
 
 - `traced`: drawn again as clean strokes. For lines that are strong but blurred.

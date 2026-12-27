@@ -149,7 +149,7 @@ These are being tested and may still change or be left out of the next version.
 | [Tank Pack](https://github.com/tanged123/maximum-yield/tree/main/src/tank-pack) | 1.0.2 | Thirteen ground vehicles, from the M1A2 Abrams and T-72B3 to a drone carrier and a railgun tank destroyer. Six borrow weapons from other mods. | Ours |
 | [Livelier Sea](https://github.com/tanged123/maximum-yield/tree/main/src/livelier-sea) | 1.0.0 | Foam, waves and deep blue water in light wind too. | Ours |
 | [Tsunami](https://github.com/tanged123/maximum-yield/tree/main/src/tsunami) | 1.0.0 | A wave after a nuclear blast at sea. | Ours |
-| [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.0.1 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
+| [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.1.0 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
 | [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.1 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
 | Theater Command | 0.8.1 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
 
@@ -175,5 +175,5 @@ These mods are in version 1.0.0 too, and are newer now.
 | Courier Fixes | 1.0.1 | 1.6.0 |
 | [QS-46 Vandal](https://github.com/bingusbelovd/qs46-vandal) | 1.5.0 | 1.5.1 |
 | [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | 1.1.0 |
-| [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | 1.2.0 |
+| [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | 1.3.0 |
 | [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.0.0 | 1.1.0 |

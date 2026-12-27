@@ -13,7 +13,7 @@ namespace AirfieldLimits;
 /// Keeps modded aircraft out of airfields that are too small for them, and land-based ones off ships, for players and the
 /// AI alike. The rules are in <see cref="AirfieldRules"/> and <see cref="CarrierRules"/>.
 /// </summary>
-[BepInPlugin("tanged123.airfieldlimits", "Airfield Limits", "1.2.0")]
+[BepInPlugin("tanged123.airfieldlimits", "Airfield Limits", "1.3.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private const string C75 = "CargoJet1";
@@ -21,6 +21,7 @@ public sealed class Plugin : BaseUnityPlugin
     private static readonly AccessTools.FieldRef<Hangar, AircraftDefinition[]> Roster =
         AccessTools.FieldRefAccess<Hangar, AircraftDefinition[]>("availableAircraft");
 
+    private static readonly ConditionalWeakTable<AircraftDefinition, object> helicopters = new ConditionalWeakTable<AircraftDefinition, object>();
     private static ConditionalWeakTable<Hangar, Filtered> filtered = new ConditionalWeakTable<Hangar, Filtered>();
     private static readonly HashSet<string> reported = new HashSet<string>();
     private static Settings settings = new Settings();
@@ -45,7 +46,7 @@ public sealed class Plugin : BaseUnityPlugin
     {
         log = Logger;
         ConfigEntry<bool> on = Config.Bind("Airfield Limits", "Enabled", true,
-            "Modded aircraft can only fly from airfields whose runway and hangar are big enough. The game's own aircraft, helicopters, vertical landers and ships are not affected.");
+            "Modded aircraft can only fly from airfields whose runway and hangar are big enough, and helicopters only from helipads. The game's own aircraft, vertical landers and ships are not affected.");
         ConfigEntry<string> free = Config.Bind("Airfield Limits", "Exempt", "",
             "Aircraft that may fly from anywhere their mod allows, by key, separated by commas. Example: C31F_Transport");
         ConfigEntry<bool> carriers = Config.Bind("Carriers", "Enabled", true,
@@ -137,9 +138,11 @@ public sealed class Plugin : BaseUnityPlugin
         if (hangar == null || hangar.parentAirbase == null || aircraft == null || aircraft.aircraftParameters == null) return true;
         var airframe = new Airframe(aircraft.jsonKey, aircraft.width, aircraft.aircraftParameters.takeoffDistance,
             aircraft.aircraftParameters.verticalLanding);
-        if (!AirfieldRules.IsJudged(airframe)) return true;
-        string reason = hangar.parentAirbase.TryGetAttachedUnit(out Unit ship)
-            ? RefuseShip(ship, aircraft, airframe) : RefuseAirfield(hangar, airframe);
+        bool isHelicopter = AirfieldRules.IsModded(airframe) && IsHelicopter(aircraft);
+        if (!isHelicopter && !AirfieldRules.IsJudged(airframe)) return true;
+        bool isShip = hangar.parentAirbase.TryGetAttachedUnit(out Unit ship);
+        string reason = isHelicopter ? (isShip ? null : RefuseHelicopter(hangar, airframe))
+            : isShip ? RefuseShip(ship, aircraft, airframe) : RefuseAirfield(hangar, airframe);
         if (reason == null) return true;
         Report(hangar.parentAirbase, aircraft, reason);
         return false;
@@ -148,6 +151,19 @@ public sealed class Plugin : BaseUnityPlugin
     private static string RefuseAirfield(Hangar hangar, Airframe airframe) =>
         !settings.Airfields || settings.AnyAirfield.Contains(airframe.Key)
             ? null : AirfieldRules.Refuse(airframe, Runways(hangar.parentAirbase), TakesC75(hangar));
+
+    private static string RefuseHelicopter(Hangar hangar, Airframe airframe)
+    {
+        if (!settings.Airfields || settings.AnyAirfield.Contains(airframe.Key)) return null;
+        AircraftDefinition[] roster = Roster(hangar);
+        bool isHelipad = roster != null && Array.Exists(roster, aircraft => aircraft != null && AirfieldRules.IsVanillaHelicopter(aircraft.jsonKey));
+        return isHelipad ? null : "is a helicopter and needs a helipad";
+    }
+
+    /// <summary>Whether its pilot lifts off on the spot. Tiltrotors and jets that land vertically can also taxi out.</summary>
+    private static bool IsHelicopter(AircraftDefinition definition) => (bool)helicopters.GetValue(definition, d =>
+        d.unitPrefab != null && d.unitPrefab.TryGetComponent(out Aircraft body) && body.pilots != null && body.pilots.Length > 0
+        && body.pilots[0] != null && body.pilots[0].pilotType == Pilot.PilotType.Helo);
 
     private static string RefuseShip(Unit ship, AircraftDefinition aircraft, Airframe airframe)
     {

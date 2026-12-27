@@ -17,11 +17,16 @@ them.
 | Any | A take-off runway as long as its own take-off distance, less 1% |
 | Wider than 41 m | Also at least 1850 x 30 m. The C-75's shortest runway is 1883 x 30 m. |
 | Wider than 60 m, and the B-52J | Also a hangar that takes the C-75 |
+| Helicopters | A helipad. The game offers its own nowhere else on land. |
+
+A helicopter pilot of the AI climbs straight up from where the helicopter appears. Undertow also offers its SH-52 Angler in
+aircraft shelters, and there the AI's stood under the roof until their pilots gave up. So a modded helicopter now needs a
+hangar that offers one of the game's helicopters, which on land are the helipads.
 
 The B-52J is 56 m wide. Its mod lists it only for the medium hangar and makes it appear on the ground outside. The large
 hangar's door is 80 x 20 m, so this plugin adds the B-52J there and lets it spawn inside (`LargeHangar.cs`).
 
-Not affected: the game's own aircraft, helicopters, vertical landers and aircraft that take off within 100 m. Ships have
+Not affected: the game's own aircraft, vertical landers and planes that take off within 100 m. Ships have
 [their own rules](#ships).
 
 The rules use the size and runway numbers in the game, so new aircraft, maps and mission airbases need no change here.

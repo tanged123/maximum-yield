@@ -74,8 +74,13 @@ internal static class AirfieldRules
     /// </summary>
     internal static readonly HashSet<string> LargeHangarOnly = new HashSet<string> { "B52J" };
 
+    internal static bool IsModded(Airframe aircraft) => aircraft.Key != null && !Vanilla.Contains(aircraft.Key);
+
+    /// <summary>On land the game offers these at helipads only, so a hangar that lists one is a helipad.</summary>
+    internal static bool IsVanillaHelicopter(string key) => key == "UtilityHelo1" || key == "AttackHelo1";
+
     internal static bool IsJudged(Airframe aircraft) =>
-        aircraft.Key != null && !Vanilla.Contains(aircraft.Key) && !aircraft.VerticalLanding
+        IsModded(aircraft) && !aircraft.VerticalLanding
         && aircraft.TakeoffDistance > ShortTakeoff;
 
     /// <summary>Returns why the aircraft can't fly from here, or null when it can.</summary>

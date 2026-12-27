@@ -87,8 +87,28 @@ internal static class Check
         Plugin.Configure(new Plugin.Settings());
         That(!Offers(medium, c31), "and switched on again it is not");
         That(!medium.CanSpawnAircraft(null), "no aircraft does no harm");
+        Helicopters(fs12);
         Guests(c75);
         Ships(fighter, fs12);
+    }
+
+    /// <summary>Undertow lists its helicopter in aircraft shelters too, where the AI can't lift off.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Helicopters(AircraftDefinition fs12)
+    {
+        AircraftDefinition ibis = Plane("UtilityHelo1", 14f, 0f), angler = Plane("UT_Angler", 14f, 0f), osprey = Plane("Modded_Tiltrotor", 20f, 0f);
+        Arm(angler, false, Pilot.PilotType.Helo);
+        Arm(ibis, false, Pilot.PilotType.Helo);
+        Arm(osprey, false, Pilot.PilotType.Tiltwing);
+        Hangar shelter = Hangar(Base(null, 2416f, 60f), fs12, angler, osprey), pad = Hangar(Base(null, 2416f, 60f), ibis, angler),
+            deck = Hangar(Base(Vessel("Destroyer1"), 0f, 0f), angler);
+        That(!Offers(shelter, angler), "a shelter doesn't offer a modded helicopter");
+        That(Offers(shelter, osprey), "but a modded tiltrotor");
+        That(Offers(pad, angler) && Offers(pad, ibis), "a helipad offers helicopters");
+        That(Offers(deck, angler), "so does a ship");
+        Plugin.Configure(new Plugin.Settings { AnyAirfield = Plugin.Parse("UT_Angler") });
+        That(Offers(shelter, angler), "an exempt helicopter flies from anywhere");
+        Plugin.Configure(new Plugin.Settings());
     }
 
     /// <summary>The B-52J's mod lists it for the medium hangar only.</summary>
@@ -157,16 +177,18 @@ internal static class Check
         new System.Collections.Generic.Dictionary<object, Aircraft>();
 
     /// <summary>Gives an aircraft one weapon station, which holds a tail hook or a missile.</summary>
-    private static void Arm(AircraftDefinition plane, bool hook)
+    private static void Arm(AircraftDefinition plane, bool hook, Pilot.PilotType type = Pilot.PilotType.Plane)
     {
         // The stubbed engine asks this for components.
         AccessTools.Field(typeof(UnityEngine.GameObject), "Fake").SetValue(null,
-            (Func<object, Type, object>)((owner, type) => type == typeof(Aircraft) && Bodies.TryGetValue(owner, out var found) ? found : null));
+            (Func<object, Type, object>)((owner, asked) => asked == typeof(Aircraft) && Bodies.TryGetValue(owner, out var found) ? found : null));
         var weapon = New<WeaponMount>();
         weapon.tailHook = hook;
         var body = New<Aircraft>();
         body.weaponManager = New<WeaponManager>();
         body.weaponManager.hardpointSets = new[] { new HardpointSet { weaponOptions = { null, weapon } } };
+        body.pilots = new[] { New<Pilot>() };
+        body.pilots[0].pilotType = type;
         plane.unitPrefab = New<UnityEngine.GameObject>();
         Bodies[plane.unitPrefab] = body;
     }

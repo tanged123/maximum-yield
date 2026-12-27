@@ -234,6 +234,14 @@ static class Check
             WeaponMount rack = book.weaponMounts[Array.FindIndex(BalanceTable.WeaponPrice, x => x.Key == c.Key)];
             Same(c.Name + " damage", AccessTools.Field(typeof(Missile), "pierceDamage").GetValue(parts[rack.info.weaponPrefab][0]), c.Value);
         }
+        foreach (Change c in BalanceTable.WeaponBlast)
+        {
+            WeaponMount rack = book.weaponMounts[Array.FindIndex(BalanceTable.WeaponPrice, x => x.Key == c.Key)];
+            Same(c.Name + " blast", AccessTools.Field(typeof(Missile), "blastYield").GetValue(parts[rack.info.weaponPrefab][0]), c.Value);
+        }
+        foreach (string[] twins in new[] { new[] { "B52_GBU31", "dani_hugebomb2k_jdam" }, new[] { "B52_GBU38", "dani_largebomb500_jdam" },
+            new[] { "r_27er", "Su35S_R27ER" }, new[] { "mig29_R73", "mig29smt_R73" }, new[] { "mig29smt_Kh31P", "Su35S_Kh31PD" } })
+            Same("One price: " + twins[0], BalanceTable.WeaponPrice.First(c => c.Key == twins[0]).Value, BalanceTable.WeaponPrice.First(c => c.Key == twins[1]).Value);
         foreach (Change c in BalanceTable.GroundPrice)
             Same(c.Name + " price", book.vehicles.Cast<UnitDefinition>().Concat(book.buildings).First(u => u.jsonKey == c.Key).value, c.Value);
         foreach (Change c in BalanceTable.ShipPrice) Same(c.Name + " price", book.ships.First(s => s.jsonKey == c.Key).value, c.Value);

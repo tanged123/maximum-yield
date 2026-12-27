@@ -11,7 +11,7 @@ using HarmonyLib;
 namespace ModelLooks;
 
 /// <summary>Finer shapes and paint for the weakest models of several mods. The mods' own files aren't touched.</summary>
-[BepInPlugin(Guid, "Model Looks", "1.3.0")]
+[BepInPlugin(Guid, "Model Looks", "1.5.0")]
 [BepInDependency(BlueprinterGuid)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -22,6 +22,7 @@ public sealed class Plugin : BaseUnityPlugin
     {
         ("gunmageddon", "Gunmageddon", "Round barrels, posts and lamps for Gunmageddon's guns, and real wheels for those on trailers."),
         ("mig29", "MiG-29 weapons", "New missiles, launch rails, drop tanks and decoy pod for the MiG-29."),
+        ("mig29smt", "MiG-29SMT weapons", "New R-77, Kh-29L, Kh-31P, KAB-500L, racks and decoy pods for the MiG-29SMT."),
         ("b52j", "B-52J weapons", "New bombs and missiles for the B-52J."),
         ("ships1509", "Destrier turrets", "New gun turrets for the Destrier battleship and the coastal batteries with the same guns."),
     };

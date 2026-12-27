@@ -121,7 +121,7 @@ def cm102():
     def paint(i, cv):
         n = i.name
         if n == "body":
-            c = cv(base=(0.50, 0.51, 0.52), smooth=0.48)
+            c = cv(age="modern", base=(0.50, 0.51, 0.52), smooth=0.48)
             c.zone(1.38, 9, (0.30, 0.31, 0.325), 0.55)
             c.zone(1.97, 9, (0.44, 0.43, 0.41), 0.5, 0.3)
             c.seam(1.38, 0.05, -1)
@@ -133,7 +133,6 @@ def cm102():
             c.seam(-1.74)
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text("CM-102", 1.02, S(6), 0.044)
                 c.text("CM12410040482", 0.23, S(4), 0.018, INK, 0.8, cut=False)
                 c.panel(0.67, S(0), 0.13, 0.075, 0.01)
                 c.label(0.67, S(0), 0.045, 0.026)
@@ -155,16 +154,16 @@ def cm102():
             c.zone(-1.988, -9, STEEL, 0.5, 0.75)
             tube(c, -1.7, 0.1085)
         elif n == "fin":
-            c = cv(base=(0.27, 0.28, 0.295), smooth=0.45)
+            c = cv(age="modern", base=(0.27, 0.28, 0.295), smooth=0.45)
             c.finedge(k=0.7)
             if i.w > 0.5:
                 [c.panel(z, 0.195, 0.19, 0.075, 0.008) for z in (-0.42, -0.66)]
                 [c.dot((slice(None), slice(None)), c.Z - z, c.A - 0.140, 0.004) for z in np.arange(-0.80, -0.10, 0.07)]
         elif n == "strap":
-            c = cv(base=(0.40, 0.41, 0.42), smooth=0.5)
+            c = cv(age="modern", base=(0.40, 0.41, 0.42), smooth=0.5)
             c.wear += 0.2
         else:
-            c = cv(base=(0.30, 0.305, 0.315), smooth=0.5)
+            c = cv(age="modern", base=(0.30, 0.305, 0.315), smooth=0.5)
             c.wear += 0.3
         return c.finish()
 
@@ -298,7 +297,7 @@ def yj17():
     def paint(i, cv):
         n = i.name
         if n == "body":
-            c = cv(base=base, smooth=0.47)
+            c = cv(age="new", base=base, smooth=0.47)
             for z, b in (
                 (1.655, 0.07),
                 (0.727, 0.09),
@@ -323,7 +322,6 @@ def yj17():
                 port(c, -3.49, a, 0.15, 0.20)
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text("YJ-17", -0.18, S(4), 0.13)
                 c.triangle(1.22, S(0), 0.10)
                 c.panel(0.10, S(-34), 0.32, 0.18, 0.02)
                 c.crossbox(0.10, S(-34), 0.07)
@@ -351,7 +349,7 @@ def yj17():
             if c.Z.min() < -2:
                 c.zone(-1.50, -1.5775, (0.34, 0.33, 0.32), 0.5, 0.6)
         elif n == "glider":
-            c = cv(base=base, smooth=0.48)
+            c = cv(age="new", base=base, smooth=0.48)
             c.zone(4.265, 9, (0.55, 0.545, 0.52), 0.46)
             c.zone(5.13, 9, (0.30, 0.295, 0.29), 0.5, 0.4)
             c.seam(4.265, 0.05, -1)
@@ -372,7 +370,7 @@ def yj17():
             for z in (3.6, 3.0, 2.2):
                 c.panel(z, 270, 0.36, 0.13, 0.02)
         else:
-            c = cv(base=(0.15, 0.155, 0.165), smooth=0.42)
+            c = cv(age="new", base=(0.15, 0.155, 0.165), smooth=0.42)
             c.finedge(k=0.7)
             if n == "strake":
                 [c.panel(z, 0.215, 0.36, 0.10, 0.01) for z in (3.25, 2.75)]
@@ -465,7 +463,7 @@ def yj19():
     def paint(i, cv):
         n = i.name
         if n == "fore":
-            c = cv(base=base, smooth=0.48)
+            c = cv(age="new", base=base, smooth=0.48)
             c.zone(3.12, 9, (0.27, 0.285, 0.305), 0.52)
             c.zone(3.74, 9, (0.36, 0.35, 0.34), 0.5, 0.5)
             c.seam(3.12, 0.06, -1)
@@ -481,7 +479,7 @@ def yj19():
             c.panel(2.80, 270, 0.22, 0.13, 0.015)
             c.crossbox(2.80, 270, 0.045)
         elif n == "body":
-            c = cv(base=base, smooth=0.48)
+            c = cv(age="new", base=base, smooth=0.48)
             Y = c.P[..., 1]
             c.zone(0.075, -0.062, (0.075, 0.08, 0.09), 0.42)
             c.seam(0.075, 0.07, 1)
@@ -491,8 +489,6 @@ def yj19():
             c.band(1.50, 0.05)
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text("YJ-19", 1.26, S(8), 0.075)
-                c.text("AKJ-19 XF014853512", 0.78, S(12), 0.020, INK, 0.8, cut=False)
                 c.triangle(1.86, S(12), 0.06)
                 c.text("INTAKE", 2.02, S(12), 0.026, INK, 0.75)
                 c.panel(1.26, S(-34), 0.24, 0.13, 0.015)
@@ -515,7 +511,7 @@ def yj19():
             c.put(duct, (0.12, 0.125, 0.135), 1, 0.4, 0.2)
             c.put(duct * np.clip((1.85 - c.Z) / 0.2, 0, 1), VOID, 1, 0.2, 0)
         elif n == "rear":
-            c = cv(base=base, smooth=0.48)
+            c = cv(age="new", base=base, smooth=0.48)
             R = np.hypot(c.P[..., 0], c.P[..., 1])
             c.zone(-0.05, -0.195, (0.075, 0.08, 0.09), 0.42)
             c.seam(-0.195, 0.07, -1)
@@ -546,7 +542,7 @@ def yj19():
             c.put(((c.Z < -3.6) & (R < 0.2175)) * 1.0, SOOT, 1, 0.4, 0.4)
             c.put(((c.Z < -3.6) & (R < 0.137)) * 1.0, VOID, 1, 0.25, 0)
         else:
-            c = cv(base=dark, smooth=0.44)
+            c = cv(age="new", base=dark, smooth=0.44)
             c.finedge(k=0.7)
             c.panel(0.13, 0.13, 0.17, 0.08, 0.008)
         return c.finish()
@@ -664,7 +660,7 @@ def yj20(mark="YJ-20", prefab="yj20_missile"):
     def paint(i, cv):
         n = i.name
         if n == "body":
-            c = cv(base=base, smooth=0.47)
+            c = cv(age="new", base=base, smooth=0.47)
             R = np.hypot(c.P[..., 0], c.P[..., 1] - Y)
             c.zone(0.16, 0.99, earth, 0.45)
             c.zone(-2.60, -3.33, earth, 0.45)
@@ -682,7 +678,6 @@ def yj20(mark="YJ-20", prefab="yj20_missile"):
                 c.long(a - 24, -0.46, -2.44, 0.10)
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text(mark, -0.90, S(33), 0.105)
                 c.triangle(-1.32, S(33), 0.09)
                 c.lines(["USE DESIGNATED", "JACK POINTS ONLY"], -0.72, S(-36), 0.028)
                 c.panel(-0.72, S(-36), 0.52, 0.12, 0.01, "line")
@@ -701,20 +696,20 @@ def yj20(mark="YJ-20", prefab="yj20_missile"):
             c.put(((c.Z > 0.9) & (R < 0.2735)) * 1.0, (0.33, 0.33, 0.335), 1, 0.5, 0.6)
             c.put(((c.Z < -3.15) & (R < 0.3695)) * 1.0, SOOT, 1, 0.4, 0.5)
         elif n == "bell":
-            c = cv(base=(0.23, 0.20, 0.18), smooth=0.5)
+            c = cv(age="new", base=(0.23, 0.20, 0.18), smooth=0.5)
             c.me[:] = 0.75
             c.seam(-3.40)
             c.seam(-3.30)
             c.void(3.98)
         elif n == "duct":
-            c = cv(base=(0.235, 0.23, 0.215), smooth=0.45)
+            c = cv(age="new", base=(0.235, 0.23, 0.215), smooth=0.45)
             for z in np.arange(0.5, -3.05, -0.5):
                 c.seam(z)
             for z in np.arange(0.55, -3.05, -0.25):
                 for x in (-0.045, 0.045):
                     c.dot((slice(None), slice(None)), c.Z - z, np.hypot(c.P[..., 0] - x, c.P[..., 1] - 0.4057), 0.006)
         elif n == "head":
-            c = cv(base=base, smooth=0.48)
+            c = cv(age="new", base=base, smooth=0.48)
             R = np.hypot(c.P[..., 0], c.P[..., 1] - Y)
             c.zone(4.447, 9, (0.56, 0.555, 0.53), 0.47)
             c.zone(4.90, 9, (0.33, 0.325, 0.32), 0.5, 0.4)
@@ -724,7 +719,6 @@ def yj20(mark="YJ-20", prefab="yj20_missile"):
             c.band(3.92, 0.055)
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text(mark, 2.40, S(4), 0.075)
                 c.panel(3.68, S(0), 0.26, 0.13, 0.015)
                 c.label(3.68, S(0), 0.07, 0.042)
                 c.triangle(3.19, S(0), 0.08)
@@ -741,7 +735,7 @@ def yj20(mark="YJ-20", prefab="yj20_missile"):
             c.put(back * 1.0, SOOT, 1, 0.4, 0.5)
             c.put((back & (R < 0.165)) * 1.0, VOID, 1, 0.25, 0)
         else:
-            c = cv(base=(0.24, 0.25, 0.255), smooth=0.45)
+            c = cv(age="new", base=(0.24, 0.25, 0.255), smooth=0.45)
             c.finedge(k=0.7)
             c.panel(1.16, 0.42, 0.16, 0.12, 0.012)
             [c.dot((slice(None), slice(None)), c.Z - z, c.A - 0.31, 0.006) for z in np.arange(1.06, 1.55, 0.06)]
@@ -810,7 +804,7 @@ def pl16():
     def paint(i, cv):
         n = i.name
         if n == "body":
-            c = cv(base=base, smooth=0.48)
+            c = cv(age="new", base=base, smooth=0.48)
             c.zone(1.581, 9, (0.27, 0.28, 0.285), 0.55)
             c.zone(2.11, 9, (0.42, 0.41, 0.39), 0.5, 0.3)
             c.zone(1.550, 1.581, (0.30, 0.32, 0.35), 0.55, 0.5)
@@ -824,7 +818,6 @@ def pl16():
                 c.panel(-0.19, a, 0.46, 0.012, 0.004, "sunk")
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text("PL-16", 1.14, S(8), 0.040)
                 c.text("P160405191118", 0.735, S(8), 0.017, INK, 0.8, cut=False)
                 c.panel(0.49, S(-4), 0.13, 0.07, 0.008)
                 c.label(0.49, S(-4), 0.045, 0.026)
@@ -842,16 +835,16 @@ def pl16():
             c.zone(-2.055, -9, STEEL, 0.5, 0.75)
             tube(c, -2.0, 0.0655)
         elif n == "keel":
-            c = cv(base=(0.40, 0.41, 0.425), smooth=0.47)
+            c = cv(age="new", base=(0.40, 0.41, 0.425), smooth=0.47)
             for z in np.arange(0.5, -1.9, -0.5):
                 c.seam(z)
             for z in np.arange(0.80, -1.9, -0.10):
                 c.dot((slice(None), slice(None)), c.Z - z, np.hypot(c.P[..., 0], c.P[..., 1] - 0.1335), 0.004)
         elif n == "fin":
-            c = cv(base=(0.27, 0.28, 0.295), smooth=0.45)
+            c = cv(age="new", base=(0.27, 0.28, 0.295), smooth=0.45)
             c.finedge(k=0.7)
         else:
-            c = cv(base=(0.30, 0.305, 0.315), smooth=0.5)
+            c = cv(age="new", base=(0.30, 0.305, 0.315), smooth=0.5)
             c.wear += 0.3
         return c.finish()
 
@@ -926,7 +919,7 @@ def cm401():
     def paint(i, cv):
         n = i.name
         if n == "body":
-            c = cv(base=base, smooth=0.47)
+            c = cv(age="modern", base=base, smooth=0.47)
             c.zone(2.555, 9, (0.225, 0.24, 0.24), 0.54)
             c.zone(3.40, 9, (0.42, 0.41, 0.39), 0.5, 0.3)
             for z, b in ((2.555, 0.06), (1.58, 0.09), (0.66, 0.09), (-0.78, 0.10), (-2.20, 0.10), (-3.33, 0.08)):
@@ -937,7 +930,6 @@ def cm401():
             c.zone(-2.335, -3.42, (0.37, 0.38, 0.39), 0.46)
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text("CM-401", 2.06, S(6), 0.105)
                 c.triangle(1.36, S(0), 0.10)
                 c.panel(1.02, S(-20), 0.30, 0.18, 0.02)
                 c.label(1.02, S(-20), 0.09, 0.055)
@@ -948,7 +940,6 @@ def cm401():
                 c.text("CLEAR", -0.24, S(33), 0.045, INK, 0.7)
                 c.panel(-1.42, S(33), 1.05, 0.24, 0.03)
                 c.panel(-1.42, S(-33), 1.05, 0.24, 0.03)
-                c.text("CM401-A / 07", -1.30, S(33), 0.036, INK, 0.75, cut=False)
                 c.lines(["USE DESIGNATED", "JACK POINTS ONLY"], -1.42, S(-33), 0.030)
                 c.triangle(-2.05, S(33), 0.08)
                 c.panel(-2.55, S(24), 0.20, 0.14, 0.015)
@@ -966,7 +957,7 @@ def cm401():
             c.put(((c.Z < -3.2) & (R < 0.299)) * 1.0, SOOT, 1, 0.4, 0.5)
             c.put(((c.Z < -3.2) & (R < 0.16)) * 1.0, VOID, 1, 0.25, 0)
         elif n == "duct":
-            c = cv(base=(0.41, 0.425, 0.435), smooth=0.46)
+            c = cv(age="modern", base=(0.41, 0.425, 0.435), smooth=0.46)
             c.band(-0.68, 0.045, (0.60, 0.26, 0.09))
             c.band(-2.29, 0.09, (0.085, 0.09, 0.105))
             for z in (-0.20, -1.15, -1.75, -2.80):
@@ -975,13 +966,13 @@ def cm401():
                 for x in (-0.055, 0.055):
                     c.dot((slice(None), slice(None)), c.Z - z, np.hypot(c.P[..., 0] - x, c.P[..., 1] - 0.4175), 0.006)
         elif n in ("fin", "vane"):
-            c = cv(base=(0.26, 0.27, 0.28) if n == "fin" else (0.30, 0.29, 0.28), smooth=0.45)
+            c = cv(age="modern", base=(0.26, 0.27, 0.28) if n == "fin" else (0.30, 0.29, 0.28), smooth=0.45)
             c.finedge(k=0.7)
             if n == "fin":
                 c.panel(-3.27, 0.53, 0.20, 0.16, 0.015)
                 [c.dot((slice(None), slice(None)), c.Z - z, c.A - 0.425, 0.006) for z in np.arange(-3.36, -2.85, 0.07)]
         else:
-            c = cv(base=(0.30, 0.29, 0.26), smooth=0.5)
+            c = cv(age="modern", base=(0.30, 0.29, 0.26), smooth=0.5)
             c.wear += 0.3
         return c.finish()
 

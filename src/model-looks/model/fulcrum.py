@@ -38,7 +38,6 @@ def r73():
         c.band(.520, .022, SCARLET)
         c.band(-.760, .030, BROWN)
         for a in (0, 1):
-            c.text("Р-73", .30, S(a, 8), .040)
             c.panel(.965, S(a, 0), .16, .060, .008)
             c.lines(["ЗАВ. № 73-0418", "НЕ НАГРУЖАТЬ"], -.12, S(a, 6), .010)
         labels(c, S, ((.62, 12, "triangle"), (.02, -14, "label"), (-.45, 10, "cross"), (-.72, 0, "label"), (-1.10, 0, "panel")))
@@ -81,10 +80,9 @@ def r27(infrared):
         c.band(z(.32), .028, SCARLET)
         c.band(z(-.86), .040, BROWN)
         for a in (0, 1):
-            c.text("Р-27Т" if infrared else "Р-27Р", z(-.02), S(a, 10), .055)
             c.panel(z(1.25), S(a, 12), .17, .075, .010)
             if not infrared: c.panel(-.68, S(a, -14), .22, .080, .010)
-            c.lines(["ИЗД. 470-3" if infrared else "ИЗД. 470-1", "СЕРИЯ 04 № 1183"], -.56 if infrared else -.44, S(a, 14), .012)
+            c.lines(["СЕРИЯ 04 № 1183"], -.56 if infrared else -.44, S(a, 14), .012)
         labels(c, S, ((z(.58), 24, "triangle"), (z(.22), -12, "label"), (z(-.16), -16, "cross"), (-.60, -16, "label"), (z(-1.45), 0, "panel"))[:5 if infrared else 3])
         tube(c, m_end + .001, .088)
 
@@ -112,8 +110,7 @@ def r60():
         c.band(.56, .018, INK)
         c.band(-.50, .022, BROWN)
         for a in (0, 1):
-            c.text("Р-60М", .15, S(a, 8), .030)
-            c.lines(["ИЗД. 62М", "№ 60-2217"], -.10, S(a, 8), .009)
+            c.lines(["№ 60-2217"], -.10, S(a, 8), .009)
         labels(c, S, ((.48, 10, "triangle"), (-.28, -10, "label"), (-.72, 0, "cross")))
         tube(c, -1.0445, .044)
 
@@ -135,11 +132,13 @@ RAILS = {
 }
 
 
-def rails():
+CLAMPS = {"MiG29_APU73": (.45, -.18, -.81), "MiG29_AKU470": (.375, -.18, -.735), "MiG29_APU60": (.332, -.135, -.602)}
+LOW = {"MiG29_APU73": .214, "MiG29_APU73_O": .298, "MiG29_AKU470": .247, "MiG29_APU60": .171, "MiG29_APU60_O": .235}
+
+
+def rails(table=RAILS, clamps=CLAMPS, low=LOW):
     m = Model()
-    clamps = {"MiG29_APU73": (.45, -.18, -.81), "MiG29_AKU470": (.375, -.18, -.735), "MiG29_APU60": (.332, -.135, -.602)}
-    low = {"MiG29_APU73": .214, "MiG29_APU73_O": .298, "MiG29_AKU470": .247, "MiG29_APU60": .171, "MiG29_APU60_O": .235}
-    for name, (half, drop, (shoe, rear, front, z0, z1), jaw) in RAILS.items():
+    for name, (half, drop, (shoe, rear, front, z0, z1), jaw) in table.items():
         st = [box(drop[0][0], half * .35, 0, -drop[0][1] * .8, .004)]
         st += [box(z - .012 * (i == 0), half * (.72 if i == 0 else 1), 0, -y, (.018, .003, .003, .018)) for i, (z, y) in enumerate(drop)]
         last = drop[-1]
@@ -173,7 +172,22 @@ def rails():
         c.zone(front, front - .03 * length, BARE, .5, .5)
         return c.finish(1.2, 1.3)
 
-    return m, paint, {name: name for name in RAILS}
+    return m, paint, {name: name for name in table}
+
+
+def decoys(m, part):
+    """The pod with flares and chaff."""
+    m.loft(part, rounds([(.80, .001), (.797, .010), (.785, .021), (.75, .036), (.70, .051), (.64, .065), (.55, .075), (-.62, .075), "hard", (-.62, .073), (-.72, .060),
+                         (-.80, .030), "hard", (-.80, .001)]), "pod")
+
+
+def paint_decoys(canvas):
+    c = canvas(base=(.60, .64, .66), smooth=.44)
+    for z, b in ((.55, .04), (.20, 0), (-.62, .04)): c.seam(z, b, -1)
+    for a in (1, 0):
+        for k in range(8): c.panel(.08 - k * .085, side(a, 0), .060, .060, .004, "sunk")
+        c.label(.28, side(a, 0), .045, .025)
+    return c.finish(1.1, 1.2)
 
 
 def tanks():
@@ -193,8 +207,7 @@ def tanks():
         for z in (z1 - .06, z0 + .06):
             share = m.loft(part, [box(z + .06, w * .85, -y + .03, -y + .006, .003), box(z + .045, w, -y + .032, -y, .004), box(z - .045, w, -y + .032, -y, .004), box(z - .06, w * .85, -y + .03, -y + .006, .003)],
                            "clamp", share=share, plain=True)
-    m.loft("mig29_cmpod", rounds([(.80, .001), (.797, .010), (.785, .021), (.75, .036), (.70, .051), (.64, .065), (.55, .075), (-.62, .075), "hard", (-.62, .073), (-.72, .060),
-                                  (-.80, .030), "hard", (-.80, .001)]), "pod")
+    decoys(m, "mig29_cmpod")
 
     def paint(island, canvas):
         n = island.name
@@ -207,14 +220,7 @@ def tanks():
             for z in (.42, -.42): c.seam(z, .05)
             for a in (0, 180): c.panel(0, a, .4, .045, .008)
             return c.finish(1.1, 1.2)
-        if n == "pod":
-            c = canvas(base=(.60, .64, .66), smooth=.44)
-            for z, b in ((.55, .04), (.20, 0), (-.62, .04)): c.seam(z, b, -1)
-            for a in (1, 0):
-                for k in range(8): c.panel(.08 - k * .085, side(a, 0), .060, .060, .004, "sunk")
-                c.text("АСО", .40, side(a, 6), .028)
-                c.label(.28, side(a, 0), .045, .025)
-            return c.finish(1.1, 1.2)
+        if n == "pod": return paint_decoys(canvas)
         c = canvas(base=(.66, .70, .71), smooth=.46)
         big = c.P is not None and np.abs(c.P[..., 0]).max() > .36
         seams(c, ((1.55, .08), (1.10, .10), (.35, 0), (-.45, .10), (-1.25, .10), (-1.80, .08)))
@@ -224,7 +230,6 @@ def tanks():
         c.band(.82, .035, SCARLET)
         for a in (0, 1):
             S = lambda up: side(a, up)
-            c.text("ПТБ-1500" if big else "ПТБ-1150", .02, S(12), .085)
             c.lines(["ТОПЛИВО Т-1  ТС-1", "НЕ СТАНОВИТЬСЯ"], -.02, S(-4), .024)
             c.panel(-.85, S(-8), .26, .18, .03)
             c.crossbox(.60, S(-16), .06)

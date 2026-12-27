@@ -39,6 +39,8 @@ internal static class Speech
             {
                 Script script = Script.Parse(File.ReadAllText(file));
                 script.Folder = Path.GetDirectoryName(file);
+                // Background talk is for the ears: as captions alone it would only be in the way.
+                if (script.Mission == null && Directory.GetFiles(script.Folder, "*.ogg").Length == 0) continue;
                 packs.Add(script);
             }
             catch (Exception e) when (e is InvalidDataException || e is IOException || e is UnauthorizedAccessException)

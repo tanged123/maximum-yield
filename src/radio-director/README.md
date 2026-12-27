@@ -10,7 +10,8 @@ their [folders](../../missions/README.md).
   wait for the stories. Without NOWT, the words go to the message box.
 - In multiplayer everyone hears the story on their own computer. Players without the plugin read the mission's messages.
 
-The recordings aren't in this repository. A line without one is shown as text for as long as it takes to read.
+The recordings aren't in this repository. A line without one is shown as text for as long as it takes to read. A pack for every mission is
+left out when it has no recordings at all.
 
 In every other mission, people around you [react to the battle](General/README.md).
 

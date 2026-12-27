@@ -18,6 +18,7 @@ internal static class Check
     private static void Main()
     {
         AccessTools.Property(typeof(BepInEx.Paths), "BepInExConfigPath").SetValue(null, Path.GetFullPath("bepinex.cfg"), null);
+        AccessTools.Property(typeof(BepInEx.Paths), "CachePath").SetValue(null, Path.GetFullPath("cache"), null);
         var config = new ConfigFile(Path.GetFullPath("radio.cfg"), true);
         Set("Enabled", config.Bind("Radio", "Enabled", true));
         Set("Reactions", config.Bind("Radio", "Reactions In Every Mission", Amount.Normal));

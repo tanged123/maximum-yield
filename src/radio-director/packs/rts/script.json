@@ -54,25 +54,51 @@
     "order.done-f8d17bc8": {"by": "a", "say": "Done here. Give me something else.", "feel": "calm"},
     "order.done-bc55e73d": {"by": "s", "say": "We are in position.", "feel": "calm"},
     "order.done-38f9e077": {"by": "s", "say": "Orders carried out. Standing by.", "feel": "calm"},
+    "order.fail-e4123f0f": {"by": "o", "say": "That order can't be carried out.", "feel": "calm"},
+    "order.fail-3dfd64b7": {"by": "o", "say": "Negative. There's no way to reach it.", "feel": "calm"},
     "order.fail-ff8b0979": {"by": "o", "say": "They can't get there, sir. No way through.", "feel": "calm"},
     "order.fail-ff8b9d76": {"by": "o", "say": "No unit can carry out that order right now.", "feel": "calm"},
+    "built.start-31044a77": {"by": "o", "say": "Breaking ground now.", "feel": "calm"},
+    "built.start-d49c5230": {"by": "o", "say": "The builders have their plans. Work is under way.", "feel": "calm"},
     "built.start-2ce43620": {"by": "o", "say": "Construction has started.", "feel": "calm"},
     "built.start-928ca467": {"by": "o", "say": "The engineers are on it.", "feel": "calm"},
+    "built.done-63986d48": {"by": "o", "say": "The building is up and running.", "feel": "calm"},
+    "built.done-cef76bbe": {"by": "o", "say": "Site's complete. The engineers are free again.", "feel": "calm"},
+    "built.done-0753ad32": {"by": "o", "say": "It's built. You can start using it.", "feel": "calm"},
     "built.done-3a1759db": {"by": "o", "say": "Construction complete.", "feel": "calm"},
     "built.done-86a4b08b": {"by": "o", "say": "The new building is ready for use.", "feel": "calm"},
     "built.done-1d869e1c": {"by": "o", "say": "That one's finished. The crews did good work.", "feel": "calm"},
+    "built.lost-3a2ffbf0": {"by": "o", "say": "A building just went down.", "feel": "calm"},
+    "built.lost-f6456ca3": {"by": "o", "say": "They got one of our buildings. We'll have to rebuild.", "feel": "calm"},
     "built.lost-b85988f7": {"by": "o", "say": "We've lost a building.", "feel": "calm"},
     "built.lost-97e3a7e5": {"by": "o", "say": "One of our installations is gone.", "feel": "calm"},
+    "bought-53a5eea9": {"by": "o", "say": "Fresh units on the ground.", "feel": "calm"},
+    "bought-8fb88255": {"by": "o", "say": "Your order's here.", "feel": "calm"},
+    "bought-cdf9d45c": {"by": "o", "say": "More forces for you. Put them to work.", "feel": "calm"},
     "bought-75cd2271": {"by": "o", "say": "Reinforcements are on the field.", "feel": "calm"},
     "bought-f0d409af": {"by": "o", "say": "New unit reporting for duty.", "feel": "calm"},
     "bought-a6e0d102": {"by": "o", "say": "Delivery has arrived.", "feel": "calm"},
     "bought-7df41e27": {"by": "o", "say": "They're here. Where do you want them?", "feel": "calm"},
+    "nofunds-98faefeb": {"by": "o", "say": "The budget won't stretch that far.", "feel": "calm"},
+    "nofunds-8338a861": {"by": "o", "say": "Not enough funds for that.", "feel": "calm"},
+    "nofunds-818e69ae": {"by": "o", "say": "We're short of money. Try something cheaper.", "feel": "calm"},
     "nofunds-e89dca1e": {"by": "o", "say": "We can't afford that.", "feel": "calm"},
     "nofunds-b62cccf2": {"by": "o", "say": "There's no money for it. Not yet.", "feel": "calm"},
+    "research.ours-e6c550ca": {"by": "o", "say": "That's the research finished. It's all yours.", "feel": "calm"},
+    "research.ours-991c448f": {"by": "o", "say": "Good news from the lab. It works.", "feel": "calm"},
+    "research.ours-eee700db": {"by": "o", "say": "The scientists are done. We can build with it now.", "feel": "calm"},
+    "research.ours-b3e79e89": {"by": "o", "say": "Development is complete. Put it to use.", "feel": "calm"},
+    "research.ours-87cb6ddb": {"by": "o", "say": "Another project off the list. Well worth the money.", "feel": "calm"},
     "research.ours-3bd3ff4c": {"by": "o", "say": "Research complete. The engineers want to show you something.", "feel": "calm"},
     "research.ours-262cf9bc": {"by": "o", "say": "We have it. The new technology is ready.", "feel": "calm"},
+    "research.theirs-facdab13": {"by": "cc", "say": "Be advised, the enemy has completed a major research programme.", "feel": "calm"},
+    "research.theirs-9da60ebb": {"by": "cc", "say": "New intelligence. Their engineers have finished what they were building.", "feel": "calm"},
+    "research.theirs-a42c9bd3": {"by": "cc", "say": "The enemy just caught up on us. Expect something new out there.", "feel": "calm"},
     "research.theirs-c1d2eefe": {"by": "cc", "say": "All commanders, the enemy has finished work on something large. Expect it on the field.", "feel": "calm"},
     "research.theirs-7e78ad9c": {"by": "cc", "say": "Intelligence confirms it. The enemy has a new weapon. Prepare for the worst.", "feel": "calm"},
+    "base.attack-70e06b96": {"by": "o", "say": "Shells on the base! We need help here.", "feel": "calm"},
+    "base.attack-012079b8": {"by": "o", "say": "Base under fire. All hands to the defences.", "feel": "calm"},
+    "base.attack-97fb81bf": {"by": "o", "say": "Somebody's shooting up our base.", "feel": "calm"},
     "base.attack-2df83a9b": {"by": "o", "say": "Our base is under attack.", "feel": "calm"},
     "base.attack-0e2d0e07": {"by": "o", "say": "They're hitting the base. We need units back here.", "feel": "calm"},
     "taunt.start-cd16327b": {"by": "x", "say": "Good morning, commander. I will try not to take all of your afternoon.", "feel": "calm"},
@@ -89,150 +115,919 @@
     "taunt.super-c1c963c6": {"by": "x", "say": "I have something to show you, commander. Look up.", "feel": "calm"},
     "taunt.super-e9953bfb": {"by": "x", "say": "I did ask you to surrender. Remember that I asked.", "feel": "calm"},
     "taunt.end-6f68a3c0": {"by": "x", "say": "So. It is your field, commander. Look after it.", "feel": "calm"},
-    "taunt.end-698cecaa": {"by": "x", "say": "We will meet again. I will read your new file with great care.", "feel": "calm"}
+    "taunt.end-698cecaa": {"by": "x", "say": "We will meet again. I will read your new file with great care.", "feel": "calm"},
+    "order.move-05ef6f1c": {"by": "g", "say": "Armour's rolling. Mind your fences.", "feel": "calm"},
+    "order.move-0c6bc87e": {"by": "g", "say": "Tracks are turning. We'll be there.", "feel": "calm"},
+    "order.move-d69160d4": {"by": "g", "say": "Heavy metal on the move.", "feel": "calm"},
+    "order.move-49adb6cc": {"by": "g", "say": "Packing up the launchers. We're blind until we get there.", "feel": "calm"},
+    "order.move-0cadc5ee": {"by": "g", "say": "Radar's folded. Moving the battery now.", "feel": "calm"},
+    "order.move-e337526d": {"by": "g", "say": "Relocating the air defence. Watch the sky for us.", "feel": "calm"},
+    "order.move-32f36ab3": {"by": "g", "say": "Hitching up the guns. New firing position, understood.", "feel": "calm"},
+    "order.move-1d0ec52f": {"by": "g", "say": "Moving the battery. No shooting until we're settled.", "feel": "calm"},
+    "order.move-c6cc01d7": {"by": "g", "say": "Limber up! We're changing position.", "feel": "calm"},
+    "order.move-4529a183": {"by": "g", "say": "Trucks are rolling. Keep the road clear.", "feel": "calm"},
+    "order.move-7803daca": {"by": "g", "say": "Convoy's on its way.", "feel": "calm"},
+    "order.move-7ecfc4b7": {"by": "g", "say": "Driving now. Tell the tanks to go first.", "feel": "calm"},
+    "order.move-5643e402": {"by": "a", "say": "Copy. Staying low and heading over.", "feel": "calm"},
+    "order.move-c4f91157": {"by": "a", "say": "Rotors are turning that way.", "feel": "calm"},
+    "order.move-8640e191": {"by": "a", "say": "Moving. We'll keep to the treetops.", "feel": "calm"},
+    "order.move-880c514d": {"by": "a", "say": "New waypoint set. On my way.", "feel": "calm"},
+    "order.move-5610ec6a": {"by": "a", "say": "Copy the move. Burning a little extra to get there.", "feel": "calm"},
+    "order.move-b516cc8b": {"by": "a", "say": "Coming around. Be there in a minute.", "feel": "calm"},
+    "order.move-8b86d76f": {"by": "s", "say": "Helm answers. New course set.", "feel": "calm"},
+    "order.move-dc1f1a68": {"by": "s", "say": "The fleet moves when you say so. Turning now.", "feel": "calm"},
+    "order.move-ec3e6432": {"by": "s", "say": "All ahead. Clear the shipping lane.", "feel": "calm"},
+    "order.move-9af7bd76": {"by": "s", "say": "Changing course. Nobody will hear us coming.", "feel": "calm"},
+    "order.move-618b59a1": {"by": "s", "say": "Aye. Running deep and quiet.", "feel": "calm"},
+    "order.attack-d205c348": {"by": "g", "say": "Gunner, load! We're going in!", "feel": "combat"},
+    "order.attack-a14c21d3": {"by": "g", "say": "Tanks forward! Push through them!", "feel": "combat"},
+    "order.attack-558ecddb": {"by": "g", "say": "Buttoned up and attacking!", "feel": "combat"},
+    "order.attack-2bfdc6a0": {"by": "g", "say": "Main gun's ready! Here we go!", "feel": "combat"},
+    "order.attack-175a33d5": {"by": "g", "say": "Weapons free! Radar's on!", "feel": "combat"},
+    "order.attack-7763057f": {"by": "g", "say": "We're hunting! Nothing flies through here!", "feel": "combat"},
+    "order.attack-22c6c07a": {"by": "g", "say": "Fire mission received! Stand clear!", "feel": "combat"},
+    "order.attack-0f992ed9": {"by": "g", "say": "Guns are laid on! Firing!", "feel": "combat"},
+    "order.attack-578356e7": {"by": "g", "say": "Rounds going out! Cover your ears!", "feel": "combat"},
+    "order.attack-e4faa7f5": {"by": "g", "say": "We have the range! Let them have it!", "feel": "combat"},
+    "order.attack-7e5186cc": {"by": "a", "say": "Popping up to attack. Rockets ready.", "feel": "combat"},
+    "order.attack-44c5c614": {"by": "a", "say": "We see them. Rolling in on the target.", "feel": "combat"},
+    "order.attack-0317e8d1": {"by": "a", "say": "Gunship's going in!", "feel": "combat"},
+    "order.attack-7cb108e4": {"by": "a", "say": "Target's on my screen. Committing.", "feel": "combat"},
+    "order.attack-6131c371": {"by": "a", "say": "Master arm on. Attacking.", "feel": "combat"},
+    "order.attack-ec9c7e47": {"by": "a", "say": "Going after it. Watch my tail.", "feel": "combat"},
+    "order.attack-f6105a76": {"by": "s", "say": "All batteries, engage!", "feel": "combat"},
+    "order.attack-7550d1fa": {"by": "s", "say": "Main battery, open fire!", "feel": "combat"},
+    "order.attack-12416599": {"by": "s", "say": "Missiles away on your target!", "feel": "combat"},
+    "order.attack-da1e1cd7": {"by": "s", "say": "Flooding tubes. They won't know we're here.", "feel": "calm"},
+    "order.attack-b25f3308": {"by": "s", "say": "Firing solution set. Torpedoes ready.", "feel": "calm"},
+    "order.hold-25e1c0a9": {"by": "g", "say": "Hull down. This road is closed.", "feel": "calm"},
+    "order.hold-d4b2ba59": {"by": "g", "say": "Engines off, eyes open. We're holding.", "feel": "calm"},
+    "order.hold-bb80880e": {"by": "g", "say": "Battery's staying. This sky is ours.", "feel": "calm"},
+    "order.hold-17a33614": {"by": "g", "say": "Launchers up. We'll cover you from here.", "feel": "calm"},
+    "order.hold-942ace23": {"by": "g", "say": "Guns are staying put. Call when you want thunder.", "feel": "calm"},
+    "order.hold-de6051cd": {"by": "s", "say": "Dropping to station speed. We'll guard this water.", "feel": "calm"},
+    "order.hold-99b2c830": {"by": "s", "say": "Anchored here, more or less.", "feel": "calm"},
+    "order.retreat-b48c4baa": {"by": "g", "say": "Reversing out. Guns stay on them.", "feel": "calm"},
+    "order.retreat-580d8137": {"by": "g", "say": "Pulling the armour back. We'll be back for this one.", "feel": "calm"},
+    "order.retreat-d2d115dc": {"by": "g", "say": "Battery's leaving. You lose your umbrella up there.", "feel": "calm"},
+    "order.retreat-bb01abac": {"by": "g", "say": "Guns are pulling out. Last rounds are gone.", "feel": "calm"},
+    "order.retreat-7c2dbd48": {"by": "a", "say": "Disengaging. It was getting crowded anyway.", "feel": "calm"},
+    "order.retreat-020b34c3": {"by": "a", "say": "Turning back. I still have fuel to be sorry with.", "feel": "calm"},
+    "order.retreat-d10df968": {"by": "s", "say": "Hard to port. We're leaving.", "feel": "calm"},
+    "order.capture-fafb0c8f": {"by": "g", "say": "Straight to the tower. Raise our flag, then coffee.", "feel": "calm"},
+    "order.capture-8da5ff86": {"by": "g", "say": "Taking the base. Tell the pilots not to bomb it.", "feel": "calm"},
+    "order.capture-be6c6fe3": {"by": "g", "say": "Moving on the airfield. We want those runways whole.", "feel": "calm"},
+    "order.capture-7e66aba6": {"by": "g", "say": "Copy. We'll knock on the front gate with a tank.", "feel": "calm"},
+    "order.done-36a3c062": {"by": "g", "say": "Armour's in place. Point us at something.", "feel": "calm"},
+    "order.done-bd8cf43a": {"by": "g", "say": "Battery's up. Radar is looking.", "feel": "calm"},
+    "order.done-8d971417": {"by": "g", "say": "Guns are set. Give us a grid.", "feel": "calm"},
+    "order.done-a7d72820": {"by": "s", "say": "We hold the position. Seas are quiet, for now.", "feel": "calm"},
+    "order.fail-d44cba30": {"by": "o", "say": "No road leads there. Try another way around.", "feel": "calm"},
+    "order.fail-11e8de91": {"by": "o", "say": "They looked at the map twice. It can't be done.", "feel": "calm"},
+    "order.fail-0f450adc": {"by": "o", "say": "That's out of reach for them, commander.", "feel": "calm"},
+    "order.fail-547dd0fd": {"by": "o", "say": "Order refused by the terrain, not the crew.", "feel": "calm"},
+    "bought-a9ea33a7": {"by": "g", "say": "New armour, straight from the depot. Where's the front?", "feel": "calm"},
+    "bought-98be675b": {"by": "g", "say": "Tank crew reporting. Fresh paint, full racks.", "feel": "calm"},
+    "bought-434485fc": {"by": "g", "say": "Armour's here. Show us the road.", "feel": "calm"},
+    "bought-e2047eda": {"by": "g", "say": "Air defence has arrived. Tell our pilots to keep their transponders on.", "feel": "calm"},
+    "bought-4082a3e4": {"by": "g", "say": "New battery on site. We'll take the sky from here.", "feel": "calm"},
+    "bought-7d33a4da": {"by": "g", "say": "Artillery's here. We brought plenty of noise.", "feel": "calm"},
+    "bought-66ae1ccd": {"by": "g", "say": "Guns delivered. Find us a hill and a target.", "feel": "calm"},
+    "bought-baf0869f": {"by": "g", "say": "Just got off the truck. Which way to the war?", "feel": "calm"},
+    "bought-64bf4fbb": {"by": "g", "say": "New crew reporting in.", "feel": "calm"},
+    "bought-b9ef301d": {"by": "g", "say": "Trucks have arrived. Somebody has to carry it all.", "feel": "calm"},
+    "bought-b8869e7e": {"by": "g", "say": "Supply crew here. What's running out first?", "feel": "calm"},
+    "bought-801e0b9a": {"by": "s", "say": "New ship on station. The crew is ready for orders.", "feel": "calm"},
+    "bought-1a91716c": {"by": "s", "say": "Out of the yard and into the war. Reporting in.", "feel": "calm"},
+    "bought-014323e4": {"by": "a", "say": "Checking in. First day on the job.", "feel": "calm"},
+    "bought-1fcd246c": {"by": "a", "say": "New arrival, checking in. Heard you need pilots.", "feel": "calm"},
+    "bought-4341e79c": {"by": "a", "say": "Fresh airframe, fresh pilot. Send me somewhere.", "feel": "calm"},
+    "bought-6e18f069": {"by": "a", "say": "Helicopter crew checking in. Low and slow, at your service.", "feel": "calm"},
+    "built.start-56564cfd": {"by": "o", "say": "Foundations are going in.", "feel": "calm"},
+    "built.start-85a9306d": {"by": "o", "say": "Bulldozers are on site.", "feel": "calm"},
+    "built.start-b854e164": {"by": "o", "say": "We've started digging. Try to keep the shells off them.", "feel": "calm"},
+    "built.start-5550235e": {"by": "o", "say": "Materials are arriving at the site.", "feel": "calm"},
+    "built.done-5de94ef5": {"by": "o", "say": "The factory's running. First units are on the line.", "feel": "calm"},
+    "built.done-f0d233f5": {"by": "o", "say": "Production has started at the new plant.", "feel": "calm"},
+    "built.done-3e4a9c40": {"by": "o", "say": "The assembly line is open. Tell it what you want.", "feel": "calm"},
+    "built.done-4e655428": {"by": "o", "say": "The new radar is turning. We see a lot more now.", "feel": "calm"},
+    "built.done-a1a57e2b": {"by": "o", "say": "Radar's online. Contacts are coming in already.", "feel": "calm"},
+    "built.done-e9055678": {"by": "o", "say": "The new defences are manned.", "feel": "calm"},
+    "built.done-8f6ae4af": {"by": "o", "say": "Emplacement finished. Let them come.", "feel": "calm"},
+    "built.done-fa5d9abc": {"by": "o", "say": "The guns are bolted down and loaded.", "feel": "calm"},
+    "built.done-00650e48": {"by": "o", "say": "The laboratory's open. The scientists are already arguing.", "feel": "calm"},
+    "built.done-157517d1": {"by": "o", "say": "New lab, new ideas. Research will go faster.", "feel": "calm"},
+    "built.done-52ac726a": {"by": "o", "say": "The mine's open. Gold is coming up already.", "feel": "calm"},
+    "built.done-b578cd2a": {"by": "o", "say": "First ore is out of the ground. The treasury will be pleased.", "feel": "calm"},
+    "built.done-b7972402": {"by": "o", "say": "New mine's working. That's more money every minute.", "feel": "calm"},
+    "built.done-496e0413": {"by": "o", "say": "Another mine for us. War is expensive, after all.", "feel": "calm"},
+    "built.done-19c2be14": {"by": "o", "say": "The dock is flooded and ready. Bring on the ships.", "feel": "calm"},
+    "built.done-88d94781": {"by": "o", "say": "New dock's finished. The navy is very grateful.", "feel": "calm"},
+    "built.done-72ca7c58": {"by": "o", "say": "Another laboratory. Somebody's going to discover something loud.", "feel": "calm"},
+    "built.done-97b18277": {"by": "o", "say": "Building's done. The paint is still wet.", "feel": "calm"},
+    "built.done-48e6f147": {"by": "o", "say": "Work finished ahead of schedule. Don't ask how.", "feel": "calm"},
+    "built.done-64ded5da": {"by": "o", "say": "The site is ours to use. Engineers are moving out.", "feel": "calm"},
+    "built.done-f16910bb": {"by": "o", "say": "Signed off and handed over.", "feel": "calm"},
+    "built.lost-c8b7402e": {"by": "o", "say": "They hit a factory. Production is down.", "feel": "calm"},
+    "built.lost-c9ddd002": {"by": "o", "say": "We've lost a plant. That will slow us.", "feel": "calm"},
+    "built.lost-4d9619a5": {"by": "o", "say": "We just lost a radar. There's a hole in our picture.", "feel": "calm"},
+    "built.lost-3d60163b": {"by": "o", "say": "A radar's gone. Watch for anything low.", "feel": "calm"},
+    "built.lost-e4b46700": {"by": "o", "say": "One of our emplacements is gone. That side is open.", "feel": "calm"},
+    "built.lost-dd2fd6b5": {"by": "o", "say": "That was one of ours. Rescue teams are on the way.", "feel": "calm"},
+    "built.lost-ed84d8fe": {"by": "o", "say": "There's smoke over the site. It's a total loss.", "feel": "calm"},
+    "nofunds-adcbf82f": {"by": "o", "say": "The treasury says no.", "feel": "calm"},
+    "nofunds-36b24572": {"by": "o", "say": "We'd have to sell a runway for that.", "feel": "calm"},
+    "nofunds-386c9f72": {"by": "o", "say": "Wait for the next payment, commander.", "feel": "calm"},
+    "research.ours-f95b4ccc": {"by": "o", "say": "New ammunition is on its way to the front. It hits harder.", "feel": "calm"},
+    "research.ours-12614ce4": {"by": "o", "say": "Weapons research finished. Our guns just got better.", "feel": "calm"},
+    "research.ours-e2a84cfa": {"by": "o", "say": "The new warheads passed their tests.", "feel": "calm"},
+    "research.ours-38c4387e": {"by": "o", "say": "Better protection for our people. The refit starts now.", "feel": "calm"},
+    "research.ours-24c576d8": {"by": "o", "say": "Our armour just got thicker.", "feel": "calm"},
+    "research.ours-acf736e4": {"by": "o", "say": "We're running leaner now. That will save us a fortune.", "feel": "calm"},
+    "research.ours-bf6fb543": {"by": "o", "say": "The accountants are smiling. It must be good research.", "feel": "calm"},
+    "research.ours-709ea774": {"by": "o", "say": "Our radars just learned a new trick.", "feel": "calm"},
+    "research.ours-83c09750": {"by": "o", "say": "We can see farther now. So keep looking.", "feel": "calm"},
+    "research.ours-46efb2c7": {"by": "o", "say": "Our air defence just got better. Bad day to be their pilot.", "feel": "calm"},
+    "research.ours-7bac9fe6": {"by": "o", "say": "New toys for the missile crews. They're very happy.", "feel": "calm"},
+    "research.ours-5e86c42f": {"by": "o", "say": "Research done. The skies over us just got more dangerous for them.", "feel": "calm"},
+    "research.ours-cf3ab222": {"by": "o", "say": "The engineers have new tools. Building will go faster.", "feel": "calm"},
+    "research.ours-79091c33": {"by": "o", "say": "Construction research is done. Give the builders something big.", "feel": "calm"},
+    "research.ours-8aacfd89": {"by": "o", "say": "Research is in. The factories will thank you.", "feel": "calm"},
+    "research.ours-0a82d627": {"by": "o", "say": "Tests are finished. It stopped everything we threw at it.", "feel": "calm"},
+    "research.ours-391824cc": {"by": "o", "say": "Results are in. All good.", "feel": "calm"},
+    "research.ours-266c7b64": {"by": "o", "say": "The research team wants the next assignment.", "feel": "calm"},
+    "research.ours-5d4ad14f": {"by": "o", "say": "Project closed. What should they work on now?", "feel": "calm"},
+    "research.ours-90840601": {"by": "o", "say": "The prototype works. We're putting it into service.", "feel": "calm"},
+    "research.ours-cfdc17fb": {"by": "o", "say": "Science did its part. The rest is up to us.", "feel": "calm"},
+    "research.ours.super-f6f18965": {"by": "o", "say": "The big one is finished. Pray we don't need it.", "feel": "calm"},
+    "research.ours.super-f9aa19ea": {"by": "o", "say": "Superweapon programme complete. It's your decision now.", "feel": "calm"},
+    "research.theirs.super-4778e2e4": {"by": "cc", "say": "All commanders, the enemy superweapon programme is complete. Disperse your forces.", "feel": "calm"},
+    "research.theirs.super-47051b9a": {"by": "cc", "say": "This is the news we feared. They can build it now. Find it first.", "feel": "calm"},
+    "research.theirs-b592418c": {"by": "cc", "say": "Enemy guns will hit harder from now on. Plan for it.", "feel": "calm"},
+    "research.theirs-179f2395": {"by": "cc", "say": "Their weapons have improved. Don't trade shots with them.", "feel": "calm"},
+    "research.theirs-1c484889": {"by": "cc", "say": "Enemy air defences have been upgraded. Pilots, keep your distance.", "feel": "calm"},
+    "research.theirs-6212f95d": {"by": "cc", "say": "Their missile crews got something new. Don't fly straight at them.", "feel": "calm"},
+    "research.theirs-bf11ee84": {"by": "cc", "say": "Enemy radars see farther now. Stay lower.", "feel": "calm"},
+    "base.attack-1ac827d4": {"by": "g", "say": "Base command here! We're under fire!", "feel": "combat"},
+    "base.attack-9e5a9e8f": {"by": "g", "say": "There's shooting at the base. How far off is help?", "feel": "combat"},
+    "base.attack-eb3cc988": {"by": "g", "say": "Hits on the base. Fire crews are out.", "feel": "combat"},
+    "base.attack-a08b087c": {"by": "g", "say": "They've come for the base. We could use some friends.", "feel": "combat"},
+    "base.attack-b7fd6355": {"by": "g", "say": "They're at it again. The base is taking hits.", "feel": "combat"},
+    "report.winning-c9010ae3": {"by": "o", "say": "Front line's moving, and in our direction.", "feel": "calm"},
+    "report.winning-8c962c3f": {"by": "o", "say": "Their losses are twice ours. Keep the pressure on.", "feel": "calm"},
+    "report.winning-de511459": {"by": "o", "say": "The map is changing colour, commander. Ours.", "feel": "calm"},
+    "report.winning-907cb9bb": {"by": "o", "say": "They're running short of everything. Don't let them rest.", "feel": "calm"},
+    "report.losing-80b24d47": {"by": "o", "say": "We're losing units faster than we can buy them.", "feel": "calm"},
+    "report.losing-3fec0235": {"by": "o", "say": "The line is thinning. We need to hold somewhere.", "feel": "calm"},
+    "report.losing-5aaff6f2": {"by": "o", "say": "They have the numbers, commander. We need a plan.", "feel": "calm"},
+    "report.losing-f5411b59": {"by": "o", "say": "If this goes on, we'll be fighting from the runway.", "feel": "calm"},
+    "report.even-2cba85ce": {"by": "o", "say": "Neither side is giving ground.", "feel": "calm"},
+    "report.even-013aac17": {"by": "o", "say": "It's a stalemate out there. Something has to break it.", "feel": "calm"},
+    "report.even-cc90b32e": {"by": "o", "say": "Losses are even. The next good idea wins this.", "feel": "calm"},
+    "taunt.win-47dd1515": {"by": "x", "say": "Your engineers build beautifully. It almost hurts to knock it down.", "feel": "calm"},
+    "taunt.win-d9111e31": {"by": "x", "say": "I moved my headquarters closer. The view is better.", "feel": "calm"},
+    "taunt.win-e8c28c2e": {"by": "x", "say": "Tell your crews to rest. I will wait. No, I will not.", "feel": "calm"},
+    "taunt.lose-69575665": {"by": "x", "say": "That was my favourite division. You will pay for the paint.", "feel": "calm"},
+    "taunt.lose-3f2f2e7c": {"by": "x", "say": "I have lost better battles than this one.", "feel": "calm"},
+    "taunt.lose-5688703b": {"by": "x", "say": "My staff suggests retreat. I am getting a new staff.", "feel": "calm"},
+    "taunt.start-66940013": {"by": "x", "say": "Two commanders, one map. Let us see who reads it better.", "feel": "calm"},
+    "taunt.start-18043454": {"by": "x", "say": "Build quickly. I already have.", "feel": "calm"},
+    "taunt.start-58ceecd4": {"by": "x", "say": "Do you play chess? No? This will be short, then.", "feel": "calm"}
   },
   "triggers": [
-    {"on": "order.move", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.move-32f36ab3"],
+      ["order.move-1d0ec52f"],
+      ["order.move-c6cc01d7"],
       ["order.move-11ac7081"],
       ["order.move-f012340e"],
       ["order.move-6f2f8c3c"],
       ["order.move-4cf435ce"],
       ["order.move-7ea7c9d1"]
     ]},
-    {"on": "order.move", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.move-49adb6cc"],
+      ["order.move-0cadc5ee"],
+      ["order.move-e337526d"],
+      ["order.move-11ac7081"],
+      ["order.move-f012340e"],
+      ["order.move-6f2f8c3c"],
+      ["order.move-4cf435ce"],
+      ["order.move-7ea7c9d1"]
+    ]},
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.move-05ef6f1c"],
+      ["order.move-0c6bc87e"],
+      ["order.move-d69160d4"],
+      ["order.move-11ac7081"],
+      ["order.move-f012340e"],
+      ["order.move-6f2f8c3c"],
+      ["order.move-4cf435ce"],
+      ["order.move-7ea7c9d1"]
+    ]},
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "truck"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.move-4529a183"],
+      ["order.move-7803daca"],
+      ["order.move-7ecfc4b7"],
+      ["order.move-11ac7081"],
+      ["order.move-f012340e"],
+      ["order.move-6f2f8c3c"],
+      ["order.move-4cf435ce"],
+      ["order.move-7ea7c9d1"]
+    ]},
+    {"on": "order.move", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.move-11ac7081"],
+      ["order.move-f012340e"],
+      ["order.move-6f2f8c3c"],
+      ["order.move-4cf435ce"],
+      ["order.move-7ea7c9d1"]
+    ]},
+    {"on": "order.move", "when": {"kind": "aircraft", "text": "heli"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.move-5643e402"],
+      ["order.move-c4f91157"],
+      ["order.move-8640e191"],
       ["order.move-52937b6a"],
       ["order.move-dda99311"],
       ["order.move-46c47c93"],
       ["order.move-73870a89"]
     ]},
-    {"on": "order.move", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.move-880c514d"],
+      ["order.move-5610ec6a"],
+      ["order.move-b516cc8b"],
+      ["order.move-52937b6a"],
+      ["order.move-dda99311"],
+      ["order.move-46c47c93"],
+      ["order.move-73870a89"]
+    ]},
+    {"on": "order.move", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.move-52937b6a"],
+      ["order.move-dda99311"],
+      ["order.move-46c47c93"],
+      ["order.move-73870a89"]
+    ]},
+    {"on": "order.move", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.move-8b86d76f"],
+      ["order.move-dc1f1a68"],
+      ["order.move-ec3e6432"],
       ["order.move-10304933"],
       ["order.move-83cb5926"],
       ["order.move-2f6b769f"]
     ]},
-    {"on": "order.attack", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "ship", "text": "sub"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.move-9af7bd76"],
+      ["order.move-618b59a1"],
+      ["order.move-10304933"],
+      ["order.move-83cb5926"],
+      ["order.move-2f6b769f"]
+    ]},
+    {"on": "order.move", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.move-10304933"],
+      ["order.move-83cb5926"],
+      ["order.move-2f6b769f"]
+    ]},
+    {"on": "order.attack", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.attack-22c6c07a"],
+      ["order.attack-0f992ed9"],
+      ["order.attack-578356e7"],
+      ["order.attack-e4faa7f5"],
       ["order.attack-8c245487"],
       ["order.attack-4e9e1574"],
       ["order.attack-91f6efeb"],
       ["order.attack-88da24f0"]
     ]},
-    {"on": "order.attack", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.attack-175a33d5"],
+      ["order.attack-7763057f"],
+      ["order.attack-8c245487"],
+      ["order.attack-4e9e1574"],
+      ["order.attack-91f6efeb"],
+      ["order.attack-88da24f0"]
+    ]},
+    {"on": "order.attack", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.attack-d205c348"],
+      ["order.attack-a14c21d3"],
+      ["order.attack-558ecddb"],
+      ["order.attack-2bfdc6a0"],
+      ["order.attack-8c245487"],
+      ["order.attack-4e9e1574"],
+      ["order.attack-91f6efeb"],
+      ["order.attack-88da24f0"]
+    ]},
+    {"on": "order.attack", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.attack-8c245487"],
+      ["order.attack-4e9e1574"],
+      ["order.attack-91f6efeb"],
+      ["order.attack-88da24f0"]
+    ]},
+    {"on": "order.attack", "when": {"kind": "aircraft", "text": "heli"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.attack-7e5186cc"],
+      ["order.attack-44c5c614"],
+      ["order.attack-0317e8d1"],
       ["order.attack-feb06616"],
       ["order.attack-b52ce3ac"],
       ["order.attack-540040e0"],
       ["order.attack-83da3947"]
     ]},
-    {"on": "order.attack", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.attack-7cb108e4"],
+      ["order.attack-6131c371"],
+      ["order.attack-ec9c7e47"],
+      ["order.attack-feb06616"],
+      ["order.attack-b52ce3ac"],
+      ["order.attack-540040e0"],
+      ["order.attack-83da3947"]
+    ]},
+    {"on": "order.attack", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.attack-feb06616"],
+      ["order.attack-b52ce3ac"],
+      ["order.attack-540040e0"],
+      ["order.attack-83da3947"]
+    ]},
+    {"on": "order.attack", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.attack-f6105a76"],
+      ["order.attack-7550d1fa"],
+      ["order.attack-12416599"],
       ["order.attack-470468a2"],
       ["order.attack-9e978e0f"],
       ["order.attack-c5e307bd"]
     ]},
-    {"on": "order.hold", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "ship", "text": "sub"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.attack-da1e1cd7"],
+      ["order.attack-b25f3308"],
+      ["order.attack-470468a2"],
+      ["order.attack-9e978e0f"],
+      ["order.attack-c5e307bd"]
+    ]},
+    {"on": "order.attack", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.attack-470468a2"],
+      ["order.attack-9e978e0f"],
+      ["order.attack-c5e307bd"]
+    ]},
+    {"on": "order.hold", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.hold-942ace23"],
       ["order.hold-80b4aac9"],
       ["order.hold-a5c7c7b5"],
       ["order.hold-335f6a9f"]
     ]},
-    {"on": "order.hold", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.hold-bb80880e"],
+      ["order.hold-17a33614"],
+      ["order.hold-80b4aac9"],
+      ["order.hold-a5c7c7b5"],
+      ["order.hold-335f6a9f"]
+    ]},
+    {"on": "order.hold", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.hold-25e1c0a9"],
+      ["order.hold-d4b2ba59"],
+      ["order.hold-80b4aac9"],
+      ["order.hold-a5c7c7b5"],
+      ["order.hold-335f6a9f"]
+    ]},
+    {"on": "order.hold", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.hold-80b4aac9"],
+      ["order.hold-a5c7c7b5"],
+      ["order.hold-335f6a9f"]
+    ]},
+    {"on": "order.hold", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
       ["order.hold-8564eefa"],
       ["order.hold-98f6d0b7"]
     ]},
-    {"on": "order.hold", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.hold-de6051cd"],
+      ["order.hold-99b2c830"],
       ["order.hold-1e9efb96"],
       ["order.hold-c5b29418"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.hold-1e9efb96"],
+      ["order.hold-c5b29418"]
+    ]},
+    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.retreat-bb01abac"],
       ["order.retreat-d82db51b"],
       ["order.retreat-9b92eff6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.retreat-d2d115dc"],
+      ["order.retreat-d82db51b"],
+      ["order.retreat-9b92eff6"]
+    ]},
+    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.retreat-b48c4baa"],
+      ["order.retreat-580d8137"],
+      ["order.retreat-d82db51b"],
+      ["order.retreat-9b92eff6"]
+    ]},
+    {"on": "order.retreat", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.retreat-d82db51b"],
+      ["order.retreat-9b92eff6"]
+    ]},
+    {"on": "order.retreat", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.retreat-7c2dbd48"],
+      ["order.retreat-020b34c3"],
       ["order.retreat-7321df03"],
       ["order.retreat-84915c6e"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.retreat-7321df03"],
+      ["order.retreat-84915c6e"]
+    ]},
+    {"on": "order.retreat", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.retreat-d10df968"],
       ["order.retreat-321f9343"],
       ["order.retreat-852e63a6"]
     ]},
-    {"on": "order.capture", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.retreat-321f9343"],
+      ["order.retreat-852e63a6"]
+    ]},
+    {"on": "order.capture", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
       ["order.capture-bc0c6bd8"],
       ["order.capture-15d13819"],
-      ["order.capture-8dcc720d"]
+      ["order.capture-8dcc720d"],
+      ["order.capture-fafb0c8f"],
+      ["order.capture-8da5ff86"],
+      ["order.capture-be6c6fe3"],
+      ["order.capture-7e66aba6"]
     ]},
-    {"on": "order.done", "when": {"kind": "vehicle"}, "priority": "chatter", "cooldown": 20, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "vehicle", "text": "gun"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+      ["order.done-8d971417"],
       ["order.done-b70424bb"],
       ["order.done-3bfa25ab"],
       ["order.done-8c90e069"]
     ]},
-    {"on": "order.done", "when": {"kind": "aircraft"}, "priority": "chatter", "cooldown": 20, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "vehicle", "text": "sam"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+      ["order.done-bd8cf43a"],
+      ["order.done-b70424bb"],
+      ["order.done-3bfa25ab"],
+      ["order.done-8c90e069"]
+    ]},
+    {"on": "order.done", "when": {"kind": "vehicle", "text": "tank"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+      ["order.done-36a3c062"],
+      ["order.done-b70424bb"],
+      ["order.done-3bfa25ab"],
+      ["order.done-8c90e069"]
+    ]},
+    {"on": "order.done", "when": {"kind": "vehicle"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+      ["order.done-b70424bb"],
+      ["order.done-3bfa25ab"],
+      ["order.done-8c90e069"]
+    ]},
+    {"on": "order.done", "when": {"kind": "aircraft"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
       ["order.done-a10ba8d0"],
       ["order.done-f8d17bc8"]
     ]},
-    {"on": "order.done", "when": {"kind": "ship"}, "priority": "chatter", "cooldown": 20, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "ship", "text": "ship"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+      ["order.done-a7d72820"],
       ["order.done-bc55e73d"],
       ["order.done-38f9e077"]
     ]},
-    {"on": "order.fail", "when": {"kind": "command"}, "priority": "normal", "cooldown": 8, "stale": 3, "group": "order.fail", "play": [
+    {"on": "order.done", "when": {"kind": "ship"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+      ["order.done-bc55e73d"],
+      ["order.done-38f9e077"]
+    ]},
+    {"on": "order.fail", "when": {"kind": "command"}, "priority": "normal", "cooldown": 20, "stale": 3, "group": "order.fail", "play": [
+      ["order.fail-e4123f0f"],
+      ["order.fail-3dfd64b7"],
       ["order.fail-ff8b0979"],
-      ["order.fail-ff8b9d76"]
+      ["order.fail-ff8b9d76"],
+      ["order.fail-d44cba30"],
+      ["order.fail-11e8de91"],
+      ["order.fail-0f450adc"],
+      ["order.fail-547dd0fd"]
     ]},
-    {"on": "built.start", "when": {"kind": "command"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "built.start", "play": [
+    {"on": "built.start", "when": {"kind": "command"}, "priority": "chatter", "cooldown": 120, "stale": 3, "group": "built.start", "play": [
+      ["built.start-31044a77"],
+      ["built.start-d49c5230"],
       ["built.start-2ce43620"],
-      ["built.start-928ca467"]
+      ["built.start-928ca467"],
+      ["built.start-56564cfd"],
+      ["built.start-85a9306d"],
+      ["built.start-b854e164"],
+      ["built.start-5550235e"]
     ]},
-    {"on": "built.done", "when": {"kind": "command"}, "priority": "normal", "cooldown": 15, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "defence"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+      ["built.done-e9055678"],
+      ["built.done-8f6ae4af"],
+      ["built.done-fa5d9abc"],
+      ["built.done-63986d48"],
+      ["built.done-cef76bbe"],
+      ["built.done-0753ad32"],
       ["built.done-3a1759db"],
       ["built.done-86a4b08b"],
-      ["built.done-1d869e1c"]
+      ["built.done-1d869e1c"],
+      ["built.done-97b18277"],
+      ["built.done-48e6f147"],
+      ["built.done-64ded5da"],
+      ["built.done-f16910bb"]
     ]},
-    {"on": "built.lost", "when": {"kind": "command"}, "priority": "normal", "cooldown": 30, "stale": 6, "group": "built.lost", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "dock"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+      ["built.done-19c2be14"],
+      ["built.done-88d94781"],
+      ["built.done-63986d48"],
+      ["built.done-cef76bbe"],
+      ["built.done-0753ad32"],
+      ["built.done-3a1759db"],
+      ["built.done-86a4b08b"],
+      ["built.done-1d869e1c"],
+      ["built.done-97b18277"],
+      ["built.done-48e6f147"],
+      ["built.done-64ded5da"],
+      ["built.done-f16910bb"]
+    ]},
+    {"on": "built.done", "when": {"kind": "command", "text": "factory"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+      ["built.done-5de94ef5"],
+      ["built.done-f0d233f5"],
+      ["built.done-3e4a9c40"],
+      ["built.done-63986d48"],
+      ["built.done-cef76bbe"],
+      ["built.done-0753ad32"],
+      ["built.done-3a1759db"],
+      ["built.done-86a4b08b"],
+      ["built.done-1d869e1c"],
+      ["built.done-97b18277"],
+      ["built.done-48e6f147"],
+      ["built.done-64ded5da"],
+      ["built.done-f16910bb"]
+    ]},
+    {"on": "built.done", "when": {"kind": "command", "text": "lab"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+      ["built.done-00650e48"],
+      ["built.done-157517d1"],
+      ["built.done-72ca7c58"],
+      ["built.done-63986d48"],
+      ["built.done-cef76bbe"],
+      ["built.done-0753ad32"],
+      ["built.done-3a1759db"],
+      ["built.done-86a4b08b"],
+      ["built.done-1d869e1c"],
+      ["built.done-97b18277"],
+      ["built.done-48e6f147"],
+      ["built.done-64ded5da"],
+      ["built.done-f16910bb"]
+    ]},
+    {"on": "built.done", "when": {"kind": "command", "text": "mine"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+      ["built.done-52ac726a"],
+      ["built.done-b578cd2a"],
+      ["built.done-b7972402"],
+      ["built.done-496e0413"],
+      ["built.done-63986d48"],
+      ["built.done-cef76bbe"],
+      ["built.done-0753ad32"],
+      ["built.done-3a1759db"],
+      ["built.done-86a4b08b"],
+      ["built.done-1d869e1c"],
+      ["built.done-97b18277"],
+      ["built.done-48e6f147"],
+      ["built.done-64ded5da"],
+      ["built.done-f16910bb"]
+    ]},
+    {"on": "built.done", "when": {"kind": "command", "text": "radar"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+      ["built.done-4e655428"],
+      ["built.done-a1a57e2b"],
+      ["built.done-63986d48"],
+      ["built.done-cef76bbe"],
+      ["built.done-0753ad32"],
+      ["built.done-3a1759db"],
+      ["built.done-86a4b08b"],
+      ["built.done-1d869e1c"],
+      ["built.done-97b18277"],
+      ["built.done-48e6f147"],
+      ["built.done-64ded5da"],
+      ["built.done-f16910bb"]
+    ]},
+    {"on": "built.done", "when": {"kind": "command"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+      ["built.done-63986d48"],
+      ["built.done-cef76bbe"],
+      ["built.done-0753ad32"],
+      ["built.done-3a1759db"],
+      ["built.done-86a4b08b"],
+      ["built.done-1d869e1c"],
+      ["built.done-97b18277"],
+      ["built.done-48e6f147"],
+      ["built.done-64ded5da"],
+      ["built.done-f16910bb"]
+    ]},
+    {"on": "built.lost", "when": {"kind": "command", "text": "defence"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+      ["built.lost-e4b46700"],
+      ["built.lost-3a2ffbf0"],
+      ["built.lost-f6456ca3"],
       ["built.lost-b85988f7"],
-      ["built.lost-97e3a7e5"]
+      ["built.lost-97e3a7e5"],
+      ["built.lost-dd2fd6b5"],
+      ["built.lost-ed84d8fe"]
     ]},
-    {"on": "bought", "when": {"kind": "command"}, "priority": "normal", "cooldown": 30, "stale": 6, "group": "bought", "play": [
+    {"on": "built.lost", "when": {"kind": "command", "text": "factory"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+      ["built.lost-c8b7402e"],
+      ["built.lost-c9ddd002"],
+      ["built.lost-3a2ffbf0"],
+      ["built.lost-f6456ca3"],
+      ["built.lost-b85988f7"],
+      ["built.lost-97e3a7e5"],
+      ["built.lost-dd2fd6b5"],
+      ["built.lost-ed84d8fe"]
+    ]},
+    {"on": "built.lost", "when": {"kind": "command", "text": "radar"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+      ["built.lost-4d9619a5"],
+      ["built.lost-3d60163b"],
+      ["built.lost-3a2ffbf0"],
+      ["built.lost-f6456ca3"],
+      ["built.lost-b85988f7"],
+      ["built.lost-97e3a7e5"],
+      ["built.lost-dd2fd6b5"],
+      ["built.lost-ed84d8fe"]
+    ]},
+    {"on": "built.lost", "when": {"kind": "command"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+      ["built.lost-3a2ffbf0"],
+      ["built.lost-f6456ca3"],
+      ["built.lost-b85988f7"],
+      ["built.lost-97e3a7e5"],
+      ["built.lost-dd2fd6b5"],
+      ["built.lost-ed84d8fe"]
+    ]},
+    {"on": "bought", "when": {"kind": "command"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+      ["bought-53a5eea9"],
+      ["bought-8fb88255"],
+      ["bought-cdf9d45c"],
       ["bought-75cd2271"],
       ["bought-f0d409af"],
       ["bought-a6e0d102"],
       ["bought-7df41e27"]
     ]},
-    {"on": "nofunds", "when": {"kind": "command"}, "priority": "normal", "cooldown": 20, "stale": 3, "group": "nofunds", "play": [
+    {"on": "nofunds", "when": {"kind": "command"}, "priority": "normal", "cooldown": 45, "stale": 3, "group": "nofunds", "play": [
+      ["nofunds-98faefeb"],
+      ["nofunds-8338a861"],
+      ["nofunds-818e69ae"],
       ["nofunds-e89dca1e"],
-      ["nofunds-b62cccf2"]
+      ["nofunds-b62cccf2"],
+      ["nofunds-adcbf82f"],
+      ["nofunds-36b24572"],
+      ["nofunds-386c9f72"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "airdef"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+      ["research.ours-46efb2c7"],
+      ["research.ours-7bac9fe6"],
+      ["research.ours-5e86c42f"],
+      ["research.ours-e6c550ca"],
+      ["research.ours-991c448f"],
+      ["research.ours-eee700db"],
+      ["research.ours-b3e79e89"],
+      ["research.ours-87cb6ddb"],
       ["research.ours-3bd3ff4c"],
-      ["research.ours-262cf9bc"]
+      ["research.ours-262cf9bc"],
+      ["research.ours-391824cc"],
+      ["research.ours-266c7b64"],
+      ["research.ours-5d4ad14f"],
+      ["research.ours-90840601"],
+      ["research.ours-cfdc17fb"]
     ]},
-    {"on": "research.theirs", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "armour"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+      ["research.ours-38c4387e"],
+      ["research.ours-24c576d8"],
+      ["research.ours-0a82d627"],
+      ["research.ours-e6c550ca"],
+      ["research.ours-991c448f"],
+      ["research.ours-eee700db"],
+      ["research.ours-b3e79e89"],
+      ["research.ours-87cb6ddb"],
+      ["research.ours-3bd3ff4c"],
+      ["research.ours-262cf9bc"],
+      ["research.ours-391824cc"],
+      ["research.ours-266c7b64"],
+      ["research.ours-5d4ad14f"],
+      ["research.ours-90840601"],
+      ["research.ours-cfdc17fb"]
+    ]},
+    {"on": "research.ours", "when": {"kind": "command", "text": "builders"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+      ["research.ours-cf3ab222"],
+      ["research.ours-79091c33"],
+      ["research.ours-e6c550ca"],
+      ["research.ours-991c448f"],
+      ["research.ours-eee700db"],
+      ["research.ours-b3e79e89"],
+      ["research.ours-87cb6ddb"],
+      ["research.ours-3bd3ff4c"],
+      ["research.ours-262cf9bc"],
+      ["research.ours-391824cc"],
+      ["research.ours-266c7b64"],
+      ["research.ours-5d4ad14f"],
+      ["research.ours-90840601"],
+      ["research.ours-cfdc17fb"]
+    ]},
+    {"on": "research.ours", "when": {"kind": "command", "text": "economy"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+      ["research.ours-acf736e4"],
+      ["research.ours-bf6fb543"],
+      ["research.ours-8aacfd89"],
+      ["research.ours-e6c550ca"],
+      ["research.ours-991c448f"],
+      ["research.ours-eee700db"],
+      ["research.ours-b3e79e89"],
+      ["research.ours-87cb6ddb"],
+      ["research.ours-3bd3ff4c"],
+      ["research.ours-262cf9bc"],
+      ["research.ours-391824cc"],
+      ["research.ours-266c7b64"],
+      ["research.ours-5d4ad14f"],
+      ["research.ours-90840601"],
+      ["research.ours-cfdc17fb"]
+    ]},
+    {"on": "research.ours", "when": {"kind": "command", "text": "sensor"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+      ["research.ours-709ea774"],
+      ["research.ours-83c09750"],
+      ["research.ours-e6c550ca"],
+      ["research.ours-991c448f"],
+      ["research.ours-eee700db"],
+      ["research.ours-b3e79e89"],
+      ["research.ours-87cb6ddb"],
+      ["research.ours-3bd3ff4c"],
+      ["research.ours-262cf9bc"],
+      ["research.ours-391824cc"],
+      ["research.ours-266c7b64"],
+      ["research.ours-5d4ad14f"],
+      ["research.ours-90840601"],
+      ["research.ours-cfdc17fb"]
+    ]},
+    {"on": "research.ours", "when": {"kind": "command", "text": "weapon"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+      ["research.ours-f95b4ccc"],
+      ["research.ours-12614ce4"],
+      ["research.ours-e2a84cfa"],
+      ["research.ours-e6c550ca"],
+      ["research.ours-991c448f"],
+      ["research.ours-eee700db"],
+      ["research.ours-b3e79e89"],
+      ["research.ours-87cb6ddb"],
+      ["research.ours-3bd3ff4c"],
+      ["research.ours-262cf9bc"],
+      ["research.ours-391824cc"],
+      ["research.ours-266c7b64"],
+      ["research.ours-5d4ad14f"],
+      ["research.ours-90840601"],
+      ["research.ours-cfdc17fb"]
+    ]},
+    {"on": "research.ours", "when": {"kind": "command"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+      ["research.ours-e6c550ca"],
+      ["research.ours-991c448f"],
+      ["research.ours-eee700db"],
+      ["research.ours-b3e79e89"],
+      ["research.ours-87cb6ddb"],
+      ["research.ours-3bd3ff4c"],
+      ["research.ours-262cf9bc"],
+      ["research.ours-391824cc"],
+      ["research.ours-266c7b64"],
+      ["research.ours-5d4ad14f"],
+      ["research.ours-90840601"],
+      ["research.ours-cfdc17fb"]
+    ]},
+    {"on": "research.theirs", "when": {"kind": "command", "text": "airdef"}, "priority": "normal", "after": 2, "cooldown": 300, "stale": 8, "group": "research.theirs", "play": [
+      ["research.theirs-1c484889"],
+      ["research.theirs-6212f95d"],
+      ["research.theirs-facdab13"],
+      ["research.theirs-9da60ebb"],
+      ["research.theirs-a42c9bd3"],
       ["research.theirs-c1d2eefe"],
       ["research.theirs-7e78ad9c"]
     ]},
-    {"on": "base.attack", "when": {"kind": "command"}, "priority": "normal", "cooldown": 45, "stale": 5, "group": "base.attack", "play": [
+    {"on": "research.theirs", "when": {"kind": "command", "text": "sensor"}, "priority": "normal", "after": 2, "cooldown": 300, "stale": 8, "group": "research.theirs", "play": [
+      ["research.theirs-bf11ee84"],
+      ["research.theirs-facdab13"],
+      ["research.theirs-9da60ebb"],
+      ["research.theirs-a42c9bd3"],
+      ["research.theirs-c1d2eefe"],
+      ["research.theirs-7e78ad9c"]
+    ]},
+    {"on": "research.theirs", "when": {"kind": "command", "text": "weapon"}, "priority": "normal", "after": 2, "cooldown": 300, "stale": 8, "group": "research.theirs", "play": [
+      ["research.theirs-b592418c"],
+      ["research.theirs-179f2395"],
+      ["research.theirs-facdab13"],
+      ["research.theirs-9da60ebb"],
+      ["research.theirs-a42c9bd3"],
+      ["research.theirs-c1d2eefe"],
+      ["research.theirs-7e78ad9c"]
+    ]},
+    {"on": "research.theirs", "when": {"kind": "command"}, "priority": "normal", "after": 2, "cooldown": 300, "stale": 8, "group": "research.theirs", "play": [
+      ["research.theirs-facdab13"],
+      ["research.theirs-9da60ebb"],
+      ["research.theirs-a42c9bd3"],
+      ["research.theirs-c1d2eefe"],
+      ["research.theirs-7e78ad9c"]
+    ]},
+    {"on": "base.attack", "when": {"kind": "command"}, "priority": "normal", "cooldown": 60, "stale": 5, "group": "base.attack", "play": [
+      ["base.attack-70e06b96"],
+      ["base.attack-012079b8"],
+      ["base.attack-97fb81bf"],
       ["base.attack-2df83a9b"],
       ["base.attack-0e2d0e07"]
     ]},
     {"on": "taunt.start", "when": {"kind": "command"}, "priority": "normal", "after": 25, "stale": 60, "play": [
       ["taunt.start-cd16327b"],
       ["taunt.start-16be28b6"],
-      ["taunt.start-ed3e9a58"]
+      ["taunt.start-ed3e9a58"],
+      ["taunt.start-66940013"],
+      ["taunt.start-18043454"],
+      ["taunt.start-58ceecd4"]
     ]},
     {"on": "taunt.win", "when": {"kind": "command"}, "priority": "normal", "after": 20, "cooldown": 400, "group": "taunt", "stale": 40, "play": [
       ["taunt.win-38634afa"],
       ["taunt.win-27da78a6"],
       ["taunt.win-10853d4a"],
-      ["taunt.win-6668ebcc"]
+      ["taunt.win-6668ebcc"],
+      ["taunt.win-47dd1515"],
+      ["taunt.win-d9111e31"],
+      ["taunt.win-e8c28c2e"]
     ]},
     {"on": "taunt.lose", "when": {"kind": "command"}, "priority": "normal", "after": 20, "cooldown": 400, "group": "taunt", "stale": 40, "play": [
       ["taunt.lose-cdd8e9a1"],
       ["taunt.lose-b555391b"],
       ["taunt.lose-d196afd1"],
-      ["taunt.lose-94c0a340"]
+      ["taunt.lose-94c0a340"],
+      ["taunt.lose-69575665"],
+      ["taunt.lose-3f2f2e7c"],
+      ["taunt.lose-5688703b"]
     ]},
-    {"on": "taunt.super", "when": {"kind": "command"}, "priority": "normal", "after": 8, "stale": 20, "play": [
+    {"on": "taunt.super", "when": {"kind": "command"}, "priority": "normal", "after": 8, "cooldown": 300, "stale": 20, "group": "taunt.super", "play": [
       ["taunt.super-c1c963c6"],
       ["taunt.super-e9953bfb"]
     ]},
     {"on": "taunt.end", "when": {"kind": "command"}, "priority": "normal", "after": 6, "stale": 30, "play": [
       ["taunt.end-6f68a3c0"],
       ["taunt.end-698cecaa"]
+    ]},
+    {"on": "bought", "when": {"kind": "vehicle", "text": "gun"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+      ["bought-7d33a4da"],
+      ["bought-66ae1ccd"],
+      ["bought-baf0869f"],
+      ["bought-64bf4fbb"]
+    ]},
+    {"on": "bought", "when": {"kind": "vehicle", "text": "sam"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+      ["bought-e2047eda"],
+      ["bought-4082a3e4"],
+      ["bought-baf0869f"],
+      ["bought-64bf4fbb"]
+    ]},
+    {"on": "bought", "when": {"kind": "vehicle", "text": "tank"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+      ["bought-a9ea33a7"],
+      ["bought-98be675b"],
+      ["bought-434485fc"],
+      ["bought-baf0869f"],
+      ["bought-64bf4fbb"]
+    ]},
+    {"on": "bought", "when": {"kind": "vehicle", "text": "truck"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+      ["bought-b9ef301d"],
+      ["bought-b8869e7e"],
+      ["bought-baf0869f"],
+      ["bought-64bf4fbb"]
+    ]},
+    {"on": "bought", "when": {"kind": "vehicle"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+      ["bought-baf0869f"],
+      ["bought-64bf4fbb"]
+    ]},
+    {"on": "bought", "when": {"kind": "ship"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+      ["bought-801e0b9a"],
+      ["bought-1a91716c"]
+    ]},
+    {"on": "bought", "when": {"kind": "aircraft", "text": "heli"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+      ["bought-6e18f069"],
+      ["bought-014323e4"]
+    ]},
+    {"on": "bought", "when": {"kind": "aircraft", "text": "jet"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+      ["bought-1fcd246c"],
+      ["bought-4341e79c"],
+      ["bought-014323e4"]
+    ]},
+    {"on": "bought", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+      ["bought-014323e4"]
+    ]},
+    {"on": "research.ours.super", "when": {"kind": "command"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["research.ours.super-f6f18965"],
+      ["research.ours.super-f9aa19ea"]
+    ]},
+    {"on": "research.theirs.super", "when": {"kind": "command"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["research.theirs.super-4778e2e4"],
+      ["research.theirs.super-47051b9a"]
+    ]},
+    {"on": "base.attack", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 60, "stale": 5, "group": "base.attack", "play": [
+      ["base.attack-1ac827d4"],
+      ["base.attack-9e5a9e8f"],
+      ["base.attack-eb3cc988"],
+      ["base.attack-a08b087c"],
+      ["base.attack-b7fd6355"]
+    ]},
+    {"on": "report.winning", "when": {"kind": "command"}, "priority": "chatter", "cooldown": 420, "group": "report", "stale": 10, "play": [
+      ["report.winning-c9010ae3"],
+      ["report.winning-8c962c3f"],
+      ["report.winning-de511459"],
+      ["report.winning-907cb9bb"]
+    ]},
+    {"on": "report.losing", "when": {"kind": "command"}, "priority": "chatter", "cooldown": 420, "group": "report", "stale": 10, "play": [
+      ["report.losing-80b24d47"],
+      ["report.losing-3fec0235"],
+      ["report.losing-5aaff6f2"],
+      ["report.losing-f5411b59"]
+    ]},
+    {"on": "report.even", "when": {"kind": "command"}, "priority": "chatter", "cooldown": 420, "group": "report", "stale": 10, "play": [
+      ["report.even-2cba85ce"],
+      ["report.even-013aac17"],
+      ["report.even-cc90b32e"]
     ]}
   ]
 }

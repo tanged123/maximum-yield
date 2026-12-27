@@ -52,6 +52,7 @@ namespace ModpackBalance
         internal readonly Dictionary<string, float> WeaponRadarCrossSection;
         internal readonly Dictionary<string, float> WeaponPierce;
         internal readonly Dictionary<string, float> WeaponBlast;
+        internal readonly Dictionary<string, float> WeaponRange;
         internal readonly Dictionary<string, float> ShipPrice;
         internal readonly Dictionary<string, float> GroundPrice;
         internal readonly Dictionary<string, Armour> ShipArmour = new Dictionary<string, Armour>();
@@ -82,6 +83,7 @@ namespace ModpackBalance
         internal readonly bool SubmarinesAiOnly;
 
         internal readonly bool HideDuplicates;
+        internal readonly bool HideUnused;
         internal readonly bool LimitByTier;
         internal readonly bool LimitByNation;
         internal readonly bool LimitQuantities;
@@ -92,7 +94,7 @@ namespace ModpackBalance
         /// <summary>
         /// The settings version that last changed a default rule (<see cref="AircraftRule.Before"/>) and a default
         /// number (<see cref="Change.Before"/>). To change one, set its Before and the version here to CurrentVersion + 1.
-        /// ChosenChanged is the version that last added to the chosen weapons (<see cref="Arsenal.ChosenAdded"/>).
+        /// ChosenChanged is the version that last added to the chosen weapons (<see cref="UnitTables.ChosenAdded"/>).
         /// </summary>
         private const int RulesChanged = 8;
         private const int NumbersChanged = 9;
@@ -111,10 +113,10 @@ namespace ModpackBalance
             bool oldChosen = version.Value < ChosenChanged;
             version.Value = CurrentVersion;
 
-            RadarCrossSection = Read(config, enabled, oldNumbers, "Radar Cross Section", BalanceTable.RadarCrossSection,
+            RadarCrossSection = Read(config, enabled, oldNumbers, "Radar Cross Section", UnitTables.RadarCrossSection,
                 "Radar cross section without weapons. Halving the detection range takes a 16 times smaller number.");
-            AircraftPrice = Read(config, enabled, oldNumbers, "Aircraft Price", BalanceTable.AircraftPrice, "Price in millions.");
-            AircraftRank = Read(config, enabled, oldNumbers, "Aircraft Rank", BalanceTable.AircraftRank, "Rank a player needs, 0 to 7.");
+            AircraftPrice = Read(config, enabled, oldNumbers, "Aircraft Price", UnitTables.AircraftPrice, "Price in millions.");
+            AircraftRank = Read(config, enabled, oldNumbers, "Aircraft Rank", UnitTables.AircraftRank, "Rank a player needs, 0 to 7.");
             RankSeven = enabled & config.Bind("Ranks", "Add Rank 7", true,
                 "Adds a rank above the game's 6 ranks for the superplanes. Off: they need rank 6.").Value;
             RankSevenScore = config.Bind("Ranks", "Rank 7 Score", 360f,
@@ -127,16 +129,17 @@ namespace ModpackBalance
                 "Radar cross section in flight. Smaller is seen later.");
             WeaponPierce = Read(config, enabled, oldNumbers, "Weapon Pierce Damage", BalanceTable.WeaponPierce, "Damage against armour on a direct hit.");
             WeaponBlast = Read(config, enabled, oldNumbers, "Weapon Blast Yield", BalanceTable.WeaponBlast, "Explosive in the warhead, in kilograms.");
+            WeaponRange = Read(config, enabled, oldNumbers, "Weapon Range", BalanceTable.WeaponRange, "How far away it may be fired, in km.");
             RackRadar = enabled & config.Bind("Radar Cross Section Of Racks", "Lower Ka-50 Racks", true,
                 "The Ka-50's weapon racks add as much radar cross section as the game's own racks of the same kind. Off: the mod's higher numbers.").Value;
             RateBombs = enabled & config.Bind("Weapon Ratings", "Rate Unrated Bombs", true,
                 "Marks the 500 lb JDAM as good against surface units, like the larger ones. Its mod left that out, so AI pilots saw no use for it.").Value;
-            ShipPrice = Read(config, enabled, oldNumbers, "Ship Price", BalanceTable.ShipPrice, "Price in millions.");
-            GroundPrice = Read(config, enabled, oldNumbers, "Ground Unit Price", BalanceTable.GroundPrice, "Price in millions. It sets the kill reward and the AI's interest.");
+            ShipPrice = Read(config, enabled, oldNumbers, "Ship Price", UnitTables.ShipPrice, "Price in millions.");
+            GroundPrice = Read(config, enabled, oldNumbers, "Ground Unit Price", UnitTables.GroundPrice, "Price in millions. It sets the kill reward and the AI's interest.");
 
-            foreach (ShipChange ship in BalanceTable.ShipArmour)
+            foreach (ShipChange ship in UnitTables.ShipArmour)
             {
-                string text = config.Bind("Ship Armour", ship.Name, ship.Armour,
+                string text = config.Bind("Ship Armour", OldSettingsNames.OfNumber(ship.Key, ship.Name), ship.Armour,
                     "Hull armour as pierce/blast/tier/toughness. The author's values are 300/300/5/30. Leave empty to keep them.").Value;
                 if (!enabled || string.IsNullOrWhiteSpace(text)) continue;
                 if (Armour.TryParse(text, out Armour armour)) ShipArmour[ship.Key] = armour;
@@ -189,6 +192,8 @@ namespace ModpackBalance
 
             HideDuplicates = enabled & config.Bind("Loadouts", "Hide Duplicate Weapons", true,
                 "Lists a weapon once per station when mods have added it several times under the same name and quantity.").Value;
+            HideUnused = enabled & config.Bind("Loadouts", "Hide Unused Weapons", true,
+                "Leaves missiles and bombs that nothing in the pack can carry out of the encyclopedia.").Value;
             LimitByTier = enabled & config.Bind("Loadouts", "Limit Weapons By Tier", true,
                 "Keeps modded super weapons for bombers and superplanes, and limits the price of modded weapons on weaker aircraft. The game's own weapons always stay.").Value;
             LimitByNation = enabled & config.Bind("Loadouts", "Limit Weapons By Nation", true,
@@ -199,17 +204,18 @@ namespace ModpackBalance
                 "Real jets only carry the modded weapons listed for them under Chosen Weapons. Off, the limits by tier and nation apply to them.").Value;
             AlwaysAllow = Names(config.Bind("Loadouts", "Always Allow", "",
                     "Modded weapons that every limit leaves alone, by their name in the hangar, separated by commas. Example: ASN4G, PL-17E").Value);
-            foreach (AircraftRule aircraft in Arsenal.Aircraft)
+            foreach (AircraftRule aircraft in UnitTables.Aircraft)
             {
-                ConfigEntry<string> entry = config.Bind("Weapon Rules", aircraft.Name, aircraft.Text,
+                string setting = OldSettingsNames.OfRule(aircraft.Key, aircraft.Name);
+                ConfigEntry<string> entry = config.Bind("Weapon Rules", setting, aircraft.Text,
                     $"Tier; nations. Tiers: {string.Join(", ", Enum.GetNames(typeof(Tier)))}. Nations: {string.Join(", ", Enum.GetNames(typeof(Nation)).Where(n => n != "None"))}.");
                 if (oldRules && aircraft.Before != null && entry.Value == aircraft.Before) entry.Value = aircraft.Text;
                 string text = entry.Value;
-                if (Arsenal.Chosen.TryGetValue(aircraft.Key, out string weapons))
+                if (UnitTables.Chosen.TryGetValue(aircraft.Key, out string weapons))
                 {
                     string before = weapons;
-                    if (Arsenal.ChosenAdded.TryGetValue(aircraft.Key, out string more)) weapons += ", " + more;
-                    ConfigEntry<string> list = config.Bind("Chosen Weapons", aircraft.Name, weapons,
+                    if (UnitTables.ChosenAdded.TryGetValue(aircraft.Key, out string more)) weapons += ", " + more;
+                    ConfigEntry<string> list = config.Bind("Chosen Weapons", setting, weapons,
                         "The modded missiles and bombs this jet can select, by their name in the hangar. Empty: the limits by tier and nation apply.");
                     if (oldChosen && list.Value == before) list.Value = weapons;
                     HashSet<string> names = Names(list.Value);
@@ -227,7 +233,7 @@ namespace ModpackBalance
             foreach (Change change in changes)
             {
                 string shipped = change.Shipped.ToString("0.######", CultureInfo.InvariantCulture);
-                ConfigEntry<float> entry = config.Bind(section, change.Name, change.Value,
+                ConfigEntry<float> entry = config.Bind(section, OldSettingsNames.OfNumber(change.Key, change.Name), change.Value,
                     $"{meaning} The author's value is {shipped}. Set to -1 to keep it.");
                 if (oldNumbers && change.Before.HasValue && entry.Value == change.Before.Value) entry.Value = change.Value;
                 float value = entry.Value;

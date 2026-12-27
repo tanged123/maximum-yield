@@ -23,9 +23,10 @@ LINES = 'laid'
 SMOOTH = True
 BLUR = 11          # pixels: how soft the edges of the mod's camouflage are
 
+# plain: its patches already have crisp edges, so its stains are evened out instead of drawn sharp
 GREY = dict(grime=(.13, .135, .15), ink=(.78, .79, .80), plates=.05, dirt=.8)
-WHITE = dict(grime=(.20, .20, .19), ink=(.16, .17, .19), plates=.035, dirt=.8)
-BLACK = dict(grime=(.02, .02, .025), ink=(.55, .55, .56), plates=.06, dirt=.6)
+WHITE = dict(plain=True, grime=(.20, .20, .19), ink=(.16, .17, .19), plates=.035, dirt=.8)
+BLACK = dict(plain=True, grime=(.02, .02, .025), ink=(.55, .55, .56), plates=.06, dirt=.6)
 LIVERIES = {
     'osea': ('00_color.png', GREY),
     'erusea': ('01_color.png', WHITE),
@@ -34,7 +35,7 @@ LIVERIES = {
     'spare': ('04_color.png', GREY),
     'strider': ('05_color.png', GREY),
     'scarface': ('06_color.png', WHITE),
-    'wardog': ('08_color.png', GREY),
+    'wardog': ('08_color.png', dict(GREY, plain=True)),
     'razgriz': ('09_color.png', BLACK),
 }
 

@@ -37,15 +37,17 @@ internal static class Patches
     /// <summary>The game gives a standing aircraft up after 30 seconds. The log line comes just before that.</summary>
     private const float ReportStuckAfter = 25f;
 
-    /// <summary>What an aircraft last touched, for the log.</summary>
-    private static Collider lastTouched;
+    /// <summary>The last collision of any aircraft, for the log: whose it was, the part of it, and what that hit.</summary>
+    private static Unit lastBumped;
+    private static Collider lastPart, lastTouched;
 
     internal static void Install(Harmony harmony)
     {
         Patch(typeof(AIPilotTaxiState), "FixedUpdateState", null, nameof(AfterTaxi));
         Patch(typeof(AIPilotTaxiState), "CheckObstacles", nameof(BeforeCheckObstacles), null);
         Patch(typeof(AIPilotTaxiState), "Taxi_OnTakeDamage", nameof(BeforeTaxiDamage), null);
-        Patch(typeof(AIPilotTakeoffState), "FixedUpdateState", nameof(BeforeTakeoff), null);
+        Patch(typeof(AIPilotTakeoffState), "FixedUpdateState", nameof(BeforeTakeoff), nameof(AfterTakeoff));
+        Patch(typeof(Aircraft), nameof(Aircraft.FilterInputs), nameof(BeforeFilterInputs), null);
         Patch(typeof(AIPilotTakeoffState), "Takeoff_OnTakeDamage", nameof(BeforeTakeoffDamage), null);
         Patch(typeof(AIHeloTakeoffState), "FixedUpdateState", nameof(BeforeHelicopterTakeoff), null);
         Patch(typeof(AIHeloTakeoffState), "Takeoff_OnTakeDamage", nameof(BeforeHelicopterDamage), null);
@@ -117,7 +119,12 @@ internal static class Patches
 
     private static void AfterPhysicsChange(Aircraft __instance) => HangarExit.AfterPhysicsChange(__instance);
 
-    private static void BeforeCollision(Collision collision) => lastTouched = collision.collider;
+    private static void BeforeCollision(AeroPart __instance, Collision collision)
+    {
+        lastBumped = __instance.parentUnit;
+        lastPart = collision.thisCollider;
+        lastTouched = collision.collider;
+    }
 
     /// <summary>
     /// The game's pilots leave a taxiing aircraft at the first damage of any kind, even a scrape or a splinter from far
@@ -142,6 +149,7 @@ internal static class Patches
         if (!Plugin.IsOn) return true;
         bool carriesOn = !__0.detached && __0.hitPoints >= SoundHull;
         Report(__0, ___aircraft, "taking off", carriesOn);
+        if (__0.impactDamage > 0f && ___aircraft.pilots?.Length > 0 && ___aircraft.pilots[0].currentState is AIPilotTakeoffState) TakeoffPitch.AfterBump(___aircraft);
         return !carriesOn;
     }
 
@@ -151,10 +159,11 @@ internal static class Patches
 
     private static void Report(UnitPart.OnApplyDamage damage, Aircraft aircraft, string doing, bool carriesOn)
     {
-        string cause = damage.impactDamage > 0f && lastTouched != null ? $"impact {damage.impactDamage:0.#} on {lastTouched.name}" : $"impact {damage.impactDamage:0.#}";
+        string cause = $"impact {damage.impactDamage:0.#}";
+        if (damage.impactDamage > 0f && lastBumped == aircraft && lastPart != null && lastTouched != null) cause += $" of {lastPart.name} on {lastTouched.name}";
         Plugin.Log.LogInfo($"{aircraft.unitName} was damaged while {doing} and {(carriesOn ? "carries on" : "is given up")}: "
             + $"{cause}, pierce {damage.pierceDamage:0.#}, blast {damage.blastDamage:0.#}, fire {damage.fireDamage:0.#}, "
-            + $"{damage.hitPoints:0} hit points left, {aircraft.speed:0} m/s");
+            + $"{damage.hitPoints:0} hit points left, {aircraft.speed:0} m/s{TakeoffPitch.Describe(aircraft)}");
     }
 
     /// <summary>
@@ -171,7 +180,10 @@ internal static class Patches
     /// <summary>Holds an aircraft at the start of its runway until it may go.</summary>
     private static bool BeforeTakeoff(Pilot pilot, Airbase ___airbase, ref float ___stuckTimer)
     {
-        if (!Plugin.IsOn || pilot.aircraft == null || pilot.aircraft.radarAlt > 1f) return true;
+        if (!Plugin.IsOn || pilot.aircraft == null) return true;
+        // On a ship the deck ends long before a tail matters, and a ramp raises the nose by itself.
+        if (___airbase != null && !___airbase.AttachedAirbase) TakeoffPitch.Begin(pilot.aircraft);
+        if (pilot.aircraft.radarAlt > 1f) return true;
         Mover mover = Tower.For(___airbase)?.Direct(pilot.aircraft);
         if (mover == null || mover.Phase != Phase.TakingOff || mover.MayRoll) return true;
         ControlInputs inputs = pilot.aircraft.GetInputs();
@@ -180,6 +192,10 @@ internal static class Patches
         ___stuckTimer = 0f;
         return false;
     }
+
+    private static void AfterTakeoff() => TakeoffPitch.End();
+
+    private static void BeforeFilterInputs(Aircraft __instance) => TakeoffPitch.Limit(__instance);
 
     /// <summary>
     /// A pilot in combat takes an aircraft that stands on the ground for a wreck, and leaves within five seconds. The

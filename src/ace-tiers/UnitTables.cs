@@ -1,0 +1,17 @@
+// Written by tools/units/build.py from the records in units/. Do not edit: change the record and run it again.
+using System.Collections.Generic;
+
+namespace AceTiers
+{
+    /// <summary>What Ace Tiers knows about single units. units/README.md says what each field of a record means.</summary>
+    internal static class UnitTables
+    {
+        /// <summary>The aircraft of aces by tier, as the settings file lists them.</summary>
+        internal static readonly string[] Jets =
+        {
+            "Aryx_LightFighter1, JF17_Thunder, MiG21K, F4E_Phantom, mig29_Fulcrum, mig29smt_Fulcrum, Fighter1, Aryx_F16M_KingViper, F16XL, F15C_Eagle, 1509_palafighter1, RafaleM_AC8, Su33_FlankerD",
+            "F15E_StrikeEagle, F15EX_MTD, Su35S, MiG31B, PALA_KR44_Revenant, SmallFighter1, JP_FS20_CTOL, P_Trisurface1, Su57_Felon, Multirole1, JP_KR67_B, JP_KR67_X2, Aryx_F22E_StrikeRaptor, AC7_YF23_BlackWidowII, F35A_Vector2080, J20_NativeMinimum, Eroge_J36_Yulong, Aryx_Interceptor1, ASFX_ShindenII, Su34_Fullback",
+            "CFA44_Nosferatu, X02S_StrikeWyvern, ADA01B_Adler, ADF01_FALKEN, XFA27_Scarface, ADFX02_Morgan, ADF11F_Raven, XFA33B_Fenrir",
+        };
+    }
+}

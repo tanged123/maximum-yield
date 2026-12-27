@@ -72,6 +72,40 @@ One("a warning cuts in and the cut exchange ends", "{\"on\": \"x\", \"priority\"
 One("too late", "{\"on\": \"x\", \"play\": [[\"a\", \"b\", \"c\"]]}, {\"on\": \"y\", \"stale\": 3, \"play\": [[\"d\"]]}", "a b c", (1, E("x")), (2, E("y")));
 One("background talk needs quiet", "{\"on\": \"x\", \"play\": [[\"a\"]]}, {\"on\": \"y\", \"priority\": \"chatter\", \"play\": [[\"b\"]]}", "a b",
     (1, E("x")), (4, E("y")), (20, E("y")));
+
+// Lines come like cards from a shuffled deck, which the next mission and the next session go on with.
+Script deck = Make("{\"on\": \"x\", \"play\": [[\"a\"], [\"b\"], [\"c\"], [\"d\"], [\"e\"], [\"f\"]]}");
+// The line before counts as over at the first call, and the next comes after a breath.
+string Spoken(Director director, float now) => (director.Next(now, false) ?? director.Next(now + 1f, false)).Value.Line.Id;
+for (int seed = 1; seed <= 20; seed++)
+{
+    var played = new List<string>();
+    string[] kept = Array.Empty<string>();
+    for (int session = 0; session < 6; session++) // two lines each, so three sessions are a round
+    {
+        var director = new Director(seed + session);
+        director.Remember(kept);
+        director.Start(new[] { deck });
+        for (int i = 0; i < 2; i++)
+        {
+            director.Raise(E("x"), i * 10f);
+            played.Add(Spoken(director, i * 10f + 1f));
+        }
+        kept = director.Heard.ToArray();
+    }
+    Is("every line once in a round", played.Take(6).Distinct().Count() + " " + played.Skip(6).Distinct().Count(), "6 6");
+
+    var one = new Director(seed);
+    one.Start(new[] { deck });
+    string before = null;
+    for (int i = 0; i < 60; i++)
+    {
+        one.Raise(E("x"), i * 10f);
+        string now = Spoken(one, i * 10f + 1f);
+        if (now == before) Is("the same line twice in a row", now, "another");
+        before = now;
+    }
+}
 One("a unit keeps its voice, a second role gets another", "{\"on\": \"x\", \"play\": [[\"p\", \"t\", \"p\"]]}", "pv1 tv2 pv1", (1, E("x", voice: 4)));
 
 string calls = Run(new[] { Make("{\"on\": \"x\", \"play\": [[\"a\"], [\"b\"], [\"c\"], [\"d\"]]}") }, Enumerable.Range(0, 10).Select(i => (i * 5f, E("x"))).ToArray());

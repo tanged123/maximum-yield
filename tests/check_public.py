@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # Files that aren't text and were looked at before they were added.
 BINARIES = [r"src/ace-tiers/squadrons/[^/]+/[\w-]+\.png",
             r"src/courier-fixes/(?:gear|engine|skin)\.bin", r"src/fast-start/fonts/[\w-]+\.ttf",
-            r"src/undertow-models/small\.bin", r"tools/mission-maps/\w+-\w+\.ttf"]
+            r"src/(?:undertow-models|looks/undertow)/small\.bin", r"tools/mission-maps/\w+-\w+\.ttf",
+            r"src/vanilla-markers/symbols/symbols\.png"]
 FORBIDDEN = {
     "a path on somebody's PC": r"[a-z]:[\\/]+users[\\/]|/home/\w|/mnt/|\\appdata\\local\\",
     "a password or key": r"(?:password|api[_ ]?key|auth[_ ]?token)[ \t]*[=:][ \t]*[^\s\"']|gh[pousr]_\w{30}",

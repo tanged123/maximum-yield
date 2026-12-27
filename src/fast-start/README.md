@@ -8,6 +8,7 @@ seconds to the main menu without it, 85 with it, and 69 with [Lean Memory](../le
 | --- | --- |
 | `TypeLookup` | Harmony's `AccessTools.TypeByName` lists every type of every loaded mod on each call |
 | `NativeSha256` | Mods check their embedded packs with .NET's own SHA-256; Windows' version is many times faster |
+| `FileHashes` | Mods check files of up to 450 MB with SHA-256 at every start (Gunmageddon's converted pack, the Eroge weapon pack twice for the J-20), and the J-20 reads one of 283 MB into memory whole for it. Now those that were checked at the last start (`BepInEx/cache/FastStart/checked-files.txt`) are checked in the background, each once per start, and never held whole |
 | `ConfigSaves` | BepInEx rewrites a mod's whole settings file for each new setting; now once per plugin |
 | `OverwatchPreload` | Overwatch reads its list of 165,000 recordings; now in the background from the moment it loads |
 | `EmbeddedPacks` | Mods unpack large gzip files from inside their DLL while the game waits; now in the background as soon as the mod is loaded, for any mod |

@@ -93,8 +93,8 @@ def frame(n,f=(0,0,1)):
     n=unit(n); f=np.asarray(f,float); f=unit(f-n*(f@n)); return f,np.cross(n,f),n
 def build(d,xs):
     K=Kit(d,xs); s=K.skin; k={'centurion':1.,'praetor':1.5}[d]; root={'centurion':'/Centurion/','praetor':'/Praetor/'}[d]
-    at={'centurion':dict(chin=16.45,cheek=11.7,probe=16.6,mws=12.7,spine=[7.4,-3.2,-9.],belly=[10.4,-1.,-9.8],tailz=-15.2,flare=-13.4,cy=-.6),
-        'praetor':dict(chin=30.8,cheek=24.3,probe=31.1,mws=25.8,spine=[21.,-6.,-14.],belly=[19.,8.,-16.5],tailz=-22.6,flare=-24.,cy=-.8)}[d]
+    at={'centurion':dict(chin=16.45,cheek=11.7,probe=16.6,mws=12.7,tailz=-15.2,flare=-13.4,cy=-.6),
+        'praetor':dict(chin=30.8,cheek=24.3,probe=31.1,mws=25.8,tailz=-22.6,flare=-24.,cy=-.8)}[d]
     F=np.array([0,0,1.])
     def put(h,fn):
         if h is None: print('no skin there'); return
@@ -124,22 +124,7 @@ def build(d,xs):
             for i in range(9):
                 for j in range(5): K.add(h,box(p+f*(i-4)*.1*k+s_*(j-2)*.094*k+n*.018*k,f,s_,n,.078*k,.072*k,.01*k,.1),'grey',centre=p-n*.1,flat=True)
         for i in(0,1): put(s.side(at['flare']-i*1.15*k,-30,at['cy'],sd),flare)
-        # vortex generators in rows on the wings, where the outer sections slide inside and not over
-        for i in range(26 if d=='praetor' else 20):
-            x=np.linspace(*((5.2,18.6) if d=='centurion' else (6.,34.)),26 if d=='praetor' else 20)[i]; fr=s_fr(s,sd*x)
-            if fr is None: continue
-            h=s.hit((sd*x,30,fr),(0,-1,0))
-            if h and ('wing_root' in h[2] or 'wing_outer' in h[2]) and h[1][1]>.6:
-                f,sv,n=frame(h[1]); a=np.radians(16*(1 if i%2 else -1)); f=f*np.cos(a)+sv*np.sin(a); sv=np.cross(n,f); K.add(h[2],fin(h[0]+f*.1*k,f,sv,n,.20*k,.075*k,.8,.55,.07),'skin' if 0 else 'grey')
-        # vanes on the engine cowls
-    for z in at['spine']: put(s.hit((.8*k,40,z),(0,-1,0)),lambda p,f,s_,n,h: K.add(h,fin(p+f*.2*k,f,s_,n,.42*k,.36*k,.55,.55,.11)))
-    for z in at['belly']: put(s.hit((1.95*k,-40,z),(0,1,0)),lambda p,f,s_,n,h: K.add(h,fin(p+f*.2*k,f,s_,n,.40*k,.34*k,.6,.55,.11)))
     engines(K,d,k); return K.done()
-_FR={}
-def s_fr(s,x):
-    """a fifth of the way back on the wing at this span"""
-    z=[q for q in np.arange(14,-8,-.12) if (h:=s.hit((x,30,q),(0,-1,0))) and re.search('wing_(root|outer)_.$',h[2])]
-    return max(z)-.17*(max(z)-min(z)) if len(z)>8 else None
 def engines(K,d,k):
     for x in K.xs:
         n=x['path'].split('/')[-1]

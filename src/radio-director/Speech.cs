@@ -26,6 +26,7 @@ internal static class Speech
     private static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
     private static AudioSource source;
     private static float until;
+    private static float saved = float.NegativeInfinity; // when the list of heard lines was last written
     private static int loading; // changes with every mission, so that an old load stops
 
     /// <summary>Reads every pack. One that is broken is left out, with a line in the log that says why.</summary>
@@ -51,6 +52,26 @@ internal static class Speech
         Plugin.Log.LogInfo($"{packs.Count} packs: {string.Join(", ", packs.Select(p => p.Mission ?? Path.GetFileName(p.Folder)))}");
     }
 
+    private static string HeardFile => Path.Combine(BepInEx.Paths.CachePath, "tanged123.radiodirector.heard.txt");
+
+    /// <summary>What was heard in earlier sessions, so that a new one doesn't begin with the same lines.</summary>
+    internal static void ReadHeard()
+    {
+        try { if (File.Exists(HeardFile)) Director.Remember(File.ReadAllLines(HeardFile)); }
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Plugin.Log.LogInfo($"No list of heard lines: {e.Message}"); }
+    }
+
+    private static void SaveHeard()
+    {
+        saved = Clock;
+        try
+        {
+            Directory.CreateDirectory(BepInEx.Paths.CachePath);
+            File.WriteAllLines(HeardFile, Director.Heard);
+        }
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Plugin.Log.LogInfo($"The heard lines can't be kept: {e.Message}"); }
+    }
+
     /// <summary>A mission starts: its scripts listen from now on, and their recordings load.</summary>
     internal static void Begin(MonoBehaviour host, string mission)
     {
@@ -65,6 +86,7 @@ internal static class Speech
 
     internal static void End()
     {
+        if (On) SaveHeard();
         On = false;
         loading++;
         until = 0f;
@@ -145,7 +167,9 @@ internal static class Speech
         source.Stop();
         string file = Path.Combine(cue.Script.Folder, cue.Script.Recording(cue.Line, cue.Voice));
         float seconds = ReadingTime(cue.Line.Say);
-        if (clips.TryGetValue(file, out AudioClip clip) && clip)
+        bool heard = clips.TryGetValue(file, out AudioClip clip) && clip;
+        Plugin.Log.LogInfo($"{cue.Caller ?? cue.Speaker.Name}: {cue.Line.Say}{(heard ? "" : " (text only)")}");
+        if (heard)
         {
             seconds = clip.length;
             source.clip = clip;
@@ -153,6 +177,7 @@ internal static class Speech
             source.Play();
         }
         until = Clock + seconds;
+        if (Clock - saved > 30f) SaveHeard(); // the game may be closed without the mission ending
         if (Radio.Caption != null) Radio.Caption(cue.Caller, cue.Line.Say, cue.Speaker.Enemy, seconds);
         else SceneSingleton<GameplayUI>.i.GameMessage(cue.Caller + ": " + cue.Line.Say);
     }

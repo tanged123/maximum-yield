@@ -1,7 +1,7 @@
 """Paints an aircraft in metres on its own skin: python paint.py <aircraft> <maps|gray|green|black|desert>..."""
 import os
 WORK=os.environ['LOOKS_WORK']
-import sys,re,numpy as np,numba as nb
+import sys,re,cv2,numpy as np,numba as nb
 from PIL import Image,ImageDraw,ImageFont
 from scipy import ndimage as nd
 import subprocess
@@ -51,9 +51,19 @@ def text(t,size=260,track=.06,name='DejaVu Sans Condensed',style='Bold'):
     f=font(name,style,size); im=Image.new('L',(int(sum(f.getlength(c)+track*size for c in t)+size),int(size*1.5))); dr=ImageDraw.Draw(im); x=size*.3
     for c in t: dr.text((x,size*.1),c,fill=255,font=f); x+=f.getlength(c)+track*size
     b=im.getbbox(); return im.crop((b[0]-6,b[1]-6,b[2]+6,b[3]+6))
+def smooth(det,keep,length=31,rivet=12):
+    """the mod's line drawing without its rivets and dashes. What runs on for `length` pixels is a seam and stays at the strength `keep`;
+    of the rest, what is larger than a rivet is lettering, a grille or an opening and stays as it is"""
+    det=det.astype('f4'); out=np.full(det.shape,9.,'f4'); h=length//2
+    for a in np.arange(0,180,11.25):
+        c,q=np.cos(np.radians(a)),np.sin(np.radians(a)); f=np.zeros((length,length),bool); t=np.linspace(-h,h,length*3); f[np.round(h+t*q).astype(int),np.round(h+t*c).astype(int)]=True
+        out=np.minimum(out,cv2.morphologyEx(det,cv2.MORPH_CLOSE,f.astype('u1')))
+    n,lab,box,_=cv2.connectedComponentsWithStats((out-det>.05).astype('u1'),connectivity=8); large=np.maximum(box[:,2],box[:,3])>=rivet; large[0]=False
+    dark=cv2.dilate((nd.median_filter(det,7)<.45).astype('f4'),np.ones((13,13),'u1')); mark=cv2.dilate((large[lab]|(det>1.1)).astype('f4'),np.ones((5,5),'u1')); same=nd.gaussian_filter(np.maximum(dark,mark),1.); return (1-(1-out)*keep)*(1-same)+det*same
 class Sheet:
     def __init__(s,d):
-        s.d=d; m=np.load(f'{WORK}/{d}/map.npz'); L=np.load(f'{WORK}/{d}/layers.npz'); part=m['part']; s.names=[n.split('/')[-1] for n in m['names']]; s.paths=list(m['names'])
+        s.d=d; m=np.load(f'{WORK}/{d}/map.npz'); L=np.load(f'{WORK}/{d}/layers.npz'); L=dict(L); part=m['part']; s.names=[n.split('/')[-1] for n in m['names']]; s.paths=list(m['names'])
+        L['det']=smooth(L['det'],.75)
         far,(r,c)=nd.distance_transform_edt(part==0,return_indices=True); s.near=(r.astype('i2'),c.astype('i2')); use=far<9; s.use=use; s.r,s.c=r[use],c[use]
         s.pr,s.pc=np.nonzero(use); s.part=np.abs(part[s.r,s.c]).astype('i4'); p=m['pos'][s.r,s.c].copy(); n=m['nor'][s.r,s.c].astype('f4')
         for i,q in enumerate(s.names):
@@ -77,38 +87,22 @@ class Sheet:
     def image(s,v,fill=0.):
         k=v.shape[1] if v.ndim>1 else 1; im=np.full((S,S,k),fill,'f4'); im[s.pr,s.pc]=v.reshape(-1,k); return im
 def detail(s):
-    k=s.k; H=np.zeros(len(s.x),'f4'); hull=s.hull|s.fair; dk=np.clip((.93-s.det)*5,0,1)*(s.paint>.6); H-=.004*dk
-    riv=np.zeros_like(H); seam=np.zeros_like(H); arc=s.t*np.hypot(s.ax,s.y)          # metres around the hull
-    pit=.14 if k>1 else .11; w=.024
-    dot=lambda along: rows(along,pit)<.0125
-    for z0,every,str_ in((.35,1.55*k,1.),(1.1,1.55*k,.55)):
-        dz=rows(s.z-z0,every); near=np.abs(dz-.05)
-        riv=np.maximum(riv,str_*line(near,w)*dot(arc)*hull)
-        if str_==1: seam=np.maximum(seam,line(dz,.012)*hull)
-    bay=np.floor((s.z-.35)/(1.55*k)+.5)*3+np.floor((s.t+.12)/(np.pi/9))*7+s.side*101; pick=np.random.default_rng(21).random(997)[bay.astype(int)%997]<.55
-    st=rows(s.t+.12,np.pi/9)*np.hypot(s.ax,s.y); seam=np.maximum(seam,.8*line(st,.02)*hull*pick*(np.abs(s.t)<1.45)); riv=np.maximum(riv,line(np.abs(st)-.05,w)*dot(s.z)*hull*pick*(np.abs(s.t)<1.45))
-    air=(s.wing|s.tail)&~s.move; rib=rows(s.span+.3,1.45*k)
-    seam=np.maximum(seam,line(rib,.012)*air); riv=np.maximum(riv,line(np.abs(rib)-.05,w)*dot(s.z)*air)
-    rib2=rows(s.span+.3+.72*k,1.45*k); riv=np.maximum(riv,.5*line(rib2,w)*dot(s.z)*air)
-    lo=step(.02,.05,s.q)
-    ch={'wing':5.5*k,'tail':3.6*k}
-    for sel,c in((s.wing&~s.move,ch['wing']),(s.tail&~s.move,ch['tail'])):
-        for f in(.14,.38,.64):
-            dd=(s.q-f)*c; seam=np.maximum(seam,line(dd,.024)*sel); riv=np.maximum(riv,line(np.abs(dd)-.055,w)*dot(s.span)*sel)
-    # hatches
-    rng=np.random.default_rng(7); hat=np.zeros_like(H); zs=s.z[s.hull]; z0,z1=zs.min()+5*k,zs.max()-6*k
-    for i in range(34):
+    """relief and seams: large panels, a few hatches and no rivets, as fits a big bomber of the 2080s. Doors and control surfaces keep the mod's own lines."""
+    k=s.k; hull=s.hull|s.fair; air=(s.wing|s.tail)&~s.move; dk=np.clip((.95-s.det)*5,0,1)*(s.paint>.6); arc=s.t*np.hypot(s.ax,s.y)          # metres around the hull
+    seam=line(rows(s.z-.35,3.1*k),.012)*hull          # where the sections of the hull meet
+    bay=np.floor((s.z-.35)/(3.1*k)+.5)*3+np.floor((s.t+.12)/(np.pi/5))*7+s.side*101; pick=np.random.default_rng(21).random(997)[bay.astype(int)%997]<.45
+    seam=np.maximum(seam,.8*line(rows(s.t+.12,np.pi/5)*np.hypot(s.ax,s.y),.016)*hull*pick*(np.abs(s.t)<1.45))
+    seam=np.maximum(seam,.8*line(rows(s.span+.3,2.9*k),.012)*air)
+    for sel,c in((s.wing&~s.move,5.5*k),(s.tail&~s.move,3.6*k)):
+        for f in(.14,.64): seam=np.maximum(seam,line((s.q-f)*c,.018)*sel)
+    rng=np.random.default_rng(7); hat=np.zeros_like(seam); zs=s.z[s.hull]; z0,z1=zs.min()+5*k,zs.max()-6*k
+    for i in range(12):
         z=rng.uniform(z0,z1); t=rng.choice([-.75,-.42,-.1,.3,.7,.95]); sd=rng.choice([-1,1]); W,Hh=rng.choice([.45,.7,1.0])*k,rng.choice([.32,.5])*k; r=.07*k
         qx=np.abs(s.z-z)-W/2+r; qy=np.abs((s.t-t)*np.hypot(s.ax,s.y))-Hh/2+r; b=np.hypot(np.maximum(qx,0),np.maximum(qy,0))+np.minimum(np.maximum(qx,qy),0)-r
-        m=s.hull&(s.side==sd); hat=np.maximum(hat,line(b,.02)*m); riv=np.maximum(riv,line(b+.055,w)*(dot(s.z)|dot(arc))*m)
-        riv=np.where((b<-.075)&m,riv*.2,riv)
-    cz=rows(s.span+.2,1.45*k/2); under=(s.wing&~s.move)&(s.ny<0)
-    for f in(.26,.51): hat=np.maximum(hat,line(np.hypot(cz,(s.q-f)*5.5*k*.7)-.2*k,.016)*under)
+        hat=np.maximum(hat,line(b,.018)*(s.hull&(s.side==sd)))
     # leave the mod's glass frames, openings and non-paint alone
-    ok=(s.paint>.6)*(1-np.clip(dk*1.5,0,1)); ok=np.where(s.radome,0,ok); seam=seam*ok; riv=riv*ok; hat=hat*ok
-    pan_w=.004*noise(s.x/1.3/k,s.y/1.3/k,s.z/1.3/k,40)*(hull|air|s.engine)      # the slight oil-canning of thin skin
-    H=H-.0032*seam-.0026*hat+.0011*riv+.5*pan_w
-    return dict(H=H,seam=np.maximum(seam,.9*hat),riv=riv,dk=dk,arc=arc)
+    ok=(s.paint>.6)*(1-np.clip(dk*1.5,0,1)); ok=np.where(s.radome,0,ok); seam=np.maximum(seam,.9*hat)*ok
+    return dict(H=-.003*dk-.0022*seam,seam=seam,dk=dk,arc=arc)
 def panels(s):
     k=s.k; pz=np.floor((s.z-.35)/(1.55*k)+.5); pt=np.floor((s.t+.12)/(np.pi/9)+.5); pr=np.floor((s.span+.3)/(1.45*k)+.5); pq=np.digitize(s.q,[.14,.38,.64])
     a=(s.wing|s.tail); i=np.where(a,pr*11+pq*3+(s.ny>0)*5+s.side*2,pz*17+pt+s.side*3).astype(int)
@@ -121,12 +115,13 @@ def camo(s,scale,seed,warp=.2):
         Z=np.where(s.hull&(s.x>0)&(s.z>12),s.z+9*step(12,16,s.z),Z)
     a=noise(X/f,s.y/f,Z/(f*1.25),seed)+warp*noise(X/f*2.3,s.y/f*2.3,Z/f*2.3,seed+1); return a+.02*noise(X/.5,s.y/.5,Z/.5,seed+2)
 def edge(v,soft=.02): return step(-soft,soft,v)
-def dress(s,D,col,dirt,grime,tint=.03):
+def dress(s,D,col,dirt,grime,tint=.012):
+    dirt=dirt*.6
     k=s.k; T=panels(s); hull=s.hull|s.fair; air=(s.wing|s.tail)
     n1=noise(s.x/1.1/k,s.y/1.1/k,s.z/2.2/k,11); n2=noise(s.x/.22,s.y/.22,s.z/.3,12); col=col*(1+tint*T*(s.hull|air|s.fair)+.10*dirt*n1+.07*dirt*n2)[:,None]
     fade=step(.2,.95,s.ny)*(hull|air); col=mix(col,np.array([.62,.62,.6],'f4'),.055*fade)          # sun-bleached on top
-    g=rgb(grime); col=col*(np.clip(s.det,.12,1.12)*(s.paint>.5)+(s.paint<=.5))[:,None]; col=mix(col,g,np.clip(D['seam']*(.34+.16*dirt),0,.9)); col=mix(col,g,D['riv']*(.10+.13*dirt))
-    # dirt drags backwards from seams and rivets, and gathers low on the hull
+    g=rgb(grime); col=col*(np.clip(s.det,.12,1.12)*(s.paint>.5)+(s.paint<=.5))[:,None]; col=mix(col,g,D['seam']*.3)
+    # dirt drags backwards, and gathers low on the hull
     run=step(.12,.5,noise(D['arc']*4/k,s.side*3,s.z/3.2/k,13)); col=mix(col,g,np.clip(dirt*.30*run*step(.6,-.9,s.t)*hull,0,1))
     back=step(.05,.45,noise(s.span*5/k,s.side*3+(s.ny>0)*7,s.q*1.1,14)); col=mix(col,g,dirt*.26*back*step(.1,.9,s.q)*air)
     col=mix(col,g,.32*dirt*step(-.7,-1.35,s.t)*s.hull)
@@ -134,8 +129,6 @@ def dress(s,D,col,dirt,grime,tint=.03):
     E={'centurion':[(7.2,-.6)],'praetor':[(10.6,.6),(16.6,.5),(22.6,.4)]}[s.d]
     for ex,ey in E: col=mix(col,g,.42*dirt*np.exp(-((s.ax-ex)/(1.0*k))**2)*((s.wing|s.pylon)&(s.ny<0)&(s.q>.5)))
     ze={'centurion':-.4,'praetor':5}[s.d]; col=mix(col,g,.45*s.engine*step(.35,1.,step(3*k,-1.*k,s.z-ze))*(.5+.5*dirt))
-    # paint worn through on front edges
-    nose=(air&(s.q<.03)); chip=step(.18,.34,noise(s.x/.16,s.y/.16,s.z/.16,15)+.25*n1); col=mix(col,np.array([.56,.57,.58],'f4'),.2*chip*nose*dirt)
     return np.clip(col,0,1),n1,n2,T
 def stamp(s,col,m,u,v,img,width,color,alpha=1.):
     a=np.asarray(img,'f4')/255; h,w=a.shape; k=w/width; i=np.where(m&(np.abs(u)<width/2)&(np.abs(v)<h/k/2))[0]
@@ -195,10 +188,10 @@ def main(d,todo):
     s=Sheet(d); D=detail(s); new=f'{WORK}/{d}/new/'; import os; os.makedirs(new,exist_ok=True); notp=1-np.clip(s.paint*1.25,0,1); ring=np.zeros(len(s.x),'f4')
     if 'maps' in todo:
         h=s.image(D['H'])[...,0]; h=nd.gaussian_filter(h,.55); mpp=.0175; gx=np.zeros_like(h);gy=np.zeros_like(h); gx[:,1:-1]=(h[:,2:]-h[:,:-2])/2/mpp; gy[1:-1]=(h[2:]-h[:-2])/2/mpp; u=nd.binary_erosion(s.use,iterations=2); gx*=u;gy*=u
-        p={'centurion':'centurion','praetor':'mrb150'}[d]; o=np.asarray(Image.open(f'{WORK}/{d}/{p}_n.png'),'f4'); ox=o[...,3]/127.5-1; oy=o[...,1]/127.5-1
+        p={'centurion':'centurion','praetor':'mrb150'}[d]; o=np.asarray(Image.open(f'{WORK}/{d}/{p}_n.png'),'f4'); ox=o[...,3]/127.5-1; oy=o[...,1]/127.5-1; soft=1-.7*nd.gaussian_filter((s.image(((s.paint>.6)&~s.gear).astype('f4'))[...,0]),1.5); ox*=soft; oy*=soft          # the mod's own rivets and dents
         nx,ny=-gx*1.0+ox,gy*1.0+oy; nz=1/np.sqrt(1+nx**2+ny**2); n=(np.stack([nx*nz,ny*nz,nz],2)*127.5+127.5).round().astype('u1'); d=='praetor' and moved.copy(n,n.copy()); Image.fromarray(n).save(new+'n.png',compress_level=1)
         o=np.asarray(Image.open(f'{WORK}/{d}/{p}_m.png'),'f4')/255; me,sm=o[...,0][s.pr,s.pc],o[...,3][s.pr,s.pc]; n1=noise(s.x/1.1,s.y/1.1,s.z/2.2,11); n2=noise(s.x/.3,s.y/.3,s.z/.5,17); T=panels(s)
-        g=.34+.055*T*(s.hull|s.wing|s.tail)+.10*n1+.08*n2-.16*D['seam']-.12*D['dk']+.06*D['riv']-.1*step(-.6,-1.2,s.t)*s.hull; pt=np.clip(s.paint,0,1); g=np.clip(g,.12,.6)*pt+sm*(1-pt)
+        g=.34+.02*T*(s.hull|s.wing|s.tail)+.06*n1+.04*n2-.08*D['seam']-.06*D['dk']-.1*step(-.6,-1.2,s.t)*s.hull; pt=np.clip(s.paint,0,1); g=np.clip(g,.12,.6)*pt+sm*(1-pt)
         mm=np.concatenate([np.repeat(s.image(me),3,2),s.image(g,.3)],2); patches(d,mm,[(0,0,0,.2),(.75,)*3+(.62,),(0,0,0,.3),(.0,0,0,.93),(0,0,0,.35),(.55,.55,.55,.93),(0,0,0,.4),(0,0,0,.34)]); d=='praetor' and moved.copy(mm,mm.copy())
         Image.fromarray((mm*255).round().clip(0,255).astype('u1')).save(new+'m.png',compress_level=1)
     for name in todo:

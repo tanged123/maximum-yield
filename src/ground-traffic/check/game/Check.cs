@@ -41,7 +41,7 @@ internal static class Check
     {
         Plugin.Configure(true, true);
         Patches.Install(new Harmony("check"));
-        foreach (string type in new[] { "Tower", "TaxiRoute", "HangarExit" })
+        foreach (string type in new[] { "Tower", "TaxiRoute", "HangarExit", "TakeoffPitch" })
             RuntimeHelpers.RunClassConstructor(typeof(Plugin).Assembly.GetType("GroundTraffic." + type).TypeHandle);
         That(true, "every method and field of the game that the plugin uses is there");
 
@@ -102,6 +102,7 @@ internal static class Check
             That(Accepts(state, new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }), "a touch of the tail isn't");
             That(!Accepts(state, new UnitPart.OnApplyDamage { impactDamage = 5f, hitPoints = 95f, detached = true }), "a hull in pieces is");
         }
+        CheckTakeoffPitch();
         That(Clock(20f, 10f) == 2.5f, "the clock of a helicopter pilot waits while the rotor speeds up");
         That(Clock(20f, 95f) == 20f, "and runs once it has its speed");
         That(Clock(1f, 10f) == 1f, "the first two seconds are left alone");
@@ -117,6 +118,23 @@ internal static class Check
         That(!Plugin.WasPutAway(jet) && !Plugin.WasPutAway(null), "nobody was put away");
         Plugin.Configure(false, true);
         That(!Plugin.Directs(airfield) && Plugin.HasRoom(airfield, null), "switched off, it directs nothing and has room everywhere");
+    }
+
+    private static void CheckTakeoffPitch()
+    {
+        // A part 1 m above the runway and 4.5 m behind the wheels touches at 12.5 degrees.
+        float tail = TakeoffPitch.Angle(4.5f, 1f);
+        That(Math.Abs(tail - 12.5f) < 0.1f, "the angle at which a tail touches the runway");
+        float onRunway = TakeoffPitch.HighestNose(tail, 4.5f, 0f);
+        That(onRunway < tail - 3f, "on the runway the nose stays well below it");
+        That(TakeoffPitch.HighestNose(tail, 4.5f, 1f) > onRunway, "and may rise with the height");
+        That(TakeoffPitch.HighestNose(tail, 4.5f, 5f) < 15f && TakeoffPitch.HighestNose(tail, 4.5f, 75f) > 18f, "but not at once");
+        That(TakeoffPitch.WheelHeight(0.2f, 9f, 1.27f) < 0.01f, "a raised nose doesn't count as height while the wheels are on the runway");
+        That(TakeoffPitch.WheelHeight(5f, 9f, 1.27f) > 4.7f, "in the air the height counts");
+        That(TakeoffPitch.Pitch(-1f, 0f, 0f, onRunway) == -1f, "with the nose down the pilot pulls as hard as before");
+        That(TakeoffPitch.Pitch(-1f, 5f, 0f, onRunway) > -1f, "near the limit less");
+        That(TakeoffPitch.Pitch(-1f, 5f, 10f, onRunway) > 0f, "and pushes if the nose rises fast");
+        That(TakeoffPitch.Pitch(0.5f, 0f, 0f, onRunway) == 0.5f, "a pilot who pushes is left alone");
     }
 
     /// <summary>Whether the pilot of a taxiing aircraft gets out after this damage.</summary>

@@ -59,6 +59,14 @@ namespace FastStart
             return result;
         }
 
+        /// <summary>Ends as if this had worked out a hash that is known already.</summary>
+        internal byte[] Finish(byte[] known)
+        {
+            HashValue = known;
+            Initialize();
+            return (byte[])known.Clone();
+        }
+
         protected override void Dispose(bool disposing)
         {
             Release();

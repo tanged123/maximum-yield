@@ -64,7 +64,7 @@ namespace ModpackBalance
                 .Concat(Listed(book.missiles)).Concat(Listed(book.ships)).Concat(Ground(book)).Select(unit => unit.jsonKey));
             return settings.RadarCrossSection.Keys
                 .Concat(settings.AircraftPrice.Keys).Concat(settings.AircraftRank.Keys)
-                .Concat(settings.WeaponPrice.Keys).Concat(settings.WeaponRadarCrossSection.Keys).Concat(settings.WeaponPierce.Keys).Concat(settings.WeaponBlast.Keys).Concat(settings.ShipPrice.Keys).Concat(settings.GroundPrice.Keys).Concat(settings.ShipArmour.Keys)
+                .Concat(settings.WeaponPrice.Keys).Concat(settings.WeaponRadarCrossSection.Keys).Concat(settings.WeaponPierce.Keys).Concat(settings.WeaponBlast.Keys).Concat(settings.WeaponRange.Keys).Concat(settings.ShipPrice.Keys).Concat(settings.GroundPrice.Keys).Concat(settings.ShipArmour.Keys)
                 .Distinct().Where(key => !known.Contains(key));
         }
 
@@ -136,7 +136,7 @@ namespace ModpackBalance
         /// </summary>
         private int SetRacks(Encyclopedia book)
         {
-            if (settings.WeaponPrice.Count + settings.WeaponPierce.Count + settings.WeaponBlast.Count == 0 || book.weaponMounts == null) return 0;
+            if (settings.WeaponPrice.Count + settings.WeaponPierce.Count + settings.WeaponBlast.Count + settings.WeaponRange.Count == 0 || book.weaponMounts == null) return 0;
             int changed = 0;
             foreach (WeaponMount mount in book.weaponMounts)
             {
@@ -152,8 +152,28 @@ namespace ModpackBalance
                 }
                 changed += Set(settings.WeaponPierce, key, ref Pierce(missile));
                 changed += Set(settings.WeaponBlast, key, ref Blast(missile));
+                if (settings.WeaponRange.TryGetValue(key, out float range)) changed += SetRange(info, range * 1000f);
             }
-            return changed;
+            return changed + SetLasers(book);
+        }
+
+        /// <summary>
+        /// The superplanes' lasers get the reach of the Mercator's laser from their own mods, but only once one has been put on
+        /// an aircraft. Until then the hangar and the unit list show a tenth of it. They get it from the start here.
+        /// </summary>
+        private int SetLasers(Encyclopedia book)
+        {
+            WeaponMount mercator = book.weaponMounts.FirstOrDefault(mount => mount != null && mount.jsonKey == "laser_CargoJet1");
+            if (settings.WeaponRange.Count == 0 || mercator == null || mercator.info == null) return 0;
+            return book.weaponMounts.Where(mount => mount != null && mount.info != null && BalanceTable.SuperplaneLasers.Contains(mount.jsonKey))
+                .Sum(mount => SetRange(mount.info, mercator.info.targetRequirements.maxRange));
+        }
+
+        private static int SetRange(WeaponInfo info, float metres)
+        {
+            if (info.targetRequirements.maxRange == metres) return 0;
+            info.targetRequirements.maxRange = metres;
+            return 1;
         }
 
         /// <summary>
@@ -164,7 +184,7 @@ namespace ModpackBalance
         private int SetCargo(Encyclopedia book)
         {
             if (settings.GroundPrice.Count == 0 || book.weaponMounts == null) return 0;
-            var shipped = BalanceTable.GroundPrice.ToDictionary(change => change.Key, change => change.Shipped);
+            var shipped = UnitTables.GroundPrice.ToDictionary(change => change.Key, change => change.Shipped);
             var repriced = new Dictionary<string, UnitDefinition>();
             foreach (UnitDefinition unit in Ground(book))
                 if (unit.unitName != null && settings.GroundPrice.ContainsKey(unit.jsonKey) && shipped.ContainsKey(unit.jsonKey)) repriced[UnitNames.GivenByMod(unit)] = unit;

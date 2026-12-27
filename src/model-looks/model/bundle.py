@@ -1,5 +1,6 @@
 """Reads the models of a mod's prefabs from its asset bundle."""
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 import UnityPy
@@ -31,9 +32,17 @@ def local(transform):
     return place
 
 
-def parts(path, wanted):
-    """Every mesh of the prefabs whose name is wanted, once."""
-    objects = {o.path_id: o for o in UnityPy.load(str(path)).objects}
+def inside(path):
+    """The asset bundle that a mod keeps inside its DLL."""
+    data = Path(path).read_bytes()
+    start = data.index(b"UnityFS\0")
+    size = data.index(b"\0", data.index(b"\0", start + 12) + 1) + 1      # after the format and two version texts
+    return data[start:start + int.from_bytes(data[size:size + 8], "big")]
+
+
+def parts(source, wanted):
+    """Every mesh of the prefabs whose name is wanted, once. The source is a bundle's path or its content."""
+    objects = {o.path_id: o for o in UnityPy.load(source if isinstance(source, bytes) else str(source)).objects}
     found = {}
 
     def walk(transform, place, route, prefab):

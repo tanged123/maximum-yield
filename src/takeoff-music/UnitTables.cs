@@ -1,0 +1,27 @@
+// Written by tools/units/build.py from the records in units/. Do not edit: change the record and run it again.
+using System.Collections.Generic;
+
+namespace TakeoffMusic
+{
+    /// <summary>What Takeoff Music knows about single units. units/README.md says what each field of a record means.</summary>
+    internal static class UnitTables
+    {
+        /// <summary>Aircraft whose own track is a joke or a pop song, and the game's aircraft whose track they get. Every other aircraft keeps its track.</summary>
+        internal static readonly Dictionary<string, string> Defaults = new Dictionary<string, string>
+        {
+            ["JF17_Thunder"] = "FS-20 Vortex",
+            ["MiG21K"] = "KR-67 Ifrit",
+            ["F15EX_MTD"] = "KR-67 Ifrit",
+            ["RafaleM_AC8"] = "FS-12 Revoker",
+            ["B1B_Lancer"] = "Alkyon AB-4",
+        };
+
+        /// <summary>Aircraft whose mod brings no music at all, and the game's aircraft whose track they get.</summary>
+        internal static readonly Dictionary<string, string> Silent = new Dictionary<string, string>
+        {
+            ["qs46"] = "VL-49 Tarantula",
+            ["ms17poacher"] = "Q-4D Hammerhead",
+            ["ka50_blackshark"] = "SAH-46 Chicane",
+        };
+    }
+}

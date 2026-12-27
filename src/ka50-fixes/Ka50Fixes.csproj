@@ -11,9 +11,10 @@
     <Managed>$(GameDir)NuclearOption_Data/Managed/</Managed>
   </PropertyGroup>
   <ItemGroup>
-    <!-- check/ is a separate console program that runs this plugin outside the game. -->
-    <Compile Remove="check/**" />
+    <!-- check/ and slim/ are separate console programs that use this plugin outside the game. -->
+    <Compile Remove="check/**;slim/**" />
     <InternalsVisibleTo Include="check" />
+    <InternalsVisibleTo Include="slim" />
     <Reference Include="$(GameDir)BepInEx/core/BepInEx.dll" Private="false" />
     <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.dll" Private="false" />

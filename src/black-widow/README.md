@@ -21,6 +21,7 @@ So it is the choice for getting in and out unseen. The F-22E turns better, can c
   Racks of mods that aren't installed are left out, and the game's own fill the bays.
 - **Ready-made loadouts:** Stealth, Long range, Strike and SEAD, all inside. Modpack Balance chooses them.
 - **Paint:** Black Widow II (dark grey), Gray Ghost (light grey), Service Grey, and P-61 Heritage (black with stripes).
+  The skin is smooth, as on a stealth aircraft: no rivets, only thin seams around moving parts and large sheets.
 - **Moving parts:** landing gear with springs, bays, canopy, leading edges, flaps, the two all-moving tails and the nozzle flaps.
 - **First-person cockpit:** the KR-67's, with its working screens.
 

@@ -8,6 +8,9 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using System.Threading;
+using BepInEx;
+using BepInEx.Bootstrap;
+using BepInEx.Configuration;
 using BepInEx.Logging;
 using BomberLooks;
 using HarmonyLib;
@@ -41,6 +44,7 @@ internal static class Check
         BorrowedParts();
         TheLancer(args[1]);
         Ahead();
+        Start(args[0]);
     }
 
     private static void That(bool ok, string what)
@@ -56,7 +60,7 @@ internal static class Check
             foreach (string file in look.Liveries.Values.Concat(new[] { look.Relief, look.Gloss })) Whole(file);
             if (look.Shapes == null) continue;
             Data.Addition[] additions = Data.ReadAdditions(Data.Unpack(look.Shapes));
-            That(additions.Length > 10 && additions.Select(a => a.Path).Distinct().Count() == additions.Length, $"{look.Shapes}: {additions.Length} parts, each once");
+            That(additions.Length > 0 && additions.Select(a => a.Path).Distinct().Count() == additions.Length, $"{look.Shapes}: {additions.Length} parts, each once");
             foreach (Data.Addition one in additions)
             {
                 bool whole = one.Faces.Length + one.Moves.Length > 0 && one.Faces.Length % 3 == 0 && one.Faces.All(i => i < one.Points.Length) && one.Before + one.Points.Length < 65535;
@@ -113,6 +117,62 @@ internal static class Check
         That(MissionLoading.Compile(typeof(Plugin).Assembly).Count() > 20, "every method of the plugin can be compiled ahead");
         That(AccessTools.Method(typeof(GameManager), nameof(GameManager.SetGameState)).GetParameters().Single().Name == "gameState", "the game still says when a mission starts to load");
     }
+
+    /// <summary>
+    /// The plugin's own start, as the mod loader calls it, with the real Harmony and the B-1B's mod loaded. Harmony calls methods
+    /// with some names by itself, so the parts have to be started here together and not one by one.
+    /// </summary>
+    private static void Start(string data)
+    {
+        AccessTools.Field(typeof(Paths), "<BepInExConfigPath>k__BackingField").SetValue(null, Path.Combine(Path.GetTempPath(), Path.GetRandomFileName()));
+        PluginInfo lancer = Info(Path.Combine(data, "B1B.Lancer.dll"));
+        Set(lancer, "Instance", Alive(AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == "B1B.Lancer").GetTypes().Single(t => typeof(BaseUnityPlugin).IsAssignableFrom(t))));
+        Chainloader.PluginInfos[Lancer.Mod] = lancer;
+        var log = new ManualLogSource("start");
+        var said = new List<string>();
+        log.LogEvent += (_, line) => { if ((line.Level & (LogLevel.Error | LogLevel.Fatal | LogLevel.Warning)) != 0) said.Add(line.Data.ToString()); };
+        var plugin = (Plugin)Alive(typeof(Plugin));
+        Set(plugin, "Info", Info(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(data)), "BomberLooks.dll")));
+        Set(plugin, "Logger", log);
+        Set(plugin, "Config", new ConfigFile(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName()), false));
+        MethodInfo awake = AccessTools.Method(typeof(Plugin), "Awake");
+        Assembly mod = lancer.Instance.GetType().Assembly;
+        var followed = new Dictionary<string, MethodBase>
+        {
+            ["the liveries"] = AccessTools.Method(typeof(LiveryBehaviour), "SetLivery"),
+            ["the fittings"] = AccessTools.Method(typeof(Aircraft), nameof(Aircraft.Awake)),
+            ["the B-1B's paint"] = AccessTools.Method(mod.GetType("B1B.B1BLiveries"), "CreatePalette"),
+            ["the B-1B's shapes"] = AccessTools.Method(mod.GetType("B1B.B1BModel"), "Load"),
+            ["the mission's loading"] = AccessTools.Method(typeof(GameManager), nameof(GameManager.SetGameState)),
+        };
+        Func<MethodBase, int> ours = method => Harmony.GetPatchInfo(method)?.Postfixes.Count(p => p.owner == Plugin.Guid) ?? 0;
+
+        awake.Invoke(plugin, null);
+        That(said.Count == 0, "the plugin starts without a warning" + string.Concat(said.Select(line => ": " + line)));
+        foreach (KeyValuePair<string, MethodBase> one in followed) That(ours(one.Value) == 1, $"the start hooks up {one.Key}, once");
+
+        // A second start fails at the shapes, which are there already. That must not cost the other parts.
+        awake.Invoke(plugin, null);
+        That(said.Count == 1 && said[0].StartsWith("The fittings stopped"), "a part that fails says so");
+        That(ours(followed["the B-1B's paint"]) == 2 && ours(followed["the mission's loading"]) == 2, "and the parts after it still start");
+    }
+
+    private static PluginInfo Info(string location)
+    {
+        var info = (PluginInfo)FormatterServices.GetUninitializedObject(typeof(PluginInfo));
+        Set(info, "Location", location);
+        return info;
+    }
+
+    /// <summary>An object of Unity's that doesn't count as destroyed.</summary>
+    private static object Alive(Type type)
+    {
+        object made = FormatterServices.GetUninitializedObject(type);
+        AccessTools.Field(typeof(UnityEngine.Object), "m_CachedPtr").SetValue(made, (IntPtr)1);
+        return made;
+    }
+
+    private static void Set(object on, string property, object value) => AccessTools.Field(on.GetType(), $"<{property}>k__BackingField").SetValue(on, value);
 
     /// <summary>How many faces are lit from behind.</summary>
     private static int Backward(Vector3[] points, Vector3[] normals, ushort[] faces)

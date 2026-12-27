@@ -84,9 +84,14 @@ string[] words = { "order.move", "order.attack", "order.capture", "order.hold", 
 Is("orders nobody hears", words.Where(w => RtsWords.Answer(w) == null && RtsWords.Report(w, true) == null));
 Is("reports about the enemy", words.Where(w => RtsWords.Report(w, false) != null), "research.done");
 var told = words.SelectMany(w => new[] { RtsWords.Answer(w), RtsWords.Report(w, true), RtsWords.Report(w, false) })
-    .Concat(raised.Concat(expected.Select(e => e.Split(' ')[0])).Select(RtsWords.Taunt)).Append(RtsWords.Start).Where(e => e != null).ToHashSet();
+    .Concat(raised.Concat(expected.Select(e => e.Split(' ')[0])).Select(RtsWords.Taunt)).Append(RtsWords.Start)
+    .Concat(new[] { 1, 0, -1 }.Select(RtsWords.Standing)).Concat(new[] { true, false }.Select(ours => RtsWords.Report("research.done", ours, "SuperweaponProgramme"))).Where(e => e != null).ToHashSet();
 var answered = rts.Triggers.Select(t => t.On).ToHashSet();
 Is("RTS events without lines", told.Except(answered));
+Is("enemy research that isn't worth a word", new[] { "NightShifts", "PeerReview", "SpacedArmour" }.Where(r => RtsWords.Report("research.done", false, r) != null));
+// Every subject a line names is one that the code can give it.
+var named = "gun sam tank truck heli jet ship sub mine factory dock lab radar defence weapon airdef armour economy sensor builders super".Split(' ').ToHashSet();
+Is("subjects nobody gives", rts.Triggers.Select(t => t.When.Text).Where(t => t != null).Distinct().Except(named));
 Is("RTS lines without an event", answered.Except(told));
 
 Console.WriteLine(failed == 0 ? "fine" : failed + " wrong");

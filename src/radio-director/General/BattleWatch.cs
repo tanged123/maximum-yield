@@ -28,6 +28,7 @@ namespace RadioDirector.Battlefield
             nextLook = 0f;
             quietSince = startedAt = Speech.Clock;
             flying = lost = fuelTold = ended = false;
+            Listener.Reset();
             AceWatch.Reset();
             RtsWatch.Reset();
         }
@@ -35,7 +36,7 @@ namespace RadioDirector.Battlefield
         private static bool Playing(out FactionHQ ours)
         {
             ours = null;
-            return Speech.On && GameManager.GetLocalHQ(out ours) && ours != null;
+            return Speech.On && Listener.Side(out ours);
         }
 
         // ---------- once a frame, does something once a second ----------
@@ -47,6 +48,7 @@ namespace RadioDirector.Battlefield
             nextLook = now + 1f;
             if (!Playing(out FactionHQ ours) || ended) return;
             AceWatch.Look(ours);
+            RtsWatch.Look(battle.Verdict);
             Me(now);
             if (now - quietSince > (Plugin.Reactions.Value == Amount.Low ? 150f : 60f))
             {
@@ -101,7 +103,7 @@ namespace RadioDirector.Battlefield
             quietSince = Speech.Clock;
             if (type == KillType.Missile)
             {
-                if (heavy.Remove(lostId) && side != ours) Tell.About("super.down");
+                if (heavy.Remove(lostId) && side != ours) Tell.Report("super.down", lostUnit.definition.unitName, lostUnit.unit);
                 return;
             }
             UnitRegistry.TryGetPersistentUnit(killerId, out PersistentUnit killer);
@@ -121,7 +123,9 @@ namespace RadioDirector.Battlefield
             if (loss.ByPlayer && !loss.Ours) Saved(lostUnit.unit, ours);
             if (loss.Ours && !loss.WasPlayer && loss.Kind == Kind.Aircraft && killer != null && AceWatch.IsAce(killer.unit))
                 Tell.About("aces.kill", lostUnit.unit);
-            foreach (string name in battle.Add(loss)) Tell.About(name, lostUnit.unit);
+            foreach (string name in battle.Add(loss))
+                if (name == "ship.lost") Tell.Report(name, lostUnit.unitName, lostUnit.unit);
+                else Tell.About(name, lostUnit.unit);
         }
 
         private static Kind KindOf(KillType type)
@@ -177,8 +181,8 @@ namespace RadioDirector.Battlefield
             // The first seconds of a mission hand every base to its owner; a ship's deck goes down with the ship.
             if (__state == newHQ || __instance.AttachedAirbase || Speech.Clock < startedAt + 20f || !Playing(out FactionHQ ours)) return;
             Vector3 at = __instance.center != null ? __instance.center.position : __instance.transform.position;
-            if (newHQ == ours) Tell.About("base.taken", null, at);
-            else if (__state == ours) Tell.About("base.lost", null, at);
+            if (newHQ == ours) Tell.Report("base.taken", __instance.SavedAirbase?.DisplayName, null, at);
+            else if (__state == ours) Tell.Report("base.lost", __instance.SavedAirbase?.DisplayName, null, at);
         });
 
         /// <summary>A missile this heavy warns its own side to keep away; the game tells every player's computer.</summary>
@@ -187,7 +191,7 @@ namespace RadioDirector.Battlefield
             if (!Playing(out FactionHQ ours) || !UnitRegistry.TryGetUnit(exclusionZone.sourceId, out Missile missile)
                 || missile.GetYield() < HeavyYield || !heavy.Add(exclusionZone.sourceId)) return;
             quietSince = Speech.Clock;
-            Tell.About(__instance == ours ? "super.ours" : "super.theirs");
+            Tell.Report(__instance == ours ? "super.ours" : "super.theirs", missile.definition != null ? missile.definition.unitName : null, missile);
             if (__instance == ours) Tell.About("enemy.super");
         });
 

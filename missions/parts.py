@@ -1,15 +1,21 @@
 """What the mission scripts share: aircraft and airbase tables, and the pieces of a mission file."""
 import json
 import math
+import tomllib
+from pathlib import Path
 
 BOSCALI, PRIMEVA = "Boscali", "Primeva"
 
 # ---------------------------------------------------------------- what the player can fly
 
+UNITS = {file: tomllib.loads((Path(__file__).resolve().parent.parent / "units" / f"{file}.toml").read_text(encoding="utf-8"))
+         for file in ("aircraft", "ships", "vehicles")}  # units/README.md explains the fields
+
 VANILLA_AIRCRAFT = """COIN trainer VTOLTrainer1 AttackHelo1 UtilityHelo1 QuadVTOL1 CAS1 EW1 Fighter1
 SmallFighter1 Multirole1 FastBomber1 Darkreach CargoJet1 UCAV1""".split()
 
-MODDED_AIRCRAFT = """
+# The order in which the missions list the aircraft of mods. Don't add to it: new ones come last by themselves.
+ORDER = """
 Aryx_F16M_KingViper Aryx_F22E_StrikeRaptor Aryx_LightFighter1 Aryx_Interceptor1 Aryx_CargoPlane1
 Aryx_PropAttacker1 Aryx_LightHelicopter1 P_MiniDrone1 P_Trisurface1 A55BEvictor_Local
 SuperBuccaneerS1A_Local NukeOps_Huntsmen SAH24_WildVepr 1509_palafighter1 kestrel PALA_KR44_Revenant
@@ -23,16 +29,22 @@ JP_FS20_CTOL JP_FS20_E JP_EF20_G JP_KR67_B JP_KRB67_A JP_KR67_X2 JP_KC75 JP_AC75
 BlueThunder ka50_blackshark
 MiG21K Su25_Frogfoot mig29_Fulcrum mig29smt_Fulcrum Su34_Fullback P220Primrose HeavyLiftTandem1 ms17poacher B52J
 UT_Angler UT_Skua
-Su35S F4E_Phantom
-""".split()
-
-# Known, but in no mission's stock: the game's joke UFO, and aircraft whose mods are new or still to be installed.
-# Move a key to MODDED_AIRCRAFT to put it in the test range.
-# The submarines (LVT_*) stay here: they are for the computer only. The test range's menu sends them out to hunt.
-OTHER_AIRCRAFT = """
-UFO ADF11F_WeaponUAV AC7_YF23_BlackWidowII PWMK1
+Su35S F4E_Phantom AC7_YF23_BlackWidowII
+UFO ADF11F_WeaponUAV PWMK1
 LVT_Leviathan LVT_Borei LVT_Ohio LVT_Columbia LVT_Belgorod
 """.split()
+
+
+def modded_aircraft():
+    """Those that missions give out, and those they only ban: the UFO, drones that are weapons, submarines, which are for
+    the computer only, and records with in_missions = false. The variants that the pack hides can't appear at all."""
+    known = {key: unit for key, unit in UNITS["aircraft"].items() if unit.get("kind") != "hidden" and key not in VANILLA_AIRCRAFT}
+    ordered = [key for key in ORDER if key in known] + [key for key in known if key not in ORDER]
+    banned = [key for key in ordered if "kind" in known[key] or "in_missions" in known[key]]
+    return [key for key in ordered if key not in banned], banned
+
+
+MODDED_AIRCRAFT, OTHER_AIRCRAFT = modded_aircraft()
 
 # ---------------------------------------------------------------- mods that may not be installed yet
 
@@ -53,68 +65,21 @@ def pick(pack, new, old):
     return new if has(pack) else old
 
 
-# ---------------------------------------------------------------- ships: key -> height of its origin
+# ---------------------------------------------------------------- key -> height of a unit's origin above water or ground
 
-SHIPS = {
-    # Eroge Naval Collection
-    "Constellation_FFG": 6.7, "Akizuki_DD": 8.5, "Type055_DD": 8.4, "Type052C_DD": 6.9, "SuperAlsace_BB": 11.9,
-    "Battlecruiser2000_CG": 12.5, "Shirane_DD": 8.2, "Takanami_DD": 7.7, "Type054B_FFG": 6.6, "YamatoAegis_BB": 11.5,
-    "AdmiralGorshkov_FFG": 7.6, "Defiant_BB": 8.0, "Huaqing_BB": 10.9, "Type054A_FFG": 4.6, "Project956EM_DD": 8.1,
-    "Type022E_PB": 1.4, "Type056A_Corvette": 4.0, "Ticonderoga_CG": 10.2, "Liren_CG": 9.3, "Type052D_DD": 7.3,
-    "Gravely_DD": 8.8, "Mogami_FFG": 6.2, "Project956E_DD": 7.8, "Type053H_FFG": 4.1, "Cyclone_PB": 2.1,
-    "Missouri_BB": 10.3, "Teton_BB": 7.5, "R91CharlesDeGaulle_CVN": 10.1,
-    # Aryx Naval Expansion and FS-41
-    "Aryx_SupplyShip1": 5.0, "Aryx_Battlecruiser1": 5.3, "Aryx_MissileFrigate_Styx": 3.0, "Aryx_HeavyFrigate1": 1.5,
-    "Aryx_Gunboat1": 1.8, "Aryx_StrikeCarrier1": 7.5, "Aryx_EscortCarrier1": 7.5, "Aryx_LightCATOBAR1": 7.5,
-    "Aryx_Supercarrier1": 8.8,
-    # Expansion 2082
-    "P_Corvette1": 3.0, "P_SuperCarrier1": 5.0, "P_DroneBoat1": 0.5, "P_Ekranoplan1": 2.0, "P_Cruiser1": 8.8,
-    # 1509 ShipPack
-    "1509_Frigate2": 3.5, "1509_Battleship1": 3.0, "1509_Battleship1_N": 3.0,
-    # Type 004
-    "Reasonix_Carrier004_Graybox": 8.8,
-    # Cold War Naval Pack
-    "cwnp_CG47": 7.1, "cwnp_CG52": 7.1, "cwnp_DDG993": 7.1, "cwnp_Atlant1164": 7.1, "cwnp_Orlan1144": 7.1,
-    "cwnp_Sarych956": 7.1,
-}
 
-# Height of each unit's origin above the ground, from the game's own missions and the mods' definitions.
+def heights(file, building=False):
+    """A unit whose record has no height can't be placed in a mission yet."""
+    return {key: unit["height"] for key, unit in UNITS[file].items() if "height" in unit and unit.get("building", False) == building}
+
+
+SHIPS = heights("ships")
 LAND = {
-    "vehicles": {
-        "MBT": 1.5, "MBT1": 1.2, "Linebreaker_IFV": 1.2, "Linebreaker_APC": 1.2, "AFV8_IFV": 1.4, "AFV8_APC": 1.4,
-        "LCV45": 1.3, "HLT-T": 0.9, "HLT-L": 0.9, "Truck2-T": 1.3, "Truck2-MRAP": 1.4,
-        "RadarSAM1": 1.5, "SPAAG1": 1.3, "SPAAG2": 1.3, "Linebreaker_SAM": 1.3, "AFV8_SAM": 1.6, "HLT-R": 0.9,
-        "SAMTrailer1": 2.0, "Truck2-TBM": 1.3,
-        "Gunmaggedon_Searchlight": 0.9, "Gunmaggedon_L40_AA": 0.9, "Gunmaggedon_F88_AA": 0.1, "Gunmaggedon_F120_AA": 0.1,
-        "Aryx_ADLT_01": 1.3, "Aryx_HeavyCEV": 1.6, "Aryx_FRCV_Artillery": 1.3, "Aryx_CRVL_1_Mortar": 1.0,
-        "Aryx_CRVL_1_Recon": 1.0, "Aryx_HLT_HSM": 0.9, "Aryx_HLT_HAIL": 0.9,
-        # Cold War SAM Pack: copies of the game's vehicles, so they stand as high as those
-        "cwsp_Launcher": 2.0, "cwsp_Neva": 2.0, "cwsp_Gammon": 2.0,
-        "cwsp_Director": 1.5, "cwsp_P12": 1.5, "cwsp_P15": 1.5, "cwsp_SNR125": 1.5, "cwsp_SquarePair": 1.5,
-        "cwsp_P35": 1.5, "cwsp_PRV17": 1.5, "cwsp_S300P": 1.5, "cwsp_FlapLid": 1.5, "cwsp_ClamShell": 1.5,
-        "cwsp_TinShield": 1.5, "cwsp_BukRadar": 1.5,
-        "cwsp_Hawk": 0.9, "cwsp_HPIR": 0.9, "cwsp_PAR": 0.9, "cwsp_CWAR": 0.9, "cwsp_PAC1": 0.9, "cwsp_PAC2": 0.9,
-        "cwsp_MPQ53": 0.9, "cwsp_TPS77": 0.9,
-        "cwsp_Buk": 1.6, "cwsp_Osa": 1.6, "cwsp_Adats": 1.6, "cwsp_Strela10": 1.6, "cwsp_Shilka": 1.3,
-        # Jp.T Ground Units Pack, copies like those, and General's GroundEx1
-        "JP_AFV8_NL98": 1.6, "JP_AFV8_SPG127": 1.6, "jp_afv8_rgm98": 1.6, "afv8_glcm75": 1.6, "jp_afv8_gmc": 1.6,
-        "jp_afv8_mrls60": 1.6, "jp_afv8_mlrs_lr": 1.6, "jp_afv8_dual30": 1.6, "jp_afv8_madgms": 1.6, "jp_afv8_ew": 1.6,
-        "jp_linebreaker_sam_t": 1.3, "jp_anvil_30": 1.3, "jp_anvil_twin57": 1.3, "jp_aerosentry_57_2": 1.3,
-        "jp_lcv25_aa23": 1.3, "jp_lcv25_radar": 1.3, "jp_lcv45_anvil57": 1.3, "jp_lcv45_mmr_s3": 1.3,
-        "Gen_Antlion": 4.5,
-        # Tank Pack
-        "TankPack_M1A2": 1.4, "TankPack_Leopard1A5": 1.4, "TankPack_T90M": 1.4, "TankPack_T72B3": 1.4, "TankPack_TOS1A": 1.4,
-        "TankPack_Pereh": 1.4, "TankPack_VanguardLaser": 1.4, "TankPack_VanguardDrones": 1.4, "TankPack_Railgun": 1.4,
-        "TankPack_Behemoth": 1.4, "TankPack_Gremlin": 0.7, "TankPack_Shahed": 1.3, "TankPack_BrahMos": 1.3,
-    },
-    "buildings": {
+    "vehicles": heights("vehicles"),
+    "buildings": heights("vehicles", building=True) | {
         "factory_large": 10.5, "factory_tall": 24.7, "storageTank": 2.0, "ammoDump": 0.3, "ammunitionBunker": -1.5,
         "pillbox": 4.3, "radarStation1": 10.3, "guardTower1": 9.6, "shelter1": 0.1, "gabionBunker1": 0.7,
         "1509_406buildingarty": 6.0, "R6_launcher": 4.0, "Dynamo_ashore": 20.0,
-        # Gunmageddon and its expansion
-        "Gunmaggedon_R230N_Stonehenge": 0.0, "Gunmaggedon_Stonehenge_JammingFacility": 0.0,
-        "Gunmaggedon_R230": 0.0, "Gunmaggedon_R110": 0.0,
-        "Gunmaggedon_DP127": 0.0, "Gunmaggedon_C127": 0.0, "Emplacement_203mmCoastalGun": 0.15,
     },
 }
 

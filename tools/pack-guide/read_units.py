@@ -8,8 +8,8 @@
 The second file lists the weapons that each station offered. With it, the stations of every aircraft are read again and
 weapons that are new there are added. The last file holds the ready-made loadouts.
 
-A price, rank, radar signature or armour that BalanceTable.cs changes is left alone, because the game shows our value
-and pack-data.json holds the author's. Units that are new here are added, and need a line in notes.json.
+A price, rank, radar signature or armour that a record in units/ or BalanceTable.cs changes is left alone, because the game
+shows our value and pack-data.json holds the author's. Units that are new here are added, and then need a record in units/.
 """
 import json
 import re
@@ -17,50 +17,42 @@ import sys
 from pathlib import Path
 
 import build
+import units
 
 DATA = Path(__file__).resolve().parent / "pack-data.json"
 SECTIONS = {"aircraft": "aircraft", "weapon": "weapons", "ship": "ships", "vehicle": "vehicles"}
-TABLES = {("aircraft", "price"): "AircraftPrice", ("aircraft", "rank"): "AircraftRank", ("aircraft", "rcs"): "RadarCrossSection",
-          ("weapon", "price"): "WeaponPrice", ("ship", "price"): "ShipPrice", ("ship", "armour"): "ShipArmour",
-          ("vehicle", "price"): "GroundPrice"}
-TEXT = {"armour", "code", "roles"}
+# The numbers that a record can change: {(kind, the report's name for it): the record's}
+CHANGED = {("aircraft", "price"): "price", ("aircraft", "rank"): "rank", ("aircraft", "rcs"): "radar_size",
+           ("ship", "price"): "price", ("ship", "armour"): "armour", ("vehicle", "price"): "price"}
+TEXT = {"armour", "code", "roles", "yield"}
 # The E-9's dish is a radar that hangs on a pylon, so the game's own number for the aircraft is only its nose radar.
 # R-27ER is the Multi-Missile copy there, which we hide.
+# The game lists one of several drop tanks of that name, and which one changes from start to start.
 KEEP = {("E9_Blackout", "radar"), ("R-27ER", "price"), ("R-27ER", "mass"), ("R-27ER", "range"),
         ("1000L Drop Tank", "range")}
 
-# Variants that the pack hides, so the guide leaves them out.
-HIDDEN = {"JP_FS20_A", "JP_FS20_AHS", "JP_FS20_CHS", "JP_FS20_T", "JP_FS20_NA", "JP_FS20_EX", "JP_FQ20_A", "JP_KR67_NGAD", "JP_KRB67_B",
-          "JP_KR67_U", "JP_KR67_Z", "JP_KR67_EKT", "JP_C75V", "JP_C75S", "JP_KC75T"}
-# The Mk.1's author asks not to spread it in public, so the guide has no page for it.
-HIDDEN.add("PWMK1")
 # A list the Bastion keeps for its own armament organizer. It repeats the weapons of its real stations.
 NOT_STATIONS = {"SHGT_ArmamentCatalog"}
 
 # The loadout report shortens some names, and the guide lists a weapon once.
 SAME = {"AAM-29": "AAM-29 Scythe", "AAM-36": "AAM-36 Scimitar", "AGR-18": "AGR-18 Lynchpin", "AGR-24": "AGR-24 Kingpin",
-        "AIR-2": "AIR-2 Genie", "ASHM-300": "AShM-300", "DARKFIRE": "Darkfire", "STARFIRE": "Starfire",
-        "GPO-N 1.5kt": "GPO-N (1.5kt)", "GPO-N 250kt": "GPO-N (250kt)", "Tusko-B": "Tusko-B (HE)",
-        "DCB-N15 ×1 (15 kt)": "DCB-N15 (15kt)", "DCB-N15 ×2 (15 kt)": "DCB-N15 (15kt)", "DCB-N15 ×4 (15 kt)": "DCB-N15 (15kt)"}
+        "AIR-2": "AIR-2 Genie (1.5kt)", "ASHM-300": "AShM-300", "DARKFIRE": "Darkfire", "STARFIRE": "Starfire",
+        "Tusko-B": "Tusko-B (HE)"}
 # Weapons whose rack has another name than the weapon in the units file.
 UNIT_NAMES = {"Chin Laser 80kW": "Chin Laser Cannon", "QS-46 Vandal (AGM-48 x21)": "QS-46 (AGM-48)", "QS-46 Vandal (Anti-Armor)": "QS-46 (ARMOR)",
               "QS-46 Vandal (Bombing)": "QS-46 (BOMBS)", "QS-46 Vandal (Multirole)": "QS-46 (MULTI)", "QS-46 Vandal (Stand-off)": "QS-46 (GLIDE)",
               "LT-324": "LT-324 ASW torpedo", "LT-324G": "LT-324G glide ASW torpedo", "DCB-200": "DCB-200 depth charge",
               "DCB-500": "DCB-500 depth charge", "DCB-1500": "DCB-1500 depth charge", "DCB-C6": "DCB-C6 depth charge",
-              "DCB-N15 (15kt)": "DCB-N15 nuclear depth bomb", "SB-P": "SB-P ×8", "SB-A": "SB-A ×8", "SB-Mix": "SB-Mix ×16", "SB-Hunt": "SB-Hunt ×25",
+              "SB-P": "SB-P ×8", "SB-A": "SB-A ×8", "SB-Mix": "SB-Mix ×16", "SB-Hunt": "SB-Hunt ×25",
               "2A42 30 mm (460)": "2A42", "UPK-23-250": "GSh-23L"}
 
 
 def tuned_units():
     """{(kind, field): keys and names of the units whose number we change}"""
-    source = build.read(build.BALANCE / "BalanceTable.cs")
-    tuned = {}
-    for field, table in TABLES.items():
-        if table == "ShipArmour":
-            tuned[field] = set(build.re.findall(r'new ShipChange\("([^"]+)"', source))
-        else:
-            rows = build.changes(source, table)
-            tuned[field] = set(rows) | {name for name, _, _ in rows.values()}
+    records = units.load()
+    tuned = {(kind, number): {key for key, unit in records[SECTIONS[kind]].items() if field in unit} for (kind, number), field in CHANGED.items()}
+    weapons = build.changes(build.read(build.BALANCE / "BalanceTable.cs"), "WeaponPrice")
+    tuned["weapon", "price"] = set(weapons) | {name for name, _, _ in weapons.values()}
     return tuned
 
 
@@ -76,10 +68,11 @@ def parse(line):
 def merge(data, lines, tuned):
     """Updates data in place and returns the names of new units."""
     index = {kind: {u["name"] if kind == "weapon" else u["key"]: u for u in data[section]} for kind, section in SECTIONS.items()}
+    hidden = {key for key, plane in units.load()["aircraft"].items() if plane.get("kind") == "hidden" or "in_guide" in plane}
     added = []
     for line in lines:
         kind, key, name, fields = parse(line)
-        if kind == "aircraft" and key in HIDDEN:
+        if kind == "aircraft" and key in hidden:
             continue
         if kind == "aircraft" and key in index["ship"]:
             kind = "ship"  # submarines are built as aircraft; the first time, add their line to pack-data.json by hand
@@ -161,23 +154,19 @@ BAY = re.compile(r"\b(bay|bays|internal|magazine|heater)\b", re.I)
 
 def promises():
     """What names of ready-made loadouts promise: {job: weapons}, and {(aircraft, job): more weapons that count for it}."""
-    planner, jobs = (build.read(build.BALANCE / name) for name in ("LoadoutPlanner.cs", "ReadyJobs.cs"))
+    planner = build.read(build.BALANCE / "LoadoutPlanner.cs")
     kinds = {kind: set(f"{real}|{own}".split("|")) for kind, real, own in re.findall(r'\["(\w+)"\] = \(Names\("([^"]*)"\), Names\("([^"]*)"\)\)', planner)}
     table = planner.split("Dictionary<string, string> Promised")[1].split("};")[0]
     promised = {job: names.split("|") for job, names in re.findall(r'\["([^"]+)"\] = "([^"]+)"', table)}
     more = {}
-    wanted, own = jobs.split("Dictionary<string, string> Own")
-    superplane = re.search(r'string Superplane = "([^"]+)"', jobs)[1]
-    for key, line in re.findall(r'\["([^"]+)"\] = (.+?),?\n', own):
-        for entry in line.replace("Superplane", superplane).replace('" + "', "").replace(' + "', "").replace('"', "").split(";"):
-            kind, names = entry.split(":")
+    # A slash parts two names, but not in "BLU-27/B Napalm". LoadoutPlanner.cs reads them the same way.
+    for key, plane in units.load()["aircraft"].items():
+        for kind, names in plane.get("own_weapons", {}).items():
             for job in promised:
-                if kind.strip() in promised[job]:
+                if kind in promised[job]:
                     more.setdefault((key, job), set()).update(name.strip() for name in re.split(r"/(?!B\b)", names))
-    for key, line in re.findall(r'\["([^"]+)"\] = "([^"]+)"', wanted):
-        for entry in line.split(";"):
+        for entry in plane.get("loadouts", []):
             job, _, names = entry.partition(":")
-            # A slash parts two names, but not in "BLU-27/B Napalm". LoadoutPlanner.cs reads them the same way.
             more.setdefault((key, job.strip()), set()).update(name.strip() for name in re.split(r"\||/(?!B\b)", names) if name.strip() and "@" not in name)
     return {job: set().union(*(kinds[kind] for kind in names)) for job, names in promised.items()}, more
 
@@ -195,8 +184,10 @@ def broken_promises(lines, report, units):
             if job not in promised:
                 continue
             right = promised[job] | more.get((plane["key"], job), set())
-            meant = {name: count for name, count in carried if name in right}
-            other = {name: count for name, count in carried if name not in right and name in mass}
+            # The game shows a nuclear weapon's yield, and the records may name it without.
+            fits = lambda name: name in right or re.sub(r" \([\d.]+[kM]t\)$", "", name) in right
+            meant = {name: count for name, count in carried if fits(name)}
+            other = {name: count for name, count in carried if not fits(name) and name in mass}
             if meant and not weigh(meant, mass):
                 continue  # the mod doesn't say what its weapon weighs
             if sum(other.values()) > sum(meant.values()) and 0.8 * weigh(other, mass) > weigh(meant, mass):
@@ -303,7 +294,7 @@ def main():
                 sys.exit("Faulty ready-made loadouts, nothing written:\n" + "\n".join(faults))
             merge_ready(data, ready, report)
     write(data)
-    print(f"Updated {DATA.name}." + (f" New, add them to notes.json: {', '.join(added)}" if added else ""))
+    print(f"Updated {DATA.name}." + (f" New, add them to units/: {', '.join(added)}" if added else ""))
 
 
 if __name__ == "__main__":

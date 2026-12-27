@@ -48,6 +48,8 @@ namespace SmoothFrames
             public int Steps, Wrong;
             public bool Checking, Off;
             public Vector3 Force, Torque;
+            public Vector3 HubAt; // from the shaft
+            public float Rounding;
         }
 
         private static AccessTools.FieldRef<T, F> Field<T, F>(string name) => AccessTools.FieldRefAccess<T, F>(name);
@@ -59,8 +61,11 @@ namespace SmoothFrames
                 if (Harmony.GetPatchInfo(AccessTools.Method(typeof(SwashRotor), name)) is HarmonyLib.Patches patches && patches.Owners.Any())
                     throw new NotSupportedException($"{string.Join(", ", patches.Owners)} changes SwashRotor.{name}");
             MethodInfo physics = AccessTools.Method(typeof(RotorShaft), "RotorPhysics");
-            if (Harmony.GetPatchInfo(physics)?.Transpilers.Count > 0) throw new NotSupportedException("another mod changes RotorShaft.RotorPhysics");
-            Plugin.Rewrite(harmony, physics, typeof(Rotors), nameof(AddRun));
+            string others = Harmony.GetPatchInfo(physics) is HarmonyLib.Patches physicsPatches
+                ? string.Join(", ", physicsPatches.Transpilers.Select(p => p.owner).Distinct()) : "";
+            try { Plugin.Rewrite(harmony, physics, typeof(Rotors), nameof(AddRun)); }
+            catch (NotSupportedException e) when (others != "") { throw new NotSupportedException($"{others} changes RotorShaft.RotorPhysics too. {e.Message}", e); }
+            if (others != "") Plugin.Log.LogInfo($"RotorShaft.RotorPhysics is also changed by {others}, but not the loop over the blades.");
             usable = true;
         }
 
@@ -75,6 +80,9 @@ namespace SmoothFrames
             if (end < turned + 4 || steps[turned + 1].opcode != OpCodes.Ldc_R4 || steps[turned + 2].opcode != OpCodes.Stloc_3 || steps[turned + 3].opcode != OpCodes.Ldc_I4_0
                 || steps[end].opcode != OpCodes.Ldarg_0 || !steps.Skip(turned).Take(end - turned).Any(s => s.LoadsField(hub)))
                 throw new NotSupportedException("the game's loop looks different");
+            // What another mod adds to the loop would be skipped with it.
+            MethodInfo added = steps.Skip(turned).Take(end - turned).Select(s => s.operand).OfType<MethodInfo>().FirstOrDefault(m => !OfTheGame(m));
+            if (added != null) throw new NotSupportedException($"the loop calls {added.DeclaringType?.FullName}.{added.Name}");
 
             steps.InsertRange(end, new[]
             {
@@ -93,6 +101,9 @@ namespace SmoothFrames
             return steps;
         }
 
+        private static bool OfTheGame(MethodInfo method) => method.DeclaringType != null
+            && (method.DeclaringType.Assembly == typeof(RotorShaft).Assembly || method.DeclaringType.Assembly.GetName().Name.StartsWith("UnityEngine", StringComparison.Ordinal));
+
         /// <summary>Does the loop's work and returns the number of parts, so that none are left, or returns 0 to let the game do them.</summary>
         private static int PartsDone(RotorShaft shaft, Vector3 air, float deltaTime) => Run(shaft, air, deltaTime) ? Parts(shaft) : 0;
 
@@ -107,6 +118,7 @@ namespace SmoothFrames
                 RotorBlade[] blades = state.Blades;
                 RotorMath.Run(step, blades, blades.Length, out state.Force, out state.Torque, out _);
                 state.Checking = state.Steps <= FirstChecks || state.Steps % CheckEvery == 0;
+                if (state.Checking) state.Rounding = RotorMath.Rounding(step, blades, blades.Length);
                 if (state.Checking || !Finite(state.Force) || !Finite(state.Torque)) return false;
 
                 Hub(shaft).Rotate(new Vector3(0f, step.AngularSpeed * step.Direction * Mathf.Rad2Deg * deltaTime * step.Parts, 0f), Space.Self);
@@ -141,7 +153,6 @@ namespace SmoothFrames
             Transform hub = Hub(shaft), swash = SwashPlate(shaft);
             step.Hub = hub.rotation;
             step.HubPosition = hub.position;
-            step.ShaftPosition = shaft.transform.position;
             step.CentreOfMass = body.worldCenterOfMass;
             step.Velocity = body.linearVelocity;
             step.Spin = body.angularVelocity;
@@ -170,7 +181,8 @@ namespace SmoothFrames
                 state.Rotors = rotors;
                 state.Blades = new RotorBlade[rotors.Length];
             }
-            Quaternion toHub = look ? Quaternion.Inverse(step.Hub) : default;
+            if (look && !Within(hub, shaft.transform, out state.HubAt, out _)) return false;
+            step.Shaft = shaft.transform.rotation * -state.HubAt;
             for (int i = 0; i < rotors.Length; i++)
             {
                 SwashRotor rotor = rotors[i];
@@ -179,16 +191,14 @@ namespace SmoothFrames
                 if (look)
                 {
                     Transform hinge = rotor.hinge;
-                    Quaternion parent = toHub * span.parent.rotation;
-                    Vector3 root = span.position;
-                    blade.Hinge = toHub * (hinge.position - step.HubPosition);
-                    blade.HingeRight = toHub * hinge.right;
-                    blade.HingeForward = toHub * hinge.forward;
-                    blade.Root = toHub * (root - step.HubPosition);
+                    if (!Within(hinge, hub, out blade.Hinge, out Quaternion hinged) || !Within(span.parent, hub, out _, out Quaternion parent)
+                        || !Within(span, hub, out blade.Root, out Quaternion spanned) || !Within(rotor.tip, hub, out Vector3 tip, out _)) return false;
+                    blade.HingeRight = hinged * Vector3.right;
+                    blade.HingeForward = hinged * Vector3.forward;
                     blade.ParentRight = parent * Vector3.right;
                     blade.ParentUp = parent * Vector3.up;
                     blade.ParentForward = parent * Vector3.forward;
-                    blade.TipDistance = Vector3.Dot(rotor.tip.position - root, span.forward);
+                    blade.TipDistance = Vector3.Dot(tip - blade.Root, spanned * Vector3.forward);
                     blade.FullLength = FullLength(rotor);
                     blade.FullMass = FullMass(rotor);
                     blade.Inertia = Inertia(rotor);
@@ -211,13 +221,31 @@ namespace SmoothFrames
             return true;
         }
 
+        /// <summary>
+        /// Where a part sits on another one above it, worked out from the steps between them: positions relative to the
+        /// origin are only good to millimetres when the helicopter is far away.
+        /// </summary>
+        private static bool Within(Transform part, Transform above, out Vector3 at, out Quaternion turn)
+        {
+            at = Vector3.zero;
+            turn = Quaternion.identity;
+            for (; part != above; part = part.parent)
+            {
+                if (part == null) return false;
+                Quaternion local = part.localRotation;
+                at = part.localPosition + local * Vector3.Scale(part.localScale, at);
+                turn = local * turn;
+            }
+            return true;
+        }
+
         /// <summary>Compares the game's result with ours when both were worked out.</summary>
         private static void After(RotorShaft shaft)
         {
             if (!States.TryGetValue(shaft, out State state) || !state.Checking) return;
             state.Checking = false;
             ForceAndTorque sum = Forces(shaft);
-            float force = (sum.force - state.Force).magnitude / (sum.force.magnitude + 1000f), torque = (sum.torque - state.Torque).magnitude / (sum.torque.magnitude + 1000f);
+            float force = (sum.force - state.Force).magnitude / (sum.force.magnitude + 1000f), torque = Mathf.Max((sum.torque - state.Torque).magnitude - state.Rounding, 0f) / (sum.torque.magnitude + 1000f);
             float flap = 0f;
             for (int i = 0; i < state.Blades.Length; i++) flap = Mathf.Max(flap, Mathf.Abs(FlapAngle(state.Rotors[i]) - state.Blades[i].FlapAngle));
             if (force < 0.02f && torque < 0.02f && flap < 0.002f)

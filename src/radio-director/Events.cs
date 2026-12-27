@@ -62,7 +62,7 @@ internal static class Events
     }
 
     private static string Side(FactionHQ side) =>
-        side == null || !GameManager.GetLocalHQ(out FactionHQ mine) ? null : side == mine ? "own" : "enemy";
+        side == null || !Listener.Side(out FactionHQ mine) ? null : side == mine ? "own" : "enemy";
 
     // ---------------------------------------------------------------- the mission
 

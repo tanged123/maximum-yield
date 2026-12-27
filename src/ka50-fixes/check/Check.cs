@@ -76,7 +76,21 @@ internal static class Check
         That(Plugin.Install(new Harmony("check2"), typeof(string).Assembly) != null, "a mod that has changed is left alone");
         That(Pictures.Install(new Harmony("check3"), typeof(string).Assembly, null) != null, "so are its textures");
         That(Pictures.Install(new Harmony("check4"), mod, null) == null, "the plugin knows how this version reads its textures");
+        That(Meshes.Install(new Harmony("check8"), typeof(string).Assembly) != null, "so are its models");
+        That(Meshes.Install(new Harmony("check8"), mod) == null, "the plugin knows how this version builds its models");
+        CheckModels(mod);
         CheckPictures();
+    }
+
+    private static int Calls(IEnumerable<CodeInstruction> codes, string name) => codes.Count(code => (code.operand as MethodInfo)?.Name == name);
+
+    private static void CheckModels(Assembly mod)
+    {
+        MethodInfo load = AccessTools.DeclaredMethod(mod.GetType("BlackShark.Plugin"), "LoadGeometry");
+        List<CodeInstruction> before = PatchProcessor.GetOriginalInstructions(load), after = PatchProcessor.GetCurrentInstructions(load);
+        That(Calls(before, "RecalculateTangents") == 1 && Calls(after, "RecalculateTangents") == 0 && Calls(after, "Compact") == 1
+            && before.Count == after.Count, "models are made compact in place of getting tangents, and nothing else changes");
+        That(Meshes.FitsShort(65535) && !Meshes.FitsShort(65536), "only models with few enough points get short corners");
     }
 
     private static void CheckHangarView(Assembly mod, AircraftDefinition ka50, AircraftDefinition other)
@@ -198,6 +212,8 @@ internal static class Check
 
         byte[] file = Picture(4096, 4096, "DXT1"), odd = new byte[200];
         That(AfterRead("data/skin1.dds", file).Length < file.Length, "the mod gets the smaller picture");
+        That(Is(AfterRead("data/kh-25_diff.dds", file), 1024, 1024, 11, "DXT1") && Is(AfterRead("data/ka_50_nos_d.dds", file), 2048, 2048, 12, "DXT1"),
+            "weapons get a smaller one than the helicopter");
         That(ReferenceEquals(AfterRead("data/ka50_cpt_01.dds", file), file), "but the instruments at full size");
         That(ReferenceEquals(AfterRead("data/letters.bin", file), file), "and other files as they are");
         That(ReferenceEquals(AfterRead("data/skin2.dds", odd), odd), "and its own file if the picture can't be read");

@@ -176,7 +176,7 @@ def agm158():
         top = (0.425, 0.445, 0.465)
         low = (0.30, 0.315, 0.335)
         if n == "body":
-            c = cv(base=top, smooth=0.50)
+            c = cv(stealth=True, base=top, smooth=0.50)
             lowm = c.aa((c.P[..., 1] - np.interp(c.Z, [-2.2, -1.5, 0.4, 1.0, 1.6, 1.905], [-0.10, -0.135, -0.135, -0.115, -0.028, 0.0])))
             c.put(lowm, low)
             c.zone(1.80, 9, (0.33, 0.34, 0.355), 0.42)
@@ -190,71 +190,32 @@ def agm158():
             )
             c.band(0.93, 0.055)
             c.seam(0.965, 0.10, 1)
-            c.seam(0.895, 0.10, -1)
             c.band(-0.98, 0.05, (0.16, 0.165, 0.175))
-            c.seam(-1.01, 0.10, -1)
             c.seam(1.40)
             c.seam(-1.56, 0.09)
             c.seam(0.42, 0.10, -1)
             for a in (170, 10):
-                c.text("AGM-158", 1.17, a - 6 if a > 90 else a + 6, 0.040, INK)
-                c.text("CLEAR", -0.80, a, 0.026, WHITE, 0.75)
-                c.panel(-0.80, a, 0.19, 0.12, 0.01, "dash")
-                c.panel(0.73, a, 0.13, 0.13, 0.02)
-                c.label(0.73, a, 0.055, 0.035)
-                c.crossbox(0.55, a, 0.045)
-                jack(c, -0.23, a)
-                c.panel(-0.23, a, 0.33, 0.082, 0.006, "line")
-                c.panel(0.22, a, 0.36, 0.16, 0.015)
-                c.text("LIFT", 0.22, a, 0.022, INK, 0.7, cut=False)
-                c.arrow(0.32, a, 0.04)
-                c.panel(-0.60, a, 0.11, 0.16, 0.015)
-                c.slots(-0.60, a, 0.08, 0.10, 4)
-                c.panel(-1.27, a, 0.24, 0.17, 0.02)
-                c.label(-1.33, a, 0.05, 0.03)
-                c.triangle(-1.21, a, 0.05)
-                c.panel(-1.70, a, 0.13, 0.10, 0.012)
-            for x, a in ((0.62, 90), (-0.08, 90), (-0.68, 90)):
-                c.panel(x, a, 0.26, 0.16, 0.015)
-            for z in (0.26, -0.44):
-                c.panel(z, 90, 0.17, 0.12, 0.012)
-                c.stripes(z + 0.10, 90, 0.025, 0.10, 5)
-            c.panel(-0.90, 90, 0.06, 0.06, 0.03, "plate")
-            c.long(118, 0.86, -1.45)
-            c.long(62, 0.86, -1.45)
+                c.label(0.73, a, 0.045, 0.028)
             c.panel(0.70, 270, 0.25, 0.28, 0.02)
-            c.crossbox(0.70, 270, 0.05)
             c.zone(-1.75, -9, (0.25, 0.26, 0.275), 0.42, only=0.75)
-            for z in (0.25, -0.5, -1.2):
-                c.panel(z, 270, 0.4, 0.3, 0.02)
         elif n == "wing":
-            c = cv(base=(0.34, 0.355, 0.375), smooth=0.46)
+            c = cv(stealth=True, base=(0.34, 0.355, 0.375), smooth=0.46)
             c.finedge(k=0.8)
-            [c.panel(z, 0.150, 0.52, 0.17, 0.012, "cut", bolts=z > 0.1) for z in (-0.02, -0.58, -1.14)]
-            c.panel(0.29, 0.163, 0.13, 0.13, 0.065, "plate")
-            c.bolt(np.hypot(c.Z - 0.29, c.A - 0.163), 1, 0.02)
-            c.text("NO STEP", -0.58, 0.150, 0.024, INK, 0.6)
-            c.panel(-1.45, 0.19, 0.30, 0.03, 0.004, "line")
         elif n == "tail":
-            c = cv(base=(0.36, 0.375, 0.395), smooth=0.46)
+            c = cv(stealth=True, base=(0.36, 0.375, 0.395), smooth=0.46)
             c.finedge()
-            c.panel(-1.80, 0.035, 0.15, 0.035, 0.004, "plate", (0.16, 0.165, 0.175))
-            c.panel(-2.02, 0.035, 0.12, 0.035, 0.004, "plate", (0.16, 0.165, 0.175))
-            [c.dot((slice(None), slice(None)), c.Z - z, c.A - 0.035, 0.006) for z in (-1.75, -1.85, -1.98, -2.06)]
-            c.panel(-2.03, 0.19, 0.22, 0.14, 0.01)
         elif n == "pylon":
-            c = cv(base=(0.36, 0.375, 0.395))
+            c = cv(stealth=True, base=(0.36, 0.375, 0.395))
             c.finedge()
-            c.panel(-1.86, 0.19, 0.30, 0.05, 0.008)
         elif n == "tube":
-            c = cv(base=STEEL, smooth=0.55)
+            c = cv(stealth=True, base=STEEL, smooth=0.55)
             c.me[:] = 0.8
             R = np.hypot(c.P[..., 0], c.P[..., 1] + 0.028)
             c.zone(-1.8, -2.06, (0.30, 0.30, 0.31), 0.45, 0.5)
             c.put((R < 0.0515) * 1.0, (0.035, 0.035, 0.04), 1, 0.2, 0.1)
             c.seam(-2.09)
         else:
-            c = cv(base=(0.20, 0.205, 0.215), smooth=0.5)
+            c = cv(stealth=True, base=(0.20, 0.205, 0.215), smooth=0.5)
             c.wear += 0.35
         return c.finish()
 
@@ -370,7 +331,7 @@ def rbs15():
     def paint(i, cv):
         n = i.name
         if n == "body":
-            c = cv(base=base, smooth=0.48)
+            c = cv(age="modern", base=base, smooth=0.48)
             R = np.hypot(c.P[..., 0], c.P[..., 1])
             c.zone(1.48, 9, (0.20, 0.205, 0.215), 0.55)
             c.seam(1.48, 0.09, -1)
@@ -387,7 +348,6 @@ def rbs15():
             c.seam(1.40)
             for a in (180, 0):
                 u = a + (12 if a else -12) * -1
-                c.text("RBS-15", -0.02, u, 0.062)
                 c.panel(1.24, a + (-28 if a else 28), 0.10, 0.08, 0.012)
                 c.label(1.24, a + (-28 if a else 28), 0.05, 0.03)
                 c.triangle(0.76, a, 0.065)
@@ -414,7 +374,7 @@ def rbs15():
             c.put(c.aa(R - 0.1285) * (c.Z < -1.9), (0.12, 0.115, 0.11), 1, 0.35, 0.5)
             c.put(c.aa(R - 0.097) * (c.Z < -1.9), (0.035, 0.035, 0.04), 1, 0.2, 0.1)
         elif n == "pod":
-            c = cv(base=(0.37, 0.385, 0.405), smooth=0.48)
+            c = cv(age="modern", base=(0.37, 0.385, 0.405), smooth=0.48)
             c.seam(-0.72, 0.06, -1)
             [c.panel(-0.86, a, 0.16, 0.08, 0.01) for a in (180, 0, 270)]
             c.seam(-1.08)
@@ -422,15 +382,15 @@ def rbs15():
             c.text("INTAKE", -0.60, 185, 0.024, INK, 0.7)
             c.text("INTAKE", -0.60, -5, 0.024, INK, 0.7)
         elif n == "dark":
-            c = cv(base=(0.03, 0.03, 0.035), smooth=0.2)
+            c = cv(age="modern", base=(0.03, 0.03, 0.035), smooth=0.2)
         elif n in ("wing", "canard"):
-            c = cv(base=dark, smooth=0.44)
+            c = cv(age="modern", base=dark, smooth=0.44)
             c.finedge()
         elif n in ("root", "stub", "aft"):
-            c = cv(base=base, smooth=0.46)
+            c = cv(age="modern", base=base, smooth=0.46)
             c.finedge(k=0.6)
         else:
-            c = cv(base=(0.33, 0.345, 0.365), smooth=0.46)
+            c = cv(age="modern", base=(0.33, 0.345, 0.365), smooth=0.46)
             c.wear += 0.25
             c.seam((c.Z.max() + c.Z.min()) / 2, w=0.004)
         if n == "wing":
@@ -688,7 +648,6 @@ def p500():
                 c.seam(z, 0.14 if z in (1.95, -3.25) else 0)
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text("P-500", 2.80, S(8), 0.115)
                 c.triangle(1.70, S(0), 0.11)
                 c.crossbox(2.78, S(-22), 0.08)
                 c.panel(2.25, S(-28), 0.36, 0.20, 0.02)
@@ -863,7 +822,7 @@ def yj15e():
     def paint(i, cv):
         n = i.name
         if n == "body":
-            c = cv(base=base, smooth=0.48)
+            c = cv(age="modern", base=base, smooth=0.48)
             R = np.hypot(c.P[..., 0], c.P[..., 1])
             c.zone(2.37, 9, (0.17, 0.175, 0.185), 0.54)
             c.zone(3.12, 9, (0.44, 0.43, 0.40), 0.5, 0.3)
@@ -881,7 +840,6 @@ def yj15e():
             c.zone(-3.10, -9, (0.36, 0.35, 0.335), 0.5, 0.6)
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text("YJ-15", 1.545, S(5), 0.085)
                 c.panel(1.92, S(0), 0.13, 0.11, 0.012)
                 c.label(1.92, S(0), 0.055, 0.035)
                 c.triangle(1.90, S(-38), 0.055)
@@ -902,7 +860,7 @@ def yj15e():
                 c.panel(z, 90, 0.22, 0.12, 0.01)
             last(c, 4)
         elif n == "duct":
-            c = cv(base=(0.51, 0.52, 0.53), smooth=0.47)
+            c = cv(age="modern", base=(0.51, 0.52, 0.53), smooth=0.47)
             c.void(-1, 2.02)
             c.seam(0.55, 0.05, -1)
             [c.seam(z) for z in (-0.45, -1.35, -1.98, -2.55)]
@@ -913,12 +871,12 @@ def yj15e():
                 c.crossbox(-1.67, a, 0.04)
                 c.panel(-2.27, a, 0.24, 0.10, 0.01, "dash")
         elif n in ("wing", "fin", "tail"):
-            c = cv(base=dark, smooth=0.45)
+            c = cv(age="modern", base=dark, smooth=0.45)
             c.finedge(k=0.7)
             c.panel(-0.85, 0.435, 0.7, 0.05, 0.006)
             c.panel(-3.12, 0.33, 0.12, 0.10, 0.01)
         else:
-            c = cv(base=(0.26, 0.265, 0.275), smooth=0.5)
+            c = cv(age="modern", base=(0.26, 0.265, 0.275), smooth=0.5)
             c.wear += 0.3
         return c.finish()
 
@@ -1069,7 +1027,6 @@ def p270():
                 c.seam(z, 0.12)
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text("P-270", 2.18, S(6), 0.115)
                 c.panel(1.50, S(22), 0.46, 0.24, 0.03)
                 c.label(1.50, S(22), 0.10, 0.06)
                 c.triangle(1.62, S(-20), 0.09)
@@ -1203,7 +1160,7 @@ def brahmos():
     def paint(i, cv):
         n = i.name
         if n == "body":
-            c = cv(base=base, smooth=0.46)
+            c = cv(age="modern", base=base, smooth=0.46)
             R = np.hypot(c.P[..., 0], c.P[..., 1])
             c.zone(3.62, 3.55, (0.42, 0.42, 0.41), 0.5, 0.5)
             (c.void(-1, 2.02) if c.Z.max() > 3 else 0)
@@ -1222,7 +1179,6 @@ def brahmos():
             c.seam(3.02)
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text("PJ-10", 2.06, S(26), 0.12, pale, 0.75)
                 c.panel(1.25, S(26), 0.42, 0.20, 0.025)
                 c.label(1.25, S(26), 0.09, 0.055)
                 c.triangle(2.24, S(-24), 0.085)
@@ -1246,18 +1202,18 @@ def brahmos():
             c.zone(-3.90, -9, STEEL, 0.5, 0.7)
             last(c, 6)
         elif n == "spike":
-            c = cv(base=(0.23, 0.24, 0.24), smooth=0.55)
+            c = cv(age="modern", base=(0.23, 0.24, 0.24), smooth=0.55)
             c.zone(3.90, 9, (0.45, 0.44, 0.42), 0.5, 0.5)
             c.seam(3.74)
             c.zone(3.5, 0, VOID, 0.25)
         elif n in ("wing", "tail"):
-            c = cv(base=dark, smooth=0.45)
+            c = cv(age="modern", base=dark, smooth=0.45)
             c.finedge(k=0.7)
             c.panel(-1.05, 0.48, 0.42, 0.18, 0.02)
             c.panel(-2.10, 0.43, 0.14, 0.12, 0.012)
             c.seam(-1.28) if n == "wing" else 0
         else:
-            c = cv(base=(0.25, 0.275, 0.26), smooth=0.46)
+            c = cv(age="modern", base=(0.25, 0.275, 0.26), smooth=0.46)
             c.wear += 0.2
             [c.seam(z) for z in (2.4, 1.7, -2.9, -3.4)]
         return c.finish()
@@ -1374,63 +1330,34 @@ def stratus():
     def paint(i, cv):
         n = i.name
         if n == "body":
-            c = cv(base=base, smooth=0.48)
+            c = cv(stealth=True, base=base, smooth=0.48)
             c.zone(1.86, 9, (0.205, 0.21, 0.22), 0.52)
             c.zone(2.44, 9, (0.42, 0.41, 0.39), 0.5, 0.3)
             c.seam(2.44)
             c.seam(1.86, 0.08, -1)
             c.band(1.42, 0.055)
             c.seam(1.50, 0.09, 1)
-            c.seam(1.34, 0.09, -1)
             c.band(-1.40, 0.05, BROWN)
             c.seam(-1.52, 0.09, -1)
-            c.seam(-1.29, 0.09, 1)
             c.seam(0.70)
             c.seam(-0.42)
-            c.seam(-1.70)
             c.zone(-2.46, -9, (0.36, 0.35, 0.34), 0.5, 0.6)
             c.seam(-2.44, 0.08, 1)
             for a in (1, 0):
-                S = lambda v: side(a, v)
-                c.text("STRATUS", 0.98, S(12), 0.058, pale, 0.75)
-                c.triangle(1.62, S(0), 0.06)
-                c.panel(1.20, S(-20), 0.13, 0.10, 0.012)
-                c.label(1.20, S(-20), 0.055, 0.035)
-                c.crossbox(0.86, S(-20), 0.05, pale)
-                c.panel(0.42, S(24), 0.28, 0.10, 0.012)
-                jack(c, 0.05, S(24), col=pale)
-                c.panel(0.05, S(24), 0.33, 0.082, 0.006, "line")
-                c.panel(-0.60, S(24), 0.30, 0.12, 0.015)
-                c.text("CLEAR", -0.60, S(24), 0.028, pale, 0.7)
-                c.panel(-1.05, S(18), 0.22, 0.15, 0.015)
-                c.arrow(-1.05, S(18), 0.05, pale)
-                c.panel(-0.65, S(-26), 0.42, 0.18, 0.02)
-                c.crossbox(-0.65, S(-26), 0.05, pale)
-                c.panel(-1.12, S(-26), 0.18, 0.15, 0.015)
-                c.slots(-1.12, S(-26), 0.12, 0.09, 4)
-                c.panel(-1.90, S(8), 0.22, 0.16, 0.015)
-                c.label(-1.90, S(8), 0.055, 0.035)
-                c.panel(-1.62, S(0), 0.10, 0.16, 0.01, "dash")
-            for z in (0.62, -0.08, -0.80, -1.12, -1.95):
-                c.panel(z, 90, 0.26, 0.16, 0.015)
-            c.text("LIFT", -0.08, 90, 0.026, pale, 0.7, cut=False)
-            [c.panel(z, 270, 0.40, 0.28, 0.02) for z in (-0.35, -0.95, -2.05)]
-            c.panel(1.0, 270, 0.30, 0.14, 0.015)
+                c.label(1.20, side(a, -20), 0.045, 0.028)
+            c.panel(-0.95, 270, 0.40, 0.28, 0.02)
             last(c, 4)
         elif n == "duct":
-            c = cv(base=(0.29, 0.30, 0.315), smooth=0.47)
+            c = cv(stealth=True, base=(0.29, 0.30, 0.315), smooth=0.47)
             c.seam(0.16, 0.06, -1)
-            c.panel(0.04, 270, 0.16, 0.28, 0.015)
             c.void(-1, 2.02)
         elif n == "dark":
-            c = cv(base=VOID, smooth=0.2)
+            c = cv(stealth=True, base=VOID, smooth=0.2)
         elif n in ("strake", "tail"):
-            c = cv(base=dark, smooth=0.45)
+            c = cv(stealth=True, base=dark, smooth=0.45)
             c.finedge(k=0.7)
-            c.panel(-0.14, 0.29, 0.5, 0.05, 0.008)
-            c.panel(-2.24, 0.35, 0.12, 0.14, 0.01)
         else:
-            c = cv(base=(0.22, 0.225, 0.235), smooth=0.5)
+            c = cv(stealth=True, base=(0.22, 0.225, 0.235), smooth=0.5)
             c.wear += 0.3
         return c.finish()
 
@@ -1594,7 +1521,7 @@ def asn4g():
     def paint(i, cv):
         n = i.name
         if n == "body":
-            c = cv(base=base, smooth=0.48)
+            c = cv(age="new", base=base, smooth=0.48)
             Y = c.P[..., 1]
             W = np.abs(c.P[..., 0])
             mx = np.maximum(W.max(0), 0.001)
@@ -1615,7 +1542,6 @@ def asn4g():
             c.seam(-0.18)
             for a in (1, 0):
                 S = lambda v: side(a, v)
-                c.text("ASN4G", 1.10, S(24), 0.060)
                 c.triangle(0.84, S(24), 0.07)
                 c.panel(0.42, S(22), 0.30, 0.16, 0.02)
                 c.label(0.42, S(22), 0.06, 0.04)
@@ -1635,7 +1561,7 @@ def asn4g():
             for z in (1.15, -0.82, -1.30):
                 c.panel(z, 90, 0.22, 0.13, 0.015)
         elif n == "keel":
-            c = cv(base=low, smooth=0.47)
+            c = cv(age="new", base=low, smooth=0.47)
             c.zone(2.20, 9, (0.21, 0.215, 0.225), 0.52)
             c.band(1.52, 0.06)
             c.seam(2.20)
@@ -1648,7 +1574,7 @@ def asn4g():
             c.panel(-0.35, 270, 0.40, 0.13, 0.015)
             c.text("CLEAR", -0.35, 270, 0.026, (0.6, 0.6, 0.6), 0.7)
         elif n == "duct":
-            c = cv(base=(0.44, 0.45, 0.465), smooth=0.47)
+            c = cv(age="new", base=(0.44, 0.45, 0.465), smooth=0.47)
             c.put(c.aa(c.P[..., 1] + 0.115), low)
             c.void(-1, 2.02)
             c.seam(-0.12, 0.06, -1)
@@ -1658,20 +1584,20 @@ def asn4g():
             c.crossbox(-0.66, 180, 0.04)
             c.panel(-0.45, 270, 0.46, 0.16, 0.02)
         elif n in ("dark",):
-            c = cv(base=VOID, smooth=0.2)
+            c = cv(age="new", base=VOID, smooth=0.2)
         elif n == "nozzle":
-            c = cv(base=(0.33, 0.325, 0.32), smooth=0.5)
+            c = cv(age="new", base=(0.33, 0.325, 0.32), smooth=0.5)
             c.me[:] = 0.5
             c.seam(-2.56, 0.06, -1)
             c.void(2.98)
         elif n == "plug":
-            c = cv(base=(0.26, 0.25, 0.24), smooth=0.5)
+            c = cv(age="new", base=(0.26, 0.25, 0.24), smooth=0.5)
             c.me[:] = 0.7
         elif n == "teeth":
-            c = cv(base=(0.36, 0.37, 0.385), smooth=0.47)
+            c = cv(age="new", base=(0.36, 0.37, 0.385), smooth=0.47)
             c.finedge(k=0.6)
         else:
-            c = cv(base=dark, smooth=0.45)
+            c = cv(age="new", base=dark, smooth=0.45)
             c.finedge(k=0.7)
             c.panel(-2.30, 0.15, 0.24, 0.13, 0.015)
         return c.finish()

@@ -60,7 +60,7 @@ namespace ModpackBalance
             try
             {
                 Aircraft aircraft = Prefab(definition);
-                if (aircraft == null || Arsenal.AiOnly.ContainsKey(definition.jsonKey)) return Array.Empty<StandardLoadout>();
+                if (aircraft == null || UnitTables.AiOnly.ContainsKey(definition.jsonKey)) return Array.Empty<StandardLoadout>();
                 HardpointSet[] stations = Stations(aircraft);
                 int mark = stations.Aggregate(stations.Length, (sum, station) => unchecked(sum * 31 + (station?.weaponOptions?.Count ?? 0)));
                 if (known.TryGetValue(definition, out Known found) && found.Mark == mark) return found.Loadouts;
@@ -171,9 +171,9 @@ namespace ModpackBalance
             {
                 Key = definition.jsonKey,
                 Price = definition.value,
-                Heavy = ReadyJobs.Heavy.Contains(definition.jsonKey),
-                Real = Arsenal.Chosen.ContainsKey(definition.jsonKey) || ReadyJobs.AlsoReal.Contains(definition.jsonKey),
-                Own = ReadyJobs.Own.TryGetValue(definition.jsonKey, out string own) ? LoadoutPlanner.OwnOf(own) : new Dictionary<string, string[]>(),
+                Heavy = UnitTables.Heavy.Contains(definition.jsonKey),
+                Real = UnitTables.Chosen.ContainsKey(definition.jsonKey) || UnitTables.AlsoReal.Contains(definition.jsonKey),
+                Own = UnitTables.Own.TryGetValue(definition.jsonKey, out string own) ? LoadoutPlanner.OwnOf(own) : new Dictionary<string, string[]>(),
                 Payload = limited ? room - fuel * LeastFuel : 0f,
                 Stations = stations.Select((station, i) => new LoadoutPlanner.Station
                 {
@@ -188,7 +188,7 @@ namespace ModpackBalance
                 }).ToArray()
             };
             if (craft.Stations.All(station => station.Options.All(option => option.Sort == LoadoutPlanner.Sort.Other))) return Array.Empty<StandardLoadout>();
-            if (!ReadyJobs.Wanted.TryGetValue(craft.Key, out string wanted)) wanted = LoadoutPlanner.Usual(definition.roleIdentity.antiAir, definition.roleIdentity.antiSurface);
+            if (!UnitTables.Wanted.TryGetValue(craft.Key, out string wanted)) wanted = LoadoutPlanner.Usual(definition.roleIdentity.antiAir, definition.roleIdentity.antiSurface);
 
             float usual = OwnFuel(definition.aircraftParameters);
             return LoadoutPlanner.All(craft, wanted).Select(plan => new StandardLoadout
@@ -262,7 +262,7 @@ namespace ModpackBalance
                 var usual = new List<string>();
                 var none = new List<string>();
                 var weapons = new HashSet<WeaponInfo>();
-                foreach (AircraftDefinition definition in book.aircraft.Where(a => a != null && a.jsonKey != null && !Arsenal.AiOnly.ContainsKey(a.jsonKey)))
+                foreach (AircraftDefinition definition in book.aircraft.Where(a => a != null && a.jsonKey != null && !UnitTables.AiOnly.ContainsKey(a.jsonKey)))
                 {
                     Aircraft aircraft = Prefab(definition);
                     if (aircraft == null) continue;
@@ -277,7 +277,7 @@ namespace ModpackBalance
                         weapons.UnionWith(entry.loadout.mounts.Where(mount => mount.WeaponMount != null && mount.WeaponMount.info != null).Select(mount => mount.WeaponMount.info));
                     }
                     if (made.Length == 0 && Stations(aircraft).Any(station => LoadoutHooks.Offered(station, aircraft).Any(mount => mount.info != null && (mount.info.missile || mount.info.bomb)))) none.Add(definition.unitName);
-                    else if (made.Length > 0 && !ReadyJobs.Wanted.ContainsKey(definition.jsonKey)) usual.Add(definition.unitName);
+                    else if (made.Length > 0 && !UnitTables.Wanted.ContainsKey(definition.jsonKey)) usual.Add(definition.unitName);
                 }
                 foreach (WeaponInfo weapon in weapons)
                     Line(text, new[] { "weapon", weapon.weaponName, Number(weapon.effectiveness.antiAir), Number(weapon.effectiveness.antiSurface), Number(weapon.effectiveness.antiRadar) });
@@ -287,7 +287,7 @@ namespace ModpackBalance
                 lastFile = file;
                 File.WriteAllText(Path.Combine(Paths.BepInExRootPath, "ModpackBalance-ready.tsv"), file);
                 if (none.Count > 0) Plugin.Log.LogWarning($"No ready-made loadout fits: {string.Join(", ", none)}.");
-                if (usual.Count > 0) Plugin.Log.LogInfo($"General ready-made loadouts, because ReadyJobs has no line for them: {string.Join(", ", usual)}.");
+                if (usual.Count > 0) Plugin.Log.LogInfo($"General ready-made loadouts, because units/aircraft.toml has no record of them: {string.Join(", ", usual)}.");
             }
             catch (Exception ex)
             {

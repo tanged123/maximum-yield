@@ -156,13 +156,21 @@
     "turn.back-8cd98926": {"by": "cc", "say": "All units, we are even again. Now finish it.", "feel": "calm"},
     "turn.back-19eb6d33": {"by": "a", "say": "Would you look at that. We're back in this.", "feel": "calm"},
     "turn.back-671f9f78": {"by": "a", "say": "I'd already written my letter home. Tearing it up now.", "feel": "calm"},
+    "base.taken-11443759": {"by": "g", "say": "Flag's up. The base belongs to us.", "feel": "calm"},
+    "base.taken-c17ad9db": {"by": "g", "say": "Base secured. Nobody left to argue about it.", "feel": "calm"},
     "base.taken-f93effa5": {"by": "g", "say": "It's ours. Put the flag up, somebody find a flag.", "feel": "calm"},
     "base.taken-fa1c9e06": {"by": "g", "say": "Base is secure. Tell the pilots they can stop circling.", "feel": "calm"},
     "base.taken-62789ae6": {"by": "g", "say": "We're in. The base is ours. Watch the hangars.", "feel": "calm"},
+    "base.taken-6f9ccc08": {"by": "a", "say": "The base is ours. I can see our people on the runway.", "feel": "combat"},
+    "base.taken-b3f81773": {"by": "a", "say": "They took it! We have a new home down there.", "feel": "combat"},
     "base.taken-5f59c76a": {"by": "a", "say": "We've got the base. Somewhere closer to land, finally.", "feel": "combat"},
     "base.taken-57076a5d": {"by": "a", "say": "Ground pounders took the base! Drinks are on the infantry!", "feel": "combat"},
+    "base.lost-13ac0636": {"by": "g", "say": "They've overrun the base. We're falling back.", "feel": "combat"},
+    "base.lost-4987db0c": {"by": "g", "say": "We couldn't hold it. The base is theirs.", "feel": "combat"},
     "base.lost-7226370e": {"by": "g", "say": "They're through the gate! We can't hold the field!", "feel": "combat"},
     "base.lost-4320b1be": {"by": "g", "say": "Fall back! Leave the trucks, just fall back!", "feel": "combat"},
+    "base.lost-d92a7b7e": {"by": "a", "say": "There go our runways. The base has fallen.", "feel": "calm"},
+    "base.lost-63ebeff4": {"by": "a", "say": "We just lost that base. Do not try to land there.", "feel": "calm"},
     "base.lost-99a3c38c": {"by": "a", "say": "They took the base. My coffee was in there.", "feel": "calm"},
     "base.lost-a841f7fc": {"by": "a", "say": "We just lost the base. So where do we land?", "feel": "calm"},
     "super.theirs-5d605a3f": {"by": "cc", "say": "All units, enemy strategic launch detected. Take cover. Stand by for impact.", "feel": "calm"},
@@ -530,19 +538,27 @@
       ["turn.back-671f9f78"]
     ]},
     {"on": "base.taken", "when": {"kind": "vehicle"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.taken", "play": [
+      ["base.taken-11443759"],
+      ["base.taken-c17ad9db"],
       ["base.taken-f93effa5"],
       ["base.taken-fa1c9e06"],
       ["base.taken-62789ae6"]
     ]},
     {"on": "base.taken", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.taken", "play": [
+      ["base.taken-6f9ccc08"],
+      ["base.taken-b3f81773"],
       ["base.taken-5f59c76a"],
       ["base.taken-57076a5d"]
     ]},
     {"on": "base.lost", "when": {"kind": "vehicle"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.lost", "play": [
+      ["base.lost-13ac0636"],
+      ["base.lost-4987db0c"],
       ["base.lost-7226370e"],
       ["base.lost-4320b1be"]
     ]},
     {"on": "base.lost", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.lost", "play": [
+      ["base.lost-d92a7b7e"],
+      ["base.lost-63ebeff4"],
       ["base.lost-99a3c38c"],
       ["base.lost-a841f7fc"]
     ]},
@@ -574,7 +590,7 @@
       ["super.hit-ffae829a"],
       ["super.hit-3967407e", "super.hit-c1b93eea"]
     ]},
-    {"on": "super.down", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "stale": 10, "play": [
+    {"on": "super.down", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 20, "stale": 10, "group": "super.down", "play": [
       ["super.down-a717b64e"],
       ["super.down-010df04a"]
     ]},

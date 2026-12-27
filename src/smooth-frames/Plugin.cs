@@ -5,12 +5,13 @@ using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
+using MaximumYield.Shared;
 using UnityEngine.Rendering.Universal;
 
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.23.0")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.25.0")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -68,6 +69,17 @@ namespace SmoothFrames
             catch (Exception e) { Log.LogWarning("Undertow still searches the whole scene under water. " + e); }
             try { BayDoorBoxes.Install(harmony); }
             catch (Exception e) { Log.LogWarning("Each new Bastion still stops the game while its bay is measured. " + e); }
+            if (Config.Bind("Loading", "Cut Ships Once", true,
+                    "Prepare the sections Undertow's ships break into while the first mission loads, about a second or two. Otherwise the game stops for 0.5 to 0.9 seconds for every such ship that is put to sea.").Value)
+            {
+                try
+                {
+                    if (ShipSections.Install(harmony))
+                        MissionLoading.Prepare(harmony, ShipSections.Steps(), line => Log.LogInfo("Undertow's ships " + line),
+                            problem => Log.LogWarning("Undertow's ships couldn't be prepared, the first of each class stops the game for a moment. " + problem));
+                }
+                catch (Exception e) { Log.LogWarning("Undertow still cuts up the hull of each of its ships. " + e); }
+            }
             try { PhantomGear.Install(harmony); }
             catch (Exception e) { Log.LogWarning("The F-4E's landing gear is still redone in every frame. " + e); }
             try { SharpPaints.Install(harmony); }

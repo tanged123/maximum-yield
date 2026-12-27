@@ -32,6 +32,8 @@ namespace ModpackBalance
                 var watch = Stopwatch.StartNew();
                 File.WriteAllLines(ReportFile, Lines(book));
                 Plugin.Log.LogInfo($"Unit numbers listed in {ReportFile}, took {watch.Elapsed.TotalMilliseconds:0.0} ms.");
+                string copies = string.Join("; ", Copies(book));
+                if (copies.Length > 0) Plugin.Log.LogInfo($"One name, different numbers: {copies}.");
             }
             catch (Exception ex)
             {
@@ -46,7 +48,7 @@ namespace ModpackBalance
             foreach (VehicleDefinition vehicle in Listed(book.vehicles)) yield return Try(vehicle, () => Vehicle(vehicle));
 
             // The game lists hundreds of houses and hangars as buildings. The guns among them are the ones with a price of ours.
-            var priced = new HashSet<string>(BalanceTable.GroundPrice.Select(change => change.Key));
+            var priced = new HashSet<string>(UnitTables.GroundPrice.Select(change => change.Key));
             foreach (UnitDefinition gun in Listed(book.buildings).Cast<UnitDefinition>().Concat(Listed(book.otherUnits)).Where(unit => priced.Contains(unit.jsonKey)))
                 yield return Try(gun, () => Vehicle(gun));
 
@@ -54,7 +56,19 @@ namespace ModpackBalance
             var weapons = new HashSet<string>();
             foreach (WeaponMount mount in book.weaponMounts ?? new List<WeaponMount>())
                 if (mount != null && mount.info != null && !string.IsNullOrEmpty(mount.info.weaponName) && weapons.Add(mount.info.weaponName))
-                    yield return Weapon(mount.info);
+                    yield return Weapon(mount.info, book);
+        }
+
+        /// <summary>Weapons that share a name but not their numbers. The list above shows only the first of them.</summary>
+        internal static IEnumerable<string> Copies(Encyclopedia book)
+        {
+            return (book.weaponMounts ?? new List<WeaponMount>())
+                .Where(mount => mount != null && mount.info != null && !string.IsNullOrEmpty(mount.info.weaponName))
+                .GroupBy(mount => mount.info.weaponName)
+                .Select(copies => (Name: copies.Key, Kinds: copies.GroupBy(mount => Weapon(mount.info, book)).ToArray()))
+                .Where(weapon => weapon.Kinds.Length > 1)
+                .Select(weapon => weapon.Name + " (" + string.Join(" / ", weapon.Kinds.Select(kind =>
+                    kind.First().jsonKey + " " + string.Join(" ", kind.Key.Split('\t').Skip(3)))) + ")");
         }
 
         /// <summary>One mod's broken unit must not cost the rest of the list.</summary>
@@ -107,7 +121,7 @@ namespace ModpackBalance
                 ("code", vehicle.code), ("price", Number(vehicle.value)), ("tier", Number(vehicle.armorTier)), ("tough", Number(vehicle.damageTolerance)));
         }
 
-        private static string Weapon(WeaponInfo weapon)
+        private static string Weapon(WeaponInfo weapon, Encyclopedia book)
         {
             float range = weapon.targetRequirements.maxRange;
             return Line("weapon", weapon.weaponName, weapon.weaponName,
@@ -116,6 +130,8 @@ namespace ModpackBalance
                 ("range", range > 0 && range < 1e6f ? Number(range / 1000f) : null),
                 ("roles", weapon.missile || weapon.bomb || weapon.glideBomb ? Roles(weapon.effectiveness) : null),
                 ("nuclear", weapon.nuclear ? "1" : null),
+                // As in its name. The pack check looks for nuclear weapons without one.
+                ("yield", NuclearNames.YieldOf(weapon, book)),
                 ("gun", weapon.gun ? "1" : null));
         }
 

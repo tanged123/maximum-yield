@@ -1,0 +1,296 @@
+# The keys that mods may use, by settings file. F1 of the rulebook: a key is only for a system that the game has no key for,
+# so each mod has a reason here. A key that isn't in this list is a finding, and so is one that was changed.
+#
+# when: where the mod listens to its keys. "always"; "flight": in any aircraft; the name of one aircraft; or the name of a view.
+# Two keys clash only where both listen. `elsewhere` lists settings, or whole sections, that listen somewhere else than the rest.
+
+# What the game itself uses in flight, with its default controls.
+game = [
+    "Backspace", "Tab", "Return", "Escape", "Space", "Comma", "A", "B", "D", "E", "F", "G", "H", "L", "M", "N", "Q", "R", "S", "T",
+    "V", "W", "X", "Delete", "Keypad2", "Keypad4", "Keypad5", "Keypad6", "Keypad8", "UpArrow", "DownArrow", "PageUp", "PageDown",
+    "F2", "F3", "F4", "F9", "F10", "LeftShift", "LeftControl",
+]
+
+# Places where all keys of "flight" work too, on top of their own: every aircraft. These don't.
+views = ["RTS view", "radio menu", "Undertow's helm", "Submarine Pack's helm", "spectating"]
+
+[mods."aaron.boscali.control-unified.cfg"]
+when = "flight"
+why = "The panel of the weather and effects mod, for repairs only."
+keys = [
+    "Controls / Open effects panel = F8 + LeftControl",
+]
+
+[mods."aaron.boscali.weather-unified.cfg"]
+when = "flight"
+why = "The weather console works for the host only and opens with Ctrl."
+keys = [
+    "Weather / ConsoleKey = O",
+]
+
+[mods."br.japensou.nuclearoption.currentdamage.cfg"]
+when = "Courier"
+why = "The menu of the Courier's camera and loading range, which the game has no key for."
+keys = [
+    "Cockpit / Radial menu key = Period",
+]
+
+[mods."br.japensou.nuclearoption.superheavy.groundphysics.cfg"]
+when = "Courier"
+why = "Its loading camera and inner doors."
+keys = [
+    "Cockpit / Taxi/Cargo Camera = F7 + LeftAlt",
+    "Crew / Toggle interior doors = F7 + LeftControl",
+]
+
+[mods."com.bepis.bepinex.configurationmanager.cfg"]
+when = "always"
+why = "The settings window of all mods, for repairs only."
+keys = [
+    "General / Show config manager = F1",
+]
+
+[mods."com.ironman1213.b52systems.cfg"]
+when = "B-52J"
+why = "Its landing gear turns into the wind; the game has no key for that."
+keys = [
+    "Gear / CrabLeft = LeftBracket",
+    "Gear / CrabRight = RightBracket",
+    "Gear / CrabCentre = Backslash",
+    "Interface / HelpCard = F1 + LeftShift",
+]
+
+[mods."com.theatercommand.rts.cfg"]
+when = "RTS view"
+why = "The RTS mode has a screen and keys of its own."
+elsewhere = { "ToggleCommander" = "always" }
+keys = [
+    "Keybinds / PrimaryAction = Mouse0",
+    "Keybinds / SecondaryAction = Mouse1",
+    "Keybinds / AddModifier = LeftShift",
+    "Keybinds / OpenBuild = B",
+    "Keybinds / OpenGroundUnits = G",
+    "Keybinds / OpenOrderOfBattle = O",
+    "Keybinds / ToggleTacticalMap = J",
+    "Keybinds / GameSpeed1 = Keypad1",
+    "Keybinds / GameSpeed2 = Keypad2",
+    "Keybinds / GameSpeed4 = Keypad4",
+    "Keybinds / CameraCenterFollow = Space",
+    "Keybinds / ToggleCommander = F5",
+    "Keybinds / ToggleUi = H",
+    "Keybinds / CameraForward = W",
+    "Keybinds / CameraBackward = S",
+    "Keybinds / CameraLeft = A",
+    "Keybinds / CameraRight = D",
+    "Keybinds / CameraUp = Q",
+    "Keybinds / CameraDown = E",
+    "Keybinds / CameraFreeLook = Mouse2",
+    "Keybinds / GroupModifier = LeftControl",
+    "Keybinds / StopOrder = X",
+    "Keybinds / CycleIdleUnit = Period",
+    "Keybinds / CycleBase = Home",
+    "Keybinds / Ping = P",
+    "Keybinds / CancelBlueprint = Delete",
+    "Keybinds / OpenResearch = R",
+    "Keybinds / RotateBuilding = R",
+]
+
+[mods."com.tommad.overwatch.cfg"]
+when = "radio menu"
+why = "The radio menu and the radio channel. Push to talk is off: nobody speaks to this radio."
+elsewhere = { "Open" = "flight", "NextChannel" = "flight", "PreviousChannel" = "flight", "ToggleCommandMonitor" = "flight" }
+keys = [
+    "DigitalRadio / Open = F10",
+    "DigitalRadio / Previous = LeftArrow",
+    "DigitalRadio / Next = RightArrow",
+    "DigitalRadio / Up = UpArrow",
+    "DigitalRadio / Down = DownArrow",
+    "DigitalRadio / Confirm = Return",
+    "DigitalRadio / Cancel = Backspace",
+    "RadioChannels / NextChannel = PageUp + LeftControl",
+    "RadioChannels / PreviousChannel = PageDown + LeftControl",
+    "RadioChannels / ToggleCommandMonitor = Keypad0",
+]
+
+[mods."com.undertow.core.cfg"]
+when = "SH-52 and MR-7"
+why = "Sonar, buoys and torpedoes; the game has no key for these. The helm steers a submarine by hand, which the pack leaves off."
+elsewhere = { "Helm station keys" = "Undertow's helm" }
+keys = [
+    "Aircraft keys / AnglerCabinDoor = K + LeftAlt",
+    "ASW station keys / Page = ScrollLock",
+    "ASW station keys / Range = KeypadMultiply",
+    "ASW station keys / NextTrack = J",
+    "ASW station keys / Dip = KeypadEnter",
+    "ASW station keys / DipDepth = KeypadDivide",
+    "ASW station keys / Active = Alpha7",
+    "ASW station keys / RotarySalvo = Alpha8 + LeftAlt",
+    "ASW station keys / DropBuoy = Alpha8",
+    "ASW station keys / BuoyType = Alpha9",
+    "ASW station keys / BuoyDepth = Alpha0",
+    "ASW station keys / CutCable = End",
+    "ASW station keys / MarkDatum = KeypadPeriod",
+    "ASW station keys / CockpitPage = P",
+    "Debug / AcousticOverlayKey = F9 + LeftAlt",
+    "Helm station keys / DeckCovers = U",
+    "Helm station keys / TelegraphUp = W",
+    "Helm station keys / TelegraphDown = S",
+    "Helm station keys / RudderPort = A",
+    "Helm station keys / RudderStarboard = D",
+    "Helm station keys / Shallower = R",
+    "Helm station keys / Deeper = F",
+    "Helm station keys / Periscope = P",
+    "Helm station keys / Esm = Alpha2",
+    "Helm station keys / Comms = Alpha3",
+    "Helm station keys / Snorkel = Alpha4",
+    "Helm station keys / Radar = Alpha5",
+    "Helm station keys / HouseMasts = Alpha1",
+    "Helm station keys / CrashDive = C",
+    "Helm station keys / EmergencyBlow = B",
+    "Helm station keys / Aip = I",
+    "Helm station keys / SilentRunning = Q",
+    "Helm station keys / AvoidCavitation = E",
+    "Helm station keys / SwitchView = Tab",
+    "Helm station keys / Leave = Backspace",
+    "Helm station keys / ActiveSonar = G",
+    "Helm station keys / NextTrack = J",
+    "Helm station keys / ClearTrack = C",
+    "Helm station keys / PlotRange = Z",
+    "Helm station keys / SonarPage = O",
+    "Helm station keys / StoresPage = K",
+    "Helm station keys / PreviousStore = UpArrow",
+    "Helm station keys / NextStore = DownArrow",
+    "Helm station keys / LaunchStore = Space",
+    "Helm station keys / PayloadPage = Y",
+    "Helm station keys / TowArray = L",
+    "Helm station keys / DamageControlPump = X",
+    "Helm station keys / DamageControlFocus = T",
+    "Helm station keys / DeployDecoy = N",
+    "Helm station keys / CountermeasureMode = Alpha6",
+]
+
+[mods."com.user.f4phantom.cfg"]
+when = "F-4E"
+why = "Systems of its own: brake parachute, fuel dump, canopy, wing fold, tape deck."
+keys = [
+    "Cockpit Cassette Player / CassettePlayPauseKey = P",
+    "Flight & Propulsion / WingFoldKey = KeypadDivide",
+    "Flight & Propulsion / CanopyKey = KeypadPeriod",
+    "Flight & Propulsion / FuelDumpKey = J",
+    "Flight & Propulsion / DragChuteKey = K",
+]
+
+[mods."ddsd.leviathan.cfg"]
+when = "Submarine Pack's helm"
+why = "Steering a submarine by hand, which the pack leaves off."
+keys = [
+    "Keys / DepthUp2 = Q",
+    "Keys / DepthDown2 = E",
+    "Keys / TurnLeft = A",
+    "Keys / TurnRight = D",
+]
+
+[mods."fs20vortexfamily.cfg"]
+when = "FS-20E"
+why = "The crew menu of the two-seater."
+keys = [
+    "Crew / Menu key = F7",
+]
+
+[mods."iornman.mig29.instruments.cfg"]
+when = "MiG-29"
+why = "Its infrared search, helmet sight and jettison; all with Ctrl."
+keys = [
+    "Cockpit / Mirror fold key = M + LeftControl",
+    "Drop tanks / Jettison key = J + LeftControl",
+    "Flight / Cobra key = C + LeftControl",
+    "Weapons / Helmet sight key = H + LeftControl",
+]
+
+[mods."iornman.mig29smt.instruments.cfg"]
+when = "MiG-29SMT"
+why = "Its screens, helmet sight and jettison; all with Ctrl."
+keys = [
+    "Cockpit / Mirror fold key = M + LeftControl",
+    "Cockpit / Left MFD page key = LeftBracket + LeftControl",
+    "Cockpit / Right MFD page key = RightBracket + LeftControl",
+    "Drop tanks / Jettison key = J + LeftControl",
+    "Flight / Cobra key = C + LeftControl",
+    "Weapons / Helmet sight key = H + LeftControl",
+]
+
+[mods."jp.kr67ifritfamily.krb67a.cfg"]
+when = "KRB-67A"
+why = "The crew menu of the two-seater."
+keys = [
+    "Crew / Menu key = F7",
+]
+
+[mods."jpt.groundunits.cargoprofiles.cfg"]
+when = "flight"
+why = "Held while dropping cargo, to use the braking rockets."
+keys = [
+    "Ibis cargo / RetroModifier = LeftAlt",
+]
+
+[mods."nowt.mouseflight.cfg"]
+when = "flight"
+why = "NOWT is the pack's own interface."
+keys = [
+    "1. General / Toggle Key = F8",
+    "2. Mouse / Free Look Key = C",
+    "2. Mouse / Zoom Key = Z",
+    "6. Advanced / Debug Overlay Key = F11",
+    "7. Throttle / Afterburner Key = LeftShift",
+]
+
+[mods."nowt.tweaks.cfg"]
+when = "flight"
+why = "NOWT is the pack's own interface."
+keys = [
+    "2. Weapons / Multi Lock Key = LeftAlt",
+    "2. Weapons / Defensive Target Key = CapsLock",
+    "6. Countermeasures / Flares And ECM Key = Y",
+    "6. Countermeasures / Flares And ECM Toggle Key = U",
+]
+
+[mods."nowt.ui.cfg"]
+when = "flight"
+why = "NOWT is the pack's own interface."
+elsewhere = { "Watch Next Aircraft Key" = "spectating", "Watch Previous Aircraft Key" = "spectating" }
+keys = [
+    "1. HUD / Objective Markers Key = Alpha6",
+    "1. HUD / Hide HUD Key = I",
+    "1. HUD / Minimap Zoom Key = Alpha5",
+    "1. HUD / Watch Next Aircraft Key = End",
+    "1. HUD / Watch Previous Aircraft Key = Home",
+]
+
+[mods."nukeops.huntsmen.cfg"]
+when = "FR-80"
+why = "Its helmet and decoy systems."
+keys = [
+    "A.R.G.U.S. & T.A.L.O.S. / ARGUS Wheel Key = Mouse3",
+    "A.R.G.U.S. & T.A.L.O.S. / Expanded Visor Key = Mouse4",
+    "A.R.G.U.S. & T.A.L.O.S. / Mod Config Key = F6",
+    "ECHO Towed Decoy / Deploy towed decoy = Insert",
+    "Huntsmen Pilot / Cycle layout = BackQuote",
+    "Huntsmen Pilot / Cycle DAS = RightBracket",
+    "Huntsmen Visor / Visor settings = F9",
+]
+
+[mods."vector2080.fs12.cfg"]
+when = "F-35A"
+why = "Its sensors, laser defence and jammer; the game has no key for these."
+keys = [
+    "ASQ-239 / ModeKey = Slash",
+    "Auto flares / ToggleKey = Semicolon",
+    "DAS / ToggleKey = RightBracket",
+    "DAS / PaletteKey = Quote",
+    "DAS keys / ZoomKey = Equals",
+    "DAS keys / SizeKey = Minus",
+    "DAS keys / TargetBoxKey = Alpha0",
+    "DIRCM / ToggleKey = Backslash",
+    "PCD / CursorKey = RightControl",
+    "Threat overlay / ToggleKey = LeftBracket",
+]

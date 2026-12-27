@@ -9,7 +9,7 @@ using UnityEngine;
 namespace RadioDirector;
 
 /// <summary>Voices on the radio that react to the battle: the stories of the pack's missions, and packs for every mission.</summary>
-[BepInPlugin("tanged123.radiodirector", "Radio Director", "1.1.0")]
+[BepInPlugin("tanged123.radiodirector", "Radio Director", "1.1.2")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log = new ManualLogSource("Radio Director");
@@ -29,6 +29,7 @@ public sealed class Plugin : BaseUnityPlugin
         try
         {
             Speech.ReadPacks(Path.Combine(Path.GetDirectoryName(Info.Location), "packs"));
+            Speech.ReadHeard();
             var harmony = new Harmony(Info.Metadata.GUID);
             Events.Install(harmony);
             Battlefield.BattleWatch.Install(harmony);

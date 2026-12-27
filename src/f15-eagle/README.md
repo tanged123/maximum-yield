@@ -19,7 +19,7 @@ of the F-15EX's files are changed or included here.
 | Thrust vectoring, canards | No | No | Yes |
 
 The plain one was a single-seat F-15C at first and kept that key, so that missions and settings go on working. The AI may
-fly both like any other ordinary fighter: Equalizer goes by price and role, so they need no entry there.
+fly both; what for is in [`units/aircraft.toml`](../../units/aircraft.toml).
 
 ## The model
 

@@ -11,7 +11,11 @@ namespace RadioDirector.Battlefield
     /// </summary>
     internal static class RtsWatch
     {
+        private const float ReportEvery = 480f; // seconds between two words on how the battle goes
+
         private static bool commanding;
+        private static float reported;
+        private static Func<string> subject; // what Theater Command's event is about, if it says so
 
         public static void Reset() => commanding = false;
 
@@ -26,21 +30,54 @@ namespace RadioDirector.Battlefield
                 return;
             }
             raised.AddEventHandler(null, new Action<string, Unit, Vector3, FactionHQ>(Heard));
+            MethodInfo about = AccessTools.PropertyGetter(raised.DeclaringType, "Subject"); // since 0.20.0
+            if (about != null && about.IsStatic && about.ReturnType == typeof(string)) subject = (Func<string>)Delegate.CreateDelegate(typeof(Func<string>), about);
             Plugin.Log.LogInfo("Units answer orders in the RTS mode.");
         }
 
         private static void Heard(string what, Unit unit, Vector3 position, FactionHQ side) => Tell.Guard(() =>
         {
-            if (!Speech.On || !GameManager.GetLocalHQ(out FactionHQ ours)) return;
+            if (!Speech.On || !Listener.Side(out FactionHQ ours)) return;
             if (!commanding && what.StartsWith("order.", StringComparison.Ordinal))
             {
                 commanding = true;
+                reported = Speech.Clock;
                 Tell.ByCommand(RtsWords.Start);
             }
-            string answer = RtsWords.Answer(what), report = RtsWords.Report(what, side == null || side == ours);
-            if (answer != null && unit != null && !unit.disabled && !AceWatch.IsAce(unit)) Tell.From(answer, unit);
-            else if (report != null) Tell.ByCommand(report);
+            string name = subject?.Invoke();
+            string answer = RtsWords.Answer(what), report = RtsWords.Report(what, side == null || side == ours, name);
+            bool speaks = unit != null && !unit.disabled && Speakers.PoolOf(unit) != null && !AceWatch.IsAce(unit);
+            if (answer != null && speaks) Tell.From(answer, unit, Called(unit));
+            else if (report == null) return;
+            else if (what == "unit.ready" && speaks && UnityEngine.Random.Range(0, 3) > 0) Tell.From(report, unit, Called(unit));
+            else if (what == "base.attacked" && UnityEngine.Random.Range(0, 2) == 0 && Speakers.Near(position, Pool.Ground, ours, false) is Unit crew)
+                Tell.From(report, crew);
+            else
+            {
+                var building = unit == null ? null : unit.definition as BuildingDefinition;
+                Tell.ByCommand(report, RtsWords.Subject(name) ?? RtsWords.Subject(building == null ? null : building.buildingType.ToString()));
+            }
         });
+
+        /// <summary>What a unit's own lines call it, or null.</summary>
+        private static string Called(Unit unit)
+        {
+            if (unit is Aircraft aircraft)
+            {
+                Pilot pilot = aircraft.pilots.Length > 0 ? aircraft.pilots[0] : null;
+                return pilot == null ? null : pilot.pilotType == Pilot.PilotType.Helo ? "heli" : pilot.pilotType == Pilot.PilotType.Plane ? "jet" : null;
+            }
+            if (unit is Ship) return unit.definition.unitName.Contains("Submarine") ? "sub" : "ship";
+            return unit.definition is VehicleDefinition v ? RtsWords.Vehicle(v.vehicleType.ToString()) : null;
+        }
+
+        /// <summary>Once a second: now and then a word on how the battle goes, which is 1 for winning and -1 for losing.</summary>
+        public static void Look(int verdict)
+        {
+            if (!commanding || Speech.Clock - reported < ReportEvery) return;
+            reported = Speech.Clock;
+            Tell.ByCommand(RtsWords.Standing(verdict));
+        }
 
         /// <summary>One of the battle's events happened: the enemy commander may have something to say, if there is one.</summary>
         public static void Also(string name)

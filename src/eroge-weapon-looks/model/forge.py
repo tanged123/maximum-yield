@@ -347,7 +347,15 @@ def noise(shape, cell, seed):
 
 
 class Canvas:
-    def __init__(s, isl, ppm, seed, base=GREY, smooth=0.46):
+    """One piece of the sheet, with the words to paint it. With stealth=True, for low-observable shapes, the same words give a smooth
+    skin: seams and hatches a little darker than the paint, and no bolts, relief, dirt or bare metal. Otherwise the age decides:
+    "old" (Cold War) is bolted and worn, "modern" has bolts only at the seams and half the wear,
+    "new" has faint seams, no bolts and hardly any wear."""
+
+    def __init__(s, isl, ppm, seed, base=GREY, smooth=0.46, stealth=False, age="old"):
+        s.stealth = stealth
+        s.age = age
+        s.line = 0.5 if age == "new" else 1  # how strong seams and hatches are
         x, y, w, h = isl.rect
         s.i = isl
         s.w, s.h = w * SS, h * SS
@@ -403,14 +411,22 @@ class Canvas:
     def seam(s, z, bolts=0, side=1, w=0.0035, depth=0.8, only=None):
         o = 1 if only is None else only
         m = s.aa(np.abs(s.Z - z) - max(w, s.px * 0.8) / 2) * o
-        s.put(m, [v * 0.35 for v in (0.3, 0.3, 0.3)], 0.8, ht=-depth)
+        if s.stealth:
+            s.faint(m)
+            return
+        s.put(m, [v * 0.35 for v in (0.3, 0.3, 0.3)], 0.8 * s.line, ht=-depth * s.line)
         s.dirt += np.exp(-np.abs(s.Z - z) / 0.02) * 0.5 * o
         s.wear += np.exp(-np.abs(s.Z - z) / 0.006) * 0.6 * o
-        if bolts:
+        if bolts and s.age != "new":
             L = s.A.max(0)
             n = max(4, int(L.max() / bolts))
             a = (s.A / L.clip(1e-6) * n) % 1 - 0.5
             s.bolt(np.hypot(a * L / n, s.Z - (z + side * 0.018)), o)
+
+    def faint(s, m, at=None):
+        """a joint in a smooth skin"""
+        q = at or (slice(None), slice(None))
+        s.c[q] *= 1 - 0.10 * m[..., None]
 
     def bolt(s, d, o=1, r=0.0045):
         r = max(r, s.px * 1.6)
@@ -455,11 +471,13 @@ class Canvas:
         lw = max(0.003, s.px * 0.9)
         if col is not None:
             s.put(s.aa(d), col, 1, at=q)
-        if style == "cut":
-            s.put(s.aa(np.abs(d) - lw / 2), (0.1, 0.1, 0.105), 0.75, at=q, ht=-0.8)
+        if s.stealth:
+            s.faint(s.aa(np.abs(d) - lw / 2), q)
+        elif style == "cut":
+            s.put(s.aa(np.abs(d) - lw / 2), (0.1, 0.1, 0.105), 0.75 * s.line, at=q, ht=-0.8 * s.line)
             s.dirt[q] += np.exp(-np.abs(d) / 0.012) * 0.35
             s.wear[q] += np.exp(-np.abs(d) / 0.005) * 0.5
-            if bolts and min(w, h) > 0.045:
+            if bolts and s.age == "old" and min(w, h) > 0.045:
                 e = 0.012
                 for sx in (-1, 1):
                     for sy in (-1, 1):
@@ -481,6 +499,8 @@ class Canvas:
             )
 
     def dot(s, q, dx, dy, r=0.0035):
+        if s.stealth or s.age == "new":
+            return
         r = max(r, s.px * 1.4)
         d = np.hypot(dx, dy)
         s.put(s.aa(d - r), (0.52, 0.52, 0.51), 0.6, 0.6, 0.5, ht=0.3, at=q)
@@ -621,13 +641,21 @@ class Canvas:
         q, dx, dy = t
         L = abs(z1 - z0)
         i = np.abs(dx) < L / 2
-        s.put(s.aa(np.abs(dy) - max(0.003, s.px * 0.9) / 2) * i, (0.1, 0.1, 0.105), 0.75, at=q, ht=-depth)
+        if s.stealth:
+            s.faint(s.aa(np.abs(dy) - max(0.003, s.px * 0.9) / 2) * i, q)
+            return
+        s.put(s.aa(np.abs(dy) - max(0.003, s.px * 0.9) / 2) * i, (0.1, 0.1, 0.105), 0.75 * s.line, at=q, ht=-depth * s.line)
         s.dirt[q] += np.exp(-np.abs(dy) / 0.012) * 0.3 * i
-        if bolts:
+        if bolts and s.age != "new" and not s.stealth:
             d = np.hypot((dx / bolts % 1 - 0.5) * bolts, dy - 0.014)
             s.put(s.aa(d - max(0.0035, s.px * 1.4)) * i, (0.52, 0.52, 0.51), 0.55, 0.6, 0.5, ht=0.3, at=q)
 
     def finish(s, wear=1.0, grime=1.0, tone=1.0, chip=(0.60, 0.60, 0.58)):
+        if s.stealth:
+            wear, grime, tone = 0, 0, 0.4 * tone
+        else:
+            k = {"old": 1, "modern": 0.5, "new": 0.2}[s.age]
+            wear, grime, tone = wear * k, grime * k, tone * (0.4 + 0.6 * k)
         sh = s.c.shape[:2]
         p = 1 / s.px
         S = s.seed
@@ -637,7 +665,7 @@ class Canvas:
             + 0.2 * noise(sh, (0.008 * p, 0.02 * p), S + 2)
         )
         fine = noise(sh, (2.2, 2.2), S + 3)
-        st = noise(sh, (0.012 * p, 0.5 * p), S + 4)
+        st = 0 if s.stealth else noise(sh, (0.012 * p, 0.5 * p), S + 4)
         s.c *= (1 + tone * (0.055 * n + 0.018 * fine + 0.03 * st))[..., None]
         s.sm += 0.05 * n + 0.03 * st - 0.02 * fine
         g = np.clip(s.dirt, 0, 1) * (0.5 + 0.5 * np.clip(0.5 + noise(sh, (0.02 * p, 0.05 * p), S + 5), 0, 1)) * 0.42 * grime
@@ -647,6 +675,8 @@ class Canvas:
         k = np.clip(
             (noise(sh, (0.006 * p, 0.010 * p), S + 6) * 0.6 + noise(sh, (0.02 * p, 0.04 * p), S + 7) * 0.5 + e * 0.95 - 1.02) * 5, 0, 1
         )
+        if s.stealth or s.age == "new":
+            return s
         s.put(k, chip, 0.8, 0.55, 0.7)
         k = np.clip((noise(sh, (3.0, 0.035 * p), S + 8) * noise(sh, (0.10 * p, 0.22 * p), S + 9) - 0.62) * 6, 0, 1) * wear
         s.put(k, [min(1, v * 1.18) for v in s.c.reshape(-1, 3).mean(0)], 0.5, 0.52)
@@ -673,7 +703,11 @@ class Canvas:
         r = s.A
         for j in (1, 2):
             z = np.interp(r[:, 0], sp[:, 0], zs[:, j])[:, None]
-            s.put(s.aa(np.abs(s.Z - z) - max(0.003, s.px * 0.8) / 2), (0.12, 0.12, 0.12), 0.55, ht=-0.4)
+            m = s.aa(np.abs(s.Z - z) - max(0.003, s.px * 0.8) / 2)
+            if not s.stealth:
+                s.put(m, (0.12, 0.12, 0.12), 0.55 * s.line, ht=-0.4 * s.line)
+            elif j == 2:  # only the hinge
+                s.faint(m)
         if lead:
             s.put(s.aa(s.Z * 0 + np.interp(r[:, 0], sp[:, 0], zs[:, 1])[:, None] - s.Z), lead, 1, 0.5)
         s.dirt += np.exp(-(r - r.min()) / 0.02) * 0.8

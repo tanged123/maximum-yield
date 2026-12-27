@@ -20,8 +20,8 @@ internal static class Shapes
     private static readonly Dictionary<(Mesh, Data.Addition), Mesh> finished = new Dictionary<(Mesh, Data.Addition), Mesh>();
     private static bool stopped;
 
-    /// <summary>Reads the files in the background.</summary>
-    internal static void Prepare()
+    /// <summary>Reads the files in the background. Not named Prepare: Harmony calls a method of that name in a patched class by itself.</summary>
+    internal static void ReadFiles()
     {
         foreach (Look look in Look.WithShapes) additions.Add(look.Key, Task.Run(() => Data.ReadAdditions(Data.Unpack(look.Shapes))));
     }

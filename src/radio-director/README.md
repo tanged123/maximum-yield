@@ -13,7 +13,7 @@ their [folders](../../missions/README.md).
 The recordings aren't in this repository. A line without one is shown as text for as long as it takes to read. A pack for every mission is
 left out when it has no recordings at all.
 
-In every other mission, people around you [react to the battle](General/README.md).
+While you only watch, you hear the side of the unit you follow. In every other mission, people around you [react to the battle](General/README.md).
 
 ## Settings
 
@@ -70,7 +70,7 @@ largest distance in metres.
 
 | Key | Meaning |
 | --- | --- |
-| `play` | Exchanges to choose from, each a list of lines spoken in a row. Recent ones rest |
+| `play` | Exchanges to choose from, each a list of lines spoken in a row. None comes back before all the others were heard, also across missions and sessions |
 | `if` | Flags that must be up, or with `!` must not be, both when the event comes and when the first line starts |
 | `set` | Flags to put up, or with `!` to take down |
 | `priority` | `chatter` (only when it is quiet), `normal`, `story`, `urgent` (cuts in) |

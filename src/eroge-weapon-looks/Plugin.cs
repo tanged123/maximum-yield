@@ -10,7 +10,7 @@ using UnityEngine;
 namespace ErogeWeaponLooks;
 
 /// <summary>New models and paint for fifteen weapons of Eroge Weapon Pack (checked with 0.3.6.1). The pack's own file isn't touched.</summary>
-[BepInPlugin(Guid, "Eroge Weapon Looks", "1.1.0")]
+[BepInPlugin(Guid, "Eroge Weapon Looks", "1.2.0")]
 [BepInDependency(PackGuid)]
 public sealed class Plugin : BaseUnityPlugin
 {

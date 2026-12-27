@@ -39,28 +39,52 @@ internal static class Markers
     /// <summary>Returns the names of the units that were changed.</summary>
     internal static List<string> ApplyAll(Encyclopedia book) => Units(book).Where(Apply).Select(unit => unit.unitName).ToList();
 
-    /// <summary>Returns whether anything was changed. Units without a picture stay without one.</summary>
+    /// <summary>Returns whether anything was changed. Units without a picture stay without one, except those that have a map symbol.</summary>
     internal static bool Apply(UnitDefinition unit)
     {
         if (unit == null || !Ready) return false;
-        bool friendly = IsForeign(unit.friendlyIcon), hostile = IsForeign(unit.hostileIcon), map = IsForeign(unit.mapIcon);
+        bool friendly = IsForeign(unit.friendlyIcon), hostile = IsForeign(unit.hostileIcon);
+        // The game has emplaced guns without a map picture. With the symbols they get one.
+        bool map = !MapPictures.IsOurs(unit.mapIcon) && (MapPictures.Ready || IsForeign(unit.mapIcon));
         if (!friendly && !hostile && !map) return false;
 
         UnitKind kind = KindOf(unit);
-        bool changed = false;
+        bool changed = map && Draw(unit, kind);
+        if (changed) map = false;
         if (friendly || hostile)
         {
             string marker = MarkerRules.Hud(kind, unit.code, unit.roleIdentity.antiAir, unit.roleIdentity.antiSurface, unit.typeIdentity.radar);
-            if (friendly) changed |= Replace(ref unit.friendlyIcon, MarkerRules.ForSide(marker, hostile: false));
-            if (hostile) changed |= Replace(ref unit.hostileIcon, MarkerRules.ForSide(marker, hostile: true));
-            if (changed) unit.iconSize = MarkerRules.Size(kind);
+            bool swapped = friendly && Replace(ref unit.friendlyIcon, MarkerRules.ForSide(marker, hostile: false));
+            swapped |= hostile && Replace(ref unit.hostileIcon, MarkerRules.ForSide(marker, hostile: true));
+            if (swapped) unit.iconSize = MarkerRules.Size(kind);
+            changed |= swapped;
         }
-        if (map && !MarkerRules.HasOwnMapPicture(kind) && Replace(ref unit.mapIcon, MarkerRules.Map(kind)))
+        if (map && IsForeign(unit.mapIcon) && !MarkerRules.HasOwnMapPicture(kind) && Replace(ref unit.mapIcon, MarkerRules.Map(kind)))
         {
             unit.mapIconSize = MarkerRules.Size(kind);
             changed = true;
         }
         return changed;
+    }
+
+    /// <summary>Gives a vehicle or ship its symbol, and an aircraft its own outline in the shared form.</summary>
+    private static bool Draw(UnitDefinition unit, UnitKind kind)
+    {
+        if (!MapPictures.Ready) return false;
+        if (kind == UnitKind.Aircraft)
+        {
+            if (unit.mapIcon == null) return false;
+            MapPictures.Outline outline = MapPictures.OutlineOf(unit.mapIcon);
+            if (outline.Sprite == unit.mapIcon) return false;
+            unit.mapIcon = outline.Sprite;
+            unit.mapIconSize *= outline.Scale;
+            return true;
+        }
+        string name = MapSymbols.For(kind, unit.jsonKey, unit.code, unit.roleIdentity.antiAir, unit.roleIdentity.antiSurface, unit.typeIdentity.radar, unit.unitName);
+        Sprite symbol = name == null ? null : MapPictures.Symbol(name);
+        if (symbol == null) return false;
+        unit.mapIcon = symbol;
+        return true;
     }
 
     private static bool IsForeign(Sprite sprite) =>

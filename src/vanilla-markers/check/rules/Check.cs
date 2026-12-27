@@ -1,5 +1,8 @@
 // Tries the marker rules on units like those in the pack. Runs without the game.
 using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using VanillaMarkers;
 
 int failures = 0;
@@ -36,6 +39,74 @@ That(MarkerRules.ForSide("ship", false) == "hudIcon_ship_friendly", "and one for
 That(!MarkerRules.IsHudMarker("J20_Icon") && !MarkerRules.IsHudMarker("mapIcon_revoker") && !MarkerRules.IsHudMarker(null), "a map outline is no HUD marker");
 That(MarkerRules.HasOwnMapPicture(UnitKind.Aircraft) && !MarkerRules.HasOwnMapPicture(UnitKind.Vehicle), "aircraft keep their outline on the map, vehicles share one");
 That(MarkerRules.Map(UnitKind.Building) == null, "buildings are plain rectangles on the map");
+
+void Symbol(string expected, UnitKind kind, string key, string code = null, float air = 0, float surface = 0, float radar = 0)
+{
+    string symbol = MapSymbols.For(kind, key, code, air, surface, radar);
+    That(symbol == expected, $"{kind} {key} is drawn as {expected ?? "itself"}, got {symbol ?? "itself"}");
+}
+Symbol("tank", UnitKind.Vehicle, "MBT", "MBT");
+Symbol("railgun", UnitKind.Vehicle, "Gunmaggedon_R230", "R-230", 1);
+Symbol("sam_fixed", UnitKind.Vehicle, "SAMTrailer1", "SAM R", 1);
+Symbol("cruiser", UnitKind.Ship, "Ticonderoga_CG");
+Symbol("flying_ship", UnitKind.Carrier, "P1112_Aigaion");
+Symbol("submarine", UnitKind.Submarine, "LVT_Borei");
+Symbol("frigate", UnitKind.Ship, "a new mod's ship");
+Symbol("carrier", UnitKind.Carrier, "a new mod's carrier");
+Symbol("sam_radar", UnitKind.Vehicle, "a new mod's launcher", "XM-1", 1);
+Symbol("radar", UnitKind.Vehicle, "a new mod's radar", null, 0, 0, 1);
+Symbol("supply", UnitKind.Vehicle, null);
+Symbol(null, UnitKind.Aircraft, "COIN");
+Symbol(null, UnitKind.Building, "factory_large", "RDR");
+Symbol("ammo_crate", UnitKind.Other, "MunitionsPallet1", "CTNR");
+Symbol("naval_crate", UnitKind.Other, "NavalSupplyContainer1", "CTNR");
+Symbol("fuel_crate", UnitKind.Other, "FuelContainer3", "FUEL");
+Symbol(null, UnitKind.Other, "ContainerStack1", "OBJ");
+Symbol("aa_gun_fixed", UnitKind.Building, "Emplacement1_23mm", "AAA");
+
+using (var reader = new StreamReader(typeof(MapSymbols).Assembly.GetManifestResourceStream("symbols.txt")!))
+{
+    var drawn = new HashSet<string>(reader.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(name => name.Trim()));
+    var used = new HashSet<string>(MapSymbols.Used);
+    That(used.IsSubsetOf(drawn), "every symbol of the rules is on the sheet " + string.Join(" ", used.Except(drawn)));
+    That(drawn.IsSubsetOf(used), "and every one on the sheet is used " + string.Join(" ", drawn.Except(used)));
+}
+
+// A bar of 4 x 16 points in a 32 x 32 picture, once white on clear and once light grey on nearly black.
+byte[] Bar(bool onBlack)
+{
+    var rgba = new byte[32 * 32 * 4];
+    for (int i = 0; i < 32 * 32; i++)
+    {
+        bool bar = i % 32 is >= 2 and < 6 && i / 32 is >= 8 and < 24;
+        byte light = (byte)(bar ? 220 : onBlack ? 20 : 255);
+        rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = light;
+        rgba[i * 4 + 3] = (byte)(bar || onBlack ? 255 : 0);
+    }
+    return rgba;
+}
+foreach (bool onBlack in new[] { false, true })
+{
+    byte[] made = OutlineShape.Fit(Bar(onBlack), 32, 32, 64, out float scale);
+    string ground = onBlack ? "on black" : "on clear";
+    That(made[0] == 0 && made[63] == 0 && made[32 * 64 + 5] == 0, $"a picture {ground} gets a clear ground");
+    That(made[32 * 64 + 32] == 255 && made[5 * 64 + 32] == 255 && made[1 * 64 + 32] < 128, $"and its drawing {ground} fills the middle up to the margin");
+    That(Math.Abs(scale - 0.5f / (60f / 64f)) < 0.001f, $"a drawing {ground} that took half its picture keeps its size on the map");
+}
+That(OutlineShape.Fit(new byte[8 * 8 * 4], 8, 8, 64, out _) == null, "an empty picture stays as it is");
+
+// The marks for the map, from a square symbol of 32 x 32 points in the middle of a 64 x 64 picture.
+var square = new byte[64 * 64];
+for (int i = 0; i < square.Length; i++) square[i] = (byte)(i % 64 is >= 16 and < 48 && i / 64 is >= 16 and < 48 ? 255 : 0);
+int Point(int x, int y) => y * 64 + x;
+MapMark.Box(square, 64, out byte[] shade, out byte[] alpha);
+That(alpha[0] == 0 && alpha[Point(32, 0)] > 200 && shade[Point(32, 0)] < 20, "a box has round corners and a dark rim");
+That(shade[Point(32, 8)] == 255 && alpha[Point(32, 8)] == 255, "it is filled in the colour of the side");
+That(shade[Point(32, 32)] < 20 && alpha[Point(32, 32)] == 255, "and the symbol in it is dark, not a hole");
+MapMark.Rim(square, 64, out shade, out alpha);
+That(shade[Point(32, 32)] == 255 && alpha[Point(32, 32)] == 255, "an outline keeps the colour of the side");
+That(shade[Point(32, 16)] < 40 && alpha[Point(32, 16)] == 255 && shade[Point(32, 47)] < 40 && alpha[Point(32, 47)] == 255, "with a dark rim on all sides");
+That(alpha[Point(32, 8)] == 0 && alpha[0] == 0, "and a clear ground around it");
 
 Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
 return failures == 0 ? 0 : 1;

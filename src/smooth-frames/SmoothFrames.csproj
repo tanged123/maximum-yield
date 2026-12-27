@@ -4,15 +4,18 @@
     <AssemblyName>SmoothFrames</AssemblyName>
     <RootNamespace>SmoothFrames</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.23.0</Version>
+    <Version>1.25.0</Version>
     <DebugType>none</DebugType>
     <!-- Override with -p:GameDir=... ; must end with a slash. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>
     <Managed>$(GameDir)NuclearOption_Data/Managed/</Managed>
+    <!-- Code that several plugins include. -->
+    <Shared Condition="'$(Shared)' == ''">$(MSBuildProjectDirectory)/../shared/</Shared>
   </PropertyGroup>
   <ItemGroup>
     <!-- check/ is a separate console program that runs this plugin outside the game. -->
     <Compile Remove="check/**" />
+    <Compile Include="$(Shared)MissionLoading.cs" />
     <Reference Include="$(GameDir)BepInEx/core/BepInEx.dll" Private="false" />
     <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.dll" Private="false" />

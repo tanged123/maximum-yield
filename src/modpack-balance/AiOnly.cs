@@ -45,7 +45,7 @@ namespace ModpackBalance
 
         internal static bool Is(UnitDefinition unit)
         {
-            return unit is AircraftDefinition && unit.jsonKey != null && Arsenal.AiOnly.ContainsKey(unit.jsonKey);
+            return unit is AircraftDefinition && unit.jsonKey != null && UnitTables.AiOnly.ContainsKey(unit.jsonKey);
         }
 
         private static void AfterGetAvailableAircraft(ref AircraftDefinition[] __result)

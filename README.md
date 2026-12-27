@@ -5,6 +5,7 @@ the plugins that make about a hundred mods work, look and fight well together, a
 
 - **[Pack guide](https://tanged123.github.io/maximum-yield/)**: every aircraft, weapon, ship and vehicle in the
   pack, with what was changed for balance and why.
+- **[Design rulebook](docs/RULEBOOK.md)**: the rules that make a hundred mods feel like one game.
 - **[Mod list](docs/MODS.md)**: the mods in the pack, with a link to its author's page where we know it.
 
 ## Where it stands
@@ -16,11 +17,12 @@ This repository and the guide are ahead of that version. Added since, still bein
 
 - **Aircraft:** MiG-21K, F-4E Phantom II, YF-23 Black Widow II, PW-Mk.I, Su-25, MiG-29 and MiG-29SMT, Su-34, Su-35S, B-52J, P220 Primrose, VL-85 Goliath, MS-17 Poacher
 - **On land:** thirteen tanks and other vehicles of our own, such as the M1A2 Abrams, T-90M and a railgun tank destroyer
-- **At sea:** Undertow's submarine hunters and submarines, livelier waves, and a tsunami after a nuclear blast
-- **Looks:** new models or paint for the Su-25, B-52J, B-1B, Centurion, Praetor, P220, the Poeing Pack and the Eroge weapons, and a
-  set of new liveries
+- **At sea:** Undertow's submarine hunters and submarines, and a tsunami after a nuclear blast
+- **Looks:** new models or paint for the Su-25, B-52J, B-1B, Centurion, Praetor, P220, KR-44, ADA-01B, XFA-27 and J-36, the
+  Poeing Pack and the weapons of several mods, and a set of new liveries
 - **Weapons:** Rapid Dragon, boxes of cruise missiles that cargo planes drop
 - **Missions:** Theater Command, a real-time strategy mode with its own missions
+- **Radio:** spoken stories for eight missions, and pilots, ships and ground units that react to the battle
 - **Computer pilots:** they take turns on runways and taxiways, so airfields no longer jam
 
 The [mod list](docs/MODS.md) says which mod is in which of the two.
@@ -37,6 +39,7 @@ our own work changes another author's model or paint, only our code and the scri
 | `src/` | Source of the plugins ([list](src/README.md)). Building one needs an installed game. |
 | `missions/` | The missions and the scripts that write them ([overview](missions/README.md)) |
 | `tools/pack-guide/` | Builds the pack guide from the plugins' own tables. GitHub publishes it after every change on `main`. |
+| `tools/pack-check/` | Looks through units, plugins, hotkeys and game logs for faults ([how](tools/pack-check/README.md)) |
 | `tools/mission-maps/` | Draws the briefing maps |
 | `pack/` | Records, installs and publishes the pack ([how](pack/README.md)) |
 | `tests/` | The checks that run on every pull request, with those beside the plugins |

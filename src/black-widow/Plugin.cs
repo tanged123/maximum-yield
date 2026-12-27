@@ -15,7 +15,7 @@ namespace BlackWidow;
 /// If a game update changes the KR-67, or a file of the model is missing, building fails with a line in the log and only this
 /// aircraft is missing.
 /// </summary>
-[BepInPlugin(Guid, "YF-23 Black Widow II", "1.0.2")]
+[BepInPlugin(Guid, "YF-23 Black Widow II", "1.1.0")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {

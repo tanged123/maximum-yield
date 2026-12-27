@@ -355,7 +355,10 @@ good = [
 
 [[plugin]]
 name = "Carrier Fixes"
-good = [{ line = "Balance over the wheels: \\d+ aircraft checked", since = "1.6.0" }]
+good = [
+  { line = "Balance over the wheels: \\d+ aircraft checked", since = "1.6.0" },
+  { line = "Lift far from the camera: \\d+ aircraft checked", since = "1.9.0" },
+]
 bad = ["is given up before its launch"]
 
 [[plugin]]

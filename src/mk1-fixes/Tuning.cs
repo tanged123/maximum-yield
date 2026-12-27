@@ -130,26 +130,33 @@ internal static class Tuning
     internal static void PacksLoaded(Encyclopedia book)
     {
         packsLoaded = true;
-        ListLoaded(book);
+        if (book != null) ListLoaded(book); // or else the game loads its list later, and that sets the numbers
     }
 
     internal static void ListLoaded(Encyclopedia __instance)
     {
         if (!packsLoaded) return;
-        AircraftDefinition aircraft = __instance.aircraft.Find(unit => unit != null && unit.jsonKey == Plugin.Key);
+        // An error in here would stop the game's own loading, and with it the main menu.
+        try { SetAll(__instance); }
+        catch (Exception problem) { Plugin.Log?.LogError($"The Mk.1's numbers were not all set: {problem}"); }
+    }
+
+    private static void SetAll(Encyclopedia book)
+    {
+        AircraftDefinition aircraft = book.aircraft.Find(unit => unit != null && unit.jsonKey == Plugin.Key);
         if (aircraft == null)
         {
             Plugin.Log?.LogWarning("The Mk.1 is not in the game's list, so nothing was changed");
             return;
         }
         int changed = Apply(aircraft.unitPrefab, Aircraft)
-            + Apply(Mount(__instance, RailgunMount)?.prefab, RailgunNumbers)
-            + Apply(Mount(__instance, BurstMount)?.prefab, BurstNumbers);
-        MissileDefinition missile = __instance.missiles.Find(unit => unit != null && unit.jsonKey == BurstMissile);
+            + Apply(Mount(book, RailgunMount)?.prefab, RailgunNumbers)
+            + Apply(Mount(book, BurstMount)?.prefab, BurstNumbers);
+        MissileDefinition missile = book.missiles.Find(unit => unit != null && unit.jsonKey == BurstMissile);
         changed += Apply(missile?.unitPrefab, BurstMissileNumbers);
         if (missile != null) missile.value = 0.05f; // it was free
         foreach (UnityEngine.Object blast in Resources.FindObjectsOfTypeAll(Types["PWMk1.VFX.EUFBWarheadController"])) changed += Apply(((Component)blast).gameObject, BombNumbers);
-        Weapons.Describe(Mount(__instance, RailgunMount), Mount(__instance, BurstMount), Mount(__instance, BombMount), Mount(__instance, MissileMount));
+        Weapons.Describe(Mount(book, RailgunMount), Mount(book, BurstMount), Mount(book, BombMount), Mount(book, MissileMount));
         // It hovers with its skids out, so short fields and ships suit it too (Airfield Limits asks).
         if (aircraft.aircraftParameters != null) aircraft.aircraftParameters.verticalLanding = true;
         if (!Plugin.OwnDisplays) HideDisplays(aircraft.aircraftParameters?.HUDExtras);

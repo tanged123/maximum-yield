@@ -806,7 +806,7 @@ namespace ModpackBalance
             ["ADFX02_Morgan"] = "Short: AAM-I; Medium: AAM-I; Long: Darkfire; Antiship: Starfire; Guided: UAV-45 Malgebolg; Glide: UAV-45 Malgebolg",
             ["ADF11F_Raven"] = "Long: Weapon UAV (PLSL)",
             ["XFA33B_Fenrir"] = "Long: Darkfire; Antiship: Starfire; Glide: LSWM",
-            ["MY_FR88_Peregrine"] = "Short: AIM-Y Archangel; Medium: AIM-X Stratos/AIM-Y Archangel; Long: AIM-X Stratos; Glide: AGM-X Maul/AGM-X Maul-250; Guided: AGM-X Maul-250/AGM-X Maul; Antiship: AShM-X Sea Wraith",
+            ["MY_FR88_Peregrine"] = "Short: AIM-Y Archangel/Micromissile; Medium: AIM-X Stratos/AIM-Y Archangel/Micromissile; Long: AIM-X Stratos; Glide: AGM-X Maul/AGM-X Maul-250; Guided: AGM-X Maul-250/AGM-X Maul; Antiship: AShM-X Sea Wraith",
         };
 
         /// <summary>The names of units whose mod calls them something else.</summary>

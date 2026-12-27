@@ -89,7 +89,7 @@ def kind_of(weapon):
         return "Gun or laser"
     if re.search(r"^(arad|agm-88|agm-122|kh-31p|kh-58|ld-10|yj-91|as-37|cm-102)", n, re.I):
         return "Anti-radar"
-    if re.search(r"aam|aim-|mica|iris|^r-\d|^r\d|^pl-|python|derby|mmr|mrm|irm|3s-rmm|karambit|darkfire|starfire|archangel|9m39|ty-90|yasser|admm|mstm|^k-30m|sacm|meteor", n, re.I):
+    if re.search(r"aam|aim-|mica|iris|^r-\d|^r\d|^pl-|python|derby|mmr|mrm|irm|3s-rmm|karambit|darkfire|starfire|archangel|9m39|ty-90|yasser|admm|micromissile|mstm|^k-30m|sacm|meteor", n, re.I):
         return "Air to air"
     if re.search(r"^gbu|^pab|^gpo|^kab|^upab|^ls-6|^gb\d|^gsb|^gbm|^cbo|bomb|^pgm|aasm|^spice|grom|sffs|gs25|pod pab|^fab-|^kmgu", n, re.I):
         return "Bomb"

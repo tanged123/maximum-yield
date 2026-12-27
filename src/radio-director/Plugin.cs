@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using BepInEx;
 using BepInEx.Configuration;
@@ -24,13 +25,21 @@ public sealed class Plugin : BaseUnityPlugin
         Enabled = Config.Bind("Radio", "Enabled", true, "Characters talk on the radio in the missions that have a story. From the next mission on.");
         General = Config.Bind("Radio", "Reactions In Every Mission", true, "Pilots and crews react to the battle in every mission. From the next mission on.");
         Volume = Config.Bind("Radio", "Volume", 0.9f, new ConfigDescription("How loud they are.", new AcceptableValueRange<float>(0f, 1f)));
-        Speech.ReadPacks(Path.Combine(Path.GetDirectoryName(Info.Location), "packs"));
-        Events.Install(new Harmony(Info.Metadata.GUID));
+        try
+        {
+            Speech.ReadPacks(Path.Combine(Path.GetDirectoryName(Info.Location), "packs"));
+            Events.Install(new Harmony(Info.Metadata.GUID));
+        }
+        catch (Exception e) { Log.LogError($"No voices, the game goes on without them: {e}"); }
     }
 
     private void Update()
     {
-        Speech.Update(this);
-        Events.Update();
+        try
+        {
+            Speech.Update(this);
+            Events.Update();
+        }
+        catch (Exception e) { Speech.GiveUp(e); }
     }
 }

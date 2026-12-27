@@ -10,6 +10,7 @@ namespace RadioDirector;
 /// <summary>
 /// The events of the battle itself: the mission's messages and objectives, units destroyed, and the player's own aircraft.
 /// In multiplayer each computer raises them for itself, from what the game tells every player.
+/// They run inside the game's own steps, so an error here ends the radio for the mission instead of reaching the game.
 /// </summary>
 internal static class Events
 {
@@ -67,49 +68,79 @@ internal static class Events
 
     private static void MissionStarts()
     {
-        own = null;
-        flying = fuelLow = false;
-        Speech.Begin(Plugin.Host, MissionManager.CurrentMission?.Name);
-        if (!Speech.On) return;
-        MissionManager.onObjectiveStarted.AddListener(typeof(Events), o => Objective("objective started", o));
-        MissionManager.onObjectiveComplete.AddListener(typeof(Events), o => Objective("objective done", o));
-        Radio.Raise(new Happening("mission started"));
+        try
+        {
+            own = null;
+            flying = fuelLow = false;
+            Speech.Begin(Plugin.Host, MissionManager.CurrentMission?.Name);
+            if (!Speech.On) return;
+            MissionManager.onObjectiveStarted.AddListener(typeof(Events), o => Objective("objective started", o));
+            MissionManager.onObjectiveComplete.AddListener(typeof(Events), o => Objective("objective done", o));
+            Radio.Raise(new Happening("mission started"));
+        }
+        catch (Exception e) { Speech.GiveUp(e); }
     }
 
     private static void MissionEnds() => Speech.End();
 
     private static void Objective(string name, Objective objective)
     {
-        if (Radio.Listens(name)) Radio.Raise(new Happening(name) { Text = objective.SavedObjective.UniqueName });
+        try
+        {
+            if (Radio.Listens(name)) Radio.Raise(new Happening(name) { Text = objective.SavedObjective.UniqueName });
+        }
+        catch (Exception e) { Speech.GiveUp(e); }
     }
 
     /// <summary>A message that a script speaks shows as a caption instead of in the message box.</summary>
-    private static bool Message(string message) =>
-        !Radio.Listens("message") || !Radio.Raise(new Happening("message") { Text = message });
+    private static bool Message(string message)
+    {
+        try
+        {
+            return !Radio.Listens("message") || !Radio.Raise(new Happening("message") { Text = message });
+        }
+        catch (Exception e)
+        {
+            Speech.GiveUp(e);
+            return true;
+        }
+    }
 
     private static void Finished(FactionHQ __instance, NuclearOption.SavedMission.Outcomes.EndType endType)
     {
-        if (GameManager.gameResolution != GameResolution.Ongoing || !GameManager.GetLocalHQ(out FactionHQ mine)) return;
-        bool won = mine == __instance == (endType == NuclearOption.SavedMission.Outcomes.EndType.Victory);
-        Radio.Raise(new Happening(won ? "won" : "lost"));
+        try
+        {
+            if (GameManager.gameResolution != GameResolution.Ongoing || !GameManager.GetLocalHQ(out FactionHQ mine)) return;
+            bool won = mine == __instance == (endType == NuclearOption.SavedMission.Outcomes.EndType.Victory);
+            Radio.Raise(new Happening(won ? "won" : "lost"));
+        }
+        catch (Exception e) { Speech.GiveUp(e); }
     }
 
     // ---------------------------------------------------------------- units
 
     private static void Destroyed(PersistentID killerID, PersistentID killedID)
     {
-        if (!Radio.Listens("destroyed") || !UnitRegistry.TryGetPersistentUnit(killedID, out PersistentUnit killed) || killed.unit == null) return;
-        Happening h = About("destroyed", killed.unit);
-        if (UnitRegistry.TryGetPersistentUnit(killerID, out PersistentUnit killer))
-            h.By = killer.player != null && GameManager.IsLocalPlayer(killer.player) ? "you" : Side(killer.GetHQ());
-        Radio.Raise(h);
+        try
+        {
+            if (!Radio.Listens("destroyed") || !UnitRegistry.TryGetPersistentUnit(killedID, out PersistentUnit killed) || killed.unit == null) return;
+            Happening h = About("destroyed", killed.unit);
+            if (UnitRegistry.TryGetPersistentUnit(killerID, out PersistentUnit killer))
+                h.By = killer.player != null && GameManager.IsLocalPlayer(killer.player) ? "you" : Side(killer.GetHQ());
+            Radio.Raise(h);
+        }
+        catch (Exception e) { Speech.GiveUp(e); }
     }
 
     private static void Damaged(Aircraft __instance)
     {
-        if (!Radio.Listens("hit") || Speech.Clock < lastHit + 1f || !GameManager.IsLocalAircraft(__instance)) return;
-        lastHit = Speech.Clock; // a burst hits many parts at once
-        Radio.Raise(About("hit", __instance));
+        try
+        {
+            if (!Radio.Listens("hit") || Speech.Clock < lastHit + 1f || !GameManager.IsLocalAircraft(__instance)) return;
+            lastHit = Speech.Clock; // a burst hits many parts at once
+            Radio.Raise(About("hit", __instance));
+        }
+        catch (Exception e) { Speech.GiveUp(e); }
     }
 
     // ---------------------------------------------------------------- the player's own aircraft, looked at twice a second

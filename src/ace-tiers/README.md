@@ -116,12 +116,12 @@ The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBl
 NO Aces High plays three files from a squadron's `music` folder: `intro.ogg` when it is called in, `theme.ogg` in a loop during the fight
 and `outro.ogg` when it is beaten. Only the hunted side hears them. The files are too big for this repository and come with the pack.
 All are cut from tracks by Scott Buckley (www.scottbuckley.com.au), released under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: a ten second lead-in, a loop and an ending were cut out, with fades
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: a ten second lead-in, a loop (for Archer from three parts) and an ending were cut out, with fades
 and even loudness.
 
 | Squadron | Track |
 | --- | --- |
-| Archer | [Ambush](https://www.scottbuckley.com.au/library/ambush/) |
+| Archer | [Pursuit](https://www.scottbuckley.com.au/library/pursuit/) |
 | Black Meridian | [Escape Velocity](https://www.scottbuckley.com.au/library/escape-velocity/) |
 | Cathedral | [Machina](https://www.scottbuckley.com.au/library/machina/) |
 | Even Odds | [Race the Sun](https://www.scottbuckley.com.au/library/race-the-sun/) |

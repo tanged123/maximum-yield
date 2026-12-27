@@ -5,6 +5,9 @@ namespace Peregrine;
 /// <summary>Turns our numbers into the game's meshes.</summary>
 internal static class Meshes
 {
+    /// <summary>Places in the picture of our own shapes: plain hull, and the dark grey behind doors (model/paint.py).</summary>
+    private static readonly Vector2 HullWhite = new Vector2(3f / 12f, -3.2f / 24f + .5f), Lining = new Vector2(8.5f / 12f, 2.6f / 24f + .5f);
+
     /// <summary>A shape in the aircraft's axes, or relative to a point there.</summary>
     internal static Mesh Make(Shapes.Piece piece, Vector3 origin = default)
     {
@@ -26,6 +29,59 @@ internal static class Meshes
         mesh.RecalculateTangents();
         mesh.RecalculateBounds();
         return mesh;
+    }
+
+    /// <summary>A piece of a sweeping wing. Its one blend shape goes through all the stages, with the weight as the sweep in percent.</summary>
+    internal static Mesh Bending(WingShapes.Piece piece, float[] stages, bool mirrored)
+    {
+        Mesh mesh = Empty("FR-88 sweeping " + piece.Part, piece.Corners, Vector3.zero, mirrored);
+        var order = new int[piece.Triangles.Length];
+        for (int i = 0; i < order.Length; i++) order[i] = piece.Triangles[mirrored && i % 3 != 0 ? i + (i % 3 == 1 ? 1 : -1) : i];
+        mesh.SetTriangles(order, 0);
+        // The hull has a relief.
+        if (piece.OfHull) mesh.RecalculateTangents();
+        mesh.RecalculateBounds();
+        if (piece.Bending.Length == 0) return mesh;
+
+        Vector3[] places = new Vector3[mesh.vertexCount], normals = new Vector3[mesh.vertexCount];
+        float side = mirrored ? -1f : 1f;
+        for (int stage = 0; stage < stages.Length; stage++)
+        {
+            float[] bend = piece.Bends[stage];
+            for (int i = 0, k = 0; i < piece.Bending.Length; i++, k += WingShapes.Changes)
+            {
+                places[piece.Bending[i]] = new Vector3(bend[k] * side, bend[k + 1], bend[k + 2]);
+                normals[piece.Bending[i]] = new Vector3(bend[k + 3] * side, bend[k + 4], bend[k + 5]);
+            }
+            mesh.AddBlendShapeFrame("sweep", stages[stage] * 100f, places, normals, null);
+        }
+        return mesh;
+    }
+
+    /// <summary>The canopy's glass as a painted cover, all in the hull's white, and closed from inside as well.</summary>
+    internal static Mesh Cover(Mesh glass)
+    {
+        Vector3[] places = glass.vertices, normals = glass.normals;
+        int count = places.Length;
+        int[] triangles = glass.triangles;
+        var numbers = new float[count * 2 * Shapes.Numbers];
+        for (int i = 0; i < count * 2; i++)
+        {
+            Vector3 place = places[i % count], normal = i < count ? normals[i] : -normals[i - count];
+            Vector2 picture = i < count ? HullWhite : Lining;
+            new[] { place.x, place.y, place.z, normal.x, normal.y, normal.z, picture.x, picture.y }.CopyTo(numbers, i * Shapes.Numbers);
+        }
+        var order = new int[triangles.Length * 2];
+        for (int i = 0; i < triangles.Length; i++)
+        {
+            order[i] = triangles[i];
+            order[triangles.Length + i] = count + triangles[i % 3 == 0 ? i : i % 3 == 1 ? i + 1 : i - 1];
+        }
+        Mesh cover = Empty("FR-88 cover", numbers, Vector3.zero, false);
+        cover.SetTriangles(order, 0);
+        cover.RecalculateBounds();
+        cover.UploadMeshData(true);
+        return cover;
     }
 
     private static Mesh Empty(string name, float[] numbers, Vector3 origin, bool mirrored)

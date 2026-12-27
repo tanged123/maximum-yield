@@ -1301,6 +1301,18 @@ static class Check
         Same("F-4E loadouts", LoadoutPlanner.All(phantom, UnitTables.Wanted[Phantom.Key]).Count, 4);
 
         // The Mk.1 has one weapon for each station, and both of its big ones belong in its first loadout. Never the nuclear bomb.
+        // The FR-88's micromissiles have a station of their own, which every one of its loadouts fills.
+        var peregrine = new LoadoutPlanner.Craft
+        {
+            Price = 450f, Own = LoadoutPlanner.OwnOf(UnitTables.Own["MY_FR88_Peregrine"]),
+            Stations = new[]
+            {
+                Place("Whole Bay", 1, new int[0], Store("AIM-X Stratos", 8, 8f, 1600f), Store("AGM-X Maul-250", 12, 3f, 3000f), Store("AShM-X Sea Wraith", 6, 12f, 4200f)),
+                Place("Micromissiles", 1, new int[0], Store("Micromissile", 32, 3.2f, 384f))
+            }
+        };
+        Same("Micromissiles in every loadout", Planned(peregrine, "Air to air; Strike; Anti-ship"),
+            "Air to air: AIM-X Stratos x8, Micromissile x32; Strike: AGM-X Maul-250 x12, Micromissile x32; Anti-ship: AShM-X Sea Wraith x6, Micromissile x32");
         var wingman = new LoadoutPlanner.Craft
         {
             Price = 500f, Stations = new[]

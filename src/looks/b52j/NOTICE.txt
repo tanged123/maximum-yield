@@ -1,0 +1,10 @@
+Looks: new paint and rounder shapes for the B-52J Stratofortress mod
+
+This work is based on "Boeing B-52 Stratofortress"
+(https://sketchfab.com/3d-models/boeing-b-52-stratofortress-38b0c64bd552431394efa8625d7f5144)
+by bohmerang (https://sketchfab.com/bohmerang), licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), as changed for Nuclear Option by the B-52J mod
+(https://github.com/IornMan1213/NO-B52).
+
+Changed again here: the shapes are rounder and the textures are painted anew. Provided as is, without
+warranties. Neither author endorses these changes.

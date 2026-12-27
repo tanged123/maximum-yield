@@ -12,7 +12,6 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `macmillan-compat` | Lets Praetor, the Macmillan aircraft, the Poeing Pack's YAL-1 and the Jp.T Ground Units Pack load together |
 | `huntsman-fixes` | Fixes for the FR-80, with a note for its author |
 | `ka50-fixes` | Gives the Ka-50 the same stock and hangars as other helicopters, keeps the computer from launching it, stands it on its wheels in the hangar view, gives it a helicopter's sounds, and makes its textures smaller ([details](ka50-fixes/README.md)) |
-| `cockpit-glass` | Makes the canopies of the Kukri and J-36 see-through again from the pilot's seat ([details](cockpit-glass/README.md)) |
 | `carrier-fixes` | Stops landing gear collapsing on modded carriers, and tail hooks sparking ([details](carrier-fixes/README.md)) |
 | `modpack-balance` | Corrects stats that mods copied from vanilla and limits modded weapons to aircraft they fit, with settings ([details](modpack-balance/README.md)) |
 | `ace-tiers` | Makes the tier of an enemy ace squadron decide its jets and weapons ([details](ace-tiers/README.md)) |
@@ -24,7 +23,6 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `new-maps` | Adds three maps from Boscali Summer: Marisol Islands, Hvitsund and Kaizen ([details](new-maps/README.md)) |
 | `tsunami` | A cheap tsunami after a nuclear blast at sea: one drawn wave and a moving damage front ([details](tsunami/README.md)) |
 | `undertow-compat` | Joins Undertow and the Submarine Pack: one sonar picture, shared weapons, and nobody sails a submarine ([details](undertow-compat/README.md)) |
-| `undertow-models` | Smoother models and finer paint for Undertow's weapons, aircraft and submarines ([details](undertow-models/README.md)) |
 | `hidden-aircraft` | Leaves the aircraft variants that this modpack cuts out of the hangar ([details](hidden-aircraft/README.md)) |
 | `airfield-limits` | Keeps modded aircraft out of airfields that are too small for them, and land-based ones off ships ([details](airfield-limits/README.md)) |
 | `ground-traffic` | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam ([details](ground-traffic/README.md)) |
@@ -42,21 +40,12 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `f15-eagle` | An F-15E and a plain F-15 on the flight systems of the installed F-15EX/MTD; the model is not included ([details](f15-eagle/README.md)) |
 | `black-widow` | A YF-23 on the flight systems of the game's KR-67; the model and paint are not included ([details](black-widow/README.md)) |
 | `nightjar` | The XF-72 Nightjar, a hypersonic superplane on the flight systems of the KR-67; the model and paint are not included ([details](nightjar/README.md)) |
+| `sparrowhawk` | The RH-68 Sparrowhawk, an attack tiltrotor on the flight systems of the VT-7; the model and paint are not included ([details](sparrowhawk/README.md)) |
 | `peregrine` | The FR-88 Peregrine, a tailless superplane with scramjets, built from the installed FR-80 Huntsman ([details](peregrine/README.md)) |
 | `mk1-fixes` | Makes the Project Wingman Mk.1 run on the current game, and turns its weapons and speed down to those of the other superplanes, and gives it a new model; the aircraft itself is not included ([details](mk1-fixes/README.md)) |
 | `courier-fixes` | A new landing gear, engines and skin detail for the Courier and Bastion, and the game's own cargo rules ([details](courier-fixes/README.md)) |
-| `p220-fixes` | New paint, engines, landing gear legs and wheels for the P220 Primrose ([details](p220-fixes/README.md)) |
-| `kr44-looks` | A slimmer nose, a rounder hull and sharper paint for the KR-44 Revenant ([details](kr44-looks/README.md)) |
-| `j36-looks` | A smoother skin for the J-36 Yulong, without rivets and zigzag joints ([details](j36-looks/README.md)) |
-| `su25-fixes` | New skin, shapes and landing gear for the Su-25 Frogfoot, which also breaks apart where it is hit ([details](su25-fixes/README.md)) |
 | `plane-breakup` | Makes the Su-35S come apart where it is hit, and gives eleven modded aircraft the debris they lacked ([details](plane-breakup/README.md)) |
-| `poeing-looks` | Rounder models and new paint for Poeing Pack's E-9, P-5 and YAL-1 ([details](poeing-looks/README.md)) |
-| `b52-looks` | Six repainted liveries, rounder shapes and weapons turned nose first for the B-52J ([details](b52-looks/README.md)) |
-| `bomber-looks` | New liveries and finer shapes for the MRB-100 Centurion, SB-150 Praetor and B-1B Lancer, and sharper paint for the PB-22 Trident ([details](bomber-looks/README.md)) |
-| `macmillan-looks` | Sharper paint for the Macmillan pack's ADA-01B Adler and XFA-27 Scarface, and a rounder Adler ([details](macmillan-looks/README.md)) |
-| `eroge-weapon-looks` | New models and paint for fifteen weapons of Eroge Weapon Pack ([details](eroge-weapon-looks/README.md)) |
-| `model-looks` | Round barrels and real wheels for Gunmageddon's guns, new weapons for the MiG-29 and B-52J; made to take more mods' weakest models ([details](model-looks/README.md)) |
-| `looks` | The new shapes and paint of eleven plugins in one: the eight `*-looks`, `undertow-models`, `p220-fixes` and `su25-fixes`. Not in the pack yet ([details](looks/README.md)) |
+| `looks` | New shapes and paint for modded aircraft, weapons, ships and vehicles ([details](looks/README.md)) |
 | `rapid-dragon` | American Rapid Dragon boxes of JASSM-ER and LRASM, loaded as cargo on the C-75, MC-260, Courier and C-31F ([details](rapid-dragon/README.md)) |
 | `tank-pack` | Thirteen ground vehicles of our own, from the M1A2 Abrams to a laser on a tank hull ([details](tank-pack/README.md)) |
 | `smooth-frames` | Skips wasted work in each frame, and measures which mod uses how much of it ([details](smooth-frames/README.md)) |

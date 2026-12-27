@@ -115,6 +115,30 @@ name = "YF-23 Black Widow II"
 good = [{ line = "YF-23 Black Widow II built in \\d+ ms", when = "mission" }]
 
 [[plugin]]
+name = "FR-88 Peregrine"
+good = [{ line = "FR-88 Peregrine built in \\d+ ms" }]
+
+[[plugin]]
+name = "XF-72 Nightjar"
+good = [{ line = "XF-72 Nightjar built in \\d+ ms" }]
+
+[[plugin]]
+name = "RH-68 Sparrowhawk"
+good = [{ line = "RH-68 Sparrowhawk built in \\d+ ms" }]
+
+[[plugin]]
+name = "New Maps"
+good = [
+    { line = "Marisol Islands .* is available" },
+    { line = "Hvitsund .* is available" },
+    { line = "Kaizen .* is available" },
+]
+
+[[plugin]]
+name = "Far Horizon"
+good = [{ line = "Far forests: .* clumps", when = "mission", since = "1.1.0" }]
+
+[[plugin]]
 name = "F-15 Eagle"
 good = [{ line = "F-15E Strike Eagle built from" }]
 
@@ -124,6 +148,7 @@ good = [
     { line = "10 packs", since = "1.1.0" },
     { line = "Units answer orders in the RTS mode", since = "1.1.0" },
     { line = "\\d+ recordings ready", when = "mission", since = "1.1.0" },
+    { line = "24 pilots of our own on Overwatch's radio", since = "1.3.2" },
 ]
 bad = ["nothing listens for", "is a different version", "can't be used", "changed: nobody will"]
 
@@ -212,7 +237,10 @@ good = [{ line = "\\d+ missile pallets for the cargo hold", when = "mission" }]
 
 [[plugin]]
 name = "Legacy Mod Compat"
-good = [{ line = "Checked ", when = "mission" }]
+good = [
+    { line = "Checked ", when = "mission" },
+    { line = "the game's hit sound on \\d+ parts that had none", since = "1.6.0" },
+]
 bad = ["Bullets no longer ask what they hit", "Aircraft parts no longer ask what they are made of", "look like concrete when hit"]
 
 [[plugin]]
@@ -331,7 +359,11 @@ good = [
 
 [[plugin]]
 name = "Carrier Fixes"
-good = [{ line = "Balance over the wheels: \\d+ aircraft checked", since = "1.6.0" }]
+good = [
+  { line = "Balance over the wheels: \\d+ aircraft checked", since = "1.6.0" },
+  { line = "Lift far from the camera: \\d+ aircraft checked", since = "1.9.0" },
+]
+bad = ["is given up before its launch"]
 
 [[plugin]]
 name = "MiG-29 Instruments|MiG-29SMT Instruments"

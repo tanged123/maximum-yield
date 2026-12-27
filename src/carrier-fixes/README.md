@@ -15,6 +15,7 @@ Carrier handling fixes for modded ships and jets. The other mods' files are not 
 | A J-20 keeps its flight controls while its joints cannot break | The J-20 checks its own joints and switches its controls off for good when one is stronger than its author made it. Up to 1.3.0 the fix above set that off, and AI J-20s dived into the sea with the stick pulled. The check now waits until the joints are back to normal. |
 | The Charles de Gaulle's red and green lights sit on its bow and island | The ship is built from the Penumbra, with a new hull. The lights only move in with the ship's length, so two of them hung in the air where the Penumbra's island would be. The deck's landing lights are the mod's own and stay as they are. |
 | The MiG-21K no longer sits back on its tail in the encyclopedia, or when the AI taxis it far from the camera | Far from the camera the game puts each part's weight at the part's origin. Nearly all of this mod's origins are at the middle of the aircraft, so with empty tanks its weight was 13 cm behind the main wheels. The parts now weigh where their shapes are, as they always did near the camera: 22 cm ahead. Weight, fuel and your own flying stay the same. |
+| AI MiG-29s and MiG-29SMTs no longer flip onto their backs just after take-off | Far from the camera the game lets each part's lift act at a point its author placed. On these jets the points of the inner wings are 1.4 m too far forward and those of the tail 0.7 m too close, so the nose rises on its own and full nose-down controls can't stop it. The lift now acts where the parts are, as it always did near the camera. See below. |
 | A log line at the menu with the aircraft that have the least weight on the nose wheel | Adds up each aircraft's parts, fuel and ready-made loadouts the way the game does far from the camera, and warns about any that would sit on its tail. |
 | A log line when a wheel breaks on your own aircraft, on any MiG-29 or A-10E, or on an AI jet on its way to a catapult | Says what the wheel stood on and how far it was compressed. The game itself logs nothing. |
 | A log line when an AI pilot gives up a jet before a catapult launch | Names the damage, the lost parts and how long the jet stood. What damaged the jets on the Type 004 is not known yet. If it is their landing gear, they are still lost, and this line and the one above say so. |
@@ -59,6 +60,24 @@ a cheek joint that holds 100 kN. Rounded positions are the likely reason, but a 
 positions rounded as at 60 km gives only about 10 kN.
 
 After each such spell the plugin logs the highest joint load of your aircraft, and of any other that was overloaded.
+
+## Lift far from the camera
+
+Near the camera every part is a body of its own, and its lift acts at the middle of its shape. Far from it the game joins
+the parts to one body, and the same lift acts at each part's "lift normal" instead. On the MiG-29 0.9.7 and MiG-29SMT 0.3.1 these are
+two different places. The high-lift device makes it worse: below 100 m/s it doubles the area of the inner wings, whose points are off the most.
+
+On Dec 27 the log showed two MiG-29SMTs leave the runway at about 90 m/s, go past 80 degrees nose up within two seconds with
+the controls fully nose down, tumble, and hit the ground. A calculation with the mod's own parts, wing curves, fuel and engines gives the same:
+
+| MiG-29SMT at 88 m/s, controls fully nose down | 19 degrees to the airflow | 27 degrees | 35 degrees |
+| --- | --- | --- | --- |
+| Far from the camera, as its author made it | rises, 1.0 rad/s² | rises, 2.1 | rises, 2.1 |
+| Far from the camera, with this plugin | drops, 0.7 | drops, 0.1 | drops, 0.1 |
+| Near the camera | drops, 0.5 | holds, rises 0.1 | holds, rises 0.1 |
+
+Simulated take-offs of both jets, with full and half tanks, tumbled in six of eight cases before and in none after. Not yet seen in the game.
+At the menu the plugin logs which other aircraft have their lift furthest forward far from the camera. It only moves that of the MiG-29s.
 
 ## Weight over the wheels
 

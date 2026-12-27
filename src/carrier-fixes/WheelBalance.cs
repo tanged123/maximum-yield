@@ -70,9 +70,17 @@ internal static class WheelBalance
     private static void Report()
     {
         var worst = new List<(string Name, Case Case)>();
-        foreach (AircraftDefinition definition in book.aircraft)
+        AircraftDefinition[] added = book.aircraft.Where(d => d != null && d.unitPrefab != null && Checked.Add(d.jsonKey)).ToArray();
+        try
         {
-            if (definition == null || definition.unitPrefab == null || !Checked.Add(definition.jsonKey)) continue;
+            PartLift.Report(added);
+        }
+        catch (Exception e)
+        {
+            Plugin.Log.LogInfo($"Lift far from the camera could not be read: {e.Message}");
+        }
+        foreach (AircraftDefinition definition in added)
+        {
             try
             {
                 Case[] cases = Cases(definition).ToArray();

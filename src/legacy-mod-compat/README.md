@@ -70,8 +70,8 @@ was entered, `Nothing to clear in ...`.
 In `BepInEx/config/tanged123.legacymodcompat.cfg`, `Hide Repaired Glass` draws no glass at all from the pilot's seat in the
 aircraft that needed a repair. It is off.
 
-This was a plugin of its own, [Cockpit Glass](../cockpit-glass), which stays in this repository until the pack changes over.
-Its setting carries over at the first start. While it is installed, this plugin leaves the canopies to it.
+This was a plugin of its own, Cockpit Glass. Its setting carries over at the first start. While it is still installed, this plugin
+leaves the canopies to it.
 
 ## Metal airframes
 

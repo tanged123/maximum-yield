@@ -20,7 +20,7 @@ internal sealed class Shapes
 
     internal sealed class Piece
     {
-        /// <summary>The Huntsman's part beneath it, or a name for our own: canard_R, door_R0, bay_R, cap_R, missile_R.</summary>
+        /// <summary>The Huntsman's part beneath it, or a name for our own: door_R0, bay_R, cap_R, missile_R, dome.</summary>
         internal string Part;
         internal Sheet Sheet;
         internal float[] Corners;

@@ -37,6 +37,9 @@ internal sealed class Paint
     /// <summary>For the Huntsman's plain grey shapes, which stand in for it far away.</summary>
     internal Material Far { get; }
 
+    /// <summary>The seams between the screens around the seat.</summary>
+    internal Material Seams { get; }
+
     internal Paint(string folder, Aircraft huntsman)
     {
         Dictionary<string, Material> own = huntsman.GetComponentsInChildren<Renderer>(true).SelectMany(renderer => renderer.sharedMaterials)
@@ -80,6 +83,8 @@ internal sealed class Paint
         Far.SetColor("_BaseColor", new Color(.62f, .64f, .66f).gamma);
         Far.SetFloat("_Metallic", 0f);
         Far.SetFloat("_Smoothness", .35f);
+        Seams = Named(new Material(Far), "seams");
+        Seams.SetColor("_BaseColor", new Color(.03f, .034f, .04f).gamma);
         Flame = Additive(Read("flame"));
     }
 

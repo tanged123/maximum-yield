@@ -60,8 +60,11 @@ After each such spell the plugin logs the highest joint load of your aircraft, a
 
 ## Weight over the wheels
 
-An aircraft tips back when its weight is behind the main wheels. The menu check covers the weights used far from the camera.
-Near it, the game takes each part's weight from the shapes it collides with, which can only be read from the mod's files. Both were
+An aircraft tips back when its weight is behind the main wheels, or behind the rear row where there are two. The menu check
+covers the weights used far from the camera. It puts down gear that is stored folded, and adds up cargo, troops and rocket boosters
+itself, because the game lists each of them as 20 t. Up to 1.7.0 it did neither, and wrongly warned about the C-75 family, Q-4D, YAL-1
+and SH-52.
+Near the camera, the game takes each part's weight from the shapes it collides with, which can only be read from the mod's files. Both were
 worked out that way on Dec 27 for the 34 modded aircraft whose files hold a finished model, with their ready-made loadouts:
 
 | Aircraft | Least distance ahead of the main wheels |

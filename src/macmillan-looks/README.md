@@ -64,6 +64,10 @@ model/run.sh export.py adler <folder of the .bin files>
 The Scarface goes the same way, without shapes: `archive.py xfa27`, `skin.py scarface map art`, then `relief`, `gloss` and the names under
 `LIVERIES` in `model/scarface.py`.
 
+The J-36 Yulong is painted here too, although the plugin in `src/looks` puts it on: `yulong.py <the mod's .nobp file>`, `skin.py yulong map art`, then `relief`,
+`gloss`, `shade` and the names under `LIVERIES`. Relief and liveries are packed at 4096 pixels, gloss and shade at 2048. Its last four liveries belong to the Livery
+Pack; their paint without lines comes first, as `src/night.png` and so on in the work folder.
+
 To add an aircraft, write a file like `model/adler.py` and an entry in `Jet.cs`; without a `Model` there, only the paint changes.
 
 `SMOOTH` in the file is for stealth and futuristic aircraft: no rivets and light wear, but tape along the seams, `SENSORS` and dark `EDGES`, which the

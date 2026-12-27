@@ -21,6 +21,8 @@ REDRAWN, FITTINGS, DRAWINGS = [], [], []
 DIRT = 0.          # the plain livery has a camouflage of its own, which would show on all of them
 LINES = 'laid'
 SMOOTH = True
+CAPS = False
+CORNERS = False
 BLUR = 11          # pixels: how soft the edges of the mod's camouflage are
 
 # plain: its patches already have crisp edges, so its stains are evened out instead of drawn sharp

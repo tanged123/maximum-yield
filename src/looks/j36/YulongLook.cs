@@ -8,7 +8,7 @@ using UnityEngine;
 namespace Looks.J36;
 
 /// <summary>
-/// A smoother skin for the J-36 Yulong, without rivets and zigzag joints. Every J-36 is a copy of one prefab, whose skin materials all
+/// A new skin for the J-36 Yulong: thin clear seams and flush hatches instead of rivets and zigzag joints. Every J-36 is a copy of one prefab, whose skin materials all
 /// share the mod's relief, shade and gloss, so changing those materials before a mission begins changes every J-36 in it. Its two liveries
 /// are swapped when the game puts one on. Nothing changes until all five pictures are there, because they only fit each other.
 /// </summary>
@@ -40,7 +40,7 @@ internal sealed class YulongLook : Look
 
     internal override IReadOnlyList<Switch> Switches { get; } = new[]
     {
-        new Switch(Switch.Aircraft, "J-36 Yulong", "No rivets and fewer, fainter seams, in all of its liveries.", new Earlier(Before, "Looks", "Smooth skin")),
+        new Switch(Switch.Aircraft, "J-36 Yulong", "Thin clear seams and flush hatches instead of rivets, in all of its liveries.", new Earlier(Before, "Looks", "Smooth skin")),
     };
 
     internal override void Start(Harmony harmony, Assembly mod) =>

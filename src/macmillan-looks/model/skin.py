@@ -44,6 +44,8 @@ def place(plane):
         ras(world[t], normal[t], x['uv'][t] % 1.0000001, len(names) - 1, pos, nor, part, shared, S)
         if mat == plane.SKIN[0]:
             hull |= before & (part != 0)
+    if plane.CAPS:          # faces that close a part towards the next one hold a pixel or two of its skin's edge: there the skin around them counts
+        nor = np.where(hull[..., None], np.stack([nd.uniform_filter(nor[..., i] * hull, 11) for i in range(3)], 2), nor)
     np.savez(f'{WORK}/{plane.NAME}/map.npz', pos=pos, nor=smooth_unit(nor).astype('f2'), part=part, shared=shared, hull=hull, names=np.array(names))
     print('used', (part != 0).mean().round(3), 'hull', hull.mean().round(3), 'on several places', (shared > 0).mean().round(3))
 
@@ -73,11 +75,27 @@ def colours(plane, livery):
     # A part's colour runs on past its edge first, or its pointed corners would take the colour beside it on the sheet.
     used = nd.binary_erosion(np.load(f'{WORK}/{plane.NAME}/map.npz')['part'][::2, ::2] != 0)
     rows, columns = nd.distance_transform_edt(~used, return_distances=False, return_indices=True)
-    flat = np.stack([nd.median_filter(a[..., i][rows, columns], 15) for i in range(3)], 2)
+    spread = a[rows, columns]
+    flat = np.stack([nd.median_filter(spread[..., i], 15) for i in range(3)], 2)
     ratio = (a + 4) / (flat + 4)
     chroma = (a - a.mean(2, keepdims=True)) - (flat - flat.mean(2, keepdims=True))
     marks = (ratio.mean(2) > 1.22) | (np.abs(chroma).max(2) > 14)
-    return a, flat, nd.binary_dilation(nd.binary_opening(marks, iterations=1) | (ratio.mean(2) > 1.5), iterations=1) | plane.written(livery)
+    marks = nd.binary_dilation(nd.binary_opening(marks, iterations=1) | (ratio.mean(2) > 1.5), iterations=1) | plane.written(livery)
+    return a, cornered(spread, flat) if plane.CORNERS else flat, marks
+
+
+def cornered(a, flat):
+    """The wide filter that takes the lines out also rounds the corners of a camouflage. Near an edge, each point takes whichever paint around it
+    is closest to what the mod shows there."""
+    shown = np.stack([nd.median_filter(a[..., i], 3) for i in range(3)], 2)
+    best, off = flat.copy(), np.abs(shown - flat).max(2)
+    for far in (3, 6, 9):
+        for angle in np.arange(0, 2 * np.pi, np.pi / 8):
+            other = np.roll(flat, (round(far * np.sin(angle)), round(far * np.cos(angle))), (0, 1))
+            away = np.abs(shown - other).max(2)
+            closer = away + 4 < off
+            best[closer], off[closer] = other[closer], away[closer]
+    return np.stack([nd.median_filter(best[..., i], 3) for i in range(3)], 2)
 
 
 def redrawn(plane, ratio):
@@ -200,6 +218,7 @@ class Hull:
         self.base = drawing['base'] / 255
         self.shared = nd.binary_dilation(m['shared'] > 0, iterations=3)[self.at]
         self.old = 0.          # where the mod's own paint stays, from 0 to 1
+        self.fittings = np.zeros(len(self.x), 'f4')          # and where it goes back onto paint of ours
         plane.regions(self)
         self.detail()
 
@@ -343,14 +362,31 @@ def gloss(plane, h):
     save(plane, 'gloss', whole)
 
 
+def shade(plane, h):
+    """The mod's shading without its lines and rivets, and a little of it in our seams."""
+    old = np.asarray(sheet(plane, plane.SHADE).convert('L'))
+    even = nd.minimum_filter(nd.maximum_filter(old, 17), 17)
+    soft = nd.gaussian_filter(even.astype('f4'), 4)
+    ours = big(np.repeat(soft[..., None], 3, 2), False)[..., 0] / 255
+    whole = big(np.repeat(old[..., None], 3, 2), False)[..., 0] / 255
+    whole[h.at] += (ours[h.at] * (1 - .3 * h.lines) - whole[h.at]) * h.hull
+    save(plane, 'shade', np.repeat(whole[..., None], 3, 2))
+
+
 def livery(plane, h, name):
     file, look = plane.LIVERIES[name]
-    a, flat, marks = colours(plane, file)
-    whole = big(a, least=16).clip(0, 255) / 255
-    if look.get('plain'):
-        paint = (big(even(flat)).clip(0, 255) / 255)[h.at]
+    if look.get('ready'):          # our own paint, 4096 pixels wide and without lines
+        whole = np.asarray(sheet(plane, file), 'f4') / 255
+        paint, kept = whole[h.at], 0.
+        whole[h.at] = mix(paint, (big(np.array(sheet(plane, plane.PLAIN), 'f4')).clip(0, 255) / 255)[h.at], h.fittings)
     else:
-        paint = (crisp(big(flat).clip(0, 255), plane.BLUR) / 255)[h.at]
+        a, flat, marks = colours(plane, file)
+        whole = big(a, least=16).clip(0, 255) / 255
+        if look.get('plain'):
+            paint = (big(even(flat)).clip(0, 255) / 255)[h.at]
+        else:
+            paint = (crisp(big(flat).clip(0, 255), plane.BLUR) / 255)[h.at]
+        kept = big(marks * 255.).clip(0, 255)[h.at] / 255
     grime = np.array(look['grime'], 'f4')
     colour = plane.marks(h, paint, look, stamp, text)
     worn = 1 + (h.dirt - 1) * plane.DIRT * (.5 if h.smooth else 1)
@@ -360,7 +396,6 @@ def livery(plane, h, name):
     runs = step(.1, .5, noise(h.x * 3.6, h.y * 3.6, h.z / 2.4, 13))
     colour = mix(colour, grime, (.06 if h.smooth else .16) * look['dirt'] * runs)
     colour = mix(colour, np.array([.035, .038, .043], 'f4'), .92 * h.sensor)
-    kept = big(marks * 255.).clip(0, 255)[h.at] / 255
     keep = np.clip(np.maximum(np.maximum(1 - h.hull, kept), h.old), 0, 1)[:, None]
     whole[h.at] = np.clip(colour, 0, 1) * (1 - keep) + whole[h.at] * keep
     save(plane, name, whole)
@@ -376,7 +411,7 @@ def main(name, todo):
     if todo:
         h = Hull(plane)
         for what in todo:
-            {'relief': relief, 'gloss': gloss}.get(what, lambda p, q: livery(p, q, what))(plane, h)
+            {'relief': relief, 'gloss': gloss, 'shade': shade}.get(what, lambda p, q: livery(p, q, what))(plane, h)
 
 
 if __name__ == '__main__':

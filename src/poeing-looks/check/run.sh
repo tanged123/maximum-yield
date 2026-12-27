@@ -5,7 +5,7 @@ game=$(realpath "$1"); poeing=$(realpath "$2"); files=$(realpath "$3"); here=$(c
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 mkdir "$work/lib"
 cp "$game"/BepInEx/core/*.dll "$here/../"*.cs "$here/../"*.csproj "$work"
-dotnet build "$work/PoeingLooks.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"
+dotnet build "$work/PoeingLooks.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/" "-p:Shared=$here/../../shared/"
 cp "$work/out/PoeingLooks.dll" "$poeing" "$work"
 cd "$work"
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe

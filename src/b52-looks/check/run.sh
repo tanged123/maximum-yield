@@ -5,7 +5,7 @@ game=$(realpath "$1"); mod=$(realpath "$2"); files=$(realpath "$3"); here=$(cd "
 mkdir "$work/lib"
 cp "$game"/BepInEx/core/*.dll "$work"
 cp -r "$here/../"*.cs "$here/../"*.csproj "$work"
-dotnet build "$work/B52Looks.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"
+dotnet build "$work/B52Looks.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/" "-p:Shared=$here/../../shared/"
 cp "$work/out/B52Looks.dll" "$files"/*.bin "$work"
 cd "$work"
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe

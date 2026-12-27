@@ -19,6 +19,7 @@ namespace ModpackBalance
             new Change("A55BEvictor_Local", "A-55B Evictor", 0.3f, 0.004f),
             new Change("B1B_Lancer", "B-1B Lancer", 0.1f, 0.03f),
             new Change("B52J", "B-52J Stratofortress", 20f, 0.1f),
+            new Change("UT_Skua", "MR-7 Skua", 0.8f, 0.006f),
             new Change("P5_Mako", "P-5 Mako", 12f, 0.01f),
             new Change("E9_Blackout", "E-9 Blackout", 20f, 0.0025f),
             new Change("YAL1", "YAL-1 Airborne Laser", 20f, 0.0025f),
@@ -126,6 +127,7 @@ namespace ModpackBalance
         /// <summary>Prices of ships in millions.</summary>
         internal static readonly Change[] ShipPrice =
         {
+            new Change("Aryx_USV1", "Keres Class USV", 4f, 200f),
             new Change("1509_Battleship1_N", "Destrier Class Battleship (Nuclear)", 2000f, 1000f),
             new Change("cwnp_Orlan1144", "Orlan Class Battlecruiser", 2600f, 1350f),
             new Change("cwnp_Sarych956", "Sarych Class Destroyer", 700f, 1350f),
@@ -140,6 +142,7 @@ namespace ModpackBalance
         /// <summary>Prices of vehicles and gun emplacements in millions.</summary>
         internal static readonly Change[] GroundPrice =
         {
+            new Change("Aryx_HeavyCEV", "Type-12 CEV", 5f, 12f),
             new Change("afv8_glcm75", "AFV8 GLCM-225", 15.7f, 5.2f),
             new Change("jp_afv8_gmc", "AFV8 GMC", 9.5f, 5.2f),
             new Change("jp_afv8_madgms", "AFV8 MADGMS", 9.5f, 7.5f),
@@ -152,13 +155,20 @@ namespace ModpackBalance
             new Change("jp_lcv45_anvil57", "LCV45 Anvil 57 mm", 6f, 2.5f),
             new Change("jp_lcv45_mmr_s3", "LCV45 MMR-S3", 7f, 2.5f),
             new Change("jp_linebreaker_sam_t", "Linebreaker SAM-T", 11.5f, 9.5f),
+            new Change("cwsp_SquarePair", "5N62 Square Pair (S-200)", 10f, 20f),
             new Change("cwsp_Buk", "9K37 Buk", 12.5f, 7.5f),
             new Change("cwsp_Adats", "ADATS", 9.5f, 7.5f),
+            new Change("cwsp_HPIR", "HLT AN/MPQ-46 HPIR (MIM-23)", 10f, 20f),
+            new Change("cwsp_MPQ53", "HLT AN/MPQ-53 (Patriot)", 10f, 20f),
             new Change("cwsp_PAC1", "HLT PAC-1 Patriot Launcher", 14f, 12.5f),
             new Change("cwsp_PAC2", "HLT PAC-2 Patriot Launcher", 20f, 12.5f),
+            new Change("cwsp_FlapLid", "MSV 5N63S Flap Lid (S-300P)", 10f, 20f),
             new Change("cwsp_S300P", "MSV S-300P Launcher", 15f, 12.5f),
             new Change("cwsp_Neva", "S-125 Launcher", 10f, 12.5f),
             new Change("cwsp_Gammon", "S-200 Launcher", 15f, 12.5f),
+            new Change("cwsp_SNR125", "SNR-125 (S-125)", 10f, 20f),
+            new Change("cwsp_Director", "SNR-75 (S-75)", 10f, 20f),
+            new Change("Gen_Antlion", "Antlion Heavy SPRG", 40f, 110f),
             new Change("Gunmaggedon_C127", "C-127 Gun", 1.2f, 0.25f),
             new Change("Gunmaggedon_C127A", "C-127A Gun", 1.2f, 0.25f),
             new Change("Gunmaggedon_C127B", "C-127B Gun", 1.2f, 0.25f),
@@ -586,6 +596,7 @@ namespace ModpackBalance
         {
             ["MiG21K"] = Arsenal.Names("AAM-36 Scimitar", "AGM-99"),
             ["F4E_Phantom"] = Arsenal.Names("AAM-36 Scimitar", "AGM-99", "AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "AShM-300", "Demolition Bomb", "Piledriver TBM", "Piledriver TBM (20kt)", "Q-4D (A2A)", "Q-4D (A2G)", "SB-3 Pave Spike", "StratoLance R9", "Tusko-B (HE)"),
+            ["P_Trisurface1"] = Arsenal.Names("FQ-102 Hydra (A2A)", "FQ-102 Hydra (A2G)"),
             ["F35A_Vector2080"] = Arsenal.Names("ALND-4 (20kt)", "Demolition Bomb", "Piledriver TBM", "Piledriver TBM (20kt)", "Q-4D (A2A)", "Q-4D (A2G)", "StratoLance R9"),
         };
 
@@ -824,6 +835,7 @@ namespace ModpackBalance
             ["cwnp_CG47"] = "USS Ticonderoga (CG-47)",
             ["UT_DynamoS"] = "Dynamo-S Class ASW Destroyer",
             ["UT_Fathom"] = "Fathom Class ASW Frigate",
+            ["MC260_RadarContainer"] = "MC-260 Radar Container",
             ["jp_afv8_mlrs_lr"] = "AFV8 MLRS (LR)",
             ["JP_AFV8_SPG127"] = "AFV8 SPG 127 mm",
             ["jp_afv8_dual30"] = "AFV8 Terminator 30 mm",

@@ -108,6 +108,8 @@ height = 1.5
 name = "Keres Class USV"
 mod = "aryx-navex"
 class = "Patrol boat"
+price = { ours = 4, author = 200 }
+why = "A small unmanned boat that is used up in one attack. A manned gunboat costs 22M."
 symbol = "drone_boat"
 ai = "never"
 

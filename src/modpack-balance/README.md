@@ -271,6 +271,12 @@ Copies of one weapon also have one range (`WeaponRange`, in km). The AI and the 
 | YJ-17, YJ-20A TNBM | 230 or 600, depending on the rack and the start | 230, which their pack sets itself |
 | AAM-I, ADMM Pod | none until a player looked at them in the hangar | 18.3 and 66.4, which their mod works out then |
 | Lasers of the CFA-44, ADF-01, ADF-11F and ADFX-02 | 15 or less until one was mounted, then 150 | 150, like the Mercator's laser that they copy |
+| R-27ER, R-27ET, R-27R, R-73, R-77-1 | two or three each, such as 26, 90 and 100 for the R-27ER | 90, 65, 50, 18 and 80 |
+| Kh-31P, Kh-38MT, Kh-58UShK, Kh-59MK2, YJ-91 | 100 or 120, 40 or 50, 140 or 190, 100 or 135, 105 or none | 100, 40, 140, 100 and 100 |
+| GBU-12, KAB-500L, Grom-2, UPAB-1500B | 7 or 10, 7 or 15, 55 or 65, 45 or 48 | 7, 7, 55 and 45 |
+
+Where mods disagree, the shortest range wins, so that nobody fires a weapon that can't get there. The Multi Missile pack's R-27ER
+is the exception: its motor is as strong as the others', so it reaches as far.
 
 After a change, look for `One name, different numbers` in the log. It lists the weapons that still have copies with other numbers.
 

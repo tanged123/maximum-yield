@@ -393,7 +393,7 @@ loadouts = ["Close support: @Rocket | @Antitank", "Bombing", "Strike"]
 prefers_real_weapons = true
 price = { ours = 34, author = 25 }
 carries = ["R-60M", "R-73", "Kh-25ML", "Kh-29T", "Kh-58UShK", "KAB-500L", "KAB-500Kr"]
-why = "It does the A-19's job with less protection, so it costs a little less."
+why = "It does the A-19's job with fewer weapons to choose from, so it costs a little less."
 from_ships = false
 span = 14.5
 takeoff = 500
@@ -877,6 +877,7 @@ nation_guessed = true
 tier = "Advanced"
 weapons_of = ["US", "NATO"]
 loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship"]
+never_carries = ["FQ-102 Hydra (A2A)", "FQ-102 Hydra (A2G)"]
 ace_tier = 2
 from_ships = false
 span = 14.6
@@ -1387,6 +1388,8 @@ nation_guessed = true
 tier = "Advanced"
 weapons_of = ["US", "NATO"]
 loadouts = ["Submarine hunt: LT-324 ASW torpedo/LT-324/@Torpedo | @Sonobuoy", "Anti-ship", "Air to air"]
+radar_size = { ours = 0.8, author = 0.006 }
+why = "A big patrol aircraft that had the radar size of the stealthy EW-25 Medusa it was built from. Now it has that of the SB-3."
 heavy = true
 from_ships = false
 

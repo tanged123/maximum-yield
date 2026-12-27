@@ -140,6 +140,11 @@ namespace ModpackBalance
             new Change("mig29smt_Kh31P", "Kh-31P (MiG-29SMT)", 1.095f, 0.68f),
             new Change("mig29smt_Kh29L", "Kh-29L", 0.25f, 0.12f),
             new Change("mig29smt_KAB500L", "KAB-500L (MiG-29SMT)", 0.095f, 2.5f),
+            // The pack's own reached further than the Su-35S's and cost more for it. Both now reach equally far, see WeaponRange.
+            new Change("EWP_KH58USHK_Missile", "Kh-58UShK (Eroge Weapon Pack)", 1.2f, 1.595f),
+            new Change("EWP_KH59MK2_Missile", "Kh-59MK2 (Eroge Weapon Pack)", 1.5f, 1.76f),
+            // The Chinese Kh-31P, so it costs the same. Two of its racks disagreed.
+            new Change("YJ91_Missile", "YJ-91", 1.095f, 1.025f),
         };
 
         /// <summary>
@@ -161,6 +166,8 @@ namespace ModpackBalance
         /// How far away the weapon may be fired, in km. The game's AI and hangar go by it. The YJ-17 and YJ-20A said 600 until
         /// their pack had set 230, which a rack made too early never got. The last two said nothing until a player had looked
         /// at them in the hangar, so AI pilots saw no use for them. Their number is the one that their mod works out then.
+        /// The rest are weapons that two or three mods bring. All copies have the shortest of their ranges, so that no pilot
+        /// fires one that can't get there. Only the Multi Missile pack's R-27ER goes up: its motor is as strong as the others'.
         /// </summary>
         internal static readonly Change[] WeaponRange =
         {
@@ -168,6 +175,23 @@ namespace ModpackBalance
             new Change("YJ20A_Missile", "YJ-20A TNBM", 230f, 600f),
             new Change("CFA44_AAMI", "AAM-I", 18.3f, 0f),
             new Change("CFA44_ADMM", "ADMM Pod", 66.4f, 0f),
+            new Change("Su35S_Grom2", "Grom-2 (Su-35S)", 55f, 65f),
+            new Change("EWP_KH38MT_Missile", "Kh-38MT (Eroge Weapon Pack)", 40f, 50f),
+            new Change("EWP_KH58USHK_Missile", "Kh-58UShK (Eroge Weapon Pack)", 140f, 190f),
+            new Change("EWP_KH59MK2_Missile", "Kh-59MK2 (Eroge Weapon Pack)", 100f, 135f),
+            new Change("Su35S_R27ER", "R-27ER (Su-35S)", 90f, 100f),
+            new Change("r_27er", "R-27ER (Multi Missile)", 90f, 26f),
+            new Change("Su35S_R27ET", "R-27ET (Su-35S)", 65f, 85f),
+            new Change("EWP_R771_Missile", "R-77-1 (Eroge Weapon Pack)", 80f, 100f),
+            new Change("EWP_R771_Bay_Missile", "R-77-1 for bays (Eroge Weapon Pack)", 80f, 100f),
+            new Change("EWP_UPAB1500B_Missile", "UPAB-1500B (Eroge Weapon Pack)", 45f, 48f),
+            new Change("EWP_R27R_Missile", "R-27R (Eroge Weapon Pack)", 50f, 60f),
+            new Change("mig29_R73", "R-73 (MiG-29)", 18f, 20f),
+            new Change("mig29smt_R73", "R-73 (MiG-29SMT)", 18f, 20f),
+            new Change("EWP_KH31P_Missile", "Kh-31P (Eroge Weapon Pack)", 100f, 120f),
+            new Change("YJ91_Missile", "YJ-91", 100f, 105f),
+            new Change("mig29smt_KAB500L", "KAB-500L (MiG-29SMT)", 7f, 15f),
+            new Change("B52_GBU12", "GBU-12 Paveway II (B-52J)", 7f, 10f),
         };
 
         internal static readonly HashSet<string> SuperplaneLasers = new HashSet<string> { "ADF01_TLS", "ADF11F_TLS", "ADFX02_TLS", "CFA44_TLS" };

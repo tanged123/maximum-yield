@@ -127,7 +127,7 @@ These are being tested and may still change or be left out of the next version.
 | [VL-85 Goliath](https://github.com/bobcards/VL-85-Goliath) | 0.6.9 | Heavy-lift helicopter. Its author calls it a test version. | MIT |
 | [MS-17 Poacher](https://github.com/bingusbelovd/ms17poacher) | 1.1.3 | Unmanned twin-hull carrier aircraft. | MIT code, CC BY 4.0 model |
 | [Undertow](https://github.com/worldfish5212-design/Undertow) | 0.11.1 | Two submarine-hunting aircraft, sonar, torpedoes, and more submarines and ships. | MIT |
-| [Cosmetic Enhancement](https://github.com/RandomRandomRando/NuclearOption-CosmeticEnhancement) | 0.9.1, only four parts | Sharper outsides for the Vortex, Chicane, Brawler and Vagrant. | Noncommercial, with credit |
+| [Cosmetic Enhancement](https://github.com/RandomRandomRando/NuclearOption-CosmeticEnhancement) | 0.9.1, only two parts | Sharper outsides for the Chicane and Brawler. | Noncommercial, with credit |
 
 ### Our own
 

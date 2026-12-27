@@ -11,10 +11,16 @@ internal static class Patches
     /// <summary>What a scrape on the ground is: slow, and the hull stays at more than half of its 100 hit points.</summary>
     private const float ScrapeSpeed = 10f, SoundHull = 50f;
 
+    /// <summary>Above this, damage of any kind is a scratch, such as from a shell that fell far away.</summary>
+    private const float ScratchedHull = 90f;
+
     private static readonly AccessTools.FieldRef<AIPilotTaxiState, Airbase> TaxiAirbase = AccessTools.FieldRefAccess<AIPilotTaxiState, Airbase>("airbase");
 
     /// <summary>True while the game chooses an AI aircraft to launch. Players may always launch.</summary>
     private static bool isDeploying;
+
+    /// <summary>What an aircraft last touched, for the log.</summary>
+    private static Collider lastTouched;
 
     internal static void Install(Harmony harmony)
     {
@@ -26,6 +32,9 @@ internal static class Patches
         Patch(typeof(Airbase.Runway), nameof(Airbase.Runway.GetDistance), nameof(BeforeGetDistance), null);
         Patch(typeof(Airbase), nameof(Airbase.AircraftApproachingRunwayInUse), nameof(BeforeCrossing), null);
         Patch(typeof(Airbase), nameof(Airbase.CanSpawnAircraft), nameof(BeforeCanSpawn), null);
+        Patch(typeof(Aircraft), nameof(Aircraft.SetSimplePhysics), null, nameof(AfterPhysicsChange));
+        Patch(typeof(Aircraft), nameof(Aircraft.SetComplexPhysics), null, nameof(AfterPhysicsChange));
+        Patch(typeof(AeroPart), "OnCollisionEnter", nameof(BeforeCollision), null);
         harmony.Patch(AccessTools.DeclaredMethod(typeof(FactionHQ), "DeployAIAircraft"),
             prefix: new HarmonyMethod(typeof(Patches), nameof(BeforeDeploy)), finalizer: new HarmonyMethod(typeof(Patches), nameof(AfterDeploy)));
 
@@ -76,19 +85,25 @@ internal static class Patches
         return false;
     }
 
+    private static void AfterPhysicsChange(Aircraft __instance) => HangarExit.AfterPhysicsChange(__instance);
+
+    private static void BeforeCollision(Collision collision) => lastTouched = collision.collider;
+
     /// <summary>
-    /// The game's pilots leave a taxiing aircraft at the first damage of any kind. Big jets touch their hangar or settle hard
-    /// on their wheels when they appear, and were given up within a second. Weapons, fire and real crashes still count.
+    /// The game's pilots leave a taxiing aircraft at the first damage of any kind, even a scrape or a splinter from far
+    /// away. Now only damage that matters counts.
     /// </summary>
     private static bool BeforeTaxiDamage(UnitPart.OnApplyDamage __0, Aircraft ___aircraft)
     {
         if (!Plugin.IsOn) return true;
-        bool isScrape = !__0.detached && __0.pierceDamage <= 0f && __0.blastDamage <= 0f && __0.fireDamage <= 0f
+        bool isScrape = __0.pierceDamage <= 0f && __0.blastDamage <= 0f && __0.fireDamage <= 0f
             && __0.hitPoints >= SoundHull && ___aircraft.speed <= ScrapeSpeed;
-        Plugin.Log.LogInfo($"{___aircraft.unitName} was damaged while taxiing and {(isScrape ? "carries on" : "is given up")}: "
-            + $"impact {__0.impactDamage:0.#}, pierce {__0.pierceDamage:0.#}, blast {__0.blastDamage:0.#}, fire {__0.fireDamage:0.#}, "
+        bool carriesOn = !__0.detached && (isScrape || __0.hitPoints >= ScratchedHull);
+        string cause = __0.impactDamage > 0f && lastTouched != null ? $"impact {__0.impactDamage:0.#} on {lastTouched.name}" : $"impact {__0.impactDamage:0.#}";
+        Plugin.Log.LogInfo($"{___aircraft.unitName} was damaged while taxiing and {(carriesOn ? "carries on" : "is given up")}: "
+            + $"{cause}, pierce {__0.pierceDamage:0.#}, blast {__0.blastDamage:0.#}, fire {__0.fireDamage:0.#}, "
             + $"{__0.hitPoints:0} hit points left, {___aircraft.speed:0} m/s");
-        return !isScrape;
+        return !carriesOn;
     }
 
     /// <summary>Holds an aircraft at the start of its runway until it may go.</summary>

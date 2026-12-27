@@ -41,7 +41,7 @@ internal static class Check
     {
         Plugin.Configure(true, true);
         Patches.Install(new Harmony("check"));
-        foreach (string type in new[] { "Tower", "TaxiRoute" })
+        foreach (string type in new[] { "Tower", "TaxiRoute", "HangarExit" })
             RuntimeHelpers.RunClassConstructor(typeof(Plugin).Assembly.GetType("GroundTraffic." + type).TypeHandle);
         That(true, "every method and field of the game that the plugin uses is there");
 
@@ -89,7 +89,8 @@ internal static class Check
         That(!GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }), "a pilot carries on after a scrape");
         That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 60f, hitPoints = 40f }), "but not with a badly damaged hull");
         That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 5f, hitPoints = 95f, detached = true }), "or a hull in pieces");
-        That(GivesUp(new UnitPart.OnApplyDamage { pierceDamage = 5f, hitPoints = 95f }), "or after a hit by a weapon");
+        That(GivesUp(new UnitPart.OnApplyDamage { pierceDamage = 20f, hitPoints = 80f }), "or after a hit by a weapon");
+        That(!GivesUp(new UnitPart.OnApplyDamage { blastDamage = 0.2f, hitPoints = 99.8f }), "a shell that fell far away doesn't count");
         That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }, 30f), "or after a bump at speed");
         Plugin.Configure(false, true);
         That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }), "switched off, the game's rule is back");

@@ -28,8 +28,11 @@ AI commander on each side, four of them get in each other's way:
   one leaves the way an aircraft leaves that has reached its stand: the pilot gets out and it goes back into stock. That is
   one that has landed, if there is one, after 12 seconds, and otherwise after 45. Behind a parked aircraft, such as a
   player's, it takes two minutes.
-- **Scrapes don't count.** In the game a pilot leaves a taxiing aircraft at the first damage of any kind, even a touch of
-  the hangar. Now a slow scrape that leaves the hull at more than half its strength is ignored.
+- **Out of the hangar.** Computer-flown aircraft don't collide with the walls and doors of the hangar they start from. The
+  B-1B is longer and taller than its hangar, and was thrown out of the wall and broken as soon as it appeared.
+- **Scratches don't count.** In the game a pilot leaves a taxiing aircraft at the first damage of any kind, even from a
+  shell that fell far away. Now damage that leaves 90 of the hull's 100 hit points is ignored, and so is a slow scrape
+  that leaves 50.
 
 Players are never held or moved, but computer-flown aircraft see them and wait for them. On ships' decks only `HasRoom`
 applies (below); the game directs the traffic there.
@@ -66,6 +69,7 @@ A mod with ground control of its own can ask `Directs(airbase)`, and leave the a
 | `Controller.cs`, `Movers.cs`, `Room.cs` | The rules. They know nothing of the game, so they can be tried without it. |
 | `Tower.cs` | One per airfield. Tells the rules what each aircraft does five times a second, and passes on what they decide. |
 | `TaxiRoute.cs` | Reads the way ahead from the game's own pathfinder |
+| `HangarExit.cs` | Keeps aircraft from colliding with the hangar they leave |
 | `Patches.cs` | Where the game asks: taxi speed, start of the take-off run, choice of runway end, launches |
 
 The aircraft are still driven by the game. The plugin only limits their speed, and tells them when a runway is free.

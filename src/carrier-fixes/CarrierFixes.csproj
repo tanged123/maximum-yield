@@ -4,7 +4,7 @@
     <AssemblyName>CarrierFixes</AssemblyName>
     <RootNamespace>CarrierFixes</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.7.0</Version>
+    <Version>1.7.1</Version>
     <DebugType>none</DebugType>
     <!-- Override with -p:GameDir=... ; must end with a slash. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>

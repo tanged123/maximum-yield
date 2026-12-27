@@ -8,7 +8,7 @@ using HarmonyLib;
 namespace CarrierFixes;
 
 /// <summary>Carrier handling fixes for modded ships and jets that leave their authors' files untouched.</summary>
-[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.7.0")]
+[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.7.1")]
 [BepInDependency("Aryx_NavalInterceptor1", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("vector2080.fs12", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("reasonix.j20.single-dll", BepInDependency.DependencyFlags.SoftDependency)]

@@ -28,6 +28,8 @@ AI commander on each side, four of them get in each other's way:
   one leaves the way an aircraft leaves that has reached its stand: the pilot gets out and it goes back into stock. That is
   one that has landed, if there is one, after 12 seconds, and otherwise after 45. Behind a parked aircraft, such as a
   player's, it takes two minutes.
+- **Scrapes don't count.** In the game a pilot leaves a taxiing aircraft at the first damage of any kind, even a touch of
+  the hangar. Now a slow scrape that leaves the hull at more than half its strength is ignored.
 
 Players are never held or moved, but computer-flown aircraft see them and wait for them. On ships' decks only `HasRoom`
 applies (below); the game directs the traffic there.
@@ -41,8 +43,8 @@ In `BepInEx/config/tanged123.groundtraffic.cfg`. They apply at once.
 | `Enabled` | Switches everything off |
 | `Hold Launches` | Lets the AI launch without looking at the queue |
 
-`BepInEx/LogOutput.log` has a line when an aircraft goes round because the runway is in use (`goes around`) and when one is
-put away (`blocked each other`).
+`BepInEx/LogOutput.log` has a line when an aircraft goes round because the runway is in use (`goes around`), when one is
+put away (`blocked each other`) and when one is damaged on the ground (`damaged while taxiing`).
 
 ## For other mods
 

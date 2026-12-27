@@ -148,4 +148,4 @@ These are being tested and may still change or be left out of the next version.
 | [Eroge Weapon Looks](https://github.com/tanged123/maximum-yield/tree/main/src/eroge-weapon-looks) | 1.1.0 | New models and paint for fifteen weapons of Eroge Weapon Pack. | Ours |
 | [Livelier Sea](https://github.com/tanged123/maximum-yield/tree/main/src/livelier-sea) | 1.0.0 | Foam, waves and deep blue water in light wind too. | Ours |
 | [Tsunami](https://github.com/tanged123/maximum-yield/tree/main/src/tsunami) | 1.0.0 | A wave after a nuclear blast at sea. | Ours |
-| [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.0.0 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
+| [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.0.1 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |

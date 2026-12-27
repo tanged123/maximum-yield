@@ -86,10 +86,31 @@ internal static class Check
         Step();
         That(Tower.For(airfield).Direct(lander)?.Phase == Phase.Landing, "one on its way down does");
 
+        That(!GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }), "a pilot carries on after a scrape");
+        That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 60f, hitPoints = 40f }), "but not with a badly damaged hull");
+        That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 5f, hitPoints = 95f, detached = true }), "or a hull in pieces");
+        That(GivesUp(new UnitPart.OnApplyDamage { pierceDamage = 5f, hitPoints = 95f }), "or after a hit by a weapon");
+        That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }, 30f), "or after a bump at speed");
+        Plugin.Configure(false, true);
+        That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }), "switched off, the game's rule is back");
+        Plugin.Configure(true, true);
+
         That(Plugin.Directs(airfield) && !Plugin.Directs(deck), "other mods learn that airfields are directed, and ships are not");
         That(!Plugin.WasPutAway(jet) && !Plugin.WasPutAway(null), "nobody was put away");
         Plugin.Configure(false, true);
         That(!Plugin.Directs(airfield) && Plugin.HasRoom(airfield, null), "switched off, it directs nothing and has room everywhere");
+    }
+
+    /// <summary>Whether the pilot of a taxiing aircraft gets out after this damage.</summary>
+    private static bool GivesUp(UnitPart.OnApplyDamage damage, float speed = 2f)
+    {
+        var aircraft = New<Aircraft>();
+        aircraft.speed = speed;
+        var state = New<AIPilotTaxiState>();
+        Set(state, "aircraft", aircraft);
+        Set(state, "mainPart", New<AeroPart>());
+        AccessTools.Method(typeof(AIPilotTaxiState), "Taxi_OnTakeDamage").Invoke(state, new object[] { damage });
+        return (bool)AccessTools.Field(typeof(AIPilotTaxiState), "disembarking").GetValue(state);
     }
 
     private static void SetMode(Aircraft lander, string mode)

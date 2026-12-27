@@ -8,6 +8,9 @@ internal static class Patches
 {
     private const float ForcedStartAfter = 3f, SpawnPause = 10f;
 
+    /// <summary>What a scrape on the ground is: slow, and the hull stays at more than half of its 100 hit points.</summary>
+    private const float ScrapeSpeed = 10f, SoundHull = 50f;
+
     private static readonly AccessTools.FieldRef<AIPilotTaxiState, Airbase> TaxiAirbase = AccessTools.FieldRefAccess<AIPilotTaxiState, Airbase>("airbase");
 
     /// <summary>True while the game chooses an AI aircraft to launch. Players may always launch.</summary>
@@ -17,6 +20,7 @@ internal static class Patches
     {
         Patch(typeof(AIPilotTaxiState), "FixedUpdateState", null, nameof(AfterTaxi));
         Patch(typeof(AIPilotTaxiState), "CheckObstacles", nameof(BeforeCheckObstacles), null);
+        Patch(typeof(AIPilotTaxiState), "Taxi_OnTakeDamage", nameof(BeforeTaxiDamage), null);
         Patch(typeof(AIPilotTakeoffState), "FixedUpdateState", nameof(BeforeTakeoff), null);
         Patch(typeof(Airbase.Runway), nameof(Airbase.Runway.IsAvailableForTakeoff), nameof(BeforeIsAvailable), null);
         Patch(typeof(Airbase.Runway), nameof(Airbase.Runway.GetDistance), nameof(BeforeGetDistance), null);
@@ -70,6 +74,21 @@ internal static class Patches
         ___brakeUrgency = 0f;
         ___obstacleAvoidVector = Vector3.zero;
         return false;
+    }
+
+    /// <summary>
+    /// The game's pilots leave a taxiing aircraft at the first damage of any kind. Big jets touch their hangar or settle hard
+    /// on their wheels when they appear, and were given up within a second. Weapons, fire and real crashes still count.
+    /// </summary>
+    private static bool BeforeTaxiDamage(UnitPart.OnApplyDamage __0, Aircraft ___aircraft)
+    {
+        if (!Plugin.IsOn) return true;
+        bool isScrape = !__0.detached && __0.pierceDamage <= 0f && __0.blastDamage <= 0f && __0.fireDamage <= 0f
+            && __0.hitPoints >= SoundHull && ___aircraft.speed <= ScrapeSpeed;
+        Plugin.Log.LogInfo($"{___aircraft.unitName} was damaged while taxiing and {(isScrape ? "carries on" : "is given up")}: "
+            + $"impact {__0.impactDamage:0.#}, pierce {__0.pierceDamage:0.#}, blast {__0.blastDamage:0.#}, fire {__0.fireDamage:0.#}, "
+            + $"{__0.hitPoints:0} hit points left, {___aircraft.speed:0} m/s");
+        return !isScrape;
     }
 
     /// <summary>Holds an aircraft at the start of its runway until it may go.</summary>

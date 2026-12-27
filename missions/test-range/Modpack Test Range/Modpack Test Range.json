@@ -5099,6 +5099,10 @@
     {
      "UnitType": "AC7_YF23_BlackWidowII",
      "Count": 99
+    },
+    {
+     "UnitType": "JP_FQ20_AN",
+     "Count": 99
     }
    ],
    "startingBalance": 999999.0,

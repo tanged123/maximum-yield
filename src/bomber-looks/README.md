@@ -7,7 +7,7 @@ authors made them.
   sections and engines, because the paint is drawn in metres on the aircraft and not on the flat sheet.
 - **Surface**: relief and gloss to match. The Centurion and Praetor are designs of the 2080s: large panels with thin, faint lines, a few hatches, light wear
   and no rivets, not even the mods' own. The B-1B is an older aircraft and has rivets and closer panels.
-- **Fittings** (Centurion and Praetor): chin sensor turrets, antenna fairings, missile warning eyes, air data probes, flare dispensers, soft teeth on
+- **Fittings** (Centurion and Praetor): chin sensor turrets, missile warning eyes, flare dispensers, soft teeth on
   the engines' rear edges and vanes on the engine cowls.
 - **Rounder B-1B**: engines, nozzles, wheels, gear legs and hull follow curves where the mod has flat faces. The bay lining that
   stuck out of its back as a black wedge lies below the skin.
@@ -49,8 +49,8 @@ each of its own. It looks entries up by picture, so the plugin changes the pictu
 The fittings are joined to the mod's own parts while the first mission loads (`../shared/MissionLoading.cs`), or when the first aircraft
 of a kind appears, if that is earlier. Only our own points are in the
 file. How a part moves, breaks off and is painted stays the mod's. The sections of the wing that slide in and out get none, and
-neither do doors. A part whose number of points differs from the version the fittings were made for (Centurion 0.5.3,
-Praetor 0.1.1) is left alone.
+neither do doors. A part whose number of points differs from the version the fittings were made for (Centurion 0.5.4,
+Praetor 0.1.2) is left alone.
 
 Both sides of the Praetor's hull wear the same piece of the paint sheet, so a name painted there reads backwards on the right.
 `model/moved.py` picks the faces under the air force's name on the right, near and far view, and gives them a copy of that paint on an

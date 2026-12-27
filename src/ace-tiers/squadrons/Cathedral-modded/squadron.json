@@ -10,6 +10,11 @@
   "introStyle": "typewriter",
   "introShots": "bombburst, silhouette, overhead",
   "formation": "vic, diamond",
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
+  },
   "mission": "hunt",
   "tier": 3,
   "coordinated": true,

@@ -93,8 +93,8 @@ def frame(n,f=(0,0,1)):
     n=unit(n); f=np.asarray(f,float); f=unit(f-n*(f@n)); return f,np.cross(n,f),n
 def build(d,xs):
     K=Kit(d,xs); s=K.skin; k={'centurion':1.,'praetor':1.5}[d]; root={'centurion':'/Centurion/','praetor':'/Praetor/'}[d]
-    at={'centurion':dict(chin=16.45,cheek=11.7,probe=16.6,mws=12.7,tailz=-15.2,flare=-13.4,cy=-.6),
-        'praetor':dict(chin=30.8,cheek=24.3,probe=31.1,mws=25.8,tailz=-22.6,flare=-24.,cy=-.8)}[d]
+    at={'centurion':dict(chin=16.45,mws=12.7,tailz=-15.2,flare=-13.4,cy=-.6),
+        'praetor':dict(chin=30.8,mws=25.8,tailz=-22.6,flare=-24.,cy=-.8)}[d]
     F=np.array([0,0,1.])
     def put(h,fn):
         if h is None: print('no skin there'); return
@@ -106,18 +106,10 @@ def build(d,xs):
             o=p+f*.18*k+n*.16*k; a=np.linspace(-.35*np.pi,.5*np.pi,12); K.add(h,revolve([(np.sin(q)*.31*k,np.cos(q)*.31*k) for q in a],o,n,24),'dark',centre=o)
             w=unit(f*.92+n*.38); K.add(h,revolve([(.255*k,.205*k),(.318*k,.2*k),(.325*k,.17*k)],o,w,22),'steel',centre=o); K.add(h,revolve([(.318*k,.172*k),(.322*k,.09*k),(.324*k,.0005)],o,w,22),'glass',out=None,centre=o)
         put(s.side(at['chin'],-52,at['cy'],sd),chin)
-        # antenna fairings on the cheeks and beside the tail
-        def cheek(p,f,s_,n,h): K.add(h,blob(p-n*.03*k,f,s_,n,2.5*k,.62*k,.21*k,.34),centre=p-n*.5)
-        put(s.side(at['cheek'],-12,at['cy'],sd),cheek)
-        # missile warning eyes: a collar and a glass dome
+        # missile warning eyes: a flat ring and a low glass dome
         def eye(p,f,s_,n,h):
-            K.add(h,revolve([(-.05*k,.20*k),(.05*k,.19*k),(.075*k,.15*k),(.07*k,.115*k)],p,n,22),'grey',centre=p-n*.1); a=np.linspace(0,np.pi/2,7); K.add(h,revolve([(.05*k+np.sin(q)*.09*k,max(np.cos(q)*.115*k,.0005)) for q in a],p,n,20),'gold',centre=p)
+            K.add(h,revolve([(-.05*k,.17*k),(.012*k,.165*k),(.024*k,.15*k),(.02*k,.115*k)],p,n,22),'grey',centre=p-n*.1); a=np.linspace(0,np.pi/2,7); K.add(h,revolve([(.015*k+np.sin(q)*.06*k,max(np.cos(q)*.115*k,.0005)) for q in a],p,n,20),'gold',centre=p)
         put(s.side(at['mws'],14,at['cy'],sd),eye); put(s.side(at['tailz'],24,at['cy']+.5,sd),eye)
-        # air data probes: a base plate and a bent tube
-        for dz,a in((0,2),(-.42,-7)):
-            def probe(p,f,s_,n,h):
-                K.add(h,box(p,f,s_,n,.26*k,.10*k,.016*k),'steel',centre=p-n*.1); o=p+n*.0; K.add(h,tube([o,o+n*.07*k,o+n*.12*k+f*.03*k,o+n*.135*k+f*.10*k,o+n*.135*k+f*.34*k],.013*k),'steel',centre=None)
-            put(s.side(at['probe']+dz*k,a,at['cy'],sd),probe)
         # flare and chaff dispensers: plates with rows of cartridge lids
         def flare(p,f,s_,n,h):
             K.add(h,box(p,f,s_,n,.96*k,.52*k,.02*k,.05),'dark',centre=p-n*.1)

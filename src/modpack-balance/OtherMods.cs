@@ -36,8 +36,19 @@ namespace ModpackBalance
             if (settings.ClearNames)
                 Try(harmony, "Undertow's railgun shell in the encyclopedia", "Undertow", "EncyclopediaShowcase", "Start",
                     prefix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.BeforeShowcase)), postfix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.AfterShowcase)));
+            if (settings.NuclearDrone) PatchNuclearDrone(harmony);
             if (settings.FullMissileWarning)
                 Try(harmony, "PL missile warning", "ErogeWeaponPack", "PackTerminalWarning", "RadarWarningRange", prefix: AccessTools.Method(typeof(OtherMods), nameof(NoHiddenRange)));
+        }
+
+        private static void PatchNuclearDrone(Harmony harmony)
+        {
+            const string mod = "VortexConventional";
+            MethodInfo badge = AccessTools.Method(typeof(NuclearDrone), nameof(NuclearDrone.NoBadge));
+            if (!Try(harmony, "FQ-20AN", mod, "AnBay", "Configure", prefix: AccessTools.Method(typeof(NuclearDrone), nameof(NuclearDrone.BeforeConfigure)))) return;
+            Try(harmony, "FQ-20AN after its pilot leaves", mod, "Fq20FlightControl", "TryHandOffToAi", prefix: AccessTools.Method(typeof(NuclearDrone), nameof(NuclearDrone.BeforeHandOff)));
+            Try(harmony, "FQ-20AN name in the hangar's list", mod, "AnBadge", "BindTile", prefix: badge);
+            Try(harmony, "FQ-20AN name in the hangar", mod, "AnBadge", "BindTitle", prefix: badge);
         }
 
         /// <summary>The C-31F gets more drones only if its own drop bays accept them.</summary>

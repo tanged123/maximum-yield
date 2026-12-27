@@ -12,6 +12,8 @@ Carrier handling fixes for modded ships and jets. The other mods' files are not 
 | Aircraft no longer lose undamaged parts during and after the Aces High intro | The game centres the world on the camera. An aircraft of separate parts on breakable joints shakes itself apart 60 km from it. The game makes other aircraft one body at 22 km, but not at once, and never the player's. Beyond 22 km, joints now cannot break unless something hits the aircraft. |
 | A J-20 keeps its flight controls while its joints cannot break | The J-20 checks its own joints and switches its controls off for good when one is stronger than its author made it. Up to 1.3.0 the fix above set that off, and AI J-20s dived into the sea with the stick pulled. The check now waits until the joints are back to normal. |
 | The Charles de Gaulle's red and green lights sit on its bow and island | The ship is built from the Penumbra, with a new hull. The lights only move in with the ship's length, so two of them hung in the air where the Penumbra's island would be. The deck's landing lights are the mod's own and stay as they are. |
+| The MiG-21K no longer sits back on its tail in the encyclopedia, or when the AI taxis it far from the camera | Far from the camera the game puts each part's weight at the part's origin. Nearly all of this mod's origins are at the middle of the aircraft, so with empty tanks its weight was 13 cm behind the main wheels. The parts now weigh where their shapes are, as they always did near the camera: 22 cm ahead. Weight, fuel and your own flying stay the same. |
+| A log line at the menu with the aircraft that have the least weight on the nose wheel | Adds up each aircraft's parts, fuel and ready-made loadouts the way the game does far from the camera, and warns about any that would sit on its tail. |
 | A log line when a wheel of your own aircraft breaks | Says what the wheel stood on and how far it was compressed. The game itself logs nothing. |
 
 Each has a setting in `BepInEx/config/tanged123.carrierfixes.cfg`. A mod that is missing or has changed is skipped
@@ -54,6 +56,22 @@ a cheek joint that holds 100 kN. Rounded positions are the likely reason, but a 
 positions rounded as at 60 km gives only about 10 kN.
 
 After each such spell the plugin logs the highest joint load of your aircraft, and of any other that was overloaded.
+
+## Weight over the wheels
+
+An aircraft tips back when its weight is behind the main wheels. The menu check covers the weights used far from the camera.
+Near it, the game takes each part's weight from the shapes it collides with, which can only be read from the mod's files. Both were
+worked out that way on Dec 27 for the 34 modded aircraft whose files hold a finished model, with their ready-made loadouts:
+
+| Aircraft | Least distance ahead of the main wheels |
+| --- | --- |
+| MiG-21K | 0.13 m behind with empty tanks, far from the camera (0.22 m ahead with this plugin); near it 0.08 m ahead with bombs and 10% fuel |
+| F-16M 1.2.9 | 0.08 m, with anti-radar missiles and 10% fuel |
+| A-10E | 0.20 m, with strike weapons and 10% fuel |
+| F-22E | 0.25 m, with full tanks |
+| MiG-29SMT | 0.57 m |
+
+All others have more than 0.25 m. Mods that build their aircraft in code, such as the F-35A and F-15, are only covered by the menu check.
 
 ## Other modded carriers
 

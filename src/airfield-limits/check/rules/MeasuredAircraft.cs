@@ -99,6 +99,7 @@ namespace AirfieldLimits
             ("JP_FS20_CTOL", 800f, false, true, true),
             ("JP_FS20_E", 800f, false, false, false),
             ("JP_EF20_G", 800f, false, false, false),
+            ("JP_FQ20_AN", 800f, false, false, false),
             ("kestrel", 100f, false, true, true),
             ("Multirole1", 1200f, false, true, true),
             ("JP_KR67_B", 1200f, false, true, true),

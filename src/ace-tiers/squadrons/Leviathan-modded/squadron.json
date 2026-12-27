@@ -10,6 +10,11 @@
   "introStyle": "stamp",
   "introShots": "distant, silhouette, overhead",
   "formation": "vic",
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
+  },
   "mission": "strike",
   "tier": 3,
   "altitude": "high",

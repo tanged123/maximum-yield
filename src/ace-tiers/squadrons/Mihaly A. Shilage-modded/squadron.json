@@ -9,6 +9,11 @@
   "emblem": "solsquadron.png, mister-x.png",
   "introStyle": "typewriter",
   "introShots": "tails, lead, nose, distant",
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
+  },
   "tier": 3,
   "aircraft": [
     "X-02S Strike Wyvern"

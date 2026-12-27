@@ -10,10 +10,11 @@ namespace Mk1Fixes;
 /// Makes Project Wingman's Mk.1 (aircraft.assassin1076.PWMk1) a superplane among the pack's others, without touching its
 /// file. Its author made it overpowered on purpose. <see cref="Tuning"/> sets its numbers, <see cref="Railgun"/>,
 /// <see cref="BurstMissiles"/> and <see cref="Hover"/> change what numbers can't, <see cref="Pack"/> takes out what
-/// other aircraft would notice, and <see cref="Skids"/> finishes its landing legs. The mod was built for game version 0.34: <c>patcher/</c> makes its engines load, and Legacy
-/// Mod Compat fills in what its prefabs lack.
+/// other aircraft would notice, <see cref="Skids"/> finishes its landing legs and <see cref="Looks"/> its paint, canopy and engine
+/// effects. The mod was built for game version 0.34: <c>patcher/</c> makes its engines load, and Legacy Mod Compat fills in what
+/// its prefabs lack.
 /// </summary>
-[BepInPlugin(Guid, "Mk.1 Fixes", "1.1.3")]
+[BepInPlugin(Guid, "Mk.1 Fixes", "1.2.0")]
 [BepInDependency(ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -49,13 +50,14 @@ public sealed class Plugin : BaseUnityPlugin
     internal static string Install(Harmony harmony, Assembly mod)
     {
         if (!EnginesLoad(mod)) return "its engines don't load, is Mk1Patcher.dll in BepInEx/patchers?";
-        string problem = Tuning.Find(mod) ?? Railgun.Find(mod) ?? BurstMissiles.Find(mod) ?? Hover.Find(mod) ?? Pack.Find(mod);
+        string problem = Tuning.Find(mod) ?? Railgun.Find(mod) ?? BurstMissiles.Find(mod) ?? Hover.Find(mod) ?? Pack.Find(mod) ?? Looks.Find(mod);
         if (problem != null) return problem;
         Tuning.Install(harmony);
         Railgun.Install(harmony);
         BurstMissiles.Install(harmony);
         Hover.Install(harmony);
         Pack.Install(harmony);
+        Looks.Install(harmony);
         return null;
     }
 

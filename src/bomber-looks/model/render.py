@@ -31,7 +31,7 @@ def build(d,base,normal=None,gloss=None,ao=None,xs=None,ag=True,extra=None,cbase
     def flat(name,c,r=.5,me=0.):
         m=bpy.data.materials.new(name); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']
         b.inputs['Base Color'].default_value=(*c,1); b.inputs['Roughness'].default_value=r; b.inputs['Metallic'].default_value=me; M[name]=m; return m
-    def skin(name,base,normal,gloss,ao):
+    def skin(name,base,normal,gloss,ao,ag=ag):
         s=flat(name,(.5,.5,.5)); nt=s.node_tree;b=nt.nodes['Principled BSDF'];L=nt.links
         def tex(p,nc=False):
             n=nt.nodes.new('ShaderNodeTexImage'); n.image=bpy.data.images.load(p); n.image.alpha_mode='CHANNEL_PACKED'
@@ -50,6 +50,8 @@ def build(d,base,normal=None,gloss=None,ao=None,xs=None,ag=True,extra=None,cbase
     for k,v in (extra or {}).items(): skin(k,*v)
     if d=='praetor' and 'CSKIN' not in M: skin('CSKIN',*(cbase or modset('centurion',re.search('livery_(.*)[.]png',base)[1])))
     flat('mech',(.12,.12,.13),.35,.9); flat('dark',(.03,.03,.033),.6); flat('glass',(.01,.014,.018),.06); flat('gearm',(.25,.26,.27),.5); flat('other',(.06,.06,.065),.6); flat('lamp',(.8,.8,.8),.3)
+    liner=[f'{WORK}/{d}/liner_{k}.png' for k in 'bnm']
+    if os.path.exists(liner[0]): skin('liner',*liner,None,ag=True)          # bays and wheel wells, since Centurion 0.5.4 and Praetor 0.1.2
     skin('mech',WORK+'/centurion/mech_trim_b.png',None,WORK+'/centurion/mech_trim_m.png',None); skin('gearm',WORK+'/centurion/gear_trim_b.png',WORK+'/centurion/gear_trim_n.png',WORK+'/centurion/gear_trim_m.png',None)
     for m in list(M.values()):
         nt=m.node_tree; out=[n for n in nt.nodes if n.type=='OUTPUT_MATERIAL'][0]; g=nt.nodes.new('ShaderNodeNewGeometry'); mx=nt.nodes.new('ShaderNodeMixShader'); tr=nt.nodes.new('ShaderNodeBsdfTransparent')
@@ -59,6 +61,7 @@ def build(d,base,normal=None,gloss=None,ao=None,xs=None,ag=True,extra=None,cbase
         if m.startswith('B1'): return 'SKIN' if m in('B1b_skin','B1b_bare') else {'B1B_Nav_Red':'lamp','B1B_Nav_White':'lamp','B1B_Nav_Green':'lamp'}.get(m,'dark')
         if m=='ext-7504420875788453365': return 'mech'
         if m.endswith('_skin'): return 'CSKIN' if d=='praetor' and m.startswith('Cent') else 'SKIN'
+        if 'liner' in m and 'liner' in M: return 'liner'
         for a,b in(('glass','glass'),('mech','mech'),('gear','gearm'),('core','dark'),('lens','glass'),('ext-7504420875788453365','mech'),('ext2484906114458838282','mech'),('ext-2982273975104367342','lamp'),('ext-3795882840189167136','lamp'),('ext3466027663449249530','glass')):
             if a in m: return b
         return 'other'

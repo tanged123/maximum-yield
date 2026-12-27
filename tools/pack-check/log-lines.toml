@@ -127,7 +127,9 @@ name = "Modpack Balance"
 good = [
     { line = "\\d+ numbers set" },
     { line = "\\d+ aircraft now start with a ready-made loadout" },
+    { line = "FQ-20AN: carries one GPO-N", since = "1.60.0" },
 ]
+bad = ["FQ-20AN.*: not changed"]
 
 [[plugin]]
 name = "Smooth Frames"
@@ -231,7 +233,7 @@ noise = [{ line = "Unity error|FLOOD", why = "It repeats errors of the game and 
 
 [[plugin]]
 name = "FS-20 Vortex Family"
-noise = [{ line = "catalog incomplete. Missing JP_FS20_AHS, JP_FS20_CHS, JP_FS20_T, JP_FS20_NA, JP_FQ20_A, JP_FS20_EX", why = "These six are hidden on purpose." }]
+noise = [{ line = "catalog incomplete. Missing JP_FS20_AHS, JP_FS20_CHS, JP_FS20_T, JP_FS20_NA, (JP_FQ20_A, )?JP_FS20_EX", why = "These are hidden on purpose." }]
 
 [[plugin]]
 name = "CFA-44 Nosferatu"
@@ -275,4 +277,12 @@ why = "The ship pack looks for a method that the game no longer has. Its parachu
 
 [[plugin]]
 name = "Hidden Aircraft"
-good = [{ line = "Hiding 4 vehicles", since = "1.3.0" }]
+good = [
+    { line = "Hiding 4 vehicles", since = "1.3.0" },
+    { line = "JP_FS20_T is hidden in the Vortex settings, so it is not built", since = "1.4.0" },
+    { line = "JP_KRB67_B is hidden in the Ifrit settings, so it is not built", since = "1.4.0" },
+]
+
+[[plugin]]
+name = "Carrier Fixes"
+good = [{ line = "Balance over the wheels: \\d+ aircraft checked", since = "1.6.0" }]

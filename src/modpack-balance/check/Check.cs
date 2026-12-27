@@ -326,6 +326,7 @@ static class Check
         ReadyChecks();
         GapChecks();
         BastionChecks();
+        NuclearDroneChecks();
         SubmarineChecks();
         UnusedChecks();
         NuclearNameChecks();
@@ -1434,6 +1435,67 @@ static class Check
     }
 
     // Where a drone hangs needs Unity, so that part is only seen in the game.
+    static HardpointSet Places(string name, int places, byte[] blocks, params WeaponMount[] options)
+    {
+        return new HardpointSet
+        {
+            name = name, weaponOptions = options.ToList(), precludingHardpointSets = blocks.ToList(),
+            hardpoints = Enumerable.Range(0, places).Select(place => new Hardpoint { HardpointIndex = 90 }).ToList()
+        };
+    }
+
+    static void NuclearDroneChecks()
+    {
+        WeaponMount bomb = Option("GPO-N (1.5kt)", 28f, NuclearDrone.Bomb, nuclear: true), big = Option("GPO-N (250kt)", 60f, "nuclearBomb1_strategic_internal", nuclear: true),
+            cannon = Option("20mm Rotary Cannon (500 rounds)", rack: "gun_20mm_internal_500", missile: false), scythe = Option("AAM-29 Scythe", rack: "AAM2_single"), genie = Option("AIR-2 Genie (1.5kt)", rack: "AIR-2_Genie_single", nuclear: true);
+        Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount> { [bomb.jsonKey] = bomb };
+        var none = new byte[0];
+        Func<HardpointSet[]> theirs = () => new[]
+        {
+            Places("Internal Cannon", 1, none, cannon), Places("Weapon Bays (inner)", 2, new byte[] { 2 }, null, scythe, big), Places("Weapon Bays (outer)", 2, none, null, scythe),
+            Places("Inner wing pylons", 2, new byte[] { 2, 4 }, null, scythe, genie), Places("Wingtip rails", 2, none, null, scythe)
+        };
+        AircraftDefinition drone = Carrier(NuclearDrone.Key, theirs());
+        drone.aircraftParameters = New<AircraftParameters>();
+        var aircraft = (Aircraft)parts[drone.unitPrefab][0];
+
+        // Through the mod's own method, which ours takes the place of.
+        Type theirBay = Loaded("VortexConventional", "AnBay");
+        if (theirBay != null) AccessTools.Method(theirBay, "Configure").Invoke(null, new object[] { book, drone, aircraft, null });
+        else NuclearDrone.BeforeConfigure(drone, aircraft);
+        HardpointSet[] stations = aircraft.weaponManager.hardpointSets;
+        Same("FQ-20AN stations", string.Join(", ", stations.Select(station => station.name)), "Internal Cannon, Strategic bay, Inner wing pylons, Wingtip rails");
+        Same("FQ-20AN bay", string.Join(" ", stations[1].weaponOptions.Select(mount => mount == null ? "-" : mount.jsonKey)), "- " + NuclearDrone.Bomb);
+        Same("FQ-20AN places", string.Join(" ", stations.SelectMany(station => station.hardpoints).Select(place => place.HardpointIndex)), "0 1 2 3 4 5");
+        Same("FQ-20AN wing pylons block", string.Join(" ", stations[2].precludingHardpointSets), "3");
+        StandardLoadout loadout = drone.aircraftParameters.StandardLoadouts.Single();
+        Same("FQ-20AN loadout", loadout.Name + ": " + string.Join(" ", loadout.loadout.mounts.Select(mount => mount.WeaponMount == null ? "-" : mount.WeaponMount.jsonKey)),
+            "Nuclear strike: gun_20mm_internal_500 " + NuclearDrone.Bomb + " - -");
+        Same("FQ-20AN is for players", loadout.disabled, true);
+        Same("FQ-20AN has our bay", NuclearDrone.IsOrdinary(stations) && !NuclearDrone.IsOrdinary(theirs()), true);
+
+        // Another mod adds its weapons to every bay.
+        stations[1].weaponOptions.AddRange(new[] { big, scythe });
+        var loadouts = new Loadouts((Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null));
+        Same("FQ-20AN bay refuses", string.Join(" ", loadouts.Judge(stations[1], drone).Hidden.Keys.Select(mount => mount.jsonKey)), "nuclearBomb1_strategic_internal AAM2_single");
+        Same("FQ-20AN wing refuses", string.Join(" ", loadouts.Judge(stations[2], drone).Hidden.Keys.Select(mount => mount.jsonKey)), "AIR-2_Genie_single");
+
+        bool given = true;
+        Same("The AI doesn't take the FQ-20AN over", NuclearDrone.BeforeHandOff(aircraft, ref given) || given, false);
+        AccessTools.Field(typeof(Unit), "definition").SetValue(aircraft, Get("kestrel"));
+        Same("Other drones as their mod wants", NuclearDrone.BeforeHandOff(aircraft, ref given), true);
+
+        aircraft.weaponManager.hardpointSets = theirs().Skip(1).ToArray();
+        string wrong = null;
+        try { NuclearDrone.Configure(drone, aircraft, bomb); } catch (InvalidOperationException e) { wrong = e.Message; }
+        Same("FQ-20AN with other bays", wrong, "The FQ-20AN's weapon bays have changed.");
+
+        if (theirBay != null)
+            foreach (var part in new[] { ("AnBay", "Configure"), ("Fq20FlightControl", "TryHandOffToAi"), ("AnBadge", "BindTile"), ("AnBadge", "BindTitle") })
+                Same("Vortex mod, " + part.Item2, Harmony.GetPatchInfo(AccessTools.Method(Loaded("VortexConventional", part.Item1), part.Item2))?.Prefixes.Count, 1);
+        Console.WriteLine(theirBay != null ? "Vortex mod: checked" : "Vortex mod: not found, skipped");
+    }
+
     static void DroneChecks()
     {
         Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount>();

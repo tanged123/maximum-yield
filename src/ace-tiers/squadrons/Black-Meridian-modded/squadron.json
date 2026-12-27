@@ -5,6 +5,7 @@
   "designation": "90th High Altitude Interceptor Wing",
   "naming": "unit",
   "color": "#6C7BD9",
+  "emblem": "emblem.png",
   "emblemShape": "delta",
   "introStyle": "caution",
   "introShots": "distant, silhouette, headon",
@@ -46,6 +47,113 @@
           "Hades Missiles Defence": "120kw Medusa Laser",
           "Tail Hook": "empty"
         }
+      },
+      "lines": {
+        "intro": [
+          "You're under the line. Turn around.",
+          "Range is good. It has been good for a while.",
+          "Four of us. One sky. You don't need it."
+        ],
+        "introRematch": [
+          "You again. Same height, same answer."
+        ],
+        "introGrudge": [
+          "Last time I stayed up here. Not today."
+        ],
+        "introSupport": [
+          "We see them. Stay under us."
+        ],
+        "break": [
+          "Out of the thin air. Go.",
+          "Open the line."
+        ],
+        "split": [
+          {
+            "text": "Two, take Three down with you.",
+            "conditions": {
+              "flying": "Meridian 2",
+              "aliveMin": 3
+            }
+          }
+        ],
+        "rejoin": [
+          "Back up. Close the line."
+        ],
+        "salvo": [
+          "All of them, on my mark. Mark.",
+          "Long shot. Take it together."
+        ],
+        "dark": [
+          "Lights out. Drift."
+        ],
+        "duel": [
+          "Other aces. Good. They can climb."
+        ],
+        "duelSupport": [
+          "Leave their lead to me."
+        ],
+        "snap": [
+          "There."
+        ],
+        "parthian": [
+          "Behind me doesn't matter."
+        ],
+        "evade": [
+          "Wide.",
+          "Not close enough to mention."
+        ],
+        "overshoot": [
+          "Too fast. My fault for noticing."
+        ],
+        "cover": [
+          "Stop turning. I have him.",
+          {
+            "text": "Four, straight and level. I'll do the rest.",
+            "conditions": {
+              "flying": "Meridian 4"
+            }
+          }
+        ],
+        "pincer": [
+          "Left side is mine."
+        ],
+        "intercept": [
+          "One less."
+        ],
+        "splash": [
+          "Below the line.",
+          "He can stay down there."
+        ],
+        "memberDamaged": [
+          "A panel. I don't need it."
+        ],
+        "memberSaved": [
+          "Good shot. Whoever that was."
+        ],
+        "failedAttack": [
+          "We're wasting them. Closer."
+        ],
+        "playerDamaged": [
+          "He's leaking. Let him feel it."
+        ],
+        "wingmanDown": [
+          "Mark the place. We'll come back for it."
+        ],
+        "lastMan": [
+          "One line left. That's still a line."
+        ],
+        "winchester": [
+          "Nothing left to throw. Going up."
+        ],
+        "bingo": [
+          "Fuel. The jet decides, not me."
+        ],
+        "withdraw": [
+          "Climb. He keeps the low air today."
+        ],
+        "chatterFight": [
+          "He's learning. Shoot sooner."
+        ]
       }
     },
     {
@@ -66,6 +174,83 @@
           "Hades Missiles Defence": "empty",
           "Tail Hook": "empty"
         }
+      },
+      "lines": {
+        "break": [
+          "Two is out, going low."
+        ],
+        "snap": [
+          "Fox three, short one.",
+          "That one was for the paperwork."
+        ],
+        "parthian": [
+          "Shooting back over my shoulder. Don't write that down."
+        ],
+        "evade": [
+          "Two is clear, still counting.",
+          "Defended. That's forty tonnes of fuel I didn't have."
+        ],
+        "overshoot": [
+          "He went under me. Nobody shoot upwards, please."
+        ],
+        "cover": [
+          {
+            "text": "Four, I'm on your left. Breathe.",
+            "conditions": {
+              "flying": "Meridian 4"
+            }
+          },
+          {
+            "text": "Coming down for you, Tomas. Don't argue.",
+            "conditions": {
+              "flying": "Meridian 1"
+            }
+          }
+        ],
+        "pincer": [
+          "I have the right side. Close at ten miles."
+        ],
+        "splash": [
+          "Splash one. Time noted.",
+          "Hit confirmed. Next box."
+        ],
+        "memberDamaged": [
+          "Two is hit. Left engine's sulking, right one isn't."
+        ],
+        "memberSaved": [
+          "Thank you. I owe that person a coffee."
+        ],
+        "failedAttack": [
+          "Four shots, no hits. I'm not enjoying this column."
+        ],
+        "playerDamaged": [
+          "That's a hit on the lead aircraft. He's still flying it, though."
+        ],
+        "wingmanDown": [
+          "We've lost one. Time noted.",
+          "I saw no parachute. I'm still looking."
+        ],
+        "leadDown": [
+          "Meridian 1 is below the line. He never comes below the line.",
+          "Tomas? ...Time noted.",
+          "Meridian Lead is gone. I'm not writing that yet."
+        ],
+        "newLead": [
+          "Two has the flight. Same height, same rules.",
+          "This is Two. The line is where I say it is."
+        ],
+        "lastMan": [
+          "Meridian Two, alone. Log it properly for me."
+        ],
+        "winchester": [
+          "Two is empty. I've signed for all of them."
+        ],
+        "bingo": [
+          "Two is at minimum fuel. I did warn everybody."
+        ],
+        "chatterFight": [
+          "Range nine, closing. Somebody say something cheerful."
+        ]
       }
     },
     {
@@ -75,7 +260,88 @@
         "MiG-31B Foxhound"
       ],
       "skill": 2.0,
-      "personality": "aggressive"
+      "personality": "aggressive",
+      "lines": {
+        "break": [
+          "Finally! Three's going down there!",
+          "About time. I was freezing."
+        ],
+        "snap": [
+          "Have that!",
+          "Close enough for me!"
+        ],
+        "parthian": [
+          "I'm not even looking at you!"
+        ],
+        "evade": [
+          "Ha! At this speed?",
+          "Missed! Bring a faster one!"
+        ],
+        "overshoot": [
+          "Slow down so I can hit you!"
+        ],
+        "cover": [
+          {
+            "text": "Get off her! She's the only one who laughs at my jokes!",
+            "conditions": {
+              "flying": "Meridian 4"
+            }
+          },
+          {
+            "text": "Edda, hard right! He's mine!",
+            "conditions": {
+              "flying": "Meridian 2"
+            }
+          }
+        ],
+        "pincer": [
+          "I'll drive him to you!"
+        ],
+        "splash": [
+          "Down he goes! Did everybody see that?",
+          "One hit, all pieces. That's how we do it at home."
+        ],
+        "memberDamaged": [
+          "She's shaking. She always shakes. Carry on!"
+        ],
+        "memberSaved": [
+          "Whoever did that, I'm buying."
+        ],
+        "failedAttack": [
+          "What does it take? A brick?"
+        ],
+        "playerDamaged": [
+          {
+            "text": "He's burning! Tomas, let me finish it!",
+            "conditions": {
+              "flying": "Meridian 1"
+            }
+          },
+          "That's fire! That's definitely fire!"
+        ],
+        "wingmanDown": [
+          "No. No, no. Which one of you did that?",
+          "That's it. I'm not staying up here for this."
+        ],
+        "leadDown": [
+          "You shot down Tomas? Do you know what you've done?"
+        ],
+        "newLead": [
+          "Then I'm lead. We're going in close."
+        ],
+        "lastMan": [
+          "Just me? Fine. No more long shots."
+        ],
+        "winchester": [
+          "I'm out! Can I throw the wrench?"
+        ],
+        "bingo": [
+          "Fuel's gone. She drinks more than I do."
+        ],
+        "chatterFight": [
+          "I can't feel my feet. Is that normal?"
+        ]
+      }
     },
     {
       "callsign": "Meridian 4",
@@ -84,32 +350,313 @@
         "MiG-31B Foxhound"
       ],
       "skill": 2.0,
-      "personality": "nervous"
+      "personality": "nervous",
+      "lines": {
+        "break": [
+          "Four's following. I'm following.",
+          "Okay. Okay. Going down."
+        ],
+        "snap": [
+          "I pressed it. Was that right?",
+          "Firing. Sorry. Firing!"
+        ],
+        "parthian": [
+          "I shot behind me. I didn't know I could do that."
+        ],
+        "evade": [
+          "It went past. It actually went past.",
+          "Still here. I think I'm still here."
+        ],
+        "overshoot": [
+          "He's in front of me now. Why is he in front of me?"
+        ],
+        "cover": [
+          {
+            "text": "Pavel, there's one behind you! I'm coming!",
+            "conditions": {
+              "flying": "Meridian 3"
+            }
+          },
+          {
+            "text": "I see him, Edda. I've got you this time.",
+            "conditions": {
+              "flying": "Meridian 2"
+            }
+          }
+        ],
+        "pincer": [
+          "I'm on the other side. I hope this is the other side."
+        ],
+        "splash": [
+          "That was me? That was me.",
+          "He's falling. Don't look, Lena. Fly."
+        ],
+        "memberDamaged": [
+          "Something's beeping. Something else is beeping now."
+        ],
+        "memberSaved": [
+          "Thank you, thank you, thank you."
+        ],
+        "failedAttack": [
+          "They just go past him. How do they all go past him?"
+        ],
+        "playerDamaged": [
+          "I hit him. He looked right at me."
+        ],
+        "wingmanDown": [
+          "Somebody answer. Anybody.",
+          "They were right next to me."
+        ],
+        "leadDown": [
+          "He said the line would hold. He said that."
+        ],
+        "newLead": [
+          "Four has it. Oh, please, somebody take it back."
+        ],
+        "lastMan": [
+          "It's just me up here. It's so quiet up here."
+        ],
+        "winchester": [
+          "I don't have any more. I'm not sorry, actually."
+        ],
+        "bingo": [
+          "My fuel light's on. Can I go home now?"
+        ],
+        "chatterFight": [
+          "You can see the curve of everything from here."
+        ]
+      }
     }
   ],
   "radio": {
-    "fallback": true
+    "fallback": false,
+    "personalityLines": false,
+    "conversations": false
   },
   "lines": {
     "awacs": [
-      "AWACS: Four contacts, very high and very fast. That's Black Meridian. Get low and make them come down to you."
+      "AWACS: Four contacts, very high and very fast. That's Black Meridian. Get low and make them come down to you.",
+      "AWACS: Contrails at the edge of the scope, four of them, no hurry at all. Black Meridian. Don't climb to meet them.",
+      "AWACS: Someone just painted you from a very long way off. That's Black Meridian's way of saying hello."
     ],
-    "intro": [
-      "You're under the line. Turn around.",
-      "Range is good. It has been good for a while."
+    "awacsRematch": [
+      "AWACS: Same four trails as last time. Black Meridian is back over the line.",
+      "AWACS: Black Meridian again. They'll shoot from further out this time."
     ],
-    "salvo": [
-      "All of them, on my mark. Mark.",
-      "Long shot. Take it together."
+    "awacsGrudge": [
+      "AWACS: Black Meridian is back, and they're lower than usual. I think they want to see your face."
     ],
-    "leadDown": [
-      "Meridian 1 is below the line. He never comes below the line."
+    "allied": [
+      "Wing Command: Ninetieth Wing is climbing. Keep the upper air clear.",
+      "Wing Command: Black Meridian has the ceiling. Everyone else, stay under it."
     ],
-    "lastMan": [
-      "It's just me up here. It's so quiet up here."
+    "alliedSupport": [
+      "Wing Command: Black Meridian is turning your way. Keep the aces busy and look up."
     ],
     "defeated": [
-      "AWACS: Black Meridian is down, all four. You can climb again."
+      "AWACS: Black Meridian is down, all four. You can climb again.",
+      "AWACS: The high air is empty. That was all of Black Meridian."
+    ],
+    "defeatedSupport": [
+      "AWACS: Black Meridian is off the scope. Whatever is left up there isn't ours."
     ]
+  },
+  "conversations": {
+    "chatterIngress": [
+      {
+        "id": "curve",
+        "conditions": {
+          "aliveMin": 4,
+          "support": false,
+          "grudge": false
+        },
+        "turns": [
+          {
+            "speaker": "Meridian 4",
+            "text": "Is it always this dark up here at noon?"
+          },
+          {
+            "speaker": "Meridian 2",
+            "text": "Above twenty kilometres, yes.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Meridian 4",
+            "text": "Nobody told me that.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Meridian 1",
+            "text": "You'd have stayed down.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Meridian 1",
+            "text": "Eyes down. He's there."
+          }
+        ]
+      },
+      {
+        "id": "soup",
+        "conditions": {
+          "aliveMin": 3,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Meridian 3",
+            "text": "My soup froze. In the flask. In my lap."
+          },
+          {
+            "speaker": "Meridian 2",
+            "text": "You brought soup.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Meridian 3",
+            "text": "It's a two-hour flight, Edda!",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Meridian 1",
+            "text": "What kind?",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Meridian 3",
+            "text": "I'll eat it when he's dead."
+          }
+        ]
+      },
+      {
+        "id": "tomas_talks",
+        "conditions": {
+          "alive": 4,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Meridian 3",
+            "text": "Has he said anything today?"
+          },
+          {
+            "speaker": "Meridian 2",
+            "text": "Four words.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Meridian 3",
+            "text": "That's a speech.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Meridian 1",
+            "text": "Five.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Meridian 1",
+            "text": "Six. Break."
+          }
+        ]
+      },
+      {
+        "id": "grudge_empty",
+        "conditions": {
+          "grudge": true
+        },
+        "turns": [
+          {
+            "speaker": "Meridian 4",
+            "text": "There's a gap next to me. Do I close it?"
+          },
+          {
+            "speaker": "Meridian 1",
+            "text": "Leave it open.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Meridian 2",
+            "text": "For how long?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Meridian 1",
+            "text": "Today.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Meridian 1",
+            "text": "Now close it."
+          }
+        ]
+      }
+    ],
+    "chatterFight": [
+      {
+        "id": "in_range",
+        "conditions": {
+          "aliveMin": 3,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Meridian 1",
+            "text": "Edda, how long has he been in range?"
+          },
+          {
+            "speaker": "Meridian 2",
+            "text": "Since he took off.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Meridian 1",
+            "text": "Good.",
+            "delay": 0.5
+          }
+        ]
+      },
+      {
+        "id": "counting",
+        "conditions": {
+          "aliveMax": 2,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Meridian 4",
+            "text": "How many of us are left?"
+          },
+          {
+            "speaker": "Meridian 2",
+            "text": "Enough.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Meridian 4",
+            "text": "That's not a number.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Meridian 2",
+            "text": "No. It isn't.",
+            "delay": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
   }
 }

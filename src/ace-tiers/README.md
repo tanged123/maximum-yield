@@ -59,9 +59,34 @@ tier 3, so none of them comes first in a mission.
 | Vermilion Team | One of ADF-01, ADFX-02, XFA-27 | The same jet, three of them | Timed salvos |
 | MISTER X | X-02S | Alone | |
 
+Each has its own radio lines, conversations and emblem. In the four that aren't from NO Aces High (Black Meridian, Jade Court, Pale
+Riders and Saint Elmo) every pilot has their own lines, and the mod's general ones are switched off (`radio`). So a line that is added or
+changed there stays text only until it is recorded.
+
 Six of them are copies of NO Aces High's own squadrons. The originals stay switched off in its settings
 (`ExcludedSquadrons`). After an update of the mod, compare the copies with its new files. Pilots with weapons written
 in the file keep those; the others get theirs by the rules above.
+
+### Music
+
+NO Aces High plays three files from a squadron's `music` folder: `intro.ogg` when it is called in, `theme.ogg` in a loop during the fight
+and `outro.ogg` when it is beaten. Only the hunted side hears them. The files are too big for this repository and come with the pack.
+All are cut from tracks by Scott Buckley (www.scottbuckley.com.au), released under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: a ten second lead-in, a loop and an ending were cut out, with fades
+and even loudness.
+
+| Squadron | Track |
+| --- | --- |
+| Black Meridian | [Escape Velocity](https://www.scottbuckley.com.au/library/escape-velocity/) |
+| Cathedral | [Machina](https://www.scottbuckley.com.au/library/machina/) |
+| Grey Wolves | [Titan](https://www.scottbuckley.com.au/library/titan/) |
+| Jade Court | [Red](https://www.scottbuckley.com.au/library/red/) |
+| Leviathan | [Juggernaut](https://www.scottbuckley.com.au/library/juggernaut/) |
+| MISTER X | [Omega](https://www.scottbuckley.com.au/library/omega/) |
+| Pale Riders | [Terminus](https://www.scottbuckley.com.au/library/terminus/) |
+| Saint Elmo | [Ignis](https://www.scottbuckley.com.au/library/ignis/) |
+| Umbra Solis | [Signal to Noise](https://www.scottbuckley.com.au/library/signal-to-noise/) |
+| Vermilion Team | [Legionnaire (2022 Remaster)](https://www.scottbuckley.com.au/library/legionnaire-2022/) |
 
 ## For other mods
 

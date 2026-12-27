@@ -18,9 +18,9 @@ namespace SmoothFrames
     {
         private static readonly (string Type, string Method)[] Askers =
         {
-            ("Japensou.NuclearOption.Kr67Family.Kr67X2", "Area"),
-            ("Japensou.NuclearOption.Kr67Family.Kr67Ekt", "WingJob"),
-            ("Japensou.NuclearOption.Kr67Family.NgadWingSpoiler", "UpdateAerodynamics"),
+            ("JpT.NuclearOption.Kr67Family.Kr67X2", "Area"),
+            ("JpT.NuclearOption.Kr67Family.Kr67Ekt", "WingJob"),
+            ("JpT.NuclearOption.Kr67Family.NgadWingSpoiler", "UpdateAerodynamics"),
             ("Fs20ExSplitControl", "MixInputs"),
             ("Fs20ENativeCanard", "MixInputs"),
         };

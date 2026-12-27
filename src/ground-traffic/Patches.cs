@@ -31,6 +31,9 @@ internal static class Patches
     /// <summary>A rotor that isn't up to speed by then never will be.</summary>
     private const float LongestSpinUp = 120f;
 
+    /// <summary>The FQ-102 Hydra's rocket sled waits up to 17.5 seconds for the doors of its hangar.</summary>
+    private const float LongestLaunchWait = 30f;
+
     /// <summary>The game gives a standing aircraft up after 30 seconds. The log line comes just before that.</summary>
     private const float ReportStuckAfter = 25f;
 
@@ -46,6 +49,7 @@ internal static class Patches
         Patch(typeof(AIPilotTakeoffState), "Takeoff_OnTakeDamage", nameof(BeforeTakeoffDamage), null);
         Patch(typeof(AIHeloTakeoffState), "FixedUpdateState", nameof(BeforeHelicopterTakeoff), null);
         Patch(typeof(AIHeloTakeoffState), "Takeoff_OnTakeDamage", nameof(BeforeHelicopterDamage), null);
+        Patch(typeof(AIPilotCombatModes), "EjectionCheck", nameof(BeforeCrashCheck), null);
         Patch(typeof(Airbase.Runway), nameof(Airbase.Runway.IsAvailableForTakeoff), nameof(BeforeIsAvailable), null);
         Patch(typeof(Airbase.Runway), nameof(Airbase.Runway.GetDistance), nameof(BeforeGetDistance), null);
         Patch(typeof(Airbase), nameof(Airbase.AircraftApproachingRunwayInUse), nameof(BeforeCrossing), null);
@@ -176,6 +180,14 @@ internal static class Patches
         ___stuckTimer = 0f;
         return false;
     }
+
+    /// <summary>
+    /// A pilot in combat takes an aircraft that stands on the ground for a wreck, and leaves within five seconds. The
+    /// FQ-102 Hydra starts in combat, because a rocket sled throws it into the air, but first the hangar has to open.
+    /// </summary>
+    private static bool BeforeCrashCheck(Aircraft ___aircraft, Pilot ___pilot) =>
+        !Plugin.IsOn || ___aircraft.radarAlt >= 1f || ___aircraft.speed >= 1f
+        || Time.timeSinceLevelLoad - ___pilot.flightInfo.spawnTime > LongestLaunchWait;
 
     /// <summary>The tower holds aircraft itself, at the edge of the runway, so the game needn't do it as well.</summary>
     private static bool BeforeIsAvailable(Aircraft querier, ref bool __result)

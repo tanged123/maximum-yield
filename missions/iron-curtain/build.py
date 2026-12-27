@@ -166,7 +166,7 @@ def build():
     story.say("Say warning", "Trucks are loading at the plant. You have ten minutes.")
     story.wait("Moved out", TIME_LIMIT, ["Say moved", "Primeva wins"], side=PRIMEVA)
     story.say("Say moved", "The convoy has left the plant. We are too late.")
-    story.end("Primeva wins")
+    story.end("Primeva wins", 10)
 
     # The way home.
     story.stop("End hunt", *SITES, "Door open", "Alarm", "Warning", "Moved out")
@@ -182,7 +182,7 @@ def build():
     story.reach("Border trigger", "", HOME_LINE, 9000, ["End border", "Say won", "Boscali wins"], hidden=True)
     story.stop("End border", "Border", "Wyvern down")
     story.say("Say won", "You are back over our side. Outstanding work.")
-    story.end("Boscali wins")
+    story.end("Boscali wins", 18)
 
     view = {"Position": parts.vec(-4300, 1500, 8200), "Rotation": parts.heading(140)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at.

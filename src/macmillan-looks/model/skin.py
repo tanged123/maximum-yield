@@ -1,0 +1,249 @@
+"""Paints a Macmillan jet anew: python skin.py <aircraft> <map|art|relief|gloss|livery>...
+
+The mods' sheets are 2048 pixels with faint, soft lines. These are 4096: the mod's own panel lines are drawn again sharp and get depth,
+and rivets, plates, stencils and wear are added in metres on the aircraft. Where everything lies on the sheet stays the same.
+"map" must run first (after any change of shape), then "art"."""
+import importlib
+import os
+import pickle
+import sys
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+from scipy.spatial import cKDTree
+
+import archive
+from b1paint import big, drawn
+from lines import draw, strokes
+from paint import S, line, mix, noise, rows, stamp, step, text
+from raster import ras
+
+WORK = os.environ['LOOKS_WORK']
+
+
+def sheet(plane, name, mode='RGB'):
+    return Image.open(f'{WORK}/{plane.NAME}/src/{name}').convert(mode)
+
+
+def place(plane):
+    """Where on the aircraft each point of the sheet lies, and whether hull paint belongs there."""
+    pos, nor = np.zeros((S, S, 3), 'f4'), np.zeros((S, S, 3), 'f4')
+    part, shared, hull = np.zeros((S, S), 'i2'), np.zeros((S, S), 'u1'), np.zeros((S, S), bool)
+    names = ['']
+    parts = archive.placed(pickle.load(open(f'{WORK}/{plane.NAME}/acts.pkl', 'rb')), plane.GROUPS)
+    # paint first: where a fitting shares a spot with the hull, the hull decides
+    for x in sorted((x for x in parts if x['mats'][0] in plane.SKIN), key=lambda x: x['mats'][0] != plane.SKIN[0]):
+        names.append(x['path'])
+        world = x['v'] @ x['m'][:3, :3].T + x['m'][:3, 3]
+        normal = smooth_unit(x['n'] @ np.linalg.inv(x['m'][:3, :3]))
+        t = x['tris'][0]
+        before = part == 0
+        ras(world[t], normal[t], x['uv'][t] % 1.0000001, len(names) - 1, pos, nor, part, shared, S)
+        if x['mats'][0] == plane.SKIN[0]:
+            hull |= before & (part != 0)
+    np.savez(f'{WORK}/{plane.NAME}/map.npz', pos=pos, nor=smooth_unit(nor).astype('f2'), part=part, shared=shared, hull=hull, names=np.array(names))
+    print('used', (part != 0).mean().round(3), 'hull', hull.mean().round(3), 'on several places', (shared > 0).mean().round(3))
+
+
+def smooth_unit(v):
+    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
+
+
+def without(plane, a):
+    """The livery without the marks that are drawn anew: the paint around them closes over."""
+    for x0, y0, x1, y1 in plane.REDRAWN:
+        box = np.s_[y0 // 2 - 12:y1 // 2 + 12, x0 // 2 - 12:x1 // 2 + 12]
+        part = a[box]
+        grey = part.mean(2)
+        old = nd.binary_dilation(grey > np.median(grey) + 5, iterations=4)
+        old[[0, 1, -2, -1]] = old[:, [0, 1, -2, -1]] = False
+        rows, columns = nd.distance_transform_edt(old, return_distances=False, return_indices=True)
+        filled = part[rows, columns]
+        smooth = np.stack([nd.gaussian_filter(filled[..., i], 3) for i in range(3)], 2)
+        a[box] = np.where(old[..., None], smooth, part)
+    return a
+
+
+def colours(plane, livery):
+    """A livery apart: its plain colours without lines and dirt, and the marks on it."""
+    a = without(plane, np.array(sheet(plane, livery), 'f4'))
+    flat = np.stack([nd.median_filter(a[..., i], 15) for i in range(3)], 2)
+    ratio = (a + 4) / (flat + 4)
+    chroma = (a - a.mean(2, keepdims=True)) - (flat - flat.mean(2, keepdims=True))
+    marks = (ratio.mean(2) > 1.22) | (np.abs(chroma).max(2) > 14)
+    return a, flat, nd.binary_dilation(nd.binary_opening(marks, iterations=1) | (ratio.mean(2) > 1.5), iterations=1)
+
+
+def redrawn(plane, ratio):
+    """The mod's lines, clean and about 2 cm wide. What only one half of the aircraft has clearly, the other gets too."""
+    m = np.load(f'{WORK}/{plane.NAME}/map.npz')
+    solid = drawn(ratio)
+    found = strokes(nd.gaussian_filter(np.clip(1 - solid, 0, 1), 1.), *plane.FAINT, nd.distance_transform_edt(m['hull']))
+    lines = draw(found, S, 2.2)
+    if plane.MIDDLE:
+        columns = (2 * plane.MIDDLE - np.arange(S)).clip(0, S - 1).astype(int)
+        twin = np.abs(m['pos'][:, columns] * np.array([-1, 1, 1], 'f4') - m['pos']).max(2) < .03
+        twin &= (m['part'] != 0) & (m['part'][:, columns] != 0)
+        near = nd.maximum_filter(lines, 13)          # not beside a line that is already there
+        lines = np.maximum(lines, np.where(twin & (near < .1), lines[:, columns], 0))
+        print('halves that match', twin.mean().round(3))
+    return lines
+
+
+def art(plane):
+    """Reads the mod's drawing: panel lines, dirt and marks."""
+    m = np.load(f'{WORK}/{plane.NAME}/map.npz')
+    a, flat, marks = colours(plane, plane.PLAIN)
+    base = np.median(flat[::2, ::2][m['hull'][::4, ::4]], 0)
+    # lamps, vents and fittings that the hull's own faces show
+    odd = nd.binary_opening(np.abs(nd.median_filter(a.mean(2), 5) - base.mean()) > 26, iterations=2)
+    for x0, y0, x1, y1 in plane.FITTINGS:
+        odd[y0 // 2:y1 // 2, x0 // 2:x1 // 2] = True
+    solid = nd.binary_dilation(odd, iterations=3)
+    bare = solid.copy()
+    ratio = a.mean(2) / np.maximum(nd.gaussian_filter(np.where(solid | marks, base.mean(), a.mean(2)), 14), 1)
+    ratio[solid | marks] = 1
+    dirt = nd.gaussian_filter(np.where(solid | marks, base.mean(), a.mean(2)), 1.6) / base.mean()
+    lines = redrawn(plane, ratio)
+    np.savez(f'{WORK}/{plane.NAME}/art.npz', lines=lines.astype('f2'), dirt=np.asarray(Image.fromarray(dirt.astype('f4')).resize((S, S), Image.BICUBIC)).astype('f2'),
+             solid=big(bare * 255.).clip(0, 255).astype('u1'), base=base)
+    print('lines', (lines > .3).mean().round(4), 'solid', bare.mean().round(3), 'base', base)
+
+
+class Hull:
+    """Every painted point of the sheet, with its place on the aircraft in metres."""
+
+    def __init__(self, plane):
+        m, drawing = np.load(f'{WORK}/{plane.NAME}/map.npz'), np.load(f'{WORK}/{plane.NAME}/art.npz')
+        far, (r, c) = nd.distance_transform_edt(m['part'] == 0, return_indices=True)
+        self.use = far < 9
+        self.at = np.nonzero(self.use)
+        near = r[self.use], c[self.use]
+        self.part = np.abs(m['part'][near])
+        self.names = m['names']
+        self.x, self.y, self.z = m['pos'][near].T
+        self.nx, self.ny, self.nz = m['nor'][near].astype('f4').T
+        self.side = np.where(self.x < 0, -1, 1).astype('f4')
+        self.ax = np.abs(self.x)
+        solid = drawing['solid'][self.at] / 255.
+        self.hull = m['hull'][near] * (1 - solid)
+        self.solid = solid
+        self.lines, self.dirt = drawing['lines'][self.at].astype('f4') * self.hull, drawing['dirt'][self.at].astype('f4')
+        self.base = drawing['base'] / 255
+        self.shared = nd.binary_dilation(m['shared'] > 0, iterations=3)[self.at]
+        plane.regions(self)
+        self.detail()
+
+    def named(self, pattern):
+        import re
+        return np.array([bool(re.search(pattern, n)) for n in self.names])[self.part]
+
+    def image(self, values, fill=0.):
+        out = np.full((S, S) + values.shape[1:], fill, 'f4')
+        out[self.at] = values
+        return out
+
+    def detail(self):
+        """Seams, rivets and plates. Lengths are in metres, except along the mod's own lines, where they are in pixels of about 7 mm."""
+        seam = np.zeros(len(self.x), 'f4')
+        for along, every, start, where in self.stations:
+            seam = np.maximum(seam, .55 * line(rows(along - start, every), .016) * where)
+        clear = nd.distance_transform_edt(self.image(self.lines) < .3)[self.at]
+        self.seam = seam = seam * step(2, 9, clear) * self.hull
+
+        # a row of rivets on both sides of every line
+        drawing = self.image(np.maximum(self.lines, seam))
+        soft = nd.gaussian_filter(drawing, 1.5)
+        gy, gx = np.gradient(soft)
+        blur = lambda v: nd.gaussian_filter(v, 6.)
+        angle = .5 * np.arctan2(2 * blur(gx * gy), blur(gx * gx) - blur(gy * gy)) + np.pi / 2
+        away, (r, c) = nd.distance_transform_edt(drawing < .3, return_indices=True)
+        angle, away, r, c = angle[r, c][self.at], away[self.at], self.at[0], self.at[1]
+        run = c * np.cos(angle) + r * np.sin(angle)
+        self.rivets = np.exp(-((away - 5.5) ** 2 + rows(run, 13.) ** 2) / 1.1).astype('f4') * self.hull * ~self.move
+
+        # plates between the lines, each a little lighter or darker
+        closed = nd.binary_dilation(drawing > .22, iterations=1) | (self.image(self.hull) < .5)
+        plate, count = nd.label(~closed)
+        size = np.bincount(plate.ravel(), minlength=count + 1)
+        size[0] = 0
+        _, (r, c) = nd.distance_transform_edt(plate == 0, return_indices=True)
+        plate = plate[r, c][self.at]
+        tone = np.random.default_rng(5).normal(size=count + 1).clip(-1.6, 1.6).astype('f4')
+        # both halves of the aircraft match
+        weight = np.maximum(np.bincount(plate, minlength=count + 1), 1)
+        middle = np.stack([np.bincount(plate, v, count + 1) / weight for v in (self.x, self.y, self.z)], 1)
+        away, twin = cKDTree(middle).query(middle * [-1, 1, 1])
+        tone = np.where(away < .12, tone[np.maximum(twin, np.arange(count + 1))], tone)
+        self.tone = tone[plate] * np.where(size[plate] > 400000, .3, 1.)
+        self.shade = (nd.gaussian_filter(self.image(np.maximum(self.lines, .7 * self.seam)), 5.) * 2.6)[self.at] * self.hull          # the game's own paint darkens beside a line too
+        self.wear = noise(self.x / .35, self.y / .35, self.z / 3.5, 11)          # drawn out along the flow
+        self.grain = noise(self.x / .17, self.y / .17, self.z / .24, 12)
+
+
+def save(plane, name, image):
+    os.makedirs(f'{WORK}/{plane.NAME}/new', exist_ok=True)
+    Image.fromarray((image * 255).round().clip(0, 255).astype('u1')).save(f'{WORK}/{plane.NAME}/new/{name}.png', compress_level=1)
+    print(name, flush=True)
+
+
+def relief(plane, h):
+    height = -.0075 * h.lines - .003 * h.shade - .0045 * h.seam + .0013 * h.rivets + .0012 * h.tone * h.hull + .0008 * h.wear * h.hull
+    height = nd.gaussian_filter(h.image(height), .7)
+    metre = .0072
+    down, right = np.gradient(height, metre)
+    inside = nd.binary_erosion(h.use, iterations=2)
+    old = big(np.asarray(sheet(plane, plane.RELIEF)), False) / 127.5 - 1
+    keep = 1 - .75 * h.image(h.hull)          # the mod's own relief has the same lines, but soft
+    x, y = old[..., 0] * keep - right * inside, old[..., 1] * keep + down * inside
+    z = 1 / np.sqrt(1 + x * x + y * y)
+    save(plane, 'relief', np.stack([x * z, y * z, z], 2) * .5 + .5)
+
+
+def gloss(plane, h):
+    """Metal in the first three channels, smoothness in the last, as the game's aircraft shader reads it."""
+    old = big(np.asarray(sheet(plane, plane.GLOSS, 'RGBA')), False) / 255
+    metal, shine = old[..., 0][h.at], old[..., 3][h.at]
+    ours = np.clip(.36 + .045 * h.tone + .07 * h.wear + .05 * h.grain - .14 * h.lines - .08 * h.seam + .05 * h.rivets, .14, .55)
+    shine = shine + (ours - shine) * h.hull
+    metal = metal * (1 - .5 * h.hull)
+    whole = old.copy()
+    whole[..., :3] = h.image(np.repeat(metal[:, None], 3, 1)) + (~h.use)[..., None] * old[..., :3]
+    whole[..., 3] = h.image(shine) + ~h.use * old[..., 3]
+    save(plane, 'gloss', whole)
+
+
+def livery(plane, h, name):
+    file, look = plane.LIVERIES[name]
+    a, flat, marks = colours(plane, file)
+    whole = big(a, least=16).clip(0, 255) / 255
+    paint = (big(flat).clip(0, 255) / 255)[h.at]
+    grime = np.array(look['grime'], 'f4')
+    colour = plane.marks(h, paint, look, stamp, text)
+    worn = 1 + (h.dirt - 1) * 1.25
+    colour = colour * (worn * (1 + look['plates'] * h.tone + .05 * h.wear + .025 * h.grain))[:, None]
+    colour = mix(colour, grime, np.clip(.66 * h.lines + .26 * h.shade + .42 * h.seam + .24 * h.rivets, 0, .88))
+    runs = step(.1, .5, noise(h.x * 3.6, h.y * 3.6, h.z / 2.4, 13))
+    colour = mix(colour, grime, .16 * look['dirt'] * runs)
+    kept = big(marks * 255.).clip(0, 255)[h.at] / 255
+    keep = np.clip(np.maximum(1 - h.hull, kept), 0, 1)[:, None]
+    whole[h.at] = np.clip(colour, 0, 1) * (1 - keep) + whole[h.at] * keep
+    save(plane, name, whole)
+
+
+def main(name, todo):
+    plane = importlib.import_module(name)
+    if 'map' in todo:
+        place(plane)
+    if 'art' in todo:
+        art(plane)
+    todo = [t for t in todo if t not in ('map', 'art')]
+    if todo:
+        h = Hull(plane)
+        for what in todo:
+            {'relief': relief, 'gloss': gloss}.get(what, lambda p, q: livery(p, q, what))(plane, h)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2:])

@@ -1,0 +1,73 @@
+{
+  "mission": "Modpack Low and Slow",
+  "cast": {
+    "quill": {"name": "Maris Heliport"},
+    "owl2": {"name": "Owl 2"},
+    "owl3": {"name": "Owl 3"},
+    "dragan": {"name": "Major Dragan", "enemy": true},
+    "boar": {"name": "Wild Vepr", "enemy": true}
+  },
+  "lines": {
+    "brief-1": {"by": "quill", "feel": "calm", "say": "Maris Heliport, Sergeant Quill. Tanks are forming up on the plateau south-east of us. They want this heliport. I want to finish making breakfast."},
+    "brief-2": {"by": "quill", "feel": "calm", "say": "Get airborne and meet Owl flight at the hold point, over the mouth of the valley. I'll keep the eggs warm."},
+    "column-1": {"by": "owl2", "feel": "calm", "say": "Owls, with you. The column's moving! Tanks in front, a missile carrier near the back. Stop them on the road."},
+    "column-2": {"by": "dragan", "feel": "calm", "say": "Heliport, this is Major Dragan. You have four vehicles and a kitchen. Be reasonable."},
+    "column-3": {"by": "quill", "feel": "calm", "say": "It's a very good kitchen, Major."},
+    "crops-1": {"by": "owl3", "feel": "calm", "say": "I used to spray crops in this valley. Same height as this. Fewer missiles."},
+    "crops-2": {"by": "owl2", "feel": "calm", "say": "Did the crops ever complain?"},
+    "crops-3": {"by": "owl3", "feel": "calm", "say": "The farmers did."},
+    "hurry": {"by": "dragan", "feel": "combat", "say": "Close up! Keep moving! They are only helicopters!"},
+    "stopped-1": {"by": "quill", "feel": "calm", "say": "The whole column's gone! The heliport is safe. Rearm if you need to."},
+    "stopped-2": {"by": "owl3", "feel": "calm", "say": "Did anybody save me some toast?"},
+    "guard-1": {"by": "quill", "feel": "combat", "say": "They've hit one of ours! Get back here, please, quickly!"},
+    "guard-2": {"by": "quill", "feel": "combat", "say": "That's two gone! One more, and they're in my kitchen!"},
+    "lost-1": {"by": "quill", "feel": "shock", "say": "The heliport is overrun! Everyone still flying, get out of the valley!"},
+    "lost-2": {"by": "dragan", "feel": "calm", "say": "The eggs are excellent, Sergeant."},
+    "hunters-1": {"by": "owl2", "feel": "calm", "say": "Two helicopters coming up from Dustbowl, looking for us. Kiowas, with missiles."},
+    "hunters-2": {"by": "quill", "feel": "combat", "say": "Two helicopters coming up from Dustbowl, looking for you! Kiowas, armed!"},
+    "strip-1": {"by": "quill", "feel": "calm", "say": "Now their base, Dustbowl strip. Burn both depots and the ammunition. And stay low, there's a radar behind it."},
+    "strip-2": {"by": "dragan", "feel": "calm", "say": "Sergeant, my tank is on fire, and I am walking home. Kindly don't burn it down before I get there."},
+    "burn-1": {"by": "owl3", "feel": "combat", "say": "There goes the first one! Look at that smoke!"},
+    "burn-2": {"by": "dragan", "feel": "calm", "say": "I can see that from here, you know."},
+    "vepr-1": {"by": "quill", "feel": "combat", "say": "One more, a big one! SAH-24 Wild Vepr, from the south-east! Don't fly in front of it!", "speak": "One more, a big one! It's a Wild Vepr, from the south-east! Don't fly in front of it!"},
+    "vepr-2": {"by": "boar", "feel": "calm", "say": "Little birds. There was one bag of coffee left at Dustbowl. One."},
+    "vepr-3": {"by": "boar", "feel": "shock", "say": "I should have stayed in bed."},
+    "two": {"by": "owl3", "feel": "combat", "say": "Owl Two's down! I can see somebody waving! They're waving!"},
+    "three": {"by": "owl2", "feel": "calm", "say": "Three's down in the wheat. Of all the fields. That one still owes them money."},
+    "down-1": {"by": "quill", "feel": "calm", "say": "You're down? Are you walking? Good. There's another helicopter on the pad, and it's nearly clean."},
+    "down-2": {"by": "quill", "feel": "calm", "say": "That's my second helicopter! Do you know who does the paperwork here? Me!"},
+    "won-1": {"by": "quill", "feel": "calm", "say": "Dustbowl is closed, and the valley is ours. Come home for breakfast."},
+    "won-2": {"by": "dragan", "feel": "calm", "say": "Is there any left, by chance? It has been a long walk."},
+    "won-3": {"by": "quill", "feel": "calm", "say": "Hands up first, Major. Then eggs."}
+  },
+  "triggers": [
+    {"on": "mission started", "set": ["quiet"]},
+    {"on": "message", "when": {"text": "Armour is forming up on the plateau south-east of us. They want this heliport."}, "priority": "story", "play": [["brief-1"]]},
+    {"on": "message", "when": {"text": "Get airborne and meet Owl flight at the hold point, over the mouth of the valley."}, "priority": "story", "play": [["brief-2"]]},
+
+    {"on": "message", "when": {"text": "Column is moving! Tanks in front, a missile carrier near the back. Stop them on the road."}, "priority": "story", "play": [["column-1", "column-2", "column-3"]]},
+    {"on": "message", "when": {"text": "Column is moving! Tanks in front, a missile carrier near the back. Stop them on the road."}, "after": 50, "stale": 60, "if": ["!two", "!three", "!guard", "!stopped", "!lost"], "play": [["crops-1", "crops-2", "crops-3"]]},
+    {"on": "destroyed", "when": {"unit": "Column *"}, "nth": 3, "if": ["!stopped", "!lost"], "play": [["hurry"]]},
+    {"on": "message", "when": {"text": "Column destroyed. The heliport is safe. Rearm if you need to."}, "set": ["stopped"], "priority": "story", "play": [["stopped-1"]]},
+    {"on": "message", "when": {"text": "Column destroyed. The heliport is safe. Rearm if you need to."}, "after": 1, "stale": 20, "if": ["!three"], "play": [["stopped-2"]]},
+    {"on": "destroyed", "when": {"unit": "Garrison *"}, "nth": 1, "if": ["!stopped", "!lost"], "set": ["guard"], "priority": "story", "play": [["guard-1"]]},
+    {"on": "destroyed", "when": {"unit": "Garrison *"}, "nth": 2, "if": ["!stopped", "!lost"], "priority": "story", "play": [["guard-2"]]},
+    {"on": "message", "when": {"text": "The heliport is overrun. Everyone still flying, get out of the valley."}, "set": ["lost"], "priority": "story", "play": [["lost-1", "lost-2"]]},
+
+    {"on": "message", "when": {"text": "Two helicopters coming up from Dustbowl, looking for you. Kiowas, armed."}, "if": ["!two"], "priority": "story", "play": [["hunters-1"]]},
+    {"on": "message", "when": {"text": "Two helicopters coming up from Dustbowl, looking for you. Kiowas, armed."}, "if": ["two"], "priority": "story", "play": [["hunters-2"]]},
+    {"on": "message", "when": {"text": "Now their base, Dustbowl strip. Burn both depots and the ammunition. Stay low."}, "priority": "story", "play": [["strip-1", "strip-2"]]},
+    {"on": "destroyed", "when": {"unit": "Strip 5 VehicleDepot1|Strip 6 VehicleDepot1|Strip 7 ammoDump"}, "nth": 1, "if": ["!three"], "play": [["burn-1", "burn-2"]]},
+    {"on": "message", "when": {"text": "One more, a big one: SAH-24 Wild Vepr, from the south-east. Don't fly in front of it."}, "priority": "story", "play": [["vepr-1", "vepr-2"]]},
+    {"on": "destroyed", "when": {"unit": "Vepr"}, "priority": "story", "play": [["vepr-3"]]},
+
+    {"on": "destroyed", "when": {"unit": "Owl 2"}, "set": ["two"]},
+    {"on": "destroyed", "when": {"unit": "Owl 3"}, "set": ["three"]},
+    {"on": "destroyed", "when": {"unit": "Owl 2"}, "if": ["!three", "!lost", "!won"], "priority": "story", "play": [["two"]]},
+    {"on": "destroyed", "when": {"unit": "Owl 3"}, "if": ["!two", "!lost", "!won"], "priority": "story", "play": [["three"]]},
+    {"on": "lost aircraft", "nth": 1, "after": 3, "if": ["!lost", "!won"], "priority": "story", "play": [["down-1"]]},
+    {"on": "lost aircraft", "nth": 2, "after": 3, "if": ["!lost", "!won"], "priority": "story", "play": [["down-2"]]},
+
+    {"on": "message", "when": {"text": "Dustbowl is closed and the valley is ours. Come home for breakfast."}, "set": ["won"], "priority": "story", "play": [["won-1", "won-2", "won-3"]]}
+  ]
+}

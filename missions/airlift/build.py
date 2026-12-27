@@ -114,7 +114,7 @@ def build():
     story.say("Say warning", "Ten minutes left. The strips can't hold on much longer.")
     story.wait("Too late", TIME_LIMIT, ["Say too late", "Primeva wins"], side=PRIMEVA)
     story.say("Say too late", "The strips have surrendered. We were too slow.")
-    story.end("Primeva wins")
+    story.end("Primeva wins", 9)
 
     story.reach("Departure", "", DEPARTURE, 9000, ["Spawn escort", "Say escort"], hidden=True)
     story.fly("Spawn escort", BOSCALI, ESCORT)
@@ -152,7 +152,7 @@ def build():
     story.wait("Hold", HOLD_LIMIT, after_attack)
     story.stop("End attack", "Column", "Hold", "Take Dustbowl", "Raid delay")
     story.say("Say won", "Dustbowl holds, and the relief force has the road. That was a fine piece of flying.")
-    story.end("Boscali wins")
+    story.end("Boscali wins", 14)
 
     view = {"Position": vec(-18550, 170, 32192.7), "Rotation": parts.heading(160)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at.

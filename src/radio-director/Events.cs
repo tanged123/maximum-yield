@@ -16,7 +16,7 @@ internal static class Events
     /// <summary>Below this the player's own aircraft counts as flying low, above it as flying again (metres above the ground).</summary>
     private const float Airborne = 30f;
 
-    private static float nextLook, health, lastHit;
+    private static float nextLook, lastHit;
     private static Aircraft own;
     private static bool flying, fuelLow;
 

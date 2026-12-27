@@ -2056,7 +2056,7 @@
    "Type": "EndGame",
    "UniqueName": "Raid wins",
    "endType": "Victory",
-   "endDelay": 6.0
+   "endDelay": 10.0
   },
   {
    "Type": "ShowMessage",
@@ -2252,7 +2252,7 @@
    "Type": "EndGame",
    "UniqueName": "Depot holds",
    "endType": "Victory",
-   "endDelay": 6.0
+   "endDelay": 18.0
   }
  ]
 }

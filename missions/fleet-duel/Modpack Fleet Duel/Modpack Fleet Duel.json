@@ -1805,7 +1805,7 @@
    "Type": "EndGame",
    "UniqueName": "Primeva wins",
    "endType": "Victory",
-   "endDelay": 6.0
+   "endDelay": 14.0
   },
   {
    "Type": "ShowMessage",
@@ -2010,7 +2010,7 @@
    "Type": "EndGame",
    "UniqueName": "Boscali wins",
    "endType": "Victory",
-   "endDelay": 6.0
+   "endDelay": 18.0
   }
  ]
 }

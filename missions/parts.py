@@ -312,9 +312,9 @@ class Story:
     def say(self, name, text):
         self.outcomes.append(outcome("ShowMessage", name, Message=text, PlaySound=True, ObjectiveFactionOnly=False))
 
-    def end(self, name):
-        """The side whose objective leads here wins."""
-        self.outcomes.append(outcome("EndGame", name, endType="Victory", endDelay=6.0))
+    def end(self, name, delay=6):
+        """The side whose objective leads here wins, after a delay in which the last words are spoken."""
+        self.outcomes.append(outcome("EndGame", name, endType="Victory", endDelay=float(delay)))
 
     def appear(self, name, units):
         """Makes ships, vehicles or buildings appear that the mission lists."""

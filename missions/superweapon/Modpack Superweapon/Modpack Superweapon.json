@@ -1504,7 +1504,7 @@
     "Say aces",
     "Fight aces"
    ],
-   "seconds": 12.0
+   "seconds": 22.0
   },
   {
    "Type": "DestroyUnits",
@@ -1654,7 +1654,7 @@
    "Type": "EndGame",
    "UniqueName": "Primeva wins",
    "endType": "Victory",
-   "endDelay": 6.0
+   "endDelay": 10.0
   },
   {
    "Type": "StopOrCompleteObjective",
@@ -1724,7 +1724,7 @@
    "Type": "EndGame",
    "UniqueName": "Boscali wins",
    "endType": "Victory",
-   "endDelay": 6.0
+   "endDelay": 16.0
   }
  ]
 }

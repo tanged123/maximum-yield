@@ -32,6 +32,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `vanilla-markers` | Gives modded units the game's own markers on the HUD and the map ([details](vanilla-markers/README.md)) |
 | `vanilla-weapons` | Takes away the messages and launch rules that some mods add to ordinary missiles ([details](vanilla-weapons/README.md)) |
 | `stonehenge-duel` | Makes Gunmageddon's Stonehenge slow, announced and blind to low flyers in missions that ask for it ([details](stonehenge-duel/README.md)) |
+| `radio-director` | Speaks the stories of missions on the radio, with characters who react to the battle; the recordings are not included ([details](radio-director/README.md)) |
 | `star-front-carriers` | Lets seven superplanes carry the missile that reaches StarFront's satellites ([details](star-front-carriers/README.md)) |
 | `mission-pictures` | Shows a briefing map for every mission in the mission lists ([details](mission-pictures/README.md)) |
 | `eroge-compat` | Makes the Eroge J-36 and Type 004 carrier, made for 0.34, run on 0.35 ([details](eroge-compat/README.md)) |

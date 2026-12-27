@@ -20,6 +20,10 @@ jobs:
         run: python3 pack/tests/test_record.py
       - name: Check the missions
         run: python3 tests/check_mission.py
+      - name: Check that the stories fit their missions
+        run: python3 tests/check_story.py
+      - name: Check who speaks when on the radio
+        run: dotnet run --project src/radio-director/check/rules missions
       - name: Check that the pack guide matches the balance tables
         run: python3 tools/pack-guide/build.py --check
       - name: Build the guide's website
@@ -42,6 +46,8 @@ jobs:
         run: dotnet run --project src/courier-fixes/check/gear
       - name: "Radio Director: who reacts to what, and that every event has lines"
         run: dotnet run --project src/radio-director/check/battle
+      - name: Compare the shorter rotor sums with the game's way
+        run: dotnet run -c Release --project src/smooth-frames/check/rotor
   windows:
     runs-on: windows-latest
     timeout-minutes: 10

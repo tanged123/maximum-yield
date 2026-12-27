@@ -115,7 +115,7 @@ def build():
                 "Sink escorts", "Yamato sinks", "Missouri sinks")
     story.lose("Sink Resolute", "Sink the carrier", [CARRIER], 1.0, ["Say lost", "Primeva wins"])
     story.say("Say lost", "Resolute is going down. All aircraft, divert to Ashwood.")
-    story.end("Primeva wins")
+    story.end("Primeva wins", 14)
     story.wait("Brief 1", 4, ["Say brief 1", *pick(NAVAL_PACK, ["Second wave"], [])])
     story.say("Say brief 1", "Resolute: enemy carrier group, eighty kilometres west and closing. All stations ready.")
     story.wait("Brief 2", 14, ["Say brief 2"])
@@ -171,7 +171,7 @@ def build():
     story.after("Fleet beaten", goals, ["End battle", "Say won", "Boscali wins"])
     story.stop("End battle", "Sink Resolute", "Strike delay", "Raider delay")
     story.say("Say won", "Resolute: they are turning away. The sea is ours. Come home, all of you.")
-    story.end("Boscali wins")
+    story.end("Boscali wins", 18)
 
     view = {"Position": vec(41400, 120, -36500), "Rotation": parts.heading(300)}
     # Primeva needs a base: without one, its pilots eject once the carrier is gone and they have no targets.

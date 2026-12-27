@@ -153,7 +153,7 @@ Is("and it returns under another name", names.For("type0", false, 62.5f), given[
 
 // Pilots: Viper 1-1 and Colt 1-1 are the same person, Viper 2-1 is another.
 const string Pilots = """
-    {"join": "join.ogg", "calm": ["up"],
+    {"calm": ["up"],
      "callsigns": {"Viper 1-1": {"voice": "a", "text": "Viper one-one", "calm": "v11c", "fight": "v11f"},
                    "Colt 1-1": {"voice": "a", "text": "Colt one-one", "calm": "c11c", "fight": "c11f"},
                    "Viper 2-1": {"voice": "b", "text": "Viper two-one", "calm": "v21c", "fight": "v21f"}},

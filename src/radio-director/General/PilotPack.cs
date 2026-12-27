@@ -33,7 +33,6 @@ namespace RadioDirector.Battlefield
 
         private sealed class Content
         {
-            public string Join { get; set; } // the short radio noise between callsign and phrase
             public string[] Calm { get; set; } // the events that are routine
             public Dictionary<string, Callsign> Callsigns { get; set; }
             public Dictionary<string, Dictionary<string, Clip[]>> Voices { get; set; }
@@ -55,14 +54,13 @@ namespace RadioDirector.Battlefield
         public static PilotPack Parse(string json, Random random)
         {
             var content = JsonConvert.DeserializeObject<Content>(json);
-            if (content?.Join == null || content.Calm == null || content.Callsigns == null || content.Voices == null)
+            if (content?.Calm == null || content.Callsigns == null || content.Voices == null)
                 throw new InvalidDataException("pilots.json is incomplete");
             foreach (var callsign in content.Callsigns)
                 if (!content.Voices.ContainsKey(callsign.Value.Voice)) throw new InvalidDataException($"{callsign.Key} has no pilot");
             return new PilotPack(content, random);
         }
 
-        public string Join => content.Join;
         public int Voices => content.Voices.Count;
         public int Callsigns => content.Callsigns.Count;
 

@@ -90,8 +90,8 @@ internal static class Check
     {
         Assembly overwatch = AppDomain.CurrentDomain.GetAssemblies().First(a => a.GetName().Name == "Overwatch");
         Directory.CreateDirectory("pilots-pack/pilots");
-        foreach (string clip in new[] { "join", "calm", "fight", "two" }) File.WriteAllText("pilots-pack/pilots/" + clip + ".ogg", clip);
-        File.WriteAllText("pilots-pack/pilots/pilots.json", @"{'join': 'join.ogg', 'calm': ['air_landed'],
+        foreach (string clip in new[] { "calm", "fight", "two" }) File.WriteAllText("pilots-pack/pilots/" + clip + ".ogg", clip);
+        File.WriteAllText("pilots-pack/pilots/pilots.json", @"{'calm': ['air_landed'],
             'callsigns': {'Viper 2-1': {'voice': 'a', 'text': 'Viper two-one', 'calm': 'calm.ogg', 'fight': 'fight.ogg'}},
             'voices': {'a': {'air_fox_two': [{'file': 'two.ogg', 'text': 'Fox two.'}]}}}".Replace((char)39, '"'));
         typeof(Plugin).Assembly.GetType("RadioDirector.Battlefield.PilotVoices").GetMethod("Install", All)

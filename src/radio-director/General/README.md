@@ -36,9 +36,8 @@ same person. A callsign or an event that isn't in the pack keeps Overwatch's voi
 | `callsigns` | For each callsign (`"Viper 2-1"`) the `voice`, the `text` as spoken, and its recordings for routine calls (`calm`) and for a fight (`fight`) |
 | `voices` | For each voice, for each of Overwatch's events (`air_fox_two`), the phrases: `file` and `text`. A phrase returns once that pilot has said the others |
 | `calm` | The events that are routine |
-| `join` | The short radio noise between callsign and phrase |
 
-The recordings are mono, 24,000 Hz, `.ogg`, and lie next to that file. They aren't in this repository.
+The recordings are mono, 24,000 Hz, `.ogg`, and lie next to that file. They have no radio effect: Overwatch adds its own. They aren't in this repository.
 
 ## What they react to
 

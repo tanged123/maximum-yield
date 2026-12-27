@@ -140,8 +140,7 @@ namespace RadioDirector.Battlefield
             {
                 ["part_count"] = "2",
                 ["part0_file"] = call.Name.File, ["part0_sha256"] = Hash(call.Name.File),
-                ["part1_file"] = call.Phrase.File, ["part1_sha256"] = Hash(call.Phrase.File),
-                ["join_file"] = pack.Join, ["join_sha256"] = Hash(pack.Join)
+                ["part1_file"] = call.Phrase.File, ["part1_sha256"] = Hash(call.Phrase.File)
             });
             var args = new object[] { folder, row, null, null };
             if (!(bool)recipeOf.Invoke(null, args) || args[2] == null) return null;

@@ -24,12 +24,13 @@ internal static class MapPictures
     /// <summary>What the map shows in place of each of our pictures.</summary>
     private static readonly Dictionary<Sprite, Mark> marks = new Dictionary<Sprite, Mark>();
 
-    /// <summary>A symbol in a box, or an aircraft's outline with a dark rim.</summary>
+    /// <summary>A symbol or an aircraft's outline with a dark rim.</summary>
     internal readonly struct Mark
     {
         internal readonly Sprite Sprite;
-        internal readonly bool IsBox;
-        internal Mark(Sprite sprite, bool isBox) { Sprite = sprite; IsBox = isBox; }
+        /// <summary>A symbol stands upright at one size. An outline turns with its aircraft.</summary>
+        internal readonly bool IsSymbol;
+        internal Mark(Sprite sprite, bool isSymbol) { Sprite = sprite; IsSymbol = isSymbol; }
     }
 
     internal readonly struct Outline
@@ -92,8 +93,8 @@ internal static class MapPictures
             Sprite symbol = ToSprite(White, alpha, "mapSymbol_" + names[i]);
             Add(names[i], symbol);
             if (!WithMarks) continue;
-            MapMark.Box(alpha, Cell, out byte[] shade, out byte[] box);
-            AddMark(symbol, new Mark(ToSprite(shade, box, "mapBox_" + names[i]), isBox: true));
+            MapMark.Rim(alpha, Cell, thicken: false, out byte[] shade, out byte[] rimmed);
+            AddMark(symbol, new Mark(ToSprite(shade, rimmed, "mapMark_" + names[i]), isSymbol: true));
         }
         UnityEngine.Object.Destroy(sheet);
     }
@@ -130,8 +131,8 @@ internal static class MapPictures
             Sprite clean = ToSprite(White, alpha, sprite.name);
             if (WithMarks)
             {
-                MapMark.Rim(alpha, Cell, out byte[] shade, out byte[] rimmed);
-                AddMark(clean, new Mark(ToSprite(shade, rimmed, sprite.name + "_map"), isBox: false));
+                MapMark.Rim(alpha, Cell, thicken: true, out byte[] shade, out byte[] rimmed);
+                AddMark(clean, new Mark(ToSprite(shade, rimmed, sprite.name + "_map"), isSymbol: false));
             }
             return new Outline(clean, scale);
         }

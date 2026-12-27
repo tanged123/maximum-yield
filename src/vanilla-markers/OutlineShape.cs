@@ -11,6 +11,9 @@ internal static class OutlineShape
     /// <summary>The black ground of some pictures isn't quite black. Anything up to this is clear, and from Full on it is solid.</summary>
     private const float Dark = 48f, Full = 204f;
 
+    /// <summary>Some pictures have a barely visible haze around the drawing. A clear ground is clear up to this.</summary>
+    private const float Haze = 32f;
+
     /// <summary>
     /// Takes RGBA bytes and returns how solid each point of the new square picture is, or null if nothing is drawn.
     /// <paramref name="scale"/> is the drawing's old share of its picture divided by the new one.
@@ -52,7 +55,7 @@ internal static class OutlineShape
         {
             int p = i * 4;
             float light = Math.Max(rgba[p], Math.Max(rgba[p + 1], rgba[p + 2])) * rgba[p + 3] / 255f;
-            solid[i] = onBlack ? Math.Min(1f, Math.Max(0f, (light - Dark) / (Full - Dark))) : rgba[p + 3] / 255f;
+            solid[i] = onBlack ? Math.Min(1f, Math.Max(0f, (light - Dark) / (Full - Dark))) : Math.Max(0f, (rgba[p + 3] - Haze) / (255f - Haze));
         }
         return solid;
     }

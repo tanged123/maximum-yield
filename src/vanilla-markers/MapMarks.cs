@@ -23,7 +23,10 @@ internal static class MapMarks
 
     private static void AfterSet(UnitMapIcon __instance)
     {
-        if (__instance.iconImage != null && MapPictures.TryMark(__instance.iconImage.sprite, out MapPictures.Mark mark)) __instance.iconImage.sprite = mark.Sprite;
+        if (__instance.iconImage == null || !MapPictures.TryMark(__instance.iconImage.sprite, out MapPictures.Mark mark)) return;
+        __instance.iconImage.sprite = mark.Sprite;
+        // The game's map marks only add light to the map, so a dark rim wouldn't show. Null is the normal UI material.
+        __instance.iconImage.material = null;
     }
 
     /// <summary>The game has just placed, turned and scaled the mark.</summary>
@@ -32,13 +35,13 @@ internal static class MapMarks
         // The definition, not the image: it tells apart a mark from a picture that something else has put on the image.
         if (__instance.iconImage == null || __instance.unit == null || !MapPictures.TryMark(__instance.unit.definition.mapIcon, out MapPictures.Mark mark)) return;
         Transform image = __instance.iconImage.transform;
-        if (!mark.IsBox)
+        if (!mark.IsSymbol)
         {
             image.localScale *= MapMark.OutlineSize;
             return;
         }
         // One size for all: the game draws emplaced guns as wide and long as they are, and turns vehicles with their heading.
-        image.localScale = Vector3.one * (mapInverseScale * GameSize * MapMark.BoxSize * SceneSingleton<MapOptions>.i.iconSize);
+        image.localScale = Vector3.one * (mapInverseScale * GameSize * MapMark.SymbolSize * SceneSingleton<MapOptions>.i.iconSize);
         image.eulerAngles = Vector3.zero;
     }
 }

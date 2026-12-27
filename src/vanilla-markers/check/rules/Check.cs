@@ -99,14 +99,25 @@ That(OutlineShape.Fit(new byte[8 * 8 * 4], 8, 8, 64, out _) == null, "an empty p
 var square = new byte[64 * 64];
 for (int i = 0; i < square.Length; i++) square[i] = (byte)(i % 64 is >= 16 and < 48 && i / 64 is >= 16 and < 48 ? 255 : 0);
 int Point(int x, int y) => y * 64 + x;
-MapMark.Box(square, 64, out byte[] shade, out byte[] alpha);
-That(alpha[0] == 0 && alpha[Point(32, 0)] > 200 && shade[Point(32, 0)] < 20, "a box has round corners and a dark rim");
-That(shade[Point(32, 8)] == 255 && alpha[Point(32, 8)] == 255, "it is filled in the colour of the side");
-That(shade[Point(32, 32)] < 20 && alpha[Point(32, 32)] == 255, "and the symbol in it is dark, not a hole");
-MapMark.Rim(square, 64, out shade, out alpha);
+MapMark.Rim(square, 64, thicken: false, out byte[] shade, out byte[] alpha);
 That(shade[Point(32, 32)] == 255 && alpha[Point(32, 32)] == 255, "an outline keeps the colour of the side");
 That(shade[Point(32, 16)] < 40 && alpha[Point(32, 16)] == 255 && shade[Point(32, 47)] < 40 && alpha[Point(32, 47)] == 255, "with a dark rim on all sides");
 That(alpha[Point(32, 8)] == 0 && alpha[0] == 0, "and a clear ground around it");
+
+// A rotor blade two points wide, and the haze that the game's picture of the attack helicopter has around its drawing.
+var blade = new byte[64 * 64];
+for (int i = 0; i < blade.Length; i++) blade[i] = (byte)(i % 64 is 31 or 32 && i / 64 is >= 8 and < 56 ? 255 : 0);
+int Light() { int sum = 0; for (int x = 0; x < 64; x++) sum += shade[Point(x, 32)] * alpha[Point(x, 32)] / 255; return sum; }
+MapMark.Rim(blade, 64, thicken: false, out shade, out alpha);
+int thin = Light();
+MapMark.Rim(blade, 64, thicken: true, out shade, out alpha);
+That(Light() > thin + 60, "an aircraft's thin lines get thicker");
+var hazy = Bar(false);
+for (int i = 3; i < hazy.Length; i += 4) hazy[i] = Math.Max(hazy[i], (byte)20);
+MapMark.Rim(OutlineShape.Fit(hazy, 32, 32, 64, out _), 64, thicken: true, out shade, out alpha);
+bool fringe = false;
+for (int i = 0; i < shade.Length; i++) fringe |= alpha[i] < 128 && shade[i] > 40;
+That(!fringe && alpha[0] == 0, "haze around a drawing leaves no light points outside the rim");
 
 Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
 return failures == 0 ? 0 : 1;

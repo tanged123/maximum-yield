@@ -10,46 +10,32 @@ namespace VanillaMarkers;
 internal static class MapMark
 {
     /// <summary>How many times larger than the game's marks these are, so that they can be told apart on the minimap.</summary>
-    internal const float BoxSize = 1.75f, OutlineSize = 1.35f;
+    internal const float SymbolSize = 2f, OutlineSize = 1.35f;
 
-    private const float Dark = 12f, Edge = 0.05f, Corner = 0.14f, SymbolInBox = 0.75f, OutlineInCell = 0.86f, Halo = 0.06f;
+    /// <summary>Shares of the picture: the drawing, the dark rim around it, and what is added to each side of an aircraft's lines.</summary>
+    private const float Drawing = 0.84f, Halo = 0.07f, Thicker = 0.018f;
 
-    /// <summary>A filled box with a dark rim, and the symbol cut out of it in dark. All arrays are square, by rows.</summary>
-    internal static void Box(byte[] symbol, int size, out byte[] shade, out byte[] alpha)
+    /// <summary>The shade of the rim. The clear ground has it too: a smaller copy of the picture mixes neighbouring points,
+    /// and a light ground would show as a bright fringe around the rim.</summary>
+    private const float Dark = 12f;
+
+    /// <summary>
+    /// The drawing with a dark rim around it. All arrays are square, by rows. <paramref name="thicken"/> is for the outlines
+    /// of aircraft, whose rotor blades would be thinner than a point on the screen.
+    /// </summary>
+    internal static void Rim(byte[] drawing, int size, bool thicken, out byte[] shade, out byte[] alpha)
     {
         shade = new byte[size * size];
         alpha = new byte[size * size];
-        float[] small = Shrink(symbol, size, SymbolInBox);
+        float[] shape = Shrink(drawing, size, Drawing), distance = Distance(shape, size);
+        float wider = thicken ? Thicker * size : 0f;
         for (int i = 0; i < shade.Length; i++)
         {
-            float x = i % size + 0.5f, y = i / size + 0.5f;
-            float side = Inside(x, y, size, Edge * size, (Corner - Edge) * size) * (1f - small[i]);
-            shade[i] = ToByte(Dark + (255f - Dark) * side);
-            alpha[i] = ToByte(255f * Inside(x, y, size, 0f, Corner * size));
-        }
-    }
-
-    /// <summary>The outline of an aircraft with a dark rim around it.</summary>
-    internal static void Rim(byte[] outline, int size, out byte[] shade, out byte[] alpha)
-    {
-        shade = new byte[size * size];
-        alpha = new byte[size * size];
-        float[] small = Shrink(outline, size, OutlineInCell), distance = Distance(small, size);
-        for (int i = 0; i < shade.Length; i++)
-        {
-            float rim = Clamp(Halo * size + 0.5f - distance[i]);
-            float all = small[i] + rim * (1f - small[i]);
-            shade[i] = all <= 0f ? (byte)Dark : ToByte((255f * small[i] + Dark * rim * (1f - small[i])) / all);
+            float inside = thicken ? Math.Max(shape[i], Clamp(wider + 0.5f - distance[i])) : shape[i];
+            float all = inside + Clamp(wider + Halo * size + 0.5f - distance[i]) * (1f - inside);
+            shade[i] = all <= 0f ? (byte)Dark : ToByte(Dark + (255f - Dark) * inside / all);
             alpha[i] = ToByte(255f * all);
         }
-    }
-
-    /// <summary>1 inside a box with round corners that starts this far from the edge of the picture, 0 outside, with a soft edge.</summary>
-    private static float Inside(float x, float y, int size, float margin, float corner)
-    {
-        float half = size / 2f, reach = half - margin - corner;
-        float dx = Math.Max(Math.Abs(x - half) - reach, 0f), dy = Math.Max(Math.Abs(y - half) - reach, 0f);
-        return Clamp(corner - (float)Math.Sqrt(dx * dx + dy * dy) + 0.5f);
     }
 
     /// <summary>The picture at a share of its size, in the middle, from 0 to 1.</summary>

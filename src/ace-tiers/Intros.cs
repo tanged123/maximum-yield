@@ -32,6 +32,7 @@ namespace AceTiers
         private static bool speaks, spoke;
         private static int nextLine;
         private static float cut;
+        private static readonly IntroSteady steady = new IntroSteady();
         private static IntroShot standFor;
         private static GlobalPosition stand;
         private static string subtitle;
@@ -86,6 +87,7 @@ namespace AceTiers
                 spoke = false;
                 nextLine = 0;
                 standFor = null;
+                steady.Reset();
                 subtitle = null;
                 mod.SetShots(plan, read.Entrance ?? "classic");
                 Time(0f);
@@ -144,6 +146,7 @@ namespace AceTiers
                 Camera camera = mod.PrewarmCamera;
                 if (script == null || camera == null || !ReferenceEquals(mod.PrimedPlan, plan) || !Look(0f, 1f, out IntroView view)) return true;
                 standFor = null; // the flight goes on until the real cut
+                steady.Reset();
                 camera.transform.position = view.Position;
                 camera.transform.rotation = Quaternion.LookRotation(view.LookAt - view.Position, view.Up);
                 camera.fieldOfView = view.FieldOfView;
@@ -173,6 +176,7 @@ namespace AceTiers
                 Vector3 centre = places.Aggregate((a, b) => a + b) / places.Count;
                 subject = new IntroSubject(centre, ahead, Mathf.Max(Size(jet) * 2.5f, places.Max(place => Vector3.Distance(place, centre)) + Size(jet)));
             }
+            subject = steady.Follow(shot, seconds, jet.transform.position, subject);
             Vector3? standing = null;
             if (shot.Stays)
             {

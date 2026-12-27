@@ -338,8 +338,59 @@ static class Check
                     var at = (Vector3)Get(shown, point);
                     Expect(name + "'s camera keeps out of the jets", Get(shown, "Pilot") == null || new Vector3(at.x, at.y * 2f, at.z).magnitude > 0.65f);
                 }
+            CheckCamera(name, script, intro);
         }
         Console.WriteLine(intros + " squadrons have an intro of their own");
+        CheckSteady(script);
+    }
+
+    /// Films a flight that goes straight on, picture by picture. A camera that crosses the vertical spins at hundreds of degrees a second.
+    static void CheckCamera(string name, Type script, object intro)
+    {
+        const float step = 1f / 30f, speed = 80f; // the flight in slow motion
+        float size = name.StartsWith("Leviathan") ? 78f : 18f; // its bomber; all other leaders are fighters
+        Type subjectType = script.Assembly.GetType("AceTiers.IntroSubject");
+        foreach (object shot in (IEnumerable)Get(intro, "Shots"))
+        {
+            float start = (float)Get(shot, "Start"), end = (float)Get(shot, "End"), scale = Get(shot, "Pilot") == null ? size * 2.5f : size;
+            Func<float, object> at = time => Activator.CreateInstance(subjectType, BindingFlags.Instance | BindingFlags.NonPublic, null, new object[] { new Vector3(0f, 0f, speed * (time - start)), Vector3.forward, scale }, null);
+            object stand = (bool)Get(shot, "Stays") ? AccessTools.Method(shot.GetType(), "Stand").Invoke(shot, new[] { at(start), speed }) : null;
+            Vector3 lastAhead = Vector3.zero, lastUp = Vector3.zero;
+            for (float time = start; time < end; time += step)
+            {
+                object view = AccessTools.Method(shot.GetType(), "Place").Invoke(shot, new[] { at(time), AccessTools.Method(shot.GetType(), "Through").Invoke(shot, new object[] { time }), stand });
+                Vector3 ahead = ((Vector3)Get(view, "LookAt") - (Vector3)Get(view, "Position")).normalized, up = (Vector3)Get(view, "Up");
+                Expect(name + "'s camera has a clear up", Mathf.Abs(up.magnitude - 1f) < 0.01f && Mathf.Abs(Vector3.Dot(ahead, up)) < 0.01f);
+                if (time > start)
+                {
+                    float turn = (ahead - lastAhead).magnitude / step * Mathf.Rad2Deg, roll = Mathf.Abs(Vector3.Dot(up - lastUp, Vector3.Cross(up, ahead))) / step * Mathf.Rad2Deg;
+                    Expect($"{name}'s camera turns calmly in the shot at {start:0.0} s ({turn:0} degrees a second)", turn < 75f);
+                    Expect($"{name}'s camera doesn't spin in the shot at {start:0.0} s ({roll:0} degrees a second)", roll < 20f);
+                }
+                lastAhead = ahead;
+                lastUp = up;
+            }
+        }
+    }
+
+    /// An ace that turns hard doesn't throw the camera about, and a new shot doesn't start where the last one was.
+    static void CheckSteady(Type script)
+    {
+        Type steadyType = script.Assembly.GetType("AceTiers.IntroSteady"), subjectType = script.Assembly.GetType("AceTiers.IntroSubject"), shotType = script.Assembly.GetType("AceTiers.IntroShot");
+        object steady = Activator.CreateInstance(steadyType, true), first = Activator.CreateInstance(shotType, true), second = Activator.CreateInstance(shotType, true);
+        Func<object, float, Vector3, Vector3, Vector3> follow = (shot, seconds, jet, ahead) =>
+        {
+            object subject = Activator.CreateInstance(subjectType, BindingFlags.Instance | BindingFlags.NonPublic, null, new object[] { jet, ahead, 20f }, null);
+            object seen = AccessTools.Method(steadyType, "Follow").Invoke(steady, new[] { shot, seconds, jet, subject });
+            Expect("a shot stays with its jet", ((Vector3)Get(seen, "Position") - jet).magnitude < 0.01f);
+            return (Vector3)Get(seen, "Ahead");
+        };
+        var turned = new Vector3(1f, 0f, 1f).normalized;
+        follow(first, 0f, Vector3.zero, Vector3.forward);
+        Expect("a jet's turn reaches the camera slowly", Vector3.Dot(follow(first, 0.02f, Vector3.one, turned), Vector3.forward) > 0.999f);
+        for (float time = 0.04f; time < 6f; time += 0.02f) follow(first, time, Vector3.one * time, turned);
+        Expect("but fully in the end", Vector3.Dot(follow(first, 6f, Vector3.one, turned), turned) > 0.999f);
+        Expect("a new shot starts afresh", Vector3.Dot(follow(second, 6.02f, Vector3.one, Vector3.forward), Vector3.forward) > 0.9999f);
     }
 
     static List<object> Pilots(object flight) { return ((IEnumerable)Get(flight, "Members")).Cast<object>().ToList(); }

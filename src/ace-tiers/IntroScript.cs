@@ -49,16 +49,50 @@ namespace AceTiers
         /// <summary>The point for a camera that stands: the flight is closest halfway through the shot.</summary>
         internal Vector3 Stand(IntroSubject subject, float speed) => subject.At(From) + subject.Ahead * speed * (End - Start) * 0.5f;
 
+        /// <summary>
+        /// Looks almost straight up or down at some point. The horizon is no guide there: crossing the vertical would flip the
+        /// picture. Such a shot has the jet's nose at the top instead, from its first picture to its last.
+        /// </summary>
+        private bool Steep => Mathf.Max(Steepness(From, Look), Steepness(To, LookTo)) > 0.8f;
+
+        private static float Steepness(Vector3 from, Vector3 look) => Mathf.Abs((look - from).normalized.y);
+
         internal IntroView Place(IntroSubject subject, float through, Vector3? stand)
         {
+            Vector3 position = stand ?? subject.At(Vector3.Lerp(From, To, through)), look = subject.At(Vector3.Lerp(Look, LookTo, through));
+            // Level first, then rolled about the line of sight, so that a tilt stays a tilt wherever the camera looks.
+            Vector3 right = Vector3.Cross(Steep ? subject.Ahead : subject.Up, look - position).normalized, up = Vector3.Cross(look - position, right).normalized;
             float tilt = Mathf.Lerp(Tilt, TiltTo, through) * Mathf.Deg2Rad;
-            return new IntroView
-            {
-                Position = stand ?? subject.At(Vector3.Lerp(From, To, through)),
-                LookAt = subject.At(Vector3.Lerp(Look, LookTo, through)),
-                Up = subject.Up * Mathf.Cos(tilt) + subject.Right * Mathf.Sin(tilt),
-                FieldOfView = Mathf.Lerp(View, ViewTo, through)
-            };
+            return new IntroView { Position = position, LookAt = look, Up = up * Mathf.Cos(tilt) + right * Mathf.Sin(tilt), FieldOfView = Mathf.Lerp(View, ViewTo, through) };
+        }
+    }
+
+    /// <summary>
+    /// Takes the shake out of what a shot follows. An ace that turns, or a flight that closes up, would swing the camera with it,
+    /// most of all one that is far away with a narrow view. The jet itself is never smoothed: it stays where the shot has it.
+    /// </summary>
+    internal sealed class IntroSteady
+    {
+        /// <summary>Seconds in which the camera makes up about two thirds of a change.</summary>
+        private const float Settle = 0.8f;
+
+        private IntroShot shot;
+        private float last, scale;
+        private Vector3 ahead, beside;
+
+        /// <summary>Forgets the shot, for when the next picture has nothing to do with the last one.</summary>
+        internal void Reset() => shot = null;
+
+        /// <param name="jet">Where the jet is that the shot is about, or the leader's for the whole flight.</param>
+        internal IntroSubject Follow(IntroShot shown, float seconds, Vector3 jet, IntroSubject subject)
+        {
+            float share = shot == shown ? 1f - Mathf.Exp(-Mathf.Max(0f, seconds - last) / Settle) : 1f;
+            shot = shown;
+            last = seconds;
+            ahead = Vector3.Lerp(ahead, subject.Ahead, share);
+            beside = Vector3.Lerp(beside, subject.Position - jet, share);
+            scale = Mathf.Lerp(scale, subject.Scale, share);
+            return new IntroSubject(jet + beside, ahead, scale);
         }
     }
 

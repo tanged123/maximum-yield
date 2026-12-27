@@ -4,8 +4,8 @@
   "shots": [
     { "beats": 2, "from": [0.5, 0.16, 1.9], "to": [0.42, 0.13, 1.75], "look": [0, 0, 0], "view": [20, 20] },
     { "beats": 1, "pilot": "Line Three", "from": [-0.36, 0.24, -0.95], "to": [-0.44, 0.28, -0.8], "look": [0.03, -0.27, 0.35], "view": [50, 52], "tilt": [8, 3], "name": true },
-    { "beats": 1, "pilot": "Line Two", "stays": true, "from": [-2.1, -0.4, 0.5], "look": [0, -0.08, 0.05], "view": [24, 20], "tilt": [-4, 4], "name": true },
-    { "beats": 1, "pilot": "Line One", "from": [-0.78, 0.55, 0.68], "to": [-0.7, 0.6, 0.5], "look": [0, -0.16, 0.2], "view": [48, 48], "tilt": [-6, -10], "name": true },
+    { "beats": 1, "pilot": "Line Two", "stays": true, "from": [-4.4, -0.84, 0.5], "look": [0, -0.08, 0.05], "view": [12, 10], "name": true },
+    { "beats": 1, "pilot": "Line One", "from": [-0.78, 0.55, 0.68], "to": [-0.7, 0.6, 0.5], "look": [0, -0.16, 0.2], "view": [48, 48], "tilt": [6, 10], "name": true },
     { "beats": 1, "pilot": "Switchboard", "from": [0.42, 0.13, 0.86], "to": [0.33, 0.13, 0.74], "look": [0, -0.09, 0.27], "view": [40, 38], "name": true },
     { "beats": 2, "pilot": "Switchboard", "from": [-0.42, 0.02, 0.95], "to": [-0.5, 0.05, 1.15], "look": [-0.14, -0.18, -0.1], "view": [46, 48] }
   ],

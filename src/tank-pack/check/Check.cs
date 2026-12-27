@@ -102,6 +102,7 @@ internal static class Check
         {
             float low = file.Near["belt left"].Points.Min(p => p.y) + vehicle.Ride;
             That(Math.Abs(low) < .06f, $"{name}: its tracks touch the ground ({low * 100:0} cm)");
+            Grounded(file, name);
         }
 
         // The game holds fire while something close is in the gun's way, and a missile must not meet its own vehicle.
@@ -114,6 +115,28 @@ internal static class Check
             if (Hits(file, Vector3Zero, side, up, name) || file.Shots.Any(s => Hits(file, s, side, up, name))) blocked.Add(side);
         }
         That(file.Shots.Length > 0 && blocked.Count == 0, $"{name}: {file.Shots.Length} muzzles, clear to all sides {(blocked.Count > 0 ? "but " + string.Join(" ", blocked) : "")}");
+    }
+
+    /// <summary>
+    /// The game looks for the ground straight down from the vehicle's zero. The line passes our own shapes only if it starts inside
+    /// them. If it starts above one, the vehicle takes itself for the ground and climbs into the sky, as the T-90M did.
+    /// </summary>
+    private static void Grounded(TankFile file, string name)
+    {
+        Vector3 down = new Vector3(0, -1, 0), above = new Vector3(0, .05f, 0);
+        That(!Enters(file.Solid["chassis"], above, down) && Enters(file.Solid["chassis"], new Vector3(0, 20, 0), down), name + ": the hull's shape reaches over its zero");
+        var bad = new List<int>();
+        for (int side = -180; side < 180; side += 5)
+        {
+            foreach (string part in new[] { "turret", "gun" })
+            {
+                TankFile.Shape shape;
+                if (!file.Solid.TryGetValue(part, out shape)) continue;
+                Vector3 fromTurret = Turned(Vector3Zero - file.Pivots["turret"], -side);
+                if (Enters(shape, part == "gun" ? fromTurret - (file.Pivots["gun"] - file.Pivots["turret"]) : fromTurret, down)) bad.Add(side);
+            }
+        }
+        That(bad.Count == 0, $"{name}: no turned turret or gun lies under its zero {string.Join(" ", bad)}");
     }
 
     private static readonly Vector3 Vector3Zero = new Vector3(0, 0, 0);

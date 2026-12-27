@@ -1,5 +1,7 @@
 # Contributing
 
+The [design rulebook](docs/RULEBOOK.md) says how everything in the pack should look, play and behave. Read it first.
+
 ## What may go in
 
 Everyone can read this repository, and nothing can be taken back from it. So only our own work goes in. These stay out:

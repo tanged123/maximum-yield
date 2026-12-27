@@ -5,6 +5,7 @@ the plugins that make about a hundred mods work, look and fight well together, a
 
 - **[Pack guide](https://tanged123.github.io/maximum-yield/)**: every aircraft, weapon, ship and vehicle in the
   pack, with what was changed for balance and why.
+- **[Design rulebook](docs/RULEBOOK.md)**: the rules that make a hundred mods feel like one game.
 - **[Mod list](docs/MODS.md)**: the mods in the pack, with a link to its author's page where we know it.
 
 ## Where it stands

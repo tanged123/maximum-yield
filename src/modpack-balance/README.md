@@ -9,7 +9,7 @@ The reasons and the full list are in the balance audit of 25 December 2026. The 
 It also limits which modded weapons each aircraft can select, because weapon mods add their whole catalogue to
 nearly every aircraft (see [Loadouts](#loadouts)).
 
-The other mods' files are not touched, and only two vanilla units change: the Alkyon AB-4 (price and rank) and the UFO (rank only).
+The other mods' files are not touched, and only three vanilla aircraft change: the Alkyon AB-4 (price and rank), the UFO and the VL-49 Tarantula (rank only).
 
 | Changed | Units |
 | --- | --- |

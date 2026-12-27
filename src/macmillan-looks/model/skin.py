@@ -10,7 +10,7 @@ import re
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from scipy import ndimage as nd
 from scipy.spatial import cKDTree
 
@@ -68,7 +68,10 @@ def without(plane, a):
 def colours(plane, livery):
     """A livery apart: its plain colours without lines and dirt, and the marks on it."""
     a = without(plane, np.array(sheet(plane, livery), 'f4'))
-    flat = np.stack([nd.median_filter(a[..., i], 15) for i in range(3)], 2)
+    # A part's colour runs on past its edge first, or its pointed corners would take the colour beside it on the sheet.
+    used = nd.binary_erosion(np.load(f'{WORK}/{plane.NAME}/map.npz')['part'][::2, ::2] != 0)
+    rows, columns = nd.distance_transform_edt(~used, return_distances=False, return_indices=True)
+    flat = np.stack([nd.median_filter(a[..., i][rows, columns], 15) for i in range(3)], 2)
     ratio = (a + 4) / (flat + 4)
     chroma = (a - a.mean(2, keepdims=True)) - (flat - flat.mean(2, keepdims=True))
     marks = (ratio.mean(2) > 1.22) | (np.abs(chroma).max(2) > 14)
@@ -260,6 +263,14 @@ def crisp(image, blur):
     return np.stack(out, 2)
 
 
+def even(flat):
+    """Plain paint without its stains: what hardly differs from the paint in a wide circle around it takes that paint's tone. Stripes stay."""
+    around = np.stack([np.asarray(Image.fromarray(flat[::4, ::4, i].clip(0, 255).astype('u1')).filter(ImageFilter.MedianFilter(25)).resize(flat.shape[1::-1], Image.BICUBIC), 'f4')
+                       for i in range(3)], 2)
+    apart = nd.gaussian_filter(np.abs(flat - around).max(2), 1)
+    return around + (flat - around) * step(12, 22, apart)[..., None]
+
+
 def relief(plane, h):
     height = -(.004 if h.smooth else .0075) * h.lines - .003 * h.shade - .0045 * h.seam + .0013 * h.rivets + .0012 * h.tone * h.hull + .0008 * h.wear * h.hull
     height = nd.gaussian_filter(h.image(height), .7)
@@ -294,7 +305,10 @@ def livery(plane, h, name):
     file, look = plane.LIVERIES[name]
     a, flat, marks = colours(plane, file)
     whole = big(a, least=16).clip(0, 255) / 255
-    paint = (crisp(big(flat).clip(0, 255), plane.BLUR) / 255)[h.at]
+    if look.get('plain'):
+        paint = (big(even(flat)).clip(0, 255) / 255)[h.at]
+    else:
+        paint = (crisp(big(flat).clip(0, 255), plane.BLUR) / 255)[h.at]
     grime = np.array(look['grime'], 'f4')
     colour = plane.marks(h, paint, look, stamp, text)
     worn = 1 + (h.dirt - 1) * plane.DIRT * (.25 if h.smooth else 1)

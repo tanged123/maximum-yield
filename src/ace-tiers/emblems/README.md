@@ -1,14 +1,18 @@
 # Emblems of the ace squadrons
 
-Every emblem in `../squadrons` except Archer's is a sewn patch made in two steps:
+Every emblem in `../squadrons` except Archer's is a sewn patch made in three steps:
 
-1. **The picture** is drawn by an image model, 640 x 640. `prompts.txt` has a line per squadron: name, what to draw, colours.
-   Borders that the model adds are cut off.
-2. **The patch** is made by `patch.py`: shape, stitched border, name, motto and cloth. `patches.json` has the words and colours.
+1. **Drawing:** an image model draws the subject flat, on a plain ground. `prompts.txt` has a line per squadron.
+2. **Thread:** `sew.py` keeps only the squadron's few thread colours, drops small detail, smooths the edges and fills each shape with stitches.
+3. **Patch:** `patch.py` adds shape, border, ribbon, name and motto.
 
 ```
-python3 patch.py artwork.png jade-court ../squadrons/Jade-Court-modded/emblem.png
+python3 sew.py drawing.png pale-riders sewn.png
+python3 patch.py sewn.png pale-riders ../squadrons/Pale-Riders-modded/emblem.png
 ```
+
+`patches.json` has the words and colours. Keep the drawings simple: one bold subject, no background, four to six colours. A finely shaded
+drawing falls apart in step 2 and looked machine-made without it.
 
 An emblem is a 1024 x 1024 PNG with a clear background. It has to be readable at 90 pixels, so the subject fills the picture and the
 border is thick.

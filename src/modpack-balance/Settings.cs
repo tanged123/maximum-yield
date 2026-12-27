@@ -133,12 +133,12 @@ namespace ModpackBalance
                 "The Ka-50's weapon racks add as much radar cross section as the game's own racks of the same kind. Off: the mod's higher numbers.").Value;
             RateBombs = enabled & config.Bind("Weapon Ratings", "Rate Unrated Bombs", true,
                 "Marks the 500 lb JDAM as good against surface units, like the larger ones. Its mod left that out, so AI pilots saw no use for it.").Value;
-            ShipPrice = Read(config, enabled, oldNumbers, "Ship Price", BalanceTable.ShipPrice, "Price in millions.");
-            GroundPrice = Read(config, enabled, oldNumbers, "Ground Unit Price", BalanceTable.GroundPrice, "Price in millions. It sets the kill reward and the AI's interest.");
+            ShipPrice = Read(config, enabled, oldNumbers, "Ship Price", UnitTables.ShipPrice, "Price in millions.");
+            GroundPrice = Read(config, enabled, oldNumbers, "Ground Unit Price", UnitTables.GroundPrice, "Price in millions. It sets the kill reward and the AI's interest.");
 
-            foreach (ShipChange ship in BalanceTable.ShipArmour)
+            foreach (ShipChange ship in UnitTables.ShipArmour)
             {
-                string text = config.Bind("Ship Armour", ship.Name, ship.Armour,
+                string text = config.Bind("Ship Armour", OldSettingsNames.OfNumber(ship.Key, ship.Name), ship.Armour,
                     "Hull armour as pierce/blast/tier/toughness. The author's values are 300/300/5/30. Leave empty to keep them.").Value;
                 if (!enabled || string.IsNullOrWhiteSpace(text)) continue;
                 if (Armour.TryParse(text, out Armour armour)) ShipArmour[ship.Key] = armour;

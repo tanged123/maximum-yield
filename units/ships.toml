@@ -1,0 +1,442 @@
+# Every ship of the pack, one section each, named by the key that the game knows it by. README.md explains the fields.
+# After a change, run: python3 tools/units/build.py
+
+# ---- The game itself
+
+[AssaultCarrier1]
+name = "Annex Class Carrier"
+mod = "game"
+class = "Carrier"
+
+[Frigate1]
+name = "Argus Class Frigate"
+mod = "game"
+class = "Frigate"
+
+[SmallCarrier1]
+name = "Cursor Class LFD"
+mod = "game"
+class = "Carrier"
+
+[Destroyer1]
+name = "Dynamo Class Destroyer"
+mod = "game"
+class = "Destroyer"
+
+[FleetCarrier1]
+name = "Hyperion Class Carrier"
+mod = "game"
+class = "Carrier"
+
+[LandingCraft1]
+name = "OTB-31 landing craft"
+mod = "game"
+class = "Support"
+
+[Corvette1]
+name = "Shard Class Corvette"
+mod = "game"
+class = "Corvette"
+
+[PatrolBoat1]
+name = "Surf Class Patrol Boat"
+mod = "game"
+class = "Patrol boat"
+
+# ---- FS-41 Eclipse
+
+[Aryx_LightCATOBAR1]
+name = "Helion Class Carrier"
+mod = "aryx-fs41"
+class = "Carrier"
+
+[Aryx_Supercarrier1]
+name = "Penumbra Class Supercarrier"
+mod = "aryx-fs41"
+class = "Carrier"
+
+# ---- Aryx Naval Expansion
+
+[Aryx_StrikeCarrier1]
+name = "Andromeda Class Cruiser"
+rename = true
+mod = "aryx-navex"
+class = "Cruiser"
+
+[Aryx_SupplyShip1]
+name = "Atlas Class Supply Ship"
+mod = "aryx-navex"
+class = "Support"
+
+[Aryx_EscortCarrier1]
+name = "Devotion Class Light Carrier"
+mod = "aryx-navex"
+class = "Carrier"
+
+[Aryx_HeavyFrigate1]
+name = "Ironside Class Frigate"
+mod = "aryx-navex"
+class = "Frigate"
+
+[Aryx_USV1]
+name = "Keres Class USV"
+mod = "aryx-navex"
+class = "Patrol boat"
+
+[Aryx_Gunboat1]
+name = "Manticore Class Gunboat"
+mod = "aryx-navex"
+class = "Patrol boat"
+
+[Aryx_Battlecruiser1]
+name = "Prometheus Class Battlecruiser"
+mod = "aryx-navex"
+class = "Battleship"
+
+[Aryx_MissileFrigate_Styx]
+name = "Styx Class Missile Corvette"
+rename = true
+mod = "aryx-navex"
+class = "Corvette"
+
+# ---- Expansion 2082
+
+[P_SuperCarrier1]
+name = "Aethel Class Carrier"
+mod = "expansion-2082"
+class = "Carrier"
+
+[P_Cruiser1]
+name = "Atrox Class Cruiser"
+mod = "expansion-2082"
+class = "Cruiser"
+
+[P_Ekranoplan1]
+name = "Kairos Class Ekranoplan"
+mod = "expansion-2082"
+class = "Support"
+
+[P_Corvette1]
+name = "Mohawk Class Corvette"
+mod = "expansion-2082"
+class = "Corvette"
+
+[P_DroneBoat1]
+name = "Nekton Class Fast Attack Craft"
+rename = true
+mod = "expansion-2082"
+class = "Patrol boat"
+
+# ---- NO_1509 ShipPack
+
+[1509_Battleship1]
+name = "Destrier Class Battleship"
+mod = "ship-pack"
+class = "Battleship"
+
+[1509_Battleship1_N]
+name = "Destrier Class Battleship (Nuclear)"
+mod = "ship-pack"
+class = "Battleship"
+price = { ours = 2000, author = 1000 }
+why = "It cost the same as the version without nuclear shells."
+
+[1509_Frigate2]
+name = "Rayleigh Class Frigate"
+mod = "ship-pack"
+class = "Frigate"
+
+# ---- Macmillan superplanes
+
+[P1112_Aigaion]
+name = "P-1112 Aigaion"
+mod = "macmillan"
+class = "Airborne carrier"
+
+[P1113_Kottos]
+name = "P-1113 Kottos"
+mod = "macmillan"
+class = "Airborne carrier"
+
+[P1114_Gyges]
+name = "P-1114 Gyges"
+mod = "macmillan"
+class = "Airborne carrier"
+
+# ---- Type 004 carrier
+
+[Reasonix_Carrier004_Graybox]
+name = "Type 004 Supercarrier"
+mod = "type-004"
+class = "Carrier"
+
+# ---- Eroge Naval Collection
+#
+# These ships all came with armour of 300/300/5/30, whatever their size. The replacements are those of the Surf patrol boat, the
+# Shard corvette, the Argus frigate and the same pack's Yamato. Frigates and battleships keep their toughness.
+
+[AdmiralGorshkov_FFG]
+name = "Admiral Gorshkov Class Frigate"
+mod = "eroge-naval"
+class = "Frigate"
+
+[Akizuki_DD]
+name = "Akizuki Class Destroyer"
+mod = "eroge-naval"
+class = "Destroyer"
+
+[Gravely_DD]
+name = "Arleigh Burke Class Destroyer"
+rename = true
+mod = "eroge-naval"
+class = "Destroyer"
+
+[R91CharlesDeGaulle_CVN]
+name = "Charles de Gaulle Class Carrier"
+rename = true
+mod = "eroge-naval"
+class = "Carrier"
+
+[Constellation_FFG]
+name = "Constellation Class Frigate"
+mod = "eroge-naval"
+class = "Frigate"
+armour = "188/213/4/30"
+
+[Cyclone_PB]
+name = "Cyclone Class Patrol Boat"
+rename = true
+mod = "eroge-naval"
+class = "Patrol boat"
+armour = "120/168/2/4"
+
+[Huaqing_BB]
+name = "Huaqing Class Battleship"
+mod = "eroge-naval"
+class = "Battleship"
+
+[Liren_CG]
+name = "Liren Class Cruiser"
+mod = "eroge-naval"
+class = "Cruiser"
+note = "It carries 32 hypersonic missiles (YJ-17 and YJ-20) instead of 88, and each launcher waits 30 seconds between shots."
+
+[Mogami_FFG]
+name = "Mogami Class Frigate"
+rename = true
+mod = "eroge-naval"
+class = "Frigate"
+armour = "188/213/4/30"
+
+[Shirane_DD]
+name = "Shirane Class Destroyer"
+mod = "eroge-naval"
+class = "Destroyer"
+
+[SuperAlsace_BB]
+name = "Super Alsace Class Battleship"
+mod = "eroge-naval"
+class = "Battleship"
+armour = "540/530/5/30"
+
+[Takanami_DD]
+name = "Takanami Class Destroyer"
+mod = "eroge-naval"
+class = "Destroyer"
+
+[Teton_BB]
+name = "Teton Class Battleship"
+mod = "eroge-naval"
+class = "Battleship"
+
+[Ticonderoga_CG]
+name = "Ticonderoga Class Cruiser"
+mod = "eroge-naval"
+class = "Cruiser"
+
+[Defiant_BB]
+name = "Trump Class Battleship"
+mod = "eroge-naval"
+class = "Battleship"
+armour = "540/530/5/30"
+note = "Its Dark Eagle missiles now hit ships as hard as the YJ-17. It carries 4 of them instead of 10 and waits 30 seconds between shots."
+
+[Type022E_PB]
+name = "Type 022E Missile Cutter"
+mod = "eroge-naval"
+class = "Patrol boat"
+
+[Type052C_DD]
+name = "Type 052C Destroyer"
+mod = "eroge-naval"
+class = "Destroyer"
+
+[Type052D_DD]
+name = "Type 052D Destroyer"
+mod = "eroge-naval"
+class = "Destroyer"
+note = "It carries 4 hypersonic YJ-20 missiles instead of 12 and waits 30 seconds between shots."
+
+[Type053H_FFG]
+name = "Type 053H Frigate"
+mod = "eroge-naval"
+class = "Frigate"
+armour = "188/213/4/30"
+
+[Type054A_FFG]
+name = "Type 054A Frigate"
+mod = "eroge-naval"
+class = "Frigate"
+armour = "188/213/4/30"
+
+[Type054B_FFG]
+name = "Type 054B Frigate"
+mod = "eroge-naval"
+class = "Frigate"
+armour = "188/213/4/30"
+
+[Type055_DD]
+name = "Type 055 Destroyer"
+mod = "eroge-naval"
+class = "Destroyer"
+note = "It carries 9 hypersonic missiles (YJ-17 and YJ-20) instead of 24, and each launcher waits 30 seconds between shots."
+
+[Type056A_Corvette]
+name = "Type 056A Corvette"
+mod = "eroge-naval"
+class = "Corvette"
+armour = "138/95/4/8"
+
+[Project956E_DD]
+name = "Type 956E Destroyer"
+rename = true
+mod = "eroge-naval"
+class = "Destroyer"
+
+[Project956EM_DD]
+name = "Type 956EM Destroyer"  # The mod gave the two 956 destroyers each other's name: its own code calls this one the Ningbo, which is a 956EM
+rename = true
+mod = "eroge-naval"
+class = "Destroyer"
+
+[Battlecruiser2000_CG]
+name = "USS Battlecruiser 2000"
+mod = "eroge-naval"
+class = "Battleship"
+note = "Its Dark Eagle missiles now hit ships as hard as the YJ-17. It carries 4 of them instead of 12 and waits 30 seconds between shots."
+
+[Missouri_BB]
+name = "USS Missouri (BB-63)"
+mod = "eroge-naval"
+class = "Battleship"
+armour = "540/530/5/30"
+
+[YamatoAegis_BB]
+name = "Yamato Aegis Class Battleship"
+rename = true
+mod = "eroge-naval"
+class = "Battleship"
+
+# ---- Cold War Naval Pack
+#
+# These ships are all copies of the Dynamo destroyer and came with its price. The three cruisers are worth that. The others follow
+# the Eroge pack's Type 956E, 052D and Missouri. The cruisers get more blast armour, so that they take about 3.5 AShM-300 instead of
+# 2.6, and the Orlan gets the battleships' values. Simulated, not yet seen in the game.
+
+[cwnp_Atlant1164]
+name = "Atlant Class Cruiser"
+rename = true
+mod = "cold-war-naval"
+class = "Cruiser"
+armour = "300/600/5/30"
+why = "Its hull was copied from the game's destroyer. It now takes hits like a cruiser."
+
+[cwnp_Orlan1144]
+name = "Orlan Class Battlecruiser"
+rename = true
+mod = "cold-war-naval"
+class = "Battleship"
+price = { ours = 2600, author = 1350 }
+armour = "540/530/5/30"
+why = "Its hull was copied from the game's destroyer. A battlecruiser should be tougher and worth more than a cruiser."
+
+[cwnp_Sarych956]
+name = "Sarych Class Destroyer"
+rename = true
+mod = "cold-war-naval"
+class = "Destroyer"
+price = { ours = 700, author = 1350 }
+why = "It was priced like the Dynamo, which carries four times as many missiles."
+
+[cwnp_CG52]
+name = "USS Bunker Hill (CG-52)"
+rename = true
+mod = "cold-war-naval"
+class = "Cruiser"
+armour = "300/600/5/30"
+why = "Its hull was copied from the game's destroyer. It now takes hits like a cruiser."
+
+[cwnp_DDG993]
+name = "USS Kidd (DDG-993)"
+rename = true
+mod = "cold-war-naval"
+class = "Destroyer"
+price = { ours = 800, author = 1350 }
+why = "It was priced like the Dynamo, which carries four times as many missiles."
+
+[cwnp_CG47]
+name = "USS Ticonderoga (CG-47)"
+rename = true
+mod = "cold-war-naval"
+class = "Cruiser"
+armour = "300/600/5/30"
+why = "Its hull was copied from the game's destroyer. It now takes hits like a cruiser."
+
+# ---- Undertow
+#
+# Prices next to the Submarine Pack's missile boats at 2500 to 3000. The two diesel boats are small, but the Scylla carries 30
+# torpedoes and missiles against ships and submarines, and the Murmur 26 and is quieter. The Warden has 36 and a nuclear drive, the
+# Maelstrom 44 with the heaviest torpedoes. The K-99B is a boss with a railgun and 352 air defence missiles: between the Huaqing
+# battleship at 5800 and the Teton at 6200.
+
+[UT_DynamoS]
+name = "Dynamo-S Class ASW Destroyer"
+rename = true
+mod = "undertow"
+class = "Destroyer"
+
+[UT_Fathom]
+name = "Fathom Class ASW Frigate"
+rename = true
+mod = "undertow"
+class = "Frigate"
+
+[UT_K99B]
+name = "K-99B Abyssal Lance"
+mod = "undertow"
+class = "Submarine"
+price = { ours = 6000, author = 4200 }
+
+[UT_Maelstrom]
+name = "Maelstrom Class Submarine"
+mod = "undertow"
+class = "Submarine"
+price = { ours = 3000, author = 2200 }
+
+[UT_Murmur]
+name = "Murmur Class Submarine"
+mod = "undertow"
+class = "Submarine"
+price = { ours = 900, author = 650 }
+
+[UT_Scylla]
+name = "Scylla Class Submarine"
+mod = "undertow"
+class = "Submarine"
+price = { ours = 800, author = 500 }
+
+[UT_Warden]
+name = "Warden Class Submarine"
+mod = "undertow"
+class = "Submarine"
+price = { ours = 2400, author = 1800 }

@@ -8,9 +8,8 @@
 The second file lists the weapons that each station offered. With it, the stations of every aircraft are read again and
 weapons that are new there are added. The last file holds the ready-made loadouts.
 
-A price, rank, radar signature or armour that units/aircraft.toml or BalanceTable.cs changes is left alone, because the
-game shows our value and pack-data.json holds the author's. Units that are new here are added. An aircraft then needs a
-record in units/aircraft.toml, anything else a line in notes.json.
+A price, rank, radar signature or armour that a record in units/ or BalanceTable.cs changes is left alone, because the game
+shows our value and pack-data.json holds the author's. Units that are new here are added, and then need a record in units/.
 """
 import json
 import re
@@ -22,9 +21,9 @@ import units
 
 DATA = Path(__file__).resolve().parent / "pack-data.json"
 SECTIONS = {"aircraft": "aircraft", "weapon": "weapons", "ship": "ships", "vehicle": "vehicles"}
-CHANGED = {"price": "price", "rank": "rank", "rcs": "radar_size"}  # the guide's name of an aircraft's number, and the record's
-TABLES = {("weapon", "price"): "WeaponPrice", ("ship", "price"): "ShipPrice", ("ship", "armour"): "ShipArmour",
-          ("vehicle", "price"): "GroundPrice"}
+# The numbers that a record can change: {(kind, the report's name for it): the record's}
+CHANGED = {("aircraft", "price"): "price", ("aircraft", "rank"): "rank", ("aircraft", "rcs"): "radar_size",
+           ("ship", "price"): "price", ("ship", "armour"): "armour", ("vehicle", "price"): "price"}
 TEXT = {"armour", "code", "roles"}
 # The E-9's dish is a radar that hangs on a pylon, so the game's own number for the aircraft is only its nose radar.
 # R-27ER is the Multi-Missile copy there, which we hide.
@@ -51,15 +50,10 @@ UNIT_NAMES = {"Chin Laser 80kW": "Chin Laser Cannon", "QS-46 Vandal (AGM-48 x21)
 
 def tuned_units():
     """{(kind, field): keys and names of the units whose number we change}"""
-    source = build.read(build.BALANCE / "BalanceTable.cs")
-    planes = units.load()["aircraft"]
-    tuned = {("aircraft", ours): {key for key, plane in planes.items() if field in plane} for ours, field in CHANGED.items()}
-    for field, table in TABLES.items():
-        if table == "ShipArmour":
-            tuned[field] = set(build.re.findall(r'new ShipChange\("([^"]+)"', source))
-        else:
-            rows = build.changes(source, table)
-            tuned[field] = set(rows) | {name for name, _, _ in rows.values()}
+    records = units.load()
+    tuned = {(kind, number): {key for key, unit in records[SECTIONS[kind]].items() if field in unit} for (kind, number), field in CHANGED.items()}
+    weapons = build.changes(build.read(build.BALANCE / "BalanceTable.cs"), "WeaponPrice")
+    tuned["weapon", "price"] = set(weapons) | {name for name, _, _ in weapons.values()}
     return tuned
 
 
@@ -299,7 +293,7 @@ def main():
                 sys.exit("Faulty ready-made loadouts, nothing written:\n" + "\n".join(faults))
             merge_ready(data, ready, report)
     write(data)
-    print(f"Updated {DATA.name}." + (f" New, add aircraft to units/aircraft.toml and others to notes.json: {', '.join(added)}" if added else ""))
+    print(f"Updated {DATA.name}." + (f" New, add them to units/: {', '.join(added)}" if added else ""))
 
 
 if __name__ == "__main__":

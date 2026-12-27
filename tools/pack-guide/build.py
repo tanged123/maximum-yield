@@ -7,8 +7,8 @@ src/modpack-balance/GuideFacts.cs, what the guide says about each aircraft, ship
     python3 tools/pack-guide/build.py --public DIR    write DIR/index.html, the copy for the public website
 
 What we changed is read from the plugins' own source, so the page cannot disagree with them:
-    units/aircraft.toml                   everything about each aircraft that isn't in the game's report
-    src/modpack-balance/BalanceTable.cs   prices and armour of weapons, ships and ground units: before and after
+    units/                                everything about aircraft, ships and vehicles that isn't in the game's report
+    src/modpack-balance/BalanceTable.cs   prices of weapons: before and after
     src/modpack-balance/Arsenal.cs        where weapons come from
     src/ship-damage/README.md             hits to sink per ship class
     src/airfield-limits                   which aircraft fly from ships, and the airbases that became too small for some
@@ -16,7 +16,7 @@ What we changed is read from the plugins' own source, so the page cannot disagre
 Everything else comes from two files here:
     pack-data.json   stats as the mods ship them, and what each station offered in the game (read_units.py updates both)
     notes.json       since: the newest published version, and the mods that came after it. Empty the list when a version is published.
-                     Also mods (name, author, page, file names), the source of weapons whose file does not say, reasons for changes to weapons, ships and vehicles,
+                     Also mods (name, author, page, file names), the source of weapons whose file does not say, reasons for changes to weapons,
                      what each mission is about, and the money a player has had by each rank; edit by hand
 """
 import json
@@ -36,12 +36,6 @@ AI_USE = {"common": "Often", "rare": "Rarely, about one squadron at a time", "ac
 
 NATIONS = {"NATO": "Western", "US": "American", "France": "French", "Europe": "European", "Israel": "Israeli",
            "Japan": "Japanese", "Russia": "Russian", "China": "Chinese", "Iran": "Iranian"}
-SHIP_CLASSES = ["Patrol boat", "Corvette", "Frigate", "Destroyer", "Cruiser", "Battleship", "Carrier"]
-VEHICLES = {"SAM R": "Radar SAM", "SAM IR": "Infrared SAM", "AAA": "Air defence gun", "SPAAG": "Air defence gun", "AA": "Air defence gun",
-            "LADS": "Laser defence", "RDR": "Radar", "CMD": "Fire control", "TBM": "Ballistic missiles", "MLRS": "Artillery",
-            "ARTY": "Artillery", "MBT": "Tank", "FRCV": "Fighting vehicle", "IFV": "Fighting vehicle", "APC": "Troop carrier", "AT": "Anti-tank",
-            "MRAP": "Light vehicle", "LCV25": "Light vehicle", "CRV": "Light vehicle", "UGV": "Ground drone", "CEV": "Engineer",
-            "FUEL": "Supply", "AMMO": "Supply", "TRK": "Supply"}
 
 
 def read(path):
@@ -67,9 +61,9 @@ def changes(source, table):
     return found
 
 
-def aircraft_changes(planes, field):
-    """The same for one field of the aircraft records."""
-    return {key: (plane["name"], float(plane[field]["ours"]), float(plane[field]["author"])) for key, plane in planes.items() if field in plane}
+def record_changes(records, field):
+    """The same for one field of the records in units/."""
+    return {key: (unit["name"], float(unit[field]["ours"]), float(unit[field]["author"])) for key, unit in records.items() if field in unit}
 
 
 def mod_of(source_file, mods):
@@ -111,15 +105,6 @@ def nations_text(names):
     if "Any" in names:
         return ["All"]
     return [NATIONS[n] for n in names]
-
-
-def ship_class(ship, own):
-    if ship["key"] in own:
-        return own[ship["key"]]
-    for name in SHIP_CLASSES:
-        if name.split()[0].lower() in ship["name"].lower():
-            return name
-    return {"FFG": "Frigate", "DD": "Destroyer", "CG": "Cruiser", "BB": "Battleship", "BBG": "Battleship"}.get(ship["key"].split("_")[-1], "Other")
 
 
 def hits_table():
@@ -193,11 +178,13 @@ def collect():
     version = re.search(r"<Version>([\d.]+)</Version>", read(BALANCE / "ModpackBalance.csproj"))[1]
     mods, why = notes["mods"], notes["why"]
 
-    planes = units.load()["aircraft"]
+    records = units.load()
+    planes = records["aircraft"]
+    armour = {key: ship["armour"] for key, ship in records["ships"].items() if "armour" in ship}
 
-    tuned = {name: changes(table, name) for name in ("WeaponPrice", "ShipPrice", "GroundPrice")}
-    tuned.update({field: aircraft_changes(planes, field) for field in ("price", "rank", "radar_size")})
-    armour = {k: a for k, _, a in re.findall(r'new ShipChange\("([^"]+)", "([^"]+)", "([^"]+)"', table)}
+    tuned = {"WeaponPrice": changes(table, "WeaponPrice")}
+    tuned.update({field: record_changes(planes, field) for field in ("price", "rank", "radar_size")})
+    tuned.update({"ShipPrice": record_changes(records["ships"], "price"), "GroundPrice": record_changes(records["vehicles"], "price")})
     vanilla = set(quoted(block(arsenal, "HashSet<string> Vanilla")))
     outdated = set(quoted(block(arsenal, "HashSet<string> Outdated")))
     high_end = set(quoted(block(arsenal, "HashSet<string> HighEnd").splitlines()[0]))
@@ -304,16 +291,17 @@ def collect():
             new = "/".join(armour[key].split("/")[:2])
             change["armour"], hull = [hull, new], new
             armour[key] = None
-        mod = mod_of(s["src"] or s["key"], mods)
-        ships.append({"key": key, "name": s["name"], "cls": ship_class(s, notes["ship_class"]), "mod": mod, "price": price, "armour": hull,
+        # The Submarine Pack's boats are aircraft to the game, and in the records.
+        unit = records["ships"].get(key) or {**planes[key], "class": "Submarine", "note": "Computer-controlled only: players can't sail it."}
+        ships.append({"key": key, "name": s["name"], "cls": unit["class"], "mod": unit["mod"], "price": price, "armour": hull,
                       "launchers": s.get("launchers"), "missiles": s.get("missiles"), "guns": s.get("guns"), "lasers": s.get("lasers"),
-                      "radar": s.get("radar"), "note": notes["ship_note"].get(key), "changed": change, "why": why.get(key)})
+                      "radar": s.get("radar"), "note": unit.get("note"), "changed": change, "why": unit.get("why")})
     vehicles = []
     for v in data["vehicles"]:
         price, price_change = tune("GroundPrice", v["key"], v.get("price"))
-        vehicles.append({"key": v["key"], "name": v["name"], "cls": notes["vehicle_class"].get(v["key"]) or VEHICLES.get(v["code"], "Other"),
-                         "battery": notes["battery"].get(v["key"]), "mod": mod_of(v["src"] or v["key"], mods),
-                         "why": why.get(v["key"]), "price": price, "tier": v.get("tier"), "tough": v.get("tough"),
+        unit = records["vehicles"][v["key"]]
+        vehicles.append({"key": v["key"], "name": v["name"], "cls": unit["class"], "battery": unit.get("note"), "mod": unit["mod"],
+                         "why": unit.get("why"), "price": price, "tier": v.get("tier"), "tough": v.get("tough"),
                          "changed": {"price": price_change} if price_change else {}})
 
     since = notes["since"]

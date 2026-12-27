@@ -4,7 +4,7 @@ Corrects numbers that modded aircraft, weapons and ships copied from the vanilla
 For example, the E-9 radar plane had a stealth bomber's radar cross section, and the J-20 needed no rank.
 Prices are set so that a plane costs about what a player has earned by its rank in a default match, as in vanilla.
 The reasons and the full list are in the balance audit of 25 December 2026. The numbers of
-aircraft are in [`units/aircraft.toml`](../../units/README.md), those of weapons, ships and vehicles in [`BalanceTable.cs`](BalanceTable.cs).
+aircraft, ships and vehicles are in [`units/`](../../units/README.md), those of weapons in [`BalanceTable.cs`](BalanceTable.cs).
 
 It also limits which modded weapons each aircraft can select, because weapon mods add their whole catalogue to
 nearly every aircraft (see [Loadouts](#loadouts)).
@@ -349,8 +349,9 @@ The F-35A mod places its internal weapons itself. It lets them reach through the
 puts the lower row of a rack back outside. `F35Bays.cs` moves each rack into the space behind the doors, measured from
 the mod's model, and tells the game that this is where its weapons belong. `Keep Weapons Inside Bays` turns it off.
 
-An aircraft's numbers and loadout rules are in its [record](../../units/README.md), from which `tools/units/build.py` writes `UnitTables.cs`.
-To add a number for a weapon, ship or vehicle, add a line to `BalanceTable.cs`. To add a real-world weapon, add it to `Arsenal.cs`. The key is the unit's `jsonKey`, and a weapon goes by its name in the hangar.
+A unit's numbers and an aircraft's loadout rules are in its [record](../../units/README.md), from which `tools/units/build.py` writes `UnitTables.cs`.
+To add a number for a weapon, add a line to `BalanceTable.cs`. To add a real-world weapon, add it to `Arsenal.cs`. A weapon goes by its
+name in the hangar there.
 
 ## Check
 

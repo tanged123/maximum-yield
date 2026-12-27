@@ -1,26 +1,27 @@
 # Unit records
 
-One record per unit. Everything the pack says about an aircraft is here, and the plugins and the pack guide read it.
-Ships and vehicles still have their numbers in `src/modpack-balance/BalanceTable.cs` and their notes in
-`tools/pack-guide/notes.json`. Weapons stay there too.
+One record per unit. Everything the pack says about an aircraft, ship or vehicle is here, and the plugins and the pack guide
+read it. Weapons are in `src/modpack-balance/BalanceTable.cs` and `Arsenal.cs`.
 
 | File | Holds |
 | --- | --- |
 | [`aircraft.toml`](aircraft.toml) | Every aircraft, the submarines (the game builds them as aircraft) and the variants that the pack hides |
+| [`ships.toml`](ships.toml) | Every ship, Undertow's submarines included |
+| [`vehicles.toml`](vehicles.toml) | Every vehicle and gun emplacement |
 
-## Add or change an aircraft
+## Add or change a unit
 
-1. Add a section to `aircraft.toml`, or change one. The heading is the aircraft's `jsonKey` in the game. The easiest start is a
-   copy of a similar aircraft's section. Say in a comment why a value is what it is, if that isn't obvious.
+1. Add a section to its file, or change one. The heading is the unit's `jsonKey` in the game. The easiest start is a copy of a
+   similar unit's section. Say in a comment why a value is what it is, if that isn't obvious.
 2. Run `python3 tools/units/build.py`. It lists everything that is missing or wrong, all at once.
 3. Run `python3 tools/pack-guide/build.py`, and commit what both wrote.
 4. A plugin whose `UnitTables.cs` changed needs a new version.
 
-GitHub runs the same checks. They also fail when the game's last report (`tools/pack-guide/pack-data.json`) has an aircraft
+GitHub runs the same checks. They also fail when the game's last report (`tools/pack-guide/pack-data.json`) has a unit
 without a record, or shows another name for it.
 
-In the game nothing breaks if an aircraft has no record: it keeps its author's numbers and every weapon that mods offer it, gets
-general ready-made loadouts, and the log names it.
+In the game nothing breaks if a unit has no record: it keeps its author's name and numbers. An aircraft keeps every weapon that
+mods offer it and gets general ready-made loadouts, and the log names it.
 
 ## Every ordinary aircraft needs
 
@@ -64,7 +65,18 @@ general ready-made loadouts, and the log names it.
 Radar signatures: the distance at which a radar sees an aircraft follows the fourth root of `radar_size`. In the game itself the
 FS-20 has 0.001, the FS-12 0.08, the A-19 0.6, the C-75 20, and helicopters 0.02 to 0.03.
 
+## Ships and vehicles
+
+| Field | Meaning |
+| --- | --- |
+| `name`, `mod` | Needed, as for aircraft |
+| `class` | Needed: its kind in the guide, such as `Frigate` or `Radar SAM`. `tools/units/units.py` lists them. |
+| `rename` | `true` if the mod calls it something else |
+| `price` | A price we changed, as for aircraft. For a vehicle it also sets what a kill pays and how much the AI wants the target. |
+| `armour` | Ships only: the hull armour we gave it, as `"pierce/blast/tier/toughness"` |
+| `why`, `note` | For the guide: why we changed a number, and something to know about it |
+
 ## Add a field
 
-Give it a rule under `AIRCRAFT` in `tools/units/units.py`, a row above, and a table in `tools/units/build.py` for the plugin that
+Give it a rule under `AIRCRAFT`, `SHIP` or `VEHICLE` in `tools/units/units.py`, a row above, and a table in `tools/units/build.py` for the plugin that
 needs it. `tools/units/test_units.py` tests the rules.

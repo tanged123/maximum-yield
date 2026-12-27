@@ -58,7 +58,8 @@ def names(values):
 
 
 def modpack_balance(records):
-    planes = records["aircraft"]
+    planes, ships, vehicles = records["aircraft"], records["ships"], records["vehicles"]
+    everything = {**planes, **ships, **vehicles}
 
     def having(field):
         return [(key, record[field]) for key, record in planes.items() if field in record]
@@ -71,6 +72,10 @@ def modpack_balance(records):
         changes("Radar cross section. See <see cref=\"BalanceTable\"/> for the yardsticks.", "RadarCrossSection", planes, "radar_size"),
         changes("Prices in millions.", "AircraftPrice", planes, "price"),
         changes("The rank a player needs.", "AircraftRank", planes, "rank"),
+        changes("Prices of ships in millions.", "ShipPrice", ships, "price"),
+        changes("Prices of vehicles and gun emplacements in millions.", "GroundPrice", vehicles, "price"),
+        table("The hulls whose armour we change.", "ShipChange[] ShipArmour =",
+              [f"new ShipChange({quote(key)}, {quote(record['name'])}, {quote(record['armour'])})" for key, record in ships.items() if "armour" in record]),
         table("The default tier and weapon nations of each aircraft in the hangar.", "AircraftRule[] Aircraft =",
               [rule(key, record) for key, record in hangar.items()]),
         dictionary("The Submarine Pack's boats, with the nation of their weapons. See <see cref=\"global::ModpackBalance.AiOnly\"/>.", "AiOnly", "Nation",
@@ -103,8 +108,8 @@ def modpack_balance(records):
         dictionary("The special weapons that an aircraft's own mod brings along, by the kinds in <see cref=\"LoadoutPlanner.Kinds\"/>, the best first. "
                    "Its loadouts take these wherever a job asks for the kind, and others only where a station has none of them.", "Own", "string",
                    [(key, quote("; ".join(f"{kind}: {value}" for kind, value in kinds.items()))) for key, kinds in having("own_weapons")]),
-        dictionary("The names of units whose mod calls them something else.", "AircraftNames", "string",
-                   [(key, quote(planes[key]["name"])) for key in flagged("rename")]),
+        dictionary("The names of units whose mod calls them something else.", "Names", "string",
+                   [(key, quote(record["name"])) for key, record in everything.items() if "rename" in record]),
         dictionary("Short codes of aircraft that differ from the designation in the name. The hangar and the encyclopedia show the two side by side "
                    "and leave out what the name repeats, which fails for \"E9\" next to \"E-9 Blackout\".", "Codes", "string",
                    [(key, quote(value)) for key, value in having("code")]),

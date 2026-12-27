@@ -48,7 +48,7 @@ namespace ModpackBalance
             foreach (VehicleDefinition vehicle in Listed(book.vehicles)) yield return Try(vehicle, () => Vehicle(vehicle));
 
             // The game lists hundreds of houses and hangars as buildings. The guns among them are the ones with a price of ours.
-            var priced = new HashSet<string>(BalanceTable.GroundPrice.Select(change => change.Key));
+            var priced = new HashSet<string>(UnitTables.GroundPrice.Select(change => change.Key));
             foreach (UnitDefinition gun in Listed(book.buildings).Cast<UnitDefinition>().Concat(Listed(book.otherUnits)).Where(unit => priced.Contains(unit.jsonKey)))
                 yield return Try(gun, () => Vehicle(gun));
 

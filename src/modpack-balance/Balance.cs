@@ -184,7 +184,7 @@ namespace ModpackBalance
         private int SetCargo(Encyclopedia book)
         {
             if (settings.GroundPrice.Count == 0 || book.weaponMounts == null) return 0;
-            var shipped = BalanceTable.GroundPrice.ToDictionary(change => change.Key, change => change.Shipped);
+            var shipped = UnitTables.GroundPrice.ToDictionary(change => change.Key, change => change.Shipped);
             var repriced = new Dictionary<string, UnitDefinition>();
             foreach (UnitDefinition unit in Ground(book))
                 if (unit.unitName != null && settings.GroundPrice.ContainsKey(unit.jsonKey) && shipped.ContainsKey(unit.jsonKey)) repriced[UnitNames.GivenByMod(unit)] = unit;

@@ -40,7 +40,7 @@ namespace ModpackBalance
 
     /// <summary>
     /// The numbers from the modpack balance audit of 25 December 2026, which are the default settings.
-    /// Prices are in millions. The numbers of aircraft are in units/aircraft.toml, from where they get into
+    /// Prices are in millions. The numbers of aircraft, ships and vehicles are in units/, from where they get into
     /// <see cref="UnitTables"/>.
     /// </summary>
     internal static class BalanceTable
@@ -182,113 +182,6 @@ namespace ModpackBalance
         internal static readonly Change[] WeaponPierce =
         {
             new Change("Aryx_FastAShM1", "AGM-111 Nemesis", 1000f, 600f),
-        };
-
-        internal static readonly Change[] ShipPrice =
-        {
-            new Change("1509_Battleship1_N", "Destrier battleship (nuclear)", 2000f, 1000f),
-
-            // The Cold War Naval Pack's ships all shipped with the price of the Dynamo destroyer they are copied from. The three
-            // cruisers are worth that. The others follow the Eroge pack's Type 956E, 052D and Missouri.
-            new Change("cwnp_Sarych956", "Sarych destroyer", 700f, 1350f),
-            new Change("cwnp_DDG993", "Kidd destroyer", 800f, 1350f),
-            new Change("cwnp_Orlan1144", "Orlan battlecruiser", 2600f, 1350f),
-
-            // Undertow's submarines, next to the Submarine Pack's missile boats at 2500 to 3000. The two diesel boats are small,
-            // but the Scylla carries 30 torpedoes and missiles against ships and submarines, and the Murmur 26 and is quieter.
-            // The Warden has 36 and a nuclear drive, the Maelstrom 44 with the heaviest torpedoes. The K-99B is a boss with a
-            // railgun and 352 air defence missiles: between the Huaqing battleship at 5800 and the Teton at 6200.
-            new Change("UT_Scylla", "Scylla submarine", 800f, 500f),
-            new Change("UT_Murmur", "Murmur submarine", 900f, 650f),
-            new Change("UT_Warden", "Warden submarine", 2400f, 1800f),
-            new Change("UT_Maelstrom", "Maelstrom submarine", 3000f, 2200f),
-            new Change("UT_K99B", "K-99B Abyssal Lance", 6000f, 4200f),
-        };
-
-        /// <summary>
-        /// Ground units. Gunmageddon's guns stand in missions and can't be bought. The price sets what a kill pays and how much
-        /// the AI wants the target, and nearly all shipped with the same placeholder. Yardsticks: 23 mm gun 0.25, naval
-        /// gun emplacement 1.2, radar station 25, orbital rocket 100, cruiser 900, enrichment plant 4000.
-        /// </summary>
-        internal static readonly Change[] GroundPrice =
-        {
-            new Change("Gunmaggedon_R230N_Stonehenge", "Stonehenge R-230N", 800f, 0.25f),
-            new Change("Gunmaggedon_R1200K", "Stonehenge R-1200K", 800f, 0.25f),
-            new Change("Gunmaggedon_R9999", "Stonehenge R-9999", 800f, 0.25f),
-            new Change("Gunmaggedon_R230N_X5", "R-230N X5 nuclear railgun", 200f, 0.25f),
-            new Change("Gunmaggedon_R230N", "R-230N nuclear railgun", 200f, 0.25f),
-            new Change("Gunmaggedon_R230NL", "R-230NL nuclear railgun", 200f, 0.25f),
-            new Change("Gunmaggedon_R230", "R-230 railgun", 40f, 0.25f),
-            new Change("Gunmaggedon_R230_HE", "R-230 HE railgun", 40f, 0.25f),
-            new Change("Gunmaggedon_R110", "R-110 railgun", 40f, 0.25f),
-            new Change("Gunmaggedon_R110AT", "R-110AT railgun", 40f, 0.25f),
-            new Change("Gunmaggedon_R90", "R-90 railgun", 40f, 0.25f),
-            new Change("Gunmaggedon_Stonehenge_JammingFacility", "Stonehenge fire control and jamming", 60f, 20f),
-            new Change("Gunmaggedon_C127", "C127 127 mm gun", 1.2f, 0.25f),
-            new Change("Gunmaggedon_C127A", "C127A 127 mm gun", 1.2f, 0.25f),
-            new Change("Gunmaggedon_C127B", "C127B 127 mm gun", 1.2f, 0.25f),
-            new Change("Gunmaggedon_C127C", "C127C 127 mm gun", 1.2f, 0.25f),
-            new Change("Gunmaggedon_C127T", "C127T 127 mm gun", 1.2f, 0.25f),
-            new Change("Gunmaggedon_DP127", "DP127 127 mm gun", 1.2f, 0.25f),
-            new Change("Emplacement_203mmCoastalGun", "203 mm coastal gun", 4f, 0.25f),
-            new Change("Emplacement_203mmCoastalGun_SPECIAL", "203 mm coastal gun (special)", 4f, 0.25f),
-            new Change("Gunmaggedon_L25_AA", "L25 anti-aircraft gun", 0.5f, 10.5f),
-            new Change("Gunmaggedon_L40_AA", "L40 anti-aircraft gun", 0.5f, 10.5f),
-            new Change("Gunmaggedon_F88_AA", "F88 anti-aircraft gun", 1f, 10.5f),
-            new Change("Gunmaggedon_F120_AA", "F120 anti-aircraft gun", 1.5f, 10.5f),
-            new Change("Gunmaggedon_F120S_AA", "F120S anti-aircraft gun", 1.5f, 10.5f),
-            new Change("Gunmaggedon_Searchlight", "Searchlight", 0.1f, 10.5f),
-            new Change("Gunmaggedon_RCWS145", "14.5 mm gun post", 0.25f, 500f),
-
-            // Jp.T Ground Units Pack. Each vehicle shipped with the price of the one it is built on, whatever it carries. Now it is
-            // that of the game's nearest vehicle: missile launchers 11 to 16, radar SAMs 12.5 to 13.4, radars 12.5, light tank 9.5.
-            new Change("JP_AFV8_NL98", "AFV8 NL-98 radar SAM", 14f, 7.5f),
-            new Change("jp_afv8_rgm98", "AFV8 RGM-98 missile launcher", 11f, 7.5f),
-            new Change("JP_AFV8_SPG127", "AFV8 127 mm guided gun", 12f, 7.4f),
-            new Change("afv8_glcm75", "AFV8 GLCM-225 cruise missile launcher", 15.7f, 5.2f),
-            new Change("jp_afv8_gmc", "AFV8 130 mm gun carrier", 9.5f, 5.2f),
-            new Change("jp_afv8_mrls60", "AFV8 rocket launcher", 11f, 5.2f),
-            new Change("jp_afv8_mlrs_lr", "AFV8 long-range rocket launcher", 13f, 5.2f),
-            new Change("jp_afv8_madgms", "AFV8 SAM with 35 mm gun", 9.5f, 7.5f),
-            new Change("jp_linebreaker_sam_t", "Linebreaker SAM with 35 mm gun", 11.5f, 9.5f),
-            new Change("jp_lcv25_radar", "LCV25 radar truck", 12.5f, 0.44f),
-            new Change("jp_lcv45_anvil57", "LCV45 with 57 mm gun", 6f, 2.5f),
-            new Change("jp_lcv45_mmr_s3", "LCV45 MMR-S3 launcher", 7f, 2.5f),
-
-            // Cold War SAM Pack. Its launchers shipped with the price of the vehicle they are copied from. Now the price follows range,
-            // around the 12.5 of the game's Boltstrike. The Osa, Strela-10, S-75 (60 km) and Hawk (40 km) already fit.
-            new Change("cwsp_Buk", "9K37 Buk", 12.5f, 7.5f),
-            new Change("cwsp_Adats", "ADATS", 9.5f, 7.5f),
-            new Change("cwsp_Neva", "S-125 launcher (30 km)", 10f, 12.5f),
-            new Change("cwsp_PAC1", "PAC-1 Patriot (70 km)", 14f, 12.5f),
-            new Change("cwsp_S300P", "S-300P launcher (85 km)", 15f, 12.5f),
-            new Change("cwsp_Gammon", "S-200 launcher (200 km, one missile)", 15f, 12.5f),
-            new Change("cwsp_PAC2", "PAC-2 Patriot (160 km)", 20f, 12.5f),
-        };
-
-        /// <summary>
-        /// These ships all shipped with 300/300/5/30, whatever their size. The replacements are those of the
-        /// Surf patrol boat, the Shard corvette, the Argus frigate and the same pack's Yamato. Frigates and
-        /// battleships keep their toughness.
-        /// The Cold War Naval Pack's ships are all copies of the Dynamo destroyer. Its cruisers get more blast armour, so that
-        /// they take about 3.5 AShM-300 instead of 2.6, and the Orlan gets the battleships' values. Simulated, not yet seen in game.
-        /// </summary>
-        internal static readonly ShipChange[] ShipArmour =
-        {
-            new ShipChange("Cyclone_PB", "Cyclone patrol boat", "120/168/2/4"),
-            new ShipChange("Type056A_Corvette", "Type 056A corvette", "138/95/4/8"),
-            new ShipChange("Type053H_FFG", "Type 053H frigate", "188/213/4/30"),
-            new ShipChange("Type054A_FFG", "Type 054A frigate", "188/213/4/30"),
-            new ShipChange("Type054B_FFG", "Type 054B frigate", "188/213/4/30"),
-            new ShipChange("Mogami_FFG", "Mogami frigate", "188/213/4/30"),
-            new ShipChange("Constellation_FFG", "Constellation frigate", "188/213/4/30"),
-            new ShipChange("Missouri_BB", "USS Missouri", "540/530/5/30"),
-            new ShipChange("SuperAlsace_BB", "Super Alsace battleship", "540/530/5/30"),
-            new ShipChange("Defiant_BB", "Trump class battleship", "540/530/5/30"),
-            new ShipChange("cwnp_CG47", "Ticonderoga cruiser", "300/600/5/30"),
-            new ShipChange("cwnp_CG52", "Bunker Hill cruiser", "300/600/5/30"),
-            new ShipChange("cwnp_Atlant1164", "Atlant cruiser", "300/600/5/30"),
-            new ShipChange("cwnp_Orlan1144", "Orlan battlecruiser", "540/530/5/30"),
         };
     }
 }

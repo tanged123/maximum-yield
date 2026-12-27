@@ -1,7 +1,7 @@
 """Reads the records in units/ and says what is wrong with them. Everything that wants a fact about a unit starts here:
 
     import units
-    records = units.load()            # {"aircraft": {key: record}}, or exits with a list of the problems
+    records = units.load()    # {"aircraft": {key: record}, "ships": ..., "vehicles": ...}, or exits with a list of the problems
 
 units/README.md explains the fields for people who add a unit.
 """
@@ -23,6 +23,12 @@ NATIONS = {"US", "Europe", "Russia", "China", "Japan",  # real ones
 WEAPON_NATIONS = {"NATO", "US", "France", "Europe", "Israel", "Japan", "Russia", "China", "Iran", "Any"}
 TIERS = {"Fodder", "Workhorse", "Advanced", "Elite", "Bomber", "Ace"}
 GROUPS = {"Fighters", "Superplanes", "Attack and trainers", "Bombers", "Drones", "Superheavies", "Helicopters", "Support"}
+SHIP_CLASSES = {"Patrol boat", "Corvette", "Frigate", "Destroyer", "Cruiser", "Battleship", "Carrier", "Airborne carrier", "Submarine", "Support"}
+VEHICLE_CLASSES = {"Radar SAM", "Infrared SAM", "Air defence gun", "Laser defence", "Interceptor drones",
+                   "Tank", "Fighting vehicle", "Anti-tank", "Troop carrier", "Light vehicle", "Reconnaissance", "Ground drone", "Engineer", "Supply",
+                   "Artillery", "Ballistic missiles", "Cruise missiles", "Anti-ship missiles", "Attack drones",
+                   "Gun emplacement", "Railgun, anti-air", "Railgun, anti-surface", "Railgun fire control",
+                   "Radar", "Fire control", "Jammer", "Other"}
 AI = {"common", "rare", "ace", "carried", "never"}
 
 
@@ -99,6 +105,10 @@ def rule_earlier(value):
     return one_of(TIERS)(value["tier"]) or some_of(WEAPON_NATIONS)(value["weapons_of"])
 
 
+def armour(value):
+    return None if isinstance(value, str) and re.fullmatch(r"\d+/\d+/\d+/\d+", value) else 'must be "pierce/blast/tier/toughness", four whole numbers'
+
+
 AIRCRAFT = {
     "name": shown_name, "rename": flag, "code": text, "mod": text,
     "kind": one_of({"submarine", "weapon", "hidden"}),
@@ -121,6 +131,14 @@ AIRCRAFT_NEEDS = {
 }
 
 
+SHIP = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "price": changed, "armour": armour, "why": text, "note": text}
+VEHICLE = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(VEHICLE_CLASSES), "price": changed, "why": text, "note": text}
+NEEDS = {None: {"name", "mod", "class"}}
+
+# The files in units/: what a record may hold, and what it needs.
+FILES = {"aircraft": (AIRCRAFT, AIRCRAFT_NEEDS), "ships": (SHIP, NEEDS), "vehicles": (VEHICLE, NEEDS)}
+
+
 def problems_of(record, fields, needs):
     """What is wrong with one record by itself."""
     for field in sorted(needs - set(record)):
@@ -136,34 +154,47 @@ def problems_of(record, fields, needs):
         yield "code must be the start of the name"
 
 
-def problems(aircraft, mods, reported):
-    """Everything wrong with the records. mods are the known mods, reported is {key: name} from the game's last report."""
+def problems(records, mods, reported):
+    """Everything wrong with the records. mods are the known mods, reported is {file: {key: name}} from the game's last report."""
     found = []
-    for key, record in aircraft.items():
-        kind = record.get("kind")
-        needs = AIRCRAFT_NEEDS.get(kind, set()) if isinstance(kind, (str, type(None))) else set()
-        found += [f"aircraft, {key}: {problem}" for problem in problems_of(record, AIRCRAFT, needs)]
-        if "mod" in record and record["mod"] not in mods and "in_guide" not in record:
-            found.append(f"aircraft, {key}: mod {record['mod']} is not under \"mods\" in tools/pack-guide/notes.json")
-        if key in reported and record.get("name") != reported[key]:
-            found.append(f"aircraft, {key}: the game shows it as {reported[key]}, the record says {record.get('name')}")
-    by_name = {}
-    for key, record in aircraft.items():
-        by_name.setdefault(record.get("name"), []).append(key)
-    found += [f"aircraft: {' and '.join(keys)} have the same name, {name}" for name, keys in by_name.items() if name and len(keys) > 1]
-    found += [f"aircraft, {key} ({name}): the game has it, but it has no record in units/aircraft.toml"
-              for key, name in reported.items() if key not in aircraft]
+    for file, units in records.items():
+        fields, needs = FILES[file]
+        for key, record in units.items():
+            kind = record.get("kind")
+            needed = needs.get(kind, set()) if isinstance(kind, (str, type(None))) else set()
+            found += [f"{file}, {key}: {problem}" for problem in problems_of(record, fields, needed)]
+            if "mod" in record and record["mod"] not in mods and "in_guide" not in record:
+                found.append(f"{file}, {key}: mod {record['mod']} is not under \"mods\" in tools/pack-guide/notes.json")
+        by_name = {}
+        for key, record in units.items():
+            by_name.setdefault(record.get("name"), []).append(key)
+        if file != "vehicles":  # the game itself has two called Radar Container
+            found += [f"{file}: {' and '.join(keys)} have the same name, {name}" for name, keys in by_name.items() if name and len(keys) > 1]
+    everything = [(file, key, record) for file, units in records.items() for key, record in units.items()]
+    homes = {}
+    for file, key, _ in everything:
+        homes.setdefault(key, []).append(file)
+    found += [f"{key} is in {' and '.join(files)}: a unit has one record" for key, files in homes.items() if len(files) > 1]
+    known = {key: record for _, key, record in everything}
+    for file, names in reported.items():
+        for key, name in names.items():
+            if key not in known:  # the game reports submarines as ships, but builds some as aircraft
+                found.append(f"{file}, {key} ({name}): the game has it, but it has no record in units/{file}.toml")
+            elif known[key].get("name") != name:
+                found.append(f"{homes[key][0]}, {key}: the game shows it as {name}, the record says {known[key].get('name')}")
     return found
 
 
 def load():
     """The checked records. Exits with every problem at once if there are any."""
-    try:
-        aircraft = tomllib.loads((FOLDER / "aircraft.toml").read_text(encoding="utf-8"))
-    except tomllib.TOMLDecodeError as error:
-        sys.exit(f"units/aircraft.toml can't be read: {error}")
+    records = {}
+    for file in FILES:
+        try:
+            records[file] = tomllib.loads((FOLDER / f"{file}.toml").read_text(encoding="utf-8"))
+        except tomllib.TOMLDecodeError as error:
+            sys.exit(f"units/{file}.toml can't be read: {error}")
     mods = json.loads((GUIDE / "notes.json").read_text(encoding="utf-8"))["mods"]
-    reported = {unit["key"]: unit["name"] for unit in json.loads((GUIDE / "pack-data.json").read_text(encoding="utf-8"))["aircraft"]}
-    if found := problems(aircraft, mods, reported):
+    report = json.loads((GUIDE / "pack-data.json").read_text(encoding="utf-8"))
+    if found := problems(records, mods, {file: {unit["key"]: unit["name"] for unit in report[file]} for file in FILES}):
         sys.exit("The records in units/ have problems:\n  " + "\n  ".join(found))
-    return {"aircraft": aircraft}
+    return records

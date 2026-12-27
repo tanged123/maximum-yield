@@ -42,7 +42,7 @@ dotnet run --project src/courier-fixes/check/gear
 The checks of `smooth-frames` and `fast-start/check/panel` need Windows. Most plugins also have a `check/run.sh` that runs them on the
 game's real code. It needs an installed game, so it can't run on GitHub.
 
-Everything about an aircraft is in one record: [`units/README.md`](units/README.md) says how to add or change one.
+Everything about an aircraft, ship or vehicle is in one record: [`units/README.md`](units/README.md) says how to add or change one.
 
 After changing a balance table, run `python3 tools/pack-guide/build.py` and commit what it writes.
 Once that is on `main`, GitHub publishes the guide at <https://tanged123.github.io/maximum-yield/> by itself.

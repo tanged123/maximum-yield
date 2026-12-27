@@ -180,7 +180,7 @@ static class Check
         book.missiles.Add(scimitar);
         WeaponMount scimitarRack = Rack(scimitar, 2.1f);
         for (int i = 0; i < int.Parse(args[0]); i++) Rack(scimitar, 2.1f); // as many racks as the full modpack has
-        foreach (string key in BalanceTable.ShipArmour.Select(s => s.Key).Concat(BalanceTable.ShipPrice.Select(s => s.Key)).Append("Destroyer1").Distinct())
+        foreach (string key in UnitTables.ShipArmour.Select(s => s.Key).Concat(UnitTables.ShipPrice.Select(s => s.Key)).Append("Destroyer1").Distinct())
         {
             var ship = New<ShipDefinition>();
             ship.jsonKey = key;
@@ -192,19 +192,19 @@ static class Check
             book.ships.Add(ship);
         }
 
-        foreach (Change c in BalanceTable.GroundPrice)
+        foreach (Change c in UnitTables.GroundPrice)
         {
             // Half as vehicles and half as buildings, because either is possible.
             bool building = book.vehicles.Count > book.buildings.Count;
             UnitDefinition gun = building ? (UnitDefinition)New<BuildingDefinition>() : New<VehicleDefinition>();
             gun.jsonKey = c.Key;
             gun.value = c.Shipped;
-            gun.unitName = c.Name;
+            gun.unitName = "Mod's " + c.Key; // a pallet goes by the name that the mod gave its vehicle
             if (building) book.buildings.Add((BuildingDefinition)gun); else book.vehicles.Add((VehicleDefinition)gun);
         }
 
-        WeaponMount pallet = Option("Radar pallet", 0.44085f, missile: false, weapon: "LCV25 radar truck [RK]");
-        WeaponMount changedPallet = Option("Repriced pallet", 9f, missile: false, weapon: "LCV25 radar truck [Parachute]");
+        WeaponMount pallet = Option("Radar pallet", 0.44085f, missile: false, weapon: "Mod's jp_lcv25_radar [RK]");
+        WeaponMount changedPallet = Option("Repriced pallet", 9f, missile: false, weapon: "Mod's jp_lcv25_radar [Parachute]");
         WeaponMount otherPallet = Option("Other pallet", 0.44104f, missile: false, weapon: "LCV25 AA 23 mm [RK]");
         book.weaponMounts.AddRange(new[] { pallet, changedPallet, otherPallet });
 
@@ -269,9 +269,9 @@ static class Check
         foreach (string[] twins in new[] { new[] { "B52_GBU31", "dani_hugebomb2k_jdam" }, new[] { "B52_GBU38", "dani_largebomb500_jdam" },
             new[] { "r_27er", "Su35S_R27ER" }, new[] { "mig29_R73", "mig29smt_R73" }, new[] { "mig29smt_Kh31P", "Su35S_Kh31PD" } })
             Same("One price: " + twins[0], BalanceTable.WeaponPrice.First(c => c.Key == twins[0]).Value, BalanceTable.WeaponPrice.First(c => c.Key == twins[1]).Value);
-        foreach (Change c in BalanceTable.GroundPrice)
+        foreach (Change c in UnitTables.GroundPrice)
             Same(c.Name + " price", book.vehicles.Cast<UnitDefinition>().Concat(book.buildings).First(u => u.jsonKey == c.Key).value, c.Value);
-        foreach (Change c in BalanceTable.ShipPrice) Same(c.Name + " price", book.ships.First(s => s.jsonKey == c.Key).value, c.Value);
+        foreach (Change c in UnitTables.ShipPrice) Same(c.Name + " price", book.ships.First(s => s.jsonKey == c.Key).value, c.Value);
         Same("Missile pallet", loong.info.costPerRound, 6f * BalanceTable.WeaponPrice.First(c => c.Key == "YJ20_Missile").Value);
         Same("Rack of six", sixfold.info.costPerRound, BalanceTable.WeaponPrice.First(c => c.Key == "YJ20_Missile").Value);
         Same("Vehicle as cargo", Math.Abs(pallet.info.costPerRound - 12.50085f) < 0.0001f, true);
@@ -281,7 +281,7 @@ static class Check
         Same("Vanilla Ifrit price", ifrit.value, 126f);
         Same("Vanilla Ifrit rank, shared with the J-36", ifrit.aircraftParameters.rankRequired, 4);
         Same("Vanilla Scimitar rack", scimitarRack.info.costPerRound, 2.1f);
-        foreach (ShipChange s in BalanceTable.ShipArmour)
+        foreach (ShipChange s in UnitTables.ShipArmour)
         {
             ShipDefinition ship = book.ships.First(x => x.jsonKey == s.Key);
             ArmorProperties last = ((ShipPart)parts[ship.unitPrefab][4]).GetArmorProperties();
@@ -937,10 +937,10 @@ static class Check
         book.aircraft.Remove(dragon);
 
         // The game's mission restrictions list aircraft by name, and two with one name break that list.
-        Same("Names used twice", string.Join(", ", UnitNames.Names.GroupBy(name => name.Value).Where(same => same.Count() > 1).Select(same => same.Key)), "");
-        Same("Names out of style", string.Join(", ", UnitNames.Names.Values.Where(name => name != name.Trim() || name.Contains("  ") || name.Contains("-class") || name.Contains(" class"))), "");
+        Same("Names used twice", string.Join(", ", UnitTables.Names.GroupBy(name => name.Value).Where(same => same.Count() > 1).Select(same => same.Key)), "");
+        Same("Names out of style", string.Join(", ", UnitTables.Names.Values.Where(name => name != name.Trim() || name.Contains("  ") || name.Contains("-class") || name.Contains(" class"))), "");
         foreach (var code in UnitTables.Codes)
-            if (UnitNames.Names.TryGetValue(code.Key, out string full)) Same("Code starts the name, " + full, (full + " ").StartsWith(code.Value + " "), true);
+            if (UnitTables.Names.TryGetValue(code.Key, out string full)) Same("Code starts the name, " + full, (full + " ").StartsWith(code.Value + " "), true);
         Same("Old racks", Offered(Station("baanish_centurion", new WeaponMount[0], oldBombs, bombs, oldMissiles)), "- bombs baanish_centurion_agm99legacy_60");
 
         WeaponMount depth = Option("B57 NDB (x1)", 2.8f, "b57", nuclear: true, weapon: "B57 NDB"), scythe = Option("AAM-29 Scythe", rack: "scythe");

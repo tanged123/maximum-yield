@@ -13,7 +13,7 @@ GOOD = {
 
 
 def found(record, key="Example1", mods=("example",), reported=None):
-    return units.problems({key: record}, mods, reported or {})
+    return units.problems({"aircraft": {key: record}}, mods, {"aircraft": reported or {}})
 
 
 class Records(unittest.TestCase):
@@ -25,7 +25,9 @@ class Records(unittest.TestCase):
         self.assertIn(says, problems[0])
 
     def test_the_packs_own_records_are_complete(self):
-        self.assertGreater(len(units.load()["aircraft"]), 100)
+        records = units.load()
+        self.assertEqual(list(records), ["aircraft", "ships", "vehicles"])
+        self.assertGreater(min(map(len, records.values())), 50)
 
     def test_a_good_record_has_no_problems(self):
         self.assertEqual(found(GOOD), [])
@@ -79,21 +81,56 @@ class Records(unittest.TestCase):
         self.assertIn("the game shows it as F-1A Example", found(GOOD, reported={"Example1": "F-1A Example"})[0])
 
     def test_two_aircraft_with_one_name(self):
-        problems = units.problems({"Example1": GOOD, "Example2": copy.deepcopy(GOOD)}, ["example"], {})
+        problems = units.problems({"aircraft": {"Example1": GOOD, "Example2": copy.deepcopy(GOOD)}}, ["example"], {})
         self.assertEqual(problems, ["aircraft: Example1 and Example2 have the same name, F-1 Example"])
+
+
+class ShipsAndVehicles(unittest.TestCase):
+    SHIP = {"name": "Example Class Frigate", "mod": "example", "class": "Frigate"}
+
+    def ship(self, **fields):
+        return units.problems({"ships": {"Ship1": {**self.SHIP, **fields}}}, ["example"], {})
+
+    def test_a_good_ship(self):
+        self.assertEqual(self.ship(price={"ours": 800, "author": 1350}, armour="188/213/4/30"), [])
+
+    def test_a_ships_mistakes(self):
+        for says, fields in (("must be one of", {"class": "Dinghy"}), ("pierce/blast", {"armour": "188/213/4"}), ("not a field", {"tier": "Ace"})):
+            [problem] = self.ship(**fields)
+            self.assertIn("ships, Ship1", problem)
+            self.assertIn(says, problem)
+
+    def test_a_unit_in_two_files(self):
+        problems = units.problems({"ships": {"Unit1": self.SHIP}, "vehicles": {"Unit1": {**self.SHIP, "class": "Tank"}}}, ["example"], {})
+        self.assertEqual(problems, ["Unit1 is in ships and vehicles: a unit has one record"])
+
+    def test_a_submarine_is_an_aircraft_in_the_records_and_a_ship_in_the_report(self):
+        boat = {"name": "Example Submarine", "mod": "example", "kind": "submarine", "nation": "Russia", "weapons_of": ["Russia"]}
+        self.assertEqual(units.problems({"aircraft": {"Boat1": boat}, "ships": {}}, ["example"], {"ships": {"Boat1": "Example Submarine"}}), [])
+
+    def test_a_vehicle_that_the_records_miss(self):
+        [problem] = units.problems({"vehicles": {}}, ["example"], {"vehicles": {"Truck1": "Truck"}})
+        self.assertIn("no record in units/vehicles.toml", problem)
 
 
 class Tables(unittest.TestCase):
     def test_a_record_reaches_the_plugin(self):
-        code = build.modpack_balance({"aircraft": {"Example1": {**GOOD, "price": {"ours": 40, "author": 90.5}, "heavy": True}}})
+        code = build.modpack_balance({
+            "aircraft": {"Example1": {**GOOD, "price": {"ours": 40, "author": 90.5}, "heavy": True}},
+            "ships": {"Ship1": {"name": "Example Class Frigate", "rename": True, "armour": "188/213/4/30"}},
+            "vehicles": {"Truck1": {"name": "Truck", "price": {"ours": 2, "author": 1}}},
+        })
         for row in ('new Change("Example1", "F-1 Example", 40f, 90.5f),',
                     'new AircraftRule("Example1", "F-1 Example", Tier.Workhorse, "US, NATO"),',
+                    'new ShipChange("Ship1", "Example Class Frigate", "188/213/4/30"),',
+                    '["Ship1"] = "Example Class Frigate",',
+                    'new Change("Truck1", "Truck", 2f, 1f),',
                     '["Example1"] = "US",',
                     '["Example1"] = "Air to air; Strike: GBU-12",'):
             self.assertIn(row, code)
 
     def test_a_hidden_variant_gets_no_rule(self):
-        self.assertNotIn("AircraftRule(", code := build.modpack_balance({"aircraft": {"Example1": {"name": "F-1", "mod": "example", "kind": "hidden"}}}), code)
+        self.assertNotIn("AircraftRule(", code := build.modpack_balance({"aircraft": {"Example1": {"name": "F-1", "mod": "example", "kind": "hidden"}}, "ships": {}, "vehicles": {}}), code)
 
 
 if __name__ == "__main__":

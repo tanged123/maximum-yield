@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Breaks a good record in every way that has to be noticed, and checks what the tables make of a small one."""
+import contextlib
 import copy
+import io
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import build
 import units
@@ -195,6 +200,23 @@ class Tables(unittest.TestCase):
             self.assertIn(row, code)
         self.assertNotIn('"D"', code)
         self.assertNotIn('"W"', code)
+
+    def check(self, equalizer):
+        """What `build.py --check` says with Equalizer in that folder, or None if it passes."""
+        with mock.patch.object(build, "EQUALIZER", equalizer), mock.patch("sys.argv", ["build.py", "--check"]), contextlib.redirect_stdout(io.StringIO()):
+            try:
+                build.main()
+            except SystemExit as stop:
+                return str(stop)
+
+    def test_the_check_fails_when_equalizer_is_behind_or_missing(self):
+        with tempfile.TemporaryDirectory(dir=units.ROOT.parent) as folder:
+            table = Path(folder) / "UnitTables.cs"
+            table.write_text(build.equalizer(units.load()), encoding="utf-8", newline="\n")
+            self.assertIsNone(self.check(Path(folder)))
+            table.write_text("old", encoding="utf-8")
+            self.assertIn(f"{Path(folder).name}/UnitTables.cs", self.check(Path(folder)))
+        self.assertIn("git clone", self.check(Path(folder)))
 
     def test_a_hidden_variant_gets_no_rule(self):
         self.assertNotIn("AircraftRule(", code := build.modpack_balance({"aircraft": {"Example1": {"name": "F-1", "mod": "example", "kind": "hidden"}}, "ships": {}, "vehicles": {}}), code)

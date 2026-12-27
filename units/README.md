@@ -118,6 +118,9 @@ What `ai` can be:
 [Equalizer](https://github.com/tanged123/equalizer-mod) decides what the ordinary AI fields and has a repository of its own. Check it
 out beside this one, and `tools/units/build.py` writes its `UnitTables.cs` too. The RTS mode asks Equalizer.
 
+GitHub compares Equalizer's main with the records and fails if it is behind. So when a change here also changes Equalizer's table, merge
+Equalizer's pull request first and this one right after it, because until then the check fails for everyone.
+
 ## Add a field
 
 Give it a rule under `AIRCRAFT`, `SHIP` or `VEHICLE` in `tools/units/units.py`, a row above, and a table in `tools/units/build.py` for the plugin that

@@ -40,6 +40,8 @@ jobs:
         run: dotnet run --project src/black-widow/check
       - name: Drive a simulated Courier on its landing gear
         run: dotnet run --project src/courier-fixes/check/gear
+      - name: "Radio Director: who reacts to what, and that every event has lines"
+        run: dotnet run --project src/radio-director/check/battle
   windows:
     runs-on: windows-latest
     timeout-minutes: 10
@@ -50,8 +52,6 @@ jobs:
         run: dotnet run --project src/smooth-frames/check
       - name: Show the loading panel
         run: dotnet run --project src/fast-start/check/panel
-      - name: "Radio Director: who reacts to what, and that every event has lines"
-        run: dotnet run --project src/radio-director/check/battle
   installer:
     runs-on: windows-latest
     timeout-minutes: 15

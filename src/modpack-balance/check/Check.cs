@@ -795,6 +795,11 @@ static class Check
         warhead.unitName = "Warhead";
         warhead.unitPrefab = New<GameObject>();
         small.missiles.Add(warhead);
+        var rocket = New<MissileDefinition>();
+        rocket.jsonKey = "SF_Rocket";
+        rocket.unitName = "Orbital Rocket";
+        rocket.unitPrefab = New<GameObject>();
+        small.missiles.Add(rocket);
 
         AircraftDefinition jet = Aircraft("UnusedCheckJet", 1f, 0);
         var plane = New<Aircraft>();
@@ -810,9 +815,9 @@ static class Check
         parts[frigate.unitPrefab] = new object[] { launcher };
         small.ships.Add(frigate);
 
-        Same("Unused weapons", string.Join(", ", UnusedWeapons.Find(small).Select(missile => missile.unitName)), "Nowhere");
+        Same("Unused weapons", string.Join(", ", UnusedWeapons.Find(small).Select(missile => missile.unitName)), "Nowhere, Orbital Rocket");
         small.aircraft.Remove(jet);
-        Same("Without the jet", string.Join(", ", UnusedWeapons.Find(small).Select(missile => missile.unitName)), "Offered, Nowhere, Copied rack");
+        Same("Without the jet", string.Join(", ", UnusedWeapons.Find(small).Select(missile => missile.unitName)), "Offered, Nowhere, Copied rack, Orbital Rocket");
         Same("The page's list is changed", Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(EncyclopediaBrowser), "SelectMissiles"))?.Finalizers.Count, 1);
         book = pack;
     }

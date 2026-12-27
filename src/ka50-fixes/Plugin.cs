@@ -12,9 +12,10 @@ namespace Ka50Fixes;
 /// file. The mod gives every airbase that is looked at 12 of them, whatever the mission says, and offers them wherever any
 /// aircraft can take off vertically. Here it stands in the hangars of the game's own attack helicopter instead, and its
 /// stock comes from the mission and Equalizer. <see cref="HangarStance"/> keeps it from falling through the floor in the
-/// hangar view, <see cref="RotorSounds"/> gives it a helicopter's sound, and <see cref="Pictures"/> makes its textures smaller.
+/// hangar view, <see cref="RotorSounds"/> gives it a helicopter's sound, and <see cref="Pictures"/> and
+/// <see cref="Meshes"/> make its textures and models smaller.
 /// </summary>
-[BepInPlugin("tanged123.ka50fixes", "Ka-50 Fixes", "1.4.0")]
+[BepInPlugin("tanged123.ka50fixes", "Ka-50 Fixes", "1.5.0")]
 [BepInDependency(ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -54,9 +55,16 @@ public sealed class Plugin : BaseUnityPlugin
             if (problem != null) Logger.LogWarning($"This version of the Ka-50 is different ({problem}), so it keeps its own, quieter rotor sounds");
         }
 
+        if (Config.Bind("Memory", "Smaller Models", true,
+                "Leaves out what the Ka-50's models carry but nothing uses. They look the same. Takes effect after a restart.").Value)
+        {
+            problem = Meshes.Install(harmony, mod);
+            if (problem != null) Logger.LogWarning($"This version of the Ka-50 is different ({problem}), so its models keep their size");
+        }
+
         if (!Config.Bind("Memory", "Smaller Textures", true,
-                "Loads the Ka-50's textures at no more than 2048 x 2048 pixels, except the cockpit's instruments. They take about a "
-                + "fifth of the memory. Takes effect after a restart.").Value) return;
+                "Loads the Ka-50's textures at no more than 2048 x 2048 pixels, and its weapons and pilot at 1024 x 1024. The "
+                + "cockpit's instruments keep their size. They take about a fifth of the memory. Takes effect after a restart.").Value) return;
         problem = Pictures.Install(harmony, mod, Logger);
         if (problem != null) Logger.LogWarning($"This version of the Ka-50 is different ({problem}), so its textures keep their size");
     }

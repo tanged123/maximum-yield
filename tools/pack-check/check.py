@@ -31,7 +31,7 @@ def main(arguments=None):
         parser.error("--game only helps with --plugins")
 
     units, warnings = unit_rules.collect()
-    found, rules = list(unit_rules.check(units, warnings)), set(unit_rules.RULES)
+    found, rules = [*unit_rules.check(units, warnings), *unit_rules.old_tables()], set(unit_rules.RULES)
     dlls = None
     if chosen.plugins:
         dlls = plugin_rules.read(chosen.plugins, chosen.game)

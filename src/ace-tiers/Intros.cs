@@ -1,0 +1,400 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using HarmonyLib;
+using UnityEngine;
+
+namespace AceTiers
+{
+    /// <summary>
+    /// Plays a squadron's own <see cref="IntroScript"/> in place of NO Aces High's stock shots. The mod still decides
+    /// when it is safe to cut away, slows the game down, ends the cut when a missile comes and
+    /// lets the player skip it. Without a script, or when one doesn't fit the flight, everything is as the mod made it.
+    /// </summary>
+    internal static class Intros
+    {
+        private const float LowFlight = 1500f, OverGround = 15f;
+        /// <summary>The card stays this long once the player has the jet back, as long as the mod keeps its own.</summary>
+        private const float AfterCut = 0.7f;
+
+        private static ManualLogSource log;
+        private static Settings settings;
+        private static Mod mod;
+
+        // The one intro that is being prepared or shown.
+        private static object plan, encounter;
+        private static IntroScript script;
+        private static bool speaks, spoke;
+        private static int nextLine;
+        private static float cut;
+        private static IntroShot standFor;
+        private static GlobalPosition stand;
+        private static string subtitle;
+        private static float subtitleEnds;
+
+        internal static void Apply(Harmony harmony, Assembly acesHigh, Settings chosen, ManualLogSource logger)
+        {
+            log = logger;
+            settings = chosen;
+            mod = new Mod(acesHigh);
+            HarmonyMethod Own(string name) => new HarmonyMethod(typeof(Intros), name);
+            harmony.Patch(mod.PlanFor, postfix: Own(nameof(Prepare)));
+            harmony.Patch(mod.Start, postfix: Own(nameof(OnTheBeat)));
+            harmony.Patch(mod.UpdateCamera, prefix: Own(nameof(Film)));
+            harmony.Patch(mod.UpdatePrewarm, prefix: Own(nameof(Prewarm)));
+            harmony.Patch(mod.PlayIntroLine, prefix: Own(nameof(AlreadySpoke)));
+            harmony.Patch(mod.Window, postfix: Own(nameof(EntranceTime)));
+            harmony.Patch(mod.DrawCard, prefix: Own(nameof(Draw)));
+        }
+
+        /// <summary>The mod plans an intro. The plan becomes ours when the squadron has a script that fits.</summary>
+        private static void Prepare(object __result, object enc, bool cinematic)
+        {
+            try
+            {
+                if (!cinematic) return;
+                plan = script = null;
+                if (!settings.OwnIntros || mod.Multiplayer) return;
+                string folder = mod.Folder(enc);
+                string file = string.IsNullOrEmpty(folder) ? null : Path.Combine(folder, IntroScript.FileName);
+                if (file == null || !File.Exists(file)) return;
+
+                IntroScript read;
+                try { read = IntroScript.Read(File.ReadAllText(file)); }
+                catch (Exception ex)
+                {
+                    log.LogWarning($"{mod.Name(enc)}'s own intro can't be used: {ex.Message}. It gets one of NO Aces High's.");
+                    return;
+                }
+                List<string> flying = mod.Flying(enc).Select(mod.Callsign).ToList();
+                string missing = read.Pilots.FirstOrDefault(pilot => !flying.Contains(pilot));
+                if (missing != null)
+                {
+                    log.LogInfo($"{mod.Name(enc)} comes without {missing}, so it gets one of NO Aces High's intros.");
+                    return;
+                }
+                plan = __result;
+                encounter = enc;
+                script = read;
+                // A squadron that is back, helps a friend or attacks the ground says something that fits that instead.
+                speaks = read.Radio.Count > 0 && mod.FirstHunt(enc);
+                spoke = false;
+                nextLine = 0;
+                standFor = null;
+                subtitle = null;
+                mod.SetShots(plan, read.Entrance ?? "classic");
+                Time(0f);
+            }
+            catch (Exception ex) { GiveUp(ex); }
+        }
+
+        /// <summary>The intro starts now: cut away on the next beat of the theme, which has been playing for a moment.</summary>
+        private static void OnTheBeat()
+        {
+            try
+            {
+                if (!Ours) return;
+                float theme = mod.ThemeTime;
+                Time(theme);
+                log.LogInfo($"{mod.Name(encounter)} has its own intro: {script.Shots.Count} shots in {script.Length:0.0} s, cut away {theme + cut:0.00} s into the theme.");
+            }
+            catch (Exception ex) { GiveUp(ex); }
+        }
+
+        private static void Time(float theme)
+        {
+            cut = script.CutIn(theme);
+            mod.SetTimes(plan, cut, cut + script.Card, cut + script.Length);
+        }
+
+        private static bool Ours => script != null && ReferenceEquals(mod.CurrentPlan, plan);
+
+        private static bool Film(CameraStateManager cam)
+        {
+            try
+            {
+                if (!Ours) return true;
+                float seconds = mod.Clock - cut;
+                Speak(seconds);
+                if (!Look(seconds, mod.GameSpeed, out IntroView view)) return true;
+                cam.cameraPivot.localPosition = view.Position.ToGlobalPosition().AsVector3();
+                cam.transform.localPosition = Vector3.zero;
+                cam.transform.rotation = Quaternion.LookRotation(view.LookAt - cam.transform.position, view.Up);
+                cam.mainCamera.fieldOfView = view.FieldOfView;
+                cam.cameraVelocity = Vector3.zero;
+                return false;
+            }
+            catch (Exception ex)
+            {
+                GiveUp(ex);
+                return true;
+            }
+        }
+
+        /// <summary>The mod renders the first shot in secret for a second, so that everything in it is loaded.</summary>
+        private static bool Prewarm()
+        {
+            try
+            {
+                Camera camera = mod.PrewarmCamera;
+                if (script == null || camera == null || !ReferenceEquals(mod.PrimedPlan, plan) || !Look(0f, 1f, out IntroView view)) return true;
+                standFor = null; // the flight goes on until the real cut
+                camera.transform.position = view.Position;
+                camera.transform.rotation = Quaternion.LookRotation(view.LookAt - view.Position, view.Up);
+                camera.fieldOfView = view.FieldOfView;
+                return false;
+            }
+            catch (Exception ex)
+            {
+                GiveUp(ex);
+                return true;
+            }
+        }
+
+        private static bool Look(float seconds, float gameSpeed, out IntroView view)
+        {
+            view = default;
+            List<object> flying = mod.Flying(encounter);
+            if (flying.Count == 0) return false;
+            IntroShot shot = script.ShotAt(seconds);
+            // A pilot who was lost during the intro leaves the shot to the leader.
+            Aircraft jet = mod.Jet(flying.FirstOrDefault(member => mod.Callsign(member) == shot.Pilot) ?? flying[0]);
+            Vector3 velocity = jet.rb != null ? jet.rb.linearVelocity : jet.transform.forward * 200f;
+            Vector3 ahead = velocity.sqrMagnitude > 1f ? velocity : jet.transform.forward;
+            var subject = new IntroSubject(jet.transform.position, ahead, Size(jet));
+            if (shot.Pilot == null)
+            {
+                List<Vector3> places = flying.Select(member => mod.Jet(member).transform.position).ToList();
+                Vector3 centre = places.Aggregate((a, b) => a + b) / places.Count;
+                subject = new IntroSubject(centre, ahead, Mathf.Max(Size(jet) * 2.5f, places.Max(place => Vector3.Distance(place, centre)) + Size(jet)));
+            }
+            Vector3? standing = null;
+            if (shot.Stays)
+            {
+                if (standFor != shot)
+                {
+                    standFor = shot;
+                    stand = shot.Stand(subject, velocity.magnitude * gameSpeed).ToGlobalPosition();
+                }
+                standing = stand.ToLocalPosition();
+            }
+            view = shot.Place(subject, shot.Through(seconds), standing);
+            view.Position.y = Mathf.Max(view.Position.y, Ground(jet, view.Position) + OverGround);
+            return true;
+        }
+
+        private static float Size(Aircraft jet) => Mathf.Max(jet.definition.length, jet.definition.width, 10f);
+
+        private static float Ground(Aircraft jet, Vector3 at)
+        {
+            float below = jet.transform.position.y - Mathf.Max(0f, jet.radarAlt);
+            if (jet.radarAlt >= LowFlight) return below;
+            float there = mod.GroundY(at);
+            return float.IsNaN(there) ? below : there;
+        }
+
+        private static void Speak(float seconds)
+        {
+            while (speaks && nextLine < script.Radio.Count && script.Radio[nextLine].At <= seconds)
+            {
+                IntroLine line = script.Radio[nextLine++];
+                spoke = true;
+                subtitle = line.Text;
+                subtitleEnds = mod.Clock + mod.Say(encounter, line.Pilot, line.Text);
+            }
+        }
+
+        /// <summary>The leader has said something in the intro, so the mod's line after it is left out.</summary>
+        private static bool AlreadySpoke()
+        {
+            if (!Ours || !spoke) return true;
+            mod.LineIsPlayed();
+            return false;
+        }
+
+        /// <summary>The mod lets the jets fly an entrance at fixed times. Ours comes when the script says.</summary>
+        private static void EntranceTime(ref (float start, float end) __result)
+        {
+            if (!Ours || script.Entrance == null) return;
+            float start = cut + script.EntranceAt;
+            __result = (start, start + __result.end - __result.start);
+        }
+
+        /// <summary>Our card in place of the mod's: each pilot by name, then the squadron. The HUD with its captions is away during the cut.</summary>
+        private static bool Draw()
+        {
+            try
+            {
+                if (!Ours || !mod.Playing) return true;
+                if (Event.current.type != EventType.Repaint) return false;
+                float now = mod.Clock, seconds = now - cut;
+                if (seconds < 0f) return false;
+                int depth = GUI.depth;
+                Color before = GUI.color;
+                GUI.depth = -1000;
+                IntroCard.Vignette(IntroCard.Fade(script.Length - seconds));
+
+                Color colour = mod.Colour(encounter);
+                IntroShot shot = script.ShotAt(seconds);
+                object pilot = shot.Named ? mod.Flying(encounter).FirstOrDefault(member => mod.Callsign(member) == shot.Pilot) : null;
+                if (seconds >= script.Card)
+                    IntroCard.Name(mod.Emblem(encounter, now), colour, mod.Name(encounter), mod.Title(encounter), mod.Designation(encounter),
+                        seconds - script.Card, IntroCard.Fade(script.Length + AfterCut - seconds));
+                else if (pilot != null)
+                    IntroCard.Name(mod.Emblem(encounter, now), colour, shot.Pilot, mod.PilotName(pilot) + "  /  " + mod.Jet(pilot).definition.unitName,
+                        mod.Designation(encounter), seconds - shot.Start, 1f);
+                if (subtitle != null && now < subtitleEnds && mod.Subtitles) IntroCard.Radio(subtitle, IntroCard.Fade(subtitleEnds - now));
+                GUI.color = before;
+                GUI.depth = depth;
+                return false;
+            }
+            catch (Exception ex)
+            {
+                GiveUp(ex);
+                return true;
+            }
+        }
+
+        /// <summary>Back to the mod's own camera for the rest of this intro.</summary>
+        private static void GiveUp(Exception ex)
+        {
+            script = null;
+            plan = null;
+            log.LogError($"A squadron's own intro failed, NO Aces High's own goes on: {ex}");
+        }
+
+        /// <summary>What this uses of NO Aces High, by name because none of it is public. Throws if something is gone.</summary>
+        private sealed class Mod
+        {
+            internal readonly MethodInfo PlanFor, Start, UpdateCamera, UpdatePrewarm, PlayIntroLine, Window, DrawCard;
+
+            private readonly Type shots;
+            private readonly FieldInfo planShots, cutIn, cardAt, cameraEnd, total, currentPlan, primedPlan, prewarm, linePlayed;
+            private readonly FieldInfo def, folder, name, title, designation, emblem, members, met, supporting, mission, netId;
+            private readonly FieldInfo aircraft, callsign, pilotName, alive, lead;
+            private readonly FieldInfo sectionStart, musicState, playingUntil, slowMotion, subtitles;
+            private readonly MethodInfo colourOf, showLocal, readingTime, frameAt;
+            private readonly Func<float> clock, now;
+            private readonly Func<bool> playing, multiplayer, slowAllowed;
+            private readonly Func<Vector3, float> groundY;
+
+            internal Mod(Assembly mod)
+            {
+                Type Find(string type) => mod.GetType("NOAcesHigh." + type, true);
+                FieldInfo Field(Type type, string field) => AccessTools.DeclaredField(type, field) ?? throw new MissingFieldException(type.Name, field);
+                MethodInfo Method(Type type, string method) => AccessTools.DeclaredMethod(type, method) ?? throw new MissingMethodException(type.Name, method);
+                Func<T> Getter<T>(Type type, string property) =>
+                    (Func<T>)Delegate.CreateDelegate(typeof(Func<T>), AccessTools.DeclaredPropertyGetter(type, property) ?? throw new MissingMethodException(type.Name, property));
+
+                Type director = Find("IntroDirector"), introPlan = Find("IntroPlan"), flight = Find("ActiveEncounter"), pilot = Find("AceMember");
+                Type music = Find("Music"), chatter = Find("Chatter"), plugin = Find("Plugin");
+                shots = Find("IntroShots");
+                PlanFor = Method(introPlan, "For");
+                Start = Method(director, "Start");
+                UpdateCamera = Method(director, "UpdateCamera");
+                UpdatePrewarm = Method(director, "UpdatePrewarm");
+                PlayIntroLine = Method(director, "PlayIntroLine");
+                Window = Method(Find("Entrances"), "Window");
+                DrawCard = Method(Find("TitleCard"), "OnGUI");
+
+                planShots = Field(introPlan, "Shots");
+                cutIn = Field(introPlan, "CutIn");
+                cardAt = Field(introPlan, "CardAt");
+                cameraEnd = Field(introPlan, "CameraEnd");
+                total = Field(introPlan, "Total");
+                currentPlan = Field(director, "_plan");
+                primedPlan = Field(director, "_primedPlan");
+                prewarm = Field(director, "_prewarm");
+                linePlayed = Field(director, "_linePlayed");
+
+                def = Field(flight, "Def");
+                folder = Field(Find("SquadronDef"), "Folder");
+                name = Field(flight, "SquadronName");
+                title = Field(flight, "Title");
+                designation = Field(flight, "Designation");
+                emblem = Field(flight, "Emblem");
+                members = Field(flight, "Members");
+                met = Field(flight, "PriorMeetings");
+                supporting = Field(flight, "Supporting");
+                mission = Field(flight, "Mission");
+                netId = Field(flight, "NetId");
+                aircraft = Field(pilot, "Aircraft");
+                callsign = Field(pilot, "Callsign");
+                pilotName = Field(pilot, "PilotName");
+                alive = Field(pilot, "Alive");
+                lead = Field(pilot, "Lead");
+
+                sectionStart = Field(music, "_sectionStartedAt");
+                musicState = Field(music, "_state");
+                playingUntil = Field(Find("VoiceLines"), "<PlayingUntil>k__BackingField");
+                slowMotion = Field(plugin, "IntroSlowMotion");
+                subtitles = Field(plugin, "RadioSubtitles");
+                colourOf = Method(chatter, "ColourOf");
+                showLocal = Method(chatter, "ShowLocal");
+                readingTime = Method(Find("RadioDirector"), "ReadingTime");
+                frameAt = Method(Find("Emblem"), "FrameAt");
+                clock = Getter<float>(director, "Clock");
+                now = Getter<float>(Find("Clock"), "Now");
+                playing = Getter<bool>(director, "Playing");
+                slowAllowed = Getter<bool>(director, "SlowMotionAllowed");
+                multiplayer = Getter<bool>(Find("Session"), "MultiplayerRules");
+                groundY = (Func<Vector3, float>)Delegate.CreateDelegate(typeof(Func<Vector3, float>), Method(Find("TerrainTactics"), "GroundY"));
+            }
+
+            internal float Clock => clock();
+            internal bool Playing => playing();
+            internal bool Multiplayer => multiplayer();
+            internal bool Subtitles => ((ConfigEntry<bool>)subtitles.GetValue(null)).Value;
+            internal float GameSpeed => slowAllowed() ? Mathf.Clamp(((ConfigEntry<float>)slowMotion.GetValue(null)).Value, 0.05f, 1f) : 1f;
+            internal object CurrentPlan => currentPlan.GetValue(null);
+            internal object PrimedPlan => primedPlan.GetValue(null);
+            internal Camera PrewarmCamera => (Camera)prewarm.GetValue(null);
+            /// <summary>How far the squadron's theme has got; 0 when it isn't playing.</summary>
+            internal float ThemeTime => musicState.GetValue(null).ToString() == "Loop" ? Mathf.Max(0f, now() - (float)sectionStart.GetValue(null)) : 0f;
+
+            internal void SetShots(object plan, string kind) => planShots.SetValue(plan, Enum.Parse(shots, kind, true));
+
+            internal void SetTimes(object plan, float cut, float card, float end)
+            {
+                cutIn.SetValue(plan, cut);
+                cardAt.SetValue(plan, card);
+                total.SetValue(plan, (float)total.GetValue(plan) - (float)cameraEnd.GetValue(plan) + end);
+                cameraEnd.SetValue(plan, end);
+            }
+
+            internal string Folder(object encounter) => def.GetValue(encounter) is object squadron ? (string)folder.GetValue(squadron) : null;
+            internal string Name(object encounter) => (string)name.GetValue(encounter);
+            internal string Title(object encounter) => (string)title.GetValue(encounter);
+            internal string Designation(object encounter) => (string)designation.GetValue(encounter);
+            internal Texture2D Emblem(object encounter, float at) =>
+                emblem.GetValue(encounter) is object picture ? (Texture2D)frameAt.Invoke(picture, new object[] { at }) : null;
+            internal Color Colour(object encounter) => (Color)colourOf.Invoke(null, new[] { encounter });
+            internal bool FirstHunt(object encounter) =>
+                (int)met.GetValue(encounter) == 0 && supporting.GetValue(encounter) == null && mission.GetValue(encounter).ToString() == "Hunt";
+
+            /// <summary>Everyone still in the air, the leader first.</summary>
+            internal List<object> Flying(object encounter) => ((IEnumerable)members.GetValue(encounter)).Cast<object>()
+                .Where(member => (bool)alive.GetValue(member) && Jet(member) != null && !Jet(member).disabled)
+                .OrderByDescending(member => (bool)lead.GetValue(member)).ToList();
+
+            internal Aircraft Jet(object member) => (Aircraft)aircraft.GetValue(member);
+            internal string Callsign(object member) => (string)callsign.GetValue(member);
+            internal string PilotName(object member) => (string)pilotName.GetValue(member);
+            internal float GroundY(Vector3 at) => groundY(at);
+            internal void LineIsPlayed() => linePlayed.SetValue(null, true);
+
+            /// <summary>Says a line the way the mod does, with its recording if there is one. Returns how long it takes.</summary>
+            internal float Say(object encounter, string pilot, string text)
+            {
+                showLocal.Invoke(null, new[] { pilot, Colour(encounter), text, true, null, netId.GetValue(encounter) });
+                float recorded = (float)playingUntil.GetValue(null) - UnityEngine.Time.unscaledTime;
+                return recorded > 0.3f ? recorded : (float)readingTime.Invoke(null, new object[] { text });
+            }
+        }
+    }
+}

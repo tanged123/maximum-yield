@@ -163,6 +163,8 @@ static class Check
         AccessTools.Field(typeof(BaseUnityPlugin), "<Config>k__BackingField").SetValue(plugin, new ConfigFile(Path.GetFullPath("tiers.cfg"), false));
         AccessTools.Method(pluginType, "Awake").Invoke(plugin, null);
         Expect("all seven places in NO Aces High were found and patched", new Harmony("tanged123.acetiers").GetPatchedMethods().Count() == 7);
+        Expect("and the seven that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 7);
+        CheckIntros(pluginType.Assembly.GetType("AceTiers.IntroScript"));
 
         string[][] tiers = { new[] { "Fighter1", "F16XL", "RafaleM_AC8", "Su33_FlankerD", "JF17_Thunder" }, new[] { "Multirole1", "Su57_Felon" }, new[] { "X02S_StrikeWyvern", "CFA44_Nosferatu" } };
         for (int tier = 1; tier <= 3; tier++)
@@ -295,6 +297,45 @@ static class Check
         jets[0].disabled = true;
         prune.Invoke(null, new[] { flight });
         Expect("the mod does not report an ace that left as down", !lines.Any(line => line.Contains("Ace down")));
+    }
+
+    // An intro is only seen in the game, but a file that can't be read, a cut off the beat or a camera inside a jet shows here.
+    static void CheckIntros(Type script)
+    {
+        MethodInfo read = AccessTools.Method(script, "Read");
+        Func<string, string> refusal = json =>
+        {
+            try { read.Invoke(null, new object[] { json }); return null; }
+            catch (TargetInvocationException ex) when (ex.InnerException is FormatException) { return ex.InnerException.Message; }
+        };
+        const string shot = "{\"beats\": 4, \"from\": [0, 0, 2]}";
+        Func<string, string> file = more => "{\"beat\": 1, \"shots\": [" + shot + more + "}";
+        Expect("a simple intro is read", refusal(file("], \"card\": 1")) == null);
+        Expect("an intro needs shots", refusal("{\"beat\": 1, \"card\": 0}") == "it has no shots");
+        Expect("an intro can't go on for ever", refusal(file(string.Concat(Enumerable.Repeat("," + shot, 4)) + "], \"card\": 1")).Contains("more than 16"));
+        Expect("the squadron's card can be read", refusal(file("], \"card\": 2")).Contains("3 seconds before the end"));
+        Expect("only the mod's entrances", refusal(file("], \"card\": 1, \"entrance\": {\"kind\": \"loop\", \"at\": 1}")).Contains("loop"));
+        Expect("a line needs its pilot", refusal(file("], \"card\": 1, \"radio\": [{\"at\": 0, \"text\": \"Hello\"}]")).Contains("needs a pilot"));
+
+        int intros = 0;
+        foreach (string path in Directory.GetFiles("squadrons", "intro.json", SearchOption.AllDirectories))
+        {
+            string name = Path.GetFileName(Path.GetDirectoryName(path)), why = refusal(File.ReadAllText(path));
+            Expect(name + "'s intro can be read: " + why, why == null);
+            if (why != null) continue;
+            intros++;
+            object intro = read.Invoke(null, new object[] { File.ReadAllText(path) });
+            float beat = (float)Get(intro, "beat"), first = (float)Get(intro, "firstBeat");
+            for (float theme = 0f; theme < 5f; theme += 0.1f)
+            {
+                float cut = (float)AccessTools.Method(script, "CutIn").Invoke(intro, new object[] { theme }), beats = (theme + cut - first) / beat;
+                Expect(name + "'s intro starts on a beat, soon but not at once", cut >= 0.39f && cut <= beat + 0.41f && Mathf.Abs(beats - Mathf.Round(beats)) < 0.01f);
+            }
+            foreach (object shown in (IEnumerable)Get(intro, "Shots"))
+                foreach (string point in new[] { "From", "To" })
+                    Expect(name + "'s camera keeps out of the jets", Get(shown, "Pilot") == null || ((Vector3)Get(shown, point)).magnitude > 0.65f);
+        }
+        Console.WriteLine(intros + " squadrons have an intro of their own");
     }
 
     static List<object> Pilots(object flight) { return ((IEnumerable)Get(flight, "Members")).Cast<object>().ToList(); }

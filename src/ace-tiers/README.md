@@ -81,6 +81,36 @@ Six of them are copies of NO Aces High's own squadrons. The originals stay switc
 (`ExcludedSquadrons`). After an update of the mod, compare the copies with its new files. Pilots with weapons written
 in the file keep those; the others get theirs by the rules above.
 
+### Intros
+
+A squadron with an `intro.json` beside its `squadron.json` has an intro of its own: shots cut to the beat of its theme, its pilots by
+name, a radio line, and a card with its emblem. NO Aces High still decides when it is safe to show it, slows the game down, ends it when
+a missile comes and lets the player skip it. Everything in it is the real flight, seen by another camera.
+
+Without that file, in multiplayer, when a pilot it names is missing, or with "Own Intros" off, the squadron gets one of the mod's intros.
+
+| Entry | Meaning |
+| --- | --- |
+| `beat`, `firstBeat` | Seconds between the beats the shots are cut to, and where in `theme.ogg` the first one is |
+| `shots` | One after the other, at most 16 seconds together |
+| `card` | When the squadron's card comes. It needs three seconds. |
+| `radio` | `at`, `pilot`, `text`: lines of the squadron's script, so that they have a recording. They are left out when the squadron comes back or helps a friend. |
+| `entrance` | `kind` (`bombburst`, `peeloff` or `vertical`) and `at`: a manoeuvre of NO Aces High that the jets fly |
+
+All times are in beats. A shot has these entries:
+
+| Entry | Meaning |
+| --- | --- |
+| `beats` | How long it is |
+| `pilot` | Whom it follows. Without it: the whole flight. |
+| `name` | `true` shows the pilot's card |
+| `from`, `to` | Where the camera is at the start and at the end: right, up and ahead of the jet. 1 is the jet's length, or the radius of the flight. |
+| `look`, `lookTo` | What it looks at, counted the same way. Look below the jet to keep it above the card. |
+| `view`, `tilt` | Angle of view and roll in degrees, at the start and at the end |
+| `stays` | `true`: the camera stands in the air and the jet flies past, closest halfway through |
+
+The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), under the SIL Open Font License (`fonts/OFL-ArchivoBlack.txt`).
+
 ### Music
 
 NO Aces High plays three files from a squadron's `music` folder: `intro.ogg` when it is called in, `theme.ogg` in a loop during the fight
@@ -124,4 +154,4 @@ dotnet run --project src/ace-tiers/check/rules
 aircraft, stations and weapons too.
 
 `check/game/run.sh <game folder>` runs the built plugin against the installed NO Aces High, with Unity replaced by
-stand-ins, lets the mod itself decide whether an attacker leaves, and has it read our squadron files. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.
+stand-ins, lets the mod itself decide whether an attacker leaves, and has it read our squadron files and intros. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.

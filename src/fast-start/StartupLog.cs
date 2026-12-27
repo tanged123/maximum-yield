@@ -142,6 +142,7 @@ namespace FastStart
                 catch (Exception ex) { Patcher.Log.LogWarning($"closing the game: not sped up. {ex.GetType().Name}: {ex.Message}"); }
                 BuildOnce.Finish();
                 Patcher.Install("the F-4E's weapons", PhantomWeapons.Install);
+                Patcher.Install("the Poeing planes' models", ModelReader.Install);
                 PatchTimes.Report();
             }
 

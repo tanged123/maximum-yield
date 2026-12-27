@@ -5,7 +5,7 @@
     <RootNamespace>FastStart</RootNamespace>
     <LangVersion>latest</LangVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <Version>1.8.0</Version>
+    <Version>1.9.0</Version>
     <DebugType>none</DebugType>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Override with -p:GameDir=... ; must end with a slash. -->

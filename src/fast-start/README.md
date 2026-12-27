@@ -15,6 +15,7 @@ seconds to the main menu without it, 85 with it, and 69 with [Lean Memory](../le
 | `SongStreams` | Aircraft mods load their takeoff songs whole, and Unity unpacks each at once: about 4 s and 0.6 GB for 17 songs. Streamed, they stay packed in memory and are unpacked while they play |
 | `BuildOnce` | Harmony builds a patched game method anew for every mod that patches it; further plain prefixes and postfixes now wait, and each method is built once more when the last mod has loaded. Patches that might not fit, and all other kinds, are still built at once, so a mod gets the same errors as before |
 | `PhantomWeapons` | The F-4E Phantom searches all weapons of all mods for those it can carry, and works the same answers out again for every pylon and loadout: about 2.6 s. Now once per search |
+| `ModelReader` | The Poeing pack reads its three planes' models number by number through the DLL's file stream: about 1.5 s of every start. Now straight from memory, 0.25 s |
 | `QuickExit` | When the game closes, mods take their Harmony patches out one by one, and each time the patched method is built anew; the process is ending, so the patches now stay in |
 
 `SongStreams` can only be proven in the running game. The first start streams one song, plays it unheard in the menu

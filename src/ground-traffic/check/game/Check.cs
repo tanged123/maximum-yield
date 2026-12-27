@@ -105,7 +105,11 @@ internal static class Check
         That(Clock(20f, 10f) == 2.5f, "the clock of a helicopter pilot waits while the rotor speeds up");
         That(Clock(20f, 95f) == 20f, "and runs once it has its speed");
         That(Clock(1f, 10f) == 1f, "the first two seconds are left alone");
+        That(!ChecksForCrash(0f, 0f, 5f), "an aircraft that has just appeared on the ground isn't a wreck");
+        That(ChecksForCrash(0f, 0f, 31f), "after half a minute it is");
+        That(ChecksForCrash(50f, 0f, 5f) && ChecksForCrash(0f, 20f, 5f), "one in the air or on the move is looked at as before");
         Plugin.Configure(false, true);
+        That(ChecksForCrash(0f, 0f, 5f), "switched off, so is every other");
         That(Clock(20f, 10f) == 20f, "switched off, the clock is the game's");
         Plugin.Configure(true, true);
 
@@ -137,6 +141,17 @@ internal static class Check
         var pilot = New<Pilot>();
         pilot.flightInfo = new Pilot.FlightInfo();
         return !(bool)AccessTools.Method(typeof(Patches), "BeforeHelicopterDamage").Invoke(null, new object[] { damage, aircraft, pilot });
+    }
+
+    /// <summary>Whether the game still looks for a wreck this long after the aircraft appeared. The clock stands at zero here.</summary>
+    private static bool ChecksForCrash(float height, float speed, float age)
+    {
+        var aircraft = New<Aircraft>();
+        aircraft.radarAlt = height;
+        aircraft.speed = speed;
+        var pilot = New<Pilot>();
+        pilot.flightInfo = new Pilot.FlightInfo { spawnTime = -age };
+        return (bool)AccessTools.Method(typeof(Patches), "BeforeCrashCheck").Invoke(null, new object[] { aircraft, pilot });
     }
 
     /// <summary>What a helicopter pilot's clock shows after the patch, with the rotor at this percentage of its top speed.</summary>

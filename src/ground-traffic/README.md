@@ -36,6 +36,9 @@ AI commander on each side, four of them get in each other's way:
 - **Time for heavy rotors.** In the game a helicopter pilot leaves after 30 seconds on the ground. The VL-85's rotors take
   most of that to speed up, so none ever lifted off. Now the 30 seconds start when the rotor has its speed, or after two
   minutes at the latest.
+- **Time for the hangar doors.** A rocket sled throws the FQ-102 Hydra into the air, so its pilot starts out in combat. In
+  combat the game takes any aircraft that stands on the ground for a wreck. Its pilot left within five seconds, before the
+  doors were open and the sled could fire. Now nobody does that in the first 30 seconds.
 
 Players are never held or moved, but computer-flown aircraft see them and wait for them. On ships' decks only `HasRoom`
 applies (below); the game directs the traffic there.

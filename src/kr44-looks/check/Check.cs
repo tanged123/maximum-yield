@@ -6,9 +6,12 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.Serialization;
+using System.Threading;
 using BepInEx.Logging;
 using HarmonyLib;
 using Kr44Looks;
+using MaximumYield.Shared;
 using UnityEngine;
 using Plugin = Kr44Looks.Plugin;
 
@@ -40,7 +43,7 @@ internal static class Check
     private static void Files(string folder)
     {
         for (int sheet = Paint.First; sheet <= Paint.Last; sheet++)
-            foreach (string kind in Paint.Liveries.Concat(new[] { "relief", "gloss" }))
+            foreach (string kind in Liveries.Names.Concat(new[] { "relief", "gloss" }))
             {
                 (TextureFormat format, int size, byte[] pixels) = Paint.Read(PackedFile.Take(Path.Combine(folder, kind + "_" + sheet + ".bin")));
                 int expected = 0;
@@ -74,16 +77,16 @@ internal static class Check
         Plugin.Log = new ManualLogSource("check");
         Plugin.Log.LogEvent += (_, e) =>
         {
-            Console.WriteLine("      " + e.Level + ": " + e.Data);
+            Console.WriteLine("      " + e.Level + ": " + e.Data.ToString().Split('\n')[0]);
             if (e.Level == LogLevel.Warning) warnings.Add(e.Data.ToString());
         };
         var harmony = new Harmony("check");
-        Paint.Install(harmony, folder);
+        Liveries.Install(harmony, folder);
         Shapes.Install(harmony, folder);
         object model = Activator.CreateInstance(type);
         Transform after = Prototype(model);
         Shapes.Change(after);
-        Paint.Change(model);
+        Paint.Change(model, folder);
         MeshFilter[] filters = after.GetComponentsInChildren<MeshFilter>(true);
         That(filters.Length == parts + 1, $"{parts} parts as before, and the floor under the windshield");
         That(filters.All(f => !Fake.Destroyed.Contains(f.sharedMesh)), "no part has lost its shape");
@@ -96,10 +99,7 @@ internal static class Check
         That(ours.Length >= 5 && ours.All(m => slots.All(s => m.GetTexture(s).name.StartsWith("KR-44 Looks"))), $"our paint on {ours.Length} materials");
         That(ours.All(m => Fake.Get<bool>(m.GetTexture("_BumpMap"), "linear") && !Fake.Get<bool>(m.GetTexture("_BaseMap"), "linear")), "colours as colours, relief as numbers");
 
-        MethodInfo load = AccessTools.Method(mod.GetType("Pala144.Paint"), "Load");
-        foreach (int index in new[] { 1, 2 })
-            That(Enumerable.Range(1001, 5).All(sheet => ((Texture2D)load.Invoke(null, new object[] { index, sheet })).name == $"KR-44 Looks {Paint.Liveries[index]}_{sheet}"), "our colours for " + Paint.Liveries[index]);
-        That(!((Texture2D)load.Invoke(null, new object[] { 1, 1007 })).name.StartsWith("KR-44 Looks"), "the doors keep the mod's");
+        Worn(mod, model, worn, folder);
 
         Damage(mod.GetType("Pala144.Fracture"), after);
         Muzzle(mod);
@@ -117,6 +117,69 @@ internal static class Check
         That(refused && theirs.Select(f => f.sharedMesh).SequenceEqual(shapesBefore), "another version of the mod keeps all of its own shapes");
         That(warnings.Count == 0, "no warnings");
     }
+
+    /// <summary>Has the mod make its other liveries, once with our files and once with a folder that lacks them.</summary>
+    private static void Worn(Assembly mod, object model, Material[] worn, string folder)
+    {
+        var fakes = new Harmony("fakes");
+        fakes.Patch(AccessTools.Method(typeof(PackedPicture), "Create"), new HarmonyMethod(typeof(Check), nameof(Create)));
+        fakes.Patch(AccessTools.Method(typeof(PackedPicture), "Write"), new HarmonyMethod(typeof(Check), nameof(Write)));
+        fakes.Patch(AccessTools.Method(typeof(PackedPicture), "HandOver"), new HarmonyMethod(typeof(Check), nameof(Skip)));
+        fakes.Patch(AccessTools.Method(AccessTools.Inner(typeof(Liveries), "Loader"), "Create"), new HarmonyMethod(typeof(Check), nameof(Skip)));
+
+        Type type = mod.GetType("Pala144.Paint");
+        object paint = FormatterServices.GetUninitializedObject(type);
+        FieldInfo made = AccessTools.Field(type, "cache");
+        made.SetValue(paint, AccessTools.Field(model.GetType(), "paintCache").GetValue(model));
+        MethodInfo resolve = AccessTools.Method(type, "Resolve");
+        Material[] sheets = Enumerable.Range(Paint.First, 5).Select(s => worn.First(m => m.name.StartsWith("144 " + s))).ToArray();
+        Func<int, Material[]> wear = index => sheets.Select(m => (Material)resolve.Invoke(paint, new object[] { m, index })).ToArray();
+        Func<Material, string> picture = m => m.GetTexture("_BaseMap").name;
+
+        foreach (int index in new[] { 1, 2 })
+        {
+            Material[] livery = wear(index);
+            That(livery.Select(picture).SequenceEqual(sheets.Select(picture)), Liveries.Names[index] + " starts with the first livery's colours");
+            That(wear(index).SequenceEqual(livery), "a second aircraft shares its materials");
+            int steps = Finish();
+            That(steps == 10, $"its five sheets take ten steps, one a frame ({steps})");
+            That(Enumerable.Range(0, 5).All(i => picture(livery[i]) == $"KR-44 Looks {Liveries.Names[index]}_{Paint.First + i}"), "and then show our colours");
+            wear(index);
+            That(!Liveries.Continue(), "the next aircraft has nothing to wait for");
+        }
+        That(sheets.Select(picture).All(n => n.StartsWith("KR-44 Looks original")), "the first livery keeps its own");
+        var doors = new Material(sheets[0]) { name = "144 1007 doors" };
+        That(picture((Material)resolve.Invoke(paint, new object[] { doors, 1 })) == "KR44.Breakwater.Color.1007.png" && !Liveries.Continue(), "the doors get the mod's");
+
+        AccessTools.Field(typeof(Liveries), "folder").SetValue(null, "nowhere");
+        made.SetValue(paint, new[] { new Dictionary<Material, Material>(), new Dictionary<Material, Material>() });
+        Material[] without = wear(1);
+        Finish();
+        That(without.Select(picture).All(n => n.StartsWith("KR44.Breakwater.Color.")) && warnings.Count == 5, "without our files the livery gets the mod's colours, and the log says so");
+        warnings.Clear();
+        AccessTools.Field(typeof(Liveries), "folder").SetValue(null, folder);
+    }
+
+    private static int Finish()
+    {
+        FieldInfo waiting = AccessTools.Field(typeof(Liveries), "waiting");
+        int steps = 0;
+        for (int i = 0; i < 6000; i++, Thread.Sleep(5))
+        {
+            if (((IEnumerable<object>)waiting.GetValue(null)).Any(w => ((PackedPicture)AccessTools.Field(w.GetType(), "Picture").GetValue(w)).Waiting)) steps++;
+            if (!Liveries.Continue()) return steps;
+        }
+        return -1;
+    }
+
+    private static bool Create(ref Texture2D ___texture, string ___name)
+    {
+        ___texture = Fake.New<Texture2D>();
+        ___texture.name = ___name;
+        return false;
+    }
+    private static bool Write() { return false; }
+    private static bool Skip() { return false; }
 
     private static Transform Prototype(object model) => ((GameObject)AccessTools.Field(model.GetType(), "Prototype").GetValue(model)).transform;
 

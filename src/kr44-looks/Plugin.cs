@@ -9,7 +9,7 @@ using UnityEngine;
 namespace Kr44Looks;
 
 /// <summary>A slimmer nose, a rounder hull and sharper paint for the KR-44 Revenant. The mod's files are not touched.</summary>
-[BepInPlugin(Guid, "KR-44 Looks", "1.0.0")]
+[BepInPlugin(Guid, "KR-44 Looks", "1.0.1")]
 [BepInDependency(Mod, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -18,6 +18,7 @@ public sealed class Plugin : BaseUnityPlugin
 
     internal static ManualLogSource Log;
     internal static ConfigEntry<bool> NewShapes, NewPaint;
+    private static string folder;
 
     private void Awake()
     {
@@ -28,11 +29,11 @@ public sealed class Plugin : BaseUnityPlugin
         if (model == null || !NewShapes.Value && !NewPaint.Value) return;
         try
         {
-            string folder = Path.GetDirectoryName(Info.Location);
+            folder = Path.GetDirectoryName(Info.Location);
             PackedFile.Prepare(folder, NewShapes.Value, NewPaint.Value);
             var harmony = new Harmony(Guid);
             harmony.Patch(AccessTools.Constructor(model), postfix: new HarmonyMethod(typeof(Plugin), nameof(AfterModel)));
-            if (NewPaint.Value) Paint.Install(harmony, folder);
+            if (NewPaint.Value) Liveries.Install(harmony, folder);
             if (NewShapes.Value) Shapes.Install(harmony, folder);
         }
         catch (Exception problem)
@@ -45,7 +46,7 @@ public sealed class Plugin : BaseUnityPlugin
     private static void AfterModel(object __instance)
     {
         if (NewShapes.Value) Try("shapes", () => Shapes.Change(Traverse.Create(__instance).Field<GameObject>("Prototype").Value.transform));
-        if (NewPaint.Value) Try("paint", () => Paint.Change(__instance));
+        if (NewPaint.Value) Try("paint", () => Paint.Change(__instance, folder));
     }
 
     private static void Try(string part, Func<string> change)

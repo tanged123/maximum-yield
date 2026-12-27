@@ -144,14 +144,14 @@ def build():
     story.say("Say warning", "The fleet is ten minutes out, and that gun is still standing.")
     story.wait("Fleet arrives", TIME_LIMIT, ["Say late", "Primeva wins"], side=PRIMEVA)
     story.say("Say late", "The fleet is turning back under fire. We were too slow.")
-    story.end("Primeva wins")
+    story.end("Primeva wins", 10)
     story.stop("End hunt", "Strait", "Warning", "Fleet arrives")
     story.say("Say battery", pick(GUNMAGEDDON, "Stonehenge", "The railgun")
               + " is burning! Signal the fleet: the strait is open.")
 
     # The aces.
     story.start("Start pause", "Pause")
-    story.wait("Pause", 12, ["Spawn aces", "Say aces", "Fight aces"])
+    story.wait("Pause", 22, ["Spawn aces", "Say aces", "Fight aces"])
     story.fly("Spawn aces", PRIMEVA, ACES)
     story.say("Say aces", "Three contacts from the west, very fast. An ADF-01 and two XFA-27s. They are here for you.")
     story.start("Fight aces", "Aces", "Aces limit")
@@ -160,7 +160,7 @@ def build():
     story.wait("Aces limit", ACES_LIMIT, after_aces)
     story.stop("End aces", "Aces", "Aces limit")
     story.say("Say won", "The sky is ours and the fleet is through. They will tell stories about this one.")
-    story.end("Boscali wins")
+    story.end("Boscali wins", 16)
 
     view = {"Position": vec(70800, 300, 27200), "Rotation": parts.heading(200)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at.

@@ -22,12 +22,14 @@ GitHub runs these on every pull request. They need Python 3 and the .NET SDK, bu
 python3 tests/check_public.py
 python3 pack/tests/test_record.py
 python3 tests/check_mission.py
+python3 tests/check_story.py
 python3 tools/pack-guide/build.py --check
 python3 src/ace-tiers/check/squadrons.py
 dotnet run --project src/ace-tiers/check/rules
 dotnet run --project src/airfield-limits/check/rules
 dotnet run --project src/ground-traffic/check/sim
 dotnet run --project src/vanilla-markers/check/rules
+dotnet run --project src/radio-director/check/rules missions
 dotnet run --project src/f15-eagle/check
 dotnet run --project src/black-widow/check
 dotnet run --project src/courier-fixes/check/gear

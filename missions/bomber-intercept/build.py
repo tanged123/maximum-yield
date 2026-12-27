@@ -101,7 +101,7 @@ def build():
     story.start("Begin", "Brief 1", "Brief 2", "Patrol", "Patrol trigger", "Burn the depot")
     story.lose("Burn the depot", "Burn the depot", vital, LOST_AT, ["Say lost", "Raid wins"])
     story.say("Say lost", "The depot is gone. All aircraft, return to base.")
-    story.end("Raid wins")
+    story.end("Raid wins", 10)
     story.wait("Brief 1", 4, ["Say brief 1"])
     story.say("Say brief 1", "Primeva bombers are fuelling on the west coast. They want our depot on this island.")
     story.wait("Brief 2", 14, ["Say brief 2"])
@@ -153,7 +153,7 @@ def build():
     story.wait("Boss limit", BOSS_LIMIT, after_boss)
     story.stop("End boss", "Boss", "Boss limit", "Burn the depot")
     story.say("Say won", "The sky is clear and the depot still stands. Outstanding work.")
-    story.end("Depot holds")
+    story.end("Depot holds", 18)
 
     view = {"Position": vec(76800, 420, -31800), "Rotation": parts.heading(-60)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at.

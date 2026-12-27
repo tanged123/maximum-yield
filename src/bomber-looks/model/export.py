@@ -11,23 +11,10 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(1, os.path.join(os.environ.get('PACK_SOURCE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')), 'courier-fixes/model'))
-import etcpak
 import moved
 import pack
 
 WORK = os.environ.get('LOOKS_WORK', '/work')
-
-
-def colour(image):
-    """As pack.texture does, but BC7: the simpler format gives pale paint pink and blue patches."""
-    data, w = b'', image.width
-    image = image.transpose(Image.FLIP_TOP_BOTTOM)
-    while w >= 1:
-        a = np.asarray(image if w == image.width else image.resize((w, w), Image.BOX))
-        a = a if w >= 4 else np.tile(a[:1, :1], (4, 4, 1))
-        data += etcpak.compress_bc7(np.ascontiguousarray(a).tobytes(), max(w, 4), max(w, 4), None)
-        w //= 2
-    return struct.pack('<BHI', 7, image.width, len(data)) + data
 
 
 def moving(moves):
@@ -97,7 +84,7 @@ def main(out, names):
         elif what == 'gloss':
             data = pack.texture(Image.open(new + 'm.png').convert('RGBA'), 3)
         else:
-            data = colour(Image.open(f'{new}{what}.png').convert('RGBA'))
+            data = pack.colour(Image.open(f'{new}{what}.png').convert('RGBA'))
         print(name, end=' ')
         pack.write(os.path.join(out, name + '.bin'), data)
 

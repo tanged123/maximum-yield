@@ -17,7 +17,7 @@ namespace TankPack;
 /// Adds thirteen ground vehicles: real tanks and launchers, and some of our own design. Each is made in memory from one of
 /// the game's when it starts, with our shapes and paint. Some carry weapons of other mods; without its mod, such a vehicle is left out.
 /// </summary>
-[BepInPlugin(Guid, "Tank Pack", "1.0.1")]
+[BepInPlugin(Guid, "Tank Pack", "1.0.2")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal const string Guid = "tanged123.tankpack";
@@ -28,6 +28,8 @@ public sealed class Plugin : BaseUnityPlugin
     internal const int ScenesBeforeWarning = 8;
 
     internal static ManualLogSource Log;
+    /// <summary>The game's unit list. Encyclopedia.i is still empty while the game is loading it, so this keeps the one the game hands over.</summary>
+    internal static Encyclopedia Book;
 
     private static readonly List<Build> Built = new List<Build>();
     private static readonly List<Vehicle> Waiting = new List<Vehicle>(Vehicle.All);
@@ -54,15 +56,26 @@ public sealed class Plugin : BaseUnityPlugin
 
     private static void ListLoaded(Encyclopedia __instance)
     {
-        // The game can load its list again. Ours are then still in it, or have to be entered again.
-        foreach (Build build in Built) Enter(__instance, build);
-        BuildWaiting(__instance);
+        Book = __instance;
+        Safely(() =>
+        {
+            // The game can load its list again. Ours are then still in it, or have to be entered again.
+            foreach (Build build in Built) Enter(Book, build);
+            BuildWaiting(Book);
+        });
+    }
+
+    /// <summary>The game is in the middle of loading when it calls us. An error that got out would stop it before the menu.</summary>
+    internal static void Safely(Action work)
+    {
+        try { work(); }
+        catch (Exception ex) { Log.LogError($"Stopped, so some vehicles may be missing: {ex}"); }
     }
 
     private static void SceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (Waiting.Count == 0 || Encyclopedia.Lookup == null || Encyclopedia.Lookup.Count == 0) return;
-        BuildWaiting(Encyclopedia.i);
+        if (Waiting.Count == 0 || Book == null) return;
+        Safely(() => BuildWaiting(Book));
         if (++scenes != ScenesBeforeWarning) return;
         foreach (Vehicle vehicle in Waiting) Log.LogWarning($"No {vehicle.Name} so far: no mod has its weapon, {vehicle.Borrows}.");
     }

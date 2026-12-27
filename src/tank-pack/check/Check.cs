@@ -21,6 +21,7 @@ internal static class Check
     {
         Fields();
         Hooks();
+        Loading();
         Table();
         foreach (TankPack.Vehicle vehicle in TankPack.Vehicle.All)
             foreach (string name in vehicle.Files) Fits(vehicle, name, Path.Combine(args[0], name + ".tank"));
@@ -55,6 +56,27 @@ internal static class Check
         Plugin.Hook(new Harmony("check"));
         foreach (MethodInfo hooked in new[] { AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), AccessTools.DeclaredMethod(typeof(Turret), "AssessTargetPriority") })
             That(Harmony.GetPatchInfo(hooked)?.Owners.Contains("check") == true, $"{hooked.DeclaringType.Name}.{hooked.Name} is hooked");
+    }
+
+    /// <summary>The game calls the plugin while its list is still loading: Encyclopedia.i gives nothing then, as it does here.</summary>
+    private static void Loading()
+    {
+        var book = (Encyclopedia)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(Encyclopedia));
+        book.missiles = new List<MissileDefinition>();
+        AccessTools.Field(typeof(Encyclopedia), "Lookup").SetValue(null, new Dictionary<string, UnitDefinition>());
+        Plugin.Book = book;
+        string wrong = null;
+        try { AccessTools.Method(typeof(Build), "FindMissile").Invoke(null, new object[] { "none" }); }
+        catch (TargetInvocationException ex) { wrong = ex.InnerException.Message; }
+        That(wrong == null, "a missile is looked for while the game's list still loads" + (wrong == null ? "" : ": " + wrong));
+
+        // Nothing in this list is filled, so entering vehicles in it goes wrong. That may not reach the game.
+        Plugin.Log = new BepInEx.Logging.ManualLogSource("check");
+        int errors = 0;
+        Plugin.Log.LogEvent += (sender, line) => errors++;
+        try { AccessTools.Method(typeof(Plugin), "ListLoaded").Invoke(null, new object[] { book }); }
+        catch (TargetInvocationException ex) { wrong = ex.InnerException.Message; }
+        That(wrong == null && errors == 1, "an error in the plugin goes in the log and doesn't stop the game from loading");
     }
 
     private static void Table()

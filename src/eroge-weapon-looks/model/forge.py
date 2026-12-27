@@ -4,6 +4,7 @@ Axes are Unity's: x right, y up, z forward. Lengths are metres; heights of the r
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from scipy.interpolate import PchipInterpolator
 
 SS = 2  # the paint is drawn at twice the size of the sheet and then halved
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -54,6 +55,14 @@ def circle(z, r, y=0.0, x=0.0, k=6):
 def box(z, w, top, bot, r, x=0.0, k=2):
     """A rounded box, w is half its width; r one radius or four: belly left, top left, top right, belly right."""
     return z, [(x - w, bot), (x - w, top), (x + w, top), (x + w, bot)], r, k
+
+
+def fine(stations, n=3):
+    """the same shape with n times as many cross-sections, on smooth curves, so that no corner shows in the outline"""
+    z = np.array([q[0] for q in stations], float)
+    at = np.unique(np.concatenate([np.linspace(a, b, n + 1) for a, b in zip(z, z[1:])]))[::-1]
+    curve = lambda k: PchipInterpolator(z[::-1], np.array([q[k] for q in stations], float)[::-1])(at)
+    return [(float(a), c.tolist(), r.tolist(), stations[0][3]) for a, c, r in zip(at, curve(1), curve(2))]
 
 
 class Island:
@@ -346,9 +355,22 @@ def noise(shape, cell, seed):
     return np.asarray(im.resize((w, h), Image.BICUBIC), "f4") / 127.5 - 1
 
 
+# How much shows on a stealthy skin: enough to look built, and never a bolt. The owner picked this level between a bare and a busy one.
+LINE = 0.48  # how much darker a joint is
+GROOVE = 0.70  # its depth
+TAPE = 0.075  # how much lighter the strip of absorbent tape along it is
+TONE = 1.6  # how far the sections of the body differ
+WEAR = 0.70  # soft streaks and dust
+
+
+def teeth(a, n):
+    """a saw, 0 to 1, with n teeth on every unit of a"""
+    return np.abs((a * n) % 1 * 2 - 1)
+
+
 class Canvas:
-    """One piece of the sheet, with the words to paint it. With stealth=True, for low-observable shapes, the same words give a smooth
-    skin: seams and hatches a little darker than the paint, and no bolts, relief, dirt or bare metal. Otherwise the age decides:
+    """One piece of the sheet, with the words to paint it. With stealth=True, for low-observable shapes, the same words give a skin
+    without bolts, with the detail that LINE to WEAR set. Otherwise the age decides:
     "old" (Cold War) is bolted and worn, "modern" has bolts only at the seams and half the wear,
     "new" has faint seams, no bolts and hardly any wear."""
 
@@ -408,11 +430,15 @@ class Canvas:
     def band(s, z, w=0.05, col=YELLOW, only=None):
         s.zone(z - w / 2, z + w / 2, col, 0.5, only=only)
 
-    def seam(s, z, bolts=0, side=1, w=0.0035, depth=0.8, only=None):
+    def seam(s, z, bolts=0, side=1, w=0.0035, depth=0.8, only=None, saw=0, amp=0.03):
+        """a joint around the body; saw: its number of teeth, for stealthy skins"""
         o = 1 if only is None else only
+        if saw:
+            z = z + amp * (teeth(s.A / s.A.max(0).clip(1e-6), saw) - 0.5)
         m = s.aa(np.abs(s.Z - z) - max(w, s.px * 0.8) / 2) * o
         if s.stealth:
-            s.faint(m)
+            s.joint(np.abs(s.Z - z), 0.018, o)
+            s.dirt += np.exp(-np.clip(z - s.Z, 0, 9) / 0.10) * (s.Z < z) * 0.5 * o  # the airflow draws it backwards
             return
         s.put(m, [v * 0.35 for v in (0.3, 0.3, 0.3)], 0.8 * s.line, ht=-depth * s.line)
         s.dirt += np.exp(-np.abs(s.Z - z) / 0.02) * 0.5 * o
@@ -423,10 +449,64 @@ class Canvas:
             a = (s.A / L.clip(1e-6) * n) % 1 - 0.5
             s.bolt(np.hypot(a * L / n, s.Z - (z + side * 0.018)), o)
 
-    def faint(s, m, at=None):
-        """a joint in a smooth skin"""
+    def joint(s, d, tape=0.0, only=1, at=None):
+        """a joint in a stealthy skin, d metres away: a thin groove, with a strip of lighter tape on both sides"""
         q = at or (slice(None), slice(None))
-        s.c[q] *= 1 - 0.10 * m[..., None]
+        if tape:
+            m = s.aa(d - tape) * only
+            s.c[q] *= (1 + TAPE * m)[..., None]
+            s.sm[q] -= 0.05 * m
+            s.c[q] *= (1 - 0.35 * LINE * s.aa(np.abs(d - tape) - 0.5 * s.px) * only)[..., None]
+        m = s.aa(d - max(0.003, s.px * 0.8) / 2) * only
+        s.c[q] *= (1 - LINE * m)[..., None]
+        s.ht[q] -= GROOVE * m
+
+    def section(s, z0, z1, k, only=None):
+        """a part of a stealthy body whose skin is k lighter (or darker) than the rest"""
+        m = s.aa(np.maximum(s.Z - max(z0, z1), min(z0, z1) - s.Z)) * (1 if only is None else only)
+        s.c *= (1 + k * TONE * m)[..., None]
+        s.sm += k * 0.6 * TONE * m
+
+    def hatch(s, z, ang, w, h, n=1, amp=0.028, tone=0.03):
+        """a flush hatch in a stealthy skin, with n teeth on its front and rear ends"""
+        t = s.at(z, ang, w + 0.08, h + 0.08)
+        if t is None:
+            return
+        q, dx, dy = t
+        d = np.maximum((np.abs(dx) - w / 2 + amp * teeth(dy / h + 0.5, n)) * 0.8, np.abs(dy) - h / 2)
+        s.c[q] *= (1 + tone * TONE * s.aa(d))[..., None]
+        s.sm[q] += 0.03 * s.aa(d)
+        s.joint(np.abs(d), 0.010, 1, q)
+        s.dirt[q] += np.exp(-np.abs(d) / 0.015) * 0.3
+
+    def window(s, z, ang, w, h, col=(0.075, 0.08, 0.095)):
+        """a sensor behind dark glass, or a flat aerial"""
+        t = s.at(z, ang, w + 0.06, h + 0.06)
+        if t is None:
+            return
+        q, dx, dy = t
+        d = s.rbox(dx, dy, w, h, 0.4 * h)
+        s.joint(np.abs(d - 0.012), 0, 1, q)
+        s.put(s.aa(d), col, 0.92, 0.72, at=q)
+
+    def slot(s, z, ang, w=0.11, h=0.022):
+        """a narrow dark aerial, flush with the skin"""
+        t = s.at(z, ang, w + 0.05, h + 0.05)
+        if t is not None:
+            q, dx, dy = t
+            d = np.maximum((np.abs(dx) + np.abs(dy) - w / 2) * 0.7, np.abs(dy) - h / 2)
+            s.put(s.aa(d - 0.004), [v * 0.7 for v in s.c.reshape(-1, 3).mean(0)], 0.8, at=q)
+            s.put(s.aa(d), (0.07, 0.072, 0.08), 0.95, 0.65, at=q, ht=-0.8)
+
+    def mark(s, z, ang, kind, col=None):
+        """a small, pale technical marking"""
+        col = col or [v * 0.62 for v in s.c.reshape(-1, 3).mean(0)]
+        if kind == "label":
+            s.label(z, ang, 0.034, 0.021, [v * 1.7 for v in s.c.reshape(-1, 3).mean(0)])
+        elif kind == "box":
+            s.crossbox(z, ang, 0.030, col)
+        else:
+            s.arrow(z, ang, 0.034, col)
 
     def bolt(s, d, o=1, r=0.0045):
         r = max(r, s.px * 1.6)
@@ -472,7 +552,7 @@ class Canvas:
         if col is not None:
             s.put(s.aa(d), col, 1, at=q)
         if s.stealth:
-            s.faint(s.aa(np.abs(d) - lw / 2), q)
+            s.joint(np.abs(d), 0, 1, q)
         elif style == "cut":
             s.put(s.aa(np.abs(d) - lw / 2), (0.1, 0.1, 0.105), 0.75 * s.line, at=q, ht=-0.8 * s.line)
             s.dirt[q] += np.exp(-np.abs(d) / 0.012) * 0.35
@@ -642,7 +722,7 @@ class Canvas:
         L = abs(z1 - z0)
         i = np.abs(dx) < L / 2
         if s.stealth:
-            s.faint(s.aa(np.abs(dy) - max(0.003, s.px * 0.9) / 2) * i, q)
+            s.joint(np.abs(dy), 0.014, i, q)
             return
         s.put(s.aa(np.abs(dy) - max(0.003, s.px * 0.9) / 2) * i, (0.1, 0.1, 0.105), 0.75 * s.line, at=q, ht=-depth * s.line)
         s.dirt[q] += np.exp(-np.abs(dy) / 0.012) * 0.3 * i
@@ -652,7 +732,7 @@ class Canvas:
 
     def finish(s, wear=1.0, grime=1.0, tone=1.0, chip=(0.60, 0.60, 0.58)):
         if s.stealth:
-            wear, grime, tone = 0, 0, 0.4 * tone
+            wear, grime, tone = 0, 0.55 * WEAR, (0.4 + 0.6 * WEAR) * tone
         else:
             k = {"old": 1, "modern": 0.5, "new": 0.2}[s.age]
             wear, grime, tone = wear * k, grime * k, tone * (0.4 + 0.6 * k)
@@ -665,7 +745,7 @@ class Canvas:
             + 0.2 * noise(sh, (0.008 * p, 0.02 * p), S + 2)
         )
         fine = noise(sh, (2.2, 2.2), S + 3)
-        st = 0 if s.stealth else noise(sh, (0.012 * p, 0.5 * p), S + 4)
+        st = noise(sh, (0.012 * p, 0.5 * p), S + 4) * (WEAR if s.stealth else 1)
         s.c *= (1 + tone * (0.055 * n + 0.018 * fine + 0.03 * st))[..., None]
         s.sm += 0.05 * n + 0.03 * st - 0.02 * fine
         g = np.clip(s.dirt, 0, 1) * (0.5 + 0.5 * np.clip(0.5 + noise(sh, (0.02 * p, 0.05 * p), S + 5), 0, 1)) * 0.42 * grime
@@ -707,7 +787,11 @@ class Canvas:
             if not s.stealth:
                 s.put(m, (0.12, 0.12, 0.12), 0.55 * s.line, ht=-0.4 * s.line)
             elif j == 2:  # only the hinge
-                s.faint(m)
+                s.joint(np.abs(s.Z - z), 0)
+        if s.stealth:  # absorbent edges
+            e = s.aa(d - 0.022)
+            s.c *= (1 - 0.10 * TONE * e)[..., None]
+            s.joint(np.abs(d - 0.022), 0, 0.6)
         if lead:
             s.put(s.aa(s.Z * 0 + np.interp(r[:, 0], sp[:, 0], zs[:, 1])[:, None] - s.Z), lead, 1, 0.5)
         s.dirt += np.exp(-(r - r.min()) / 0.02) * 0.8

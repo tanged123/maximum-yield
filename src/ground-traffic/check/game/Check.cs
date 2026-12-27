@@ -41,7 +41,7 @@ internal static class Check
     {
         Plugin.Configure(true, true);
         Patches.Install(new Harmony("check"));
-        foreach (string type in new[] { "Tower", "TaxiRoute", "HangarExit", "TakeoffPitch" })
+        foreach (string type in new[] { "Tower", "TaxiRoute", "HangarExit", "TakeoffPitch", "TakeoffRecorder" })
             RuntimeHelpers.RunClassConstructor(typeof(Plugin).Assembly.GetType("GroundTraffic." + type).TypeHandle);
         That(true, "every method and field of the game that the plugin uses is there");
 
@@ -135,6 +135,9 @@ internal static class Check
         That(TakeoffPitch.Pitch(-1f, 5f, 0f, onRunway) > -1f, "near the limit less");
         That(TakeoffPitch.Pitch(-1f, 5f, 10f, onRunway) > 0f, "and pushes if the nose rises fast");
         That(TakeoffPitch.Pitch(0.5f, 0f, 0f, onRunway) == 0.5f, "a pilot who pushes is left alone");
+        That(!TakeoffPitch.MayPull(53f, 75f, 0f) && !TakeoffPitch.MayPull(53f, 75f, 3f), "the pilot doesn't pull at 70% of the take-off speed, even in a hop");
+        That(TakeoffPitch.MayPull(83f, 75f, 0f), "but does once the jet is fast enough");
+        That(TakeoffPitch.MayPull(60f, 75f, 20f), "and always well above the runway");
     }
 
     /// <summary>Whether the pilot of a taxiing aircraft gets out after this damage.</summary>

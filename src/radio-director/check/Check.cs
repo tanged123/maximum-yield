@@ -37,6 +37,9 @@ internal static class Check
         Expect("the reactions find their places too: " + string.Join("; ", warnings), warnings.Count == 0);
         Expect("nine places are listened to with the reactions", harmony.GetPatchedMethods().Count() == 9);
 
+        CheckSquadronNames();
+        CheckPilots();
+
         var director = (Director)speech.GetField("Director", All).GetValue(null);
         object host = FormatterServices.GetUninitializedObject(typeof(Plugin));
         object messages = FormatterServices.GetUninitializedObject(typeof(MissionMessages));
@@ -56,6 +59,62 @@ internal static class Check
         }
         speech.GetMethod("Begin", All).Invoke(null, new[] { host, "Another mission" });
         Expect("other missions are left alone", !Radio.Listens("message"));
+    }
+
+    /// <summary>With a stand-in that has the same shape as Overwatch 1.12. Give OVERWATCH the path of the real one to try that.</summary>
+    private static void CheckSquadronNames()
+    {
+        Assembly overwatch = Assembly.LoadFrom(Environment.GetEnvironmentVariable("OVERWATCH") ?? Path.GetFullPath("Overwatch.dll"));
+        typeof(Plugin).Assembly.GetType("RadioDirector.Battlefield.Callsigns").GetMethod("Install", All).Invoke(null, new object[] { new Harmony("names"), "packs" });
+        Expect("Overwatch is as expected: " + string.Join("; ", warnings), warnings.Count == 0);
+        MethodInfo nameOf = AccessTools.Method(overwatch.GetType("Overwatch.Game.CallsignRoster"), "Override");
+        Type unit = nameOf.GetParameters()[0].ParameterType;
+        Func<string, uint, string, bool, string> name = (key, id, settings, aircraft) =>
+        {
+            object u = Activator.CreateInstance(unit);
+            unit.GetField("Id", All).SetValue(u, id);
+            unit.GetField("DefinitionKey", All).SetValue(u, key);
+            unit.GetField("IsAircraft", All).SetValue(u, aircraft);
+            return (string)nameOf.Invoke(null, new[] { u, settings });
+        };
+        Expect("a type without an aircraft in the air gets no name", name("F15E_Dummy", 0, "", true) == null);
+        string first = name("one", 1, "", true);
+        Expect("two of a type share a name", first != null && name("one", 2, "", true) == first);
+        Expect("another type has another", name("two", 3, "", true) != null && name("two", 3, "", true) != first);
+        Expect("the player's setting wins", name("one", 1, "one=Rooster", true) == "Rooster");
+        Expect("ships keep Overwatch's names", name("ship", 4, "", false) == null);
+    }
+
+    /// <summary>The same stand-in, or the real Overwatch: a call by a pilot of ours, and one by a pilot who isn't.</summary>
+    private static void CheckPilots()
+    {
+        Assembly overwatch = AppDomain.CurrentDomain.GetAssemblies().First(a => a.GetName().Name == "Overwatch");
+        Directory.CreateDirectory("pilots-pack/pilots");
+        foreach (string clip in new[] { "calm", "fight", "two" }) File.WriteAllText("pilots-pack/pilots/" + clip + ".ogg", clip);
+        File.WriteAllText("pilots-pack/pilots/pilots.json", @"{'calm': ['air_landed'],
+            'callsigns': {'Viper 2-1': {'voice': 'a', 'text': 'Viper two-one', 'calm': 'calm.ogg', 'fight': 'fight.ogg'}},
+            'voices': {'a': {'air_fox_two': [{'file': 'two.ogg', 'text': 'Fox two.'}]}}}".Replace((char)39, '"'));
+        typeof(Plugin).Assembly.GetType("RadioDirector.Battlefield.PilotVoices").GetMethod("Install", All)
+            .Invoke(null, new object[] { new Harmony("pilots"), Path.GetFullPath("pilots-pack") });
+        Expect("Overwatch's recordings are as expected: " + string.Join("; ", warnings), warnings.Count == 0);
+
+        Type castType = overwatch.GetType("Overwatch.Audio.ProductionCast"), libraryType = overwatch.GetType("Overwatch.Speech.RecordedRadioLibrary");
+        object cast = Activator.CreateInstance(castType, true), library = Activator.CreateInstance(libraryType, true);
+        Func<string, string> voiceOf = callsign => (string)castType.GetMethod("CapturedPilotVoice", All).Invoke(cast, new object[] { callsign });
+        string voice = voiceOf("Viper 2-1").Substring("__radio_pool__:".Length);
+        Expect("a pilot of ours has a voice of ours", voice.Contains("Viper 2-1") && Radio.HasOwnVoice("Viper 2-1"));
+        Expect("others don't", (voiceOf("Nomad 1-1") ?? "").Contains("Nomad") == false && !Radio.HasOwnVoice("Nomad 1-1"));
+        Expect("hit by a friend it is the same", (string)castType.GetMethod("AssignedVoice", All).Invoke(cast, new object[] { "air", "Viper 2-1" }) == voice);
+
+        var call = new object[] { voice, "air_fox_two", new Dictionary<string, string>(), null, null };
+        MethodInfo pick = libraryType.GetMethod("TryPickFresh", All);
+        Expect("Overwatch finds our recording", (bool)pick.Invoke(library, call));
+        Type line = call[4].GetType();
+        Expect("with callsign and phrase", (string)line.GetField("Text", All).GetValue(call[4]) == "Viper two-one. Fox two.");
+        object recipe = line.GetField("Recipe", All).GetValue(call[4]);
+        string parts = string.Join(" ", (string[])recipe.GetType().GetField("Files", All).GetValue(recipe));
+        Expect("made of the recording for a fight and the phrase", parts.IndexOf("fight.ogg") >= 0 && parts.IndexOf("two.ogg") > parts.IndexOf("fight.ogg"));
+        Expect("an event nobody recorded stays silent", !(bool)pick.Invoke(library, new object[] { voice, "air_landed", new Dictionary<string, string>(), null, null }));
     }
 
     private static void Set(string property, object value) => typeof(Plugin).GetProperty(property, All).SetValue(null, value, null);

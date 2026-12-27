@@ -24,6 +24,7 @@ internal static class Check
             return File.Exists(file) ? Assembly.LoadFrom(file) : null;
         };
         Run(arguments[0], arguments[1]);
+        Superplanes(arguments[2]);
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -48,6 +49,33 @@ internal static class Check
 
         byte[] cut = File.ReadAllBytes(files[0]).Take(100000).ToArray();
         That(Throws(() => LooksFile.Read(new MemoryStream(cut))), "a file that is cut off is refused");
+    }
+
+    /// <summary>The hooks must fit the game and the superplanes' own code.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Superplanes(string folder)
+    {
+        Assembly game = Assembly.LoadFrom(Path.GetFullPath("lib/Assembly-CSharp.dll"));
+        MethodInfo filled = AccessTools.Method(game.GetType("Encyclopedia"), "AfterLoad", Type.EmptyTypes);
+        LateWeapons.Follow(new Harmony(Plugin.Guid), () => { });
+        LateWeapons.Follow(new Harmony(Plugin.Guid), () => { });
+        That(Harmony.GetPatchInfo(filled)?.Postfixes.Count == 1, "one hook on the game's list of units serves all");
+        Assembly adler = Assembly.LoadFrom(Path.Combine(folder, "ADA01B.Adler.dll")), morgan = Assembly.LoadFrom(Path.Combine(folder, "ADFX02.dll"));
+        int problems = 0;
+        ModelLooks.Superplanes.ShareMissile(new Harmony(Plugin.Guid), adler, morgan, _ => { }, _ => problems++);
+        MethodInfo load = AccessTools.Method(adler.GetType("ADA01B.ADA01BWeaponAssets"), "Load");
+        That(Harmony.GetPatchInfo(load)?.Postfixes.Count == 1, "the Adler can be handed the Morgan's missile");
+        var names = new Dictionary<string, string>
+        {
+            ["X02S.StrikeWyvern"] = ModelLooks.Superplanes.WyvernId, ["CFA44.Nosferatu"] = ModelLooks.Superplanes.NosferatuId,
+            ["ADA01B.Adler"] = ModelLooks.Superplanes.AdlerId, ["ADFX02"] = ModelLooks.Superplanes.MorganId,
+        };
+        foreach (KeyValuePair<string, string> plane in names)
+        {
+            bool named = Assembly.LoadFrom(Path.Combine(folder, plane.Key + ".dll")).GetTypes().SelectMany(t => t.GetCustomAttributesData())
+                .Any(a => a.AttributeType.Name == "BepInPlugin" && plane.Value.Equals(a.ConstructorArguments[0].Value));
+            That(named, $"{plane.Key} has the name {plane.Value}");
+        }
     }
 
     /// <summary>The models must wait until Blueprinter has given the mods the game's materials, and then go in once.</summary>
@@ -78,6 +106,7 @@ internal static class Check
 
     private static void Whole(string file, LooksFile looks)
     {
+        bool gathered = looks.Models.Any(m => m.Hidden);      // one model for several pieces is larger than the one it stands for
         foreach (LooksFile.Model m in looks.Models)
         {
             string name = $"{file} {m.Name} ({m.OldPoints})";
@@ -87,13 +116,14 @@ internal static class Check
                 && m.Normals.All(n => Math.Abs(n.x * n.x + n.y * n.y + n.z * n.z - 1f) < .01f)
                 && (m.Sheet < 0 || m.Corners.Length == 1);
             That(sound, $"{name}: {m.Points.Length} points, {m.Corners.Sum(list => list.Length) / 3} triangles");
-            if (!sound) continue;
+            if (!sound || m.Hidden) continue;
             // The new model must fill the old one's place. Rounding pushes a flat side out a little, but never past the corners' circle.
-            That(Fits(m, p => p.x, m.OldSize.x) && Fits(m, p => p.y, m.OldSize.y) && Fits(m, p => p.z, m.OldSize.z), $"{name}: as large as the old one");
+            That(Fits(m, p => p.x, m.OldSize.x, gathered) && Fits(m, p => p.y, m.OldSize.y, gathered) && Fits(m, p => p.z, m.OldSize.z, gathered), $"{name}: as large as the old one");
             // A round edge can fold a sliver of the flat face beside it, which nobody sees; whole faces must not be turned.
             double inward = m.Corners.Sum(list => Inward(m, list));
             That(inward < .01, $"{name}: {inward:P2} of its surface looks inward");
         }
+        That(looks.Models.Any(m => !m.Hidden), $"{file}: not everything is hidden");
         That(looks.Models.GroupBy(m => (m.Name, m.OldPoints, m.OldSize.x, m.OldSize.y, m.OldSize.z)).All(g => g.Count() == 1), $"{file}: no two models stand for the same old one");
         That(looks.Sheets.All(s => Math.Max(s.Colour, Math.Max(s.Mask, s.Relief)) < looks.Pictures.Length), $"{file}: every sheet has its pictures");
         foreach (LooksFile.Picture p in looks.Pictures)
@@ -110,11 +140,11 @@ internal static class Check
 
     private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
 
-    private static bool Fits(LooksFile.Model m, Func<Vector3, float> axis, float old)
+    private static bool Fits(LooksFile.Model m, Func<Vector3, float> axis, float old, bool gathered)
     {
         float now = m.Points.Max(axis) - m.Points.Min(axis);
         // Shapes for a distance may lose the bulge of a tyre.
-        return now > old * (m.Name.Contains("_LOD") ? .9f : .97f) && now < old * 1.09f;
+        return now > old * (m.Name.Contains("_LOD") ? .9f : .97f) && now < old * (gathered ? 2f : 1.09f);
     }
 
     /// <summary>The share of these triangles' surface that faces against its shading.</summary>

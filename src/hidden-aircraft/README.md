@@ -25,10 +25,11 @@ from being bought.
 
 ## Vortex variants that are hidden are not built
 
-The Vortex mod builds all ten variants at every start, also the ones its settings hide. In a start with this pack the
+The Vortex mod builds all eleven variants at every start, also the ones its settings hide. In a start with this pack the
 FS-20T, FS-20NA and FS-20EX took about 3 seconds and up to 0.8 GB. `VortexVariants.cs` skips the hidden variants that no
-other one is made from (FS-20T, NA, CHS, AHS, EX and FQ-20A). The mod then logs an error that its catalog is incomplete,
-which is expected. A mission that places one of these needs `Skip Hidden Variants` off, with a restart.
+other one is made from (FS-20T, NA, CHS, AHS, EX, FQ-20A and FQ-20AN). The mod then logs an error that its catalog is incomplete,
+which is expected. The mod makes the FQ-20AN only when the FQ-20A is there, so the FQ-20A is only left out when both are
+hidden. A mission that places one of these needs `Skip Hidden Variants` off, with a restart.
 
 **Multiplayer.** The Vortex mod starts it only when all its variants are there, and only lets players meet whose fingerprints
 of aircraft, weapons and mods match. `VortexMultiplayer.cs` lets it start without the skipped variants and adds their names
@@ -57,6 +58,11 @@ The Bastion's catalog asks its own `IsItem` about every weapon before it lists, 
 - The Mercator's hidden aircraft are still loaded. They cost little, as they are made from the game's own C-75, and the mod
   allows multiplayer only when all of them are there.
 - It does not control the AI. Equalizer keeps the AI away from the variants that are `hidden` in [`units/aircraft.toml`](../../units/aircraft.toml).
+
+## Which versions of the mods it fits
+
+FS-20 Vortex Family 0.8.2 and KR-67 Ifrit Family 0.1.15, whose code moved from the namespace `Japensou` to `JpT`. With an
+older version the variants are still hidden, but built.
 
 ## Build and check
 

@@ -13,6 +13,32 @@ story asks for quiet. The packs' words are in `packs/general/script.json`, and i
 [Overwatch](https://github.com/tommad/OVERWATCH) already has the routine calls, such as launches, damage reports and requests
 for support, so none of those are here.
 
+## Squadron names
+
+Overwatch names aircraft by their role, so that every fighter is "Viper". This plugin gives each aircraft type a name of its own
+instead: all F-15s are "Longhorn 1-1", "Longhorn 2-1" and so on. The names are `callsign` in [`units/aircraft.toml`](../../../units/README.md),
+and close variants share one.
+
+Pilots can only speak under a name that is recorded. Overwatch has 20. A pack that brings more lists them in a `callsigns.txt`
+in its folder, one on each line. Until then a type borrows a recorded name that no other type is using. A name set in
+Overwatch's own `TypeOverrides` always wins.
+
+## The ordinary pilots' voices
+
+Overwatch decides which friendly pilot calls and when. With a pack in `packs/pilots`, this plugin decides who that pilot is:
+every callsign in the pack belongs to one character with phrases of their own, so "Viper 1-1" and "Viper 2-1" are never the
+same person. A callsign or an event that isn't in the pack keeps Overwatch's voice, and so do all of them without a pack.
+
+`pilots.json` in that folder:
+
+| Field | What |
+| --- | --- |
+| `callsigns` | For each callsign (`"Viper 2-1"`) the `voice`, the `text` as spoken, and its recordings for routine calls (`calm`) and for a fight (`fight`) |
+| `voices` | For each voice, for each of Overwatch's events (`air_fox_two`), the phrases: `file` and `text`. A phrase returns once that pilot has said the others |
+| `calm` | The events that are routine |
+
+The recordings are mono, 24,000 Hz, `.ogg`, and lie next to that file. They have no radio effect: Overwatch adds its own. They aren't in this repository.
+
 ## What they react to
 
 | Event | When |

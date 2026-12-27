@@ -94,7 +94,8 @@ players wear. Weak ones are reworked in our own plugin.
 
 **L2. Detail follows role and age.** Superplanes, stealth missiles and every aircraft whose first ready-made loadout is Stealth
 ([`ReadyJobs.cs`](../src/modpack-balance/ReadyJobs.cs)) are smooth: no rivets, few thin and faint seams, nearly
-even paint, few small stencils. Not blank either, or they look like plastic. Everything else keeps its lines and rivets. Cold War
+even paint, few small stencils. Not blank either, or they look like plastic: a stealth missile shows clear thin seams, four to six
+flush hatches a side with pointed or toothed ends, body sections that differ slightly in tone, dark flat sensors and light wear. Everything else keeps its lines and rivets. Cold War
 designs may look worn, modern ones cleaner, futuristic ones cleanest.
 *Good:* a smooth YF-23 beside a PB-22 that keeps its panel lines. *Bad:* dark seams and rivets all over a superplane.
 

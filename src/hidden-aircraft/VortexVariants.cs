@@ -13,17 +13,20 @@ namespace HiddenAircraft;
 /// </summary>
 internal static class VortexVariants
 {
-    private const string Space = "Japensou.NuclearOption.VortexConventional.";
+    private const string Space = "JpT.NuclearOption.VortexConventional.";
+
+    private const string Drone = "JP_FQ20_A";
+    internal const string NuclearDrone = "JP_FQ20_AN";
 
     // Key, and the method that builds the variant. The mod stores what the last four return, and goes on without the
-    // variant when that is null.
+    // variant when that is null. The same method builds both drones.
     private static readonly (string Key, string Type, string Method)[] Steps =
     {
         ("JP_FS20_T", Space + "VortexConventionalPlugin", "RegisterT"),
         ("JP_FS20_NA", Space + "VortexConventionalPlugin", "RegisterNA"),
         ("JP_FS20_CHS", Space + "Fs20CHSAirframe", "Register"),
         ("JP_FS20_AHS", Space + "Fs20AHSAirframe", "Register"),
-        ("JP_FQ20_A", Space + "Fq20Airframe", "Register"),
+        (Drone, Space + "Fq20Airframe", "Register"),
         ("JP_FS20_EX", "Fs20EPlugin", "RegisterEx"),
     };
 
@@ -58,12 +61,24 @@ internal static class VortexVariants
         return VortexMultiplayer.Install(harmony, mod);
     }
 
-    private static bool BeforeBuild(MethodBase __originalMethod)
+    private static bool BeforeBuild(MethodBase __originalMethod, object[] __args)
     {
         string key = keys[__originalMethod];
-        if (shown(key)) return true;
-        skipped.Add(key);
-        log($"{key} is hidden in the Vortex settings, so it is not built.");
+        return key == Drone ? BuildDrone(nuclear: __args.Length > 2 && (bool)__args[2]) : shown(key) || Skip(key);
+    }
+
+    /// <summary>The mod only builds the nuclear FQ-20AN when the FQ-20A is there, so both are left out only when both are hidden.</summary>
+    private static bool BuildDrone(bool nuclear)
+    {
+        if (shown(NuclearDrone)) return true;
+        Skip(NuclearDrone);
+        return !nuclear && (shown(Drone) || Skip(Drone));
+    }
+
+    /// <summary>Always false: don't build it.</summary>
+    private static bool Skip(string key)
+    {
+        if (skipped.Add(key)) log($"{key} is hidden in the Vortex settings, so it is not built.");
         return false;
     }
 }

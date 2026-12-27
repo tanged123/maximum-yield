@@ -15,6 +15,7 @@ using UnityEngine;
 internal static class Check
 {
     private static readonly HashSet<object> Enabled = new HashSet<object>();
+    private static readonly HashSet<object> Lost = new HashSet<object>();
     private static readonly HashSet<object> Triggers = new HashSet<object>();
     private static readonly Dictionary<object, float[]> Limits = new Dictionary<object, float[]>(); // Force, torque.
     private static readonly Dictionary<object, string> Names = new Dictionary<object, string>();
@@ -66,13 +67,17 @@ internal static class Check
         setPath.Invoke(null, setPath.GetParameters().Select((_, i) => i == 0 ? (object)Path.GetFullPath("NuclearOption.exe") : null).ToArray());
         var config = new ConfigFile(Path.GetFullPath("check.cfg"), false);
         Plugin.SolidCatapultBoxes = config.Bind("a", "a", true);
+        Plugin.CalmCatapultPilots = config.Bind("a", "l", true);
         Plugin.HookUpOnDeck = config.Bind("a", "b", true);
         Plugin.WholeF35Outside = config.Bind("a", "f", true);
         Plugin.StrongerJ36Gear = config.Bind("a", "d", true);
+        Plugin.SturdyGear = config.Bind("a", "k", true);
         Plugin.HoldJointsWhenFar = config.Bind("a", "e", true);
         Plugin.RestStowedHook = config.Bind("a", "g", true);
         Plugin.LightsOnHull = config.Bind("a", "h", true);
         Plugin.LogGearBreaks = config.Bind("a", "c", true);
+        Plugin.WeighPartsInPlace = config.Bind("a", "i", true);
+        Plugin.LogBalance = config.Bind("a", "j", true);
         FakeUnity();
         Plugin.Apply(new Harmony("check.fixes"), log);
         That(Warnings.Count == 0, "every patch finds its method and fields");
@@ -92,14 +97,26 @@ internal static class Check
         That(LimitAfterAwake("Eroge_J36_Yulong", 0.19f) == 0.4f, "J-36: gear limit raised");
         That(LimitAfterAwake("Eroge_J36_Yulong", 0.6f) == 0.6f, "J-36: a higher limit is kept");
         That(LimitAfterAwake("Fighter1", 0.19f) == 0.19f, "other jets: gear limit unchanged");
+        foreach (string key in new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "A10E_Thunderbolt" })
+        {
+            Gear strong = GearAfterAwake(key, 0.7f);
+            That(Mathf.Abs(strong.Limit - 0.784f) < 0.001f && strong.Spring == 150f && strong.Damper == 15f, key + ": longer limit, stiffer springs and dampers");
+        }
+        Gear other = GearAfterAwake("Fighter1", 0.7f);
+        That(other.Limit == 0.7f && other.Spring == 100f && other.Damper == 10f, "other jets: springs unchanged");
+        Plugin.SturdyGear.Value = false;
+        That(GearAfterAwake("mig29_Fulcrum", 0.7f).Spring == 100f, "setting off: the MiG-29's gear is the mod's own");
+        Plugin.SturdyGear.Value = true;
 
         That(!OnAfterStart(new BoxCollider(), trigger: true), "enabled trigger box is switched off");
         That(OnAfterStart(new BoxCollider(), trigger: false), "solid box is left alone");
         That(OnAfterStart(new SphereCollider(), trigger: true), "other shapes are left alone");
 
+        CheckCatapultPilots();
         CheckJoints();
         CheckJ20();
         CheckLights();
+        CheckWeights();
 
         That(!InteriorOnAfterStart(), "F-35A seen from outside: interior off, so the nose gear and canopy show");
         Plugin.WholeF35Outside.Value = false;
@@ -112,6 +129,70 @@ internal static class Check
         glass.enabled = true;
         CockpitView.AfterStart((Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft)), new Renderer[] { null, glass });
         return glass.enabled;
+    }
+
+    private static void CheckCatapultPilots()
+    {
+        Type taxi = AccessTools.TypeByName("Aryx_NavalInterceptor1.AryxAIPilotCatapultTaxiState");
+        Type takeoff = AccessTools.TypeByName("Aryx_NavalInterceptor1.AryxAIPilotCatapultTakeoffState");
+        foreach (Type state in new[] { taxi, takeoff })
+        {
+            string[] asks = CatapultPilot.AskOnlyWhatMatters(PatchProcessor.GetOriginalInstructions(AccessTools.Method(state, "FixedUpdateState")), AccessTools.Method(state, "FixedUpdateState"))
+                .Where(c => c.operand is MethodInfo m && m.DeclaringType == typeof(CatapultPilot)).Select(c => ((MethodInfo)c.operand).Name).ToArray();
+            That(asks.SequenceEqual(state == taxi ? new[] { "NeededCockpit", "LostShare" } : new[] { "LostShare" }), state.Name + ": its questions about damage go through the plugin");
+        }
+
+        var bump = new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f };
+        That(!GivesUpAfter(taxi, bump), "catapult pilot: a bump on deck doesn't matter");
+        That(GivesUpAfter(taxi, new UnitPart.OnApplyDamage { impactDamage = 60f, hitPoints = 40f }), "catapult pilot: a badly damaged cockpit does");
+        That(GivesUpAfter(taxi, new UnitPart.OnApplyDamage { pierceDamage = 20f, hitPoints = 80f }), "catapult pilot: a hit by a weapon does");
+        That(!GivesUpAfter(taxi, new UnitPart.OnApplyDamage { blastDamage = 0.2f, hitPoints = 99.8f }), "catapult pilot: a shell that fell far away doesn't");
+        That(GivesUpAfter(taxi, new UnitPart.OnApplyDamage { impactDamage = 1f, hitPoints = 99f, detached = true }), "catapult pilot: a cockpit that came off does");
+
+        That(LostShareWith(1f, 0f) == 0f, "catapult pilot: a lost cover of 1 kg doesn't matter");
+        That(LostShareWith(900f, 0f) > 0f && LostShareWith(20f, 5f) > 0f, "catapult pilot: a lost engine or wing does");
+        That(CatapultPilot.NeededCockpit() == 50f, "catapult pilot: a scratched cockpit is good enough");
+
+        Plugin.CalmCatapultPilots.Value = false;
+        That(GivesUpAfter(taxi, bump) && LostShareWith(1f, 0f) > 0f && CatapultPilot.NeededCockpit() == 100f, "setting off: they are the mod's own pilots again");
+        Plugin.CalmCatapultPilots.Value = true;
+    }
+
+    /// <summary>Whether the mod's own taxiing pilot wants to leave after this damage.</summary>
+    private static bool GivesUpAfter(Type type, UnitPart.OnApplyDamage damage)
+    {
+        object state = FormatterServices.GetUninitializedObject(type);
+        AccessTools.Field(type, "aircraft").SetValue(state, NewJet());
+        AccessTools.Method(type, "Taxi_OnTakeDamage").Invoke(state, new object[] { damage });
+        return (bool)AccessTools.Field(type, "disembarking").GetValue(state);
+    }
+
+    /// <summary>What the pilot is told about a jet of 10 t with 50 square metres of wing that lost one part more.</summary>
+    private static float LostShareWith(float mass, float wing)
+    {
+        Aircraft jet = NewJet();
+        jet.partLookup = new List<UnitPart> { NewAeroPart(10000f, 50f, false), NewAeroPart(mass, wing, true) };
+        var tracker = (PartDamageTracker)FormatterServices.GetUninitializedObject(typeof(PartDamageTracker));
+        AccessTools.Field(typeof(PartDamageTracker), "aircraft").SetValue(tracker, jet);
+        AccessTools.Field(typeof(PartDamageTracker), "detachedRatio").SetValue(tracker, 0.5f);
+        return CatapultPilot.LostShare(tracker);
+    }
+
+    private static AeroPart NewAeroPart(float mass, float wing, bool isLost)
+    {
+        var part = (AeroPart)FormatterServices.GetUninitializedObject(typeof(AeroPart));
+        part.mass = mass;
+        AccessTools.Field(typeof(AeroPart), "wingArea").SetValue(part, wing);
+        if (isLost) Lost.Add(part);
+        return part;
+    }
+
+    private static Aircraft NewJet()
+    {
+        var jet = (Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft));
+        ((Unit)jet).definition = (AircraftDefinition)FormatterServices.GetUninitializedObject(typeof(AircraftDefinition));
+        jet.cockpit = (AeroPart)FormatterServices.GetUninitializedObject(typeof(AeroPart));
+        return jet;
     }
 
     private static void CheckJoints()
@@ -168,6 +249,36 @@ internal static class Check
             "Charles de Gaulle: the four lights, and nothing else, move to their places on the hull");
     }
 
+    private static void CheckWeights()
+    {
+        Vector3 nose = new Vector3(0f, 0f, 4.4f), left = new Vector3(-2f, 0f, -0.7f), right = new Vector3(2f, 0f, -0.8f);
+        That(Math.Abs(WheelBalance.RearEdge(new[] { nose, left, right }) + 0.75f) < 1e-4f, "main wheels: halfway between the pair, without the nose wheel");
+        var front = new[] { new Vector3(-5f, 0f, 3f), new Vector3(5f, 0f, 3f) };
+        That(Math.Abs(WheelBalance.RearEdge(front.Concat(new[] { nose, left, right }).ToArray()) + 0.75f) < 1e-4f, "two rows of main wheels: only the rear row counts");
+        That(WheelBalance.RearEdge(front.Concat(new[] { new Vector3(0.02f, 0f, -6f) }).ToArray()) == -6f, "a tail wheel: the aircraft can't tip back over the main wheels");
+        That(Math.Abs(WheelBalance.Centre(new[] { At(1f, 0f), At(3f, 4f) }) - 3f) < 1e-4f, "centre of weight: heavier parts count for more");
+
+        // The MiG-21K's parts with their weights and full tanks in kg, from the mod's own file. The other parts have
+        // origins of their own.
+        var parts = new Dictionary<string, float[]>
+        {
+            [PartWeights.Mig21Body] = new[] { 1100f, 800f }, ["cone"] = new[] { 50f, 0f }, ["Fuselage_cover_nose"] = new[] { 300f, 0f }, ["Cockpit"] = new[] { 500f, 500f },
+            ["Fuselage_cover_middle"] = new[] { 100f, 0f }, ["Fuselage_cover_tail"] = new[] { 350f, 0f }, ["Tail_panel"] = new[] { 80f, 0f },
+            ["Belly_ducts_R"] = new[] { 150f, 0f }, ["Belly_ducts_L"] = new[] { 150f, 0f }, ["Right_wing_panel_inner"] = new[] { 150f, 600f },
+            ["Left_wing_panel_inner"] = new[] { 150f, 600f }, ["Right_wing_panel_outer"] = new[] { 100f, 300f }, ["Left_wing_panel_outer"] = new[] { 100f, 300f },
+            ["Right_gunpod"] = new[] { 150f, 0f }, ["Left_gunpod"] = new[] { 150f, 0f },
+        };
+        var others = new[] { At(200f, -2.57f), At(200f, -2.62f), At(150f, -2.88f), At(150f, -2.92f), At(25f, -5.51f), At(120f, -7.08f), At(75f, -7.43f), At(75f, -7.47f) };
+        That(parts.Keys.OrderBy(k => k).SequenceEqual(PartWeights.Mig21Centres.Keys.OrderBy(k => k)), "MiG-21K: every misplaced part has a centre");
+        float main = WheelBalance.RearEdge(new[] { new Vector3(0.03f, 0f, 4.37f), new Vector3(1.37f, 0f, -0.70f), new Vector3(-1.41f, 0f, -0.80f) });
+        Func<bool, float, float> ahead = (moved, fuel) => WheelBalance.Centre(others.Concat(
+            parts.Select(p => At(p.Value[0] + p.Value[1] * fuel, moved ? PartWeights.Mig21Centres[p.Key].z : 0f)))) - main;
+        That(ahead(false, 0f) < -0.1f, "MiG-21K as its author made it: empty, it sits on its tail");
+        That(ahead(true, 0f) > 0.15f && ahead(true, 1f) > 0.4f, "MiG-21K with its weights in place: the nose wheel stays down, empty or full");
+    }
+
+    private static WheelBalance.Weight At(float mass, float at) { return new WheelBalance.Weight(mass, at); }
+
     private static Transform NewPart(string name)
     {
         var part = (Transform)FormatterServices.GetUninitializedObject(typeof(Transform));
@@ -207,14 +318,23 @@ internal static class Check
         return amount == 0f && !hook.enabled;
     }
 
-    private static float LimitAfterAwake(string key, float limit)
+    private struct Gear
     {
+        internal float Limit, Spring, Damper;
+    }
+
+    private static float LimitAfterAwake(string key, float limit) => GearAfterAwake(key, limit).Limit;
+
+    /// <summary>A leg with 0.8 m of travel, a spring of 100 and a damper of 10 after the plugin's change.</summary>
+    private static Gear GearAfterAwake(string key, float limit)
+    {
+        var gear = new Gear { Limit = limit, Spring = 100f, Damper = 10f };
         var jet = (Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft));
         var definition = (AircraftDefinition)FormatterServices.GetUninitializedObject(typeof(AircraftDefinition));
         definition.jsonKey = key;
         ((Unit)jet).definition = definition;
-        GearLimit.AfterAwake(jet, ref limit);
-        return limit;
+        GearLimit.AfterAwake(jet, 0.8f, ref gear.Limit, ref gear.Spring, ref gear.Damper);
+        return gear;
     }
 
     /// <summary>Whether the collider is still on after the catapult's Start fix.</summary>
@@ -249,11 +369,17 @@ internal static class Check
         Fake(AccessTools.PropertySetter(typeof(Joint), "breakTorque"), nameof(SetTorque));
         Fake(AccessTools.PropertyGetter(typeof(Joint), "currentForce"), nameof(GetVelocity));
         Fake(AccessTools.Method(typeof(UnityEngine.Object), "op_Equality"), nameof(SameObject));
+        Fake(AccessTools.PropertyGetter(typeof(Aircraft), "NetworkspawningHangar"), nameof(GetNothing));
+        Fake(AccessTools.Method(typeof(UnitPart), "IsDetached"), nameof(GetLost));
+        Fake(AccessTools.PropertyGetter(typeof(Time), "timeSinceLevelLoad"), nameof(GetZero));
         Fake(AccessTools.Method(typeof(Aircraft), "IsLanded"), nameof(GetLanded));
     }
 
     private static bool GetEnabled(object __instance, ref bool __result) { __result = Enabled.Contains(__instance); return false; }
     private static bool SetEnabled(object __instance, bool value) { if (value) Enabled.Add(__instance); else Enabled.Remove(__instance); return false; }
+    private static bool GetLost(object __instance, ref bool __result) { __result = Lost.Contains(__instance); return false; }
+    private static bool GetNothing(ref Hangar __result) { __result = null; return false; }
+    private static bool GetZero(ref float __result) { __result = 0f; return false; }
     private static bool GetTrigger(object __instance, ref bool __result) { __result = Triggers.Contains(__instance); return false; }
     private static bool GetTransform(ref Transform __result) { __result = (Transform)FormatterServices.GetUninitializedObject(typeof(Transform)); return false; }
     private static bool GetName(object __instance, ref string __result) { __result = Names.TryGetValue(__instance, out string name) ? name : "fake"; return false; }

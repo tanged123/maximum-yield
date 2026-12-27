@@ -64,7 +64,10 @@ namespace ModpackBalance
                 HardpointSet[] stations = Stations(aircraft);
                 int mark = stations.Aggregate(stations.Length, (sum, station) => unchecked(sum * 31 + (station?.weaponOptions?.Count ?? 0)));
                 if (known.TryGetValue(definition, out Known found) && found.Mark == mark) return found.Loadouts;
-                found = new Known { Mark = mark, Loadouts = Make(definition, aircraft, stations) };
+                StandardLoadout[] made = Make(definition, aircraft, stations);
+                // The planner never picks nuclear weapons, and one is this aircraft's whole purpose.
+                if (NuclearDrone.Is(definition) && NuclearDrone.IsOrdinary(stations)) made = NuclearDrone.Loadouts(stations).Concat(made).ToArray();
+                found = new Known { Mark = mark, Loadouts = made };
                 known[definition] = found;
                 return found.Loadouts;
             }

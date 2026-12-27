@@ -9,7 +9,7 @@ using UnityEngine;
 namespace RadioDirector;
 
 /// <summary>Voices on the radio that react to the battle: the stories of the pack's missions, and packs for every mission.</summary>
-[BepInPlugin("tanged123.radiodirector", "Radio Director", "1.1.2")]
+[BepInPlugin("tanged123.radiodirector", "Radio Director", "1.3.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log = new ManualLogSource("Radio Director");
@@ -28,7 +28,7 @@ public sealed class Plugin : BaseUnityPlugin
         Volume = Config.Bind("Radio", "Volume", 0.9f, new ConfigDescription("How loud they are.", new AcceptableValueRange<float>(0f, 1f)));
         try
         {
-            Speech.ReadPacks(Path.Combine(Path.GetDirectoryName(Info.Location), "packs"));
+            Speech.ReadPacks(Packs);
             Speech.ReadHeard();
             var harmony = new Harmony(Info.Metadata.GUID);
             Events.Install(harmony);
@@ -37,8 +37,14 @@ public sealed class Plugin : BaseUnityPlugin
         catch (Exception e) { Log.LogError($"No voices, the game goes on without them: {e}"); }
     }
 
+    private string Packs => Path.Combine(Path.GetDirectoryName(Info.Location), "packs");
+
     private void Start()
     {
+        try { Battlefield.Callsigns.Install(new Harmony(Info.Metadata.GUID + ".callsigns"), Packs); }
+        catch (Exception e) { Log.LogError($"Overwatch names aircraft by their role: {e}"); }
+        try { Battlefield.PilotVoices.Install(new Harmony(Info.Metadata.GUID + ".pilots"), Packs); }
+        catch (Exception e) { Log.LogError($"Overwatch's pilots keep its own voices: {e}"); }
         try { Battlefield.RtsWatch.Install(); }
         catch (Exception e) { Log.LogError($"Nobody answers orders in the RTS mode: {e}"); }
     }

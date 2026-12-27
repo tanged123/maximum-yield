@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Text;
 using UnityEngine;
 
@@ -26,7 +27,13 @@ internal sealed class LooksFile
 
         private static bool Near(float a, float b) => Math.Abs(a - b) <= .01f * Math.Max(Math.Abs(b), 1e-4f);
 
-        internal Mesh Build()
+        /// <summary>No triangles: another model of this file shows this piece as well.</summary>
+        internal bool Hidden => Corners.All(list => list.Length == 0);
+
+        /// <summary>
+        /// Some mods read a part's points in flight, such as the Dark Eagle's when its stages come apart, so ours stay readable where the old ones were.
+        /// </summary>
+        internal Mesh Build(bool readable)
         {
             var mesh = new Mesh { name = Name, hideFlags = HideFlags.DontUnloadUnusedAsset };
             mesh.SetVertices(Points);
@@ -36,7 +43,7 @@ internal sealed class LooksFile
             for (int i = 0; i < Corners.Length; i++) mesh.SetTriangles(Corners[i], i, true);
             mesh.RecalculateTangents();
             mesh.RecalculateUVDistributionMetrics();        // lets texture streaming judge how sharp the paint has to be
-            mesh.UploadMeshData(true);
+            mesh.UploadMeshData(!readable);
             return mesh;
         }
     }

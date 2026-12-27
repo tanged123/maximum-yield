@@ -5,14 +5,19 @@ Carrier handling fixes for modded ships and jets. The other mods' files are not 
 | Fix | Cause |
 | --- | --- |
 | Landing gear no longer collapses at the catapults of the Type 004 and Charles de Gaulle | Both ships switch on an invisible trigger box around each catapult's start. Landing gear counts triggers as ground, so a wheel rolling in is pushed up by about half a metre, more than most gear can take. The FS-41 mod's own carriers keep that box off, and its catapults work without it. |
+| AI pilots on the FS-41 mod's catapults no longer eject on deck over a scratch | Those pilots leave at the first damage of any kind to the cockpit and at the first lost part, however small. On the Type 004 that cost every XFA-27 and most KR-67s seen in the logs. Now a bump that leaves half of the cockpit's hit points doesn't count, nor do lost parts with less than 3% of the weight and wing area. Broken landing gear, hits by weapons and a jet that can't get going still do. |
 | The F-35A spawns with its arrestor hook up | The mod lowers the hook whenever the jet appears with its gear down, and raises it after five seconds on the ground. Until then it drags and sparks. It still comes down for landing. |
 | A tail hook that is up no longer throws sparks while its aircraft taxis | Ground that a raised hook touches pushes it up further, past the position in which the game lets it rest. It then never rested, and sparked for good. This concerns the game's own hook, so any aircraft that has one. |
 | An F-35A nobody has sat in shows its nose gear and canopy glass | The mod thinks it is seen from the cockpit while any of the FS-12's interior parts is on, and leaves those pieces to the cockpit camera. One such part is on from the start, so they were missing in the encyclopedia and on AI aircraft. |
 | The J-36's landing gear breaks as late as the game's own | Its struts may compress only 0.2 m. That holds its weight, but the main gear breaks at a touchdown of about 4 m/s. The limit is now 0.4 m, which gives 8 to 9 m/s, like the FS-12. |
+| The MiG-29, MiG-29SMT and A-10E have stronger landing gear | AI pilots kept wrecking them on take-off: the nose or tail came down hard and a leg snapped off. Their springs and dampers are 1.5 times as stiff, and a strut breaks only near the end of its travel. The MiG-29's main gear now survives a drop at about 17 m/s instead of 10. |
 | Aircraft no longer lose undamaged parts during and after the Aces High intro | The game centres the world on the camera. An aircraft of separate parts on breakable joints shakes itself apart 60 km from it. The game makes other aircraft one body at 22 km, but not at once, and never the player's. Beyond 22 km, joints now cannot break unless something hits the aircraft. |
 | A J-20 keeps its flight controls while its joints cannot break | The J-20 checks its own joints and switches its controls off for good when one is stronger than its author made it. Up to 1.3.0 the fix above set that off, and AI J-20s dived into the sea with the stick pulled. The check now waits until the joints are back to normal. |
 | The Charles de Gaulle's red and green lights sit on its bow and island | The ship is built from the Penumbra, with a new hull. The lights only move in with the ship's length, so two of them hung in the air where the Penumbra's island would be. The deck's landing lights are the mod's own and stay as they are. |
-| A log line when a wheel of your own aircraft breaks | Says what the wheel stood on and how far it was compressed. The game itself logs nothing. |
+| The MiG-21K no longer sits back on its tail in the encyclopedia, or when the AI taxis it far from the camera | Far from the camera the game puts each part's weight at the part's origin. Nearly all of this mod's origins are at the middle of the aircraft, so with empty tanks its weight was 13 cm behind the main wheels. The parts now weigh where their shapes are, as they always did near the camera: 22 cm ahead. Weight, fuel and your own flying stay the same. |
+| A log line at the menu with the aircraft that have the least weight on the nose wheel | Adds up each aircraft's parts, fuel and ready-made loadouts the way the game does far from the camera, and warns about any that would sit on its tail. |
+| A log line when a wheel breaks on your own aircraft, on any MiG-29 or A-10E, or on an AI jet on its way to a catapult | Says what the wheel stood on and how far it was compressed. The game itself logs nothing. |
+| A log line when an AI pilot gives up a jet before a catapult launch | Names the damage, the lost parts and how long the jet stood. What damaged the jets on the Type 004 is not known yet. If it is their landing gear, they are still lost, and this line and the one above say so. |
 
 Each has a setting in `BepInEx/config/tanged123.carrierfixes.cfg`. A mod that is missing or has changed is skipped
 with a line in the log.
@@ -54,6 +59,25 @@ a cheek joint that holds 100 kN. Rounded positions are the likely reason, but a 
 positions rounded as at 60 km gives only about 10 kN.
 
 After each such spell the plugin logs the highest joint load of your aircraft, and of any other that was overloaded.
+
+## Weight over the wheels
+
+An aircraft tips back when its weight is behind the main wheels, or behind the rear row where there are two. The menu check
+covers the weights used far from the camera. It puts down gear that is stored folded, and adds up cargo, troops and rocket boosters
+itself, because the game lists each of them as 20 t. Up to 1.7.0 it did neither, and wrongly warned about the C-75 family, Q-4D, YAL-1
+and SH-52.
+Near the camera, the game takes each part's weight from the shapes it collides with, which can only be read from the mod's files. Both were
+worked out that way on Dec 27 for the 34 modded aircraft whose files hold a finished model, with their ready-made loadouts:
+
+| Aircraft | Least distance ahead of the main wheels |
+| --- | --- |
+| MiG-21K | 0.13 m behind with empty tanks, far from the camera (0.22 m ahead with this plugin); near it 0.08 m ahead with bombs and 10% fuel |
+| F-16M 1.2.9 | 0.08 m, with anti-radar missiles and 10% fuel |
+| A-10E | 0.20 m, with strike weapons and 10% fuel |
+| F-22E | 0.25 m, with full tanks |
+| MiG-29SMT | 0.57 m |
+
+All others have more than 0.25 m. Mods that build their aircraft in code, such as the F-35A and F-15, are only covered by the menu check.
 
 ## Other modded carriers
 

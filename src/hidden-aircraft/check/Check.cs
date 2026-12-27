@@ -91,7 +91,7 @@ internal static class Check
         Assembly mod = Assembly.LoadFrom(Path.GetFullPath("VortexConventional.dll"));
         string problem = HiddenAircraft.VortexVariants.Install(harmony, line => log += line);
         That(problem == null, "the plugin finds how the Vortex builds its variants " + problem);
-        FieldInfo mask = AccessTools.Field(mod.GetType("Japensou.NuclearOption.VortexConventional.Fs20VariantAvailability"), "localMask");
+        FieldInfo mask = AccessTools.Field(mod.GetType("JpT.NuclearOption.VortexConventional.Fs20VariantAvailability"), "localMask");
         MethodInfo build = AccessTools.Method(mod.GetType("Fs20EPlugin"), "RegisterEx");
         Func<bool> Builds = () =>
         {
@@ -102,12 +102,30 @@ internal static class Check
         mask.SetValue(null, (ushort)0);
         That(!Builds() && log.Contains("JP_FS20_EX"), "a hidden variant is not built, and the log says so");
 
+        MethodInfo drones = AccessTools.GetDeclaredMethods(mod.GetType("JpT.NuclearOption.VortexConventional.Fq20Airframe")).Single(m => m.Name == "Register");
+        Func<bool, bool> BuildsDrone = nuclear =>
+        {
+            try { return drones.Invoke(null, new object[] { null, null, nuclear }) != null; }
+            catch (TargetInvocationException) { return true; }
+        };
+        string[] variants = (string[])AccessTools.Field(mod.GetType("JpT.NuclearOption.VortexConventional.Fs20VariantPolicy"), "Keys").GetValue(null);
+        Action<string> ShowOnly = key => mask.SetValue(null, (ushort)(1 << Array.IndexOf(variants, key)));
+        ShowOnly("JP_FQ20_A");
+        That(BuildsDrone(false) && !BuildsDrone(true), "with only the FQ-20A shown, the FQ-20AN is not built");
+        ShowOnly("JP_FQ20_AN");
+        That(BuildsDrone(false) && BuildsDrone(true), "with only the FQ-20AN shown, both are built, as it needs the FQ-20A");
+        mask.SetValue(null, (ushort)0);
+        That(!BuildsDrone(false) && !BuildsDrone(true), "with both hidden, neither is built");
+
         Type multiplayer = typeof(HiddenAircraft.VortexVariants).Assembly.GetType("HiddenAircraft.VortexMultiplayer");
         Func<string, object[], object> Call = (name, values) => AccessTools.Method(multiplayer, name).Invoke(null, values);
         var units = new Dictionary<string, UnitDefinition> { ["JP_FS20_A"] = null };
         That((bool)Call("ThereOrSkipped", new object[] { units, "JP_FS20_A" }) && (bool)Call("ThereOrSkipped", new object[] { units, "JP_FS20_EX" }),
             "multiplayer starts with a variant that is there or skipped");
         That(!(bool)Call("ThereOrSkipped", new object[] { units, "JP_FS20_T" }), "a variant that is missing for another reason still stops it");
+        var weapons = new Dictionary<string, WeaponMount>();
+        That((bool)Call("WeaponThereOrSkipped", new object[] { weapons, "JP_FQ20_AN_GPO10N" }) && !(bool)Call("WeaponThereOrSkipped", new object[] { weapons, "JP_FS20_BUDDY_PAIR" }),
+            "nor do the FQ-20AN's own bombs, but other missing weapons do");
         var print = new object[] { new byte[] { 1, 2 } };
         Call("AddSkipped", print);
         That(((byte[])print[0]).Length == 32, "the skipped variants change the fingerprint");
@@ -115,7 +133,7 @@ internal static class Check
         var before = new byte[] { 3 };
         That(include.Invoke(null, new object[] { before, "JP_FS20_EX", 0 }) == before, "a skipped FS-20EX is left out of the fingerprint");
         string said = "";
-        try { AccessTools.Method(mod.GetType("Japensou.NuclearOption.VortexConventional.Fs20NetworkSignature"), "Create").Invoke(null, null); }
+        try { AccessTools.Method(mod.GetType("JpT.NuclearOption.VortexConventional.Fs20NetworkSignature"), "Create").Invoke(null, null); }
         catch (TargetInvocationException e) { said = e.InnerException.Message; }
         That(said.Contains("Skip Hidden Variants") && said.Contains("restart"), "a refusal says what to change: " + said.Replace("\n", " "));
     }
@@ -130,7 +148,7 @@ internal static class Check
         string problem = HiddenAircraft.IfritVariants.Install(harmony, line => log += line);
         That(problem == null, "the plugin finds how the Ifrit family builds its variants " + problem);
 
-        const string space = "Japensou.NuclearOption.Kr67Family.";
+        const string space = "JpT.NuclearOption.Kr67Family.";
         Type settings = mods[0].GetType(space + "IfritVariants");
         var keys = (string[])AccessTools.Field(settings, "Keys").GetValue(null);
         var options = (ConfigEntry<bool>[])AccessTools.Field(settings, "Options").GetValue(null);

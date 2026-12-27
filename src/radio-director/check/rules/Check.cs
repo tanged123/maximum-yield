@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using RadioDirector;
+using RadioDirector.Battlefield;
 
 int failed = 0;
 
@@ -128,6 +129,53 @@ foreach (string broken in new[]
     {
         Script.Parse(broken);
         Is("a broken script", broken, "refused");
+    }
+    catch (InvalidDataException) { }
+
+// Squadrons: "own" and "same" are variants with a recorded name, "new" has a name that nobody recorded.
+SquadronNames Names() => new(new() { ["own"] = "Longhorn", ["same"] = "Longhorn", ["new"] = "Lancet", ["new2"] = "Lancet", ["f16"] = "Viper" }, new[] { "Longhorn" });
+var names = Names();
+Is("a type has its own name", names.For("own", false, 0f), "Longhorn");
+Is("a variant shares it", names.For("same", false, 1f), "Longhorn");
+Is("an unrecorded name borrows one", names.For("new", false, 2f), "Viper");
+Is("its variant borrows the same", names.For("new2", false, 3f), "Viper");
+Is("a lent name isn't given twice", names.For("f16", false, 4f), "Hornet");
+Is("a helicopter borrows a helicopter's", names.For("unknown", true, 5f), "Cujo");
+Is("a type keeps its name while it flies", names.For("f16", false, 50f), "Hornet");
+Is("and after a pause if nobody took it", names.For("new", false, 500f), "Viper");
+names = Names();
+var given = Enumerable.Range(0, 21).Select(i => names.For("type" + i, false, i)).ToArray();
+Is("twenty types have twenty names", given.Take(20).Distinct().Count().ToString(), "20");
+Is("then there is none left", given[20] ?? "none", "none");
+Is("until a squadron is gone for a minute", names.For("late", false, 61f), given[0]);
+names.For("type1", false, 61f);
+Is("and it returns under another name", names.For("type0", false, 62.5f), given[2]);
+
+// Pilots: Viper 1-1 and Colt 1-1 are the same person, Viper 2-1 is another.
+const string Pilots = """
+    {"calm": ["up"],
+     "callsigns": {"Viper 1-1": {"voice": "a", "text": "Viper one-one", "calm": "v11c", "fight": "v11f"},
+                   "Colt 1-1": {"voice": "a", "text": "Colt one-one", "calm": "c11c", "fight": "c11f"},
+                   "Viper 2-1": {"voice": "b", "text": "Viper two-one", "calm": "v21c", "fight": "v21f"}},
+     "voices": {"a": {"up": [{"file": "u", "text": "Up."}], "fox": [{"file": "1", "text": "1"}, {"file": "2", "text": "2"}, {"file": "3", "text": "3"}]},
+                "b": {"up": [{"file": "w", "text": "Wheels up."}]}}}
+    """;
+var pack = PilotPack.Parse(Pilots, new Random(1));
+string Says(string callsign, string occasion) => pack.Next(callsign, occasion, out var call) ? $"{call.Name.File} {call.Name.Text} {call.Phrase.File}" : "nothing";
+Is("a routine call is calm", Says("Viper 1-1", "up"), "v11c Viper one-one u");
+Is("each pilot has own words", Says("Viper 2-1", "up"), "v21c Viper two-one w");
+Is("a call in a fight isn't", Says("Viper 1-1", "fox").Substring(0, 4), "v11f");
+Is("an event without a phrase", Says("Viper 2-1", "fox") + " " + pack.Has("Viper 2-1", "fox"), "nothing False");
+Is("an unknown callsign", Says("Nomad 1-1", "up") + " " + pack.Knows("Nomad 1-1") + " " + pack.Knows(null), "nothing False False");
+pack = PilotPack.Parse(Pilots, new Random(2));
+var fox = Enumerable.Range(0, 300).Select(i => Says(i % 2 == 0 ? "Viper 1-1" : "Colt 1-1", "fox").Last()).ToArray();
+Is("a pilot says everything before repeating, under both names", Enumerable.Range(0, 100).All(i => fox.Skip(3 * i).Take(3).Distinct().Count() == 3).ToString(), "True");
+Is("and never the same twice in a row", Enumerable.Range(1, 299).Any(i => fox[i] == fox[i - 1]).ToString(), "False");
+foreach (string broken in new[] { "{}", Pilots.Replace("\"b\": {", "\"c\": {") })
+    try
+    {
+        PilotPack.Parse(broken, new Random());
+        Is("a broken list of pilots", broken, "refused");
     }
     catch (InvalidDataException) { }
 

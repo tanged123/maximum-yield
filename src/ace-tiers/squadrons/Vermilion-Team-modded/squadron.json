@@ -10,9 +10,14 @@
   "introStyle": "caution",
   "introShots": "tails, headon, bombburst",
   "formation": "fingerfour",
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
+  },
   "tier": 3,
   "aircraft": [
-    "ADF-01 FALKEN",
+    "ADF-01 Falken",
     "ADFX-02 Morgan",
     "XFA-27 Scarface"
   ],

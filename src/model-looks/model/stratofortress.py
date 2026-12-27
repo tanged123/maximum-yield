@@ -385,10 +385,17 @@ def flat_exhaust(end, w, top, bottom, depth):
     return ["hard", rim, "hard", deep, "hard", lens(end + depth, w, top, bottom, .004)]
 
 
+def flank(c, S, hatches, slots, marks, size=1.0):
+    """One side of a stealthy missile: hatches (z, up, width, height, teeth), dark aerials (z, up) and small marks (z, up, kind)."""
+    for i, (z, up, w, h, n) in enumerate(hatches): c.hatch(z, S(up), w, h, n, amp=.028 * size, tone=.03 if i % 2 else -.03)
+    for z, up in slots: c.slot(z, S(up), .13 * size, .026 * size)
+    for z, up, kind in marks: c.mark(z, S(up), kind)
+
+
 def stealth(name, old, stations, point, wings, tail, inlet, middle, body_paint, colours, slot):
     """stations: (z, half width, top, bottom) from the nose back; wings, tail: spans and angles; inlet: a list of boxes, its front first."""
     m = Model()
-    st = [point, *(lens(*q) for q in stations), *flat_exhaust(stations[-1][0], *stations[-1][1:], .16)]
+    st = [*fine([point, *(lens(*q) for q in stations)], 2), *flat_exhaust(stations[-1][0], *stations[-1][1:], .16)]
     cut(m, name, st, middle)
     fins(m, name, *tail)
     m.loft(name, inlet, "inlet")
@@ -413,9 +420,18 @@ def agm129(old):
 
     def body(c, S):
         c.zone(2.60, 9, (.30, .31, .32), .40)
-        seams(c, ((2.60, 0), (.85, 0), (-.55, 0), (-2.70, 0)))
-        labels(c, S, ((2.20, 10, "label"),))
-        c.panel(.60, 270, .50, .24, .03)
+        for z0, z1, k in ((2.60, 2.02, -.035), (.85, -.55, .03), (-2.45, -9, -.05)): c.section(z0, z1, k)
+        c.seam(2.60, saw=18, amp=.05)
+        for z in (2.02, .85, -.55, -1.55): c.seam(z)
+        c.seam(-2.45, saw=18, amp=.05)
+        for a in (0, 1):
+            flank(c, lambda up: S(a, up), ((2.30, 24, .24, .15, 2), (1.72, 20, .34, .15, 1), (1.18, 30, .30, .17, 2), (.20, 22, .52, .17, 1), (-.95, 30, .36, .17, 2), (-1.98, 22, .42, .16, 1), (-2.68, 24, .20, .14, 2)),
+                  ((1.98 + .16, 40), (-1.38, 40)), ((1.45, 14, "label"), (.62, 14, "box"), (-.72, 14, "arrow"), (-2.25, 14, "label")))
+        c.hatch(1.35, 90, .40, .20, 2, tone=-.03)
+        c.hatch(-1.10, 90, .50, .20, 2)
+        c.window(.30, 90, .20, .12, (.33, .34, .36))
+        c.hatch(.60, 270, .50, .24, 2)
+        c.window(2.35, 270, .22, .14)
         inside(c, -3.172)
 
     return stealth("AGM129", old, st, nose(3.174, -.072), [(.33, .62, -.27, .036), (.60, .74, -.10, .030), (1.10, .95, .32, .020), (1.55, 1.15, .68, .008)],
@@ -429,9 +445,17 @@ def agm181(old):
 
     def body(c, S):
         c.zone(2.50, 9, (.18, .185, .195), .38)
-        seams(c, ((2.50, 0), (.72, 0), (-.62, 0), (-2.68, 0)))
-        labels(c, S, ((2.10, 10, "label"),))
-        c.panel(.20, 270, .50, .24, .03)
+        for z0, z1, k in ((2.50, 1.90, -.045), (.72, -.62, .035), (-2.35, -9, -.06)): c.section(z0, z1, k)
+        c.seam(2.50, saw=18, amp=.05)
+        for z in (1.90, .72, -.62, -1.62): c.seam(z)
+        c.seam(-2.35, saw=18, amp=.05)
+        for a in (0, 1):
+            flank(c, lambda up: S(a, up), ((2.20, 20, .26, .14, 1), (1.55, 16, .34, .15, 2), (1.02, 24, .24, .15, 1), (.28, 18, .46, .16, 2), (-.30, 26, .26, .14, 1), (-1.12, 18, .44, .16, 2), (-1.98, 20, .36, .15, 1), (-2.60, 20, .20, .13, 2)),
+                  ((2.02, 34), (-1.75, 34)), ((1.28, 11, "label"), (.60, 11, "box"), (-.75, 11, "arrow"), (-2.20, 11, "label")))
+        c.hatch(1.20, 90, .40, .20, 2, tone=-.03)
+        c.window(1.65, 90, .18, .11, (.23, .24, .255))
+        c.hatch(.20, 270, .50, .24, 2)
+        c.window(2.25, 270, .24, .15)
         inside(c, -3.148)
 
     return stealth("AGM181", old, st, nose(3.15, -.062), [(.35, .42, -.50, .036), (.70, .24, -.56, .026), (1.40, -.20, -.69, .008)],
@@ -445,9 +469,16 @@ def adm160(old):
 
     def body(c, S):
         c.zone(1.10, 9, (.36, .37, .38), .4)
-        seams(c, ((1.10, 0), (-.10, 0), (-1.10, 0)))
-        c.band(.76, .03, (.72, .36, .10))
-        labels(c, S, ((.92, 6, "label"),))
+        for z0, z1, k in ((1.10, .80, -.03), (.42, -.12, .025), (-.98, -9, -.045)): c.section(z0, z1, k)
+        c.seam(1.10, saw=12, amp=.028)
+        for z in (.80, .42, -.12, -.58): c.seam(z)
+        c.seam(-.98, saw=12, amp=.028)
+        c.band(.76, .026, (.72, .36, .10))
+        for a in (0, 1):
+            flank(c, lambda up: S(a, up), ((.95, 22, .11, .07, 1), (.60, 18, .15, .075, 2), (.13, 24, .20, .08, 1), (-.33, 18, .18, .08, 2), (-.78, 20, .15, .075, 1)),
+                  ((-.90, 34),), ((.31, 10, "label"), (-.21, 10, "arrow")), .5)
+        c.hatch(-.30, 90, .24, .09, 1, amp=.018, tone=-.03)
+        c.window(.60, 270, .12, .08)
         inside(c, -1.424)
 
     return stealth("ADM160", old, st, nose(1.426, -.032), [(.13, .36, .06, .020), (.45, .28, .06, .014), (.85, .20, .05, .005)],

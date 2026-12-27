@@ -37,8 +37,9 @@ internal static class Patches
     /// <summary>The game gives a standing aircraft up after 30 seconds. The log line comes just before that.</summary>
     private const float ReportStuckAfter = 25f;
 
-    /// <summary>What an aircraft last touched, for the log.</summary>
-    private static Collider lastTouched;
+    /// <summary>The last collision of any aircraft, for the log: whose it was, the part of it, and what that hit.</summary>
+    private static Unit lastBumped;
+    private static Collider lastPart, lastTouched;
 
     internal static void Install(Harmony harmony)
     {
@@ -118,7 +119,12 @@ internal static class Patches
 
     private static void AfterPhysicsChange(Aircraft __instance) => HangarExit.AfterPhysicsChange(__instance);
 
-    private static void BeforeCollision(Collision collision) => lastTouched = collision.collider;
+    private static void BeforeCollision(AeroPart __instance, Collision collision)
+    {
+        lastBumped = __instance.parentUnit;
+        lastPart = collision.thisCollider;
+        lastTouched = collision.collider;
+    }
 
     /// <summary>
     /// The game's pilots leave a taxiing aircraft at the first damage of any kind, even a scrape or a splinter from far
@@ -153,10 +159,11 @@ internal static class Patches
 
     private static void Report(UnitPart.OnApplyDamage damage, Aircraft aircraft, string doing, bool carriesOn)
     {
-        string cause = damage.impactDamage > 0f && lastTouched != null ? $"impact {damage.impactDamage:0.#} on {lastTouched.name}" : $"impact {damage.impactDamage:0.#}";
+        string cause = $"impact {damage.impactDamage:0.#}";
+        if (damage.impactDamage > 0f && lastBumped == aircraft && lastPart != null && lastTouched != null) cause += $" of {lastPart.name} on {lastTouched.name}";
         Plugin.Log.LogInfo($"{aircraft.unitName} was damaged while {doing} and {(carriesOn ? "carries on" : "is given up")}: "
             + $"{cause}, pierce {damage.pierceDamage:0.#}, blast {damage.blastDamage:0.#}, fire {damage.fireDamage:0.#}, "
-            + $"{damage.hitPoints:0} hit points left, {aircraft.speed:0} m/s");
+            + $"{damage.hitPoints:0} hit points left, {aircraft.speed:0} m/s{TakeoffPitch.Describe(aircraft)}");
     }
 
     /// <summary>

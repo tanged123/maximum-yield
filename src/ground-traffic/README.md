@@ -58,7 +58,8 @@ In `BepInEx/config/tanged123.groundtraffic.cfg`. They apply at once.
 
 `BepInEx/LogOutput.log` has a line when an aircraft goes round because the runway is in use (`goes around`), when one is
 put away (`blocked each other`), when one is damaged on the ground (`damaged while taxiing`, `damaged while taking off`)
-and when one doesn't move although it may (`can't get going`). `may raise its nose by` gives the limit of a type that has one.
+and when one doesn't move although it may (`can't get going`). `may raise its nose by` gives the limit of a type that
+has one. The lines about damage name the part that touched and, during take-off, how the aircraft lay.
 
 ## For other mods
 

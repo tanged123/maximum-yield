@@ -139,6 +139,8 @@ namespace ModpackBalance
             ["AGM-XH Helios"] = "NukeOps_Huntsmen", ["AGM-XH Helios-M"] = "NukeOps_Huntsmen", ["AGM-XN Helios-N (20kt)"] = "NukeOps_Huntsmen",
             ["Solstice (1 Mt)"] = "NukeOps_Huntsmen", ["M92 Kestrel / 92× Dart II"] = "NukeOps_Huntsmen",
             ["120kw Medusa Laser"] = "NukeOps_Huntsmen", ["220kw HADES Laser"] = "NukeOps_Huntsmen", ["Stealth Jammer Pod"] = "NukeOps_Huntsmen",
+            // FR-88 Peregrine
+            ["Micromissile"] = "", ["Shoulder Lasers"] = "",
             // FS-41 Eclipse
             ["AAM-45 Sabre"] = "Aryx_Interceptor1"
         };

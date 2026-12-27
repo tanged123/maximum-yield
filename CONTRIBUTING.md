@@ -39,6 +39,7 @@ dotnet run --project src/vanilla-markers/check/rules
 dotnet run --project src/radio-director/check/rules missions
 dotnet run --project src/f15-eagle/check
 dotnet run --project src/black-widow/check
+dotnet run --project src/peregrine/check
 dotnet run --project src/courier-fixes/check/gear
 ```
 

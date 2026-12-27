@@ -40,6 +40,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `lean-memory` | Makes a large mod list take less memory ([details](lean-memory/README.md)) |
 | `f15-eagle` | An F-15E and a plain F-15 on the flight systems of the installed F-15EX/MTD; the model is not included ([details](f15-eagle/README.md)) |
 | `black-widow` | A YF-23 on the flight systems of the game's KR-67; the model and paint are not included ([details](black-widow/README.md)) |
+| `peregrine` | The FR-88 Peregrine, a tailless superplane with scramjets, built from the installed FR-80 Huntsman ([details](peregrine/README.md)) |
 | `mk1-fixes` | Makes the Project Wingman Mk.1 run on the current game, and turns its weapons and speed down to those of the other superplanes, and gives it a new model; the aircraft itself is not included ([details](mk1-fixes/README.md)) |
 | `courier-fixes` | A new landing gear, engines and skin detail for the Courier and Bastion, and the game's own cargo rules ([details](courier-fixes/README.md)) |
 | `p220-fixes` | New paint, engines, landing gear legs and wheels for the P220 Primrose ([details](p220-fixes/README.md)) |

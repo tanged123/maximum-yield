@@ -1979,6 +1979,34 @@ own_weapons.Glide = "LSWM"
 why = "A superplane. Rank 7 and the higher price make superplanes the last thing you earn."
 ace_tier = 3
 
+[MY_FR88_Peregrine]
+name = "FR-88 Peregrine"
+group = "Superplanes"
+mod = "peregrine"
+ai = "ace"
+ai_jobs = ["fighter"]
+callsign = "Comet"
+nation = "Boscali"  # like the Huntsman it is built from
+nation_guessed = true
+tier = "Ace"
+weapons_of = ["US", "NATO", "France", "Europe"]
+loadouts = ["Air to air", "Strike", "Long range", "Anti-ship"]
+own_weapons.Short = "AIM-Y Archangel"
+own_weapons.Medium = "AIM-X Stratos/AIM-Y Archangel"
+own_weapons.Long = "AIM-X Stratos"
+own_weapons.Glide = "AGM-X Maul/AGM-X Maul-250"
+own_weapons.Guided = "AGM-X Maul-250/AGM-X Maul"
+own_weapons.Antiship = "AShM-X Sea Wraith"
+note = "High up, fast and at full throttle its scramjets light: 3,600 km/h for about 20 seconds, then 90 seconds to cool. Its weapons stay locked until it has slowed down, and infrared missiles see it from much further away."
+ace_tier = 3
+from_ships = true
+tail_hook = true
+no_nuclear = true  # it is meant to be average in weapons
+span = 22.1  # the wings fold on the ground, and hit things only as far out as the Huntsman's
+takeoff = 1200
+hangars = ["Revetment", "Shelter", "Medium"]
+in_missions = false  # not installed yet
+
 # ---- One weapon for each station, apart from the nuclear bomb. The names are from Mk.1 Fixes.
 
 [PWMK1]

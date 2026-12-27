@@ -51,6 +51,8 @@ jobs:
         run: dotnet run --project src/f15-eagle/check
       - name: Check the model reader of the YF-23
         run: dotnet run --project src/black-widow/check
+      - name: Check the FR-88's shapes, scramjets, salvos and flame
+        run: dotnet run --project src/peregrine/check
       - name: Drive a simulated Courier on its landing gear
         run: dotnet run --project src/courier-fixes/check/gear
       - name: "Radio Director: who reacts to what, and that every event has lines"

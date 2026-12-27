@@ -39,7 +39,7 @@ static class Check
             {
                 ("BDF Navy Grey", Theme.Sea), ("PALA Matte Black", Theme.Night), ("BDF Matte Gray", Theme.Grey), ("PALA Desert Camo", Theme.Desert), ("Woodland Desert Camo", Theme.Desert),
                 ("Southeast Asia camouflage, white belly", Theme.Woodland), ("BDF Low-Level Camo", Theme.Woodland), ("BDF Low-Vis Gray", Theme.Grey), ("Arctic White", Theme.Snow), ("Midnight Blue", Theme.Night),
-                ("Boscali Pride", Theme.Show), ("Pink Digital", Theme.Show), ("Primevan Royal Family", Theme.Show), ("Standard", Theme.Plain), ("PALAN Splinter", Theme.Sea), ("Matte Tangerine", Theme.Plain),
+                ("Boscali Pride", Theme.Show), ("Pink Digital", Theme.Show), ("Archer", Theme.Show), ("Primevan Royal Family", Theme.Show), ("Standard", Theme.Plain), ("PALAN Splinter", Theme.Sea), ("Matte Tangerine", Theme.Plain),
             })
                 Expect(AiPaint.ThemeOf(name) == theme, $"\"{name}\" is {theme}");
             Expect(AiPaint.OtherSide("BDF Two-Tone Navy", "Primeva") && !AiPaint.OtherSide("BDF Two-Tone Navy", "Boscali") && AiPaint.OtherSide("PALAN Blue", "Boscali") && !AiPaint.OtherSide("Matte Gray", "Primeva"), "no side wears the other's name");

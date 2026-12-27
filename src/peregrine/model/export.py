@@ -175,10 +175,20 @@ def write_pictures(work, folder):
     pack.write(f'{folder}/tiles_relief.bin', pack.relief(Image.open(f'{work}/tiles_relief.png')))
 
 
+def write_liveries(work, folder):
+    """What liveries.py painted."""
+    os.makedirs(f'{folder}/liveries', exist_ok=True)
+    for name in os.listdir(f'{work}/liveries'):
+        for kind in ('hull', 'parts'):
+            pack.write(f"{folder}/liveries/{name.lower().replace(' ', '_')}_{kind}.bin", pack.picture(Image.open(f'{work}/liveries/{name}/{kind}.png')))
+
+
 if __name__ == '__main__':
-    source, target, which = sys.argv[1], sys.argv[2], sys.argv[3:] or ['model', 'pictures']
+    source, target, which = sys.argv[1], sys.argv[2], sys.argv[3:] or ['model', 'pictures', 'liveries']
     os.makedirs(target, exist_ok=True)
     if 'model' in which:
         write_model(source, target)
     if 'pictures' in which:
         write_pictures(source, target)
+    if 'liveries' in which:
+        write_liveries(source, target)

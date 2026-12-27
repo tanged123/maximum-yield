@@ -55,6 +55,7 @@ internal static class Superplane
 
             var shapes = new Shapes(PackedFile.Take(System.IO.Path.Combine(folder, "shapes.bin")));
             var paint = new Paint(folder, aircraft);
+            Liveries.Prepare(paint, folder);
             var wings = new WingShapes(PackedFile.Take(System.IO.Path.Combine(folder, "wings.bin")));
             var airframe = new Airframe(aircraft, shapes, wings, paint);
             airframe.Dress();
@@ -91,7 +92,7 @@ internal static class Superplane
         definition.aircraftParameters.name = Key + "_Parameters";
         definition.aircraftParameters.aircraftName = Name;
         definition.aircraftParameters.rankRequired = Rank;
-        definition.aircraftParameters.liveries = new System.Collections.Generic.List<AircraftParameters.Livery> { new AircraftParameters.Livery { name = "Prototype White" } };
+        definition.aircraftParameters.liveries = Liveries.Names.Select(name => new AircraftParameters.Livery { name = name }).ToList();
     }
 
     /// <summary>Enters the aircraft, its weapons and its missile in the game's list.</summary>

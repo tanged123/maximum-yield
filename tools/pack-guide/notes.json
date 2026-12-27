@@ -1,5 +1,5 @@
 {
-"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "pw-mk1"]},
+"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "pw-mk1", "tank-pack"]},
 "mods": {
     "game": ["Vanilla", "Shockfront Studios", "", ["game_res"]],
     "aryx-f16m": ["F-16M King Viper", "Aryx3D", "https://github.com/Aryx3D/Aryx-F-16M", ["Aryx_F16M"]],
@@ -39,6 +39,7 @@
     "type-004": ["Type 004 carrier", "MarineRaider01", "https://github.com/MarineRaider01/Eroge-Type-004-Supercarrier", ["Reasonix"]],
     "vandal": ["QS-46 Vandal", "bingusbelovd", "https://github.com/bingusbelovd/qs46-vandal", []],
     "eroge-naval": ["Eroge Naval Collection", "MarineRaider01", "https://github.com/MarineRaider01/Eroge-s-Naval-Collection", ["nav"]],
+    "tank-pack": ["Tank Pack, made for this pack", "", "", ["TankPack_"]],
     "rapid-dragon": ["Rapid Dragon, made for this pack", "", "", []],
     "eroge-weapons": ["Eroge Weapon Pack", "MarineRaider01", "https://github.com/MarineRaider01", ["EWP"]],
     "jpt-ground": ["Jp.T Ground Units Pack", "jptecr2314", "https://github.com/jptecr2314/Ground-Units-Pack", ["JP_AFV8", "jp_", "afv8_glcm", "JP_STRATEGIC"]],
@@ -542,7 +543,19 @@
   "cwsp_ClamShell": "Radar",
   "cwsp_TinShield": "Radar",
   "cwsp_PAR": "Radar",
-  "cwsp_CWAR": "Radar"
+  "cwsp_CWAR": "Radar",
+  "TankPack_M1A2": "Tank",
+  "TankPack_Leopard1A5": "Tank",
+  "TankPack_T90M": "Tank",
+  "TankPack_T72B3": "Tank",
+  "TankPack_Behemoth": "Tank",
+  "TankPack_Railgun": "Anti-tank",
+  "TankPack_Pereh": "Anti-tank",
+  "TankPack_TOS1A": "Artillery",
+  "TankPack_Shahed": "Attack drones",
+  "TankPack_BrahMos": "Anti-ship missiles",
+  "TankPack_VanguardLaser": "Laser defence",
+  "TankPack_VanguardDrones": "Interceptor drones"
 },
 "battery": {
   "cwsp_Launcher": "Needs an SNR-75 within 1 km. A P-12, P-15 or P-35 radar extends its range.",

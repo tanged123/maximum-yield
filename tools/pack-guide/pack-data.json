@@ -840,6 +840,19 @@
 {"key": "Gunmaggedon_RCWS145", "name": "RCWS-14.5", "src": "", "code": "RCWS-14.5", "tier": 1, "tough": 1},
 {"key": "Gunmaggedon_Stonehenge_JammingFacility", "name": "Stonehenge Fire Control", "src": "", "code": "SC", "tier": 1, "tough": 0.5},
 {"key": "ms17poacher_ddu", "name": "Mk. 21 DDU", "src": "", "code": "DDU", "price": 0.9, "tier": 1, "tough": 0},
-{"key": "ms17poacher_springgun", "name": "SG-155 Spring Gun", "src": "", "code": "SG-155", "price": 13.44, "tier": 1, "tough": 0}
+{"key": "ms17poacher_springgun", "name": "SG-155 Spring Gun", "src": "", "code": "SG-155", "price": 13.44, "tier": 1, "tough": 0},
+{"key": "TankPack_Gremlin", "name": "M15 Gremlin", "src": "", "code": "UGV", "price": 1.6, "tier": 2, "tough": 0.4},
+{"key": "TankPack_Shahed", "name": "MSV Shahed Launcher", "src": "", "code": "UAV", "price": 7, "tier": 1, "tough": 0.5},
+{"key": "TankPack_Leopard1A5", "name": "Leopard 1A5", "src": "", "code": "MBT", "price": 7, "tier": 4, "tough": 2},
+{"key": "TankPack_T72B3", "name": "T-72B3", "src": "", "code": "MBT", "price": 8.5, "tier": 5, "tough": 2.5},
+{"key": "TankPack_TOS1A", "name": "TOS-1A", "src": "", "code": "ART", "price": 10, "tier": 5, "tough": 2},
+{"key": "TankPack_T90M", "name": "T-90M", "src": "", "code": "MBT", "price": 10.2, "tier": 6, "tough": 3},
+{"key": "TankPack_M1A2", "name": "M1A2 Abrams", "src": "", "code": "MBT", "price": 10.5, "tier": 6, "tough": 3},
+{"key": "TankPack_Pereh", "name": "Pereh", "src": "", "code": "ATGM", "price": 12, "tier": 5, "tough": 2},
+{"key": "TankPack_VanguardDrones", "name": "Vanguard C-UAS", "src": "", "code": "C-UAS", "price": 12, "tier": 5, "tough": 2},
+{"key": "TankPack_Railgun", "name": "Type-17 Railgun TD", "src": "", "code": "TD", "price": 14, "tier": 4, "tough": 2},
+{"key": "TankPack_BrahMos", "name": "MSV BrahMos Launcher", "src": "", "code": "ASM", "price": 18, "tier": 1, "tough": 0.5},
+{"key": "TankPack_VanguardLaser", "name": "Vanguard LADS", "src": "", "code": "LADS", "price": 24, "tier": 5, "tough": 2},
+{"key": "TankPack_Behemoth", "name": "Type-20 Heavy Tank", "src": "", "code": "HT", "price": 24, "tier": 6, "tough": 5}
 ]
 }

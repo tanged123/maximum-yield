@@ -14,7 +14,7 @@ namespace HiddenAircraft;
 /// </summary>
 internal static class IfritVariants
 {
-    private const string Space = "Japensou.NuclearOption.Kr67Family.";
+    private const string Space = "JpT.NuclearOption.Kr67Family.";
     private const string Tailless = "JP_KR67_NGAD", Scramjet = "JP_KR67_Z", Unmanned = "JP_KR67_U", ForwardSwept = "JP_KR67_EKT", TwoSeatDelta = "JP_KRB67_B";
 
     private static Func<string, bool> shown;

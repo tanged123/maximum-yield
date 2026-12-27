@@ -16,8 +16,8 @@ namespace HiddenAircraft;
 /// </summary>
 internal static class VortexMultiplayer
 {
-    private const string Space = "Japensou.NuclearOption.VortexConventional.";
-    private const int VariantsAskedFor = 7;
+    private const string Space = "JpT.NuclearOption.VortexConventional.";
+    private const int VariantsAskedFor = 8, WeaponsAskedFor = 4;
 
     /// <summary>Returns what went wrong, or null. When something did, the Vortex mod's own check is as it was.</summary>
     internal static string Install(Harmony harmony, Assembly mod)
@@ -39,22 +39,30 @@ internal static class VortexMultiplayer
 
     private static IEnumerable<CodeInstruction> AllowSkipped(IEnumerable<CodeInstruction> instructions)
     {
-        MethodInfo contains = AccessTools.Method(typeof(Dictionary<string, UnitDefinition>), nameof(Dictionary<string, UnitDefinition>.ContainsKey));
-        MethodInfo mine = AccessTools.Method(typeof(VortexMultiplayer), nameof(ThereOrSkipped));
         List<CodeInstruction> code = instructions.ToList();
-        int found = 0;
-        foreach (CodeInstruction instruction in code)
+        int Replace(Type asked, string mine)
         {
-            if (!instruction.Calls(contains)) continue;
-            instruction.opcode = OpCodes.Call;
-            instruction.operand = mine;
-            found++;
+            MethodInfo contains = AccessTools.Method(asked, "ContainsKey");
+            CodeInstruction[] calls = code.Where(instruction => instruction.Calls(contains)).ToArray();
+            foreach (CodeInstruction call in calls)
+            {
+                call.opcode = OpCodes.Call;
+                call.operand = AccessTools.Method(typeof(VortexMultiplayer), mine);
+            }
+            return calls.Length;
         }
-        if (found != VariantsAskedFor) throw new InvalidOperationException($"it asks for {found} variants, not {VariantsAskedFor}");
+        int variants = Replace(typeof(Dictionary<string, UnitDefinition>), nameof(ThereOrSkipped));
+        int weapons = Replace(typeof(Dictionary<string, WeaponMount>), nameof(WeaponThereOrSkipped));
+        if (variants != VariantsAskedFor || weapons != WeaponsAskedFor)
+            throw new InvalidOperationException($"it asks for {variants} variants and {weapons} weapons, not {VariantsAskedFor} and {WeaponsAskedFor}");
         return code;
     }
 
     private static bool ThereOrSkipped(Dictionary<string, UnitDefinition> units, string key) => units.ContainsKey(key) || VortexVariants.IsSkipped(key);
+
+    /// <summary>The FQ-20AN's bombs are made together with it, and their keys begin with its key.</summary>
+    private static bool WeaponThereOrSkipped(Dictionary<string, WeaponMount> weapons, string key) =>
+        weapons.ContainsKey(key) || VortexVariants.Skipped.Any(variant => key.StartsWith(variant + "_", StringComparison.Ordinal));
 
     /// <summary>The FS-20EX has a part of its own in the fingerprint, which can't be made without it.</summary>
     private static bool LeaveOut(byte[] __0, string __1, ref byte[] __result)

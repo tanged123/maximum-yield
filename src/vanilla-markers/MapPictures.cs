@@ -21,6 +21,17 @@ internal static class MapPictures
     private static readonly Dictionary<Sprite, Outline> outlines = new Dictionary<Sprite, Outline>();
     private static readonly HashSet<Sprite> ours = new HashSet<Sprite>();
 
+    /// <summary>What the map shows in place of each of our pictures.</summary>
+    private static readonly Dictionary<Sprite, Mark> marks = new Dictionary<Sprite, Mark>();
+
+    /// <summary>A symbol in a box, or an aircraft's outline with a dark rim.</summary>
+    internal readonly struct Mark
+    {
+        internal readonly Sprite Sprite;
+        internal readonly bool IsBox;
+        internal Mark(Sprite sprite, bool isBox) { Sprite = sprite; IsBox = isBox; }
+    }
+
     internal readonly struct Outline
     {
         internal readonly Sprite Sprite;
@@ -43,6 +54,17 @@ internal static class MapPictures
         symbols[name] = sprite;
         ours.Add(sprite);
     }
+
+    /// <summary>Off, the maps show the same pictures as the lists.</summary>
+    internal static bool WithMarks = true;
+
+    internal static bool TryMark(Sprite sprite, out Mark mark)
+    {
+        mark = default;
+        return sprite != null && marks.TryGetValue(sprite, out mark);
+    }
+
+    internal static void AddMark(Sprite sprite, Mark mark) => marks[sprite] = mark;
 
     internal static Outline OutlineOf(Sprite sprite)
     {
@@ -67,7 +89,11 @@ internal static class MapPictures
             var alpha = new byte[Cell * Cell];
             Color[] cell = sheet.GetPixels(x, y, Cell, Cell);
             for (int p = 0; p < alpha.Length; p++) alpha[p] = (byte)Mathf.RoundToInt(cell[p].a * 255f);
-            Add(names[i], ToSprite(alpha, "mapSymbol_" + names[i]));
+            Sprite symbol = ToSprite(White, alpha, "mapSymbol_" + names[i]);
+            Add(names[i], symbol);
+            if (!WithMarks) continue;
+            MapMark.Box(alpha, Cell, out byte[] shade, out byte[] box);
+            AddMark(symbol, new Mark(ToSprite(shade, box, "mapBox_" + names[i]), isBox: true));
         }
         UnityEngine.Object.Destroy(sheet);
     }
@@ -100,7 +126,14 @@ internal static class MapPictures
             copy = new Texture2D(width, height, TextureFormat.RGBA32, false);
             copy.ReadPixels(new Rect(part.x, part.y, width, height), 0, 0, false);
             byte[] alpha = OutlineShape.Fit(copy.GetRawTextureData(), width, height, Cell, out float scale);
-            return alpha == null ? new Outline(sprite, 1f) : new Outline(ToSprite(alpha, sprite.name), scale);
+            if (alpha == null) return new Outline(sprite, 1f);
+            Sprite clean = ToSprite(White, alpha, sprite.name);
+            if (WithMarks)
+            {
+                MapMark.Rim(alpha, Cell, out byte[] shade, out byte[] rimmed);
+                AddMark(clean, new Mark(ToSprite(shade, rimmed, sprite.name + "_map"), isBox: false));
+            }
+            return new Outline(clean, scale);
         }
         finally
         {
@@ -110,10 +143,13 @@ internal static class MapPictures
         }
     }
 
-    private static Sprite ToSprite(byte[] alpha, string name)
+    /// <summary>The shade of a picture that is all white.</summary>
+    private static readonly byte[] White = Enumerable.Repeat((byte)255, Cell * Cell).ToArray();
+
+    private static Sprite ToSprite(byte[] shade, byte[] alpha, string name)
     {
         var pixels = new Color32[alpha.Length];
-        for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(255, 255, 255, alpha[i]);
+        for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(shade[i], shade[i], shade[i], alpha[i]);
         var texture = new Texture2D(Cell, Cell, TextureFormat.RGBA32, true)
         {
             name = name, hideFlags = HideFlags.HideAndDontSave, filterMode = FilterMode.Trilinear, wrapMode = TextureWrapMode.Clamp,

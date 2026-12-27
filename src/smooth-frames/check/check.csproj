@@ -7,6 +7,8 @@
     <RootNamespace>SmoothFrames</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <!-- rotor/ is a program of its own. -->
+    <Compile Remove="rotor/**" />
     <Compile Include="../Meter.cs" />
     <Compile Include="../TimerPatch.cs" />
     <Compile Include="../Suspects.cs" />

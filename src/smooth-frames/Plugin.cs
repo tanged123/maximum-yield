@@ -10,7 +10,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.20.0")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.21.0")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -72,6 +72,12 @@ namespace SmoothFrames
             catch (Exception e) { Log.LogWarning("The F-4E's landing gear is still redone in every frame. " + e); }
             try { SharpPaints.Install(harmony); }
             catch (Exception e) { Log.LogWarning("The sharper Brawler's and Vagrant's paints are still filled before they are read. " + e); }
+            if (Config.Bind("Flight", "Shorter Rotor Sums", true,
+                    "Work out the forces on helicopter rotors with plain numbers instead of moving the blades dozens of times a step. The result is the same, and is compared with the game's.").Value)
+            {
+                try { Rotors.Install(harmony); }
+                catch (Exception e) { Log.LogWarning("Helicopter rotors are still worked out the game's way. " + e); }
+            }
         }
 
         /// <summary>

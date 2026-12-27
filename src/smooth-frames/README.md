@@ -60,6 +60,12 @@ packs are loaded. So far there is one: Multi-Missile's CUDA has 202,022 triangle
 the lighter one has 43,975, and no surface moves by more than about 1 mm. The model files aren't in this repository, as
 they are made from the mod's own.
 
+**Helicopter rotors.** The game works out each blade in 12 pieces per physics step, and for each piece it turns three
+objects and asks Unity where they are. `RotorMath.cs` does the same sums with plain numbers as seen from the hub. The
+game's own loop still runs for a new rotor's first 60 steps and for one step in 64 after that, and `Rotors.cs` compares
+the two: a rotor for which they differ keeps the game's loop, and the log says so. `check/rotor` compares them outside the
+game: `dotnet run -c Release --project src/smooth-frames/check/rotor`. Setting: `Shorter Rotor Sums`.
+
 **Measuring.** Set `Measure Next Flight` to true in `BepInEx/config/tanged123.smoothframes.cfg`, start the game and fly.
 About a minute after the menu appears, every method that mods and the game run each frame gets a timer: Unity messages
 such as `Update`, coroutines, drawing steps, and the mods' changes to the game's methods. That takes about a minute and a half, in which the menu runs at about half its frame rate. `BepInEx/frame-cost.log` then
@@ -77,7 +83,8 @@ Each minute's table also lists what is drawn at that moment: the units and the m
 that wears it, once, when measuring begins.
 
 Each method is charged only with its own time. Very short methods look a little slower than they are, because of the
-timer. Unity's own steps include the scripts that run in them.
+timer. Of a method that runs more than 500 times a frame only every sixteenth call is timed and counts for all: in a big
+battle the clock itself would otherwise take most of the frame. Unity's own steps include the scripts that run in them.
 
 **Memory pointer errors.** Unity sometimes writes many "Invalid memory pointer" errors while the view is in a cockpit
 (`PointerErrors.cs`). The plugin doesn't stop them; it logs which lines, trails and particles were drawn when they began.

@@ -11,11 +11,14 @@ using HarmonyLib;
 namespace ModelLooks;
 
 /// <summary>Finer shapes and paint for the weakest models of several mods. The mods' own files aren't touched.</summary>
-[BepInPlugin(Guid, "Model Looks", "1.6.0")]
+[BepInPlugin(Guid, "Model Looks", "1.6.1")]
 [BepInDependency(BlueprinterGuid)]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal const string Guid = "tanged123.modellooks", BlueprinterGuid = "com.nikkorap.blueprinter";
+
+    /// <summary>The name of Blueprinter's step that follows on the painting of the mods.</summary>
+    internal const string ModsPainted = "ApplyingOps";
 
     /// <summary>Each mod: the name of its file in the plugin's folder, and its setting.</summary>
     private static readonly (string File, string Setting, string What)[] Mods =
@@ -52,21 +55,34 @@ public sealed class Plugin : BaseUnityPlugin
         }
     }
 
-    /// <summary>Blueprinter calls this once, when it has loaded the mods and before the game uses them.</summary>
+    /// <summary>
+    /// Blueprinter loads the mods, then hands them the game's own materials and shaders, and then enters them in the game's lists.
+    /// Our paint is a copy of what a model wears, so it can only be made after the second step. Until then ships have no material at
+    /// all, and weapons in the game's aircraft skin have one without its shader.
+    /// </summary>
     internal static void Hook(Harmony harmony, Assembly blueprinter)
     {
-        MethodInfo loaded = AccessTools.Method(blueprinter.GetType("Blueprinter.PrefabHashAssigner", true), "AssignFromBundles") ?? throw new MissingMethodException("AssignFromBundles");
-        harmony.Patch(loaded, postfix: new HarmonyMethod(typeof(Plugin), nameof(ModsLoaded)));
+        Type api = blueprinter.GetType("Blueprinter.Api", true);
+        if (!Enum.IsDefined(api.GetNestedType("State") ?? throw new MissingMemberException("Api.State"), ModsPainted)) throw new MissingMemberException("Api.State." + ModsPainted);
+        MethodInfo step = AccessTools.Method(api, "SetState") ?? throw new MissingMethodException("Api.SetState");
+        harmony.Patch(step, postfix: new HarmonyMethod(typeof(Plugin), nameof(StepReached)));
+    }
+
+    private static void StepReached(object __0)
+    {
+        if (__0.ToString() == ModsPainted) DressAll();
     }
 
     /// <summary>An error that got out of here would stop the game's loading, so none does.</summary>
-    private static void ModsLoaded()
+    private static void DressAll()
     {
         foreach (Task<LooksFile> file in waiting)
         {
             try
             {
-                log.LogInfo(Dresser.Dress(file.GetAwaiter().GetResult()));
+                (string line, int unpainted) = Dresser.Dress(file.GetAwaiter().GetResult());
+                log.LogInfo(line);
+                if (unpainted > 0) log.LogWarning($"{unpainted} more places keep their old look, because they have no paint yet");
             }
             catch (Exception e)
             {

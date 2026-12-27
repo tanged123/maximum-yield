@@ -13,30 +13,45 @@ internal static class Dresser
     /// <summary>Only the material of the game's ships has this. It shows damage by itself, so it goes before a mesh's other materials.</summary>
     private const string ShipDamage = "_BaseColorDamage";
 
-    /// <summary>Returns a line for the log.</summary>
-    internal static string Dress(LooksFile file)
+    /// <summary>Unity shows this, in glaring pink, where a material's own shader is missing.</summary>
+    private const string NoShader = "Hidden/InternalErrorShader";
+
+    /// <summary>Returns a line for the log, and how many places were left alone because they have no paint that ours could be made from.</summary>
+    internal static (string Line, int Unpainted) Dress(LooksFile file)
     {
         ILookup<(string, int), LooksFile.Model> models = file.Models.ToLookup(model => (model.Name, model.OldPoints));
         var meshes = new Dictionary<LooksFile.Model, Mesh>();
         var materials = new Dictionary<(Material, int), Material>();
         var pictures = new Texture2D[file.Pictures.Length];
-        int places = 0;
+        int places = 0, unpainted = 0;
         foreach (MeshFilter filter in Resources.FindObjectsOfTypeAll<MeshFilter>())
         {
             Mesh old = filter.sharedMesh;
             if (old == null) continue;
             LooksFile.Model model = models[(old.name, old.vertexCount)].FirstOrDefault(m => m.Fits(old.bounds.size));
             if (model == null || !filter.TryGetComponent(out MeshRenderer renderer)) continue;
+            Material material = null;
+            if (model.Sheet >= 0)
+            {
+                Material[] painted = renderer.sharedMaterials.Where(HasShader).ToArray();
+                Material worn = painted.FirstOrDefault(m => m.HasProperty(ShipDamage)) ?? painted.FirstOrDefault();
+                // The new shape would look wrong in the old paint, so it stays out as well.
+                if (worn == null)
+                {
+                    unpainted++;
+                    continue;
+                }
+                if (!materials.TryGetValue((worn, model.Sheet), out material)) materials[(worn, model.Sheet)] = material = Paint(worn, file, model.Sheet, pictures);
+            }
             if (!meshes.TryGetValue(model, out Mesh mesh)) meshes[model] = mesh = model.Build();
             filter.sharedMesh = mesh;
+            if (material != null) renderer.sharedMaterials = new[] { material };
             places++;
-            if (model.Sheet < 0) continue;
-            Material worn = renderer.sharedMaterials.FirstOrDefault(m => m != null && m.HasProperty(ShipDamage)) ?? renderer.sharedMaterial;
-            if (!materials.TryGetValue((worn, model.Sheet), out Material material)) materials[(worn, model.Sheet)] = material = Paint(worn, file, model.Sheet, pictures);
-            renderer.sharedMaterials = new[] { material };
         }
-        return $"{file.Name}: {meshes.Count} of {file.Models.Length} new models in {places} places";
+        return ($"{file.Name}: {meshes.Count} of {file.Models.Length} new models in {places} places", unpainted);
     }
+
+    private static bool HasShader(Material material) => material != null && material.shader != null && material.shader.name != NoShader;
 
     /// <summary>A copy of the old material with our pictures. It keeps its tint, which is how the mods darken their wrecks.</summary>
     private static Material Paint(Material old, LooksFile file, int sheet, Texture2D[] pictures)

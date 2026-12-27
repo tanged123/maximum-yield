@@ -1,10 +1,13 @@
 // Runs the plugin outside the game: its hook must fit the real Blueprinter, and every file of models must be whole. run.sh stubs
 // Unity's native calls first, so the looks themselves can only be seen in the game.
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
+using BepInEx.Logging;
 using HarmonyLib;
 using ModelLooks;
 using UnityEngine;
@@ -36,8 +39,7 @@ internal static class Check
     {
         Assembly blueprinter = Assembly.LoadFrom(blueprinterPath);
         Plugin.Hook(new Harmony(Plugin.Guid), blueprinter);
-        MethodInfo loaded = AccessTools.Method(blueprinter.GetType("Blueprinter.PrefabHashAssigner"), "AssignFromBundles");
-        That(Harmony.GetPatchInfo(loaded)?.Postfixes.Count == 1, "the hook fits Blueprinter");
+        Steps(blueprinter, Directory.GetFiles(folder, "*.looks").First());
         That(blueprinter.GetTypes().SelectMany(t => t.GetCustomAttributesData()).Any(a => a.AttributeType.Name == "BepInPlugin" && Plugin.BlueprinterGuid.Equals(a.ConstructorArguments[0].Value)), "Blueprinter has the name we wait for");
 
         string[] files = Directory.GetFiles(folder, "*.looks");
@@ -46,6 +48,25 @@ internal static class Check
 
         byte[] cut = File.ReadAllBytes(files[0]).Take(100000).ToArray();
         That(Throws(() => LooksFile.Read(new MemoryStream(cut))), "a file that is cut off is refused");
+    }
+
+    /// <summary>The models must wait until Blueprinter has given the mods the game's materials, and then go in once.</summary>
+    private static void Steps(Assembly blueprinter, string file)
+    {
+        MethodInfo step = AccessTools.Method(blueprinter.GetType("Blueprinter.Api"), "SetState");
+        That(Harmony.GetPatchInfo(step)?.Postfixes.Count == 1, "the hook fits Blueprinter");
+        var log = new ManualLogSource("check");
+        int warnings = 0;
+        log.LogEvent += (_, line) => { if (line.Level != LogLevel.Info) warnings++; };
+        AccessTools.Field(typeof(Plugin), "log").SetValue(null, log);
+        var waiting = (List<Task<LooksFile>>)AccessTools.Field(typeof(Plugin), "waiting").GetValue(null);
+        waiting.Add(Task.FromResult(LooksFile.Read(file)));
+        foreach (object state in Enum.GetValues(step.GetParameters()[0].ParameterType))
+        {
+            if (state.ToString() == Plugin.ModsPainted) That(waiting.Count == 1, "nothing goes in before the mods have their paint");
+            step.Invoke(null, new[] { state });
+            if (state.ToString() == Plugin.ModsPainted) That(waiting.Count == 0 && warnings == 0, "the models go in right after it, without a warning");
+        }
     }
 
     private static bool Throws(Action action)

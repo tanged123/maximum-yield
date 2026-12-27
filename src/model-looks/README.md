@@ -14,7 +14,7 @@ names, hit areas and damage.
 
 ## How it works
 
-Blueprinter tells the plugin when it has loaded all mods. Right then, before the game uses any of them, every object that shows one of
+Blueprinter loads all mods and then gives them the game's own materials and shaders. Right after that, before the game uses any of them, every object that shows one of
 the old meshes gets the new one, wrecks included. An old mesh is known by its name, number of points and size, so a model that
 changes in a mod's next version simply keeps its own look. The file is read and unpacked beside the game's loading.
 

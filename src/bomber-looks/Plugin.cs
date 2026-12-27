@@ -10,7 +10,7 @@ using MaximumYield.Shared;
 namespace BomberLooks;
 
 /// <summary>New liveries and finer fittings for big modded bombers. The mods' files are not touched.</summary>
-[BepInPlugin(Guid, "Bomber Looks", "1.4.1")]
+[BepInPlugin(Guid, "Bomber Looks", "1.4.2")]
 [BepInDependency(Lancer.Mod, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

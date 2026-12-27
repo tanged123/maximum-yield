@@ -8,7 +8,7 @@ using HarmonyLib;
 namespace CarrierFixes;
 
 /// <summary>Carrier handling fixes for modded ships and jets that leave their authors' files untouched.</summary>
-[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.7.1")]
+[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.8.0")]
 [BepInDependency("Aryx_NavalInterceptor1", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("vector2080.fs12", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("reasonix.j20.single-dll", BepInDependency.DependencyFlags.SoftDependency)]
@@ -16,6 +16,7 @@ public sealed class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log;
     internal static ConfigEntry<bool> SolidCatapultBoxes;
+    internal static ConfigEntry<bool> CalmCatapultPilots;
     internal static ConfigEntry<bool> HookUpOnDeck;
     internal static ConfigEntry<bool> WholeF35Outside;
     internal static ConfigEntry<bool> StrongerJ36Gear;
@@ -31,6 +32,8 @@ public sealed class Plugin : BaseUnityPlugin
     {
         SolidCatapultBoxes = Config.Bind("Catapults", "Stop catapults breaking landing gear", true,
             "Switches off the invisible box around each catapult's start on the Type 004 and Charles de Gaulle, which wheels hit as if it were a half-metre step. Applies to carriers that appear after the change.");
+        CalmCatapultPilots = Config.Bind("Catapults", "AI pilots launch despite scratches", true,
+            "On carriers with the FS-41 mod's catapults, AI pilots no longer eject on deck because of light damage or a small lost part. Badly damaged jets and broken landing gear are still given up.");
         HookUpOnDeck = Config.Bind("F-35A", "Start with the hook up", true,
             "Keeps the F-35A's arrestor hook up when it spawns on a deck or runway, so it does not drag and spark. It still comes down for landing.");
         WholeF35Outside = Config.Bind("F-35A", "Show nose gear and canopy from outside", true,
@@ -48,7 +51,7 @@ public sealed class Plugin : BaseUnityPlugin
         WeighPartsInPlace = Config.Bind("MiG-21K", "Weigh parts where they are", true,
             "Stops the MiG-21K tipping back onto its tail in the encyclopedia and when flown by the AI far from the camera. Applies to aircraft that appear after the change.");
         LogGearBreaks = Config.Bind("Log", "Log broken landing gear", true,
-            "Writes one line when a wheel of your own aircraft breaks, saying what it was standing on. Also for any MiG-29 or A-10E, whose gear this plugin makes stronger.");
+            "Writes one line when a wheel of your own aircraft breaks, saying what it was standing on. Also for any MiG-29 or A-10E, whose gear this plugin makes stronger, and for AI jets on their way to a catapult.");
         LogBalance = Config.Bind("Log", "Check balance over the wheels", true,
             "Writes to the log at the menu which aircraft have the least weight on the nose wheel, with a warning for any that would sit on its tail. Takes effect when the game starts.");
 
@@ -68,6 +71,14 @@ public sealed class Plugin : BaseUnityPlugin
             Patch(typeof(Encyclopedia), nameof(Encyclopedia), "AfterLoad", typeof(WheelBalance), postfix: nameof(WheelBalance.AfterLoad));
         Patch(AccessTools.TypeByName("Aryx_NavalInterceptor1.AryxAircraftCatapult"), "Aryx catapult", "Start",
             typeof(CatapultBox), postfix: nameof(CatapultBox.AfterStart));
+        Type onTheWay = AccessTools.TypeByName("Aryx_NavalInterceptor1.AryxAIPilotCatapultTaxiState");
+        Type onCatapult = AccessTools.TypeByName("Aryx_NavalInterceptor1.AryxAIPilotCatapultTakeoffState");
+        Patch(onTheWay, "Aryx pilots taxiing", "Taxi_OnTakeDamage", typeof(CatapultPilot), prefix: nameof(CatapultPilot.BeforeDamage));
+        Patch(onTheWay, "Aryx pilots taxiing", "FixedUpdateState", typeof(CatapultPilot), transpiler: nameof(CatapultPilot.AskOnlyWhatMatters));
+        Patch(onTheWay, "Aryx pilots taxiing", "Disembark", typeof(CatapultPilot), prefix: nameof(CatapultPilot.BeforeLeavingOnTheWay));
+        Patch(onCatapult, "Aryx pilots on the catapult", "Takeoff_OnTakeDamage", typeof(CatapultPilot), prefix: nameof(CatapultPilot.BeforeDamage));
+        Patch(onCatapult, "Aryx pilots on the catapult", "FixedUpdateState", typeof(CatapultPilot), transpiler: nameof(CatapultPilot.AskOnlyWhatMatters));
+        Patch(onCatapult, "Aryx pilots on the catapult", "Disembark", typeof(CatapultPilot), prefix: nameof(CatapultPilot.BeforeLeavingOnCatapult));
         Patch(AccessTools.TypeByName("Vector2080.Driver"), "F-35A", "MoveHook",
             typeof(DeckHook), prefix: nameof(DeckHook.BeforeMoveHook));
         Patch(AccessTools.TypeByName("Vector2080.Driver"), "F-35A", "Start",
@@ -77,7 +88,7 @@ public sealed class Plugin : BaseUnityPlugin
         Patch(AccessTools.TypeByName("Teton.Runtime.R91Lighting"), "Charles de Gaulle", "Configure",
             typeof(ShipLights), postfix: nameof(ShipLights.AfterFitting));
 
-        void Patch(Type type, string name, string method, Type owner, string prefix = null, string postfix = null)
+        void Patch(Type type, string name, string method, Type owner, string prefix = null, string postfix = null, string transpiler = null)
         {
             try
             {
@@ -96,7 +107,8 @@ public sealed class Plugin : BaseUnityPlugin
                 }
                 harmony.Patch(target,
                     prefix == null ? null : new HarmonyMethod(owner, prefix),
-                    postfix == null ? null : new HarmonyMethod(owner, postfix));
+                    postfix == null ? null : new HarmonyMethod(owner, postfix),
+                    transpiler == null ? null : new HarmonyMethod(owner, transpiler));
                 log.LogInfo($"{name}: patched {method}");
             }
             catch (Exception e)

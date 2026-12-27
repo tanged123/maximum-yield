@@ -20,7 +20,8 @@ So it is the fastest by far and the worst in a fight.
   and 150 km, and a third of the fuel. Above some 26 km the engines go out. `model/speeds.py` works these numbers out with the game's formulas.
 - **Speed has a price.** Weapons stay locked above 2,900 km/h, and the hot skin shows to heat seekers up to four times as brightly.
 - **Weapons:** the KR-67's gun and what fits into its bays, all inside: two bays in the belly and one short range missile on each
-  side. No pylons, no tail hook, and no nuclear weapons, because nothing could catch a nuclear bomber that fast.
+  side. No pylons and no tail hook. The KR-67's nuclear bombs fit too. To drop one, it has to slow down
+  below 2,900 km/h like for any other weapon, which gives defenses a short chance.
 - **Ready-made loadouts:** Long range, Air to air and Strike. Modpack Balance chooses them.
 - **Left out:** the author's cloak, rocket boosters and hypersonic missiles.
 

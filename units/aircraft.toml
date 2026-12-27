@@ -2022,7 +2022,6 @@ loadouts = ["Long range", "Air to air", "Strike"]
 note = "Its speed comes with height: 1,600 km/h at sea level, 5,000 km/h at 20 km, for as long as the fuel lasts. Its weapons stay locked above 2,900 km/h, and the hotter its skin gets, the further away infrared missiles see it."
 ace_tier = 3
 from_ships = false
-no_nuclear = true  # nothing could catch a nuclear bomber that fast
 span = 11.8
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the KR-67 is offered

@@ -9,7 +9,7 @@ namespace Nightjar;
 
 /// <summary>
 /// What the Nightjar carries: the KR-67's gun and what fits into its bays, all inside. There are no pylons and no hook. It has few
-/// weapons for its class, and none of them is nuclear: nothing could catch a bomber that fast.
+/// weapons for its class. The KR-67's nuclear bombs are among them, and like all others they only drop once it has slowed down.
 /// </summary>
 internal static class Stores
 {
@@ -41,7 +41,7 @@ internal static class Stores
                 station.hardpoints[side].HardpointIndex = point++;
             }
             // The first choice is always to leave the station empty.
-            station.weaponOptions = station.weaponOptions.Where(mount => mount != null && (mount.info == null || !mount.info.nuclear)).Prepend(null).ToList();
+            station.weaponOptions = station.weaponOptions.Where(mount => mount != null).Prepend(null).ToList();
         }
 
         StandardLoadout[] loadouts =

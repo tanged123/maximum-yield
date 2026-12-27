@@ -632,7 +632,6 @@ namespace ModpackBalance
             "JP_AC75",
             "jp_superheavy_ground_test",
             "MY_FR88_Peregrine",
-            "BS_Nightjar",
         };
 
         /// <summary>Aircraft whose mod has racks of its own for real weapons that a weapon pack also adds, and how the keys of those racks start. Where a station has both, the aircraft's own rack stays: it was made for that pylon.</summary>

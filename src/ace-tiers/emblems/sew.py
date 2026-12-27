@@ -1,7 +1,9 @@
 """Turns a flat drawing into thread: a few plain colours with smooth edges, each filled with stitches in its own direction.
 
 Usage: sew.py <drawing.png> <name in patches.json> <out.png>
-The squadron's "threads" in patches.json are the only colours that stay; the first is the cloth. Needs numpy and Pillow.
+The squadron's "threads" in patches.json are the only colours that stay; the first is the cloth. Where the drawing's colours
+are other ones, "drawn" names them in the same order. "place" scales the drawing and moves it right and down (in pixels of the
+patch) where the frame would cut something off. Needs numpy and Pillow.
 """
 import json
 import math
@@ -13,7 +15,7 @@ from PIL import Image, ImageFilter
 
 HERE = Path(__file__).parent
 SIZE = 1024
-SMOOTH = 5.0        # Pixels: shapes thinner than about this disappear.
+SMOOTH = 5.0        # Pixels: shapes thinner than about this disappear. "smooth" in patches.json is for one emblem.
 SMALLEST = 260      # Pixels: smaller patches of a colour join what is round them.
 STITCH = 7.0        # Pixels from thread to thread.
 
@@ -23,10 +25,21 @@ def blur(mask, radius):
     return np.asarray(picture.filter(ImageFilter.GaussianBlur(radius)), np.float32) / 255
 
 
-def colours_of(drawing, threads):
-    """The nearest thread for every pixel, with smooth borders between them."""
-    near = np.stack([np.square(drawing - np.array(t, np.float32)).sum(2) for t in threads]).argmin(0)
-    return np.stack([blur(near == i, SMOOTH) for i in range(len(threads))]).argmax(0)
+def rgb(colours):
+    return [np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], np.float32) for c in colours]
+
+
+def placed(drawing, cloth, zoom, right, down):
+    size = round(SIZE * zoom)
+    sheet = Image.new("RGB", (SIZE, SIZE), tuple(int(v) for v in cloth))
+    sheet.paste(drawing.resize((size, size), Image.LANCZOS), ((SIZE - size) // 2 + right, (SIZE - size) // 2 + down))
+    return np.asarray(sheet, np.float32)
+
+
+def colours_of(drawing, drawn, smooth):
+    """The nearest of the colours for every pixel, with smooth borders between them."""
+    near = np.stack([np.square(drawing - c).sum(2) for c in drawn]).argmin(0)
+    return np.stack([blur(near == i, smooth) for i in range(len(drawn))]).argmax(0)
 
 
 def pieces(labels):
@@ -73,21 +86,22 @@ def stitched(labels, threads):
         row = np.floor(across / STITCH)
         shade = 0.10 * np.sin(2 * math.pi * across / STITCH)
         shade -= 0.13 * (np.mod(along + row * 17, 46) < 2.5)      # Where one stitch ends and the next begins.
-        shade += 0.05 * np.sin(row * 12.9898)                     # No two threads take the light alike.
         if i == 0:
             shade *= 0.6
+        else:
+            shade += 0.05 * np.sin(row * 12.9898)                 # No two threads take the light alike.
         soft = blur(labels == i, 5)
         light = 0.5 * (np.roll(soft, (-4, -4), (0, 1)) - np.roll(soft, (4, 4), (0, 1)))
-        out += mask[..., None] * np.array(thread, np.float32) * (1 + shade + (light if i else 0))[..., None]
+        out += mask[..., None] * thread * (1 + shade + (light if i else 0))[..., None]
     return out
 
 
 def main():
     drawing, name, out = sys.argv[1:4]
     spec = json.loads((HERE / "patches.json").read_text())[name]
-    threads = [tuple(int(t[i:i + 2], 16) for i in (1, 3, 5)) for t in spec["threads"]]
-    picture = np.asarray(Image.open(drawing).convert("RGB").resize((SIZE, SIZE), Image.LANCZOS), np.float32)
-    labels = without_specks(colours_of(picture, threads), len(threads))
+    threads, drawn = rgb(spec["threads"]), rgb(spec.get("drawn", spec["threads"]))
+    picture = placed(Image.open(drawing).convert("RGB"), drawn[0], *spec.get("place", (1, 0, 0)))
+    labels = without_specks(colours_of(picture, drawn, spec.get("smooth", SMOOTH)), len(drawn))
     Image.fromarray(np.clip(stitched(labels, threads), 0, 255).astype(np.uint8)).save(out)
 
 

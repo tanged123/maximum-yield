@@ -2,7 +2,8 @@
 
 Every emblem in `../squadrons` except Archer's is a sewn patch made in three steps:
 
-1. **Drawing:** an image model draws the subject flat, on a plain ground. `prompts.txt` has a line per squadron.
+1. **Drawing:** an image model draws the subject flat, on a plain ground. `prompts.txt` has a line per squadron: name, subject,
+   colours, ground. The rest of the request is the same for all, see below.
 2. **Thread:** `sew.py` keeps only the squadron's few thread colours, drops small detail, smooths the edges and fills each shape with stitches.
 3. **Patch:** `patch.py` adds shape, border, ribbon, name and motto.
 
@@ -13,6 +14,14 @@ python3 patch.py sewn.png pale-riders ../squadrons/Pale-Riders-modded/emblem.png
 
 `patches.json` has the words and colours. Keep the drawings simple: one bold subject, no background, four to six colours. A finely shaded
 drawing falls apart in step 2 and looked machine-made without it.
+
+The request around a line of `prompts.txt` (512 x 512, 4 steps):
+
+> Bold screen print of SUBJECT. Heavy black ink outlines and large solid black hard-edged shadows, big flat areas of solid colour: COLOURS.
+> Fierce and dynamic, strong silhouette, muscular. Plain solid GROUND background with nothing in it. No gradients, no texture, no fine lines,
+> no hatching, no small details. The whole subject is visible, large and centred. No text, no letters, no border, no frame.
+
+The Lamplighters' lantern was drawn by hand over the model's.
 
 An emblem is a 1024 x 1024 PNG with a clear background. It has to be readable at 90 pixels, so the subject fills the picture and the
 border is thick.

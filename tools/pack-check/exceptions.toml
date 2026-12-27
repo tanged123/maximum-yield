@@ -234,8 +234,6 @@ open = true
 
 [[exception]]
 rule = "P2"
-about = [
-    "Gunmageddon Expansion", "Eroge_J20B_Weilong", "F-15 Eagle", "Modpack Balance",
-]
-why = "In the pack since before the limit. Most of the memory of Modpack Balance may belong to other mods and only show up at that moment."
+about = "Eroge_J20B_Weilong"
+why = "In the pack since before the limit. It takes about 2.5 s to start."
 open = true

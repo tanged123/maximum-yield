@@ -17,7 +17,7 @@ what each look shows and why is in their READMEs. What this plugin leaves behind
 | `p220` | P220 Primrose: paint, engines, landing gear and wheels | `p220` |
 | `su25` | Su-25 Frogfoot: skin, shapes and landing gear, and it breaks apart where it is hit | `su25` |
 | `eroge-weapons` | Fifteen weapons of Eroge Weapon Pack: models and paint | `eroge-weapons` |
-| `models` | Guns, weapons and vehicles of six mods: models and paint | `models` |
+| `models` | Guns, weapons and vehicles of six mods, and three weapons of the superplanes: models and paint | `models` |
 | `undertow` | Undertow's weapons, SH-52, MR-7 and four submarines, and its cockpits without a stall | `undertow` |
 
 The data files belong in `data/` beside `Looks.dll`. Most hold other authors' work in part, so they are not in this repository.

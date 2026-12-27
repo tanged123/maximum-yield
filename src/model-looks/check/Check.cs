@@ -24,6 +24,7 @@ internal static class Check
             return File.Exists(file) ? Assembly.LoadFrom(file) : null;
         };
         Run(arguments[0], arguments[1]);
+        Superplanes(arguments[2]);
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -48,6 +49,32 @@ internal static class Check
 
         byte[] cut = File.ReadAllBytes(files[0]).Take(100000).ToArray();
         That(Throws(() => LooksFile.Read(new MemoryStream(cut))), "a file that is cut off is refused");
+    }
+
+    /// <summary>The hooks must fit the game and the superplanes' own code.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Superplanes(string folder)
+    {
+        Assembly game = Assembly.LoadFrom(Path.GetFullPath("lib/Assembly-CSharp.dll"));
+        MethodInfo filled = AccessTools.Method(game.GetType("Encyclopedia"), "AfterLoad", Type.EmptyTypes);
+        ModelLooks.Superplanes.Follow(new Harmony(Plugin.Guid), () => { });
+        That(Harmony.GetPatchInfo(filled)?.Postfixes.Count == 1, "the hook fits the game's list of units");
+        Assembly adler = Assembly.LoadFrom(Path.Combine(folder, "ADA01B.Adler.dll")), morgan = Assembly.LoadFrom(Path.Combine(folder, "ADFX02.dll"));
+        int problems = 0;
+        ModelLooks.Superplanes.ShareMissile(new Harmony(Plugin.Guid), adler, morgan, _ => { }, _ => problems++);
+        MethodInfo load = AccessTools.Method(adler.GetType("ADA01B.ADA01BWeaponAssets"), "Load");
+        That(Harmony.GetPatchInfo(load)?.Postfixes.Count == 1, "the Adler can be handed the Morgan's missile");
+        var names = new Dictionary<string, string>
+        {
+            ["X02S.StrikeWyvern"] = ModelLooks.Superplanes.WyvernId, ["CFA44.Nosferatu"] = ModelLooks.Superplanes.NosferatuId,
+            ["ADA01B.Adler"] = ModelLooks.Superplanes.AdlerId, ["ADFX02"] = ModelLooks.Superplanes.MorganId,
+        };
+        foreach (KeyValuePair<string, string> plane in names)
+        {
+            bool named = Assembly.LoadFrom(Path.Combine(folder, plane.Key + ".dll")).GetTypes().SelectMany(t => t.GetCustomAttributesData())
+                .Any(a => a.AttributeType.Name == "BepInPlugin" && plane.Value.Equals(a.ConstructorArguments[0].Value));
+            That(named, $"{plane.Key} has the name {plane.Value}");
+        }
     }
 
     /// <summary>The models must wait until Blueprinter has given the mods the game's materials, and then go in once.</summary>

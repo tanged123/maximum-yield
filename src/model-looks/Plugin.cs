@@ -11,8 +11,12 @@ using HarmonyLib;
 namespace ModelLooks;
 
 /// <summary>Finer shapes and paint for the weakest models of several mods. The mods' own files aren't touched.</summary>
-[BepInPlugin(Guid, "Model Looks", "1.6.1")]
+[BepInPlugin(Guid, "Model Looks", "1.7.0")]
 [BepInDependency(BlueprinterGuid)]
+[BepInDependency(Superplanes.WyvernId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(Superplanes.NosferatuId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(Superplanes.AdlerId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(Superplanes.MorganId, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal const string Guid = "tanged123.modellooks", BlueprinterGuid = "com.nikkorap.blueprinter";
@@ -32,6 +36,10 @@ public sealed class Plugin : BaseUnityPlugin
     };
 
     private static readonly List<Task<LooksFile>> waiting = new List<Task<LooksFile>>();
+
+    /// <summary>The superplanes' weapons, until they are in. The game fills its lists more than once, and a search through all objects takes time.</summary>
+    private static Task<LooksFile> superplanes;
+    private static int tries = 3;
     private static ManualLogSource log;
 
     private void Awake()
@@ -44,6 +52,8 @@ public sealed class Plugin : BaseUnityPlugin
             // Read and unpacked beside the game's own loading, so nobody waits for it.
             if (Config.Bind("Models", setting, true, what + " Off: the mod's own. Takes effect at the next start.").Value) waiting.Add(Task.Run(() => LooksFile.Read(path)));
         }
+        if (Config.Bind("Models", "Superplane weapons", true, "New paint for the Starfire, a round ADMM, and the Morgan's MPBM for the Adler. Off: the mods' own. Takes effect at the next start.").Value)
+            StartSuperplanes(Path.Combine(folder, "macmillan.looks"));
         if (waiting.Count == 0) return;
         try
         {
@@ -53,6 +63,31 @@ public sealed class Plugin : BaseUnityPlugin
         {
             log.LogWarning("The models keep their old look: " + e.Message);
         }
+    }
+
+    private static Assembly Mod(string id) => Chainloader.PluginInfos.TryGetValue(id, out PluginInfo mod) && mod.Instance != null ? mod.Instance.GetType().Assembly : null;
+
+    private static void StartSuperplanes(string path)
+    {
+        try
+        {
+            if (Mod(Superplanes.WyvernId) != null || Mod(Superplanes.NosferatuId) != null)
+            {
+                superplanes = Task.Run(() => LooksFile.Read(path));
+                Superplanes.Follow(new Harmony(Guid), DressSuperplanes);
+            }
+            if (Mod(Superplanes.AdlerId) is Assembly adler && Mod(Superplanes.MorganId) is Assembly morgan)
+                Superplanes.ShareMissile(new Harmony(Guid), adler, morgan, log.LogInfo, e => log.LogWarning("The Adler keeps its own MPBM: " + e));
+        }
+        catch (Exception e)
+        {
+            log.LogWarning("Some superplane weapons keep their old look: " + e);
+        }
+    }
+
+    private static void DressSuperplanes()
+    {
+        if (superplanes != null && (Dress(superplanes) || --tries == 0)) superplanes = null;
     }
 
     /// <summary>
@@ -76,19 +111,24 @@ public sealed class Plugin : BaseUnityPlugin
     /// <summary>An error that got out of here would stop the game's loading, so none does.</summary>
     private static void DressAll()
     {
-        foreach (Task<LooksFile> file in waiting)
-        {
-            try
-            {
-                (string line, int unpainted) = Dresser.Dress(file.GetAwaiter().GetResult());
-                log.LogInfo(line);
-                if (unpainted > 0) log.LogWarning($"{unpainted} more places keep their old look, because they have no paint yet");
-            }
-            catch (Exception e)
-            {
-                log.LogWarning("Some models keep their old look: " + e);
-            }
-        }
+        foreach (Task<LooksFile> file in waiting) Dress(file);
         waiting.Clear();
+    }
+
+    /// <summary>False if none of the old models was there.</summary>
+    private static bool Dress(Task<LooksFile> file)
+    {
+        try
+        {
+            (string line, int places, int unpainted) = Dresser.Dress(file.GetAwaiter().GetResult());
+            log.LogInfo(line);
+            if (unpainted > 0) log.LogWarning($"{unpainted} more places keep their old look, because they have no paint yet");
+            return places > 0;
+        }
+        catch (Exception e)
+        {
+            log.LogWarning("Some models keep their old look: " + e);
+            return true;
+        }
     }
 }

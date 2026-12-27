@@ -30,13 +30,16 @@ internal sealed class ModelsLook : Look
         ("aryx", Wanted(Switch.Vehicles, "MC-260 ground vehicles", "Round wheels, barrels and posts for the Serval and the other ground vehicles that come with the MC-260 Chimera.")),
     };
 
+    /// <summary>The superplanes' weapons don't come through Blueprinter, so they go in at another time.</summary>
+    private readonly Switch superplanes = Wanted(Switch.Weapons, "Superplane weapons", "New paint for the Starfire, a round ADMM, and the Morgan's MPBM for the Adler.");
+
     private readonly List<(string name, Task<LooksFile> file)> waiting = new List<(string, Task<LooksFile>)>();
 
     private static Switch Wanted(string section, string name, string what) => new Switch(section, name, what, new Earlier(Before, "Models", name));
 
     internal override string Name => "Models";
     internal override string Folder => "models";
-    internal override IReadOnlyList<Switch> Switches => Array.ConvertAll(mods, mod => mod.wanted);
+    internal override IReadOnlyList<Switch> Switches => mods.Select(mod => mod.wanted).Append(superplanes).ToArray();
 
     /// <summary>Reads and unpacks the files beside the game's own loading, so nobody waits for it.</summary>
     internal override void Start(Harmony harmony, Assembly mod)
@@ -47,17 +50,39 @@ internal sealed class ModelsLook : Look
             if (File.Exists(path)) waiting.Add((wanted.Name, Task.Run(() => LooksFile.Read(Reader.Open(path)))));
             else Warn($"of {wanted.Name} keep their old look, because {file}.looks is missing");
         }
+        if (superplanes.On) new Part(this, "of " + superplanes.Name).Do(() => StartSuperplanes(harmony));
+    }
+
+    private void StartSuperplanes(Harmony harmony)
+    {
+        if (Plugin.CodeOf(Superplanes.WyvernId) != null || Plugin.CodeOf(Superplanes.NosferatuId) != null)
+        {
+            string path = At("macmillan.looks");
+            Task<LooksFile> file = Task.Run(() => LooksFile.Read(Reader.Open(path)));
+            var weapons = new Part(this, "of " + superplanes.Name);
+            int tries = 3;      // the game fills its lists more than once, and a search through all objects takes time
+            Superplanes.Follow(harmony, () => weapons.Do(() =>
+            {
+                if (tries > 0) tries = Dress(superplanes.Name, file) ? 0 : tries - 1;
+            }));
+        }
+        if (Plugin.CodeOf(Superplanes.AdlerId) is Assembly adler && Plugin.CodeOf(Superplanes.MorganId) is Assembly morgan)
+            Superplanes.ShareMissile(harmony, adler, morgan, Say, problem => Warn("of the Adler: its own MPBM stays: " + problem));
     }
 
     internal override void ModsPainted()
     {
         foreach ((string name, Task<LooksFile> file) in waiting)
-            new Part(this, "of " + name).Do(() =>
-            {
-                (string line, int unpainted) = Dresser.Dress(file.GetAwaiter().GetResult());
-                Say("of " + line);
-                if (unpainted > 0) Warn($"of {name}: {unpainted} more places keep their old look, because they have no paint yet");
-            });
+            new Part(this, "of " + name).Do(() => Dress(name, file));
         waiting.Clear();
+    }
+
+    /// <summary>False if none of the old models was there.</summary>
+    private bool Dress(string name, Task<LooksFile> file)
+    {
+        (string line, int places, int unpainted) = Dresser.Dress(file.GetAwaiter().GetResult());
+        Say("of " + line);
+        if (unpainted > 0) Warn($"of {name}: {unpainted} more places keep their old look, because they have no paint yet");
+        return places > 0;
     }
 }

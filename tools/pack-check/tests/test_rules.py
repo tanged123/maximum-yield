@@ -186,8 +186,12 @@ class Sessions(unittest.TestCase):
     def test_a_mod_that_starts_slowly(self):
         line = "{}\t{}\t{}\t{}\t{}\tBepInEx\t{}\n"
         text = line.format(1, 0, 100, 0, 50, "Loading [Slow 1.0]") + line.format(4, 3, 200, 100, 50, "Loading [Big 1.0]") + line.format(5, 1, 700, 500, 50, "Loading [Fine 1.0]")
+        end = "Chainloader startup complete"
         found = self.found(self.HEALTHY, startup=text)
-        self.assertEqual([entry.split(" takes")[0] for entry in found], ["P2: Slow", "P2: Big"])
+        self.assertEqual([entry.split(" takes")[0] for entry in found], ["P2: Slow"])
+        usual = session.ALL_MODS + session.MEGABYTES
+        self.assertEqual(self.found(self.HEALTHY, startup=line.format(6, 0, usual, 0, 50, end)), [])
+        self.assertIn(f"{usual + 1} MB", self.found(self.HEALTHY, startup=line.format(6, 0, usual + 1, 0, 50, end))[0])
 
 
 class Exceptions(unittest.TestCase):

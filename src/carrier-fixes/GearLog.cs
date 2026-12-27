@@ -2,13 +2,13 @@ using UnityEngine;
 
 namespace CarrierFixes;
 
-/// <summary>Says why a wheel of the player's aircraft broke, which the game itself does not log.</summary>
+/// <summary>Says why a wheel broke on the player's aircraft, or on any with the stronger gear, which the game itself does not log.</summary>
 internal static class GearLog
 {
     internal static void BeforeBreak(LandingGear __instance, Aircraft ___aircraft, Collider ___contactCollider,
         float ___compressionDistance, float ___maxCompression)
     {
-        if (!Plugin.LogGearBreaks.Value || ___aircraft == null || !GameManager.IsLocalAircraft(___aircraft))
+        if (!Plugin.LogGearBreaks.Value || ___aircraft == null || !GameManager.IsLocalAircraft(___aircraft) && !GearLimit.IsSturdy(___aircraft))
             return;
         string ground = ___contactCollider == null
             ? "nothing"

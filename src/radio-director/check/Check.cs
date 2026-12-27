@@ -98,6 +98,10 @@ internal static class Check
             .Invoke(null, new object[] { new Harmony("pilots"), Path.GetFullPath("pilots-pack") });
         Expect("Overwatch's recordings are as expected: " + string.Join("; ", warnings), warnings.Count == 0);
 
+        var hashes = (System.Collections.IDictionary)typeof(Plugin).Assembly.GetType("RadioDirector.Battlefield.PilotVoices").GetField("hashes", All).GetValue(null);
+        for (int i = 0; i < 100 && hashes.Count < 3; i++) System.Threading.Thread.Sleep(50);
+        Expect("every recording is prepared before anyone calls", hashes.Count == 3 && warnings.Count == 0);
+
         Type castType = overwatch.GetType("Overwatch.Audio.ProductionCast"), libraryType = overwatch.GetType("Overwatch.Speech.RecordedRadioLibrary");
         object cast = Activator.CreateInstance(castType, true), library = Activator.CreateInstance(libraryType, true);
         Func<string, string> voiceOf = callsign => (string)castType.GetMethod("CapturedPilotVoice", All).Invoke(cast, new object[] { callsign });

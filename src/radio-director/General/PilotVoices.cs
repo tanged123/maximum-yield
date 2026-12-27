@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using HarmonyLib;
 using Newtonsoft.Json;
 
@@ -57,6 +60,7 @@ namespace RadioDirector.Battlefield
             harmony.Patch(pick, prefix: new HarmonyMethod(typeof(PilotVoices), nameof(Pick)));
             harmony.Patch(has, prefix: new HarmonyMethod(typeof(PilotVoices), nameof(Has)));
             Plugin.Log.LogInfo($"{pack.Voices} pilots of our own on Overwatch's radio, for {pack.Callsigns} callsigns.");
+            new Thread(Prepare) { IsBackground = true, Priority = ThreadPriority.BelowNormal, Name = "Pilots' recordings" }.Start();
         }
 
         public static bool Knows(string callsign) => pack != null && pack.Knows(callsign);
@@ -155,7 +159,27 @@ namespace RadioDirector.Battlefield
             return line;
         }
 
-        private static readonly Dictionary<string, string> hashes = new Dictionary<string, string>();
+        private static readonly ConcurrentDictionary<string, string> hashes = new ConcurrentDictionary<string, string>();
+
+        /// <summary>
+        /// Takes the checksums of all recordings beside the game's own work, and makes one call for nobody, because the first
+        /// call is the slowest. Done while a pilot calls, reading the two files held up the picture by up to 40 ms.
+        /// </summary>
+        private static void Prepare()
+        {
+            try
+            {
+                Stopwatch watch = Stopwatch.StartNew();
+                Line("Nobody", "none", pack.Any());
+                foreach (string name in pack.Files) Hash(name);
+                Plugin.Log.LogInfo($"{hashes.Count} recordings of the pilots prepared in {watch.ElapsedMilliseconds} ms, beside the game.");
+            }
+            catch (Exception e)
+            {
+                // Each call then prepares its own recordings.
+                Plugin.Log.LogWarning("The pilots' recordings couldn't be prepared: " + e.Message);
+            }
+        }
 
         /// <summary>Overwatch only plays a file whose checksum it was given.</summary>
         private static string Hash(string name)

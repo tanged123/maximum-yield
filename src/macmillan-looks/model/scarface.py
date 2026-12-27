@@ -3,7 +3,7 @@ import pickle
 
 import archive
 import numpy as np
-from seams import box, door, frame, teeth
+from seams import box, door, frame, hatch, teeth
 
 NAME = 'xfa27'
 GROUPS = ('XFA27_Airframe', 'XFA27_GearOff')
@@ -72,7 +72,25 @@ FINS = [
     [(-1.9, .96), (-3.25, .95), (-3.5, .78), (-4.4, .72)], [(-4.65, 3.05), (-5.52, 3.05)], [(-3.55, .8), (-5.15, 3.05)], [(-2.5, .95), (-4.25, 2.6), (-4.7, 3.05)],
     [(-1.8, -1.05), (-2.25, -1.25), (-4.3, -1.34)],
 ]
-NOSE = [(4.85, 2.72), (7.15, .95)], [(4.66, 2.47), (6., 1.36), (5.65, 1.1)]
+NOSE = [(4.85, 2.72), (7.15, .95)], [(4.66, 2.47), (6., 1.36), (5.65, 1.1)], hatch(5.95, 1.72, .5, .18, 142)
+UPPER += [
+    hatch(3.2, .42, .7, .32), hatch(3.25, 1.62, .9, .4, toothed=True), hatch(-1.75, 1.45, .8, .42, toothed=True), hatch(6.7, .68, .5, .2), hatch(12., .15, .5, .18),
+]
+LOWER += [
+    hatch(7.5, .3, .8, .32, toothed=True), hatch(4.6, .5, .6, .3), hatch(3.05, .52, .6, .28), hatch(1.45, .75, .8, .36, toothed=True), hatch(1.4, 1.6, .7, .32),
+    hatch(-.6, 1.08, .9, .4, toothed=True), hatch(-2.5, 1.3, .7, .34),
+]
+FLANK += [
+    hatch(9.6, -.42, .6, .2), hatch(7.4, -.32, .8, .28), hatch(1.6, -.3, .8, .3, toothed=True),
+    hatch(.0, -.35, .6, .26), hatch(12.2, -.38, .5, .18),
+]
+SPARS += [hatch(-.35, 4.35, .8, .34, 126, True), hatch(-1.35, 5.95, .6, .24, 126), hatch(-1.4, 4.5, .6, .26, 118)]
+FINS += [hatch(-3.55, 1.55, .6, .26, 52), hatch(-3.1, -1.2, .6, .16)]
+SENSORS = [
+    ('side', HULL, [hatch(8.1, .04, .45, .09), hatch(1.95, .1, .4, .08), hatch(12.75, -.1, .32, .07)]),
+    ('below', HULL, [hatch(9.7, .12, .45, .12)]),
+]
+EDGES = [('above', WING + '|' + CANARD, .1), ('side', FIN, .09)]
 LAID = [
     ('around', '^nose', .55, [teeth(13., 0, 3.14, .1, .4)]),          # the radome
     ('above', HULL, .55, UPPER), ('below', HULL, .55, LOWER), ('side', HULL, .55, FLANK), ('side', FIN, .55, FINS),

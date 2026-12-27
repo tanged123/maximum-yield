@@ -105,6 +105,8 @@ def modpack_balance(records):
              [key for key, record in planes.items() if record["mod"] == "game" and "kind" not in record]),
         dictionary("The nation that players see next to an aircraft. One that belongs to nobody is not here.", "HomeNation", "string",
                    [(key, quote(nation)) for key, nation in having("nation") if nation != "none"]),
+        dictionary("The heading in the hangar that each aircraft stands under.", "Group", "string",
+                   [(key, quote(group)) for key, group in having("group")]),
         dictionary("The only modded weapons that a real jet carries, besides those in its own standard loadouts. The list replaces the limits "
                    "by nation and price.", "Chosen", "string", [(key, quote(", ".join(value))) for key, value in having("carries")]),
         dictionary("Weapons that a later version added to those lists. A settings file that still has the list without them gets the new one, once.",

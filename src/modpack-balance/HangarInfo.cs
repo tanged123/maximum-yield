@@ -31,6 +31,15 @@ namespace ModpackBalance
             return new[] { rules.Tier.ToString(), Label(rules.Tier), HomeNation(aircraftKey) };
         }
 
+        /// <summary>
+        /// The heading an aircraft stands under in the hangar: Fighters, Superplanes, Attack and trainers, Bombers, Drones,
+        /// Superheavies, Helicopters or Support. Null for one without a record.
+        /// </summary>
+        public static string GroupOf(string aircraftKey)
+        {
+            return aircraftKey != null && UnitTables.Group.TryGetValue(aircraftKey, out string group) ? group : null;
+        }
+
         private static string HomeNation(string aircraftKey)
         {
             return UnitTables.HomeNation.TryGetValue(aircraftKey, out string nation) ? nation : "";

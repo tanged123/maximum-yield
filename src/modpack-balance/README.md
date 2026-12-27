@@ -123,7 +123,7 @@ the hangar really shows, under "Shown in the hangar". The log has a "Hangar list
 
 Other mods can ask `ModpackBalance.HangarInfo.Of(key)` for an aircraft's tier, the tier's label and its home nation (below), and
 `FactsOf(key)` for what the pack guide says about it: mod, author, AI use, reasons, and the numbers before our changes.
-`UnitFactsOf(key)` and `WeaponFactsOf(name)` do the same for ships, vehicles and weapons. NOWT's
+`UnitFactsOf(key)` and `WeaponFactsOf(name)` do the same for ships, vehicles and weapons. `GroupOf(key)` gives an aircraft's heading in the hangar. NOWT's
 hangar page and encyclopedia do. `GuideFacts.cs` holds those facts; `tools/pack-guide/build.py` writes it together with the guide.
 
 An existing settings file keeps its rules and numbers. When a default changes, `Settings Version` lets the new version

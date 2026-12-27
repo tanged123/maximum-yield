@@ -168,6 +168,13 @@ class Sessions(unittest.TestCase):
         thrown = "ArgumentException: Same key: b1\n  at System.Collections.Dictionary.Add (x) [0x0] in <0>:0 \n  at BomberLooks.Shapes.Prepare () [0x0] in <0>:0 \n"
         self.one(self.found(self.HEALTHY, player=thrown * 3), "(3 times)", "Same key: b1", "in BomberLooks.Shapes.Prepare")
 
+    def test_exceptions_while_a_map_is_cleared(self):
+        thrown = "NullReferenceException: Gone\n  at Turret.StowForward () [0x0] in <0>:0 \n"
+        leaving = "[NetworkManagerNuclearOption] Trying to load 'Assets/Scenes/MainMenu/MainMenu.unity'\n"
+        entered = "[LevelInfo] ApplyMapSettings: Terrain1\n"
+        self.assertEqual(self.found(self.HEALTHY, player=entered + leaving + thrown + entered), [])
+        self.one(self.found(self.HEALTHY, player=leaving + thrown + entered + thrown), "Turret.StowForward")
+
     def test_rts_prices_on_two_scales(self):
         units = "vehicle\tradar1\tHLT Radar Truck\tprice=20\nvehicle\tradar2\tLCV25 Radar\tprice=12.5\n"
         roster = "[Info   :Theater Command] Specialist roster: HLT Radar Truck [radar, {}, x], LCV25 Radar [radar, 13, x]\n"

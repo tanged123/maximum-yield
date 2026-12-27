@@ -11,18 +11,20 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
+from joint import off_tail, outside_cut, smooth, tail_of_hull
+
 SIDE = 4096          # of the hull's picture, like the author's
 SPAN = 24.           # metres that plan.png shows, with the aircraft's origin in the middle
 PARTS = 2048
 PARTS_DARKER = .9    # our own parts have no seams to darken them
 
-# Places in the free corner of the parts' picture, in metres: where the canards go, and plain patches for small things.
-CANARD_SHIFT = (6.5, 6.5)
-PATCHES = {'dark': (6.5, 4.5), 'glass': (7.5, 4.5), 'bay': (8.5, 4.5), 'tip': (9.5, 4.5)}
-PATCH_COLOURS = {'dark': (.004, .004, .005), 'glass': (.05, .008, .008), 'bay': (.05, .052, .055), 'tip': (.17, .16, .15)}
-PATCH_GLOSS = {'dark': (0, .2), 'glass': (.6, .92), 'bay': (.2, .3), 'tip': (.1, .4)}
-CANARD, ACCENT = (.33, .35, .38), (.42, .012, .014)
-CANARD_STRIPE = [(4.62, .88), (4.70, .38), (4.036, 1.21), (3.996, 1.46)]
+# Places in the free corner of the parts' picture, in metres: plain patches for small things, and what the swing wing's plates wear
+# (wings.py). That is the hull's own skin where they lie, seen from above and from below, moved to this corner.
+PATCHES = {'dark': (6.5, 2.6), 'glass': (7.5, 2.6), 'bay': (8.5, 2.6), 'tip': (9.5, 2.6), 'edge': (10.5, 2.6)}
+PATCH_COLOURS = {'dark': (.004, .004, .005), 'glass': (.05, .008, .008), 'bay': (.05, .052, .055), 'tip': (.17, .16, .15), 'edge': (.0159, .0168, .0203)}
+PATCH_GLOSS = {'dark': (0, .2), 'glass': (.6, .92), 'bay': (.2, .3), 'tip': (.1, .4), 'edge': (0, .5)}
+PLATE = 3.3, 6.0, -7.3, .7                               # x and z of the skin that the plates wear
+PLATE_TOP, PLATE_BOTTOM = (2.95, 10.9), (5.80, 10.9)
 
 
 # The author painted "FR-80" on the skin: left, top, right, bottom in the hull's picture.
@@ -69,7 +71,7 @@ def hull(work, plan):
     data = np.load(f'{work}/hull.npz')
     x, z = np.zeros((SIDE, SIDE), np.float32), np.zeros((SIDE, SIDE), np.float32)
     hits = np.zeros((SIDE, SIDE), np.int32)
-    carry(data['places'], data['uv'], data['triangles'], SIDE, x, z, hits)
+    carry(data['places'], data['uv'], data['triangles'][data['usual']], SIDE, x, z, hits)
     print(f'{(hits > 0).mean():.0%} of the picture used')
     author = linear(Image.open(f'{work}/skin.png'))[::-1]
     light = author @ np.array([.2126, .7152, .0722], np.float32)
@@ -83,21 +85,63 @@ def hull(work, plan):
     return to_picture(colour[nearest[0], nearest[1]][::-1])
 
 
-def parts(plan):
+@numba.njit(cache=True)
+def seen(places, uv, triangles, picture, up, x, z, colour, height):
+    """The hull with its picture, looked at from above (up = 1) or from below (-1), at these places along x and z."""
+    side = picture.shape[0]
+    dx, dz = x[1] - x[0], z[1] - z[0]
+    for t in triangles:
+        ax, az, bx, bz, cx, cz = places[t[0], 0], places[t[0], 2], places[t[1], 0], places[t[1], 2], places[t[2], 0], places[t[2], 2]
+        area = (bx - ax) * (cz - az) - (cx - ax) * (bz - az)
+        if abs(area) < 1e-10:
+            continue
+        for i in range(max(0, int(np.ceil((min(ax, bx, cx) - x[0]) / dx))), min(len(x) - 1, int((max(ax, bx, cx) - x[0]) / dx)) + 1):
+            for j in range(max(0, int(np.ceil((min(az, bz, cz) - z[0]) / dz))), min(len(z) - 1, int((max(az, bz, cz) - z[0]) / dz)) + 1):
+                v = ((x[i] - ax) * (cz - az) - (cx - ax) * (z[j] - az)) / area
+                w = ((bx - ax) * (z[j] - az) - (x[i] - ax) * (bz - az)) / area
+                u = 1 - v - w
+                if u < 0 or v < 0 or w < 0:
+                    continue
+                y = up * (u * places[t[0], 1] + v * places[t[1], 1] + w * places[t[2], 1])
+                if y > height[i, j]:
+                    height[i, j] = y
+                    s = u * uv[t[0], 0] + v * uv[t[1], 0] + w * uv[t[2], 0]
+                    r = u * uv[t[0], 1] + v * uv[t[1], 1] + w * uv[t[2], 1]
+                    colour[i, j] = picture[min(side - 1, max(0, int((1 - r) * side))), min(side - 1, max(0, int(s * side)))]
+
+
+def plates(work, painted):
+    """What the plates above and below wear: the painted hull there, without the slots and stencils of the flap beyond the cut."""
+    data = np.load(f'{work}/hull.npz')
+    wanted = [i for i, name in enumerate(data['names']) if any(part in name for part in ('Wing_', 'Slat_', 'Elevon_Inner', 'Elevon_Outer_')) and '_R' in name]
+    t = data['triangles'][data['usual'] & np.isin(data['part'], wanted)]
+    x, z = np.arange(PLATE[0], PLATE[1], SPAN / PARTS / 2), np.arange(PLATE[2], PLATE[3], SPAN / PARTS)
+    grid = np.meshgrid(x, z, indexing='ij')
+    both = []
+    for up in (1, -1):
+        colour, height = np.zeros((len(x), len(z), 3), np.float32), np.full((len(x), len(z)), -9.)
+        seen(data['places'], data['uv'], t, painted, up, x, z, colour, height)
+        nearest = ndimage.distance_transform_edt(height < -8, return_distances=False, return_indices=True)
+        colour = colour[nearest[0], nearest[1]]
+        usual = np.median(colour[(grid[0] > 4.3) & (grid[0] < 5) & (grid[1] < -5.7) & (grid[1] > -6.3)], 0)
+        beyond = smooth(outside_cut(*grid) / .22) * np.clip((-5.12 - grid[1]) / .15, 0, 1)
+        ahead_of_tail = -((grid[0] - 4) * off_tail[0] + (grid[1] - tail_of_hull(4)) * off_tail[1])
+        clear = np.maximum(beyond, smooth((.42 - ahead_of_tail) / .10))
+        both.append(colour + (usual - colour) * clear[..., None])
+    return both
+
+
+def parts(plan, plate_colours):
     """Half the aircraft: x from the middle to 12 m, z from the tail up."""
     x, z = np.meshgrid((np.arange(PARTS) + .5) / PARTS * SPAN / 2, (np.arange(PARTS) + .5) / PARTS * SPAN - SPAN / 2)
     colour = sample(plan, x, z) * PARTS_DARKER
     gloss = np.zeros((PARTS, PARTS, 4), np.float32)
     gloss[..., 3] = .5
-    here = (x > CANARD_SHIFT[0]) & (z > CANARD_SHIFT[1] - .5)
-    colour[here] = CANARD
-    a = np.array(CANARD_STRIPE) + CANARD_SHIFT
-    inside = np.ones_like(x, bool)
-    middle = a.mean(0)
-    for p, q in zip(a, np.roll(a, -1, 0)):
-        side = lambda u, v: (q[0] - p[0]) * (v - p[1]) - (q[1] - p[1]) * (u - p[0])
-        inside &= side(x, z) * side(*middle) >= 0
-    colour[inside] = ACCENT
+    for skin, shift in zip(plate_colours, (PLATE_TOP, PLATE_BOTTOM)):
+        px, pz = x - shift[0], z - shift[1]
+        here = (px > PLATE[0]) & (px < PLATE[1]) & (pz > PLATE[2]) & (pz < PLATE[3])
+        at = [(px[here] - PLATE[0]) / (SPAN / PARTS / 2), (pz[here] - PLATE[2]) / (SPAN / PARTS)]
+        colour[here] = np.stack([ndimage.map_coordinates(skin[..., i], at, order=1, mode='nearest') for i in range(3)], -1)
     for name, (px, pz) in PATCHES.items():
         here = (abs(x - px) < .4) & (abs(z - pz) < .4)
         colour[here] = PATCH_COLOURS[name]
@@ -108,7 +152,8 @@ def parts(plan):
 if __name__ == '__main__':
     folder = sys.argv[1]
     design = linear(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plan.png')))
-    hull(folder, design).save(f'{folder}/hull.png', compress_level=1)
-    colours, shine = parts(design)
+    painted = hull(folder, design)
+    painted.save(f'{folder}/hull.png', compress_level=1)
+    colours, shine = parts(design, plates(folder, linear(painted)))
     colours.save(f'{folder}/parts.png', compress_level=1)
     shine.save(f'{folder}/gloss.png', compress_level=1)

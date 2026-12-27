@@ -8,7 +8,7 @@ namespace Peregrine;
 
 /// <summary>
 /// The scramjets of one FR-88. <see cref="ScramRules"/> decides when they burn. Every player's game works that out for every FR-88,
-/// for its exhaust and its heat. The one that simulates the aircraft also pushes it and burns its fuel.
+/// for its exhaust, its wings and its heat. The one that simulates the aircraft also pushes it and burns its fuel.
 /// </summary>
 public sealed class Scramjet : MonoBehaviour
 {
@@ -24,18 +24,21 @@ public sealed class Scramjet : MonoBehaviour
 
     [SerializeField] private Aircraft aircraft;
     [SerializeField] private Exhaust[] exhausts;
+    [SerializeField] private SwingWing[] wings;
     [SerializeField] private Turbojet[] engines;
     [SerializeField] private JetNozzle[] nozzles;
     [SerializeField] private float[] ordinaryHeat;
 
     private readonly ScramRules rules = new ScramRules();
+    private readonly WingRules sweep = new WingRules();
     private readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
     private float push, speedBefore = -1f, measured, fuelTime;
 
-    internal void Set(Aircraft on, Exhaust[] both)
+    internal void Set(Aircraft on, Exhaust[] both, SwingWing[] sweeping)
     {
         aircraft = on;
         exhausts = both;
+        wings = sweeping;
         engines = on.GetComponentsInChildren<Turbojet>(true);
         nozzles = on.GetComponentsInChildren<JetNozzle>(true);
         ordinaryHeat = Array.ConvertAll(nozzles, nozzle => MostHeat(nozzle));
@@ -94,5 +97,9 @@ public sealed class Scramjet : MonoBehaviour
     {
         foreach (Exhaust exhaust in exhausts)
             if (exhaust != null) exhaust.Show(rules.Flaps, rules.Flame, rules.Glow);
+        // Swept wings mean locked weapons, so anyone can see when it is ready to fight again.
+        sweep.Step(Time.deltaTime, WeaponsLocked);
+        foreach (SwingWing wing in wings)
+            if (wing != null) wing.Show(sweep.Swept);
     }
 }

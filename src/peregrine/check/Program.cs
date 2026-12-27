@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using Peregrine;
 
-// Checks the parts of the plugin that need neither Unity nor the game. With shapes.bin as argument, also checks that file.
+// Checks the parts of the plugin that need neither Unity nor the game. With shapes.bin and wings.bin as arguments, also checks those files.
 int failed = 0;
 void Check(bool ok, string what)
 {
@@ -28,7 +28,7 @@ byte[] ShapesFile(string mark = "PG01", ushort corner = 2, int spare = 0)
         void Numbers(int count, float first) { for (int i = 0; i < count; i++) writer.Write(first + i); }
         writer.Write(Encoding.ASCII.GetBytes(mark));
         writer.Write(1);
-        writer.Write("canard_R");
+        writer.Write("door_R0");
         writer.Write((byte)1);
         writer.Write(3);
         writer.Write(3);
@@ -59,7 +59,7 @@ byte[] ShapesFile(string mark = "PG01", ushort corner = 2, int spare = 0)
 }
 
 var small = new Shapes(ShapesFile());
-Check(small.Pieces.Length == 1 && small.Pieces[0].Part == "canard_R" && small.Pieces[0].Sheet == Shapes.Sheet.Glow && small.Pieces[0].Corners[23] == 28f, "a piece is read");
+Check(small.Pieces.Length == 1 && small.Pieces[0].Part == "door_R0" && small.Pieces[0].Sheet == Shapes.Sheet.Glow && small.Pieces[0].Corners[23] == 28f, "a piece is read");
 Check(small.Flaps[2][0] == 20f && small.FlapEdges[1][7] == 117f, "the flaps' stages are read");
 Check(small.Flame.Most == 2.5f && small.Flame.Sheets[2].Row == 4 && small.Doors[0][5] == 6f && small.Cells[1][2] == 12f, "flame, doors and cells are read");
 Check(Refuses(ShapesFile("PG00")), "a file of another version is refused");
@@ -138,6 +138,56 @@ var dive = new ScramRules();
 dive.Step(step, .5f, 900f, 12000f, true);
 Check(dive.WantedPush(900f) == null && !dive.WeaponsLocked(900f), "a fast dive without scramjets is left alone");
 
+// ---- the sweeping wings
+var wingRules = new WingRules();
+float sweptBefore = 0f, jump = 0f, sweptAfter = 0f;
+for (float t = 0f; t < 6f; t += step)
+{
+    wingRules.Step(step, t < 3f);
+    if (sweptAfter == 0f && wingRules.Swept >= 1f) sweptAfter = t;
+    jump = Math.Max(jump, Math.Abs(wingRules.Swept - sweptBefore));
+    sweptBefore = wingRules.Swept;
+}
+Check(Math.Abs(sweptAfter - WingRules.SweepTime) < .1f && wingRules.Swept == 0f && jump < .02f, $"the wings sweep smoothly in {sweptAfter:0.0} s, and spread again");
+Check(WingRules.Turn(0f) == 0f && WingRules.Turn(WingRules.PlatesUntil) == 0f && WingRules.Turn(1f) == 1f, "the plates move before the wing turns");
+
+byte[] WingsFile(string mark = "PW01", ushort bending = 1, float lastStage = 1f, int spare = 0)
+{
+    using var memory = new MemoryStream();
+    using (var writer = new BinaryWriter(memory, Encoding.UTF8, true))
+    {
+        writer.Write(Encoding.ASCII.GetBytes(mark));
+        foreach (float v in new[] { 10f, 100f }) writer.Write(v);
+        writer.Write(2);
+        foreach (float v in new[] { .5f, lastStage }) writer.Write(v);
+        writer.Write(1);
+        writer.Write("NX_Wing_Root_*");
+        writer.Write((byte)1);
+        writer.Write((byte)1);
+        writer.Write((sbyte)-1);
+        writer.Write(3);
+        writer.Write(3);
+        for (int i = 0; i < 24; i++) writer.Write(i + 5f);
+        foreach (ushort c in new ushort[] { 0, 1, 2 }) writer.Write(c);
+        writer.Write(1);
+        writer.Write(bending);
+        for (int i = 0; i < 12; i++) writer.Write((short)(i - 3));
+        writer.Write(new byte[spare]);
+    }
+    return memory.ToArray();
+}
+bool WingsRefused(byte[] file)
+{
+    try { _ = new WingShapes(file); }
+    catch (Exception ex) when (ex is InvalidDataException or EndOfStreamException) { return true; }
+    return false;
+}
+WingShapes.Piece piece = new WingShapes(WingsFile()).Pieces.Single();
+Check(piece.Part == "NX_Wing_Root_*" && !piece.OfHull && piece.Turns && piece.Side == -1 && piece.Corners[23] == 28f, "a piece of the wing is read");
+Check(Math.Abs(piece.Bends[0][0] + .3f) < 1e-6 && Math.Abs(piece.Bends[1][5] - .08f) < 1e-6, "and how it bends");
+Check(WingsRefused(WingsFile("PW00")) && WingsRefused(WingsFile(bending: 3)) && WingsRefused(WingsFile(lastStage: .4f)) && WingsRefused(WingsFile(spare: 1))
+    && WingsRefused(WingsFile()[..^3]), "broken files of the wings are refused");
+
 // ---- micromissiles
 var salvo = new SalvoRules();
 Check(Enumerable.Range(0, 6).Count(i => salvo.Allow(1, i * .25f)) == 4, "four at one target");
@@ -181,12 +231,20 @@ Check(worst < .2, $"the flame is as bright from every side, within {worst:P0}");
 if (args.Length > 0)
 {
     var shapes = new Shapes(PackedFile.Unpack(args[0]));
-    string[] ours = { "canard_R", "canard_L", "bay_R", "bay_L", "cap_R", "cap_L", "missile_R", "missile_L", "door_R0", "door_L7" };
+    string[] ours = { "dome", "NX_Canopy_Frame", "bay_R", "bay_L", "cap_R", "cap_L", "missile_R", "missile_L", "door_R0", "door_L7" };
     Check(ours.All(name => shapes.Pieces.Any(piece => piece.Part == name)), "all own parts are there");
     Check(shapes.Doors.Length == 8 && shapes.Cells.Length == 16, "8 doors and 16 cells on each side");
     Check(shapes.Pieces.All(piece => piece.Corners.All(float.IsFinite)), "all numbers are numbers");
     Check(shapes.Flaps.All(stage => stage.Length == shapes.Flaps[0].Length && stage.Length % 24 == 0), "the flaps are made of whole triangles");
     Check(shapes.Flame.Sheets.Length == shapes.Flame.Counts.Sum(), "the flame has all its sheets");
+}
+
+if (args.Length > 1)
+{
+    var wings = new WingShapes(PackedFile.Unpack(args[1]));
+    Check(Math.Abs(wings.Stages.Min(stage => Math.Abs(stage - WingRules.PlatesUntil))) < 1e-5, "one stage is where the plates are out and the wing starts to turn");
+    Check(wings.Pieces.All(piece => piece.Corners.All(float.IsFinite)), "all numbers of the wings are numbers");
+    Check(wings.Pieces.Count(piece => piece.Side == 1) == wings.Pieces.Count(piece => piece.Side == -1), "both wings have the same pieces");
 }
 
 Console.WriteLine(failed == 0 ? "All good." : $"{failed} failed.");

@@ -46,7 +46,7 @@ namespace FastStart
         /// <summary>Installs the parts in DataDir. Without any, the compiler leaves the call out.</summary>
         static partial void InstallMore(Harmony harmony);
 
-        private static void Install(string part, Action install)
+        internal static void Install(string part, Action install)
         {
             try { install(); }
             catch (Exception e) { Log.LogWarning($"{part}: not sped up. {e.GetType().Name}: {e.Message}"); }

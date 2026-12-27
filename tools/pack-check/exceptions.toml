@@ -231,13 +231,6 @@ why = "It shows the reload of a weapon, which the game has no place for."
 
 [[exception]]
 rule = "F1-clash"
-about = "CapsLock"
-facts = "nowt.tweaks, nukeops.huntsmen"
-why = "Both work at once in the FR-80."
-open = true
-
-[[exception]]
-rule = "F1-clash"
 about = "Comma"
 facts = "game, vector2080.wingman"
 why = "Both work at once."
@@ -246,65 +239,20 @@ open = true
 [[exception]]
 rule = "F1-clash"
 about = "F10"
-facts = "com.tommad.overwatch, nowt.mouseflight"
-why = "Both work at once."
-open = true
-
-[[exception]]
-rule = "F1-clash"
-about = "F10"
 facts = "game, com.tommad.overwatch"
-why = "Both work at once."
-open = true
-
-[[exception]]
-rule = "F1-clash"
-about = "F9"
-facts = "nowt.ui, nukeops.huntsmen"
-why = "Both work at once in the FR-80."
-open = true
+why = "The game uses it only to vote no when players vote to kick someone, in multiplayer."
 
 [[exception]]
 rule = "F1-clash"
 about = "F9"
 facts = "game, nukeops.huntsmen"
-why = "Both work at once in the FR-80."
-open = true
-
-[[exception]]
-rule = "F1-clash"
-about = "Keypad5"
-facts = "game, com.tommad.overwatch"
-why = "Both work at once."
-open = true
+why = "The game uses it only to vote yes when players vote to kick someone, in multiplayer."
 
 [[exception]]
 rule = "F1-clash"
 about = "LeftAlt"
 facts = "jpt.groundunits.cargoprofiles, nowt.tweaks"
-why = "Both work at once."
-open = true
-
-[[exception]]
-rule = "F1-clash"
-about = "Mouse3"
-facts = "com.tommad.overwatch, nukeops.huntsmen"
-why = "Both work at once in the FR-80."
-open = true
-
-[[exception]]
-rule = "F1-clash"
-about = "Mouse4"
-facts = "com.tommad.overwatch, nukeops.huntsmen"
-why = "Both work at once in the FR-80."
-open = true
-
-[[exception]]
-rule = "F1-clash"
-about = "Z"
-facts = "nowt.mouseflight, nukeops.huntsmen"
-why = "Both work at once in the FR-80."
-open = true
+why = "NOWT's key works only with One Lock At A Time on, which the pack leaves off."
 
 # Copies of one weapon, as a session of the game shows them
 

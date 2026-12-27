@@ -27,13 +27,13 @@ internal static class Stores
 
     private static readonly string[] Door = { Short, "Aryx_SRIRM1_Single_Internal", "aim_9z_single_internal" };
 
-    /// <summary>Without these the aircraft would arrive with nothing to fire.</summary>
-    private static readonly string[] Needed = { Cannon, Short, Scythe, SmallGlide };
 
     internal static void Apply(Aircraft aircraft, Airframe airframe, AircraftParameters parameters)
     {
-        foreach (string key in Needed)
-            if (Mount(key) == null) throw new InvalidOperationException($"no weapon named {key}; the F-22E Strike Raptor and the Macmillan pack bring them");
+        // Without the packs that bring the best racks, the game's own fill the bays.
+        string scythe = First(Scythe, Pair), scimitar = First(Scimitar, Scythe, Pair), glide = First(SmallGlide, "bomb_250_glide_internalx2");
+        string[] missing = new[] { Short, Scythe, Scimitar, SmallGlide }.Where(key => Mount(key) == null).ToArray();
+        if (missing.Length > 0) Plugin.Log.LogWarning($"Weapon racks that aren't installed: {string.Join(", ", missing)}.");
         WeaponManager weapons = aircraft.GetComponentInChildren<WeaponManager>(true);
         Transform root = aircraft.transform;
         AeroPart body = airframe.Part("fuselage_F");
@@ -56,8 +56,8 @@ internal static class Stores
 
         StandardLoadout[] loadouts =
         {
-            Loadout("Stealth", Scythe, Scythe), Loadout("Strike", SmallGlide, SmallGlide), Loadout("Multirole", Scythe, SmallGlide),
-            Loadout("Long range", Mount(Scimitar) != null ? Scimitar : Scythe, Mount(Scimitar) != null ? Scimitar : Scythe)
+            Loadout("Stealth", scythe, scythe), Loadout("Strike", glide, glide), Loadout("Multirole", scythe, glide),
+            Loadout("Long range", scimitar, scimitar)
         };
         parameters.StandardLoadouts = loadouts;
         parameters.DefaultPlayerLoadout = loadouts[0].loadout.Clone();
@@ -96,6 +96,9 @@ internal static class Stores
     private static List<WeaponMount> Options(IEnumerable<string> keys) => keys.Select(Mount).Where(mount => mount != null).Prepend(null).ToList();
 
     private static WeaponMount Mount(string key) => Encyclopedia.WeaponLookup.TryGetValue(key, out WeaponMount mount) ? mount : null;
+
+    /// <summary>The first of these racks that is installed.</summary>
+    private static string First(params string[] keys) => keys.FirstOrDefault(key => Mount(key) != null) ?? keys.Last();
 
     private static StandardLoadout Loadout(string name, string left, string right) => new StandardLoadout
     {

@@ -25,9 +25,14 @@ internal static class Skin
     /// <summary>Which of the game's parts a visible part belongs to, by the start of its name. {0} is the side, L or R.</summary>
     private static readonly (string start, string part)[] Places =
     {
-        ("AntennasTail", "tail"), ("Tail", "tail"), ("Chaffs", "tail"), ("HorizontalStabilizer", "hstab_{0}"), ("Airbrake", "wing3_{0}"),
-        ("Wing", "wing2_{0}"), ("Slat", "wing2_{0}"), ("Pylon", "wing2_{0}"), ("LightBox", "wing2_{0}"),
-        ("Engine", "wing1_{0}"), ("Intake", "wing1_{0}"), ("Turbine", "wing1_{0}"), ("GearDoorNose", "fuselage_F"), ("GearDoor", "wing1_{0}"), ("", "fuselage_F"),
+        ("AntennasTail", "tail"), ("Tail", "tail"), ("Chaffs", "tail"), ("HorizontalStabilizer", "hstab_{0}"),
+        ("Airbrake", "wingtip_{0}"), ("LightBox", "wingtip_{0}"), ("LightLanding", "wingtip_{0}"), ("LightRed", "wingtip_L"), ("LightGreen", "wingtip_R"),
+        ("Slat1", "wing3_{0}"), ("Slat2", "wing3_{0}"), ("Slat5", "wing1_{0}"), ("Slat", "wing2_{0}"),
+        ("Pylon1", "wing3_{0}"), ("Pylon5", "wing1_{0}"), ("Pylon", "wing2_{0}"), ("Wing", "wing2_{0}"),
+        ("EngineIntakes", "engine_{0}"), ("EngineNozzle", "engine_{0}"), ("EngineExhaust", "engine_{0}"), ("Flares", "engine_{0}"),
+        ("Engine", "wing1_{0}"), ("Intake", "wing1_{0}"), ("Turbine", "wing1_{0}"),
+        ("GearDoorNose", "cockpit"), ("GearBoxNose", "cockpit"), ("GearDoor", "wing1_{0}"), ("GearBox", "wing1_{0}"),
+        ("AntennasNose", "nose"), ("Optics", "nose"), ("AntennasFuselage", "fuselage_R"), ("Fuselage", "fuselage_F"), ("", "cockpit"),
     };
 
     internal static string Connect(Aircraft aircraft)
@@ -58,10 +63,15 @@ internal static class Skin
         return $"{count} parts, {listed} of them with liveries and damage";
     }
 
-    /// <summary>A flap or rudder hangs on the game's part that moves it. The rest hangs together under the aircraft, so its name decides.</summary>
+    /// <summary>
+    /// A flap or rudder hangs on the game's part that moves it, and after Breakup so does everything else. Without it the rest hangs
+    /// together under the aircraft, so its name decides.
+    /// </summary>
     private static UnitPart Find(Dictionary<string, UnitPart> parts, Renderer renderer)
     {
         UnitPart above = renderer.GetComponentInParent<AeroPart>(true);
+        // The middle of the hull is a part of its own, on the aircraft itself.
+        if (renderer.name.IndexOf(Breakup.Cut) >= 0) return above;
         if (above != null && above.transform != renderer.transform.root && above.GetComponent<Aircraft>() == null) return above;
         return parts.TryGetValue(PlaceOf(renderer.name), out UnitPart part) ? part : null;
     }

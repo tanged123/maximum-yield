@@ -14,15 +14,25 @@ internal static class Shapes
     private static readonly string[] Covers = { "Ladder", "LadderExtract", "Step" };
 
     private static Task<byte[]> unpacking;
-    private static Dictionary<string, Mesh> meshes;
+    private static (Data.Model model, Mesh mesh)[] all;
+
+    /// <summary>What model/cut.py wrote: whole shapes that go into the mod's own parts, and the pieces for Breakup.</summary>
+    internal static (Data.Model model, Mesh mesh)[] All
+    {
+        get
+        {
+            all ??= Data.ReadModels(unpacking.GetAwaiter().GetResult()).Select(model => (model, model.Build())).ToArray();
+            unpacking = null;
+            return all;
+        }
+    }
 
     /// <summary>Unpacks in the background from the start, so the first Su-25 doesn't wait for it.</summary>
     internal static void Prepare() => unpacking = Task.Run(() => Data.Unpack("hull.bin"));
 
     internal static string Change(Aircraft aircraft)
     {
-        meshes ??= Data.ReadModels(unpacking.GetAwaiter().GetResult()).ToDictionary(model => model.Name, model => model.Build());
-        unpacking = null;
+        Dictionary<string, Mesh> meshes = All.Where(shape => shape.model.Part == Breakup.Whole).ToDictionary(shape => shape.model.Name, shape => shape.mesh);
         Transform outside = aircraft.transform.Find(Outside);
         if (outside == null) return "the mod's outside is missing, nothing changed";
         int changed = 0, closed = 0;

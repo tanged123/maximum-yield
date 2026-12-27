@@ -38,6 +38,13 @@ The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Leg
 - With the skids out it holds its height when the climb key is let go. The author's lever stayed where it was left.
 - The camera for its cockpit map only runs while the map shows.
 
+## Its look
+
+The body, paint and cockpit are good and stay. The three landing legs were four plain light grey tubes each, and the hind ones
+ended 20 cm above the covers they stand on. `Skids.cs` builds struts with braces and hydraulic lines, polished pistons,
+bolted axles and feet that reach the covers, and gives the covers a dark inner side. The animation, the painted covers and what touches the
+ground are the author's.
+
 ## Setting
 
 `BepInEx/config/tanged123.mk1fixes.cfg`: `Own Displays`, off by default.
@@ -50,9 +57,9 @@ dotnet build patcher -c Release "-p:GameDir=<game folder>/"
 ```
 
 `Mk1Fixes.dll` goes to `BepInEx/plugins/Mk1Fixes`, `Mk1Patcher.dll` to `BepInEx/patchers/Mk1Fixes`. Both are needed.
-The log then has `Gave the Mk.1's engines the method that game version 0.35 asks for` and `... of the Mk.1's numbers set`.
+The log then has `Gave the Mk.1's engines the method that game version 0.35 asks for` and `... of the Mk.1's numbers set, 18 of 18 parts of its legs dressed`.
 
 ## Checks
 
 `check/run.sh <game folder> <PWMk1.dll>` runs both on the game's real code: every field that is set exists with the right
-type, every class of the mod loads, and the hover lever, shots, salvos and prices do what the table says.
+type, every class of the mod loads, and the hover lever, shots, salvos, prices and the shapes of the legs do what the table says.

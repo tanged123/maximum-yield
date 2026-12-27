@@ -5,7 +5,7 @@ using UnityEngine;
 namespace SubmarineFixes;
 
 /// <summary>
-/// Passive sonar for a mission's submarine. The pack's crews only attack ships that their side already tracks, and a
+/// Passive sonar for a crew's submarine. The pack's crews only attack ships that their side already tracks, and a
 /// submerged boat has its radar down. So without other forces nearby, it would let every ship pass.
 /// </summary>
 internal sealed class Ears : MonoBehaviour

@@ -90,6 +90,8 @@ internal static class Check
         CheckBurst(mod);
         CheckFlight(mod);
         CheckLaunch();
+        CheckSkids();
+        CheckWaiting();
     }
 
     private static void CheckNumbers(Assembly mod)
@@ -167,6 +169,60 @@ internal static class Check
         That(Hover.Lever(0.8f, 1f, 0.1f) == 0.8f && Hover.Lever(0.2f, -1f, 0.1f) == 0.2f, "a held climb key moves the lever as before");
         That(Near(Hover.Lever(0.8f, 0f, 0.1f), 0.65f) && Hover.Lever(0.55f, 0f, 0.1f) == 0.5f && Near(Hover.Lever(0.2f, 0f, 0.1f), 0.35f), "let go, it returns to the middle and stays there");
         That(Patches(AccessTools.DeclaredMethod(typeof(PilotPlayerState), "PlayerThrottleAxis1Controls"), "check") == 1, "the player's levers are patched");
+    }
+
+    private static void CheckWaiting()
+    {
+        var book = New<Encyclopedia>();
+        AircraftDefinition mk1 = New<AircraftDefinition>();
+        mk1.jsonKey = Plugin.Key;
+        MissileDefinition missile = New<MissileDefinition>();
+        (missile.jsonKey, missile.value) = ("pwmk1_BML_Submissile", 1f);
+        (book.aircraft, book.missiles, book.weaponMounts) = (new List<AircraftDefinition> { mk1 }, new List<MissileDefinition> { missile }, new List<WeaponMount>());
+        Tuning.ListLoaded(book);
+        That(missile.value == 1f, "nothing is set before Blueprinter's packs are in");
+        try { Tuning.PacksLoaded(book); }
+        catch (NullReferenceException) { } // the stubs have no loaded objects to search for the bomb's blast
+        That(Near(missile.value, 0.05f), "then the numbers are set at once, though the game doesn't load its list again");
+    }
+
+    private static void CheckSkids()
+    {
+        int parts = 0;
+        foreach (string leg in new[] { "F", "L", "R" })
+        {
+            foreach (string part in new[] { "VTOL_Cylinder_", "VTOL_Piston_", "VTOL_PadAxle_", "VTOL_PadCarrier_" })
+            {
+                Shape shape = Skids.For(part + leg).Value.Shape;
+                parts++;
+                That(Whole(shape), part + leg + " has unit normals and faces that look outwards");
+                That(shape.Points.Count < 1500, part + leg + " is light");
+            }
+            foreach (string part in new[] { "VTOL_SkinArm_", "VTOL_SkinFoot_" })
+            {
+                That(Skids.For(part + leg + "_Inner").Value.Shape == null, part + leg + " keeps the shape of its cover");
+                That(Skids.For(part + leg) == null, "and its paint outside");
+                parts++;
+            }
+            // The covers' inner side is 17 cm below the bracket's middle in front and 43 cm behind.
+            float lowest = Skids.For("VTOL_PadCarrier_" + leg).Value.Shape.Points.Min(point => point.z);
+            That(Near(lowest, leg == "F" ? -0.17f : -0.43f), "foot " + leg + " stands on its cover");
+        }
+        That(parts == Skids.Parts, "all parts are known");
+        Shape rod = new Shape().Rod(Vector3.zero, new Vector3(0f, 0f, 2f), 0.5f);
+        That(Near(rod.Points.Min(point => point.z), 0f) && Near(rod.Points.Max(point => point.z), 2f) && Near(rod.Points.Max(point => new Vector2(point.x, point.y).magnitude), 0.5f), "a rod has its length and radius");
+    }
+
+    /// <summary>Each triangle's own direction, as Unity sees it, agrees with the normals of its corners.</summary>
+    private static bool Whole(Shape shape)
+    {
+        for (int i = 0; i < shape.Triangles.Count; i += 3)
+        {
+            Vector3 a = shape.Points[shape.Triangles[i]], b = shape.Points[shape.Triangles[i + 1]], c = shape.Points[shape.Triangles[i + 2]];
+            for (int corner = 0; corner < 3; corner++)
+                if (Vector3.Dot(Vector3.Cross(b - a, c - a), shape.Normals[shape.Triangles[i + corner]]) <= 0f) return false;
+        }
+        return shape.Points.Count == shape.Normals.Count && shape.Triangles.Count > 0 && shape.Normals.All(normal => Mathf.Abs(normal.magnitude - 1f) < 0.001f);
     }
 
     private static void CheckLaunch()

@@ -60,6 +60,8 @@ internal static class Check
             materials["gear_" + side] = 3;
             materials[$"gear_{side}_unsprung"] = 2;
             materials[$"gearSideStayUpper_{side}_mesh"] = 1;
+            materials["belly_A" + side] = 1;
+            materials["wheel_seal_" + side] = 1;                // ours: hung under the belly, not swapped
             materials["hstabtip_" + side] = 2;
             materials[$"elevtip_{side}_visible"] = 1;
         }
@@ -135,6 +137,19 @@ internal static class Check
         That(count == 1 && Fakes.On(engine) == ours, "an engine gets our shape");
         That(Fakes.On(changed) == strange && Fakes.On(other) == hull && Fakes.On(empty) == null, "a part with other materials, another name or no shape is left alone");
         That(Shapes.Change(new[] { engine }) == 0, "a part is changed once");
+
+        Mesh round = Fakes.Mesh(1), seal = Fakes.Mesh(1), leg = Fakes.Mesh(3);
+        AccessTools.Field(typeof(Shapes), "meshes").SetValue(null, new Dictionary<string, Mesh> { ["belly_AL"] = round, ["wheel_seal_L"] = seal, ["Radome"] = oursRadar });
+        MeshFilter belly = Fakes.Filter("belly_AL", Fakes.Mesh(2)), gear = Fakes.Filter("gear_L", leg);
+        Material skin = Fakes.Paint("P220_skin"), metal = Fakes.Paint("P220_metal"), dark = Fakes.Paint("P220_dark");
+        Fakes.Wears(skin, metal, dark);
+        Shapes.Change(new[] { belly });
+        Shapes.AddSeals(new[] { belly, gear });
+        That(Fakes.Added.Count == 0, "no seal around a well that isn't ours");
+        belly = Fakes.Filter("belly_AL", Fakes.Mesh(1));
+        Shapes.Change(new[] { belly });
+        Shapes.AddSeals(new[] { belly, gear });
+        That(Fakes.Added.Count == 1 && Fakes.Added[0] == dark && Fakes.Has(seal), "a seal around our well, in the leg's dark material");
 
         new Harmony("check shapes").PatchAll(typeof(Shapes));
         foreach (string name in new[] { "P220Primrose(Clone)", "COIN(Clone)" })
@@ -228,6 +243,18 @@ internal static class Check
             return filter;
         }
 
+        /// <summary>The materials of the only renderer that looking for one finds.</summary>
+        internal static void Wears(params Material[] materials)
+        {
+            Renderer renderer = New<MeshRenderer>();
+            worn[renderer] = materials;
+            AccessTools.Field(typeof(GameObject), "Fake").SetValue(null, (Func<object, Type, object>)((_, type) => type == typeof(Renderer) ? renderer : null));
+        }
+
+        internal static readonly List<Material> Added = new List<Material>();
+
+        internal static bool Has(Mesh mesh) => shapes.Values.Contains(mesh);
+
         internal static WeaponManager Loads(string aircraftName, MeshFilter load)
         {
             Aircraft aircraft = New<Aircraft>();
@@ -246,6 +273,7 @@ internal static class Check
             Action<MethodBase, string> fake = (method, with) => harmony.Patch(method, new HarmonyMethod(typeof(Fakes), with));
             Type m = typeof(Material);
             fake(AccessTools.PropertyGetter(typeof(Renderer), "sharedMaterials"), nameof(Worn));
+            fake(AccessTools.PropertySetter(typeof(Renderer), "sharedMaterial"), nameof(Put));
             fake(AccessTools.PropertyGetter(typeof(Renderer), "material"), nameof(First));
             fake(AccessTools.PropertyGetter(typeof(UnityEngine.Object), "name"), nameof(Name));
             fake(AccessTools.PropertySetter(typeof(UnityEngine.Object), "name"), nameof(Skip));
@@ -261,6 +289,7 @@ internal static class Check
         }
 
         private static bool Worn(Renderer __instance, ref Material[] __result) { __result = worn[__instance]; return false; }
+        private static bool Put(Material value) { Added.Add(value); return false; }
         private static bool First(Renderer __instance, ref Material __result) { __result = worn[__instance][0]; return false; }
         private static bool Name(object __instance, ref string __result) { names.TryGetValue(__instance, out __result); return false; }
         private static bool SetTexture(Material __instance, string name, Texture value) { materials[__instance][name] = value; return false; }

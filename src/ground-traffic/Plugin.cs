@@ -1,0 +1,74 @@
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using BepInEx;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using HarmonyLib;
+
+namespace GroundTraffic;
+
+/// <summary>Ground control for computer-flown aircraft at airfields: they queue, give way and share the runways.</summary>
+[BepInPlugin("tanged123.groundtraffic", "Ground Traffic", "1.0.1")]
+public sealed class Plugin : BaseUnityPlugin
+{
+    /// <summary>On a ship there is less room to wait than on an airfield.</summary>
+    private const int MostOnDeck = 2;
+
+    internal static ManualLogSource Log = new ManualLogSource("Ground Traffic");
+    private static readonly ConditionalWeakTable<AircraftDefinition, object> taxiing = new ConditionalWeakTable<AircraftDefinition, object>();
+
+    internal static bool IsOn { get; private set; }
+    internal static bool HoldsLaunches { get; private set; }
+
+    private void Awake()
+    {
+        Log = Logger;
+        ConfigEntry<bool> on = Config.Bind("Ground Traffic", "Enabled", true,
+            "Computer-flown aircraft take turns on runways and taxiways, so they no longer get stuck in traffic jams at airfields.");
+        ConfigEntry<bool> hold = Config.Bind("Ground Traffic", "Hold Launches", true,
+            "The AI waits, or uses another airbase, while too many aircraft are still on their way to the runway.");
+        Config.SettingChanged += (_, _) => Configure(on.Value, hold.Value);
+        Configure(on.Value, hold.Value);
+        Patches.Install(new Harmony(Info.Metadata.GUID));
+        Logger.LogInfo("Ready");
+    }
+
+    internal static void Configure(bool on, bool holdLaunches)
+    {
+        IsOn = on;
+        HoldsLaunches = holdLaunches;
+    }
+
+    /// <summary>
+    /// Whether an airbase, on land or on a ship, has room for one more computer-flown aircraft on its way to the runway.
+    /// Cheap, so mods that launch aircraft can ask as often as they like. Always true for aircraft that don't taxi.
+    /// </summary>
+    public static bool HasRoom(Airbase airbase, AircraftDefinition aircraft)
+    {
+        if (!IsOn || airbase == null || aircraft != null && !Taxis(aircraft)) return true;
+        Tower tower = Tower.For(airbase);
+        return tower != null ? tower.HasRoom() : CountLeaving(airbase.ControlledAircraft) < MostOnDeck;
+    }
+
+    /// <summary>Whether this plugin directs the traffic of an airbase. Mods with their own ground control should leave it alone then.</summary>
+    public static bool Directs(Airbase airbase) => IsOn && Tower.For(airbase) != null;
+
+    /// <summary>Whether this plugin has put an aircraft away, because it and another one blocked each other. Nothing is wrong with it.</summary>
+    public static bool WasPutAway(Aircraft aircraft) => aircraft != null && Tower.WasPutAway(aircraft);
+
+    /// <summary>Only the pilots of planes taxi. Those of helicopters and tiltrotors lift off where they stand.</summary>
+    private static bool Taxis(AircraftDefinition definition) => (bool)taxiing.GetValue(definition, d =>
+    {
+        Aircraft prefab = d.unitPrefab == null ? null : d.unitPrefab.GetComponent<Aircraft>();
+        return prefab == null || prefab.pilots.Length == 0 || prefab.pilots[0].pilotType == Pilot.PilotType.Plane;
+    });
+
+    private static int CountLeaving(List<Aircraft> aircraft)
+    {
+        int leaving = 0;
+        foreach (Aircraft one in aircraft)
+            if (one != null && !one.disabled && one.pilots.Length > 0 && !one.pilots[0].flightInfo.HasTakenOff && one.radarAlt < 1.5f
+                && one.pilots[0].currentState is AIPilotTaxiState or AIPilotTakeoffState) leaving++;
+        return leaving;
+    }
+}

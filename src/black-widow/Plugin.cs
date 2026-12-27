@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using BepInEx;
 using BepInEx.Logging;
+using Blueprinter;
 using HarmonyLib;
 
 namespace BlackWidow;
@@ -14,8 +15,8 @@ namespace BlackWidow;
 /// If a game update changes the KR-67, or a file of the model is missing, building fails with a line in the log and only this
 /// aircraft is missing.
 /// </summary>
-[BepInPlugin(Guid, "YF-23 Black Widow II", "1.0.0")]
-[BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInPlugin(Guid, "YF-23 Black Widow II", "1.0.1")]
+[BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal const string Guid = "tanged123.blackwidow";
@@ -26,7 +27,7 @@ public sealed class Plugin : BaseUnityPlugin
     internal static AircraftDefinition Built { get; private set; }
 
     private static string folder;
-    private static bool failed;
+    private static bool packsLoaded, failed;
 
     private void Awake()
     {
@@ -34,17 +35,30 @@ public sealed class Plugin : BaseUnityPlugin
         folder = Path.GetDirectoryName(Info.Location);
         PackedFile.Prepare(folder);
         Apply(new Harmony(Guid));
+        Api.StateChanged += BlueprinterChanged;
+        BlueprinterChanged(Api.CurrentState);
+    }
+
+    /// <summary>
+    /// The F-22E's weapon racks come from a Blueprinter pack. Those are only loaded some time after the game's own list, so the
+    /// aircraft is built once they are all in. If Blueprinter fails, the game's own racks have to do.
+    /// </summary>
+    private static void BlueprinterChanged(Api.State state)
+    {
+        if (state != Api.State.Ready && state != Api.State.Failed) return;
+        Api.StateChanged -= BlueprinterChanged;
+        PacksLoaded(Encyclopedia.i);
+    }
+
+    internal static void PacksLoaded(Encyclopedia book)
+    {
+        packsLoaded = true;
+        ListLoaded(book);
     }
 
     internal static void Apply(Harmony harmony)
     {
-        // After the F-22E has brought its weapons, and before the mods that add weapons to every aircraft in the list.
-        harmony.Patch(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes),
-            postfix: new HarmonyMethod(typeof(Plugin), nameof(ListLoaded))
-            {
-                after = new[] { "com.nikkorap.blueprinter" },
-                before = new[] { "com.nikkorap.UnrestrictedWeapons", "com.nikkorap.UnrestrictedWeapons_1.4.0", "com.nikkorap.UnrestrictedWeapons_1.5.0" }
-            });
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), postfix: new HarmonyMethod(typeof(Plugin), nameof(ListLoaded)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Airbase), nameof(Airbase.AddHangar)), prefix: new HarmonyMethod(typeof(Hangars), nameof(Hangars.BeforeAddHangar)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Aircraft), nameof(Aircraft.SetLiveryKey)), prefix: new HarmonyMethod(typeof(Livery), nameof(Livery.BeforeSetLivery)));
     }
@@ -52,7 +66,7 @@ public sealed class Plugin : BaseUnityPlugin
     private static void ListLoaded(Encyclopedia __instance)
     {
         // The game can load its list again. The aircraft is then still in it, or has to be entered again.
-        if (failed) return;
+        if (failed || !packsLoaded) return;
         if (Encyclopedia.Lookup.TryGetValue(Widow.Key, out UnitDefinition listed))
         {
             if (listed == Built) return;

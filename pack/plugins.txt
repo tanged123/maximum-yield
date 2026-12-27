@@ -6,6 +6,7 @@ carrier-fixes
 cockpit-glass
 drone-reloads
 eroge-compat
+ground-traffic
 hidden-aircraft
 huntsman-fixes
 ka50-fixes

@@ -8,7 +8,7 @@ namespace P220Fixes;
 
 /// <summary>
 /// Swaps the shapes of the mod's coarsest parts for finer ones of the same size: wheels, engines, landing gear legs, tail tips
-/// and the radar. The parts themselves, and how they turn, retract and break off, stay the mod's.
+/// and the radar. The belly gets round wheel wells with a rubber seal, and each main leg a panel that closes its slot. The parts themselves, and how they turn, retract and break off, stay the mod's.
 /// The hubs are painted on a free corner of our livery sheets, so without the new paint they are plain.
 /// </summary>
 internal static class Shapes
@@ -30,7 +30,9 @@ internal static class Shapes
         if (stopped || !Ours(__instance)) return;
         try
         {
-            int changed = Change(__instance.GetComponentsInChildren<MeshFilter>(true));
+            MeshFilter[] parts = __instance.GetComponentsInChildren<MeshFilter>(true);
+            int changed = Change(parts);
+            AddSeals(parts);
             if (!reported) Plugin.Log.LogInfo($"P220 shapes: {changed} parts changed");
             reported = true;
         }
@@ -79,6 +81,27 @@ internal static class Shapes
             changed++;
         }
         return changed;
+    }
+
+    /// <summary>
+    /// Hangs the seal of each wheel well under the belly, so that it stays with it when the aircraft breaks up.
+    /// The belly has no dark material, so the seal wears the one of the leg on its side.
+    /// </summary>
+    internal static void AddSeals(MeshFilter[] parts)
+    {
+        foreach (string side in new[] { "L", "R" })
+        {
+            string name = "wheel_seal_" + side;
+            if (!meshes.TryGetValue(name, out Mesh seal)) continue;
+            MeshFilter belly = Array.Find(parts, p => p.name == "belly_A" + side), leg = Array.Find(parts, p => p.name == "gear_" + side);
+            // Only around our own round well: the mod's is larger.
+            if (belly == null || leg == null || !meshes.TryGetValue(belly.name, out Mesh ours) || belly.sharedMesh != ours || !leg.TryGetComponent(out Renderer worn)) continue;
+            Material[] materials = worn.sharedMaterials;
+            var added = new GameObject(name) { layer = belly.gameObject.layer };
+            added.transform.SetParent(belly.transform, false);
+            added.AddComponent<MeshFilter>().sharedMesh = seal;
+            added.AddComponent<MeshRenderer>().sharedMaterial = materials[materials.Length - 1];
+        }
     }
 
     private static void Stop(Exception problem)

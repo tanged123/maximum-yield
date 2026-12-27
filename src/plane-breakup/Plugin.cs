@@ -1,0 +1,42 @@
+using System;
+using System.Collections.Generic;
+using BepInEx;
+using BepInEx.Logging;
+using HarmonyLib;
+
+namespace PlaneBreakup;
+
+/// <summary>Modded aircraft that come apart like the game's own. The mods' files are not touched, and neither is what an aircraft withstands.</summary>
+[BepInPlugin(Guid, "Plane Breakup", "1.0.1")]
+[BepInDependency(Flanker.Mod, BepInDependency.DependencyFlags.SoftDependency)]
+public sealed class Plugin : BaseUnityPlugin
+{
+    public const string Guid = "tanged123.planebreakup";
+
+    internal static ManualLogSource Log;
+    private static readonly HashSet<string> said = new HashSet<string>();
+
+    private void Awake()
+    {
+        Log = Logger;
+        bool flanker = Config.Bind("Breakup", "Su-35S comes apart", true, "The hull, tail and wings of the Su-35S break into pieces where the game breaks them. Off: the mod's own. Takes effect at the next start.").Value;
+        bool debris = Config.Bind("Breakup", "Debris", true, "Modded aircraft without any debris throw the game's own when a part breaks off. Takes effect at the next start.").Value;
+        var harmony = new Harmony(Guid);
+        if (flanker) Try("Su-35S", () => Flanker.Patch(harmony));
+        if (debris) harmony.PatchAll(typeof(Debris));
+    }
+
+    /// <summary>Runs one step. A mod or game that has changed costs the breakup and nothing else.</summary>
+    internal static void Try(string what, Func<string> step)
+    {
+        try
+        {
+            string line = step();
+            if (line != null && said.Add(what + line)) Log.LogInfo($"{what}: {line}");
+        }
+        catch (Exception problem)
+        {
+            if (said.Add(what)) Log.LogWarning($"{what} keeps the mod's own breakup: {problem}");
+        }
+    }
+}

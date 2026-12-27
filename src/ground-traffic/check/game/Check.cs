@@ -1,0 +1,164 @@
+// Runs the plugin on the game's real airbase and AI pilot code outside the game. run.sh stubs Unity's native calls first,
+// so every position is zero: who goes when is checked in check/sim, and here that the plugin and the game fit together.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.Serialization;
+using GroundTraffic;
+using HarmonyLib;
+using UnityEngine;
+using Patches = GroundTraffic.Patches;
+using Plugin = GroundTraffic.Plugin;
+
+internal static class Check
+{
+    private static int failures;
+
+    private static int Main(string[] folders)
+    {
+        AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+        {
+            string name = new AssemblyName(e.Name).Name;
+            return AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == name)
+                ?? folders.Select(f => Path.GetFullPath(Path.Combine(f, name + ".dll"))).Where(File.Exists).Select(Assembly.LoadFrom).FirstOrDefault();
+        };
+        Run();
+        Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
+        return failures == 0 ? 0 : 1;
+    }
+
+    private static void That(bool ok, string what)
+    {
+        Console.WriteLine((ok ? "ok    " : "FAIL  ") + what);
+        if (!ok) failures++;
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Run()
+    {
+        Plugin.Configure(true, true);
+        Patches.Install(new Harmony("check"));
+        foreach (string type in new[] { "Tower", "TaxiRoute" })
+            RuntimeHelpers.RunClassConstructor(typeof(Plugin).Assembly.GetType("GroundTraffic." + type).TypeHandle);
+        That(true, "every method and field of the game that the plugin uses is there");
+
+        Airbase airfield = Base(null), deck = Base(New<Ship>());
+        That(Tower.For(airfield) != null, "an airfield has a tower");
+        That(Tower.For(deck) == null, "a ship has none");
+        That(Tower.For(null) == null && Plugin.HasRoom(null, null), "no airbase does no harm");
+        That(Plugin.HasRoom(airfield, null) && Plugin.HasRoom(deck, null), "empty airbases have room");
+
+        for (int i = 0; i < 2; i++) deck.ControlledAircraft.Add(Leaving(deck));
+        That(!Plugin.HasRoom(deck, null), "a deck with two aircraft on their way has no room");
+        deck.ControlledAircraft[0].pilots[0].flightInfo.HasTakenOff = true;
+        That(Plugin.HasRoom(deck, null), "until one of them has left");
+
+        for (int i = 0; i < 5; i++) airfield.ControlledAircraft.Add(Leaving(airfield));
+        Aircraft jet = airfield.ControlledAircraft[0];
+        Step();
+        That(Tower.For(airfield).Direct(jet)?.Phase == Phase.Outbound, "a taxiing jet is on its way out");
+        Plugin.HasRoom(airfield, null);
+        Step();
+        That(!Plugin.HasRoom(airfield, null), "an airfield with five jets standing in line has no room");
+
+        // A lander that broke off stays on the game's list and closes the runway.
+        Airbase.Runway runway = airfield.runways[0];
+        Aircraft gone = Leaving(airfield);
+        gone.pilots[0].currentState = New<AIPilotCombatModes>();
+        runway.GetLandingList().Add(gone);
+        runway.QueueTakeoff(gone);
+        That(!runway.IsAvailableForTakeoff(gone), "a lander that broke off closes the runway in the game");
+        Step();
+        That(Tower.For(airfield).Direct(jet) != null && runway.GetLandingList().Count == 0, "the tower takes it off the list");
+        That(((Queue<Aircraft>)AccessTools.Field(typeof(Airbase.Runway), "takeoffQueue").GetValue(runway)).Count == 0, "and out of the queue");
+        That(runway.IsAvailableForTakeoff(jet) && !airfield.AircraftApproachingRunwayInUse(jet), "the game no longer holds aircraft that the tower holds");
+
+        Aircraft lander = Leaving(airfield);
+        lander.pilots[0].currentState = New<AIPilotLandingState>();
+        lander.radarAlt = 300f;
+        runway.GetLandingList().Add(lander);
+        Step();
+        That(Tower.For(airfield).Direct(lander) == null, "a lander that still flies to the pattern holds nobody up");
+        SetMode(lander, "Stabilized_Approach");
+        Step();
+        That(Tower.For(airfield).Direct(lander)?.Phase == Phase.Landing, "one on its way down does");
+
+        That(!GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }), "a pilot carries on after a scrape");
+        That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 60f, hitPoints = 40f }), "but not with a badly damaged hull");
+        That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 5f, hitPoints = 95f, detached = true }), "or a hull in pieces");
+        That(GivesUp(new UnitPart.OnApplyDamage { pierceDamage = 5f, hitPoints = 95f }), "or after a hit by a weapon");
+        That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }, 30f), "or after a bump at speed");
+        Plugin.Configure(false, true);
+        That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }), "switched off, the game's rule is back");
+        Plugin.Configure(true, true);
+
+        That(Plugin.Directs(airfield) && !Plugin.Directs(deck), "other mods learn that airfields are directed, and ships are not");
+        That(!Plugin.WasPutAway(jet) && !Plugin.WasPutAway(null), "nobody was put away");
+        Plugin.Configure(false, true);
+        That(!Plugin.Directs(airfield) && Plugin.HasRoom(airfield, null), "switched off, it directs nothing and has room everywhere");
+    }
+
+    /// <summary>Whether the pilot of a taxiing aircraft gets out after this damage.</summary>
+    private static bool GivesUp(UnitPart.OnApplyDamage damage, float speed = 2f)
+    {
+        var aircraft = New<Aircraft>();
+        aircraft.speed = speed;
+        var state = New<AIPilotTaxiState>();
+        Set(state, "aircraft", aircraft);
+        Set(state, "mainPart", New<AeroPart>());
+        AccessTools.Method(typeof(AIPilotTaxiState), "Taxi_OnTakeDamage").Invoke(state, new object[] { damage });
+        return (bool)AccessTools.Field(typeof(AIPilotTaxiState), "disembarking").GetValue(state);
+    }
+
+    private static void SetMode(Aircraft lander, string mode)
+    {
+        var field = AccessTools.Field(typeof(AIPilotLandingState), "landingMode");
+        field.SetValue(lander.pilots[0].currentState, System.Enum.Parse(field.FieldType, mode));
+    }
+
+    /// <summary>Lets enough time pass for the towers to look again.</summary>
+    private static void Step()
+    {
+        foreach (Airbase airbase in bases)
+            if (Tower.For(airbase) is Tower tower) AccessTools.Field(typeof(Tower), "lastStep").SetValue(tower, -5f);
+    }
+
+    private static readonly List<Airbase> bases = new List<Airbase>();
+
+    private static T New<T>() => (T)FormatterServices.GetUninitializedObject(typeof(T));
+
+    private static Aircraft Leaving(Airbase airbase)
+    {
+        var aircraft = New<Aircraft>();
+        ((Unit)aircraft).definition = New<AircraftDefinition>();
+        aircraft.definition.length = 16f;
+        aircraft.definition.width = 11f;
+        AccessTools.Property(typeof(Unit), "rb")?.SetValue(aircraft, New<Rigidbody>());
+        AccessTools.Field(typeof(Unit), "rb")?.SetValue(aircraft, New<Rigidbody>());
+        var pilot = New<Pilot>();
+        pilot.aircraft = aircraft;
+        pilot.flightInfo = new Pilot.FlightInfo();
+        var state = New<AIPilotTaxiState>();
+        Set(state, "airbase", airbase);
+        Set(state, "takeoffRunwayUsage", (Airbase.Runway.RunwayUsage?)new Airbase.Runway.RunwayUsage(airbase.runways[0], false));
+        pilot.currentState = state;
+        aircraft.pilots = new[] { pilot };
+        return aircraft;
+    }
+
+    private static void Set(object target, string field, object value) => AccessTools.Field(target.GetType(), field).SetValue(target, value);
+
+    private static Airbase Base(Unit ship)
+    {
+        var airbase = New<Airbase>();
+        Set(airbase, "attachedUnit", ship);
+        AccessTools.Property(typeof(Airbase), "ControlledAircraft").SetValue(airbase, new List<Aircraft>());
+        var runway = new Airbase.Runway { Takeoff = true, Landing = true, airbase = airbase, Start = New<Transform>(), End = New<Transform>() };
+        airbase.runways = new[] { runway };
+        bases.Add(airbase);
+        return airbase;
+    }
+}

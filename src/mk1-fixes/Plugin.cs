@@ -9,11 +9,11 @@ namespace Mk1Fixes;
 /// <summary>
 /// Makes Project Wingman's Mk.1 (aircraft.assassin1076.PWMk1) a superplane among the pack's others, without touching its
 /// file. Its author made it overpowered on purpose. <see cref="Tuning"/> sets its numbers, <see cref="Railgun"/>,
-/// <see cref="BurstMissiles"/> and <see cref="Hover"/> change what numbers can't, and <see cref="Pack"/> takes out what
-/// other aircraft would notice. The mod was built for game version 0.34: <c>patcher/</c> makes its engines load, and Legacy
+/// <see cref="BurstMissiles"/> and <see cref="Hover"/> change what numbers can't, <see cref="Pack"/> takes out what
+/// other aircraft would notice, and <see cref="Skids"/> finishes its landing legs. The mod was built for game version 0.34: <c>patcher/</c> makes its engines load, and Legacy
 /// Mod Compat fills in what its prefabs lack.
 /// </summary>
-[BepInPlugin(Guid, "Mk.1 Fixes", "1.0.0")]
+[BepInPlugin(Guid, "Mk.1 Fixes", "1.1.1")]
 [BepInDependency(ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -37,7 +37,11 @@ public sealed class Plugin : BaseUnityPlugin
             "Shows the Mk.1's own throttle, warnings, hover, target camera and radar warning displays on top of the usual HUD. "
             + "Takes effect after a restart.").Value;
         string problem = Install(new Harmony(Guid), mod);
-        if (problem == null) Logger.LogInfo("Ready");
+        if (problem == null)
+        {
+            Logger.LogInfo("Ready");
+            Tuning.WaitForPacks();
+        }
         else Logger.LogWarning($"This version of the Mk.1 is different ({problem}), so it keeps its own numbers and rules");
     }
 

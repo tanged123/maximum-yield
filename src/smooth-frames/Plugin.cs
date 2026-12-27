@@ -10,7 +10,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.17.0")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.18.0")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -65,6 +65,8 @@ namespace SmoothFrames
             catch (Exception e) { Log.LogWarning("Undertow still searches the whole scene under water. " + e); }
             try { BayDoorBoxes.Install(harmony); }
             catch (Exception e) { Log.LogWarning("Each new Bastion still stops the game while its bay is measured. " + e); }
+            try { PhantomGear.Install(harmony); }
+            catch (Exception e) { Log.LogWarning("The F-4E's landing gear is still redone in every frame. " + e); }
         }
 
         /// <summary>

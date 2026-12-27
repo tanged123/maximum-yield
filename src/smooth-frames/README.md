@@ -1,6 +1,6 @@
 # Smooth Frames
 
-A plugin (`BepInEx/plugins/SmoothFrames/SmoothFrames.dll`) for frame rate, in seven parts.
+A plugin (`BepInEx/plugins/SmoothFrames/SmoothFrames.dll`) for frame rate, in eight parts.
 
 **Fixes.** Drawing steps written for Unity's old renderer no longer run, but each wrote the same warning to the log in
 every frame. In one flight Unified Better Night's street light haze did so 21,161 times. The warning is skipped; the
@@ -18,6 +18,11 @@ a time and remembers the others, so something new above the water is hidden up t
 
 **New Bastions.** For each new BG-280 Bastion, in the menu, at the loadout check and when one spawns, the Courier mod goes
 through every point of its bay doors at 101 positions. Now each door is measured once and its box shifted (`BayDoorBoxes`).
+
+**The F-4E on the ground.** The mod works out every point of its three landing gear models again when a strut has moved
+by a hundredth of a millimetre, so in every frame while the plane rolls. One F-4E took about 2 ms a frame there. The
+models are now redone when a strut has moved about one pixel on the screen; the wheels still move in every frame
+(`PhantomGear.cs`).
 
 **Reflections.** Once a second the game redraws the sky picture that shiny surfaces reflect, and each redraw makes a
 frame about 4 frames later and another about 40 frames later wait 20 to 40 ms. Measured by leaving it out in every second

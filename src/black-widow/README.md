@@ -1,7 +1,7 @@
 # YF-23 Black Widow II
 
-The jet that lost to the F-22, as an American stealth fighter for rank 5 beside the F-22E. When the game starts, the plugin
-copies the game's own KR-67 Ifrit in memory and rebuilds the copy: shape, paint, moving parts, weapon bays, weights and engines.
+The jet that lost to the F-22, as an American stealth fighter for rank 5 beside the F-22E. Once Blueprinter has loaded all its
+packs, the F-22E's weapon racks among them, the plugin copies the game's own KR-67 Ifrit in memory and rebuilds the copy: shape, paint, moving parts, weapon bays, weights and engines.
 The KR-67 itself stays as it was.
 
 | | YF-23 | F-22E |
@@ -18,13 +18,13 @@ The KR-67 itself stays as it was.
 So it is the choice for getting in and out unseen. The F-22E turns better, can carry more and flies from carriers.
 
 - **Bays:** two side by side in the belly, with the racks of the F-22E's bays, and a short range missile on each bay door.
-  Racks of mods that aren't installed are left out.
+  Racks of mods that aren't installed are left out, and the game's own fill the bays.
 - **Ready-made loadouts:** Stealth, Long range, Strike and SEAD, all inside. Modpack Balance chooses them.
 - **Paint:** Black Widow II (dark grey), Gray Ghost (light grey), Service Grey, and P-61 Heritage (black with stripes).
 - **Moving parts:** landing gear with springs, bays, canopy, leading edges, flaps, the two all-moving tails and the nozzle flaps.
 - **First-person cockpit:** the KR-67's, with its working screens.
 
-It has no hotkeys, menus or messages of its own. If QL81's mod is installed too, this one stays out and says so in the log.
+It needs Blueprinter. It has no hotkeys, menus or messages of its own. If QL81's mod is installed too, this one stays out and says so in the log.
 
 ## The model
 

@@ -66,7 +66,7 @@ internal static class Submarines
         Component crew = spawnedAircraft.gameObject.AddComponent(captain);
         captainField.SetValue(boat, crew);
         takeCommand.Invoke(crew, new object[] { boat, spawnedAircraft.NetworkHQ, savedAircraft.globalPosition });
-        spawnedAircraft.gameObject.AddComponent<Ears>();
+        if (crew.GetComponent<Ears>() == null) spawnedAircraft.gameObject.AddComponent<Ears>();
         Plugin.Log?.LogInfo($"{savedAircraft.UniqueName} has a crew and starts {(submerged ? "submerged" : "on the surface")}");
     }
 
@@ -78,8 +78,15 @@ internal static class Submarines
     internal static bool HasSubmarines(Mission mission) =>
         mission?.aircraft != null && mission.aircraft.Any(IsSubmarine) || mission?.ships != null && mission.ships.Any(IsUndertowSubmarine);
 
-    private static bool IsUndertowSubmarine(SavedShip ship) => ship != null && UndertowKeys.Contains(ship.type);
+    /// <summary>Whether a unit is one of the pack's submarines, which are aircraft to the game.</summary>
+    internal static bool IsSubmarine(Unit unit) => unit is Aircraft && IsSubmarineKey(unit.definition?.jsonKey);
 
-    private static bool IsSubmarine(SavedAircraft aircraft) =>
-        aircraft?.type != null && aircraft.type.StartsWith(KeyPrefix, StringComparison.Ordinal);
+    /// <summary>Whether a ship type is one of Undertow's submarines.</summary>
+    internal static bool IsUndertowKey(string key) => UndertowKeys.Contains(key);
+
+    private static bool IsSubmarineKey(string key) => key != null && key.StartsWith(KeyPrefix, StringComparison.Ordinal);
+
+    private static bool IsUndertowSubmarine(SavedShip ship) => ship != null && IsUndertowKey(ship.type);
+
+    private static bool IsSubmarine(SavedAircraft aircraft) => IsSubmarineKey(aircraft?.type);
 }

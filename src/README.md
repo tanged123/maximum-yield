@@ -13,19 +13,20 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `huntsman-fixes` | Fixes for the FR-80, with a note for its author |
 | `ka50-fixes` | Gives the Ka-50 the same stock and hangars as other helicopters, keeps the computer from launching it, stands it on its wheels in the hangar view, gives it a helicopter's sounds, and makes its textures smaller ([details](ka50-fixes/README.md)) |
 | `cockpit-glass` | Makes the canopies of the Kukri and J-36 see-through again from the pilot's seat ([details](cockpit-glass/README.md)) |
-| `carrier-fixes` | Stops landing gear collapsing on modded carriers, and the F-35A's hook sparking ([details](carrier-fixes/README.md)) |
+| `carrier-fixes` | Stops landing gear collapsing on modded carriers, and tail hooks sparking ([details](carrier-fixes/README.md)) |
 | `modpack-balance` | Corrects stats that mods copied from vanilla and limits modded weapons to aircraft they fit, with settings ([details](modpack-balance/README.md)) |
 | `ace-tiers` | Makes the tier of an enemy ace squadron decide its jets and weapons ([details](ace-tiers/README.md)) |
 | `startup-notices` | Removes the causes of two Blueprinter messages at startup ([details](startup-notices/README.md)) |
 | `drone-reloads` | Lets reloaded drones be launched again and limits the spares ([details](drone-reloads/README.md)) |
 | `ship-damage` | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns ([details](ship-damage/README.md)) |
-| `submarine-fixes` | Gives a mission's submarines a crew, and later aircraft their sonobuoys and torpedoes ([details](submarine-fixes/README.md)) |
+| `submarine-fixes` | Teaches submarine crews and the aircraft and ships that hunt them, and gives a mission's submarines a crew ([details](submarine-fixes/README.md)) |
 | `livelier-sea` | Foam, waves and deep blue water in light wind too, with nothing more to draw, through the sea shader of Client Effects & Weather ([details](livelier-sea/README.md)) |
 | `tsunami` | A cheap tsunami after a nuclear blast at sea: one drawn wave and a moving damage front ([details](tsunami/README.md)) |
 | `undertow-compat` | Joins Undertow and the Submarine Pack: one sonar picture, shared weapons, and nobody sails a submarine ([details](undertow-compat/README.md)) |
 | `undertow-models` | Smoother models and finer paint for Undertow's weapons, aircraft and submarines ([details](undertow-models/README.md)) |
 | `hidden-aircraft` | Leaves the aircraft variants that this modpack cuts out of the hangar ([details](hidden-aircraft/README.md)) |
 | `airfield-limits` | Keeps modded aircraft out of airfields that are too small for them, and land-based ones off ships ([details](airfield-limits/README.md)) |
+| `ground-traffic` | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam ([details](ground-traffic/README.md)) |
 | `livery-pack` | More liveries: installs the ones made or picked for the pack, and can subscribe to 83 from the Workshop ([details](livery-pack/README.md)) |
 | `takeoff-music` | Chooses the takeoff music per aircraft ([details](takeoff-music/README.md)) |
 | `vanilla-markers` | Gives modded units the game's own markers on the HUD and the map ([details](vanilla-markers/README.md)) |
@@ -41,7 +42,8 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `mk1-fixes` | Makes the Project Wingman Mk.1 run on the current game, and turns its weapons and speed down to those of the other superplanes; the aircraft itself is not included ([details](mk1-fixes/README.md)) |
 | `courier-fixes` | A new landing gear, engines and skin detail for the Courier and Bastion, and the game's own cargo rules ([details](courier-fixes/README.md)) |
 | `p220-fixes` | New paint, engines, landing gear legs and wheels for the P220 Primrose ([details](p220-fixes/README.md)) |
-| `su25-fixes` | New skin, shapes and landing gear for the Su-25 Frogfoot ([details](su25-fixes/README.md)) |
+| `su25-fixes` | New skin, shapes and landing gear for the Su-25 Frogfoot, which also breaks apart where it is hit ([details](su25-fixes/README.md)) |
+| `plane-breakup` | Makes the Su-35S come apart where it is hit, and gives eleven modded aircraft the debris they lacked ([details](plane-breakup/README.md)) |
 | `poeing-looks` | Rounder models and new paint for Poeing Pack's E-9, P-5 and YAL-1 ([details](poeing-looks/README.md)) |
 | `b52-looks` | Six repainted liveries, rounder shapes and weapons turned nose first for the B-52J ([details](b52-looks/README.md)) |
 | `bomber-looks` | New liveries and finer shapes for the MRB-100 Centurion, SB-150 Praetor and B-1B Lancer ([details](bomber-looks/README.md)) |

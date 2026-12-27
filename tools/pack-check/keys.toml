@@ -301,11 +301,3 @@ keys = [
     "PCD / CursorKey = RightControl",
     "Threat overlay / ToggleKey = LeftBracket",
 ]
-
-[mods."vector2080.wingman.cfg"]
-when = "F-35A"
-why = "Its loyal wingman."
-keys = [
-    "Wingman / LaunchKey = Period",
-    "Wingman / AttackKey = Comma",
-]

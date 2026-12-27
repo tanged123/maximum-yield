@@ -143,13 +143,6 @@ why = "It shows the reload of a weapon, which the game has no place for."
 
 [[exception]]
 rule = "F1-clash"
-about = "Comma"
-facts = "game, vector2080.wingman"
-why = "Both work at once."
-open = true
-
-[[exception]]
-rule = "F1-clash"
 about = "F10"
 facts = "game, com.tommad.overwatch"
 why = "The game uses it only to vote no when players vote to kick someone, in multiplayer."

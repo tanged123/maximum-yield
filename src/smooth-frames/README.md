@@ -61,6 +61,10 @@ packs are loaded. So far there is one: Multi-Missile's CUDA has 202,022 triangle
 the lighter one has 43,975, and no surface moves by more than about 1 mm. The model files aren't in this repository, as
 they are made from the mod's own.
 
+**Whose part is it.** The KR-67 and FS-20 families mark the parts of their own planes with a component, and ask every part
+of every plane for it in each physics step. With 60 planes that is 1,800 parts, 60 times a second, five times over. Each
+plane is now asked once, and again after 10 seconds, in case a mod adds the mark late (`PartMarkers.cs`).
+
 **Helicopter rotors.** The game works out each blade in 12 pieces per physics step, and for each piece it turns three
 objects and asks Unity where they are. `RotorMath.cs` does the same sums with plain numbers as seen from the hub. The
 game's own loop still runs for a new rotor's first 60 steps and for one step in 64 after that, and `Rotors.cs` compares

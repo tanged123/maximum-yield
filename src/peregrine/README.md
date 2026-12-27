@@ -16,9 +16,10 @@ So it is the best at getting in and out, average in weapons and the worst in a t
 - **Scramjets:** above 8 km and 1,800 km/h, full throttle closes the exhausts to a slot and lights them. They burn for about 20 seconds
   and need 90 to cool. Weapons stay locked from then until it is slower than 2,900 km/h, it hardly turns, and infrared missiles see it
   from much further away. There is no key or message for it: the exhaust's tiles glow until the scramjets are ready again.
-- **Swing wings:** with the scramjets the wings turn back 21 degrees about the shoulder and slide into the hull, under plates that come
-  out first (span 22 m to 16 m). They spread again once the weapons are free. That is only for the eye: parts, colliders, lift and the
-  AI's flying stay as they are.
+- **Swing wings:** with the scramjets the wings turn back 21 degrees about the shoulder and slide into the hull, under plates that are
+  always there (span 22 m to 16 m). First the flaps and slats come to rest, then the wing turns. The wings spread again once the weapons
+  are free. That is only for the eye: parts, colliders, lift and the AI's flying stay as they are. Our own skin is drawn on the wings all
+  the time, so nothing is swapped when they move; a wing that has lost a part shows the Huntsman's own again.
 - **Closed cockpit:** the canopy is part of the hull, with a few sensors. From the seat the outside is on 42 screens around the
   Huntsman's own cockpit. Those are drawn as the seams between them, so there is no second camera to cost frame rate.
 - **Shoulder lasers:** two that fire forward and reach aircraft up to about 2 km well, and less and less up to 8 km. They take the
@@ -59,7 +60,7 @@ python3 wings.py <that folder> ../data
 | `shapes.bin` | Our shapes (48,000 triangles), the flaps' movement, the doors, the missiles' places and the flame's sheets |
 | `hull.bin`, `parts.bin`, `gloss.bin` | The paint of the Huntsman's hull and of our shapes, and how smooth those are |
 | `liveries/*_hull.bin`, `liveries/*_parts.bin` | The same two pictures for each other livery. The hulls are made over the author's shading, so they aren't in this folder either |
-| `wings.bin` | The sweeping wings at 12 stages, 19 MB unpacked. Partly made from the Huntsman's wings, so like `hull.bin` it isn't in this folder |
+| `wings.bin` | The wings and how they change at 16 stages, 24 MB unpacked. Partly made from the Huntsman's wings, so like `hull.bin` it isn't in this folder |
 | `tiles.bin`, `tiles_glow.bin`, `tiles_relief.bin` | The exhaust's heat tiles |
 | `flame.bin`, `icon.bin` | The scramjets' flame, and the mark on the map |
 

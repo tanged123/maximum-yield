@@ -27,10 +27,19 @@ internal sealed class Airframe
 
     private const string Canopy = "NX_Canopy_Frame", Screens = "dome";
 
-    /// <summary>What is drawn of a wing while it is spread. During a sweep the pieces of wings.bin take its place.</summary>
-    private static readonly Regex SpreadWing = new Regex(
-        @"^(NX_(Wing_(Root|Mid|Outer|LERX)|Elevon_(Inner|Outer|OuterUpper|OuterLower)|Slat_(Inner|Mid|Outer)|Tiperon)_[LR](_Mesh)?(_LOD1|_CAP|_[CP]STRB?)?"
-        + @"|(CS_Elevon_Outer(Upper|Lower)|FOLD_Tiperon)_[LR] FR-88|NX_Seal_Wing_\w+|NX_Struct_(Wing|Honey|Hyd)\w+)$");
+    /// <summary>What our wings take the place of: the Huntsman's skin there, our own longer wing on it, and what is inside the flaps that
+    /// end earlier than they did.</summary>
+    private static readonly Regex WingSkin = new Regex(
+        @"^(NX_(Wing_(Root|Mid|Outer|LERX)|Elevon_(Inner|Outer|OuterUpper|OuterLower)|Slat_(Inner|Mid|Outer)|Tiperon)_[LR](_Mesh)?"
+        + @"|(CS_Elevon_Outer(Upper|Lower)|FOLD_Tiperon)_[LR] FR-88|NX_Elevon_\w+_CSTR|NX_Struct_Honey_Elevon_\w+)$");
+
+    /// <summary>What else the Huntsman's wings are made of. It doesn't turn, so it can't be seen during a sweep.</summary>
+    private static readonly Regex InsideWing = new Regex(
+        @"^(NX_(Wing_(Root|Mid|Outer|LERX)|Slat_(Inner|Mid|Outer)|Tiperon)_[LR](_Mesh)?_(CAP|[CP]STRB?)|NX_(Wing|Elevon|Slat|Tiperon)_\w+_LOD1"
+        + @"|NX_Seal_Wing_\w+|NX_Struct_(Wing|Honey|Hyd)\w+)$");
+
+    /// <summary>These move by themselves while the wings are spread.</summary>
+    private static readonly Regex Flap = new Regex("^(NX_(Elevon|Slat|Tiperon)|CS_Elevon|FOLD_Tiperon)_");
 
     /// <summary>The Huntsman's lamps, a sensor and vapour trails, which go along with a sweeping wing.</summary>
     private static readonly string[] Riders = { "NX_NavLight_", "NX_FormationLight_Wing_", "wingtip_*_nxhelper", "wingVapor_*_nxhelper", "NX_Apertures_Wing_Mid_*_Seal" };
@@ -46,7 +55,7 @@ internal sealed class Airframe
     private readonly Dictionary<string, Transform> parts = new Dictionary<string, Transform>();
 
     /// <summary>What is still drawn from far away, and what isn't.</summary>
-    private readonly List<Renderer> large = new List<Renderer>(), small = new List<Renderer>();
+    private readonly List<Renderer> large = new List<Renderer>(), small = new List<Renderer>(), near = new List<Renderer>(), afar = new List<Renderer>();
 
     internal Airframe(Aircraft aircraft, Shapes shapes, WingShapes wings, Paint paint)
     {
@@ -152,11 +161,18 @@ internal sealed class Airframe
     private SwingWing AddWing(string side)
     {
         bool left = side == "L";
-        Renderer[] spread = new[] { "NX_Wing_Root_", "NX_Wing_LERX_" }.SelectMany(name => Part(name + side).GetComponentsInChildren<Renderer>(true))
-            .Where(renderer => SpreadWing.IsMatch(renderer.name)).Distinct().ToArray();
+        Renderer[] before = new[] { "NX_Wing_Root_", "NX_Wing_LERX_" }.SelectMany(name => Part(name + side).GetComponentsInChildren<Renderer>(true)).Distinct().ToArray();
+        Renderer[] ordinary = before.Where(renderer => WingSkin.IsMatch(renderer.name)).ToArray();
+        // Our longer wing has no simpler shape for the distance, so that one is still drawn there.
+        Renderer[] longer = ordinary.Where(renderer => large.Remove(renderer)).ToArray();
+        near.AddRange(longer);
+        Renderer[] longerAfar = longer.Select(renderer => (Renderer)Draw(Under(renderer.transform), renderer.GetComponent<MeshFilter>().sharedMesh, renderer.sharedMaterial)).ToArray();
+        afar.AddRange(longerAfar);
+
         var pivots = new Dictionary<Transform, Transform>();
         var belongs = new HashSet<UnitPart>();
-        var swept = new List<SkinnedMeshRenderer>();
+        List<SkinnedMeshRenderer> skin = new(), lining = new(), skinAfar = new();
+        var riders = new List<SwingWing.Rider>();
         foreach (WingShapes.Piece piece in wings.Pieces.Where(piece => piece.Side != (left ? 1 : -1)))
         {
             string name = piece.Part.Replace("*", side);
@@ -165,24 +181,27 @@ internal sealed class Airframe
             Transform holder = Part(CarrierOf(name) + side);
             belongs.Add(holder.GetComponent<UnitPart>());
             if (piece.Turns) holder = PivotOn(holder);
-            var made = new GameObject("sweeping " + name) { layer = holder.gameObject.layer };
-            made.transform.SetParent(holder, false);
+            bool flap = Flap.IsMatch(name);
+            var made = new GameObject("swing " + name) { layer = holder.gameObject.layer };
+            made.transform.SetParent(flap ? Part(name) : holder, false);
             made.transform.SetPositionAndRotation(root.position, root.rotation);
-            SkinnedMeshRenderer renderer = made.AddComponent<SkinnedMeshRenderer>();
-            renderer.sharedMesh = Meshes.Bending(piece, wings.Stages, left && piece.Side == 0);
-            Bounds room = renderer.sharedMesh.bounds;
-            room.Expand(1f);
-            renderer.localBounds = room;
-            renderer.sharedMaterial = piece.OfHull ? paint.Hull : paint.Parts;
-            ShowDamage(renderer, part);
-            swept.Add(renderer);
+            if (flap) riders.Add(new SwingWing.Rider(made.transform, holder));
+            Mesh mesh = Meshes.Bending(piece, wings.Stages, left && piece.Side == 0);
+            (piece.Lining ? lining : skin).Add(Bending(made, mesh, piece, part));
+            if (!piece.Lining) skinAfar.Add(Bending(Under(made.transform), mesh, piece, part));
         }
-        large.AddRange(swept);
+        near.AddRange(skin);
+        near.AddRange(lining);
+        afar.AddRange(skinAfar);
 
-        SwingWing.Rider[] riders = Riders.Select(name => Part(name.Contains("*") ? name.Replace("*", side) : name + side))
-            .Select(rider => new SwingWing.Rider(rider, PivotOn(rider.GetComponentInParent<UnitPart>(true).transform))).ToArray();
+        riders.AddRange(Riders.Select(name => Part(name.Contains("*") ? name.Replace("*", side) : name + side))
+            .Select(rider => new SwingWing.Rider(rider, PivotOn(rider.GetComponentInParent<UnitPart>(true).transform))));
         SwingWing wing = root.gameObject.AddComponent<SwingWing>();
-        wing.Set(belongs.ToArray(), spread, swept.ToArray(), pivots.Values.ToArray(), riders, left);
+        wing.Set(belongs.ToArray(), new SwingWing.Looks
+        {
+            Ordinary = ordinary, Inside = before.Where(renderer => InsideWing.IsMatch(renderer.name)).Concat(longerAfar).ToArray(),
+            Skin = skin.ToArray(), Lining = lining.ToArray(), Afar = skinAfar.ToArray(),
+        }, pivots.Values.ToArray(), riders.ToArray(), left);
         return wing;
 
         Transform PivotOn(Transform holder)
@@ -193,7 +212,26 @@ internal sealed class Airframe
         }
     }
 
-    /// <summary>The fixed part of the wing that a piece hangs on. Flaps and slats move by themselves, which a sweeping wing's don't.</summary>
+    private SkinnedMeshRenderer Bending(GameObject on, Mesh mesh, WingShapes.Piece piece, UnitPart part)
+    {
+        SkinnedMeshRenderer renderer = on.AddComponent<SkinnedMeshRenderer>();
+        renderer.sharedMesh = mesh;
+        Bounds room = mesh.bounds;
+        room.Expand(1f);
+        renderer.localBounds = room;
+        renderer.sharedMaterial = piece.OfHull ? paint.Hull : paint.Parts;
+        ShowDamage(renderer, part);
+        return renderer;
+    }
+
+    private static GameObject Under(Transform holder)
+    {
+        var made = new GameObject(holder.name + " afar") { layer = holder.gameObject.layer };
+        made.transform.SetParent(holder, false);
+        return made;
+    }
+
+    /// <summary>The fixed part of the wing that a piece belongs to, also when it is on a flap or slat.</summary>
     private static string CarrierOf(string name) =>
         name.StartsWith("NX_Wing_LERX", StringComparison.Ordinal) ? "NX_Wing_LERX_"
         : name.StartsWith("NX_Wing_Root", StringComparison.Ordinal) || name.StartsWith("NX_Elevon_Inner", StringComparison.Ordinal) ? "NX_Wing_Root_"
@@ -313,7 +351,7 @@ internal sealed class Airframe
         LODGroup group = root.GetComponent<LODGroup>();
         if (group == null) return;
         LOD[] levels = group.GetLODs();
-        for (int i = 0; i < levels.Length; i++) levels[i].renderers = levels[i].renderers.Concat(large).Concat(i == 0 ? small : Enumerable.Empty<Renderer>()).ToArray();
+        for (int i = 0; i < levels.Length; i++) levels[i].renderers = levels[i].renderers.Concat(large).Concat(i == 0 ? small.Concat(near) : afar).ToArray();
         group.SetLODs(levels);
     }
 }

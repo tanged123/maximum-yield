@@ -5,11 +5,11 @@ using System.Text;
 namespace Peregrine;
 
 /// <summary>
-/// The sweeping wings, as model/wings.py writes them into wings.bin. It replaces what the Huntsman's wings look like while they
-/// sweep, in the aircraft's axes and in metres like <see cref="Shapes"/>.
+/// The swing wings, as model/wings.py writes them into wings.bin. They replace the skin of the Huntsman's wings, in the aircraft's
+/// axes and in metres like <see cref="Shapes"/>.
 ///
-/// A sweep has two halves. First plates slide out of the hull over the wing, then the wing turns beneath them, back into the hull.
-/// The pieces of the wing turn as a whole. What bends beside that is stored for a number of stages.
+/// The wing turns beneath fixed plates of the hull. Its pieces turn as a whole. What bends beside that is stored for a number of
+/// stages.
 /// </summary>
 internal sealed class WingShapes
 {
@@ -24,6 +24,8 @@ internal sealed class WingShapes
         internal bool OfHull;
         /// <summary>It belongs to the wing and turns with it. It is stored as it lies while the wing is spread.</summary>
         internal bool Turns;
+        /// <summary>It lines the inside, and is only there while the wing moves or is swept.</summary>
+        internal bool Lining;
         /// <summary>1 for right, -1 for left, 0 for a piece of the right side that is there mirrored on the left as well.</summary>
         internal int Side;
         /// <summary><see cref="Shapes.Numbers"/> for each corner.</summary>
@@ -34,7 +36,7 @@ internal sealed class WingShapes
         internal float[][] Bends;
     }
 
-    /// <summary>How far the sweep is at each stage, from above 0 to 1.</summary>
+    /// <summary>How far the wing has turned at each stage, from above 0 to 1.</summary>
     internal readonly float[] Stages;
 
     internal readonly Piece[] Pieces;
@@ -42,7 +44,7 @@ internal sealed class WingShapes
     internal WingShapes(byte[] file)
     {
         using var from = new BinaryReader(new MemoryStream(file, false));
-        if (Encoding.ASCII.GetString(from.ReadBytes(4)) != "PW01") throw new InvalidDataException("wings.bin is not ours, or from another version");
+        if (Encoding.ASCII.GetString(from.ReadBytes(4)) != "PW02") throw new InvalidDataException("wings.bin is not ours, or from another version");
         float places = from.ReadSingle(), directions = from.ReadSingle();
         Stages = new float[Count(from)];
         for (int i = 0; i < Stages.Length; i++)
@@ -58,7 +60,7 @@ internal sealed class WingShapes
 
     private Piece Read(BinaryReader from, float place, float direction)
     {
-        var piece = new Piece { Part = Encoding.UTF8.GetString(from.ReadBytes(from.ReadByte())), OfHull = from.ReadByte() == 0, Turns = from.ReadByte() != 0, Side = from.ReadSByte() };
+        var piece = new Piece { Part = Encoding.UTF8.GetString(from.ReadBytes(from.ReadByte())), OfHull = from.ReadByte() == 0, Turns = from.ReadByte() != 0, Lining = from.ReadByte() != 0, Side = from.ReadSByte() };
         int corners = Count(from), triangles = Count(from);
         piece.Corners = new float[corners * Shapes.Numbers];
         Fill(from, piece.Corners, sizeof(float));

@@ -103,7 +103,8 @@ internal sealed partial class Build
             Definition.length = high.z - low.z;
             Definition.width = high.x - low.x;
             Definition.height = high.y + Vehicle.Ride;
-            Definition.spawnOffset = new Vector3(0f, Vehicle.Ride + .19f, 0f);
+            // The game stands a parked vehicle this high over the ground, without its springs.
+            Definition.spawnOffset = new Vector3(0f, -file.Near["belt left"].Bounds().min.y, 0f);
             Definition.CanSlingLoad = Vehicle.HullMass < 10;
         }
     }

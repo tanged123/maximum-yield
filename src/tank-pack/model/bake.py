@@ -18,6 +18,18 @@ def _object(name, V, T, UV=None):
     return o
 
 
+def openness(tree, V, reach=1.6, rays=24, seed=1):
+    """How much of the sky over a flat face is free, 0 to 1. tree: everything that may stand in the way."""
+    from kit import newell
+
+    n, c = newell(V), V.mean(0)
+    d = np.random.default_rng(seed).normal(size=(rays, 3))
+    d = d / np.linalg.norm(d, axis=1, keepdims=True) + n * 1.001
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    spots = [c] + [c + (a - c) * 0.6 for a in V]
+    return np.mean([tree.ray_cast(s + n * 0.003, k, reach)[0] is None for s in spots for k in d])
+
+
 def shade(groups, W=1024, samples=48, reach=1.6):
     """groups: for each part that moves by itself (points, triangles, places on the sheet, other points, their triangles)"""
     out = np.full((W, W), np.nan, "f4")

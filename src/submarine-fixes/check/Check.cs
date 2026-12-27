@@ -138,6 +138,8 @@ internal static class Check
             That(Patched(AccessTools.Method(typeof(CombatAI), name)), "it changes " + name);
         That(Patched(AccessTools.Method(typeof(FactionHQ), "IsTargetPositionAccurate")), "it lets hunters search");
 
+        That(Report.Line("Boat", "Patrol", 50f, 8f, 31200f) == "Boat: Patrol, deck 50 m down, 8 m/s, nearest known enemy ship 31.2 km away", "a crew reports what it does");
+        That(Report.Line("Boat", "SurfaceStrike", -2f, 4f, float.PositiveInfinity) == "Boat: SurfaceStrike, on the surface, 4 m/s, no enemy ship known", "also with no ship in sight");
         That(Hunters.IsWorthSearching(300f) && !Hunters.IsWorthSearching(700f), "a contact is searched for ten minutes");
         That(Hunters.TorpedoIsDue(true, 60f) && !Hunters.TorpedoIsDue(true, 5f) && !Hunters.TorpedoIsDue(false, 60f), "torpedoes wait for a fresh contact and for the last one");
         That(Hunters.BuoyIsDue(false, 60f) && !Hunters.BuoyIsDue(true, 60f) && Hunters.BuoyIsDue(true, 230f), "more buoys follow while nothing is heard");

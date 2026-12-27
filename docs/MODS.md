@@ -92,7 +92,7 @@ Every mod belongs to its author. None of them is hosted here: the links go to th
 | [Mission Pictures](https://github.com/tanged123/maximum-yield/tree/main/src/mission-pictures) | 1.1.0 | Shows a briefing map for every mission in the mission lists. | Ours |
 | [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | Modded aircraft only fly from airfields that are big enough for them. | Ours |
 | Submarine Pack | 2.0.0 | Submarines, sailed by the computer. | Not known |
-| [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.0.0 | Gives a mission's submarines their crews, and later aircraft the sonobuoys and torpedoes. Needs the Submarine Pack. | Ours |
+| [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.3.1 | Gives a mission's submarines their crews, and later aircraft the sonobuoys and torpedoes. Needs the Submarine Pack. | Ours |
 | [StarFront](https://github.com/baanish/Star-Front) | 0.1.5 | Radar satellites, orbital strikes and a missile that reaches them. | MIT |
 | [Star Front Carriers](https://github.com/tanged123/maximum-yield/tree/main/src/star-front-carriers) | 1.1.0 | Lets seven superplanes carry the missile that reaches satellites. Needs StarFront. | Ours |
 | Gunmageddon | 0.0.44 | Giant guns for missions. Needs Macmillan Compat 1.4.1 or later; older versions break mouse aim. | Not known |

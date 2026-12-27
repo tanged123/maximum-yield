@@ -270,10 +270,30 @@ noise = [{ line = "binding pending/retry", why = "It tries again and finds them.
 name = "PL-10|PL-15|PL-17E|AGM84H|Shahed136|YJ-18|YJ20ASBM"
 noise = [{ line = "Encyclopedia|挂载尚未解析", why = "They ask again until the game's list of units is there." }]
 
-# Exceptions in Player.log that are known.
+# Exceptions in Player.log that are known. leaving: only while a map is being cleared; in a battle they are a fault.
 [[exception]]
 text = "ChuteHeightPatch"
 why = "The ship pack looks for a method that the game no longer has. Its parachutes open at the game's height."
+
+[[exception]]
+text = "JobManager:PilotAeroInputs"
+leaving = true
+why = "The game's own code goes on for a moment after its aircraft is gone with the map."
+
+[[exception]]
+text = "Turret.StowForward"
+leaving = true
+why = "The game's own code goes on for a moment after its turret is gone with the map."
+
+[[exception]]
+text = "GroundVehicle.RampDeploySequence"
+leaving = true
+why = "The game's own code goes on for a moment after its vehicle is gone with the map."
+
+[[exception]]
+text = "Gun.SpawnEjection"
+leaving = true
+why = "The game's own code goes on for a moment after its gun is gone with the map."
 
 [[plugin]]
 name = "Hidden Aircraft"
@@ -286,3 +306,7 @@ good = [
 [[plugin]]
 name = "Carrier Fixes"
 good = [{ line = "Balance over the wheels: \\d+ aircraft checked", since = "1.6.0" }]
+
+[[plugin]]
+name = "MiG-29 Instruments|MiG-29SMT Instruments"
+noise = [{ line = "holes: no readable skin mesh on", why = "A hit on a part whose skin is already gone: no hole is painted there. Only looks." }]

@@ -170,7 +170,13 @@ def exceptions(player, table):
     """Exceptions in the game's own log, each kind once, with the first place in the code that isn't the game engine's."""
     lines = player.splitlines()
     seen = Counter()
+    leaving = False
     for number, line in enumerate(lines):
+        # A map is being cleared from the way back to the menu until the next map is set up.
+        if "Trying to load 'Assets/Scenes/MainMenu/" in line:
+            leaving = True
+        elif "[LevelInfo] ApplyMapSettings" in line:
+            leaving = False
         if not re.match(r"[\w.]*(Exception|Error): ", line):
             continue
         place = ""
@@ -178,11 +184,11 @@ def exceptions(player, table):
             if match := re.match(r"\s+at (?!System|Unity|HarmonyLib|\(wrapper)([\w.<>+/`]+)", step) or re.match(r"(?!System|Unity)([\w.<>+/]+:[\w.<>]+) ?\(", step):
                 place = match[1]
                 break
-        seen[(line[:160], place)] += 1
-    known = [entry["text"] for entry in table.get("exception", [])]
+        known = [entry["text"] for entry in table.get("exception", []) if leaving or not entry.get("leaving")]
+        if not any(text in line or text in place for text in known):
+            seen[(line[:160], place)] += 1
     for (line, place), count in seen.items():
-        if not any(k in line or k in place for k in known):
-            yield Finding("Log", place or "Player.log", f"Player.log{times(count)}: {line}" + (f", in {place}" if place else ""), line)
+        yield Finding("Log", place or "Player.log", f"Player.log{times(count)}: {line}" + (f", in {place}" if place else ""), line)
 
 
 def slow_starts(text):

@@ -64,6 +64,7 @@ Few false alarms matter more than many rules, so nothing that is fine should sta
   while the facts stay the same. With `open = true` it is a real fault that waits; `--all` lists those.
 - **A new hotkey:** `keys.toml`, with the reason that the game has no key for it (F1).
 - **A harmless line in the log:** `log-lines.toml`, under the plugin's `noise`, with the reason.
+- **A harmless exception:** an `exception` entry in the same file. `leaving = true` if it is only harmless while a map is being cleared.
 
 ## A new plugin of ours
 

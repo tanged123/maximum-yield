@@ -285,13 +285,17 @@ internal static class Check
         // then how far forward the lift acts near the camera and far from it.
         var wing = new[]
         {
-            new PartLift.Lift(11.8f, -0.29f, 1.10f), new PartLift.Lift(4.2f, -1.25f, -1.50f), new PartLift.Lift(1f, -2.87f, -2.43f),
-            new PartLift.Lift(1.6f, -2.49f, -2.02f), new PartLift.Lift(2f, 4.09f, 4.82f), new PartLift.Lift(3.5f, -5.55f, -4.81f),
+            new PartLift.Share(11.8f, -0.29f, 1.10f), new PartLift.Share(4.2f, -1.25f, -1.50f), new PartLift.Share(1f, -2.87f, -2.43f),
+            new PartLift.Share(1.6f, -2.49f, -2.02f), new PartLift.Share(2f, 4.09f, 4.82f), new PartLift.Share(3.5f, -5.55f, -4.81f),
         };
-        That(PartLift.Shift(wing) > 0.7f, "MiG-29SMT as its author made it: far from the camera its lift moves forward");
-        That(PartLift.Shift(wing.Select(l => new PartLift.Lift(l.Area, l.Near, l.Near))) == 0f, "lift in place: it stays where it is");
-        That(PartLift.Shift(new PartLift.Lift[0]) == 0f, "an aircraft without wings has nothing to move");
-        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum" }), "only the MiG-29s have their lift moved");
+        var weight = new[] { new PartLift.Share(16000f, -0.69f, -0.64f) };
+        That(PartLift.LostSteadiness(wing, weight) > 0.3f, "MiG-29SMT as its author made it: steady near the camera, not far from it");
+        That(PartLift.LostSteadiness(wing.Select(l => new PartLift.Share(l.Amount, l.Near, l.Near)).ToArray(), weight) == 0f, "lift in place: steady everywhere");
+        var forward = new[] { new PartLift.Share(10f, 1f, 1.5f) };
+        That(PartLift.LostSteadiness(forward, weight) == 0f, "an aircraft that is unsteady near the camera too is left to its controls");
+        That(PartLift.LostSteadiness(new PartLift.Share[0], new[] { new PartLift.Share(1f, 1f, -1f) }) == 1f && PartLift.LostSteadiness(new PartLift.Share[0], new PartLift.Share[0]) == 0f,
+            "no wings or no weight: no division by zero");
+        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor" }), "four jets have their lift moved");
     }
 
     private static WheelBalance.Weight At(float mass, float at) { return new WheelBalance.Weight(mass, at); }

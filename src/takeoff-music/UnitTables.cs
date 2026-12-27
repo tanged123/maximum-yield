@@ -22,6 +22,9 @@ namespace TakeoffMusic
             ["qs46"] = "VL-49 Tarantula",
             ["ms17poacher"] = "Q-4D Hammerhead",
             ["ka50_blackshark"] = "SAH-46 Chicane",
+            ["kestrel"] = "FS-20 Vortex",
+            ["baanish_centurion"] = "SFB-81 Darkreach",
+            ["baanish_praetor"] = "Alkyon AB-4",
         };
     }
 }

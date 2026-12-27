@@ -10,6 +10,7 @@ using System.Runtime.Serialization;
 using System.Text;
 using BepInEx.Configuration;
 using BepInEx.Logging;
+using Blueprinter;
 using LegacyModCompat;
 using HarmonyLib;
 using UnityEngine;
@@ -40,6 +41,24 @@ internal static class Check
         if (!ok) failures++;
     }
 
+    /// <summary>Which game parts a mod gets when it asks for one by its old name.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Renames()
+    {
+        const string sound = "UnityEngine.AudioClip, UnityEngine.AudioModule", surface = "UnityEngine.PhysicMaterial, UnityEngine.PhysicsModule";
+        That(Asked("jf17mod", "bulletImpact1", sound).name == "bulletImpact_armour1", "the JF-17 gets the game's hit sound");
+        AssetRef metal = Asked("jf17mod", "Metal", surface);
+        That(metal.name == "Metal" && metal.type == "UnityEngine.PhysicsMaterial, UnityEngine.PhysicsModule", "and its metal surface, under the type's new name");
+        That(Asked("a55bevictor", "Metal", surface).type == surface, "the A-55B, which has no metal airframe, is left alone");
+    }
+
+    private static AssetRef Asked(string bundle, string name, string type)
+    {
+        AssetPatch patch = new AssetPatch { GameAsset = new LocationRef { asset = new AssetRef { name = name, type = type } } };
+        AccessTools.Method(typeof(AssetRenames), "Prefix").Invoke(null, new object[] { new LoadedBundle { bundleName = bundle }, patch });
+        return patch.GameAsset.asset;
+    }
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void Run(string resources)
     {
@@ -49,6 +68,7 @@ internal static class Check
         else foreach (string property in GlassRepair.Numbers.Concat(GlassRepair.SharedPictures).Append(GlassRepair.Colour).Append(InsideGlass))
             That(assets.AsSpan().IndexOf(Encoding.ASCII.GetBytes(property)) >= 0, "the game's shaders have " + property);
 
+        Renames();
         Fakes.Install();
         AccessTools.Field(typeof(Plugin), "Log").SetValue(null, new ManualLogSource("check"));
         AccessTools.PropertySetter(typeof(BepInEx.Paths), "BepInExConfigPath").Invoke(null, new object[] { Path.GetFullPath("bepinex.cfg") });

@@ -15,7 +15,7 @@ namespace TakeoffMusic;
 /// mods' files and data stay untouched and a changed setting applies at the next takeoff. Only aircraft that come
 /// without any track are given one.
 /// </summary>
-[BepInPlugin("compat.takeoffmusic", "Takeoff Music", "1.2.1")]
+[BepInPlugin("compat.takeoffmusic", "Takeoff Music", "1.3.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static readonly Dictionary<string, ConfigEntry<string>> Settings = new Dictionary<string, ConfigEntry<string>>();

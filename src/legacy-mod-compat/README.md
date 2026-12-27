@@ -12,6 +12,7 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
 | MiG-21K Koshchei | 1.0.1 | **rear fuselage and fin bend and shake in flight**, engine sounds, warnings, default loadout, AI flies it unarmed, missing hit effects |
 | Su-25 Frogfoot | 0.1.4 (its file says 0.1.0) | engine sounds, warnings, default loadout, AI flies it unarmed, missing hit effects |
 | Project Wingman Mk.1 | 0.0.4 | rudders on soft hinges, flight sounds, warnings, default loadout, missing hit effects. Its engines need [Mk.1 Fixes](../mk1-fixes) |
+| JF-17 Thunder | 1.0.0 with its own Compat 1.21.6 | hits on it make no sound, look like hits on concrete, and scraping along concrete or a building does no damage. Its own 0.35 plugin fixes the rest |
 | Multi-Missile | 1.5.0 | heat seekers lose all flare resistance, missing water effects |
 | General's GroundEx1 | 1.0.1 | Antlion railgun has no hit effects on ground or concrete, wrong tyre and hull grip, its wreck stops network setup at mission start, floats 0.8 m above the ground while standing still |
 | Gunmageddon | 0.0.44, with or without Expansion 1.3.0 | missing hit effects. Its own 0.35 plugin fixes the rest |
@@ -31,6 +32,20 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
 5. `DestroyedTurrets` stops a turret that was destroyed from choosing a new target when its old one is lost. Without it,
    the Cold War Naval Pack's ships throw errors there, which cut short the loss of that target.
 6. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod.
+
+## What other mods still ask for
+
+Blueprinter's log lists parts that a mod names and 0.35 lacks (`Patch ... unresolved`). These do no harm and are left alone:
+
+| Mod | Missing | Why nothing is missed |
+| --- | --- | --- |
+| A-55B Evictor 1.0.6, SB-3 Super Buccaneer 1.4.1 | hit, afterburner and gun impact effects, canopy dirt | their own plugins fill them with the game's |
+| the same two | `Metal`, on their weapon racks and a seat or the root | their airframes have no such surface at all. With `Metal` on one side only, a rack that touches the airframe would damage it |
+| JF-17 | `fighter1_canopy_int` | that pane isn't drawn |
+| AH-31 Kukri | canopy dirt and scratches | the canopy repair below adds them |
+| Project Wingman Mk.1 | `compass_turbine` | [Mk.1 Fixes](../mk1-fixes) gives its engines a sound |
+| ShipPack | the song `Ignus Balls` | a song on the battleships, which a warship can do without |
+| FQ-106 Kestrel | the song `BDF Island Theme 3` | [Takeoff Music](../takeoff-music) gives it another |
 
 ## Canopies
 

@@ -9,7 +9,7 @@
 set -euo pipefail
 game=$(realpath "$1"); mods=$(realpath "$2"); data=$(realpath "$3"); other=${4:+$(realpath "$4")}; here=$(cd "$(dirname "$0")" && pwd)
 if [ -n "${WORK:-}" ]; then mkdir -p "$WORK"; work=$(realpath "$WORK"); else work=$(mktemp -d); trap 'rm -rf "$work"' EXIT; fi
-all="b52 centurion praetor trident yulong lancer adler scarface revenant poeing eroge models undertow"
+all="b52 centurion praetor trident yulong lancer adler scarface revenant poeing eroge models undertow primrose frogfoot"
 scenes=${SCENES:-$all}
 failed=0
 
@@ -46,6 +46,7 @@ rm -rf damaged; mkdir -p damaged/Looks; cp looks/Looks/Looks.dll damaged/Looks
 (cd "$data"; find -L . -type f) | while read -r one; do ln -s "$data/$one" "damaged/Looks/data/$one"; done
 spoil() { local whole="$data/$1"; rm "damaged/Looks/data/$1"; head -c "$2" "$whole" > "damaged/Looks/data/$1"; }
 spoil j36/relief.bin 200000; spoil b52j/shapes.bin 9000; spoil centurion/centurion_shapes.bin 800; spoil b1b/b1b_shapes.bin 20000; spoil models/mig29.looks 50000; spoil eroge-weapons/agm158.bin 9000
+spoil p220/shapes.bin 100000; spoil su25/hull.bin 100000
 rm damaged/Looks/data/adler/adler_gloss.bin
 rm -r damaged/Looks/data/kr44
 
@@ -58,7 +59,7 @@ rm -r damaged/Looks/data/kr44
 [ ! -f out/stopped ] || failed=1
 
 # What a plugin makes is named after it, so these names don't count.
-names='s/(Bomber|Model|B-?52J?|KR-44|J-36|Macmillan|Poeing|Undertow|Eroge Weapon) ?(Looks|Models) /OURS /g; s/Looks (B-52J|Poeing|Undertow) /OURS /g; s/ \((Bomber |Model |B-52 )?Looks\)/ (OURS)/g; s/Looks //g; s/KR-44 (original|relief|gloss|breakwater|nocturne)_/OURS \1_/g; s/^LOG Warning (Models of )?[^:]*: /LOG Warning /'
+names='s/(P220|Su-25) Fixes /OURS /g; s/Looks (P220|Su-25) /OURS /g; s/(Bomber|Model|B-?52J?|KR-44|J-36|Macmillan|Poeing|Undertow|Eroge Weapon) ?(Looks|Models) /OURS /g; s/Looks (B-52J|Poeing|Undertow) /OURS /g; s/ \((Bomber |Model |B-52 )?Looks\)/ (OURS)/g; s/Looks //g; s/KR-44 (original|relief|gloss|breakwater|nocturne)_/OURS \1_/g; s/^LOG Warning (Models of )?[^:]*: /LOG Warning /'
 plain() { sed -E "$names" "out/$1"; }
 # Without what the log says, which spans several lines after an error.
 seen() { plain "$1" | grep -vE '^(LOG|  at | *---|File name|$)' || true; }

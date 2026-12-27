@@ -20,6 +20,7 @@ public sealed class Node
     public Quaternion Turn = new Quaternion(0f, 0f, 0f, 1f);
     public Node Parent;
     public int Layer;
+    public bool Active = true;
     public List<Node> Children = new List<Node>();
     public List<Component> Components = new List<Component>();
 
@@ -102,18 +103,26 @@ public static class Engine
     public static Node Of(object o) { Node n; return nodes.TryGetValue(o, out n) ? n : null; }
     public static IEnumerable<Node> Below(Node n) { return new[] { n }.Concat(n.Children.SelectMany(Below)); }
 
+    private const BindingFlags Any = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+    /// <summary>What has an Update goes away once it is done. The rest belongs to an aircraft, and a scene calls it itself.</summary>
+    private static bool Works(MonoBehaviour one) { return one.GetType().GetMethod("Update", Any) != null; }
+
     /// <summary>One frame: every component that is still there gets its Update.</summary>
     public static void Frame()
     {
         foreach (MonoBehaviour one in running.ToArray())
         {
             if (Destroyed.Contains(one) || Destroyed.Contains(Of(one).Object)) { running.Remove(one); continue; }
-            MethodInfo update = one.GetType().GetMethod("Update", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-            if (update != null) update.Invoke(one, null);
+            if (Works(one)) one.GetType().GetMethod("Update", Any).Invoke(one, null);
         }
     }
 
-    public static bool Busy { get { return running.Any(one => !Destroyed.Contains(one) && !Destroyed.Contains(Of(one).Object)); } }
+    /// <summary>How long a frame takes in the scenes.</summary>
+    public const float Seconds = .1f;
+    public static float Time_get_deltaTime() { return Seconds; }
+
+    public static bool Busy { get { return running.Any(one => Works(one) && !Destroyed.Contains(one) && !Destroyed.Contains(Of(one).Object)); } }
 
     /// <summary>A component on a node of its own or an existing one, for the scenes.</summary>
     public static Component Add(Node node, Type type)
@@ -140,6 +149,12 @@ public static class Engine
     public static void Object_set_hideFlags(UObject o, HideFlags value) { if (value != HideFlags.None || Get<HideFlags>(o, "hideFlags") != value) Set(o, "hideFlags", value); }
     public static void Object_Destroy(UObject o) { Destroyed.Add(o); }
     public static void Object_Destroy(UObject o, float later) { Destroyed.Add(o); }
+    public static void Object_DestroyImmediate(UObject o)
+    {
+        Destroyed.Add(o);
+        Node n = Of(o);
+        if (n != null && ReferenceEquals(n.Object, o) && n.Parent != null) n.Parent.Children.Remove(n);
+    }
     public static void Object_DontDestroyOnLoad(UObject o) { }
     public static void GameObject__ctor(GameObject g) { GameObject__ctor(g, "New Game Object"); }
     public static void GameObject__ctor(GameObject g, string name)
@@ -151,6 +166,7 @@ public static class Engine
     public static GameObject GameObject_get_gameObject(GameObject g) { return g; }
     public static int GameObject_get_layer(GameObject g) { return nodes[g].Layer; }
     public static void GameObject_set_layer(GameObject g, int value) { nodes[g].Layer = value; }
+    public static void GameObject_SetActive(GameObject g, bool value) { nodes[g].Active = value; }
     public static T GameObject_AddComponent<T>(GameObject g) where T : Component { return Add<T>(nodes[g]); }
     public static Component GameObject_AddComponent(GameObject g, Type type) { return Add(nodes[g], type); }
     public static T GameObject_GetComponent<T>(GameObject g) { return Component_GetComponent<T>(nodes[g].Transform); }
@@ -189,6 +205,7 @@ public static class Engine
     public static int Transform_get_childCount(Transform t) { return nodes[t].Children.Count; }
     public static Transform Transform_GetChild(Transform t, int i) { return nodes[t].Children[i].Transform; }
     public static Transform Transform_get_parent(Transform t) { return nodes[t].Parent == null ? null : nodes[t].Parent.Transform; }
+    public static Transform Transform_get_root(Transform t) { Node n = nodes[t]; while (n.Parent != null) n = n.Parent; return n.Transform; }
     public static void Transform_SetParent(Transform t, Transform parent) { Transform_SetParent(t, parent, true); }
     public static void Transform_SetParent(Transform t, Transform parent, bool stay)
     {
@@ -276,10 +293,12 @@ public static class Engine
     public static int Texture_get_width(Texture t) { return Get<int>(t, "width"); }
     public static int Texture_get_height(Texture t) { return Get<int>(t, "height"); }
     public static void Texture2D_LoadRawTextureData(Texture2D t, byte[] data) { Set(t, "bytes", Hash(data)); }
+    public static void Texture2D_SetPixels32(Texture2D t, Color32[] pixels) { Set(t, "bytes", string.Join(" ", pixels.Select(p => p.ToString()))); }
     public static void Texture2D_Apply(Texture2D t, bool mips, bool close) { Set(t, "apply", mips + " " + close); }
     public static void Texture_set_anisoLevel(Texture t, int value) { Set(t, "aniso", value); }
     public static void Texture_set_filterMode(Texture t, FilterMode value) { Set(t, "filter", value); }
-    public static void Texture_set_wrapMode(Texture t, TextureWrapMode value) { Set(t, "wrap", value); }
+    /// <summary>Repeat is what a new texture has.</summary>
+    public static void Texture_set_wrapMode(Texture t, TextureWrapMode value) { if (value != TextureWrapMode.Repeat || Get<TextureWrapMode>(t, "wrap") != value) Set(t, "wrap", value); }
     public static bool ImageConversion_LoadImage(Texture2D t, byte[] data, bool close) { Set(t, "bytes", Hash(data)); Set(t, "width", 64); Set(t, "height", 64); return true; }
     public static bool ImageConversion_LoadImage(Texture2D t, byte[] data) { return ImageConversion_LoadImage(t, data, false); }
     private static readonly Texture2D black = Named("game's black");

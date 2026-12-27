@@ -12,14 +12,16 @@ using Looks.J36;
 using Looks.Jets;
 using Looks.Kr44;
 using Looks.Models;
+using Looks.P220;
 using Looks.Poeing;
+using Looks.Su25;
 using Looks.Undertow;
 using MaximumYield.Shared;
 
 namespace Looks;
 
 /// <summary>New shapes and paint for the pack's modded aircraft, weapons and vehicles. The mods' own files are not touched.</summary>
-[BepInPlugin(Guid, "Looks", "1.0.0")]
+[BepInPlugin(Guid, "Looks", "1.1.0")]
 [BepInDependency("com.nikkorap.blueprinter")]
 // Looks load after the mods they change, and after the earlier plugins that they replace, to notice them.
 [BepInDependency(StratofortressLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
@@ -30,6 +32,7 @@ namespace Looks;
 [BepInDependency(PoeingLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(ErogeWeaponsLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(UndertowLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(FrogfootLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(StratofortressLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(BomberLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(JetLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
@@ -39,6 +42,8 @@ namespace Looks;
 [BepInDependency(ErogeWeaponsLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(ModelsLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(UndertowLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(PrimroseLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(FrogfootLook.Before, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal const string Guid = "tanged123.looks";
@@ -57,6 +62,8 @@ public sealed class Plugin : BaseUnityPlugin
         new RevenantLook(),
         new YulongLook(),
         new PoeingLook(),
+        new PrimroseLook(),
+        new FrogfootLook(),
         new ErogeWeaponsLook(),
         new ModelsLook(),
         new UndertowLook(),

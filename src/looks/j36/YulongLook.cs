@@ -46,9 +46,7 @@ internal sealed class YulongLook : Look
     internal override void Start(Harmony harmony, Assembly mod) =>
         harmony.Patch(Find.Method(typeof(LiveryBehaviour), "SetLivery"), prefix: Find.Own(typeof(YulongLook), nameof(BeforeSetLivery)));
 
-    /// <summary>What every J-36 is copied from, or null if it isn't installed. Blueprinter adds it, so it isn't there when the plugin starts.</summary>
-    private static GameObject Model =>
-        Encyclopedia.Lookup != null && Encyclopedia.Lookup.TryGetValue(AircraftKey, out UnitDefinition unit) ? unit.unitPrefab : null;
+    private static GameObject Model => Find.Aircraft(AircraftKey);
 
     internal override IEnumerable<bool> Steps()
     {

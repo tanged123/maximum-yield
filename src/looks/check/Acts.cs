@@ -205,6 +205,161 @@ internal static class Acts
         Stage.Tree("J-36", root);
     }
 
+    private static void primrose()
+    {
+        // Every part with as many materials as ours have, one with another number, and one that we don't know.
+        MethodInfo read = AccessTools.Method(typeof(Looks.P220.Shapes), "Read");
+        var ours = Looks.P220.Shapes.Files.SelectMany(file => (List<ValueTuple<string, Shape>>)read.Invoke(null, new object[] { Read("p220/" + file) })).ToArray();
+        Func<string, Aircraft> make = name =>
+        {
+            Node root = Stage.Node(name);
+            Aircraft plane = Stage.Plane(root, "P220Primrose");
+            foreach (ValueTuple<string, Shape> one in ours.Where(one => !one.Item1.StartsWith("wheel_seal")))
+                Stage.Show(Stage.Node(one.Item1, root), Stage.Shape(one.Item1, 9, one.Item2.Corners.Length), one.Item2.Corners.Select((_, i) => Stage.Paint(i == 0 ? "P220_skin (Instance)" : "P220_metal " + i, Skin, "_Livery", "_Normal", "_Metallic")).ToArray());
+            Stage.Show(Stage.Node("engine_1", Stage.Node("other version", root)), Stage.Shape("engine_1", 9, 2), Stage.Paint("P220_bay", Skin, "_Livery", "_Normal"));
+            Stage.Show(Stage.Node("fuselage", root), Stage.Shape("fuselage", 9), Stage.Paint("P220_skin (Instance)", Skin, "_Livery", "_Normal", "_Metallic"));
+            // In flight the wing is a part of its own, which only the game's list leads to.
+            Node wing = Stage.Show(Stage.Node("wing"), Stage.Shape("wing", 9), Stage.Paint("P220_skin (Instance)", Skin, "_Livery", "_Normal", "_Metallic"));
+            AccessTools.Field(typeof(Unit), "partLookup").SetValue(plane, new List<UnitPart> { null, Stage.Part(wing) });
+            return plane;
+        };
+        // One that comes before anything is prepared, in the menu's battle or the hangar.
+        Aircraft early = make("P220Primrose(Clone)");
+        Stage.Wake(early);
+        Stage.Tree("early", Engine.Of(early));
+        Stage.ModsAreIn();
+        Known(make("P220Primrose"));
+        Stage.Mission();
+        Liveries("P220", () => { Aircraft next = make("P220Primrose(Clone)"); Stage.Wake(next); return next; }, "P220_livery_plink", "P220_livery_civil", "P220_livery_pala", "P220_livery_royal", "somebody_elses");
+        foreach (string name in new[] { "P220Primrose(Clone)", "COIN(Clone)" })
+        {
+            Node radar = Stage.Show(Stage.Node("Radome"), Stage.Shape("Radome", 9), Stage.Paint("P220_skin", Skin, "_Livery"));
+            var loads = Engine.New<WeaponManager>();
+            AccessTools.Field(typeof(WeaponManager), "aircraft").SetValue(loads, make(name));
+            AccessTools.Field(typeof(WeaponManager), "skinnables").SetValue(loads, new List<Renderer> { null, radar.Transform.GetComponent<Renderer>(), Engine.Add<MeshRenderer>(Stage.Node("no shape")) });
+            AccessTools.Method(typeof(WeaponManager), "UpdateColorables").Invoke(loads, new object[AccessTools.Method(typeof(WeaponManager), "UpdateColorables").GetParameters().Length]);
+            Stage.Tree("radar on " + name, radar);
+        }
+    }
+
+    /// <summary>The game's parts of the Su-25 0.1.0, and what the mod wears on its outside. A star stands for Left and Right.</summary>
+    private const string FrogfootParts = "nose cockpit fuselage_F fuselage_R tail vstab_R hstab_L hstab_R wing1_L wing1_R wing2_L wing2_R wing3_L wing3_R wingtip_L wingtip_R engine_L engine_R",
+        FrogfootOutside = "Fuselage Tail Cockpit CanopyArch CanopyArchInner CanopyGlass FrontArch FrontArchInner FrontGlass AntennasFuselage AntennasNose AntennasTail Chaffs Gun Optics Ladder LadderExtract Step "
+            + "GearBoxNose LightRed LightGreen Wing* Engine* EngineIntakes* EngineNozzle* EngineExhaust* Flares* Intake* Turbine* GearBox* HorizontalStabilizer* Airbrake* AirbrakeUp1* AirbrakeUp2* AirbrakeDown1* AirbrakeDown2* "
+            + "LightBoxLanding* LightLanding* Pylon1* Pylon2* Pylon3* Pylon4* Pylon5* Slat1* Slat2* Slat3* Slat4* Slat5*",
+        FrogfootDoors = "GearDoorFront* GearDoorUp* GearDoorBack* GearDoorNoseBack* GearDoorNoseFront* LegMain*";
+
+    private static IEnumerable<string> Sides(string names) { return names.Split(' ').SelectMany(n => n.EndsWith("*") ? new[] { n.TrimEnd('*') + "Left", n.TrimEnd('*') + "Right" } : new[] { n }); }
+
+    private static void frogfoot()
+    {
+        int strange = 0;
+        Func<Aircraft> make = () =>
+        {
+            Node root = Stage.Node("Su25_Frogfoot(Clone)");
+            Aircraft plane = Stage.Plane(root, "Su25_Frogfoot");
+            Texture camouflage = Stage.Picture("camouflage");
+            Func<string, Material> paint = name => { Material m = Stage.Paint(name, Lit, "_BaseMap"); m.SetTexture("_BaseMap", camouflage); return m; };
+            Material plain = paint("Su-25_material_0 (Instance)");
+            var parts = new Dictionary<string, AeroPart> { { "", Stage.Part(root) } };
+            foreach (string name in FrogfootParts.Split(' ').Skip(strange == 1 ? 1 : 0))
+            {
+                // The hidden parts of the aircraft that it was made from.
+                Node part = Stage.Show(Stage.Node(name, root, new Vector3(name.Length * .1f, .2f, -.3f)), Stage.Shape("hidden " + name, 6), Stage.Paint("COIN_skin", Skin, "_Livery", "_Basecolor", "_Normal", "_Metallic", "_AO", "_NormalDmg"));
+                parts[name] = Stage.Part(part, part.Transform.GetComponent<Renderer>());
+            }
+            foreach (string leg in new[] { "gear_F_sprung cockpit", "gear_L_sprung wing1_L", "gear_R_sprung wing1_R" })
+                if (parts.ContainsKey(leg.Split(' ')[1]))
+                {
+                    var gear = Engine.Add<LandingGear>(Stage.Node(leg.Split(' ')[0], Engine.Of(parts[leg.Split(' ')[1]])));
+                    AccessTools.Field(typeof(LandingGear), "wheelRadius").SetValue(gear, .4f);
+                    AccessTools.Field(typeof(LandingGear), "compressionDistance").SetValue(gear, .1f);
+                    AccessTools.Field(typeof(LandingGear), "wheelSpeed").SetValue(gear, 3f);
+                }
+            Node outside = strange == 2 ? root : Stage.Node("Su25Exterior", root), old = Stage.Node("Su25GearVisuals", root);
+            var seen = new List<Renderer> { null };
+            foreach (string name in Sides(FrogfootOutside))
+            {
+                Node shown = Stage.Show(Stage.Node(name, outside, new Vector3(.1f, 0f, .2f)), Stage.Shape(name, 9), name.Contains("Glass") ? paint("Glass") : plain);
+                if (name == "Step") shown.Active = false;
+                seen.Add(shown.Transform.GetComponent<Renderer>());
+            }
+            foreach (string name in Sides(FrogfootDoors)) Stage.Show(Stage.Node(name, old), Stage.Shape(name, 9), plain);
+            Stage.Show(Stage.Node("LeverUpLeft", root), Stage.Shape("lever", 9), plain);
+            Stage.Show(Stage.Node("PanelInterior", root), Stage.Shape("panel", 9), plain);
+            Stage.Show(Stage.Node("RudderUp", Engine.Of(parts["tail"])), Stage.Shape("rudder", 9), plain);
+            AccessTools.Field(typeof(Aircraft), "exteriorRenderers").SetValue(plane, seen.ToArray());
+            AccessTools.Field(typeof(Aircraft), "gearTransitionDuration").SetValue(plane, 5f);
+            AccessTools.Field(typeof(Unit), "partLookup").SetValue(plane, parts.Values.Cast<UnitPart>().ToList());
+            return plane;
+        };
+        // One in the hangar, before anything is prepared: it has to make everything itself.
+        Aircraft early = make();
+        Stage.Wake(early);
+        Whole("early", early);
+        Stage.Wait();
+        Whole("early, with the pictures", early);
+        Stage.ModsAreIn();
+        Known(make());
+        Stage.Mission();
+
+        Aircraft one = make();
+        Stage.Wake(one);
+        Whole("Su-25", one);
+        // The gear goes up and comes down again.
+        Component view = Engine.Of(one).Components.FirstOrDefault(c => c.GetType().Name == "GearView");
+        foreach (LandingGear.GearState state in new[] { LandingGear.GearState.LockedExtended, LandingGear.GearState.Retracting, LandingGear.GearState.LockedRetracted, LandingGear.GearState.Extending, LandingGear.GearState.LockedExtended })
+        {
+            one.gearState = state;
+            for (int frame = 0; frame < 55 && view != null; frame++)
+            {
+                AccessTools.Method(view.GetType(), "LateUpdate").Invoke(view, null);
+                if (frame % 9 == 0) Stage.Say(state + " " + frame + ": " + Places(one));
+            }
+        }
+        // A wheel breaks off, and then parts of the aircraft.
+        foreach (LandingGear gear in one.GetComponentsInChildren<LandingGear>(true).Take(2)) Raise(typeof(LandingGear), gear, "onGearBreak", gear);
+        Whole("after a hard landing", one);
+        foreach (AeroPart part in one.GetComponentsInChildren<AeroPart>(true).Where(p => p.name == "wing2_L" || p.name == "tail").ToArray()) Raise(typeof(UnitPart), part, "OnDetach", part);
+        Whole("shot down", one);
+
+        Aircraft next = make();
+        Stage.Wake(next);
+        foreach (string name in new[] { "Su25Camouflage", "somebody_elses", "Su25Camouflage" })
+        {
+            LiveryData livery = Stage.Livery(name);
+            livery.Glossiness = .3f;
+            Stage.Put(Stage.Wearer(next), livery);
+            Stage.Say(name + ": " + Stage.Of(livery.Texture) + " " + livery.Glossiness);
+        }
+        for (strange = 1; strange < 3; strange++)
+        {
+            Aircraft other = make();
+            Stage.Wake(other);
+            Whole("another version " + strange, other);
+        }
+    }
+
+    private static void Whole(string title, Aircraft aircraft)
+    {
+        Stage.Tree(title, Engine.Of(aircraft));
+        Stage.Say("seen from outside: " + string.Join(" ", ((Renderer[])AccessTools.Field(typeof(Aircraft), "exteriorRenderers").GetValue(aircraft)).Select(r => ReferenceEquals(r, null) ? "nothing" : r.name)));
+        foreach (UnitPart part in aircraft.GetComponentsInChildren<UnitPart>(true))
+            Stage.Say(part.name + " paints " + string.Join(" ", ((DamageMaterial)AccessTools.Field(typeof(UnitPart), "damageMaterial").GetValue(part)).renderers.Select(r => r.name)));
+    }
+
+    private static string Places(Aircraft aircraft)
+    {
+        Node[] all = Engine.Below(Engine.Of(aircraft)).ToArray();
+        return Stage.Sum(all.Select(n => n.Position).ToArray()) + " " + Stage.Sum(all.Select(n => n.Scale).ToArray()) + " " + Stage.Sum(all.Select(n => new Vector4(n.Turn.x, n.Turn.y, n.Turn.z, n.Turn.w)).ToArray());
+    }
+
+    private static void Raise(Type type, object on, string happened, object with)
+    {
+        var listeners = (Delegate)AccessTools.Field(type, happened).GetValue(on);
+        if (listeners != null) listeners.DynamicInvoke(with);
+    }
+
     private static void lancer() { Jet("B1B.Lancer", "B1B.B1BModel", "B1B.B1BLiveries", "b1b", "B1B Airframe 00", "B1B Airframe 01 (x)", "B1B Airframe 02 (x)", "B1B Airframe 03 (x)"); }
 
     private static void adler() { Jet("ADA01B.Adler", "ADA01B.ADA01BModel", "ADA01B.ADA01BLiveries", "adler", "ADA01B Airframe", "ADA01B ACI Livery Arctic_Splinter (x)", "ADA01B ACI Livery Woodland_Desert (x)", "ADA01B ACI Livery Vanquish_ZOE (x)"); }

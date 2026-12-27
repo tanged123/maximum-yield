@@ -44,6 +44,16 @@ internal sealed class Sheet
         7 => TextureFormat.BC7, 5 => TextureFormat.BC5, 3 => TextureFormat.DXT5, _ => throw new InvalidDataException("a picture has the unknown format " + number),
     };
 
+    /// <summary>A file of one square picture, as <see cref="MaximumYield.Shared.PackedPicture"/> has them: format, width, length, and the picture with all its smaller sizes.</summary>
+    internal static Sheet Read(Reader file, bool linear)
+    {
+        TextureFormat format = Format(file.Byte());
+        int size = file.Short();
+        var picture = new Sheet(format, linear, size, size, file.Many<byte>(file.Int()));
+        file.End();
+        return picture;
+    }
+
     /// <summary>The copy in main memory is freed once the graphics card has the picture.</summary>
     /// <param name="sharpness">How sharp it stays when seen at a flat angle: 1 to 16.</param>
     /// <param name="keep">Keeps Unity from throwing it away when nothing in the scene shows it.</param>

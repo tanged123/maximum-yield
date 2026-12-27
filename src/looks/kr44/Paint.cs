@@ -58,14 +58,6 @@ internal static class Paint
         material.SetTexture(slot, picture);
     }
 
-    /// <summary>A file holds the number of its format, its width, the length of the rest, and a square picture with all its smaller sizes.</summary>
-    private static Texture2D Load(Look look, string kind, int sheet)
-    {
-        Reader file = Reader.Open(look.At(File(kind, sheet)));
-        TextureFormat format = Sheet.Format(file.Byte());
-        int size = file.Short();
-        var picture = new Sheet(format, linear: kind != Colour, size, size, file.Many<byte>(file.Int()));
-        file.End();
-        return picture.Upload($"KR-44 {kind}_{sheet}", TextureWrapMode.Clamp, sharpness: 8);
-    }
+    private static Texture2D Load(Look look, string kind, int sheet) =>
+        Sheet.Read(Reader.Open(look.At(File(kind, sheet))), linear: kind != Colour).Upload($"KR-44 {kind}_{sheet}", TextureWrapMode.Clamp, sharpness: 8);
 }

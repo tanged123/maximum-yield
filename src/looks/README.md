@@ -2,8 +2,8 @@
 
 New shapes and paint for the modpack's aircraft, weapons, ships and vehicles, in one plugin. The mods' own files stay as their authors made them.
 
-It takes the place of nine plugins that each had their own way of waiting for the mods, loading pictures and coping with a changed mod: B-52, Bomber, Eroge
-Weapon, J-36, KR-44, Macmillan, Model and Poeing Looks, and Undertow Models. **It isn't in the pack yet.** Until it is, those nine stay in this repository, and
+It takes the place of eleven plugins that each had their own way of waiting for the mods, loading pictures and coping with a changed mod: B-52, Bomber, Eroge
+Weapon, J-36, KR-44, Macmillan, Model and Poeing Looks, Undertow Models, P220 Fixes and Su-25 Fixes. **It isn't in the pack yet.** Until it is, those eleven stay in this repository, and
 what each look shows and why is in their READMEs. What this plugin leaves behind in the game is the same, mesh by mesh and picture by picture (see [Checks](#checks)).
 
 | Folder | What changes | Data folder |
@@ -14,6 +14,8 @@ what each look shows and why is in their READMEs. What this plugin leaves behind
 | `kr44` | KR-44 Revenant: paint and shapes | `kr44` |
 | `j36` | J-36 Yulong: paint | `j36` |
 | `poeing` | E-9, P-5 and YAL-1: models and paint, and an E-9 without its radome | `poeing` |
+| `p220` | P220 Primrose: paint, engines, landing gear and wheels | `p220` |
+| `su25` | Su-25 Frogfoot: skin, shapes and landing gear, and it breaks apart where it is hit | `su25` |
 | `eroge-weapons` | Fifteen weapons of Eroge Weapon Pack: models and paint | `eroge-weapons` |
 | `models` | Guns, weapons and vehicles of six mods: models and paint | `models` |
 | `undertow` | Undertow's weapons, SH-52, MR-7 and four submarines, and its cockpits without a stall | `undertow` |
@@ -37,14 +39,14 @@ Every look is a class that derives from `Look` and says what it needs and what i
 - If a file is missing or `Start` fails, its patches are taken back and the mod's own look stays. The log names the look and the reason.
 - What the game calls later runs in a `Part`, which stops for good after its first problem. The rest of the look goes on.
 - An error at one of Blueprinter's stages would stop the loading of all mods, so none gets out.
-- Beside one of the nine earlier plugins, the looks that it already does aren't started.
+- Beside one of the eleven earlier plugins, the looks that it already does aren't started.
 
 **Pictures.** `Pictures` unpacks a big picture in the background when an aircraft first wears it, and hands it to the graphics card in a frame of its own
 (`../shared/PackedPicture.cs`). The mod's picture shows until then. Whoever wants pictures names itself, and only its last wish counts: an aircraft that
 changes its livery twice doesn't end up in the first one.
 
 **Settings.** One switch for each aircraft, and for each mod whose weapons or vehicles change, in `tanged123.looks.cfg`. At the first start, what was switched off
-in one of the nine earlier plugins stays off. Their settings files are only read, so going back to them loses nothing.
+in one of the eleven earlier plugins stays off. Where one switch stands for several earlier ones, one of them off is enough. Their settings files are only read, so going back to them loses nothing.
 
 ## Adding a look
 
@@ -67,6 +69,6 @@ Unity. It takes about a minute.
 - `Core.cs` tries the rules above with looks that go wrong on purpose.
 - `Acts.cs` has a scene for each aircraft, weapon and ship, and writes down every mesh, picture and material afterwards. Each is played without looks, with ours, and
   with damaged files.
-- With another folder of plugins, it plays the scenes with those too and compares. That is how this plugin was compared with the nine: 13 scenes, no difference.
+- With another folder of plugins, it plays the scenes with those too and compares. That is how this plugin was compared with the eleven: 15 scenes, no difference.
 
 What it can't show is how things look. Unity's own drawing, and how long a frame takes, are only there in the game.

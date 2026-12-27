@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using HarmonyLib;
+using UnityEngine;
 
 namespace Looks;
 
@@ -19,4 +20,8 @@ internal static class Find
 
     /// <summary>One of our own methods, for a patch.</summary>
     internal static HarmonyMethod Own(Type owner, string name) => new HarmonyMethod(Method(owner, name));
+
+    /// <summary>What every aircraft of a kind is copied from, or null if it isn't installed. Blueprinter adds the mods' aircraft, so they aren't there when the plugin starts.</summary>
+    internal static GameObject Aircraft(string key) =>
+        Encyclopedia.Lookup != null && Encyclopedia.Lookup.TryGetValue(key, out UnitDefinition unit) ? unit.unitPrefab : null;
 }

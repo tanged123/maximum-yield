@@ -119,6 +119,7 @@ internal static class Stage
         Skip(AccessTools.Method(typeof(Aircraft), "Awake"));
         Skip(AccessTools.Method(typeof(Aircraft), "SetCockpitRenderers"));
         Skip(AccessTools.Method(typeof(WeaponMount), "Initialize"));
+        Skip(AccessTools.Method(typeof(WeaponManager), "UpdateColorables"));
         Skip(AccessTools.Method(typeof(Hardpoint), "SpawnMount"));
         Skip(AccessTools.Method(typeof(GameManager), "SetGameState"));
         Book = Engine.New<Encyclopedia>();
@@ -246,6 +247,13 @@ internal static class Stage
         Engine.Add<MeshRenderer>(node).sharedMaterials = paint;
         return node;
     }
+    /// <summary>One of the game's parts of an aircraft, with what it paints and scorches.</summary>
+    internal static AeroPart Part(Node node, params Renderer[] painted)
+    {
+        var part = Engine.Add<AeroPart>(node);
+        AccessTools.Field(typeof(UnitPart), "damageMaterial").SetValue(part, new DamageMaterial { renderers = painted.ToList() });
+        return part;
+    }
     internal static LiveryData Livery(string name, string picture = null)
     {
         var livery = Engine.New<LiveryData>();
@@ -282,7 +290,7 @@ internal static class Stage
         string path = above + "/" + node.Name;
         Vector3 p = node.Position, s = node.Scale;
         Quaternion q = node.Turn;
-        Say($"{path} at {p.x:R} {p.y:R} {p.z:R} turn {q.x:R} {q.y:R} {q.z:R} {q.w:R} size {s.x:R} {s.y:R} {s.z:R} layer {node.Layer}");
+        Say($"{path} at {p.x:R} {p.y:R} {p.z:R} turn {q.x:R} {q.y:R} {q.z:R} {q.w:R} size {s.x:R} {s.y:R} {s.z:R} layer {node.Layer}{(node.Active ? "" : " hidden")}");
         foreach (Component c in node.Components)
         {
             string line = "    " + c.GetType().Name;

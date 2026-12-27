@@ -181,9 +181,13 @@ internal static class Check
         (book.aircraft, book.missiles, book.weaponMounts) = (new List<AircraftDefinition> { mk1 }, new List<MissileDefinition> { missile }, new List<WeaponMount>());
         Tuning.ListLoaded(book);
         That(missile.value == 1f, "nothing is set before Blueprinter's packs are in");
-        try { Tuning.PacksLoaded(book); }
-        catch (NullReferenceException) { } // the stubs have no loaded objects to search for the bomb's blast
+        Tuning.PacksLoaded(null);
+        That(missile.value == 1f, "Blueprinter may be ready before the game has its list");
+        Tuning.PacksLoaded(book);
         That(Near(missile.value, 0.05f), "then the numbers are set at once, though the game doesn't load its list again");
+        book.aircraft = null;
+        Tuning.ListLoaded(book);
+        That(true, "an error doesn't reach the game's own loading");
     }
 
     private static void CheckSkids()

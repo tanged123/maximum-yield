@@ -16,8 +16,8 @@ internal static class Dresser
     /// <summary>Unity shows this, in glaring pink, where a material's own shader is missing.</summary>
     private const string NoShader = "Hidden/InternalErrorShader";
 
-    /// <summary>Returns a line for the log, and how many places were left alone because they have no paint that ours could be made from.</summary>
-    internal static (string Line, int Unpainted) Dress(LooksFile file)
+    /// <summary>Returns a line for the log, how many places got a new model, and how many were left alone because they have no paint that ours could be made from.</summary>
+    internal static (string Line, int Places, int Unpainted) Dress(LooksFile file)
     {
         ILookup<(string, int), LooksFile.Model> models = file.Models.ToLookup(model => (model.Name, model.OldPoints));
         var meshes = new Dictionary<LooksFile.Model, Mesh>();
@@ -48,7 +48,7 @@ internal static class Dresser
             if (material != null) renderer.sharedMaterials = new[] { material };
             places++;
         }
-        return ($"{file.Name}: {meshes.Count} of {file.Models.Length} new models in {places} places", unpainted);
+        return ($"{file.Name}: {meshes.Count} of {file.Models.Length} new models in {places} places", places, unpainted);
     }
 
     private static bool HasShader(Material material) => material != null && material.shader != null && material.shader.name != NoShader;

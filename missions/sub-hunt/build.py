@@ -120,7 +120,7 @@ def build():
     story.say("Say brief 2", "Load sonobuoys and MK 54 torpedoes. Drop the first buoy in the search area.")
     story.lose("Convoy sinks", "Sink the convoy", convoy, MOST_LOST, ["Say lost", "Primeva wins"])
     story.say("Say lost", "A second ship is going down. The convoy is finished.")
-    story.end("Primeva wins")
+    story.end("Primeva wins", 13)
     story.kill("Protect", "", convoy, ["Say hit"], share=0.1, hidden=True)
     story.say("Say hit", "We've lost a ship! One more and the convoy is finished.")
 
@@ -145,7 +145,7 @@ def build():
     story.start("Hunt last", *hunt("Last", LAST, LAST_AREA, "Contact! That's the {boat}. Sink it and we're home.",
                                    ["Say won", "Boscali wins"]))
     story.say("Say won", "Atlas: that was the last of them. The way to Ashwood is clear. Thank you!")
-    story.end("Boscali wins")
+    story.end("Boscali wins", 14)
 
     view = {"Position": vec(43000, 250, -51500), "Rotation": parts.heading(45)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at.

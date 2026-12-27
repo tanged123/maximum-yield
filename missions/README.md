@@ -30,7 +30,7 @@ The bans need Equalizer 2.6.0 or newer. Older versions lift them for modded airc
 
 ## Stories
 
-Superweapon, Bomber Intercept and Fleet Duel have a `story.json`: who talks on the radio, what they say and when.
+Every mission of the set except Ignus War and the test range has a `story.json`: who talks on the radio, what they say and when.
 [Radio Director](../src/radio-director/README.md) speaks it and describes the format. The mission's own messages stay as they
 are, for players without that plugin. A story finds a message by its exact text and a unit by its name, so run
 `tests/check_story.py` after changing either.

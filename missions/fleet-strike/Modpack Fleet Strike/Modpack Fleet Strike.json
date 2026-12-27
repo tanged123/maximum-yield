@@ -1615,7 +1615,7 @@
    "Type": "EndGame",
    "UniqueName": "Primeva wins",
    "endType": "Victory",
-   "endDelay": 6.0
+   "endDelay": 11.0
   },
   {
    "Type": "SpawnUnit",
@@ -1745,7 +1745,7 @@
    "Type": "EndGame",
    "UniqueName": "Boscali wins",
    "endType": "Victory",
-   "endDelay": 6.0
+   "endDelay": 17.0
   }
  ]
 }

@@ -119,7 +119,7 @@ def build():
     story.start("Begin", "Brief 1", "Brief 2", "Hold", "Hold trigger", "Overrun")
     story.lose("Overrun", "Take the heliport", garrison, LOST_AT, ["Say lost", "Primeva wins"])
     story.say("Say lost", "The heliport is overrun. Everyone still flying, get out of the valley.")
-    story.end("Primeva wins")
+    story.end("Primeva wins", 9)
     story.wait("Brief 1", 4, ["Say brief 1"])
     story.say("Say brief 1", "Armour is forming up on the plateau south-east of us. They want this heliport.")
     story.wait("Brief 2", 14, ["Say brief 2"])
@@ -164,7 +164,7 @@ def build():
     story.wait("Vepr limit", VEPR_LIMIT, after_vepr)
     story.stop("End vepr", "Vepr hunt", "Vepr limit")
     story.say("Say won", "Dustbowl is closed and the valley is ours. Come home for breakfast.")
-    story.end("Boscali wins")
+    story.end("Boscali wins", 13)
 
     view = {"Position": vec(6480, 60, 9480), "Rotation": parts.heading(45)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at.

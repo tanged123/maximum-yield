@@ -111,7 +111,7 @@ def build():
     story.say("Say warning", "They are raising anchor. Ten minutes, then they are gone.")
     story.wait("Fleet sails", TIME_LIMIT, ["Say sailed", "Primeva wins"], side=PRIMEVA)
     story.say("Say sailed", "The fleet has sailed. We can't hold the island against that.")
-    story.end("Primeva wins")
+    story.end("Primeva wins", 11)
 
     # The screen.
     story.fly("Spawn wingmen", BOSCALI, WINGMEN)
@@ -137,7 +137,7 @@ def build():
     story.kill("Flagship", "SUPER ALSACE", [FLAGSHIP], ["End clock", "Say won", "Boscali wins"])
     story.stop("End clock", "Warning", "Fleet sails")
     story.say("Say won", "Super Alsace is going down! There is no invasion fleet any more. Outstanding.")
-    story.end("Boscali wins")
+    story.end("Boscali wins", 17)
 
     view = {"Position": vec(76800, 420, -31800), "Rotation": parts.heading(-60)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at.

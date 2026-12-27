@@ -1,0 +1,801 @@
+{
+  "squadron": "Archer",
+  "title": "One Arrow Each",
+  "unit": "13th",
+  "designation": "Night Pursuit Lodge",
+  "naming": "unit",
+  "color": "#B5532F",
+  "emblem": "emblem.png",
+  "emblemShape": "arrowhead",
+  "introStyle": "pw-boss",
+  "introShots": "silhouette, distant, headon, lead",
+  "formation": "diamond",
+  "altitude": "high",
+  "mission": "hunt",
+  "tier": 3,
+  "aircraft": [
+    "FR-88 Peregrine"
+  ],
+  "liveryStyle": "blotch",
+  "generatedLivery": {
+    "palette": {
+      "primary": "#141B1A",
+      "secondary": "#26332E",
+      "accent": "#B5532F"
+    },
+    "leaderMarkings": {
+      "style": "goldFinCap"
+    }
+  },
+  "coordinated": true,
+  "members": [
+    {
+      "callsign": "Archer 1",
+      "name": "Rowan Hale",
+      "lead": true,
+      "skill": 2.8,
+      "personality": "professional",
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "Heater Wide": "AIM-Y Archangel x2",
+          "Heater Long": "AIM-X Stratos",
+          "Forward Bays": "AIM-Y Archangel x6",
+          "Rear Bays": "AIM-X Stratos x4",
+          "Whole Bay": "empty",
+          "Shoulder Lasers": "Twin Shoulder Lasers",
+          "Tail Hook": "empty",
+          "Micromissiles": "Micromissile x32"
+        }
+      },
+      "lines": {
+        "intro": [
+          "Good evening. You have a head start. Use it.",
+          "We've been behind you since the coast. You fly nicely.",
+          "One arrow each. That's the rule of this house."
+        ],
+        "introRematch": [
+          "You got away once. I've thought of little else."
+        ],
+        "introGrudge": [
+          "There's an empty peg in my hall. You know whose."
+        ],
+        "introSupport": [
+          "Stand still, friends. It isn't you we came for."
+        ],
+        "break": [
+          "Loose the pack.",
+          "He's seen us. Good. Run him."
+        ],
+        "split": [
+          {
+            "text": "Ines, the others are yours. Leave me the stag.",
+            "conditions": {
+              "flying": "Archer 3"
+            }
+          }
+        ],
+        "rejoin": [
+          "To me. Close the ring."
+        ],
+        "salvo": [
+          "All bows. Draw. And loose.",
+          "Together, now. Fill the sky."
+        ],
+        "dark": [
+          "Cover the lamps. We walk from here."
+        ],
+        "duel": [
+          "Another hunt, on my ground? How rude."
+        ],
+        "duelSupport": [
+          "I'll take the one who leads. The rest will scatter."
+        ],
+        "snap": [
+          "Loosed.",
+          "Hold your breath."
+        ],
+        "parthian": [
+          "The best shots are always over the shoulder."
+        ],
+        "evade": [
+          "It heard me coming. Clever thing.",
+          "Close enough to part the feathers."
+        ],
+        "overshoot": [
+          "Past me. Now I'm behind you again."
+        ],
+        "cover": [
+          {
+            "text": "Wren, fold and drop, child. I have him.",
+            "conditions": {
+              "flying": "Archer 5"
+            }
+          },
+          {
+            "text": "Halvard, lead him across my front.",
+            "conditions": {
+              "flying": "Archer 4"
+            }
+          }
+        ],
+        "pincer": [
+          "Drive him to me. I'm already waiting."
+        ],
+        "intercept": [
+          "I shoot smaller things than that."
+        ],
+        "splash": [
+          "Clean. That's all one can ask.",
+          "Thank you. You ran well."
+        ],
+        "memberDamaged": [
+          "I'm bleeding a little. Don't tell the hounds."
+        ],
+        "memberSaved": [
+          "You turned him for me. That's worth a feather."
+        ],
+        "failedAttack": [
+          "I hurried it. I never hurry."
+        ],
+        "playerDamaged": [
+          "He's hit. Follow, but give him room."
+        ],
+        "wingmanDown": [
+          "Mark where they fell. We don't leave ours in the wood.",
+          "No. Not one of mine."
+        ],
+        "lastMan": [
+          "Just the two of us, then. That's how it should end."
+        ],
+        "winchester": [
+          "The quiver's empty."
+        ],
+        "bingo": [
+          "It's a long walk home. I'll start now."
+        ],
+        "withdraw": [
+          "Let him go. He'll be bigger next year."
+        ],
+        "chatterFight": [
+          "Don't watch his nose. Watch where he looks."
+        ]
+      }
+    },
+    {
+      "callsign": "Archer 2",
+      "name": "Tobias Kerr",
+      "aircraft": [
+        "FR-80 Huntsman"
+      ],
+      "skill": 2.4,
+      "personality": "veteran",
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "Heater Wide": "AIM-Y Archangel x2",
+          "Heater Long": "empty",
+          "Forward Bays": "AIM-Y Archangel x6",
+          "Rear Bays": "AIM-X Stratos x4",
+          "Whole Bay": "empty",
+          "Inner Wing Pylons": "empty",
+          "Outer Wing Pylons": "empty",
+          "Hades Missiles Defence": "empty",
+          "Tail Hook": "empty"
+        }
+      },
+      "lines": {
+        "break": [
+          "I'll beat the left side. Make plenty of noise."
+        ],
+        "snap": [
+          "Mind your antlers."
+        ],
+        "parthian": [
+          "Don't you follow me down there, lad."
+        ],
+        "evade": [
+          "Och, away with you.",
+          "That took the paint off my good side."
+        ],
+        "overshoot": [
+          "He's gone over the wall!"
+        ],
+        "cover": [
+          {
+            "text": "Ines, he's on your heel. Turn into me!",
+            "conditions": {
+              "flying": "Archer 3"
+            }
+          },
+          {
+            "text": "Get off her. Get OFF her!",
+            "conditions": {
+              "flying": "Archer 5"
+            }
+          }
+        ],
+        "pincer": [
+          "He's turning from me. That's what I'm for."
+        ],
+        "splash": [
+          "Down in the heather.",
+          "That's one for the pot."
+        ],
+        "memberDamaged": [
+          "She's limping, but she'll walk."
+        ],
+        "memberSaved": [
+          "I owe you a dram. A big one."
+        ],
+        "failedAttack": [
+          "Into the bushes, that one."
+        ],
+        "playerDamaged": [
+          "There's blood on the leaves. He's slowing."
+        ],
+        "wingmanDown": [
+          "I taught them that turn. I taught them that bloody turn."
+        ],
+        "leadDown": [
+          "She's hit. She's... no. No, she's gone.",
+          "Rowan! Answer me, Rowan!"
+        ],
+        "newLead": [
+          "I've got the horn. Pack to me. We finish this for her."
+        ],
+        "lastMan": [
+          "An old keeper and an empty wood."
+        ],
+        "winchester": [
+          "No more shot. I'll just shout at him."
+        ],
+        "bingo": [
+          "I'm on the last of the flask."
+        ],
+        "chatterFight": [
+          "Quiet, you lot. You'll frighten him."
+        ]
+      }
+    },
+    {
+      "callsign": "Archer 3",
+      "name": "Ines Duarte",
+      "aircraft": [
+        "FR-80 Huntsman"
+      ],
+      "skill": 2.4,
+      "personality": "aggressive",
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "Heater Wide": "AIM-Y Archangel x2",
+          "Heater Long": "empty",
+          "Forward Bays": "AIM-Y Archangel x6",
+          "Rear Bays": "AAM-29 Scythe x6",
+          "Whole Bay": "empty",
+          "Inner Wing Pylons": "empty",
+          "Outer Wing Pylons": "empty",
+          "Hades Missiles Defence": "empty",
+          "Tail Hook": "empty"
+        }
+      },
+      "lines": {
+        "break": [
+          "Finally! I was dying up there!"
+        ],
+        "snap": [
+          "Run, run, run!"
+        ],
+        "parthian": [
+          "You chase me? Me?"
+        ],
+        "evade": [
+          "Ha! Is that how you throw?",
+          "Again! Do it again!"
+        ],
+        "overshoot": [
+          "Too fast, too fast, damn it!"
+        ],
+        "cover": [
+          {
+            "text": "Halvard, move, you old tree!",
+            "conditions": {
+              "flying": "Archer 4"
+            }
+          },
+          {
+            "text": "Tobias, down! He's right on you!",
+            "conditions": {
+              "flying": "Archer 2"
+            }
+          }
+        ],
+        "pincer": [
+          "I go in his face. You go in his back."
+        ],
+        "splash": [
+          "Mine! That one was mine!",
+          "He ran so beautifully."
+        ],
+        "memberDamaged": [
+          "It bit me! The little thing bit me!"
+        ],
+        "memberSaved": [
+          "Fine, yes, thank you. Now move, you're in my way."
+        ],
+        "failedAttack": [
+          "He went left! Who goes left?"
+        ],
+        "playerDamaged": [
+          "He's hurt! Let me finish, let me finish!"
+        ],
+        "wingmanDown": [
+          "Who did that? Which one of them did that?"
+        ],
+        "leadDown": [
+          "She said wait. I should have waited.",
+          "No! She was right there, she was right in front of me!"
+        ],
+        "newLead": [
+          "No more waiting. All of you, straight at him!"
+        ],
+        "lastMan": [
+          "Then I don't have to share you."
+        ],
+        "winchester": [
+          "Nothing left! Give me one of yours!"
+        ],
+        "bingo": [
+          "Not now! I had him, I had him!"
+        ],
+        "chatterFight": [
+          "How long do we have to be polite?"
+        ]
+      }
+    },
+    {
+      "callsign": "Archer 4",
+      "name": "Halvard Moe",
+      "aircraft": [
+        "FR-80 Huntsman"
+      ],
+      "skill": 2.5,
+      "personality": "taciturn",
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "Heater Wide": "AIM-Y Archangel x2",
+          "Heater Long": "empty",
+          "Forward Bays": "AIM-Y Archangel x6",
+          "Rear Bays": "AIM-X Stratos x4",
+          "Whole Bay": "empty",
+          "Inner Wing Pylons": "empty",
+          "Outer Wing Pylons": "empty",
+          "Hades Missiles Defence": "empty",
+          "Tail Hook": "empty"
+        }
+      },
+      "lines": {
+        "break": [
+          "Going wide."
+        ],
+        "snap": [
+          "Four left."
+        ],
+        "parthian": [
+          "Behind me. Noted."
+        ],
+        "evade": [
+          "Wind took it.",
+          "No."
+        ],
+        "overshoot": [
+          "He passed. I let him."
+        ],
+        "cover": [
+          {
+            "text": "Turn, Tobias. My shot.",
+            "conditions": {
+              "flying": "Archer 2"
+            }
+          },
+          {
+            "text": "Wren. Down.",
+            "conditions": {
+              "flying": "Archer 5"
+            }
+          }
+        ],
+        "pincer": [
+          "I'm across his path."
+        ],
+        "splash": [
+          "It's done.",
+          "He didn't hear it."
+        ],
+        "memberDamaged": [
+          "Torn wing. It holds."
+        ],
+        "memberSaved": [
+          "Good shot. I'll carve it on the bow."
+        ],
+        "failedAttack": [
+          "Missed. That was a wasted arrow."
+        ],
+        "playerDamaged": [
+          "He leaves a trail now."
+        ],
+        "wingmanDown": [
+          "One less at the fire."
+        ],
+        "leadDown": [
+          "The Peregrine has fallen."
+        ],
+        "newLead": [
+          "I lead. Walk quietly."
+        ],
+        "lastMan": [
+          "I hunted alone before them, too."
+        ],
+        "winchester": [
+          "None left."
+        ],
+        "bingo": [
+          "Cold tank. Home."
+        ],
+        "chatterFight": [
+          "Snow tonight. He'll be easy to follow."
+        ]
+      }
+    },
+    {
+      "callsign": "Archer 5",
+      "name": "Wren Calloway",
+      "aircraft": [
+        "FR-80 Huntsman"
+      ],
+      "skill": 2.3,
+      "personality": "nervous",
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "Heater Wide": "AIM-Y Archangel x2",
+          "Heater Long": "empty",
+          "Forward Bays": "AIM-Y Archangel x6",
+          "Rear Bays": "AAM-29 Scythe x6",
+          "Whole Bay": "empty",
+          "Inner Wing Pylons": "empty",
+          "Outer Wing Pylons": "empty",
+          "Hades Missiles Defence": "empty",
+          "Tail Hook": "empty"
+        }
+      },
+      "lines": {
+        "break": [
+          "Fifth bow, going. Don't lose me."
+        ],
+        "snap": [
+          "Is this... yes. Loosed!"
+        ],
+        "parthian": [
+          "I looked back and he was still there!"
+        ],
+        "evade": [
+          "I felt that! I felt it go under me!",
+          "Don't freeze. Don't freeze. Don't freeze."
+        ],
+        "overshoot": [
+          "I let him slip. I'm sorry!"
+        ],
+        "cover": [
+          {
+            "text": "Ines! There's one behind you! Please look!",
+            "conditions": {
+              "flying": "Archer 3"
+            }
+          },
+          {
+            "text": "Rowan, on your right, on your right!",
+            "conditions": {
+              "flying": "Archer 1"
+            }
+          }
+        ],
+        "pincer": [
+          "He's watching me. Someone go now!"
+        ],
+        "splash": [
+          "I did it. Oh. I really did it.",
+          "He just stopped."
+        ],
+        "memberDamaged": [
+          "There's a hole. I can see the ground through it."
+        ],
+        "memberSaved": [
+          "I thought that was it. I really thought that was it."
+        ],
+        "failedAttack": [
+          "My hands won't stay still."
+        ],
+        "playerDamaged": [
+          "I hit him. He's still going. Why is he still going?"
+        ],
+        "wingmanDown": [
+          "They were right beside me. I could see their face."
+        ],
+        "leadDown": [
+          "She said she'd stay in front of me. She promised."
+        ],
+        "newLead": [
+          "I don't know the way back. Follow me anyway."
+        ],
+        "lastMan": [
+          "It's my turn to be the one that's hunted."
+        ],
+        "winchester": [
+          "I've shot everything. Did any of it matter?"
+        ],
+        "bingo": [
+          "I can see the lodge lights from here. I'm going in."
+        ],
+        "chatterFight": [
+          "Does he know how many of us there are?"
+        ]
+      }
+    }
+  ],
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
+  },
+  "lines": {
+    "awacs": [
+      "AWACS: One clean contact, almost nothing on the scope, and four Huntsmen around it. That's Archer. They've been following you for a while.",
+      "AWACS: Five aircraft, very dark, very quiet. Archer. If you can see them, they let you.",
+      "AWACS: Archer is up. They hunt one target a night, and they've just turned toward you."
+    ],
+    "awacsRematch": [
+      "AWACS: Archer again. They don't like it when one gets away.",
+      "AWACS: It's Archer. They've picked up your trail."
+    ],
+    "awacsGrudge": [
+      "AWACS: Archer is back with a rider missing. This isn't sport for them any more."
+    ],
+    "allied": [
+      "Lodge Control: Archer has left the lodge. All five, lights out.",
+      "Lodge Control: Archer is hunting tonight. Stay out of the trees."
+    ],
+    "alliedSupport": [
+      "Lodge Control: Archer has your scent, and theirs. They're coming to you."
+    ],
+    "defeated": [
+      "AWACS: That's all of Archer. I never thought I'd say that.",
+      "AWACS: The Peregrine is down and so are the Huntsmen. Archer is finished."
+    ],
+    "defeatedSupport": [
+      "AWACS: We've lost Archer. The woods are theirs now."
+    ]
+  },
+  "conversations": {
+    "chatterIngress": [
+      {
+        "id": "head_start",
+        "conditions": {
+          "alive": 5,
+          "support": false,
+          "grudge": false
+        },
+        "turns": [
+          {
+            "speaker": "Archer 5",
+            "text": "Why do we give them a head start?"
+          },
+          {
+            "speaker": "Archer 1",
+            "text": "So that they know it was a hunt.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 3",
+            "text": "I say we stop doing that.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 1",
+            "text": "You say that every time.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Archer 1",
+            "text": "That's far enough. Loose."
+          }
+        ]
+      },
+      {
+        "id": "tracks",
+        "conditions": {
+          "aliveMin": 4,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Archer 2",
+            "text": "He climbed here, then he thought better of it."
+          },
+          {
+            "speaker": "Archer 5",
+            "text": "How can you tell?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 2",
+            "text": "Smoke bends where a man changes his mind.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 4",
+            "text": "Also, radar.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Archer 2",
+            "text": "And he's changed it again!"
+          }
+        ]
+      },
+      {
+        "id": "first_night",
+        "conditions": {
+          "alive": 5,
+          "met": false,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Archer 3",
+            "text": "You're shaking, Wren."
+          },
+          {
+            "speaker": "Archer 5",
+            "text": "It's cold.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 3",
+            "text": "It is not cold in there.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 1",
+            "text": "Leave her. I shook on every one of mine.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Archer 1",
+            "text": "Now, Wren. Breathe out."
+          }
+        ]
+      },
+      {
+        "id": "trophy",
+        "conditions": {
+          "met": true,
+          "support": false,
+          "grudge": false
+        },
+        "turns": [
+          {
+            "speaker": "Archer 3",
+            "text": "I cleared a place on the wall for this one."
+          },
+          {
+            "speaker": "Archer 2",
+            "text": "You cleared it last time, too.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 3",
+            "text": "So it's clean.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Archer 3",
+            "text": "Come here, you!"
+          }
+        ]
+      },
+      {
+        "id": "grudge_peg",
+        "conditions": {
+          "grudge": true
+        },
+        "turns": [
+          {
+            "speaker": "Archer 5",
+            "text": "I hung their coat back up. I hope that's all right."
+          },
+          {
+            "speaker": "Archer 2",
+            "text": "That's right, lass. That's where it goes.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 1",
+            "text": "No head start tonight.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Archer 1",
+            "text": "Run, then."
+          }
+        ]
+      }
+    ],
+    "chatterFight": [
+      {
+        "id": "arrows",
+        "conditions": {
+          "aliveMin": 4,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Archer 1",
+            "text": "Halvard, how many have you left?"
+          },
+          {
+            "speaker": "Archer 4",
+            "text": "Enough.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 1",
+            "text": "How many is enough?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 4",
+            "text": "One.",
+            "delay": 0.5
+          }
+        ]
+      },
+      {
+        "id": "thinning",
+        "conditions": {
+          "aliveMax": 3,
+          "leadLost": false,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Archer 1",
+            "text": "Sound off, those who can."
+          },
+          {
+            "speaker": "Archer 1",
+            "text": "...Again. Louder.",
+            "delay": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  "radio": {
+    "fallback": false,
+    "personalityLines": false,
+    "conversations": false
+  }
+}

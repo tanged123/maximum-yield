@@ -7,17 +7,16 @@ src/modpack-balance/GuideFacts.cs, what the guide says about each aircraft, ship
     python3 tools/pack-guide/build.py --public DIR    write DIR/index.html, the copy for the public website
 
 What we changed is read from the plugins' own source, so the page cannot disagree with them:
-    src/modpack-balance/BalanceTable.cs   prices, ranks, radar signatures, armour: before and after
-    src/modpack-balance/Arsenal.cs        tier and weapon nations of each aircraft, where weapons come from
-    src/modpack-balance/HomeNations.cs    the nation each aircraft belongs to
+    units/aircraft.toml                   everything about each aircraft that isn't in the game's report
+    src/modpack-balance/BalanceTable.cs   prices and armour of weapons, ships and ground units: before and after
+    src/modpack-balance/Arsenal.cs        where weapons come from
     src/ship-damage/README.md             hits to sink per ship class
     src/airfield-limits                   which aircraft fly from ships, and the airbases that became too small for some
     missions/README.md                    what each mission starts you with
 Everything else comes from two files here:
     pack-data.json   stats as the mods ship them, and what each station offered in the game (read_units.py updates both)
     notes.json       since: the newest published version, and the mods that came after it. Empty the list when a version is published.
-                     aircraft_without_stats are installed but not in pack-data.json yet: only the game shows their mod.
-                     Also mods (name, author, page, file names), the source of weapons whose file does not say, hangar groups, reasons for changes,
+                     Also mods (name, author, page, file names), the source of weapons whose file does not say, reasons for changes to weapons, ships and vehicles,
                      what each mission is about, and the money a player has had by each rank; edit by hand
 """
 import json
@@ -27,6 +26,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+sys.path.append(str(ROOT / "tools" / "units"))
+import units
 PAGE = ROOT / "docs" / "pack-guide.html"
 BALANCE = ROOT / "src" / "modpack-balance"
 FACTS = BALANCE / "GuideFacts.cs"
@@ -66,6 +67,11 @@ def changes(source, table):
     return found
 
 
+def aircraft_changes(planes, field):
+    """The same for one field of the aircraft records."""
+    return {key: (plane["name"], float(plane[field]["ours"]), float(plane[field]["author"])) for key, plane in planes.items() if field in plane}
+
+
 def mod_of(source_file, mods):
     """The mod of a unit, from the file it came in or, for units read from the running game, from its key."""
     for mod, (_, _, _, prefixes) in mods.items():
@@ -101,18 +107,10 @@ def kind_of(weapon):
     return "Ground or ship"
 
 
-def nations_text(flags):
-    names = [f.strip() for f in flags.split(",")]
+def nations_text(names):
     if "Any" in names:
         return ["All"]
     return [NATIONS[n] for n in names]
-
-
-def home_nations():
-    """{aircraft key: nation} that a source names, the same for our guesses, and the keys of aircraft without a nation."""
-    source = read(BALANCE / "HomeNations.cs")
-    named, guessed = (dict(re.findall(r'\["(\w+)"\] = "([\w ]+)"', block(source, "string> " + name))) for name in ("Of", "Guessed"))
-    return named, guessed, set(quoted(block(source, "HashSet<string> Nobody")))
 
 
 def ship_class(ship, own):
@@ -161,9 +159,10 @@ def table_rows(path, first_cell):
     return rows
 
 
-def closed_airbases(aircraft, to_come):
-    """{key: airbases that an aircraft no longer flies from}, from the README of Airfield Limits. Aircraft that the
-    game's report doesn't have yet (aircraft_to_come in notes.json) are skipped."""
+def closed_airbases(aircraft, planes):
+    """{key: airbases that an aircraft no longer flies from}, from the README of Airfield Limits. Aircraft with a record
+    that the guide doesn't show, because of in_guide or because no report of the game has them yet, are skipped."""
+    not_shown = {plane["name"] for plane in planes.values()} - {a["name"] for a in aircraft}
     text = read(ROOT / "src" / "airfield-limits" / "README.md")
     table = [r for r in re.findall(r"^\| (.+?) \| \d+ m \| \d+ m \| (.+?) \|$", text, re.M)]
     if not table:
@@ -171,7 +170,7 @@ def closed_airbases(aircraft, to_come):
     closed = {}
     for name, bases in table:
         keys = [a["key"] for a in aircraft if name.split()[0] in a["name"].split()]
-        if not keys and name in to_come.values():
+        if not keys and name in not_shown:
             continue
         if len(keys) != 1:
             sys.exit(f"{name} in src/airfield-limits/README.md matches {len(keys)} aircraft of the guide.")
@@ -194,14 +193,11 @@ def collect():
     version = re.search(r"<Version>([\d.]+)</Version>", read(BALANCE / "ModpackBalance.csproj"))[1]
     mods, why = notes["mods"], notes["why"]
 
-    tuned = {name: changes(table, name) for name in ("RadarCrossSection", "AircraftPrice", "AircraftRank", "WeaponPrice", "ShipPrice", "GroundPrice")}
+    planes = units.load()["aircraft"]
+
+    tuned = {name: changes(table, name) for name in ("WeaponPrice", "ShipPrice", "GroundPrice")}
+    tuned.update({field: aircraft_changes(planes, field) for field in ("price", "rank", "radar_size")})
     armour = {k: a for k, _, a in re.findall(r'new ShipChange\("([^"]+)", "([^"]+)", "([^"]+)"', table)}
-    rules = {k: (tier, nations_text(n)) for k, tier, n in
-             re.findall(r'new AircraftRule\("([^"]+)", "[^"]+", Tier\.(\w+), "([^"]+)"', arsenal)}
-    homes, guesses, nobody = home_nations()
-    unlisted = [k for k in rules if (k in homes) + (k in guesses) + (k in nobody) != 1]
-    if unlisted:
-        sys.exit(f"Give {', '.join(unlisted)} one line in src/modpack-balance/HomeNations.cs: under Of, Guessed or Nobody.")
     vanilla = set(quoted(block(arsenal, "HashSet<string> Vanilla")))
     outdated = set(quoted(block(arsenal, "HashSet<string> Outdated")))
     high_end = set(quoted(block(arsenal, "HashSet<string> HighEnd").splitlines()[0]))
@@ -213,7 +209,6 @@ def collect():
     copies = {}
     for copy, kept in re.findall(r'\["([^"]+)"\] = "([^"]+)"', block(arsenal, "string> SameAs")):
         copies.setdefault(kept, []).append(copy)
-    chosen = set(re.findall(r'\["(\w+)"\] = "', block(arsenal, "string> Chosen")))
 
     used, warnings = set(), []
 
@@ -226,27 +221,17 @@ def collect():
         return new, [old, new]
 
     on_ships = {**ship_rules(), **{key: True for key in notes["on_ships"]}}
-    closed = closed_airbases(data["aircraft"], notes["aircraft_to_come"])
-    for a in data["aircraft"]:
-        if a["key"] in notes["aircraft_to_come"]:
-            sys.exit(f"{a['key']} is in the game's report now: take it out of aircraft_to_come in notes.json.")
-    wanted = set(re.findall(r'\["(\w+)"\] = "', block(read(BALANCE / "ReadyJobs.cs"), "string> Wanted")))
-    unplanned = [a["name"] for a in data["aircraft"] if a["key"] not in wanted and any(items for _, _, items in a["stations"])]
-    if unplanned:
-        sys.exit(f"No ready-made loadouts for {', '.join(unplanned)}: add a line to Wanted in src/modpack-balance/ReadyJobs.cs.")
+    closed = closed_airbases(data["aircraft"], planes)
     # A real weapon that one aircraft's mod brings in a version of its own, with another reach and price. The game's report
     # lists each name once, so notes.json has the numbers of both.
     versions = notes["own_versions"]
     aircraft, carriers = [], {}
     for a in data["aircraft"]:
         key = a["key"]
-        group, mod, ai = notes["aircraft"].get(key, ["Other", None, "common"])
-        if mod is None:
-            warnings.append(f"{a['name']} ({key}) has no line under \"aircraft\" in notes.json")
-        price, price_change = tune("AircraftPrice", key, a.get("price"))
-        rank, rank_change = tune("AircraftRank", key, a.get("rank"))
-        rcs, rcs_change = tune("RadarCrossSection", key, a.get("rcs"))
-        tier, nations = rules.get(key, ("Unsorted", ["All"]))
+        plane = planes[key]
+        price, price_change = tune("price", key, a.get("price"))
+        rank, rank_change = tune("rank", key, a.get("rank"))
+        rcs, rcs_change = tune("radar_size", key, a.get("rcs"))
         changed = {n: c for n, c in (("price", price_change), ("rank", rank_change), ("rcs", rcs_change)) if c}
         stations = []
         for name, offered, items in a["stations"]:
@@ -255,11 +240,12 @@ def collect():
             for weapon, _ in items:
                 carriers.setdefault(weapon, {}).setdefault(key, []).append(name)
         ready = [[*job[:2], [[versions.get(weapon, {}).get(key, {}).get("name", weapon), *rest] for weapon, *rest in job[2]], *job[3:]] for job in a.get("ready") or []] or None
-        aircraft.append({"key": key, "name": a["name"], "group": group, "mod": mod, "ai": ai, "tier": tier, "nations": nations, "home": homes.get(key, guesses.get(key)),
-                         "home_guessed": key in guesses or None,
+        aircraft.append({"key": key, "name": a["name"], "group": plane["group"], "mod": plane["mod"], "ai": plane["ai"], "tier": plane["tier"],
+                         "nations": nations_text(plane["weapons_of"]), "home": plane["nation"] if plane["nation"] != "none" else None,
+                         "home_guessed": plane.get("nation_guessed"),
                          "price": price, "rank": rank, "rcs": rcs, "speed": a.get("speed"), "g": a.get("g"), "radar": a.get("radar"),
                          "hp": a.get("hp"), "armour": a.get("armour"), "flares": a.get("flares"), "changed": changed,
-                         "why": why.get(key), "drones": notes["drones"].get(key), "note": notes["aircraft_note"].get(key), "chosen": key in chosen, "ready": ready, "stations": stations,
+                         "why": plane.get("why"), "drones": plane.get("drones"), "note": plane.get("note"), "chosen": "carries" in plane, "ready": ready, "stations": stations,
                          "ships": None if key in notes["ships_unknown"] else on_ships.get(key, False), "closed": closed.get(key),
                          "lost": on_ships.get(key) is False or None})
 
@@ -355,14 +341,7 @@ def fact_row(key, fields):
 
 def facts(data):
     """GuideFacts.cs. The game itself knows the numbers as they are now, so only the ones before our changes are in it."""
-    notes, table = json.loads(read(HERE / "notes.json")), read(BALANCE / "BalanceTable.cs")
     planes = {a["key"]: a for a in data["aircraft"]}
-    tuned = {field: changes(table, name) for field, name in (("price", "AircraftPrice"), ("rank", "AircraftRank"), ("rcs", "RadarCrossSection"))}
-    for key, mod in notes["aircraft_without_stats"].items():
-        if key in planes:
-            sys.exit(f"{key} has stats now: take it out of aircraft_without_stats in notes.json.")
-        planes[key] = {"mod": mod, "why": notes["why"].get(key),
-                       "changed": {field: [rows[key][2], rows[key][1]] for field, rows in tuned.items() if key in rows}}
     rows = []
     for key, plane in sorted(planes.items()):
         name, author = data["mods"][plane["mod"]][:2] if plane["mod"] else ("", "")

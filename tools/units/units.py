@@ -1,0 +1,169 @@
+"""Reads the records in units/ and says what is wrong with them. Everything that wants a fact about a unit starts here:
+
+    import units
+    records = units.load()            # {"aircraft": {key: record}}, or exits with a list of the problems
+
+units/README.md explains the fields for people who add a unit.
+"""
+import json
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+FOLDER = ROOT / "units"
+GUIDE = ROOT / "tools" / "pack-guide"
+
+NATIONS = {"US", "Europe", "Russia", "China", "Japan",  # real ones
+           "Boscali", "Primeva",  # the game's
+           "Belka", "Osea", "Erusea", "Estovakia", "Leasath", "Usea",  # Ace Combat's
+           "Pacific Federation",  # Project Wingman's
+           "none"}
+WEAPON_NATIONS = {"NATO", "US", "France", "Europe", "Israel", "Japan", "Russia", "China", "Iran", "Any"}
+TIERS = {"Fodder", "Workhorse", "Advanced", "Elite", "Bomber", "Ace"}
+GROUPS = {"Fighters", "Superplanes", "Attack and trainers", "Bombers", "Drones", "Superheavies", "Helicopters", "Support"}
+AI = {"common", "rare", "ace", "carried", "never"}
+
+
+# A field's rule takes its value and returns what is wrong with it, or None.
+
+def text(value):
+    return None if isinstance(value, str) and value.strip() == value != "" else "must be a text without spaces around it"
+
+
+def shown_name(value):
+    """Modpack Balance's settings file uses it as the name of a setting, which can't hold these characters."""
+    return text(value) or ("must not contain any of = \\ \" ' [ ]" if re.search(r"[=\\\"'\[\]]", value) else None)
+
+
+def flag(value):
+    return None if value is True else "can only be true: leave it out otherwise"
+
+
+def no(value):
+    return None if value is False else "can only be false: leave it out otherwise"
+
+
+def one_of(allowed):
+    return lambda value: None if isinstance(value, str) and value in allowed else f"must be one of: {', '.join(sorted(allowed))}"
+
+
+def texts(value):
+    if not isinstance(value, list) or not value:
+        return "must be a list of texts"
+    if len(set(map(str, value))) != len(value):
+        return "names something twice"
+    return next(filter(None, map(text, value)), None)
+
+
+def some_of(allowed):
+    return lambda value: texts(value) or next(filter(None, map(one_of(allowed), value)), None)
+
+
+def weapons(value):
+    """Modpack Balance joins them with commas."""
+    return texts(value) or ("a weapon's name can't contain a comma" if any("," in name for name in value) else None)
+
+
+def jobs(value):
+    return texts(value) or ("one job per text, without a semicolon" if any(";" in job for job in value) else None)
+
+
+def table_of(rule):
+    def check(value):
+        if not isinstance(value, dict) or not value:
+            return "must be a table"
+        return next((f"{key} {problem}" for key, entry in value.items() if (problem := rule(entry))), None)
+    return check
+
+
+def changed(value):
+    """A number we changed: ours, the author's and, if a published version had another one, that."""
+    if not isinstance(value, dict) or not {"ours", "author"} <= set(value) <= {"ours", "author", "earlier"}:
+        return "must be { ours = ..., author = ... }, and may have earlier = ..."
+    if any(isinstance(number, bool) or not isinstance(number, (int, float)) or number < 0 for number in value.values()):
+        return "must hold numbers from 0 up"
+    if value["ours"] == value["author"]:
+        return "is the author's own number: leave it out"
+    return "has the same number as ours and earlier" if value["ours"] == value.get("earlier") else None
+
+
+def rank(value):
+    return changed(value) or (None if all(isinstance(number, int) and number <= 7 for number in value.values()) else "must hold whole ranks from 0 to 7")
+
+
+def rule_earlier(value):
+    if not isinstance(value, dict) or set(value) != {"tier", "weapons_of"}:
+        return "must be { tier = ..., weapons_of = [...] }"
+    return one_of(TIERS)(value["tier"]) or some_of(WEAPON_NATIONS)(value["weapons_of"])
+
+
+AIRCRAFT = {
+    "name": shown_name, "rename": flag, "code": text, "mod": text,
+    "kind": one_of({"submarine", "weapon", "hidden"}),
+    "group": one_of(GROUPS), "ai": one_of(AI),
+    "nation": one_of(NATIONS), "nation_guessed": flag,
+    "tier": one_of(TIERS), "weapons_of": some_of(WEAPON_NATIONS), "rule_earlier": rule_earlier,
+    "loadouts": jobs, "heavy": flag, "prefers_real_weapons": flag, "own_weapons": table_of(text),
+    "price": changed, "rank": rank, "radar_size": changed,
+    "carries": weapons, "carries_added": weapons, "never_carries": texts, "not_on_station": table_of(texts),
+    "no_nuclear": flag, "ignore_author_loadouts": flag, "own_racks": text,
+    "borrowed_skins": flag, "skin_names": texts,
+    "why": text, "note": text, "drones": text, "in_guide": no,
+}
+# What a record can't do without, by its kind. None is an ordinary aircraft, which players find in the hangar.
+AIRCRAFT_NEEDS = {
+    None: {"name", "mod", "group", "ai", "nation", "tier", "weapons_of", "loadouts"},
+    "submarine": {"name", "mod", "nation", "weapons_of"},
+    "weapon": {"name", "mod"},
+    "hidden": {"name", "mod"},
+}
+
+
+def problems_of(record, fields, needs):
+    """What is wrong with one record by itself."""
+    for field in sorted(needs - set(record)):
+        yield f"{field} is missing"
+    for field, value in record.items():
+        if field not in fields:
+            yield f"{field} is not a field that units.py knows"
+        elif problem := fields[field](value):
+            yield f"{field} {problem}"
+    if "carries_added" in record and "carries" not in record:
+        yield "carries_added needs carries"
+    if "code" in record and "rename" in record and not str(record["name"]).startswith(str(record["code"])):
+        yield "code must be the start of the name"
+
+
+def problems(aircraft, mods, reported):
+    """Everything wrong with the records. mods are the known mods, reported is {key: name} from the game's last report."""
+    found = []
+    for key, record in aircraft.items():
+        kind = record.get("kind")
+        needs = AIRCRAFT_NEEDS.get(kind, set()) if isinstance(kind, (str, type(None))) else set()
+        found += [f"aircraft, {key}: {problem}" for problem in problems_of(record, AIRCRAFT, needs)]
+        if "mod" in record and record["mod"] not in mods and "in_guide" not in record:
+            found.append(f"aircraft, {key}: mod {record['mod']} is not under \"mods\" in tools/pack-guide/notes.json")
+        if key in reported and record.get("name") != reported[key]:
+            found.append(f"aircraft, {key}: the game shows it as {reported[key]}, the record says {record.get('name')}")
+    by_name = {}
+    for key, record in aircraft.items():
+        by_name.setdefault(record.get("name"), []).append(key)
+    found += [f"aircraft: {' and '.join(keys)} have the same name, {name}" for name, keys in by_name.items() if name and len(keys) > 1]
+    found += [f"aircraft, {key} ({name}): the game has it, but it has no record in units/aircraft.toml"
+              for key, name in reported.items() if key not in aircraft]
+    return found
+
+
+def load():
+    """The checked records. Exits with every problem at once if there are any."""
+    try:
+        aircraft = tomllib.loads((FOLDER / "aircraft.toml").read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as error:
+        sys.exit(f"units/aircraft.toml can't be read: {error}")
+    mods = json.loads((GUIDE / "notes.json").read_text(encoding="utf-8"))["mods"]
+    reported = {unit["key"]: unit["name"] for unit in json.loads((GUIDE / "pack-data.json").read_text(encoding="utf-8"))["aircraft"]}
+    if found := problems(aircraft, mods, reported):
+        sys.exit("The records in units/ have problems:\n  " + "\n  ".join(found))
+    return {"aircraft": aircraft}

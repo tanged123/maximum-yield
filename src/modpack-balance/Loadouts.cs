@@ -128,14 +128,14 @@ namespace ModpackBalance
                 foreach (WeaponMount mount in options.Where(F35Bays.TooBig)) verdict.Hidden[mount] = "too big for the bay";
 
             // Also what the aircraft's own loadouts put there: the whole load is the trouble, not one weapon.
-            if (settings.LimitByTier && Arsenal.Overloaded.TryGetValue(key, out var overloaded))
+            if (settings.LimitByTier && UnitTables.Overloaded.TryGetValue(key, out var overloaded))
                 foreach (HashSet<string> weapons in overloaded.Where(part => station.name != null && station.name.StartsWith(part.Station, StringComparison.Ordinal)).Select(part => part.Weapons))
                     foreach (WeaponMount mount in options.Where(mount => mount.info != null && Names(mount).Any(weapons.Contains) && !Names(mount).Any(settings.AlwaysAllow.Contains)))
                         verdict.Hidden[mount] = "too much for this aircraft";
 
             if (settings.HideDuplicates) HideOldRacks(verdict, options);
             if (settings.BastionRacks && key == BastionRacks.Bastion) HideReplaced(verdict, options);
-            if (settings.HideDuplicates && Arsenal.OwnRacks.TryGetValue(key, out string ownRacks)) HideOtherRacks(verdict, options, ownRacks);
+            if (settings.HideDuplicates && UnitTables.OwnRacks.TryGetValue(key, out string ownRacks)) HideOtherRacks(verdict, options, ownRacks);
             if (settings.HideDuplicates) HideDuplicates(verdict, options, own);
             if (settings.LimitQuantities && key.Length > 0) HideSpareQuantities(verdict, options, own, key, limited && rule.Tier >= Tier.Bomber);
             return verdict;
@@ -214,7 +214,7 @@ namespace ModpackBalance
         /// </summary>
         private static void HideSpareQuantities(Verdict verdict, WeaponMount[] options, HashSet<WeaponMount> own, string aircraft, bool nuclearCarrier)
         {
-            bool vanillaAircraft = Arsenal.VanillaAircraft.Contains(aircraft);
+            bool vanillaAircraft = UnitTables.VanillaAircraft.Contains(aircraft);
             var weapons = options.Where(mount => !verdict.Hidden.ContainsKey(mount) && mount.info != null && IsMissileOrBomb(mount.info))
                 .GroupBy(mount => BaseName(mount.mountName), StringComparer.OrdinalIgnoreCase)
                 .Select(group => new { vanilla = group.All(IsVanilla), racks = group.OrderBy(mount => mount.ammo).ToArray() })
@@ -264,8 +264,8 @@ namespace ModpackBalance
             if (settings.HideDuplicates && !own && names.Append(mount.jsonKey ?? "").Any(Arsenal.SameAs.ContainsKey)) return Duplicate;
             if (settings.LimitByTier && !own && names.Any(name => Arsenal.OnlyOn.TryGetValue(name, out HashSet<string> carriers) && !carriers.Contains(aircraft))) return names.Any(Arsenal.HighEnd.Contains) ? "only where a single one fits" : "only for submarine and ship hunters";
             if (settings.LimitByTier && tier != Tier.Ace && IsMadeForAnother(names, aircraft)) return "made for another aircraft";
-            if (settings.LimitByTier && Arsenal.NoNuclear.Contains(aircraft) && IsNuclear(info)) return Nuclear;
-            if (settings.LimitByTier && !own && Arsenal.Unfit.TryGetValue(aircraft, out HashSet<string> unfit) && names.Any(unfit.Contains)) return "not for this jet";
+            if (settings.LimitByTier && UnitTables.NoNuclear.Contains(aircraft) && IsNuclear(info)) return Nuclear;
+            if (settings.LimitByTier && !own && UnitTables.Unfit.TryGetValue(aircraft, out HashSet<string> unfit) && names.Any(unfit.Contains)) return "not for this jet";
             if (!IsMissileOrBomb(info)) return null;
             if (settings.LimitByTier && tier != Tier.Ace && names.Any(Arsenal.AceOnly.Contains)) return "for aces only";
             if (IsVanilla(mount)) return null;
@@ -349,7 +349,7 @@ namespace ModpackBalance
         {
             var own = new HashSet<WeaponMount>();
             AircraftParameters parameters = aircraft != null ? aircraft.aircraftParameters : null;
-            if (parameters == null || settings.LimitByTier && Arsenal.OwnLoadoutsIgnored.Contains(aircraft.jsonKey ?? "")) return own;
+            if (parameters == null || settings.LimitByTier && UnitTables.OwnLoadoutsIgnored.Contains(aircraft.jsonKey ?? "")) return own;
             var loadouts = new List<NuclearOption.SavedMission.Loadout> { ReadyLoadouts.OwnDefault(parameters) };
             if (parameters.StandardLoadouts != null) loadouts.AddRange(parameters.StandardLoadouts.Where(standard => standard != null).Select(standard => standard.loadout));
             foreach (NuclearOption.SavedMission.Loadout loadout in loadouts.Where(loadout => loadout != null))

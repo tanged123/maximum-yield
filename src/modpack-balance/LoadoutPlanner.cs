@@ -76,7 +76,7 @@ namespace ModpackBalance
             /// <summary>A real aircraft takes real weapons first, any other one the game's own.</summary>
             internal bool Real;
 
-            /// <summary>Weapons that its own mod brings along, by kind. They come before all others: <see cref="ReadyJobs.Own"/>.</summary>
+            /// <summary>Weapons that its own mod brings along, by kind. They come before all others: <see cref="UnitTables.Own"/>.</summary>
             internal Dictionary<string, string[]> Own = new Dictionary<string, string[]>();
 
             /// <summary>In kilograms: how much the stores may weigh with the usual fuel. 0 if unknown.</summary>
@@ -180,7 +180,7 @@ namespace ModpackBalance
         };
 
         /// <summary>
-        /// The kinds of weapon that the name of a loadout promises. They, and those that <see cref="ReadyJobs.Wanted"/> names
+        /// The kinds of weapon that the name of a loadout promises. They, and those that <see cref="UnitTables.Wanted"/> names
         /// for the job, make up at least half of its weapons, by weight or by number. Jobs that are missing here promise no
         /// kind of weapon, or a mix. tools/pack-guide/read_units.py reads this table to check the loadouts that the game reports.
         /// </summary>
@@ -199,8 +199,8 @@ namespace ModpackBalance
         };
 
         private static readonly HashSet<string> Weapons = new HashSet<string>(
-            Kinds.Values.SelectMany(kind => kind.Real.Concat(kind.Own)).Concat(ReadyJobs.Wanted.Values.SelectMany(Named))
-                .Concat(ReadyJobs.Own.Values.SelectMany(line => OwnOf(line).Values).SelectMany(names => names)), StringComparer.OrdinalIgnoreCase);
+            Kinds.Values.SelectMany(kind => kind.Real.Concat(kind.Own)).Concat(UnitTables.Wanted.Values.SelectMany(Named))
+                .Concat(UnitTables.Own.Values.SelectMany(line => OwnOf(line).Values).SelectMany(names => names)), StringComparer.OrdinalIgnoreCase);
 
         /// <summary>Whether a ready-made loadout can ask for a weapon or rack of this name.</summary>
         internal static bool Knows(string name) => Weapons.Contains(Plain(name));
@@ -208,14 +208,14 @@ namespace ModpackBalance
         /// <summary>Without a quantity in brackets: "MK 54 MAKO (x1)" and "Arclight EML (24 rounds)".</summary>
         private static string Plain(string name) => Quantity.Replace(name, "");
 
-        /// <summary>The weapons that a line of <see cref="ReadyJobs.Wanted"/> names.</summary>
+        /// <summary>The weapons that a line of <see cref="UnitTables.Wanted"/> names.</summary>
         internal static IEnumerable<string> Named(string wanted)
         {
             return wanted.Split(';').Where(job => job.Contains(':')).SelectMany(job => Names(job.Substring(job.IndexOf(':') + 1)))
                 .SelectMany(Parts).Where(name => !name.StartsWith("@", StringComparison.Ordinal));
         }
 
-        /// <summary>Reads a line of <see cref="ReadyJobs.Own"/>, such as "Short: AAM-I; Long: Darkfire/AAM-I".</summary>
+        /// <summary>Reads a line of <see cref="UnitTables.Own"/>, such as "Short: AAM-I; Long: Darkfire/AAM-I".</summary>
         internal static Dictionary<string, string[]> OwnOf(string line)
         {
             return line.Split(';').Select(part => part.Split(':')).ToDictionary(part => part[0].Trim(), part => Parts(part[1].Trim()).ToArray());
@@ -242,7 +242,7 @@ namespace ModpackBalance
             }
         }
 
-        /// <summary>How much better a weapon that <see cref="ReadyJobs.Wanted"/> names, or that the aircraft's mod brings along, is than one of a kind.</summary>
+        /// <summary>How much better a weapon that <see cref="UnitTables.Wanted"/> names, or that the aircraft's mod brings along, is than one of a kind.</summary>
         private const float NamedWorth = 10f;
 
         /// <summary>Such a weapon also counts as much as this many kilograms when bays compete.</summary>
@@ -254,7 +254,7 @@ namespace ModpackBalance
         /// <summary>The same for a bomber or other big aircraft: a bay full of cruise missiles alone costs 45M.</summary>
         private const float CostMostHeavy = 100f;
 
-        /// <summary>What an aircraft flies that is not in <see cref="ReadyJobs.Wanted"/>, such as a new mod's.</summary>
+        /// <summary>What an aircraft flies that is not in <see cref="UnitTables.Wanted"/>, such as a new mod's.</summary>
         internal static string Usual(float antiAir, float antiSurface)
         {
             if (antiAir > antiSurface * 1.5f) return "Air to air; Multirole; Strike";

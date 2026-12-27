@@ -10,7 +10,7 @@ not change NO Aces High's own file.
 | 2 | Advanced and elite jets: FS-20, F-15EX, F-15E, Su-34, Su-35S, MiG-31B, KR-44, FS-3, Su-57, KR-67, F-22E, YF-23, F-35A, J-20, FS-41, Shinden II, J-36 | At most 12 of the best missiles below 5 million each |
 | 3 | Superplanes: CFA-44, XFA-27, ADF-01, ADFX-02, X-02S, XFA-33B, ADA-01B, ADF-11F | The leader has its jet's super weapons (lasers, railguns, ADMM, MSTM, the ADF-11F's Weapon UAVs). Everyone has up to 16 missiles, AAM-I and Darkfire included. |
 
-Nuclear weapons and UAV-45 drones are never picked. The jet tiers follow Modpack Balance (`Arsenal.cs`), and the
+Nuclear weapons and UAV-45 drones are never picked. The jet tiers follow Modpack Balance (`tier` in `units/aircraft.toml`), and the
 weapons are the ones that the hangar would offer, so its limits hold here as well.
 
 ## Which tier comes when

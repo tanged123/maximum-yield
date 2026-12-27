@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Breaks a good record in every way that has to be noticed, and checks what the tables make of a small one."""
+import copy
+import unittest
+
+import build
+import units
+
+GOOD = {
+    "name": "F-1 Example", "mod": "example", "group": "Fighters", "ai": "common", "nation": "US",
+    "tier": "Workhorse", "weapons_of": ["US", "NATO"], "loadouts": ["Air to air", "Strike: GBU-12"],
+}
+
+
+def found(record, key="Example1", mods=("example",), reported=None):
+    return units.problems({key: record}, mods, reported or {})
+
+
+class Records(unittest.TestCase):
+    def broken(self, says, **fields):
+        """One change to the good record gives exactly one problem, which names the unit."""
+        problems = found({**GOOD, **fields})
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("Example1", problems[0])
+        self.assertIn(says, problems[0])
+
+    def test_the_packs_own_records_are_complete(self):
+        self.assertGreater(len(units.load()["aircraft"]), 100)
+
+    def test_a_good_record_has_no_problems(self):
+        self.assertEqual(found(GOOD), [])
+
+    def test_each_needed_field_is_missed(self):
+        for field in units.AIRCRAFT_NEEDS[None]:
+            record = {name: value for name, value in GOOD.items() if name != field}
+            self.assertEqual(found(record), [f"aircraft, Example1: {field} is missing"])
+
+    def test_every_problem_is_listed_at_once(self):
+        self.assertEqual(len(found({"name": "F-1 Example", "mod": "example"})), len(units.AIRCRAFT_NEEDS[None]) - 2)
+
+    def test_a_hidden_variant_needs_only_name_and_mod(self):
+        self.assertEqual(found({"name": "F-1 Example", "mod": "example", "kind": "hidden"}), [])
+
+    def test_misspelt_fields_and_values(self):
+        self.broken("not a field", nashion="US")
+        self.broken("must be one of", nation="Atlantis")
+        self.broken("must be one of", tier="Legendary")
+        self.broken("must be one of", ai="sometimes")
+        self.broken("must be one of", weapons_of=["US", "Atlantis"])
+        self.broken("twice", weapons_of=["US", "US"])
+        self.broken("not under \"mods\"", mod="unknown")
+
+    def test_an_unknown_kind(self):
+        problems = found({**GOOD, "kind": "zeppelin"})
+        self.assertTrue(any("kind must be one of" in problem for problem in problems), problems)
+
+    def test_texts_that_would_break_a_list(self):
+        self.broken("comma", carries=["AIM-9X, AIM-120"])
+        self.broken("semicolon", loadouts=["Strike; Bombing"])
+        self.broken("spaces around", note=" a note")
+        self.broken("must not contain", name="F-1 [Example]")
+
+    def test_numbers(self):
+        self.broken("ours", price={"ours": 10})
+        self.broken("author's own", price={"ours": 10, "author": 10})
+        self.broken("numbers from 0", price={"ours": -1, "author": 10})
+        self.broken("earlier", price={"ours": 10, "author": 20, "earlier": 10})
+        self.broken("whole ranks", rank={"ours": 8, "author": 5})
+
+    def test_flags_are_left_out_when_they_do_not_apply(self):
+        self.broken("leave it out", heavy=False)
+        self.broken("leave it out", in_guide=True)
+
+    def test_the_game_has_an_aircraft_without_a_record(self):
+        problems = found(GOOD, reported={"Example2": "F-2 Forgotten"})
+        self.assertEqual(problems, ["aircraft, Example2 (F-2 Forgotten): the game has it, but it has no record in units/aircraft.toml"])
+
+    def test_the_game_shows_another_name(self):
+        self.assertIn("the game shows it as F-1A Example", found(GOOD, reported={"Example1": "F-1A Example"})[0])
+
+    def test_two_aircraft_with_one_name(self):
+        problems = units.problems({"Example1": GOOD, "Example2": copy.deepcopy(GOOD)}, ["example"], {})
+        self.assertEqual(problems, ["aircraft: Example1 and Example2 have the same name, F-1 Example"])
+
+
+class Tables(unittest.TestCase):
+    def test_a_record_reaches_the_plugin(self):
+        code = build.modpack_balance({"aircraft": {"Example1": {**GOOD, "price": {"ours": 40, "author": 90.5}, "heavy": True}}})
+        for row in ('new Change("Example1", "F-1 Example", 40f, 90.5f),',
+                    'new AircraftRule("Example1", "F-1 Example", Tier.Workhorse, "US, NATO"),',
+                    '["Example1"] = "US",',
+                    '["Example1"] = "Air to air; Strike: GBU-12",'):
+            self.assertIn(row, code)
+
+    def test_a_hidden_variant_gets_no_rule(self):
+        self.assertNotIn("AircraftRule(", code := build.modpack_balance({"aircraft": {"Example1": {"name": "F-1", "mod": "example", "kind": "hidden"}}}), code)
+
+
+if __name__ == "__main__":
+    unittest.main()

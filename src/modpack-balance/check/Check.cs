@@ -158,12 +158,12 @@ static class Check
         // One of every unit in the table, as its author ships it, plus vanilla ones that must stay the same.
         AircraftDefinition ifrit = Aircraft("Multirole1", 126f, 4);
         ifrit.radarSize = 0.0015f;
-        foreach (string key in BalanceTable.RadarCrossSection.Concat(BalanceTable.AircraftPrice).Concat(BalanceTable.AircraftRank).Select(c => c.Key).Distinct())
+        foreach (string key in UnitTables.RadarCrossSection.Concat(UnitTables.AircraftPrice).Concat(UnitTables.AircraftRank).Select(c => c.Key).Distinct())
         {
             AircraftDefinition made = key == "Eroge_J36_Yulong" ? Aircraft(key, 126f, 4, ifrit.aircraftParameters) : Aircraft(key, 50f, 0);
-            foreach (Change c in BalanceTable.RadarCrossSection.Where(c => c.Key == key)) made.radarSize = c.Shipped;
-            foreach (Change c in BalanceTable.AircraftPrice.Where(c => c.Key == key)) made.value = c.Shipped;
-            if (key != "Eroge_J36_Yulong") foreach (Change c in BalanceTable.AircraftRank.Where(c => c.Key == key)) made.aircraftParameters.rankRequired = (int)c.Shipped;
+            foreach (Change c in UnitTables.RadarCrossSection.Where(c => c.Key == key)) made.radarSize = c.Shipped;
+            foreach (Change c in UnitTables.AircraftPrice.Where(c => c.Key == key)) made.value = c.Shipped;
+            if (key != "Eroge_J36_Yulong") foreach (Change c in UnitTables.AircraftRank.Where(c => c.Key == key)) made.aircraftParameters.rankRequired = (int)c.Shipped;
         }
         foreach (Change c in BalanceTable.WeaponPrice)
         {
@@ -241,9 +241,9 @@ static class Check
         MethodInfo listLoaded = AccessTools.Method(typeof(Plugin), "ListLoaded");
         listLoaded.Invoke(null, new object[] { book });
 
-        foreach (Change c in BalanceTable.RadarCrossSection) Same(c.Name + " RCS", Rcs(c.Key), c.Value);
-        foreach (Change c in BalanceTable.AircraftPrice) Same(c.Name + " price", Get(c.Key).value, c.Value);
-        foreach (Change c in BalanceTable.AircraftRank) Same(c.Name + " rank", (float)Get(c.Key).aircraftParameters.rankRequired, c.Value);
+        foreach (Change c in UnitTables.RadarCrossSection) Same(c.Name + " RCS", Rcs(c.Key), c.Value);
+        foreach (Change c in UnitTables.AircraftPrice) Same(c.Name + " price", Get(c.Key).value, c.Value);
+        foreach (Change c in UnitTables.AircraftRank) Same(c.Name + " rank", (float)Get(c.Key).aircraftParameters.rankRequired, c.Value);
         foreach (Change c in BalanceTable.WeaponPrice)
         {
             Same(c.Name + " price", book.missiles.First(m => m.jsonKey == c.Key).value, c.Value);
@@ -435,10 +435,6 @@ static class Check
         Same("Home, Nosferatu", HangarInfo.Of("CFA44_Nosferatu")[2], "Estovakia");
         Same("Home, FS-12, guessed", HangarInfo.Of("Fighter1")[2], "Boscali");
         Same("Home, UFO", HangarInfo.Of("UFO")[2], "");
-        string[] known = Arsenal.Aircraft.Select(rule => rule.Key).Concat(Arsenal.AiOnly.Keys).ToArray();
-        string[] listed = HomeNations.Of.Keys.Concat(HomeNations.Guessed.Keys).Concat(HomeNations.Nobody).ToArray();
-        foreach (string key in known) Same(key + " in the nation lists", listed.Count(other => other == key), 1);
-        Same("Nations of unknown aircraft", string.Join(" ", listed.Except(known)), "");
     }
 
     static RadarParams Radar(ARHSeeker seeker) => (RadarParams)AccessTools.Field(typeof(ARHSeeker), "radarParameters").GetValue(seeker);
@@ -737,12 +733,12 @@ static class Check
         AccessTools.Property(typeof(GameManager), "gameState").SetValue(null, GameState.Menu);
 
         foreach (string name in Arsenal.Origin.Keys.Concat(Arsenal.AceOnly)) Same(name + " is also in the vanilla list", Arsenal.Vanilla.Contains(name), false);
-        foreach (string name in Arsenal.Chosen.Values.Concat(Arsenal.ChosenAdded.Values).SelectMany(list => list.Split(',')).Concat(Arsenal.Outdated)
+        foreach (string name in UnitTables.Chosen.Values.Concat(UnitTables.ChosenAdded.Values).SelectMany(list => list.Split(',')).Concat(Arsenal.Outdated)
                      .Concat(Arsenal.SameAs.Values).Select(name => name.Trim()).Except(Arsenal.HighEnd)
                      .Except(new[] { "AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR" })) // fictional, for the fictional bombers
             Same(name + " is a known real weapon", Arsenal.Origin.ContainsKey(name), true);
-        foreach (string aircraft in Arsenal.Chosen.Keys.Concat(Arsenal.VanillaAircraft).Concat(Arsenal.OnlyOn.Values.SelectMany(keys => keys))) Same(aircraft + " has a rule", Arsenal.Aircraft.Any(rule => rule.Key == aircraft), true);
-        foreach (AircraftRule rule in Arsenal.Aircraft) Same(rule.Name + " rule", LoadoutRule.TryParse(rule.Text, out _), true);
+        foreach (string aircraft in UnitTables.Chosen.Keys.Concat(UnitTables.VanillaAircraft).Concat(Arsenal.OnlyOn.Values.SelectMany(keys => keys))) Same(aircraft + " has a rule", UnitTables.Aircraft.Any(rule => rule.Key == aircraft), true);
+        foreach (AircraftRule rule in UnitTables.Aircraft) Same(rule.Name + " rule", LoadoutRule.TryParse(rule.Text, out _), true);
         foreach (string bad in new[] { "", "Elite", "Elite; Mars", "99; US", "Elite; None", "Elite; 4096" }) Same("Rule " + bad, LoadoutRule.TryParse(bad, out _), false);
 
         // The worst station seen: 800 options.
@@ -865,7 +861,7 @@ static class Check
         Same("Real missile on a bare wing", $"{seated.x:0.00} {seated.y:0.00} {seated.z:0.00}", "0.01 -0.14 0.10");
         Same("New keys", WeaponGaps.Stores.Select(store => store.Key).Distinct().Count(), WeaponGaps.Stores.Length);
         foreach (string aircraft in WeaponGaps.Stores.Select(store => store.Aircraft).Concat(WeaponGaps.Shared.Select(gap => gap.Item1)).Concat(WeaponGaps.FirstLoadout.Keys))
-            Same("Gap on a known aircraft, " + aircraft, Arsenal.Aircraft.Any(rule => rule.Key == aircraft), true);
+            Same("Gap on a known aircraft, " + aircraft, UnitTables.Aircraft.Any(rule => rule.Key == aircraft), true);
 
         Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount>();
         book.IndexLookup = new List<INetworkDefinition>();
@@ -943,7 +939,7 @@ static class Check
         // The game's mission restrictions list aircraft by name, and two with one name break that list.
         Same("Names used twice", string.Join(", ", UnitNames.Names.GroupBy(name => name.Value).Where(same => same.Count() > 1).Select(same => same.Key)), "");
         Same("Names out of style", string.Join(", ", UnitNames.Names.Values.Where(name => name != name.Trim() || name.Contains("  ") || name.Contains("-class") || name.Contains(" class"))), "");
-        foreach (var code in UnitNames.Codes)
+        foreach (var code in UnitTables.Codes)
             if (UnitNames.Names.TryGetValue(code.Key, out string full)) Same("Code starts the name, " + full, (full + " ").StartsWith(code.Value + " "), true);
         Same("Old racks", Offered(Station("baanish_centurion", new WeaponMount[0], oldBombs, bombs, oldMissiles)), "- bombs baanish_centurion_agm99legacy_60");
 
@@ -986,8 +982,8 @@ static class Check
     static void ReadyChecks()
     {
         // No aircraft without a line, so that a new one can't be forgotten, and no line that asks for an unknown job.
-        foreach (AircraftRule rule in Arsenal.Aircraft) Same("Ready-made loadouts of " + rule.Name, ReadyJobs.Wanted.ContainsKey(rule.Key), true);
-        foreach (KeyValuePair<string, string> line in ReadyJobs.Wanted)
+        foreach (AircraftRule rule in UnitTables.Aircraft) Same("Ready-made loadouts of " + rule.Name, UnitTables.Wanted.ContainsKey(rule.Key), true);
+        foreach (KeyValuePair<string, string> line in UnitTables.Wanted)
         {
             string[] jobs = line.Value.Split(';').Select(job => job.Split(':')[0].Trim()).ToArray();
             Same("Jobs of " + line.Key, jobs.All(LoadoutPlanner.JobNames.Contains) && jobs.Distinct().Count() == jobs.Length && jobs.Length <= 6, true);
@@ -1067,9 +1063,9 @@ static class Check
             Stations = new[] { Place("Inner Wing Pylons", 2, new int[0], many, scythes, special, dart), Place("Outer Wing Pylons", 2, new int[0], short1, dart), Place("Side Rails", 2, new int[0], short1) }
         };
         Same("Own weapons", Planned(super, "Long range; Air to air"), "Long range: Darkfire x1, AAM-I x1, MMR-S3 x1; Air to air: AAM-I x1, AAM-I x1, MMR-S3 x1");
-        foreach (var line in ReadyJobs.Own)
+        foreach (var line in UnitTables.Own)
         {
-            Same("Own weapons of " + line.Key, ReadyJobs.Wanted.ContainsKey(line.Key) && LoadoutPlanner.OwnOf(line.Value).Keys.All(LoadoutPlanner.Kinds.ContainsKey), true);
+            Same("Own weapons of " + line.Key, UnitTables.Wanted.ContainsKey(line.Key) && LoadoutPlanner.OwnOf(line.Value).Keys.All(LoadoutPlanner.Kinds.ContainsKey), true);
             foreach (string name in LoadoutPlanner.OwnOf(line.Value).Values.SelectMany(names => names))
                 Same("Ready-made loadouts know " + name, LoadoutPlanner.Knows(name), true);
         }
@@ -1120,7 +1116,7 @@ static class Check
         foreach (var plane in new[] { ("CargoJet1", 280f, "Rapid Dragon x5"), ("Aryx_CargoPlane1", 185f, "Rapid Dragon x3"), ("jp_superheavy_ground_test", 380f, "Rapid Dragon x5"), ("C31F_Transport", 500f, "Rapid Dragon x5") })
         {
             var transport = new LoadoutPlanner.Craft { Price = plane.Item2, Heavy = true, Stations = new[] { Place("Cargo Bay", 1, new int[0], full, plane.Item2 < 200f ? Boxes(3) : Boxes(5), Boxes(2)) } };
-            Same("Rapid Dragon, " + plane.Item1, string.Join("; ", LoadoutPlanner.All(transport, ReadyJobs.Wanted[plane.Item1]).Where(plan => plan.Job == "Cruise missiles").Select(plan => string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Key)))), plane.Item3);
+            Same("Rapid Dragon, " + plane.Item1, string.Join("; ", LoadoutPlanner.All(transport, UnitTables.Wanted[plane.Item1]).Where(plan => plan.Job == "Cruise missiles").Select(plan => string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Key)))), plane.Item3);
         }
         // A dear radar makes room for cargo, but stays for other jobs.
         var dish = Store("Radar_CJ1", 1, 45f, 18600f, LoadoutPlanner.Sort.Radar);
@@ -1128,13 +1124,13 @@ static class Check
         Same("No radar beside the pallets", Planned(freighter, "Cruise missiles: Rapid Dragon"), "Cruise missiles: Rapid Dragon x5, laser_CargoJet1 x1, -");
         Same("The radar stays for AWACS", Planned(freighter, "AWACS").Contains("Radar_CJ1"), true);
         var bare = new LoadoutPlanner.Craft { Price = 280f, Heavy = true, Stations = new[] { Place("Cargo Bay", 1, new int[0], full) } };
-        Same("No Rapid Dragon, no such loadout", LoadoutPlanner.All(bare, ReadyJobs.Wanted["CargoJet1"]).Count(plan => plan.Job == "Cruise missiles"), 0);
+        Same("No Rapid Dragon, no such loadout", LoadoutPlanner.All(bare, UnitTables.Wanted["CargoJet1"]).Count(plan => plan.Job == "Cruise missiles"), 0);
 
         LoadoutPlanner.Option sparrow = Store("AIM-7M", 1, 0.395f, 231f), sidewinder = Store("AIM-9M", 1, 0.15f, 84f), napalm3 = Store("BLU-27/B Napalm", 3, 0.49f, 795f), napalm6 = Store("BLU-27/B Napalm", 6, 0.93f, 1620f),
             paveway = Store("GBU-12 Paveway II", 2, 0.21f, 454f), harm = Store("AGM-88C HARM", 1, 1.255f, 363f), iron = Store("PAB-250", 3, 0.045f, 750f), scythe1 = Store("AAM-29 Scythe", 1, 0.89f, 160f);
         var phantom = new LoadoutPlanner.Craft
         {
-            Price = 22f, Real = true, Payload = 10000f, Own = LoadoutPlanner.OwnOf(ReadyJobs.Own[Phantom.Key]),
+            Price = 22f, Real = true, Payload = 10000f, Own = LoadoutPlanner.OwnOf(UnitTables.Own[Phantom.Key]),
             Stations = new[]
             {
                 Place("Chin Bay (Vulcan / F-4G Jammer)", 1, new int[0], Store("20mm", 750, 0f, 200f, LoadoutPlanner.Sort.Gun), Store("AN/APR-38", 1, 2.5f, 260f, LoadoutPlanner.Sort.Hook)),
@@ -1143,9 +1139,9 @@ static class Check
                 Place("Heater Pylons", 4, new int[0], sidewinder), Place("Outer Wing Pylons", 2, new int[0], iron, napalm3, napalm6, paveway)
             }
         };
-        foreach (LoadoutPlanner.Plan plan in LoadoutPlanner.All(phantom, ReadyJobs.Wanted[Phantom.Key])) Console.WriteLine($"  F-4E {plan.Job}: {string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Weapon + " x" + rack.Rounds))}, {plan.Cost:0.0}M, {plan.Mass:0} kg");
+        foreach (LoadoutPlanner.Plan plan in LoadoutPlanner.All(phantom, UnitTables.Wanted[Phantom.Key])) Console.WriteLine($"  F-4E {plan.Job}: {string.Join(", ", plan.Racks.Select(rack => rack == null ? "-" : rack.Weapon + " x" + rack.Rounds))}, {plan.Cost:0.0}M, {plan.Mass:0} kg");
         Same("F-4E as in reality", Planned(phantom, "Air to air: AIM-7M"), "Air to air: 20mm x750, AIM-7M x1, AIM-7M x1, -, -, AIM-9M x1, -");
-        Same("F-4E loadouts", LoadoutPlanner.All(phantom, ReadyJobs.Wanted[Phantom.Key]).Count, 4);
+        Same("F-4E loadouts", LoadoutPlanner.All(phantom, UnitTables.Wanted[Phantom.Key]).Count, 4);
 
         // The Mk.1 has one weapon for each station, and both of its big ones belong in its first loadout. Never the nuclear bomb.
         var wingman = new LoadoutPlanner.Craft
@@ -1156,7 +1152,7 @@ static class Check
                 Place("BML Mount", 1, new int[0], Store("BML-U Burst Missile Launcher", 4, 10f, 1280f)), Place("STDM Mount", 2, new int[0], Store("EUFB (250kt)", 1, 28f, 400f), Store("RAM-45D", 1, 0.2f, 400f))
             }
         };
-        Same("Mk.1 loadout", Planned(wingman, ReadyJobs.Wanted["PWMK1"]), "Multirole: 27mm Cannon x540, Cordium Railgun x12, BML-U Burst Missile Launcher x4, RAM-45D x1");
+        Same("Mk.1 loadout", Planned(wingman, UnitTables.Wanted["PWMK1"]), "Multirole: 27mm Cannon x540, Cordium Railgun x12, BML-U Burst Missile Launcher x4, RAM-45D x1");
 
         // A fuel tank or tail hook is a rack without any weapon.
         var empty = New<WeaponMount>();

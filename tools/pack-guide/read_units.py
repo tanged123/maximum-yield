@@ -8,8 +8,9 @@
 The second file lists the weapons that each station offered. With it, the stations of every aircraft are read again and
 weapons that are new there are added. The last file holds the ready-made loadouts.
 
-A price, rank, radar signature or armour that BalanceTable.cs changes is left alone, because the game shows our value
-and pack-data.json holds the author's. Units that are new here are added, and need a line in notes.json.
+A price, rank, radar signature or armour that units/aircraft.toml or BalanceTable.cs changes is left alone, because the
+game shows our value and pack-data.json holds the author's. Units that are new here are added. An aircraft then needs a
+record in units/aircraft.toml, anything else a line in notes.json.
 """
 import json
 import re
@@ -17,11 +18,12 @@ import sys
 from pathlib import Path
 
 import build
+import units
 
 DATA = Path(__file__).resolve().parent / "pack-data.json"
 SECTIONS = {"aircraft": "aircraft", "weapon": "weapons", "ship": "ships", "vehicle": "vehicles"}
-TABLES = {("aircraft", "price"): "AircraftPrice", ("aircraft", "rank"): "AircraftRank", ("aircraft", "rcs"): "RadarCrossSection",
-          ("weapon", "price"): "WeaponPrice", ("ship", "price"): "ShipPrice", ("ship", "armour"): "ShipArmour",
+CHANGED = {"price": "price", "rank": "rank", "rcs": "radar_size"}  # the guide's name of an aircraft's number, and the record's
+TABLES = {("weapon", "price"): "WeaponPrice", ("ship", "price"): "ShipPrice", ("ship", "armour"): "ShipArmour",
           ("vehicle", "price"): "GroundPrice"}
 TEXT = {"armour", "code", "roles"}
 # The E-9's dish is a radar that hangs on a pylon, so the game's own number for the aircraft is only its nose radar.
@@ -30,11 +32,6 @@ TEXT = {"armour", "code", "roles"}
 KEEP = {("E9_Blackout", "radar"), ("R-27ER", "price"), ("R-27ER", "mass"), ("R-27ER", "range"),
         ("1000L Drop Tank", "range")}
 
-# Variants that the pack hides, so the guide leaves them out.
-HIDDEN = {"JP_FS20_A", "JP_FS20_AHS", "JP_FS20_CHS", "JP_FS20_T", "JP_FS20_NA", "JP_FS20_EX", "JP_FQ20_A", "JP_KR67_NGAD", "JP_KRB67_B",
-          "JP_KR67_U", "JP_KR67_Z", "JP_KR67_EKT", "JP_C75V", "JP_C75S", "JP_KC75T"}
-# The Mk.1's author asks not to spread it in public, so the guide has no page for it.
-HIDDEN.add("PWMK1")
 # A list the Bastion keeps for its own armament organizer. It repeats the weapons of its real stations.
 NOT_STATIONS = {"SHGT_ArmamentCatalog"}
 
@@ -55,7 +52,8 @@ UNIT_NAMES = {"Chin Laser 80kW": "Chin Laser Cannon", "QS-46 Vandal (AGM-48 x21)
 def tuned_units():
     """{(kind, field): keys and names of the units whose number we change}"""
     source = build.read(build.BALANCE / "BalanceTable.cs")
-    tuned = {}
+    planes = units.load()["aircraft"]
+    tuned = {("aircraft", ours): {key for key, plane in planes.items() if field in plane} for ours, field in CHANGED.items()}
     for field, table in TABLES.items():
         if table == "ShipArmour":
             tuned[field] = set(build.re.findall(r'new ShipChange\("([^"]+)"', source))
@@ -77,10 +75,11 @@ def parse(line):
 def merge(data, lines, tuned):
     """Updates data in place and returns the names of new units."""
     index = {kind: {u["name"] if kind == "weapon" else u["key"]: u for u in data[section]} for kind, section in SECTIONS.items()}
+    hidden = {key for key, plane in units.load()["aircraft"].items() if plane.get("kind") == "hidden" or "in_guide" in plane}
     added = []
     for line in lines:
         kind, key, name, fields = parse(line)
-        if kind == "aircraft" and key in HIDDEN:
+        if kind == "aircraft" and key in hidden:
             continue
         if kind == "aircraft" and key in index["ship"]:
             kind = "ship"  # submarines are built as aircraft; the first time, add their line to pack-data.json by hand
@@ -162,23 +161,19 @@ BAY = re.compile(r"\b(bay|bays|internal|magazine|heater)\b", re.I)
 
 def promises():
     """What names of ready-made loadouts promise: {job: weapons}, and {(aircraft, job): more weapons that count for it}."""
-    planner, jobs = (build.read(build.BALANCE / name) for name in ("LoadoutPlanner.cs", "ReadyJobs.cs"))
+    planner = build.read(build.BALANCE / "LoadoutPlanner.cs")
     kinds = {kind: set(f"{real}|{own}".split("|")) for kind, real, own in re.findall(r'\["(\w+)"\] = \(Names\("([^"]*)"\), Names\("([^"]*)"\)\)', planner)}
     table = planner.split("Dictionary<string, string> Promised")[1].split("};")[0]
     promised = {job: names.split("|") for job, names in re.findall(r'\["([^"]+)"\] = "([^"]+)"', table)}
     more = {}
-    wanted, own = jobs.split("Dictionary<string, string> Own")
-    superplane = re.search(r'string Superplane = "([^"]+)"', jobs)[1]
-    for key, line in re.findall(r'\["([^"]+)"\] = (.+?),?\n', own):
-        for entry in line.replace("Superplane", superplane).replace('" + "', "").replace(' + "', "").replace('"', "").split(";"):
-            kind, names = entry.split(":")
+    # A slash parts two names, but not in "BLU-27/B Napalm". LoadoutPlanner.cs reads them the same way.
+    for key, plane in units.load()["aircraft"].items():
+        for kind, names in plane.get("own_weapons", {}).items():
             for job in promised:
-                if kind.strip() in promised[job]:
+                if kind in promised[job]:
                     more.setdefault((key, job), set()).update(name.strip() for name in re.split(r"/(?!B\b)", names))
-    for key, line in re.findall(r'\["([^"]+)"\] = "([^"]+)"', wanted):
-        for entry in line.split(";"):
+        for entry in plane.get("loadouts", []):
             job, _, names = entry.partition(":")
-            # A slash parts two names, but not in "BLU-27/B Napalm". LoadoutPlanner.cs reads them the same way.
             more.setdefault((key, job.strip()), set()).update(name.strip() for name in re.split(r"\||/(?!B\b)", names) if name.strip() and "@" not in name)
     return {job: set().union(*(kinds[kind] for kind in names)) for job, names in promised.items()}, more
 
@@ -304,7 +299,7 @@ def main():
                 sys.exit("Faulty ready-made loadouts, nothing written:\n" + "\n".join(faults))
             merge_ready(data, ready, report)
     write(data)
-    print(f"Updated {DATA.name}." + (f" New, add them to notes.json: {', '.join(added)}" if added else ""))
+    print(f"Updated {DATA.name}." + (f" New, add aircraft to units/aircraft.toml and others to notes.json: {', '.join(added)}" if added else ""))
 
 
 if __name__ == "__main__":

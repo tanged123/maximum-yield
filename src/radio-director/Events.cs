@@ -121,7 +121,8 @@ internal static class Events
         GameManager.GetLocalAircraft(out Aircraft now);
         if (own != null && own.disabled || own is not null && own == null) // shot down, or gone already
         {
-            if (flying) Radio.Raise(new Happening("lost aircraft"));
+            // Leaving the aircraft after a landing also takes it away.
+            if (flying && own.unitState != Unit.UnitState.Returned) Radio.Raise(new Happening("lost aircraft"));
             own = null;
         }
         if (now == null || now.disabled) return;
@@ -135,6 +136,7 @@ internal static class Events
             flying = true;
             Radio.Raise(About("airborne", own));
         }
+        else if (flying && own.IsLanded()) flying = false;
         if (!fuelLow && flying && own.GetFuelLevel() < 0.15f)
         {
             fuelLow = true;

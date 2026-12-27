@@ -87,6 +87,8 @@ namespace SmoothFrames
             // NOWT flies a battle behind the main menu, which looks like a mission to the game.
             menuBattle = SceneSearch.FindType("NOWT.NowtCore")?.GetField("MenuWorld", AccessTools.all);
             Phases.Install();
+            try { Menus.Install(); }
+            catch (Exception e) { Plugin.Log.LogWarning($"frame-cost.log can't tell when the RTS view is open. {e.Message}"); }
             Cameras.Install();
             Creations.Install();
             Contacts.Install();
@@ -278,6 +280,8 @@ namespace SmoothFrames
             {
                 try { Content.WriteDrawn(text); }
                 catch (Exception e) { text.Append($"what is drawn could not be read: {e.Message}\n"); }
+                try { Menus.Write(text); }
+                catch (Exception e) { text.Append($"the menus could not be read: {e.Message}\n"); }
             }
             Append(text.Append('\n').ToString());
         }

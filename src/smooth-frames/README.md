@@ -92,7 +92,7 @@ About a minute after the menu appears, every method that mods and the game run e
 such as `Update`, coroutines, drawing steps, and the mods' changes to the game's methods. That takes about a minute and a half, in which the menu runs at about half its frame rate. `BepInEx/frame-cost.log` then
 gets a table once a minute of flight, and lines for each much slower frame with what took longest in it. The steps Unity
 itself runs, such as physics, drawing and waiting, are timed too, and a slow frame's line has the time of the graphics card and
-of the drawing thread. Each camera has a line too (`Cameras.cs`), as every extra view draws the scene again. NOWT's battle behind the main menu gets its own reports, every 15 seconds, and doesn't count towards the ten minutes. After ten
+of the drawing thread. Each camera has a line too (`Cameras.cs`), as every extra view draws the scene again. Unity draws all menus with the last one, so `Menus.cs` compares its time with the map or the RTS view open and closed, and lists how much each canvas gives it to draw. NOWT's battle behind the main menu gets its own reports, every 15 seconds, and doesn't count towards the ten minutes. After ten
 minutes of flight the setting turns itself off; the timers go away with the next start.
 
 Many slow frames show no script at fault: the game only waits. `Suspects.cs` compares what ran just before those frames

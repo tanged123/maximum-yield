@@ -32,7 +32,7 @@ PAGE = ROOT / "docs" / "pack-guide.html"
 BALANCE = ROOT / "src" / "modpack-balance"
 FACTS = BALANCE / "GuideFacts.cs"
 AI_USE = {"common": "Often", "rare": "Rarely, about one squadron at a time", "ace": "Only by named aces",
-          "carried": "Only when a C-75 drops it", "never": "Never, it has no autopilot"}
+          "carried": "Only when a C-75 drops it", "never": "Never, only players fly it"}
 
 NATIONS = {"NATO": "Western", "US": "American", "France": "French", "Europe": "European", "Israel": "Israeli",
            "Japan": "Japanese", "Russia": "Russian", "China": "Chinese", "Iran": "Iranian"}

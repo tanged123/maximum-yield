@@ -125,7 +125,7 @@ internal static class Check
         That(!(bool)Call("ThereOrSkipped", new object[] { units, "JP_FS20_T" }), "a variant that is missing for another reason still stops it");
         var weapons = new Dictionary<string, WeaponMount>();
         That((bool)Call("WeaponThereOrSkipped", new object[] { weapons, "JP_FQ20_AN_GPO10N" }) && !(bool)Call("WeaponThereOrSkipped", new object[] { weapons, "JP_FS20_BUDDY_PAIR" }),
-            "nor do the bombs of a skipped FQ-20AN, but other missing weapons do");
+            "nor do the FQ-20AN's own bombs, but other missing weapons do");
         var print = new object[] { new byte[] { 1, 2 } };
         Call("AddSkipped", print);
         That(((byte[])print[0]).Length == 32, "the skipped variants change the fingerprint");

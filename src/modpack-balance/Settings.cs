@@ -72,6 +72,7 @@ namespace ModpackBalance
         internal readonly float ShipHypersonicSeconds;
 
         internal readonly bool MoreDrones;
+        internal readonly bool NuclearDrone;
         internal readonly bool SatelliteCounters;
         internal readonly bool NemesisRacks;
         internal readonly bool FillWeaponGaps;
@@ -171,6 +172,9 @@ namespace ModpackBalance
 
             MoreDrones = enabled & config.Bind("Drones", "More Drones On Carriers", true,
                 "Lets the C-31F, MC-260, MRB-100 and SB-150 launch more of the installed drones from the stations that already launch the Q-4D.").Value;
+
+            NuclearDrone = enabled & config.Bind("Drones", "FQ-20AN As An Ordinary Bomber", true,
+                "The FQ-20AN carries one GPO-N (1.5kt), dropped like any other bomb. Off: its mod's 10 kt and 500 kt charges, which go off with the drone after a countdown.").Value;
 
             SatelliteCounters = enabled & config.Bind("StarFront", "Satellite Counters On Strong Aircraft", true,
                 "Offers StarFront's Bifrost (against climbing rockets) on aircraft from Elite up that have a pylon for it.").Value;

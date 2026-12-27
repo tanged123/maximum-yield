@@ -15,7 +15,8 @@ internal static class VortexVariants
 {
     private const string Space = "JpT.NuclearOption.VortexConventional.";
 
-    private const string Drone = "JP_FQ20_A", NuclearDrone = "JP_FQ20_AN";
+    private const string Drone = "JP_FQ20_A";
+    internal const string NuclearDrone = "JP_FQ20_AN";
 
     // Key, and the method that builds the variant. The mod stores what the last four return, and goes on without the
     // variant when that is null. The same method builds both drones.

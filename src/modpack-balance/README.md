@@ -294,6 +294,21 @@ is the exception: its motor is as strong as the others', so it reaches as far.
 
 After a change, look for `One name, different numbers` in the log. It lists the weapons that still have copies with other numbers.
 
+## Nuclear drone
+
+The Vortex mod's FQ-20AN is an uncrewed Vortex that is itself the bomb: firing starts a five-second countdown for 10 or 500 kt, a
+drone that is shot down goes off too, and the camera and map take over. `NuclearDrone.cs` makes it an ordinary aircraft instead:
+
+- One of the four weapon bays stays, with its doors, for one GPO-N (1.5kt) of the game, dropped with the normal button. Price, rank,
+  airbase stock and the mission's nuclear rules are the bomb's own. A drone that is shot down doesn't explode as a nuclear bomb.
+- Nothing else nuclear fits on it. Gun, wing and wingtip stations stay as on the crewed Vortex.
+- No countdown, camera, map or sign beside its name. Leaving it in the air loses it. Its mod would give it to the AI, bomb and all.
+- Radar size 0.12, as large as the Compass, for 60M at rank 3. The crewed Vortex has 0.001. A radar with 50 km range sees the drone at
+  about 59 km instead of 18 km. At full speed that gives the defenders about two minutes before it can drop, instead of half a minute.
+
+The mod's own link to the pilot stays: jamming cuts it, and the autopilot flies until it is back. The AI doesn't fly the drone from an
+airbase, because nobody has seen how well it does. `FQ-20AN As An Ordinary Bomber` turns all of this off, apart from the numbers.
+
 ## Bastion
 
 The BG-280 Bastion's mod only gives its three bays the GBM-500LR, twice, and guns. `BastionRacks.cs` adds what the other bombers

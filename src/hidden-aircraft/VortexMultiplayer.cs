@@ -60,9 +60,12 @@ internal static class VortexMultiplayer
 
     private static bool ThereOrSkipped(Dictionary<string, UnitDefinition> units, string key) => units.ContainsKey(key) || VortexVariants.IsSkipped(key);
 
-    /// <summary>The FQ-20AN's bombs are made together with it, and their keys begin with its key.</summary>
+    /// <summary>
+    /// The FQ-20AN's bombs, whose keys begin with its key, are missing when it was left out, and also when Modpack Balance
+    /// gives it one of the game's bombs instead. The fingerprint covers all weapons, so everyone still needs the same ones.
+    /// </summary>
     private static bool WeaponThereOrSkipped(Dictionary<string, WeaponMount> weapons, string key) =>
-        weapons.ContainsKey(key) || VortexVariants.Skipped.Any(variant => key.StartsWith(variant + "_", StringComparison.Ordinal));
+        weapons.ContainsKey(key) || key.StartsWith(VortexVariants.NuclearDrone + "_", StringComparison.Ordinal);
 
     /// <summary>The FS-20EX has a part of its own in the fingerprint, which can't be made without it.</summary>
     private static bool LeaveOut(byte[] __0, string __1, ref byte[] __result)

@@ -83,11 +83,11 @@ Every mod belongs to its author. None of them is hosted here: the links go to th
 | [Cold War Naval Pack](https://github.com/neurotecgamerpl/NO-Cold-War-Naval-Pack) | 1.0.0 | Six Cold War ships. Needs the Cold War SAM Pack's missiles. | GPL-3.0 |
 | General's GroundEx1 | 1.0.1 | More ground vehicles. Needs Legacy Mod Compat 1.1.3 or later. | Not known |
 | [Jp.T Ground Units Pack](https://github.com/jptecr2314/Ground-Units-Pack) | 0.1.7 | More ground vehicles. Needs Macmillan Compat 1.3.0 or later; older versions break mouse aim. | None published |
-| [FS-20 Vortex Family](https://github.com/jptecr2314/FS-20-Vortex-Family) | 0.8.2, without its Pathfinder folder | Versions of the FS-20 Vortex. Needs Blueprinter and Hidden Aircraft 1.4.0. The SR-116 Pathfinder missile, a plugin of its own in that folder, is left out: it is for single player only and hooks into every missile in flight. | MIT for the author's own work |
+| [FS-20 Vortex Family](https://github.com/jptecr2314/FS-20-Vortex-Family) | 0.8.2, without its Pathfinder folder | Versions of the FS-20 Vortex. Needs Blueprinter and Hidden Aircraft 1.4.1. The SR-116 Pathfinder missile, a plugin of its own in that folder, is left out: it is for single player only and hooks into every missile in flight. | MIT for the author's own work |
 | [KR-67 Ifrit Family](https://github.com/jptecr2314/KR-67-Ifrit-Family) | 0.1.15 | Versions of the KR-67 Ifrit. All four DLLs are needed. | None published |
 | [Mercator Family](https://github.com/jptecr2314/Mercator-Family) | 0.1.5.1 | Versions of the Mercator. Needs Blueprinter. | MIT for the author's own work |
 | [JFD-28 Courier and BG-280 Bastion](https://github.com/jptecr2314/NO-JFD-28-Courier) | 0.4.1 | Aircraft. Needs the Jp.T Ground Units Pack, which holds a file they share. Turns itself off after any game update, and is single player only. | None published |
-| [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.4.0 | Hides aircraft versions that the modpack leaves out. | Ours |
+| [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.4.1 | Hides aircraft versions that the modpack leaves out. | Ours |
 | [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | Gives modded units the game's own HUD and map markers. | Ours |
 | [Mission Pictures](https://github.com/tanged123/maximum-yield/tree/main/src/mission-pictures) | 1.1.0 | Shows a briefing map for every mission in the mission lists. | Ours |
 | [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | Modded aircraft only fly from airfields that are big enough for them. | Ours |

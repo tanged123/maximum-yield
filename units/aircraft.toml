@@ -884,6 +884,26 @@ span = 14.6
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 
+[JP_FQ20_AN]
+name = "FQ-20AN Vortex"
+rename = true
+group = "Drones"
+mod = "japensou-vortex"
+ai = "never"  # nobody has seen the AI fly it yet
+nation = "Boscali"
+nation_guessed = true
+tier = "Advanced"
+weapons_of = ["US", "NATO"]
+loadouts = ["Air to air"]  # Modpack Balance puts its one nuclear bomb in front of these
+own_weapons.Medium = "AAM-98i CinderSpear"
+price = { ours = 60, author = 80 }
+radar_size = { ours = 0.12, author = 0.001 }
+why = "A nuclear bomber without a pilot to lose must not come as a surprise. It is as easy to see on radar as a Compass, unlike the crewed Vortex, and costs less because one GPO-N (1.5kt) is all it is for."
+note = "Only in missions that allow nuclear weapons. Jamming cuts its link, and its autopilot flies until the link is back."
+from_ships = false
+tail_hook = false
+takeoff = 800
+
 [kestrel]
 name = "FQ-106 Kestrel"
 group = "Drones"

@@ -127,7 +127,9 @@ name = "Modpack Balance"
 good = [
     { line = "\\d+ numbers set" },
     { line = "\\d+ aircraft now start with a ready-made loadout" },
+    { line = "FQ-20AN: carries one GPO-N", since = "1.60.0" },
 ]
+bad = ["FQ-20AN.*: not changed"]
 
 [[plugin]]
 name = "Smooth Frames"
@@ -231,7 +233,7 @@ noise = [{ line = "Unity error|FLOOD", why = "It repeats errors of the game and 
 
 [[plugin]]
 name = "FS-20 Vortex Family"
-noise = [{ line = "catalog incomplete. Missing JP_FS20_AHS, JP_FS20_CHS, JP_FS20_T, JP_FS20_NA, JP_FQ20_A, JP_FS20_EX", why = "These six, and the FQ-20AN after them, are hidden on purpose." }]
+noise = [{ line = "catalog incomplete. Missing JP_FS20_AHS, JP_FS20_CHS, JP_FS20_T, JP_FS20_NA, (JP_FQ20_A, )?JP_FS20_EX", why = "These are hidden on purpose." }]
 
 [[plugin]]
 name = "CFA-44 Nosferatu"

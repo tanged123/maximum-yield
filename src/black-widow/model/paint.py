@@ -1,6 +1,6 @@
 """Paints the skin in metres on the aircraft: first python3 paint.py skin, then python3 paint.py maps|widow|ghost|raptor|heritage
-The mod's own sheet stays for the bays, landing gear and cockpit. The outer skin is that of a stealth aircraft: smooth, without rivets,
-with thin seams around the parts that move and a few large sheets."""
+The mod's own sheet stays for the bays, landing gear and cockpit. The outer skin is that of a stealth aircraft, clean but not bare: no
+rivets, but thin clear seams under strips of tape, flush hatches with pointed or toothed ends, dark sensors and edges, and light wear."""
 import pickle
 import re
 import sys
@@ -51,7 +51,7 @@ class Skin:
         kind = lambda rule: np.array([bool(re.search(rule, n)) for n in names])[part]
         self.tail = kind('^elevator')
         self.flat = kind('^wing|^flap|^aileron')
-        self.door = kind('bay_|gear:')
+        self.door = kind('/bay_|/gear:')
         self.hull = ~self.tail & ~self.flat
         self.ax = np.abs(self.x)
         self.side = np.where(self.x < 0, -1, 1).astype('f4')
@@ -110,35 +110,83 @@ class Exhaust:
         return image
 
 
+# Hatches: how far ahead and how far out (on the hull's sides: up) the middle is, length, width, and whether the ends have teeth.
+HATCHES = {
+    'top': [(3.35, .60, .62, .34, 0), (.60, .50, .72, .30, 1), (-1.95, 1.20, .95, .50, 0), (-2.05, .36, .60, .24, 0), (-4.40, 1.20, .85, .46, 1),
+            (-4.50, 2.02, .60, .28, 0), (-4.45, .36, .55, .22, 0), (.80, 2.12, .70, .30, 0), (-2.90, 3.00, .70, .32, 1), (-1.95, 3.65, .45, .20, 0),
+            (-1.30, 5.20, .45, .20, 0)],
+    'below': [(7.05, .50, .46, .18, 0), (-.05, 1.25, .75, .34, 1), (-2.10, 1.15, .85, .40, 0), (-4.35, .72, .85, .44, 1), (-4.50, 1.85, .60, .28, 0),
+              (-.95, 2.95, .50, .26, 0), (-2.75, 3.00, .75, .32, 1), (-1.30, 5.20, .45, .20, 0)],
+    'side': [(5.45, .24, .52, .20, 0), (3.25, .30, .62, .24, 1), (8.10, .20, .30, .13, 0)]}
+# Flat windows of the sensors, dark: the same without teeth.
+SENSORS = {'top': [(-5.25, .60, .30, .11)], 'below': [(8.10, .30, .30, .11), (-5.20, 1.25, .30, .11)], 'side': [(7.86, .40, .26, .08)]}
+
+
+def outline(u, v, long, wide, toothed=False):
+    """How far points are from the outline of a hatch around the middle, both ends in a point or two teeth; below 0 inside."""
+    u, v = np.abs(u), np.abs(v)
+    tip = min((.18 if toothed else .35) * wide, .2 * long)
+    slope = tip / (wide / 4 if toothed else wide / 2)
+    end = u - long / 2 + (np.abs(v - wide / 4) if toothed else v) * slope
+    return np.maximum(end / np.hypot(1, slope), v - wide / 2)
+
+
+def faces(s):
+    """The three ways to look at the aircraft for placing things: which points belong to it, and how far up or out they are."""
+    free = ~s.door & ~s.tail
+    return {'top': ((s.ny > .3) & free, s.ax), 'below': ((s.ny < -.3) & free, s.ax), 'side': (s.hull & free & (np.abs(s.nx) > .3) & (s.y > .03), s.y)}
+
+
 def details(s):
-    """The seams of a stealth aircraft: few, thin, and in the angles of the wing's edges. Enough of them to show its size."""
+    """The seams of a stealth aircraft: thin and clear, in the angles of the wing's edges, and enough of them to show its size."""
     u, w = s.z + AHEAD * s.ax, s.z - BACK * s.ax      # constant along lines parallel to the front and the back edge
-    seam = .8 * line(s.gap - .006, .010, .005)
-    join = lambda d, where, strong: np.maximum(seam, line(d, .009, .005) * where * strong)
+    away = np.abs(s.gap - .006)                       # how far the nearest seam is
+    seam = line(away, .012, .005)
+
+    def join(d, where, strong):
+        nonlocal seam, away
+        seam, away = np.maximum(seam, line(d, .012, .005) * where * strong), np.where(where, np.minimum(away, np.abs(d)), away)
     # Sawtooth joints around the hull: the radome, the canopy's rear, the bays' ends and the engine covers.
     sheets = np.zeros(len(s.z), int)
     saw = lambda every: np.abs((s.ax / every + .5) % 1 - .5) * every * 2 * .8
-    for z, every, strong in ((8.62, .5, .9), (4.62, .55, .6), (2.05, .6, .5), (-.62, .62, .7), (-3.12, .62, .5), (-5.62, .5, .8)):
+    for z, every, strong, wide in ((8.62, .5, 1, 9), (4.62, .55, .85, 9), (2.05, .6, .8, 9), (-.62, .62, .9, .93), (-3.12, .62, .8, 9), (-5.62, .5, 1, 9)):
         d = s.z - z + saw(every) * (np.abs(s.ny) > .35)
-        seam, sheets = join(d * .8, s.hull & ~s.door, strong), sheets + (d > 0)
-    # The wing's skin comes in three large sheets, the tail's in two.
+        join(d * .8, s.hull & ~s.door & (s.ax < wide), strong)
+        sheets += d > 0
+    # The wing's skin comes in large sheets with a joint before the tip, the tail's in a middle between two edges.
     wing = s.flat & (np.abs(s.ny) > .5) & (s.ax > 1.75) & (s.gap > 1)
-    seam = join((u - 2.03) / np.hypot(1, AHEAD), wing, .55)
-    seam = join((w + 3.95) / np.hypot(1, BACK), wing & (u < 2.03), .55)
+    along, across = np.hypot(1, AHEAD), np.hypot(1, BACK)
+    join((u - 2.03) / along, wing, .85)
+    join((w + 3.95) / across, wing & (u < 2.03), .85)
+    join((u - .30) / along, wing & (w < -3.95), .75)
+    join((w + 5.90) / across, wing & (u > 2.03) & (s.ax < 6.02), .75)
+    join(s.ax - 6.02, wing, .85)
     out = np.hypot(s.ax - 2.39, s.y - .05)
-    seam = join(out - .55, s.tail, .6)
-    # A few hatches: diamonds with their corners fore and aft.
-    for x, z, up, r in ((.62, 3.4, 1, .2), (1.15, -1.9, 1, .26), (1.2, -4.4, 1, .2), (.0, 6.9, -1, .2), (.75, -4.4, -1, .26), (3.1, -1.2, -1, .17)):
-        near = (np.abs(s.z - z) < .6) & (np.abs(s.ax - x) < .5) & (s.ny * up > .35) & ~s.door & ~s.tail
-        far, wide = np.abs(s.z - z), np.abs(s.ax - x)
-        seam = join(np.maximum(far * .77 + wide * .64, wide * 1.25) - r, near, .6)
-    return dict(seam=seam.astype('f4'), u=u, w=w, sheets=sheets)
+    join(out - .55, s.tail, .9)
+    join((u + 4.10) / along, s.tail & (out > .55), .8)
+    join((w + 11.75) / across, s.tail & (out > .55), .8)
+    lids, sensor = np.zeros(len(s.z), int), np.zeros(len(s.z), 'f4')
+    for face, (where, side) in faces(s).items():
+        for z, at, long, wide, toothed in HATCHES[face]:
+            near = where & (np.abs(s.z - z) < long) & (np.abs(side - at) < wide)
+            d = outline(s.z - z, side - at, long, wide, toothed)
+            join(d, near, .9)
+            lids[near & (d < 0)] = lids.max() + 1
+        for z, at, long, wide in SENSORS[face]:
+            near = where & (np.abs(s.z - z) < long) & (np.abs(side - at) < wide)
+            sensor = np.maximum(sensor, (1 - step(-.004, .004, outline(s.z - z, side - at, long, wide))) * near)
+    # The outermost centimetres of wings and tails swallow radar and are darker.
+    rim = lambda front, back: np.minimum((front - u) / along, (w - back) / across)
+    edge = 1 - step(.055, .065, np.where(s.tail, rim(-3.55, -12.55), np.where(s.flat & (s.ax > 1.3), rim(4.50, -7.55), 9)))
+    tape = (1 - step(.026, .034, away)) * (1 - step(.1, .4, seam))
+    streak = step(.05, .5, noise(s.x / .045, s.y / .045, s.z / .9, 14)) * (1 - step(.05, .45, away))
+    return dict(seam=seam.astype('f4'), u=u, w=w, sheets=sheets, lids=lids, sensor=sensor, edge=edge.astype('f4'), tape=tape.astype('f4'), streak=streak.astype('f4'))
 
 
 def tones(s, d):
     """A barely different shade for each large sheet of skin."""
     a = np.where(s.flat, np.floor((d['u'] - 2.03) / 2.4) * 13 + (d['w'] > -3.95) * 5, d['sheets'] * 17)
-    a = a + (s.ny > 0) * 101 + s.side * 211 * s.flat + s.tail * 57
+    a = a + (s.ny > 0) * 101 + s.side * 211 * s.flat + s.tail * 57 + d['lids'] * 307
     return np.clip(np.random.default_rng(5).normal(size=8191).astype('f4')[a.astype(int) % 8191], -1.4, 1.4)
 
 
@@ -155,10 +203,10 @@ def words(s, colour, words_, where, z, up, height, ink, strength=.9, turn=0.):
 
 
 SCHEMES = {
-    'widow': dict(seam=0.8, dirt=.55, grime='101113', ink='777c81', gloss=.0),
-    'ghost': dict(seam=0.55, dirt=.7, grime='33363a', ink='4b5157', gloss=.0),
-    'raptor': dict(seam=0.6, dirt=.6, grime='2b2e32', ink='3a4046', gloss=.03),
-    'heritage': dict(seam=0.8, dirt=.35, grime='040405', ink='a3231d', gloss=.24)}
+    'widow': dict(seam=.95, dirt=.55, grime='101113', ink='777c81', gloss=.0),
+    'ghost': dict(seam=.74, dirt=.7, grime='33363a', ink='4b5157', gloss=.0),
+    'raptor': dict(seam=.78, dirt=.6, grime='2b2e32', ink='3a4046', gloss=.03),
+    'heritage': dict(seam=.95, dirt=.35, grime='040405', ink='a3231d', gloss=.24)}
 
 
 def scheme(s, name):
@@ -169,11 +217,11 @@ def scheme(s, name):
         c = mix(c, rgb('3d4145'), edge(camo(s, 2.6, 31) - .1, .16) * .8)
     if name == 'ghost':
         c = plain('7b848c')
-        c = mix(c, rgb('5a656f'), edge(camo(s, 2.9, 41) - .02, .035))
+        c = mix(c, rgb('5a656f'), edge(camo(s, 2.9, 41) - .02, .015))
         c = mix(c, rgb('8b949b'), step(-.1, -.45, s.ny) * .7)
     if name == 'raptor':
         c = plain('626970')
-        c = mix(c, rgb('4a5158'), edge(camo(s, 2.7, 51) - .05, .06) * step(-.35, .05, s.ny))
+        c = mix(c, rgb('4a5158'), edge(camo(s, 2.7, 51) - .05, .02) * step(-.35, .05, s.ny))
     if name == 'heritage':
         c = plain('17181a')
     return c
@@ -217,16 +265,18 @@ def marks(s, c, name, cfg):
 def weather(s, d, c, cfg):
     dirt, grime, n = cfg['dirt'], rgb(cfg['grime']), noise
     broad, fine = n(s.x / 1.6, s.y / 1.6, s.z / 3.2, 11), n(s.x / .16, s.y / .16, s.z / .3, 12)
-    c = c * (1 + .014 * tones(s, d) + .08 * dirt * broad + .025 * dirt * fine)[:, None]
+    c = c * (1 + .026 * tones(s, d) + .07 * d['tape'] + .08 * dirt * broad + .025 * dirt * fine)[:, None]
     c = mix(c, np.array([.6, .6, .59], 'f4'), .03 * step(.3, .95, s.ny))
+    c = mix(c, grime, .2 * d['edge'] + .14 * dirt * d['streak'])
     c = mix(c, grime, d['seam'] * cfg['seam'])
+    c = mix(c, rgb('090a0b'), .92 * d['sensor'])
     # Only the skin around the engines darkens.
     c = mix(c, grime, dirt * .3 * step(-5.8, -8.6, s.z) * s.hull)
     return np.clip(c, 0, 1), broad, fine
 
 
 def maps(s, d):
-    height = -.0012 * d['seam']
+    height = -.0025 * d['seam']
     h = ndimage.gaussian_filter(s.exhaust.over(s.image(height)[..., 0], -.002 * s.exhaust.seam), .6)
     inside = ndimage.binary_erosion(s.use, iterations=2) | ndimage.binary_erosion(s.exhaust.lining, iterations=2)
     gx, gy = np.zeros_like(h), np.zeros_like(h)
@@ -239,7 +289,7 @@ def maps(s, d):
 def gloss(s, d, broad, fine, shine):
     old = sheet(3) / 255
     metal, smooth = old[..., 0].copy(), 1 - old[..., 1]
-    own = .43 + shine + .02 * tones(s, d) + .04 * broad + .01 * fine - .06 * d['seam']
+    own = .43 + shine + .02 * tones(s, d) + .04 * broad + .01 * fine - .1 * d['seam'] - .06 * d['edge'] - .04 * d['streak'] - .2 * d['sensor']
     skin = s.image(np.stack([np.full(len(own), .12, 'f4'), np.clip(own, .15, .85)], 1))
     k = s.image(s.cover)[..., 0]
     metal, smooth = metal * (1 - k) + skin[..., 0] * k, smooth * (1 - k) + skin[..., 1] * k

@@ -14,9 +14,10 @@ namespace AceTiers
     /// <summary>
     /// Makes the tier of a NO Aces High squadron decide what it flies and carries. By itself the mod uses the tier for
     /// skill only, and picks jet and weapons without looking at it. Also keeps attackers in the fight while they have
-    /// missiles, tells apart who left and who was shot down, and gives squadrons intros of their own.
+    /// missiles, tells apart who left and who was shot down, and gives squadrons intros and
+    /// liveries of their own.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.3.0")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.4.0")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -59,12 +60,19 @@ namespace AceTiers
                 log.LogError($"This version of NO Aces High is not known, so its squadrons stay as they are: {ex}");
                 return;
             }
-            var intros = new Harmony(Guid + ".intros");
-            try { Intros.Apply(intros, aces.Mod, settings, log); }
+            Extra("intros", harmony => Intros.Apply(harmony, aces.Mod, settings, log), "shows its intros in another way, so squadrons have none of their own");
+            Extra("liveries", harmony => Liveries.Apply(harmony, aces.Mod, settings, log), "paints its liveries in another way, so they stay as it makes them");
+        }
+
+        /// <summary>Something that can be left out by itself when NO Aces High has changed there.</summary>
+        private static void Extra(string name, Action<Harmony> apply, string otherwise)
+        {
+            var harmony = new Harmony(Guid + "." + name);
+            try { apply(harmony); }
             catch (Exception ex)
             {
-                intros.UnpatchSelf();
-                log.LogError($"This version of NO Aces High shows its intros in another way, so squadrons have none of their own: {ex}");
+                harmony.UnpatchSelf();
+                log.LogError($"This version of NO Aces High {otherwise}: {ex}");
             }
         }
 

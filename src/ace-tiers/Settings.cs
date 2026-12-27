@@ -11,7 +11,7 @@ namespace AceTiers
         private readonly ConfigEntry<int>[] missiles = new ConfigEntry<int>[3];
         private readonly ConfigEntry<float>[] price = new ConfigEntry<float>[2];
         private readonly ConfigEntry<string> super, bossMissiles, heldBack, never;
-        private readonly ConfigEntry<bool> laterBosses, attackersFightOn, wingmenToo, ownIntros;
+        private readonly ConfigEntry<bool> laterBosses, attackersFightOn, wingmenToo, ownIntros, ownLiveries;
 
         internal Settings(ConfigFile config)
         {
@@ -34,10 +34,12 @@ namespace AceTiers
             laterBosses = config.Bind("Squadrons", "No Boss First", true, "The first squadron of a mission is never tier 3, hand-made and returning squadrons included. One you call yourself always comes.");
             attackersFightOn = config.Bind("Squadrons", "Attackers Fight On", true, "An ace that has used up its ground weapons stays and fights while it has two air-to-air missiles or more. Off: it leaves at once.");
             ownIntros = config.Bind("Squadrons", "Own Intros", true, "Squadrons with an intro of their own (intro.json) show that one. Off: NO Aces High picks one of its own. Multiplayer always has those.");
+            ownLiveries = config.Bind("Squadrons", "Own Liveries", true, "Generated liveries are painted by this plugin, with a scheme of their own for the named squadrons. Off: NO Aces High paints them. Counts for squadrons that come after the change.");
         }
 
         internal bool AttackersFightOn => attackersFightOn.Value;
         internal bool OwnIntros => ownIntros.Value;
+        internal bool OwnLiveries => ownLiveries.Value;
         internal bool LaterBosses => laterBosses.Value;
 
         internal string[] Jets(int tier) => Split(jets[tier - 1].Value).ToArray();

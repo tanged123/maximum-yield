@@ -164,6 +164,8 @@ static class Check
         AccessTools.Method(pluginType, "Awake").Invoke(plugin, null);
         Expect("all seven places in NO Aces High were found and patched", new Harmony("tanged123.acetiers").GetPatchedMethods().Count() == 7);
         Expect("and the seven that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 7);
+        Expect("and the two that paint a livery", new Harmony("tanged123.acetiers.liveries").GetPatchedMethods().Count() == 2);
+        CheckLiveries();
         CheckIntros(pluginType.Assembly.GetType("AceTiers.IntroScript"));
 
         string[][] tiers = { new[] { "Fighter1", "F16XL", "RafaleM_AC8", "Su33_FlankerD", "JF17_Thunder" }, new[] { "Multirole1", "Su57_Felon" }, new[] { "X02S_StrikeWyvern", "CFA44_Nosferatu" } };
@@ -251,6 +253,33 @@ static class Check
         foreach (string failure in failures) Console.WriteLine("FAILED: " + failure);
         if (failures.Count == 0) Console.WriteLine("Ace Tiers with NO Aces High " + mod.GetName().Version + ": all checks passed.");
         return failures.Count == 0 ? 0 : 1;
+    }
+
+    // One triangle of an aircraft is enough: the mod's own recipe and painter are called, and the paint has to be ours.
+    static void CheckLiveries()
+    {
+        Type recipes = mod.GetType("NOAcesHigh.LiveryRecipe"), surfaces = mod.GetType("NOAcesHigh.LiverySurface"), map = mod.GetType("NOAcesHigh.LiveryMap");
+        Type triangle = map.GetNestedType("Tri", AccessTools.all);
+        object surface = FormatterServices.GetUninitializedObject(surfaces), tri = Activator.CreateInstance(triangle);
+        Vector3 a = new Vector3(-5f, 0f, -8f), b = new Vector3(5f, 0f, -8f), c = new Vector3(0f, 0f, 8f);
+        foreach (var part in new Dictionary<string, object> { { "A", a }, { "B", b }, { "C", c }, { "Na", Vector3.up }, { "Nb", Vector3.up }, { "Nc", Vector3.up },
+            { "A0", new Vector2(0f, 0f) }, { "B0", new Vector2(1f, 0f) }, { "C0", new Vector2(0.5f, 1f) } }) AccessTools.Field(triangle, part.Key).SetValue(tri, part.Value);
+        var skin = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(triangle));
+        skin.Add(tri);
+        Set(surface, "Skin", skin);
+        Set(surface, "Regions", Array.CreateInstance(surfaces.GetNestedType("Region", AccessTools.all), 1));
+        Set(surface, "Bounds", new Bounds(Vector3.zero, new Vector3(10f, 2f, 16f)));
+        MethodInfo recipe = AccessTools.Method(recipes, "For"), painter = AccessTools.Method(mod.GetType("NOAcesHigh.LiveryPaint"), "Paint");
+        Func<string, Color32[]> paint = name =>
+        {
+            object made = recipe.Invoke(null, new object[] { name, new Color(0.8f, 0.2f, 0.1f), "splinter", null, null, true });
+            return (Color32[])painter.Invoke(null, new object[] { surface, null, 128, Get(made, "Style"), 0f, 0f, 0.86f, null, true });
+        };
+        Color32[] named = paint("Even Odds"), other = paint("Anyone");
+        // Even Odds is black on one side and ivory on the other.
+        Expect("a named squadron gets its own scheme", Math.Abs(named[20 * 128 + 40].r - named[20 * 128 + 88].r) > 100);
+        Expect("another one gets the pattern that was rolled", other.Distinct().Count() > 2 && !other.SequenceEqual(named));
+        Expect("both were painted by the plugin", lines.Count(line => line.Contains("Painted")) == 2);
     }
 
     // A flight on a strike: who stays when the ground weapons are gone, and who counts as lost.

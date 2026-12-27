@@ -111,6 +111,38 @@ All times are in beats. A shot has these entries:
 
 The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), under the SIL Open Font License (`fonts/OFL-ArchivoBlack.txt`).
 
+### Liveries
+
+NO Aces High paints a livery for every ace whose jet has no fixed paint. It still picks the style and colours, places the emblem and the
+numbers and puts it all on the jet. This plugin does the painting itself (`paint/`), because the mod's own lets the old camouflage and
+numbers of the jet show through and cuts its shapes into steps:
+
+- Shapes have soft edges and follow the jet: they know how far a point is from the front and rear edge of its wing or fin.
+- Of the jet's original paint only thin seams are kept.
+- Panels differ slightly in tone, and wear follows the airflow: a lot on old jets, next to none on superplanes.
+
+Named squadrons have a scheme of their own, whatever their file says about style and colours:
+
+| Squadron | Scheme |
+| --- | --- |
+| Black Meridian | Night blue, a globe's grid on the wings, dawn on the front edges |
+| Cathedral | A stained glass window in black lead |
+| Even Odds | One side black, one ivory, swapped on the outer wings, gold between |
+| Grey Wolves | A dark furred back and claw marks |
+| Harbour Watch | Haze grey, a navy deck with a wake, signal flags on the fin |
+| Jade Court | Dragon scales with gold edges |
+| Lamplighters | Worn camouflage from an older war, ochre fin caps |
+| Leviathan | A whale's dark back, pale belly and scars |
+| MISTER X | Black, crossed out in rust |
+| Pale Riders | Bone with black ribs, torn off into black |
+| Saint Elmo | Blue flames from the front edges |
+| Switchboard | Cables that end in sockets on the wings |
+| Umbra Solis | A black sun with a gold corona |
+| Vermilion Team | Rows of red feathers |
+
+A jet with a Workshop livery keeps that one, and Archer gets a hand-painted one. "Own Liveries" in the config switches back to the mod's paint. If an update of
+the mod changes its painter, the log says so and the mod paints by itself.
+
 ### Music
 
 NO Aces High plays three files from a squadron's `music` folder: `intro.ogg` when it is called in, `theme.ogg` in a loop during the fight
@@ -154,4 +186,4 @@ dotnet run --project src/ace-tiers/check/rules
 aircraft, stations and weapons too.
 
 `check/game/run.sh <game folder>` runs the built plugin against the installed NO Aces High, with Unity replaced by
-stand-ins, lets the mod itself decide whether an attacker leaves, and has it read our squadron files and intros. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.
+stand-ins, has it paint two liveries, lets the mod itself decide whether an attacker leaves, and has it read our squadron files and intros. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.

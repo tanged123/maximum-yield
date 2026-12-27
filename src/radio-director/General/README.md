@@ -1,0 +1,35 @@
+# Reactions in every mission
+
+People on both sides react to what happens around them. This is background to a mission's own story, and it stops while a
+story asks for quiet. The packs' words are in `packs/general/script.json`, and in `packs/rts/script.json` for the RTS mode.
+
+## Who talks
+
+- **Allied pilots, ground crews and ships.** A line always comes from a living unit near the player, never from another
+  player, an ace or a drone. A unit keeps its voice, and is called what Overwatch calls it if that is installed.
+- **Enemy pilots**, overheard. They notice the player after three kills, fear them after six, and lose their nerve after ten.
+- **Central Command**, about the battle as a whole.
+
+[Overwatch](https://github.com/tommad/OVERWATCH) already has the routine calls, such as launches, damage reports and requests
+for support, so none of those are here.
+
+## What they react to
+
+| Event | When |
+| --- | --- |
+| `player.streak3`, `6`, `10` | The player's kills since last taking off. A ship counts double, a vehicle a third, a building nothing |
+| `player.ace`, `player.ship` | The player shot down an ace, or sank a ship |
+| `player.saved` | The player destroyed something that was aiming at the speaker |
+| `player.down`, `player.back`, `player.fuel` | Shot down, flying again, below 15 % fuel |
+| `ally.down`, `enemy.down`, `first.kill` | Aircraft lost on either side, and the first enemy loss |
+| `aces.arrive`, `aces.kill`, `aces.down`, `aces.defeated`, `aces.left` | A squadron of NO Aces High hunts the player's side |
+| `turn.win`, `turn.lose`, `turn.back` | One side lost 2.2 times what the other did in five minutes, and the way back from losing |
+| `base.taken`, `base.lost` | An airbase changes hands |
+| `super.ours`, `super.theirs`, `super.hit`, `super.down` | A missile of 20 kilotons or more is launched, goes off or is shot down |
+| `ship.lost`, `ship.sunk` | Somebody else's ship |
+| `quiet`, `quiet.night` | Nothing was lost for a minute, or two and a half on Low |
+| `win`, `lose` | The end |
+| `enemy.*` | What the other side makes of it |
+
+An event's `kind` says who has been found to speak: `aircraft`, `vehicle`, `ship`, or `command` for a command post. The table
+in `Tell.cs` lists who may speak about what. `check/battle` tests the rules, and that every event has lines.

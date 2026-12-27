@@ -2,6 +2,7 @@
 for a .looks file."""
 import copy
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).parents[2] / "eroge-weapon-looks" / "model"))
@@ -20,9 +21,10 @@ def shade(model):
     return np.maximum(np.array(bake.ao(apart, w=model.W)), .22)
 
 
-def make(name, model, painter, old, width, height, margin=.02, shadow=0):
+def make(name, model, painter, old, width, height, margin=.02, shadow=0, tint=1):
     """old: for each part of the model the bundle.Part it stands for, in the same axes.
     shadow: how much of the baked shade goes into the colour as well, for materials that have no place for it.
+    tint: how much the mod's material darkens its picture, which is made lighter by as much.
 
     Returns the three pictures, and for each part (part, corners, submeshes)."""
     model.pack(width, height)
@@ -37,7 +39,7 @@ def make(name, model, painter, old, width, height, margin=.02, shadow=0):
         entries.append((was, corners, mesh["t"]))
     up = lambda a: a[::-1]      # the painter's sheets start at the top
     dark = shade(model)
-    colour = colour * (1 - shadow * (1 - dark))[..., None]
+    colour = (colour * (1 - shadow * (1 - dark))[..., None] / tint).clip(0, 1)
     pictures = [looks.colour(up(colour)),
                 looks.mask(up(np.dstack([gloss[..., 0], dark, 0 * gloss[..., 0], gloss[..., 1]]))),
                 looks.relief(up(normal / 2 + .5))]
@@ -58,3 +60,22 @@ class Book:
         self.models += [looks.model(was.name, len(was.points), was.size, corners, submeshes, len(self.sheets) - 1) for was, corners, submeshes in entries]
 
     def write(self, path, name): looks.write(path, name, self.pictures, self.sheets, self.models)
+
+
+def upright(part):
+    """The part as it stands in the weapon, for mods whose meshes lie on their side or are scaled by the object they hang on."""
+    normals = part.normals @ np.linalg.inv(part.place[:3, :3])
+    return replace(part, points=part.points @ part.place[:3, :3].T + part.place[:3, 3], normals=normals / np.linalg.norm(normals, axis=1, keepdims=True))
+
+
+def laid(entries, places):
+    """The way back for what make() returned: each part's corners in the space of its own object, whose place in the weapon is given."""
+    out = []
+    for (part, corners, submeshes), place in zip(entries, places):
+        assert np.linalg.det(place[:3, :3]) > 0, f"{part.name} is mirrored"
+        corners = corners.copy()
+        corners[:, :3] = (corners[:, :3] - place[:3, 3]) @ np.linalg.inv(place[:3, :3]).T
+        corners[:, 3:6] = corners[:, 3:6] @ place[:3, :3]
+        corners[:, 3:6] /= np.linalg.norm(corners[:, 3:6], axis=1, keepdims=True)
+        out.append((part, corners, submeshes))
+    return out

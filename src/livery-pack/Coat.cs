@@ -318,7 +318,7 @@ internal abstract class Coating
     }
 
     /// <summary>
-    /// The E-9, P-5 and YAL-1. Their liveries are made for the layout and relief of this pack's Poeing Looks, so without that plugin
+    /// The E-9, P-5 and YAL-1. Their liveries are made for the layout and relief of this pack's Looks, so without that plugin
     /// they keep the mod's paint. The mod shows damage with a scorched picture of its own paint, which ours replaces.
     /// </summary>
     private sealed class Poeing : Coating

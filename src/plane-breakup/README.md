@@ -1,7 +1,7 @@
 # Plane Breakup
 
 Modded aircraft that come apart like the game's own. What an aircraft withstands, and how it flies damaged, stays as it was. The
-mods' own files are not changed. The Su-25 has the same in [Su-25 Fixes](../su25-fixes/README.md).
+mods' own files are not changed. The Su-25 has the same in [Looks](../looks/su25/README.md).
 
 - **Su-35S**: the game breaks 34 parts off this aircraft, but the hull, the tail and each wing of the mod are one shape. The hull
   never came apart, and a lost wingtip took the whole wing with it. Now nose, cockpit, hull, air intakes, engines, fins, tail boom
@@ -42,7 +42,7 @@ dotnet build -c Release "-p:GameDir=<game folder>/"
 ```
 
 `-p:DataDir=<folder>/` names another folder for them. The cutting itself is in [`tools/breakup`](../../tools/breakup/cutting.py), which
-Su-25 Fixes shares.
+the Su-25 in Looks shares.
 
 `check/run.sh <game folder> [data folder]` runs the plugin outside the game. It checks that every piece comes off with a part of the
 game, meets its neighbours without a gap and is closed inside, that the patches fit

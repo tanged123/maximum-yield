@@ -78,11 +78,27 @@ def check(folder, squadron, arsenal):
                 yield f"{member['callsign']}: {station} doesn't offer {weapon}"
 
 
+def check_intro(folder, squadron):
+    """What the game can't tell until the squadron comes. The rest of the file is read by check/game."""
+    if not (folder / "intro.json").is_file():
+        return
+    intro = json.loads((folder / "intro.json").read_text("utf-8"))
+    pilots = {member["callsign"]: member for member in squadron["members"]}
+    for part in intro["shots"] + intro.get("radio", []):
+        if part.get("pilot", squadron["members"][0]["callsign"]) not in pilots:
+            yield f"its intro shows {part['pilot']}, who is not in the squadron"
+    for line in intro.get("radio", []):
+        # Only lines from the script have a recording.
+        spoken = json.dumps([pilots.get(line["pilot"], {}).get("lines", {}), squadron["lines"]], ensure_ascii=False)
+        if json.dumps(line["text"], ensure_ascii=False) not in spoken:
+            yield f"in its intro {line['pilot']} says something that is not in the radio script: {line['text']}"
+
+
 def main():
     arsenal = read_arsenal(sys.argv[1]) if len(sys.argv) > 1 else None
     files = sorted(FOLDER.glob("*/squadron.json"))
     squadrons = {file.parent: json.loads(file.read_text("utf-8")) for file in files}
-    errors = [f"{folder.name}: {error}" for folder, squadron in squadrons.items() for error in check(folder, squadron, arsenal)]
+    errors = [f"{folder.name}: {error}" for folder, squadron in squadrons.items() for error in (*check(folder, squadron, arsenal), *check_intro(folder, squadron))]
     titles = [squadron["squadron"] for squadron in squadrons.values()]
     if len(set(titles)) != len(titles):
         errors.append("two squadrons share a name")

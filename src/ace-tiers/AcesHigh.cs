@@ -13,6 +13,7 @@ namespace AceTiers
     /// </summary>
     internal sealed class AcesHigh
     {
+        internal readonly Assembly Mod;
         internal readonly MethodInfo SpawnInner, PickAirframe, PickLoadout, PickSquadron, BoostFlares, RetreatMember, Despawn;
 
         private readonly Type squadron;
@@ -29,6 +30,7 @@ namespace AceTiers
 
         internal AcesHigh(Assembly mod)
         {
+            Mod = mod;
             Type spawner = Find(mod, "AceSpawner"), encounters = Find(mod, "Encounters"), checklist = Find(mod, "AirframeChecklist");
             Type member = Find(mod, "MemberDef");
             squadron = Find(mod, "SquadronDef");

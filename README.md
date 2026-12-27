@@ -51,7 +51,7 @@ our own work changes another author's model or paint, only our code and the scri
 ## Licence
 
 No licence has been chosen for our own code yet. Parts by others keep theirs: the fonts are under the SIL Open Font License
-(`tools/mission-maps/OFL-Saira.txt`, `src/fast-start/fonts/`), and the ace squadrons come from NO Aces High
+(`tools/mission-maps/OFL-Saira.txt`, `src/fast-start/fonts/`, `src/ace-tiers/fonts/`), and the ace squadrons come from NO Aces High
 ([MIT](src/ace-tiers/squadrons/LICENSE-NO-Aces-High.txt)).
 
 This is an unofficial fan project. Nuclear Option belongs to Shockfront Studios.

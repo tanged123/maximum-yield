@@ -1,0 +1,114 @@
+// Plays small scripts through the director, a tenth of a second at a time, and compares what is said with what should be.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using RadioDirector;
+
+int failed = 0;
+
+const string Cast = "\"cast\": {\"hq\": {\"name\": \"HQ\"}, \"foe\": {\"name\": \"FOE\", \"enemy\": true}, "
+    + "\"pilot\": {\"name\": \"PILOT\", \"voices\": [\"v0\", \"v1\", \"v2\"]}, \"tank\": {\"name\": \"TANK\", \"voices\": [\"v0\", \"v1\", \"v2\"]}},"
+    + "\"lines\": {" + "\"p\": {\"by\": \"pilot\", \"say\": \"p\"}, \"t\": {\"by\": \"tank\", \"say\": \"t\"},";
+
+Script Make(string triggers, string mission = "M")
+{
+    string lines = string.Join(",", "abcdef".Select(c => $"\"{c}\": {{\"by\": \"hq\", \"say\": \"{c}\"}}"));
+    return Script.Parse($"{{{(mission == null ? "" : $"\"mission\": \"{mission}\",")} {Cast} {lines}}}, \"triggers\": [{triggers}]}}");
+}
+
+// Says what is spoken when these events come at these times. A line takes two seconds.
+string Run(IEnumerable<Script> scripts, (float at, Happening what)[] events, Func<float, bool> blocked = null, float seconds = 60f, int seed = 1)
+{
+    var director = new Director(seed);
+    director.Start(scripts);
+    var said = new List<string>();
+    float until = 0f;
+    int next = 0;
+    for (int tick = 0; tick < seconds * 10; tick++)
+    {
+        float now = tick / 10f;
+        for (; next < events.Length && events[next].at <= now; next++) director.Raise(events[next].what, now);
+        if (now < until && !director.Interrupts) continue;
+        if (director.Next(now, blocked != null && blocked(now)) is not Cue cue) continue;
+        said.Add(cue.Voice == null ? cue.Line.Id : cue.Line.Id + cue.Voice);
+        until = now + 2f;
+    }
+    return string.Join(" ", said);
+}
+
+Happening E(string name, string unit = null, string by = null, float amount = 0f, float distance = -1f, uint voice = 0, string text = null) =>
+    new Happening(name) { Unit = unit, By = by, Amount = amount, Distance = distance, Voice = voice, Text = text };
+
+void Is(string what, string got, string expected)
+{
+    if (got == expected) return;
+    failed++;
+    Console.WriteLine($"FAILED {what}: \"{got}\" instead of \"{expected}\"");
+}
+
+void One(string what, string triggers, string expected, params (float, Happening)[] events) => Is(what, Run(new[] { Make(triggers) }, events), expected);
+
+One("an exchange in order", "{\"on\": \"x\", \"play\": [[\"a\", \"b\"]]}", "a b", (1, E("x")));
+One("another event", "{\"on\": \"x\", \"play\": [[\"a\"]]}", "", (1, E("y")));
+One("a mission's message with special signs", "{\"on\": \"message\", \"when\": {\"text\": \"Go | now*\"}, \"play\": [[\"a\"]]}", "a", (1, E("message", text: "Go | now*")));
+One("names with a star, and several", "{\"on\": \"x\", \"when\": {\"unit\": \"Lancer*|Felon 1\"}, \"play\": [[\"a\"]]}", "a a",
+    (1, E("x", "Lancer 2")), (5, E("x", "Felon 1")), (10, E("x", "Felon 2")), (15, E("x")));
+One("who did it, how far, how much", "{\"on\": \"x\", \"when\": {\"by\": \"you\", \"within\": 100, \"min\": 5}, \"play\": [[\"a\"]]}", "a",
+    (1, E("x", by: "you", amount: 5, distance: 50)), (5, E("x", by: "own", amount: 5, distance: 50)), (10, E("x", by: "you", amount: 4, distance: 50)),
+    (15, E("x", by: "you", amount: 5, distance: 101)), (20, E("x", by: "you", amount: 5)));
+One("once", "{\"on\": \"x\", \"once\": true, \"play\": [[\"a\"]]}", "a", (1, E("x")), (5, E("x")));
+One("the second time", "{\"on\": \"x\", \"nth\": 2, \"play\": [[\"a\"]]}", "a", (1, E("x")), (5, E("x")), (10, E("x")));
+One("a cooldown shared by a group", "{\"on\": \"x\", \"cooldown\": 20, \"group\": \"g\", \"play\": [[\"a\"]]}, {\"on\": \"y\", \"cooldown\": 20, \"group\": \"g\", \"play\": [[\"b\"]]}",
+    "a b", (1, E("x")), (5, E("y")), (25, E("y")));
+One("flags choose the ending", "{\"on\": \"x\", \"set\": [\"f\"]}, {\"on\": \"y\", \"if\": [\"f\"], \"play\": [[\"a\"]]}, {\"on\": \"y\", \"if\": [\"!f\"], \"play\": [[\"b\"]]}",
+    "b a", (1, E("y")), (5, E("x")), (6, E("y")));
+One("a flag put up by an event doesn't change that event", "{\"on\": \"x\", \"set\": [\"f\"], \"play\": [[\"a\"]]}, {\"on\": \"x\", \"if\": [\"f\"], \"play\": [[\"b\"]]}",
+    "a a b", (1, E("x")), (10, E("x")));
+One("a delayed line that no longer fits", "{\"on\": \"x\", \"after\": 10, \"if\": [\"!f\"], \"play\": [[\"a\"]]}, {\"on\": \"y\", \"set\": [\"f\"]}", "", (1, E("x")), (5, E("y")));
+One("stories before the rest", "{\"on\": \"x\", \"play\": [[\"a\"]]}, {\"on\": \"x\", \"play\": [[\"b\"]]}, {\"on\": \"x\", \"priority\": \"story\", \"play\": [[\"c\"]]}", "c a b", (1, E("x")));
+One("a warning cuts in and the cut exchange ends", "{\"on\": \"x\", \"priority\": \"story\", \"play\": [[\"a\", \"b\"]]}, {\"on\": \"y\", \"priority\": \"urgent\", \"play\": [[\"c\"]]}",
+    "a c", (1, E("x")), (2, E("y")));
+One("too late", "{\"on\": \"x\", \"play\": [[\"a\", \"b\", \"c\"]]}, {\"on\": \"y\", \"stale\": 3, \"play\": [[\"d\"]]}", "a b c", (1, E("x")), (2, E("y")));
+One("background talk needs quiet", "{\"on\": \"x\", \"play\": [[\"a\"]]}, {\"on\": \"y\", \"priority\": \"chatter\", \"play\": [[\"b\"]]}", "a b",
+    (1, E("x")), (4, E("y")), (20, E("y")));
+One("a unit keeps its voice, a second role gets another", "{\"on\": \"x\", \"play\": [[\"p\", \"t\", \"p\"]]}", "pv1 tv2 pv1", (1, E("x", voice: 4)));
+
+string calls = Run(new[] { Make("{\"on\": \"x\", \"play\": [[\"a\"], [\"b\"], [\"c\"], [\"d\"]]}") }, Enumerable.Range(0, 10).Select(i => (i * 5f, E("x"))).ToArray());
+string[] order = calls.Split(' ');
+for (int i = 2; i < order.Length; i++)
+    if (order[i] == order[i - 1] || order[i] == order[i - 2]) Is("no line again while half of them rest", calls, "different ones");
+Is("ten calls", order.Length.ToString(), "10");
+
+var both = new[] { Make("{\"on\": \"x\", \"set\": [\"quiet\"], \"play\": [[\"a\"]]}"), Make("{\"on\": \"y\", \"play\": [[\"b\"]]}", null) };
+Is("a mission silences the packs for every mission", Run(both, new[] { (1f, E("y")), (5f, E("x")), (10f, E("y")) }), "b a");
+var story = new[] { Make("{\"on\": \"x\", \"priority\": \"story\", \"play\": [[\"a\"]]}, {\"on\": \"y\", \"priority\": \"urgent\", \"play\": [[\"b\"]]}") };
+Is("another voice has the radio", Run(story, new[] { (1f, E("x")), (3f, E("y")) }, now => now < 10f), "b a");
+
+foreach (string broken in new[]
+         {
+             "", "{", "{\"cost\": 1}", "{\"lines\": {\"a\": {\"by\": \"x\", \"say\": \"a\"}}}", "{\"triggers\": [{\"on\": \"x\", \"play\": [[\"a\"]]}]}",
+             "{\"triggers\": [{\"play\": []}]}"
+         })
+    try
+    {
+        Script.Parse(broken);
+        Is("a broken script", broken, "refused");
+    }
+    catch (InvalidDataException) { }
+
+// The stories themselves must at least read.
+foreach (string file in args.Length > 0 ? Directory.GetFiles(args[0], "story.json", SearchOption.AllDirectories) : Array.Empty<string>())
+    try
+    {
+        Script script = Script.Parse(File.ReadAllText(file));
+        Console.WriteLine($"{script.Mission}: {script.Lines.Count} lines, {script.Triggers.Count} triggers");
+    }
+    catch (InvalidDataException e)
+    {
+        failed++;
+        Console.WriteLine($"FAILED {file}: {e.Message}");
+    }
+
+Console.WriteLine(failed == 0 ? "All rules hold" : $"{failed} failed");
+return failed == 0 ? 0 : 1;

@@ -9,7 +9,7 @@ using MaximumYield.Shared;
 namespace MacmillanLooks;
 
 /// <summary>Rounder shapes and sharper paint for the Ace Combat jets of the Macmillan pack. The mods' files are not touched.</summary>
-[BepInPlugin(Guid, "Macmillan Looks", "1.2.0")]
+[BepInPlugin(Guid, "Macmillan Looks", "1.3.0")]
 [BepInDependency("local.ada01b.adler", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("local.xfa27.scarface", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin

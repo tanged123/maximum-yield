@@ -76,7 +76,7 @@ static class Check
         {
             Station(Mount("Tactical Laser System", 1, 0f, missile: false), Mount("AAM-36 Scimitar", 2, 2f)),
             Station(Mount("MMR-S3", 2, 0.3f), Mount("AAM-36 Scimitar", 2, 2f), Mount("AAM-I", 2, 8f), Mount("AIR-2 Genie", 1, 3f, nuclear: true)),
-            Station(Mount("MMR-S3", 2, 0.3f), Mount("PL-16E", 2, 4.5f), Mount("Nova", 2, 9f))
+            Station(Mount("MMR-S3", 2, 0.3f), Mount("PL-16E", 2, 4.5f), Mount("Nova", 2, 9f), Mount("LSWM (7.5kt)", 2, 9f))
         };
         parts[made.unitPrefab] = new object[] { aircraft };
         book.aircraft.Add(made);

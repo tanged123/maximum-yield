@@ -73,7 +73,9 @@ plane is now asked once, and again after 10 seconds, in case a mod adds the mark
 **Helicopter rotors.** The game works out each blade in 12 pieces per physics step, and for each piece it turns three
 objects and asks Unity where they are. `RotorMath.cs` does the same sums with plain numbers as seen from the hub. The
 game's own loop still runs for a new rotor's first 60 steps and for one step in 64 after that, and `Rotors.cs` compares
-the two: a rotor for which they differ keeps the game's loop, and the log says so. Another mod may change the same method, but not the
+the two: a rotor for which they differ keeps the game's loop, and the log says so. The
+game's torque is itself rough far from the map's origin, where positions are only good to millimetres and the blades
+pull with tons: the comparison allows for that, and the shorter sums don't have the error. Another mod may change the same method, but not the
 loop itself: the log then names it, and the game's loop stays. `check/rotor` compares them outside the
 game: `dotnet run -c Release --project src/smooth-frames/check/rotor`. Setting: `Shorter Rotor Sums`.
 

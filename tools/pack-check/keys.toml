@@ -97,8 +97,8 @@ keys = [
 
 [mods."com.tommad.overwatch.cfg"]
 when = "radio menu"
-why = "The radio menu and push to talk."
-elsewhere = { "Open" = "flight", "NextChannel" = "flight", "PreviousChannel" = "flight", "ToggleCommandMonitor" = "flight", "MonitorSelectedChannel" = "flight", "AirPushToTalkKey" = "flight", "PushToTalkKey" = "flight" }
+why = "The radio menu and the radio channel. Push to talk is off: nobody speaks to this radio."
+elsewhere = { "Open" = "flight", "NextChannel" = "flight", "PreviousChannel" = "flight", "ToggleCommandMonitor" = "flight" }
 keys = [
     "DigitalRadio / Open = F10",
     "DigitalRadio / Previous = LeftArrow",
@@ -110,9 +110,6 @@ keys = [
     "RadioChannels / NextChannel = PageUp + LeftControl",
     "RadioChannels / PreviousChannel = PageDown + LeftControl",
     "RadioChannels / ToggleCommandMonitor = Keypad0",
-    "RadioChannels / MonitorSelectedChannel = Keypad5",
-    "VoiceCommands / AirPushToTalkKey = Mouse4",
-    "VoiceCommands / PushToTalkKey = Mouse3",
 ]
 
 [mods."com.undertow.core.cfg"]
@@ -250,7 +247,6 @@ keys = [
     "1. General / Toggle Key = F8",
     "2. Mouse / Free Look Key = C",
     "2. Mouse / Zoom Key = Z",
-    "6. Advanced / Telemetry Key = F10",
     "6. Advanced / Debug Overlay Key = F11",
     "7. Throttle / Afterburner Key = LeftShift",
 ]
@@ -272,7 +268,6 @@ elsewhere = { "Watch Next Aircraft Key" = "spectating", "Watch Previous Aircraft
 keys = [
     "1. HUD / Objective Markers Key = Alpha6",
     "1. HUD / Hide HUD Key = I",
-    "1. HUD / HUD Debug Dump Key = F9",
     "1. HUD / Minimap Zoom Key = Alpha5",
     "1. HUD / Watch Next Aircraft Key = End",
     "1. HUD / Watch Previous Aircraft Key = Home",
@@ -284,11 +279,10 @@ why = "Its helmet and decoy systems."
 keys = [
     "A.R.G.U.S. & T.A.L.O.S. / ARGUS Wheel Key = Mouse3",
     "A.R.G.U.S. & T.A.L.O.S. / Expanded Visor Key = Mouse4",
-    "A.R.G.U.S. & T.A.L.O.S. / Acknowledge Alarm Key = CapsLock",
     "A.R.G.U.S. & T.A.L.O.S. / Mod Config Key = F6",
     "ECHO Towed Decoy / Deploy towed decoy = Insert",
     "Huntsmen Pilot / Cycle layout = BackQuote",
-    "Huntsmen Pilot / Cycle DAS = Z",
+    "Huntsmen Pilot / Cycle DAS = RightBracket",
     "Huntsmen Visor / Visor settings = F9",
 ]
 
@@ -306,12 +300,4 @@ keys = [
     "DIRCM / ToggleKey = Backslash",
     "PCD / CursorKey = RightControl",
     "Threat overlay / ToggleKey = LeftBracket",
-]
-
-[mods."vector2080.wingman.cfg"]
-when = "F-35A"
-why = "Its loyal wingman."
-keys = [
-    "Wingman / LaunchKey = Period",
-    "Wingman / AttackKey = Comma",
 ]

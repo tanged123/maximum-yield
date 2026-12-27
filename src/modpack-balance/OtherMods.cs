@@ -33,6 +33,9 @@ namespace ModpackBalance
                     prefix: AccessTools.Method(typeof(Phantom), nameof(Phantom.BeforeCreate)), postfix: AccessTools.Method(typeof(Phantom), nameof(Phantom.AfterCreate)));
             if (settings.ClearNames)
                 Try(harmony, "names in Equalizer's settings", "EqualizerMod", "EqualizerLogic", "ScanAircraft", prefix: AccessTools.Method(typeof(UnitNames), nameof(UnitNames.BeforeScan)));
+            if (settings.ClearNames)
+                Try(harmony, "Undertow's railgun shell in the encyclopedia", "Undertow", "EncyclopediaShowcase", "Start",
+                    prefix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.BeforeShowcase)), postfix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.AfterShowcase)));
             if (settings.FullMissileWarning)
                 Try(harmony, "PL missile warning", "ErogeWeaponPack", "PackTerminalWarning", "RadarWarningRange", prefix: AccessTools.Method(typeof(OtherMods), nameof(NoHiddenRange)));
         }

@@ -16,7 +16,7 @@ namespace ModpackBalance
     /// Nothing runs during flight. The numbers are written when the game loads its unit list, each time a mod sorts
     /// that list, and when a scene loads, which catches units that a mod adds late.
     /// </summary>
-    [BepInPlugin(Guid, "Modpack Balance", "1.58.0")]
+    [BepInPlugin(Guid, "Modpack Balance", "1.59.0")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "tanged123.modpackbalance";
@@ -104,7 +104,7 @@ namespace ModpackBalance
                 if (racks > 0) Log.LogInfo($"{racks} bigger Nemesis racks added ({reason}).");
                 int gaps = settings.FillWeaponGaps ? WeaponGaps.AddOptions(book) : 0;
                 if (gaps > 0) Log.LogInfo($"{gaps} weapon options added where too few were on offer ({reason}).");
-                int names = settings.ClearNames ? WeaponGaps.ClearNames(book) + UnitNames.Apply(book) : 0;
+                int names = settings.ClearNames ? WeaponGaps.ClearNames(book) + UnitNames.Apply(book) + NuclearNames.Apply(book) : 0;
                 if (names > 0) Log.LogInfo($"{names} names cleared up ({reason}).");
                 int texts = settings.ClearNames ? Descriptions.Fill(book) : 0;
                 if (texts > 0) Log.LogInfo($"{texts} empty descriptions filled ({reason}).");

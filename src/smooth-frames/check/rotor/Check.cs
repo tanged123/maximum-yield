@@ -29,10 +29,19 @@ internal static class Check
 
     private static int Main()
     {
-        double worstForce = 0, worstTorque = 0, worstFlap = 0;
+        // Near the origin, and as far from it as a battle gets, where the game's own positions are coarse.
+        bool right = Compare(300, 0.002) & Compare(5000, 0.01) & Compare(50000, 0.01);
+        Time();
+        Console.WriteLine(right ? "OK" : "WRONG");
+        return right ? 0 : 1;
+    }
+
+    private static bool Compare(float distance, double allowed)
+    {
+        double worstForce = 0, worstTorque = 0, worstBeyond = 0, worstFlap = 0;
         for (int rotor = 0; rotor < 400; rotor++)
         {
-            var craft = new Node { At = Any(300), Angles = Any(180) };
+            var craft = new Node { At = Any(distance), Angles = Any(180) };
             var shaft = new Node { Parent = craft, At = Any(3), Angles = Any(8) };
             var swash = new Node { Parent = shaft, Angles = new Vector3(0, Any(-90, 90), 0) };
             var hub = new Node { Parent = shaft, At = new Vector3(0, Any(0, 0.5f), 0) };
@@ -71,7 +80,7 @@ internal static class Check
                 step.CentreOfMass = craft.Position + Any(1);
                 step.Hub = hub.Turn;
                 step.HubPosition = hub.Position;
-                step.ShaftPosition = shaft.Position;
+                step.Shaft = shaft.Turn * -hub.At;
                 step.SwashForward = swash.Forward;
                 step.SwashRight = swash.Right;
                 Quaternion back = Quaternion.Inverse(hub.Turn);
@@ -79,10 +88,10 @@ internal static class Check
                 for (int i = 0; i < count; i++)
                 {
                     Node arm = spans[i].Parent;
-                    blades[i].Hinge = back * (hinges[i].Position - hub.Position);
+                    blades[i].Hinge = hinges[i].At;
                     blades[i].HingeRight = back * hinges[i].Right;
                     blades[i].HingeForward = back * hinges[i].Forward;
-                    blades[i].Root = back * (spans[i].Position - hub.Position);
+                    blades[i].Root = hinges[i].At + Quaternion.Euler(hinges[i].Angles) * arm.At;
                     blades[i].ParentRight = back * arm.Right;
                     blades[i].ParentUp = back * arm.Up;
                     blades[i].ParentForward = back * arm.Forward;
@@ -100,7 +109,9 @@ internal static class Check
                 }
                 RotorMath.Run(step, blades, count, out Vector3 ourForce, out Vector3 ourTorque, out _);
                 worstForce = Math.Max(worstForce, (force - ourForce).magnitude / (force.magnitude + 1000));
-                worstTorque = Math.Max(worstTorque, (torque - ourTorque).magnitude / (torque.magnitude + 1000));
+                float torqueOff = (torque - ourTorque).magnitude;
+                worstTorque = Math.Max(worstTorque, torqueOff / (torque.magnitude + 1000));
+                worstBeyond = Math.Max(worstBeyond, (torqueOff - RotorMath.Rounding(step, blades, count)) / (torque.magnitude + 1000));
                 for (int i = 0; i < count; i++)
                 {
                     worstFlap = Math.Max(worstFlap, Math.Abs(expected[i].FlapAngle - blades[i].FlapAngle));
@@ -108,11 +119,8 @@ internal static class Check
                 turned = hub.Angles.y;
             }
         }
-        Console.WriteLine($"Largest differences: force {worstForce:P3}, torque {worstTorque:P3}, flapping {worstFlap * Mathf.Rad2Deg:F5} degrees");
-        Time();
-        bool right = worstForce < 0.002 && worstTorque < 0.002 && worstFlap < 1e-4;
-        Console.WriteLine(right ? "OK" : "WRONG");
-        return right ? 0 : 1;
+        Console.WriteLine($"Within {distance} m, largest differences: force {worstForce:P3}, torque {worstTorque:P3} ({worstBeyond:P3} beyond rounding), flapping {worstFlap * Mathf.Rad2Deg:F5} degrees");
+        return worstForce < allowed && worstBeyond < allowed && worstFlap < 1e-4;
     }
 
     private static void LikeTheGame(in RotorStep step, ref RotorBlade b, Node hinge, Node span, Node shaft, Node swash, ref Vector3 force, ref Vector3 torque)

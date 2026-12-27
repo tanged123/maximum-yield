@@ -328,6 +328,7 @@ static class Check
         BastionChecks();
         SubmarineChecks();
         UnusedChecks();
+        NuclearNameChecks();
 
         Type driver = Loaded("F35A.Vector", "Driver");
         if (driver != null) Same("F-35A code patched", Harmony.GetPatchInfo(AccessTools.Method(driver, "Signature"))?.Transpilers.Count, 1);
@@ -820,6 +821,89 @@ static class Check
         Same("Without the jet", string.Join(", ", UnusedWeapons.Find(small).Select(missile => missile.unitName)), "Offered, Nowhere, Copied rack, Orbital Rocket");
         Same("The page's list is changed", Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(EncyclopediaBrowser), "SelectMissiles"))?.Finalizers.Count, 1);
         book = pack;
+    }
+
+    static MissileDefinition Weapon(Encyclopedia list, string key, string name, float kilograms, bool nuclear, out WeaponMount rack)
+    {
+        var missile = New<MissileDefinition>();
+        missile.jsonKey = key; missile.unitName = name;
+        missile.unitPrefab = New<GameObject>();
+        var body = New<Missile>();
+        rack = Option(name, nuclear: nuclear);
+        rack.info.weaponPrefab = missile.unitPrefab;
+        rack.info.shortName = name;
+        AccessTools.Field(typeof(Unit), "definition").SetValue(body, missile);
+        AccessTools.Field(typeof(Missile), "info").SetValue(body, rack.info);
+        AccessTools.Field(typeof(Missile), "blastYield").SetValue(body, kilograms);
+        parts[missile.unitPrefab] = new object[] { body };
+        list.missiles.Add(missile);
+        list.weaponMounts.Add(rack);
+        return missile;
+    }
+
+    /// <summary>Nuclear weapons show the yield that the game uses, and the weapon tables still know them.</summary>
+    static void NuclearNameChecks()
+    {
+        foreach (var known in new Dictionary<float, string> { { 380000f, "0.38kt" }, { 45000f, "0.045kt" }, { 1.5e6f, "1.5kt" }, { 3.4e8f, "340kt" }, { 999999999f, "1Mt" }, { 1.2e9f, "1.2Mt" }, { 8999999488f, "9Mt" } })
+            Same("Yield of " + known.Key, NuclearNames.Text(known.Key), known.Value);
+        foreach (string[] known in new[]
+        {
+            // The game's own spelling comes back as it was.
+            new[] { "GPO-N (250kt) x16", "250kt", "GPO-N (250kt) x16" }, new[] { "Piledriver TBM (20kt)", "20kt", "Piledriver TBM (20kt)" },
+            new[] { "B61 x8 (rotary)", "340kt", "B61 (340kt) x8 (rotary)" }, new[] { "DCB-N15 ×4 (15 kt)", "15kt", "DCB-N15 (15kt) ×4" }, new[] { "DCB-N15 nuclear depth bomb", "15kt", "DCB-N15 (15kt)" },
+            new[] { "B57 NDB (x1)", "0.045kt", "B57 NDB (0.045kt) (x1)" }, new[] { "3N22 Zircon 250kt x2", "250kt", "3N22 Zircon (250kt) x2" }, new[] { "GSB-N Repentance (3.0MT)", "3Mt", "GSB-N Repentance (3Mt)" },
+            new[] { "155 mm tactical shell (0.5 kt) (6 rounds)", "0.5kt", "155 mm Tactical Shell (0.5kt) (6 rounds)" }, new[] { "NT-2 'Megalodon' (20kt)", "20kt", "NT-2 'Megalodon' (20kt)" },
+            new[] { "[LEVIATHAN] R-30 BULAVA  x16", "3x 0.12kt", "R-30 Bulava (3x 0.12kt) x16" }, new[] { "ORION N / SHIP", "5x 0.12kt", "Orion N, ship version (5x 0.12kt)" }, new[] { "SLB-36 (3x 150kt)", "3x 150kt", "SLB-36 (3x 150kt)" },
+        })
+        {
+            Same("Name of " + known[0], NuclearNames.Named(known[0], known[1]), known[2]);
+            Same("Named twice: " + known[0], NuclearNames.Named(known[2], known[1]), known[2]);
+        }
+
+        Encyclopedia list = New<Encyclopedia>();
+        list.missiles = new List<MissileDefinition>(); list.weaponMounts = new List<WeaponMount>();
+        Weapon(list, "test_new", "NEW-1 Nuke", 2e7f, true, out WeaponMount added);
+        Weapon(list, "test_burst", "LSWM", 7.5e6f, false, out WeaponMount burst);
+        Weapon(list, "test_bomb", "Big Bomb", 11000f, false, out WeaponMount bomb);
+        Weapon(list, "test_zircon", "3N22 Zircon 250kt", 2.5e8f, true, out WeaponMount zircon);
+        MissileDefinition bus = Weapon(list, "UT_Strat_SLB36", "SLB-36", 4.5e8f, true, out _);
+        Weapon(list, "UT_Strat_SLB36_RV", "SLB-36/M", 1.5e8f, true, out _);
+        // A nuclear weapon without a yield of its own bursts with the one of its explosion.
+        MissileDefinition sabre = Weapon(list, "test_sabre", "AAM-45N Sabre", 80f, true, out _);
+        var charge = New<Missile.Warhead>(); var wave = New<Shockwave>(); var effect = New<GameObject>();
+        parts[effect] = new object[] { wave };
+        AccessTools.Field(typeof(Shockwave), "yieldKilotons").SetValue(wave, 1.5f);
+        AccessTools.Field(typeof(Missile.Warhead), "airEffect").SetValue(charge, effect);
+        AccessTools.Field(typeof(Missile), "warhead").SetValue(parts[sabre.unitPrefab][0], charge);
+        // A gun's shell is nuclear, not the gun's own data.
+        MissileDefinition round = Weapon(list, "JP_AC75_Shell155N", "155 mm tactical shell", 1.5e6f, true, out _);
+        WeaponMount howitzer = Option("155 mm Nuclear Artillery", rack: "test_howitzer", nuclear: true, missile: false);
+        howitzer.info.gun = true;
+        howitzer.prefab = New<GameObject>();
+        var barrel = New<Gun>();
+        barrel.info = howitzer.info;
+        AccessTools.Field(typeof(Gun), "guidedProjectile").SetValue(barrel, round);
+        parts[howitzer.prefab] = new object[] { barrel };
+        list.weaponMounts.Add(howitzer);
+
+        Same("Names with a yield", NuclearNames.Apply(list) > 0, true);
+        Same("Named once", NuclearNames.Apply(list), 0);
+        Same("A new weapon", string.Join("|", added.mountName, added.info.weaponName, list.missiles[0].unitName, added.info.shortName, added.jsonKey), "NEW-1 Nuke (20kt)|NEW-1 Nuke (20kt)|NEW-1 Nuke (20kt)|NEW-1 Nuke|NEW-1 Nuke");
+        Same("Nuclear without the mark", burst.mountName, "LSWM (7.5kt)");
+        Same("An ordinary bomb", bomb.mountName, "Big Bomb");
+        Same("Three warheads", bus.unitName, "SLB-36 (3x 150kt)");
+        Same("Yield of the explosion", sabre.unitName, "AAM-45N Sabre (1.5kt)");
+        Same("A nuclear gun", howitzer.mountName + "|" + howitzer.info.weaponName + "|" + round.unitName, "155 mm Nuclear Artillery (1.5kt)|155 mm Nuclear Artillery (1.5kt)|155 mm Nuclear Artillery (1.5kt)");
+        Same("The tables' name", Loadouts.BaseName(zircon.mountName + " x2") + "|" + Loadouts.BaseName(burst.info.weaponName), "3N22 Zircon 250kt|LSWM");
+        Same("Still only for aces", Loadouts.IsSuper(zircon) && Loadouts.IsSuper(burst), true);
+        Same("Yield in the list", UnitStats.Lines(Only(list)).Count(line => line.EndsWith("\tyield=20kt")), 1);
+    }
+
+    static Encyclopedia Only(Encyclopedia weapons)
+    {
+        weapons.aircraft = new List<AircraftDefinition>(); weapons.ships = new List<ShipDefinition>(); weapons.vehicles = new List<VehicleDefinition>();
+        weapons.buildings = new List<BuildingDefinition>();
+        return weapons;
     }
 
     static void SubmarineChecks()

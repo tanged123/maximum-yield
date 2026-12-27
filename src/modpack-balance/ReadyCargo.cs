@@ -9,7 +9,7 @@ namespace ModpackBalance
 {
     /// <summary>
     /// Fills a cargo bay for the ready-made loadouts, by the game's own rules: its way of packing the floor, and the bay's
-    /// height and weight limit. The names are what <see cref="ReadyJobs.Wanted"/> asks for.
+    /// height and weight limit. The names are what <see cref="UnitTables.Wanted"/> asks for.
     /// </summary>
     internal static class ReadyCargo
     {

@@ -3,8 +3,8 @@
 Corrects numbers that modded aircraft, weapons and ships copied from the vanilla unit they were made from.
 For example, the E-9 radar plane had a stealth bomber's radar cross section, and the J-20 needed no rank.
 Prices are set so that a plane costs about what a player has earned by its rank in a default match, as in vanilla.
-The reasons and the full list are in the balance audit of 25 December 2026. The numbers are in
-[`BalanceTable.cs`](BalanceTable.cs).
+The reasons and the full list are in the balance audit of 25 December 2026. The numbers of
+aircraft are in [`units/aircraft.toml`](../../units/README.md), those of weapons, ships and vehicles in [`BalanceTable.cs`](BalanceTable.cs).
 
 It also limits which modded weapons each aircraft can select, because weapon mods add their whole catalogue to
 nearly every aircraft (see [Loadouts](#loadouts)).
@@ -67,12 +67,12 @@ so a frigate survived 24 hits or more. `DarkEagle.cs` gives it the YJ-17's warhe
 
 ## Loadouts
 
-Each aircraft has a tier and a list of nations in [`Arsenal.cs`](Arsenal.cs), for example `Workhorse; US, NATO` for the
+Each aircraft has a tier and a list of nations in its [record](../../units/README.md), for example `Workhorse; US, NATO` for the
 F-16M. A station then leaves out:
 
 - **Duplicates**: the same weapon in the same quantity on another aircraft's rack.
 - **Other racks for an aircraft's own weapons**: the Su-35S brings its own R-77-1, R-27ER and others, so the Eroge Weapon Pack's
-  racks for the same ones are left out there (`OwnRacks`).
+  racks for the same ones are left out there (`own_racks`).
 - **Weapons of other nations**: a real-world weapon needs its nation in the list. Fictional ones fit everyone.
 - **Super weapons**: modded nuclear weapons, also cheap ones that do not say so, and modded ones of 5M or more per round, are for `Bomber` and `Ace` only. The
   strongest three are for `Ace` only. `Fodder` stops at 1M per round and `Workhorse` at 3M. A pallet of cruise
@@ -92,12 +92,12 @@ F-16M. A station then leaves out:
   be longer than 40. The game's own aircraft keep every quantity of the game's own weapons.
 
 Real aircraft such as the Rafale, the F-35A, the Su-34, the Su-35S and the B-52J have a list of the modded weapons they really carry instead
-(`Chosen` in `Arsenal.cs`). So do the Courier and Bastion, whose mod adds single real missiles below the wings.
+(`carries` in their records). So do the Courier and Bastion, whose mod adds single real missiles below the wings.
 
 The game's own weapons always stay, though modded jets below `Bomber` get nuclear ones in the smallest quantity only. The
 exceptions are the F-35A, whose mod also copied ballistic missiles and whole drones into its bays, the F-4E and MiG-21K, which get
-no Scimitar and no heavy missiles (`Unfit`), and the Courier and AC-75,
-which get no nuclear weapons at all (`NoNuclear`). Guns, pods, fuel tanks
+no Scimitar and no heavy missiles (`never_carries`), and the Courier and AC-75,
+which get no nuclear weapons at all (`no_nuclear`). Guns, pods, fuel tanks
 and cargo stay too, and so do the weapons in an aircraft's own standard loadouts unless they are nuclear or for aces only.
 An aircraft without a rule only loses duplicates and spare quantities.
 
@@ -150,8 +150,8 @@ No fictional aircraft looks Chinese. Real ones use their own country's weapons.
 NOWT and the pack guide show a nation next to an aircraft. That is who made or flies it, and it does not affect weapons.
 Real aircraft have their real country. Fictional ones have the nation that their own story names: Boscali or Primeva from
 the game's and the mods' texts, or Belka, Osea and others for the aircraft from Ace Combat. If nothing names one, it is
-our best guess, which the pack guide marks. `HomeNations.cs` holds the list with the sources, and every aircraft of
-`Arsenal.cs` must be in it.
+our best guess, which the pack guide marks. It is `nation` in the aircraft's record, with the source
+as a comment.
 
 ## Drones
 
@@ -168,9 +168,9 @@ player finds loaded the first time: a transport starts with containers, a radar 
 torpedoes and sonobuoys. Only true multirole aircraft get a mixed first one. A loadout the player set or saved
 before stays as it is.
 
-- [`ReadyJobs.cs`](ReadyJobs.cs) says which jobs each aircraft gets, and which weapons it is known for:
+- `loadouts` in an aircraft's [record](../../units/README.md) says which jobs it gets, and which weapons it is known for:
   `Close support: AGM-68 | @Rocket` prefers those, and `Strike` alone leaves the choice to the planner. **A new aircraft
-  needs a line here.** Without one it gets general loadouts, the log names it, and the pack guide's build fails.
+  needs a record.** Without one it gets general loadouts, the log names it, and the check on GitHub fails.
 - [`LoadoutPlanner.cs`](LoadoutPlanner.cs) picks the racks from what the station offers after the rules above, so nation,
   tier and nuclear rules hold. The weapons cost at most a quarter of the aircraft's price (3M to 75M, up to 100M for
   bombers and other big aircraft). Left and right match. No loadout has a nuclear weapon.
@@ -178,7 +178,7 @@ before stays as it is.
   missiles and bombs, by weight or by number. Others that are too many stay at home, even if that leaves a station empty:
   "Cruise missiles" never fills up with glide bombs. `read_units.py` checks this in the loadouts that the game reports.
 - **Own weapons first**: where an aircraft's mod brings special weapons along, such as the Huntsman's or the Ace Combat
-  superplanes', its loadouts take those, and standard ones only where a station has none for the job (`ReadyJobs.Own`).
+  superplanes', its loadouts take those, and standard ones only where a station has none for the job (`own_weapons`).
   Loadouts with missiles of 5M and more, such as Darkfire, are for players only, so each superplane also has a cheaper one
   that aces can fly. Weapon packs that serve many aircraft don't count as an aircraft's own.
 - **Stealth** uses the weapon bays only. Pylons, wingtips and pods stay empty. It is the first loadout of stealth aircraft.
@@ -349,8 +349,8 @@ The F-35A mod places its internal weapons itself. It lets them reach through the
 puts the lower row of a rack back outside. `F35Bays.cs` moves each rack into the space behind the doors, measured from
 the mod's model, and tells the game that this is where its weapons belong. `Keep Weapons Inside Bays` turns it off.
 
-To add a number, add a line to `BalanceTable.cs`. To add an aircraft's loadout rule or a real-world weapon, add it to
-`Arsenal.cs`. The key is the unit's `jsonKey`, and a weapon goes by its name in the hangar.
+An aircraft's numbers and loadout rules are in its [record](../../units/README.md), from which `tools/units/build.py` writes `UnitTables.cs`.
+To add a number for a weapon, ship or vehicle, add a line to `BalanceTable.cs`. To add a real-world weapon, add it to `Arsenal.cs`. The key is the unit's `jsonKey`, and a weapon goes by its name in the hangar.
 
 ## Check
 

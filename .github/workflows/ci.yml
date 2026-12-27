@@ -24,6 +24,10 @@ jobs:
         run: python3 tests/check_story.py
       - name: Check who speaks when on the radio
         run: dotnet run --project src/radio-director/check/rules missions
+      - name: Check the unit records and the tables made from them
+        run: |
+          python3 tools/units/test_units.py
+          python3 tools/units/build.py --check
       - name: Check that the pack guide matches the balance tables
         run: python3 tools/pack-guide/build.py --check
       - name: Build the guide's website

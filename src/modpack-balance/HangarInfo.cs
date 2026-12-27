@@ -19,16 +19,21 @@ namespace ModpackBalance
 
         /// <summary>
         /// The aircraft's tier (as in the settings file), the tier's label for players, and its home nation (see
-        /// <see cref="HomeNations"/>; empty if it has none). Null for an aircraft without a rule.
+        /// <see cref="UnitTables.HomeNation"/>; empty if it has none). Null for an aircraft without a rule.
         /// </summary>
         public static string[] Of(string aircraftKey)
         {
-            AircraftRule known = Arsenal.Aircraft.FirstOrDefault(rule => rule.Key == aircraftKey);
-            if (known == null && aircraftKey != null && Arsenal.AiOnly.ContainsKey(aircraftKey))
-                return new[] { Tier.Bomber.ToString(), Label(Tier.Bomber), HomeNations.Find(aircraftKey) };
+            AircraftRule known = UnitTables.Aircraft.FirstOrDefault(rule => rule.Key == aircraftKey);
+            if (known == null && aircraftKey != null && UnitTables.AiOnly.ContainsKey(aircraftKey))
+                return new[] { Tier.Bomber.ToString(), Label(Tier.Bomber), HomeNation(aircraftKey) };
             if (known == null) return null;
             if (settings == null || !settings.LoadoutRules.TryGetValue(aircraftKey, out LoadoutRule rules)) LoadoutRule.TryParse(known.Text, out rules);
-            return new[] { rules.Tier.ToString(), Label(rules.Tier), HomeNations.Find(aircraftKey) };
+            return new[] { rules.Tier.ToString(), Label(rules.Tier), HomeNation(aircraftKey) };
+        }
+
+        private static string HomeNation(string aircraftKey)
+        {
+            return UnitTables.HomeNation.TryGetValue(aircraftKey, out string nation) ? nation : "";
         }
 
         /// <summary>Bombers are Elite aircraft that may carry super weapons, so players see them as Elite.</summary>

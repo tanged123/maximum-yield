@@ -1,0 +1,70 @@
+# Unit records
+
+One record per unit. Everything the pack says about an aircraft is here, and the plugins and the pack guide read it.
+Ships and vehicles still have their numbers in `src/modpack-balance/BalanceTable.cs` and their notes in
+`tools/pack-guide/notes.json`. Weapons stay there too.
+
+| File | Holds |
+| --- | --- |
+| [`aircraft.toml`](aircraft.toml) | Every aircraft, the submarines (the game builds them as aircraft) and the variants that the pack hides |
+
+## Add or change an aircraft
+
+1. Add a section to `aircraft.toml`, or change one. The heading is the aircraft's `jsonKey` in the game. The easiest start is a
+   copy of a similar aircraft's section. Say in a comment why a value is what it is, if that isn't obvious.
+2. Run `python3 tools/units/build.py`. It lists everything that is missing or wrong, all at once.
+3. Run `python3 tools/pack-guide/build.py`, and commit what both wrote.
+4. A plugin whose `UnitTables.cs` changed needs a new version.
+
+GitHub runs the same checks. They also fail when the game's last report (`tools/pack-guide/pack-data.json`) has an aircraft
+without a record, or shows another name for it.
+
+In the game nothing breaks if an aircraft has no record: it keeps its author's numbers and every weapon that mods offer it, gets
+general ready-made loadouts, and the log names it.
+
+## Every ordinary aircraft needs
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The name players see. No other aircraft has it. |
+| `mod` | The mod it comes from, as under `"mods"` in `tools/pack-guide/notes.json`. `game` is the game itself. |
+| `group` | Its heading in the hangar and the guide |
+| `ai` | How often the computer flies it: `common`, `rare`, `ace` (aces only), `carried` (only from another aircraft) or `never` |
+| `nation` | Who made or flies it, or `none`. It doesn't affect weapons. |
+| `tier` | How strong its weapons may be: `Fodder`, `Workhorse`, `Advanced`, `Elite`, `Bomber`, `Ace` |
+| `weapons_of` | The nations whose real weapons it may carry. Fictional weapons fit everyone. |
+| `loadouts` | Its ready-made loadouts by job, the first one being the default. `"Close support: AGM-68 \| @Rocket"` names what it prefers. |
+
+## Where it applies
+
+| Field | Meaning |
+| --- | --- |
+| `kind` | Only for what isn't an ordinary aircraft: `submarine` (computer only), `weapon` (a drone that is fired like a missile) or `hidden` (a variant that the pack hides). These need fewer fields. |
+| `rename` | `true` if the mod calls it something else, so that Modpack Balance has to rename it |
+| `code` | A short code to show instead of the mod's |
+| `price`, `rank`, `radar_size` | A number we changed: `{ ours = 95, author = 60 }`. Prices are in millions. If a published version had another number, add `earlier`, so that saved settings follow. |
+| `rule_earlier` | The same for `tier` and `weapons_of` |
+| `why` | Why we changed its numbers. The guide shows it. |
+| `note`, `drones` | More for the guide: something to know about it, and the drones it launches |
+| `nation_guessed` | `true` if no text names its nation |
+| `carries` | The only modded weapons it may select, for real aircraft |
+| `carries_added` | More of them, added in a later version. They are listed only here, so that saved settings get them too. |
+| `never_carries` | Weapons of the game that it may not select |
+| `not_on_station` | The same for single stations, by the start of the station's name |
+| `no_nuclear` | `true` for no nuclear weapons at all |
+| `ignore_author_loadouts` | `true` if its author's loadouts shouldn't widen what it may select |
+| `own_weapons` | The weapons its own mod brings, by kind, the best first. Its loadouts take these first. |
+| `own_racks` | How the keys of its own racks start, if a weapon pack has racks for the same weapons |
+| `heavy` | `true` if its loadouts should carry as much as fits |
+| `prefers_real_weapons` | `true` for a real aircraft without `carries` |
+| `borrowed_skins` | `true` if it still has the Workshop tag of the aircraft it was made from |
+| `skin_names` | Other names that player-made skins for it go by |
+| `in_guide` | `false` to leave it out of the public guide |
+
+Radar signatures: the distance at which a radar sees an aircraft follows the fourth root of `radar_size`. In the game itself the
+FS-20 has 0.001, the FS-12 0.08, the A-19 0.6, the C-75 20, and helicopters 0.02 to 0.03.
+
+## Add a field
+
+Give it a rule under `AIRCRAFT` in `tools/units/units.py`, a row above, and a table in `tools/units/build.py` for the plugin that
+needs it. `tools/units/test_units.py` tests the rules.

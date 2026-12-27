@@ -90,7 +90,7 @@ namespace ModpackBalance
 
         /// <summary>
         /// Sizes were measured on the weapons' models. A bay that is not full to the roof keeps the total near that of the
-        /// Praetor's four bays. The nuclear ones are only made if the aircraft may carry them, see <see cref="Arsenal.NoNuclear"/>.
+        /// Praetor's four bays. The nuclear ones are only made if the aircraft may carry them, see <see cref="UnitTables.NoNuclear"/>.
         /// </summary>
         internal static readonly Load[] All =
         {
@@ -224,7 +224,7 @@ namespace ModpackBalance
             if (!Encyclopedia.WeaponLookup.TryGetValue(load.Donor, out WeaponMount donor) || donor == null || donor.prefab == null) return null;
             MountedMissile weapon = donor.prefab.GetComponentInChildren<MountedMissile>(true);
             if (weapon == null || weapon.info == null) return null;
-            if (Arsenal.NoNuclear.Contains(Bastion) && Loadouts.IsNuclear(weapon.info)) return null;
+            if (UnitTables.NoNuclear.Contains(Bastion) && Loadouts.IsNuclear(weapon.info)) return null;
             return RackBuilder.Register(book, RackBuilder.Build(key, weapon, load.Middle, Places(load, bay), place => Fall(load, place), FallSpeed));
         }
 

@@ -17,38 +17,12 @@ namespace ModpackBalance
     /// </list>
     /// Only the texts change. Missions, loadouts, aces and other mods find a unit by its key. Player-made skins find their
     /// aircraft by its name, so <see cref="Install"/> keeps the old names working for them.
-    /// A new unit that breaks the style gets a line here.
+    /// A new unit that breaks the style gets a line here, an aircraft <c>rename</c> in units/aircraft.toml.
     /// </summary>
     internal static class UnitNames
     {
-        internal static readonly Dictionary<string, string> Names = new Dictionary<string, string>
+        internal static readonly Dictionary<string, string> Names = new Dictionary<string, string>(UnitTables.AircraftNames)
         {
-            // Aircraft
-            ["ADA01B_Adler"] = "ADA-01B Adler",
-            ["ADF01_FALKEN"] = "ADF-01 Falken",
-            ["F15EX_MTD"] = "F-15EX Eagle II",
-            ["F35A_Vector2080"] = "F-35A Lightning II",
-            ["F4E_Phantom"] = "F-4E Phantom II",
-            ["JP_EF20_G"] = "E/F-20G Vortex",
-            ["JP_KC75"] = "KC-75 Mercator",
-            ["JP_KR67_EKT"] = "KR-67EKT Ifrit",
-            ["JP_KR67_X2"] = "KR-67-X2 Ifrit",
-            ["JP_KRB67_A"] = "KRB-67A Ifrit",
-            ["JP_KRB67_B"] = "KRB-67B Ifrit",
-            ["P220Primrose"] = "P-220 Primrose",
-            ["PWMK1"] = "PW-Mk.I",
-            ["RafaleM_AC8"] = "Rafale M",
-            ["UT_Skua"] = "MR-7 Skua",
-            ["ka50_blackshark"] = "Ka-50 Black Shark",
-            ["mig29smt_Fulcrum"] = "MiG-29SMT Fulcrum",
-
-            // Submarines. The Submarine Pack builds them as aircraft.
-            ["LVT_Belgorod"] = "Belgorod Class Submarine",
-            ["LVT_Borei"] = "Borei Class Submarine",
-            ["LVT_Columbia"] = "Columbia Class Submarine",
-            ["LVT_Leviathan"] = "Akula Class Submarine",
-            ["LVT_Ohio"] = "Ohio Mk II Class Submarine",
-
             // Ships. The mod gave the two 956 destroyers each other's name: its own code calls Project956EM_DD the Ningbo,
             // which is a 956EM.
             ["Aryx_MissileFrigate_Styx"] = "Styx Class Missile Corvette",
@@ -119,39 +93,6 @@ namespace ModpackBalance
             ["Gunmaggedon_Stonehenge_JammingFacility"] = "Stonehenge Fire Control",
         };
 
-        /// <summary>
-        /// Short codes of aircraft that differ from the designation in the name. The hangar and the encyclopedia show the two
-        /// side by side and leave out what the name repeats, which fails for "E9" next to "E-9 Blackout".
-        /// </summary>
-        internal static readonly Dictionary<string, string> Codes = new Dictionary<string, string>
-        {
-            ["ADF01_FALKEN"] = "ADF-01",
-            ["E9_Blackout"] = "E-9",
-            ["F15EX_MTD"] = "F-15EX",
-            ["F4E_Phantom"] = "F-4E",
-            ["P220Primrose"] = "P-220",
-            ["P5_Mako"] = "P-5",
-            ["PWMK1"] = "PW-Mk.I",
-            ["YAL1"] = "YAL-1",
-            ["ka50_blackshark"] = "Ka-50",
-        };
-
-        /// <summary>
-        /// Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on
-        /// them too. Their tag becomes their name.
-        /// </summary>
-        internal static readonly HashSet<string> BorrowedTags = new HashSet<string>
-        {
-            "B52J", // the AB-4's
-            "jp_bg280_bomber", "jp_superheavy_ground_test", // one test name for both
-        };
-
-        /// <summary>Further names that player-made skins for an aircraft go by.</summary>
-        internal static readonly Dictionary<string, string[]> SkinNames = new Dictionary<string, string[]>
-        {
-            ["J20_NativeMinimum"] = new[] { "J-20B", "J-20B Weilong" },
-        };
-
         /// <summary>The names that the mods gave the renamed units, by key.</summary>
         private static readonly Dictionary<string, string> before = new Dictionary<string, string>();
 
@@ -175,7 +116,7 @@ namespace ModpackBalance
         {
             if (__result || aircraft.jsonKey == null) return;
             __result = before.TryGetValue(aircraft.jsonKey, out string old) && __instance.Aircraft == old
-                || SkinNames.TryGetValue(aircraft.jsonKey, out string[] others) && others.Contains(__instance.Aircraft);
+                || UnitTables.SkinNames.TryGetValue(aircraft.jsonKey, out string[] others) && others.Contains(__instance.Aircraft);
         }
 
         /// <summary>Renames what the game has by now and returns how many texts changed. Safe to repeat.</summary>
@@ -205,12 +146,12 @@ namespace ModpackBalance
                     unit.unitName = name;
                     changed++;
                 }
-                if (Codes.TryGetValue(unit.jsonKey, out string code) && code != unit.code)
+                if (UnitTables.Codes.TryGetValue(unit.jsonKey, out string code) && code != unit.code)
                 {
                     unit.code = code;
                     changed++;
                 }
-                if (BorrowedTags.Contains(unit.jsonKey) && unit.WorkshopTag != unit.unitName)
+                if (UnitTables.BorrowedTags.Contains(unit.jsonKey) && unit.WorkshopTag != unit.unitName)
                 {
                     unit.WorkshopTag = unit.unitName;
                     changed++;

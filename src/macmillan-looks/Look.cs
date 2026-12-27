@@ -34,11 +34,15 @@ internal static class Look
 
     internal static void Patch(Harmony harmony, Assembly mod, Jet jet)
     {
-        // All three are looked up first: with new shapes, but without the last step, a broken aircraft would show faces at random.
-        MethodInfo paint = Method(mod, jet.Paint, "CreatePalette"), load = Method(mod, jet.Model, "Load"), skin = Method(mod, "FleetBalance.FleetSeams+Builder", "Skin");
+        MethodInfo paint = Method(mod, jet.Paint, "CreatePalette");
         jets[mod] = jet;
-        harmony.Patch(skin, prefix: new HarmonyMethod(typeof(Look), nameof(BeforeSkin)));
-        harmony.Patch(load, postfix: new HarmonyMethod(typeof(Look), nameof(AfterLoad)));
+        if (jet.Model != null)
+        {
+            // Both are looked up first: with new shapes, but without the last step, a broken aircraft would show faces at random.
+            MethodInfo load = Method(mod, jet.Model, "Load"), skin = Method(mod, "FleetBalance.FleetSeams+Builder", "Skin");
+            harmony.Patch(skin, prefix: new HarmonyMethod(typeof(Look), nameof(BeforeSkin)));
+            harmony.Patch(load, postfix: new HarmonyMethod(typeof(Look), nameof(AfterLoad)));
+        }
         harmony.Patch(paint, postfix: new HarmonyMethod(typeof(Look), nameof(AfterPalette)));
     }
 

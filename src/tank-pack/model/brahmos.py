@@ -55,7 +55,6 @@ def look(p):
         for s in (L, R):
             n = np.array([0.80 * s, 0.6, 0])
             c = np.array([at, Y, 0]) + n * RAD
-            p.text("BRAHMOS", c + [0, 0, -0.55], n, (0, 1, 0), 0.20, "ink", only=t, depth=0.25)
             p.sign("triangle", c + [0, 0, -3.1], n, (0, 1, 0), 0.24, "ink", only=t, depth=0.2)
             p.text("NO LIFT", c + [0, 0, -3.7], n, (0, 1, 0), 0.07, "ink", only=t, depth=0.2)
     for s in (L, R):

@@ -57,7 +57,14 @@ internal static class Check
         Assembly mod = Mod(jet, mods);
         That(mod != null, "its mod is there, under the id we ask for");
         if (mod == null) return;
-        foreach (string picture in jet.Liveries.Select(l => l.picture).Concat(new[] { jet.Relief, jet.Gloss })) Whole(picture);
+        foreach (string picture in jet.Liveries.Select(l => l.picture).Distinct().Concat(new[] { jet.Relief, jet.Gloss })) Whole(picture);
+        if (jet.Model == null)
+        {
+            Look.Patch(new Harmony("looks"), mod, jet);
+            That(true, "the mod has the method we follow");
+            Liveries(jet, mod);
+            return;
+        }
         var theirs = ReadModel(mod);
         Data.Part[] all = Data.ReadParts(jet.Shapes);
         Shapes(jet, all, theirs);
@@ -188,11 +195,26 @@ internal static class Check
         }
     }
 
+    /// <summary>Compares the names of the materials with the mod's own list of liveries, or with the texts in its code if it has none.</summary>
+    private static void Names(Jet jet, Assembly mod)
+    {
+        Type paint = mod.GetType(jet.Paint, true);
+        if (AccessTools.DeclaredMethod(paint, "EnsureCatalogLoaded") is MethodInfo load)
+        {
+            load.Invoke(null, null);
+            string[] ids = ((Array)AccessTools.Field(paint, "catalog").GetValue(null)).Cast<object>().Select(l => (string)AccessTools.Field(l.GetType(), "Id").GetValue(l)).ToArray();
+            That(ids.Length == jet.Liveries.Length && ids.Skip(1).Zip(jet.Liveries.Skip(1), (id, l) => l.material.EndsWith(" Livery " + id + " ", StringComparison.Ordinal)).All(ok => ok),
+                $"the mod's list has the same {ids.Length} liveries in the same order");
+            return;
+        }
+        string code = string.Join("\n", Strings(mod.Location));
+        That(jet.Liveries.All(l => l.material.TrimEnd().Split(new[] { " Livery " }, StringSplitOptions.None).All(part => code.Contains(part))), "the mod uses the material names that we look for");
+    }
+
     private static void Liveries(Jet jet, Assembly mod)
     {
         MethodInfo palette = AccessTools.Method(mod.GetType(jet.Paint), "CreatePalette");
-        string code = string.Join("\n", Strings(mod.Location));
-        That(jet.Liveries.All(l => l.material.TrimEnd().Split(new[] { " Livery " }, StringSplitOptions.None).All(part => code.Contains(part))), "the mod uses the material names that we look for");
+        Names(jet, mod);
         for (int index = 0; index < jet.Liveries.Length; index++)
         {
             Material skin = Fakes.Paint(jet.Liveries[index].material + "(check)", "_Basecolor", "_Livery", "_Normal", "_Metallic");

@@ -20,7 +20,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `drone-reloads` | Lets reloaded drones be launched again and limits the spares ([details](drone-reloads/README.md)) |
 | `ship-damage` | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns ([details](ship-damage/README.md)) |
 | `submarine-fixes` | Teaches submarine crews and the aircraft and ships that hunt them, and gives a mission's submarines a crew ([details](submarine-fixes/README.md)) |
-| `livelier-sea` | Foam, waves and deep blue water in light wind too, with nothing more to draw, through the sea shader of Client Effects & Weather ([details](livelier-sea/README.md)) |
+| `far-horizon` | Keeps the haze that hides the straight edge of the sea from very high up ([details](far-horizon/README.md)) |
 | `tsunami` | A cheap tsunami after a nuclear blast at sea: one drawn wave and a moving damage front ([details](tsunami/README.md)) |
 | `undertow-compat` | Joins Undertow and the Submarine Pack: one sonar picture, shared weapons, and nobody sails a submarine ([details](undertow-compat/README.md)) |
 | `undertow-models` | Smoother models and finer paint for Undertow's weapons, aircraft and submarines ([details](undertow-models/README.md)) |
@@ -44,12 +44,13 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `courier-fixes` | A new landing gear, engines and skin detail for the Courier and Bastion, and the game's own cargo rules ([details](courier-fixes/README.md)) |
 | `p220-fixes` | New paint, engines, landing gear legs and wheels for the P220 Primrose ([details](p220-fixes/README.md)) |
 | `kr44-looks` | A slimmer nose, a rounder hull and sharper paint for the KR-44 Revenant ([details](kr44-looks/README.md)) |
+| `j36-looks` | A smoother skin for the J-36 Yulong, without rivets and zigzag joints ([details](j36-looks/README.md)) |
 | `su25-fixes` | New skin, shapes and landing gear for the Su-25 Frogfoot, which also breaks apart where it is hit ([details](su25-fixes/README.md)) |
 | `plane-breakup` | Makes the Su-35S come apart where it is hit, and gives eleven modded aircraft the debris they lacked ([details](plane-breakup/README.md)) |
 | `poeing-looks` | Rounder models and new paint for Poeing Pack's E-9, P-5 and YAL-1 ([details](poeing-looks/README.md)) |
 | `b52-looks` | Six repainted liveries, rounder shapes and weapons turned nose first for the B-52J ([details](b52-looks/README.md)) |
 | `bomber-looks` | New liveries and finer shapes for the MRB-100 Centurion, SB-150 Praetor and B-1B Lancer, and sharper paint for the PB-22 Trident ([details](bomber-looks/README.md)) |
-| `macmillan-looks` | Rounder shapes and sharper paint for the Macmillan pack's ADA-01B Adler ([details](macmillan-looks/README.md)) |
+| `macmillan-looks` | Sharper paint for the Macmillan pack's ADA-01B Adler and XFA-27 Scarface, and a rounder Adler ([details](macmillan-looks/README.md)) |
 | `eroge-weapon-looks` | New models and paint for fifteen weapons of Eroge Weapon Pack ([details](eroge-weapon-looks/README.md)) |
 | `model-looks` | Round barrels and real wheels for Gunmageddon's guns, new weapons for the MiG-29 and B-52J; made to take more mods' weakest models ([details](model-looks/README.md)) |
 | `rapid-dragon` | American Rapid Dragon boxes of JASSM-ER and LRASM, loaded as cargo on the C-75, MC-260, Courier and C-31F ([details](rapid-dragon/README.md)) |

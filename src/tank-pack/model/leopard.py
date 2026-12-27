@@ -106,9 +106,9 @@ def turret():
         o.append(pipe([(x, 2.12, -2.02), (x, 2.42, -2.02)], 0.013, 5, name="basket", share="post"))
     o.append(turned([(-0.66, 0.08), (-0.64, 0.115), (0.18, 0.115), (0.20, 0.08)], 8, "x", (0, 2.29, -1.80), cls="canvas", name="roll"))
     o.append(box(0.28, 0.70, 2.16, 2.38, -1.95, -1.62, 0.03, cls="canvas", name="bag"))
-    # sights: the gunner's box on the right, the commander's all-round one
+    # sights: the gunner's box on the right, the commander's small periscope
     o += sight_box(0.42, 0.94, 2.14, 2.56, 0.10, 0.82, 2)
-    o += panorama(0.06, 0.12, ROOF - 0.02, ROOF + 0.44, 0.13)
+    o += periscope_head(0.06, 0.12, ROOF - 0.02, ROOF + 0.25)
     o += cupola(0.50, -0.42, ROOF, 0.40)
     o.append(turned([(ROOF - 0.03, 0.40), (ROOF + 0.05, 0.39), (ROOF + 0.05, 0.30)], 16, "y", (-0.52, 0, -0.05), name="mg ring"))
     o.append(turned([(ROOF - 0.02, 0.29), (ROOF + 0.06, 0.28), (ROOF + 0.06, 0)], 12, "y", (-0.52, 0, -0.05), name="hatch"))
@@ -134,7 +134,7 @@ def barrel():
 def parts():
     gear, belt = running_gear()
     x, y, z = WHERE["mg"]
-    return dict(chassis=body() + gear, turret=turret(), gun=gun(), barrel=barrel(), mg=mg_mount(x, y, z), mggun=mg_gun(x, y + 0.33, z, 0.8)), belt
+    return dict(chassis=body() + gear, turret=turret(), gun=gun(), barrel=barrel(), mg=pintle(x, y, z), mggun=crew_gun(x, y + 0.33, z, 0.8)), belt
 
 
 # ---- paint ----
@@ -195,12 +195,10 @@ def look(p):
             n = newell(q)
             w = np.hypot(*(np.ptp(q, 0)[[0, 2]]))
             p.panel(q.mean(0), n, UP, w - 0.20, 0.38, 0.03, bolts=0.14, **o)
-            if i == 1:
-                p.text("LEOPARD", q.mean(0) + np.array([-0.03 * s, 0.10, 0]), n, UP, 0.055, **o)
             if i == 2:
-                p.text("105", q.mean(0), n, UP, 0.22, **o)
+                p.text("142", q.mean(0), n, UP, 0.22, **o)
     p.panel((0, 1.95, -2.06), (0, 0.06, -1), UP, 1.30, 0.30, 0.03, bolts=0.15, only=p.named("bustle"))
-    p.text("105", (0.42, 1.95, -2.06), (0, 0.06, -1), UP, 0.14, only=p.named("bustle"))
+    p.text("142", (0.42, 1.95, -2.06), (0, 0.06, -1), UP, 0.14, only=p.named("bustle"))
     p.panel((0, ROOF, -1.02), UP, AHEAD, 1.0, 0.5, 0.04, bolts=0.14, only=t)
     p.seam((0, ROOF, -0.68), UP, AHEAD, 1.5, 0.13, only=t)
     z = p.P[:, 2]

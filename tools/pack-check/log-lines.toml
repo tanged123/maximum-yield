@@ -13,6 +13,31 @@
 loaded = "\\] Loading: [\\d.]+ s without sound"
 
 [[plugin]]
+name = "Looks"
+good = [
+    { line = "New looks for: B-52J, Centurion, Praetor, PB-22, B-1B, ADA-01B Adler, XFA-27 Scarface, KR-44, J-36, Poeing Pack, P220, Su-25, Eroge Weapon Pack, Models, Undertow" },
+    { line = "Looks prepared while the mission loads" },
+    { line = "Models of Gunmageddon: (\\d+) of \\1 new models" },
+    { line = "Models of MiG-29: (\\d+) of \\1 new models" },
+    { line = "Models of MiG-29SMT: (\\d+) of \\1 new models" },
+    { line = "Models of B-52J: (\\d+) of \\1 new models" },
+    { line = "Models of 1509 Ship Pack: (\\d+) of \\1 new models" },
+    { line = "Models of MC-260 ground vehicles: (\\d+) of \\1 new models" },
+    { line = "Models of Superplanes: (\\d+) of \\1 new models" },
+    { line = "Models of Eroge ships' missiles: (\\d+) of \\1 new models" },
+    { line = "Models The Adler carries the Morgan's MPBM" },
+    { line = "Eroge Weapon Pack has new looks for (\\d+) of \\1 weapons" },
+    { line = "Poeing Pack has new looks for the E-9, P-5, YAL-1" },
+    { line = "ADA-01B Adler shapes: \\d+ parts changed" },
+    { line = "B-52J weapons: turned nose first" },
+    { line = "J-36 skin: [1-9]\\d* materials changed", when = "mission" },
+    { line = "KR-44 shapes: \\d+ parts changed", after = "AI livery: \\w+ KR-44" },
+    { line = "P220 shapes: \\d+ parts changed", after = "AI livery: \\w+ P-220" },
+    { line = "Su-25 breakup: \\d+ pieces", after = "AI livery: \\w+ Su-25" },
+]
+bad = ["B-52J weapons are not turned", "J-36 isn't installed", "Su-25 breakup: nothing changed"]
+
+[[plugin]]
 name = "J-36 Looks"
 good = [{ line = "J-36 skin: [1-9]\\d* materials changed", when = "mission", since = "1.0.1" }]
 bad = ["No J-36 installed"]

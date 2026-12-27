@@ -188,6 +188,7 @@ good = [{ line = "\\d+ missile pallets for the cargo hold", when = "mission" }]
 [[plugin]]
 name = "Legacy Mod Compat"
 good = [{ line = "Checked ", when = "mission" }]
+bad = ["Bullets no longer ask what they hit", "Aircraft parts no longer ask what they are made of", "look like concrete when hit"]
 
 [[plugin]]
 name = "NOWT-Core"

@@ -458,7 +458,7 @@ namespace LegacyModCompat
             }
         }
 
-        private static AircraftDefinition FindVanilla(string prefabName)
+        internal static AircraftDefinition FindVanilla(string prefabName)
         {
             AircraftDefinition found = Encyclopedia.i.aircraft
                 .FirstOrDefault(a => a && a.unitPrefab && a.unitPrefab.name == prefabName);

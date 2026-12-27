@@ -187,50 +187,43 @@ why = "The Ka-50 makes its own from the game's AGM-48 and pays that one's price.
 rule = "Log-parts"
 about = "1509_shippack1"
 facts = "Ignus Balls"
-why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
-open = true
+why = "A song on the battleships, which a warship can do without."
 
 [[exception]]
 rule = "Log-parts"
 about = "a55bevictor"
 facts = "Metal, afterburner, bulletImpact1, canopyGrime, groundHit_20mm, scratches_detail, waterImpactSmall"
-why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
-open = true
+why = "Its own plugin fills them with the game's, except Metal on racks and a seat, which its airframe doesn't have either."
 
 [[exception]]
 rule = "Log-parts"
 about = "ah31_kukri"
 facts = "canopyGrime, scratches_detail"
-why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
-open = true
+why = "Legacy Mod Compat adds the canopy's dirt and scratches."
 
 [[exception]]
 rule = "Log-parts"
 about = "jf17mod"
-facts = "Metal, afterburner, bulletImpact1, fighter1_canopy_int, groundHit_20mm"
-why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
-open = true
+facts = "fighter1_canopy_int"
+why = "That pane of its canopy isn't drawn. Legacy Mod Compat 1.5.0 gives it the other parts."
 
 [[exception]]
 rule = "Log-parts"
 about = "kestrel"
 facts = "BDF Island Theme 3"
-why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
-open = true
+why = "Takeoff Music 1.3.0 gives it another track."
 
 [[exception]]
 rule = "Log-parts"
 about = "pwmk1"
 facts = "compass_turbine"
-why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
-open = true
+why = "Mk.1 Fixes gives its engines a sound."
 
 [[exception]]
 rule = "Log-parts"
 about = "superbuccaneers1a"
 facts = "Metal, ShellSplash_1kg, afterburner, bulletImpact1, cannonHit_50mm_dusty, canopyGrime, engineglow_blue, scratches_detail"
-why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
-open = true
+why = "Its own plugin fills them with the game's, except Metal on racks and the root, which the rest of its airframe doesn't have either."
 
 [[exception]]
 rule = "P2"

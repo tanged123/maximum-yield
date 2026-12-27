@@ -32,6 +32,7 @@ internal static class Check
         AircraftDefinition felon = Add("Su57_Felon", New<AudioClip>());
         AircraftDefinition vandal = Add("qs46", null);
         AircraftDefinition blackShark = Add("ka50_blackshark", null);
+        AircraftDefinition kestrel = Add("kestrel", null);
         AircraftDefinition unknown = Add("some_other_mod", null);
         AudioClip own = New<AudioClip>();
         Plugin.AddSettings();
@@ -40,6 +41,7 @@ internal static class Check
         Expect("Su-57 keeps its own track", Chosen(felon) == Music("Su57_Felon"));
         Expect("Silent QS-46 gets the Tarantula's track", Chosen(vandal) == Music("QuadVTOL1"));
         Expect("Silent Ka-50 gets the Chicane's track", Chosen(blackShark) == Music("AttackHelo1"));
+        Expect("Silent Kestrel gets the Vortex's track", Chosen(kestrel) == Music("SmallFighter1"));
         Expect("Other silent aircraft stay silent", (object)unknown.aircraftParameters.takeoffMusic == null);
 
         blackShark.aircraftParameters.takeoffMusic = own;

@@ -12,6 +12,7 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
 | MiG-21K Koshchei | 1.0.1 | **rear fuselage and fin bend and shake in flight**, engine sounds, warnings, default loadout, AI flies it unarmed, missing hit effects |
 | Su-25 Frogfoot | 0.1.4 (its file says 0.1.0) | engine sounds, warnings, default loadout, AI flies it unarmed, missing hit effects |
 | Project Wingman Mk.1 | 0.0.4 | rudders on soft hinges, flight sounds, warnings, default loadout, missing hit effects. Its engines need [Mk.1 Fixes](../mk1-fixes) |
+| JF-17 Thunder | 1.0.0 with its own Compat 1.21.6 | hits on it make no sound, look like hits on concrete, and scraping along concrete or a building does no damage. Its own 0.35 plugin fixes the rest |
 | Multi-Missile | 1.5.0 | heat seekers lose all flare resistance, missing water effects |
 | General's GroundEx1 | 1.0.1 | Antlion railgun has no hit effects on ground or concrete, wrong tyre and hull grip, its wreck stops network setup at mission start, floats 0.8 m above the ground while standing still |
 | Gunmageddon | 0.0.44, with or without Expansion 1.3.0 | missing hit effects. Its own 0.35 plugin fixes the rest |
@@ -31,6 +32,21 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
 5. `DestroyedTurrets` stops a turret that was destroyed from choosing a new target when its old one is lost. Without it,
    the Cold War Naval Pack's ships throw errors there, which cut short the loss of that target.
 6. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod.
+7. `MetalSkin` makes modded aircraft look and sound like metal when hit, and lets four of them be damaged by scraping.
+
+## What other mods still ask for
+
+Blueprinter's log lists parts that a mod names and 0.35 lacks (`Patch ... unresolved`). These do no harm and are left alone:
+
+| Mod | Missing | Why nothing is missed |
+| --- | --- | --- |
+| A-55B Evictor 1.0.6, SB-3 Super Buccaneer 1.4.1 | hit, afterburner and gun impact effects, canopy dirt | their own plugins fill them with the game's |
+| the same two | `Metal`, on their weapon racks and a seat or the root | their airframes have no such surface at all (see below). With `Metal` on one side only, a rack that touches the airframe would damage it |
+| JF-17 | `fighter1_canopy_int` | that pane isn't drawn |
+| AH-31 Kukri | canopy dirt and scratches | the canopy repair below adds them |
+| Project Wingman Mk.1 | `compass_turbine` | [Mk.1 Fixes](../mk1-fixes) gives its engines a sound |
+| ShipPack | the song `Ignus Balls` | a song on the battleships, which a warship can do without |
+| FQ-106 Kestrel | the song `BDF Island Theme 3` | [Takeoff Music](../takeoff-music) gives it another |
 
 ## Canopies
 
@@ -57,6 +73,39 @@ aircraft that needed a repair. It is off.
 This was a plugin of its own, [Cockpit Glass](../cockpit-glass), which stays in this repository until the pack changes over.
 Its setting carries over at the first start. While it is installed, this plugin leaves the canopies to it.
 
+## Metal airframes
+
+The game tells metal from concrete by the physics material of what was hit: `Metal` on its aircraft, none on concrete and
+buildings. It also does no damage between two equal materials. The airframes of ten modded aircraft have no material, so bullets
+threw concrete dust from them, and scraping along a runway or a building didn't hurt them.
+
+- **Look**: when a bullet asks what it hit, any aircraft part without a material counts as metal. This applies to every mod.
+- **Sound**: aircraft parts without a hit sound get the one of the game's FS-12 Revoker. The Little Owl, Courier and Bastion had none
+  at all. The game's own Ibis has none either and is left alone.
+- **Scraping**: only for aircraft that clear the runway about as well as the game's own, so that computer pilots don't start
+  dying on ordinary take-offs and landings. They count as metal only against the ground and buildings, never against their own racks
+  and bombs, which have no material either.
+
+The clearances below were measured from the files, for parts that take damage from impacts, with the wheels down and the springs pressed
+by 40%: the gap below the aircraft, and how far it can raise its nose or bank before a part touches. An aircraft passes if it is no
+worse than the worst of eleven of the game's own in any of the three.
+
+| Aircraft | Gap | Nose up | Bank | Scraping damage |
+| --- | --- | --- | --- | --- |
+| Worst of the game's own | 0.60 m | 9.6° | 10.4° | |
+| A-55B Evictor 1.0.5 | 1.16 m | never | never | yes. Its author made only the middle of the hull sensitive |
+| SB-3 Super Buccaneer 1.4.1 | 0.83 m | 22.7° | 19.0° | yes |
+| JFD-28 Courier 0.3.0 | 2.46 m | 18.6° | 16.8° | yes |
+| BG-280 Bastion 0.3.0 | 2.45 m | 18.6° | 16.8° | yes |
+| F-99 Shrike 1.1.8 | 0.50 m | 13.2° | 36.8° | no |
+| FR-80 Huntsman 0.5.35 | 0.56 m | 8.6° | 8.6° | no |
+| MRB-100 Centurion 0.5.3 | 0.31 m | 5.5° | 7.9° | no |
+| SB-150 Praetor | none | none | 11.1° | no, its wheel fairings reach below the wheels |
+| P220 Primrose | 0.22 m | 6.8° | 5.9° | no, only some of its parts lack the material |
+| AH-16N Little Owl 1.0.6 | 0.05 m | 7.5° | 51.7° | no, it lands on its skids |
+
+To let another aircraft be damaged, add its key to `Scrapes` in `MetalSkin.cs`.
+
 ## Covering another mod
 - Add its Unity bundle name to `AssetRenames.Bundles`, and any missing asset to `Renamed`.
 - Add an `AircraftFix` for each aircraft. `Donor` gives the HUD and warnings, `EngineDonor` the engine sounds if the
@@ -66,8 +115,9 @@ Its setting carries over at the first start. While it is installed, this plugin 
 ## Build
 `dotnet build -c Release "-p:GameDir=<game folder>/"`
 
-`check/run.sh <game folder>` runs the canopy repair on the game's real cockpit code outside the game, with stand-ins for
+`check/run.sh <game folder>` runs the canopy repair and the metal airframes on the game's real code outside the game, with stand-ins for
 Unity's materials, and checks that the game's shader still has every property it copies. If the game folder lacks the
 shaders, it says so and leaves that out. It needs Mono.
 
-After a launch, `BepInEx/LogOutput.log` has one `Checked <key>` line for each repaired aircraft, missile or mount.
+After a launch, `BepInEx/LogOutput.log` has one `Checked <key>` line for each repaired aircraft, missile or mount,
+and `<key>: the game's hit sound on N parts that had none` when such an aircraft first appears.

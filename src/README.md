@@ -50,7 +50,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `b52-looks` | Six repainted liveries, rounder shapes and weapons turned nose first for the B-52J ([details](b52-looks/README.md)) |
 | `bomber-looks` | New liveries and finer shapes for the MRB-100 Centurion, SB-150 Praetor and B-1B Lancer ([details](bomber-looks/README.md)) |
 | `eroge-weapon-looks` | New models and paint for fifteen weapons of Eroge Weapon Pack ([details](eroge-weapon-looks/README.md)) |
-| `model-looks` | Round barrels and real wheels for Gunmageddon's guns; made to take more mods' weakest models ([details](model-looks/README.md)) |
+| `model-looks` | Round barrels and real wheels for Gunmageddon's guns, new missiles and tanks for the MiG-29; made to take more mods' weakest models ([details](model-looks/README.md)) |
 | `rapid-dragon` | American Rapid Dragon boxes of JASSM-ER and LRASM, loaded as cargo on the C-75, MC-260, Courier and C-31F ([details](rapid-dragon/README.md)) |
 | `tank-pack` | Thirteen ground vehicles of our own, from the M1A2 Abrams to a laser on a tank hull ([details](tank-pack/README.md)) |
 | `smooth-frames` | Skips wasted work in each frame, and measures which mod uses how much of it ([details](smooth-frames/README.md)) |

@@ -6,6 +6,7 @@ names, hit areas and damage.
 | Mod | What changes |
 | --- | --- |
 | Gunmageddon and its Expansion | The barrels, posts, lamps and concrete pillars of all guns are round instead of eight-sided. The guns on trailers (L-40, L-25, F-88, F-120, SL-1) get real wheels in place of eight-sided ones with white discs. Checked with 0.0.44.31 and Expansion 1.3.0. |
+| MiG-29 | New models and paint for the R-73, R-27R, R-27T and R-60M, their launch rails, both drop tanks with their pylons and the decoy pod, in place of plain white ones. Checked with 0.9.7. |
 
 ## How it works
 
@@ -18,29 +19,36 @@ changes in a mod's next version simply keeps its own look. The file is read and 
 - A trailer gun has 15,000 to 21,000 triangles near by, up from 4,000 to 10,000. Of the mod's simpler shapes for a distance only
   the wheels are new: 1,536 and 320 triangles for all four.
 - The wheels are our own, with one sheet of 1024 x 1024 in two greens. All of it takes about 4 MB of graphics memory.
+- The MiG-29's weapons are wholly our own and take 260 to 2,000 triangles each. Six sheets take about 24 MB of graphics memory.
 
 `BepInEx/LogOutput.log` says `Gunmageddon: N of 115 new models in M places`. Without the Expansion N is smaller.
+For the MiG-29 it says `MiG-29: 14 of 14 new models in M places`.
 
-## Setting
+## Settings
 
-`Gunmageddon` in `BepInEx/config/tanged123.modellooks.cfg` switches it off. It takes effect at the next start.
+`BepInEx/config/tanged123.modellooks.cfg` has a switch for each mod, `Gunmageddon` and `MiG-29 weapons`. They take effect at the next start.
 
 ## Build and check
 
 ```
 dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
 python3 -I model/guns.py <Gunmageddon's .nobp file> <plugin folder>
+python3 -I model/fulcrum.py <the MiG-29's .nobp file> <plugin folder>
 check/run.sh <game folder> <Blueprinter DLL> <plugin folder>
 ```
 
-The plugin's folder holds `ModelLooks.dll` and `gunmageddon.looks`. That file isn't in git, because the round parts are made from the
-mod's own. `guns.py` writes it in 15 seconds and needs Python with `numpy`, `scipy`, `Pillow`, `UnityPy` and `etcpak`.
+The plugin's folder holds `ModelLooks.dll` and a `.looks` file for each mod. These files aren't in git: the scripts make them again.
+`guns.py` rounds the mod's own parts, takes 15 seconds and needs Python with `numpy`, `scipy`, `Pillow`, `UnityPy` and `etcpak`.
+`fulcrum.py` takes only sizes from the mod, needs `bpy` as well and takes about a minute.
 
 | Script | What it does |
 | --- | --- |
 | `model/guns.py` | Gunmageddon's guns: which parts become round, and where the wheels go |
 | `model/roundness.py` | Finds the rings of points in a mesh that stand for circles, and makes them round |
 | `model/wheel.py` | The wheel and its paint |
+| `model/fulcrum.py` | The MiG-29's weapons |
+| `model/arms.py` | Shapes and markings that all missiles and bombs share |
+| `model/own.py` | From a shape and its painter to entries for the file, with baked shade |
 | `model/bundle.py` | Reads meshes and their places from a mod's asset bundle |
 | `model/looks.py` | Writes the plugin's file |
 

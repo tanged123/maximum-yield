@@ -8,59 +8,88 @@ name = "CI-22 Cricket"
 group = "Attack and trainers"
 mod = "game"
 ai = "common"
+ai_jobs = ["prop"]
 nation = "Primeva"  # the Primevan OA-27 has the same job
 nation_guessed = true
 tier = "Fodder"
 weapons_of = ["US", "NATO"]
 loadouts = ["Close support", "Bombing", "Air to air"]
+from_ships = true
+tail_hook = false
+span = 11.6
+takeoff = 100
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [trainer]
 name = "T/A-30 Compass"
 group = "Attack and trainers"
 mod = "game"
 ai = "common"
+ai_jobs = ["light"]
 nation = "Primeva"
 nation_guessed = true
 tier = "Fodder"
 weapons_of = ["NATO"]
 loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship"]
+from_ships = true
+span = 12.1
+takeoff = 300
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [VTOLTrainer1]
 name = "VT-7 Vagrant"
 group = "Attack and trainers"
 mod = "game"
 ai = "common"
+ai_jobs = ["light"]
 nation = "Boscali"  # "the backbone of BDF naval aviation"
 tier = "Fodder"
 weapons_of = ["NATO"]
 loadouts = ["Close support", "Strike", "Air to air"]
+from_ships = true
+span = 9.8
+takeoff = 100
+hangars = ["Revetment", "Shelter", "Medium", "Large"]
 
 [Aryx_PropAttacker1]
 name = "OA-27 Cavalier"
 group = "Attack and trainers"
 mod = "aryx-oa27"
 ai = "common"
+ai_jobs = ["prop", "light"]
 nation = "Primeva"  # "Conceived ... in one of the Primevan microstates"
 tier = "Fodder"
 weapons_of = ["US", "NATO"]
 loadouts = ["Close support: @Rocket | @Antitank", "Bombing", "Air to air"]
+from_ships = true  # a light propeller aircraft, like the CI-22 that the game flies from its carriers
+hook_misleads = true
+tail_hook = false
+span = 11.5
+takeoff = 300
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [UCAV1]
 name = "Q-4D Hammerhead"
 group = "Drones"
 mod = "game"
 ai = "common"
+ai_jobs = ["drone"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Fodder"
 weapons_of = ["US", "NATO"]
 loadouts = ["Stealth", "Close support"]
+from_ships = false
+span = 6
+takeoff = 1200
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [P_MiniDrone1]
 name = "FQ-102 Hydra"
 group = "Drones"
 mod = "hydra"
 ai = "common"
+ai_jobs = ["light", "drone"]
 nation = "Primeva"  # FQ like the Kestrel
 nation_guessed = true
 tier = "Fodder"
@@ -68,41 +97,63 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Stealth", "Strike"]
 rank = { ours = 1, author = 0 }
 why = "Same rank as the game's own Q-4D drone."
+from_ships = true
+tail_hook = true
+takeoff = 40
 
 [Aryx_LightFighter1]
 name = "F-99 Shrike"
 group = "Fighters"
 mod = "aryx-f99"
 ai = "common"
+ai_jobs = ["light", "fighter"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Fodder"
 weapons_of = ["US", "NATO"]
 loadouts = ["Air to air", "Multirole", "Strike", "Anti-ship"]
+ace_tier = 1
+from_ships = true
+tail_hook = true
+span = 8.4
+takeoff = 500
+hangars = ["Revetment", "Shelter", "Medium", "BunkerSmall", "BunkerMedium"]
 
 [qs46]
 name = "QS-46 Vandal"
 group = "Drones"
 mod = "vandal"
-ai = "carried"
+ai = "carried"  # its own AI only flies it when a C-75 drops it
 nation = "Boscali"
 nation_guessed = true
 tier = "Fodder"
 weapons_of = ["US", "NATO"]
 loadouts = ["Close support", "Strike", "Air to air"]
 note = "With its twin 50 mm guns out it slows to about 450 km/h."
+from_ships = true  # a tiltrotor, made as an escort for helicopters
+hook_misleads = true
+tail_hook = false
+span = 15.1
+takeoff = 400
+hangars = ["Revetment"]
+takeoff_music = "VL-49 Tarantula"
+no_own_music = true
 
 [ms17poacher]
 name = "MS-17 Poacher"
 group = "Drones"
 mod = "poacher"
 ai = "common"
+ai_jobs = ["light", "drone"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Fodder"
 weapons_of = ["US", "NATO"]
 loadouts = ["Close support: AGM-14/AGM-13/@Antitank | @Rocket", "Air to air"]
 price = { ours = 24, author = 14.5 }
+from_ships = false
+takeoff_music = "Q-4D Hammerhead"
+no_own_music = true
 # It could take 40 guided missiles in its four side bays and heavy anti-ship missiles in the middle, more than a crewed
 # attack aircraft.
 not_on_station."Bay Rear" = ["AGM-13", "AGM-14"]
@@ -116,6 +167,7 @@ name = "OH-58G Kiowa Chief"
 group = "Helicopters"
 mod = "kiowa-chief"
 ai = "common"
+ai_jobs = ["attack helicopter"]
 nation = "US"
 tier = "Fodder"
 weapons_of = ["US", "NATO"]
@@ -123,47 +175,58 @@ loadouts = ["Close support: @Antitank | @Rocket", "Gunship", "Air to air"]
 heavy = true
 radar_size = { ours = 0.04, author = 0.6 }
 why = "It was at least 20 times as visible as any helicopter of the game."
+from_ships = false
 
 [AH16N_LittleOwl]
 name = "AH-16N Little Owl"
 group = "Helicopters"
 mod = "little-owl"
 ai = "common"
+ai_jobs = ["attack helicopter", "utility helicopter"]
 nation = "US"  # the real AH-6 Little Bird, renamed
 nation_guessed = true
 tier = "Fodder"
 weapons_of = ["US", "NATO", "Israel"]
 loadouts = ["Close support: @Rocket | @Antitank", "Gunship", "Troops", "Air to air"]
 heavy = true
+from_ships = true
+tail_hook = false
+lands_vertically = true
+takeoff = 0
 
 [UtilityHelo1]
 name = "UH-90 Ibis"
 group = "Helicopters"
 mod = "game"
 ai = "common"
+ai_jobs = ["utility helicopter"]
 nation = "Primeva"  # "Designed for a PALA fast vertical lift program"
 tier = "Fodder"
 weapons_of = ["US", "NATO"]
 loadouts = ["Troops", "Supplies", "Close support", "Gunship", "Submarine hunt"]
 heavy = true
+from_ships = true
 
 [AttackHelo1]
 name = "SAH-46 Chicane"
 group = "Helicopters"
 mod = "game"
 ai = "common"
+ai_jobs = ["attack helicopter"]
 nation = "Boscali"  # Boscali's own SAH-24 has the same letters
 nation_guessed = true
 tier = "Workhorse"
 weapons_of = ["US", "NATO", "Israel"]
 loadouts = ["Close support: @Antitank | @Rocket", "Gunship", "Air to air", "Submarine hunt"]
 heavy = true
+from_ships = true
 
 [Aryx_LightHelicopter1]
 name = "RAH-72 Knockout"
 group = "Helicopters"
 mod = "aryx-rah72"
 ai = "common"
+ai_jobs = ["attack helicopter"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Workhorse"
@@ -174,12 +237,17 @@ price = { ours = 30, author = 16 }
 rank = { ours = 1, author = 0 }
 radar_size = { ours = 0.01, author = 0.03 }
 why = "A stealth helicopter that was easier to see than the Little Owl, and cost half as much as the weaker Chicane."
+from_ships = true
+tail_hook = false
+lands_vertically = true
+takeoff = 0
 
 [AH31_Kukri]
 name = "AH-31 Kukri"
 group = "Helicopters"
 mod = "kukri"
 ai = "common"
+ai_jobs = ["attack helicopter"]
 nation = "Boscali"  # "flown primarily by the Boscali Defense Force"
 tier = "Workhorse"
 weapons_of = ["US", "NATO"]
@@ -187,12 +255,17 @@ loadouts = ["Close support: @Antitank | @Rocket", "Gunship", "Air to air"]
 heavy = true
 radar_size = { ours = 0.04, author = 0.55 }
 why = "It was at least 20 times as visible as any helicopter of the game."
+from_ships = true
+tail_hook = false
+lands_vertically = true
+takeoff = 0
 
 [BlueThunder]
 name = "BT-01 Thunderbolt"
 group = "Helicopters"
 mod = "bt01"
 ai = "common"
+ai_jobs = ["attack helicopter"]
 nation = "US"  # the helicopter of the American film Blue Thunder
 nation_guessed = true
 tier = "Workhorse"
@@ -200,17 +273,20 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Gunship", "Close support", "Air to air"]
 heavy = true
 radar_size = { ours = 0.02, author = 0.012 }
+from_ships = true
 
 [SAH24_WildVepr]
 name = "SAH-24 Wild Vepr"
 group = "Helicopters"
 mod = "wild-vepr"
 ai = "common"
+ai_jobs = ["attack helicopter", "utility helicopter"]
 nation = "Boscali"  # "the Boscali Defense Force's heavy assault helicopter"
 tier = "Workhorse"
 weapons_of = ["Russia"]
 loadouts = ["Close support: @Rocket | @Antitank", "Gunship", "Troops", "Bombing", "Submarine hunt"]
 heavy = true
+from_ships = false
 
 [ka50_blackshark]
 name = "Ka-50 Black Shark"
@@ -218,7 +294,7 @@ rename = true
 code = "Ka-50"
 group = "Helicopters"
 mod = "ka50"
-ai = "never"
+ai = "never"  # flight physics of its own and no autopilot
 nation = "Russia"
 tier = "Workhorse"
 weapons_of = ["Russia"]
@@ -228,6 +304,9 @@ prefers_real_weapons = true
 price = { ours = 34, author = 26 }
 rank = { ours = 2, author = 0 }
 radar_size = { ours = 0.04, author = 10 }
+from_ships = true
+takeoff_music = "SAH-46 Chicane"
+no_own_music = true
 # Everything its own mod brings. The mod also adds every installed rack with a name like "rocket" or "Hydra".
 carries = [
     "S-8KOM", "S-8OFP2", "S-8OM", "S-8TsM", "S-13B", "S-13T", "S-13DF", "Vikhr", "Kh-25ML", "9M39", "FAB-250 M62",
@@ -240,18 +319,21 @@ name = "SH-52 Angler"
 group = "Helicopters"
 mod = "undertow"
 ai = "rare"
+ai_jobs = ["utility helicopter", "submarine hunter"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Workhorse"
 weapons_of = ["US", "NATO"]
 loadouts = ["Submarine hunt: LT-324 ASW torpedo/LT-324/@Torpedo | DCB-200 depth charge/DCB-200/@Sonobuoy", "Close support"]
 heavy = true
+from_ships = false
 
 [QuadVTOL1]
 name = "VL-49 Tarantula"
 group = "Support"
 mod = "game"
 ai = "common"
+ai_jobs = ["transport"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Workhorse"
@@ -260,6 +342,7 @@ loadouts = ["Supplies", "Vehicles", "Close support", "Air defence", "Submarine h
 heavy = true
 rank = { ours = 3, author = 2 }  # The better aircraft of the two heavy lifters: armed, faster and far harder to hit.
 why = "Armed, fast and hard to hit, it is the better of the two heavy lifters, so it ranks above the VL-85."
+from_ships = true
 
 # ---- Ground attack
 
@@ -268,17 +351,23 @@ name = "A-19 Brawler"
 group = "Attack and trainers"
 mod = "game"
 ai = "common"
+ai_jobs = ["attack"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Workhorse"
 weapons_of = ["US", "NATO"]
 loadouts = ["Close support", "Strike: @Guided | @Glide", "Bombing", "Anti-ship"]
+from_ships = false
+span = 19
+takeoff = 500
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [A10E_Thunderbolt]
 name = "A-10E Thunderbolt II"
 group = "Attack and trainers"
 mod = "a10e"
 ai = "common"
+ai_jobs = ["attack"]
 nation = "US"
 tier = "Workhorse"
 weapons_of = ["US", "NATO"]
@@ -286,12 +375,17 @@ loadouts = ["Close support: AGM-68 | @Rocket | @Guided", "Bombing", "Strike"]
 prefers_real_weapons = true
 rank = { ours = 2, author = 1 }
 why = "It does the same job as the game's Brawler, which needs rank 2."
+from_ships = false
+span = 17.5
+takeoff = 450
+hangars = ["Revetment", "Medium"]
 
 [Su25_Frogfoot]
 name = "Su-25 Frogfoot"
 group = "Attack and trainers"
 mod = "su25"
 ai = "common"
+ai_jobs = ["attack"]
 nation = "Russia"
 tier = "Workhorse"
 weapons_of = ["Russia"]
@@ -299,18 +393,28 @@ loadouts = ["Close support: @Rocket | @Antitank", "Bombing", "Strike"]
 prefers_real_weapons = true
 price = { ours = 34, author = 25 }
 carries = ["R-60M", "R-73", "Kh-25ML", "Kh-29T", "Kh-58UShK", "KAB-500L", "KAB-500Kr"]
-why = "It does the A-19's job with less protection, so it costs a little less."
+why = "It does the A-19's job with fewer weapons to choose from, so it costs a little less."
+from_ships = false
+span = 14.5
+takeoff = 500
+hangars = ["Revetment", "Shelter", "Medium"]
 
 [SuperBuccaneerS1A_Local]
 name = "SB-3 Super Buccaneer"
 group = "Attack and trainers"
 mod = "super-buccaneer"
 ai = "common"
+ai_jobs = ["light", "attack"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Workhorse"
 weapons_of = ["Europe", "NATO"]
 loadouts = ["Anti-ship", "Strike", "Bombing", "SEAD"]
+from_ships = true
+tail_hook = true
+span = 13.4
+takeoff = 1090
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 # ---- Fighters
 
@@ -319,6 +423,7 @@ name = "JF-17 Thunder"
 group = "Fighters"
 mod = "jf17"
 ai = "common"
+ai_jobs = ["light", "fighter"]
 nation = "China"
 tier = "Fodder"
 weapons_of = ["China"]
@@ -326,17 +431,31 @@ loadouts = ["Multirole", "Air to air", "Anti-ship", "SEAD"]
 radar_size = { ours = 0.1, author = 1.5 }
 carries = ["PL-5EII", "PL-10", "PL-12A", "LS-6 250", "LS-6 500", "GB250", "GB500", "LD-10", "CM-102"]
 why = "It was about 19 times as visible as the Revoker. The F-16M is 0.1."
+ace_tier = 1
+from_ships = false
+tail_hook = false
+span = 9.4
+takeoff = 1200
+hangars = ["Revetment", "Shelter", "Medium"]
+takeoff_music = "FS-20 Vortex"  # instead of the same pop song
 
 [MiG21K]
 name = "MiG-21K Koshchei"
 group = "Fighters"
 mod = "mig21k"
 ai = "common"
+ai_jobs = ["light", "fighter"]
 nation = "Russia"
 tier = "Fodder"
 weapons_of = ["Russia"]
 loadouts = ["Air to air: @Short", "Strike", "Bombing"]
 prefers_real_weapons = true
+ace_tier = 1
+from_ships = false
+span = 7.2
+takeoff = 1200
+hangars = ["Revetment", "Shelter", "Medium"]
+takeoff_music = "KR-67 Ifrit"  # instead of a hard bass meme song
 # Older than anything else here, but fast and well armed: between the ranks 0 (9 to 15) and 1 (18 to 29).
 price = { ours = 18, author = 38, earlier = 24 }
 rank = { ours = 1, author = 2 }
@@ -352,6 +471,7 @@ code = "F-4E"
 group = "Fighters"
 mod = "f4"
 ai = "common"
+ai_jobs = ["light", "fighter"]
 nation = "US"
 tier = "Fodder"
 weapons_of = ["US", "NATO"]
@@ -365,6 +485,11 @@ carries = [
     "AIM-7M", "AIM-9B", "AIM-9M", "AGM-12C Bullpup", "AGM-62A Walleye II", "AGM-88C HARM", "GBU-12 Paveway II",
     "BLU-27/B Napalm", "AN/ASQ-153 Pave Spike",
 ]
+ace_tier = 1
+from_ships = false
+span = 11.8
+takeoff = 500
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 # The two old jets at rank 1 keep the game's lighter weapons. A Scimitar outranges everything else at their price.
 # The SB-3 Pave Spike is the A-55B's copy of the pod that the F-4E's mod brings itself.
 never_carries = [
@@ -386,11 +511,17 @@ name = "MiG-29 Fulcrum"
 group = "Fighters"
 mod = "mig29"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Russia"
 tier = "Workhorse"
 weapons_of = ["Russia"]
 loadouts = ["Air to air", "Strike", "Close support"]
 carries = ["R-27R", "R-27T", "R-60M", "R-73", "Kh-25ML", "Kh-29T", "KAB-500Kr"]
+ace_tier = 1
+from_ships = false
+span = 11.4
+takeoff = 1200
+hangars = ["Medium"]
 
 [mig29smt_Fulcrum]
 name = "MiG-29SMT Fulcrum"
@@ -398,6 +529,7 @@ rename = true
 group = "Fighters"
 mod = "mig29smt"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Russia"
 tier = "Workhorse"
 weapons_of = ["Russia"]
@@ -405,55 +537,83 @@ loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship"]
 price = { ours = 70, author = 90 }
 carries = ["R-27R", "R-27T", "R-60M", "R-73", "R-77", "Kh-29L", "Kh-29T", "Kh-31P", "Kh-35U", "KAB-500L", "KAB-500Kr"]
 why = "It fights at the level of the Rafale and the Su-33."
+ace_tier = 1
+from_ships = false
 
 [Fighter1]
 name = "FS-12 Revoker"
 group = "Fighters"
 mod = "game"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Workhorse"
 weapons_of = ["US", "NATO"]
 loadouts = ["Stealth", "Multirole", "Air to air", "Strike", "SEAD"]
+ace_tier = 1
+from_ships = false
+span = 11
+takeoff = 1200
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [Aryx_F16M_KingViper]
 name = "F-16M King Viper"
 group = "Fighters"
 mod = "aryx-f16m"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "US"
 tier = "Workhorse"
 weapons_of = ["US", "NATO"]
 loadouts = ["Multirole", "Air to air", "Strike", "SEAD"]
+ace_tier = 1
+from_ships = false  # its mod gives it a tail hook, but the real one never flew from a ship
+hook_misleads = true
+tail_hook = true
+span = 10.6
+takeoff = 350
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [F16XL]
 name = "F-16XL Strike Viper"
 group = "Fighters"
 mod = "macmillan-jets"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "US"
 tier = "Workhorse"
 weapons_of = ["US", "NATO"]
 loadouts = ["Strike: GBU-54B LJDAM/@Guided", "Air to air", "Bombing", "SEAD"]
 prefers_real_weapons = true
+ace_tier = 1
+from_ships = false
+span = 11
+takeoff = 1200
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [F15C_Eagle]
 name = "F-15D Eagle"
 group = "Fighters"
 mod = "f15-eagle"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "US"
 tier = "Workhorse"
 weapons_of = ["US", "NATO", "Israel", "Japan"]
 loadouts = ["Air to air", "Strike"]
 carries = ["AIM-9X", "AIM-120C-5", "AIM-120D", "AIM-160X SACM", "GBU-12 Paveway II"]
+ace_tier = 1
+from_ships = false
+tail_hook = false
+takeoff = 1200
 
 [F15E_StrikeEagle]
 name = "F-15E Strike Eagle"
 group = "Fighters"
 mod = "f15-eagle"
 ai = "common"
+ai_jobs = ["fighter", "attack"]  # like the Su-34 and the FS-20E
 nation = "US"
 tier = "Advanced"
 weapons_of = ["US", "NATO", "Israel", "Japan"]
@@ -463,6 +623,10 @@ carries = [
     "GBU-38/B", "GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-84H SLAM-ER", "AGM-88G AARGM-ER",
     "AGM-130A-12", "AGM-154 JSOW", "AGM-158 JASSM",
 ]
+ace_tier = 2
+from_ships = false
+tail_hook = false
+takeoff = 1200
 
 [F15EX_MTD]
 name = "F-15EX Eagle II"
@@ -471,6 +635,7 @@ code = "F-15EX"
 group = "Fighters"
 mod = "macmillan-jets"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "US"
 tier = "Advanced"
 weapons_of = ["US", "NATO", "Israel", "Japan"]
@@ -481,17 +646,32 @@ carries = [
     "AGM-154 JSOW", "AGM-158 JASSM",
 ]
 carries_added = ["AIM-160X SACM", "GBU-31V2/B", "GBU-38/B", "ASM-9A Mjolnir", "AAM-44 Bifrost"]
+ace_tier = 2
+from_ships = false
+tail_hook = false
+span = 13.1
+takeoff = 1200
+hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
+takeoff_music = "KR-67 Ifrit"  # instead of pop song with vocals
 
 [1509_palafighter1]
 name = "KR-33 Agni"
 group = "Fighters"
 mod = "kr33"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Primeva"  # the mod calls it "PALA Fighter 1"
 tier = "Workhorse"
 weapons_of = ["Russia"]
 loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship"]
-own_weapons.Short = "3S-RMM"
+# Its own 3S-RMM is the MMR-S3 under another name. Its loadouts would keep the copy in the list.
+ignore_author_loadouts = true
+ace_tier = 1
+from_ships = false
+tail_hook = false
+span = 12.8
+takeoff = 600
+hangars = ["Shelter", "Medium"]
 
 [RafaleM_AC8]
 name = "Rafale M"
@@ -499,6 +679,7 @@ rename = true
 group = "Fighters"
 mod = "macmillan-jets"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Europe"
 tier = "Workhorse"
 weapons_of = ["France", "Europe", "NATO"]
@@ -510,24 +691,37 @@ price = { ours = 75, author = 95 }
 carries = ["MICA-EM", "AASM 250 HAMMER", "AS-30L", "GBU-12 Paveway II", "GBU-24 Paveway III", "Stratus RS"]
 carries_added = ["MBDA METEOR", "AM39E Exocet", "StormX Shadow"]
 why = "It cost more than the stealthy Vortex. Now it sits between the F-16XL and the Su-33M."
+ace_tier = 1
+from_ships = true
+tail_hook = true
+takeoff = 1200
+takeoff_music = "FS-12 Revoker"  # instead of "Rockstar", with vocals
 
 [Su33_FlankerD]
 name = "Su-33M Flanker-D"
 group = "Fighters"
 mod = "macmillan-jets"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Russia"
 tier = "Workhorse"
 weapons_of = ["Russia"]
 loadouts = ["Air to air: R-77-1 | R-27ER", "Long range: R-27ER | R-77-1", "Anti-ship", "Strike"]
 carries = ["R-27R", "R-27ER", "R-27ET", "R-60M", "R-73", "R-77-1", "Kh-25ML", "Kh-29T", "Kh-31P", "KAB-500Kr", "P-270 Moskit"]
 carries_added = ["K-30M"]
+ace_tier = 1
+from_ships = true
+tail_hook = true
+span = 14.7
+takeoff = 1200
+hangars = ["Medium", "BunkerMedium"]
 
 [Su35S]
 name = "Su-35S Flanker-E"
 group = "Fighters"
 mod = "su35"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Russia"
 tier = "Advanced"
 weapons_of = ["Russia"]
@@ -536,6 +730,11 @@ loadouts = [
     "Cruise missiles: Kh-69",
 ]
 price = { ours = 115, author = 100 }
+ace_tier = 2
+from_ships = false
+span = 14.75
+takeoff = 1200
+hangars = ["Revetment", "Medium", "Large", "BunkerMedium"]
 # Everything its own mod brings.
 carries = [
     "R-74M2", "R-77-1", "R-27ER", "R-27ET", "Kh-31PD", "Kh-31AD", "Kh-38MT", "Kh-58UShK", "Kh-59M", "Kh-59MK", "Kh-59MK2",
@@ -558,6 +757,7 @@ name = "MiG-31B Foxhound"
 group = "Fighters"
 mod = "macmillan-jets"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Russia"
 tier = "Advanced"
 weapons_of = ["Russia"]
@@ -567,12 +767,18 @@ rank = { ours = 4, author = 3 }
 carries = ["R-60M", "R-73", "R-77-1", "Kh-29T", "Kh-31P", "Kh-58UShK", "KAB-500L", "KAB-500Kr", "KAB-1500L"]
 carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost"]
 why = "3,000 km/h and an 85 km radar are far above its old rank."
+ace_tier = 2
+from_ships = false
+span = 13.5
+takeoff = 1200
+hangars = ["Medium", "BunkerMedium"]
 
 [PALA_KR44_Revenant]
 name = "KR-44 Revenant"
 group = "Fighters"
 mod = "kr44-revenant"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Primeva"  # "a PALA heavy fighter"
 tier = "Advanced"
 weapons_of = ["Russia"]
@@ -580,35 +786,53 @@ loadouts = ["Air to air", "Strike", "Anti-ship", "SEAD"]
 price = { ours = 100, author = 126 }
 radar_size = { ours = 0.08, author = 0.0015 }
 why = "Radar signature, price and rank were copied from the Ifrit. It is not a stealth design."
+ace_tier = 2
+from_ships = false
+tail_hook = false
+span = 14.1
+takeoff = 1200
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [SmallFighter1]
 name = "FS-20 Vortex"
 group = "Fighters"
 mod = "game"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Advanced"
 weapons_of = ["US", "NATO"]
 loadouts = ["Stealth", "Air to air", "Strike", "Anti-ship"]
+ace_tier = 2
+from_ships = true
+span = 9.3
+takeoff = 100
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [JP_FS20_CTOL]
 name = "FS-20C Vortex"
 group = "Fighters"
 mod = "japensou-vortex"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Advanced"
 weapons_of = ["US", "NATO"]
 loadouts = ["Stealth", "Air to air", "Multirole", "Strike", "Anti-ship"]
 own_weapons.Medium = "AAM-98i CinderSpear"
+ace_tier = 2
+from_ships = true
+tail_hook = true
+takeoff = 800
 
 [JP_FS20_E]
 name = "FS-20E Strike Vortex"
 group = "Fighters"
 mod = "japensou-vortex"
 ai = "rare"
+ai_jobs = ["fighter", "attack"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Elite"
@@ -617,6 +841,10 @@ loadouts = ["Stealth: @Glide", "Strike", "Air to air", "Anti-ship"]
 rank = { ours = 4, author = 3 }
 own_weapons.Medium = "AAM-98i CinderSpear"
 why = "A heavier strike version of the Vortex, worth a rank more than the original."
+ace_tier = 0  # a strike aircraft
+from_ships = false
+tail_hook = false
+takeoff = 800
 
 [JP_EF20_G]
 name = "E/F-20G Vortex"
@@ -624,6 +852,7 @@ rename = true
 group = "Fighters"
 mod = "japensou-vortex"
 ai = "rare"
+ai_jobs = ["support"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Elite"
@@ -632,23 +861,35 @@ loadouts = ["Stealth: @Antiradar/@Medium", "SEAD", "Jamming", "Air to air", "Str
 rank = { ours = 4, author = 3 }
 own_weapons.Medium = "AAM-98i CinderSpear"
 why = "It jams radars like the Medusa and still fights, so it needs the Medusa's rank."
+ace_tier = 0  # a jammer
+from_ships = false
+tail_hook = false
+takeoff = 800
 
 [P_Trisurface1]
 name = "FS-3 Ternion"
 group = "Fighters"
 mod = "ternion"
 ai = "rare"
+ai_jobs = ["fighter"]
 nation = "Boscali"  # the mod's mission flies it against Primeva
 nation_guessed = true
 tier = "Advanced"
 weapons_of = ["US", "NATO"]
 loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship"]
+never_carries = ["FQ-102 Hydra (A2A)", "FQ-102 Hydra (A2G)"]
+ace_tier = 2
+from_ships = false
+span = 14.6
+takeoff = 1200
+hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 
 [kestrel]
 name = "FQ-106 Kestrel"
 group = "Drones"
 mod = "kestrel"
 ai = "rare"
+ai_jobs = ["light", "drone"]
 nation = "Primeva"  # the mod's mission flies it against Boscali
 nation_guessed = true
 tier = "Advanced"
@@ -657,6 +898,11 @@ loadouts = ["Stealth", "Air to air", "Strike"]
 price = { ours = 75, author = 47 }
 rank = { ours = 3, author = 2 }
 why = "Ifrit-class stealth and 18 g for less than a Revoker."
+from_ships = true
+tail_hook = true
+span = 9.3
+takeoff = 100
+hangars = ["Revetment", "Shelter", "Medium"]
 
 [P220Primrose]
 name = "P-220 Primrose"
@@ -665,6 +911,7 @@ code = "P-220"
 group = "Support"
 mod = "p220"
 ai = "rare"
+ai_jobs = ["support"]
 nation = "Primeva"  # "A domestic-built twin-engine airliner flown by Primeva Link"
 tier = "Advanced"
 weapons_of = ["Europe", "NATO"]
@@ -673,12 +920,17 @@ loadouts = ["AWACS", "Strike", "Anti-ship"]
 price = { ours = 120, author = 95 }
 rank = { ours = 3, author = 2 }
 why = "A radar plane in the class of the P-5 Mako, so it costs the same."
+from_ships = false
+span = 35.1
+takeoff = 1800
+hangars = ["Medium"]
 
 [Su57_Felon]
 name = "Su-57 Felon"
 group = "Fighters"
 mod = "macmillan-jets"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Russia"
 tier = "Advanced"
 weapons_of = ["Russia"]
@@ -687,26 +939,43 @@ carries = [
     "R-73", "R-77-1", "Kh-31P", "Kh-35U", "Kh-38ML", "Kh-38MT", "Kh-58UShK", "Kh-59MK2", "KAB-500L", "KAB-500Kr", "Grom-2",
 ]
 carries_added = ["K-30M"]
+ace_tier = 2
+from_ships = false
+span = 14
+takeoff = 1100
+hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 
 [Multirole1]
 name = "KR-67 Ifrit"
 group = "Fighters"
 mod = "game"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Primeva"  # "manufactured under license in Kramenka", where the missions have PALA's aircraft factories
 tier = "Elite"
 weapons_of = ["Russia"]
 loadouts = ["Stealth", "Multirole", "Air to air", "Strike", "Anti-ship"]
+ace_tier = 2
+from_ships = true
+tail_hook = true
+span = 14.3
+takeoff = 1200
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [JP_KR67_B]
 name = "KR-67B Ifrit"
 group = "Fighters"
 mod = "japensou-ifrit"
 ai = "common"
+ai_jobs = ["fighter"]
 nation = "Primeva"  # versions of the KR-67
 tier = "Elite"
 weapons_of = ["Russia"]
 loadouts = ["Stealth: @Glide", "Strike", "Air to air", "Anti-ship", "SEAD"]
+ace_tier = 2
+from_ships = true
+tail_hook = true
+takeoff = 1200
 
 [JP_KRB67_A]
 name = "KRB-67A Ifrit"
@@ -714,10 +983,15 @@ rename = true
 group = "Fighters"
 mod = "japensou-ifrit"
 ai = "common"
+ai_jobs = ["fighter", "attack"]
 nation = "Primeva"
 tier = "Elite"
 weapons_of = ["Russia"]
 loadouts = ["Stealth: @Glide", "Strike", "Bombing", "Anti-ship", "Air to air"]
+ace_tier = 0  # built to bomb
+from_ships = true
+tail_hook = true
+takeoff = 1200
 
 [JP_KR67_X2]
 name = "KR-67-X2 Ifrit"
@@ -725,31 +999,50 @@ rename = true
 group = "Fighters"
 mod = "japensou-ifrit"
 ai = "rare"
+ai_jobs = ["fighter"]
 nation = "Primeva"
 tier = "Elite"
 weapons_of = ["Russia"]
 loadouts = ["Stealth: @Long", "Long range", "Air to air", "Strike", "Anti-ship"]
+ace_tier = 2
+from_ships = true
+tail_hook = true
+takeoff = 1200
 
 [Aryx_F22E_StrikeRaptor]
 name = "F-22E Strike Raptor"
 group = "Fighters"
 mod = "aryx-f22e"
 ai = "rare"
+ai_jobs = ["fighter"]
 nation = "US"
 tier = "Elite"
 weapons_of = ["US", "NATO"]
 loadouts = ["Stealth", "Air to air", "Strike", "SEAD"]
+ace_tier = 2
+from_ships = true
+tail_hook = true
+span = 13.6
+takeoff = 350
+hangars = ["Medium", "Large", "BunkerMedium"]
 
 [AC7_YF23_BlackWidowII]
 name = "YF-23 Black Widow II"
 group = "Fighters"
 mod = "yf23"
 ai = "rare"
+ai_jobs = ["fighter"]
 nation = "US"
 tier = "Elite"
 weapons_of = ["US", "NATO"]
 loadouts = ["Stealth", "Long range", "Strike", "SEAD"]
 why = "The other American stealth fighter, so it has the F-22E's rank and price. It is faster and harder to see, but turns less and carries weapons only inside."
+ace_tier = 2
+from_ships = false
+tail_hook = false
+span = 13.3
+takeoff = 600
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [F35A_Vector2080]
 name = "F-35A Lightning II"
@@ -757,6 +1050,7 @@ rename = true
 group = "Fighters"
 mod = "f35a"
 ai = "rare"
+ai_jobs = ["fighter"]
 nation = "US"
 tier = "Elite"
 weapons_of = ["US", "NATO", "Europe", "Israel"]
@@ -768,6 +1062,12 @@ carries = [
     "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-88G AARGM-ER", "AGM-154 JSOW", "AGM-158 JASSM",
 ]
 carries_added = ["AIM-160X SACM", "MBDA METEOR", "GBU-31V2/B", "GBU-32B", "GBU-38/B", "ASM-9A Mjolnir", "AAM-44 Bifrost"]
+ace_tier = 2
+from_ships = false
+tail_hook = false
+span = 11
+takeoff = 1200
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 # Exceptions to "the game's own weapons always stay": its mod copies every rack that fits its bay, so it also took
 # ballistic missiles, a strategic bomb and whole drones from bombers, ships and transports.
 never_carries = [
@@ -781,6 +1081,7 @@ name = "J-20A Weilong"
 group = "Fighters"
 mod = "eroge-j20b"
 ai = "rare"
+ai_jobs = ["fighter"]
 nation = "China"
 tier = "Elite"
 weapons_of = ["China"]
@@ -791,12 +1092,19 @@ carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "PL-17E", "LS-6 250", "LS-6 50
 carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost"]
 skin_names = ["J-20B", "J-20B Weilong"]
 why = "Stealth and a 105 km radar did not need any rank. It is a match for the Ifrit and the F-35A, so it shares their rank."
+ace_tier = 2
+from_ships = false
+tail_hook = false
+span = 13.3
+takeoff = 1200
+hangars = ["Revetment", "Medium"]
 
 [Eroge_J36_Yulong]
 name = "J-36 Yulong"
 group = "Fighters"
 mod = "eroge-j36"
 ai = "rare"
+ai_jobs = ["fighter"]
 nation = "China"
 tier = "Elite"
 weapons_of = ["China"]
@@ -806,12 +1114,18 @@ rank = { ours = 5, author = 4 }
 carries = ["PL-10", "PL-15E", "PL-16E", "PL-17E", "LS-6 250", "LS-6 500", "GB500", "LD-10", "CM-102", "KD-88", "YJ-12", "YJ-91"]
 carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost"]
 why = "Price and rank were copied from the Ifrit. Its 120 km radar is the longest of any fighter here."
+ace_tier = 2
+from_ships = false
+span = 23
+takeoff = 1200
+hangars = ["Medium"]
 
 [Aryx_Interceptor1]
 name = "FS-41 Eclipse"
 group = "Fighters"
 mod = "aryx-fs41"
 ai = "rare"
+ai_jobs = ["fighter"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Elite"
@@ -820,17 +1134,30 @@ loadouts = ["Stealth: @Long", "Long range", "Air to air", "Strike", "Anti-ship"]
 price = { ours = 240, author = 270 }
 own_weapons.Long = "AAM-45 Sabre"
 why = "270M was more than a player has earned at rank 5."
+ace_tier = 2
+from_ships = true
+tail_hook = true
+span = 17.6
+takeoff = 500
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [ASFX_ShindenII]
 name = "ASF-X Shinden II"
 group = "Superplanes"
 mod = "macmillan"
 ai = "ace"
+ai_jobs = ["fighter"]
+earned = true
 nation = "Japan"  # Taiga Heavy Industries, for the Japanese military
 tier = "Elite"
 weapons_of = ["Japan", "US", "NATO"]
 loadouts = ["Stealth", "Air to air: AAM-4/@Medium", "Anti-ship: ASM-2/@Antiship", "Strike"]
 prefers_real_weapons = true
+ace_tier = 2
+from_ships = true
+tail_hook = false
+lands_vertically = true
+takeoff = 100
 
 # ---- Strike aircraft and bombers
 
@@ -839,6 +1166,7 @@ name = "Su-34 Fullback"
 group = "Attack and trainers"
 mod = "su34"
 ai = "common"
+ai_jobs = ["fighter", "attack"]
 nation = "Russia"
 tier = "Advanced"
 weapons_of = ["Russia"]
@@ -850,12 +1178,15 @@ carries = [
     "UPAB-1500B",
 ]
 why = "A strike aircraft like the F-15E, so it has the same rank and price."
+ace_tier = 2
+from_ships = false
 
 [A55BEvictor_Local]
 name = "A-55B Evictor"
 group = "Attack and trainers"
 mod = "evictor-a55b"
 ai = "rare"
+ai_jobs = ["attack", "bomber"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Elite"
@@ -865,12 +1196,17 @@ price = { ours = 160, author = 200 }
 radar_size = { ours = 0.3, author = 0.004 }
 own_weapons.Guided = "AGR-50 Heart Piercer"
 why = "A swing-wing striker with eight wing pylons is not stealthy. It does the same job as the PB-22, so it costs the same."
+from_ships = false
+span = 20
+takeoff = 1200
+hangars = ["Medium", "Large", "BunkerMedium"]
 
 [PB22Trident]
 name = "PB-22 Trident"
 group = "Bombers"
 mod = "pb22-trident"
 ai = "rare"
+ai_jobs = ["bomber"]
 nation = "Primeva"  # the only side its mod's data names
 nation_guessed = true
 tier = "Bomber"
@@ -881,24 +1217,34 @@ heavy = true
 price = { ours = 160, author = 225 }
 rank = { ours = 4, author = 5 }
 why = "It cost as much as the Darkreach with 8 times its radar signature."
+from_ships = false
+span = 27.4
+takeoff = 1800
+hangars = ["Medium"]
 
 [Darkreach]
 name = "SFB-81 Darkreach"
 group = "Bombers"
 mod = "game"
 ai = "common"
+ai_jobs = ["bomber"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Bomber"
 weapons_of = ["US", "NATO"]
 loadouts = ["Bombing", "Cruise missiles", "Anti-ship", "Strike"]
 heavy = true
+from_ships = false
+span = 36.5
+takeoff = 1200
+hangars = ["Medium", "Large", "BunkerMedium"]
 
 [FastBomber1]
 name = "Alkyon AB-4"
 group = "Bombers"
 mod = "game"
 ai = "common"
+ai_jobs = ["bomber"]
 nation = "Primeva"
 nation_guessed = true
 tier = "Bomber"
@@ -908,12 +1254,17 @@ heavy = true
 price = { ours = 300, author = 390 }
 rank = { ours = 5, author = 6 }
 why = "The game's own rank 6 bomber. It is stealthier and faster than the Darkreach but carries fewer bombs, so it sits beside it at rank 5 and costs more."
+from_ships = false
+span = 31.6
+takeoff = 1200
+hangars = ["Medium", "Large", "BunkerMedium"]
 
 [B1B_Lancer]
 name = "B-1B Lancer"
 group = "Bombers"
 mod = "macmillan-jets"
 ai = "rare"
+ai_jobs = ["bomber"]
 nation = "US"
 tier = "Bomber"
 weapons_of = ["US", "NATO"]
@@ -925,12 +1276,18 @@ radar_size = { ours = 0.1, author = 0.03 }
 carries = ["GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-154 JSOW", "AGM-158 JASSM"]
 carries_added = ["GBU-31V2/B", "GBU-38/B"]
 why = "Real B-1Bs are reduced-signature, not stealth. It carries about two thirds of the Darkreach's bombs and is easier to see, so it belongs beside the PB-22, not above the Darkreach."
+from_ships = false
+span = 41.8
+takeoff = 1200
+hangars = ["Medium"]
+takeoff_music = "Alkyon AB-4"  # instead of "America, F*** Yeah"
 
 [B52J]
 name = "B-52J Stratofortress"
 group = "Bombers"
 mod = "b52j"
 ai = "rare"
+ai_jobs = ["bomber"]
 nation = "US"
 tier = "Bomber"
 weapons_of = ["US", "NATO"]
@@ -941,6 +1298,11 @@ loadouts = [
 heavy = true
 price = { ours = 170, author = 900 }
 radar_size = { ours = 20, author = 0.1 }
+from_ships = false
+span = 56.4
+takeoff = 2200
+hangars = ["Medium", "Large"]
+large_hangar_only = true
 # One weapon for each job out of the 32 its mod offers per station.
 carries = [
     "Mk 82", "Mk 84", "CBU-87 CEM", "GBU-28", "GBU-31 JDAM", "GBU-38 JDAM", "AGM-154A JSOW", "AGM-158B JASSM-ER",
@@ -954,6 +1316,7 @@ name = "FR-80 Huntsman"
 group = "Fighters"
 mod = "huntsman"
 ai = "rare"
+ai_jobs = ["fighter"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Bomber"
@@ -966,12 +1329,19 @@ own_weapons.Long = "AIM-X Stratos"
 own_weapons.Glide = "AGM-X Maul/AGM-X Maul-250"
 own_weapons.Guided = "AGM-X Maul-250/AGM-X Maul"
 own_weapons.Antiship = "AShM-X Sea Wraith"
+ace_tier = 0  # only the named squadron Black Meridian flies it, with its own weapons
+from_ships = true
+tail_hook = true
+span = 19.2
+takeoff = 1200
+hangars = ["Revetment", "Shelter", "Medium"]
 
 [baanish_centurion]
 name = "MRB-100 Centurion"
 group = "Superheavies"
 mod = "centurion"
 ai = "rare"
+ai_jobs = ["bomber"]
 nation = "Boscali"  # "BDF-built long-endurance multirole bomber"
 tier = "Bomber"
 weapons_of = ["US", "NATO"]
@@ -980,12 +1350,18 @@ heavy = true
 price = { ours = 400, author = 450 }
 why = "It is much easier to see than the Alkyon, which costs 390M."
 drones = "Also launches the FQ-102 Hydra."
+from_ships = false
+span = 43.6
+takeoff = 1907
+hangars = ["Medium"]
 
 [baanish_praetor]
 name = "SB-150 Praetor"
 group = "Superheavies"
 mod = "praetor"
 ai = "ace"
+ai_jobs = ["bomber"]
+earned = true
 nation = "Boscali"  # built on the Centurion
 nation_guessed = true
 tier = "Ace"
@@ -995,6 +1371,10 @@ heavy = true
 price = { ours = 500, author = 900 }
 why = "Balanced against the C-31F: one is the giant bomber, the other the giant transport. Its armour is thinner, its bomb load far larger."
 drones = "Also launches the FQ-102 Hydra."
+from_ships = false
+span = 77.2
+takeoff = 1907
+hangars = ["Large"]
 
 [UT_Skua]
 name = "MR-7 Skua"
@@ -1002,12 +1382,16 @@ rename = true
 group = "Support"
 mod = "undertow"
 ai = "rare"
+ai_jobs = ["support", "submarine hunter"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Advanced"
 weapons_of = ["US", "NATO"]
 loadouts = ["Submarine hunt: LT-324 ASW torpedo/LT-324/@Torpedo | @Sonobuoy", "Anti-ship", "Air to air"]
+radar_size = { ours = 0.8, author = 0.006 }
+why = "A big patrol aircraft that had the radar size of the stealthy EW-25 Medusa it was built from. Now it has that of the SB-3."
 heavy = true
+from_ships = false
 
 [P5_Mako]
 name = "P-5 Mako"
@@ -1015,6 +1399,7 @@ code = "P-5"
 group = "Support"
 mod = "poeing-pack"
 ai = "common"
+ai_jobs = ["bomber"]
 nation = "Boscali"  # "Boscali Defence Force twin-engine maritime patrol aircraft"
 tier = "Workhorse"
 weapons_of = ["US", "NATO"]
@@ -1024,6 +1409,10 @@ price = { ours = 120, author = 225 }
 rank = { ours = 3, author = 0 }
 radar_size = { ours = 12, author = 0.01 }
 why = "Its radar signature and price were copied from the Darkreach. It is a slow patrol plane."
+from_ships = false
+span = 36.95
+takeoff = 1200
+hangars = ["Large"]
 
 # ---- Support and transports. A transport starts with containers, which every base has.
 
@@ -1032,17 +1421,23 @@ name = "EW-25 Medusa"
 group = "Support"
 mod = "game"
 ai = "common"
+ai_jobs = ["support"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Advanced"
 weapons_of = ["US", "NATO"]
 loadouts = ["Jamming", "SEAD", "AWACS", "Air to air", "Strike"]
+from_ships = true
+span = 18.1
+takeoff = 150
+hangars = ["Medium", "Large", "BunkerMedium"]
 
 [EA36_AC8]
 name = "EA-36"
 group = "Superplanes"
 mod = "macmillan"
 ai = "rare"
+ai_jobs = ["support"]
 nation = "Usea"  # from Ace Combat 8, which is set in Usea
 nation_guessed = true
 tier = "Elite"
@@ -1051,6 +1446,12 @@ loadouts = ["Jamming", "SEAD", "Air to air", "Strike"]
 price = { ours = 230, author = 185 }
 rank = { ours = 5, author = 4 }
 why = "Vortex stealth, Brawler armour and a field that hides allies within 3 km."
+ace_tier = 0  # a jammer, which only escorts in the named squadron Leviathan
+from_ships = true
+tail_hook = true
+span = 14.1
+takeoff = 1200
+hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 
 [E9_Blackout]
 name = "E-9 Blackout"
@@ -1058,6 +1459,7 @@ code = "E-9"
 group = "Support"
 mod = "poeing-pack"
 ai = "rare"
+ai_jobs = ["support"]
 nation = "Boscali"  # from the same mod as the P-5
 nation_guessed = true
 tier = "Advanced"
@@ -1067,6 +1469,10 @@ price = { ours = 180, author = 390, earlier = 250 }
 rank = { ours = 4, author = 0 }
 radar_size = { ours = 20, author = 0.0025 }
 why = "Its radar signature and price were copied from the Alkyon. It has a 400 km air radar but no defence of its own, so it costs a little more than the Medusa."
+from_ships = false
+span = 44.2
+takeoff = 1200
+hangars = ["Large"]
 
 [YAL1]
 name = "YAL-1 Airborne Laser"
@@ -1074,6 +1480,7 @@ code = "YAL-1"
 group = "Support"
 mod = "poeing-pack"
 ai = "ace"
+ai_jobs = ["support"]
 nation = "US"
 tier = "Ace"
 weapons_of = ["US", "NATO"]
@@ -1082,6 +1489,10 @@ price = { ours = 340, author = 390 }
 rank = { ours = 6, author = 0 }
 radar_size = { ours = 20, author = 0.0025 }
 why = "Its radar signature and price were copied from the Alkyon. It is a 747 with a 3 MW laser that reaches 46 km."
+from_ships = false
+span = 64.4
+takeoff = 900
+hangars = ["Large"]
 
 [JP_KC75]
 name = "KC-75 Mercator"
@@ -1089,18 +1500,21 @@ rename = true
 group = "Support"
 mod = "japensou-mercator"
 ai = "rare"
+ai_jobs = ["transport"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Elite"
 weapons_of = ["Any"]
 loadouts = ["Refuelling", "AWACS"]
 heavy = true
+from_ships = false
 
 [CargoJet1]
 name = "C-75 Mercator"
 group = "Support"
 mod = "game"
 ai = "common"
+ai_jobs = ["transport"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Elite"
@@ -1108,12 +1522,17 @@ weapons_of = ["Any"]
 loadouts = ["Supplies", "Vehicles", "AWACS", "Air defence", "Cruise missiles: Rapid Dragon", "Bombing: PAB-3000LR/@Bomb"]
 heavy = true
 note = "Its cargo hold takes up to 8 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
+from_ships = false
+span = 75
+takeoff = 900
+hangars = ["Large"]
 
 [Aryx_CargoPlane1]
 name = "MC-260 Chimera"
 group = "Support"
 mod = "aryx-mc260"
 ai = "rare"
+ai_jobs = ["transport"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Elite"
@@ -1122,27 +1541,34 @@ loadouts = ["Supplies", "Vehicles", "Gunship", "AWACS", "Submarine hunt", "Cruis
 heavy = true
 note = "Its cargo hold takes up to 3 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets. Only with missiles of NATO countries and fictional ones."
 drones = "Also launches every installed Q-4D type and the FQ-102 Hydra."
+from_ships = false
+span = 40.2
+takeoff = 800
+hangars = ["Medium", "Large", "BunkerMedium"]
 
 [JP_AC75]
 name = "AC-75 Mercator"
 group = "Support"
 mod = "japensou-mercator"
 ai = "rare"
+ai_jobs = ["attack"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Elite"
 weapons_of = ["Any"]
-loadouts = ["Gunship", "AWACS"]
+loadouts = ["Gunship: 30 mm Rotary | 120 mm Howitzer", "AWACS"]
 heavy = true
 rank = { ours = 5, author = 4 }
 no_nuclear = true  # Its mod adds a nuclear 155 mm gun.
 why = "Its guns outrange most air defence guns, so it needs a rank more than the transport it is built on."
+from_ships = false
 
 [C31F_Transport]
 name = "C-31F Heavy Transport"
 group = "Superheavies"
 mod = "macmillan"
 ai = "ace"
+ai_jobs = ["transport"]
 nation = "Osea"  # Ace Combat's America, and an American-style name
 nation_guessed = true
 tier = "Ace"
@@ -1156,12 +1582,17 @@ radar_size = { ours = 25, author = 0.01 }
 why = "Its radar signature was copied from the Darkreach, although it is a ten-engine transport. Every section has at least the Brawler's armour and it launches drones, so it needs the top rank and is one of the two most expensive planes."
 note = "Its cargo hold takes up to 16 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
 drones = "Also launches every installed Q-4D type and the FQ-102 Hydra."
+from_ships = false
+span = 102
+takeoff = 1200
+hangars = ["Medium", "Large"]
 
 [HeavyLiftTandem1]
 name = "VL-85 Goliath"
 group = "Helicopters"
 mod = "goliath"
 ai = "rare"
+ai_jobs = ["transport"]
 nation = "Boscali"  # made to carry what the VL-49 can't
 nation_guessed = true
 tier = "Workhorse"
@@ -1171,12 +1602,14 @@ loadouts = ["Supplies", "Vehicles", "Troops", "Air defence"]
 price = { ours = 110, author = 200, earlier = 160 }
 rank = { ours = 2, author = 3 }
 why = "It carries more than the Tarantula, but it is slower, bigger and hardly armed, so it ranks just below it."
+from_ships = false
 
 [jp_bg280_bomber]
 name = "BG-280 Bastion"
 group = "Superheavies"
 mod = "japensou-courier"
 ai = "rare"
+ai_jobs = ["bomber"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Bomber"
@@ -1186,6 +1619,7 @@ heavy = true
 price = { ours = 450, author = 320 }
 rank = { ours = 6, author = 5 }
 radar_size = { ours = 22, author = 18.7 }
+from_ships = false
 # Fictional, but its mod adds single real missiles below the wings that its bays do better.
 carries = ["AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR", "AGM-158 JASSM"]
 borrowed_skins = true  # one test name for the Courier and the Bastion
@@ -1196,6 +1630,7 @@ name = "JFD-28 Courier"
 group = "Superheavies"
 mod = "japensou-courier"
 ai = "rare"
+ai_jobs = ["transport"]
 nation = "Boscali"
 nation_guessed = true
 tier = "Elite"
@@ -1210,6 +1645,7 @@ no_nuclear = true  # Its mod fills the belly bay with 27 nuclear bombs.
 borrowed_skins = true  # one test name for the Courier and the Bastion
 why = "It carries a superheavy's load and has its own guns against missiles, so it costs almost as much as the Centurion."
 note = "Its cargo hold takes up to 14 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
+from_ships = false
 
 # ---- Superplanes. The dearest missiles are for players only, so each also has a loadout that aces can use.
 
@@ -1218,18 +1654,24 @@ name = "???"
 group = "Superplanes"
 mod = "game"
 ai = "ace"
+ai_jobs = ["fighter"]
 nation = "none"
 tier = "Ace"
 weapons_of = ["Any"]
 loadouts = ["Multirole: ???"]
 rank = { ours = 7, author = 6 }
 why = "The game's joke aircraft sits above everything, so it needs the top rank. It keeps the game's own price."
+ace_tier = 0  # it only flies away
+from_ships = false
+in_missions = false
 
 [CFA44_Nosferatu]
 name = "CFA-44 Nosferatu"
 group = "Superplanes"
 mod = "macmillan"
 ai = "ace"
+ai_jobs = ["fighter"]
+earned = true
 nation = "Estovakia"  # Albastru-Electrice, a company of Estovakia's government
 tier = "Ace"
 weapons_of = ["Russia"]
@@ -1244,12 +1686,20 @@ own_weapons.Antiship = "Starfire"
 own_weapons.Guided = "UAV-45 Malgebolg"
 own_weapons.Glide = "UAV-45 Malgebolg"
 why = "A superplane. Rank 7 and the higher price make superplanes the last thing you earn."
+ace_tier = 3
+from_ships = true
+tail_hook = true
+span = 14.6
+takeoff = 1200
+hangars = ["Medium", "BunkerMedium"]
 
 [X02S_StrikeWyvern]
 name = "X-02S Strike Wyvern"
 group = "Superplanes"
 mod = "macmillan"
 ai = "ace"
+ai_jobs = ["fighter"]
+earned = true
 nation = "Erusea"  # Erusean Air and Space Administration, with Gründer
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
@@ -1263,6 +1713,10 @@ own_weapons.Antiship = "Starfire"
 own_weapons.Guided = "UAV-45 Malgebolg"
 own_weapons.Glide = "UAV-45 Malgebolg"
 why = "It cost little more than an F-22E, although it is a superplane. Rank 7 and the higher price make superplanes the last thing you earn."
+ace_tier = 3
+from_ships = false
+tail_hook = false
+takeoff = 1200
 
 [ADA01B_Adler]
 name = "ADA-01B Adler"
@@ -1270,6 +1724,8 @@ rename = true
 group = "Superplanes"
 mod = "macmillan"
 ai = "ace"
+ai_jobs = ["fighter"]
+earned = true
 nation = "Osea"  # Gründer Industries, like the ADF-01
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
@@ -1284,6 +1740,11 @@ own_weapons.Guided = "UAV-45 Malgebolg"
 own_weapons.Glide = "UAV-45 Malgebolg"
 own_weapons.Bomb = "SFFS Cluster Dispenser"
 why = "It cost little more than an F-22E, although it is a superplane. Rank 7 and the higher price make superplanes the last thing you earn."
+ace_tier = 3
+from_ships = false
+span = 32
+takeoff = 1200
+hangars = ["Medium", "BunkerMedium"]
 
 [ADF01_FALKEN]
 name = "ADF-01 Falken"
@@ -1292,6 +1753,8 @@ code = "ADF-01"
 group = "Superplanes"
 mod = "macmillan"
 ai = "ace"
+ai_jobs = ["fighter"]
+earned = true
 nation = "Osea"  # North Osea Gründer Industries
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
@@ -1305,12 +1768,16 @@ own_weapons.Antiship = "Starfire"
 own_weapons.Guided = "UAV-45 Malgebolg"
 own_weapons.Glide = "FAEB Fuel-Air Bomb/UAV-45 Malgebolg"
 why = "It cost little more than an F-22E, although it is a superplane. Rank 7 and the higher price make superplanes the last thing you earn."
+ace_tier = 3
+from_ships = false
 
 [XFA27_Scarface]
 name = "XFA-27 Scarface"
 group = "Superplanes"
 mod = "macmillan"
 ai = "ace"
+ai_jobs = ["fighter"]
+earned = true
 nation = "Usea"  # Usean Allied Forces
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
@@ -1320,12 +1787,21 @@ rank = { ours = 7, author = 5, earlier = 6 }
 own_weapons.Short = "MSTM Multi-Role"
 own_weapons.Medium = "MSTM Multi-Role"
 why = "It cost little more than an F-22E, although it is a superplane. Rank 7 and the higher price make superplanes the last thing you earn."
+ace_tier = 3
+from_ships = true  # carrier-based by its description, with a hook of its own
+hook_misleads = true
+tail_hook = false
+span = 14
+takeoff = 950
+hangars = ["Medium", "BunkerMedium"]
 
 [ADFX02_Morgan]
 name = "ADFX-02 Morgan"
 group = "Superplanes"
 mod = "macmillan"
 ai = "ace"
+ai_jobs = ["fighter"]
+earned = true
 nation = "Belka"  # South Belka Munitions Factory
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
@@ -1339,12 +1815,21 @@ own_weapons.Antiship = "Starfire"
 own_weapons.Guided = "UAV-45 Malgebolg"
 own_weapons.Glide = "UAV-45 Malgebolg"
 why = "It cost little more than an F-22E, although it is a superplane. Rank 7 and the higher price make superplanes the last thing you earn."
+ace_tier = 3
+from_ships = true  # its mod fits it to carrier elevators and catapults, but it has no hook to land with
+hook_misleads = true
+tail_hook = false
+span = 15.8
+takeoff = 1200
+hangars = ["Medium", "BunkerMedium"]
 
 [ADF11F_Raven]
 name = "ADF-11F Raven"
 group = "Superplanes"
 mod = "macmillan"
 ai = "ace"
+ai_jobs = ["fighter"]
+earned = true
 nation = "Erusea"  # developed with Gründer, and both were built by Erusea
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
@@ -1353,12 +1838,19 @@ price = { ours = 435, author = 360 }
 rank = { ours = 7, author = 6 }
 own_weapons.Long = "Weapon UAV (PLSL)"
 why = "A superplane. Rank 7 and the higher price make superplanes the last thing you earn."
+ace_tier = 3
+from_ships = false
+span = 18.7
+takeoff = 420
+hangars = ["Medium"]
 
 [XFA33B_Fenrir]
 name = "XFA-33B Fenrir"
 group = "Superplanes"
 mod = "macmillan"
 ai = "ace"
+ai_jobs = ["fighter"]
+earned = true
 nation = "Leasath"  # Leasath Air Force New Weapon Laboratory
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
@@ -1369,6 +1861,7 @@ own_weapons.Long = "Darkfire"
 own_weapons.Antiship = "Starfire"
 own_weapons.Glide = "LSWM"
 why = "A superplane. Rank 7 and the higher price make superplanes the last thing you earn."
+ace_tier = 3
 
 # ---- One weapon for each station, apart from the nuclear bomb. The names are from Mk.1 Fixes.
 
@@ -1378,19 +1871,26 @@ rename = true
 code = "PW-Mk.I"
 group = "Superplanes"
 mod = "pw-mk1"
-ai = "never"
+ai = "never"  # the AI can't handle a plane that hovers, and drives while its skids are out
 nation = "Pacific Federation"  # Project Wingman: Crimson 1 of the Federation's Peacekeepers flies it
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
 loadouts = ["Multirole: Cordium Railgun | BML-U Burst Missile Launcher | RAM-45D"]
 rank = { ours = 7, author = 4 }
 in_guide = false  # its author asks not to spread it in public
+ace_tier = 0
+from_ships = false
+span = 14.3
+takeoff = 0
+hangars = ["Medium"]
+in_missions = false
 
 # ---- Not in any hangar
 
 [ADF11F_WeaponUAV]
 name = "ADF-11F weapon drone"
 kind = "weapon"
+ai_jobs = ["fighter"]
 mod = "macmillan"
 price = { ours = 30, author = 12 }
 rank = { ours = 5, author = 0 }

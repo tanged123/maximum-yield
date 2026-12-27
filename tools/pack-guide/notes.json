@@ -73,20 +73,9 @@
     "japensou-mercator": ["C-75 Mercator family", "Japensou", "", []],
     "japensou-courier": ["JFD-28 Courier", "Japensou", "", []]
   },
-  "own_versions": {
-    "Kh-58UShK": {
-      "shared": {"price": 1.595, "range": 190, "mass": 650},
-      "Su35S": {"name": "Kh-58UShK (Su-35S)", "key": "Su35S_Kh58UShK", "price": 0.68, "range": 140, "mass": 650}
-    },
-    "Kh-59MK2": {
-      "shared": {"price": 1.76, "range": 135, "mass": 770},
-      "Su35S": {"name": "Kh-59MK2 (Su-35S)", "price": 1.5, "range": 100, "mass": 900}
-    }
-  },
+  "own_versions": {},
   "weapon_mods": {
     "AGM-154A JSOW": "b52j",
-    "Kh-58UShK (Su-35S)": "su35",
-    "Kh-59MK2 (Su-35S)": "su35",
     "ADM-160B MALD": "b52j",
     "ADM-160C MALD-J": "b52j",
     "AGM-158B JASSM-ER": "b52j",
@@ -239,8 +228,6 @@
     "Stealth Pod PAB-250": "aryx-f22e",
     "Stealth Pod PAB-80LR": "aryx-f22e"
   },
-"on_ships": ["AttackHelo1", "UtilityHelo1", "COIN", "trainer", "VTOLTrainer1", "SmallFighter1", "Multirole1", "EW1", "QuadVTOL1", "BlueThunder", "ka50_blackshark"],
-"ships_unknown": ["XFA33B_Fenrir"],
 "missions": {
   "Test Range": "Try everything in the pack. Nothing shoots until you ask for it, except in one live fire area.",
   "Bomber Intercept": "Stop a B-1B raid on a fuel depot at dusk, then face a CFA-44.",

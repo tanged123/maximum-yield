@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Shows each rule of the pack check a made-up fault, and something right that must not be reported."""
 import copy
+import shutil
 import sys
 import tempfile
 import unittest
@@ -57,6 +58,11 @@ class Units(unittest.TestCase):
     def test_internal_name(self):
         self.assertIn(("N1", "F-99_LEGACY"), self.new(lambda d: self.modded(d).update(name="F-99_LEGACY")))
 
+    def test_tables_that_are_out_of_date(self):
+        fails = (sys.executable, "-c", "import sys; sys.exit('Out of date: UnitTables.cs')")
+        self.assertEqual([str(finding) for finding in unit_rules.old_tables(fails)], ["A1: Out of date: UnitTables.cs"])
+        self.assertEqual(list(unit_rules.old_tables((sys.executable, "-c", ""))), [])
+
     def test_aircraft_without_the_games_weapons(self):
         record = {"name": "Some Jet", "never_carries": ["AGM-99"]}
         self.assertEqual(rules(unit_rules.fewer_weapons({"SomeJet": record})), [("W1", "Some Jet")])
@@ -69,10 +75,15 @@ class Plugins(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             plugin_rules.run(["dotnet", "build", "-c", "Release", "-o", folder, str(HERE / "plugin")])
             cls.dlls = plugin_rules.read(folder)
+            shutil.copytree(folder, Path(folder, "_downloads", "backup"))
+            cls.with_backup = plugin_rules.read(folder)
 
     def test_every_fault_of_the_sample(self):
         self.assertEqual(rules(plugin_rules.check(self.dlls)), [
             ("F1-window", "Sample"), ("Load", "Sample"), ("Load", "Sample"), ("P1", "Sample"), ("P3", "Sample"), ("S1", "Sample")])
+
+    def test_backups_are_left_out(self):
+        self.assertEqual([dll["File"] for dll in self.with_backup], [dll["File"] for dll in self.dlls])
 
     def test_what_is_missing_is_named(self):
         texts = " ".join(str(finding) for finding in plugin_rules.loading(self.dlls))

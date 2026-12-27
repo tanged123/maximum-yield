@@ -26,8 +26,14 @@ internal sealed class Library : IAssemblyResolver
         }
     }
 
-    internal IEnumerable<string> FilesIn(string folder) =>
-        Directory.EnumerateFiles(folder, "*.dll", SearchOption.AllDirectories).Order(StringComparer.Ordinal);
+    /// <summary>Every DLL below the folder, except the backups of earlier installs in _downloads, which the game never loads.</summary>
+    internal IEnumerable<string> FilesIn(string folder)
+    {
+        string backups = Path.Combine(folder, "_downloads") + Path.DirectorySeparatorChar;
+        return Directory.EnumerateFiles(folder, "*.dll", SearchOption.AllDirectories)
+            .Where(file => !file.StartsWith(backups, StringComparison.Ordinal))
+            .Order(StringComparer.Ordinal);
+    }
 
     internal ModuleDefinition Read(string file) => ModuleDefinition.ReadModule(file, new ReaderParameters { AssemblyResolver = this });
 

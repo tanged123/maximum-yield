@@ -5,13 +5,16 @@
     python3 tools/units/build.py --check    fail if a record is wrong or a file is out of date (CI)
 
 A plugin's file changes only when something in it does, so a changed file means that this plugin needs a new version.
+Equalizer has a repository of its own. Its file is written, or checked, if that is checked out beside this one.
 """
 import json
+import re
 import sys
 
 import units
 
-BALANCE = units.ROOT / "src" / "modpack-balance" / "UnitTables.cs"
+SRC = units.ROOT / "src"
+EQUALIZER = units.ROOT.parent / "equalizer-mod"
 
 
 def quote(value):
@@ -28,13 +31,16 @@ def table(summary, declaration, rows):
     return f"        /// <summary>{summary}</summary>\n        internal static readonly {declaration}\n        {{\n{body}        }};\n"
 
 
-def dictionary(summary, name, value_type, pairs):
+IGNORE_CASE = "(StringComparer.OrdinalIgnoreCase)"
+
+
+def dictionary(summary, name, value_type, pairs, comparer=""):
     kind = f"Dictionary<string, {value_type}>"
-    return table(summary, f"{kind} {name} = new {kind}", [f"[{quote(key)}] = {value}" for key, value in pairs])
+    return table(summary, f"{kind} {name} = new {kind}{comparer}", [f"[{quote(key)}] = {value}" for key, value in pairs])
 
 
-def keys(summary, name, chosen):
-    return table(summary, f"HashSet<string> {name} = new HashSet<string>", map(quote, chosen))
+def keys(summary, name, chosen, comparer=""):
+    return table(summary, f"HashSet<string> {name} = new HashSet<string>{comparer}", map(quote, chosen))
 
 
 def changes(summary, name, records, field):
@@ -55,6 +61,20 @@ def rule(key, record):
 
 def names(values):
     return f"Arsenal.Names({', '.join(map(quote, values))})"
+
+
+def flag(value):
+    return "true" if value else "false"
+
+
+def source(namespace, sections, name="UnitTables", home=""):
+    """The whole C# file. The namespace is the plugin's name without spaces. home says where the records are, for another repository."""
+    plugin = re.sub("(?<=[a-z])(?=[A-Z])", " ", namespace)
+    system = "using System;\n" if any(IGNORE_CASE in section for section in sections) else ""
+    return (f"// Written by tools/units/build.py from the records in units/{home}. Do not edit: change the record and run it again.\n"
+            f"{system}using System.Collections.Generic;\n\nnamespace {namespace}\n{{\n"
+            f"    /// <summary>What {plugin} knows about single units. units/README.md says what each field of a record means.</summary>\n"
+            f"    internal static class {name}\n    {{\n" + "\n".join(sections) + "    }\n}\n")
 
 
 def modpack_balance(records):
@@ -85,6 +105,8 @@ def modpack_balance(records):
              [key for key, record in planes.items() if record["mod"] == "game" and "kind" not in record]),
         dictionary("The nation that players see next to an aircraft. One that belongs to nobody is not here.", "HomeNation", "string",
                    [(key, quote(nation)) for key, nation in having("nation") if nation != "none"]),
+        dictionary("The heading in the hangar that each aircraft stands under.", "Group", "string",
+                   [(key, quote(group)) for key, group in having("group")]),
         dictionary("The only modded weapons that a real jet carries, besides those in its own standard loadouts. The list replaces the limits "
                    "by nation and price.", "Chosen", "string", [(key, quote(", ".join(value))) for key, value in having("carries")]),
         dictionary("Weapons that a later version added to those lists. A settings file that still has the list without them gets the new one, once.",
@@ -118,25 +140,129 @@ def modpack_balance(records):
         dictionary("Further names that player-made skins for an aircraft go by.", "SkinNames", "string[]",
                    [(key, "new[] { " + ", ".join(map(quote, value)) + " }") for key, value in having("skin_names")]),
     ]
-    return ("// Written by tools/units/build.py from the records in units/. Do not edit: change the record and run it again.\n"
-            "using System.Collections.Generic;\n\nnamespace ModpackBalance\n{\n"
-            "    /// <summary>What Modpack Balance knows about single units. units/README.md says what each field of a record means.</summary>\n"
-            "    internal static class UnitTables\n    {\n" + "\n".join(sections) + "    }\n}\n")
+    return source("ModpackBalance", sections)
+
+
+def vanilla_markers(records):
+    drawn = {}
+    for file in ("vehicles", "ships"):
+        for key, record in records[file].items():
+            drawn.setdefault(record["symbol"], []).append(key)
+    return source("VanillaMarkers", [
+        dictionary("The units that get each map symbol, with a space between them.", "BySymbol", "string",
+                   [(symbol, quote(" ".join(keys))) for symbol, keys in drawn.items()])])
+
+
+def airfield_limits(records):
+    planes = records["aircraft"]
+    return source("AirfieldLimits", [
+        keys("The game's own aircraft. Their places are the benchmark and stay as they are.", "Vanilla",
+             [key for key, record in planes.items() if record["mod"] == "game"]),
+        keys("Aircraft of an ordinary span that still don't fit a medium hangar. They fly from the large one, and "
+             "<see cref=\"LargeHangar\"/> adds them to it.", "LargeHangarOnly", [key for key, record in planes.items() if "large_hangar_only" in record]),
+        keys("Aircraft that belong on ships although no tail hook can be selected for them.", "CarrierBased",
+             [key for key, record in planes.items() if "hook_misleads" in record and record["from_ships"]]),
+        keys("Aircraft whose mod gives them a tail hook, but whose real model never flew from a ship.", "LandBased",
+             [key for key, record in planes.items() if "hook_misleads" in record and not record["from_ships"]])])
+
+
+def airfield_check(records):
+    """What the check of Airfield Limits tries its rules on: the aircraft whose measures are in the records."""
+    def frames(game):
+        return [f"new Plane({quote(key)}, {quote(record['name'])}, {number(record['span'])}, {number(record['takeoff'])}, "
+                + " | ".join(f"Hangars.{hangar}" for hangar in record["hangars"]) + ")"
+                for key, record in records["aircraft"].items() if "hangars" in record and (record["mod"] == "game") == game]
+
+    return source("AirfieldLimits", [
+        table("The game's own aircraft, with the hangars it puts them in.", "Plane[] Game =", frames(True)),
+        table("Modded ones, with the hangars their mods put them in.", "Plane[] Modded =", frames(False)),
+        table("Aircraft that a mod offers on some ship, and whether they fly from ships.",
+              "(string Key, float Takeoff, bool Vertical, bool Hook, bool FromShips)[] Offered =",
+              [f"({quote(key)}, {number(record['takeoff'])}, {flag('lands_vertically' in record)}, {flag(record['tail_hook'])}, {flag(record['from_ships'])})"
+               for key, record in records["aircraft"].items() if "tail_hook" in record])], "MeasuredAircraft")
+
+
+def ace_tiers(records):
+    planes = records["aircraft"]
+    return source("AceTiers", [
+        table("The aircraft of aces by tier, as the settings file lists them.", "string[] Jets =",
+              [quote(", ".join(key for key, record in planes.items() if record.get("ace_tier") == tier)) for tier in (1, 2, 3)])])
+
+
+def takeoff_music(records):
+    def tracks(silent):
+        return [(key, quote(record["takeoff_music"])) for key, record in records["aircraft"].items()
+                if "takeoff_music" in record and ("no_own_music" in record) == silent]
+
+    return source("TakeoffMusic", [
+        dictionary("Aircraft whose own track is a joke or a pop song, and the game's aircraft whose track they get. "
+                   "Every other aircraft keeps its track.", "Defaults", "string", tracks(False)),
+        dictionary("Aircraft whose mod brings no music at all, and the game's aircraft whose track they get.", "Silent", "string", tracks(True))])
+
+
+def equalizer(records):
+    planes, ships, vehicles = records["aircraft"], records["ships"], records["vehicles"]
+    uses = {"common": "Common", "rare": "Rare"}  # it launches no others
+
+    def aircraft(record):
+        jobs = " | ".join("AiJob." + job.title().replace(" ", "").replace("Helicopter", "Helo") for job in record.get("ai_jobs", ["none"]))
+        return f"(AiUse.{uses.get(record.get('ai'), 'AceOnly')}, {jobs})"
+
+    def having(units_of_a_kind, field, *values):
+        return [key for key, record in units_of_a_kind.items() if field in record and (not values or record[field] in values)]
+
+    def sides(units_of_a_kind):
+        return [(key, quote(units_of_a_kind[key]["side"])) for key in having(units_of_a_kind, "side")]
+
+    return source("EqualizerMod", [
+        dictionary("How freely the AI may fly each aircraft, and the jobs it can stand in for.", "Aircraft", "(AiUse Use, AiJob Jobs)",
+                   [(key, aircraft(record)) for key, record in planes.items()
+                    if "ai_jobs" in record or record.get("ai") in ("carried", "never") or record.get("kind") == "submarine"], IGNORE_CASE),
+        keys("Variants that the pack hides.", "HiddenAircraft", having(planes, "kind", "hidden"), IGNORE_CASE),
+        keys("Superplanes that a commander may earn.", "EarnedAircraft", having(planes, "earned"), IGNORE_CASE),
+        dictionary("Modded vehicles and the game's own ones that they may replace.", "StandsInFor", "string[]",
+                   [(key, "new[] { " + ", ".join(map(quote, vehicles[key]["stands_in_for"])) + " }") for key in having(vehicles, "stands_in_for")],
+                   IGNORE_CASE),
+        dictionary("The side a vehicle belongs to, where the one it replaces is used by both.", "VehicleSide", "string", sides(vehicles), IGNORE_CASE),
+        keys("Vehicles that a side needs few of.", "RareVehicles", having(vehicles, "ai", "rare"), IGNORE_CASE),
+        keys("Older vehicles, for the start of a match.", "EarlyVehicles", having(vehicles, "ai", "early"), IGNORE_CASE),
+        keys("Vehicles whose weapons only work against ships.", "ShipHunters", having(vehicles, "needs_enemy_ships"), IGNORE_CASE),
+        dictionary("Ships of one side only.", "ShipSide", "string", sides(ships), IGNORE_CASE),
+        keys("Ships for now and then.", "RareShips", having(ships, "ai", "rare"), IGNORE_CASE),
+        keys("Superweapons that a dock can launch.", "EarnedShips", having(ships, "ai", "earned"), IGNORE_CASE),
+        keys("Superweapons that only a mission can place.", "PlacedShips", having(ships, "ai", "placed"), IGNORE_CASE),
+        keys("Ships that do nothing for a fleet.", "UselessShips", having(ships, "ai", "never"), IGNORE_CASE),
+        keys("Ships built to find submarines.", "SubmarineHunters", having(ships, "hunts_submarines"), IGNORE_CASE),
+        keys("Every submarine. Some count as aircraft in the game, others as ships.", "Submarines",
+             having(planes, "kind", "submarine") + having(ships, "class", "Submarine"), IGNORE_CASE)], home=" of tanged123/maximum-yield")
 
 
 def main():
     records = units.load()
-    outputs = {BALANCE: modpack_balance(records)}
+    outputs = {
+        SRC / "modpack-balance" / "UnitTables.cs": modpack_balance(records),
+        SRC / "vanilla-markers" / "UnitTables.cs": vanilla_markers(records),
+        SRC / "airfield-limits" / "UnitTables.cs": airfield_limits(records),
+        SRC / "airfield-limits" / "check" / "rules" / "MeasuredAircraft.cs": airfield_check(records),
+        SRC / "ace-tiers" / "UnitTables.cs": ace_tiers(records),
+        SRC / "takeoff-music" / "UnitTables.cs": takeoff_music(records),
+    }
+    if EQUALIZER.is_dir():
+        outputs[EQUALIZER / "UnitTables.cs"] = equalizer(records)
+    else:
+        print("Equalizer isn't checked out beside this repository, so its table was left alone.")
     if "--check" in sys.argv:
-        old = [str(path.relative_to(units.ROOT)) for path, content in outputs.items()
+        old = [str(path.relative_to(units.ROOT.parent)) for path, content in outputs.items()
                if not path.exists() or path.read_text(encoding="utf-8") != content]
         if old:
             sys.exit(f"Out of date: {', '.join(old)}. Run python3 tools/units/build.py and commit what it writes.")
         print(f"{sum(map(len, records.values()))} records are complete, and the plugins' tables match them.")
         return
     for path, content in outputs.items():
+        if path.exists() and path.read_text(encoding="utf-8") == content:
+            continue
         path.write_text(content, encoding="utf-8", newline="\n")
-        print(f"Wrote {path.relative_to(units.ROOT)}")
+        print(f"Wrote {path.relative_to(units.ROOT.parent)}")
 
 
 if __name__ == "__main__":

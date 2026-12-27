@@ -95,5 +95,18 @@ foreach (bool onBlack in new[] { false, true })
 }
 That(OutlineShape.Fit(new byte[8 * 8 * 4], 8, 8, 64, out _) == null, "an empty picture stays as it is");
 
+// The marks for the map, from a square symbol of 32 x 32 points in the middle of a 64 x 64 picture.
+var square = new byte[64 * 64];
+for (int i = 0; i < square.Length; i++) square[i] = (byte)(i % 64 is >= 16 and < 48 && i / 64 is >= 16 and < 48 ? 255 : 0);
+int Point(int x, int y) => y * 64 + x;
+MapMark.Box(square, 64, out byte[] shade, out byte[] alpha);
+That(alpha[0] == 0 && alpha[Point(32, 0)] > 200 && shade[Point(32, 0)] < 20, "a box has round corners and a dark rim");
+That(shade[Point(32, 8)] == 255 && alpha[Point(32, 8)] == 255, "it is filled in the colour of the side");
+That(shade[Point(32, 32)] < 20 && alpha[Point(32, 32)] == 255, "and the symbol in it is dark, not a hole");
+MapMark.Rim(square, 64, out shade, out alpha);
+That(shade[Point(32, 32)] == 255 && alpha[Point(32, 32)] == 255, "an outline keeps the colour of the side");
+That(shade[Point(32, 16)] < 40 && alpha[Point(32, 16)] == 255 && shade[Point(32, 47)] < 40 && alpha[Point(32, 47)] == 255, "with a dark rim on all sides");
+That(alpha[Point(32, 8)] == 0 && alpha[0] == 0, "and a clear ground around it");
+
 Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
 return failures == 0 ? 0 : 1;

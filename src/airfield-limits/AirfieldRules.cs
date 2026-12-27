@@ -36,13 +36,6 @@ internal readonly struct Strip
 /// </summary>
 internal static class AirfieldRules
 {
-    /// <summary>The game's own aircraft. Their places are the benchmark and stay as they are.</summary>
-    private static readonly HashSet<string> Vanilla = new HashSet<string>
-    {
-        "AttackHelo1", "CAS1", "CargoJet1", "COIN", "Darkreach", "EW1", "FastBomber1", "Fighter1", "Multirole1",
-        "QuadVTOL1", "SmallFighter1", "trainer", "UCAV1", "UFO", "UtilityHelo1", "VTOLTrainer1",
-    };
-
     /// <summary>
     /// Up to this take-off distance any field will do. It is what the game gives its lightest aircraft. Helicopters have
     /// 0 and submarines, which mods build as aircraft, have 1.
@@ -68,13 +61,7 @@ internal static class AirfieldRules
     /// <summary>From this span on, an aircraft fits only a hangar that takes the C-75, which has 75 m.</summary>
     internal const float GiantSpan = 60f;
 
-    /// <summary>
-    /// Narrower aircraft that still don't fit a medium hangar. They fly from the large one, and <see cref="LargeHangar"/>
-    /// adds them to it.
-    /// </summary>
-    internal static readonly HashSet<string> LargeHangarOnly = new HashSet<string> { "B52J" };
-
-    internal static bool IsModded(Airframe aircraft) => aircraft.Key != null && !Vanilla.Contains(aircraft.Key);
+    internal static bool IsModded(Airframe aircraft) => aircraft.Key != null && !UnitTables.Vanilla.Contains(aircraft.Key);
 
     /// <summary>On land the game offers these at helipads only, so a hangar that lists one is a helipad.</summary>
     internal static bool IsVanillaHelicopter(string key) => key == "UtilityHelo1" || key == "AttackHelo1";
@@ -88,7 +75,7 @@ internal static class AirfieldRules
     {
         if (!IsJudged(aircraft)) return null;
         bool large = aircraft.Span > LargeSpan;
-        if ((aircraft.Span > GiantSpan || LargeHangarOnly.Contains(aircraft.Key)) && !hangarTakesC75)
+        if ((aircraft.Span > GiantSpan || UnitTables.LargeHangarOnly.Contains(aircraft.Key)) && !hangarTakesC75)
             return $"is {aircraft.Span:0} m wide and needs a large hangar";
 
         float length = aircraft.TakeoffDistance * Tolerance;

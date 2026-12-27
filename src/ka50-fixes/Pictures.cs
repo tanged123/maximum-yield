@@ -14,8 +14,14 @@ namespace Ka50Fixes;
 /// </summary>
 internal static class Pictures
 {
-    /// <summary>The longest side that a picture may keep. Most of the mod's are 4096.</summary>
+    /// <summary>The longest side that a picture of the helicopter may keep. Most of the mod's are 4096.</summary>
     internal const int LongestSide = 2048;
+
+    /// <summary>The same for its weapons and its pilot, which are much smaller things.</summary>
+    internal const int LongestSideOfSmallThings = 1024;
+
+    /// <summary>How the names of the helicopter's own pictures begin: its skin, its cockpit and its liveries.</summary>
+    private static readonly string[] Airframe = { "ka_50_", "ka50_cpt_", "skin" };
 
     /// <summary>The dials, switches and labels of the cockpit. At half size the small print is hard to read.</summary>
     private const string Instruments = "ka50_cpt_01.dds";
@@ -39,11 +45,10 @@ internal static class Pictures
 
     private static void AfterRead(string path, ref byte[] __result)
     {
-        if (__result == null || !path.EndsWith(".dds", StringComparison.OrdinalIgnoreCase)
-            || path.EndsWith(Instruments, StringComparison.OrdinalIgnoreCase)) return;
+        if (__result == null || !MayShrink(path)) return;
         try
         {
-            __result = Shrink(__result);
+            __result = Shrink(__result, LongestSideOf(Path.GetFileName(path)));
         }
         catch (FormatException e)
         {
@@ -53,8 +58,14 @@ internal static class Pictures
         }
     }
 
+    internal static bool MayShrink(string path) => path.EndsWith(".dds", StringComparison.OrdinalIgnoreCase)
+        && !path.EndsWith(Instruments, StringComparison.OrdinalIgnoreCase);
+
+    internal static int LongestSideOf(string name) =>
+        Array.Exists(Airframe, start => name.StartsWith(start, StringComparison.OrdinalIgnoreCase)) ? LongestSide : LongestSideOfSmallThings;
+
     /// <summary>Returns a complete .dds file, or the same one when there is nothing to save.</summary>
-    internal static byte[] Shrink(byte[] file)
+    internal static byte[] Shrink(byte[] file, int longestSide = LongestSide)
     {
         if (file.Length < HeaderSize || Encoding.ASCII.GetString(file, 0, 4) != "DDS ") throw new FormatException("not a .dds file");
         string code = Encoding.ASCII.GetString(file, CodeAt, 4);
@@ -66,7 +77,7 @@ internal static class Pictures
             throw new FormatException($"{file.Length} bytes in {levels} levels don't fit {width} x {height} {code}");
 
         int start = header;
-        while (Math.Max(width, height) > LongestSide)
+        while (Math.Max(width, height) > longestSide)
         {
             start += LevelBytes(width, height, block);
             width = Math.Max(1, width / 2);

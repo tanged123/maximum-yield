@@ -11,7 +11,7 @@ What we changed is read from the plugins' own source, so the page cannot disagre
     src/modpack-balance/BalanceTable.cs   prices of weapons: before and after
     src/modpack-balance/Arsenal.cs        where weapons come from
     src/ship-damage/README.md             hits to sink per ship class
-    src/airfield-limits                   which aircraft fly from ships, and the airbases that became too small for some
+    src/airfield-limits/README.md         the airbases that became too small for some aircraft
     missions/README.md                    what each mission starts you with
 Everything else comes from two files here:
     pack-data.json   stats as the mods ship them, and what each station offered in the game (read_units.py updates both)
@@ -118,18 +118,6 @@ def hits_table():
     return rows
 
 
-def ship_rules():
-    """{key: whether a modded aircraft flies from ships}, from the lists that Airfield Limits is checked with."""
-    source = read(ROOT / "src" / "airfield-limits" / "check" / "rules" / "Check.cs")
-    found = {}
-    for name, allowed in (("stay", True), ("leave", False)):
-        keys = re.findall(r'\("(\w+)", \d+', re.search(name + r" =\s*\{(.*?)\};", source, re.S)[1])
-        if not keys:
-            sys.exit(f"No aircraft found in the list {name} of src/airfield-limits/check/rules/Check.cs.")
-        found.update({key: allowed for key in keys})
-    return found
-
-
 def table_rows(path, first_cell):
     """The rows of the Markdown table whose header starts with first_cell, without links."""
     lines = iter(read(path).splitlines())
@@ -207,7 +195,6 @@ def collect():
         _, new, old = tuned[kind][key]
         return new, [old, new]
 
-    on_ships = {**ship_rules(), **{key: True for key in notes["on_ships"]}}
     closed = closed_airbases(data["aircraft"], planes)
     # A real weapon that one aircraft's mod brings in a version of its own, with another reach and price. The game's report
     # lists each name once, so notes.json has the numbers of both.
@@ -233,8 +220,8 @@ def collect():
                          "price": price, "rank": rank, "rcs": rcs, "speed": a.get("speed"), "g": a.get("g"), "radar": a.get("radar"),
                          "hp": a.get("hp"), "armour": a.get("armour"), "flares": a.get("flares"), "changed": changed,
                          "why": plane.get("why"), "drones": plane.get("drones"), "note": plane.get("note"), "chosen": "carries" in plane, "ready": ready, "stations": stations,
-                         "ships": None if key in notes["ships_unknown"] else on_ships.get(key, False), "closed": closed.get(key),
-                         "lost": on_ships.get(key) is False or None})
+                         "ships": plane.get("from_ships"), "closed": closed.get(key),
+                         "lost": "tail_hook" in plane and not plane["from_ships"] or None})
 
     by_key = {a["key"]: a for a in aircraft}
     # The price table names two weapons a little differently from the hangar, so match by key or by name.

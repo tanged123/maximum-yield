@@ -7,8 +7,8 @@ import build
 import units
 
 GOOD = {
-    "name": "F-1 Example", "mod": "example", "group": "Fighters", "ai": "common", "nation": "US",
-    "tier": "Workhorse", "weapons_of": ["US", "NATO"], "loadouts": ["Air to air", "Strike: GBU-12"],
+    "name": "F-1 Example", "mod": "example", "group": "Fighters", "ai": "common", "ai_jobs": ["fighter"], "nation": "US",
+    "tier": "Workhorse", "weapons_of": ["US", "NATO"], "loadouts": ["Air to air", "Strike: GBU-12"], "ace_tier": 1,
 }
 
 
@@ -37,6 +37,11 @@ class Records(unittest.TestCase):
             record = {name: value for name, value in GOOD.items() if name != field}
             self.assertEqual(found(record), [f"aircraft, Example1: {field} is missing"])
 
+    def test_an_aircraft_that_the_ai_flies_needs_a_job(self):
+        jobless = {name: value for name, value in GOOD.items() if name != "ai_jobs"}
+        self.assertIn("ai_jobs is missing", found(jobless)[0])
+        self.assertEqual(found({**jobless, "ai": "never"}), [])
+
     def test_every_problem_is_listed_at_once(self):
         self.assertEqual(len(found({"name": "F-1 Example", "mod": "example"})), len(units.AIRCRAFT_NEEDS[None]) - 2)
 
@@ -48,6 +53,8 @@ class Records(unittest.TestCase):
         self.broken("must be one of", nation="Atlantis")
         self.broken("must be one of", tier="Legendary")
         self.broken("must be one of", ai="sometimes")
+        self.broken("must be one of", ai_jobs=["gardener"])
+        self.broken("earned needs", earned=True)
         self.broken("must be one of", weapons_of=["US", "Atlantis"])
         self.broken("twice", weapons_of=["US", "US"])
         self.broken("not under \"mods\"", mod="unknown")
@@ -69,6 +76,16 @@ class Records(unittest.TestCase):
         self.broken("earlier", price={"ours": 10, "author": 20, "earlier": 10})
         self.broken("whole ranks", rank={"ours": 8, "author": 5})
 
+    def test_what_belongs_together(self):
+        self.assertEqual(found({**{name: value for name, value in GOOD.items() if name != "ace_tier"}}),
+                         ["aircraft, Example1: ace_tier is missing, which every fighter and superplane needs"])
+        self.broken("must be 1, 2 or 3", ace_tier=4)
+        self.broken("needs from_ships", hook_misleads=True)
+        self.broken("needs takeoff_music", no_own_music=True)
+        self.broken("one of the game's aircraft", takeoff_music="F-1 Example")
+        self.broken("must be one of", hangars=["Garage"])
+        self.broken("length in metres", span="12 m")
+
     def test_flags_are_left_out_when_they_do_not_apply(self):
         self.broken("leave it out", heavy=False)
         self.broken("leave it out", in_guide=True)
@@ -86,7 +103,7 @@ class Records(unittest.TestCase):
 
 
 class ShipsAndVehicles(unittest.TestCase):
-    SHIP = {"name": "Example Class Frigate", "mod": "example", "class": "Frigate"}
+    SHIP = {"name": "Example Class Frigate", "mod": "example", "class": "Frigate", "ai": "common", "symbol": "frigate"}
 
     def ship(self, **fields):
         return units.problems({"ships": {"Ship1": {**self.SHIP, **fields}}}, ["example"], {})
@@ -95,13 +112,30 @@ class ShipsAndVehicles(unittest.TestCase):
         self.assertEqual(self.ship(price={"ours": 800, "author": 1350}, armour="188/213/4/30"), [])
 
     def test_a_ships_mistakes(self):
-        for says, fields in (("must be one of", {"class": "Dinghy"}), ("pierce/blast", {"armour": "188/213/4"}), ("not a field", {"tier": "Ace"})):
+        for says, fields in (("must be one of", {"class": "Dinghy"}), ("pierce/blast", {"armour": "188/213/4"}), ("not a field", {"tier": "Ace"}), ("must be one of", {"symbol": "rowing_boat"})):
             [problem] = self.ship(**fields)
             self.assertIn("ships, Ship1", problem)
             self.assertIn(says, problem)
 
+    def test_how_the_computer_uses_ships_and_vehicles(self):
+        def vehicle(**fields):
+            truck = {"name": "Truck", "mod": "game", "class": "Supply", "symbol": "tank"}
+            tank = {"name": "T-1", "mod": "example", "class": "Tank", "symbol": "tank", **fields}
+            return units.problems({"vehicles": {"Truck1": truck, "Tank1": tank}}, ["game", "example"], {})
+
+        self.assertEqual(vehicle(ai="never"), [])
+        self.assertEqual(vehicle(ai="early", stands_in_for=["Truck1"], side="Primeva"), [])
+        for says, fields in (("ai is missing", {}), ("goes with every ai", {"ai": "common"}), ("goes with every ai", {"ai": "never", "stands_in_for": ["Truck1"]}),
+                             ("Truck2 is none", {"ai": "common", "stands_in_for": ["Truck2"]}), ("Tank1 is none", {"ai": "rare", "stands_in_for": ["Tank1"]}),
+                             ("must be one of", {"ai": "never", "side": "Atlantis"})):
+            [problem] = vehicle(**fields)
+            self.assertIn("vehicles, Tank1", problem)
+            self.assertIn(says, problem)
+        [problem] = units.problems({"ships": {"Ship1": {**self.SHIP, "mod": "game"}}}, ["game"], {})
+        self.assertIn("only for modded ones", problem)
+
     def test_a_unit_in_two_files(self):
-        problems = units.problems({"ships": {"Unit1": self.SHIP}, "vehicles": {"Unit1": {**self.SHIP, "class": "Tank"}}}, ["example"], {})
+        problems = units.problems({"ships": {"Unit1": self.SHIP}, "vehicles": {"Unit1": {**self.SHIP, "class": "Tank", "ai": "never"}}}, ["example"], {})
         self.assertEqual(problems, ["Unit1 is in ships and vehicles: a unit has one record"])
 
     def test_a_submarine_is_an_aircraft_in_the_records_and_a_ship_in_the_report(self):
@@ -128,6 +162,33 @@ class Tables(unittest.TestCase):
                     '["Example1"] = "US",',
                     '["Example1"] = "Air to air; Strike: GBU-12",'):
             self.assertIn(row, code)
+
+    def test_ships_and_hooks(self):
+        def plane(**fields):
+            return {**GOOD, **fields}
+
+        code = build.airfield_limits({"aircraft": {
+            "Hooked": plane(from_ships=True, tail_hook=True), "Drone": plane(from_ships=True, hook_misleads=True),
+            "Landlubber": plane(from_ships=False, hook_misleads=True)}})
+        self.assertNotIn("Hooked", code)  # the plugin sees the hook by itself
+        carrier, land = code.split("CarrierBased =")[1].split("LandBased =")
+        self.assertIn('"Drone"', carrier)
+        self.assertIn('"Landlubber"', land)
+
+    def test_units_that_share_a_symbol(self):
+        code = build.vanilla_markers({"vehicles": {"A": {"symbol": "tank"}, "B": {"symbol": "tank"}}, "ships": {}})
+        self.assertIn('["tank"] = "A B",', code)
+
+    def test_what_the_computer_uses(self):
+        code = build.equalizer({
+            "aircraft": {"A": {**GOOD, "ai_jobs": ["fighter", "attack helicopter"]}, "B": {"ai": "never"}, "C": {"kind": "hidden"}, "D": {"mod": "example", "kind": "weapon"}},
+            "ships": {"S": {"class": "Submarine", "ai": "earned", "side": "Primeva"}},
+            "vehicles": {"V": {"ai": "rare", "stands_in_for": ["MBT", "MBT1"]}, "W": {"ai": "never"}}})
+        for row in ('["A"] = (AiUse.Common, AiJob.Fighter | AiJob.AttackHelo),', '["B"] = (AiUse.AceOnly, AiJob.None),', '["S"] = "Primeva",',
+                    '["V"] = new[] { "MBT", "MBT1" },'):
+            self.assertIn(row, code)
+        self.assertNotIn('"D"', code)
+        self.assertNotIn('"W"', code)
 
     def test_a_hidden_variant_gets_no_rule(self):
         self.assertNotIn("AircraftRule(", code := build.modpack_balance({"aircraft": {"Example1": {"name": "F-1", "mod": "example", "kind": "hidden"}}, "ships": {}, "vehicles": {}}), code)

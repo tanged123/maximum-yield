@@ -83,6 +83,7 @@ namespace ModpackBalance
         internal readonly bool SubmarinesAiOnly;
 
         internal readonly bool HideDuplicates;
+        internal readonly bool HideUnused;
         internal readonly bool LimitByTier;
         internal readonly bool LimitByNation;
         internal readonly bool LimitQuantities;
@@ -191,6 +192,8 @@ namespace ModpackBalance
 
             HideDuplicates = enabled & config.Bind("Loadouts", "Hide Duplicate Weapons", true,
                 "Lists a weapon once per station when mods have added it several times under the same name and quantity.").Value;
+            HideUnused = enabled & config.Bind("Loadouts", "Hide Unused Weapons", true,
+                "Leaves missiles and bombs that nothing in the pack can carry out of the encyclopedia.").Value;
             LimitByTier = enabled & config.Bind("Loadouts", "Limit Weapons By Tier", true,
                 "Keeps modded super weapons for bombers and superplanes, and limits the price of modded weapons on weaker aircraft. The game's own weapons always stay.").Value;
             LimitByNation = enabled & config.Bind("Loadouts", "Limit Weapons By Nation", true,

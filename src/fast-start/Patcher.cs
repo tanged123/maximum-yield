@@ -37,6 +37,7 @@ namespace FastStart
             Install("closing the game", () => QuickExit.Install(harmony));
             Install("type lookup", () => TypeLookup.Install(harmony));
             Install("file checks", () => NativeSha256.Install(harmony));
+            Install("checking files early", () => FileHashes.Install(harmony));
             Install("settings files", () => ConfigSaves.Install(harmony));
             Install("Overwatch recordings", () => OverwatchPreload.Install(harmony));
             Install("packs inside mods", () => EmbeddedPacks.Install(harmony));

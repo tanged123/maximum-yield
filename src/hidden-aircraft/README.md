@@ -56,7 +56,7 @@ The Bastion's catalog asks its own `IsItem` about every weapon before it lists, 
 
 - The Mercator's hidden aircraft are still loaded. They cost little, as they are made from the game's own C-75, and the mod
   allows multiplayer only when all of them are there.
-- It does not control the AI. Equalizer has its own list of hidden variants (`HiddenVariants` in `AiMix.cs`).
+- It does not control the AI. Equalizer keeps the AI away from the variants that are `hidden` in [`units/aircraft.toml`](../../units/aircraft.toml).
 
 ## Build and check
 

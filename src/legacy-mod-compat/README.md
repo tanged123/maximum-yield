@@ -30,6 +30,32 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
    leaving a ship's encyclopedia page.
 5. `DestroyedTurrets` stops a turret that was destroyed from choosing a new target when its old one is lost. Without it,
    the Cold War Naval Pack's ships throw errors there, which cut short the loss of that target.
+6. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod.
+
+## Canopies
+
+0.35 changed the shader for the inside of a canopy. The alpha of its colour is now how opaque clear glass is, and the colour
+how much it mirrors. The game's own canopies use a dark colour with an alpha of 0.35 or less. Mods made before that left it
+at white, so the pilot looks through a bright fog, and the canopy frame shows as a blurry ghost.
+
+| Aircraft | Alpha in the mod's file | From the pilot's seat |
+| --- | --- | --- |
+| AH-31 Kukri 1.1.1 | 1.00 | fogged |
+| J-36 Yulong 0.0.17 | 0.85 | fogged |
+| FR-80 Huntsman 0.5.35 | 1.00 | not drawn at all, because this glass faces outwards |
+
+These three are the ones found in the pack. There is no list of names: when the camera enters a cockpit, any canopy with an
+alpha above 0.4 gets the colour and haze of the game's SAH-46 Chicane (alpha 0.25), and the game's dirt and crack pictures
+where it has none. The mod's own picture stays. Canopies that are already clear aren't touched, so an author's own fix wins.
+
+The log has one line for each canopy it repaired, `Cleared the canopy of ...`, and one for each other aircraft whose cockpit
+was entered, `Nothing to clear in ...`.
+
+In `BepInEx/config/tanged123.legacymodcompat.cfg`, `Hide Repaired Glass` draws no glass at all from the pilot's seat in the
+aircraft that needed a repair. It is off.
+
+This was a plugin of its own, [Cockpit Glass](../cockpit-glass), which stays in this repository until the pack changes over.
+Its setting carries over at the first start. While it is installed, this plugin leaves the canopies to it.
 
 ## Covering another mod
 - Add its Unity bundle name to `AssetRenames.Bundles`, and any missing asset to `Renamed`.
@@ -39,5 +65,9 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
 
 ## Build
 `dotnet build -c Release "-p:GameDir=<game folder>/"`
+
+`check/run.sh <game folder>` runs the canopy repair on the game's real cockpit code outside the game, with stand-ins for
+Unity's materials, and checks that the game's shader still has every property it copies. If the game folder lacks the
+shaders, it says so and leaves that out. It needs Mono.
 
 After a launch, `BepInEx/LogOutput.log` has one `Checked <key>` line for each repaired aircraft, missile or mount.

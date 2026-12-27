@@ -82,6 +82,7 @@ F-16M. A station then leaves out:
   and the Eclipse's own missiles stay on those two (`MadeFor` in `Arsenal.cs`). Superplanes may use all of them.
 - **Outdated weapons**: real ones that a newer one replaces, such as the AIM-9M, from `Workhorse` up.
 - **Copies from a second mod**: a weapon that another installed mod already has under a slightly different name (`SameAs`).
+  So are the KR-33's 3S-RMM and the Ka-50's FAB-250 N1, which have the numbers of the MMR-S3 and the FAB-250 M62.
 - **Anti-submarine weapons**: torpedoes, depth bombs and sonobuoys are for the P-5, MC-260, VL-49 and helicopters (`OnlyOn`).
   Undertow's light torpedoes stay with its own two aircraft, its heavy depth charges with patrol planes and bombers.
 - **Large torpedoes**: the Mako, Lemon and Hammerhead are for the P-5, MC-260, VL-49 and bombers, not fighters (`OnlyOn`).
@@ -111,7 +112,10 @@ The F-35A's bays also leave out racks that are too big to close the doors on, su
 The stations themselves are not changed, only what the hangar and the AI's own choice are offered. Loadouts from
 missions, ace squadrons and other mods keep working, and the mission editor shows everything.
 
-Settings: `Hide Duplicate Weapons`, `Limit Weapons By Tier`, `Limit Weapons By Nation`, `Limit Quantities`,
+About 80 weapons are then offered on no aircraft at all. `UnusedWeapons.cs` leaves those missiles and bombs out of the encyclopedia,
+unless a ship, vehicle or building has them built in. They stay loaded, so nothing that uses them breaks. The log names them.
+
+Settings: `Hide Duplicate Weapons`, `Hide Unused Weapons`, `Limit Weapons By Tier`, `Limit Weapons By Nation`, `Limit Quantities`,
 `Real Jets Use Chosen Weapons`, `Always Allow` for single weapons, and one line per aircraft under `Weapon Rules` and
 `Chosen Weapons`. `BepInEx/ModpackBalance-loadouts.txt` lists what every station offers and what it leaves out and why.
 Stations that a mod fills later, such as the F-35A's bays when the hangar opens, are added at the end. So is every list
@@ -119,7 +123,7 @@ the hangar really shows, under "Shown in the hangar". The log has a "Hangar list
 
 Other mods can ask `ModpackBalance.HangarInfo.Of(key)` for an aircraft's tier, the tier's label and its home nation (below), and
 `FactsOf(key)` for what the pack guide says about it: mod, author, AI use, reasons, and the numbers before our changes.
-`UnitFactsOf(key)` and `WeaponFactsOf(name)` do the same for ships, vehicles and weapons. NOWT's
+`UnitFactsOf(key)` and `WeaponFactsOf(name)` do the same for ships, vehicles and weapons. `GroupOf(key)` gives an aircraft's heading in the hangar. NOWT's
 hangar page and encyclopedia do. `GuideFacts.cs` holds those facts; `tools/pack-guide/build.py` writes it together with the guide.
 
 An existing settings file keeps its rules and numbers. When a default changes, `Settings Version` lets the new version
@@ -267,6 +271,12 @@ Copies of one weapon also have one range (`WeaponRange`, in km). The AI and the 
 | YJ-17, YJ-20A TNBM | 230 or 600, depending on the rack and the start | 230, which their pack sets itself |
 | AAM-I, ADMM Pod | none until a player looked at them in the hangar | 18.3 and 66.4, which their mod works out then |
 | Lasers of the CFA-44, ADF-01, ADF-11F and ADFX-02 | 15 or less until one was mounted, then 150 | 150, like the Mercator's laser that they copy |
+| R-27ER, R-27ET, R-27R, R-73, R-77-1 | two or three each, such as 26, 90 and 100 for the R-27ER | 90, 65, 50, 18 and 80 |
+| Kh-31P, Kh-38MT, Kh-58UShK, Kh-59MK2, YJ-91 | 100 or 120, 40 or 50, 140 or 190, 100 or 135, 105 or none | 100, 40, 140, 100 and 100 |
+| GBU-12, KAB-500L, Grom-2, UPAB-1500B | 7 or 10, 7 or 15, 55 or 65, 45 or 48 | 7, 7, 55 and 45 |
+
+Where mods disagree, the shortest range wins, so that nobody fires a weapon that can't get there. The Multi Missile pack's R-27ER
+is the exception: its motor is as strong as the others', so it reaches as far.
 
 After a change, look for `One name, different numbers` in the log. It lists the weapons that still have copies with other numbers.
 

@@ -19,51 +19,13 @@ internal static class MapSymbols
         ["TRK"] = "supply", ["AMMO"] = "ammo", ["FUEL"] = "fuel", ["CEV"] = "engineer",
     };
 
-    /// <summary>Units whose short type is missing, their own name, or too broad. By the name that missions use.</summary>
-    private static readonly Dictionary<string, string> ByKey = Lines(@"
-        recon             Aryx_CRVL_1_Recon jp_afv8_recon
-        supply            jp_afv8_lsv ms17poacher_ddu
-        ifv               jp_afv8_dual30
-        tank              Aryx_ADLT_01
-        anti_tank         LightTruck1_AT
-        mortar            Aryx_CRVL_1_Mortar
-        artillery         jp_afv8_gmc JP_AFV8_SPG127 Aryx_FRCV_Artillery Gen_Antlion
-        rocket_artillery  TankPack_TOS1A jp_afv8_mrls60 jp_afv8_mlrs_lr
-        cruise_missile    jp_afv8_rgm98 afv8_glcm75
-        aa_gun            LightTruck1_AA jp_lcv25_aa23 jp_lcv45_anvil57 jp_aerosentry_57_2 jp_anvil_30 jp_anvil_twin57 cwsp_Shilka
-        sam_ir            UGV1_SAM jp_afv8_madgms jp_linebreaker_sam_t cwsp_Strela10
-        sam_radar         jp_lcv45_mmr_s3 JP_AFV8_NL98 cwsp_Osa cwsp_Adats cwsp_Buk cwsp_Hawk cwsp_PAC1 cwsp_PAC2 cwsp_S300P
-        sam_fixed         cwsp_Launcher cwsp_Neva cwsp_Gammon SAMTrailer1 SAMTurret1 MC260_SAMTurret1 Aryx_MC260_IRSAM_Turret Emplacement1_MANPADS
-        radar             jp_lcv25_radar cwsp_PAR cwsp_CWAR cwsp_P12 cwsp_P15 cwsp_TPS77 cwsp_BukRadar
-        radar_fixed       cwsp_TinShield cwsp_ClamShell cwsp_PRV17 cwsp_P35 RadarContainer1 MC260_RadarContainer
-        command           cwsp_HPIR cwsp_MPQ53 cwsp_FlapLid cwsp_SNR125 cwsp_Director cwsp_SquarePair Gunmaggedon_Stonehenge_JammingFacility
-        searchlight       Gunmaggedon_Searchlight
-        gun               Emplacement_203mmCoastalGun Emplacement_203mmCoastalGun_SPECIAL 1509_406buildingarty ms17poacher_springgun Gunmaggedon_RCWS145
-        gun               Gunmaggedon_C127 Gunmaggedon_C127A Gunmaggedon_C127B Gunmaggedon_C127C Gunmaggedon_C127T Gunmaggedon_DP127
-        aa_gun_fixed      Gunmaggedon_L25_AA Gunmaggedon_L40_AA Gunmaggedon_F88_AA Gunmaggedon_F120_AA Gunmaggedon_F120S_AA
-        aa_gun_fixed      CRAMTrailer1 MC260_AAGunContainer_35 Emplacement1_23mm
-        railgun           Gunmaggedon_R90 Gunmaggedon_R110 Gunmaggedon_R110AT Gunmaggedon_R230 Gunmaggedon_R230_HE Gunmaggedon_R230N Gunmaggedon_R230NL
-        super_gun         Gunmaggedon_R230N_Stonehenge Gunmaggedon_R230N_X5 Gunmaggedon_R1200K Gunmaggedon_R9999
-
-        patrol_boat       PatrolBoat1 Aryx_Gunboat1 Cyclone_PB
-        landing_craft     LandingCraft1
-        drone_boat        Aryx_USV1 P_DroneBoat1
-        missile_boat      Aryx_MissileFrigate_Styx Type022E_PB
-        corvette          Corvette1 P_Corvette1 Type056A_Corvette
-        frigate           Frigate1 1509_Frigate2 AdmiralGorshkov_FFG Aryx_HeavyFrigate1 Constellation_FFG Mogami_FFG UT_Fathom
-        frigate           Type053H_FFG Type054A_FFG Type054B_FFG
-        destroyer         Destroyer1 UT_DynamoS cwnp_Sarych956 cwnp_DDG993 Akizuki_DD Gravely_DD Project956EM_DD Project956E_DD Shirane_DD
-        destroyer         Takanami_DD Type052C_DD Type052D_DD Type055_DD
-        cruiser           cwnp_Atlant1164 cwnp_CG47 cwnp_CG52 cwnp_Orlan1144 Aryx_Battlecruiser1 Aryx_StrikeCarrier1 Battlecruiser2000_CG
-        cruiser           Liren_CG P_Cruiser1 Ticonderoga_CG
-        battleship        1509_Battleship1 1509_Battleship1_N Defiant_BB Huaqing_BB Missouri_BB SuperAlsace_BB Teton_BB YamatoAegis_BB
-        carrier           FleetCarrier1 Aryx_Supercarrier1 P_SuperCarrier1 Reasonix_Carrier004_Graybox R91CharlesDeGaulle_CVN
-        light_carrier     Aryx_EscortCarrier1 Aryx_LightCATOBAR1
-        assault_ship      AssaultCarrier1 SmallCarrier1
-        submarine         UT_K99B UT_Maelstrom UT_Murmur UT_Scylla UT_Warden
-        supply_ship       Aryx_SupplyShip1
-        ekranoplan        P_Ekranoplan1
-        flying_ship       P1112_Aigaion P1113_Kottos P1114_Gyges");
+    /// <summary>
+    /// The units that we know, by the name that missions use: those in units/, and guns that the game counts as buildings.
+    /// </summary>
+    private static readonly Dictionary<string, string> ByKey = Units(UnitTables.BySymbol, new Dictionary<string, string>
+    {
+        ["sam_fixed"] = "Emplacement1_MANPADS", ["gun"] = "1509_406buildingarty", ["aa_gun_fixed"] = "Emplacement1_23mm",
+    });
 
     /// <summary>Every symbol that a rule can give.</summary>
     internal static IEnumerable<string> Used
@@ -99,15 +61,13 @@ internal static class MapSymbols
         : code != "CTNR" ? null
         : names.IndexOf("naval", System.StringComparison.OrdinalIgnoreCase) >= 0 ? "naval_crate" : "ammo_crate";
 
-    /// <summary>Each line is a symbol and the units that get it.</summary>
-    private static Dictionary<string, string> Lines(string text)
+    /// <summary>Turns lists of the units of each symbol into the symbol of each unit.</summary>
+    private static Dictionary<string, string> Units(params Dictionary<string, string>[] lists)
     {
         var all = new Dictionary<string, string>();
-        foreach (string line in text.Split('\n'))
-        {
-            string[] words = line.Split((char[])null, System.StringSplitOptions.RemoveEmptyEntries);
-            for (int i = 1; i < words.Length; i++) all.Add(words[i], words[0]);
-        }
+        foreach (Dictionary<string, string> list in lists)
+            foreach (KeyValuePair<string, string> line in list)
+                foreach (string key in line.Value.Split(' ')) all.Add(key, line.Key);
         return all;
     }
 }

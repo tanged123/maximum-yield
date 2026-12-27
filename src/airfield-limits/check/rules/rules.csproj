@@ -7,5 +7,6 @@
   <ItemGroup>
     <Compile Include="../../AirfieldRules.cs" />
     <Compile Include="../../CarrierRules.cs" />
+    <Compile Include="../../UnitTables.cs" />
   </ItemGroup>
 </Project>

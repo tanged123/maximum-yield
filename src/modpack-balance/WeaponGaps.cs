@@ -135,6 +135,7 @@ namespace ModpackBalance
             {
                 string name = Names.TryGetValue(mount.jsonKey, out string better) ? better
                     : mount.mountName.StartsWith(OldRack, StringComparison.Ordinal) ? mount.mountName.Substring(OldRack.Length) : mount.mountName;
+                name = name.Replace("  ", " "); // the AC-75's guns have two spaces before the count of rounds
                 if (name == mount.mountName) continue;
                 mount.mountName = name;
                 changed++;

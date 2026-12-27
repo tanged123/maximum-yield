@@ -13,7 +13,7 @@ namespace AirfieldLimits;
 /// Keeps modded aircraft out of airfields that are too small for them, and land-based ones off ships, for players and the
 /// AI alike. The rules are in <see cref="AirfieldRules"/> and <see cref="CarrierRules"/>.
 /// </summary>
-[BepInPlugin("tanged123.airfieldlimits", "Airfield Limits", "1.3.0")]
+[BepInPlugin("tanged123.airfieldlimits", "Airfield Limits", "1.3.1")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private const string C75 = "CargoJet1";

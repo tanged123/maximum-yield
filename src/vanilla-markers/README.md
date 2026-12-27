@@ -35,10 +35,12 @@ The game draws every vehicle on the map as the same box, and mods add ship and a
 black square. The hangar, the encyclopedia and the RTS mode show the same pictures in their lists. So the plugin replaces them:
 
 - Vehicles, emplaced guns, ships and supply containers get one of 51 solid symbols by type: tank, anti-aircraft gun, radar, frigate and so on.
-  The game's own units get them too. `MapSymbols.cs` lists which unit gets which. A unit that isn't listed goes by the
+  The game's own units get them too. `symbol` in a unit's [record](../../units/README.md) says which it gets. A unit without a record goes by the
   type it shows, then by what it is armed against.
 - Aircraft keep their outline, but white on a clear ground, centred, and all of one size in lists. On the map they stay as large
   as they were.
+- On the maps, vehicles, emplaced guns and ships stand upright in a box in the colour of their side, and aircraft have a dark
+  rim. They are larger than the game's marks and of one size, so they can be told apart on the minimap. Lists show the plain symbol.
 - The cockpit HUD keeps the game's markers.
 
 ![The symbols](symbols/symbols.png)
@@ -55,8 +57,8 @@ drawn. The log names the aircraft.
 
 ## Settings
 
-`Enabled` under `Vanilla Markers`, `Map Symbols` and `Weapon Screen` in `BepInEx/config/tanged123.vanillamarkers.cfg`. They need a
-restart. The symbols also need `Vanilla Markers` to be on.
+`Enabled` under `Vanilla Markers`, `Map Symbols` and `Weapon Screen` in `BepInEx/config/tanged123.vanillamarkers.cfg`, and
+`Boxes On Maps` under `Map Symbols`. They need a restart. The symbols also need `Vanilla Markers` to be on.
 
 ## How it works
 
@@ -64,6 +66,7 @@ The plugin reads the game's pictures before any mod adds its units to the game's
 loads, it writes them into the definitions of units with other pictures. It also looks at a unit when its marker is made, for
 definitions that a mod adds or changes later. The rules are in `MarkerRules.cs` and
 `MapSymbols.cs`, and `OutlineShape.cs` cleans the outlines.
+`MapMark.cs` draws the boxes and rims, and `MapMarks.cs` puts them on the game's map.
 
 ## Build and check
 

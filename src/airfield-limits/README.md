@@ -60,8 +60,8 @@ Unchanged: YAL-1, E-9 Blackout, P-5 Mako, MiG-29, Su-25, MC-260 Chimera, ADA-01B
 ## Ships
 
 Many mods offer their jet wherever the game offers the KR-67, and the game's carriers have that one. So F-15s could fly from
-carriers. Now a modded aircraft needs a tail hook that can be selected in the hangar. Some are decided by name, in
-`CarrierRules.cs`.
+carriers. Now a modded aircraft needs a tail hook that can be selected in the hangar. Some are decided by name, with
+`hook_misleads` in their [record](../../units/README.md).
 
 | No longer on ships | Why |
 | --- | --- |
@@ -102,7 +102,7 @@ In `BepInEx/config/tanged123.airfieldlimits.cfg`. They apply at once.
 
 Many mods put their aircraft back into a hangar's list each time the game asks for it. So the plugin leaves the lists alone
 and filters the answers of `Hangar.GetAvailableAircraft` and `Hangar.CanSpawnAircraft`, after all other mods. The rules are
-in `AirfieldRules.cs` and `CarrierRules.cs`.
+in `AirfieldRules.cs` and `CarrierRules.cs`, and the exceptions by name in the aircraft's [records](../../units/README.md).
 
 Mods that choose an aircraft for a hangar can ask `AirfieldLimits.Plugin.Allows(hangar, aircraft)` first.
 

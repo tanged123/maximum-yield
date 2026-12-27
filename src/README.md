@@ -8,7 +8,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 
 | Folder | What it is |
 | --- | --- |
-| `legacy-mod-compat` | Makes ShipPack, KR-33 and Kestrel work on 0.35 |
+| `legacy-mod-compat` | Makes ShipPack, KR-33, Kestrel and other mods built for 0.34 work on 0.35, and fogged canopies see-through ([details](legacy-mod-compat/README.md)) |
 | `macmillan-compat` | Lets Praetor, the Macmillan aircraft, the Poeing Pack's YAL-1 and the Jp.T Ground Units Pack load together |
 | `huntsman-fixes` | Fixes for the FR-80, with a note for its author |
 | `ka50-fixes` | Gives the Ka-50 the same stock and hangars as other helicopters, keeps the computer from launching it, stands it on its wheels in the hangar view, gives it a helicopter's sounds, and makes its textures smaller ([details](ka50-fixes/README.md)) |
@@ -53,6 +53,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `macmillan-looks` | Sharper paint for the Macmillan pack's ADA-01B Adler and XFA-27 Scarface, and a rounder Adler ([details](macmillan-looks/README.md)) |
 | `eroge-weapon-looks` | New models and paint for fifteen weapons of Eroge Weapon Pack ([details](eroge-weapon-looks/README.md)) |
 | `model-looks` | Round barrels and real wheels for Gunmageddon's guns, new weapons for the MiG-29 and B-52J; made to take more mods' weakest models ([details](model-looks/README.md)) |
+| `looks` | The new shapes and paint of eleven plugins in one: the eight `*-looks`, `undertow-models`, `p220-fixes` and `su25-fixes`. Not in the pack yet ([details](looks/README.md)) |
 | `rapid-dragon` | American Rapid Dragon boxes of JASSM-ER and LRASM, loaded as cargo on the C-75, MC-260, Courier and C-31F ([details](rapid-dragon/README.md)) |
 | `tank-pack` | Thirteen ground vehicles of our own, from the M1A2 Abrams to a laser on a tank hull ([details](tank-pack/README.md)) |
 | `smooth-frames` | Skips wasted work in each frame, and measures which mod uses how much of it ([details](smooth-frames/README.md)) |

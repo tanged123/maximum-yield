@@ -183,7 +183,9 @@ namespace ModpackBalance
         {
             ["AIM-9M Sidewinder"] = "AIM-9M", ["AIM-9X Sidewinder"] = "AIM-9X", ["AIM-120D AMRAAM"] = "AIM-120D", ["AIM-2000 IRIS-T"] = "IRIS-T",
             ["MBDA Brimstone"] = "Brimstone", ["GBU-39"] = "GBU-39 SDB", ["GBU-53 StormBreaker"] = "GBU-53/B SDB II",
-            ["AGM-84K SLAM-ER"] = "AGM-84H SLAM-ER", ["r_27er"] = "R-27ER"
+            ["AGM-84K SLAM-ER"] = "AGM-84H SLAM-ER", ["r_27er"] = "R-27ER",
+            // The same numbers under another name, on one aircraft beside the original.
+            ["3S-RMM"] = "MMR-S3", ["FAB-250 N1"] = "FAB-250 M62"
         };
 
         /// <summary>

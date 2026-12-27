@@ -327,6 +327,7 @@ static class Check
         GapChecks();
         BastionChecks();
         SubmarineChecks();
+        UnusedChecks();
 
         Type driver = Loaded("F35A.Vector", "Driver");
         if (driver != null) Same("F-35A code patched", Harmony.GetPatchInfo(AccessTools.Method(driver, "Signature"))?.Transpilers.Count, 1);
@@ -734,7 +735,7 @@ static class Check
 
         foreach (string name in Arsenal.Origin.Keys.Concat(Arsenal.AceOnly)) Same(name + " is also in the vanilla list", Arsenal.Vanilla.Contains(name), false);
         foreach (string name in UnitTables.Chosen.Values.Concat(UnitTables.ChosenAdded.Values).SelectMany(list => list.Split(',')).Concat(Arsenal.Outdated)
-                     .Concat(Arsenal.SameAs.Values).Select(name => name.Trim()).Except(Arsenal.HighEnd)
+                     .Concat(Arsenal.SameAs.Values).Select(name => name.Trim()).Except(Arsenal.HighEnd).Except(Arsenal.Vanilla)
                      .Except(new[] { "AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR" })) // fictional, for the fictional bombers
             Same(name + " is a known real weapon", Arsenal.Origin.ContainsKey(name), true);
         foreach (string aircraft in UnitTables.Chosen.Keys.Concat(UnitTables.VanillaAircraft).Concat(Arsenal.OnlyOn.Values.SelectMany(keys => keys))) Same(aircraft + " has a rule", UnitTables.Aircraft.Any(rule => rule.Key == aircraft), true);
@@ -770,6 +771,51 @@ static class Check
     }
 
     static string Keys(HardpointSet station) { return string.Join(" ", station.weaponOptions.Select(mount => mount.jsonKey)); }
+
+    static void UnusedChecks()
+    {
+        Encyclopedia pack = book, small = New<Encyclopedia>();
+        foreach (FieldInfo list in typeof(Encyclopedia).GetFields().Where(f => !f.IsStatic && f.FieldType.IsGenericType && f.FieldType.GetGenericTypeDefinition() == typeof(List<>)))
+            list.SetValue(small, Activator.CreateInstance(list.FieldType));
+        book = small;
+        Func<string, WeaponMount> make = name =>
+        {
+            var missile = New<MissileDefinition>();
+            missile.jsonKey = missile.unitName = name;
+            small.missiles.Add(missile);
+            WeaponMount rack = Rack(missile, 1f);
+            rack.mountName = rack.info.weaponName = name;
+            missile.unitPrefab = rack.info.weaponPrefab;
+            return rack;
+        };
+        WeaponMount offered = make("Offered"), onShip = make("On a ship"), nowhere = make("Nowhere"), renamed = make("Copied rack");
+        // A second rack whose missile is a copy that still has the first one's definition.
+        WeaponMount copy = Rack(small.missiles[3], 1f);
+        var warhead = New<MissileDefinition>();
+        warhead.unitName = "Warhead";
+        warhead.unitPrefab = New<GameObject>();
+        small.missiles.Add(warhead);
+
+        AircraftDefinition jet = Aircraft("UnusedCheckJet", 1f, 0);
+        var plane = New<Aircraft>();
+        plane.weaponManager = New<WeaponManager>();
+        plane.weaponManager.hardpointSets = new[] { new HardpointSet { name = "rail", weaponOptions = new List<WeaponMount> { offered, copy, null } } };
+        AccessTools.Field(typeof(Unit), "definition").SetValue(plane, jet);
+        jet.unitPrefab = New<GameObject>();
+        parts[jet.unitPrefab] = new object[] { plane };
+        var frigate = New<ShipDefinition>();
+        frigate.unitPrefab = New<GameObject>();
+        var launcher = New<MissileLauncher>();
+        launcher.info = onShip.info;
+        parts[frigate.unitPrefab] = new object[] { launcher };
+        small.ships.Add(frigate);
+
+        Same("Unused weapons", string.Join(", ", UnusedWeapons.Find(small).Select(missile => missile.unitName)), "Nowhere");
+        small.aircraft.Remove(jet);
+        Same("Without the jet", string.Join(", ", UnusedWeapons.Find(small).Select(missile => missile.unitName)), "Offered, Nowhere, Copied rack");
+        Same("The page's list is changed", Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(EncyclopediaBrowser), "SelectMissiles"))?.Finalizers.Count, 1);
+        book = pack;
+    }
 
     static void SubmarineChecks()
     {
@@ -1036,6 +1082,20 @@ static class Check
             }
         };
         Same("Stealth", Planned(hidden, "Stealth"), "Stealth: 20mm x1, AAM-29 Scythe x2, MMR-S3 x1, -, -, -");
+
+        // The AC-75 takes the guns its line names, not the first of each bay.
+        Func<string, int, float, LoadoutPlanner.Option> bayGun = (name, rounds, mass) => Store(name, rounds, 1f, mass, LoadoutPlanner.Sort.Gun);
+        var gunship = new LoadoutPlanner.Craft
+        {
+            Price = 352f, Heavy = true, Payload = 90000f,
+            Stations = new[]
+            {
+                Place("Gun Bay / Fwd", 1, new int[0], bayGun("20 mm Rotary", 4500, 1765f), bayGun("25 mm Autocannon", 3000, 1750f), bayGun("30 mm Rotary", 2700, 1900f)),
+                Place("Gun Bay / Aft", 1, new int[0], bayGun("155 mm Railgun", 72, 9900f), bayGun("120 mm Howitzer", 120, 6510f)),
+                Place("Dorsal Mount", 1, new int[0], Store("AESA Radar", 1, 45f, 2000f, LoadoutPlanner.Sort.Radar))
+            }
+        };
+        Same("AC-75's guns", Planned(gunship, UnitTables.Wanted["JP_AC75"]).Split(';')[0], "Gunship: 30 mm Rotary x2700, 120 mm Howitzer x120, AESA Radar x1");
 
         // A loadout carries what its name says. Glide bombs are no cruise missiles, even where a bay offers nothing else.
         LoadoutPlanner.Option cruise = Store("ALM-C450", 30, 45f, 27000f), glide = Store("PAB-250LR", 200, 15f, 50000f), radar = Store("Kh-31P", 1, 0.7f, 600f);

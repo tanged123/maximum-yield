@@ -85,7 +85,7 @@ Every mod belongs to its author. None of them is hosted here: the links go to th
 | [Jp.T Ground Units Pack](https://github.com/jptecr2314/Ground-Units-Pack) | 0.1.7 | More ground vehicles. Needs Macmillan Compat 1.3.0 or later; older versions break mouse aim. | None published |
 | [FS-20 Vortex Family](https://github.com/jptecr2314/FS-20-Vortex-Family) | 0.8 | Versions of the FS-20 Vortex. Needs Blueprinter. | MIT for the author's own work |
 | [KR-67 Ifrit Family](https://github.com/jptecr2314/KR-67-Ifrit-Family) | 0.1.14, compiled for this modpack | Versions of the KR-67 Ifrit. The 0.1.14 download is source only, so these four DLLs are our build, with the assets of 0.1.12. All four are needed. | None published |
-| [Mercator Family](https://github.com/jptecr2314/Mercator-Family) | 0.1.4.5 | Versions of the Mercator. Needs Blueprinter. | MIT for the author's own work |
+| [Mercator Family](https://github.com/jptecr2314/Mercator-Family) | 0.1.5.1 | Versions of the Mercator. Needs Blueprinter. | MIT for the author's own work |
 | [JFD-28 Courier and BG-280 Bastion](https://github.com/jptecr2314/NO-JFD-28-Courier) | 0.4.1 | Aircraft. Needs the Jp.T Ground Units Pack, which holds a file they share. Turns itself off after any game update, and is single player only. | None published |
 | [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.2.0 | Hides aircraft versions that the modpack leaves out. | Ours |
 | [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | Gives modded units the game's own HUD and map markers. | Ours |

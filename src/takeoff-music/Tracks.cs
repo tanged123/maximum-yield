@@ -30,28 +30,10 @@ internal static class Tracks
         ("VT-7 Vagrant", "VTOLTrainer1"),
     };
 
-    /// <summary>Aircraft whose own track is a joke or a pop song. Every other aircraft keeps its track.</summary>
-    private static readonly Dictionary<string, string> Defaults = new Dictionary<string, string>
-    {
-        ["B1B_Lancer"] = "Alkyon AB-4",   // "America, F*** Yeah"
-        ["F15EX_MTD"] = "KR-67 Ifrit",    // pop song with vocals
-        ["JF17_Thunder"] = "FS-20 Vortex", // the same pop song
-        ["MiG21K"] = "KR-67 Ifrit",       // a hard bass meme song
-        ["RafaleM_AC8"] = "FS-12 Revoker", // "Rockstar", with vocals
-    };
-
-    /// <summary>Aircraft whose mod brings no music at all, and the game's aircraft whose track they get.</summary>
-    private static readonly Dictionary<string, string> Silent = new Dictionary<string, string>
-    {
-        ["ka50_blackshark"] = "SAH-46 Chicane",
-        ["ms17poacher"] = "Q-4D Hammerhead",
-        ["qs46"] = "VL-49 Tarantula",
-    };
-
     internal static string[] Choices => new[] { Original, None }.Concat(Game.Select(t => t.Name)).ToArray();
 
     internal static string DefaultFor(string jsonKey) =>
-        Defaults.TryGetValue(jsonKey, out string track) ? track : Original;
+        UnitTables.Defaults.TryGetValue(jsonKey, out string track) ? track : Original;
 
     /// <summary>
     /// Gives a silent aircraft its track, unless its mod has brought one by now. Without any clip the game would not
@@ -60,7 +42,7 @@ internal static class Tracks
     internal static void FillSilent(AircraftDefinition aircraft)
     {
         AircraftParameters parameters = aircraft.aircraftParameters;
-        if (parameters.takeoffMusic == null && Silent.TryGetValue(aircraft.jsonKey ?? "", out string track))
+        if (parameters.takeoffMusic == null && UnitTables.Silent.TryGetValue(aircraft.jsonKey ?? "", out string track))
             parameters.takeoffMusic = Find(track);
     }
 

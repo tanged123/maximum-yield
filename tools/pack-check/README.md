@@ -45,7 +45,7 @@ It needs Python 3.11, and the .NET SDK for `--plugins`. It ends with 1 if there 
 | F1 | A hotkey that isn't in `keys.toml`, two mods on one key, a mod on a key of the game, windows of a mod's own |
 | S1 | Other fonts in our plugins |
 | P1, P3 | Our plugins: searches through the whole scene every frame; looking for modded units before Blueprinter has added them |
-| P2 | A mod that takes more than 2 seconds or about 300 MB to start |
+| P2 | A mod that takes more than 2 seconds to start, or all mods together holding 300 MB more than usual once they have loaded |
 | Load | A plugin that needs something that isn't there, is there twice, or runs a set-up method twice |
 | Clash | A method of the game that one mod rewrites while another rewrites or skips it, if one of the two is ours |
 | Log | A start that hangs, lines that a healthy session has and this one hasn't, known bad lines, warnings and errors that aren't known |
@@ -64,6 +64,7 @@ Few false alarms matter more than many rules, so nothing that is fine should sta
   while the facts stay the same. With `open = true` it is a real fault that waits; `--all` lists those.
 - **A new hotkey:** `keys.toml`, with the reason that the game has no key for it (F1).
 - **A harmless line in the log:** `log-lines.toml`, under the plugin's `noise`, with the reason.
+- **A harmless exception:** an `exception` entry in the same file. `leaving = true` if it is only harmless while a map is being cleared.
 
 ## A new plugin of ours
 

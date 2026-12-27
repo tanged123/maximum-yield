@@ -83,11 +83,11 @@ Every mod belongs to its author. None of them is hosted here: the links go to th
 | [Cold War Naval Pack](https://github.com/neurotecgamerpl/NO-Cold-War-Naval-Pack) | 1.0.0 | Six Cold War ships. Needs the Cold War SAM Pack's missiles. | GPL-3.0 |
 | General's GroundEx1 | 1.0.1 | More ground vehicles. Needs Legacy Mod Compat 1.1.3 or later. | Not known |
 | [Jp.T Ground Units Pack](https://github.com/jptecr2314/Ground-Units-Pack) | 0.1.7 | More ground vehicles. Needs Macmillan Compat 1.3.0 or later; older versions break mouse aim. | None published |
-| [FS-20 Vortex Family](https://github.com/jptecr2314/FS-20-Vortex-Family) | 0.8.2, without its Pathfinder folder | Versions of the FS-20 Vortex. Needs Blueprinter and Hidden Aircraft 1.4.1. The SR-116 Pathfinder missile, a plugin of its own in that folder, is left out: it is for single player only and hooks into every missile in flight. | MIT for the author's own work |
-| [KR-67 Ifrit Family](https://github.com/jptecr2314/KR-67-Ifrit-Family) | 0.1.15 | Versions of the KR-67 Ifrit. All four DLLs are needed. | None published |
-| [Mercator Family](https://github.com/jptecr2314/Mercator-Family) | 0.1.5.1 | Versions of the Mercator. Needs Blueprinter. | MIT for the author's own work |
+| [FS-20 Vortex Family](https://github.com/jptecr2314/FS-20-Vortex-Family) | 0.8 | Versions of the FS-20 Vortex. Needs Blueprinter. | MIT for the author's own work |
+| [KR-67 Ifrit Family](https://github.com/jptecr2314/KR-67-Ifrit-Family) | 0.1.14, compiled for this modpack | Versions of the KR-67 Ifrit. The 0.1.14 download is source only, so these four DLLs are our build, with the assets of 0.1.12. All four are needed. | None published |
+| [Mercator Family](https://github.com/jptecr2314/Mercator-Family) | 0.1.4.5 | Versions of the Mercator. Needs Blueprinter. | MIT for the author's own work |
 | [JFD-28 Courier and BG-280 Bastion](https://github.com/jptecr2314/NO-JFD-28-Courier) | 0.4.1 | Aircraft. Needs the Jp.T Ground Units Pack, which holds a file they share. Turns itself off after any game update, and is single player only. | None published |
-| [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.4.1 | Hides aircraft versions that the modpack leaves out. | Ours |
+| [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.2.0 | Hides aircraft versions that the modpack leaves out. | Ours |
 | [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | Gives modded units the game's own HUD and map markers. | Ours |
 | [Mission Pictures](https://github.com/tanged123/maximum-yield/tree/main/src/mission-pictures) | 1.1.0 | Shows a briefing map for every mission in the mission lists. | Ours |
 | [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | Modded aircraft only fly from airfields that are big enough for them. | Ours |
@@ -139,23 +139,24 @@ These are being tested and may still change or be left out of the next version.
 | [Undertow Compat](https://github.com/tanged123/maximum-yield/tree/main/src/undertow-compat) | 1.2.0 | Joins Undertow and the Submarine Pack. | Ours |
 | [Undertow Models](https://github.com/tanged123/maximum-yield/tree/main/src/undertow-models) | 1.4.0 | Smoother models and finer paint for Undertow's weapons, aircraft and submarines. | Ours |
 | [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.3.1 | More liveries, and military paint for computer-flown aircraft. | Ours |
-| [Bomber Looks](https://github.com/tanged123/maximum-yield/tree/main/src/bomber-looks) | 1.2.3 | New liveries and finer shapes for the Centurion, Praetor and B-1B. | Ours |
+| [Bomber Looks](https://github.com/tanged123/maximum-yield/tree/main/src/bomber-looks) | 1.4.2 | New liveries and finer shapes for the Centurion, Praetor and B-1B, and sharper paint for the PB-22 Trident. | Ours |
 | [B-52 Looks](https://github.com/tanged123/maximum-yield/tree/main/src/b52-looks) | 1.1.0 | Six repainted liveries and rounder shapes for the B-52J. | Ours |
 | [Poeing Looks](https://github.com/tanged123/maximum-yield/tree/main/src/poeing-looks) | 1.1.2 | Rounder models and new paint for the E-9, P-5 and YAL-1. | Ours |
 | [P220 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/p220-fixes) | 1.2.0 | New paint, engines, wheels and landing gear covers for the P220. | Ours |
 | [Su-25 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/su25-fixes) | 1.1.1 | New skin, shapes and landing gear for the Su-25, which also breaks apart when shot down. | Ours |
-| [Mk.1 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/mk1-fixes) | 1.1.3 | Makes the Project Wingman Mk.1 run on game version 0.35, and brings its weapons and speed in line with the other superplanes. Finishes its landing legs. Does nothing without it. | Ours |
+| [Mk.1 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/mk1-fixes) | 1.2.0 | Makes the Project Wingman Mk.1 run on game version 0.35, and brings its weapons and speed in line with the other superplanes. Finishes its landing legs. Does nothing without it. | Ours |
 | [Eroge Weapon Looks](https://github.com/tanged123/maximum-yield/tree/main/src/eroge-weapon-looks) | 1.2.0 | New models and paint for fifteen weapons of Eroge Weapon Pack. | Ours |
 | [Model Looks](https://github.com/tanged123/maximum-yield/tree/main/src/model-looks) | 1.6.1 | New models for Gunmageddon's guns, the weapons of the MiG-29, MiG-29SMT and B-52J, the Destrier's turrets and the MC-260's ground vehicles. | Ours, but some round parts start from those mods' models |
 | [Macmillan Looks](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-looks) | 1.2.0 | Rounder shapes for the ADA-01B Adler, and smoother paint for it and the XFA-27 Scarface. | Ours, but made from the Macmillan pack's models and paint |
 | [KR-44 Looks](https://github.com/tanged123/maximum-yield/tree/main/src/kr44-looks) | 1.0.1 | Slimmer nose, rounder hull and sharper paint for the KR-44 Revenant. | Ours, but made from that mod's model and paint |
 | [J-36 Looks](https://github.com/tanged123/maximum-yield/tree/main/src/j36-looks) | 1.0.1 | A smoother skin for the J-36. | Ours, but made from that mod's paint |
-| [Tank Pack](https://github.com/tanged123/maximum-yield/tree/main/src/tank-pack) | 1.0.5 | Thirteen ground vehicles, from the M1A2 Abrams and T-72B3 to a drone carrier and a railgun tank destroyer. Six borrow weapons from other mods. | Ours |
+| [Tank Pack](https://github.com/tanged123/maximum-yield/tree/main/src/tank-pack) | 1.0.4 | Thirteen ground vehicles, from the M1A2 Abrams and T-72B3 to a drone carrier and a railgun tank destroyer. Six borrow weapons from other mods. | Ours |
 | [Tsunami](https://github.com/tanged123/maximum-yield/tree/main/src/tsunami) | 1.0.0 | A wave after a nuclear blast at sea. | Ours |
+| [Far Horizon](https://github.com/tanged123/maximum-yield/tree/main/src/far-horizon) | 1.0.0 | Hides the straight edge of the sea from very high up. | Ours |
 | [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.1.2 | Spoken stories for eight missions, and pilots, ships and ground units that react on the radio. The recordings are not in this repository. | Ours |
-| [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.2.4 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
+| [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.2.3 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
 | [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.2 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
-| Theater Command | 0.19.0 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
+| Theater Command | 0.34.0 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
 
 ### Updated since 1.0.0
 
@@ -163,21 +164,31 @@ These mods are in version 1.0.0 too, and are newer now.
 
 | Mod | In 1.0.0 | Now |
 | --- | --- | --- |
-| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 169 | fork, main at PR 207 |
-| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.6.7 | 2.7.12 |
+| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 169 | fork, main at PR 228 |
+| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.6.7 | 2.7.14 |
 | [Ace Combat Reloads](https://github.com/tanged123/Ace-Combat-Style-Reloads-For-Nuclear-Option) | 1.3.1 | 1.4.2 |
 | [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.1.8 | 1.3.0 |
-| [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.1.0 | 1.2.0 |
-| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.25.0 | 1.49.0 |
-| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.1.1 | 1.1.3 |
+| [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.1.0 | 1.2.1 |
+| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.25.0 | 1.59.0 |
+| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.1.1 | 1.2.4 |
 | [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.3.0 | 1.5.0 |
-| [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.10.0 | 1.24.0 |
-| Fast Start | 1.2.0 | 1.9.0 |
+| [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.10.0 | 1.26.0 |
+| Fast Start | 1.2.0 | 1.10.0 |
 | Lean Memory | 1.4.0 | 1.11.0 |
 | [Macmillan Compat](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-compat) | 1.4.1 | 1.5.0 |
 | [A-55B Evictor](https://github.com/MangoHabanero99/A55B-Evictor) | 1.0.5 | 1.0.6 |
 | Courier Fixes | 1.0.1 | 1.6.0 |
 | [QS-46 Vandal](https://github.com/bingusbelovd/qs46-vandal) | 1.5.0 | 1.5.1 |
-| [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | 1.1.0 |
-| [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | 1.3.0 |
+| [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | 1.3.0 |
+| [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | 1.3.1 |
 | [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.0.0 | 1.3.1 |
+| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.3.1 | 1.5.0 |
+| [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.2.0 | 1.4.0 |
+| [Ka-50 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/ka50-fixes) | 1.4.0 | 1.5.0 |
+| [Mercator Family](https://github.com/jptecr2314/Mercator-Family) | 0.1.4.5 | 0.1.5.1 |
+| [FS-20 Vortex Family](https://github.com/jptecr2314/FS-20-Vortex-Family) | 0.8 | 0.8.2, without its Pathfinder folder |
+| [KR-67 Ifrit Family](https://github.com/jptecr2314/KR-67-Ifrit-Family) | 0.1.14, compiled for this modpack | 0.1.15, compiled for this modpack |
+| [MRB-100 Centurion](https://github.com/baanish/MRB-100-Centurion) | 0.5.3 | 0.5.4 |
+| [SB-150 Praetor](https://github.com/baanish/SB-150-Praetor) | 0.1.1 | 0.1.2 |
+| [J-20B Weilong](https://github.com/MarineRaider01/J-20B-Weilong-Test) | 0.1.0 | 0.1.3 |
+| Ka-50 | 0.9.2 | 0.9.2, with smaller pictures |

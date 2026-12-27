@@ -14,8 +14,12 @@ TABLE = Path(__file__).resolve().parent / "log-lines.toml"
 RULES = {"Log", "Log-line", "Log-seen", "P2", "B1-game", "B1-RTS", "B3-game", "W3-game", "N3-game", "Log-parts"}
 LINE = re.compile(r"\[(\w+)\s*:\s*(.*?)\s*\] (.*)")
 LOADING = re.compile(r"\] Loading \[(.+) ([\d.]+)\]")
-# A mod that takes longer to start, or more memory, is a finding until it was made smaller or its cost was accepted (P2).
-SECONDS, MEGABYTES = 2, 300
+# P2: a mod that takes longer to start is a finding until it was made faster or its cost was accepted.
+SECONDS = 2
+# Memory counts for all mods together. The game takes it in large steps, and a step lands on whichever mod happens to be loading: on
+# Dec 27 the same 400 MB moved from one mod to another between two sessions, while the sum stayed. ALL_MODS is that sum when the last
+# plugin has loaded (3,977 to 4,069 MB in three sessions). Raise it when the cost of a new group of mods was accepted.
+ALL_MODS, MEGABYTES = 4070, 300
 # In the RTS mode prices of one class of vehicle must follow one scale: more than this between two of them is a fault.
 SCALE_SPREAD = 3
 # Copies of one weapon may differ this much in price or range.
@@ -166,7 +170,13 @@ def exceptions(player, table):
     """Exceptions in the game's own log, each kind once, with the first place in the code that isn't the game engine's."""
     lines = player.splitlines()
     seen = Counter()
+    leaving = False
     for number, line in enumerate(lines):
+        # A map is being cleared from the way back to the menu until the next map is set up.
+        if "Trying to load 'Assets/Scenes/MainMenu/" in line:
+            leaving = True
+        elif "[LevelInfo] ApplyMapSettings" in line:
+            leaving = False
         if not re.match(r"[\w.]*(Exception|Error): ", line):
             continue
         place = ""
@@ -174,30 +184,32 @@ def exceptions(player, table):
             if match := re.match(r"\s+at (?!System|Unity|HarmonyLib|\(wrapper)([\w.<>+/`]+)", step) or re.match(r"(?!System|Unity)([\w.<>+/]+:[\w.<>]+) ?\(", step):
                 place = match[1]
                 break
-        seen[(line[:160], place)] += 1
-    known = [entry["text"] for entry in table.get("exception", [])]
+        known = [entry["text"] for entry in table.get("exception", []) if leaving or not entry.get("leaving")]
+        if not any(text in line or text in place for text in known):
+            seen[(line[:160], place)] += 1
     for (line, place), count in seen.items():
-        if not any(k in line or k in place for k in known):
-            yield Finding("Log", place or "Player.log", f"Player.log{times(count)}: {line}" + (f", in {place}" if place else ""), line)
+        yield Finding("Log", place or "Player.log", f"Player.log{times(count)}: {line}" + (f", in {place}" if place else ""), line)
 
 
 def slow_starts(text):
-    """How long each mod took to start, and the memory it took, from Fast Start's list. What the mods load later isn't in it."""
+    """How long each mod took to start, and the memory of all of them, from Fast Start's list. What they load later isn't in it."""
     took, name = {}, None
     for cells in (line.split("\t") for line in text.splitlines() if not line.startswith("#")):
         if len(cells) < 7:
             continue
         if name:
-            took[name][0] += float(cells[1])
-            took[name][1] += int(cells[3])
+            took[name] += float(cells[1])
         if match := re.match(r"Loading \[(.+) [\d.]+\]", cells[6]):
             name = match[1]
-            took[name] = [0, 0]
+            took[name] = 0
         elif cells[6].startswith("Chainloader startup complete"):
-            name = None
-    for name, (seconds, memory) in took.items():
-        if seconds > SECONDS or memory > MEGABYTES:
-            yield Finding("P2", name, f"{name} takes {seconds:.1f} s and about {max(memory, 0)} MB to start. The limit is {SECONDS} s and {MEGABYTES} MB.")
+            name, held = None, int(cells[2])
+            if held > ALL_MODS + MEGABYTES:
+                yield Finding("P2", "All mods", f"All mods together hold {held} MB when the last one has loaded, {held - ALL_MODS} MB more than usual. "
+                              f"The limit is {MEGABYTES} MB. Compare content-sizes.log and memory-census.log with an earlier session.")
+    for name, seconds in took.items():
+        if seconds > SECONDS:
+            yield Finding("P2", name, f"{name} takes {seconds:.1f} s to start. The limit is {SECONDS} s.")
 
 
 def rts_prices(session):
@@ -210,13 +222,21 @@ def rts_prices(session):
             base[name] = fields["price"]
     classes = defaultdict(dict)
     for _, line in session.said.get("Theater Command", []):
+        if "price rule once more" in line:  # another mod's prices were put right, so what the rosters said no longer holds
+            for prices in classes.values():
+                prices.update(dict.fromkeys(prices))
+        paid = re.search(r"bought (?:an? )?(.+?) for ([\d.]+)", line)
+        if paid:
+            for prices in classes.values():
+                if paid[1] in prices:
+                    prices[paid[1]] = float(paid[2])
         if re.match(r"(Specialist|Counter) roster", line):
             for name, cls, price in re.findall(r"(?:[:,;] )([^:,;\[\]]+?) \[([\w -]+), ([\d.]+)", line):
                 if name in base:
                     classes[cls][name] = float(price)
     wrong, examples = [], []
     for cls, prices in classes.items():
-        scales = {name: price / base[name] for name, price in prices.items() if price >= 5}  # smaller ones are rounded too much
+        scales = {name: price / base[name] for name, price in prices.items() if price and price >= 5}  # smaller ones are rounded too much
         dear, cheap = max(scales, key=scales.get, default=None), min(scales, key=scales.get, default=None)
         if dear and scales[dear] / scales[cheap] > SCALE_SPREAD:
             wrong.append(cls)

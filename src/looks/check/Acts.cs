@@ -594,13 +594,27 @@ internal static class Acts
         }
     }
 
+    /// <summary>A weapon in many pieces, which one new model takes in: the others have to disappear with it.</summary>
+    private static Node Together(string file, Looks.Models.LooksFile looks)
+    {
+        Node weapon = Stage.Node(file + " in one");
+        foreach (var model in looks.Models)
+        {
+            Node piece = Stage.Node(model.Hidden ? "piece" : "main", weapon);
+            Stage.Show(piece, Stage.Shape(model.Name, model.OldPoints, 1, new Bounds(Vector3.zero, model.OldSize)), new[] { Stage.Paint("paint", Lit, "_BaseMap") });
+            Engine.Everything.Add(piece.Transform.GetComponent<MeshFilter>());
+        }
+        return weapon;
+    }
+
     private static void models()
     {
         var all = new List<Node>();
-        foreach (string file in new[] { "gunmageddon", "mig29", "mig29smt", "b52j", "ships1509", "aryx" })
+        foreach (string file in new[] { "gunmageddon", "mig29", "mig29smt", "b52j", "ships1509", "aryx", "multimissile", "naval", "macmillan" })
         {
             Looks.Models.LooksFile looks = Looks.Models.LooksFile.Read(Read("models/" + file + ".looks"));
             int n = 0;
+            if (looks.Models.Any(m => m.Hidden)) all.Add(Together(file, looks));
             foreach (var model in looks.Models)
                 foreach (string kind in new[] { "ship", "aircraft", "plain", "grey", "unpainted", "no shader", "other size" })
                 {

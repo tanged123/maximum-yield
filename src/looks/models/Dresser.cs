@@ -24,12 +24,19 @@ internal static class Dresser
         var materials = new Dictionary<(Material, int), Material>();
         var pictures = new Texture2D[file.Pictures.Length];
         int places = 0, unpainted = 0;
+        var gone = new List<(MeshFilter Filter, MeshRenderer Renderer)>();
+        HashSet<Transform> dressed = new HashSet<Transform>(), bare = new HashSet<Transform>();
         foreach (MeshFilter filter in Resources.FindObjectsOfTypeAll<MeshFilter>())
         {
             Mesh old = filter.sharedMesh;
             if (old == null) continue;
             LooksFile.Model model = models[(old.name, old.vertexCount)].FirstOrDefault(m => m.Fits(old.bounds.size));
             if (model == null || !filter.TryGetComponent(out MeshRenderer renderer)) continue;
+            if (model.Hidden)
+            {
+                gone.Add((filter, renderer));
+                continue;
+            }
             Material material = null;
             if (model.Sheet >= 0)
             {
@@ -39,16 +46,27 @@ internal static class Dresser
                 if (worn == null)
                 {
                     unpainted++;
+                    bare.Add(filter.transform.root);
                     continue;
                 }
                 if (!materials.TryGetValue((worn, model.Sheet), out material)) materials[(worn, model.Sheet)] = material = Paint(worn, file, model.Sheet, pictures);
             }
-            if (!meshes.TryGetValue(model, out Mesh mesh)) meshes[model] = mesh = model.Build();
+            if (!meshes.TryGetValue(model, out Mesh mesh)) meshes[model] = mesh = model.Build(old.isReadable);
             filter.sharedMesh = mesh;
             if (material != null) renderer.sharedMaterials = new[] { material };
             places++;
+            dressed.Add(filter.transform.root);
         }
-        return ($"{file.Name}: {meshes.Count} of {file.Models.Length} new models in {places} places", places, unpainted);
+        // Pieces that a new model has taken in. On a weapon without that model they stay, or there would be nothing left to see.
+        dressed.ExceptWith(bare);
+        Mesh nothing = null;
+        foreach ((MeshFilter filter, MeshRenderer renderer) in gone.Where(piece => dressed.Contains(piece.Filter.transform.root)))
+        {
+            if (nothing == null) nothing = new Mesh { name = "Nothing", hideFlags = HideFlags.DontUnloadUnusedAsset };
+            filter.sharedMesh = nothing;        // stays empty also if the game shows the whole weapon again
+            renderer.enabled = false;
+        }
+        return ($"{file.Name}: {meshes.Count} of {file.Models.Count(m => !m.Hidden)} new models in {places} places", places, unpainted);
     }
 
     private static bool HasShader(Material material) => material != null && material.shader != null && material.shader.name != NoShader;

@@ -79,7 +79,7 @@ namespace ModpackBalance
         private static readonly AccessTools.FieldRef<Gun, MissileDefinition> ShellOf = AccessTools.FieldRefAccess<Gun, MissileDefinition>("guidedProjectile");
 
         /// <summary>The names that the mods gave, by the name shown now, both as <see cref="Loadouts.PlainName"/> gives them.</summary>
-        private static readonly Dictionary<string, string> given = new Dictionary<string, string>();
+        private static readonly Dictionary<string, List<string>> given = new Dictionary<string, List<string>>();
 
         /// <summary>Weapons built into units, looked up again only when units were added.</summary>
         private static WeaponInfo[] builtIn = new WeaponInfo[0];
@@ -91,7 +91,17 @@ namespace ModpackBalance
         /// <summary>The name that the weapon tables know a weapon by. Expects and returns a name without the rack's quantity.</summary>
         internal static string GivenByMod(string baseName)
         {
-            return given.TryGetValue(baseName, out string name) ? name : baseName;
+            // The first one counts, which is the weapon's own name. Racks shorten it.
+            return given.TryGetValue(baseName, out List<string> names) ? names[0] : baseName;
+        }
+
+        /// <summary>
+        /// Every name that the mod gave the weapon: one on the weapon, a shorter one on its rack. Both now show the same name,
+        /// but a rule may stand under either.
+        /// </summary>
+        internal static IEnumerable<string> AllGivenByMod(string baseName)
+        {
+            return given.TryGetValue(baseName, out List<string> names) ? names : Enumerable.Repeat(baseName, 1);
         }
 
         /// <summary>Names what the game has by now and returns how many texts changed. Safe to repeat.</summary>
@@ -182,9 +192,9 @@ namespace ModpackBalance
         private static int Change(ref string text, string yield)
         {
             if (string.IsNullOrEmpty(text)) return 0;
-            string name = Named(text, yield), now = Loadouts.PlainName(name);
-            // The first one counts, which is the weapon's own name. Racks shorten it.
-            if (!given.ContainsKey(now)) given[now] = Loadouts.PlainName(text);
+            string name = Named(text, yield), before = Loadouts.PlainName(text), now = Loadouts.PlainName(name);
+            if (!given.TryGetValue(now, out List<string> names)) given[now] = names = new List<string>();
+            if (!names.Contains(before) && (names.Count == 0 || before != now)) names.Add(before);
             if (text == name) return 0;
             text = name;
             return 1;

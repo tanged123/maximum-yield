@@ -13,6 +13,16 @@ story asks for quiet. The packs' words are in `packs/general/script.json`, and i
 [Overwatch](https://github.com/tommad/OVERWATCH) already has the routine calls, such as launches, damage reports and requests
 for support, so none of those are here.
 
+## Squadron names
+
+Overwatch names aircraft by their role, so that every fighter is "Viper". This plugin gives each aircraft type a name of its own
+instead: all F-15s are "Longhorn 1-1", "Longhorn 2-1" and so on. The names are `callsign` in [`units/aircraft.toml`](../../../units/README.md),
+and close variants share one.
+
+Pilots can only speak under a name that is recorded. Overwatch has 20. A pack that brings more lists them in a `callsigns.txt`
+in its folder, one on each line. Until then a type borrows a recorded name that no other type is using. A name set in
+Overwatch's own `TypeOverrides` always wins.
+
 ## What they react to
 
 | Event | When |

@@ -7,7 +7,7 @@ import build
 import units
 
 GOOD = {
-    "name": "F-1 Example", "mod": "example", "group": "Fighters", "ai": "common", "ai_jobs": ["fighter"], "nation": "US",
+    "name": "F-1 Example", "mod": "example", "group": "Fighters", "ai": "common", "ai_jobs": ["fighter"], "callsign": "Ember", "nation": "US",
     "tier": "Workhorse", "weapons_of": ["US", "NATO"], "loadouts": ["Air to air", "Strike: GBU-12"], "ace_tier": 1,
 }
 
@@ -41,6 +41,12 @@ class Records(unittest.TestCase):
         jobless = {name: value for name, value in GOOD.items() if name != "ai_jobs"}
         self.assertIn("ai_jobs is missing", found(jobless)[0])
         self.assertEqual(found({**jobless, "ai": "never"}), [])
+
+    def test_an_aircraft_that_the_ai_flies_needs_a_callsign(self):
+        nameless = {name: value for name, value in GOOD.items() if name != "callsign"}
+        self.assertIn("callsign is missing", found(nameless)[0])
+        self.broken("one word", callsign="Ember One")
+        self.broken("one word", callsign="ember")
 
     def test_every_problem_is_listed_at_once(self):
         self.assertEqual(len(found({"name": "F-1 Example", "mod": "example"})), len(units.AIRCRAFT_NEEDS[None]) - 2)

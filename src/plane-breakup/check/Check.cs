@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.Serialization;
 using HarmonyLib;
 using MaximumYield.Shared;
 using PlaneBreakup;
@@ -34,6 +35,7 @@ internal static class Check
         TheMod(arguments[0]);
         Fragments();
         Ahead();
+        Falling(arguments[1]);
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -130,6 +132,91 @@ internal static class Check
         Pieces.Piece[] pieces = Read();
         That(Flanker.Missing(pieces, Parts, Shapes) == null, "nothing is missing on version 0.5.5");
         That(Flanker.Missing(pieces, Parts.Skip(1).ToArray(), Shapes) == "" && Flanker.Missing(pieces, Parts, Shapes.Skip(1).ToArray()) == "fuse", "a missing part or shape is noticed");
+    }
+
+    /// <summary>The JF-17's own code for a falling piece, run with the world moved as the game does it for a camera 1,000 m up.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Falling(string file)
+    {
+        Assembly mod = Assembly.LoadFrom(file);
+        World.Install();
+        AccessTools.PropertySetter(typeof(Datum), nameof(Datum.originPosition)).Invoke(null, new object[] { new Vector3(0, -1000, 0) });
+        float hanging = World.Drop(mod, 20);
+        That(hanging > 995 && hanging < 999, $"the mod alone lets a piece of the JF-17 fall a little and hang there ({hanging:F1} m up)");
+        That(World.Landed(mod, 1000), "and takes a JF-17 1,000 m up for one on the ground");
+        That(Thunder.Patch(new Harmony("check thunder"), mod) != null, "the patch fits the JF-17");
+        That(!World.Landed(mod, 1000) && World.Landed(mod, 3), "now only one that is down counts as down");
+        float early = World.Drop(mod, 5), late = World.Drop(mod, 25);
+        That(early < 910 && early > 850, $"now it is at {early:F0} m after 5 seconds");
+        That(late < 0 && late > -60, $"and sinks slowly once it is in the sea ({late:F0} m after 25 seconds)");
+        World.GroundAt = 300;
+        float down = World.Drop(mod, 25);
+        That(Math.Abs(down - 300) < 1, $"on land 300 m high it comes to rest on the ground ({down:F1} m)");
+        World.GroundAt = null;
+    }
+
+    /// <summary>Stands in for what Unity does: time, one object's place, and level ground.</summary>
+    private static class World
+    {
+        internal static float? GroundAt;
+        private static Vector3 place;
+
+        internal static void Install()
+        {
+            var harmony = new Harmony("check world");
+            Action<MethodBase, string> Fake = (method, with) => harmony.Patch(method, prefix: new HarmonyMethod(typeof(World), with));
+            Fake(AccessTools.PropertyGetter(typeof(Time), nameof(Time.deltaTime)), nameof(Delta));
+            Fake(AccessTools.PropertyGetter(typeof(Transform), nameof(Transform.position)), nameof(Where));
+            Fake(AccessTools.PropertySetter(typeof(Transform), nameof(Transform.position)), nameof(Put));
+            Fake(AccessTools.PropertyGetter(typeof(Physics), nameof(Physics.gravity)), nameof(Pull));
+            Fake(AccessTools.Method(typeof(Physics), nameof(Physics.RaycastAll), new[] { typeof(Vector3), typeof(Vector3), typeof(float), typeof(int), typeof(QueryTriggerInteraction) }), nameof(Nothing));
+            Fake(AccessTools.Method(typeof(Physics), nameof(Physics.Raycast), new[] { typeof(Vector3), typeof(Vector3), typeof(RaycastHit).MakeByRefType(), typeof(float), typeof(int), typeof(QueryTriggerInteraction) }), nameof(Touches));
+        }
+
+        /// <summary>Lets a piece fall from 1,000 m, 50 frames a second, and gives its height over the sea after some seconds.</summary>
+        internal static float Drop(Assembly mod, int seconds)
+        {
+            Type kind = mod.GetType(Thunder.Wreckage);
+            object piece = FormatterServices.GetUninitializedObject(kind);
+            AccessTools.Field(kind, "RestHeight").SetValue(piece, .12f);
+            AccessTools.Field(kind, "Lifetime").SetValue(piece, 45f);
+            AccessTools.Field(kind, "Velocity").SetValue(piece, new Vector3(60, 0, 0));
+            MethodInfo fall = AccessTools.DeclaredMethod(kind, Thunder.Fall);
+            place = Vector3.zero;
+            for (int i = 0; i < seconds * 50; i++) fall.Invoke(piece, null);
+            return place.y - Datum.LocalSeaY;
+        }
+
+        /// <summary>Whether the mod takes a JF-17 at this height over the sea for one on the ground.</summary>
+        internal static bool Landed(Assembly mod, float height)
+        {
+            var aircraft = (Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft));
+            ((Unit)aircraft).definition = (AircraftDefinition)FormatterServices.GetUninitializedObject(typeof(AircraftDefinition));
+            aircraft.speed = 200;
+            aircraft.radarAlt = height;
+            Type kind = mod.GetType(Thunder.Damage);
+            object damage = FormatterServices.GetUninitializedObject(kind);
+            AccessTools.Field(kind, "_aircraft").SetValue(damage, aircraft);
+            place = new Vector3(0, height + Datum.LocalSeaY, 0);
+            return (bool)AccessTools.DeclaredMethod(kind, Thunder.Landed).Invoke(damage, null);
+        }
+
+        private static bool Delta(ref float __result) { __result = .02f; return false; }
+        private static bool Where(ref Vector3 __result) { __result = place; return false; }
+        private static bool Put(Vector3 value) { place = value; return false; }
+
+        private static bool Pull(ref Vector3 __result) { __result = new Vector3(0, -9.81f, 0); return false; }
+
+        private static bool Nothing(ref RaycastHit[] __result) { __result = new RaycastHit[0]; return false; }
+
+        private static bool Touches(Vector3 origin, Vector3 direction, ref RaycastHit hitInfo, float maxDistance, ref bool __result)
+        {
+            Vector3 way = direction.normalized;
+            float distance = way.y < 0 && GroundAt.HasValue ? (GroundAt.Value + Datum.LocalSeaY - origin.y) / way.y : -1;
+            __result = distance >= 0 && distance <= maxDistance;
+            if (__result) hitInfo = new RaycastHit { distance = distance, normal = Vector3.up, point = origin + way * distance };
+            return false;
+        }
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

@@ -13,6 +13,7 @@ mono stub.exe "$game/NuclearOption_Data/Managed" lib
 mcs -langversion:latest -out:check.exe \
   -r:RadioDirector.dll,BepInEx.dll,0Harmony.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/UnityEngine.AudioModule.dll,lib/Assembly-CSharp.dll,lib/Mirage.dll \
   -r:/usr/lib/mono/4.5/Facades/netstandard.dll "$here/Check.cs"
+mcs -langversion:latest -target:library "$here/Overwatch.cs" -out:Overwatch.dll
 mkdir packs; for story in "$here"/../../../missions/*/story.json; do
   name=$(basename "$(dirname "$story")"); mkdir "packs/$name"; cp "$story" "packs/$name/script.json"
 done

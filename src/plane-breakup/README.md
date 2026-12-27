@@ -9,6 +9,9 @@ mods' own files are not changed. The Su-25 has the same in [Su-25 Fixes](../su25
 - **Debris**: in the game, 8 to 43 parts of an aircraft throw a cloud of fragments when they break off. Eleven modded aircraft throw
   none or almost none: B-52J, J-36, F-16M, F-99, OA-27, MC-260, PB-22, FQ-106, OH-58G, AH-16N and PW-Mk.I. Their heavier parts
   throw the game's fragments now, in the size the game gives to parts of that weight.
+- **JF-17**: the mod moves its own wreckage and takes height 0 for the sea. The game moves the world along with the camera, so seen from
+  high up that is somewhere in the sky, and the pieces of a JF-17 stopped there. They fall to the real ground or sea now. Dropped fuel
+  tanks had the same fault.
 
 Each has a switch in `BepInEx/config/tanged123.planebreakup.cfg`, which takes effect at the next start.
 
@@ -22,7 +25,10 @@ is gone. The pieces take about 9 MB of graphics memory. They are made ready whil
 
 `Debris.cs` only touches the aircraft on its list, and leaves them alone once a new version of the mod brings its own debris.
 
-`BepInEx/LogOutput.log` says `Su-35S: comes apart in 36 pieces` for the first one in the air, and how many parts throw debris for each
+`Thunder.cs` moves the JF-17's pieces in place of the mod's code, with the mod's numbers but the game's real ground and sea, and tells the
+mod when a wreck is down. Which pieces there are and how they look stays the mod's.
+
+`BepInEx/LogOutput.log` says `JF-17: wreckage falls to the real ground and sea`, `Su-35S: comes apart in 36 pieces` for the first one in the air, and how many parts throw debris for each
 of the eleven. If a new version of the mod doesn't fit, a line says what is missing, and the mod's own breakup stays.
 
 ## Building
@@ -39,4 +45,5 @@ dotnet build -c Release "-p:GameDir=<game folder>/"
 Su-25 Fixes shares.
 
 `check/run.sh <game folder> [data folder]` runs the plugin outside the game. It checks that every piece comes off with a part of the
-game, meets its neighbours without a gap and is closed inside, that the patch fits the mod, and which parts get debris.
+game, meets its neighbours without a gap and is closed inside, that the patches fit
+the mods, which parts get debris, and that the JF-17's wreckage falls at any height of the camera.

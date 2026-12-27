@@ -52,7 +52,7 @@ internal static class Widow
             airframe.Dress();
             Handling.Apply(aircraft, definition.aircraftParameters);
             Stores.Apply(aircraft, airframe, definition.aircraftParameters);
-            Pictures.Apply(definition, Key, kit, templates.transform);
+            Pictures.Apply(definition, kit, templates.transform);
             kit.Forget();
             return definition;
         }

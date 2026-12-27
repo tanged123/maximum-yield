@@ -65,13 +65,13 @@ it worked. Any other line says what is missing; the aircraft is then left out, a
 | File | What it does |
 | --- | --- |
 | `Plugin.cs`, `Widow.cs` | Copies the KR-67, gives the copy its name and numbers, and enters it in the game's list |
-| `PackedFile.cs`, `Model.cs`, `Meshes.cs` | Unpacks the files in the background, reads them and builds the shapes |
+| `Model.cs`, `Meshes.cs` | Unpacks the files in the background, reads them and builds the shapes |
 | `Kit.cs`, `Paint.cs`, `Livery.cs` | Materials, and the paints to pick from |
 | `Airframe.cs`, `Covers.cs`, `Detail.cs` | Takes the old shapes off, hangs the new ones on parts and hinges, and picks the level of detail |
 | `GearPose.cs`, `GearView.cs` | The landing gear, folding and on its springs |
 | `Stores.cs` | Gun, bays and what fits them |
 | `Handling.cs` | Weight, fuel, engines, drag and radar |
-| `Pictures.cs`, `Silhouette.cs` | Map icon and damage display, drawn from the model |
+| `Pictures.cs`, `../shared/Outlines.cs` | Map icon and damage display, drawn from the model |
 | `Hangars.cs` | Offers it wherever the KR-67 is offered. Airfield Limits then takes it off the ships |
 
 ## Build and check

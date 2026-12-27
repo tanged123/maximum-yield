@@ -5,6 +5,7 @@ using BepInEx;
 using BepInEx.Logging;
 using Blueprinter;
 using HarmonyLib;
+using MaximumYield.Shared;
 
 namespace BlackWidow;
 

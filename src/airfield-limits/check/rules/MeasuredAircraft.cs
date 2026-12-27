@@ -73,6 +73,7 @@ namespace AirfieldLimits
             new Plane("ADFX02_Morgan", "ADFX-02 Morgan", 15.8f, 1200f, Hangars.Medium | Hangars.BunkerMedium),
             new Plane("ADF11F_Raven", "ADF-11F Raven", 18.7f, 420f, Hangars.Medium),
             new Plane("MY_FR88_Peregrine", "FR-88 Peregrine", 22.1f, 1200f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium),
+            new Plane("BS_Nightjar", "XF-72 Nightjar", 11.8f, 1200f, Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
             new Plane("PWMK1", "PW-Mk.I", 14.3f, 0f, Hangars.Medium),
         };
 

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using BlackWidow;
+using MaximumYield.Shared;
 
 // Checks the parts of the plugin that need neither Unity nor the game. With shapes.bin as argument, also checks that file.
 int failed = 0;

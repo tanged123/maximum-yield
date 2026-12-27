@@ -317,6 +317,7 @@ namespace ModpackBalance
             new AircraftRule("ADF11F_Raven", "ADF-11F Raven", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("XFA33B_Fenrir", "XFA-33B Fenrir", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("MY_FR88_Peregrine", "FR-88 Peregrine", Tier.Ace, "US, NATO, France, Europe"),
+            new AircraftRule("BS_Nightjar", "XF-72 Nightjar", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("PWMK1", "PW-Mk.I", Tier.Ace, "US, NATO, France, Europe"),
         };
 
@@ -448,6 +449,7 @@ namespace ModpackBalance
             ["ADF11F_Raven"] = "Erusea",
             ["XFA33B_Fenrir"] = "Leasath",
             ["MY_FR88_Peregrine"] = "Boscali",
+            ["BS_Nightjar"] = "Boscali",
             ["PWMK1"] = "Pacific Federation",
             ["LVT_Belgorod"] = "Russia",
             ["LVT_Borei"] = "Russia",
@@ -554,6 +556,7 @@ namespace ModpackBalance
             ["ADF11F_Raven"] = "Superplanes",
             ["XFA33B_Fenrir"] = "Superplanes",
             ["MY_FR88_Peregrine"] = "Superplanes",
+            ["BS_Nightjar"] = "Superplanes",
             ["PWMK1"] = "Superplanes",
         };
 
@@ -629,6 +632,7 @@ namespace ModpackBalance
             "JP_AC75",
             "jp_superheavy_ground_test",
             "MY_FR88_Peregrine",
+            "BS_Nightjar",
         };
 
         /// <summary>Aircraft whose mod has racks of its own for real weapons that a weapon pack also adds, and how the keys of those racks start. Where a station has both, the aircraft's own rack stays: it was made for that pylon.</summary>
@@ -735,6 +739,7 @@ namespace ModpackBalance
             ["ADF11F_Raven"] = "Long range; Air to air; Strike; Anti-ship",
             ["XFA33B_Fenrir"] = "Long range; Air to air; Strike; Anti-ship",
             ["MY_FR88_Peregrine"] = "Air to air; Strike; Long range; Anti-ship",
+            ["BS_Nightjar"] = "Long range; Air to air; Strike",
             ["PWMK1"] = "Multirole: Cordium Railgun | BML-U Burst Missile Launcher | RAM-45D",
         };
 

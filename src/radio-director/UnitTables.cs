@@ -100,6 +100,7 @@ namespace RadioDirector
             ["ADF11F_Raven"] = "Domino",
             ["XFA33B_Fenrir"] = "Almanac",
             ["MY_FR88_Peregrine"] = "Comet",
+            ["BS_Nightjar"] = "Ember",
         };
     }
 }

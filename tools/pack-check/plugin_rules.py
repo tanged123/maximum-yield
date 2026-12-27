@@ -16,7 +16,8 @@ FONTS = ("Arial", "Barlow", "Consolas", "Courier New")
 def read(plugins, others=()):
     """The facts of every DLL under a folder. `others`: folders with DLLs that they refer to, such as the game's own."""
     output = run(["dotnet", "run", "-c", "Release", "--project", str(HERE / "inspect"), "--", str(plugins), *map(str, others)])
-    return [json.loads(line) for line in output.splitlines() if line.startswith("{")]
+    dlls = [json.loads(line) for line in output.splitlines() if line.startswith("{")]
+    return [dll for dll in dlls if not dll["File"].startswith("_downloads/")]  # backups of earlier installs, which nothing loads
 
 
 def run(command):

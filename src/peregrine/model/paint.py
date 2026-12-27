@@ -16,6 +16,7 @@ from joint import off_tail, outside_cut, smooth, tail_of_hull
 SIDE = 4096          # of the hull's picture, like the author's
 SPAN = 24.           # metres that plan.png shows, with the aircraft's origin in the middle
 PARTS = 2048
+BACK = .3            # metres: along the middle, the back lies above this height and the belly below it
 PARTS_DARKER = .9    # our own parts have no seams to darken them
 
 # Places in the free corner of the parts' picture, in metres: plain patches for small things, and what the swing wing's plates wear
@@ -67,7 +68,8 @@ def sample(plan, x, z):
     return np.stack([ndimage.map_coordinates(plan[..., i], at, order=1, mode='nearest') for i in range(3)], -1)
 
 
-def hull(work, plan):
+def hull(work, plan, below=None):
+    """The hull's picture. The belly takes the design from `below`, if there is one."""
     data = np.load(f'{work}/hull.npz')
     x, z = np.zeros((SIDE, SIDE), np.float32), np.zeros((SIDE, SIDE), np.float32)
     hits = np.zeros((SIDE, SIDE), np.int32)
@@ -79,7 +81,12 @@ def hull(work, plan):
         here = light[SIDE - bottom:SIDE - top, left:right]
         here[here > np.median(here) * 1.12] = np.median(here)
     shade = np.interp(light, [0, .16], [.45, 1.4])
-    colour = sample(plan, x, z) * shade[..., None]
+    colour = sample(plan, x, z)
+    if below is not None:
+        height, ignored = np.zeros((SIDE, SIDE), np.float32), np.zeros((SIDE, SIDE), np.float32)
+        carry(np.repeat(data['places'][:, 1:2], 3, 1), data['uv'], data['triangles'][data['usual']], SIDE, height, ignored, np.zeros_like(hits))
+        colour = np.where((height < BACK)[..., None], sample(below, x, z), colour)
+    colour *= shade[..., None]
     # A little beyond each piece, so that no seam shows where the graphics card mixes neighbouring pixels.
     _, nearest = ndimage.distance_transform_edt(hits == 0, return_indices=True)
     return to_picture(colour[nearest[0], nearest[1]][::-1])

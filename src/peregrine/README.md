@@ -26,6 +26,8 @@ So it is the best at getting in and out, average in weapons and the worst in a t
 - **Micromissiles:** 32 heat seekers under doors on the engines, for up to 5 km. At most four fly at the same target at a time.
 - **Bays:** the Huntsman's, with the game's own weapons and its ordinary ones. Pylons, all nuclear weapons, the Huntsman's
   Maul-P and Helios and the towed decoy are left out.
+- **Liveries:** Prototype White, Archer (night green, for the ace squadron of that name), Black Arrow, Winter Splinter and Midnight
+  Gold. A paint's pictures (28 MB of graphics memory) load when an aircraft first wears it.
 - **Shape:** larger outer wings (22 m, folding like the Huntsman's), wider inlets and exhausts, our own heat tiles, new paint.
 
 It has no hotkeys, menus or messages of its own.
@@ -47,6 +49,7 @@ for `wings.py`, bpy:
 cd model
 python3 hull.py <Nuclear Option>/<...>/NukeOps_Huntsmen.nobp <an empty folder>
 for step in paint tiles flame icon; do python3 $step.py <that folder>; done
+python3 liveries.py <that folder> <Archer's emblem, a PNG>
 python3 export.py <that folder> ../data
 python3 wings.py <that folder> ../data
 ```
@@ -55,6 +58,7 @@ python3 wings.py <that folder> ../data
 | --- | --- |
 | `shapes.bin` | Our shapes (48,000 triangles), the flaps' movement, the doors, the missiles' places and the flame's sheets |
 | `hull.bin`, `parts.bin`, `gloss.bin` | The paint of the Huntsman's hull and of our shapes, and how smooth those are |
+| `liveries/*_hull.bin`, `liveries/*_parts.bin` | The same two pictures for each other livery. The hulls are made over the author's shading, so they aren't in this folder either |
 | `wings.bin` | The sweeping wings at 12 stages, 19 MB unpacked. Partly made from the Huntsman's wings, so like `hull.bin` it isn't in this folder |
 | `tiles.bin`, `tiles_glow.bin`, `tiles_relief.bin` | The exhaust's heat tiles |
 | `flame.bin`, `icon.bin` | The scramjets' flame, and the mark on the map |
@@ -72,6 +76,7 @@ on as before.
 | `Plugin.cs`, `Superplane.cs` | Copies the Huntsman, gives the copy its name and numbers, and enters it in the game's list |
 | `PackedFile.cs`, `Shapes.cs`, `Meshes.cs` | Unpacks the files, reads them and builds the shapes |
 | `Airframe.cs`, `Warp.cs`, `Paint.cs` | Enlarges inlets and exhausts, adds our shapes to the parts beneath them, and paints |
+| `Liveries.cs`, `Outfit.cs` | The liveries, and putting one on an aircraft |
 | `Exhaust.cs`, `FlameSheets.cs` | The exhausts' flaps, tiles and flame |
 | `WingShapes.cs`, `WingRules.cs`, `SwingWing.cs` | The sweeping wings: their shapes, their timing, and what is drawn meanwhile |
 | `Handling.cs`, `Scramjet.cs`, `ScramRules.cs` | Speed and G limit, and the scramjets |
@@ -88,4 +93,4 @@ dotnet run --project check
 ```
 
 `check` tests everything that needs neither the game nor Unity: the reader, the enlarged shapes, the scramjets, the wings' timing, the salvos
-and the flame. With `shapes.bin` and `wings.bin` as arguments it checks those files too.
+and the flame. With `shapes.bin`, `wings.bin` and the folder `liveries` as arguments it checks those files too.

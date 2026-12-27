@@ -77,5 +77,17 @@ Is("events without lines", expected.Except(spoken).OrderBy(x => x));
 Is("lines without an event", spoken.Except(expected).OrderBy(x => x));
 Is("events nobody raises", general.Triggers.Select(t => t.On).Distinct().Except(raised).Where(n => !n.StartsWith("enemy.streak")));
 
+// The RTS pack: everything Theater Command reports leads to lines, and no line waits for something nobody reports.
+Script rts = Script.Parse(File.ReadAllText(Path.Combine(folder, "packs", "rts", "script.json")));
+string[] words = { "order.move", "order.attack", "order.capture", "order.hold", "order.retreat", "order.guard", "order.patrol", "order.shell",
+    "order.done", "order.failed", "build.started", "build.finished", "build.lost", "unit.ready", "money.short", "research.done", "base.attacked" };
+Is("orders nobody hears", words.Where(w => RtsWords.Answer(w) == null && RtsWords.Report(w, true) == null));
+Is("reports about the enemy", words.Where(w => RtsWords.Report(w, false) != null), "research.done");
+var told = words.SelectMany(w => new[] { RtsWords.Answer(w), RtsWords.Report(w, true), RtsWords.Report(w, false) })
+    .Concat(raised.Concat(expected.Select(e => e.Split(' ')[0])).Select(RtsWords.Taunt)).Append(RtsWords.Start).Where(e => e != null).ToHashSet();
+var answered = rts.Triggers.Select(t => t.On).ToHashSet();
+Is("RTS events without lines", told.Except(answered));
+Is("RTS lines without an event", answered.Except(told));
+
 Console.WriteLine(failed == 0 ? "fine" : failed + " wrong");
 return failed == 0 ? 0 : 1;

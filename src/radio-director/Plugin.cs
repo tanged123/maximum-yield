@@ -31,6 +31,8 @@ public sealed class Plugin : BaseUnityPlugin
         Battlefield.BattleWatch.Install(harmony);
     }
 
+    private void Start() => Battlefield.RtsWatch.Install();
+
     private void Update()
     {
         Speech.Update(this);

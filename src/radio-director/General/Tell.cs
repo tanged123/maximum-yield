@@ -35,6 +35,7 @@ namespace RadioDirector.Battlefield
         /// </summary>
         public static void About(string name, Unit unit = null, Vector3? place = null)
         {
+            RtsWatch.Also(name);
             if (!Radio.Listens(name) || !GameManager.GetLocalHQ(out FactionHQ listener)) return;
             Camera camera = Camera.main;
             Vector3 ears = camera != null ? camera.transform.position : Vector3.zero;
@@ -51,7 +52,7 @@ namespace RadioDirector.Battlefield
                 char kind = who[(first + i) % who.Length];
                 if (kind == 'c')
                 {
-                    Radio.Raise(new Happening(name) { Kind = Command, Side = "own" });
+                    ByCommand(name);
                     return;
                 }
                 Pool pool = kind == 'g' ? Pool.Ground : kind == 's' ? Pool.Ship : Pool.Pilot;
@@ -60,6 +61,12 @@ namespace RadioDirector.Battlefield
                 Raise(name, speaker);
                 return;
             }
+        }
+
+        /// <summary>An event that a command post speaks about, wherever it is.</summary>
+        public static void ByCommand(string name)
+        {
+            if (Radio.Listens(name)) Radio.Raise(new Happening(name) { Kind = Command, Side = "own" });
         }
 
         /// <summary>An event that this unit itself speaks about.</summary>

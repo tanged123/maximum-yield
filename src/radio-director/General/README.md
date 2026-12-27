@@ -33,3 +33,10 @@ for support, so none of those are here.
 
 An event's `kind` says who has been found to speak: `aircraft`, `vehicle`, `ship`, or `command` for a command post. The table
 in `Tell.cs` lists who may speak about what. `check/battle` tests the rules, and that every event has lines.
+
+## The RTS mode
+
+With [Theater Command](https://github.com/tanged123/theater-command) 0.12.0 or later, the unit that gets an order answers it, an
+operations room reports what is built, bought, lost or can't be paid, and the enemy commander has something to say now and then.
+`RtsWatch.cs` listens to its `CommandFeed`, and `RtsWords.cs` turns its words into the events of `packs/rts`. A burst of orders
+gets one answer.

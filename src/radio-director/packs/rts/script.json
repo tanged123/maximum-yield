@@ -92,108 +92,108 @@
     "taunt.end-698cecaa": {"by": "x", "say": "We will meet again. I will read your new file with great care.", "feel": "calm"}
   },
   "triggers": [
-    {"on": "order.move", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.move-11ac7081"],
       ["order.move-f012340e"],
       ["order.move-6f2f8c3c"],
       ["order.move-4cf435ce"],
       ["order.move-7ea7c9d1"]
     ]},
-    {"on": "order.move", "when": {"kind": "aircraft"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.move", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.move-52937b6a"],
       ["order.move-dda99311"],
       ["order.move-46c47c93"],
       ["order.move-73870a89"]
     ]},
-    {"on": "order.move", "when": {"kind": "ship"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.move", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.move-10304933"],
       ["order.move-83cb5926"],
       ["order.move-2f6b769f"]
     ]},
-    {"on": "order.attack", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.attack", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.attack-8c245487"],
       ["order.attack-4e9e1574"],
       ["order.attack-91f6efeb"],
       ["order.attack-88da24f0"]
     ]},
-    {"on": "order.attack", "when": {"kind": "aircraft"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.attack", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.attack-feb06616"],
       ["order.attack-b52ce3ac"],
       ["order.attack-540040e0"],
       ["order.attack-83da3947"]
     ]},
-    {"on": "order.attack", "when": {"kind": "ship"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.attack", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.attack-470468a2"],
       ["order.attack-9e978e0f"],
       ["order.attack-c5e307bd"]
     ]},
-    {"on": "order.hold", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.hold", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.hold-80b4aac9"],
       ["order.hold-a5c7c7b5"],
       ["order.hold-335f6a9f"]
     ]},
-    {"on": "order.hold", "when": {"kind": "aircraft"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.hold", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.hold-8564eefa"],
       ["order.hold-98f6d0b7"]
     ]},
-    {"on": "order.hold", "when": {"kind": "ship"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.hold", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.hold-1e9efb96"],
       ["order.hold-c5b29418"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.retreat", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.retreat-d82db51b"],
       ["order.retreat-9b92eff6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "aircraft"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.retreat", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.retreat-7321df03"],
       ["order.retreat-84915c6e"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "ship"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.retreat", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.retreat-321f9343"],
       ["order.retreat-852e63a6"]
     ]},
-    {"on": "order.capture", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.capture", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 3, "group": "answer", "stale": 2, "play": [
       ["order.capture-bc0c6bd8"],
       ["order.capture-15d13819"],
       ["order.capture-8dcc720d"]
     ]},
-    {"on": "order.done", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.done", "when": {"kind": "vehicle"}, "priority": "chatter", "cooldown": 20, "stale": 3, "group": "order.done", "play": [
       ["order.done-b70424bb"],
       ["order.done-3bfa25ab"],
       ["order.done-8c90e069"]
     ]},
-    {"on": "order.done", "when": {"kind": "aircraft"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.done", "when": {"kind": "aircraft"}, "priority": "chatter", "cooldown": 20, "stale": 3, "group": "order.done", "play": [
       ["order.done-a10ba8d0"],
       ["order.done-f8d17bc8"]
     ]},
-    {"on": "order.done", "when": {"kind": "ship"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.done", "when": {"kind": "ship"}, "priority": "chatter", "cooldown": 20, "stale": 3, "group": "order.done", "play": [
       ["order.done-bc55e73d"],
       ["order.done-38f9e077"]
     ]},
-    {"on": "order.fail", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "order.fail", "when": {"kind": "command"}, "priority": "normal", "cooldown": 8, "stale": 3, "group": "order.fail", "play": [
       ["order.fail-ff8b0979"],
       ["order.fail-ff8b9d76"]
     ]},
-    {"on": "built.start", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "built.start", "when": {"kind": "command"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "built.start", "play": [
       ["built.start-2ce43620"],
       ["built.start-928ca467"]
     ]},
-    {"on": "built.done", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "built.done", "when": {"kind": "command"}, "priority": "normal", "cooldown": 15, "stale": 6, "group": "built.done", "play": [
       ["built.done-3a1759db"],
       ["built.done-86a4b08b"],
       ["built.done-1d869e1c"]
     ]},
-    {"on": "built.lost", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "built.lost", "when": {"kind": "command"}, "priority": "normal", "cooldown": 30, "stale": 6, "group": "built.lost", "play": [
       ["built.lost-b85988f7"],
       ["built.lost-97e3a7e5"]
     ]},
-    {"on": "bought", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "bought", "when": {"kind": "command"}, "priority": "normal", "cooldown": 30, "stale": 6, "group": "bought", "play": [
       ["bought-75cd2271"],
       ["bought-f0d409af"],
       ["bought-a6e0d102"],
       ["bought-7df41e27"]
     ]},
-    {"on": "nofunds", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "nofunds", "when": {"kind": "command"}, "priority": "normal", "cooldown": 20, "stale": 3, "group": "nofunds", "play": [
       ["nofunds-e89dca1e"],
       ["nofunds-b62cccf2"]
     ]},
@@ -205,32 +205,32 @@
       ["research.theirs-c1d2eefe"],
       ["research.theirs-7e78ad9c"]
     ]},
-    {"on": "base.attack", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "base.attack", "when": {"kind": "command"}, "priority": "normal", "cooldown": 45, "stale": 5, "group": "base.attack", "play": [
       ["base.attack-2df83a9b"],
       ["base.attack-0e2d0e07"]
     ]},
-    {"on": "taunt.start", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "taunt.start", "when": {"kind": "command"}, "priority": "normal", "after": 25, "stale": 60, "play": [
       ["taunt.start-cd16327b"],
       ["taunt.start-16be28b6"],
       ["taunt.start-ed3e9a58"]
     ]},
-    {"on": "taunt.win", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "taunt.win", "when": {"kind": "command"}, "priority": "normal", "after": 20, "cooldown": 400, "group": "taunt", "stale": 40, "play": [
       ["taunt.win-38634afa"],
       ["taunt.win-27da78a6"],
       ["taunt.win-10853d4a"],
       ["taunt.win-6668ebcc"]
     ]},
-    {"on": "taunt.lose", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "taunt.lose", "when": {"kind": "command"}, "priority": "normal", "after": 20, "cooldown": 400, "group": "taunt", "stale": 40, "play": [
       ["taunt.lose-cdd8e9a1"],
       ["taunt.lose-b555391b"],
       ["taunt.lose-d196afd1"],
       ["taunt.lose-94c0a340"]
     ]},
-    {"on": "taunt.super", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "taunt.super", "when": {"kind": "command"}, "priority": "normal", "after": 8, "stale": 20, "play": [
       ["taunt.super-c1c963c6"],
       ["taunt.super-e9953bfb"]
     ]},
-    {"on": "taunt.end", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+    {"on": "taunt.end", "when": {"kind": "command"}, "priority": "normal", "after": 6, "stale": 30, "play": [
       ["taunt.end-6f68a3c0"],
       ["taunt.end-698cecaa"]
     ]}

@@ -29,6 +29,7 @@ namespace RadioDirector.Battlefield
             quietSince = startedAt = Speech.Clock;
             flying = lost = fuelTold = ended = false;
             AceWatch.Reset();
+            RtsWatch.Reset();
         }
 
         private static bool Playing(out FactionHQ ours)

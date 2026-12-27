@@ -9,7 +9,7 @@ using UnityEngine;
 namespace RadioDirector;
 
 /// <summary>Voices on the radio that react to the battle: the stories of the pack's missions, and packs for every mission.</summary>
-[BepInPlugin("tanged123.radiodirector", "Radio Director", "1.2.0")]
+[BepInPlugin("tanged123.radiodirector", "Radio Director", "1.3.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log = new ManualLogSource("Radio Director");
@@ -43,6 +43,8 @@ public sealed class Plugin : BaseUnityPlugin
     {
         try { Battlefield.Callsigns.Install(new Harmony(Info.Metadata.GUID + ".callsigns"), Packs); }
         catch (Exception e) { Log.LogError($"Overwatch names aircraft by their role: {e}"); }
+        try { Battlefield.PilotVoices.Install(new Harmony(Info.Metadata.GUID + ".pilots"), Packs); }
+        catch (Exception e) { Log.LogError($"Overwatch's pilots keep its own voices: {e}"); }
         try { Battlefield.RtsWatch.Install(); }
         catch (Exception e) { Log.LogError($"Nobody answers orders in the RTS mode: {e}"); }
     }

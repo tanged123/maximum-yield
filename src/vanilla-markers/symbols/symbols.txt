@@ -30,6 +30,9 @@ super_gun
 sam_fixed
 radar_fixed
 mortar
+ammo_crate
+fuel_crate
+naval_crate
 patrol_boat
 landing_craft
 drone_boat

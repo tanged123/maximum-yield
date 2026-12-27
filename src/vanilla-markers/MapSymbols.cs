@@ -72,14 +72,15 @@ internal static class MapSymbols
         {
             foreach (string symbol in ByCode.Values) yield return symbol;
             foreach (string symbol in ByKey.Values) yield return symbol;
-            foreach (string symbol in new[] { "carrier", "frigate", "submarine", "sam_radar", "tank", "radar", "supply" }) yield return symbol;
+            foreach (string symbol in new[] { "carrier", "frigate", "submarine", "sam_radar", "tank", "radar", "supply", "ammo_crate", "fuel_crate", "naval_crate" }) yield return symbol;
         }
     }
 
-    /// <summary>Null for units that keep their own picture: aircraft, missiles, cargo, and buildings except the guns in the list.</summary>
-    internal static string For(UnitKind kind, string key, string code, float antiAir, float antiSurface, float radar)
+    /// <summary>Null for units that keep their own picture: aircraft, missiles, scenery, and buildings except the guns in the list.</summary>
+    internal static string For(UnitKind kind, string key, string code, float antiAir, float antiSurface, float radar, string shownName = null)
     {
         if (kind == UnitKind.Submarine) return "submarine";
+        if (kind == UnitKind.Other) return Cargo(code, key + shownName);
         bool ship = kind == UnitKind.Ship || kind == UnitKind.Carrier;
         if (!ship && kind != UnitKind.Vehicle && kind != UnitKind.Building) return null;
         if (key != null && ByKey.TryGetValue(key, out string symbol)) return symbol;
@@ -91,6 +92,12 @@ internal static class MapSymbols
         if (antiSurface > 0f) return "tank";
         return radar > 0f ? "radar" : "supply";
     }
+
+    /// <summary>The game's containers and pallets, and those of mods. Its container-shaped scenery has another short type.</summary>
+    private static string Cargo(string code, string names) =>
+        code == "FUEL" ? "fuel_crate"
+        : code != "CTNR" ? null
+        : names.IndexOf("naval", System.StringComparison.OrdinalIgnoreCase) >= 0 ? "naval_crate" : "ammo_crate";
 
     /// <summary>Each line is a symbol and the units that get it.</summary>
     private static Dictionary<string, string> Lines(string text)

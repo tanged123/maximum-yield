@@ -12,6 +12,7 @@ import sys
 import zipfile
 
 import numpy as np
+import scipy.ndimage as nd
 import texture2ddecoder
 from PIL import Image
 
@@ -96,6 +97,23 @@ def placed(groups, wanted):
             out.append(dict(group=name, path=p['name'], v=p['v'].astype(float), n=p['n'].astype(float), uv=p['uv'].astype(float), tris=[p['t']], mats=[p['mat']],
                             m=places[p['parent']] if p['parent'] >= 0 else np.eye(4), active=True, bends=p['bends']))
     return out
+
+
+def marked(aircraft, file, places):
+    """The squadrons' numbers, letters and badges, whole: what stands out from the paint around it at these places,
+    which are left, top, right and bottom in pixels of the mod's sheet."""
+    a = np.asarray(Image.open(f'{WORK}/{aircraft}/src/{file}').convert('RGB'), 'f4')
+    hull = np.load(f'{WORK}/{aircraft}/map.npz')['hull'].reshape(2048, 2, 2048, 2).all((1, 3))
+    found = np.zeros(hull.shape, bool)
+    for left, top, right, bottom in places:
+        place = np.s_[top:bottom, left:right]
+        around = np.median(a[place][hull[place]], axis=0)
+        differs = (np.abs(a[place] - around).max(2) > 20) & hull[place]
+        blots, count = nd.label(nd.binary_closing(differs, iterations=2), np.ones((3, 3)))
+        large = np.bincount(blots.ravel(), minlength=count + 1) > 25          # smaller ones are specks of dirt
+        large[0] = False
+        found[place] |= nd.binary_fill_holes(large[blots])
+    return nd.binary_dilation(found)
 
 
 def main(aircraft, folder):

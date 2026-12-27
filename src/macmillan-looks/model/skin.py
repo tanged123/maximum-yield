@@ -2,6 +2,7 @@
 
 The mods' sheets are often 2048 pixels with faint, soft lines. These are 4096: the mod's own panel lines are drawn again sharp and get depth,
 and rivets, plates, stencils and wear are added in metres on the aircraft. Where everything lies on the sheet stays the same.
+A stealth aircraft or superplane has SMOOTH = True: few seams, thin and little darker than the paint, no rivets, hardly any wear.
 "map" must run first (after any change of shape), then "art"."""
 import importlib
 import os
@@ -115,13 +116,15 @@ def sharpened(plane, ratio):
 
 def laid(plane, ratio):
     """Lines that plane.LAID gives in metres on the aircraft, for a mod whose own are too rough to follow. They run straight on across parts,
-    and both sides match. Each group is seen from above, from below or from the side, and lies on the parts whose names fit."""
+    and both sides match. Each group is seen from above, from below or from the side, or runs around the hull
+    (metres from its top, at 1 m from its middle), and lies on the parts whose names fit."""
     m = np.load(f'{WORK}/{plane.NAME}/map.npz')
     lines = np.zeros((S, S), 'f4')
     rows_, columns = np.nonzero(m['hull'])
     at, facing = m['pos'][rows_, columns], m['nor'][rows_, columns].astype('f4')
     names = m['names'][np.abs(m['part'][rows_, columns])]
-    across = {'above': (np.abs(at[:, 0]), facing[:, 1]), 'below': (np.abs(at[:, 0]), -facing[:, 1]), 'side': (at[:, 1], np.abs(facing[:, 0]))}
+    across = {'above': (np.abs(at[:, 0]), facing[:, 1]), 'below': (np.abs(at[:, 0]), -facing[:, 1]), 'side': (at[:, 1], np.abs(facing[:, 0])),
+              'around': (np.arctan2(np.abs(at[:, 0]), at[:, 1]), np.ones(len(at), 'f4'))}
     found = np.zeros(len(at), 'f4')
     for view, parts, strength, strokes_ in plane.LAID:
         v, toward = across[view]
@@ -174,6 +177,7 @@ class Hull:
         near = r[self.use], c[self.use]
         self.part = np.abs(m['part'][near])
         self.names = m['names']
+        self.smooth = plane.SMOOTH
         self.x, self.y, self.z = m['pos'][near].T
         self.nx, self.ny, self.nz = m['nor'][near].astype('f4').T
         self.side = np.where(self.x < 0, -1, 1).astype('f4')
@@ -232,6 +236,9 @@ class Hull:
         self.shade = (nd.gaussian_filter(self.image(np.maximum(self.lines, .7 * self.seam)), 5.) * 2.6)[self.at] * self.hull          # the game's own paint darkens beside a line too
         self.wear = noise(self.x / .35, self.y / .35, self.z / 3.5, 11)          # drawn out along the flow
         self.grain = noise(self.x / .17, self.y / .17, self.z / .24, 12)
+        if self.smooth:
+            self.rivets = self.shade = np.zeros_like(self.seam)
+            self.tone, self.wear, self.grain = .4 * self.tone, .3 * self.wear, .2 * self.grain
 
 
 def save(plane, name, image):
@@ -254,13 +261,18 @@ def crisp(image, blur):
 
 
 def relief(plane, h):
-    height = -.0075 * h.lines - .003 * h.shade - .0045 * h.seam + .0013 * h.rivets + .0012 * h.tone * h.hull + .0008 * h.wear * h.hull
+    height = -(.004 if h.smooth else .0075) * h.lines - .003 * h.shade - .0045 * h.seam + .0013 * h.rivets + .0012 * h.tone * h.hull + .0008 * h.wear * h.hull
     height = nd.gaussian_filter(h.image(height), .7)
     down, right = np.gradient(height, plane.PIXEL)
     inside = nd.binary_erosion(h.use, iterations=2)
-    old = big(np.asarray(sheet(plane, plane.RELIEF)), False) / 127.5 - 1
-    keep = 1 - .75 * h.image(h.hull)          # the mod's own relief has the same lines, but soft
-    x, y = old[..., 0] * keep - right * inside, old[..., 1] * keep + down * inside
+    old, even = np.asarray(sheet(plane, plane.RELIEF)), 127.5
+    keep = .25          # the mod's own relief has the same lines, but soft
+    if h.smooth:          # its lines and rivets go altogether, the wide bevels along the edges of the hull stay
+        even = big(np.stack([nd.median_filter(old[..., i], 13) for i in range(3)], 2), False)
+        keep = 0
+    old = big(old, False)
+    old = (even + (old - even) * (1 - (1 - keep) * h.image(h.hull))[..., None]) / 127.5 - 1
+    x, y = old[..., 0] - right * inside, old[..., 1] + down * inside
     z = 1 / np.sqrt(1 + x * x + y * y)
     save(plane, 'relief', np.stack([x * z, y * z, z], 2) * .5 + .5)
 
@@ -285,11 +297,11 @@ def livery(plane, h, name):
     paint = (crisp(big(flat).clip(0, 255), plane.BLUR) / 255)[h.at]
     grime = np.array(look['grime'], 'f4')
     colour = plane.marks(h, paint, look, stamp, text)
-    worn = 1 + (h.dirt - 1) * plane.DIRT
+    worn = 1 + (h.dirt - 1) * plane.DIRT * (.25 if h.smooth else 1)
     colour = colour * (worn * (1 + look['plates'] * h.tone + .05 * h.wear + .025 * h.grain))[:, None]
-    colour = mix(colour, grime, np.clip(.66 * h.lines + .26 * h.shade + .42 * h.seam + .24 * h.rivets, 0, .88))
+    colour = mix(colour, grime, np.clip((.5 if h.smooth else .66) * h.lines + .26 * h.shade + .42 * h.seam + .24 * h.rivets, 0, .88))
     runs = step(.1, .5, noise(h.x * 3.6, h.y * 3.6, h.z / 2.4, 13))
-    colour = mix(colour, grime, .16 * look['dirt'] * runs)
+    colour = mix(colour, grime, (.03 if h.smooth else .16) * look['dirt'] * runs)
     kept = big(marks * 255.).clip(0, 255)[h.at] / 255
     keep = np.clip(np.maximum(np.maximum(1 - h.hull, kept), h.old), 0, 1)[:, None]
     whole[h.at] = np.clip(colour, 0, 1) * (1 - keep) + whole[h.at] * keep

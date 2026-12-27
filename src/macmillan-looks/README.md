@@ -6,15 +6,17 @@ Better looks for the Ace Combat jets of the Macmillan pack. The mods' own files 
 
 - **Shapes**: two and a half times the triangles, 30,000 in all, so that the hull, intakes and wheels are round. Flaps, slats, ailerons, tails and
   the parts beside them keep the mod's shape, because a curve there would open gaps, and the mod works out from their size how they steer.
-- **Paint**: the mod's four liveries at 4096 pixels instead of 2048. Its blurred panel lines are drawn again as clean ones, with depth, rivets,
-  plates in slightly different tones, wear and small stencils. The colours, camouflage and badges are the mod's.
+- **Paint**: the mod's four liveries at 4096 pixels instead of 2048, on a smooth skin. The colours, camouflage and badges are the mod's.
 
 **XFA-27 Scarface**
 
-- **Paint**: the mod's ten liveries at 4096 pixels instead of 2048. Its panel lines were too faint and blurred to see in flight, so the panels, hatches
-  and louvres are laid out anew where the mod has them, with depth, rivets and small stencils. Camouflage edges are crisp. The colours,
-  numbers and emblems are the mod's.
+- **Paint**: the mod's ten liveries at 4096 pixels instead of 2048, on a smooth skin with crisp camouflage edges. The colours, numbers and
+  emblems are the mod's.
 - **Shapes**: the mod's. The aircraft is angular by design.
+
+Both are futuristic aircraft that should be hard to see on radar, so their skin follows the game's own stealth jets: no rivets,
+hardly any wear, and seams only at doors, control surfaces and a few large joints, thin and little darker than the paint. The ends of bays and
+large joints have teeth. The mods' own sheets have two to three times as many lines, all blurred.
 
 ## How it works
 
@@ -62,9 +64,11 @@ model/run.sh export.py adler <folder of the .bin files>
 The Scarface goes the same way, without shapes: `archive.py xfa27`, `skin.py scarface map art`, then `relief`, `gloss` and the names under
 `LIVERIES` in `model/scarface.py`.
 
-To add an aircraft, write a file like `model/adler.py` and an entry in `Jet.cs`; without a `Model` there, only the paint changes. `LINES` in the
-file says what happens to the mod's panel lines:
+To add an aircraft, write a file like `model/adler.py` and an entry in `Jet.cs`; without a `Model` there, only the paint changes.
+
+`SMOOTH` in the file is for stealth and futuristic aircraft: no rivets, little wear, faint seams. Older aircraft, such as the PB-22 in
+[Bomber Looks](../bomber-looks/README.md), go without it and keep rivets, plates and wear. `LINES` says what happens to the mod's panel lines:
 
 - `traced`: drawn again as clean strokes. For lines that are strong but blurred.
 - `sharpened`: kept and made crisp. For a clean but faint drawing, of which tracing would lose the faintest lines.
-- `laid`: left out, and drawn from lists in metres. For lines that are too blurred for either.
+- `laid`: left out, and drawn from lists in metres. For lines that are too many or too blurred.

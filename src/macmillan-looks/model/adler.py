@@ -8,6 +8,7 @@ import smooth
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
+from seams import door, teeth
 
 NAME = 'ada01'
 GROUPS = ('ADA01B_Airframe', 'ADA01B_GearOn', 'ADA01B_GearOff')
@@ -100,15 +101,47 @@ REDRAWN = [(1206, 520, 1278, 642), (850, 1554, 922, 1674)]          # the blurre
 FITTINGS = [(2640, 400, 3060, 600)]          # bare metal among the hull's faces: x0 y0 x1 y1 on the sheet
 DIRT = 1.25          # how strongly the dirt on the plain livery shows on all of them
 DRAWINGS = []          # liveries to read the lines from together, where the plain one alone doesn't show them well
+SMOOTH = True
 BLUR = 0
-LINES = 'traced'          # what skin.py does with the mod's own lines: traced, sharpened, or laid anew from a list
-FAINT = .03, .085          # how much darker than the paint a line must be: to go on, and to begin
+LINES = 'laid'          # what skin.py does with the mod's own lines: traced, sharpened, or laid anew from a list
 LIVERIES = {
     'gunmetal': ('liv_UNF_Gunmetal.png', dict(grime=(.10, .105, .11), ink=(.80, .81, .80), plates=.085, dirt=.8)),
     'arctic': ('liv_Arctic_Splinter.png', dict(grime=(.20, .23, .26), ink=(.16, .18, .20), plates=.028, dirt=.8)),
     'woodland': ('liv_Woodland_Desert.png', dict(grime=(.11, .11, .08), ink=(.78, .77, .70), plates=.045, dirt=1.)),
     'vanquish': ('liv_Vanquish_ZOE.png', dict(grime=(.15, .05, .05), ink=(.86, .84, .80), plates=.045, dirt=.7)),
 }
+
+
+# ---- the seams that stay, after the mod's own drawing, in metres (seams.py) ----
+BODY = 'ADA01B__|fuselage|cockpit|canopy|nose|intake|gearbay|engine|Spine|swc1'
+AIR = 'wing|flap|slat|aileron|elevator'
+WING = [
+    [(5.7, 1.4), (4.7, 2.), (2.95, 2.9), (1.9, 3.45), (1.05, 3.95), (.4, 5.3), (-1.1, 7.75), (-3.5, 12.), (-4.85, 14.35), (-5.5, 15.7)],          # the leading edge
+    [(-3.2, 12.45), (-3.55, 12.05), (-4.8, 10.05), (-5.8, 10.05)], [(.4, 5.3), (.9, 5.3)],
+    [(-5.65, 9.82), (-4.6, 9.82), (-3.45, 7.7), (-4.45, 7.7)], [(-4.3, 7.42), (-3.3, 7.42), (-2.07, 5.32), (-3.05, 5.32)],          # the flaps
+    [(.1, 3.95), (-.75, 5.4), (-4.1, 11.2)], [(-2.35, 9.95), (-3., 9.95)],
+    [(-3.7, 3.82), (-6.25, 5.38), (-7.75, 5.38), (-8.45, 4.2)],          # the tailplane
+]
+UPPER = [
+    [(5.75, 1.3), (6.1, 1.02), (7.95, .85), (8.15, .97)], teeth(3.62, .97, 2.3, .1, .22), teeth(1.75, .75, 3.2, .1, .22), [(1.75, .75), (3.62, .97)],
+    [(-3.1, 1.75), (-1.45, 1.05), (.05, 1.4), (.25, 1.6), (.25, 2.45), (.05, 2.7), (-1.45, 2.95), (-3.1, 2.2)], teeth(-3.1, 1.75, 2.2, .1, .22),          # over the engine
+    *door(-4.1, -1.1, .08, .42, .06, .17), *door(.1, .75, .05, .7, .06, .16),
+]
+LOWER = [
+    teeth(3.65, .85, 2.65, .1, .22), [(-4.8, 1.45), (-4.3, 1.2), (-2.9, 1.), (-2., 1.), (-1.5, 1.17), (-.1, 1.17), (.1, 1.4)],
+    [(.7, 1.45), (.7, 2.55), (1.5, 2.5)], [(2.8, .25), (3.4, .5), (5.2, .6), (6.8, .35), (7.4, .2)], [(-4.4, 3.3), (-3.65, 2.1), (-2.9, 2.05), (-1.4, 2.9), (-.4, 2.95)],
+]
+FLANK = [
+    [(6.05, 1.), (6.2, .78), (7.8, .66), (9., 1.03)], [(7.8, .66), (8., .42), (8.25, .4)],          # the cockpit's hood
+    [(-4.8, -.7), (-4.3, -.38), (-2., -.38), (-1.55, -.7), (-.05, -.7), (.05, -1.08), (.9, -1.08)], [(7.4, -.9), (7.1, -.58), (5.5, -.46), (5.2, -.72), (4.6, -.75), (4.3, -.88), (3.45, -.88), (2.8, -1.1)],
+    [(-3.8, .52), (-1.6, .52), (-1.45, .68), (0., .68)],
+]
+FINS = [[(-3.42, 3.), (-4.22, 1.)], [(-1.55, 1.1), (-2.95, 2.45), (-3.6, 2.48)]]
+LAID = [
+    ('around', 'nose|cockpit', .55, [teeth(11., 0, 3.14, .12, .3)]),          # the radome
+    ('above', AIR, .55, WING), ('below', AIR, .55, WING), ('above', BODY, .55, UPPER + WING[:1]), ('below', BODY, .55, LOWER + WING[:1]), ('side', BODY, .55, FLANK),
+    ('side', 'tail_|rudder', .55, FINS),
+]
 
 
 def written(file):
@@ -119,10 +152,7 @@ def written(file):
 def regions(h):
     """Parts of the aircraft that are painted differently, and where its frames lie."""
     h.move = h.named('flap|slat|aileron|elevator|rudder|Airbrake|Rudder')
-    air = h.named('wing|flap|slat|aileron|elevator|tail_[LR]|rudder|Rudder|Pylon')
-    fin = h.named('tail_[LR]|rudder|Rudder')
-    body = ~air
-    h.stations = [(h.z, 2.6, .4, body & (h.z < 14)), (np.where(fin, h.y, h.ax), 1.9, .3, air & ~h.move)]
+    h.stations = []
 
 
 def marks(h, colour, look, stamp, text):
@@ -149,13 +179,7 @@ def marks(h, colour, look, stamp, text):
     # the triangle that warns of the ejection seat
     u, v = np.abs(h.z - 5.42), h.y - 1.02
     colour = colour + (ink - colour) * (.85 * (flank & (h.z > 5) & (v < .075) & (v > -.075) & (u < (v + .075) * .62)))[:, None]
-    side('DANGER', 5.22, .885, .30)
-    side('EJECTION SEAT', 5.16, .82, .42)
     side('RESCUE', 6.6, .62, .34)
-    side('NO PUSH', 11.9, .02, .36, .6)
-    side('ADA-01B', -3.05, 1.62, .55)
-    side('GND', 3.0, -.35, .16)
-    above('NO STEP', 4.2, -.2, .42)
     above('NO STEP', 4.4, -4.55, .42)
     box(4.2, -1.5, .9, 2.2)
     return colour

@@ -282,3 +282,7 @@ good = [
     { line = "JP_FS20_T is hidden in the Vortex settings, so it is not built", since = "1.4.0" },
     { line = "JP_KRB67_B is hidden in the Ifrit settings, so it is not built", since = "1.4.0" },
 ]
+
+[[plugin]]
+name = "Carrier Fixes"
+good = [{ line = "Balance over the wheels: \\d+ aircraft checked", since = "1.6.0" }]

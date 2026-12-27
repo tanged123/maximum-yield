@@ -8,7 +8,7 @@ using HarmonyLib;
 namespace CarrierFixes;
 
 /// <summary>Carrier handling fixes for modded ships and jets that leave their authors' files untouched.</summary>
-[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.5.0")]
+[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.6.0")]
 [BepInDependency("Aryx_NavalInterceptor1", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("vector2080.fs12", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("reasonix.j20.single-dll", BepInDependency.DependencyFlags.SoftDependency)]
@@ -23,6 +23,8 @@ public sealed class Plugin : BaseUnityPlugin
     internal static ConfigEntry<bool> RestStowedHook;
     internal static ConfigEntry<bool> LightsOnHull;
     internal static ConfigEntry<bool> LogGearBreaks;
+    internal static ConfigEntry<bool> WeighPartsInPlace;
+    internal static ConfigEntry<bool> LogBalance;
 
     private void Awake()
     {
@@ -40,8 +42,12 @@ public sealed class Plugin : BaseUnityPlugin
             "Stops a tail hook that is up from throwing sparks while its aircraft taxis.");
         LightsOnHull = Config.Bind("Charles de Gaulle", "Lights on the hull", true,
             "Puts the red and green navigation lights on the ship's bow and island. Without it, two of them hang in the air beside it. Takes effect when the game starts.");
+        WeighPartsInPlace = Config.Bind("MiG-21K", "Weigh parts where they are", true,
+            "Stops the MiG-21K tipping back onto its tail in the encyclopedia and when flown by the AI far from the camera. Applies to aircraft that appear after the change.");
         LogGearBreaks = Config.Bind("Log", "Log broken landing gear", true,
             "Writes one line when a wheel of your own aircraft breaks, saying what it was standing on.");
+        LogBalance = Config.Bind("Log", "Check balance over the wheels", true,
+            "Writes to the log at the menu which aircraft have the least weight on the nose wheel, with a warning for any that would sit on its tail. Takes effect when the game starts.");
 
         Apply(new Harmony("tanged123.carrierfixes"), Logger);
     }
@@ -54,6 +60,9 @@ public sealed class Plugin : BaseUnityPlugin
         Patch(typeof(Aircraft), nameof(Aircraft), "LocalSimFixedUpdate", typeof(JointHold), postfix: nameof(JointHold.AfterLocalSimStep));
         Patch(typeof(TailHook), nameof(TailHook), "FixedUpdate", typeof(StowedHook), postfix: nameof(StowedHook.AfterStep));
         Patch(typeof(AeroPart), nameof(AeroPart), "ApplyDamage", typeof(JointHold), postfix: nameof(JointHold.AfterDamage));
+        Patch(typeof(Aircraft), nameof(Aircraft), "Awake", typeof(PartWeights), postfix: nameof(PartWeights.AfterAwake));
+        if (LogBalance.Value)
+            Patch(typeof(Encyclopedia), nameof(Encyclopedia), "AfterLoad", typeof(WheelBalance), postfix: nameof(WheelBalance.AfterLoad));
         Patch(AccessTools.TypeByName("Aryx_NavalInterceptor1.AryxAircraftCatapult"), "Aryx catapult", "Start",
             typeof(CatapultBox), postfix: nameof(CatapultBox.AfterStart));
         Patch(AccessTools.TypeByName("Vector2080.Driver"), "F-35A", "MoveHook",
@@ -74,7 +83,9 @@ public sealed class Plugin : BaseUnityPlugin
                     log.LogInfo($"{name} is not installed; its fix is not needed.");
                     return;
                 }
-                MethodInfo target = AccessTools.DeclaredMethod(type, method);
+                MethodInfo target = type == typeof(Encyclopedia)
+                    ? AccessTools.DeclaredMethod(type, method, Type.EmptyTypes) // It has a static one of the same name.
+                    : AccessTools.DeclaredMethod(type, method);
                 if (target == null)
                 {
                     log.LogWarning($"{name}: {method} not found in this version; that fix is off.");

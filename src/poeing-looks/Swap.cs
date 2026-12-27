@@ -30,6 +30,9 @@ internal static class Swap
     private static Material cockpit;
     private static FieldInfo sections;
 
+    /// <summary>The mod's own list of the pictures it shows on damaged parts, by file name.</summary>
+    private static Dictionary<string, Texture2D> damaged;
+
     internal static void Install(Harmony harmony, Assembly poeing, string files, IEnumerable<Plane> chosen)
     {
         folder = files;
@@ -44,6 +47,7 @@ internal static class Swap
         sections = Need(AccessTools.Field(model, "sections"), "Model.sections");
         Need(AccessTools.Field(model, "paint"), "Model.paint");
         Need(AccessTools.Field(damage, "filters"), "DamageSkin.filters");
+        damaged = Need(AccessTools.Field(damage, "damagedPaint")?.GetValue(null) as Dictionary<string, Texture2D>, "DamageSkin.damagedPaint");
         harmony.Patch(Need(AccessTools.DeclaredMethod(model, "Open"), "Model.Open"), prefix: Mine(nameof(Open)));
         harmony.Patch(Need(AccessTools.DeclaredMethod(model, "Texture"), "Model.Texture"), prefix: Mine(nameof(Texture)));
         harmony.Patch(Need(AccessTools.DeclaredConstructor(model, new[] { typeof(string), typeof(string), typeof(Texture2D) }), "Model"), postfix: Mine(nameof(Made)));
@@ -72,6 +76,20 @@ internal static class Swap
     }
 
     private static Texture2D Load(string file) => Picture.Read(Path.Combine(folder, file)).Upload(file);
+
+    /// <summary>
+    /// The mod reads the picture of a damaged aircraft when one is first hit, which holds up the fight: up to 22 MB. This puts
+    /// them on its list while a mission loads. The aircraft's own paint is read while the game starts.
+    /// </summary>
+    internal static IEnumerable<bool> Steps()
+    {
+        foreach (string picture in pictures.Where(name => name.StartsWith("wear-", StringComparison.Ordinal)))
+        {
+            if (damaged.ContainsKey(picture)) continue;
+            damaged.Add(picture, Load(Plane.OnDisk(picture)));
+            yield return true;
+        }
+    }
 
     private static Texture2D Shared(string file)
     {

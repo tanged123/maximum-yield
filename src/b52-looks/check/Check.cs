@@ -10,6 +10,7 @@ using System.Runtime.Serialization;
 using System.Threading;
 using BepInEx.Logging;
 using HarmonyLib;
+using MaximumYield.Shared;
 using Mono.Cecil;
 using B52Looks;
 using UnityEngine;
@@ -46,10 +47,10 @@ internal static class Check
     {
         foreach (string file in Paint.Files.Values.Concat(new[] { "relief.bin", "gloss.bin" }))
         {
-            (TextureFormat format, int size, byte[] pixels) = Data.ReadPicture(Data.Unpack(file));
-            int expected = 0;
+            byte[] all = Data.Unpack(file);
+            int size = BitConverter.ToUInt16(all, 1), expected = 0;
             for (int s = size; s >= 1; s /= 2) expected += ((s + 3) / 4) * ((s + 3) / 4) * 16;
-            That(size == (file == "relief.bin" ? 3072 : file == "gloss.bin" ? 2048 : 6144) && pixels.Length == expected, $"{file}: {format}, {size} pixels, every smaller size is there");
+            That(size == (file == "relief.bin" ? 3072 : file == "gloss.bin" ? 2048 : 6144) && BitConverter.ToInt32(all, 3) == expected && all.Length == 7 + expected, $"{file}: {(all[0] == 7 ? "BC7" : "DXT5")}, {size} pixels, every smaller size is there");
         }
         Data.Model[] shapes = Data.ReadModels(Data.Unpack("shapes.bin"));
         That(shapes.Length == 48 && shapes.Select(s => s.Name).Distinct().Count() == 48, "48 shapes");
@@ -90,6 +91,8 @@ internal static class Check
             if (!flying) That(Fakes.Of(hull)["_Livery"] == old, where + "the mod's livery shows until ours is unpacked");
             Finish();
             That(livery.Texture != old && Fakes.Of(hull)["_Livery"] == livery.Texture && Fakes.Of(wing)["_Livery"] == livery.Texture, where + "then every part wears ours");
+            long whole = new[] { Paint.Files["B52_SEA_livery"], "relief.bin", "gloss.bin" }.Sum(file => Data.Unpack(file).LongLength - 7);
+            That(Fakes.Written == whole, where + "every byte of its three pictures was unpacked, once");
             That(Fakes.Of(hull)["_Normal"] != null && Fakes.Of(wing)["_Normal"] == Fakes.Of(hull)["_Normal"] && Fakes.Of(wing)["_Metallic"] != null, where + "with our relief and gloss");
             That(!Fakes.Of(bay).ContainsKey("_Normal"), where + "the bays keep their own");
         }
@@ -112,7 +115,8 @@ internal static class Check
     private static void Swaps()
     {
         Mesh ours = Fakes.Mesh("B52 Looks pod1_L", 1);
-        AccessTools.Field(typeof(Shapes), "meshes").SetValue(null, new Dictionary<string, Mesh> { ["pod1_L"] = ours });
+        var made = (Dictionary<string, Mesh>)AccessTools.Field(typeof(Shapes), "meshes").GetValue(null);
+        made.Add("pod1_L", ours);
         Mesh old = Fakes.Mesh("pod1_L", 1), strange = Fakes.Mesh("pod1_L", 2), far = Fakes.Mesh("pod1_L_LoD", 1);
         MeshFilter pod = Fakes.Filter(old), changed = Fakes.Filter(strange), other = Fakes.Filter(far), empty = Fakes.Filter(null);
         That(Shapes.Change(new[] { pod, changed, other, empty }) == 1 && Fakes.On(pod) == ours, "an engine gets our shape");
@@ -145,6 +149,13 @@ internal static class Check
         Assembly.LoadFrom(Path.GetFullPath("lib/B52Systems.dll"));
         var harmony = new Harmony("check shapes");
         Shapes.Start(harmony);
+        Dictionary<string, Mesh> made = (Dictionary<string, Mesh>)AccessTools.Field(typeof(Shapes), "meshes").GetValue(null);
+        int steps = 0;
+        foreach (bool worked in Shapes.Steps())
+            if (worked) steps++;
+            else Thread.Sleep(5);
+        That(steps == 48 && made.Count == 48 && !Shapes.Steps().Any(), "all 48 shapes are made ahead, one a step, and only once");
+        That(MissionLoading.Compile(typeof(Plugin).Assembly).Count() > 20, "every method of the plugin can be compiled ahead");
         foreach (var place in Shapes.Measuring)
         {
             string type = place.Item1, method = place.Item2;
@@ -187,6 +198,9 @@ internal static class Check
         private static readonly Dictionary<object, string> names = new Dictionary<object, string>(new ByReference());
         private static readonly Dictionary<object, Renderer[]> below = new Dictionary<object, Renderer[]>(new ByReference());
         private static readonly Dictionary<object, Material[]> worn = new Dictionary<object, Material[]>(new ByReference());
+
+        /// <summary>How many bytes of pictures were unpacked.</summary>
+        internal static long Written;
 
         internal static Dictionary<string, Texture> Of(Material material) => materials[material];
 
@@ -272,7 +286,9 @@ internal static class Check
             fake(AccessTools.PropertySetter(typeof(UnityEngine.Object), "name"), nameof(Skip));
             fake(AccessTools.Method(m, "SetTexture", new[] { typeof(string), typeof(Texture) }), nameof(SetTexture));
             fake(AccessTools.Method(m, "SetFloat", new[] { typeof(string), typeof(float) }), nameof(Skip));
-            fake(AccessTools.Method(typeof(Data), "Texture"), nameof(Upload));
+            fake(AccessTools.Method(typeof(PackedPicture), "Create"), nameof(Create));
+            fake(AccessTools.Method(typeof(PackedPicture), "Write"), nameof(Write));
+            fake(AccessTools.Method(typeof(PackedPicture), "HandOver"), nameof(Skip));
             fake(AccessTools.Method(AccessTools.Inner(typeof(B52Looks.Paint), "Loader"), "Create"), nameof(Skip));
             fake(AccessTools.Method(typeof(B52Looks.Paint), "Renderers"), nameof(Below));
             fake(AccessTools.PropertyGetter(typeof(MeshFilter), "sharedMesh"), nameof(Shape));
@@ -286,7 +302,8 @@ internal static class Check
         private static bool First(Renderer __instance, ref Material __result) { __result = worn[__instance][0]; return false; }
         private static bool Name(object __instance, ref string __result) { names.TryGetValue(__instance, out __result); return false; }
         private static bool SetTexture(Material __instance, string name, Texture value) { materials[__instance][name] = value; return false; }
-        private static bool Upload(ref Texture2D __result) { __result = New<Texture2D>(); return false; }
+        private static bool Create(ref Texture2D ___texture) { ___texture = New<Texture2D>(); return false; }
+        private static bool Write(byte[] block, int count, int at) { Interlocked.Add(ref Written, count); return false; }
         private static bool Shape(MeshFilter __instance, ref Mesh __result) { __result = shapes[__instance]; return false; }
         private static bool Reshape(MeshFilter __instance, Mesh value) { shapes[__instance] = value; return false; }
         private static bool Parts(Mesh __instance, ref int __result) { __result = parts[__instance]; return false; }

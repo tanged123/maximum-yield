@@ -25,8 +25,11 @@ internal static class Shapes
     /// <summary>The mod's mesh that each of ours stands for.</summary>
     private static readonly Dictionary<Mesh, Mesh> originals = new Dictionary<Mesh, Mesh>();
 
-    private static Task<byte[]> unpacking;
-    private static Dictionary<string, Mesh> meshes;
+    /// <summary>Ours, by the name of the mesh each replaces.</summary>
+    private static readonly Dictionary<string, Mesh> meshes = new Dictionary<string, Mesh>();
+
+    /// <summary>What the meshes are made from. Null once all are made.</summary>
+    private static Task<Data.Model[]> reading;
     private static bool stopped, reported;
 
     internal static void Start(Harmony harmony)
@@ -39,7 +42,7 @@ internal static class Shapes
                     ?? throw new MissingMethodException(type, method);
                 harmony.Patch(measuring, new HarmonyMethod(typeof(Measured), nameof(Measured.Before)), finalizer: new HarmonyMethod(typeof(Measured), nameof(Measured.After)));
             }
-            unpacking = Task.Run(() => Data.Unpack(File));
+            reading = Task.Run(() => Data.ReadModels(Data.Unpack(File)));
             harmony.PatchAll(typeof(Shapes));
         }
         catch (Exception problem)
@@ -68,7 +71,7 @@ internal static class Shapes
 
     internal static int Change(IEnumerable<MeshFilter> filters)
     {
-        meshes ??= Build();
+        Finish();
         int changed = 0;
         foreach (MeshFilter filter in filters)
         {
@@ -117,23 +120,39 @@ internal static class Shapes
         Plugin.Report("shapes", problem);
     }
 
-    private static Dictionary<string, Mesh> Build()
+    /// <summary>Makes the meshes while a mission loads, one a step, so that the first aircraft doesn't hold up the game.</summary>
+    internal static IEnumerable<bool> Steps()
     {
-        var built = new Dictionary<string, Mesh>();
-        foreach (Data.Model model in Data.ReadModels(unpacking.GetAwaiter().GetResult()))
+        while (reading != null && !reading.IsCompleted) yield return false;
+        if (reading == null) yield break;
+        foreach (Data.Model model in reading.GetAwaiter().GetResult())
         {
-            var mesh = new Mesh { name = "B52 Looks " + model.Name, subMeshCount = model.Parts.Length };
-            mesh.SetVertices(model.Points);
-            mesh.SetNormals(model.Normals);
-            mesh.SetUVs(0, model.Places);
-            for (int part = 0; part < model.Parts.Length; part++) mesh.SetTriangles(model.Parts[part], part, false);
-            mesh.RecalculateBounds();
-            mesh.RecalculateTangents();
-            // Only the graphics card needs it: the mod measures its own.
-            mesh.UploadMeshData(true);
-            built.Add(model.Name, mesh);
+            Make(model);
+            yield return true;
         }
-        unpacking = null;
-        return built;
+        reading = null;
+    }
+
+    /// <summary>Makes the meshes that are still missing, if an aircraft appears earlier than that.</summary>
+    private static void Finish()
+    {
+        if (reading == null) return;
+        foreach (Data.Model model in reading.GetAwaiter().GetResult()) Make(model);
+        reading = null;
+    }
+
+    private static void Make(Data.Model model)
+    {
+        if (meshes.ContainsKey(model.Name)) return;
+        var mesh = new Mesh { name = "B52 Looks " + model.Name, subMeshCount = model.Parts.Length };
+        mesh.SetVertices(model.Points);
+        mesh.SetNormals(model.Normals);
+        mesh.SetUVs(0, model.Places);
+        for (int part = 0; part < model.Parts.Length; part++) mesh.SetTriangles(model.Parts[part], part, false);
+        mesh.RecalculateBounds();
+        mesh.RecalculateTangents();
+        // Only the graphics card needs it: the mod measures its own.
+        mesh.UploadMeshData(true);
+        meshes.Add(model.Name, mesh);
     }
 }

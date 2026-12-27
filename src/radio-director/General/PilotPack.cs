@@ -64,6 +64,17 @@ namespace RadioDirector.Battlefield
         public int Voices => content.Voices.Count;
         public int Callsigns => content.Callsigns.Count;
 
+        /// <summary>The names of all recordings.</summary>
+        public IEnumerable<string> Files => content.Callsigns.Values.SelectMany(c => new[] { c.Calm, c.Fight })
+            .Concat(content.Voices.Values.SelectMany(v => v.Values).SelectMany(phrases => phrases).Select(p => p.File)).Distinct();
+
+        /// <summary>Some call, without marking its phrase as said.</summary>
+        public Call Any()
+        {
+            Callsign who = content.Callsigns.Values.First();
+            return new Call { Name = new Clip { File = who.Calm, Text = who.Text }, Phrase = content.Voices[who.Voice].Values.First()[0] };
+        }
+
         public bool Knows(string callsign) => callsign != null && content.Callsigns.ContainsKey(callsign);
 
         public bool Has(string callsign, string occasion) => Phrases(callsign, occasion).Length > 0;

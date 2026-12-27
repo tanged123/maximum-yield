@@ -58,14 +58,10 @@ namespace ModpackBalance
             if (__state != null) Encyclopedia.i.missiles = __state;
         }
 
-<<<<<<< HEAD
-        /// <summary>A missile that is on no rack at all is never unused, spacecraft aside: it may be the warhead of another one.</summary>
-=======
         /// <summary>The same weapon a second time, from another aircraft's mod, by key: the one that the encyclopedia shows.</summary>
         private static readonly Dictionary<string, string> Copies = new Dictionary<string, string> { { "ADA01B_MPBM", "ADFX02_MPBM" } };
 
-        /// <summary>A missile that is on no rack at all is never unused: it may be the warhead of another one.</summary>
->>>>>>> origin/main
+        /// <summary>A missile that is on no rack at all is never unused, spacecraft aside: it may be the warhead of another one.</summary>
         internal static HashSet<MissileDefinition> Find(Encyclopedia book)
         {
             var used = new HashSet<WeaponInfo>();

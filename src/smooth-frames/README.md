@@ -1,6 +1,6 @@
 # Smooth Frames
 
-A plugin (`BepInEx/plugins/SmoothFrames/SmoothFrames.dll`) for frame rate, in eight parts.
+A plugin (`BepInEx/plugins/SmoothFrames/SmoothFrames.dll`) for frame rate.
 
 **Fixes.** Drawing steps written for Unity's old renderer no longer run, but each wrote the same warning to the log in
 every frame. In one flight Unified Better Night's street light haze did so 21,161 times. The warning is skipped; the
@@ -28,7 +28,8 @@ setting `Cut Ships Once`). A hull that isn't the one that was cut is still cut b
 **The F-4E on the ground.** The mod works out every point of its three landing gear models again when a strut has moved
 by a hundredth of a millimetre, so in every frame while the plane rolls. One F-4E took about 2 ms a frame there. The
 models are now redone when a strut has moved about one pixel on the screen; the wheels still move in every frame
-(`PhantomGear.cs`).
+(`PhantomGear.cs`). Its 74 pieces of skin asked in every frame whether the part under them had come off; the ones in place
+now take turns, each in every third frame (`PhantomDamage.cs`).
 
 **The sharper Brawler, Vagrant and Chicane.** When one first appears, its mod makes an empty texture of up to 8192 x 8192 for its
 paint, which Unity fills while the game waits, and then reads the paint over it in the background. The filling is left
@@ -54,6 +55,13 @@ about 17 ms each time and every 4 to 8 seconds in a fast jet. It now waits for 2
 **Errors about far away parts.** In simplified flight, which the game uses for distant aircraft, it writes an error for
 every part whose lift acts too far from the aircraft's middle, at every physics step. The J-36 wrote 193,000 of them (50 MB)
 in one flight. The lift is applied either way, so only the first ten are written now (`PartWarnings.cs`).
+
+**Switched-off sounds.** The game starts the sound of an open airbrake again in every frame in which it isn't playing. On a
+plane whose mod has switched that sound off, as the F-4E's seems to, that wrote 71,938 lines to the log in one match. Such
+a sound is now left alone (`SilentSounds.cs`).
+
+**Lost sound.** When the sound can't be mixed in time, it crackles or stutters. The log now says when that happened, how
+much was lost and the frame rate at that time (`SoundWatch.cs`). It only measures; it changes nothing.
 
 **Quiet while loading.** Loading a mission stops the game for up to about a second at a time, and the sound system then
 repeats its last moment, like in a crash. All sound is off while the loading screen shows and fades back in once the game

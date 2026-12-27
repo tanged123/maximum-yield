@@ -186,8 +186,10 @@ name = "Smooth Frames"
 good = [
     { line = "Scene searches answered from a list" },
     { line = "Undertow's ships prepared while the mission loads", since = "1.24.0" },
+    { line = "The F-4E's undamaged skin is checked in every third frame", since = "1.27.0" },
+    { line = "Sound: buffers of \\d+ samples", since = "1.27.0" },
 ]
-bad = ["still worked out the game's way", "keeps the game's own sums", "Undertow cuts this ship itself"]
+bad = ["still worked out the game's way", "keeps the game's own sums", "Undertow cuts this ship itself", "still write to the log every frame", "still checked in every frame"]
 
 [[plugin]]
 name = "Lean Memory"

@@ -26,7 +26,7 @@ changes in a mod's next version simply keeps its own look. The file is read and 
 - The MiG-29's weapons are wholly our own and take 260 to 2,000 triangles each. Six sheets take about 24 MB of graphics memory.
 - The MiG-29SMT's take 390 to 2,700 triangles each. Five sheets take about 21 MB.
 - The B-52J's take 1,200 to 2,100 triangles each, about 45 MB for 17 sheets. Weapons that share an old model share the new one.
-  The AGM-158, AGM-129, AGM-181 and ADM-160 are stealthy, so they have smooth skins with hardly visible seams. Part of the shade is in the colour, because the mod's paint has no picture of ours for it.
+  The AGM-158, AGM-129, AGM-181 and ADM-160 are stealthy, so they have no rivets, only thin seams, a few flush hatches and light wear. Part of the shade is in the colour, because the mod's paint has no picture of ours for it.
 - The Destrier's large turret takes 6,900 triangles with its guns, up from 1,500, and the small one 3,900, up from 700. Two sheets take
   about 17 MB. The turrets keep the game's ship material, so they still show damage. Its shapes for a distance are the mod's.
 - The MC-260's vehicles keep their own paint. The tracked ones take 4,600 to 9,300 triangles, up from 3,100 to 7,000.

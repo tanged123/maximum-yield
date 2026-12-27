@@ -6,8 +6,8 @@ stay as they are. Checked with version 0.3.6.1.
 
 Shapes and paint are our own work. Size, pivots, moving parts and part names are the pack's, so racks, flight and weight don't
 change. One picture of 2048 x 1024 for each weapon gives 190 to 460 pixels a metre, with panel lines, fasteners and wear in relief.
-How much of that a weapon gets depends on what it is: `cv(stealth=True)` in the scripts gives the AGM-158 and Stratus a smooth skin with
-hardly visible seams, and `age` makes newer weapons cleaner than Cold War ones. No weapon has its name painted on.
+How much of that a weapon gets depends on what it is: `cv(stealth=True)` in the scripts gives the AGM-158 and Stratus a skin without
+rivets, with thin seams, a few flush hatches and light wear, and `age` makes newer weapons cleaner than Cold War ones. No weapon has its name painted on.
 All fifteen take about 105 MB of graphics memory.
 
 ## How it works

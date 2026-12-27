@@ -9,22 +9,25 @@ namespace LeanMemory
     /// <summary>
     /// Marks textures in a bundle as "stream mipmap levels", the box a mod's author can tick in Unity. Only those
     /// that Unity can work out the needed sharpness of: they are shown by ordinary models, and by nothing else.
+    /// Whole songs that would be unpacked into memory are marked to stay compressed there, and be unpacked as they play.
     /// </summary>
     internal static class PackTextures
     {
-        private const int Material = 21, Texture2D = 28, MeshRenderer = 23, SkinnedMeshRenderer = 137, MonoBehaviour = 114, AssetBundle = 142;
-        // Large, and they never point at a texture or material: GameObject, Transform, Mesh, Shader, AnimationClip, AudioClip.
-        private static readonly HashSet<int> Ignored = new HashSet<int> { 1, 4, 43, 48, 74, 83, AssetBundle };
+        private const int Material = 21, Texture2D = 28, MeshRenderer = 23, SkinnedMeshRenderer = 137, MonoBehaviour = 114, AssetBundle = 142, AudioClip = 83;
+        // Large, and they never point at a texture or material: GameObject, Transform, Mesh, Shader, AnimationClip.
+        private static readonly HashSet<int> Ignored = new HashSet<int> { 1, 4, 43, 48, 74, AudioClip, AssetBundle };
         private const int SmallestSide = 512;
+        private const int UnpackWhole = 0, KeepCompressed = 1, Vorbis = 1; // Unity's numbers for a sound's load type and format
+        private const float ShortestSong = 60; // seconds; anything shorter may be an effect, which must start at once
 
         internal struct Result
         {
-            public int Textures;
-            public long Bytes;
+            public int Textures, Songs;
+            public long Bytes, SongBytes;
         }
 
         /// <summary>
-        /// Writes a marked copy of a bundle. Returns 0 textures, and writes nothing, if none qualifies.
+        /// Writes a marked copy of a bundle. Writes nothing if there is nothing to mark.
         /// Textures with a second copy for scripts are left alone.
         /// </summary>
         public static Result Mark(string source, string target)
@@ -34,7 +37,7 @@ namespace LeanMemory
             {
                 foreach (PackFile.Entry entry in pack.Entries)
                     if ((entry.Flags & 4) != 0) MarkIn(new AssetTable(pack, entry), ref result); // 4: holds objects
-                if (result.Textures > 0) pack.WriteTo(target);
+                if (result.Textures + result.Songs > 0) pack.WriteTo(target);
             }
             return result;
         }
@@ -46,6 +49,7 @@ namespace LeanMemory
             foreach (AssetTable.Item item in assets.Items)
             {
                 if (item.Type.ClassId == Material) materials.Add(item.Id);
+                if (item.Type.ClassId == AudioClip) MarkSong(assets, item, ref result);
                 if (item.Type.ClassId != Texture2D) continue;
                 TextureFields texture = TextureFields.Read(assets.Read(item, 512), item.Type.Fields);
                 if (texture.StreamAt > 0 && !texture.Streamed && !texture.Readable && texture.Mips > 1
@@ -98,6 +102,20 @@ namespace LeanMemory
             }
         }
 
+        private static void MarkSong(AssetTable assets, AssetTable.Item item, ref Result result)
+        {
+            byte[] data = assets.Read(item, item.Size);
+            Dictionary<string, int> places = AssetTable.Places(data, item.Type.Fields, "m_Length");
+            if (!places.TryGetValue("m_LoadType", out int loadType) || !places.TryGetValue("m_Length", out int length)
+                || !places.TryGetValue("m_Channels", out int channels) || !places.TryGetValue("m_Frequency", out int frequency)
+                || item.Type.Fields.Last().Name != "m_CompressionFormat") return; // another Unity version
+            float seconds = BitConverter.ToSingle(data, length);
+            if (BitConverter.ToInt32(data, loadType) != UnpackWhole || seconds < ShortestSong || BitConverter.ToInt32(data, data.Length - 4) != Vorbis) return;
+            assets.Pack.Change(item.Offset + loadType, KeepCompressed);
+            result.Songs++;
+            result.SongBytes += (long)(seconds * BitConverter.ToInt32(data, frequency)) * BitConverter.ToInt32(data, channels) * 2;
+        }
+
         /// <summary>The few fields needed from a texture, which stand before its picture.</summary>
         private struct TextureFields
         {
@@ -106,28 +124,20 @@ namespace LeanMemory
             public int Width, Height, Mips;
             public uint Bytes;
 
+            /// <summary>StreamAt is 0 if this Unity version has no such field.</summary>
             public static TextureFields Read(byte[] data, List<AssetTable.Field> fields)
             {
                 var texture = new TextureFields();
-                int at = 0;
-                foreach (AssetTable.Field field in fields)
-                {
-                    switch (field.Name)
-                    {
-                        case "m_Width": texture.Width = BitConverter.ToInt32(data, at); break;
-                        case "m_Height": texture.Height = BitConverter.ToInt32(data, at); break;
-                        case "m_CompleteImageSize": texture.Bytes = BitConverter.ToUInt32(data, at); break;
-                        case "m_MipCount": texture.Mips = BitConverter.ToInt32(data, at); break;
-                        case "m_IsReadable": texture.Readable = data[at] != 0; break;
-                        case "m_StreamingMipmaps":
-                            texture.StreamAt = at;
-                            texture.Streamed = data[at] != 0;
-                            return texture;
-                    }
-                    at += field.IsText ? 4 + BitConverter.ToInt32(data, at) : field.Size;
-                    if (field.IsText || field.Aligned) at = (at + 3) & ~3;
-                }
-                return texture; // StreamAt 0: this Unity version has no such field
+                Dictionary<string, int> places = AssetTable.Places(data, fields, "m_StreamingMipmaps");
+                if (!places.TryGetValue("m_StreamingMipmaps", out int streamAt)) return texture;
+                texture.StreamAt = streamAt;
+                texture.Streamed = data[streamAt] != 0;
+                texture.Width = BitConverter.ToInt32(data, places["m_Width"]);
+                texture.Height = BitConverter.ToInt32(data, places["m_Height"]);
+                texture.Bytes = BitConverter.ToUInt32(data, places["m_CompleteImageSize"]);
+                texture.Mips = BitConverter.ToInt32(data, places["m_MipCount"]);
+                texture.Readable = data[places["m_IsReadable"]] != 0;
+                return texture;
             }
         }
     }
@@ -200,6 +210,21 @@ namespace LeanMemory
         }
 
         public byte[] Read(Item item, int most) => Pack.Read(item.Offset, Math.Min(most, item.Size));
+
+        /// <summary>Where an object's fields start in its data, up to and including the one named last.</summary>
+        public static Dictionary<string, int> Places(byte[] data, List<Field> fields, string last)
+        {
+            var places = new Dictionary<string, int>();
+            int at = 0;
+            foreach (Field field in fields)
+            {
+                places[field.Name] = at;
+                if (field.Name == last) break;
+                at += field.IsText ? 4 + BitConverter.ToInt32(data, at) : field.Size;
+                if (field.IsText || field.Aligned) at = (at + 3) & ~3;
+            }
+            return places;
+        }
 
         private static Kind ReadKind(BinaryReader reader)
         {

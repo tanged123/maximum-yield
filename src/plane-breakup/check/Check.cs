@@ -7,6 +7,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
+using MaximumYield.Shared;
 using PlaneBreakup;
 using UnityEngine;
 
@@ -32,6 +33,7 @@ internal static class Check
         Openings();
         TheMod(arguments[0]);
         Fragments();
+        Ahead();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -80,6 +82,27 @@ internal static class Check
                 if (Vector3.Dot(across, piece.Normals[faces[i]]) >= 0) right += across.magnitude; else wrong += across.magnitude;
             }
         return right > 20 * wrong;
+    }
+
+    /// <summary>The work that is done while a mission loads, so that the first Su-35S doesn't hold up the game.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Ahead()
+    {
+        // Steps that count as 5 ms each, the third of which has to wait for something.
+        double now = 0;
+        var done = new List<int>();
+        IEnumerator<bool> work = Enumerable.Range(0, 6).Select(i =>
+        {
+            now += 5;
+            done.Add(i);
+            return i != 2;
+        }).GetEnumerator();
+        var frames = new List<int>();
+        while (MissionLoading.Run(work, () => now)) frames.Add(done.Count);
+        That(frames.SequenceEqual(new[] { 3, 6 }) && done.Count == 6, "the loading screen's work stops after its share of a frame, waits when it has to, and is done once");
+        MethodInfo state = AccessTools.Method(typeof(GameManager), nameof(GameManager.SetGameState));
+        That(state != null && state.GetParameters().Single().Name == "gameState" && AccessTools.Method(typeof(MissionLoading), "AfterStateSet").GetParameters().Single().Name == "gameState", "the game still says when a mission starts to load");
+        That(MissionLoading.Compile(typeof(Wreck).Assembly).Count() > 20, "every method of the plugin can be compiled ahead");
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

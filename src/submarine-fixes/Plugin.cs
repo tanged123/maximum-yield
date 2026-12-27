@@ -15,7 +15,7 @@ namespace SubmarineFixes;
 /// add after it, and <see cref="Hunters"/> teaches computer-flown aircraft to use them.
 /// <see cref="Donors"/> has the pack copy the game's own weapons and not those of other mods.
 /// </summary>
-[BepInPlugin("tanged123.submarinefixes", "Submarine Fixes", "1.3.0")]
+[BepInPlugin("tanged123.submarinefixes", "Submarine Fixes", "1.3.1")]
 [BepInDependency(ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

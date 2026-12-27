@@ -16,7 +16,10 @@ files stay as their author made them.
 that are worn are loaded: 50 MB of graphics memory each, and 18 MB for relief and gloss. The places on the paint sheet are the mod's, so
 liveries made by others still fit.
 
-`Shapes.cs` swaps the meshes when the aircraft appears. The mod finds each part's centre of weight and lift from the average of its
+A picture is unpacked in the background straight into the texture's own memory (`../shared/PackedPicture.cs`), so that a B-52J doesn't
+stall the game when it first appears. The mod's paint shows until then.
+
+`Shapes.cs` swaps the meshes when the aircraft appears. They are made while the first mission loads (`../shared/MissionLoading.cs`). The mod finds each part's centre of weight and lift from the average of its
 mesh's points, and our meshes have more of them. So while the mod measures a part, the part has its old mesh, and the aircraft flies as
 before. If a new version of the mod no longer measures in the same places, or its meshes don't match, the mod's own shapes stay.
 

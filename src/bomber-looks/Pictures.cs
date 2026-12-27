@@ -1,29 +1,33 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
-using System.Threading.Tasks;
+using MaximumYield.Shared;
 using UnityEngine;
 
 namespace BomberLooks;
 
 /// <summary>
-/// Our pictures. Each is unpacked in the background when an aircraft first wants it, handed to the graphics card one a frame,
-/// and then kept for as long as the game runs.
+/// Our pictures. Each is unpacked in the background when an aircraft first wants it (<see cref="PackedPicture"/>), handed to the
+/// graphics card in a frame of its own, and then kept for as long as the game runs.
 /// </summary>
 internal static class Pictures
 {
-    private static readonly Dictionary<string, Picture> pictures = new Dictionary<string, Picture>();
+    private static readonly Dictionary<string, PackedPicture> pictures = new Dictionary<string, PackedPicture>();
     private static readonly List<(object owner, Action wish)> waiting = new List<(object, Action)>();
     private static Loader loader;
+    private static readonly Stopwatch clock = new Stopwatch();
+    private static double longest;
     private static bool stopped;
 
     /// <summary>The picture, or null while it isn't there yet.</summary>
-    internal static Texture2D Get(string file) => pictures.TryGetValue(file, out Picture picture) ? picture.Texture : null;
+    internal static Texture2D Get(string file) => pictures.TryGetValue(file, out PackedPicture picture) ? picture.Texture : null;
 
     /// <summary>Asks for a picture and says whether it is there.</summary>
     internal static bool Ready(string file, bool linear)
     {
-        if (!pictures.TryGetValue(file, out Picture picture)) pictures.Add(file, picture = new Picture(file, linear));
+        if (!pictures.TryGetValue(file, out PackedPicture picture)) pictures.Add(file, picture = new PackedPicture(Path.Combine(Plugin.Folder, file), "Bomber Looks " + file, linear));
         return picture.Texture != null;
     }
 
@@ -44,8 +48,17 @@ internal static class Pictures
         {
             if (pictures.Values.Any(p => p.Texture == null))
             {
-                pictures.Values.FirstOrDefault(p => p.Texture == null && p.Unpacked)?.Upload();
+                PackedPicture next = pictures.Values.FirstOrDefault(p => p.Waiting);
+                if (next == null) return true;
+                clock.Restart();
+                next.Step();
+                longest = Math.Max(longest, clock.Elapsed.TotalMilliseconds);
                 return true;
+            }
+            if (longest > 0)
+            {
+                Plugin.Log.LogInfo($"pictures: {pictures.Count} on the graphics card, the new ones held up a frame for at most {longest:F1} ms");
+                longest = 0;
             }
             (object owner, Action wish)[] ready = waiting.ToArray();
             waiting.Clear();
@@ -58,30 +71,6 @@ internal static class Pictures
             waiting.Clear();
             Plugin.Report("Pictures", problem);
             return false;
-        }
-    }
-
-    private sealed class Picture
-    {
-        private readonly string file;
-        private readonly bool linear;
-        private Task<byte[]> unpacking;
-
-        internal Texture2D Texture;
-
-        internal Picture(string file, bool linear)
-        {
-            this.file = file;
-            this.linear = linear;
-            unpacking = Task.Run(() => Data.Unpack(file));
-        }
-
-        internal bool Unpacked => unpacking != null && unpacking.IsCompleted;
-
-        internal void Upload()
-        {
-            Texture = Data.Texture(unpacking.GetAwaiter().GetResult(), "Bomber Looks " + file, linear);
-            unpacking = null;
         }
     }
 

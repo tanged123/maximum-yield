@@ -68,7 +68,7 @@ internal static class Crews
         if (command == null || think == null || target == null || threat == null || fire == null || bomb == null) return "other crew methods";
 
         harmony.Patch(command, postfix: Patch(nameof(AfterCommand)));
-        harmony.Patch(think, prefix: Patch(nameof(BeforeThink)), finalizer: Patch(nameof(AfterThink)));
+        harmony.Patch(think, prefix: Patch(nameof(BeforeThink)), postfix: Patch(nameof(WriteReport)), finalizer: Patch(nameof(AfterThink)));
         harmony.Patch(target, prefix: Patch(nameof(ChooseMissileTarget)));
         harmony.Patch(threat, postfix: Patch(nameof(AfterThreat)));
         harmony.Patch(fire, postfix: Patch(nameof(AfterFire)));
@@ -85,6 +85,7 @@ internal static class Crews
     {
         if (__instance.GetComponent<Ears>() == null) __instance.gameObject.AddComponent<Ears>();
         if (__instance.GetComponent<DamageControl>() == null) __instance.gameObject.AddComponent<DamageControl>();
+        if (__instance.GetComponent<Report>() == null) __instance.gameObject.AddComponent<Report>();
     }
 
     // ---- Leaks -------------------------------------------------------------------------------------------------------
@@ -197,6 +198,14 @@ internal static class Crews
         if (!__result) return;
         float distance = Vector3.Distance(__instance.transform.position, target.transform.position) / 1000f;
         Plugin.Log?.LogInfo($"{Name(__instance)} fires a {(wantTube ? "torpedo" : "missile")} at {target.unitName}, {distance:0.0} km away");
+    }
+
+    private static void WriteReport(MonoBehaviour __instance)
+    {
+        if (!__instance.TryGetComponent(out Report report) || !report.IsDue(Time.time) || !__instance.TryGetComponent(out Aircraft aircraft)) return;
+        float depth = (float)deckDepth.Invoke(boatField.GetValue(__instance), null);
+        float ship = Report.NearestShip((FactionHQ)sideField.GetValue(__instance), __instance.transform.position);
+        Plugin.Log?.LogInfo(Report.Line(Name(__instance), stateGetter.Invoke(__instance, null).ToString(), depth, aircraft.speed, ship));
     }
 
     private static string Name(MonoBehaviour crew) => crew.TryGetComponent(out Unit boat) ? boat.UniqueName : crew.name;

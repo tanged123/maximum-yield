@@ -41,7 +41,7 @@ internal static class Check
     {
         Plugin.Configure(true, true);
         Patches.Install(new Harmony("check"));
-        foreach (string type in new[] { "Tower", "TaxiRoute" })
+        foreach (string type in new[] { "Tower", "TaxiRoute", "HangarExit" })
             RuntimeHelpers.RunClassConstructor(typeof(Plugin).Assembly.GetType("GroundTraffic." + type).TypeHandle);
         That(true, "every method and field of the game that the plugin uses is there");
 
@@ -89,10 +89,24 @@ internal static class Check
         That(!GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }), "a pilot carries on after a scrape");
         That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 60f, hitPoints = 40f }), "but not with a badly damaged hull");
         That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 5f, hitPoints = 95f, detached = true }), "or a hull in pieces");
-        That(GivesUp(new UnitPart.OnApplyDamage { pierceDamage = 5f, hitPoints = 95f }), "or after a hit by a weapon");
+        That(GivesUp(new UnitPart.OnApplyDamage { pierceDamage = 20f, hitPoints = 80f }), "or after a hit by a weapon");
+        That(!GivesUp(new UnitPart.OnApplyDamage { blastDamage = 0.2f, hitPoints = 99.8f }), "a shell that fell far away doesn't count");
         That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }, 30f), "or after a bump at speed");
         Plugin.Configure(false, true);
         That(GivesUp(new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }), "switched off, the game's rule is back");
+        Plugin.Configure(true, true);
+
+        foreach (Type state in new[] { typeof(AIPilotTakeoffState), typeof(AIHeloTakeoffState) })
+        {
+            That(!Accepts(state, new UnitPart.OnApplyDamage { impactDamage = 5f, hitPoints = 40f }), $"{state.Name}: a badly damaged hull is given up");
+            That(Accepts(state, new UnitPart.OnApplyDamage { impactDamage = 20f, hitPoints = 80f }), "a touch of the tail isn't");
+            That(!Accepts(state, new UnitPart.OnApplyDamage { impactDamage = 5f, hitPoints = 95f, detached = true }), "a hull in pieces is");
+        }
+        That(Clock(20f, 10f) == 2.5f, "the clock of a helicopter pilot waits while the rotor speeds up");
+        That(Clock(20f, 95f) == 20f, "and runs once it has its speed");
+        That(Clock(1f, 10f) == 1f, "the first two seconds are left alone");
+        Plugin.Configure(false, true);
+        That(Clock(20f, 10f) == 20f, "switched off, the clock is the game's");
         Plugin.Configure(true, true);
 
         That(Plugin.Directs(airfield) && !Plugin.Directs(deck), "other mods learn that airfields are directed, and ships are not");
@@ -111,6 +125,30 @@ internal static class Check
         Set(state, "mainPart", New<AeroPart>());
         AccessTools.Method(typeof(AIPilotTaxiState), "Taxi_OnTakeDamage").Invoke(state, new object[] { damage });
         return (bool)AccessTools.Field(typeof(AIPilotTaxiState), "disembarking").GetValue(state);
+    }
+
+    /// <summary>Whether the pilot of an aircraft that takes off carries on after this damage. Asks the patch that decides.</summary>
+    private static bool Accepts(Type state, UnitPart.OnApplyDamage damage)
+    {
+        var aircraft = New<Aircraft>();
+        aircraft.speed = 65f;
+        if (state == typeof(AIPilotTakeoffState))
+            return !(bool)AccessTools.Method(typeof(Patches), "BeforeTakeoffDamage").Invoke(null, new object[] { damage, aircraft });
+        var pilot = New<Pilot>();
+        pilot.flightInfo = new Pilot.FlightInfo();
+        return !(bool)AccessTools.Method(typeof(Patches), "BeforeHelicopterDamage").Invoke(null, new object[] { damage, aircraft, pilot });
+    }
+
+    /// <summary>What a helicopter pilot's clock shows after the patch, with the rotor at this percentage of its top speed.</summary>
+    private static float Clock(float clock, float rotor)
+    {
+        var shaft = New<RotorShaft>();
+        Set(shaft, "angularSpeed", rotor / 9.55414f);
+        var pilot = New<Pilot>();
+        pilot.flightInfo = new Pilot.FlightInfo();
+        var arguments = new object[] { pilot, shaft, 100f, clock };
+        AccessTools.Method(typeof(Patches), "BeforeHelicopterTakeoff").Invoke(null, arguments);
+        return (float)arguments[3];
     }
 
     private static void SetMode(Aircraft lander, string mode)

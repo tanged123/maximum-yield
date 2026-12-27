@@ -24,6 +24,9 @@ the mod does everything else as before: moving parts, damage, liveries and cockp
 the same. The P-5's and YAL-1's paint has new places on the sheet. For that reason the P-5's cockpit has a sheet of its own, and
 the YAL-1's badges are placed by `Charts.cs`.
 
+The aircraft's pictures are read while the game starts. The mod would read those of damaged aircraft at the first hit, in the middle of a
+fight, so the plugin reads all four while the first mission loads (`../shared/MissionLoading.cs`). They take 39 MB on the graphics card.
+
 Pictures are compressed for the graphics card (BC7, relief BC5, gloss BC3) and leave the main memory after the upload. An
 aircraft changes completely or not at all. If a file is missing or a new version of the mod doesn't fit, `BepInEx/LogOutput.log`
 says so and the mod's own looks stay.

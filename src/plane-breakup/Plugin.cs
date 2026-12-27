@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
+using MaximumYield.Shared;
 
 namespace PlaneBreakup;
 
 /// <summary>Modded aircraft that come apart like the game's own. The mods' files are not touched, and neither is what an aircraft withstands.</summary>
-[BepInPlugin(Guid, "Plane Breakup", "1.0.1")]
+[BepInPlugin(Guid, "Plane Breakup", "1.0.2")]
 [BepInDependency(Flanker.Mod, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -23,6 +24,7 @@ public sealed class Plugin : BaseUnityPlugin
         bool debris = Config.Bind("Breakup", "Debris", true, "Modded aircraft without any debris throw the game's own when a part breaks off. Takes effect at the next start.").Value;
         var harmony = new Harmony(Guid);
         if (flanker) Try("Su-35S", () => Flanker.Patch(harmony));
+        if (Flanker.Found) MissionLoading.Prepare(harmony, Flanker.Steps(), line => Log.LogInfo("Su-35S " + line), problem => Log.LogWarning($"Su-35S couldn't be prepared, the first one takes longer: {problem}"));
         if (debris) harmony.PatchAll(typeof(Debris));
     }
 

@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
-using System.Threading.Tasks;
 using HarmonyLib;
+using MaximumYield.Shared;
 using UnityEngine;
 
 namespace B52Looks;
@@ -23,9 +25,11 @@ internal static class Paint
     /// <summary>Part of the names of both skin materials, B52_Skin and B52_B52_Skin.</summary>
     private const string Skin = "B52_Skin", Relief = "relief.bin", Gloss = "gloss.bin";
 
-    private static readonly Dictionary<string, Picture> pictures = new Dictionary<string, Picture>();
+    private static readonly Dictionary<string, PackedPicture> pictures = new Dictionary<string, PackedPicture>();
     private static readonly List<(LiveryBehaviour wearer, LiveryData livery)> waiting = new List<(LiveryBehaviour, LiveryData)>();
+    private static readonly Stopwatch clock = new Stopwatch();
     private static Loader loader;
+    private static double longest;
     private static bool stopped;
 
     /// <summary>
@@ -61,7 +65,7 @@ internal static class Paint
         if (stopped || livery == null || ___aircraft == null || !Files.TryGetValue(livery.name, out string file)) return;
         try
         {
-            if (pictures.TryGetValue(file, out Picture picture) && picture.Texture != null && livery.Texture == picture.Texture) Dress(___aircraft);
+            if (pictures.TryGetValue(file, out PackedPicture picture) && picture.Texture != null && livery.Texture == picture.Texture) Dress(___aircraft);
         }
         catch (Exception problem)
         {
@@ -97,7 +101,7 @@ internal static class Paint
 
     private static bool Ready(string file, bool linear)
     {
-        if (!pictures.TryGetValue(file, out Picture picture)) pictures.Add(file, picture = new Picture(file, linear));
+        if (!pictures.TryGetValue(file, out PackedPicture picture)) pictures.Add(file, picture = new PackedPicture(Path.Combine(Data.Folder, file), "B52 Looks " + file, linear));
         return picture.Texture != null;
     }
 
@@ -108,18 +112,25 @@ internal static class Paint
         Plugin.Report("paint", problem);
     }
 
-    /// <summary>Called every frame while a picture is on its way. Hands one picture a frame to the graphics card; returns false when nothing is left to do.</summary>
+    /// <summary>Called every frame while a picture is on its way. Does one step of one picture a frame; returns false when nothing is left to do.</summary>
     internal static bool Continue()
     {
         if (stopped) return false;
         try
         {
-            Picture next = pictures.Values.FirstOrDefault(p => p.Texture == null);
-            if (next != null)
+            if (pictures.Values.Any(p => p.Texture == null))
             {
-                Picture done = pictures.Values.FirstOrDefault(p => p.Texture == null && p.Unpacked);
-                done?.Upload();
+                PackedPicture next = pictures.Values.FirstOrDefault(p => p.Waiting);
+                if (next == null) return true;
+                clock.Restart();
+                next.Step();
+                longest = Math.Max(longest, clock.Elapsed.TotalMilliseconds);
                 return true;
+            }
+            if (longest > 0)
+            {
+                Plugin.Log.LogInfo($"B-52J pictures: {pictures.Count} on the graphics card, the new ones held up a frame for at most {longest:F1} ms");
+                longest = 0;
             }
             foreach ((LiveryBehaviour wearer, LiveryData livery) in waiting.ToArray())
                 if (wearer != null && livery != null) SetLivery(wearer, livery);
@@ -135,31 +146,6 @@ internal static class Paint
 
     private static readonly Action<LiveryBehaviour, LiveryData> SetLivery =
         AccessTools.MethodDelegate<Action<LiveryBehaviour, LiveryData>>(AccessTools.DeclaredMethod(typeof(LiveryBehaviour), "SetLivery"));
-
-    /// <summary>One picture: unpacked in the background, then kept for as long as the game runs.</summary>
-    private sealed class Picture
-    {
-        private readonly string file;
-        private readonly bool linear;
-        private Task<byte[]> unpacking;
-
-        internal Texture2D Texture;
-
-        internal Picture(string file, bool linear)
-        {
-            this.file = file;
-            this.linear = linear;
-            unpacking = Task.Run(() => Data.Unpack(file));
-        }
-
-        internal bool Unpacked => unpacking != null && unpacking.IsCompleted;
-
-        internal void Upload()
-        {
-            Texture = Data.Texture(unpacking.GetAwaiter().GetResult(), "B52 Looks " + file, linear);
-            unpacking = null;
-        }
-    }
 
     private sealed class Loader : MonoBehaviour
     {

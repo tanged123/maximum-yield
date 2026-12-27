@@ -6,7 +6,7 @@ mkdir "$work/lib"
 cp "$game"/BepInEx/core/*.dll "$work"
 cp -r "$here/../"*.cs "$here/../"*.csproj "$work"
 cp -r "${2:-$here/../data}" "$work/data"
-dotnet build "$work/Su25Fixes.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"
+dotnet build "$work/Su25Fixes.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/" "-p:Shared=$here/../../shared/"
 cp "$work/out/Su25Fixes.dll" "$work/data/poses.bin" "$work"
 cd "$work"
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe

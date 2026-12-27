@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using UnityEngine;
 
 namespace Su25Fixes;
@@ -13,22 +12,15 @@ internal static class Shapes
 
     private static readonly string[] Covers = { "Ladder", "LadderExtract", "Step" };
 
-    private static Task<byte[]> unpacking;
-    private static (Data.Model model, Mesh mesh)[] all;
+    private static Data.Stock stock;
 
     /// <summary>What model/cut.py wrote: whole shapes that go into the mod's own parts, and the pieces for Breakup.</summary>
-    internal static (Data.Model model, Mesh mesh)[] All
-    {
-        get
-        {
-            all ??= Data.ReadModels(unpacking.GetAwaiter().GetResult()).Select(model => (model, model.Build())).ToArray();
-            unpacking = null;
-            return all;
-        }
-    }
+    internal static List<(Data.Model model, Mesh mesh)> All => stock.All;
 
-    /// <summary>Unpacks in the background from the start, so the first Su-25 doesn't wait for it.</summary>
-    internal static void Prepare() => unpacking = Task.Run(() => Data.Unpack("hull.bin"));
+    /// <summary>Reads in the background from the start, so the first Su-25 doesn't wait for it.</summary>
+    internal static void Prepare() => stock = new Data.Stock("hull.bin");
+
+    internal static IEnumerable<bool> Steps() => stock.Steps();
 
     internal static string Change(Aircraft aircraft)
     {

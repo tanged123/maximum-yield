@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading.Tasks;
 using HarmonyLib;
 using UnityEngine;
 
@@ -16,8 +15,7 @@ internal sealed class GearView : MonoBehaviour
 {
     private const string Old = "Su25GearVisuals", PaintFile = "gear_paint.bin", GlossFile = "gear_gloss.bin";
 
-    private static Task<byte[]> unpacking;
-    private static List<(Data.Model model, Mesh mesh)> shapes;
+    private static Data.Stock stock;
     private static Material paint;
     private static Picture colour, gloss;
 
@@ -41,7 +39,15 @@ internal sealed class GearView : MonoBehaviour
     private float folded;
     private bool still, placed;
 
-    internal static void Prepare() => unpacking = Task.Run(() => Data.Unpack("gear.bin"));
+    internal static void Prepare() => stock = new Data.Stock("gear.bin");
+
+    /// <summary>What the first aircraft would wait for, in steps for the loading screen.</summary>
+    internal static IEnumerable<bool> Steps()
+    {
+        foreach (bool ready in stock.Steps()) yield return ready;
+        Load();
+        yield return true;
+    }
 
     internal static string Attach(Aircraft aircraft)
     {
@@ -56,7 +62,7 @@ internal sealed class GearView : MonoBehaviour
         view.aircraft = aircraft;
         view.legs = new[] { new Leg { Contact = "gear_F_sprung" }, new Leg { Contact = "gear_L_sprung" }, new Leg { Contact = "gear_R_sprung" } };
         Transform nose = Holder(aircraft, "nose", false), left = Holder(aircraft, "left", false), right = Holder(aircraft, "right", true);
-        foreach ((Data.Model model, Mesh mesh) in shapes)
+        foreach ((Data.Model model, Mesh mesh) in stock.All)
         {
             // Names end in the side: N for the nose, L and R for one side, B for both.
             char side = model.Name[model.Name.Length - 1];
@@ -85,8 +91,7 @@ internal sealed class GearView : MonoBehaviour
 
     private static void Load()
     {
-        if (shapes != null) return;
-        byte[] data = unpacking.GetAwaiter().GetResult();
+        if (paint != null) return;
         using (var reader = new BinaryReader(new MemoryStream(Data.Unpack("keys.bin"))))
         {
             var keys = new Quaternion[reader.ReadInt32()];
@@ -97,8 +102,6 @@ internal sealed class GearView : MonoBehaviour
         paint = new Material(shader) { name = "Su-25 Fixes landing gear", enableInstancing = true };
         paint.SetColor("_BaseColor", new Color(.35f, .36f, .37f));        // until the pictures are there
         paint.SetFloat("_Smoothness", .35f);
-        shapes = Data.ReadModels(data).Select(model => (model, model.Build())).ToList();
-        unpacking = null;
         colour = new Picture(PaintFile, false);
         gloss = new Picture(GlossFile, true);
         Loader.Start(Continue);

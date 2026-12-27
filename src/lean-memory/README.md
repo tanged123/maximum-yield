@@ -11,6 +11,7 @@ without removing anything. Each part has a switch in `BepInEx/config/tanged123.l
 | Stream Pack Textures | Unity can load a texture only as sharp as the cameras can show it, but only if its author ticked a box, and hardly any mod does. This ticks it for every Blueprinter pack, new ones included. | 4 GB, measured |
 | Lighter F-4E | The F-4E Phantom II unpacks its text models, pictures and voice clips from its DLL on every start. See below. | about 1 GB |
 | Keep Su-34 Pictures | The Su-34 unpacks and compresses its paint on every start, and each further paint scheme in flight. See below. | none; it saves time |
+| Smaller HD Relief Maps | The four HD aircraft of Cosmetic Enhancement load a relief map of 8192 x 8192 each. This loads them at half that width and height. See below. | 0.25 GB, calculated, mostly graphics memory |
 
 The first start compresses the pictures and keeps them in `BepInEx/cache/LeanMemory`, so it takes longer. Later
 starts read those files. The folder can be deleted at any time; a changed picture gets a new file by itself.
@@ -26,6 +27,9 @@ Before Blueprinter loads its packs, `PackTextures` marks their textures in Bluep
 one byte per texture, and only for textures of 512 x 512 and up that ordinary models wear and nothing else shows.
 The game's paint schemes count as worn. Particles, icons, decals and menus keep theirs at full size, as do
 textures that scripts may read. It took 5.5 seconds for all 31 packs; later only new or changed ones are looked at.
+
+Since 1.10.0 it also marks songs of a minute and more that a pack would unpack into memory whole, so that they stay
+compressed and are unpacked while they play: a sixth of the memory, with the same sound. Six takeoff songs held 137 MB.
 
 In the game, a texture loads at a quarter of its width and height and gets sharper when a camera comes close.
 Unseen ones are dropped to that size again when the room for them is full. The room follows what is in view: Unity's own
@@ -72,3 +76,10 @@ Version 2.0.0 of that mod carries its pictures as JPEG and PNG. The game unpacks
 paint scheme of 4096 x 4096 again the first time a Su-34 flies in it: 475 ms in which nothing moves, measured in an RTS match.
 `FinishedPictures.cs` keeps the finished pictures in `BepInEx/cache/LeanMemory/su34-<version>`, byte for byte what the mod
 makes, and reads those from the second time on (11 MB for a paint scheme). They look and weigh the same as before.
+
+## The HD aircraft's relief maps
+
+VortexHD, ChicaneHD, BrawlerHD and VagrantHD skip the largest level of their 8192 pictures on graphics cards with under 6 GB.
+`ReliefMaps.cs` makes them do that for relief maps on every card: 21 MB instead of 85 each. Paint and metal maps are loaded as
+before. Drawn outside the game as if from one to two metres away, the Brawler's nose and hull hardly differ: 99% of the pixels
+by less than 7 of 255 steps. Rivets and panel lines stay. The setting undoes it at the next start.

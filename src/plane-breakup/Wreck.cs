@@ -9,6 +9,7 @@ namespace PlaneBreakup;
 internal sealed class Wreck
 {
     private static Material torn;
+    private static Texture2D metal, gloss, flat;
 
     private readonly (Pieces.Piece piece, Mesh mesh)[] cut;
     private readonly Dictionary<string, UnitPart> parts;
@@ -71,13 +72,22 @@ internal sealed class Wreck
         if (torn != null) return torn;
         torn = new Material(like) { name = "Plane Breakup torn metal" };
         foreach (string picture in torn.GetTexturePropertyNames()) torn.SetTexture(picture, null);
-        Texture2D metal = Pieces.Picture(Pieces.Unpack("torn.bin"), torn.name);
+        LoadPictures();
         torn.SetTexture("_BaseMap", metal);
         torn.SetTexture("_MainTex", metal);
-        torn.SetTexture("_MetallicGlossMap", Single(new Color32(40, 0, 0, 60)));
-        torn.SetTexture("_BumpMap", Single(new Color32(128, 128, 255, 255)));
+        torn.SetTexture("_MetallicGlossMap", gloss);
+        torn.SetTexture("_BumpMap", flat);
         torn.SetColor("_BaseColor", Color.white);
         return torn;
+    }
+
+    /// <summary>The torn metal's pictures. Loaded while the mission loads, or when the first part comes off.</summary>
+    internal static void LoadPictures()
+    {
+        if (metal != null) return;
+        metal = Pieces.Picture(Pieces.Unpack("torn.bin"), "Plane Breakup torn metal");
+        gloss = Single(new Color32(40, 0, 0, 60));
+        flat = Single(new Color32(128, 128, 255, 255));
     }
 
     private static Texture2D Single(Color32 colour)

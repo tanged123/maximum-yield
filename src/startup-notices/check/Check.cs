@@ -96,7 +96,11 @@ internal static class Check
         That(HdExteriors.MakeWait(Harmony, exterior), name + ": can be made to wait");
         Type skins = exterior.GetType("Skins", true);
         FieldInfo frames = skins.GetField("wait", AccessTools.all);
-        if (frames == null) return;
+        if (frames == null)
+        {
+            CheckEarlyModels(exterior);
+            return;
+        }
         FieldInfo aircraft = AccessTools.Field(AccessTools.TypeByName("Encyclopedia"), "Lookup");
         MethodInfo step = skins.GetMethod("Step", AccessTools.all);
         int start = (int)frames.GetValue(null);
@@ -106,6 +110,43 @@ internal static class Check
         aircraft.SetValue(null, Activator.CreateInstance(aircraft.FieldType));
         step.Invoke(null, null);
         That((int)frames.GetValue(null) == start - 1, name + ": starts when they are loaded");
+    }
+
+    // Unity's meshes don't work here, so the mod's reader is replaced by one that only notes the name.
+    private static void CheckEarlyModels(Assembly exterior)
+    {
+        string folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        Directory.CreateDirectory(folder);
+        foreach (string file in new[] { "cap.chm", "m_nose.mrc", "parts.txt" }) File.WriteAllText(Path.Combine(folder, file), "");
+        Type plugin = exterior.GetType("ChicaneHD", true);
+        FieldInfo on = plugin.GetField("on", AccessTools.all), early = plugin.GetField("preload", AccessTools.all);
+        on.SetValue(null, true);
+        early.SetValue(null, false);
+        That(!HdExteriors.ReadModelsEarly(Harmony, exterior, folder), "ChicaneHD: left alone when its LoadEarly is off");
+        early.SetValue(null, true);
+        Harmony.Patch(exterior.GetType("Files", true).GetMethod("Get", AccessTools.all), prefix: new HarmonyMethod(typeof(Check), nameof(NoteModel)));
+        That(HdExteriors.ReadModelsEarly(Harmony, exterior, folder) && HdExteriors.ModelsLeft == 2, "ChicaneHD: both kinds of model are listed, nothing else");
+        Directory.Delete(folder, true);
+
+        FieldInfo aircraft = AccessTools.Field(AccessTools.TypeByName("Encyclopedia"), "Lookup");
+        MethodInfo next = AccessTools.Method(typeof(HdExteriors), "ReadNextModel");
+        aircraft.SetValue(null, null);
+        next.Invoke(null, null);
+        That(ModelsRead.Count == 0, "ChicaneHD: no model is read before the aircraft are loaded");
+        aircraft.SetValue(null, Activator.CreateInstance(aircraft.FieldType));
+        next.Invoke(null, null);
+        That(ModelsRead.Count == 1, "ChicaneHD: one model a frame");
+        next.Invoke(null, null);
+        next.Invoke(null, null);
+        That(ModelsRead.OrderBy(m => m, StringComparer.Ordinal).SequenceEqual(new[] { "cap", "m_nose" }), "ChicaneHD: every model is read once");
+    }
+
+    private static readonly List<string> ModelsRead = new List<string>();
+
+    private static bool NoteModel(string name)
+    {
+        ModelsRead.Add(name);
+        return false;
     }
 
     private static void CheckFlood()

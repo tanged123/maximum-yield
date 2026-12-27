@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using BepInEx;
 using BepInEx.Configuration;
@@ -25,19 +26,31 @@ public sealed class Plugin : BaseUnityPlugin
         Reactions = Config.Bind("Radio", "Reactions In Every Mission", Amount.Normal,
             "How much pilots and crews talk about the battle, in every mission. Low leaves out most of the background talk. From the next mission on.");
         Volume = Config.Bind("Radio", "Volume", 0.9f, new ConfigDescription("How loud they are.", new AcceptableValueRange<float>(0f, 1f)));
-        Speech.ReadPacks(Path.Combine(Path.GetDirectoryName(Info.Location), "packs"));
-        var harmony = new Harmony(Info.Metadata.GUID);
-        Events.Install(harmony);
-        Battlefield.BattleWatch.Install(harmony);
+        try
+        {
+            Speech.ReadPacks(Path.Combine(Path.GetDirectoryName(Info.Location), "packs"));
+            var harmony = new Harmony(Info.Metadata.GUID);
+            Events.Install(harmony);
+            Battlefield.BattleWatch.Install(harmony);
+        }
+        catch (Exception e) { Log.LogError($"No voices, the game goes on without them: {e}"); }
     }
 
-    private void Start() => Battlefield.RtsWatch.Install();
+    private void Start()
+    {
+        try { Battlefield.RtsWatch.Install(); }
+        catch (Exception e) { Log.LogError($"Nobody answers orders in the RTS mode: {e}"); }
+    }
 
     private void Update()
     {
-        Speech.Update(this);
-        Events.Update();
-        Battlefield.BattleWatch.Update();
+        try
+        {
+            Speech.Update(this);
+            Events.Update();
+        }
+        catch (Exception e) { Speech.GiveUp(e); }
+        Battlefield.Tell.Guard(Battlefield.BattleWatch.Update); // on its own: a story goes on without the reactions
     }
 }
 

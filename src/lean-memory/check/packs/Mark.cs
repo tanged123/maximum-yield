@@ -10,7 +10,7 @@ internal static class Program
         foreach (string pack in Directory.GetFiles(args[0], "*.lz4.bundle"))
         {
             PackTextures.Result result = PackTextures.Mark(pack, Path.Combine(args[1], Path.GetFileName(pack)));
-            Console.WriteLine($"{Path.GetFileName(pack)}: {result.Textures} textures, {result.Bytes >> 20} MB");
+            Console.WriteLine($"{Path.GetFileName(pack)}: {result.Textures} textures, {result.Bytes >> 20} MB; {result.Songs} songs, {result.SongBytes >> 20} MB");
         }
     }
 }

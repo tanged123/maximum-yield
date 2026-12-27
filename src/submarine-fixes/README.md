@@ -39,7 +39,8 @@ nuke=info_nuclearBomb1_strategic`.
 - Write a loadout with one weapon per station. The standard one can hold nuclear missiles.
 - Stay further than 28 km from bases that should survive, or give it torpedoes only: crews fire missiles at that range.
 - The log says `<name> has a crew and starts submerged` for each boat. It also names every shot of a crew and every buoy or
-  torpedo that a hunting aircraft drops.
+  torpedo that a hunting aircraft drops, and every five minutes what each crew is doing and how far the nearest enemy
+  ship is.
 
 [Sub Hunt](../../missions/sub-hunt/README.md) is an example.
 

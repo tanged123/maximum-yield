@@ -6,11 +6,12 @@ using BepInEx;
 using BepInEx.Bootstrap;
 using BepInEx.Logging;
 using HarmonyLib;
+using MaximumYield.Shared;
 
 namespace PoeingLooks;
 
 /// <summary>Rounder models and new paint for the E-9, P-5 and YAL-1 of Poeing Pack (checked with 1.0.5). The mod's files aren't touched.</summary>
-[BepInPlugin(Guid, "Poeing Looks", "1.1.2")]
+[BepInPlugin(Guid, "Poeing Looks", "1.1.3")]
 [BepInDependency(PoeingGuid)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -33,6 +34,8 @@ public sealed class Plugin : BaseUnityPlugin
         {
             Swap.Install(harmony, poeing, folder, planes);
             Logger.LogInfo("New looks for the " + string.Join(", ", planes.Select(plane => plane.Name)));
+            MissionLoading.Prepare(harmony, Swap.Steps().Concat(MissionLoading.Compile(typeof(Plugin).Assembly)), line => Logger.LogInfo("Damaged paint " + line),
+                problem => Logger.LogWarning($"The damaged paint couldn't be prepared, the first hit takes longer: {problem}"));
         }
         catch (Exception problem)
         {

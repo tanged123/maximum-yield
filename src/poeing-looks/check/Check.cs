@@ -82,6 +82,10 @@ internal static class Check
         }
         Swap.Install(new Harmony(Plugin.Guid), poeing, files, Plane.All);
         That(true, "every patch fits this version of the mod");
+        var worn = (IDictionary)poeing.GetType("PoeingPack.DamageSkin", true).GetField("damagedPaint", Hidden).GetValue(null);
+        int steps = Swap.Steps().Count();
+        That(steps == 4 && new HashSet<string>(worn.Keys.Cast<string>()).SetEquals(new[] { "wear-eagle.jpg", "wear-neptune-naval.jpg", "wear-neptune.jpg", "wear-paint.jpg" }) && !Swap.Steps().Any(),
+            "the four pictures of damaged aircraft are on the mod's list before the first hit");
 
         foreach (var g in geometry)
         {

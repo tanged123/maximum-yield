@@ -35,13 +35,15 @@ arrows are drawn again.
 
 When the game puts a livery on an aircraft, the plugin changes the picture in the livery itself, so that parts painted later,
 such as weapons in the aircraft's colours, match. A picture is unpacked in the background when an aircraft first wears it, and
-handed to the graphics card one a frame. The mod's paint shows until then. A picture that no aircraft has worn takes no memory.
+handed to the graphics card one a frame (`../shared/PackedPicture.cs`). The mod's paint shows until then. The unpacked bytes go
+straight into the texture's own memory: 22 MB in ordinary arrays made the runtime clean up, which stopped the game for 100 ms. A picture that no aircraft has worn takes no memory.
 Each takes 22 MB on the graphics card: a Centurion or B-1B needs three of them, and a Praetor four.
 
 The Praetor borrows the Centurion's nozzles, gear legs and flap fairings, and keeps a list of which Centurion livery goes with
 each of its own. It looks entries up by picture, so the plugin changes the pictures in that list too, and adds entries for the two liveries from Livery Pack (`Pairs.cs`).
 
-The fittings are joined to the mod's own parts when the first aircraft of a kind appears. Only our own points are in the
+The fittings are joined to the mod's own parts while the first mission loads (`../shared/MissionLoading.cs`), or when the first aircraft
+of a kind appears, if that is earlier. Only our own points are in the
 file. How a part moves, breaks off and is painted stays the mod's. The sections of the wing that slide in and out get none, and
 neither do doors. A part whose number of points differs from the version the fittings were made for (Centurion 0.5.3,
 Praetor 0.1.1) is left alone.
@@ -61,6 +63,7 @@ gaps beside them. Colliders are untouched. Made for version 1.1.6.
 `BepInEx/LogOutput.log` says `centurion paint: on ... surfaces` and `centurion shapes: 13 of 13 parts changed` for the first
 Centurion, and the same with 16 parts for the first Praetor.
 For the B-1B it says `b1b shapes: 97 of 97 parts changed` while the game loads, and `b1b paint: livery ...` when one appears.
+`Shapes prepared while the mission loads` and `pictures: ... held up a frame for at most ... ms` say how long the game had to wait.
 The B-1B's own mod then says `[FleetSeams] B1B_Lancer added ... breakaway faces`, not `retained original seams`. If a new version of a mod or the game doesn't fit, a warning says
 what stopped, and the mod's own look stays.
 

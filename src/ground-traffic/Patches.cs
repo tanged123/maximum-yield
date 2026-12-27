@@ -11,10 +11,31 @@ internal static class Patches
     /// <summary>What a scrape on the ground is: slow, and the hull stays at more than half of its 100 hit points.</summary>
     private const float ScrapeSpeed = 10f, SoundHull = 50f;
 
+    /// <summary>Above this, damage of any kind is a scratch, such as from a shell that fell far away.</summary>
+    private const float ScratchedHull = 90f;
+
     private static readonly AccessTools.FieldRef<AIPilotTaxiState, Airbase> TaxiAirbase = AccessTools.FieldRefAccess<AIPilotTaxiState, Airbase>("airbase");
 
     /// <summary>True while the game chooses an AI aircraft to launch. Players may always launch.</summary>
     private static bool isDeploying;
+
+    /// <summary>The game's helicopter pilots wait for this share of the rotor's top speed before they pull up.</summary>
+    private const float ReadyRotor = 0.9f;
+
+    /// <summary>
+    /// The clock of a helicopter pilot stands here while the rotor speeds up. The game treats the first two seconds as the
+    /// landing on the pad, so it must be past those.
+    /// </summary>
+    private const float ClockWhileSpinningUp = 2.5f;
+
+    /// <summary>A rotor that isn't up to speed by then never will be.</summary>
+    private const float LongestSpinUp = 120f;
+
+    /// <summary>The game gives a standing aircraft up after 30 seconds. The log line comes just before that.</summary>
+    private const float ReportStuckAfter = 25f;
+
+    /// <summary>What an aircraft last touched, for the log.</summary>
+    private static Collider lastTouched;
 
     internal static void Install(Harmony harmony)
     {
@@ -22,10 +43,16 @@ internal static class Patches
         Patch(typeof(AIPilotTaxiState), "CheckObstacles", nameof(BeforeCheckObstacles), null);
         Patch(typeof(AIPilotTaxiState), "Taxi_OnTakeDamage", nameof(BeforeTaxiDamage), null);
         Patch(typeof(AIPilotTakeoffState), "FixedUpdateState", nameof(BeforeTakeoff), null);
+        Patch(typeof(AIPilotTakeoffState), "Takeoff_OnTakeDamage", nameof(BeforeTakeoffDamage), null);
+        Patch(typeof(AIHeloTakeoffState), "FixedUpdateState", nameof(BeforeHelicopterTakeoff), null);
+        Patch(typeof(AIHeloTakeoffState), "Takeoff_OnTakeDamage", nameof(BeforeHelicopterDamage), null);
         Patch(typeof(Airbase.Runway), nameof(Airbase.Runway.IsAvailableForTakeoff), nameof(BeforeIsAvailable), null);
         Patch(typeof(Airbase.Runway), nameof(Airbase.Runway.GetDistance), nameof(BeforeGetDistance), null);
         Patch(typeof(Airbase), nameof(Airbase.AircraftApproachingRunwayInUse), nameof(BeforeCrossing), null);
         Patch(typeof(Airbase), nameof(Airbase.CanSpawnAircraft), nameof(BeforeCanSpawn), null);
+        Patch(typeof(Aircraft), nameof(Aircraft.SetSimplePhysics), null, nameof(AfterPhysicsChange));
+        Patch(typeof(Aircraft), nameof(Aircraft.SetComplexPhysics), null, nameof(AfterPhysicsChange));
+        Patch(typeof(AeroPart), "OnCollisionEnter", nameof(BeforeCollision), null);
         harmony.Patch(AccessTools.DeclaredMethod(typeof(FactionHQ), "DeployAIAircraft"),
             prefix: new HarmonyMethod(typeof(Patches), nameof(BeforeDeploy)), finalizer: new HarmonyMethod(typeof(Patches), nameof(AfterDeploy)));
 
@@ -65,6 +92,14 @@ internal static class Patches
             inputs.throttle = Mathf.Clamp(0.3f + (mover.StoodFor - ForcedStartAfter) * 0.1f, 0.3f, 1f);
             inputs.brake = 0f;
         }
+        if (___stuckTimerSpeed > ReportStuckAfter && ___stuckTimerSpeed - Time.deltaTime <= ReportStuckAfter) ReportStuck(pilot.aircraft, inputs);
+    }
+
+    private static void ReportStuck(Aircraft aircraft, ControlInputs inputs)
+    {
+        Hangar hangar = aircraft.NetworkspawningHangar;
+        string place = hangar == null ? "" : $", {Vector3.Distance(aircraft.transform.position, hangar.GetSpawnTransform().position):0} m from where it appeared in {hangar.name}";
+        Plugin.Log.LogInfo($"{aircraft.unitName} can't get going{place}: throttle {inputs.throttle:0.0}, brake {inputs.brake:0.0}");
     }
 
     /// <summary>The game's own look at other aircraft can make two brake for each other for good.</summary>
@@ -76,19 +111,57 @@ internal static class Patches
         return false;
     }
 
+    private static void AfterPhysicsChange(Aircraft __instance) => HangarExit.AfterPhysicsChange(__instance);
+
+    private static void BeforeCollision(Collision collision) => lastTouched = collision.collider;
+
     /// <summary>
-    /// The game's pilots leave a taxiing aircraft at the first damage of any kind. Big jets touch their hangar or settle hard
-    /// on their wheels when they appear, and were given up within a second. Weapons, fire and real crashes still count.
+    /// The game's pilots leave a taxiing aircraft at the first damage of any kind, even a scrape or a splinter from far
+    /// away. Now only damage that matters counts.
     /// </summary>
     private static bool BeforeTaxiDamage(UnitPart.OnApplyDamage __0, Aircraft ___aircraft)
     {
         if (!Plugin.IsOn) return true;
-        bool isScrape = !__0.detached && __0.pierceDamage <= 0f && __0.blastDamage <= 0f && __0.fireDamage <= 0f
+        bool isScrape = __0.pierceDamage <= 0f && __0.blastDamage <= 0f && __0.fireDamage <= 0f
             && __0.hitPoints >= SoundHull && ___aircraft.speed <= ScrapeSpeed;
-        Plugin.Log.LogInfo($"{___aircraft.unitName} was damaged while taxiing and {(isScrape ? "carries on" : "is given up")}: "
-            + $"impact {__0.impactDamage:0.#}, pierce {__0.pierceDamage:0.#}, blast {__0.blastDamage:0.#}, fire {__0.fireDamage:0.#}, "
-            + $"{__0.hitPoints:0} hit points left, {___aircraft.speed:0} m/s");
-        return !isScrape;
+        bool carriesOn = !__0.detached && (isScrape || __0.hitPoints >= ScratchedHull);
+        Report(__0, ___aircraft, "taxiing", carriesOn);
+        return !carriesOn;
+    }
+
+    /// <summary>
+    /// On the take-off run as well, where a tail that touches the ground was enough. An aircraft that is nearly flying is
+    /// better off in the air, so more damage is accepted here.
+    /// </summary>
+    private static bool BeforeTakeoffDamage(UnitPart.OnApplyDamage __0, Aircraft ___aircraft)
+    {
+        if (!Plugin.IsOn) return true;
+        bool carriesOn = !__0.detached && __0.hitPoints >= SoundHull;
+        Report(__0, ___aircraft, "taking off", carriesOn);
+        return !carriesOn;
+    }
+
+    /// <summary>The game's helicopter pilots only look at damage until they are in the air for the first time.</summary>
+    private static bool BeforeHelicopterDamage(UnitPart.OnApplyDamage __0, Aircraft ___aircraft, Pilot ___pilot) =>
+        ___pilot.flightInfo.HasTakenOff || BeforeTakeoffDamage(__0, ___aircraft);
+
+    private static void Report(UnitPart.OnApplyDamage damage, Aircraft aircraft, string doing, bool carriesOn)
+    {
+        string cause = damage.impactDamage > 0f && lastTouched != null ? $"impact {damage.impactDamage:0.#} on {lastTouched.name}" : $"impact {damage.impactDamage:0.#}";
+        Plugin.Log.LogInfo($"{aircraft.unitName} was damaged while {doing} and {(carriesOn ? "carries on" : "is given up")}: "
+            + $"{cause}, pierce {damage.pierceDamage:0.#}, blast {damage.blastDamage:0.#}, fire {damage.fireDamage:0.#}, "
+            + $"{damage.hitPoints:0} hit points left, {aircraft.speed:0} m/s");
+    }
+
+    /// <summary>
+    /// A helicopter pilot leaves after 30 seconds on the ground. The rotors of a heavy one such as the VL-85 need most of
+    /// that to speed up, so the clock only starts when they have.
+    /// </summary>
+    private static void BeforeHelicopterTakeoff(Pilot pilot, RotorShaft ___rotorShaft, float ___maxRPM, ref float ___spawnTime)
+    {
+        if (!Plugin.IsOn || ___rotorShaft == null || ___spawnTime <= ClockWhileSpinningUp) return;
+        bool isSpinningUp = ___rotorShaft.GetRPM() < ___maxRPM * ReadyRotor;
+        if (isSpinningUp && Time.timeSinceLevelLoad - pilot.flightInfo.spawnTime < LongestSpinUp) ___spawnTime = ClockWhileSpinningUp;
     }
 
     /// <summary>Holds an aircraft at the start of its runway until it may go.</summary>

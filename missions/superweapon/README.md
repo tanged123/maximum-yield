@@ -12,7 +12,7 @@ To install it by hand, copy the folder `Modpack Superweapon` into
 | --- | --- | --- | --- |
 | Entry point | At once | Nobody | Within 6 km of the entry point. Two Rafale M join you, and the clock starts. |
 | The battery | Then | A cruiser, a destroyer and a frigate in the strait, air defences on the island | Railgun and heavy gun destroyed |
-| The aces | 12 seconds later | An ADF-01 Falken with two XFA-27 | All three down, or after 10 minutes: you win |
+| The aces | 22 seconds later | An ADF-01 Falken with two XFA-27 | All three down, or after 10 minutes: you win |
 
 You lose if the battery still stands 30 minutes after the entry point. The ships are optional.
 

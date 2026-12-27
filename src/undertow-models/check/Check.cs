@@ -45,6 +45,9 @@ internal static class Check
         Fits("aircraft", harmony => Airframes.Install(harmony, undertow, models));
         Fits("submarines", harmony => Boats.Install(harmony, undertow, models));
 
+        Fits("cockpits", harmony => Cockpits.Install(harmony, undertow));
+        PreparedCockpits(undertow);
+
         ModelFile small = ModelFile.Read(typeof(Plugin).Assembly.GetManifestResourceStream("small.bin"));
         foreach (string shape in new[] { "Canopy", "Lines", "Drogue", "Buoy Canister", "Buoy Collar", "Buoy Cap", "Buoy Aerial", "Buoy Transducer" })
             That(small.Shapes.ContainsKey(shape) && Sound(small.Shapes[shape]), "small.bin has a sound " + shape);
@@ -117,6 +120,31 @@ internal static class Check
         That(HasSheets(file, "") && file.Shapes.Count > 0 && file.Shapes.Values.All(Sound), name + ": its paint and other shapes are complete");
         return file;
     }
+
+    /// <summary>What was read while the mission loads must reach Undertow whole when it asks for a cockpit, and only once.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void PreparedCockpits(Assembly undertow)
+    {
+        Type skin = undertow.GetType("Undertow.Content.CockpitInteriorSkin", true), model = skin.GetNestedType("CockpitModel", Hidden);
+        MethodInfo load = skin.GetMethod("LoadModel", Hidden);
+        FieldInfo[] fields = model.GetFields(Hidden);
+        var prepared = (IDictionary)typeof(Cockpits).GetField("prepared", Hidden).GetValue(null);
+        foreach (string id in new[] { "ut_angler_cockpit", "ut_skua_cockpit" })
+        {
+            That((bool)skin.GetMethod("ReadCockpitSpec", Hidden).Invoke(null, new object[] { Text(undertow, skin, id), 0, 0, 0 }), id + ": Undertow has this cockpit");
+            object ready = Activator.CreateInstance(model, true), asked = Activator.CreateInstance(model, true);
+            model.GetField("Id").SetValue(ready, id);
+            model.GetField("Id").SetValue(asked, id);
+            model.GetField("Triangles").SetValue(ready, 7);
+            prepared[id] = ready;
+            load.Invoke(null, new[] { asked });
+            That(fields.Length >= 8 && fields.All(f => Equals(f.GetValue(asked), f.GetValue(ready))) && !prepared.Contains(id), id + ": Undertow gets everything that was prepared, once");
+        }
+        That(skin.GetMethod("Update", Hidden) != null && typeof(Aircraft).GetMethod("SetCockpitRenderers").GetParameters().Single().Name == "enabled", "the game still says when the view enters a cockpit");
+    }
+
+    private static string Text(Assembly undertow, Type skin, string id) =>
+        (string)skin.GetMethod("ReadText", Hidden).Invoke(null, new object[] { (string)skin.GetField("MeshPrefix", Hidden).GetValue(null) + id + ".json" });
 
     /// <summary>The names of the lids that slide, from Undertow's own list.</summary>
     private static string[] Lids(Assembly undertow, string boat)

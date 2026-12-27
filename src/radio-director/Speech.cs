@@ -72,6 +72,13 @@ internal static class Speech
         clips.Clear();
     }
 
+    /// <summary>After an error: silence until the next mission, whose messages show in the game's message box again.</summary>
+    internal static void GiveUp(Exception error)
+    {
+        Plugin.Log.LogError($"The radio is off until the next mission: {error}");
+        End();
+    }
+
     private static IEnumerable<string> Recordings(Script script)
     {
         foreach (Script.Line line in script.Lines.Values)

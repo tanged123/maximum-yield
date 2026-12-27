@@ -6,7 +6,7 @@ work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 mkdir "$work/lib" "$work/src"
 cp "$game"/BepInEx/core/*.dll "$work"
 cp "$here/../"*.cs "$here/../"*.csproj "$work/src"
-dotnet build "$work/src/Kr44Looks.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"
+dotnet build "$work/src/Kr44Looks.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/" "-p:Shared=$here/../../shared/"
 cp "$work/out/Kr44Looks.dll" "$mod" "$work"
 cd "$work"
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe

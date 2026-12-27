@@ -30,6 +30,10 @@ class Model:
         for side, sign in (('R', 1), ('L', -1)):
             self.pieces.append((part.replace('*', side), sheet, v * [sign, 1, 1], n * [sign, 1, 1], uv, t if sign > 0 else t[:, ::-1]))
 
+    def whole(self, part, sheet, v, n, uv, t):
+        """Something that isn't mirrored."""
+        self.pieces.append((part, sheet, v, n, uv, t))
+
     def data(self):
         out = struct.pack('<i', len(self.pieces))
         for part, sheet, v, n, uv, t in self.pieces:
@@ -95,14 +99,9 @@ def hull_parts(model, parts, name, sheet, uv):
             model.add(part, sheet, v, n, uv(v), t[here])
 
 
-def shapes(parts):
-    model = Model()
-    hull_parts(model, parts, 'body', SKIN, from_above)
-    hull_parts(model, parts, 'seams', SKIN, lambda v: plain(v, 'dark'))
-    hull_parts(model, parts, 'lights', GLOW, lambda v: plain(v, 'dark'))
-    for name, sheet, patch in (('frame', SKIN, 'dark'), ('window', WINDOW, 'glass')):
-        hull_parts(model, parts, name, sheet, lambda v: plain(v, patch))
-
+def outer_wing(parts, model=None):
+    """What makes the outer wings larger than the Huntsman's."""
+    model = model or Model()
     v, n, t = (parts[f'deck.{k}'] for k in 'vnt')
     middle, up = v[t].mean(1), n[t].sum(1)[:, 1] > 0
     for part, here in (('CS_Elevon_OuterUpper_*', up & (middle[:, 0] < TIPERON)), ('CS_Elevon_OuterLower_*', ~up & (middle[:, 0] < TIPERON))):
@@ -111,9 +110,23 @@ def shapes(parts):
     model.add('FOLD_Tiperon_*', SKIN, v, n, from_above(v), t[middle[:, 0] >= TIPERON])
     v, n, t = (parts[f'tip.{k}'] for k in 'vnt')
     model.add('FOLD_Tiperon_*', SKIN, v, n, from_above(v), t)
-    v, n, t = (parts[f'canard.{k}'] for k in 'vnt')
-    model.add('canard_*', SKIN, v, n, from_above(v, paint.CANARD_SHIFT), t)
+    return model
 
+
+def shapes(parts):
+    model = Model()
+    hull_parts(model, parts, 'body', SKIN, from_above)
+    hull_parts(model, parts, 'seams', SKIN, lambda v: plain(v, 'dark'))
+    hull_parts(model, parts, 'lights', GLOW, lambda v: plain(v, 'dark'))
+    for name, sheet, patch in (('frame', SKIN, 'dark'), ('window', WINDOW, 'glass')):
+        hull_parts(model, parts, name, sheet, lambda v: plain(v, patch))
+
+    outer_wing(parts, model)
+    # The closed cockpit: seams and sensors on the canopy, which open with it, and the seams between the screens inside.
+    for name, part, sheet, patch in (('coverseam', 'NX_Canopy_Frame', SKIN, 'dark'), ('sensor', 'NX_Canopy_Frame', SKIN, 'dark'),
+                                     ('lens', 'NX_Canopy_Frame', WINDOW, 'glass'), ('dome', 'dome', SKIN, 'dark')):
+        v, n, t = (parts[f'{name}.{k}'] for k in 'vnt')
+        model.whole(part, sheet, v, n, plain(v, patch), t)
     for name, patch in (('tray', 'dark'), ('bars', 'bay')):
         v, n, t = (parts[f'{name}.{k}'] for k in 'vnt')
         model.add('bay_*', SKIN, v, n, plain(v, patch), t)

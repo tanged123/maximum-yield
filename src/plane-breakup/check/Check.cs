@@ -36,6 +36,7 @@ internal static class Check
         Fragments();
         Ahead();
         Falling(arguments[1]);
+        foreach (string mod in arguments.Skip(2)) Holes(mod);
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -153,6 +154,21 @@ internal static class Check
         float down = World.Drop(mod, 25);
         That(Math.Abs(down - 300) < 1, $"on land 300 m high it comes to rest on the ground ({down:F1} m)");
         World.GroundAt = null;
+    }
+
+    /// <summary>The MiG-29s' own code for bullet holes.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Holes(string file)
+    {
+        Assembly mod = Assembly.LoadFrom(file);
+        string name = mod.GetName().Name;
+        Type plugin = mod.GetTypes().Single(t => t.Namespace != null && t.GetCustomAttributes<BepInEx.BepInPlugin>().Any());
+        string guid = plugin.GetCustomAttribute<BepInEx.BepInPlugin>().GUID;
+        That(guid == Skins.Mig29 || guid == Skins.Mig29Smt, $"{name} is still called {guid}");
+        Skins.Patch(new Harmony("check " + name), plugin);
+        MethodInfo start = AccessTools.DeclaredMethod(mod.GetType(plugin.Namespace + "." + Skins.Canvas), Skins.Start);
+        That(Harmony.GetPatchInfo(start)?.Prefixes.Count == 1, "the patch fits, and its two lists are of the kind the mod keeps");
+        That(Skins.IsHinge("MiG29_stab_R_pivot") && !Skins.IsHinge("MiG29_skin_wing1_R") && !Skins.IsHinge("wing1_R_pivot"), "a hinge is told from a skin");
     }
 
     /// <summary>Stands in for what Unity does: time, one object's place, and level ground.</summary>

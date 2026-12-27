@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.26.1")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.28.0")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -53,7 +53,10 @@ namespace SmoothFrames
             }
             try { PartWarnings.Install(harmony); }
             catch (Exception e) { Log.LogWarning("The game's errors about far away parts are still all written. " + e.Message); }
+            try { SilentSounds.Install(harmony); }
+            catch (Exception e) { Log.LogWarning("Switched-off airbrake sounds still write to the log every frame. " + e.Message); }
             gameObject.AddComponent<PointerErrors>();
+            gameObject.AddComponent<SoundWatch>();
             if (Config.Bind("Loading", "Compile Mods Early", true,
                     "Prepare the mods' code in the main menu and on loading screens, instead of when the first plane of a type launches, which stops the game for a moment.").Value)
                 gameObject.AddComponent<EarlyCompile>();
@@ -82,6 +85,8 @@ namespace SmoothFrames
             }
             try { PhantomGear.Install(harmony); }
             catch (Exception e) { Log.LogWarning("The F-4E's landing gear is still redone in every frame. " + e); }
+            try { PhantomDamage.Install(harmony); }
+            catch (Exception e) { Log.LogWarning("The F-4E's whole skin is still checked in every frame. " + e); }
             try { SharpPaints.Install(harmony); }
             catch (Exception e) { Log.LogWarning("The sharper Brawler's, Vagrant's and Chicane's paints are still filled before they are read. " + e); }
             try { PartMarkers.Install(harmony); }

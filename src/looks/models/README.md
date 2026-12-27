@@ -1,11 +1,12 @@
-# Weapons, guns and ground vehicles of nine mods
+# Weapons, guns and ground vehicles of ten mods
 
 Finer shapes and paint for the weakest models of several mods. The mods' own files stay as they are, and so do sizes, pivots, part
 names, hit areas and damage.
 
 | Mod | What changes |
 | --- | --- |
-| Gunmageddon and its Expansion | The barrels, posts, lamps and concrete pillars of all guns are round instead of eight-sided. The guns on trailers (L-40, L-25, F-88, F-120, SL-1) get real wheels in place of eight-sided ones with white discs. Checked with 0.0.44.31 and Expansion 1.3.0. |
+| Gunmageddon and its Expansion | The barrels, posts, lamps and concrete pillars of all guns are round instead of eight-sided. The guns on trailers (L-40, L-25, F-88, F-120, SL-1) get real wheels in place of eight-sided ones with white discs. The bare concrete block under the R-230 and seven related guns gets a foot, a kerb, buttresses and steps. Checked with 0.0.44.31 and Expansion 1.3.0. |
+| Jp.T Ground Units Pack | Ladders, stairs, railings, walkways, doors, cooling plants and lamps for the SL-300 laser, which is 310 m long and had nothing on it that shows its size. Its own shape and paint stay. Checked with 0.1.7. |
 | MiG-29 | New models and paint for the R-73, R-27R, R-27T and R-60M, their launch rails, both drop tanks with their pylons and the decoy pod, in place of plain white ones. Checked with 0.9.7. |
 | MiG-29SMT | New models and paint for the R-77, Kh-29L, Kh-31P, KAB-500L, their racks and the decoy pod. The weapons it shares with the MiG-29 get that mod's new models. Checked with 0.3.1. |
 | B-52J | New models and paint for its bombs, mines and missiles, in place of plain shapes in flat colours. The AGM-154, GBU-12 and GBU-31 keep their own, which have proper paint. Checked with 0.9.2. |
@@ -13,7 +14,7 @@ names, hit areas and damage.
 | Macmillan superplanes | New paint for the Starfire (X-02S Strike Wyvern), a round ADMM in place of a twelve-sided one (CFA-44 Nosferatu), and the ADFX-02 Morgan's MPBM for the ADA-01B Adler, whose own is a coarse copy of it. Checked with 2.0.60, 2.0.71, 2.0.57 and 2.0.58. |
 | MC-260 Chimera | Round wheels, barrels and posts for its ground vehicles: the Serval and its mortar carrier, the tank, the howitzer, the engineer vehicle and the launchers, wrecks included. The aircraft stays as it is. Checked with 1.2.9. |
 | Eroge Naval Collection | New models and paint for the HHQ-9C, HHQ-26, 48N6, 9M96E2 and Dark Eagle, and new paint for the Zircon. Checked with 0.2.1. |
-| Multi-Missile | A round R-27ER in place of an eight-sided one, and light models of the Brimstone and the CUDA that look the same: 2,200 triangles in one piece instead of 514,000 in 204, and 2,100 instead of 202,000. |
+| Multi-Missile | A round R-27ER in place of an eight-sided one, and light models of the Brimstone and the CUDA that look the same: 2,200 triangles in one piece instead of 514,000 in 204, and 2,100 instead of 202,000. The BRU-57 rack shows the mod's own second shape from the start, 15,000 triangles instead of 44,000. |
 
 ## How it works
 
@@ -27,6 +28,9 @@ game fills its lists of units or right after, so those go in after that (`LateWe
 - A trailer gun has 15,000 to 21,000 triangles near by, up from 4,000 to 10,000. Of the mod's simpler shapes for a distance only
   the wheels are new: 1,536 and 320 triangles for all four.
 - The wheels are our own, with one sheet of 1024 x 1024 in two greens. All of it takes about 4 MB of graphics memory.
+- The R-230's pad has 660 triangles, up from 28, in the mod's own concrete.
+- The SL-300 has 38,000 triangles, up from 6,000, and no new pictures. The new pieces are part of three of its steel parts, so they turn and
+  lift with the laser, and the battle damage and hit areas don't know them.
 - The MiG-29's weapons are wholly our own and take 260 to 2,000 triangles each. Six sheets take about 24 MB of graphics memory.
 - The MiG-29SMT's take 390 to 2,700 triangles each. Five sheets take about 21 MB.
 - The B-52J's take 1,200 to 2,100 triangles each, about 45 MB for 17 sheets. Weapons that share an old model share the new one.
@@ -41,12 +45,13 @@ game fills its lists of units or right after, so those go in after that (`LateWe
   about 17 MB. The turrets keep the game's ship material, so they still show damage. Its shapes for a distance are the mod's.
 - The MC-260's vehicles keep their own paint. The tracked ones take 4,600 to 9,300 triangles, up from 3,100 to 7,000.
 
-`BepInEx/LogOutput.log` says `Gunmageddon: N of 115 new models in M places`. Without the Expansion N is smaller.
+`BepInEx/LogOutput.log` says `Gunmageddon: N of 116 new models in M places`. Without the Expansion N is smaller.
+For the laser it says `SL-300: 3 of 3 new models in M places`.
 For the MiG-29 it says `MiG-29: 14 of 14 new models in M places`, for the MiG-29SMT `MiG-29SMT: 8 of 8 new models in M places`, for the B-52J `B-52J: 31 of 31 new models in M places`,
 for the Destrier `1509 Ship Pack: 7 of 7 new models in M places`,
 for the superplanes `Superplanes: 3 of 3 new models in M places` and `The Adler carries the Morgan's MPBM`,
 for the Eroge ships `Eroge ships' missiles: 11 of 11 new models in M places`,
-for Multi-Missile `Multi-Missile: 3 of 4 new models in M places` (the CUDA is in the file twice, for with and without Smooth Frames),
+for Multi-Missile `Multi-Missile: 4 of 5 new models in M places` (the CUDA is in the file twice, for with and without Smooth Frames),
 and for the MC-260 `MC-260 ground vehicles: 17 of 17 new models in M places`.
 
 No weapon has its name painted on, only small lot numbers and warnings. The tools in `../eroge-weapons/model/forge.py` say how much
@@ -56,6 +61,7 @@ detail stealthy, old, modern and new weapons get.
 
 ```
 python3 -I model/guns.py <Gunmageddon's .nobp file> <data folder>/models
+python3 -I model/laser.py <Jp.T Ground Units Pack's .nobp file> <data folder>/models
 python3 -I model/fulcrum.py <the MiG-29's .nobp file> <data folder>/models
 python3 -I model/fulcrum_smt.py <the MiG-29SMT's .nobp file> <data folder>/models
 python3 -I model/stratofortress.py <the B-52J's .nobp file> <data folder>/models
@@ -75,6 +81,8 @@ There is a `.looks` file for each mod. These files aren't in git: the scripts ma
 | Script | What it does |
 | --- | --- |
 | `model/guns.py` | Gunmageddon's guns: which parts become round, and where the wheels go |
+| `model/laser.py` | What is new on the SL-300 |
+| `model/steelwork.py` | Beams, railings, ladders, stairs, doors and pipes |
 | `model/aryx.py` | The ground vehicles that come with the MC-260 |
 | `model/roundness.py` | Finds the rings of points in a mesh that stand for circles, and makes them round |
 | `model/wheel.py` | The wheel and its paint |
@@ -84,7 +92,7 @@ There is a `.looks` file for each mod. These files aren't in git: the scripts ma
 | `model/phoenix.py` | The Destrier's gun turrets |
 | `model/macmillan.py` | The superplanes' Starfire and ADMM |
 | `model/naval.py` | The Eroge ships' missiles |
-| `model/multimissile.py` | Multi-Missile's R-27ER, Brimstone and CUDA |
+| `model/multimissile.py` | Multi-Missile's R-27ER, Brimstone, CUDA and BRU-57 rack |
 | `model/arms.py` | Shapes and markings that all missiles and bombs share |
 | `model/own.py` | From a shape and its painter to entries for the file, with baked shade |
 | `model/bundle.py` | Reads meshes and their places from a mod's asset bundle |

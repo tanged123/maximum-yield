@@ -12,6 +12,8 @@ mods' own files are not changed. The Su-25 has the same in [Looks](../looks/su25
 - **JF-17**: the mod moves its own wreckage and takes height 0 for the sea. The game moves the world along with the camera, so seen from
   high up that is somewhere in the sky, and the pieces of a JF-17 stopped there. They fall to the real ground or sea now. Dropped fuel
   tanks had the same fault.
+- **MiG-29 and MiG-29SMT**: the mods paint bullet holes where a shot hits, but not on the tailplanes, ailerons and flaps, whose skin they
+  looked for in the wrong place. Those show holes too now.
 
 Each has a switch in `BepInEx/config/tanged123.planebreakup.cfg`, which takes effect at the next start.
 
@@ -28,7 +30,9 @@ is gone. The pieces take about 9 MB of graphics memory. They are made ready whil
 `Thunder.cs` moves the JF-17's pieces in place of the mod's code, with the mod's numbers but the game's real ground and sea, and tells the
 mod when a wreck is down. Which pieces there are and how they look stays the mod's.
 
-`BepInEx/LogOutput.log` says `JF-17: wreckage falls to the real ground and sea`, `Su-35S: comes apart in 36 pieces` for the first one in the air, and how many parts throw debris for each
+`Skins.cs` hands the MiG-29s' own hole painter the six skins that it misses, before it paints its first hole on an aircraft.
+
+`BepInEx/LogOutput.log` says `MiG-29s: bullet holes show on tailplanes, ailerons and flaps too`, `JF-17: wreckage falls to the real ground and sea`, `Su-35S: comes apart in 36 pieces` for the first one in the air, and how many parts throw debris for each
 of the eleven. If a new version of the mod doesn't fit, a line says what is missing, and the mod's own breakup stays.
 
 ## Building

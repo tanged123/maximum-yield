@@ -58,6 +58,19 @@ namespace SmoothFrames
 
         private static bool Near(int id, double ms) => Math.Abs(Meter.Ms(Meter.Frame[id]) - ms) < 0.01;
 
+        private const double Buffer = 1024 / 48000.0;
+
+        /// <summary>A minute of sound that moves on buffer by buffer while the game draws uneven frames. Some buffers are missing, 10 seconds apart.</summary>
+        private static double Lost(int missing, double fps)
+        {
+            var gaps = new SoundGaps();
+            var random = new Random(1);
+            double lost = 0;
+            for (double real = 0; real < 60; real += (0.6 + 0.8 * random.NextDouble()) / fps)
+                lost += gaps.Look(100 + real, Math.Floor(real / Buffer) * Buffer - Math.Min(missing, Math.Floor(real / 10)) * Buffer);
+            return lost;
+        }
+
         private static int Main()
         {
             MethodInfo[] methods = new[] { "Outer", "Inner", "Returns", "Throws", "Catches", "Many", "Small" }.Select(n => AccessTools.Method(typeof(Work), n)).ToArray();
@@ -114,6 +127,11 @@ namespace SmoothFrames
             var (slow, found) = suspects.Find(i => "method " + i, 5);
             Expect(slow == 10 && string.Join(", ", found.Select(x => x.Name).OrderBy(n => n)) == "camera, method 1" && found.All(x => x.OfSlow == 1 && x.OfAll < 0.07),
                 "what happens before a wait: " + string.Join(", ", found.Select(x => $"{x.Name} {x.OfSlow:P0} of waits, {x.OfAll:P0} of all")));
+            Expect(Lost(0, 40) == 0, "sound that keeps up isn't called lost at 40 fps");
+            Expect(Lost(0, 24) == 0, "nor at 24 fps");
+            Expect(Lost(0, 6) == 0, "nor when there are too few frames to tell");
+            double lost = Lost(3, 30);
+            Expect(Math.Abs(lost - 3 * Buffer) < 0.01, $"three missing buffers: {lost * 1000:F0} ms, expected {3 * Buffer * 1000:F0}");
             Console.WriteLine(failures == 0 ? "All right." : $"{failures} wrong.");
             return failures == 0 ? 0 : 1;
         }

@@ -1,0 +1,15 @@
+{
+  "beat": 1.497,
+  "firstBeat": 0.72,
+  "shots": [
+    { "beats": 2, "from": [-1.3, 0.35, -1.5], "to": [-1.4, 0.3, -1.1], "look": [0, 0, 0], "view": [30, 30] },
+    { "beats": 1, "pilot": "Wolf 3", "from": [1.25, 0.02, 0.3], "to": [1.2, 0.04, -0.05], "look": [0, -0.13, 0.02], "view": [46, 46], "name": true },
+    { "beats": 1, "pilot": "Wolf 2", "from": [-0.5, -0.14, 0.9], "to": [-0.32, -0.12, 0.92], "look": [0, -0.07, 0.12], "view": [42, 40], "tilt": [6, 3], "name": true },
+    { "beats": 2, "pilot": "Wolf 1", "from": [0.42, 0.13, 0.86], "to": [0.33, 0.13, 0.74], "look": [0, -0.09, 0.27], "view": [40, 38], "name": true },
+    { "beats": 3, "pilot": "Wolf 1", "from": [-0.5, -0.1, 1.05], "to": [-0.62, -0.12, 1.3], "look": [-0.14, -0.16, 0], "view": [44, 42], "tilt": [4, 0] }
+  ],
+  "card": 6,
+  "radio": [
+    { "at": 0.3, "pilot": "Wolf 1", "text": "Wolves, same rule as home. Nobody crosses the ridge alone." }
+  ]
+}

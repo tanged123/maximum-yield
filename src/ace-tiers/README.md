@@ -106,8 +106,11 @@ All times are in beats. A shot has these entries:
 | `name` | `true` shows the pilot's card |
 | `from`, `to` | Where the camera is at the start and at the end: right, up and ahead of the jet. 1 is the jet's length, or the radius of the flight. |
 | `look`, `lookTo` | What it looks at, counted the same way. Look below the jet to keep it above the card. |
-| `view`, `tilt` | Angle of view and roll in degrees, at the start and at the end |
-| `stays` | `true`: the camera stands in the air and the jet flies past, closest halfway through |
+| `view`, `tilt` | Angle of view, and roll in degrees (to the right when positive), at the start and at the end |
+| `stays` | `true`: the camera stands in the air and the jet flies past, closest halfway through. Keep it well to the side, or let the shot end before the jet is overhead: a camera under the jet has to spin round. |
+
+The camera keeps itself level. Seen from almost straight above or below there is no horizon, so the jet's nose is at the top there. When the jets
+turn or close up, the camera follows with a delay instead of swinging with them.
 
 The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), under the SIL Open Font License (`fonts/OFL-ArchivoBlack.txt`).
 

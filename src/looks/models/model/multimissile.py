@@ -1,4 +1,4 @@
-"""Makes multimissile.looks: a round R-27ER, and light models of the Brimstone and the CUDA, for Multi-Missile.
+"""Makes multimissile.looks: a round R-27ER, and light models of the Brimstone, the CUDA and the BRU-57 rack, for Multi-Missile.
 
     python3 -I multimissile.py <Multi-Missile.dll> <output folder> [missiles]
 
@@ -159,6 +159,10 @@ def main():
         book.add(pictures, own.laid([(main_one, *entries[0][1:])], [main_one.place]))
         if name == "CUDA": book.models.append(looks.model(mesh, SMOOTH_FRAMES, main_one.size, *own.laid([(main_one, *entries[0][1:])], [main_one.place])[0][1:], len(book.sheets) - 1))
         book.models += [looks.model(p.name, len(p.points), p.size, np.zeros((0, 8)), [np.zeros(0)]) for p in old if p is not main_one]
+    # The BRU-57 rack has 44,000 triangles near by. The mod's own next simpler shape has 15,000 and looks the same, so it is used from the start.
+    rack = {p.name: p for p in bundle.parts(source, lambda name: name == "BRU-57_Ejector_Rack")}
+    fine_one, light = rack["BRU-57_LOD0"], rack["BRU-57_LOD1"]
+    book.models.append(looks.model(fine_one.name, len(fine_one.points), fine_one.size, np.hstack([light.points, light.normals, light.paint]), light.submeshes))
     folder.mkdir(parents=True, exist_ok=True)
     book.write(folder / "multimissile.looks", "Multi-Missile")
 

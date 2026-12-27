@@ -18,6 +18,7 @@ good = [
     { line = "New looks for: B-52J, Centurion, Praetor, PB-22, B-1B, ADA-01B Adler, XFA-27 Scarface, KR-44, J-36, Poeing Pack, P220, Su-25, Eroge Weapon Pack, Models, Undertow" },
     { line = "Looks prepared while the mission loads" },
     { line = "Models of Gunmageddon: (\\d+) of \\1 new models" },
+    { line = "Models of SL-300: (\\d+) of \\1 new models" },
     { line = "Models of MiG-29: (\\d+) of \\1 new models" },
     { line = "Models of MiG-29SMT: (\\d+) of \\1 new models" },
     { line = "Models of B-52J: (\\d+) of \\1 new models" },
@@ -103,6 +104,7 @@ name = "Plane Breakup"
 good = [
     { line = "Su-35S: (found|comes apart in \\d+ pieces)" },
     { line = "Su-35S prepared while the mission loads", since = "1.0.2" },
+    { line = "MiG-29s: bullet holes show on tailplanes", since = "1.0.4" },
 ]
 bad = ["nothing changed"]
 
@@ -186,8 +188,10 @@ name = "Smooth Frames"
 good = [
     { line = "Scene searches answered from a list" },
     { line = "Undertow's ships prepared while the mission loads", since = "1.24.0" },
+    { line = "The F-4E's undamaged skin is checked in every third frame", since = "1.27.0" },
+    { line = "Sound: buffers of \\d+ samples", since = "1.27.0" },
 ]
-bad = ["still worked out the game's way", "keeps the game's own sums", "Undertow cuts this ship itself"]
+bad = ["still worked out the game's way", "keeps the game's own sums", "Undertow cuts this ship itself", "still write to the log every frame", "still checked in every frame"]
 
 [[plugin]]
 name = "Lean Memory"
@@ -367,4 +371,5 @@ bad = ["is given up before its launch"]
 
 [[plugin]]
 name = "MiG-29 Instruments|MiG-29SMT Instruments"
-noise = [{ line = "holes: no readable skin mesh on", why = "A hit on a part whose skin is already gone: no hole is painted there. Only looks." }]
+bad = ["holes: no readable skin mesh on (stabilator|aileron|flap)"]  # Plane Breakup 1.0.4 cures these
+noise = [{ line = "holes: no readable skin mesh on (gear|canopyFrame)", why = "A hit on a wheel or the canopy's frame, which have no skin to paint a hole on. Only looks." }]

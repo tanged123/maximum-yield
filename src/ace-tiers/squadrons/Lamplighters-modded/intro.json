@@ -1,0 +1,15 @@
+{
+  "beat": 2.0,
+  "shots": [
+    { "beats": 2, "from": [-1.9, -0.12, -0.7], "to": [-1.75, -0.14, 0.1], "look": [0, 0, 0], "view": [22, 21] },
+    { "beats": 1, "pilot": "Lamp 2", "from": [0.6, 0.1, 0.9], "to": [0.42, 0.09, 0.95], "look": [0, -0.08, 0.12], "view": [40, 38], "tilt": [-5, -2], "name": true },
+    { "beats": 1, "pilot": "Lamp 4", "stays": true, "from": [5.2, 0.9, 0.3], "look": [0, -0.08, 0.05], "view": [9.7, 8.5], "name": true },
+    { "beats": 1, "pilot": "Lamp 3", "from": [-0.7, 0.5, 0.6], "to": [-0.62, 0.55, 0.42], "look": [0, -0.16, 0.2], "view": [48, 48], "tilt": [6, 10], "name": true },
+    { "beats": 1, "pilot": "Lamp 1", "from": [0.42, 0.13, 0.86], "to": [0.33, 0.13, 0.74], "look": [0, -0.09, 0.27], "view": [40, 38], "name": true },
+    { "beats": 2, "pilot": "Lamp 4", "from": [0.62, 0.16, -1.15], "to": [0.72, 0.2, -1.5], "look": [-0.75, -0.32, 0.6], "view": [42, 44], "tilt": [-3, 0] }
+  ],
+  "card": 6,
+  "radio": [
+    { "at": 0.4, "pilot": "Lamp 1", "text": "Four lamps lit. Let's see him home, one way or the other." }
+  ]
+}

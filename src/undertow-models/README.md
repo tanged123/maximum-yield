@@ -16,7 +16,12 @@ Makes the weapons, both aircraft and four submarines of [Undertow](https://githu
   propellers, and new paint with tiles, flood slots, numbers and wear. Hatches, masts and the faction's badge work as before, and a
   boat that breaks up leaves pieces of the new hull. The K99B is detailed already and stays as it is.
 
-`BepInEx/config/tanged123.undertowmodels.cfg` has the switches `Weapons`, `Aircraft` and `Submarines`. If a file is missing or a later Undertow is built
+It also takes a stutter out of Undertow. The mod read the inside of the SH-52 and the MR-7, about 190 ms, when the
+first one appeared in a match, then searched every new one up to eight times for the parts to replace.
+Now the cockpits are read while the mission loads, and an aircraft gets its new cockpit in the frame in which you first look out of it
+(`Cockpits.cs`). Those that only the computer flies are never searched.
+
+`BepInEx/config/tanged123.undertowmodels.cfg` has the switches `Weapons`, `Aircraft`, `Submarines` and `Prepare cockpits`. If a file is missing or a later Undertow is built
 differently, that part keeps the mod's look and `BepInEx/LogOutput.log` says so.
 
 The paint is stored in the graphics card's own compressed form. It takes 58 MB in memory for all weapons and 39 MB for

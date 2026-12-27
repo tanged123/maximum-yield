@@ -5,9 +5,10 @@ authors made them.
 
 - **Paint**: a new picture for each livery on each aircraft. Lines and camouflage run on across doors, wing
   sections and engines, because the paint is drawn in metres on the aircraft and not on the flat sheet.
-- **Surface**: panel lines, rivets and hatches in relief, with gloss to match, under all four liveries.
-- **Fittings** (Centurion and Praetor): chin sensor turrets, antenna fairings, missile warning eyes, air data probes, flare dispensers, aerials, soft teeth on
-  the engines' rear edges, vanes on the engine cowls and rows of vortex generators on the wings.
+- **Surface**: relief and gloss to match. The Centurion and Praetor are designs of the 2080s: large panels with thin, faint lines, a few hatches, light wear
+  and no rivets, not even the mods' own. The B-1B is an older aircraft and has rivets and closer panels.
+- **Fittings** (Centurion and Praetor): chin sensor turrets, antenna fairings, missile warning eyes, air data probes, flare dispensers, soft teeth on
+  the engines' rear edges and vanes on the engine cowls.
 - **Rounder B-1B**: engines, nozzles, wheels, gear legs and hull follow curves where the mod has flat faces. The bay lining that
   stuck out of its back as a black wedge lies below the skin.
 - **Praetor's nose gear leg**: the mod gives it the hull's paint sheet by mistake, so it shows random bits of panel. It gets the gear's.
@@ -63,8 +64,8 @@ points of the mod's own part, because the mod picks the corners of the faces tha
 met stay where they were, so parts still close. Wings, flaps, slats and escape hatches keep the mod's shape, because a curve there would open
 gaps beside them. Colliders are untouched. Made for version 1.1.6.
 
-`BepInEx/LogOutput.log` says `centurion paint: on ... surfaces` and `centurion shapes: 13 of 13 parts changed` for the first
-Centurion, and the same with 16 parts for the first Praetor.
+`BepInEx/LogOutput.log` says `centurion paint: on ... surfaces` and `centurion shapes: 5 of 5 parts changed` for the first
+Centurion, and the same with 11 parts for the first Praetor.
 For the B-1B it says `b1b shapes: 97 of 97 parts changed` while the game loads, and `b1b paint: livery ...` when one appears.
 `Shapes prepared while the mission loads` and `pictures: ... held up a frame for at most ... ms` say how long the game had to wait.
 The B-1B's own mod then says `[FleetSeams] B1B_Lancer added ... breakaway faces`, not `retained original seams`. If a new version of a mod or the game doesn't fit, a warning says
@@ -92,7 +93,7 @@ Mono, and the mod in `BepInEx/plugins/Macmillan-Jets` of the game folder.
 
 ## Make the files again
 
-The scripts in `model/` need Python with `numpy`, `scipy`, `numba`, `Pillow`, `UnityPy`, `etcpak` and `bpy`, and a folder for their
+The scripts in `model/` need Python with `numpy`, `scipy`, `numba`, `Pillow`, `UnityPy`, `etcpak`, `opencv-python-headless` and `bpy`, and a folder for their
 working files. The Centurion comes first, because the Praetor uses its parts.
 
 ```

@@ -56,7 +56,7 @@ internal static class Check
             foreach (string file in look.Liveries.Values.Concat(new[] { look.Relief, look.Gloss })) Whole(file);
             if (look.Shapes == null) continue;
             Data.Addition[] additions = Data.ReadAdditions(Data.Unpack(look.Shapes));
-            That(additions.Length > 10 && additions.Select(a => a.Path).Distinct().Count() == additions.Length, $"{look.Shapes}: {additions.Length} parts, each once");
+            That(additions.Length > 0 && additions.Select(a => a.Path).Distinct().Count() == additions.Length, $"{look.Shapes}: {additions.Length} parts, each once");
             foreach (Data.Addition one in additions)
             {
                 bool whole = one.Faces.Length + one.Moves.Length > 0 && one.Faces.Length % 3 == 0 && one.Faces.All(i => i < one.Points.Length) && one.Before + one.Points.Length < 65535;

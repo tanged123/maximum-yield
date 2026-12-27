@@ -74,10 +74,6 @@
     "japensou-courier": ["JFD-28 Courier", "Japensou", "", []]
   },
   "own_versions": {
-    "AGM-154 JSOW": {
-      "shared": {"price": 0.5, "range": 105, "mass": 483},
-      "B52J": {"name": "AGM-154 JSOW (B-52J)", "key": "B52_AGM154", "price": 0.06, "range": 10, "mass": 483}
-    },
     "Kh-58UShK": {
       "shared": {"price": 1.595, "range": 190, "mass": 650},
       "Su35S": {"name": "Kh-58UShK (Su-35S)", "key": "Su35S_Kh58UShK", "price": 0.68, "range": 140, "mass": 650}
@@ -88,7 +84,7 @@
     }
   },
   "weapon_mods": {
-    "AGM-154 JSOW (B-52J)": "b52j",
+    "AGM-154A JSOW": "b52j",
     "Kh-58UShK (Su-35S)": "su35",
     "Kh-59MK2 (Su-35S)": "su35",
     "ADM-160B MALD": "b52j",

@@ -487,7 +487,7 @@ namespace ModpackBalance
             ["AGM-130A-12"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "", "" },
             ["AGM-14"] = new[] { "MS-17 Poacher", "bingusbelovd", "", "" },
             ["AGM-154 JSOW"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "", "" },
-            ["AGM-154 JSOW (B-52J)"] = new[] { "B-52J Stratofortress", "IornMan1213", "", "0.06" },
+            ["AGM-154A JSOW"] = new[] { "B-52J Stratofortress", "IornMan1213", "", "0.06" },
             ["AGM-158 JASSM"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "", "" },
             ["AGM-158B JASSM-ER"] = new[] { "B-52J Stratofortress", "IornMan1213", "", "" },
             ["AGM-158C LRASM"] = new[] { "B-52J Stratofortress", "IornMan1213", "", "" },

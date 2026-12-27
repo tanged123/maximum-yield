@@ -139,6 +139,29 @@ namespace ModpackBalance
                 mount.mountName = name;
                 changed++;
             }
+            return changed + NameJsow(book);
+        }
+
+        /// <summary>
+        /// The B-52J's own JSOW is dropped from 10 km and the shared one from 105, so they are two weapons. The B-52J's gets
+        /// the name of the first real model.
+        /// </summary>
+        private static int NameJsow(Encyclopedia book)
+        {
+            const string shared = "AGM-154 JSOW", own = "AGM-154A JSOW";
+            int changed = 0;
+            foreach (MissileDefinition missile in book.missiles.Where(missile => missile != null && missile.jsonKey == "B52_AGM154" && missile.unitName == shared))
+            {
+                missile.unitName = own;
+                changed++;
+            }
+            foreach (WeaponMount mount in book.weaponMounts.Where(mount => mount != null && mount.info != null && mount.jsonKey != null && mount.jsonKey.StartsWith("B52_AGM154", StringComparison.Ordinal)))
+            {
+                if (mount.info.weaponName == shared) mount.info.weaponName = own;
+                if (mount.mountName == null || !mount.mountName.StartsWith(shared, StringComparison.Ordinal)) continue;
+                mount.mountName = own + mount.mountName.Substring(shared.Length);
+                changed++;
+            }
             return changed;
         }
 

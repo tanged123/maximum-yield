@@ -26,11 +26,9 @@ TABLES = {("aircraft", "price"): "AircraftPrice", ("aircraft", "rank"): "Aircraf
 TEXT = {"armour", "code", "roles"}
 # The E-9's dish is a radar that hangs on a pylon, so the game's own number for the aircraft is only its nose radar.
 # R-27ER is the Multi-Missile copy there, which we hide.
-# The YJ missiles, AAM-I and the Z.O.E. laser exist in several copies with different ranges, and which one the game lists
-# changes from start to start. So does the AGM-154: the plain name is the 105 km one, the B-52J's own is in notes.json.
+# The game lists one of several drop tanks of that name, and which one changes from start to start.
 KEEP = {("E9_Blackout", "radar"), ("R-27ER", "price"), ("R-27ER", "mass"), ("R-27ER", "range"),
-        ("1000L Drop Tank", "range"), ("YJ-17", "range"), ("YJ-20A TNBM", "range"), ("AAM-I", "range"),
-        ("Z.O.E. Tactical Laser System", "range"), ("AGM-154 JSOW", "price"), ("AGM-154 JSOW", "range")}
+        ("1000L Drop Tank", "range")}
 
 # Variants that the pack hides, so the guide leaves them out.
 HIDDEN = {"JP_FS20_A", "JP_FS20_AHS", "JP_FS20_CHS", "JP_FS20_T", "JP_FS20_NA", "JP_FS20_EX", "JP_FQ20_A", "JP_KR67_NGAD", "JP_KRB67_B",

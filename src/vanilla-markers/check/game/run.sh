@@ -4,7 +4,7 @@ set -euo pipefail
 game=$(realpath "$1"); here=$(cd "$(dirname "$0")" && pwd); work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 mkdir "$work/lib"
 cp "$game"/BepInEx/core/*.dll "$work"
-cp "$here/../../"*.cs "$here/../../"*.csproj "$work"
+cp -r "$here/../../"*.cs "$here/../../"*.csproj "$here/../../symbols" "$work"
 dotnet build "$work/VanillaMarkers.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"
 cp "$work/out/VanillaMarkers.dll" "$work"
 cd "$work"

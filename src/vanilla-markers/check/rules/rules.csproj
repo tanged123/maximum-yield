@@ -5,6 +5,7 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../MarkerRules.cs" />
+    <Compile Include="../../MarkerRules.cs;../../MapSymbols.cs;../../OutlineShape.cs" />
+    <EmbeddedResource Include="../../symbols/symbols.txt" LogicalName="symbols.txt" />
   </ItemGroup>
 </Project>

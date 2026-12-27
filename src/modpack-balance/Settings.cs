@@ -52,6 +52,7 @@ namespace ModpackBalance
         internal readonly Dictionary<string, float> WeaponRadarCrossSection;
         internal readonly Dictionary<string, float> WeaponPierce;
         internal readonly Dictionary<string, float> WeaponBlast;
+        internal readonly Dictionary<string, float> WeaponRange;
         internal readonly Dictionary<string, float> ShipPrice;
         internal readonly Dictionary<string, float> GroundPrice;
         internal readonly Dictionary<string, Armour> ShipArmour = new Dictionary<string, Armour>();
@@ -127,6 +128,7 @@ namespace ModpackBalance
                 "Radar cross section in flight. Smaller is seen later.");
             WeaponPierce = Read(config, enabled, oldNumbers, "Weapon Pierce Damage", BalanceTable.WeaponPierce, "Damage against armour on a direct hit.");
             WeaponBlast = Read(config, enabled, oldNumbers, "Weapon Blast Yield", BalanceTable.WeaponBlast, "Explosive in the warhead, in kilograms.");
+            WeaponRange = Read(config, enabled, oldNumbers, "Weapon Range", BalanceTable.WeaponRange, "How far away it may be fired, in km.");
             RackRadar = enabled & config.Bind("Radar Cross Section Of Racks", "Lower Ka-50 Racks", true,
                 "The Ka-50's weapon racks add as much radar cross section as the game's own racks of the same kind. Off: the mod's higher numbers.").Value;
             RateBombs = enabled & config.Bind("Weapon Ratings", "Rate Unrated Bombs", true,

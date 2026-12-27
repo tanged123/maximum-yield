@@ -126,7 +126,7 @@ static class Check
         public void Dispose() { }
     }
 
-    static int Main()
+    static int Main(string[] options)
     {
         MethodInfo setPath = AccessTools.Method(typeof(Paths), "SetExecutablePath");
         setPath.Invoke(null, setPath.GetParameters().Select((p, i) => i == 0 ? (object)Path.GetFullPath("game/NuclearOption.exe") : null).ToArray());
@@ -237,7 +237,9 @@ static class Check
             readRadio.Invoke(null, new[] { def, problems });
             problems.AddRange((List<string>)validate.Invoke(null, new[] { def, raw }));
             // Unity itself reads colours and pictures, and Steam knows the liveries, so those can't be judged here.
-            string[] unseen = { "is not a colour", "could not be read as an image", "workshop livery" };
+            var unseen = new List<string> { "is not a colour", "could not be read as an image", "workshop livery" };
+            // This repository leaves the music out.
+            if (!options.Contains("music")) unseen.AddRange(new[] { "intro", "loop", "outro" }.Select(part => "Music \"" + part + "\": \"music/"));
             foreach (string problem in problems.Where(problem => !unseen.Any(problem.Contains))) failures.Add(Path.GetFileName(Path.GetDirectoryName(file)) + ": " + problem);
         }
 

@@ -39,8 +39,9 @@ black square. The hangar, the encyclopedia and the RTS mode show the same pictur
   type it shows, then by what it is armed against.
 - Aircraft keep their outline, but white on a clear ground, centred, and all of one size in lists. On the map they stay as large
   as they were.
-- On the maps, vehicles, emplaced guns and ships stand upright in a box in the colour of their side, and aircraft have a dark
-  rim. They are larger than the game's marks and of one size, so they can be told apart on the minimap. Lists show the plain symbol.
+- On the maps, every symbol and aircraft has the colour of its side and a dark edge, which sets it off from roads and from the
+  marks beside it. Vehicles, emplaced guns and ships stand upright, are larger than the game's marks and of one size. Aircraft
+  turn with their heading, and their thin parts, such as rotor blades, are drawn thicker. Lists show the plain symbol.
 - The cockpit HUD keeps the game's markers.
 
 ![The symbols](symbols/symbols.png)
@@ -58,7 +59,7 @@ drawn. The log names the aircraft.
 ## Settings
 
 `Enabled` under `Vanilla Markers`, `Map Symbols` and `Weapon Screen` in `BepInEx/config/tanged123.vanillamarkers.cfg`, and
-`Boxes On Maps` under `Map Symbols`. They need a restart. The symbols also need `Vanilla Markers` to be on.
+`Dark Edges On Maps` under `Map Symbols`. They need a restart. The symbols also need `Vanilla Markers` to be on.
 
 ## How it works
 
@@ -66,7 +67,8 @@ The plugin reads the game's pictures before any mod adds its units to the game's
 loads, it writes them into the definitions of units with other pictures. It also looks at a unit when its marker is made, for
 definitions that a mod adds or changes later. The rules are in `MarkerRules.cs` and
 `MapSymbols.cs`, and `OutlineShape.cs` cleans the outlines.
-`MapMark.cs` draws the boxes and rims, and `MapMarks.cs` puts them on the game's map.
+`MapMark.cs` draws the dark edges, and `MapMarks.cs` puts them on the game's map.
+Another plugin can get a unit's picture with the dark edge from `VanillaMarkers.MapIcons.WithDarkEdge`.
 
 ## Build and check
 

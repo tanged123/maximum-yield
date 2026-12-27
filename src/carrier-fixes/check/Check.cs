@@ -184,7 +184,11 @@ internal static class Check
 
     private static void CheckWeights()
     {
-        That(Math.Abs(WheelBalance.MainWheels(new[] { 4.4f, -0.7f, -0.8f }) + 0.75f) < 1e-4f, "main wheels: the mean of the rear pair, without the nose wheel");
+        Vector3 nose = new Vector3(0f, 0f, 4.4f), left = new Vector3(-2f, 0f, -0.7f), right = new Vector3(2f, 0f, -0.8f);
+        That(Math.Abs(WheelBalance.RearEdge(new[] { nose, left, right }) + 0.75f) < 1e-4f, "main wheels: halfway between the pair, without the nose wheel");
+        var front = new[] { new Vector3(-5f, 0f, 3f), new Vector3(5f, 0f, 3f) };
+        That(Math.Abs(WheelBalance.RearEdge(front.Concat(new[] { nose, left, right }).ToArray()) + 0.75f) < 1e-4f, "two rows of main wheels: only the rear row counts");
+        That(WheelBalance.RearEdge(front.Concat(new[] { new Vector3(0.02f, 0f, -6f) }).ToArray()) == -6f, "a tail wheel: the aircraft can't tip back over the main wheels");
         That(Math.Abs(WheelBalance.Centre(new[] { At(1f, 0f), At(3f, 4f) }) - 3f) < 1e-4f, "centre of weight: heavier parts count for more");
 
         // The MiG-21K's parts with their weights and full tanks in kg, from the mod's own file. The other parts have
@@ -199,7 +203,7 @@ internal static class Check
         };
         var others = new[] { At(200f, -2.57f), At(200f, -2.62f), At(150f, -2.88f), At(150f, -2.92f), At(25f, -5.51f), At(120f, -7.08f), At(75f, -7.43f), At(75f, -7.47f) };
         That(parts.Keys.OrderBy(k => k).SequenceEqual(PartWeights.Mig21Centres.Keys.OrderBy(k => k)), "MiG-21K: every misplaced part has a centre");
-        float main = WheelBalance.MainWheels(new[] { 4.37f, -0.70f, -0.80f });
+        float main = WheelBalance.RearEdge(new[] { new Vector3(0.03f, 0f, 4.37f), new Vector3(1.37f, 0f, -0.70f), new Vector3(-1.41f, 0f, -0.80f) });
         Func<bool, float, float> ahead = (moved, fuel) => WheelBalance.Centre(others.Concat(
             parts.Select(p => At(p.Value[0] + p.Value[1] * fuel, moved ? PartWeights.Mig21Centres[p.Key].z : 0f)))) - main;
         That(ahead(false, 0f) < -0.1f, "MiG-21K as its author made it: empty, it sits on its tail");

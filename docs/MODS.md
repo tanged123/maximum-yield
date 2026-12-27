@@ -92,7 +92,7 @@ Every mod belongs to its author. None of them is hosted here: the links go to th
 | [Mission Pictures](https://github.com/tanged123/maximum-yield/tree/main/src/mission-pictures) | 1.1.0 | Shows a briefing map for every mission in the mission lists. | Ours |
 | [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | Modded aircraft only fly from airfields that are big enough for them. | Ours |
 | Submarine Pack | 2.0.0 | Submarines, sailed by the computer. | Not known |
-| [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.3.1 | Gives a mission's submarines their crews, and later aircraft the sonobuoys and torpedoes. Needs the Submarine Pack. | Ours |
+| [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.0.0 | Gives a mission's submarines their crews, and later aircraft the sonobuoys and torpedoes. Needs the Submarine Pack. | Ours |
 | [StarFront](https://github.com/baanish/Star-Front) | 0.1.5 | Radar satellites, orbital strikes and a missile that reaches them. | MIT |
 | [Star Front Carriers](https://github.com/tanged123/maximum-yield/tree/main/src/star-front-carriers) | 1.1.0 | Lets seven superplanes carry the missile that reaches satellites. Needs StarFront. | Ours |
 | Gunmageddon | 0.0.44 | Giant guns for missions. Needs Macmillan Compat 1.4.1 or later; older versions break mouse aim. | Not known |
@@ -134,7 +134,7 @@ These are being tested and may still change or be left out of the next version.
 | Mod | Version | What it is for | Licence |
 | --- | --- | --- | --- |
 | [Cockpit Glass](https://github.com/tanged123/maximum-yield/tree/main/src/cockpit-glass) | 1.1.0 | Clears the fogged canopies of the Kukri and J-36 in the cockpit view. | Ours |
-| [Vanilla Weapons](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-weapons) | 1.1.0 | Makes modded missiles, flares and gunsights follow the game's own rules. | Ours |
+| [Vanilla Weapons](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-weapons) | 1.2.0 | Makes modded missiles, flares and gunsights follow the game's own rules. | Ours |
 | [Rapid Dragon](https://github.com/tanged123/maximum-yield/tree/main/src/rapid-dragon) | 1.1.1 | Boxes of cruise missiles that cargo planes drop. | Ours |
 | [Undertow Compat](https://github.com/tanged123/maximum-yield/tree/main/src/undertow-compat) | 1.2.0 | Joins Undertow and the Submarine Pack. | Ours |
 | [Undertow Models](https://github.com/tanged123/maximum-yield/tree/main/src/undertow-models) | 1.3.0 | Smoother models and finer paint for Undertow's weapons, aircraft and submarines. | Ours |
@@ -176,4 +176,4 @@ These mods are in version 1.0.0 too, and are newer now.
 | [QS-46 Vandal](https://github.com/bingusbelovd/qs46-vandal) | 1.5.0 | 1.5.1 |
 | [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | 1.1.0 |
 | [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | 1.3.0 |
-| [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.0.0 | 1.1.0 |
+| [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.0.0 | 1.3.0 |

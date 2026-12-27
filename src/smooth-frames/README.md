@@ -8,8 +8,9 @@ picture is the same, because the step already drew nothing.
 
 **Scene searches.** Unity's `FindObjectsOfType` walks every object in memory, about 11 ms with this many mods. The J-20
 did that four times a second, the PB-22 and both MiG-29s every two seconds, each time a visible hitch; the submarine pack does it every
-second and a half. In those methods the call now answers from a list of the aircraft, ships, airbases, downwash effects
-and flight HUDs that exist (`SceneSearch.cs`; add a mod's method to `Searchers` to cover it). Twice after each scene load
+second and a half. Each kind of Undertow ship fitting looked for the hangar menu twice a second, 16 ms each time, as long as the menu wasn't
+there, which is always in flight. In those methods the call now answers from a list of the aircraft, ships, airbases, downwash effects,
+flight HUDs, hangar menus and Centurions that exist (`SceneSearch.cs`; add a mod's method to `Searchers` to cover it). Twice after each scene load
 the answer is compared with Unity's own; if they ever differ, that kind goes back to Unity's search and the log says so.
 
 **Under water.** While a camera is under water, Undertow looks for all smoke, trails, lines, lights and lens flares, to hide
@@ -24,7 +25,7 @@ by a hundredth of a millimetre, so in every frame while the plane rolls. One F-4
 models are now redone when a strut has moved about one pixel on the screen; the wheels still move in every frame
 (`PhantomGear.cs`).
 
-**The sharper Brawler and Vagrant.** When one first appears, its mod makes an empty texture of up to 8192 x 8192 for its
+**The sharper Brawler, Vagrant and Chicane.** When one first appears, its mod makes an empty texture of up to 8192 x 8192 for its
 paint, which Unity fills while the game waits, and then reads the paint over it in the background. The filling is left
 out (`SharpPaints.cs`). Those frames took 82 to 150 ms in an RTS match; how much of that was the filling isn't measured yet.
 

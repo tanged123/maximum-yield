@@ -21,7 +21,10 @@ The request around a line of `prompts.txt` (512 x 512, 4 steps):
 > Fierce and dynamic, strong silhouette, muscular. Plain solid GROUND background with nothing in it. No gradients, no texture, no fine lines,
 > no hatching, no small details. The whole subject is visible, large and centred. No text, no letters, no border, no frame.
 
-The Lamplighters' lantern was drawn by hand over the model's.
+Some drawings were finished by hand before sewing: the Lamplighters' lantern, North Star's star, Winter Watch's northern lights,
+Switchboard's cables and Mister X's sabres. So a new drawing from the same line needs that work again.
+
+Save the finished emblem with 256 colours: it looks the same and takes about 200 KB instead of 1.4 MB.
 
 An emblem is a 1024 x 1024 PNG with a clear background. It has to be readable at 90 pixels, so the subject fills the picture and the
 border is thick.

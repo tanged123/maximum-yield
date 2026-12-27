@@ -70,7 +70,7 @@ def ring(spec, art):
 def scroll(spec, art):
     """The picture fills the shape, with the name on a ribbon across the lower part."""
     shape = spec["shape"]
-    middle, half, y = {"shield": (512, 470, 716), "octagon": (512, 480, 730), "square": (512, 494, 734), "arch": (512, 484, 734)}[shape]
+    middle, half, y = {"shield": (512, 470, 716), "octagon": (512, 480, 730), "square": (512, 494, 716), "arch": (512, 484, 734)}[shape]
     name, motto = html.escape(spec["name"]), html.escape(spec.get("motto", ""))
     size = min(112, 1050 / len(spec["name"]))
     small = 0 if shape == "shield" else min(46, {"octagon": 400, "square": 800, "arch": 760}[shape] / max(1, len(motto)) / 0.74)

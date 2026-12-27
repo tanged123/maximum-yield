@@ -109,7 +109,7 @@ All times are in beats. A shot has these entries:
 | `view`, `tilt` | Angle of view and roll in degrees, at the start and at the end |
 | `stays` | `true`: the camera stands in the air and the jet flies past, closest halfway through |
 
-The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), under the SIL Open Font License (`fonts/OFL.txt`).
+The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), under the SIL Open Font License (`fonts/OFL-ArchivoBlack.txt`).
 
 ### Music
 

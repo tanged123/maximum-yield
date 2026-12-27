@@ -50,8 +50,16 @@ internal static class Check
         That(cut.NotAllowed(false) && cut.NotAllowed(true), "the hangar no longer offers it");
         That(cut.IsAllowed(false), "a mission can still place it");
         That(!kept.NotAllowed(false), "the kept variant is still offered");
-        That(!Unit<VehicleDefinition>("JP_C75S").NotAllowed(false), "only aircraft are hidden");
+        That(!Unit<VehicleDefinition>("JP_C75S").NotAllowed(false), "the list of aircraft hides no vehicle");
         That(!Unit<AircraftDefinition>(null).NotAllowed(false), "an aircraft without a key does no harm");
+
+        UnitDefinition copy = Unit<VehicleDefinition>("MC260_SAMTurret1");
+        Plugin.HideVehicles("MC260_SAMTurret1");
+        That(copy.NotAllowed(false), "a copy of a vehicle is not listed");
+        That(copy.IsAllowed(false), "a mission can still place it");
+        That(!Unit<VehicleDefinition>("SAMTurret1").NotAllowed(false), "the game's own vehicle is still listed");
+        That(!Unit<AircraftDefinition>("MC260_SAMTurret1").NotAllowed(false), "the list of vehicles hides no aircraft");
+        That(!Unit<VehicleDefinition>(null).NotAllowed(false), "a vehicle without a key does no harm");
 
         Plugin.Hide("");
         That(!cut.NotAllowed(false), "emptying the setting shows it again");

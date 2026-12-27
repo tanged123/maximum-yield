@@ -15,6 +15,11 @@ To change the list, edit `Keys` in `BepInEx/config/tanged123.hiddenaircraft.cfg`
 It also leaves the 0.5 kt howitzer shell (`jp_bg280g_155n`) out of the BG-280 Bastion's armament organizer. The setting is
 `Hidden Weapons`. Modpack Balance hides nuclear loads in the hangar's lists, but the organizer has a catalog of its own.
 
+It also hides four vehicles from the encyclopedia and the editor's supply lists: the MC-260's own radar container
+(`MC260_RadarContainer`), Boltstrike launcher (`MC260_SAMTurret1`), StratoLance launcher (`Aryx_MC260_R9SAMLauncher`) and
+munitions truck (`Aryx_MC260_HLT-ML`). They cost and do the same as the game's own, so every list had them twice. The MC-260
+still carries them. The setting is `Keys` under `Hidden Vehicles`.
+
 The Vortex and Ifrit families have their own `Variants` settings, which are used instead. They also stop those variants
 from being bought.
 

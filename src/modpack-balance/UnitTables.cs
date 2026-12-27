@@ -501,6 +501,7 @@ namespace ModpackBalance
         internal static readonly HashSet<string> OwnLoadoutsIgnored = new HashSet<string>
         {
             "F4E_Phantom",
+            "1509_palafighter1",
         };
 
         /// <summary>Aircraft that get no nuclear weapon at all, not even the game's own bombs or a nuclear gun shell.</summary>
@@ -664,7 +665,6 @@ namespace ModpackBalance
         internal static readonly Dictionary<string, string> Own = new Dictionary<string, string>
         {
             ["F4E_Phantom"] = "Bomb: BLU-27/B Napalm",
-            ["1509_palafighter1"] = "Short: 3S-RMM",
             ["Su35S"] = "Short: R-74M2; Medium: R-77-1; Long: R-27ER; Guided: KAB-500Kr-M/KAB-500LG; Glide: Grom-1/Grom-2; Bomb: KAB-500Kr-M; Cruise: Kh-69; Antiship: Kh-31AD; Antiradar: Kh-31PD",
             ["JP_FS20_CTOL"] = "Medium: AAM-98i CinderSpear",
             ["JP_FS20_E"] = "Medium: AAM-98i CinderSpear",

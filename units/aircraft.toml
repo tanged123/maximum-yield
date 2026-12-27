@@ -491,7 +491,8 @@ nation = "Primeva"  # the mod calls it "PALA Fighter 1"
 tier = "Workhorse"
 weapons_of = ["Russia"]
 loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship"]
-own_weapons.Short = "3S-RMM"
+# Its own 3S-RMM is the MMR-S3 under another name. Its loadouts would keep the copy in the list.
+ignore_author_loadouts = true
 
 [RafaleM_AC8]
 name = "Rafale M"

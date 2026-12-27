@@ -82,6 +82,7 @@ F-16M. A station then leaves out:
   and the Eclipse's own missiles stay on those two (`MadeFor` in `Arsenal.cs`). Superplanes may use all of them.
 - **Outdated weapons**: real ones that a newer one replaces, such as the AIM-9M, from `Workhorse` up.
 - **Copies from a second mod**: a weapon that another installed mod already has under a slightly different name (`SameAs`).
+  So are the KR-33's 3S-RMM and the Ka-50's FAB-250 N1, which have the numbers of the MMR-S3 and the FAB-250 M62.
 - **Anti-submarine weapons**: torpedoes, depth bombs and sonobuoys are for the P-5, MC-260, VL-49 and helicopters (`OnlyOn`).
   Undertow's light torpedoes stay with its own two aircraft, its heavy depth charges with patrol planes and bombers.
 - **Large torpedoes**: the Mako, Lemon and Hammerhead are for the P-5, MC-260, VL-49 and bombers, not fighters (`OnlyOn`).
@@ -111,7 +112,10 @@ The F-35A's bays also leave out racks that are too big to close the doors on, su
 The stations themselves are not changed, only what the hangar and the AI's own choice are offered. Loadouts from
 missions, ace squadrons and other mods keep working, and the mission editor shows everything.
 
-Settings: `Hide Duplicate Weapons`, `Limit Weapons By Tier`, `Limit Weapons By Nation`, `Limit Quantities`,
+About 80 weapons are then offered on no aircraft at all. `UnusedWeapons.cs` leaves those missiles and bombs out of the encyclopedia,
+unless a ship, vehicle or building has them built in. They stay loaded, so nothing that uses them breaks. The log names them.
+
+Settings: `Hide Duplicate Weapons`, `Hide Unused Weapons`, `Limit Weapons By Tier`, `Limit Weapons By Nation`, `Limit Quantities`,
 `Real Jets Use Chosen Weapons`, `Always Allow` for single weapons, and one line per aircraft under `Weapon Rules` and
 `Chosen Weapons`. `BepInEx/ModpackBalance-loadouts.txt` lists what every station offers and what it leaves out and why.
 Stations that a mod fills later, such as the F-35A's bays when the hangar opens, are added at the end. So is every list

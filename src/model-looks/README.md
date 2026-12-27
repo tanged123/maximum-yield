@@ -29,7 +29,7 @@ changes in a mod's next version simply keeps its own look. The file is read and 
   The AGM-158, AGM-129, AGM-181 and ADM-160 are stealthy, so they have smooth skins with hardly visible seams. Part of the shade is in the colour, because the mod's paint has no picture of ours for it.
 - The Destrier's large turret takes 6,900 triangles with its guns, up from 1,500, and the small one 3,900, up from 700. Two sheets take
   about 17 MB. The turrets keep the game's ship material, so they still show damage. Its shapes for a distance are the mod's.
-- The MC-260's vehicles keep their own paint. They take 3,500 to 9,300 triangles, up from 3,100 to 7,000.
+- The MC-260's vehicles keep their own paint. The tracked ones take 4,600 to 9,300 triangles, up from 3,100 to 7,000.
 
 `BepInEx/LogOutput.log` says `Gunmageddon: N of 115 new models in M places`. Without the Expansion N is smaller.
 For the MiG-29 it says `MiG-29: 14 of 14 new models in M places`, for the MiG-29SMT `MiG-29SMT: 8 of 8 new models in M places`, for the B-52J `B-52J: 31 of 31 new models in M places`,

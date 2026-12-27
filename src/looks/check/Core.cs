@@ -39,6 +39,7 @@ internal static class Core
             FilesAndNumbers();
             Pictures();
             List();
+            Superplanes();
         }
         finally { Directory.Delete(folder, true); }
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
@@ -279,5 +280,38 @@ internal static class Core
         string data = Path.Combine(Path.GetDirectoryName(typeof(Look).Assembly.Location), "data");
         foreach (Look look in all) look.Data = Path.Combine(data, look.Folder);
         That(all.All(l => l.Files.All(f => File.Exists(l.At(f)))), "all of their files are there");
+    }
+
+    /// <summary>Some mods build their weapons in code, not through Blueprinter, so the hooks have to fit the game and those mods.</summary>
+    private static void Superplanes()
+    {
+        var harmony = new Harmony("superplanes");
+        Func<MethodBase, int> ours = method => Harmony.GetPatchInfo(method)?.Postfixes.Count(p => p.owner == harmony.Id) ?? 0;
+        Looks.Models.LateWeapons.Follow(harmony, () => { });
+        That(ours(AccessTools.Method(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes)) == 1, "weapons that a mod builds in code can follow the game's list of units");
+        var ids = new Dictionary<string, string>
+        {
+            ["X02S.StrikeWyvern"] = Looks.Models.Superplanes.WyvernId, ["CFA44.Nosferatu"] = Looks.Models.Superplanes.NosferatuId,
+            ["ADA01B.Adler"] = Looks.Models.Superplanes.AdlerId, ["ADFX02"] = Looks.Models.Superplanes.MorganId,
+        };
+        foreach (KeyValuePair<string, string> plane in ids)
+            That(AccessTools.GetTypesFromAssembly(Assembly.Load(plane.Key)).Any(t => t.GetCustomAttribute<BepInEx.BepInPlugin>()?.GUID == plane.Value), plane.Key + " is called " + plane.Value);
+
+        Assembly adler = Assembly.Load("ADA01B.Adler"), morgan = Assembly.Load("ADFX02");
+        var said = new List<string>();
+        var wrong = new List<Exception>();
+        Looks.Models.Superplanes.ShareMissile(harmony, adler, morgan, said.Add, wrong.Add);
+        MethodInfo load = AccessTools.Method(adler.GetType("ADA01B.ADA01BWeaponAssets"), "Load");
+        That(ours(load) == 1, "the Adler can be handed the Morgan's missile");
+        object pack = load.Invoke(null, new object[] { folder });
+        load.Invoke(null, new object[] { folder });
+        foreach (Exception e in wrong) Console.WriteLine(e);
+        That(said.Count == 1 && wrong.Count == 0, "and gets it once, from the two mods' own files");
+        object good = AccessTools.Method(morgan.GetType("ADFX02.ADFX02Mpbm"), "LoadAssets").Invoke(null, new object[] { folder });
+        var shapes = (System.Collections.IDictionary)AccessTools.Field(pack.GetType(), "Meshes").GetValue(pack);
+        That(ReferenceEquals(shapes["MPBM_Stowed"], AccessTools.Field(good.GetType(), "StowedMesh").GetValue(good))
+            && ReferenceEquals(shapes["MPBM_Deployed"], AccessTools.Field(good.GetType(), "DeployedMesh").GetValue(good))
+            && ReferenceEquals(AccessTools.Field(pack.GetType(), "MpbmMaterial").GetValue(pack), AccessTools.Field(good.GetType(), "Material").GetValue(good)),
+            "both shapes and the paint are the Morgan's");
     }
 }

@@ -66,7 +66,8 @@ check/run.sh <game folder> <folder with the mods' DLLs> <data folder> [<folder w
 It needs mono with `mcs`, and runs outside the game: the plugins, Harmony, Blueprinter's stages and the mods' code are the real ones, and `Engine.cs` stands in for
 Unity. It takes about a minute.
 
-- `Core.cs` tries the rules above with looks that go wrong on purpose.
+- `Core.cs` tries the rules above with looks that go wrong on purpose, and the hooks into the four superplanes, which don't come through Blueprinter. For those the mods
+  folder needs `ADA01B.Adler.dll`, `ADFX02.dll`, `CFA44.Nosferatu.dll` and `X02S.StrikeWyvern.dll` too.
 - `Acts.cs` has a scene for each aircraft, weapon and ship, and writes down every mesh, picture and material afterwards. Each is played without looks, with ours, and
   with damaged files.
 - With another folder of plugins, it plays the scenes with those too and compares. That is how this plugin was compared with the eleven: 15 scenes, no difference.

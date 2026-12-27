@@ -17,8 +17,8 @@ python3 tools/pack-check/check.py --session LOGS
 | `CONFIG` | `BepInEx/config`, for the hotkeys |
 | `LOGS` | A folder with `LogOutput.log`, and if there are any `Player.log`, `startup-times.log` and the three `ModpackBalance-` files, all of one session |
 
-Before an install, have Equalizer's repository checked out as `equalizer-mod` beside this one: then its table of units is compared too, which
-GitHub can't do.
+Have the newest main of [Equalizer](https://github.com/tanged123/equalizer-mod) checked out as `equalizer-mod` beside this repository, because
+its table of units is compared too.
 
 It needs Python 3.11, and the .NET SDK for `--plugins`. It ends with 1 if there is a new fault.
 

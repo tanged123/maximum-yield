@@ -8,15 +8,19 @@ using UnityEngine;
 namespace Nightjar;
 
 /// <summary>
-/// What the FR-88 carries. Everything is inside: the Huntsman's bays with its ordinary weapons, the lasers and the micromissiles. The
-/// Huntsman's pylons, nuclear weapons and heaviest bombs are left out, so that it isn't the best at everything.
+/// What the FR-88 carries. Everything is inside: the Huntsman's bays with the game's own weapons and the Huntsman's ordinary ones, the
+/// lasers and the micromissiles. The pylons, all nuclear weapons and the Huntsman's Maul-P and Helios are left out, so that it isn't the
+/// best at everything.
 /// </summary>
 internal static class Stores
 {
     private const string Heaters = "HW_archangel_x2_heater", Heater = "HW_archangel_single_internal", LongRange = "HW_stratos_single_internal", Hook = "TailHook_Multirole1";
 
+    /// <summary>How the keys of the Huntsman's own weapons begin. Everything else in its bays is the game's.</summary>
+    private const string Huntsmans = "HW_";
+
     /// <summary>
-    /// The Huntsman's stations that stay. Its plugin limits the weight at the back by their number, so these come first and in its order.
+    /// The Huntsman's stations that stay, each with those of its own weapons that stay. Its plugin limits the weight at the back by their number, so these come first and in its order.
     /// </summary>
     private static readonly (string Name, string[] Options)[] Kept =
     {
@@ -34,7 +38,8 @@ internal static class Stores
         for (int i = 0; i < Kept.Length; i++)
         {
             if (before.Length <= i || before[i].name != Kept[i].Name) throw new InvalidOperationException($"the Huntsman's station {i} is no longer its {Kept[i].Name}");
-            before[i].weaponOptions = Kept[i].Options.Select(Mount).Prepend(null).ToList();
+            // The empty entry comes first, then the game's weapons as the Huntsman lists them.
+            before[i].weaponOptions = before[i].weaponOptions.Where(GamesOwn).Concat(Kept[i].Options.Select(Mount)).Prepend(null).ToList();
         }
         HardpointSet hook = before.Single(set => set.name == "Tail Hook");
         UnitPart body = before[2].hardpoints[0].part;
@@ -80,6 +85,10 @@ internal static class Stores
                 .Select(NuclearOption.SavedMission.Loadout.Mount.FromWeaponMountSafe).ToList())
         };
     }
+
+    /// <summary>Whether a rack stays that isn't the Huntsman's own: the game's weapons do, apart from the nuclear ones.</summary>
+    private static bool GamesOwn(WeaponMount mount) =>
+        mount != null && mount.jsonKey?.StartsWith(Huntsmans, StringComparison.Ordinal) != true && (mount.info == null || !mount.info.nuclear);
 
     private static WeaponMount HookOf(HardpointSet hook) => hook.weaponOptions.FirstOrDefault(mount => mount != null && mount.jsonKey == Hook);
 

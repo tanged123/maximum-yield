@@ -19,7 +19,8 @@ So it is the best at getting in and out, average in weapons and the worst in a t
 - **Shoulder lasers:** two that fire forward and reach aircraft up to about 2 km well, and less and less up to 8 km. They take the
   place of the Huntsman's belly laser, which shot down missiles.
 - **Micromissiles:** 32 heat seekers under doors on the engines, for up to 5 km. At most four fly at the same target at a time.
-- **Bays:** the Huntsman's, with its ordinary weapons. Pylons, nuclear weapons, the heaviest bombs and the towed decoy are left out.
+- **Bays:** the Huntsman's, with the game's own weapons and its ordinary ones. Pylons, all nuclear weapons, the Huntsman's
+  Maul-P and Helios and the towed decoy are left out.
 - **Shape:** larger outer wings (22 m, folding like the Huntsman's), canards, wider inlets and exhausts, our own heat tiles, new paint.
 
 It has no hotkeys, menus or messages of its own.

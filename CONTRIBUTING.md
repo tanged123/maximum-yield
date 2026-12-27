@@ -18,7 +18,8 @@ be added to its list on purpose.
 
 ## Checks
 
-GitHub runs these on every pull request. They need Python 3 and the .NET SDK, but not the game:
+GitHub runs these on every pull request. They need Python 3 and the .NET SDK, but not the game.
+The checks of the units need [Equalizer](https://github.com/tanged123/equalizer-mod) checked out beside this repository:
 
 ```
 python3 tests/check_public.py

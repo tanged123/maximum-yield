@@ -26,6 +26,7 @@ jobs:
         run: dotnet run --project src/radio-director/check/rules missions
       - name: Check the unit records and the tables made from them
         run: |
+          git clone --quiet --depth 1 https://github.com/tanged123/equalizer-mod ../equalizer-mod
           python3 tools/units/test_units.py
           python3 tools/units/build.py --check
       - name: Check that the pack guide matches the balance tables

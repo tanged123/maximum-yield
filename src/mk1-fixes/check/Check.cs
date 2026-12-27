@@ -24,6 +24,7 @@ internal static class Check
             return AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == name)
                 ?? folders.Select(f => Path.GetFullPath(Path.Combine(f, name + ".dll"))).Where(File.Exists).Select(Assembly.LoadFrom).FirstOrDefault();
         };
+        if (folders.Length > 3) CheckModel(folders[3]);
         Run(CheckPatcher(Path.GetFullPath(Path.Combine(folders[0], "PWMk1.dll"))));
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
@@ -92,6 +93,7 @@ internal static class Check
         CheckLaunch();
         CheckSkids();
         CheckLooks(mod);
+        CheckUndercarriage(mod);
         CheckWaiting();
         That(HarmonyLib.AccessTools.Field(typeof(Turbojet), "exteriorSpoolSound")?.FieldType == typeof(AudioClip), "the game's engine has a turbine sound to lend");
     }
@@ -203,6 +205,58 @@ internal static class Check
         That(!(bool)balls.GetValue(effect), "the engines throw no glowing balls");
         That(Near((float)glow.GetValue(effect), Looks.Glow), "the glow in the nozzles is restrained");
         That(Patches(AccessTools.DeclaredMethod(mod.GetType("PWMk1.PWLandingGearAnimator"), "SnapExtended"), "check") == 1, "the legs are out before the feet are solid");
+    }
+
+    /// <summary>The files of the new model, as the plugin reads them.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void CheckModel(string folder)
+    {
+        List<Model.Part> parts;
+        using (var file = new System.IO.Compression.GZipStream(File.OpenRead(Path.Combine(folder, "shapes.bin")), System.IO.Compression.CompressionMode.Decompress))
+        using (var unpacked = new MemoryStream())
+        {
+            file.CopyTo(unpacked);
+            parts = Model.Read(unpacked.ToArray());
+        }
+        That(parts.Count(part => part.Parent == "") == 35 && parts.Count(part => part.Name.Contains("door")) == 6 && parts.Count(part => part.Name.Contains("wheel")) == 3, "35 parts of the mod, 6 doors, 3 wheels");
+        That(parts.Select(part => part.Name).Distinct().Count() == parts.Count, "no name twice");
+        foreach (Model.Part part in parts)
+        {
+            That(part.Pieces.All(piece => piece.Corners.Length % 3 == 0 && piece.Corners.All(corner => corner < part.Points.Length)), part.Name + ": all corners exist");
+            float right = 0f, all = 0f;
+            foreach (var piece in part.Pieces)
+                for (int i = 0; i < piece.Corners.Length; i += 3)
+                {
+                    Vector3 a = part.Points[piece.Corners[i]], b = part.Points[piece.Corners[i + 1]], c = part.Points[piece.Corners[i + 2]];
+                    Vector3 face = Vector3.Cross(b - a, c - a);
+                    all += face.magnitude;
+                    if (Vector3.Dot(face, part.Normals[piece.Corners[i]] + part.Normals[piece.Corners[i + 1]] + part.Normals[piece.Corners[i + 2]]) > 0f) right += face.magnitude;
+                }
+            That(right > 0.995f * all, $"{part.Name}: {right / all:P1} of its faces look outwards");
+            That(part.Normals.All(normal => Mathf.Abs(normal.magnitude - 1f) < 0.01f), part.Name + ": unit normals");
+            That(Mathf.Abs(new Vector4(part.Turn.x, part.Turn.y, part.Turn.z, part.Turn.w).magnitude - 1f) < 0.001f, part.Name + ": a proper rotation");
+            var pieces = Model.Pieces(part);
+            if (part.Name.StartsWith("PWMk1_") && part.Name != "PWMk1_canopyGlass") That(pieces[0].Stuff == Model.Stuff.Skin, part.Name + ": the livery goes on its skin");
+            That(pieces.Select(piece => piece.Stuff).Distinct().Count() == pieces.Count, part.Name + ": one piece for each material");
+        }
+        foreach (string name in new[] { "relief", "gloss", "shade", "finish_colour", "finish_gloss" }.Concat(Model.Liveries.Values)) That(File.Exists(Path.Combine(folder, name + ".bin")), name + ".bin is there");
+    }
+
+    private static void CheckUndercarriage(Assembly mod)
+    {
+        That(Undercarriage.Angle(1f, 0f) == 0f && Undercarriage.Angle(-1f, 0f) == 0f, "the doors are shut with the legs folded");
+        That(Near(Undercarriage.Angle(1f, 1f), -Undercarriage.Open) && Near(Undercarriage.Angle(-1f, Undercarriage.Early), Undercarriage.Open), "and open downwards before the legs are far out");
+        That(Undercarriage.Roll(3f, 20f, true, 0.1f) == 20f && Undercarriage.Roll(20f, 60f, false, 0.1f) < 20f, "the wheels follow the ground and run down in the air");
+        var legs = New(mod.GetType("PWMk1.PWLandingGearAnimator"));
+        AccessTools.Field(legs.GetType(), "progress").SetValue(legs, 0.5f);
+        That(Undercarriage.Progress(legs) == 0.5f, "the way of the legs can be read");
+        That(Patches(AccessTools.DeclaredMethod(typeof(LiveryBehaviour), "SetLivery"), "check") == 1, "liveries are exchanged");
+        That(Patches(AccessTools.DeclaredMethod(typeof(AeroPart), "CreateJoints"), "check") == 1, "the hull's joints are stiffened");
+        AircraftDefinition mk1 = New<AircraftDefinition>();
+        mk1.jsonKey = Plugin.Key;
+        Aircraft aircraft = New<Aircraft>(), other = New<Aircraft>();
+        AccessTools.Field(typeof(Unit), "definition").SetValue(aircraft, mk1);
+        That(Joints.Belongs(aircraft) && !Joints.Belongs(other) && !Joints.Belongs(null), "only the Mk.1's");
     }
 
     private static void CheckSkids()

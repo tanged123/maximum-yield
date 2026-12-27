@@ -234,6 +234,9 @@ def collect():
     unplanned = [a["name"] for a in data["aircraft"] if a["key"] not in wanted and any(items for _, _, items in a["stations"])]
     if unplanned:
         sys.exit(f"No ready-made loadouts for {', '.join(unplanned)}: add a line to Wanted in src/modpack-balance/ReadyJobs.cs.")
+    # A real weapon that one aircraft's mod brings in a version of its own, with another reach and price. The game's report
+    # lists each name once, so notes.json has the numbers of both.
+    versions = notes["own_versions"]
     aircraft, carriers = [], {}
     for a in data["aircraft"]:
         key = a["key"]
@@ -247,24 +250,33 @@ def collect():
         changed = {n: c for n, c in (("price", price_change), ("rank", rank_change), ("rcs", rcs_change)) if c}
         stations = []
         for name, offered, items in a["stations"]:
+            items = [[versions.get(weapon, {}).get(key, {}).get("name", weapon), *rest] for weapon, *rest in items]
             stations.append([name, offered, items])
             for weapon, _ in items:
                 carriers.setdefault(weapon, {}).setdefault(key, []).append(name)
+        ready = [[*job[:2], [[versions.get(weapon, {}).get(key, {}).get("name", weapon), *rest] for weapon, *rest in job[2]], *job[3:]] for job in a.get("ready") or []] or None
         aircraft.append({"key": key, "name": a["name"], "group": group, "mod": mod, "ai": ai, "tier": tier, "nations": nations, "home": homes.get(key, guesses.get(key)),
                          "home_guessed": key in guesses or None,
                          "price": price, "rank": rank, "rcs": rcs, "speed": a.get("speed"), "g": a.get("g"), "radar": a.get("radar"),
                          "hp": a.get("hp"), "armour": a.get("armour"), "flares": a.get("flares"), "changed": changed,
-                         "why": why.get(key), "drones": notes["drones"].get(key), "note": notes["aircraft_note"].get(key), "chosen": key in chosen, "ready": a.get("ready"), "stations": stations,
+                         "why": why.get(key), "drones": notes["drones"].get(key), "note": notes["aircraft_note"].get(key), "chosen": key in chosen, "ready": ready, "stations": stations,
                          "ships": None if key in notes["ships_unknown"] else on_ships.get(key, False), "closed": closed.get(key),
                          "lost": on_ships.get(key) is False or None})
 
     by_key = {a["key"]: a for a in aircraft}
     # The price table names two weapons a little differently from the hangar, so match by key or by name.
-    by_name = {name: key for key, (name, _, _) in tuned["WeaponPrice"].items()}
-    weapons = []
+    owned = [version for each in versions.values() for owner, version in each.items() if owner != "shared"]
+    claimed = {version.get("key") for version in owned}
+    by_name = {name: key for key, (name, _, _) in tuned["WeaponPrice"].items() if key not in claimed}
+    listed = []
     for w in data["weapons"]:
+        each = versions.get(w["name"], {})
+        listed.append({**w, **each.get("shared", {})})
+        listed += [{**w, **version} for owner, version in each.items() if owner != "shared"]
+    weapons = []
+    for w in listed:
         name, on = w["name"], carriers.get(w["name"], {})
-        plain = re.sub(r" JDAM \(\d+lb\)$", "", name)  # as BaseName in Loadouts.cs
+        plain = re.sub(r" JDAM \(\d+lb\)$| \((B-52J|Su-35S)\)$", "", name)  # as BaseName in Loadouts.cs
         plain = plain.split(" / ")[-1]  # "B-8V20A / S-8KOM" is a pod of S-8KOM
         key = w.get("key") if w.get("key") in tuned["WeaponPrice"] else by_name.get(name)
         price, price_change = tune("WeaponPrice", key, w.get("price"))

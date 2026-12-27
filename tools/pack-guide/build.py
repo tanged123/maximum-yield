@@ -236,29 +236,30 @@ def collect():
     weapons = []
     for w in listed:
         name, on = w["name"], carriers.get(w["name"], {})
-        plain = re.sub(r" JDAM \(\d+lb\)$| \((B-52J|Su-35S)\)$", "", name)  # as BaseName in Loadouts.cs
+        known = w.get("given", name)  # the weapon tables have the mod's own name, which the game shows with the yield (NuclearNames.cs)
+        plain = re.sub(r" JDAM \(\d+lb\)$| \((B-52J|Su-35S)\)$", "", known)  # as BaseName in Loadouts.cs
         plain = plain.split(" / ")[-1]  # "B-8V20A / S-8KOM" is a pod of S-8KOM
-        key = w.get("key") if w.get("key") in tuned["WeaponPrice"] else by_name.get(name)
+        key = w.get("key") if w.get("key") in tuned["WeaponPrice"] else by_name.get(known)
         price, price_change = tune("WeaponPrice", key, w.get("price"))
-        mod = notes["weapon_mods"].get(name) or ("game" if name in vanilla else mod_of(w["src"], mods) if w.get("src") else None)
+        mod = notes["weapon_mods"].get(name) or notes["weapon_mods"].get(known) or ("game" if known in vanilla else mod_of(w["src"], mods) if w.get("src") else None)
         if mod is None and plain in origin:
             mod = "eroge-weapons"
         if mod is None and on:
             owners = {by_key[k]["mod"] for k in on}
-            mod = owners.pop() if len(owners) == 1 else "macmillan" if name in made_for else None
+            mod = owners.pop() if len(owners) == 1 else "macmillan" if known in made_for else None
         if price is not None and price < 0.01 and kind_of(w) == "Gun or laser":
             price = None  # the price of one round
         reach = w.get("range")
         if "[RK]" in name or reach is not None and reach < 0.1:
             reach = None  # vehicles and a rescue hoist
         rule = None
-        if name in ace_only:
+        if known in ace_only:
             rule = "Aces only"
-        elif name in high_end:
+        elif known in high_end:
             rule = "Mostly for Elite and Ace aircraft"
-        elif name in made_for:
-            rule = "Superplanes" + (f" and the {by_key[made_for[name]]['name']}" if made_for[name] in by_key else "") + " only"
-        elif name in outdated:
+        elif known in made_for:
+            rule = "Superplanes" + (f" and the {by_key[made_for[known]]['name']}" if made_for[known] in by_key else "") + " only"
+        elif known in outdated:
             rule = "Outdated: mostly for the weakest aircraft"
         elif mod != "game" and w.get("nuclear"):
             rule = "Bombers and superplanes only"
@@ -266,7 +267,7 @@ def collect():
             rule = "Super weapon: bombers and superplanes only"
         weapons.append({"name": name, "kind": kind_of(w), "mod": mod, "price": price, "range": reach, "mass": w.get("mass"),
                         "nation": origin.get(plain), "rule": rule, "changed": {"price": price_change} if price_change else {},
-                        "why": why.get(key), "copies": copies.get(name), "on": on})
+                        "why": why.get(key), "copies": copies.get(known), "on": on})
 
     ships = []
     for s in data["ships"]:

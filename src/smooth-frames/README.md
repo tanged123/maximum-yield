@@ -10,7 +10,7 @@ picture is the same, because the step already drew nothing.
 did that four times a second, the PB-22 and both MiG-29s every two seconds, each time a visible hitch; the submarine pack does it every
 second and a half. Each kind of Undertow ship fitting looked for the hangar menu twice a second, 16 ms each time, as long as the menu wasn't
 there, which is always in flight. In those methods the call now answers from a list of the aircraft, ships, airbases, downwash effects,
-flight HUDs, hangar menus and Centurions that exist (`SceneSearch.cs`; add a mod's method to `Searchers` to cover it). Twice after each scene load
+flight HUDs, hangar menus, dismounted pilots and Centurions that exist (`SceneSearch.cs`; add a mod's method to `Searchers` to cover it). Twice after each scene load
 the answer is compared with Unity's own; if they ever differ, that kind goes back to Unity's search and the log says so.
 
 **Under water.** While a camera is under water, Undertow looks for all smoke, trails, lines, lights and lens flares, to hide
@@ -19,6 +19,11 @@ a time and remembers the others, so something new above the water is hidden up t
 
 **New Bastions.** For each new BG-280 Bastion, in the menu, at the loadout check and when one spawns, the Courier mod goes
 through every point of its bay doors at 101 positions. Now each door is measured once and its box shifted (`BayDoorBoxes`).
+
+**Undertow's ships.** For each Fathom frigate and Dynamo-S destroyer that is put to sea, Undertow cuts the hull into the sections it can
+break into. Putting one to sea stopped the game for 0.5 to 0.9 seconds in an RTS match; how much of that was the cutting isn't measured yet. All ships of a class get the same sections, so
+they are now cut once, by Undertow's own code, on a hidden hull while the first mission loads, and shared (`ShipSections.cs`,
+setting `Cut Ships Once`). A hull that isn't the one that was cut is still cut by Undertow.
 
 **The F-4E on the ground.** The mod works out every point of its three landing gear models again when a strut has moved
 by a hundredth of a millimetre, so in every frame while the plane rolls. One F-4E took about 2 ms a frame there. The
@@ -68,7 +73,8 @@ plane is now asked once, and again after 10 seconds, in case a mod adds the mark
 **Helicopter rotors.** The game works out each blade in 12 pieces per physics step, and for each piece it turns three
 objects and asks Unity where they are. `RotorMath.cs` does the same sums with plain numbers as seen from the hub. The
 game's own loop still runs for a new rotor's first 60 steps and for one step in 64 after that, and `Rotors.cs` compares
-the two: a rotor for which they differ keeps the game's loop, and the log says so. `check/rotor` compares them outside the
+the two: a rotor for which they differ keeps the game's loop, and the log says so. Another mod may change the same method, but not the
+loop itself: the log then names it, and the game's loop stays. `check/rotor` compares them outside the
 game: `dotnet run -c Release --project src/smooth-frames/check/rotor`. Setting: `Shorter Rotor Sums`.
 
 **Measuring.** Set `Measure Next Flight` to true in `BepInEx/config/tanged123.smoothframes.cfg`, start the game and fly.

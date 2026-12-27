@@ -20,6 +20,8 @@ This repository and the guide are ahead of that version. Added since, still bein
 - **Looks:** new models or paint for the Su-25, B-52J, B-1B, Centurion, Praetor, P220, the Poeing Pack and the Eroge weapons, and a
   set of new liveries
 - **Weapons:** Rapid Dragon, boxes of cruise missiles that cargo planes drop
+- **Missions:** Theater Command, a real-time strategy mode with its own missions
+- **Computer pilots:** they take turns on runways and taxiways, so airfields no longer jam
 
 The [mod list](docs/MODS.md) says which mod is in which of the two.
 

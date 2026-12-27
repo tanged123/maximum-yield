@@ -32,6 +32,8 @@ KEEP = {("E9_Blackout", "radar"), ("R-27ER", "price"), ("R-27ER", "mass"), ("R-2
 # Variants that the pack hides, so the guide leaves them out.
 HIDDEN = {"JP_FS20_A", "JP_FS20_AHS", "JP_FS20_CHS", "JP_FS20_T", "JP_FS20_NA", "JP_FS20_EX", "JP_FQ20_A", "JP_KR67_NGAD", "JP_KRB67_B",
           "JP_KR67_U", "JP_KR67_Z", "JP_KR67_EKT", "JP_C75V", "JP_C75S", "JP_KC75T"}
+# The Mk.1's author asks not to spread it in public, so the guide has no page for it.
+HIDDEN.add("PWMK1")
 # A list the Bastion keeps for its own armament organizer. It repeats the weapons of its real stations.
 NOT_STATIONS = {"SHGT_ArmamentCatalog"}
 

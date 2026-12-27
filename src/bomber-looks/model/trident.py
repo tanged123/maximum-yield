@@ -16,6 +16,10 @@ PIXEL = .0102          # metres
 DIRT = 0.          # every livery has its own
 REDRAWN, FITTINGS = [], []
 DRAWINGS = ['PB22_skin_b.png', 'PB22_livery_maritime_b.png', 'PB22_livery_lowlevel_b.png']
+AROUND = 13          # pixels of the mod's sheet
+SMOOTH = False
+BLUR = 0
+LINES = 'sharpened'
 FAINT = .012, .035          # how much darker than the paint a line must be: to go on, and to begin
 LOOKS = {
     'grey': dict(grime=(.13, .145, .155), ink=(.72, .74, .74), plates=.06, dirt=.8),

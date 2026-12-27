@@ -1553,7 +1553,7 @@ nation = "Boscali"
 nation_guessed = true
 tier = "Elite"
 weapons_of = ["Any"]
-loadouts = ["Gunship", "AWACS"]
+loadouts = ["Gunship: 30 mm Rotary | 120 mm Howitzer", "AWACS"]
 heavy = true
 rank = { ours = 5, author = 4 }
 no_nuclear = true  # Its mod adds a nuclear 155 mm gun.

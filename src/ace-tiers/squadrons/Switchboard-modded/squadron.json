@@ -1,0 +1,631 @@
+{
+  "squadron": "Switchboard",
+  "title": "Please Hold",
+  "unit": "4th",
+  "designation": "Signals Interception Flight",
+  "naming": "unit",
+  "color": "#E0A13A",
+  "emblem": "emblem.png",
+  "emblemShape": "octagon",
+  "introStyle": "caution",
+  "introShots": "distant, silhouette, headon",
+  "formation": "trail",
+  "altitude": "high",
+  "mission": "hunt",
+  "tier": 2,
+  "aircraft": [
+    "MiG-31B Foxhound"
+  ],
+  "liveryStyle": "squadron",
+  "generatedLivery": {
+    "palette": {
+      "primary": "#59645F",
+      "secondary": "#38423F",
+      "accent": "#E0A13A"
+    },
+    "leaderMarkings": {
+      "style": "finCap"
+    }
+  },
+  "members": [
+    {
+      "callsign": "Switchboard",
+      "name": "Imogen Hartl",
+      "aircraft": [
+        "EA-36"
+      ],
+      "lead": true,
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "30mm Autocannon": "30mm Autocannon",
+          "Side Missile Bays": "IRM-S2",
+          "Ventral Bay Outer": "AAM-29 Scythe",
+          "Ventral Bay Inner AAM": "empty",
+          "Ventral Bay Inner Heavy": "ARAD-116 x2",
+          "Ventral Bay Inner Smart": "empty",
+          "Ventral Bay Full-Bay Strike": "empty",
+          "External Drop Tanks": "empty",
+          "Tail Hook": "empty",
+          "Wingtip EW Aura": "Wingtip EW Aura (3km)"
+        }
+      },
+      "personality": "analytical",
+      "lines": {
+        "intro": [
+          "Switchboard here. I have your caller on the line.",
+          "Please hold. Somebody will be with you shortly.",
+          "You've turned left four times today. I thought you should know."
+        ],
+        "introRematch": [
+          "Welcome back. I kept your file."
+        ],
+        "introGrudge": [
+          "One of my lines rings and nobody answers. We're here about that."
+        ],
+        "introSupport": [
+          "Connecting you to some help. Please stay on the line."
+        ],
+        "break": [
+          "Lines One, Two, Three, you're connected. Go."
+        ],
+        "split": [
+          {
+            "text": "Line Three, you have another caller.",
+            "conditions": {
+              "flying": "Line Three"
+            }
+          }
+        ],
+        "rejoin": [
+          "Lines closed. Come back to me."
+        ],
+        "salvo": [
+          "All lines, dial.",
+          "Three calls, one number. Now."
+        ],
+        "dark": [
+          "All sets off. I'll do the talking."
+        ],
+        "duel": [
+          "I have two parties on this channel. How crowded."
+        ],
+        "duelSupport": [
+          "Their lead breaks right. Be there first."
+        ],
+        "snap": [
+          "You'll want to take this one."
+        ],
+        "parthian": [
+          "Return to sender."
+        ],
+        "evade": [
+          "Wrong number.",
+          "That call was not accepted."
+        ],
+        "overshoot": [
+          "You've gone past your exchange."
+        ],
+        "cover": [
+          {
+            "text": "Line Two, he's on you. Down, now. I'll jam him.",
+            "conditions": {
+              "flying": "Line Two"
+            }
+          },
+          {
+            "text": "Line One, turn into me. I'll blind him.",
+            "conditions": {
+              "flying": "Line One"
+            }
+          }
+        ],
+        "pincer": [
+          "One in front, one behind. Putting you through."
+        ],
+        "intercept": [
+          "Call blocked."
+        ],
+        "splash": [
+          "Disconnected.",
+          "Thank you for calling."
+        ],
+        "memberDamaged": [
+          "There's a crack on the board. I can still see most of you."
+        ],
+        "memberSaved": [
+          "Thank you, dear. I don't care for visitors."
+        ],
+        "failedAttack": [
+          "He isn't doing what he did last time. Good for him."
+        ],
+        "playerDamaged": [
+          "He's lost some speed. Lines, adjust."
+        ],
+        "wingmanDown": [
+          "That line's dead.",
+          "I'm still holding his call open."
+        ],
+        "lastMan": [
+          "There's no one left to connect."
+        ],
+        "winchester": [
+          "My board's empty. I'll keep listening."
+        ],
+        "bingo": [
+          "The night shift ends here."
+        ],
+        "withdraw": [
+          "Closing all lines. Good night."
+        ],
+        "chatterFight": [
+          "He'll break left. He did last time."
+        ]
+      }
+    },
+    {
+      "callsign": "Line One",
+      "name": "Osip Karras",
+      "personality": "professional",
+      "lines": {
+        "break": [
+          "Line One, connected."
+        ],
+        "snap": [
+          "Long distance call."
+        ],
+        "parthian": [
+          "Calling back."
+        ],
+        "evade": [
+          "Switchboard saw it first. I just steered.",
+          "Dodged. Thank the lady."
+        ],
+        "overshoot": [
+          "Too fast. As usual."
+        ],
+        "cover": [
+          {
+            "text": "Hana, get out of there, I'm nearly on him!",
+            "conditions": {
+              "flying": "Line Two"
+            }
+          },
+          {
+            "text": "Someone's found Switchboard. Everyone back!",
+            "conditions": {
+              "flying": "Switchboard"
+            }
+          }
+        ],
+        "pincer": [
+          "I'm where she told me to be."
+        ],
+        "splash": [
+          "Call ended.",
+          "She said he'd be there. He was there."
+        ],
+        "memberDamaged": [
+          {
+            "text": "Hit. Say something calm, Switchboard.",
+            "conditions": {
+              "flying": "Switchboard"
+            }
+          }
+        ],
+        "memberSaved": [
+          "I heard you before I saw you. Thanks."
+        ],
+        "failedAttack": [
+          "She said left. He went right. She's never wrong."
+        ],
+        "playerDamaged": [
+          "That connected."
+        ],
+        "wingmanDown": [
+          "We lost a line. Tell me you still see the rest of us."
+        ],
+        "leadDown": [
+          "Switchboard? Say again? ...Switchboard?",
+          "It's just hiss. It's just hiss on her channel."
+        ],
+        "newLead": [
+          "Line One has it. We'll have to use our eyes."
+        ],
+        "lastMan": [
+          "Nobody telling me where to turn. I don't know where to turn."
+        ],
+        "winchester": [
+          "Line One's empty."
+        ],
+        "bingo": [
+          "Out of coins. Heading home."
+        ],
+        "chatterFight": [
+          "I flew eleven years without her. I don't remember how."
+        ]
+      }
+    },
+    {
+      "callsign": "Line Two",
+      "name": "Hana Sefcik",
+      "personality": "protective",
+      "lines": {
+        "break": [
+          "Line Two, on the wire!"
+        ],
+        "snap": [
+          "Special delivery."
+        ],
+        "parthian": [
+          "And one for you back there."
+        ],
+        "evade": [
+          "She said up, I went up!",
+          "He shot where I was! She told me not to be there!"
+        ],
+        "overshoot": [
+          "Overshot! Give me a new number!"
+        ],
+        "cover": [
+          {
+            "text": "Emil, dive! I'm right on top of him!",
+            "conditions": {
+              "flying": "Line Three"
+            }
+          },
+          {
+            "text": "Not our girl! Get off her!",
+            "conditions": {
+              "flying": "Switchboard"
+            }
+          }
+        ],
+        "pincer": [
+          "He can hear one of us. He can't hear both."
+        ],
+        "splash": [
+          "He picked up!",
+          "Line Two, call complete!"
+        ],
+        "memberDamaged": [
+          "I've got lights I've never seen before!"
+        ],
+        "memberSaved": [
+          "You're an angel. All of you. Every line."
+        ],
+        "failedAttack": [
+          "That's a lot of calls and nobody home."
+        ],
+        "playerDamaged": [
+          "He's losing bits! Big bits!"
+        ],
+        "wingmanDown": [
+          "He was mid-sentence. He was in the middle of a sentence."
+        ],
+        "leadDown": [
+          "Who's got us? Who's watching us now?"
+        ],
+        "newLead": [
+          "I'll talk, then. Someone has to talk."
+        ],
+        "lastMan": [
+          "Hello? This is Line Two. Is anyone there?"
+        ],
+        "winchester": [
+          "No more change for the phone!"
+        ],
+        "bingo": [
+          "I'm flying on fumes and good advice."
+        ],
+        "chatterFight": [
+          "Does she ever breathe? Listen. I don't think she breathes."
+        ]
+      }
+    },
+    {
+      "callsign": "Line Three",
+      "name": "Emil Strand",
+      "personality": "sardonic",
+      "lines": {
+        "break": [
+          "Line Three. Here we go, then."
+        ],
+        "snap": [
+          "Ringing."
+        ],
+        "parthian": [
+          "Leave a message."
+        ],
+        "evade": [
+          "Late.",
+          "I moved before she finished. Don't tell her."
+        ],
+        "overshoot": [
+          "Gone straight past. Typical."
+        ],
+        "cover": [
+          {
+            "text": "Osip, right, right, right!",
+            "conditions": {
+              "flying": "Line One"
+            }
+          },
+          {
+            "text": "Leave Hana alone. She talks enough for all of us.",
+            "conditions": {
+              "flying": "Line Two"
+            }
+          }
+        ],
+        "pincer": [
+          "I'll wait at the other end."
+        ],
+        "splash": [
+          "No answer.",
+          "That's him off the line."
+        ],
+        "memberDamaged": [
+          "Something's burning. Smells like the old exchange."
+        ],
+        "memberSaved": [
+          "I owe you one. Reverse the charges."
+        ],
+        "failedAttack": [
+          "Engaged. Engaged. Engaged."
+        ],
+        "playerDamaged": [
+          "Got a piece of him."
+        ],
+        "wingmanDown": [
+          "I hate this silence. I know exactly whose it is."
+        ],
+        "leadDown": [
+          "She told me to break. That was the last thing. She was telling me to break."
+        ],
+        "newLead": [
+          "Three's calling it. Do what she would have said."
+        ],
+        "lastMan": [
+          "Three's the only light left on the board."
+        ],
+        "winchester": [
+          "I've rung everyone I know."
+        ],
+        "bingo": [
+          "Hanging up. Fuel."
+        ],
+        "chatterFight": [
+          "Twenty-eight hundred kilometres an hour and still on hold."
+        ]
+      }
+    }
+  ],
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
+  },
+  "lines": {
+    "awacs": [
+      "AWACS: Three fast interceptors and one jammer. That's Switchboard. The jammer does the thinking.",
+      "AWACS: Someone's reading your turns out loud on their channel. That's Switchboard. Find her and hang up.",
+      "AWACS: My radio's full of clicks. Switchboard is on the line."
+    ],
+    "awacsRematch": [
+      "AWACS: Switchboard is back, and she kept notes on you.",
+      "AWACS: Same clicks as last time. Switchboard."
+    ],
+    "awacsGrudge": [
+      "AWACS: Switchboard again, with a line missing. She isn't being polite today."
+    ],
+    "allied": [
+      "Exchange Control: Switchboard is connected. Keep this channel clear.",
+      "Exchange Control: All lines open. Switchboard has the picture."
+    ],
+    "alliedSupport": [
+      "Exchange Control: We're putting Switchboard through to you now."
+    ],
+    "defeated": [
+      "AWACS: Switchboard is off the air. Listen to that. Nothing.",
+      "AWACS: All lines down. Switchboard is finished."
+    ],
+    "defeatedSupport": [
+      "AWACS: We've lost Switchboard. We're on our own ears now."
+    ]
+  },
+  "conversations": {
+    "chatterIngress": [
+      {
+        "id": "broke_left",
+        "conditions": {
+          "alive": 4,
+          "support": false,
+          "grudge": false
+        },
+        "turns": [
+          {
+            "speaker": "Switchboard",
+            "text": "He'll break left. He did last time."
+          },
+          {
+            "speaker": "Line Two",
+            "text": "How sure are you?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Switchboard",
+            "text": "I've already told Emil where to wait.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Line Three",
+            "text": "I'm waiting.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Switchboard",
+            "text": "And there he goes."
+          }
+        ]
+      },
+      {
+        "id": "voices",
+        "conditions": {
+          "alive": 4,
+          "support": false,
+          "grudge": false
+        },
+        "turns": [
+          {
+            "speaker": "Line Two",
+            "text": "What do you look like, Switchboard?"
+          },
+          {
+            "speaker": "Switchboard",
+            "text": "You've met me, dear.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Line Two",
+            "text": "When?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Switchboard",
+            "text": "I sit across from you at lunch.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Line Two",
+            "text": "Wait, the soup lady?"
+          }
+        ]
+      },
+      {
+        "id": "operator",
+        "conditions": {
+          "aliveMin": 3,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Line One",
+            "text": "Were you really a telephone operator?"
+          },
+          {
+            "speaker": "Switchboard",
+            "text": "Nineteen years.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Line One",
+            "text": "What did you learn?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Switchboard",
+            "text": "Everyone turns the same way when they're lying.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Switchboard",
+            "text": "Watch which way he turns."
+          }
+        ]
+      },
+      {
+        "id": "grudge_ring",
+        "conditions": {
+          "grudge": true
+        },
+        "turns": [
+          {
+            "speaker": "Line Three",
+            "text": "His line still rings when you test the board."
+          },
+          {
+            "speaker": "Switchboard",
+            "text": "I know.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Line Three",
+            "text": "You could take it out.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Switchboard",
+            "text": "I could.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Switchboard",
+            "text": "All lines. This one is his call."
+          }
+        ]
+      }
+    ],
+    "chatterFight": [
+      {
+        "id": "called_it",
+        "conditions": {
+          "aliveMin": 3,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Switchboard",
+            "text": "Climbing turn, then he looks back."
+          },
+          {
+            "speaker": "Line Three",
+            "text": "Switchboard, he looked back.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Switchboard",
+            "text": "Yes, dear.",
+            "delay": 0.5
+          }
+        ]
+      },
+      {
+        "id": "still_there",
+        "conditions": {
+          "aliveMax": 2,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Switchboard",
+            "text": "Two lines. Stay close to the phone."
+          },
+          {
+            "speaker": "Line One",
+            "text": "Don't stop talking.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Switchboard",
+            "text": "I have no intention of stopping.",
+            "delay": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  "radio": {
+    "fallback": false,
+    "personalityLines": false,
+    "conversations": false
+  }
+}

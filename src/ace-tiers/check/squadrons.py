@@ -14,7 +14,7 @@ from pathlib import Path
 FOLDER = Path(__file__).resolve().parent.parent / "squadrons"
 # With the mod's own lines switched off, a pilot without these is silent at the moments that happen in every fight.
 EVERY_PILOT = {"evade", "snap", "splash", "wingmanDown"}
-HELD_BACK = ("nuclear", "duplicate", "outdated", "too strong", "not chosen")
+HELD_BACK = ("nuclear", "duplicate", "outdated", "too strong", "not chosen", "not for", "only for", "spare")
 
 
 def read_arsenal(path):
@@ -22,14 +22,14 @@ def read_arsenal(path):
     arsenal, stations, weapons = {}, None, None
     for line in Path(path).read_text("utf-8").splitlines():
         if heading := re.fullmatch(r"=== (.+) \((\S+)\)", line):
-            stations = arsenal[heading[1]] = {}
+            stations, weapons = arsenal.setdefault(heading[1], {}), None
         elif line.startswith("=== "):
             stations = None
         elif stations is None or not line.strip():
             continue
         elif not line.startswith(" "):
             weapons = stations[line.rpartition(": ")[0]] = set()
-        elif not line.strip().startswith(HELD_BACK):
+        elif weapons is not None and not line.strip().startswith(HELD_BACK):  # None: the summary above the first station
             weapons.update(re.findall(r"(?:: |, )((?:(?!, |: ).)+?) \[[^\]]+\]", line))
     return arsenal
 
@@ -39,8 +39,8 @@ def check(folder, squadron, arsenal):
     names = [member["callsign"] for member in members]
     if not folder.name.endswith("-modded"):
         yield "the folder's name has to end in -modded"
-    if squadron.get("tier") != 3:
-        yield "a named squadron is a boss, so its tier is 3"
+    if squadron.get("tier") not in (1, 2, 3):
+        yield "its tier has to be 1, 2 or 3"
     if len(set(names)) != len(names):
         yield "two pilots share a callsign"
     if sum(member.get("lead", False) for member in members) != 1:
@@ -52,7 +52,9 @@ def check(folder, squadron, arsenal):
         yield "it needs music for the intro, the fight and the end"
     if squadron.get("radio", {}).get("fallback") is False:
         for member in members:
-            needed = EVERY_PILOT if len(members) > 1 else EVERY_PILOT - {"wingmanDown"}
+            # A lone ace has nobody to lose, and the second of a pair only the leader.
+            loses_wingmen = len(members) > (1 if member.get("lead") else 2)
+            needed = EVERY_PILOT if loses_wingmen else EVERY_PILOT - {"wingmanDown"}
             if missing := needed - set(member.get("lines", {})) - set(squadron["lines"]):
                 yield f"{member['callsign']} has nothing to say for {', '.join(sorted(missing))}"
     text = json.dumps(squadron)

@@ -120,7 +120,7 @@ def draw():
     low.sensor(.0, 9.35, .16, .42)
     low.sensor(.45, 6.9, .07, .30)
     low.sensor(1.8, -4.85, .07, .30)
-    side.sensor(-.22, 9.85, .10, .36)
+    side.sensor(-.345, 9.62, .08, .30)
     side.sensor(.10, 5.0, .07, .32)
     # The launch cells in the ramps: two rows of hatches in a dark tray.
     x0, wide, mid, long = 1.74, hull.CELLS_WIDE, hull.CELLS_MID, hull.CELLS_LONG
@@ -179,7 +179,7 @@ def draw():
     low.louvre(2.36, -1.0, .2, 5)
 
     # Sides: y is the first axis here.
-    side.panel((-.60, 9.55), (-.35, 9.75), (-.35, 9.1), (-.60, 8.95), tone=4)
+    side.panel((-.70, 9.45), (-.45, 9.65), (-.45, 9.0), (-.70, 8.85), tone=4)
     side.panel((-.55, 7.75), (-.20, 7.95), (-.14, 7.8), (-.14, 6.75), (-.20, 6.6), (-.55, 6.6), tone=4)
     side.panel((-.50, 6.35), (-.18, 6.35), (-.12, 6.2), (-.12, 5.35), (-.45, 5.25), tone=-3)
     side.line((-1.6, 3.42), (.0, 3.42))
@@ -189,8 +189,8 @@ def draw():
     side.line((-1.6, -8.75), (1.4, -8.75), width=.012)
     side.line((-1.6, -7.45), (.2, -7.45))
     # Broken accent lines below the edge of the nose, and a formation light behind the cockpit.
-    for a, b in ((9.35, 8.85), (8.75, 7.35), (7.25, 6.95)):
-        side.line((-.10 + (b - 7) * -.055, a), (-.10 + (b - 7) * -.055 + (b - a) * .055, b), layer='accent', width=.030)
+    for a, b in ((9.35, 8.85), (8.75, 7.55)):
+        side.line(*((hull.BODY_MID(z) - .075, z) for z in np.linspace(a, b, 6)), layer='accent', width=.030)
     side.fill((.68, 3.3), (.72, 3.3), (.72, 2.4), (.68, 2.4), layer='raised')
     # Intake lips.
     for q, points in ((side, [(-1.35, .60), (.0, 1.44), (.0, 1.32), (-1.35, .48)]),):

@@ -187,10 +187,3 @@ def main_gear():
     axle.turned((x - .10, -2.45, z), (1, 0, 0), 24, 'dark', (0, 0), (0, .20), (.07, .20), (.07, 0))
     wheel(wheels, (x + .10, -2.45, z), .45, .29, 1)
     return {'VTOL_Cylinder_R': strut.done(), 'VTOL_Piston_R': piston.done(), 'VTOL_PadAxle_R': axle.done(), 'VTOL_PadCarrier_R': wheels.done()}
-
-
-def probe():
-    k = Kit()
-    k.turned((0, -.5, 12.45), (0, 0, 1), 16, 'dark', (0, .075), (.17, .046), (.20, .030), (.42, .024))
-    k.turned((0, -.5, 12.87), (0, 0, 1), 14, 'accent', (0, .024), (.30, .016), (.36, 0))
-    return k.done()

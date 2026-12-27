@@ -1,10 +1,10 @@
 """Puts the Mk.1's new shapes together: thins the hull out, cuts it into the mod's parts, and lays everything on two paint sheets.
 
-assemble.py <out.npz>. Needs numpy, scipy, scikit-image, shapely, trimesh, fast_simplification and Blender's bpy (for the unwrapping).
+assemble.py <out.npz>. Needs numpy, scipy, scikit-image, shapely, trimesh, pymeshlab (with libopengl0) and Blender's bpy (for the unwrapping).
 """
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
-import fast_simplification
 import numpy as np
 import trimesh
 from scipy.ndimage import map_coordinates
@@ -13,33 +13,21 @@ from scipy.signal import fftconvolve
 import hull
 import mechanics
 import wings
+from thin import thin
 
 STEP = .016
+NOSE = 8.3              # where the nose, a part of its own, joins the hull
 HULL_FACES = 26000      # of the right half
 SHEET = 4096            # pixels of the paint sheet; the right side lies in its lower half, the left one mirrored above it
 FINISHES = ['white', 'metal', 'chrome', 'dark', 'rubber', 'rim', 'hole', 'lamp', 'glow', 'accent', 'blue', 'steel', 'black']
 
 # Where the glass ends, seen from the side: (z, y), from its front point along the sill to the back.
-SILL = np.array([(8.14, .60), (7.4, .765), (6.5, .83), (5.6, .905), (4.75, 1.0), (4.42, 1.06), (4.02, 1.62)])
+SILL = np.array([(8.14, .60), (7.4, .765), (6.5, .83), (5.6, .965), (5.1, 1.075), (4.75, 1.17), (4.5, 1.25), (4.08, 1.62)])
 BOW = 5.02, 5.13        # the metal hoop across the glass
 
 
-def normals_of(points, faces, gradient, axes):
-    """Smooth normals from the shape itself, and the face's own where it has a hard edge."""
-    at = (points.reshape(-1, 3) - [a[0] for a in axes]) / STEP
-    g = np.stack([map_coordinates(q, at.T, order=1, mode='nearest') for q in gradient], -1)
-    g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9)
-    corner = points[faces]
-    flat = np.cross(corner[:, 1] - corner[:, 0], corner[:, 2] - corner[:, 0])
-    flat /= np.maximum(np.linalg.norm(flat, axis=1, keepdims=True), 1e-12)
-    n = g[faces]
-    hard = (n * flat[:, None]).sum(-1) < .80
-    n[hard] = np.repeat(flat[:, None], 3, 1)[hard]
-    return n
-
-
 def creased(points, faces, angle=38):
-    """Corner normals for the wings and the machinery: smooth across shallow edges only."""
+    """Corner normals: smooth across shallow edges only."""
     mesh = trimesh.Trimesh(points, faces, process=False)
     flat, area = mesh.face_normals if len(mesh.face_normals) == len(faces) else None, mesh.area_faces
     c = points[faces]
@@ -96,22 +84,24 @@ def shell(bays):
     axes = hull.grids(STEP)
     gradient = np.gradient(f, STEP)
     del f
-    full = np.concatenate([points, points * [-1, 1, 1]]), np.concatenate([faces, faces[:, ::-1] + len(points)])
-    weld = trimesh.Trimesh(*full, process=True)
-    p, t = fast_simplification.simplify(weld.vertices.astype(np.float32), weld.faces.astype(np.int32), target_count=HULL_FACES * 2, agg=3)
-    p, t = np.asarray(p, float), np.asarray(t, int)
+    with ProcessPoolExecutor(1) as other:
+        p, t = other.submit(thin, points, faces, HULL_FACES).result()
+    p[p[:, 0] < 1e-3, 0] = 0
+    # The grid cuts the sharp edge in front of the cockpit off in steps. Its points go onto the line where the upper and the lower side meet.
+    x, y, z = p.T
+    line_x, line_y = hull.BODY_WIDE(z), hull.BODY_MID(z)
+    near = (z > 7.7) & (np.abs(x - line_x) < 2 * STEP) & (np.abs(y - line_y) < 2 * STEP)
+    p[near, 0], p[near, 1] = line_x[near], line_y[near]
+    t = t[(t[:, 0] != t[:, 1]) & (np.ptp(p[t], axis=1).max(1) > 1e-6)]
     c = p[t]
     flat = np.cross(c[:, 1] - c[:, 0], c[:, 2] - c[:, 0])
     # The faces have to look outwards, along the slope of the field.
     sure = map_coordinates(gradient[1], ((np.abs(c.mean(1)) * [1, 0, 0] + c.mean(1) * [0, 1, 1] - [a[0] for a in axes]) / STEP).T, order=1, mode='nearest')
     if (flat[:, 1] * sure).sum() < 0:
         t = t[:, ::-1]
-    c = p[t]
-    left = np.zeros_like(c)
-    # Cut in the middle, and keep the right half, whose normals the field gives.
-    (right, _), _ = split(c, left, lambda q: q[:, 0])
+    right = p[t]
     flat_points = right.reshape(-1, 3)
-    n = normals_of(flat_points, np.arange(len(flat_points)).reshape(-1, 3), gradient, axes)
+    n = creased(flat_points, np.arange(len(flat_points)).reshape(-1, 3), 20)
     middle = flat_points[:, 0].reshape(-1, 3) < 1e-4
     n[..., 0][middle & (np.abs(n[..., 0]) < .6)] = 0
     return right, n / np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-9)
@@ -131,7 +121,8 @@ def pieces():
     """The right half, as (part, corners, normals, sheet, finish). Parts carry the mod's names without the R of paired ones."""
     out = []
     add = lambda part, c, n, sheet='skin', finish=0: out.append((part, c, n, sheet, np.full(len(c), finish) if np.isscalar(finish) else finish))
-    c, n = shell(True)
+    with ProcessPoolExecutor(2) as pool:
+        (c, n), closed = pool.map(shell, (True, False))
     # The insides of the intakes and bays are plain dark, and need no room on the paint sheet.
     inside = hollow(c.mean(1)) | (np.stack([hull.in_duct(c[:, k], n.mean(1)) for k in range(3)]).min(0) > .10)
     for part, some in (('fuselage_center', inside & (c[..., 2].max(1) < 3)), ('fuselage_forward', inside & (c[..., 2].max(1) >= 3))):
@@ -139,7 +130,11 @@ def pieces():
     c, n = c[~inside], n[~inside]
     (glass, glass_n), (c, n) = split(c, n, above_sill)
     # Nothing else is that high there, but the ramps are.
-    (nose, nose_n), (c, n) = split(c, n, lambda q: q[:, 2] - 8.3)
+    _, (c, n) = split(c, n, lambda q: q[:, 2] - NOSE)
+    nose = hull.nose(NOSE)
+    nose_n = creased(nose.reshape(-1, 3), np.arange(nose.size // 3).reshape(-1, 3), 20)
+    nose_n[..., 0][nose[..., 0] < 1e-4] = 0
+    nose_n /= np.maximum(np.linalg.norm(nose_n, axis=2, keepdims=True), 1e-9)
     (front, front_n), (c, n) = split(c, n, lambda q: q[:, 2] - 3.6)
     (middle, middle_n), (tail, tail_n) = split(c, n, lambda q: q[:, 2] + 5.0)
     add('nose', nose, nose_n); add('fuselage_forward', front, front_n); add('fuselage_center', middle, middle_n); add('fuselage_tail', tail, tail_n)
@@ -150,7 +145,7 @@ def pieces():
     rim(add, glass)
 
     # The doors are the hull's own surface over the bays, with a thin gap around them, and an inner side.
-    c, n = shell(False)
+    c, n = closed
     low = (c[..., 1].max(1) < .0) & (n[..., 1].mean(1) < .1)
     c, n = c[low], n[low]
     for name, (x0, wide, z0, z1, _) in zip(('door_F', 'door_R'), hull.BAYS):
@@ -207,7 +202,7 @@ def rim(add, glass):
 def middle_pieces():
     """What stands in the middle and is not mirrored."""
     out = []
-    for part, (p, t, finish) in {'nose': mechanics.probe(), **mechanics.nose_gear()}.items():
+    for part, (p, t, finish) in mechanics.nose_gear().items():
         t = t[:, ::-1]
         out.append((part, p[t], creased(p, t), 'metal', np.array([FINISHES.index(f) for f in finish])))
     return out

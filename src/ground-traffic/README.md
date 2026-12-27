@@ -33,6 +33,10 @@ AI commander on each side, four of them get in each other's way:
 - **Scratches don't count.** In the game a pilot leaves a taxiing aircraft at the first damage of any kind, even from a
   shell that fell far away. Now damage that leaves 90 of the hull's 100 hit points is ignored, and so is a slow scrape
   that leaves 50. On the take-off run any damage that leaves 50 is, because one touch of the tail was enough before.
+- **Tails off the runway.** The game's pilots pull up at 70% of the take-off speed and keep pulling until they climb. The
+  MiG-29 can't fly that slowly, so it tipped back onto its tail, and all of them were lost. A MiG-29 now raises its nose no
+  further than its tail allows, which the plugin works out from its shape. Any other type does the same after the first one
+  of it has touched the runway, until the game is closed. Players and ships' decks are left alone.
 - **Time for heavy rotors.** In the game a helicopter pilot leaves after 30 seconds on the ground. The VL-85's rotors take
   most of that to speed up, so none ever lifted off. Now the 30 seconds start when the rotor has its speed, or after two
   minutes at the latest.
@@ -54,7 +58,7 @@ In `BepInEx/config/tanged123.groundtraffic.cfg`. They apply at once.
 
 `BepInEx/LogOutput.log` has a line when an aircraft goes round because the runway is in use (`goes around`), when one is
 put away (`blocked each other`), when one is damaged on the ground (`damaged while taxiing`, `damaged while taking off`)
-and when one doesn't move although it may (`can't get going`).
+and when one doesn't move although it may (`can't get going`). `may raise its nose by` gives the limit of a type that has one.
 
 ## For other mods
 
@@ -77,6 +81,7 @@ A mod with ground control of its own can ask `Directs(airbase)`, and leave the a
 | `Tower.cs` | One per airfield. Tells the rules what each aircraft does five times a second, and passes on what they decide. |
 | `TaxiRoute.cs` | Reads the way ahead from the game's own pathfinder |
 | `HangarExit.cs` | Keeps aircraft from colliding with the hangar they leave |
+| `TakeoffPitch.cs` | Keeps the tail off the runway during take-off |
 | `Patches.cs` | Where the game asks: taxi speed, start of the take-off run, choice of runway end, launches |
 
 The aircraft are still driven by the game. The plugin only limits their speed, and tells them when a runway is free.

@@ -1,0 +1,114 @@
+"""Paints the aircraft: python3 paint.py <work> writes hull.png, parts.png and gloss.png there.
+
+The design is drawn once, looking down on the whole aircraft (plan.png). The Huntsman's hull has its own picture, in which every
+piece of skin has its own place, so the design is carried over triangle by triangle. How light or dark the author's picture is at
+that place shades the new colour, which keeps every seam and hatch where the relief has it. Our own parts take the design as it is."""
+import os
+import sys
+
+import numba
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+SIDE = 4096          # of the hull's picture, like the author's
+SPAN = 24.           # metres that plan.png shows, with the aircraft's origin in the middle
+PARTS = 2048
+PARTS_DARKER = .9    # our own parts have no seams to darken them
+
+# Places in the free corner of the parts' picture, in metres: where the canards go, and plain patches for small things.
+CANARD_SHIFT = (6.5, 6.5)
+PATCHES = {'dark': (6.5, 4.5), 'glass': (7.5, 4.5), 'bay': (8.5, 4.5), 'tip': (9.5, 4.5)}
+PATCH_COLOURS = {'dark': (.004, .004, .005), 'glass': (.05, .008, .008), 'bay': (.05, .052, .055), 'tip': (.17, .16, .15)}
+PATCH_GLOSS = {'dark': (0, .2), 'glass': (.6, .92), 'bay': (.2, .3), 'tip': (.1, .4)}
+CANARD, ACCENT = (.33, .35, .38), (.42, .012, .014)
+CANARD_STRIPE = [(4.62, .88), (4.70, .38), (4.036, 1.21), (3.996, 1.46)]
+
+
+# The author painted "FR-80" on the skin: left, top, right, bottom in the hull's picture.
+LETTERS = ((178, 3122, 254, 3320), (3378, 3030, 3452, 3222))
+
+
+def linear(picture):
+    return (np.asarray(picture.convert('RGB'), np.float32) / 255) ** 2.2
+
+
+def to_picture(colour):
+    return Image.fromarray((np.clip(colour, 0, 1) ** (1 / 2.2) * 255 + .5).astype(np.uint8))
+
+
+@numba.njit(cache=True)
+def carry(places, uv, triangles, side, x, z, hits):
+    """For every pixel of the hull's picture, which x and z of the aircraft it shows."""
+    for a, b, c in triangles:
+        ax, ay, bx, by, cx, cy = uv[a, 0] * side, uv[a, 1] * side, uv[b, 0] * side, uv[b, 1] * side, uv[c, 0] * side, uv[c, 1] * side
+        area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
+        if abs(area) < 1e-6:
+            continue
+        for j in range(max(0, int(min(ay, by, cy)) - 1), min(side, int(max(ay, by, cy)) + 2)):
+            for i in range(max(0, int(min(ax, bx, cx)) - 1), min(side, int(max(ax, bx, cx)) + 2)):
+                px, py = i + .5, j + .5
+                v = ((px - ax) * (cy - ay) - (cx - ax) * (py - ay)) / area
+                w = ((bx - ax) * (py - ay) - (px - ax) * (by - ay)) / area
+                if v < -.001 or w < -.001 or v + w > 1.001:
+                    continue
+                u = 1 - v - w
+                x[j, i] = u * places[a, 0] + v * places[b, 0] + w * places[c, 0]
+                z[j, i] = u * places[a, 2] + v * places[b, 2] + w * places[c, 2]
+                hits[j, i] += 1
+
+
+def sample(plan, x, z):
+    """plan.png has the nose up; row 0 of what comes out is the bottom one."""
+    n = plan.shape[0]
+    at = [(1 - (z / SPAN + .5)) * n - .5, (x / SPAN + .5) * n - .5]
+    return np.stack([ndimage.map_coordinates(plan[..., i], at, order=1, mode='nearest') for i in range(3)], -1)
+
+
+def hull(work, plan):
+    data = np.load(f'{work}/hull.npz')
+    x, z = np.zeros((SIDE, SIDE), np.float32), np.zeros((SIDE, SIDE), np.float32)
+    hits = np.zeros((SIDE, SIDE), np.int32)
+    carry(data['places'], data['uv'], data['triangles'], SIDE, x, z, hits)
+    print(f'{(hits > 0).mean():.0%} of the picture used')
+    author = linear(Image.open(f'{work}/skin.png'))[::-1]
+    light = author @ np.array([.2126, .7152, .0722], np.float32)
+    for left, top, right, bottom in LETTERS:
+        here = light[SIDE - bottom:SIDE - top, left:right]
+        here[here > np.median(here) * 1.12] = np.median(here)
+    shade = np.interp(light, [0, .16], [.45, 1.4])
+    colour = sample(plan, x, z) * shade[..., None]
+    # A little beyond each piece, so that no seam shows where the graphics card mixes neighbouring pixels.
+    _, nearest = ndimage.distance_transform_edt(hits == 0, return_indices=True)
+    return to_picture(colour[nearest[0], nearest[1]][::-1])
+
+
+def parts(plan):
+    """Half the aircraft: x from the middle to 12 m, z from the tail up."""
+    x, z = np.meshgrid((np.arange(PARTS) + .5) / PARTS * SPAN / 2, (np.arange(PARTS) + .5) / PARTS * SPAN - SPAN / 2)
+    colour = sample(plan, x, z) * PARTS_DARKER
+    gloss = np.zeros((PARTS, PARTS, 4), np.float32)
+    gloss[..., 3] = .5
+    here = (x > CANARD_SHIFT[0]) & (z > CANARD_SHIFT[1] - .5)
+    colour[here] = CANARD
+    a = np.array(CANARD_STRIPE) + CANARD_SHIFT
+    inside = np.ones_like(x, bool)
+    middle = a.mean(0)
+    for p, q in zip(a, np.roll(a, -1, 0)):
+        side = lambda u, v: (q[0] - p[0]) * (v - p[1]) - (q[1] - p[1]) * (u - p[0])
+        inside &= side(x, z) * side(*middle) >= 0
+    colour[inside] = ACCENT
+    for name, (px, pz) in PATCHES.items():
+        here = (abs(x - px) < .4) & (abs(z - pz) < .4)
+        colour[here] = PATCH_COLOURS[name]
+        gloss[here] = (PATCH_GLOSS[name][0], 0, 0, PATCH_GLOSS[name][1])
+    return to_picture(colour[::-1]), Image.fromarray((gloss[::-1] * 255).astype(np.uint8), 'RGBA')
+
+
+if __name__ == '__main__':
+    folder = sys.argv[1]
+    design = linear(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plan.png')))
+    hull(folder, design).save(f'{folder}/hull.png', compress_level=1)
+    colours, shine = parts(design)
+    colours.save(f'{folder}/parts.png', compress_level=1)
+    shine.save(f'{folder}/gloss.png', compress_level=1)

@@ -15,24 +15,6 @@ internal static class Data
         return plain.ToArray();
     }
 
-    /// <summary>One block-compressed square picture with all its smaller sizes.</summary>
-    internal static (TextureFormat format, int size, byte[] pixels) ReadPicture(byte[] data)
-    {
-        using var reader = new BinaryReader(new MemoryStream(data));
-        TextureFormat format = reader.ReadByte() == 7 ? TextureFormat.BC7 : TextureFormat.DXT5;
-        int size = reader.ReadUInt16();
-        return (format, size, reader.ReadBytes(reader.ReadInt32()));
-    }
-
-    internal static Texture2D Texture(byte[] data, string name, bool linear)
-    {
-        (TextureFormat format, int size, byte[] pixels) = ReadPicture(data);
-        var texture = new Texture2D(size, size, format, true, linear) { name = name, anisoLevel = 8, filterMode = FilterMode.Trilinear };
-        texture.LoadRawTextureData(pixels);
-        texture.Apply(false, true);
-        return texture;
-    }
-
     /// <summary>Faces to add to one part of an aircraft.</summary>
     internal sealed class Addition
     {

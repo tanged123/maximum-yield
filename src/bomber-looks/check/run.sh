@@ -6,7 +6,7 @@ game=$(realpath "$1"); data=$(realpath "$2"); here=$(cd "$(dirname "$0")" && pwd
 mkdir "$work/lib"
 cp "$game"/BepInEx/core/*.dll "$work"
 cp "$here/../"*.cs "$here/../"*.csproj "$work"
-dotnet build "$work/BomberLooks.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"
+dotnet build "$work/BomberLooks.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/" "-p:Shared=$here/../../shared/"
 cp "$work/out/BomberLooks.dll" "$work"
 cd "$work"
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe

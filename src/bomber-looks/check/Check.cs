@@ -11,6 +11,7 @@ using System.Threading;
 using BepInEx.Logging;
 using BomberLooks;
 using HarmonyLib;
+using MaximumYield.Shared;
 using UnityEngine;
 using Plugin = BomberLooks.Plugin;
 
@@ -39,6 +40,7 @@ internal static class Check
         Liveries();
         BorrowedParts();
         TheLancer(args[1]);
+        Ahead();
     }
 
     private static void That(bool ok, string what)
@@ -73,10 +75,42 @@ internal static class Check
 
     private static void Whole(string file)
     {
-        (TextureFormat format, int size, byte[] pixels) = Data.ReadPicture(Data.Unpack(file));
-        int expected = 0;
+        byte[] all = Data.Unpack(file);
+        int size = BitConverter.ToUInt16(all, 1), expected = 0;
         for (int s = size; s >= 1; s /= 2) expected += Math.Max(1, s / 4) * Math.Max(1, s / 4) * 16;
-        That(size == 4096 && pixels.Length == expected, $"{file}: {format}, {size} pixels, every smaller size is there");
+        That((all[0] == 7 || all[0] == 3) && size == 4096 && BitConverter.ToInt32(all, 3) == expected && all.Length == 7 + expected, $"{file}: {(all[0] == 7 ? "BC7" : "DXT5")}, {size} pixels, every smaller size is there");
+    }
+
+    /// <summary>What is done early or in the background, so that an aircraft that appears doesn't hold up the game.</summary>
+    private static void Ahead()
+    {
+        const string file = "b1b_dyess.bin";
+        byte[] all = Data.Unpack(file);
+        Fakes.Written = new byte[all.Length - 7];
+        var picture = new PackedPicture(Path.Combine(Plugin.Folder, file), file, false);
+        int steps = 0;
+        for (int i = 0; i < 4000 && picture.Texture == null; i++, Thread.Sleep(5))
+            if (picture.Waiting)
+            {
+                picture.Step();
+                steps++;
+            }
+        That(picture.Texture != null && steps == 2 && !picture.Waiting, "a picture takes the game's thread two steps");
+        That(Fakes.Written.SequenceEqual(all.Skip(7)), "and every byte of it arrives in its place");
+        Fakes.Written = null;
+
+        string cut = Path.Combine(Path.GetTempPath(), "bomber-looks-cut.bin");
+        File.WriteAllBytes(cut, File.ReadAllBytes(Path.Combine(Plugin.Folder, file)).Take(1 << 20).ToArray());
+        var broken = new PackedPicture(cut, "cut", false);
+        bool said = false;
+        for (int i = 0; i < 4000 && !said; i++, Thread.Sleep(5))
+            try { if (broken.Waiting) broken.Step(); }
+            catch (Exception problem) when (problem is EndOfStreamException || problem is IOException || problem is InvalidDataException) { said = true; }
+        File.Delete(cut);
+        That(said && broken.Texture == null, "a picture that is cut off is reported, and nothing wears it");
+
+        That(MissionLoading.Compile(typeof(Plugin).Assembly).Count() > 20, "every method of the plugin can be compiled ahead");
+        That(AccessTools.Method(typeof(GameManager), nameof(GameManager.SetGameState)).GetParameters().Single().Name == "gameState", "the game still says when a mission starts to load");
     }
 
     /// <summary>How many faces are lit from behind.</summary>
@@ -286,6 +320,9 @@ internal static class Check
         /// <summary>The materials on the Praetor's list of pairs.</summary>
         internal static Material[] Pairs;
 
+        /// <summary>Where a picture's bytes go, if anything wants to see them.</summary>
+        internal static byte[] Written;
+
         internal static Dictionary<string, Texture> Of(Material material) => materials[material];
 
         internal static Material Paint(string name)
@@ -347,7 +384,9 @@ internal static class Check
             fake(AccessTools.Method(m, "SetTexture", new[] { typeof(string), typeof(Texture) }), nameof(SetTexture));
             fake(AccessTools.Method(m, "HasTexture", new[] { typeof(string) }), nameof(HasTexture));
             fake(AccessTools.Method(m, "SetFloat", new[] { typeof(string), typeof(float) }), nameof(Skip));
-            fake(AccessTools.Method(typeof(Data), "Texture"), nameof(Upload));
+            fake(AccessTools.Method(typeof(PackedPicture), "Create"), nameof(Create));
+            fake(AccessTools.Method(typeof(PackedPicture), "Write"), nameof(Write));
+            fake(AccessTools.Method(typeof(PackedPicture), "HandOver"), nameof(Skip));
             fake(AccessTools.Method(AccessTools.Inner(typeof(Pictures), "Loader"), "Create"), nameof(Skip));
             fake(AccessTools.Method(typeof(BomberLooks.Paint), "Renderers"), nameof(Below));
             fake(AccessTools.Method(typeof(BomberLooks.Pairs), "Entries"), nameof(Listed));
@@ -359,7 +398,8 @@ internal static class Check
         private static bool Name(object __instance, ref string __result) { names.TryGetValue(__instance, out __result); return false; }
         private static bool SetTexture(Material __instance, string name, Texture value) { materials[__instance][name] = value; return false; }
         private static bool HasTexture(Material __instance, string name, ref bool __result) { __result = materials[__instance].ContainsKey(name); return false; }
-        private static bool Upload(ref Texture2D __result) { __result = New<Texture2D>(); return false; }
+        private static bool Create(ref Texture2D ___texture) { ___texture = New<Texture2D>(); return false; }
+        private static bool Write(byte[] block, int count, int at) { if (Written != null) Array.Copy(block, 0, Written, at, count); return false; }
         private static bool Listed(ref Material[] __result) { __result = Pairs; return false; }
         private static bool Join(string name, ref Material __result) { __result = Pair(name, null); Pairs = Pairs.Append(__result).ToArray(); return false; }
         private static bool Skip() => false;

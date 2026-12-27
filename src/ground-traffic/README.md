@@ -32,7 +32,10 @@ AI commander on each side, four of them get in each other's way:
   B-1B is longer and taller than its hangar, and was thrown out of the wall and broken as soon as it appeared.
 - **Scratches don't count.** In the game a pilot leaves a taxiing aircraft at the first damage of any kind, even from a
   shell that fell far away. Now damage that leaves 90 of the hull's 100 hit points is ignored, and so is a slow scrape
-  that leaves 50.
+  that leaves 50. On the take-off run any damage that leaves 50 is, because one touch of the tail was enough before.
+- **Time for heavy rotors.** In the game a helicopter pilot leaves after 30 seconds on the ground. The VL-85's rotors take
+  most of that to speed up, so none ever lifted off. Now the 30 seconds start when the rotor has its speed, or after two
+  minutes at the latest.
 
 Players are never held or moved, but computer-flown aircraft see them and wait for them. On ships' decks only `HasRoom`
 applies (below); the game directs the traffic there.
@@ -47,7 +50,8 @@ In `BepInEx/config/tanged123.groundtraffic.cfg`. They apply at once.
 | `Hold Launches` | Lets the AI launch without looking at the queue |
 
 `BepInEx/LogOutput.log` has a line when an aircraft goes round because the runway is in use (`goes around`), when one is
-put away (`blocked each other`) and when one is damaged on the ground (`damaged while taxiing`).
+put away (`blocked each other`), when one is damaged on the ground (`damaged while taxiing`, `damaged while taking off`)
+and when one doesn't move although it may (`can't get going`).
 
 ## For other mods
 

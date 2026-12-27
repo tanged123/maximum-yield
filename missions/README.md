@@ -40,6 +40,11 @@ are, for players without that plugin. A story finds a message by its exact text 
 The [large wars](flagship/README.md) grow from light aircraft to superweapons. They are made from the game's own missions, so only their
 scripts are here.
 
+## Wars on the new maps
+
+[Three wars](new-maps/README.md) on the maps of the New Maps plugin. They are made from Boscali Summer's own missions, so only their script is
+here.
+
 ## Pictures
 
 In the modpack, each mission's folder has a `preview.jpg` for the mission lists, shown by the

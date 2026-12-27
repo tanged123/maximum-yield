@@ -1,0 +1,36 @@
+# New Maps
+
+Adds three maps to the game's own list. They show up wherever the game lists maps, such as the mission editor, and ordinary mission files
+can use them. No keys, menus or settings.
+
+| Map | What it is | Airfields |
+| --- | --- | --- |
+| Marisol Islands | Two large tropical islands 70 km apart, with islets between them. 164 x 82 km. | Two with 2,400 m runways, two short gravel strips |
+| Hvitsund | A mountainous Antarctic coast with fjords and an ice sheet. 102 x 102 km. | Eight, from 1,000 to 2,500 m |
+| Kaizen | A floating city around a 2,400 m space elevator. 82 x 82 km of sea. | One with a 3,600 m runway, two floats for helicopters and jump jets, and a pad on the tower |
+
+None of them has a large hangar, so the C-75, B-52J and C-31F can't start there.
+
+The maps are from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar. `boscali/` is its map code under the MIT licence
+in [`boscali/LICENSE`](boscali/LICENSE), without the caves, war modes, weather and own mission menu. The mod's changes to how computer
+pilots taxi and take off apply on these three maps only. The map files are the author's too and aren't in this repository.
+
+## Cost
+
+- **Starting the game:** only the maps' descriptions and small pictures are read, under 1 MB. The large files are opened when a map is.
+- **Opening a map:** the first time, some buildings are copied from the game's own maps, which are loaded for that. Kaizen needs three of them.
+- **Disk:** 332 MB.
+
+## Build and check
+
+```
+python src/new-maps/extract.py <folder of Boscali Summer>/BoscaliSummer.dll
+dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
+check/run.sh <game folder>
+```
+
+The first line fills `data/`. Install the DLL with `data/` beside it. `check/run.sh` runs the plugin's code on the real game outside the
+game: every patch must find its place, every method must fit this game version, and the map files must be whole. It needs Mono.
+How the maps look, load and play can only be seen in the game. `BepInEx/LogOutput.log` names each map with "is available", and "Built" when it opens.
+
+[missions/new-maps](../../missions/new-maps/README.md) makes a war for each map.

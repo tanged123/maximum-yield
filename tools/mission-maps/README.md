@@ -22,6 +22,8 @@ python tools/mission-maps/draw.py --maps work/maps --out out --sheet sheet.png -
 Copy a modpack mission's picture over the `preview.jpg` in its folder, the game's own to
 `src/mission-pictures/pictures/missions`, and the plain maps to `src/mission-pictures/pictures/maps`.
 
+`new_maps.py` makes the same kind of picture for the maps of the [New Maps](../../src/new-maps/README.md) plugin.
+
 ## A new mission
 
 Units, bases and sides come from the mission's file. Without more, the map shows all of its units. For a better one, add the

@@ -103,4 +103,9 @@ VIEWS = {
                                  "arrows": [(B, (56, 41), (34, 36), (17, 25)), (B, (62, -47), (32, -34), (3, -13)),
                                             (P, (-67, 33), (-42, 34), (-17, 25)), (P, (-66, -38), (-40, -36), (-17, -25))]},
     "Modpack Test Range": {"at": (56, -27, 70), "surprises": ALL, "dots": True},
+    "Modpack Marisol War": {"at": (0, 4, 112), "arrows": [(B, (31, 4), (8, 12), (-29, 8)), (P, (-30, -3), (-4, -12), (30, -10))]},
+    "Modpack Slippery Slope": {"at": (0, -6.5, 114), "arrows": [(B, (20, -31), (13, -26), (9.5, -20.5)), (B, (3, -4), (-3, 9), (-10, 19))],
+                               "targets": ["Breen"]},
+    "Modpack Kaizen War": {"at": (0, 4, 66), "targets": ["Kaizen International"], "skip_bases": ["Kaizen Tower"],
+                           "arrows": [(B, (-22, 9), (-12, 14), (-3.5, 11.5)), (P, (22, 13), (12, 15), (3.5, 11.5))]},
 }

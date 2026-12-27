@@ -23,7 +23,8 @@ FONT = Path(__file__).with_name("SairaSemiCondensed-SemiBold.ttf")
 
 # The map a mission names -> picture, width and depth in km. The world's origin is the middle of the picture.
 HEARTLAND, IGNUS, INVERNO = ("heartland", 81.92, 81.92), ("ignus", 163.84, 81.92), ("inverno", 163.84, 163.84)
-MAPS = {"": HEARTLAND, "Terrain1": HEARTLAND, "Terrain_naval": IGNUS, "Inland": INVERNO, "Terrain_inland1": INVERNO}
+MAPS = {"": HEARTLAND, "Terrain1": HEARTLAND, "Terrain_naval": IGNUS, "Inland": INVERNO, "Terrain_inland1": INVERNO,
+        "bs.marisol": ("marisol", 163.84, 81.92), "bs.hvitsund": ("hvitsund", 102.4, 102.4), "bs.kaizen": ("kaizen", 81.92, 81.92)}
 
 FRIEND, ENEMY, NEUTRAL, TARGET, DARK = (96, 190, 255), (255, 96, 82), (190, 198, 200), (255, 208, 92), (6, 12, 18)
 KINDS = ("aircraft", "vehicles", "ships", "buildings")
@@ -129,7 +130,7 @@ class Picture:
         left, top = (cx - width / 2 + wide / 2) * scale, (deep / 2 - cz - self.depth / 2) * scale
         box = [round(v) for v in (left, top, left + width * scale, top + self.depth * scale)]
         land = source.crop(box).resize((WIDTH * SS, HEIGHT * SS), Image.LANCZOS)
-        if name == "inverno":  # its land goes on to the edge of the picture: let it fade out there
+        if name in ("inverno", "hvitsund"):  # their land goes on to the edge of the picture: let it fade out there
             land = ImageChops.multiply(land, self._fade(land.size, wide, deep))
         land = land.point(lambda v: 0 if v < 14 else min(255, int(v * 1.6)))
         self.image = ImageOps.colorize(land, (9, 24, 36), (205, 222, 214), mid=(74, 110, 108))

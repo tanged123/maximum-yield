@@ -216,13 +216,21 @@ def rts_prices(session):
             base[name] = fields["price"]
     classes = defaultdict(dict)
     for _, line in session.said.get("Theater Command", []):
+        if "price rule once more" in line:  # another mod's prices were put right, so what the rosters said no longer holds
+            for prices in classes.values():
+                prices.update(dict.fromkeys(prices))
+        paid = re.search(r"bought (?:an? )?(.+?) for ([\d.]+)", line)
+        if paid:
+            for prices in classes.values():
+                if paid[1] in prices:
+                    prices[paid[1]] = float(paid[2])
         if re.match(r"(Specialist|Counter) roster", line):
             for name, cls, price in re.findall(r"(?:[:,;] )([^:,;\[\]]+?) \[([\w -]+), ([\d.]+)", line):
                 if name in base:
                     classes[cls][name] = float(price)
     wrong, examples = [], []
     for cls, prices in classes.items():
-        scales = {name: price / base[name] for name, price in prices.items() if price >= 5}  # smaller ones are rounded too much
+        scales = {name: price / base[name] for name, price in prices.items() if price and price >= 5}  # smaller ones are rounded too much
         dear, cheap = max(scales, key=scales.get, default=None), min(scales, key=scales.get, default=None)
         if dear and scales[dear] / scales[cheap] > SCALE_SPREAD:
             wrong.append(cls)

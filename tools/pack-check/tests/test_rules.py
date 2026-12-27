@@ -174,6 +174,16 @@ class Sessions(unittest.TestCase):
         self.one(self.found(self.HEALTHY + roster.format(100), units=units), "HLT Radar Truck 100 (base 20)", "LCV25 Radar 13 (base 12.5)")
         self.assertEqual(self.found(self.HEALTHY + roster.format(20), units=units), [])
 
+    def test_rts_prices_put_right_after_the_roster(self):
+        units = "vehicle\tradar1\tHLT Radar Truck\tprice=20\nvehicle\tradar2\tLCV25 Radar\tprice=12.5\n"
+        said = "[Info   :Theater Command] "
+        log = (self.HEALTHY + said + "Specialist roster: HLT Radar Truck [radar, 60, x], LCV25 Radar [radar, 13, x]\n"
+               + said + "Another mod set 42 prices again; they go through the commanders' price rule once more.\n")
+        self.assertEqual(self.found(log, units=units), [])
+        bought = said + "Enemy commander (Boscali) bought a {} for {} for its radar cover.\n"
+        self.assertEqual(self.found(log + bought.format("HLT Radar Truck", 60) + bought.format("LCV25 Radar", 38), units=units), [])
+        self.one(self.found(log + bought.format("HLT Radar Truck", 60) + bought.format("LCV25 Radar", 12), units=units), "LCV25 Radar 12")
+
     def test_yields_in_the_game(self):
         units = "weapon\tb61\tB61 (340kt)\tnuclear=1\tyield=340kt\nweapon\tr36\tR-36\tnuclear=1\tyield=3x 150kt\nweapon\tx\tX-1\tnuclear=1\nweapon\ty\tY-1\tprice=1\n"
         balance = "[Info   :   BepInEx] Loading [Modpack Balance {}]\n"

@@ -7,24 +7,11 @@ using UnityEngine;
 namespace Looks.Models;
 
 /// <summary>
-/// The Macmillan superplanes don't come through Blueprinter. Each plugin builds its weapons in code, right after the game has filled its
-/// lists of units, so their new models go in after the last of them.
+/// The Macmillan superplanes, each a plugin of its own that builds its weapons in code (see LateWeapons).
 /// </summary>
 internal static class Superplanes
 {
     internal const string WyvernId = "local.x02s.strikewyvern", NosferatuId = "local.cfa44.nosferatu", AdlerId = "local.ada01b.adler", MorganId = "local.adfx02.morgan";
-
-    /// <summary>Calls back each time the game has filled its lists and the superplanes have added their weapons.</summary>
-    internal static void Follow(Harmony harmony, Action armed)
-    {
-        MethodInfo filled = Find.Method(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes);
-        Superplanes.armed = armed;
-        harmony.Patch(filled, postfix: new HarmonyMethod(typeof(Superplanes), nameof(ListsFilled)) { priority = Priority.Last, after = new[] { WyvernId, NosferatuId, AdlerId, MorganId } });
-    }
-
-    private static Action armed;
-
-    private static void ListsFilled() => armed();
 
     /// <summary>
     /// The Adler's MPBM is a coarse copy of the Morgan's, by the same author, in the same place and size. This hands the Adler the good one

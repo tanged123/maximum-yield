@@ -86,6 +86,11 @@ def texts(value):
     return next(filter(None, map(text, value)), None)
 
 
+def callsign(value):
+    """People say it on the radio, and Overwatch splits its lists of names at these characters."""
+    return None if isinstance(value, str) and re.fullmatch(r"[A-Z][a-z]+", value) else "must be one word with a capital letter"
+
+
 def some_of(allowed):
     return lambda value: texts(value) or next(filter(None, map(one_of(allowed), value)), None)
 
@@ -135,7 +140,7 @@ def armour(value):
 AIRCRAFT = {
     "name": shown_name, "rename": flag, "code": text, "mod": text,
     "kind": one_of({"submarine", "weapon", "hidden"}),
-    "group": one_of(GROUPS), "ai": one_of(AI), "ai_jobs": some_of(AI_JOBS), "earned": flag,
+    "group": one_of(GROUPS), "ai": one_of(AI), "ai_jobs": some_of(AI_JOBS), "callsign": callsign, "earned": flag,
     "nation": one_of(NATIONS), "nation_guessed": flag,
     "tier": one_of(TIERS), "weapons_of": some_of(WEAPON_NATIONS), "rule_earlier": rule_earlier,
     "loadouts": jobs, "heavy": flag, "prefers_real_weapons": flag, "own_weapons": table_of(text),
@@ -182,6 +187,8 @@ def problems_of(record, fields, needs):
         yield "carries_added needs carries"
     if "group" in record and record.get("ai") in ("common", "rare", "ace") and "ai_jobs" not in record:  # a ship has no group
         yield "ai_jobs is missing, which every aircraft that the AI can fly needs"
+    if "ai_jobs" in record and "group" in record and "callsign" not in record and record.get("nation") != "none":
+        yield "callsign is missing, which every aircraft that the AI can fly needs"
     if record.get("group") in ("Fighters", "Superplanes") and "ace_tier" not in record:
         yield "ace_tier is missing, which every fighter and superplane needs"
     if "no_own_music" in record and "takeoff_music" not in record:

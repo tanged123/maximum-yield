@@ -37,6 +37,8 @@ internal static class Check
         Expect("the reactions find their places too: " + string.Join("; ", warnings), warnings.Count == 0);
         Expect("nine places are listened to with the reactions", harmony.GetPatchedMethods().Count() == 9);
 
+        CheckSquadronNames();
+
         var director = (Director)speech.GetField("Director", All).GetValue(null);
         object host = FormatterServices.GetUninitializedObject(typeof(Plugin));
         object messages = FormatterServices.GetUninitializedObject(typeof(MissionMessages));
@@ -56,6 +58,30 @@ internal static class Check
         }
         speech.GetMethod("Begin", All).Invoke(null, new[] { host, "Another mission" });
         Expect("other missions are left alone", !Radio.Listens("message"));
+    }
+
+    /// <summary>With a stand-in that has the same shape as Overwatch 1.12. Give OVERWATCH the path of the real one to try that.</summary>
+    private static void CheckSquadronNames()
+    {
+        Assembly overwatch = Assembly.LoadFrom(Environment.GetEnvironmentVariable("OVERWATCH") ?? Path.GetFullPath("Overwatch.dll"));
+        typeof(Plugin).Assembly.GetType("RadioDirector.Battlefield.Callsigns").GetMethod("Install", All).Invoke(null, new object[] { new Harmony("names"), "packs" });
+        Expect("Overwatch is as expected: " + string.Join("; ", warnings), warnings.Count == 0);
+        MethodInfo nameOf = AccessTools.Method(overwatch.GetType("Overwatch.Game.CallsignRoster"), "Override");
+        Type unit = nameOf.GetParameters()[0].ParameterType;
+        Func<string, uint, string, bool, string> name = (key, id, settings, aircraft) =>
+        {
+            object u = Activator.CreateInstance(unit);
+            unit.GetField("Id", All).SetValue(u, id);
+            unit.GetField("DefinitionKey", All).SetValue(u, key);
+            unit.GetField("IsAircraft", All).SetValue(u, aircraft);
+            return (string)nameOf.Invoke(null, new[] { u, settings });
+        };
+        Expect("a type without an aircraft in the air gets no name", name("F15E_Dummy", 0, "", true) == null);
+        string first = name("one", 1, "", true);
+        Expect("two of a type share a name", first != null && name("one", 2, "", true) == first);
+        Expect("another type has another", name("two", 3, "", true) != null && name("two", 3, "", true) != first);
+        Expect("the player's setting wins", name("one", 1, "one=Rooster", true) == "Rooster");
+        Expect("ships keep Overwatch's names", name("ship", 4, "", false) == null);
     }
 
     private static void Set(string property, object value) => typeof(Plugin).GetProperty(property, All).SetValue(null, value, null);

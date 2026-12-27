@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using RadioDirector;
+using RadioDirector.Battlefield;
 
 int failed = 0;
 
@@ -130,6 +131,25 @@ foreach (string broken in new[]
         Is("a broken script", broken, "refused");
     }
     catch (InvalidDataException) { }
+
+// Squadrons: "own" and "same" are variants with a recorded name, "new" has a name that nobody recorded.
+SquadronNames Names() => new(new() { ["own"] = "Longhorn", ["same"] = "Longhorn", ["new"] = "Lancet", ["new2"] = "Lancet", ["f16"] = "Viper" }, new[] { "Longhorn" });
+var names = Names();
+Is("a type has its own name", names.For("own", false, 0f), "Longhorn");
+Is("a variant shares it", names.For("same", false, 1f), "Longhorn");
+Is("an unrecorded name borrows one", names.For("new", false, 2f), "Viper");
+Is("its variant borrows the same", names.For("new2", false, 3f), "Viper");
+Is("a lent name isn't given twice", names.For("f16", false, 4f), "Hornet");
+Is("a helicopter borrows a helicopter's", names.For("unknown", true, 5f), "Cujo");
+Is("a type keeps its name while it flies", names.For("f16", false, 50f), "Hornet");
+Is("and after a pause if nobody took it", names.For("new", false, 500f), "Viper");
+names = Names();
+var given = Enumerable.Range(0, 21).Select(i => names.For("type" + i, false, i)).ToArray();
+Is("twenty types have twenty names", given.Take(20).Distinct().Count().ToString(), "20");
+Is("then there is none left", given[20] ?? "none", "none");
+Is("until a squadron is gone for a minute", names.For("late", false, 61f), given[0]);
+names.For("type1", false, 61f);
+Is("and it returns under another name", names.For("type0", false, 62.5f), given[2]);
 
 // The stories themselves must at least read.
 foreach (string file in args.Length > 0 ? Directory.GetFiles(args[0], "story.json", SearchOption.AllDirectories) : Array.Empty<string>())

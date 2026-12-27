@@ -37,7 +37,7 @@ public static class Radio
     /// Whether the pilot with this callsign ("Viper 2-1") speaks with a voice of ours on Overwatch's radio, for whoever
     /// changes the sound of Overwatch's own.
     /// </summary>
-    public static bool HasOwnVoice(string callsign) => Battlefield.PilotVoices.Knows(callsign);
+    public static bool HasOwnVoice(string callsign) => Battlefield.PilotVoices.Knows(callsign) || Battlefield.CrewVoices.Knows(callsign);
 
     internal static void Report(string what, string about, Unit unit, UnityEngine.Vector3 place)
     {

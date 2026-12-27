@@ -42,6 +42,26 @@ The recordings are mono, 24,000 Hz, `.ogg`, and lie next to that file. They have
 Overwatch wants a checksum of every file it plays. The plugin takes them all at the start, on a thread of its own, so that no call
 holds up the picture. Log line: "N recordings of the pilots prepared in N ms, beside the game."
 
+## Ground crews and towers
+
+Here our characters work beside Overwatch's own. With a pack in `packs/crews`, a crew whose callsign is in it ("Hunter 2") always
+speaks with our voice, and every other crew keeps Overwatch's. A tower in the pack has two controllers, one of ours and
+Overwatch's, and one of them is on duty for a whole mission.
+
+Overwatch still picks a line of its own first. The plugin then swaps it for ours, so nothing changes in when a crew calls. Lines
+that name a place, and a warning of a nuclear missile, stay Overwatch's.
+
+`crews.json` in that folder:
+
+| Field | What |
+| --- | --- |
+| `callsigns` | As for the pilots |
+| `voices` | For each voice, for each of Overwatch's events, the phrases: `file` and `text`. An event can name how it is said (`support_pack_armor/urgent`) or the crew's state (`post_status_report/losses`). The voice picks the phrase it hasn't used for longest |
+| `calm` | The events that are routine |
+| `towers` | For each tower the `voice`, and in `lines` our `file` and `text` for each of Overwatch's lines |
+
+A tower's lines are for the player's usual callsign, "Falcon one-one". Under another one Overwatch's controllers do all the talking.
+
 ## What they react to
 
 | Event | When |

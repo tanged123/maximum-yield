@@ -39,6 +39,7 @@ internal static class Check
 
         CheckSquadronNames();
         CheckPilots();
+        CheckCrews();
 
         var director = (Director)speech.GetField("Director", All).GetValue(null);
         object host = FormatterServices.GetUninitializedObject(typeof(Plugin));
@@ -98,9 +99,7 @@ internal static class Check
             .Invoke(null, new object[] { new Harmony("pilots"), Path.GetFullPath("pilots-pack") });
         Expect("Overwatch's recordings are as expected: " + string.Join("; ", warnings), warnings.Count == 0);
 
-        var hashes = (System.Collections.IDictionary)typeof(Plugin).Assembly.GetType("RadioDirector.Battlefield.PilotVoices").GetField("hashes", All).GetValue(null);
-        for (int i = 0; i < 100 && hashes.Count < 3; i++) System.Threading.Thread.Sleep(50);
-        Expect("every recording is prepared before anyone calls", hashes.Count == 3 && warnings.Count == 0);
+        Expect("every recording is prepared before anyone calls", Prepared("PilotVoices", 3) && warnings.Count == 0);
 
         Type castType = overwatch.GetType("Overwatch.Audio.ProductionCast"), libraryType = overwatch.GetType("Overwatch.Speech.RecordedRadioLibrary");
         object cast = Activator.CreateInstance(castType, true), library = Activator.CreateInstance(libraryType, true);
@@ -120,6 +119,75 @@ internal static class Check
         Expect("made of the recording for a fight and the phrase", parts.IndexOf("fight.ogg") >= 0 && parts.IndexOf("two.ogg") > parts.IndexOf("fight.ogg"));
         Expect("an event nobody recorded stays silent", !(bool)pick.Invoke(library, new object[] { voice, "air_landed", new Dictionary<string, string>(), null, null }));
     }
+
+    private static bool Prepared(string voices, int count)
+    {
+        object recordings = typeof(Plugin).Assembly.GetType("RadioDirector.Battlefield." + voices).GetField("recordings", All).GetValue(null);
+        PropertyInfo prepared = recordings.GetType().GetProperty("Prepared", All);
+        for (int i = 0; i < 100 && (int)prepared.GetValue(recordings, null) < count; i++) System.Threading.Thread.Sleep(50);
+        return (int)prepared.GetValue(recordings, null) == count;
+    }
+
+    /// <summary>With the stand-in only, whose lines are made up here: crews and towers of ours, and those that stay Overwatch's.</summary>
+    private static void CheckCrews()
+    {
+        Assembly overwatch = AppDomain.CurrentDomain.GetAssemblies().First(a => a.GetName().Name == "Overwatch");
+        Type libraryType = overwatch.GetType("Overwatch.Speech.RecordedRadioLibrary"), line = overwatch.GetType("Overwatch.Speech.RecordedRadioLine");
+        var lines = libraryType.GetField("Lines", All)?.GetValue(null) as System.Collections.IDictionary;
+        if (lines == null) return; // the real Overwatch
+        Directory.CreateDirectory("crews-pack/crews");
+        foreach (string clip in new[] { "calm", "fight", "go", "help1", "help2", "clear" }) File.WriteAllText("crews-pack/crews/" + clip + ".ogg", clip);
+        File.WriteAllText("crews-pack/crews/crews.json", @"{'calm': ['tac_moving'],
+            'callsigns': {'Hunter 2': {'voice': 'a', 'text': 'Hunter two', 'calm': 'calm.ogg', 'fight': 'fight.ogg'}},
+            'voices': {'a': {'tac_moving': [{'file': 'go.ogg', 'text': 'Off we go.'}],
+                'support_pack_armor/urgent': [{'file': 'help1.ogg', 'text': 'Tanks!'}, {'file': 'help2.ogg', 'text': 'More tanks!'}]}},
+            'towers': {'The Farm': {'voice': 'b', 'lines': {'Cleared.': {'file': 'clear.ogg', 'text': 'Cleared, dear.'}}}}}".Replace((char)39, '"'));
+        Type crews = typeof(Plugin).Assembly.GetType("RadioDirector.Battlefield.CrewVoices");
+        crews.GetMethod("Install", All).Invoke(null, new object[] { new Harmony("crews"), Path.GetFullPath("crews-pack") });
+        Expect("the crews' recordings are prepared: " + string.Join("; ", warnings), Prepared("CrewVoices", 6) && warnings.Count == 0);
+
+        Action<string, string, string, string> has = (key, text, delivery, place) =>
+        {
+            object l = Activator.CreateInstance(line, true);
+            foreach (var fact in new Dictionary<string, string> { { "Voice", "unit-1" }, { "Key", key }, { "Text", text }, { "Delivery", delivery }, { "Location", place } })
+                line.GetField(fact.Key, All).SetValue(l, fact.Value);
+            lines["unit-1/" + key] = l;
+        };
+        has("tac_moving", "Hunter two. Moving.", "composed", null);
+        has("support_pack_armor", "Hunter two! Armor!", "urgent", "none");
+        has("armor_help_location", "Hunter two! Armor at Maris!", "urgent", "Maris");
+        has("tower_proc_takeoff", "Cleared.", null, null);
+        MethodInfo pick = libraryType.GetMethod("TryPickFresh", All);
+        object library = Activator.CreateInstance(libraryType, true);
+        Func<string, string, string, Delegate, string> say = (key, slot, who, fresh) =>
+        {
+            var call = new object[] { "unit-1", key, new Dictionary<string, string> { { slot, who } }, fresh, null };
+            return (bool)pick.Invoke(library, call) ? (string)line.GetField("Text", All).GetValue(call[4]) : null;
+        };
+        Expect("a crew of ours says it in its own words", say("tac_moving", "ground_callsign", "Hunter 2", null) == "Hunter two. Off we go." && Radio.HasOwnVoice("Hunter 2"));
+        Expect("another crew keeps Overwatch's", say("tac_moving", "ground_callsign", "Hunter 1", null) == "Hunter two. Moving." && !Radio.HasOwnVoice("Hunter 1"));
+        Expect("and so does a line that names a place", say("armor_help_location", "ground_callsign", "Hunter 2", null) == "Hunter two! Armor at Maris!");
+        string first = say("support_pack_armor", "ground_callsign", "Hunter 2", null), second = say("support_pack_armor", "ground_callsign", "Hunter 2", null);
+        Expect("a phrase returns only after the others", first != second && first.EndsWith("anks!") && second.EndsWith("anks!"));
+        Delegate never = Delegate.CreateDelegate(typeof(Predicate<>).MakeGenericType(line), typeof(Check).GetMethod("Never", All));
+        Expect("no call if Overwatch has heard them all", say("support_pack_armor", "ground_callsign", "Hunter 2", never) == null);
+
+        var shifts = new HashSet<string>();
+        bool steady = true;
+        for (int mission = 0; mission < 40; mission++)
+        {
+            crews.GetMethod("NewMission", All).Invoke(null, null);
+            string now = say("tower_proc_takeoff", "tower_station", "The Farm", null);
+            shifts.Add(now);
+            steady &= say("tower_proc_takeoff", "tower_station", "APPROACH|The Farm", null) == now;
+            for (int i = 0; i < 5; i++) steady &= say("tower_proc_takeoff", "tower_station", "The Farm", null) == now;
+        }
+        Expect("both controllers work at a tower, one in each mission", steady && shifts.SetEquals(new[] { "Cleared.", "Cleared, dear." }));
+        Expect("other towers keep theirs", say("tower_proc_takeoff", "tower_station", "Maris Airport", null) == "Cleared.");
+        Expect("Overwatch's own lines are as they were", (string)line.GetField("Text", All).GetValue(lines["unit-1/tower_proc_takeoff"]) == "Cleared." && warnings.Count == 0);
+    }
+
+    private static bool Never(object line) { return false; }
 
     private static void Set(string property, object value) => typeof(Plugin).GetProperty(property, All).SetValue(null, value, null);
 

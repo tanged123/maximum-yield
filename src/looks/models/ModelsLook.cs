@@ -22,13 +22,14 @@ internal sealed class ModelsLook : Look
     /// <summary>Each mod: the name of its file, and its switch.</summary>
     private readonly (string file, Switch wanted)[] mods =
     {
-        ("gunmageddon", Wanted(Switch.Vehicles, "Gunmageddon", "Round barrels, posts and lamps for Gunmageddon's guns, and real wheels for those on trailers.")),
+        ("gunmageddon", Wanted(Switch.Vehicles, "Gunmageddon", "Round barrels, posts and lamps for Gunmageddon's guns, and real wheels for those on trailers, and a finished concrete pad under the R-230.")),
+        ("sl300", Wanted(Switch.Vehicles, "SL-300 laser", "Ladders, stairs, railings, walkways and service gear for the SL-300 laser, to show its size.")),
         ("mig29", Wanted(Switch.Weapons, "MiG-29 weapons", "New missiles, launch rails, drop tanks and decoy pod for the MiG-29.")),
         ("mig29smt", Wanted(Switch.Weapons, "MiG-29SMT weapons", "New R-77, Kh-29L, Kh-31P, KAB-500L, racks and decoy pods for the MiG-29SMT.")),
         ("b52j", Wanted(Switch.Weapons, "B-52J weapons", "New bombs and missiles for the B-52J.")),
         ("ships1509", Wanted(Switch.Vehicles, "Destrier turrets", "New gun turrets for the Destrier battleship and the coastal batteries with the same guns.")),
         ("aryx", Wanted(Switch.Vehicles, "MC-260 ground vehicles", "Round wheels, barrels and posts for the Serval and the other ground vehicles that come with the MC-260 Chimera.")),
-        ("multimissile", Wanted(Switch.Weapons, "Multi-Missile weapons", "A round R-27ER, and light new models of the Brimstone and the CUDA for Multi-Missile.")),
+        ("multimissile", Wanted(Switch.Weapons, "Multi-Missile weapons", "A round R-27ER, and light models of the Brimstone, the CUDA and the BRU-57 rack for Multi-Missile.")),
     };
 
     /// <summary>These weapons don't come through Blueprinter, so they go in at another time (see LateWeapons).</summary>

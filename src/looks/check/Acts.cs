@@ -610,7 +610,7 @@ internal static class Acts
     private static void models()
     {
         var all = new List<Node>();
-        foreach (string file in new[] { "gunmageddon", "mig29", "mig29smt", "b52j", "ships1509", "aryx", "multimissile", "naval", "macmillan" })
+        foreach (string file in new[] { "gunmageddon", "sl300", "mig29", "mig29smt", "b52j", "ships1509", "aryx", "multimissile", "naval", "macmillan" })
         {
             Looks.Models.LooksFile looks = Looks.Models.LooksFile.Read(Read("models/" + file + ".looks"));
             int n = 0;

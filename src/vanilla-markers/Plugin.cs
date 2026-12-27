@@ -12,7 +12,7 @@ namespace VanillaMarkers;
 /// Gives modded units the game's own markers on the HUD and the map. The rules are in <see cref="MarkerRules"/>. The
 /// other mods' files stay as their authors made them. Also repairs their weapon screens, see <see cref="WeaponScreen"/>.
 /// </summary>
-[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.1.0")]
+[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.2.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static ManualLogSource log;
@@ -27,6 +27,9 @@ public sealed class Plugin : BaseUnityPlugin
             WeaponScreen.Install(harmony, Hook(nameof(BeforeWeaponScreen), int.MaxValue));
         if (!Config.Bind("Vanilla Markers", "Enabled", true,
             "Modded units use the game's own markers on the HUD and the map instead of pictures from their mod. Needs a restart.").Value) return;
+        if (Config.Bind("Map Symbols", "Enabled", true,
+            "Vehicles and ships show one symbol per type, such as tank or radar, on the maps and in lists. Aircraft keep their outline, all drawn alike. Needs a restart.").Value)
+            Guard(MapPictures.Load);
         Install(harmony);
         SceneManager.sceneLoaded += (_, _) => Sweep();
     }
@@ -72,7 +75,7 @@ public sealed class Plugin : BaseUnityPlugin
 
     private static void Report(List<string> changed)
     {
-        if (changed.Count > 0) log?.LogInfo($"The game's own markers for {changed.Count}: {string.Join(", ", changed)}");
+        if (changed.Count > 0) log?.LogInfo($"New markers or map pictures for {changed.Count}: {string.Join(", ", changed)}");
     }
 
     /// <summary>A marker or a screen is never worth stopping the game's loading or a spawn for.</summary>

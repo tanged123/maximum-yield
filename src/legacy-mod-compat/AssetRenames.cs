@@ -13,7 +13,7 @@ namespace LegacyModCompat
         private static readonly HashSet<string> Bundles = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "1509_shippack1", "1509_palafighter1", "kestrel", "a10e", "ah31_kukri", "multi - missile", "gunmageddon",
-            "gen_groudexv1", "mig-21", "su25", "pwmk1",
+            "gen_groudexv1", "mig-21", "su25", "pwmk1", "jf17mod",
         };
 
         private static readonly Dictionary<string, string> Renamed = new Dictionary<string, string>

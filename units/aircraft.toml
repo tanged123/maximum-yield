@@ -968,6 +968,8 @@ tail_hook = true
 span = 9.3
 takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium"]
+takeoff_music = "FS-20 Vortex"
+no_own_music = true
 
 [P220Primrose]
 name = "P-220 Primrose"
@@ -1441,6 +1443,8 @@ from_ships = false
 span = 43.6
 takeoff = 1907
 hangars = ["Medium"]
+takeoff_music = "SFB-81 Darkreach"
+no_own_music = true
 
 [baanish_praetor]
 name = "SB-150 Praetor"
@@ -1463,6 +1467,8 @@ from_ships = false
 span = 77.2
 takeoff = 1907
 hangars = ["Large"]
+takeoff_music = "Alkyon AB-4"
+no_own_music = true
 
 [UT_Skua]
 name = "MR-7 Skua"

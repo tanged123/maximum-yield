@@ -123,6 +123,10 @@ name = "XF-72 Nightjar"
 good = [{ line = "XF-72 Nightjar built in \\d+ ms" }]
 
 [[plugin]]
+name = "RH-68 Sparrowhawk"
+good = [{ line = "RH-68 Sparrowhawk built in \\d+ ms" }]
+
+[[plugin]]
 name = "New Maps"
 good = [
     { line = "Marisol Islands .* is available" },

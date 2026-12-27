@@ -304,6 +304,26 @@ loadouts = ["Close support: @Rocket | @Antitank", "Gunship", "Troops", "Bombing"
 heavy = true
 from_ships = false
 
+[BS_RH68Sparrowhawk]
+name = "RH-68 Sparrowhawk"
+group = "Helicopters"
+mod = "sparrowhawk"
+ai = "rare"
+ai_jobs = ["attack helicopter"]
+callsign = "Cobbler"
+nation = "Boscali"  # its base, the VT-7, flies for that side
+nation_guessed = true
+tier = "Workhorse"
+weapons_of = ["US", "NATO"]
+loadouts = ["Close support: @Antitank | @Rocket", "Stealth: @Antitank", "Air to air", "Bombing"]
+note = "A tiltrotor: it hovers like a helicopter and reaches 600 km/h with its rotors tilted forward. The gun under the nose turns by itself."
+from_ships = true
+lands_vertically = true
+span = 18.4  # from blade tip to blade tip
+takeoff = 100
+hangars = ["Revetment", "Shelter", "Medium", "Large"]  # wherever the VT-7 is offered
+in_missions = false  # not installed yet
+
 [ka50_blackshark]
 name = "Ka-50 Black Shark"
 rename = true

@@ -15,6 +15,8 @@ import kit
 import paint
 import sheet
 
+HIDDEN, OPEN = 0.2, 0.35  # shares of free sky
+BLACK = 0.05  # square metres in the open that may come out black
 PIVOT = 1.36  # height of the vehicle's own zero over the ground, as in the game's tanks; a unit may have its own
 
 
@@ -28,6 +30,51 @@ def soup(pieces, picks, W=None):
         if uv is not None:
             U += [(a / W, 1 - b / W) for a, b in uv]
     return np.array(V).reshape(-1, 3), np.array(T, int).reshape(-1, 3), np.array(U)
+
+
+def everything(pieces, belts):
+    """all that can stand in the light"""
+    from mathutils.bvhtree import BVHTree
+
+    V, T, _ = soup(pieces, [(p, f, None) for p in range(len(pieces)) for f in range(len(pieces[p].f))])
+    for b in belts:
+        T = np.vstack([T, b["t"] + len(V)])
+        V = np.vstack([V, b["v"]])
+    return BVHTree.FromPolygons(V.tolist(), T.tolist())
+
+
+def to_shade(C, pieces, tree):
+    """The faces whose shade goes on the sheet. Copies share one place there, so if a face of the first is hidden while the
+    same face of another stands in the open, the open one is shaded: too light where nobody looks beats black in the open."""
+    light = lambda face: bake.openness(tree, pieces[face[0]].v[pieces[face[0]].f[face[1]]])
+    out = []
+    for c in C:
+        faces = []
+        for mine in c.own:
+            same = [f for f in c.faces if f[0] != mine[0] and np.abs(f[2].mean(0) - mine[2].mean(0)).max() < 1e-4]
+            if same and (own := light(mine)) < HIDDEN:
+                lights = [light(f) for f in same]
+                if max(lights) > own + 0.15:
+                    mine = same[int(np.argmax(lights))]
+            faces.append(mine)
+        out.append((c, faces))
+    return out
+
+
+def black(C, pieces, tree, dark, W):
+    """square metres that stand in the open and still came out black, by the name of their piece"""
+    bad = {}
+    for c in C:
+        for p, f, uv in c.faces:
+            q, P = sheet.put(c, uv), pieces[p].v[pieces[p].f[f]]
+            area = np.linalg.norm(np.cross(P - P[0], np.roll(P, -1, 0) - P[0]).sum(0)) / 2
+            if area < 0.004:
+                continue
+            m = q.mean(0)
+            x, y = np.clip([m + (a - m) * t for a in q for t in (0, 0.3, 0.6)], 0, W - 1).astype(int).T
+            if dark[y, x].mean() < 0.1 and bake.openness(tree, P) > OPEN:
+                bad[pieces[p].name] = bad.get(pieces[p].name, 0) + area
+    return bad
 
 
 def _belts(belt, side):
@@ -55,9 +102,11 @@ def make(name, out, W=2048):
     belts = [_belts(belt, s) for s in (-1, 1)] if belt else []
     pivot = getattr(unit, "PIVOT", PIVOT)
 
+    tree = everything(pieces, belts)
+    shaded = to_shade(C, pieces, tree)
     groups = []
     for mine in filter(None, (body, top)):
-        own = {(p, f): sheet.put(c, uv) for c in C for p, f, uv in c.own if p in mine}
+        own = {(p, f): sheet.put(c, uv) for c, faces in shaded for p, f, uv in faces if p in mine}
         V, T, U = soup(pieces, [(p, f, uv) for (p, f), uv in own.items()], W)
         rest = [(p, f, None) for p in range(len(pieces)) if p in mine or mine is top for f in range(len(pieces[p].f)) if (p, f) not in own]
         V2, T2, _ = soup(pieces, rest)
@@ -83,6 +132,10 @@ def make(name, out, W=2048):
     p = paint.Paint(spots, ao, other or unit.SIDE, pieces)
     unit.look(p)
     colour, normal, metal, dark = p.pictures()
+
+    wrong = {k: round(a, 2) for k, a in black(C, pieces, tree, dark, W).items() if a > BLACK}
+    if wrong:
+        raise SystemExit(f"{name}: black in the open, square metres: {wrong}")
 
     b8 = lambda a: (np.clip(a, 0, 1) * 255 + 0.5).astype("u1")
     full = np.full(dark.shape, 255, "u1")

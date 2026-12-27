@@ -10,6 +10,9 @@ namespace ModelLooks;
 /// </summary>
 internal static class Dresser
 {
+    /// <summary>Only the material of the game's ships has this. It shows damage by itself, so it goes before a mesh's other materials.</summary>
+    private const string ShipDamage = "_BaseColorDamage";
+
     /// <summary>Returns a line for the log.</summary>
     internal static string Dress(LooksFile file)
     {
@@ -28,7 +31,7 @@ internal static class Dresser
             filter.sharedMesh = mesh;
             places++;
             if (model.Sheet < 0) continue;
-            Material worn = renderer.sharedMaterial;
+            Material worn = renderer.sharedMaterials.FirstOrDefault(m => m != null && m.HasProperty(ShipDamage)) ?? renderer.sharedMaterial;
             if (!materials.TryGetValue((worn, model.Sheet), out Material material)) materials[(worn, model.Sheet)] = material = Paint(worn, file, model.Sheet, pictures);
             renderer.sharedMaterials = new[] { material };
         }
@@ -41,8 +44,9 @@ internal static class Dresser
         LooksFile.Sheet wanted = file.Sheets[sheet];
         Texture2D Picture(int number) => pictures[number] != null ? pictures[number] : pictures[number] = file.Pictures[number].Upload($"Model Looks {file.Name} {number}");
         var material = new Material(old) { name = old.name + " (Model Looks)", hideFlags = HideFlags.DontUnloadUnusedAsset };
-        // In both kinds of paint the mask holds metal in red and gloss in alpha.
-        if (material.HasProperty("_Basecolor")) PaintAsAircraft(material, Picture(wanted.Colour), Picture(wanted.Mask), Picture(wanted.Relief));
+        // In every kind of paint the mask holds metal in red and gloss in alpha.
+        if (material.HasProperty(ShipDamage)) PaintAsShip(material, Picture(wanted.Colour), Picture(wanted.Mask), Picture(wanted.Relief));
+        else if (material.HasProperty("_Basecolor")) PaintAsAircraft(material, Picture(wanted.Colour), Picture(wanted.Mask), Picture(wanted.Relief));
         else PaintPlain(material, Picture(wanted.Colour), Picture(wanted.Mask), Picture(wanted.Relief));
         return material;
     }
@@ -72,5 +76,17 @@ internal static class Dresser
         foreach (string slot in new[] { "_Basecolor", "_BasecolorDmg", "_Livery" }) material.SetTexture(slot, colour);
         foreach (string slot in new[] { "_Normal", "_NormalDmg" }) material.SetTexture(slot, relief);
         material.SetTexture("_Metallic", mask);
+    }
+
+    /// <summary>The game's ship plating. Its pictures of damage stay.</summary>
+    private static void PaintAsShip(Material material, Texture2D colour, Texture2D mask, Texture2D relief)
+    {
+        material.SetTexture("_BaseColor", colour);
+        material.SetTexture("_MetallicRoughness", mask);
+        material.SetTexture("_Normal", relief);
+        // Where this is white, the mesh's own colours go over the paint. Ours has none.
+        material.SetTexture("_PaintMask", Texture2D.blackTexture);
+        // Holes and scorch marks repeat with the paint. One of our sheets covers a whole turret, where the game's covers a few metres.
+        material.SetVector("_DamageTiling", new Vector4(3f, 3f, 0f, 0f));
     }
 }

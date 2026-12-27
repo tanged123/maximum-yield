@@ -108,6 +108,7 @@ def main(aircraft, folder):
     archive = zipfile.ZipFile(glob.glob(folder + '/*liveries.zip')[0])
     for name in archive.namelist():
         if name.endswith('.png'):
+            os.makedirs(os.path.dirname(f'{target}/src/{name}'), exist_ok=True)
             picture(folder, name, archive.read(name)).convert('RGBA').save(f'{target}/src/{name}', compress_level=1)
 
 

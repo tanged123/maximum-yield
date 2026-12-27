@@ -99,7 +99,9 @@ MIDDLE = 1583.5          # the column of the sheet that the hull's upper side is
 REDRAWN = [(1206, 520, 1278, 642), (850, 1554, 922, 1674)]          # the blurred warning beside the cockpit
 FITTINGS = [(2640, 400, 3060, 600)]          # bare metal among the hull's faces: x0 y0 x1 y1 on the sheet
 DIRT = 1.25          # how strongly the dirt on the plain livery shows on all of them
-DRAWINGS = []          # liveries to read the lines from together, where they are clean but faint
+DRAWINGS = []          # liveries to read the lines from together, where the plain one alone doesn't show them well
+BLUR = 0
+LINES = 'traced'          # what skin.py does with the mod's own lines: traced, sharpened, or laid anew from a list
 FAINT = .03, .085          # how much darker than the paint a line must be: to go on, and to begin
 LIVERIES = {
     'gunmetal': ('liv_UNF_Gunmetal.png', dict(grime=(.10, .105, .11), ink=(.80, .81, .80), plates=.085, dirt=.8)),

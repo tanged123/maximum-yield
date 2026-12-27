@@ -49,7 +49,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `poeing-looks` | Rounder models and new paint for Poeing Pack's E-9, P-5 and YAL-1 ([details](poeing-looks/README.md)) |
 | `b52-looks` | Six repainted liveries, rounder shapes and weapons turned nose first for the B-52J ([details](b52-looks/README.md)) |
 | `bomber-looks` | New liveries and finer shapes for the MRB-100 Centurion, SB-150 Praetor and B-1B Lancer, and sharper paint for the PB-22 Trident ([details](bomber-looks/README.md)) |
-| `macmillan-looks` | Rounder shapes and sharper paint for the Macmillan pack's ADA-01B Adler ([details](macmillan-looks/README.md)) |
+| `macmillan-looks` | Sharper paint for the Macmillan pack's ADA-01B Adler and XFA-27 Scarface, and a rounder Adler ([details](macmillan-looks/README.md)) |
 | `eroge-weapon-looks` | New models and paint for fifteen weapons of Eroge Weapon Pack ([details](eroge-weapon-looks/README.md)) |
 | `model-looks` | Round barrels and real wheels for Gunmageddon's guns, new weapons for the MiG-29 and B-52J; made to take more mods' weakest models ([details](model-looks/README.md)) |
 | `rapid-dragon` | American Rapid Dragon boxes of JASSM-ER and LRASM, loaded as cargo on the C-75, MC-260, Courier and C-31F ([details](rapid-dragon/README.md)) |

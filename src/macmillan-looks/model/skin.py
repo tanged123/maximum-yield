@@ -5,6 +5,7 @@ and rivets, plates, stencils and wear are added in metres on the aircraft. Where
 "map" must run first (after any change of shape), then "art"."""
 import importlib
 import os
+import re
 import sys
 
 import numpy as np
@@ -90,16 +91,19 @@ def redrawn(plane, ratio):
 
 
 def common(plane):
-    """The mod's lines where its drawing is clean but faint: what is dark in several liveries at the same place. Lettering and the edges
-    of a camouflage differ between them, so they drop out. Only the darkest middle of each line counts,
-    which makes it thin and sharp."""
-    m = np.load(f'{WORK}/{plane.NAME}/map.npz')
+    """How much darker than the paint around it several liveries are at the same place. Lettering and the edges of a camouflage differ
+    between them, so only lines and stains are left."""
     dark = 1.
     for name in plane.DRAWINGS:
         tone = np.asarray(sheet(plane, name).convert('L'), 'f4')
-        dark = np.minimum(dark, 1 - (tone + 2) / (nd.median_filter(tone, 13) + 2))
-    dark = np.where(plane.written(plane.PLAIN), 0, dark).clip(0)
-    dark = (1 - drawn(1 - dark)).clip(0)
+        dark = np.minimum(dark, 1 - (tone + 2) / (nd.median_filter(tone, plane.AROUND) + 2))
+    return np.where(plane.written(plane.PLAIN), 0, dark).clip(0)
+
+
+def sharpened(plane, ratio):
+    """Lines that are clean but faint: only the darkest middle of each counts, which makes it thin and sharp."""
+    m = np.load(f'{WORK}/{plane.NAME}/map.npz')
+    dark = (1 - drawn(ratio)).clip(0)
     most = nd.maximum_filter(dark, 5)
     lines = step(.6, .9, dark / np.maximum(most, 1e-4)) * step(*plane.FAINT, most) * (.4 + .5 * step(.05, .16, most))
     lines = nd.grey_closing(lines, 7)          # where two lines cross it is darker, which thins them out beside the crossing
@@ -107,6 +111,34 @@ def common(plane):
     size = np.bincount(blots.ravel(), minlength=count + 1)
     size[0] = 0
     return (lines * (size[blots] > 110) * m['hull']).astype('f4')
+
+
+def laid(plane, ratio):
+    """Lines that plane.LAID gives in metres on the aircraft, for a mod whose own are too rough to follow. They run straight on across parts,
+    and both sides match. Each group is seen from above, from below or from the side, and lies on the parts whose names fit."""
+    m = np.load(f'{WORK}/{plane.NAME}/map.npz')
+    lines = np.zeros((S, S), 'f4')
+    rows_, columns = np.nonzero(m['hull'])
+    at, facing = m['pos'][rows_, columns], m['nor'][rows_, columns].astype('f4')
+    names = m['names'][np.abs(m['part'][rows_, columns])]
+    across = {'above': (np.abs(at[:, 0]), facing[:, 1]), 'below': (np.abs(at[:, 0]), -facing[:, 1]), 'side': (at[:, 1], np.abs(facing[:, 0]))}
+    found = np.zeros(len(at), 'f4')
+    for view, parts, strength, strokes_ in plane.LAID:
+        v, toward = across[view]
+        fits = np.isin(names, [n for n in m['names'] if re.search(parts, n)]) & (toward > .35)
+        here = np.nonzero(fits)[0]
+        place = np.stack([at[here, 2], v[here]], 1)
+        for points in strokes_:
+            for a, b in zip(np.array(points, 'f4'), np.array(points[1:], 'f4')):
+                near = np.nonzero(((place > np.minimum(a, b) - .03) & (place < np.maximum(a, b) + .03)).all(1))[0]
+                along = b - a
+                if not along.any():
+                    continue
+                t = np.clip((place[near] - a) @ along / (along @ along), 0, 1)
+                away = np.linalg.norm(place[near] - a - t[:, None] * along, axis=1)
+                np.maximum.at(found, here[near], strength * (1 - step(.005, .013, away)))
+    lines[rows_, columns] = found
+    return lines
 
 
 def art(plane):
@@ -123,7 +155,9 @@ def art(plane):
     ratio = a.mean(2) / np.maximum(nd.gaussian_filter(np.where(solid | marks, base.mean(), a.mean(2)), 14), 1)
     ratio[solid | marks] = 1
     dirt = nd.gaussian_filter(np.where(solid | marks, base.mean(), a.mean(2)), 1.6) / base.mean()
-    lines = common(plane) if plane.DRAWINGS else redrawn(plane, ratio)
+    if plane.DRAWINGS:
+        ratio = 1 - common(plane)
+    lines = {'traced': redrawn, 'sharpened': sharpened, 'laid': laid}[plane.LINES](plane, ratio)
     np.savez(f'{WORK}/{plane.NAME}/art.npz', lines=lines.astype('f2'), dirt=np.asarray(Image.fromarray(dirt.astype('f4')).resize((S, S), Image.BICUBIC)).astype('f2'),
              solid=big(bare * 255.).clip(0, 255).astype('u1'), base=base)
     print('lines', (lines > .3).mean().round(4), 'solid', bare.mean().round(3), 'base', base)
@@ -150,11 +184,11 @@ class Hull:
         self.lines, self.dirt = drawing['lines'][self.at].astype('f4') * self.hull, drawing['dirt'][self.at].astype('f4')
         self.base = drawing['base'] / 255
         self.shared = nd.binary_dilation(m['shared'] > 0, iterations=3)[self.at]
+        self.old = 0.          # where the mod's own paint stays, from 0 to 1
         plane.regions(self)
         self.detail()
 
     def named(self, pattern):
-        import re
         return np.array([bool(re.search(pattern, n)) for n in self.names])[self.part]
 
     def image(self, values, fill=0.):
@@ -206,6 +240,19 @@ def save(plane, name, image):
     print(name, flush=True)
 
 
+def crisp(image, blur):
+    """Draws the soft edges of a camouflage sharp, also between tones that hardly differ. blur is how wide they are, in pixels."""
+    if not blur:
+        return image
+    out = []
+    for i in range(3):
+        soft = nd.gaussian_filter(image[..., i], blur / 5)
+        low, high = (nd.uniform_filter(f(soft, 2 * blur + 1), blur) for f in (nd.minimum_filter, nd.maximum_filter))
+        wide = np.maximum(high - low, 1e-3)
+        out.append(soft + (low + wide * step(.36, .64, (soft - low) / wide) - soft) * step(4, 9, wide))
+    return np.stack(out, 2)
+
+
 def relief(plane, h):
     height = -.0075 * h.lines - .003 * h.shade - .0045 * h.seam + .0013 * h.rivets + .0012 * h.tone * h.hull + .0008 * h.wear * h.hull
     height = nd.gaussian_filter(h.image(height), .7)
@@ -235,7 +282,7 @@ def livery(plane, h, name):
     file, look = plane.LIVERIES[name]
     a, flat, marks = colours(plane, file)
     whole = big(a, least=16).clip(0, 255) / 255
-    paint = (big(flat).clip(0, 255) / 255)[h.at]
+    paint = (crisp(big(flat).clip(0, 255), plane.BLUR) / 255)[h.at]
     grime = np.array(look['grime'], 'f4')
     colour = plane.marks(h, paint, look, stamp, text)
     worn = 1 + (h.dirt - 1) * plane.DIRT
@@ -244,7 +291,7 @@ def livery(plane, h, name):
     runs = step(.1, .5, noise(h.x * 3.6, h.y * 3.6, h.z / 2.4, 13))
     colour = mix(colour, grime, .16 * look['dirt'] * runs)
     kept = big(marks * 255.).clip(0, 255)[h.at] / 255
-    keep = np.clip(np.maximum(1 - h.hull, kept), 0, 1)[:, None]
+    keep = np.clip(np.maximum(np.maximum(1 - h.hull, kept), h.old), 0, 1)[:, None]
     whole[h.at] = np.clip(colour, 0, 1) * (1 - keep) + whole[h.at] * keep
     save(plane, name, whole)
 

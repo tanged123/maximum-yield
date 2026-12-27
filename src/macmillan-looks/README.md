@@ -1,13 +1,20 @@
 # Macmillan Looks
 
-Rounder shapes and sharper paint for the Ace Combat jets of the Macmillan pack. The mods' own files stay as their authors made them.
+Better looks for the Ace Combat jets of the Macmillan pack. The mods' own files stay as their authors made them.
 
-So far it covers one aircraft, the **ADA-01B Adler**:
+**ADA-01B Adler**
 
 - **Shapes**: two and a half times the triangles, 30,000 in all, so that the hull, intakes and wheels are round. Flaps, slats, ailerons, tails and
   the parts beside them keep the mod's shape, because a curve there would open gaps, and the mod works out from their size how they steer.
 - **Paint**: the mod's four liveries at 4096 pixels instead of 2048. Its blurred panel lines are drawn again as clean ones, with depth, rivets,
   plates in slightly different tones, wear and small stencils. The colours, camouflage and badges are the mod's.
+
+**XFA-27 Scarface**
+
+- **Paint**: the mod's ten liveries at 4096 pixels instead of 2048. Its panel lines were too faint and blurred to see in flight, so the panels, hatches
+  and louvres are laid out anew where the mod has them, with depth, rivets and small stencils. Camouflage edges are crisp. The colours,
+  numbers and emblems are the mod's.
+- **Shapes**: the mod's. The aircraft is angular by design.
 
 ## How it works
 
@@ -17,10 +24,11 @@ before any aircraft is made from it, and the pictures when the mod first mixes a
 - The parts keep their names, places and paint sheets, so damage, hit areas, landing gear and the cockpit work as before.
 - The mod closes the gap where a part breaks off with faces that pick their corners by number. It gets the numbers of its own parts for that.
 - The pictures are unpacked in the background. Until they are there, usually for less than a second, the aircraft shows the mod's.
-- If one part differs from the version these shapes were made for (2.0.58), the mod keeps all of its own shapes, with a warning in the log.
+- If one part of the Adler differs from the version these shapes were made for (2.0.58), the mod keeps all of its own shapes, with a warning in the log.
   After any other problem the mod's look stays too.
 
-`BepInEx/LogOutput.log` says `ADA-01B Adler shapes: 103 parts changed` and `ADA-01B Adler paint: livery 1 of 4`.
+`BepInEx/LogOutput.log` says `ADA-01B Adler shapes: 103 parts changed`, `ADA-01B Adler paint: livery 1 of 4`
+and `XFA-27 Scarface paint: livery 1 of 10`.
 
 The pictures take 22 MB of graphics memory each: relief, gloss, and one for each livery in use.
 
@@ -51,4 +59,12 @@ model/run.sh skin.py adler relief gloss gunmetal arctic woodland vanquish
 model/run.sh export.py adler <folder of the .bin files>
 ```
 
-To add an aircraft, write a file like `model/adler.py` and an entry in `Jet.cs`.
+The Scarface goes the same way, without shapes: `archive.py xfa27`, `skin.py scarface map art`, then `relief`, `gloss` and the names under
+`LIVERIES` in `model/scarface.py`.
+
+To add an aircraft, write a file like `model/adler.py` and an entry in `Jet.cs`; without a `Model` there, only the paint changes. `LINES` in the
+file says what happens to the mod's panel lines:
+
+- `traced`: drawn again as clean strokes. For lines that are strong but blurred.
+- `sharpened`: kept and made crisp. For a clean but faint drawing, of which tracing would lose the faintest lines.
+- `laid`: left out, and drawn from lists in metres. For lines that are too blurred for either.

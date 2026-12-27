@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>Turns our numbers into the game's meshes.</summary>
 internal static class Meshes

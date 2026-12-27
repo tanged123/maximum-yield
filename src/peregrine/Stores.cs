@@ -5,7 +5,7 @@ using HarmonyLib;
 using NuclearOption.SavedMission;
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// What the FR-88 carries. Everything is inside: the Huntsman's bays with the game's own weapons and the Huntsman's ordinary ones, the

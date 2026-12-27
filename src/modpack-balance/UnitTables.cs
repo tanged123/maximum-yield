@@ -316,7 +316,7 @@ namespace ModpackBalance
             new AircraftRule("ADFX02_Morgan", "ADFX-02 Morgan", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("ADF11F_Raven", "ADF-11F Raven", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("XFA33B_Fenrir", "XFA-33B Fenrir", Tier.Ace, "US, NATO, France, Europe"),
-            new AircraftRule("MY_FR88_Nightjar", "FR-88 Nightjar", Tier.Ace, "US, NATO, France, Europe"),
+            new AircraftRule("MY_FR88_Peregrine", "FR-88 Peregrine", Tier.Ace, "US, NATO, France, Europe"),
             new AircraftRule("PWMK1", "PW-Mk.I", Tier.Ace, "US, NATO, France, Europe"),
         };
 
@@ -447,7 +447,7 @@ namespace ModpackBalance
             ["ADFX02_Morgan"] = "Belka",
             ["ADF11F_Raven"] = "Erusea",
             ["XFA33B_Fenrir"] = "Leasath",
-            ["MY_FR88_Nightjar"] = "Boscali",
+            ["MY_FR88_Peregrine"] = "Boscali",
             ["PWMK1"] = "Pacific Federation",
             ["LVT_Belgorod"] = "Russia",
             ["LVT_Borei"] = "Russia",
@@ -553,7 +553,7 @@ namespace ModpackBalance
             ["ADFX02_Morgan"] = "Superplanes",
             ["ADF11F_Raven"] = "Superplanes",
             ["XFA33B_Fenrir"] = "Superplanes",
-            ["MY_FR88_Nightjar"] = "Superplanes",
+            ["MY_FR88_Peregrine"] = "Superplanes",
             ["PWMK1"] = "Superplanes",
         };
 
@@ -628,7 +628,7 @@ namespace ModpackBalance
             "F4E_Phantom",
             "JP_AC75",
             "jp_superheavy_ground_test",
-            "MY_FR88_Nightjar",
+            "MY_FR88_Peregrine",
         };
 
         /// <summary>Aircraft whose mod has racks of its own for real weapons that a weapon pack also adds, and how the keys of those racks start. Where a station has both, the aircraft's own rack stays: it was made for that pylon.</summary>
@@ -734,7 +734,7 @@ namespace ModpackBalance
             ["ADFX02_Morgan"] = "Long range: @Long; Air to air; Strike; Anti-ship",
             ["ADF11F_Raven"] = "Long range; Air to air; Strike; Anti-ship",
             ["XFA33B_Fenrir"] = "Long range; Air to air; Strike; Anti-ship",
-            ["MY_FR88_Nightjar"] = "Air to air; Strike; Long range; Anti-ship",
+            ["MY_FR88_Peregrine"] = "Air to air; Strike; Long range; Anti-ship",
             ["PWMK1"] = "Multirole: Cordium Railgun | BML-U Burst Missile Launcher | RAM-45D",
         };
 
@@ -802,7 +802,7 @@ namespace ModpackBalance
             ["ADFX02_Morgan"] = "Short: AAM-I; Medium: AAM-I; Long: Darkfire; Antiship: Starfire; Guided: UAV-45 Malgebolg; Glide: UAV-45 Malgebolg",
             ["ADF11F_Raven"] = "Long: Weapon UAV (PLSL)",
             ["XFA33B_Fenrir"] = "Long: Darkfire; Antiship: Starfire; Glide: LSWM",
-            ["MY_FR88_Nightjar"] = "Short: AIM-Y Archangel; Medium: AIM-X Stratos/AIM-Y Archangel; Long: AIM-X Stratos; Glide: AGM-X Maul/AGM-X Maul-250; Guided: AGM-X Maul-250/AGM-X Maul; Antiship: AShM-X Sea Wraith",
+            ["MY_FR88_Peregrine"] = "Short: AIM-Y Archangel; Medium: AIM-X Stratos/AIM-Y Archangel; Long: AIM-X Stratos; Glide: AGM-X Maul/AGM-X Maul-250; Guided: AGM-X Maul-250/AGM-X Maul; Antiship: AShM-X Sea Wraith",
         };
 
         /// <summary>The names of units whose mod calls them something else.</summary>

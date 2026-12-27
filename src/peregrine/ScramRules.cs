@@ -1,6 +1,6 @@
 using System;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// When the scramjets burn, and what that costs. They light by themselves at full throttle, once the aircraft is high and fast

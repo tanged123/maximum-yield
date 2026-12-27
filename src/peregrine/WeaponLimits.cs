@@ -1,7 +1,7 @@
 using HarmonyLib;
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// What keeps the FR-88's weapons in bounds: none of them fires while the scramjets burn or before it has slowed down again, and only

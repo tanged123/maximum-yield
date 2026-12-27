@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// One exhaust. Its flaps fold down from the hood and narrow it to a slot, the gaps between its tiles glow, and the scramjet's flame

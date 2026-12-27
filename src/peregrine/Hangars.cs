@@ -1,7 +1,7 @@
 using System.Linq;
 using HarmonyLib;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>Offers the FR-88 wherever the Huntsman is offered. Airfield Limits then has its own say.</summary>
 internal static class Hangars

@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Text;
-using Nightjar;
+using Peregrine;
 
 // Checks the parts of the plugin that need neither Unity nor the game. With shapes.bin as argument, also checks that file.
 int failed = 0;
@@ -20,7 +20,7 @@ bool Refuses(byte[] file)
 }
 
 // ---- shapes.bin: a file with one of everything, as model/export.py writes it
-byte[] ShapesFile(string mark = "NJ01", ushort corner = 2, int spare = 0)
+byte[] ShapesFile(string mark = "PG01", ushort corner = 2, int spare = 0)
 {
     using var memory = new MemoryStream();
     using (var writer = new BinaryWriter(memory, Encoding.UTF8, true))
@@ -62,7 +62,7 @@ var small = new Shapes(ShapesFile());
 Check(small.Pieces.Length == 1 && small.Pieces[0].Part == "canard_R" && small.Pieces[0].Sheet == Shapes.Sheet.Glow && small.Pieces[0].Corners[23] == 28f, "a piece is read");
 Check(small.Flaps[2][0] == 20f && small.FlapEdges[1][7] == 117f, "the flaps' stages are read");
 Check(small.Flame.Most == 2.5f && small.Flame.Sheets[2].Row == 4 && small.Doors[0][5] == 6f && small.Cells[1][2] == 12f, "flame, doors and cells are read");
-Check(Refuses(ShapesFile("NJ00")), "a file of another version is refused");
+Check(Refuses(ShapesFile("PG00")), "a file of another version is refused");
 Check(Refuses(ShapesFile(corner: 3)), "a triangle with a missing corner is refused");
 Check(Refuses(ShapesFile(spare: 1)), "a file that is too long is refused");
 Check(Refuses(ShapesFile()[..^6]) && Refuses(ShapesFile()[..40]), "a file that is cut off is refused");

@@ -4,7 +4,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Threading.Tasks;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// Reads the plugin's .bin files, which are gzip files. They are unpacked on other threads from the moment the plugin loads, long

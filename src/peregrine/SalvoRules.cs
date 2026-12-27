@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>At most a few micromissiles at the same target at a time, so that the launcher is for swarms and not for one sure kill.</summary>
 internal sealed class SalvoRules

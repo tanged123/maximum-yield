@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Text;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// Our own shapes, as model/export.py writes them into shapes.bin. Everything is in the aircraft's axes and in metres: x to the
@@ -63,7 +63,7 @@ internal sealed class Shapes
     internal Shapes(byte[] file)
     {
         using var from = new BinaryReader(new MemoryStream(file, false));
-        if (Encoding.ASCII.GetString(from.ReadBytes(4)) != "NJ01") throw new InvalidDataException("shapes.bin is not ours, or from another version");
+        if (Encoding.ASCII.GetString(from.ReadBytes(4)) != "PG01") throw new InvalidDataException("shapes.bin is not ours, or from another version");
         Pieces = new Piece[Count(from)];
         for (int i = 0; i < Pieces.Length; i++)
         {

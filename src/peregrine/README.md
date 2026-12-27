@@ -1,4 +1,4 @@
-# FR-88 Nightjar
+# FR-88 Peregrine
 
 A tailless superplane for rank 7, built from the [FR-80 Huntsman](https://github.com/oxygenwalrus/FR-80-Huntsman) by Nomad. Once
 Blueprinter has loaded the Huntsman, the plugin copies it in memory and changes the copy. The Huntsman itself stays as it was, and it
@@ -44,7 +44,7 @@ for step in paint tiles flame icon; do python3 $step.py <that folder>; done
 python3 export.py <that folder> ../data
 ```
 
-| File, next to `Nightjar.dll` | What it holds |
+| File, next to `Peregrine.dll` | What it holds |
 | --- | --- |
 | `shapes.bin` | Our shapes (45,000 triangles), the flaps' movement, the doors, the missiles' places and the flame's sheets |
 | `hull.bin`, `parts.bin`, `gloss.bin` | The paint of the Huntsman's hull and of our shapes, and how smooth those are |
@@ -53,7 +53,7 @@ python3 export.py <that folder> ../data
 
 ## If something is wrong
 
-The log (`BepInEx/LogOutput.log`) has lines from `FR-88 Nightjar` at start-up. `FR-88 Nightjar built in N ms` means that it worked. Any
+The log (`BepInEx/LogOutput.log`) has lines from `FR-88 Peregrine` at start-up. `FR-88 Peregrine built in N ms` means that it worked. Any
 other line says what is missing, for example after an update of the Huntsman; the aircraft is then left out, and the rest of the game goes
 on as before.
 

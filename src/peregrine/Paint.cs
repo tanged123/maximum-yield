@@ -5,7 +5,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>The FR-88's materials, made once and shared by all of them. Shaders and settings come from the Huntsman's own.</summary>
 internal sealed class Paint

@@ -4,7 +4,7 @@ using HarmonyLib;
 using Mirage;
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// The micromissile: a short range heat seeker, made from the game's IRM-S2 with its seeker and flight. It is smaller, reaches less

@@ -150,7 +150,7 @@ def write_model(work, folder):
     parts = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'parts.npz'))
     model = shapes(parts)
     cells, doors = parts['cells'], parts['doors']
-    data = b'NJ01' + model.data() + flaps(parts) + flame(work)
+    data = b'PG01' + model.data() + flaps(parts) + flame(work)
     data += struct.pack('<i', len(doors)) + doors[:, :6].astype('<f4').tobytes() + struct.pack('<i', len(cells)) + cells.astype('<f4').tobytes()
     pack.write(f'{folder}/shapes.bin', data)
     print(len(model.pieces), 'pieces,', sum(len(p[5]) for p in model.pieces), 'triangles')

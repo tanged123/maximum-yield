@@ -1,6 +1,6 @@
 using System;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// Shows the scramjets' flame as a solid body of light. The body is cut into thin sheets in three directions (see model/flame.py).

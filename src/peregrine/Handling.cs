@@ -3,7 +3,7 @@ using System.Linq;
 using HarmonyLib;
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// How it flies without its scramjets: faster in a straight line than the Huntsman, and with a lower G limit than any other superplane.

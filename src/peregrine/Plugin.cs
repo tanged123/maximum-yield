@@ -6,22 +6,22 @@ using BepInEx.Logging;
 using Blueprinter;
 using HarmonyLib;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
-/// Adds the FR-88 Nightjar, a superplane built on the FR-80 Huntsman. It copies the installed Huntsman in memory each time the game
+/// Adds the FR-88 Peregrine, a superplane built on the FR-80 Huntsman. It copies the installed Huntsman in memory each time the game
 /// starts, with its hull, cockpit, code and effects, and adds to the copy. No file of the Huntsman or of the game is changed, and none
 /// of the Huntsman's files are in this plugin.
 ///
 /// If the Huntsman is missing or an update changes what this relies on, building fails with a line in the log, only this aircraft is
 /// missing, and the Huntsman flies as before.
 /// </summary>
-[BepInPlugin(Guid, "FR-88 Nightjar", "1.0.0")]
+[BepInPlugin(Guid, "FR-88 Peregrine", "1.0.0")]
 [BepInDependency("com.nikkorap.blueprinter")]
 [BepInDependency("nukeops.huntsmen", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
-    internal const string Guid = "tanged123.nightjar";
+    internal const string Guid = "tanged123.peregrine";
 
     internal static ManualLogSource Log;
 
@@ -81,7 +81,7 @@ public sealed class Plugin : BaseUnityPlugin
             if (!Encyclopedia.Lookup.TryGetValue(Superplane.HuntsmanKey, out UnitDefinition found) || !(found is AircraftDefinition huntsman))
             {
                 failed = true;
-                Log.LogWarning("The FR-80 Huntsman isn't installed, so there is no FR-88 Nightjar.");
+                Log.LogWarning("The FR-80 Huntsman isn't installed, so there is no FR-88 Peregrine.");
                 return;
             }
             if (Built == null)
@@ -95,7 +95,7 @@ public sealed class Plugin : BaseUnityPlugin
         catch (Exception problem)
         {
             failed = true;
-            Log.LogError($"No FR-88 Nightjar: {problem}");
+            Log.LogError($"No FR-88 Peregrine: {problem}");
         }
     }
 }

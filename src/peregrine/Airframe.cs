@@ -5,7 +5,7 @@ using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>Turns a copy of the Huntsman into the FR-88: enlarges, paints and adds to it, and takes away what it doesn't have.</summary>
 internal sealed class Airframe

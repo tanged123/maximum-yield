@@ -3,7 +3,7 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <LangVersion>latest</LangVersion>
-    <RootNamespace>Nightjar.Check</RootNamespace>
+    <RootNamespace>Peregrine.Check</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <!-- The parts of the plugin that need neither Unity nor the game. -->

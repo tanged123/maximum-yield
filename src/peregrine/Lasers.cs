@@ -3,7 +3,7 @@ using System.Linq;
 using HarmonyLib;
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// The two lasers in the shoulders. They are the Huntsman's own pulse laser, which its plugin runs, twice over and each half as strong.

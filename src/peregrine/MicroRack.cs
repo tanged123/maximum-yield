@@ -1,7 +1,7 @@
 using System.Linq;
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>Brings the micromissiles, which come and go with the loadout, together with the launchers, which belong to the aircraft.</summary>
 public sealed class MicroRack : MonoBehaviour

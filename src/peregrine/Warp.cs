@@ -1,6 +1,6 @@
 using System;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// Enlarges the Huntsman's own inlets and exhausts in place. Its surfaces are pulled a little apart around both, and nothing is laid

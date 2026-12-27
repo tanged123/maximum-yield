@@ -4,12 +4,12 @@ using HarmonyLib;
 using Mirage;
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>Builds the FR-88 and its entry in the game's list out of the Huntsman's.</summary>
 internal static class Superplane
 {
-    internal const string Key = "MY_FR88_Nightjar", HuntsmanKey = "NukeOps_Huntsmen";
+    internal const string Key = "MY_FR88_Peregrine", HuntsmanKey = "NukeOps_Huntsmen";
     private const int NetworkId = 1318588466;
 
     /// <summary>
@@ -18,7 +18,7 @@ internal static class Superplane
     /// </summary>
     internal const string ObjectName = "Huntsmen";
 
-    private const string Name = "FR-88 Nightjar", Code = "FR-88";
+    private const string Name = "FR-88 Peregrine", Code = "FR-88";
     private const float Price = 450f, RadarSize = .001f;
     private const int Rank = 7;
 

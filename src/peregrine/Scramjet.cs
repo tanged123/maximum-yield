@@ -4,7 +4,7 @@ using System.Linq;
 using HarmonyLib;
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// The scramjets of one FR-88. <see cref="ScramRules"/> decides when they burn. Every player's game works that out for every FR-88,

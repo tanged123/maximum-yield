@@ -1,7 +1,7 @@
 using System.Linq;
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>Sits on a loaded set of micromissiles and tells the aircraft about it.</summary>
 public sealed class MicroLoad : MonoBehaviour

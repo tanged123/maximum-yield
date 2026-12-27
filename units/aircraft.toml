@@ -1973,10 +1973,10 @@ own_weapons.Glide = "LSWM"
 why = "A superplane. Rank 7 and the higher price make superplanes the last thing you earn."
 ace_tier = 3
 
-[MY_FR88_Nightjar]
-name = "FR-88 Nightjar"
+[MY_FR88_Peregrine]
+name = "FR-88 Peregrine"
 group = "Superplanes"
-mod = "nightjar"
+mod = "peregrine"
 ai = "ace"
 ai_jobs = ["fighter"]
 callsign = "Comet"

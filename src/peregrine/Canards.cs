@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>Turns the small front wings with the stick. Only for show: the Huntsman's own controls fly the aircraft.</summary>
 public sealed class Canards : MonoBehaviour

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Nightjar;
+namespace Peregrine;
 
 /// <summary>
 /// The micromissile launcher on top of one engine. Its doors lie flush over the noses. When the first one of this side is fired they

@@ -7,7 +7,7 @@ import build
 import units
 
 GOOD = {
-    "name": "F-1 Example", "mod": "example", "group": "Fighters", "ai": "common", "nation": "US",
+    "name": "F-1 Example", "mod": "example", "group": "Fighters", "ai": "common", "ai_jobs": ["fighter"], "nation": "US",
     "tier": "Workhorse", "weapons_of": ["US", "NATO"], "loadouts": ["Air to air", "Strike: GBU-12"], "ace_tier": 1,
 }
 
@@ -36,6 +36,11 @@ class Records(unittest.TestCase):
         for field in units.AIRCRAFT_NEEDS[None]:
             record = {name: value for name, value in GOOD.items() if name != field}
             self.assertEqual(found(record), [f"aircraft, Example1: {field} is missing"])
+
+    def test_an_aircraft_that_the_ai_flies_needs_a_job(self):
+        jobless = {name: value for name, value in GOOD.items() if name != "ai_jobs"}
+        self.assertIn("ai_jobs is missing", found(jobless)[0])
+        self.assertEqual(found({**jobless, "ai": "never"}), [])
 
     def test_every_problem_is_listed_at_once(self):
         self.assertEqual(len(found({"name": "F-1 Example", "mod": "example"})), len(units.AIRCRAFT_NEEDS[None]) - 2)
@@ -176,13 +181,13 @@ class Tables(unittest.TestCase):
 
     def test_what_the_computer_uses(self):
         code = build.equalizer({
-            "aircraft": {"A": {**GOOD, "ai_jobs": ["fighter", "attack helicopter"]}, "B": {**GOOD, "ai": "never"}, "C": {"kind": "hidden"}, "D": GOOD},
+            "aircraft": {"A": {**GOOD, "ai_jobs": ["fighter", "attack helicopter"]}, "B": {"ai": "never"}, "C": {"kind": "hidden"}, "D": {"mod": "example", "kind": "weapon"}},
             "ships": {"S": {"class": "Submarine", "ai": "earned", "side": "Primeva"}},
             "vehicles": {"V": {"ai": "rare", "stands_in_for": ["MBT", "MBT1"]}, "W": {"ai": "never"}}})
         for row in ('["A"] = (AiUse.Common, AiJob.Fighter | AiJob.AttackHelo),', '["B"] = (AiUse.AceOnly, AiJob.None),', '["S"] = "Primeva",',
                     '["V"] = new[] { "MBT", "MBT1" },'):
             self.assertIn(row, code)
-        self.assertNotIn('"D"', code)  # Equalizer goes by its price and role
+        self.assertNotIn('"D"', code)
         self.assertNotIn('"W"', code)
 
     def test_a_hidden_variant_gets_no_rule(self):

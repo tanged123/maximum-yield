@@ -180,6 +180,8 @@ def problems_of(record, fields, needs):
             yield f"{field} {problem}"
     if "carries_added" in record and "carries" not in record:
         yield "carries_added needs carries"
+    if "group" in record and record.get("ai") in ("common", "rare", "ace") and "ai_jobs" not in record:  # a ship has no group
+        yield "ai_jobs is missing, which every aircraft that the AI can fly needs"
     if record.get("group") in ("Fighters", "Superplanes") and "ace_tier" not in record:
         yield "ace_tier is missing, which every fighter and superplane needs"
     if "no_own_music" in record and "takeoff_music" not in record:

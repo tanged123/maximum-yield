@@ -40,7 +40,7 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 
 | Field | Meaning |
 | --- | --- |
-| `ai_jobs` | What the ordinary AI flies it as. It takes the place of a stocked aircraft that shares a job: `prop`, `light`, `fighter`, `attack`, `bomber`, `attack helicopter`, `utility helicopter`, `transport`, `support`, `drone`. `submarine hunter` comes on top of another. |
+| `ai_jobs` | Needed unless `ai` is `carried` or `never`: what the ordinary AI flies it as. It takes the place of a stocked aircraft that shares a job: `prop`, `light`, `fighter`, `attack`, `bomber`, `attack helicopter`, `utility helicopter`, `transport`, `support`, `drone`. `submarine hunter` comes on top of another. |
 | `earned` | `true` for a superplane that a commander of the RTS mode may earn, because an AI pilot can fly it from a hangar |
 | `ace_tier` | Needed for fighters and superplanes: 1, 2 or 3 as in [Ace Tiers](../src/ace-tiers/README.md), or 0 if no ace flies it |
 | `takeoff_music` | The game's aircraft whose track it gets instead of its own |

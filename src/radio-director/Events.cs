@@ -72,6 +72,7 @@ internal static class Events
         {
             own = null;
             flying = fuelLow = false;
+            Battlefield.CrewVoices.NewMission();
             Speech.Begin(Plugin.Host, MissionManager.CurrentMission?.Name);
             if (!Speech.On) return;
             MissionManager.onObjectiveStarted.AddListener(typeof(Events), o => Objective("objective started", o));

@@ -151,8 +151,9 @@ good = [
     { line = "Units answer orders in the RTS mode", since = "1.1.0" },
     { line = "\\d+ recordings ready", when = "mission", since = "1.1.0" },
     { line = "24 pilots of our own on Overwatch's radio", since = "1.3.2" },
+    { line = "170 ground crews of our own on Overwatch's radio", since = "1.4.0" },
 ]
-bad = ["nothing listens for", "is a different version", "can't be used", "changed: nobody will"]
+bad = ["crew keeps Overwatch's voice", "ground crews and towers keep its own voices", "nothing listens for", "is a different version", "can't be used", "changed: nobody will"]
 
 [[plugin]]
 name = "Theater Command"

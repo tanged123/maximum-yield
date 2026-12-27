@@ -1,0 +1,631 @@
+{
+  "squadron": "Lamplighters",
+  "title": "Forty Years of Smoke",
+  "unit": "12th",
+  "designation": "Combined Veterans Flight",
+  "naming": "classic",
+  "color": "#C99A3B",
+  "emblem": "emblem.png",
+  "emblemShape": "shield",
+  "introStyle": "typewriter",
+  "introShots": "distant, cockpit, tails",
+  "formation": "fingerfour",
+  "altitude": "low, medium",
+  "mission": "hunt",
+  "tier": 1,
+  "aircraft": [
+    "F-4E Phantom II"
+  ],
+  "liveryStyle": "blotch",
+  "generatedLivery": {
+    "palette": {
+      "primary": "#6F7A62",
+      "secondary": "#8C8468",
+      "accent": "#C99A3B"
+    },
+    "leaderMarkings": {
+      "style": "finCap"
+    }
+  },
+  "wingmen": "pack",
+  "members": [
+    {
+      "callsign": "Lamp 1",
+      "name": "Walter Pryce",
+      "lead": true,
+      "personality": "veteran",
+      "lines": {
+        "intro": [
+          "Morning. Don't mind the smoke, she does that.",
+          "We've been doing this since before you were born. Shall we?",
+          "Four lamps lit. Let's see him home, one way or the other."
+        ],
+        "introRematch": [
+          "Hello again, son. You've been practising."
+        ],
+        "introGrudge": [
+          "There's a cold cup of tea in our hangar because of you."
+        ],
+        "introSupport": [
+          "You carry on, youngster. We'll hold the door."
+        ],
+        "break": [
+          "Off you go, then. Mind your knees.",
+          {
+            "text": "Break, break. Gently, Grigor.",
+            "conditions": {
+              "flying": "Lamp 4"
+            }
+          }
+        ],
+        "split": [
+          {
+            "text": "Dolores, see to the other one.",
+            "conditions": {
+              "flying": "Lamp 3"
+            }
+          }
+        ],
+        "rejoin": [
+          "Come back where I can see you. That's quite close, these days."
+        ],
+        "salvo": [
+          "All together, like the anniversary flypast."
+        ],
+        "dark": [
+          "Radar off. Mine never worked anyway."
+        ],
+        "duel": [
+          "Look at those. All angles and no manners."
+        ],
+        "duelSupport": [
+          "Leave their leader to me. He'll think I'm a target tug."
+        ],
+        "snap": [
+          "There you are.",
+          "Old, not blind."
+        ],
+        "parthian": [
+          "I used to do this on purpose."
+        ],
+        "evade": [
+          "She creaks, but she turns.",
+          "Missed. They built these things out of bridges."
+        ],
+        "overshoot": [
+          "Steady on, no brakes up here!"
+        ],
+        "cover": [
+          {
+            "text": "Anton, you've one on you. Turn my way.",
+            "conditions": {
+              "flying": "Lamp 2"
+            }
+          },
+          {
+            "text": "Hold on, Dolores, I'm coming as quick as she goes.",
+            "conditions": {
+              "flying": "Lamp 3"
+            }
+          }
+        ],
+        "pincer": [
+          "I'll be the slow one he goes for."
+        ],
+        "splash": [
+          "Sorry, lad.",
+          "Down he goes. Nobody cheer."
+        ],
+        "memberDamaged": [
+          "Something fell off. We'll see if it mattered."
+        ],
+        "memberSaved": [
+          "Much obliged. I'll put the kettle on."
+        ],
+        "failedAttack": [
+          "In my day they went where you looked. No, they didn't, actually."
+        ],
+        "playerDamaged": [
+          "You've sprung a leak, son. Go home."
+        ],
+        "wingmanDown": [
+          "Oh, no. Oh, you silly old fool.",
+          "We said all four of us. We shook on it."
+        ],
+        "lastMan": [
+          "Just my lamp, then. I'll keep it lit."
+        ],
+        "winchester": [
+          "That's my lot. I'm off to bed."
+        ],
+        "bingo": [
+          "Fuel's low. She always was thirsty."
+        ],
+        "withdraw": [
+          "That'll do for today. Home, all of you."
+        ],
+        "chatterFight": [
+          "My doctor told me to avoid excitement."
+        ]
+      }
+    },
+    {
+      "callsign": "Lamp 2",
+      "name": "Anton Belov",
+      "aircraft": [
+        "MiG-21K Koshchei"
+      ],
+      "personality": "sardonic",
+      "lines": {
+        "break": [
+          "I am breaking. Everything is breaking."
+        ],
+        "snap": [
+          "Catch, young man."
+        ],
+        "parthian": [
+          "Behind me? Always people behind me."
+        ],
+        "evade": [
+          "I have been missed by better.",
+          "Thirty years ago that would have scared me."
+        ],
+        "overshoot": [
+          "He is gone. My neck does not turn that far."
+        ],
+        "cover": [
+          {
+            "text": "Walter, stop admiring the view!",
+            "conditions": {
+              "flying": "Lamp 1"
+            }
+          },
+          {
+            "text": "Grigor, he is behind you. Behind. BEHIND!",
+            "conditions": {
+              "flying": "Lamp 4"
+            }
+          }
+        ],
+        "pincer": [
+          "I go under. Nobody looks under."
+        ],
+        "splash": [
+          "And I was told to retire.",
+          "One. I will paint it very small."
+        ],
+        "memberDamaged": [
+          "It is only the wing. I have another."
+        ],
+        "memberSaved": [
+          "Good. Now I must be polite to you for a week."
+        ],
+        "failedAttack": [
+          "These missiles are older than my children."
+        ],
+        "playerDamaged": [
+          "He smokes now. Like us!"
+        ],
+        "wingmanDown": [
+          "He owed me money. He owed me so much money.",
+          "Say something. Insult me. Anything."
+        ],
+        "leadDown": [
+          "Forty years I tried to do that to him. Not like this.",
+          "Walter! You do not get to go first!"
+        ],
+        "newLead": [
+          "So. Now I must lead his stupid club."
+        ],
+        "lastMan": [
+          "Who will I argue with now?"
+        ],
+        "winchester": [
+          "Empty. I can still make rude gestures."
+        ],
+        "bingo": [
+          "My fuel gauge says zero. It has said so since June."
+        ],
+        "chatterFight": [
+          "This seat was designed by an enemy."
+        ]
+      }
+    },
+    {
+      "callsign": "Lamp 3",
+      "name": "Dolores Quayle",
+      "personality": "protective",
+      "lines": {
+        "break": [
+          {
+            "text": "Right, I'll take the left. Your other left, Grigor.",
+            "conditions": {
+              "flying": "Lamp 4"
+            }
+          }
+        ],
+        "snap": [
+          "Take that away with you."
+        ],
+        "parthian": [
+          "Still got it."
+        ],
+        "evade": [
+          "Clear! Is everybody else clear?",
+          "That one went past the photograph of my grandchildren."
+        ],
+        "overshoot": [
+          "Slow down, love, you'll do yourself a mischief."
+        ],
+        "cover": [
+          "Not him. You're not having him.",
+          {
+            "text": "Anton, pull up, I've got the one behind.",
+            "conditions": {
+              "flying": "Lamp 2"
+            }
+          }
+        ],
+        "pincer": [
+          {
+            "text": "I'm round the back. Walter, bring him in.",
+            "conditions": {
+              "flying": "Lamp 1"
+            }
+          }
+        ],
+        "splash": [
+          "Got him. Oh dear.",
+          "He'll have bruises, if he's lucky."
+        ],
+        "memberDamaged": [
+          "I'm hit, I'm fine, don't fuss."
+        ],
+        "memberSaved": [
+          "Bless you. Biscuits are on me."
+        ],
+        "failedAttack": [
+          "Well, that's half the shed gone."
+        ],
+        "playerDamaged": [
+          "That's a nasty hole. You want to get that seen to."
+        ],
+        "wingmanDown": [
+          "Not one of mine. Please, not one of mine.",
+          "Did he get out? Did anybody see him get out?"
+        ],
+        "leadDown": [
+          "Walter? Walter, dear, answer the radio."
+        ],
+        "newLead": [
+          "Dolores has you. Stay close and do as you're told."
+        ],
+        "lastMan": [
+          "Three chairs empty. That's not a card game, that's just me."
+        ],
+        "winchester": [
+          "All gone. I'll throw a biscuit tin."
+        ],
+        "bingo": [
+          "I'm nearly dry, boys. Don't be long."
+        ],
+        "chatterFight": [
+          "Has everyone taken their tablets?"
+        ]
+      }
+    },
+    {
+      "callsign": "Lamp 4",
+      "name": "Grigor Sava",
+      "aircraft": [
+        "MiG-21K Koshchei"
+      ],
+      "personality": "veteran",
+      "lines": {
+        "break": [
+          "What? Oh! Going!"
+        ],
+        "snap": [
+          "Hah! Still quick!"
+        ],
+        "parthian": [
+          "I see you back there! I think!"
+        ],
+        "evade": [
+          "Was that a missile? I thought it was a bird.",
+          "Too slow! And I am very slow!"
+        ],
+        "overshoot": [
+          "Where did he go? Did anyone see where he went?"
+        ],
+        "cover": [
+          {
+            "text": "Dolores! I am coming! Which way are you?",
+            "conditions": {
+              "flying": "Lamp 3"
+            }
+          },
+          {
+            "text": "I have him, Walter! I have somebody!",
+            "conditions": {
+              "flying": "Lamp 1"
+            }
+          }
+        ],
+        "pincer": [
+          "You take the front, I take the... what did he say?"
+        ],
+        "splash": [
+          "I hit him! Did you see? Nobody ever sees!",
+          "Tell my wife! Tell all the wives!"
+        ],
+        "memberDamaged": [
+          "There is a wind in here. There was no wind before."
+        ],
+        "memberSaved": [
+          "What? Oh. Thank you! What did you do?"
+        ],
+        "failedAttack": [
+          "I forgot to switch it on. No, it's on. Hmm."
+        ],
+        "playerDamaged": [
+          "He is on fire! Good? Is that good?"
+        ],
+        "wingmanDown": [
+          "Why is it so quiet?",
+          "I can't hear him. I can't hear him, tell me it's my ears."
+        ],
+        "leadDown": [
+          "Walter said follow him. Where do I follow now?"
+        ],
+        "newLead": [
+          "Me? Speak up, did you say me?"
+        ],
+        "lastMan": [
+          "Hello? Is anybody still on this channel?"
+        ],
+        "winchester": [
+          "No more bangs."
+        ],
+        "bingo": [
+          "The little light is on. It is a pretty light."
+        ],
+        "chatterFight": [
+          "These headphones are no good. You all mumble."
+        ]
+      }
+    }
+  ],
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
+  },
+  "lines": {
+    "awacs": [
+      "AWACS: Four slow movers, very old engines. That's the Lamplighters. Don't laugh, they've all outlived better pilots than us.",
+      "AWACS: Two Phantoms and two Fishbeds in one formation. Either it's an air show or it's the Lamplighters.",
+      "AWACS: Lots of smoke, low down. That'll be the Lamplighters. Mind your manners and mind your tail."
+    ],
+    "awacsRematch": [
+      "AWACS: The Lamplighters are back. Somebody must have found spare parts.",
+      "AWACS: Those old jets again. They remember you, and they remember everything."
+    ],
+    "awacsGrudge": [
+      "AWACS: Lamplighters inbound, one short. I've never seen them fly this fast."
+    ],
+    "allied": [
+      "Hangar Control: The old boys are up. Leave the lights on for them.",
+      "Hangar Control: Lamplighters are airborne. All four engines started. Well, all six."
+    ],
+    "alliedSupport": [
+      "Hangar Control: The Lamplighters heard you had trouble. They're coming as fast as they can, so be patient."
+    ],
+    "defeated": [
+      "AWACS: All four Lamplighters are down. I hope they got out. I really do.",
+      "AWACS: That's the last of the Lamplighters. Somebody should go and turn off the lamp."
+    ],
+    "defeatedSupport": [
+      "AWACS: We've lost the Lamplighters. They came when nobody asked them to."
+    ]
+  },
+  "conversations": {
+    "chatterIngress": [
+      {
+        "id": "never_close",
+        "conditions": {
+          "alive": 4,
+          "support": false,
+          "grudge": false
+        },
+        "turns": [
+          {
+            "speaker": "Lamp 1",
+            "text": "Forty years I tried to shoot that man down."
+          },
+          {
+            "speaker": "Lamp 2",
+            "text": "You were never close, Walter.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Lamp 1",
+            "text": "I hit your tail in the spring of my second tour.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Lamp 2",
+            "text": "That was a goose.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Lamp 1",
+            "text": "We'll settle it later."
+          }
+        ]
+      },
+      {
+        "id": "cards",
+        "conditions": {
+          "alive": 4,
+          "support": false,
+          "grudge": false
+        },
+        "turns": [
+          {
+            "speaker": "Lamp 3",
+            "text": "Who has the cards?"
+          },
+          {
+            "speaker": "Lamp 4",
+            "text": "What cars?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Lamp 3",
+            "text": "Cards, Grigor. For tonight.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Lamp 2",
+            "text": "He sold his car in May.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Lamp 3",
+            "text": "Cards after. Look sharp."
+          }
+        ]
+      },
+      {
+        "id": "hangar_roof",
+        "conditions": {
+          "aliveMin": 3,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Lamp 1",
+            "text": "The roof's leaking over the workbench again."
+          },
+          {
+            "speaker": "Lamp 2",
+            "text": "I fixed the roof.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Lamp 1",
+            "text": "You put a bucket on the bench.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Lamp 2",
+            "text": "So. Fixed.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Lamp 2",
+            "text": "The bucket will hold."
+          }
+        ]
+      },
+      {
+        "id": "grudge_chair",
+        "conditions": {
+          "grudge": true
+        },
+        "turns": [
+          {
+            "speaker": "Lamp 4",
+            "text": "Nobody sat in the chair."
+          },
+          {
+            "speaker": "Lamp 3",
+            "text": "No, dear. Nobody will.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Lamp 1",
+            "text": "Let's go and tell the lad about it.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Lamp 1",
+            "text": "This is for the chair."
+          }
+        ]
+      }
+    ],
+    "chatterFight": [
+      {
+        "id": "knees",
+        "conditions": {
+          "aliveMin": 3,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Lamp 1",
+            "text": "How are the knees?"
+          },
+          {
+            "speaker": "Lamp 3",
+            "text": "Bad. Yours?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Lamp 1",
+            "text": "Turning left is worse.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Lamp 3",
+            "text": "Then turn right, you daft man.",
+            "delay": 0.5
+          }
+        ]
+      },
+      {
+        "id": "quiet_channel",
+        "conditions": {
+          "aliveMax": 2,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Lamp 3",
+            "text": "Still with me, Anton?"
+          },
+          {
+            "speaker": "Lamp 2",
+            "text": "Where else would I go.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Lamp 3",
+            "text": "Talk a bit. Please.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Lamp 2",
+            "text": "The goose. It was not a goose.",
+            "delay": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  "radio": {
+    "fallback": false,
+    "personalityLines": false,
+    "conversations": false
+  }
+}

@@ -43,8 +43,10 @@ made them.
 
 ## Named squadrons
 
-`squadrons/` holds the hand-made squadrons, one folder each. They go into `BepInEx/config/NOAcesHigh/Squadrons`. All are
-tier 3, so none of them comes first in a mission.
+`squadrons/` holds the hand-made squadrons, one folder each. They go into `BepInEx/config/NOAcesHigh/Squadrons`. The
+bosses are tier 3, so none of them comes first in a mission. The others can.
+
+Tier 3:
 
 | Squadron | Leader | Others | How they fight |
 | --- | --- | --- | --- |
@@ -59,8 +61,19 @@ tier 3, so none of them comes first in a mission.
 | Vermilion Team | One of ADF-01, ADFX-02, XFA-27 | The same jet, three of them | Timed salvos |
 | MISTER X | X-02S | Alone | |
 
-Each has its own radio lines, conversations and emblem. In the four that aren't from NO Aces High (Black Meridian, Jade Court, Pale
-Riders and Saint Elmo) every pilot has their own lines, and the mod's general ones are switched off (`radio`). So a line that is added or
+Tiers 1 and 2:
+
+| Squadron | Tier | Leader | Others | How they fight |
+| --- | --- | --- | --- | --- |
+| Lamplighters | 1 | F-4E | One more F-4E, two MiG-21K | Old friends in old jets. They stay together. |
+| Harbour Watch | 1 | Rafale M | Three Rafale M, four Su-33M | A wall of eight. All but the leader fly below the tier's usual skill (`skill` 1.0), to make up for the number. |
+| Even Odds | 2 | Su-35S | YF-23 | One is easy to see on radar, the other isn't |
+| Switchboard | 2 | EA-36 with its jamming field | Three MiG-31B | High and fast, with long shots |
+
+Switchboard's leader isn't an E-9, which carries no weapons: NO Aces High sends an ace home that has none left.
+
+Each has its own radio lines, conversations and emblem. In the eight that aren't from NO Aces High (the four of tiers 1 and 2,
+Black Meridian, Jade Court, Pale Riders and Saint Elmo) every pilot has their own lines, and the mod's general ones are switched off (`radio`). So a line that is added or
 changed there stays text only until it is recorded.
 
 Six of them are copies of NO Aces High's own squadrons. The originals stay switched off in its settings
@@ -79,12 +92,16 @@ and even loudness.
 | --- | --- |
 | Black Meridian | [Escape Velocity](https://www.scottbuckley.com.au/library/escape-velocity/) |
 | Cathedral | [Machina](https://www.scottbuckley.com.au/library/machina/) |
+| Even Odds | [Race the Sun](https://www.scottbuckley.com.au/library/race-the-sun/) |
 | Grey Wolves | [Titan](https://www.scottbuckley.com.au/library/titan/) |
+| Harbour Watch | [Three Sheets to the Wind](https://www.scottbuckley.com.au/library/three-sheets-to-the-wind/) |
 | Jade Court | [Red](https://www.scottbuckley.com.au/library/red/) |
+| Lamplighters | [Last and First Light](https://www.scottbuckley.com.au/library/last-and-first-light/) |
 | Leviathan | [Juggernaut](https://www.scottbuckley.com.au/library/juggernaut/) |
 | MISTER X | [Omega](https://www.scottbuckley.com.au/library/omega/) |
 | Pale Riders | [Terminus](https://www.scottbuckley.com.au/library/terminus/) |
 | Saint Elmo | [Ignis](https://www.scottbuckley.com.au/library/ignis/) |
+| Switchboard | [Hour of the Witch](https://www.scottbuckley.com.au/library/hour-of-the-witch/) |
 | Umbra Solis | [Signal to Noise](https://www.scottbuckley.com.au/library/signal-to-noise/) |
 | Vermilion Team | [Legionnaire (2022 Remaster)](https://www.scottbuckley.com.au/library/legionnaire-2022/) |
 

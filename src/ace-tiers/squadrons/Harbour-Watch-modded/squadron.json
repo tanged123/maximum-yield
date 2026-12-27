@@ -1,0 +1,805 @@
+{
+  "squadron": "Harbour Watch",
+  "title": "Eight for Breakfast",
+  "unit": "8th",
+  "designation": "Combined Carrier Air Wing",
+  "naming": "navy",
+  "color": "#7FA3B5",
+  "emblem": "emblem.png",
+  "emblemShape": "anchor",
+  "introStyle": "stamp",
+  "introShots": "headon, escort, peeloff",
+  "formation": "lineabreast",
+  "altitude": "medium",
+  "mission": "hunt",
+  "tier": 1,
+  "aircraft": [
+    "Rafale M"
+  ],
+  "liveryStyle": "air-superiority",
+  "generatedLivery": {
+    "palette": {
+      "primary": "#7C8B94",
+      "secondary": "#A3B0B6",
+      "accent": "#D7352B"
+    },
+    "leaderMarkings": {
+      "style": "finCap"
+    }
+  },
+  "members": [
+    {
+      "callsign": "Harbour 1",
+      "name": "Maeve Tolland",
+      "lead": true,
+      "personality": "veteran",
+      "lines": {
+        "intro": [
+          "Harbour Watch, line abreast. Nobody goes home hungry.",
+          "Good morning. There are eight of us, and we've already eaten.",
+          "This is our water. The air on top of it, too."
+        ],
+        "introRematch": [
+          "You owe us a dent and a song. Which first?"
+        ],
+        "introGrudge": [
+          "We set eight places this morning. We only filled seven."
+        ],
+        "introSupport": [
+          "Friends ahead. Make room, there's rather a lot of us."
+        ],
+        "break": [
+          "Break the line! Pick your partners!",
+          "Off the wall, everyone. Go!"
+        ],
+        "split": [
+          {
+            "text": "Vadim, take your four round the other side.",
+            "conditions": {
+              "flying": "Harbour 5"
+            }
+          }
+        ],
+        "rejoin": [
+          "Back on the line. Count as you come."
+        ],
+        "salvo": [
+          "Everybody, one each. Ready, throw."
+        ],
+        "dark": [
+          "Quiet ship. Switch off."
+        ],
+        "duel": [
+          "Aces? Wonderful. We outnumber them."
+        ],
+        "duelSupport": [
+          "Their lead's yours if you want him. We'll hold his friends."
+        ],
+        "snap": [
+          "Away."
+        ],
+        "parthian": [
+          "Never turn your back on the sea."
+        ],
+        "evade": [
+          "One's clear. Carry on.",
+          "That was close enough to salute."
+        ],
+        "overshoot": [
+          "He's through the line! Turn, turn!"
+        ],
+        "cover": [
+          {
+            "text": "Seven, dive for the water, I'm behind you.",
+            "conditions": {
+              "flying": "Harbour 7"
+            }
+          },
+          {
+            "text": "Hold on, Kit, half the ship's coming.",
+            "conditions": {
+              "flying": "Harbour 8"
+            }
+          }
+        ],
+        "pincer": [
+          "Both ends of the line, close in."
+        ],
+        "splash": [
+          "He's in the water. Mark it for the boats.",
+          "Good. Next, please."
+        ],
+        "memberDamaged": [
+          "I've a hole in the wing. It's a small hole."
+        ],
+        "memberSaved": [
+          "Whoever that was, you're excused washing up."
+        ],
+        "failedAttack": [
+          "That's a week's missiles. Somebody hit something."
+        ],
+        "playerDamaged": [
+          "He's holed below the waterline. Keep at it."
+        ],
+        "wingmanDown": [
+          "Who was that? Count off. Count off!",
+          "Get the boat out. Get the boat out now."
+        ],
+        "lastMan": [
+          "Harbour One, still on watch."
+        ],
+        "winchester": [
+          "One's empty. Finish it without me."
+        ],
+        "bingo": [
+          "I'm at deck fuel. I hate this part."
+        ],
+        "withdraw": [
+          "Home, the lot of you. The cook gets nervous."
+        ],
+        "chatterFight": [
+          "Whoever is humming, please hum in tune."
+        ]
+      }
+    },
+    {
+      "callsign": "Harbour 2",
+      "name": "Luc Ferrand",
+      "skill": 1.0,
+      "personality": "cocky",
+      "lines": {
+        "break": [
+          "Watch me, not him!"
+        ],
+        "snap": [
+          "Voila."
+        ],
+        "evade": [
+          "Too ugly to hit me!"
+        ],
+        "cover": [
+          {
+            "text": "Maeve, break! I have your back, and it's a lovely back.",
+            "conditions": {
+              "flying": "Harbour 1"
+            }
+          }
+        ],
+        "splash": [
+          "That is how you do it. Take notes."
+        ],
+        "memberDamaged": [
+          "My beautiful aeroplane!"
+        ],
+        "playerDamaged": [
+          "I have signed him."
+        ],
+        "wingmanDown": [
+          "No. That was my roommate. No."
+        ],
+        "leadDown": [
+          "The boss is down! Maeve!",
+          "No, no, she always lands first. She always lands first!"
+        ],
+        "newLead": [
+          "Two has the line. For her."
+        ],
+        "lastMan": [
+          "No one left to show off for."
+        ],
+        "winchester": [
+          "Finished! The bottle is empty."
+        ],
+        "bingo": [
+          "I must go. Save me a dance."
+        ],
+        "chatterFight": [
+          "Does anyone else smell toast?"
+        ]
+      }
+    },
+    {
+      "callsign": "Harbour 3",
+      "name": "Benny Achterberg",
+      "skill": 1.0,
+      "personality": "sardonic",
+      "lines": {
+        "break": [
+          "Fine. But I'm not finished eating."
+        ],
+        "snap": [
+          "Order up."
+        ],
+        "evade": [
+          "That nearly got my sandwich."
+        ],
+        "cover": [
+          {
+            "text": "Signe, somebody's reading over your shoulder.",
+            "conditions": {
+              "flying": "Harbour 4"
+            }
+          }
+        ],
+        "splash": [
+          "Table for one, in the sea."
+        ],
+        "memberDamaged": [
+          "There's a hole where my lunch was."
+        ],
+        "playerDamaged": [
+          "He's cooked on one side."
+        ],
+        "wingmanDown": [
+          "I had his egg. I was going to give it back.",
+          "Don't count. Please don't make me count."
+        ],
+        "leadDown": [
+          "She was... no, wait. No. She's just off the radio."
+        ],
+        "newLead": [
+          "Three's got it. God help you all."
+        ],
+        "lastMan": [
+          "One plate. I'll wash it up myself."
+        ],
+        "winchester": [
+          "Kitchen's closed."
+        ],
+        "bingo": [
+          "Running on crumbs here."
+        ],
+        "chatterFight": [
+          "Who took my flask? I'm not angry. I am, though."
+        ]
+      }
+    },
+    {
+      "callsign": "Harbour 4",
+      "name": "Signe Dahl",
+      "skill": 1.0,
+      "personality": "taciturn",
+      "lines": {
+        "break": [
+          "Going."
+        ],
+        "snap": [
+          "Gone."
+        ],
+        "evade": [
+          "Missed.",
+          "No."
+        ],
+        "cover": [
+          {
+            "text": "Left, Benny. Now.",
+            "conditions": {
+              "flying": "Harbour 3"
+            }
+          }
+        ],
+        "splash": [
+          "Done."
+        ],
+        "memberDamaged": [
+          "Hit. Working."
+        ],
+        "playerDamaged": [
+          "He's hurt."
+        ],
+        "wingmanDown": [
+          "That was a friend."
+        ],
+        "leadDown": [
+          "...Lead's gone."
+        ],
+        "newLead": [
+          "Four. Follow."
+        ],
+        "lastMan": [
+          "Only me. Good. Quiet."
+        ],
+        "winchester": [
+          "Empty."
+        ],
+        "bingo": [
+          "Fuel. Leaving."
+        ],
+        "chatterFight": [
+          "You talk too much. Don't stop."
+        ]
+      }
+    },
+    {
+      "callsign": "Harbour 5",
+      "name": "Vadim Orlov",
+      "aircraft": [
+        "Su-33M Flanker-D"
+      ],
+      "skill": 1.0,
+      "personality": "veteran",
+      "lines": {
+        "break": [
+          "Flankers, with me. We are heavier, use it."
+        ],
+        "snap": [
+          "From an old sailor."
+        ],
+        "evade": [
+          "I've been in worse weather.",
+          "Ha! The sea wants me, not you."
+        ],
+        "cover": [
+          {
+            "text": "Priya, hard down! Let him go over!",
+            "conditions": {
+              "flying": "Harbour 6"
+            }
+          }
+        ],
+        "splash": [
+          "The sea takes him.",
+          "Fair wind, stranger."
+        ],
+        "memberDamaged": [
+          "She's taking water. So to speak."
+        ],
+        "playerDamaged": [
+          "He lists to the left."
+        ],
+        "wingmanDown": [
+          "Another name for the wall by the galley."
+        ],
+        "leadDown": [
+          "The captain's gone. We stay on station."
+        ],
+        "newLead": [
+          "Orlov has the watch. Hold the line."
+        ],
+        "lastMan": [
+          "The last man locks the harbour."
+        ],
+        "winchester": [
+          "My nets are empty."
+        ],
+        "bingo": [
+          "The tide's out. I go."
+        ],
+        "chatterFight": [
+          "Red sky this morning. I did say."
+        ]
+      }
+    },
+    {
+      "callsign": "Harbour 6",
+      "name": "Priya Raman",
+      "aircraft": [
+        "Su-33M Flanker-D"
+      ],
+      "skill": 1.0,
+      "personality": "analytical",
+      "lines": {
+        "break": [
+          "Statistically, he can't chase all of us."
+        ],
+        "snap": [
+          "Seventy per cent. I'll take it."
+        ],
+        "evade": [
+          "That was well inside the average."
+        ],
+        "cover": [
+          {
+            "text": "Tomasz, turn nine degrees right and he can't shoot.",
+            "conditions": {
+              "flying": "Harbour 7"
+            }
+          }
+        ],
+        "splash": [
+          "Rounding that up to one."
+        ],
+        "memberDamaged": [
+          "I've lost a system. I'm working out which."
+        ],
+        "playerDamaged": [
+          "His turn rate just dropped by a third."
+        ],
+        "wingmanDown": [
+          "Seven eighths. No. That's the wrong way to say it."
+        ],
+        "leadDown": [
+          "I had the odds for this. I didn't tell her."
+        ],
+        "newLead": [
+          "Six has it. I've done the sums. Stay close."
+        ],
+        "lastMan": [
+          "One eighth of us left. That's me."
+        ],
+        "winchester": [
+          "Zero remaining. An honest number."
+        ],
+        "bingo": [
+          "I reach the deck with four minutes to spare. Leaving."
+        ],
+        "chatterFight": [
+          "If we all turn together it looks marvellous on radar."
+        ]
+      }
+    },
+    {
+      "callsign": "Harbour 7",
+      "name": "Tomasz Wilk",
+      "aircraft": [
+        "Su-33M Flanker-D"
+      ],
+      "skill": 1.0,
+      "personality": "nervous",
+      "lines": {
+        "break": [
+          "Oh no. Oh well. Here we go!"
+        ],
+        "snap": [
+          "I fired! I fired it!"
+        ],
+        "evade": [
+          "It turned with me! It turned and then it didn't!"
+        ],
+        "cover": [
+          {
+            "text": "Vadim! Behind you! Please move!",
+            "conditions": {
+              "flying": "Harbour 5"
+            }
+          }
+        ],
+        "splash": [
+          "Is he down? Can I look?"
+        ],
+        "memberDamaged": [
+          "It's shaking. Is it meant to shake?"
+        ],
+        "playerDamaged": [
+          "I did that? Oh. Oh, good."
+        ],
+        "wingmanDown": [
+          "We were eight. We were eight a minute ago."
+        ],
+        "leadDown": [
+          "What do we do? She always says what we do!"
+        ],
+        "newLead": [
+          "I'm the most senior? Me? How many of us are gone?"
+        ],
+        "lastMan": [
+          "I can see the ship. I can see it from here."
+        ],
+        "winchester": [
+          "I've used them all. I counted twice."
+        ],
+        "bingo": [
+          "Can I land first? I'd like to land first."
+        ],
+        "chatterFight": [
+          "I only signed up for the cooking."
+        ]
+      }
+    },
+    {
+      "callsign": "Harbour 8",
+      "name": "Kit Moran",
+      "aircraft": [
+        "Su-33M Flanker-D"
+      ],
+      "skill": 1.0,
+      "personality": "cocky",
+      "lines": {
+        "break": [
+          "Yes! Me first!"
+        ],
+        "snap": [
+          "Mine! That one's mine!"
+        ],
+        "evade": [
+          "Do that again! I dare you!"
+        ],
+        "cover": [
+          {
+            "text": "Get off him! He's teaching me the accordion!",
+            "conditions": {
+              "flying": "Harbour 5"
+            }
+          }
+        ],
+        "splash": [
+          "First one ever! Did you all see?",
+          "I got one! Ring the bell!"
+        ],
+        "memberDamaged": [
+          "That's my first bullet hole!"
+        ],
+        "playerDamaged": [
+          "He's burning! I burned him!"
+        ],
+        "wingmanDown": [
+          "That's not... they were just talking."
+        ],
+        "leadDown": [
+          "Boss? Boss, I'll be good. Boss!"
+        ],
+        "newLead": [
+          "Last to join, last to leave. Come on, then!"
+        ],
+        "lastMan": [
+          "I was the youngest. I'm still the youngest."
+        ],
+        "winchester": [
+          "Out already? I only just started!"
+        ],
+        "bingo": [
+          "Five more minutes! Fine. Fine!"
+        ],
+        "chatterFight": [
+          "When I get my own call sign I want a good one."
+        ]
+      }
+    }
+  ],
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
+  },
+  "lines": {
+    "awacs": [
+      "AWACS: Eight contacts off the water, line abreast. That's Harbour Watch. Count them, because they certainly do.",
+      "AWACS: A whole deck's worth of fighters just turned toward you. Harbour Watch. They're loud, and they're good.",
+      "AWACS: Someone's singing on an open channel. Eight of them. That's Harbour Watch."
+    ],
+    "awacsRematch": [
+      "AWACS: Harbour Watch is back with a full deck. Same eight, same song.",
+      "AWACS: Eight abreast again. Harbour Watch wants another round."
+    ],
+    "awacsGrudge": [
+      "AWACS: Harbour Watch is coming in with a gap in the line. They've left it open on purpose."
+    ],
+    "allied": [
+      "Deck Control: Harbour Watch, all eight away. Breakfast is being kept warm.",
+      "Deck Control: The deck is clear. Harbour Watch has the sky."
+    ],
+    "alliedSupport": [
+      "Deck Control: Harbour Watch is on the way to you. You'll hear them first."
+    ],
+    "defeated": [
+      "AWACS: All eight of Harbour Watch are down. The channel's gone quiet.",
+      "AWACS: That was Harbour Watch, all of it. That's a lot of empty chairs on one ship."
+    ],
+    "defeatedSupport": [
+      "AWACS: We've lost Harbour Watch, the whole line."
+    ]
+  },
+  "conversations": {
+    "chatterIngress": [
+      {
+        "id": "count_off",
+        "conditions": {
+          "alive": 8,
+          "support": false,
+          "grudge": false
+        },
+        "turns": [
+          {
+            "speaker": "Harbour 1",
+            "text": "Harbour Watch, count off."
+          },
+          {
+            "speaker": "Harbour 2",
+            "text": "Two.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 3",
+            "text": "Three, and somebody owes me an egg.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 4",
+            "text": "Four.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 5",
+            "text": "Five.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 6",
+            "text": "Six.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 7",
+            "text": "Seven. I think. Yes.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 8",
+            "text": "Eight! It was me, Benny. The egg.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Harbour 1",
+            "text": "We'll try the egg at a court martial. Break!"
+          }
+        ]
+      },
+      {
+        "id": "accordion",
+        "conditions": {
+          "aliveMin": 6,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Harbour 8",
+            "text": "I learned the second half last night."
+          },
+          {
+            "speaker": "Harbour 4",
+            "text": "We heard.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 5",
+            "text": "The whole ship heard.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 8",
+            "text": "And?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 5",
+            "text": "The first half was better.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Harbour 5",
+            "text": "Fight now. Music later."
+          }
+        ]
+      },
+      {
+        "id": "landing_bet",
+        "conditions": {
+          "aliveMin": 5,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Harbour 2",
+            "text": "I say I catch the third wire tonight."
+          },
+          {
+            "speaker": "Harbour 6",
+            "text": "You've caught it eleven times out of forty.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 2",
+            "text": "You count?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 6",
+            "text": "Everybody counts, Luc.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Harbour 2",
+            "text": "Tonight makes twelve!"
+          }
+        ]
+      },
+      {
+        "id": "grudge_place",
+        "conditions": {
+          "grudge": true
+        },
+        "turns": [
+          {
+            "speaker": "Harbour 3",
+            "text": "I laid the extra place. Force of habit."
+          },
+          {
+            "speaker": "Harbour 7",
+            "text": "Should I put it away?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 1",
+            "text": "Leave it. We're not finished here.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Harbour 1",
+            "text": "Now we finish it."
+          }
+        ]
+      }
+    ],
+    "chatterFight": [
+      {
+        "id": "one_each",
+        "conditions": {
+          "aliveMin": 5,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Harbour 3",
+            "text": "Eight of us, one of him."
+          },
+          {
+            "speaker": "Harbour 1",
+            "text": "And?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 3",
+            "text": "It feels rude.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 1",
+            "text": "He can leave whenever he likes.",
+            "delay": 0.5
+          }
+        ]
+      },
+      {
+        "id": "count_again",
+        "conditions": {
+          "aliveMax": 4,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Harbour 1",
+            "text": "Count off."
+          },
+          {
+            "speaker": "Harbour 4",
+            "text": "Four.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 7",
+            "text": "Seven.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Harbour 1",
+            "text": "...Again, please.",
+            "delay": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  "radio": {
+    "fallback": false,
+    "personalityLines": false,
+    "conversations": false
+  }
+}

@@ -9,8 +9,9 @@ using MaximumYield.Shared;
 namespace MacmillanLooks;
 
 /// <summary>Rounder shapes and sharper paint for the Ace Combat jets of the Macmillan pack. The mods' files are not touched.</summary>
-[BepInPlugin(Guid, "Macmillan Looks", "1.0.0")]
+[BepInPlugin(Guid, "Macmillan Looks", "1.2.0")]
 [BepInDependency("local.ada01b.adler", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("local.xfa27.scarface", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
     public const string Guid = "tanged123.macmillanlooks";
@@ -27,7 +28,7 @@ public sealed class Plugin : BaseUnityPlugin
         var harmony = new Harmony(Guid);
         foreach (Jet jet in Jet.All)
         {
-            ConfigEntry<bool> wanted = Config.Bind("Looks", jet.Name, true, $"Rounder shapes and sharper paint for the {jet.Name}. Off: the mod's own look. Takes effect at the next start.");
+            ConfigEntry<bool> wanted = Config.Bind("Looks", jet.Name, true, $"{(jet.Model == null ? "Sharper paint" : "Rounder shapes and sharper paint")} for the {jet.Name}. Off: the mod's own look. Takes effect at the next start.");
             if (wanted.Value) Look.Install(harmony, jet);
         }
         // The runtime compiles our methods at their first call, which would hold up the first aircraft.

@@ -867,6 +867,9 @@ static class Check
         Weapon(list, "test_burst", "LSWM", 7.5e6f, false, out WeaponMount burst);
         Weapon(list, "test_bomb", "Big Bomb", 11000f, false, out WeaponMount bomb);
         Weapon(list, "test_zircon", "3N22 Zircon 250kt", 2.5e8f, true, out WeaponMount zircon);
+        // The mod shortens this one's name in one place, and the rule stands under the longer one.
+        Weapon(list, "test_depth", "DCB-N15 nuclear depth bomb", 1.5e7f, true, out WeaponMount depth);
+        depth.info.weaponName = "DCB-N15";
         MissileDefinition bus = Weapon(list, "UT_Strat_SLB36", "SLB-36", 4.5e8f, true, out _);
         Weapon(list, "UT_Strat_SLB36_RV", "SLB-36/M", 1.5e8f, true, out _);
         // A nuclear weapon without a yield of its own bursts with the one of its explosion.
@@ -896,6 +899,8 @@ static class Check
         Same("Yield of the explosion", sabre.unitName, "AAM-45N Sabre (1.5kt)");
         Same("A nuclear gun", howitzer.mountName + "|" + howitzer.info.weaponName + "|" + round.unitName, "155 mm Nuclear Artillery (1.5kt)|155 mm Nuclear Artillery (1.5kt)|155 mm Nuclear Artillery (1.5kt)");
         Same("The tables' name", Loadouts.BaseName(zircon.mountName + " x2") + "|" + Loadouts.BaseName(burst.info.weaponName), "3N22 Zircon 250kt|LSWM");
+        Same("Nuclear depth bomb, superplane", Offered(Station("XFA27_Scarface", new WeaponMount[0], depth, bomb)), "- Big Bomb");
+        Same("Nuclear depth bomb, Darkreach", Offered(Station("Darkreach", new WeaponMount[0], depth, bomb)), "- DCB-N15 nuclear depth bomb Big Bomb");
         Same("Still only for aces", Loadouts.IsSuper(zircon) && Loadouts.IsSuper(burst), true);
         Same("Yield in the list", UnitStats.Lines(Only(list)).Count(line => line.EndsWith("\tyield=20kt")), 1);
     }
@@ -1079,6 +1084,8 @@ static class Check
             if (UnitTables.Names.TryGetValue(code.Key, out string full)) Same("Code starts the name, " + full, (full + " ").StartsWith(code.Value + " "), true);
         Same("Old racks", Offered(Station("baanish_centurion", new WeaponMount[0], oldBombs, bombs, oldMissiles)), "- bombs baanish_centurion_agm99legacy_60");
 
+        WeaponMount darts = Option("M92 Kestrel  /  92× Dart II", rack: "darts");
+        Same("Two spaces in a name", Offered(Station("Fighter1", new WeaponMount[0], darts)) + "|" + Offered(Station("NukeOps_Huntsmen", new WeaponMount[0], darts)), "-|- darts");
         WeaponMount depth = Option("B57 NDB (x1)", 2.8f, "b57", nuclear: true, weapon: "B57 NDB"), scythe = Option("AAM-29 Scythe", rack: "scythe");
         Same("Depth bomb, superplane", Offered(Station("XFA27_Scarface", new WeaponMount[0], depth, scythe)), "- scythe");
         Same("Depth bomb, Darkreach", Offered(Station("Darkreach", new WeaponMount[0], depth, scythe)), "- b57 scythe");

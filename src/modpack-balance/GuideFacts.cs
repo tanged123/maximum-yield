@@ -693,7 +693,7 @@ namespace ModpackBalance
             ["Light Munitions Container"] = new[] { "MS-17 Poacher", "bingusbelovd", "", "" },
             ["Light Naval Container"] = new[] { "MS-17 Poacher", "bingusbelovd", "", "" },
             ["M61A1 tail turret (1,242 rounds, B-52H)"] = new[] { "B-52J Stratofortress", "IornMan1213", "", "" },
-            ["M92 Kestrel  /  92× Dart II"] = new[] { "FR-80 Huntsman", "oxygenwalrus", "", "" },
+            ["M92 Kestrel / 92× Dart II"] = new[] { "FR-80 Huntsman", "oxygenwalrus", "", "" },
             ["MICA-EM"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "", "" },
             ["MJP-67"] = new[] { "FS-20 Vortex family", "Japensou", "", "" },
             ["MK 54 MAKO"] = new[] { "Submarine Pack", "", "", "" },

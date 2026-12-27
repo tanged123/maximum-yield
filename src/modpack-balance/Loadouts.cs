@@ -330,7 +330,7 @@ namespace ModpackBalance
         /// <summary>A mod can rename the weapon or only its rack, so both names count.</summary>
         private static string[] Names(WeaponMount mount)
         {
-            return new[] { BaseName(mount.info.weaponName), BaseName(mount.mountName) };
+            return new[] { mount.info.weaponName, mount.mountName }.SelectMany(name => NuclearNames.AllGivenByMod(PlainName(name))).ToArray();
         }
 
         private static readonly Regex Decoration = new Regex(@"^LEGACY: |\s*\(Internal\)|\s*JDAM \(\d+lb\)|\s*[x×]\s*\d+$", RegexOptions.IgnoreCase);
@@ -350,7 +350,7 @@ namespace ModpackBalance
             if (string.IsNullOrEmpty(name)) return "";
             if (baseNames.TryGetValue(name, out string known)) return known;
             string plain = Decoration.Replace(name.Trim(), "");
-            return baseNames[name] = Decoration.Replace(plain, "").Trim();
+            return baseNames[name] = Decoration.Replace(plain, "").Trim().Replace("  ", " ");
         }
 
         /// <summary>The weapons in the loadouts that come with the aircraft. Its author chose them, so they stay.</summary>

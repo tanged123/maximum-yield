@@ -22,6 +22,9 @@ namespace SmoothFrames
     {
         public const string Game = "(the game's own scripts)";
 
+        /// <summary>Methods to time as well, which are called by one of those that <see cref="Find"/> looks for.</summary>
+        public static readonly List<MethodBase> Others = new List<MethodBase>();
+
         private const BindingFlags Own = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
 
         private static readonly HashSet<string> Messages = new HashSet<string>
@@ -42,6 +45,7 @@ namespace SmoothFrames
                 foreach (Type type in TypesOf(mod.Key))
                     foreach (MethodInfo method in MethodsOf(type, mod.Value != Game)) Add(method, null);
 
+            foreach (MethodBase method in Others) Add(method, null);
             foreach (MethodBase patched in Harmony.GetAllPatchedMethods().ToList())
             {
                 HarmonyLib.Patches patches = Harmony.GetPatchInfo(patched);

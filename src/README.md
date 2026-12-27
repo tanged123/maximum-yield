@@ -42,6 +42,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `mk1-fixes` | Makes the Project Wingman Mk.1 run on the current game, and turns its weapons and speed down to those of the other superplanes; the aircraft itself is not included ([details](mk1-fixes/README.md)) |
 | `courier-fixes` | A new landing gear, engines and skin detail for the Courier and Bastion, and the game's own cargo rules ([details](courier-fixes/README.md)) |
 | `p220-fixes` | New paint, engines, landing gear legs and wheels for the P220 Primrose ([details](p220-fixes/README.md)) |
+| `kr44-looks` | A slimmer nose, a rounder hull and sharper paint for the KR-44 Revenant ([details](kr44-looks/README.md)) |
 | `su25-fixes` | New skin, shapes and landing gear for the Su-25 Frogfoot, which also breaks apart where it is hit ([details](su25-fixes/README.md)) |
 | `plane-breakup` | Makes the Su-35S come apart where it is hit, and gives eleven modded aircraft the debris they lacked ([details](plane-breakup/README.md)) |
 | `poeing-looks` | Rounder models and new paint for Poeing Pack's E-9, P-5 and YAL-1 ([details](poeing-looks/README.md)) |

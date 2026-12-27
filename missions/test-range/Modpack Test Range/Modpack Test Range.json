@@ -2241,6 +2241,357 @@
    "holdPosition": true,
    "skill": 0.5,
    "waypoints": []
+  },
+  {
+   "type": "TankPack_M1A2",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_20_TankPack_M1A2",
+   "globalPosition": {
+    "x": 53600.0,
+    "y": 11.4,
+    "z": -30520.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_Leopard1A5",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_21_TankPack_Leopard1A5",
+   "globalPosition": {
+    "x": 53640.0,
+    "y": 11.4,
+    "z": -30520.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_Pereh",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_22_TankPack_Pereh",
+   "globalPosition": {
+    "x": 53680.0,
+    "y": 11.4,
+    "z": -30520.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_VanguardLaser",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_23_TankPack_VanguardLaser",
+   "globalPosition": {
+    "x": 53720.0,
+    "y": 11.4,
+    "z": -30520.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_VanguardDrones",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_24_TankPack_VanguardDrones",
+   "globalPosition": {
+    "x": 53760.0,
+    "y": 11.4,
+    "z": -30520.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_Gremlin",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_25_TankPack_Gremlin",
+   "globalPosition": {
+    "x": 53800.0,
+    "y": 10.7,
+    "z": -30520.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_T90M",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_26_TankPack_T90M",
+   "globalPosition": {
+    "x": 53600.0,
+    "y": 11.4,
+    "z": -30960.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_T72B3",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_27_TankPack_T72B3",
+   "globalPosition": {
+    "x": 53640.0,
+    "y": 11.4,
+    "z": -30960.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_TOS1A",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_28_TankPack_TOS1A",
+   "globalPosition": {
+    "x": 53680.0,
+    "y": 11.4,
+    "z": -30960.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_Railgun",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_29_TankPack_Railgun",
+   "globalPosition": {
+    "x": 53720.0,
+    "y": 11.4,
+    "z": -30960.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_Behemoth",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_30_TankPack_Behemoth",
+   "globalPosition": {
+    "x": 53760.0,
+    "y": 11.4,
+    "z": -30960.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_Shahed",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_31_TankPack_Shahed",
+   "globalPosition": {
+    "x": 53800.0,
+    "y": 11.3,
+    "z": -30960.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "TankPack_BrahMos",
+   "faction": "Primeva",
+   "UniqueName": "TR_armour_32_TankPack_BrahMos",
+   "globalPosition": {
+    "x": 53840.0,
+    "y": 11.3,
+    "z": -30960.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
   }
  ],
  "ships": [
@@ -6096,7 +6447,7 @@
       "y": 10.0,
       "z": -30740.0
      },
-     "Range": 500.0
+     "Range": 600.0
     },
     {
      "Position": {
@@ -6815,7 +7166,20 @@
     "TR_armour_16_afv8_glcm75",
     "TR_armour_17_jp_afv8_mrls60",
     "TR_armour_18_jp_afv8_mlrs_lr",
-    "TR_armour_19_Gen_Antlion"
+    "TR_armour_19_Gen_Antlion",
+    "TR_armour_20_TankPack_M1A2",
+    "TR_armour_21_TankPack_Leopard1A5",
+    "TR_armour_22_TankPack_Pereh",
+    "TR_armour_23_TankPack_VanguardLaser",
+    "TR_armour_24_TankPack_VanguardDrones",
+    "TR_armour_25_TankPack_Gremlin",
+    "TR_armour_26_TankPack_T90M",
+    "TR_armour_27_TankPack_T72B3",
+    "TR_armour_28_TankPack_TOS1A",
+    "TR_armour_29_TankPack_Railgun",
+    "TR_armour_30_TankPack_Behemoth",
+    "TR_armour_31_TankPack_Shahed",
+    "TR_armour_32_TankPack_BrahMos"
    ]
   },
   {
@@ -6847,7 +7211,20 @@
     "TR_armour_16_afv8_glcm75",
     "TR_armour_17_jp_afv8_mrls60",
     "TR_armour_18_jp_afv8_mlrs_lr",
-    "TR_armour_19_Gen_Antlion"
+    "TR_armour_19_Gen_Antlion",
+    "TR_armour_20_TankPack_M1A2",
+    "TR_armour_21_TankPack_Leopard1A5",
+    "TR_armour_22_TankPack_Pereh",
+    "TR_armour_23_TankPack_VanguardLaser",
+    "TR_armour_24_TankPack_VanguardDrones",
+    "TR_armour_25_TankPack_Gremlin",
+    "TR_armour_26_TankPack_T90M",
+    "TR_armour_27_TankPack_T72B3",
+    "TR_armour_28_TankPack_TOS1A",
+    "TR_armour_29_TankPack_Railgun",
+    "TR_armour_30_TankPack_Behemoth",
+    "TR_armour_31_TankPack_Shahed",
+    "TR_armour_32_TankPack_BrahMos"
    ],
    "ammoLevel": {
     "IsOverride": true,

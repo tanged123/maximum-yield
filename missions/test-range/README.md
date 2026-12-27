@@ -18,7 +18,7 @@ modded ship is somewhere on the map, and nothing shoots until you ask for it.
 | South-west of Ashwood | Soviet SAM battery (Cold War SAM Pack) |
 | North-east island, west side | Western SAM battery (Cold War SAM Pack) |
 | Small island 54 km west-north-west of Ashwood | Gun park: Stonehenge, a railgun, coastal guns, flak (Gunmageddon) |
-| Ashwood's west end, beside the bombing range | Armour park (Jp.T Ground Units Pack, General's GroundEx1) |
+| Ashwood's west end, beside the bombing range | Armour park (Jp.T Ground Units Pack, General's GroundEx1, our Tank Pack) |
 | Sea south of Ashwood, 14 km from the home base | Submarine patrol: only a marker, NOWT launches two boats there (Submarine Pack) |
 | North-east island | LIVE FIRE: the only targets that shoot back |
 

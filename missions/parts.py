@@ -41,7 +41,7 @@ LVT_Leviathan LVT_Borei LVT_Ohio LVT_Columbia LVT_Belgorod
 SAM_PACK, NAVAL_PACK, GUNMAGEDDON, JPT_GROUND, GROUND_EX, SUBMARINES, TANK_PACK = PACKS = (
     "Cold War SAM Pack", "Cold War Naval Pack", "Gunmageddon", "Jp.T Ground Units Pack", "General's GroundEx1",
     "Submarine Pack", "Tank Pack")
-PACKS_IN = [SAM_PACK, NAVAL_PACK, GUNMAGEDDON, JPT_GROUND, GROUND_EX, SUBMARINES]
+PACKS_IN = [SAM_PACK, NAVAL_PACK, GUNMAGEDDON, JPT_GROUND, GROUND_EX, SUBMARINES, TANK_PACK]
 
 
 def has(pack):

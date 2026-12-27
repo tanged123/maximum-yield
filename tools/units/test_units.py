@@ -48,6 +48,8 @@ class Records(unittest.TestCase):
         self.broken("must be one of", nation="Atlantis")
         self.broken("must be one of", tier="Legendary")
         self.broken("must be one of", ai="sometimes")
+        self.broken("must be one of", ai_jobs=["gardener"])
+        self.broken("earned needs", earned=True)
         self.broken("must be one of", weapons_of=["US", "Atlantis"])
         self.broken("twice", weapons_of=["US", "US"])
         self.broken("not under \"mods\"", mod="unknown")
@@ -96,7 +98,7 @@ class Records(unittest.TestCase):
 
 
 class ShipsAndVehicles(unittest.TestCase):
-    SHIP = {"name": "Example Class Frigate", "mod": "example", "class": "Frigate", "symbol": "frigate"}
+    SHIP = {"name": "Example Class Frigate", "mod": "example", "class": "Frigate", "ai": "common", "symbol": "frigate"}
 
     def ship(self, **fields):
         return units.problems({"ships": {"Ship1": {**self.SHIP, **fields}}}, ["example"], {})
@@ -110,8 +112,25 @@ class ShipsAndVehicles(unittest.TestCase):
             self.assertIn("ships, Ship1", problem)
             self.assertIn(says, problem)
 
+    def test_how_the_computer_uses_ships_and_vehicles(self):
+        def vehicle(**fields):
+            truck = {"name": "Truck", "mod": "game", "class": "Supply", "symbol": "tank"}
+            tank = {"name": "T-1", "mod": "example", "class": "Tank", "symbol": "tank", **fields}
+            return units.problems({"vehicles": {"Truck1": truck, "Tank1": tank}}, ["game", "example"], {})
+
+        self.assertEqual(vehicle(ai="never"), [])
+        self.assertEqual(vehicle(ai="early", stands_in_for=["Truck1"], side="Primeva"), [])
+        for says, fields in (("ai is missing", {}), ("goes with every ai", {"ai": "common"}), ("goes with every ai", {"ai": "never", "stands_in_for": ["Truck1"]}),
+                             ("Truck2 is none", {"ai": "common", "stands_in_for": ["Truck2"]}), ("Tank1 is none", {"ai": "rare", "stands_in_for": ["Tank1"]}),
+                             ("must be one of", {"ai": "never", "side": "Atlantis"})):
+            [problem] = vehicle(**fields)
+            self.assertIn("vehicles, Tank1", problem)
+            self.assertIn(says, problem)
+        [problem] = units.problems({"ships": {"Ship1": {**self.SHIP, "mod": "game"}}}, ["game"], {})
+        self.assertIn("only for modded ones", problem)
+
     def test_a_unit_in_two_files(self):
-        problems = units.problems({"ships": {"Unit1": self.SHIP}, "vehicles": {"Unit1": {**self.SHIP, "class": "Tank"}}}, ["example"], {})
+        problems = units.problems({"ships": {"Unit1": self.SHIP}, "vehicles": {"Unit1": {**self.SHIP, "class": "Tank", "ai": "never"}}}, ["example"], {})
         self.assertEqual(problems, ["Unit1 is in ships and vehicles: a unit has one record"])
 
     def test_a_submarine_is_an_aircraft_in_the_records_and_a_ship_in_the_report(self):
@@ -154,6 +173,17 @@ class Tables(unittest.TestCase):
     def test_units_that_share_a_symbol(self):
         code = build.vanilla_markers({"vehicles": {"A": {"symbol": "tank"}, "B": {"symbol": "tank"}}, "ships": {}})
         self.assertIn('["tank"] = "A B",', code)
+
+    def test_what_the_computer_uses(self):
+        code = build.equalizer({
+            "aircraft": {"A": {**GOOD, "ai_jobs": ["fighter", "attack helicopter"]}, "B": {**GOOD, "ai": "never"}, "C": {"kind": "hidden"}, "D": GOOD},
+            "ships": {"S": {"class": "Submarine", "ai": "earned", "side": "Primeva"}},
+            "vehicles": {"V": {"ai": "rare", "stands_in_for": ["MBT", "MBT1"]}, "W": {"ai": "never"}}})
+        for row in ('["A"] = (AiUse.Common, AiJob.Fighter | AiJob.AttackHelo),', '["B"] = (AiUse.AceOnly, AiJob.None),', '["S"] = "Primeva",',
+                    '["V"] = new[] { "MBT", "MBT1" },'):
+            self.assertIn(row, code)
+        self.assertNotIn('"D"', code)  # Equalizer goes by its price and role
+        self.assertNotIn('"W"', code)
 
     def test_a_hidden_variant_gets_no_rule(self):
         self.assertNotIn("AircraftRule(", code := build.modpack_balance({"aircraft": {"Example1": {"name": "F-1", "mod": "example", "kind": "hidden"}}, "ships": {}, "vehicles": {}}), code)

@@ -32,6 +32,11 @@ VEHICLE_CLASSES = {"Radar SAM", "Infrared SAM", "Air defence gun", "Laser defenc
                    "Gun emplacement", "Railgun, anti-air", "Railgun, anti-surface", "Railgun fire control",
                    "Radar", "Fire control", "Jammer", "Other"}
 AI = {"common", "rare", "ace", "carried", "never"}
+SHIP_AI = {"common", "rare", "earned", "placed", "never"}
+VEHICLE_AI = {"common", "rare", "early", "never"}
+AI_JOBS = {"prop", "light", "fighter", "attack", "bomber", "attack helicopter", "utility helicopter", "transport", "support", "drone",
+           "submarine hunter"}
+SIDES = {"Boscali", "Primeva"}
 
 
 # A field's rule takes its value and returns what is wrong with it, or None.
@@ -130,7 +135,7 @@ def armour(value):
 AIRCRAFT = {
     "name": shown_name, "rename": flag, "code": text, "mod": text,
     "kind": one_of({"submarine", "weapon", "hidden"}),
-    "group": one_of(GROUPS), "ai": one_of(AI),
+    "group": one_of(GROUPS), "ai": one_of(AI), "ai_jobs": some_of(AI_JOBS), "earned": flag,
     "nation": one_of(NATIONS), "nation_guessed": flag,
     "tier": one_of(TIERS), "weapons_of": some_of(WEAPON_NATIONS), "rule_earlier": rule_earlier,
     "loadouts": jobs, "heavy": flag, "prefers_real_weapons": flag, "own_weapons": table_of(text),
@@ -153,8 +158,10 @@ AIRCRAFT_NEEDS = {
 
 
 SHIP = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "symbol": one_of(SYMBOLS),
+        "ai": one_of(SHIP_AI), "side": one_of(SIDES), "hunts_submarines": flag,
         "price": changed, "armour": armour, "height": height, "why": text, "note": text}
 VEHICLE = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(VEHICLE_CLASSES), "symbol": one_of(SYMBOLS),
+           "ai": one_of(VEHICLE_AI), "stands_in_for": texts, "side": one_of(SIDES), "needs_enemy_ships": flag,
            "price": changed, "height": height, "building": flag, "why": text, "note": text}
 NEEDS = {None: {"name", "mod", "class", "symbol"}}
 
@@ -179,8 +186,27 @@ def problems_of(record, fields, needs):
         yield "no_own_music needs takeoff_music"
     if "hook_misleads" in record and "from_ships" not in record:
         yield "hook_misleads needs from_ships"
+    if "earned" in record and record.get("ai") != "ace":
+        yield "earned needs ai = \"ace\": the ordinary AI gets the others anyway"
     if "code" in record and "rename" in record and not str(record["name"]).startswith(str(record["code"])):
         yield "code must be the start of the name"
+
+
+def problems_with_the_ai(file, record, known):
+    """What is wrong with how the computer uses a ship or vehicle. The game's own are used as the game likes."""
+    modded = record.get("mod") != "game"
+    if modded and "ai" not in record:
+        yield "ai is missing, which every modded ship and vehicle needs"
+    if not modded and "ai" in record:
+        yield "ai is only for modded ones"
+    if file != "vehicles":
+        return
+    if ("stands_in_for" in record) != (record.get("ai", "never") != "never"):
+        yield "stands_in_for goes with every ai but \"never\", and only with those"
+    replaced = record.get("stands_in_for")
+    for key in replaced if isinstance(replaced, list) else ():
+        if known.get(str(key), {}).get("mod") != "game":
+            yield f"stands_in_for must name vehicles of the game, and {key} is none"
 
 
 def problems(records, mods, reported):
@@ -194,6 +220,8 @@ def problems(records, mods, reported):
             found += [f"{file}, {key}: {problem}" for problem in problems_of(record, fields, needed)]
             if "mod" in record and record["mod"] not in mods and "in_guide" not in record:
                 found.append(f"{file}, {key}: mod {record['mod']} is not under \"mods\" in tools/pack-guide/notes.json")
+            if file != "aircraft":
+                found += [f"{file}, {key}: {problem}" for problem in problems_with_the_ai(file, record, units)]
         by_name = {}
         for key, record in units.items():
             by_name.setdefault(record.get("name"), []).append(key)

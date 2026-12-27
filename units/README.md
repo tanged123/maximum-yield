@@ -30,7 +30,7 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 | `name` | The name players see. No other aircraft has it. |
 | `mod` | The mod it comes from, as under `"mods"` in `tools/pack-guide/notes.json`. `game` is the game itself. |
 | `group` | Its heading in the hangar and the guide |
-| `ai` | How often the computer flies it: `common`, `rare`, `ace` (aces only), `carried` (only from another aircraft) or `never` |
+| `ai` | How often the computer flies it: `common`, `rare`, `ace` (aces only: superplanes, flying lasers), `carried` (only from another aircraft) or `never` |
 | `nation` | Who made or flies it, or `none`. It doesn't affect weapons. |
 | `tier` | How strong its weapons may be: `Fodder`, `Workhorse`, `Advanced`, `Elite`, `Bomber`, `Ace` |
 | `weapons_of` | The nations whose real weapons it may carry. Fictional weapons fit everyone. |
@@ -40,6 +40,8 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 
 | Field | Meaning |
 | --- | --- |
+| `ai_jobs` | What the ordinary AI flies it as. It takes the place of a stocked aircraft that shares a job: `prop`, `light`, `fighter`, `attack`, `bomber`, `attack helicopter`, `utility helicopter`, `transport`, `support`, `drone`. `submarine hunter` comes on top of another. |
+| `earned` | `true` for a superplane that a commander of the RTS mode may earn, because an AI pilot can fly it from a hangar |
 | `ace_tier` | Needed for fighters and superplanes: 1, 2 or 3 as in [Ace Tiers](../src/ace-tiers/README.md), or 0 if no ace flies it |
 | `takeoff_music` | The game's aircraft whose track it gets instead of its own |
 | `no_own_music` | `true` if its mod brings no track, so that `takeoff_music` only fills the gap |
@@ -87,12 +89,33 @@ FS-20 has 0.001, the FS-12 0.08, the A-19 0.6, the C-75 20, and helicopters 0.02
 | `name`, `mod` | Needed, as for aircraft |
 | `class` | Needed: its kind in the guide, such as `Frigate` or `Radar SAM`. `tools/units/units.py` lists them. |
 | `symbol` | Needed: its map symbol, one of [`symbols.txt`](../src/vanilla-markers/symbols/symbols.txt) |
+| `ai` | Needed for modded ones: how often a side fields it, see below |
+| `side` | `Boscali` or `Primeva`, if only that side gets it: Western and Japanese ships sail for Boscali, Russian and Chinese ones for Primeva. A vehicle needs it only if both sides have the one it stands in for. |
+| `stands_in_for` | Vehicles only: the game's vehicles that do the same work. A depot may send it out instead of one of them. |
+| `needs_enemy_ships` | Vehicles only: `true` if its missiles only work against ships, so that it waits until the side knows of one |
+| `hunts_submarines` | Ships only: `true` if it is built to find submarines |
 | `rename` | `true` if the mod calls it something else |
 | `price` | A price we changed, as for aircraft. For a vehicle it also sets what a kill pays and how much the AI wants the target. |
 | `armour` | Ships only: the hull armour we gave it, as `"pierce/blast/tier/toughness"` |
 | `height` | How far its origin is above the water or ground, in metres. A mission can only place units that have it. |
 | `building` | Vehicles only: `true` if the game counts it as a building |
 | `why`, `note` | For the guide: why we changed a number, and something to know about it |
+
+What `ai` can be:
+
+| Value | Vehicles | Ships, which only the RTS mode's commanders buy |
+| --- | --- | --- |
+| `common` | As often as any other | As often as any other |
+| `rare` | A quarter as often: strong ones, and support ones a side needs few of | A quarter as often: battleships, battlecruisers and the ekranoplan |
+| `early` | An older tank, more often at the start of a match | |
+| `earned` | | A superweapon that a dock can launch, earned late in a match |
+| `placed` | | A superweapon that only a mission can put in the air |
+| `never` | Nuclear and hypersonic launchers, land superheavies, emplacements, and whatever only works as part of a battery with its own radar | One that does nothing for a fleet without a crew to run it |
+
+## Equalizer
+
+[Equalizer](https://github.com/tanged123/equalizer-mod) decides what the ordinary AI fields and has a repository of its own. Check it
+out beside this one, and `tools/units/build.py` writes its `UnitTables.cs` too. The RTS mode asks Equalizer.
 
 ## Add a field
 

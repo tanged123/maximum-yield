@@ -233,13 +233,6 @@ keys = [
     "Ibis cargo / RetroModifier = LeftAlt",
 ]
 
-[mods."nowt.lockoverhaul.cfg"]
-when = "flight"
-why = "NOWT is the pack's own interface."
-keys = [
-    "1. Lock / Narrow Circle Key = Alpha1",
-]
-
 [mods."nowt.mouseflight.cfg"]
 when = "flight"
 why = "NOWT is the pack's own interface."

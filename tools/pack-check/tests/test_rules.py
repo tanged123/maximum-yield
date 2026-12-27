@@ -68,6 +68,10 @@ class Units(unittest.TestCase):
         self.assertEqual(rules(unit_rules.fewer_weapons({"SomeJet": record})), [("W1", "Some Jet")])
         self.assertEqual(rules(unit_rules.fewer_weapons({"MiG21K": record})), [])
 
+    def test_a_nuclear_weapon_shows_its_yield(self):
+        weapons = [{"name": name, "nuclear": True} for name in ("B61 (340kt)", "SLB-36 (3x 150kt)", "R-36 (1.2Mt)", "3N22 Zircon 250kt")]
+        self.assertEqual(rules(unit_rules.hidden_yields(weapons + [{"name": "AGM-48"}])), [("N3", "3N22 Zircon 250kt")])
+
 
 class Plugins(unittest.TestCase):
     @classmethod
@@ -169,6 +173,15 @@ class Sessions(unittest.TestCase):
         roster = "[Info   :Theater Command] Specialist roster: HLT Radar Truck [radar, {}, x], LCV25 Radar [radar, 13, x]\n"
         self.one(self.found(self.HEALTHY + roster.format(100), units=units), "HLT Radar Truck 100 (base 20)", "LCV25 Radar 13 (base 12.5)")
         self.assertEqual(self.found(self.HEALTHY + roster.format(20), units=units), [])
+
+    def test_yields_in_the_game(self):
+        units = "weapon\tb61\tB61 (340kt)\tnuclear=1\tyield=340kt\nweapon\tr36\tR-36\tnuclear=1\tyield=3x 150kt\nweapon\tx\tX-1\tnuclear=1\nweapon\ty\tY-1\tprice=1\n"
+        balance = "[Info   :   BepInEx] Loading [Modpack Balance {}]\n"
+        found = [text for text in self.found(self.HEALTHY + balance.format("1.58.0"), units=units) if text.startswith("N3")]
+        self.assertEqual(len(found), 2, found)
+        self.assertIn("R-36 has 3x 150kt", found[0])
+        self.assertIn("X-1 is nuclear, but has no yield", found[1])
+        self.assertNotIn("N3", " ".join(self.found(self.HEALTHY + balance.format("1.57.0"), units=units)))
 
     def test_a_mod_that_starts_slowly(self):
         line = "{}\t{}\t{}\t{}\t{}\tBepInEx\t{}\n"

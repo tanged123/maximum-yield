@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pack-guide"))
 import read_units  # noqa: E402
 
 TABLE = Path(__file__).resolve().parent / "log-lines.toml"
-RULES = {"Log", "Log-line", "Log-seen", "P2", "B1-game", "B1-RTS", "B3-game", "W3-game", "Log-parts"}
+RULES = {"Log", "Log-line", "Log-seen", "P2", "B1-game", "B1-RTS", "B3-game", "W3-game", "N3-game", "Log-parts"}
 LINE = re.compile(r"\[(\w+)\s*:\s*(.*?)\s*\] (.*)")
 LOADING = re.compile(r"\] Loading \[(.+) ([\d.]+)\]")
 # A mod that takes longer to start, or more memory, is a finding until it was made smaller or its cost was accepted (P2).
@@ -65,6 +65,7 @@ def check(folder, units=None, dlls=None):
     yield from slow_starts(session.read("startup-times.log"))
     yield from rts_prices(session)
     yield from different_copies(session)
+    yield from hidden_yields(session)
     if units:
         # Other versions of the balance plugin had other numbers.
         if session.versions.get("Modpack Balance") == units["about"]["version"]:
@@ -237,6 +238,21 @@ def different_copies(session):
             if len(values) > 1 and values[-1] > COPY_SPREAD * values[0]:
                 listed = " and ".join(f"{value:g}" for value in values)
                 yield Finding("B3-game", name, f"{name} has more than one {field} in the game: {listed}", f"{field} {listed}")
+
+
+def hidden_yields(session):
+    """Nuclear weapons whose name doesn't show the yield that the game uses. Modpack Balance reports the yield since 1.58.0."""
+    if number(session.versions.get("Modpack Balance", "0")) < (1, 58):
+        return
+    for line in session.read("ModpackBalance-units.tsv").splitlines():
+        kind, _, name, *fields = line.split("\t")
+        fields = dict(field.split("=", 1) for field in fields if "=" in field)
+        if kind != "weapon" or fields.get("nuclear") != "1":
+            continue
+        if "yield" not in fields:
+            yield Finding("N3-game", name, f"{name} is nuclear, but has no yield")
+        elif f"({fields['yield']})" not in name:
+            yield Finding("N3-game", name, f"{name} has {fields['yield']}, but its name doesn't show it", fields["yield"])
 
 
 def other_numbers(text, tables):

@@ -13,7 +13,7 @@ sys.path.append(str(Path(__file__).resolve().parents[1] / "units"))  # behind pa
 import build  # noqa: E402
 import units  # noqa: E402
 
-RULES = {"A1", "B1", "B2", "B3", "N1", "N2", "W1", "W2", "W3", "W4"}
+RULES = {"A1", "B1", "B2", "B3", "N1", "N2", "N3", "W1", "W2", "W3", "W4"}
 
 # An aircraft may cost this many times as much, or as little, as the middle one of its rank.
 RANK_SPREAD = 2.5
@@ -52,6 +52,7 @@ def check(data, warnings=()):
     yield from copied_numbers(data["aircraft"])
     yield from weapon_versions(data["weapons"])
     yield from names(data)
+    yield from hidden_yields(data["weapons"])
     yield from loadouts(data["aircraft"])
     yield from super_weapons(data)
     yield from fewer_weapons(units.load()["aircraft"])
@@ -129,6 +130,12 @@ def weapon_versions(weapons):
                 name = versions[0]["name"]
                 listed = " and ".join(f"{v:g}" for v in sorted(values))
                 yield Finding("B3", name, f"{name} has more than one {field}: {listed} {unit}", f"{field} {listed}")
+
+
+def hidden_yields(weapons):
+    for w in weapons:
+        if w.get("nuclear") and not re.search(r"\((\d+x )?[\d.]+[kM]t\)", w["name"]):
+            yield Finding("N3", w["name"], f"{w['name']} is nuclear, but its name doesn't show the yield")
 
 
 def names(data):

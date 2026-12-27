@@ -176,7 +176,7 @@ good = [{ line = "own liveries (?:installed|are in place)" }]
 
 [[plugin]]
 name = "Mk.1 Fixes"
-good = [{ line = "\\] Ready" }]
+good = [{ line = "\\] Ready" }, { line = "engine effects calmed", since = "1.2.0" }]
 bad = ["turbines stay silent"]
 
 [[plugin]]
@@ -272,3 +272,7 @@ noise = [{ line = "Encyclopedia|挂载尚未解析", why = "They ask again until
 [[exception]]
 text = "ChuteHeightPatch"
 why = "The ship pack looks for a method that the game no longer has. Its parachutes open at the game's height."
+
+[[plugin]]
+name = "Hidden Aircraft"
+good = [{ line = "Hiding 4 vehicles", since = "1.3.0" }]

@@ -29,8 +29,9 @@ def parts():
         # side walls: a frame with sunk plates and windows between the posts
         for z in np.linspace(Z0 + 0.05, Z1 - 0.05, 5):
             o.append(box((W - 0.03) * s, (W + 0.05) * s, Y0, Y1, z - 0.05, z + 0.05, name="post", share="post%d" % s))
+        # a little inside the posts all round: two faces in one plane come out black
         for y in (Y0 + 0.05, Y1 - 0.05):
-            o.append(box((W - 0.03) * s, (W + 0.045) * s, y - 0.05, y + 0.05, Z0, Z1, name="sill"))
+            o.append(box((W - 0.025) * s, (W + 0.045) * s, y - 0.045, y + 0.045, Z0 + 0.01, Z1 - 0.01, name="sill"))
         o.append(box((W - 0.02) * s, (W + 0.015) * s, Y0 + 0.1, Y0 + 1.42, Z0 + 0.1, Z1 - 0.1, name="wall"))
         z = np.linspace(Z0 + 0.10, Z1 - 0.10, 5)
         for a, b in zip(z, z[1:]):

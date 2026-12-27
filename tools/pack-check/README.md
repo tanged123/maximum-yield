@@ -37,6 +37,7 @@ It needs Python 3.11, and the .NET SDK for `--plugins`. It ends with 1 if there 
 | B2 | Six or more of seven numbers (radar size, speed, G, radar, hit points, armour, flares) equal to an aircraft of the game |
 | B3 | Copies of one weapon with different prices or ranges. Guns don't count. |
 | N1, N2 | Internal names, two units with one name, two spaces in a name; no nation |
+| N3 | A nuclear weapon whose name doesn't show its yield; in a session, not the yield that the game uses |
 | W1 | A station that nothing fits on; an aircraft that newly goes without some of the game's weapons |
 | W2 | Weapons for bombers and superplanes on smaller aircraft |
 | W3, W4 | Not one to six ready-made loadouts, empty ones, ones that don't do what their name says; "Stealth" that isn't first |

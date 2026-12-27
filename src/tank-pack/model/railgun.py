@@ -136,7 +136,7 @@ def look(p):
         p.panel((0.69 * s, 1.665, -0.98), UP, AHEAD, 0.44, 0.9, 0.03, bolts=0.13, **sh)
         n = np.array([0.56, 0.40, 0]) * [s, 1, 1] / np.hypot(0.56, 0.40)
         p.panel((1.19 * s, 1.38, -0.50), n, UP, 1.5, 0.46, 0.04, bolts=0.15, depth=0.2, **sh)
-        p.text("X-90", (1.19 * s, 1.38, -0.55), n, UP, 0.22, "pale", depth=0.2, **sh)
+        p.text("412", (1.19 * s, 1.38, -0.55), n, UP, 0.22, "pale", depth=0.2, **sh)
         p.sign("triangle", (1.19 * s, 1.38, 0.12), n, UP, 0.18, "pale", depth=0.2, **sh)
         p.hatch((0.72 * s, 1.36, 1.02), (0, 0.86, 0.50), BACK, 0.42, 0.14, 0.07, "ink", v=True, depth=0.2, **sh)
         for i in range(1, 4):

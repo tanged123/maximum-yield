@@ -147,7 +147,6 @@ These are being tested and may still change or be left out of the next version.
 | [Mk.1 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/mk1-fixes) | 1.1.3 | Makes the Project Wingman Mk.1 run on game version 0.35, and brings its weapons and speed in line with the other superplanes. Finishes its landing legs. Does nothing without it. | Ours |
 | [Eroge Weapon Looks](https://github.com/tanged123/maximum-yield/tree/main/src/eroge-weapon-looks) | 1.1.0 | New models and paint for fifteen weapons of Eroge Weapon Pack. | Ours |
 | [Tank Pack](https://github.com/tanged123/maximum-yield/tree/main/src/tank-pack) | 1.0.3 | Thirteen ground vehicles, from the M1A2 Abrams and T-72B3 to a drone carrier and a railgun tank destroyer. Six borrow weapons from other mods. | Ours |
-| [Livelier Sea](https://github.com/tanged123/maximum-yield/tree/main/src/livelier-sea) | 1.0.0 | Foam, waves and deep blue water in light wind too. | Ours |
 | [Tsunami](https://github.com/tanged123/maximum-yield/tree/main/src/tsunami) | 1.0.0 | A wave after a nuclear blast at sea. | Ours |
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.2.1 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
 | [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.1 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |

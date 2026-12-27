@@ -6,7 +6,8 @@ namespace SmoothFrames
     internal struct RotorStep
     {
         public Quaternion Hub; // before the first part of the step
-        public Vector3 HubPosition, ShaftPosition, CentreOfMass, Velocity, Spin, Air, SwashForward, SwashRight;
+        public Vector3 Shaft; // from the hub
+        public Vector3 HubPosition, CentreOfMass, Velocity, Spin, Air, SwashForward, SwashRight;
         public float AngularSpeed, Direction, Pitch, Roll, Collective, Density, DeltaTime;
         public float Lift, StallAngle, DragBase, DragExponent;
         public int Parts, Samples;
@@ -39,7 +40,7 @@ namespace SmoothFrames
         {
             Quaternion toHub = Quaternion.Inverse(step.Hub);
             Vector3 air = toHub * (step.Velocity - step.Air), spin = toHub * step.Spin, up = toHub * Vector3.up;
-            Vector3 centre = toHub * (step.CentreOfMass - step.HubPosition), shaft = toHub * (step.ShaftPosition - step.HubPosition);
+            Vector3 centre = toHub * (step.CentreOfMass - step.HubPosition), shaft = toHub * step.Shaft;
             Vector3 swashForward = toHub * step.SwashForward, swashRight = toHub * step.SwashRight;
             float turn = step.AngularSpeed * step.Direction * step.DeltaTime;
 
@@ -60,6 +61,18 @@ namespace SmoothFrames
             }
             force = step.Hub * force;
             torque = step.Hub * torque;
+        }
+
+        /// <summary>
+        /// How far the game's own torque can be off in a step. It takes the arms of the forces from positions relative to the
+        /// origin, which are only as fine as a float: 4 mm at 50 km. The blades pull outwards with tons, so that is a lot of torque.
+        /// </summary>
+        public static float Rounding(in RotorStep step, RotorBlade[] blades, int count)
+        {
+            float pull = 0f;
+            for (int i = 0; i < count; i++)
+                pull += blades[i].FullMass * step.AngularSpeed * step.AngularSpeed * (blades[i].Length + blades[i].HubRadius);
+            return pull * step.Parts * step.HubPosition.magnitude * 1.2e-7f; // the distance between two floats
         }
 
         /// <summary>The surroundings as seen from the hub in one part of the step.</summary>

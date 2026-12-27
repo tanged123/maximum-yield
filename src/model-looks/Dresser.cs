@@ -40,20 +40,37 @@ internal static class Dresser
     {
         LooksFile.Sheet wanted = file.Sheets[sheet];
         Texture2D Picture(int number) => pictures[number] != null ? pictures[number] : pictures[number] = file.Pictures[number].Upload($"Model Looks {file.Name} {number}");
-        Texture2D colour = Picture(wanted.Colour), mask = Picture(wanted.Mask);
         var material = new Material(old) { name = old.name + " (Model Looks)", hideFlags = HideFlags.DontUnloadUnusedAsset };
+        // In both kinds of paint the mask holds metal in red and gloss in alpha.
+        if (material.HasProperty("_Basecolor")) PaintAsAircraft(material, Picture(wanted.Colour), Picture(wanted.Mask), Picture(wanted.Relief));
+        else PaintPlain(material, Picture(wanted.Colour), Picture(wanted.Mask), Picture(wanted.Relief));
+        return material;
+    }
+
+    /// <summary>The usual material of Unity.</summary>
+    private static void PaintPlain(Material material, Texture2D colour, Texture2D mask, Texture2D relief)
+    {
+        // The B-52J's weapons have Unity's standard grey where a picture is missing. It would darken ours.
+        if (material.GetTexture("_BaseMap") == null && material.GetColor("_BaseColor") == new Color(.5f, .5f, .5f)) material.SetColor("_BaseColor", Color.white);
         material.SetTexture("_BaseMap", colour);
         material.SetTexture("_MainTex", colour);
         material.SetTexture("_MetallicGlossMap", mask);
         material.SetFloat("_Smoothness", 1f);
         material.EnableKeyword("_METALLICSPECGLOSSMAP");
-        material.SetTexture("_OcclusionMap", mask);                     // the shader reads metal from red, shade from green, gloss from alpha
+        material.SetTexture("_OcclusionMap", mask);                     // shade is in green
         material.SetFloat("_OcclusionStrength", 1f);
         material.EnableKeyword("_OCCLUSIONMAP");
-        material.SetTexture("_BumpMap", Picture(wanted.Relief));
+        material.SetTexture("_BumpMap", relief);
         material.SetFloat("_BumpScale", 1f);
         material.EnableKeyword("_NORMALMAP");
         material.DisableKeyword("_EMISSION");
-        return material;
+    }
+
+    /// <summary>The game's aircraft skin, which some mods use for weapons too. Its picture of shade stays: the mods' is plain white.</summary>
+    private static void PaintAsAircraft(Material material, Texture2D colour, Texture2D mask, Texture2D relief)
+    {
+        foreach (string slot in new[] { "_Basecolor", "_BasecolorDmg", "_Livery" }) material.SetTexture(slot, colour);
+        foreach (string slot in new[] { "_Normal", "_NormalDmg" }) material.SetTexture(slot, relief);
+        material.SetTexture("_Metallic", mask);
     }
 }

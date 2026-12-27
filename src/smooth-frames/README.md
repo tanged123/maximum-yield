@@ -8,8 +8,9 @@ picture is the same, because the step already drew nothing.
 
 **Scene searches.** Unity's `FindObjectsOfType` walks every object in memory, about 11 ms with this many mods. The J-20
 did that four times a second, the PB-22 and both MiG-29s every two seconds, each time a visible hitch; the submarine pack does it every
-second and a half. In those methods the call now answers from a list of the aircraft, ships, airbases, downwash effects
-and flight HUDs that exist (`SceneSearch.cs`; add a mod's method to `Searchers` to cover it). Twice after each scene load
+second and a half. Each kind of Undertow ship fitting looked for the hangar menu twice a second, 16 ms each time, as long as the menu wasn't
+there, which is always in flight. In those methods the call now answers from a list of the aircraft, ships, airbases, downwash effects,
+flight HUDs, hangar menus and Centurions that exist (`SceneSearch.cs`; add a mod's method to `Searchers` to cover it). Twice after each scene load
 the answer is compared with Unity's own; if they ever differ, that kind goes back to Unity's search and the log says so.
 
 **Under water.** While a camera is under water, Undertow looks for all smoke, trails, lines, lights and lens flares, to hide
@@ -24,7 +25,7 @@ by a hundredth of a millimetre, so in every frame while the plane rolls. One F-4
 models are now redone when a strut has moved about one pixel on the screen; the wheels still move in every frame
 (`PhantomGear.cs`).
 
-**The sharper Brawler and Vagrant.** When one first appears, its mod makes an empty texture of up to 8192 x 8192 for its
+**The sharper Brawler, Vagrant and Chicane.** When one first appears, its mod makes an empty texture of up to 8192 x 8192 for its
 paint, which Unity fills while the game waits, and then reads the paint over it in the background. The filling is left
 out (`SharpPaints.cs`). Those frames took 82 to 150 ms in an RTS match; how much of that was the filling isn't measured yet.
 
@@ -60,6 +61,16 @@ packs are loaded. So far there is one: Multi-Missile's CUDA has 202,022 triangle
 the lighter one has 43,975, and no surface moves by more than about 1 mm. The model files aren't in this repository, as
 they are made from the mod's own.
 
+**Whose part is it.** The KR-67 and FS-20 families mark the parts of their own planes with a component, and ask every part
+of every plane for it in each physics step. With 60 planes that is 1,800 parts, 60 times a second, five times over. Each
+plane is now asked once, and again after 10 seconds, in case a mod adds the mark late (`PartMarkers.cs`).
+
+**Helicopter rotors.** The game works out each blade in 12 pieces per physics step, and for each piece it turns three
+objects and asks Unity where they are. `RotorMath.cs` does the same sums with plain numbers as seen from the hub. The
+game's own loop still runs for a new rotor's first 60 steps and for one step in 64 after that, and `Rotors.cs` compares
+the two: a rotor for which they differ keeps the game's loop, and the log says so. `check/rotor` compares them outside the
+game: `dotnet run -c Release --project src/smooth-frames/check/rotor`. Setting: `Shorter Rotor Sums`.
+
 **Measuring.** Set `Measure Next Flight` to true in `BepInEx/config/tanged123.smoothframes.cfg`, start the game and fly.
 About a minute after the menu appears, every method that mods and the game run each frame gets a timer: Unity messages
 such as `Update`, coroutines, drawing steps, and the mods' changes to the game's methods. That takes about a minute and a half, in which the menu runs at about half its frame rate. `BepInEx/frame-cost.log` then
@@ -77,7 +88,8 @@ Each minute's table also lists what is drawn at that moment: the units and the m
 that wears it, once, when measuring begins.
 
 Each method is charged only with its own time. Very short methods look a little slower than they are, because of the
-timer. Unity's own steps include the scripts that run in them.
+timer. Of a method that runs more than 500 times a frame only every sixteenth call is timed and counts for all: in a big
+battle the clock itself would otherwise take most of the frame. Unity's own steps include the scripts that run in them.
 
 **Memory pointer errors.** Unity sometimes writes many "Invalid memory pointer" errors while the view is in a cockpit
 (`PointerErrors.cs`). The plugin doesn't stop them; it logs which lines, trails and particles were drawn when they began.

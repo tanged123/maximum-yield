@@ -44,6 +44,9 @@ namespace SmoothFrames
                 catch (ArgumentException) { Spin(10); }
             }
 
+            [MethodImpl(MethodImplOptions.NoInlining)] public static void Many() { for (int i = 0; i < 1600; i++) Small(); Spin(10); }
+            [MethodImpl(MethodImplOptions.NoInlining)] public static void Small() => Meter.Clock += Stopwatch.Frequency / 100000;
+
             private static void Spin(int ms) => Meter.Clock += ms * Stopwatch.Frequency / 1000;
         }
 
@@ -57,7 +60,7 @@ namespace SmoothFrames
 
         private static int Main()
         {
-            MethodInfo[] methods = new[] { "Outer", "Inner", "Returns", "Throws", "Catches" }.Select(n => AccessTools.Method(typeof(Work), n)).ToArray();
+            MethodInfo[] methods = new[] { "Outer", "Inner", "Returns", "Throws", "Catches", "Many", "Small" }.Select(n => AccessTools.Method(typeof(Work), n)).ToArray();
             Meter.Begin(methods.Length);
             var harmony = new Harmony("check");
             for (int i = 0; i < methods.Length; i++) TimerPatch.Install(harmony, methods[i], i);
@@ -77,6 +80,21 @@ namespace SmoothFrames
             double both = Meter.Ms(Meter.Frame[3] + Meter.Frame[4]);
             Expect(Math.Abs(both - 10) < 0.01 && Near(1, 30), $"after an exception: {both:F1} and {Meter.Ms(Meter.Frame[1]):F1} ms, expected 10 and 30");
             Meter.Reset();
+
+            for (int frame = 0; frame < 3; frame++)
+            {
+                Work.Many();
+                Expect(Near(5, 10) && Near(6, 16), $"called 1,600 times, frame {frame + 1}: {Meter.Ms(Meter.Frame[5]):F1} and {Meter.Ms(Meter.Frame[6]):F1} ms, expected 10 and 16");
+                Meter.EndFrame();
+            }
+            Expect(Meter.Calls[6] == 4800, "every call is counted");
+            var clock = Stopwatch.StartNew();
+            for (int i = 0; i < 1000000; i++) { Meter.Enter(6); Meter.Exit(6); }
+            double often = clock.Elapsed.TotalMilliseconds;
+            clock.Restart();
+            for (int i = 0; i < 1000000; i++) { Meter.Enter(1); Meter.Exit(1); }
+            Console.WriteLine($"      a call costs {often:F0} ns when called often, {clock.Elapsed.TotalMilliseconds:F0} ns otherwise");
+            Meter.Begin(methods.Length);
 
             var other = new Thread(Work.Outer);
             other.Start();

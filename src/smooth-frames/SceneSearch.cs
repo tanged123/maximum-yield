@@ -19,8 +19,13 @@ namespace SmoothFrames
     {
         private const int ChecksPerScene = 2;
 
-        /// <summary>The kinds of object that are listed. Each must have an Awake of its own, which Unity calls once.</summary>
-        private static readonly Type[] Kinds = { typeof(Aircraft), typeof(Ship), typeof(Airbase), typeof(Downwash), typeof(FlightHud) };
+        /// <summary>The kinds of object that are listed, with a method of its own that runs for each one before a search can find it.</summary>
+        private static readonly (string Type, string Message)[] Kinds =
+        {
+            ("Aircraft", "Awake"), ("Ship", "Awake"), ("Airbase", "Awake"), ("Downwash", "Awake"), ("FlightHud", "Awake"),
+            ("AircraftSelectionMenu", "OnEnable"),
+            ("Centurion.CenturionSystems", "BindWingPodCapacitor"), // called as soon as the mod has made one
+        };
 
         /// <summary>The methods that search during a flight, and how often.</summary>
         private static readonly (string Type, string Method)[] Searchers =
@@ -33,6 +38,9 @@ namespace SmoothFrames
             ("Akula941.SubController", "NearFriendlyBase"),
             ("Akula941.SubController", "NearFriendlyShip"),
             ("Overwatch.Game.WeaponPatchHelpers", "IsLocalPlayerAircraft"), // when an AI aircraft fires or rearms while there is no HUD
+            ("Undertow.Content.SurfaceHangarDoor", "MenuPreview"), // Undertow's ships: twice a second each, whenever the hangar menu isn't there
+            ("Undertow.Content.SurfaceFittings", "AircraftSelectionOpen"),
+            ("Centurion.DroneRelease", "CarrierAbove"), // Centurion: when an AI pilot changes its mind
         };
 
         private sealed class Kind
@@ -50,10 +58,18 @@ namespace SmoothFrames
         /// <summary>Must run before the first Update of any mod: a method that already runs may have been built into its caller.</summary>
         public static void Install(Harmony harmony)
         {
-            foreach (Type type in Kinds)
+            foreach ((string name, string message) in Kinds)
             {
+                Type type = FindType(name);
+                if (type == null) continue; // the mod isn't installed
+                MethodInfo made = AccessTools.DeclaredMethod(type, message);
+                if (made == null)
+                {
+                    Plugin.Log.LogWarning($"{name} has no {message}, so searches for it still go through the whole scene.");
+                    continue;
+                }
                 var kind = new Kind();
-                harmony.Patch(AccessTools.DeclaredMethod(type, "Awake") ?? throw new MissingMethodException(type.Name, "Awake"),
+                harmony.Patch(made,
                     prefix: new HarmonyMethod(typeof(SceneSearch), nameof(Created)) { priority = Priority.First });
                 kind.Seen.AddRange(Object.FindObjectsByType(type, FindObjectsInactive.Include, FindObjectsSortMode.None).Cast<Component>());
                 Lists[type] = kind;
@@ -111,7 +127,7 @@ namespace SmoothFrames
             if (called.Name == "FindObjectsByType" && given.Length == 1 && given[0] == typeof(FindObjectsSortMode))
                 return AccessTools.Method(typeof(SceneSearch), nameof(AllBy)).MakeGenericMethod(called.GetGenericArguments());
             if (given.Length != 0) return null;
-            string name = called.Name == "FindObjectsOfType" ? nameof(All) : called.Name == "FindObjectOfType" ? nameof(First) : null;
+            string name = called.Name == "FindObjectsOfType" ? nameof(All) : called.Name == "FindObjectOfType" || called.Name == "FindFirstObjectByType" ? nameof(First) : null;
             return name == null ? null : AccessTools.Method(typeof(SceneSearch), name).MakeGenericMethod(called.GetGenericArguments());
         }
 

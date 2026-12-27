@@ -44,6 +44,8 @@ jobs:
         run: dotnet run --project src/black-widow/check
       - name: Drive a simulated Courier on its landing gear
         run: dotnet run --project src/courier-fixes/check/gear
+      - name: Compare the shorter rotor sums with the game's way
+        run: dotnet run -c Release --project src/smooth-frames/check/rotor
   windows:
     runs-on: windows-latest
     timeout-minutes: 10

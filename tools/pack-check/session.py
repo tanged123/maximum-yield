@@ -14,8 +14,12 @@ TABLE = Path(__file__).resolve().parent / "log-lines.toml"
 RULES = {"Log", "Log-line", "Log-seen", "P2", "B1-game", "B1-RTS", "B3-game", "W3-game", "N3-game", "Log-parts"}
 LINE = re.compile(r"\[(\w+)\s*:\s*(.*?)\s*\] (.*)")
 LOADING = re.compile(r"\] Loading \[(.+) ([\d.]+)\]")
-# A mod that takes longer to start, or more memory, is a finding until it was made smaller or its cost was accepted (P2).
-SECONDS, MEGABYTES = 2, 300
+# P2: a mod that takes longer to start is a finding until it was made faster or its cost was accepted.
+SECONDS = 2
+# Memory counts for all mods together. The game takes it in large steps, and a step lands on whichever mod happens to be loading: on
+# Dec 27 the same 400 MB moved from one mod to another between two sessions, while the sum stayed. ALL_MODS is that sum when the last
+# plugin has loaded (3,977 to 4,069 MB in three sessions). Raise it when the cost of a new group of mods was accepted.
+ALL_MODS, MEGABYTES = 4070, 300
 # In the RTS mode prices of one class of vehicle must follow one scale: more than this between two of them is a fault.
 SCALE_SPREAD = 3
 # Copies of one weapon may differ this much in price or range.
@@ -182,22 +186,24 @@ def exceptions(player, table):
 
 
 def slow_starts(text):
-    """How long each mod took to start, and the memory it took, from Fast Start's list. What the mods load later isn't in it."""
+    """How long each mod took to start, and the memory of all of them, from Fast Start's list. What they load later isn't in it."""
     took, name = {}, None
     for cells in (line.split("\t") for line in text.splitlines() if not line.startswith("#")):
         if len(cells) < 7:
             continue
         if name:
-            took[name][0] += float(cells[1])
-            took[name][1] += int(cells[3])
+            took[name] += float(cells[1])
         if match := re.match(r"Loading \[(.+) [\d.]+\]", cells[6]):
             name = match[1]
-            took[name] = [0, 0]
+            took[name] = 0
         elif cells[6].startswith("Chainloader startup complete"):
-            name = None
-    for name, (seconds, memory) in took.items():
-        if seconds > SECONDS or memory > MEGABYTES:
-            yield Finding("P2", name, f"{name} takes {seconds:.1f} s and about {max(memory, 0)} MB to start. The limit is {SECONDS} s and {MEGABYTES} MB.")
+            name, held = None, int(cells[2])
+            if held > ALL_MODS + MEGABYTES:
+                yield Finding("P2", "All mods", f"All mods together hold {held} MB when the last one has loaded, {held - ALL_MODS} MB more than usual. "
+                              f"The limit is {MEGABYTES} MB. Compare content-sizes.log and memory-census.log with an earlier session.")
+    for name, seconds in took.items():
+        if seconds > SECONDS:
+            yield Finding("P2", name, f"{name} takes {seconds:.1f} s to start. The limit is {SECONDS} s.")
 
 
 def rts_prices(session):

@@ -17,7 +17,7 @@ namespace TankPack;
 /// Adds thirteen ground vehicles: real tanks and launchers, and some of our own design. Each is made in memory from one of
 /// the game's when it starts, with our shapes and paint. Some carry weapons of other mods; without its mod, such a vehicle is left out.
 /// </summary>
-[BepInPlugin(Guid, "Tank Pack", "1.0.2")]
+[BepInPlugin(Guid, "Tank Pack", "1.0.3")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal const string Guid = "tanged123.tankpack";

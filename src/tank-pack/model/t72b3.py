@@ -54,7 +54,7 @@ def gun():
 def parts():
     gear, belt = running_gear()
     x, y, z = WHERE["mg"]
-    return dict(chassis=body("kontakt", drums=True) + skirts(BLOCKS) + gear, turret=turret(), gun=gun(), barrel=barrel(TRUNNION[0], 1.70, 6.05), mg=mg_mount(x, y, z), mggun=mg_gun(x, y + 0.33, z)), belt
+    return dict(chassis=body("kontakt", drums=True) + skirts(BLOCKS) + gear, turret=turret(), gun=gun(), barrel=barrel(TRUNNION[0], 1.70, 6.05), mg=pintle(x, y, z), mggun=crew_gun(x, y + 0.33, z)), belt
 
 
 # ---- paint ----

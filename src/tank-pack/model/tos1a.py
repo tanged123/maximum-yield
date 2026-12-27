@@ -67,7 +67,6 @@ def look(p):
                 p.panel((WIDE * s, y, z), (s, 0, 0), UP, w, 0.40, 0.02, bolts=0.15, **o)
         p.sign("triangle", (WIDE * s, 2.36, -0.92), (s, 0, 0), UP, 0.26, "pale", **o)
         p.text("DANGER", (WIDE * s, 1.89, -1.05), (s, 0, 0), UP, 0.13, "pale", **o)
-        p.text("TOS-1A", (WIDE * s, 2.36, 0.20), (s, 0, 0), UP, 0.15, "ink", **o)
         p.hatch((WIDE * s, 1.89, 1.62), (s, 0, 0), UP, 0.22, 0.34, 0.09, "pale", **o)
         for z, w in ((-1.03, 1.04), (0.175, 0.98), (1.30, 0.94)):
             p.panel((0.59 * s, Y1, z), UP, AHEAD, 1.06, w, 0.03, bolts=0.16, **o)

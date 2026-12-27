@@ -387,12 +387,11 @@ def _turret(p):
         o = dict(only=p.named("cheek"), depth=0.05)
         p.panel(mid, n * m, UP, 1.24, 0.50, 0.04, bolts=0.155, **o)
         p.sign("corners", mid + np.array([0.30 * s, 0.04, -0.23]), n * m, UP, 0.15, **o)
-        # turret side: name, number, chevron
+        # turret side: number, chevron
         w = np.array([0.9705, 0.241, 0.0]) * m
         q = dict(only=p.named("side"), depth=0.09)
         p.panel((1.62 * s, 1.93, -0.36), w, UP, 0.98, 0.52, 0.04, bolts=0.14, **q)
         p.text("21", (1.60 * s, 1.93, -0.52), w, UP, 0.24, **q)
-        p.text("ABRAMS", (1.57 * s, 2.235, -0.45), w, UP, 0.055, **q)
         # stowage boxes
         v = dict(only=p.named("stowage"), depth=0.04)
         p.panel((1.70 * s, 2.00, -1.33), (s, 0, 0), UP, 0.50, 0.29, 0.02, bolts=0.13, **v)

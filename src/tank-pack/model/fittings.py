@@ -100,13 +100,21 @@ def hatch(x, z, roof, r=0.33, n=14):
 
 
 def panorama(x, z, y0, y1, r=0.2):
-    """a sight that looks all round, on a neck"""
+    """a camera that looks all round, on a neck; for modern tanks"""
     h = y0 + (y1 - y0) * 0.36
     w = r * 0.55
     return [
         turned([(y0, r * 1.05), (h - 0.06, r * 1.05), (h - 0.04, r * 0.85), (h, r * 0.85), (h, r), (y1 - 0.03, r), (y1, r * 0.87), (y1, 0)], 12, "y", (x, 0, z), name="panorama sight"),
         hull([(x + a, y, z + b) for a in (-w, w) for y, b in ((h + 0.05, r * 0.9), (y1 - 0.06, r * 0.9), (h + 0.05, r * 1.09), (y1 - 0.06, r * 1.02))], name="sight brow"),
         box(x - w * 0.82, x + w * 0.82, h + 0.075, y1 - 0.09, z + r * 1.03, z + r * 1.12, cls="glass", name="sight window"),
+    ]
+
+
+def periscope_head(x, z, y0, y1, r=0.1):
+    """the commander's sight of a Cold War tank: a small turning head"""
+    return [
+        turned([(y0, r * 1.5), (y0 + 0.05, r * 1.4), (y0 + 0.06, r), (y1 - 0.05, r), (y1, r * 0.6), (y1, 0)], 10, "y", (x, 0, z), name="periscope head"),
+        box(x - r * 0.6, x + r * 0.6, y0 + 0.10, y1 - 0.07, z + r * 0.8, z + r * 1.08, cls="glass", name="sight window"),
     ]
 
 
@@ -142,6 +150,29 @@ def mg_gun(x, y, z, long=1.0):
     o.append(pipe([(x - 0.24, y + 0.10, z), (x - 0.20, y + 0.15, z), (x - 0.10, y + 0.14, z), (x - 0.04, y + 0.07, z)], 0.028, 5, cls="gunmetal", name="feed"))
     o.append(hull([(x + a, y + b, z + c) for a in (0.17, 0.35) for b, c in ((-0.12, -0.14), (0.11, -0.14), (0.13, 0.20), (-0.12, 0.20))], name="mg sight"))
     o.append(box(x + 0.195, x + 0.325, y - 0.085, y + 0.09, z + 0.195, z + 0.21, cls="glass", name="mg window"))
+    return o
+
+
+def pintle(x, y, z):
+    """the turning part of a machine gun that a crewman holds; y is the roof it stands on"""
+    o = [turned([(y, 0.10), (y + 0.05, 0.09), (y + 0.07, 0.045), (y + 0.21, 0.04)], 8, "y", (x, 0, z), cls="steel", name="mg foot")]
+    o.append(box(x - 0.09, x + 0.09, y + 0.20, y + 0.23, z - 0.05, z + 0.05, cls="steel", name="mg table"))
+    for sd in (L, R):
+        o.append(slab([(z - 0.045, y + 0.21), (z + 0.045, y + 0.21), (z + 0.03, y + 0.35), (z - 0.03, y + 0.35)], x + 0.062 * sd, x + 0.088 * sd, cls="steel", name="mg arm"))
+    return o
+
+
+def crew_gun(x, y, z, long=1.0):
+    """the part that also tilts, about (y, z): grips and open sights, no camera"""
+    o = [box(x - 0.045, x + 0.045, y - 0.06, y + 0.06, z - 0.40, z + 0.26, 0.012, cls="gunmetal", name="receiver")]
+    e = z + 0.57 + 0.55 * long
+    o.append(turned([(z + 0.26, 0.034), (z + 0.56, 0.034), (z + 0.57, 0.020), (e, 0.018), (e, 0.028), (e + 0.1, 0.028), (e + 0.1, 0.012), (e + 0.05, 0)], 7, at=(x, y + 0.01, 0), cls="gunmetal", name="mg barrel"))
+    o.append(box(x - 0.25, x - 0.07, y - 0.13, y + 0.05, z - 0.13, z + 0.13, 0.015, name="ammunition box"))
+    o.append(pipe([(x - 0.16, y + 0.05, z), (x - 0.12, y + 0.095, z), (x - 0.03, y + 0.055, z)], 0.022, 5, cls="gunmetal", name="feed"))
+    for sd in (L, R):
+        o.append(pipe([(x + 0.03 * sd, y - 0.03, z - 0.39), (x + 0.07 * sd, y - 0.04, z - 0.47), (x + 0.07 * sd, y + 0.09, z - 0.50)], 0.014, 5, cls="black", name="grip"))
+    o.append(box(x - 0.012, x + 0.012, y + 0.055, y + 0.12, z - 0.16, z - 0.135, cls="gunmetal", name="rear sight"))
+    o.append(box(x - 0.008, x + 0.008, y + 0.035, y + 0.11, z + 0.50, z + 0.52, cls="gunmetal", name="front sight"))
     return o
 
 

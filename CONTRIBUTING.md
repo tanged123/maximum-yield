@@ -28,6 +28,8 @@ python3 tests/check_story.py
 python3 tools/units/test_units.py
 python3 tools/units/build.py --check
 python3 tools/pack-guide/build.py --check
+python3 tools/pack-check/check.py
+python3 tools/pack-check/tests/test_rules.py
 python3 src/ace-tiers/check/squadrons.py
 dotnet run --project src/ace-tiers/check/rules
 dotnet run --project src/airfield-limits/check/rules
@@ -43,6 +45,9 @@ The checks of `smooth-frames` and `fast-start/check/panel` need Windows. Most pl
 game's real code. It needs an installed game, so it can't run on GitHub.
 
 Everything about an aircraft, ship or vehicle is in one record: [`units/README.md`](units/README.md) says how to add or change one.
+
+`tools/pack-check/check.py` also checks installed plugins, hotkeys and the logs of a session ([how](tools/pack-check/README.md)). If it reports
+something that is meant to be so, add it to `exceptions.toml` there with the reason.
 
 After changing a balance table, run `python3 tools/pack-guide/build.py` and commit what it writes.
 Once that is on `main`, GitHub publishes the guide at <https://tanged123.github.io/maximum-yield/> by itself.

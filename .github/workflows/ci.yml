@@ -30,6 +30,10 @@ jobs:
           python3 tools/units/build.py --check
       - name: Check that the pack guide matches the balance tables
         run: python3 tools/pack-guide/build.py --check
+      - name: Look for faults in units, prices, weapons and loadouts
+        run: python3 tools/pack-check/check.py
+      - name: Show the pack check made-up faults
+        run: python3 tools/pack-check/tests/test_rules.py
       - name: Build the guide's website
         run: python3 tools/pack-guide/build.py --public "$RUNNER_TEMP/site"
       - name: Check the named ace squadrons

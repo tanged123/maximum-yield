@@ -1,0 +1,274 @@
+# What a healthy session leaves in the game's logs, plugin by plugin. All text here is a regular expression.
+#
+# good: lines that must be there if the plugin loaded.
+#   when   "menu" (the default): the battle behind the main menu has loaded. "mission": a mission was played.
+#   after  only if this line is there too, for example the first Su-25 that appears.
+#   since  only from this version of the plugin on.
+#   equal  the last such line counts, and its two numbers must be the same: "13 of 13", also after "7 of 13".
+# early: it starts before the list of plugins, so the log doesn't name its version.
+# bad: ordinary lines that tell of a fault. Warnings and errors of our own plugins count as faults anyway, and need no line here.
+# noise: warnings and errors that are known and harmless, with the reason.
+
+# One of these shows how far the session came. Smooth Frames writes one when a mission has loaded; the first is the menu's battle.
+loaded = "\\] Loading: [\\d.]+ s without sound"
+
+[[plugin]]
+name = "J-36 Looks"
+good = [{ line = "J-36 skin: [1-9]\\d* materials changed", when = "mission", since = "1.0.1" }]
+bad = ["No J-36 installed"]
+
+[[plugin]]
+name = "Model Looks"
+good = [
+    { line = "Gunmageddon: (\\d+) of \\1 new models", since = "1.1.0" },
+    { line = "MiG-29: (\\d+) of \\1 new models", since = "1.1.0" },
+    { line = "B-52J: (\\d+) of \\1 new models", since = "1.2.0" },
+    { line = "1509 Ship Pack: (\\d+) of \\1 new models", since = "1.3.0" },
+    { line = "MC-260 ground vehicles: (\\d+) of \\1 new models", since = "1.6.0" },
+    { line = "MiG-29SMT: (\\d+) of \\1 new models", since = "1.6.0" },
+]
+
+[[plugin]]
+name = "Eroge Weapon Looks"
+good = [{ line = "New looks for (\\d+) of \\1 weapons" }]
+
+[[plugin]]
+name = "Bomber Looks"
+good = [{ line = "Shapes prepared while the mission loads", since = "1.2.4" }]
+
+[[plugin]]
+name = "Macmillan Looks"
+good = [{ line = "ADA-01B Adler shapes: \\d+ parts changed" }]
+bad = ["retained original seams"]
+
+[[plugin]]
+name = "B-52 Looks"
+good = [
+    { line = "B-52J weapons: turned nose first" },
+    { line = "B-52J prepared while the mission loads", since = "1.1.1" },
+]
+bad = ["B-52J weapons are not turned"]
+
+[[plugin]]
+name = "Poeing Looks"
+good = [{ line = "New looks for the E-9, P-5, YAL-1" }]
+
+[[plugin]]
+name = "KR-44 Looks"
+good = [{ line = "KR-44 shapes: \\d+ parts changed", after = "AI livery: \\w+ KR-44" }]
+
+[[plugin]]
+name = "P220 Fixes"
+good = [{ line = "P220 shapes: \\d+ parts changed", after = "AI livery: \\w+ P-220" }]
+
+[[plugin]]
+name = "Undertow Models"
+good = [{ line = "Undertow's cockpits prepared while the mission loads", since = "1.4.0" }]
+
+[[plugin]]
+name = "Su-25 Fixes"
+good = [
+    { line = "Su-25 prepared while the mission loads", since = "1.1.1" },
+    { line = "Su-25 breakup: \\d+ pieces", after = "AI livery: \\w+ Su-25", since = "1.1.0" },
+]
+bad = ["Su-25 breakup: nothing changed"]
+
+[[plugin]]
+name = "Plane Breakup"
+good = [
+    { line = "Su-35S: (found|comes apart in \\d+ pieces)" },
+    { line = "Su-35S prepared while the mission loads", since = "1.0.2" },
+]
+bad = ["nothing changed"]
+
+[[plugin]]
+name = "Tank Pack"
+good = [{ line = "(\\d+) of (\\d+) vehicles built", equal = true, when = "mission" }]
+
+[[plugin]]
+name = "YF-23 Black Widow II"
+good = [{ line = "YF-23 Black Widow II built in \\d+ ms", when = "mission" }]
+
+[[plugin]]
+name = "F-15 Eagle"
+good = [{ line = "F-15E Strike Eagle built from" }]
+
+[[plugin]]
+name = "Radio Director"
+good = [
+    { line = "10 packs", since = "1.1.0" },
+    { line = "Units answer orders in the RTS mode", since = "1.1.0" },
+    { line = "\\d+ recordings ready", when = "mission", since = "1.1.0" },
+]
+bad = ["nothing listens for", "is a different version", "can't be used", "changed: nobody will"]
+
+[[plugin]]
+name = "Theater Command"
+good = [
+    { line = "Multiplayer self-check passed" },
+    { line = "Economy profile self-check passed" },
+    { line = "\\d+ symbols for buildings and research are loaded", since = "0.25.0" },
+    { line = "AI commanders follow Equalizer's aircraft rules: yes, .*vehicle rules: yes, its ship rules: yes", after = "Enemy commander" },
+]
+bad = ["Self-check: "]
+noise = [
+    { line = "Refused a split message from selfcheck", why = "Its self-check sends one on purpose." },
+    { line = "Sling lift", why = "A helicopter lost its load in the battle." },
+    { line = "has flown away from its ordered point", why = "One pilot in the battle." },
+    { line = "Input: three clicks in a row", why = "Written to find clicks that go astray." },
+]
+
+[[plugin]]
+name = "Equalizer Mod"
+good = [{ line = "AI aircraft use the ready-made loadouts of Modpack Balance", when = "mission" }]
+
+[[plugin]]
+name = "Modpack Balance"
+good = [
+    { line = "\\d+ numbers set" },
+    { line = "\\d+ aircraft now start with a ready-made loadout" },
+]
+
+[[plugin]]
+name = "Smooth Frames"
+good = [
+    { line = "Scene searches answered from a list" },
+    { line = "Undertow's ships prepared while the mission loads", since = "1.24.0" },
+]
+bad = ["still worked out the game's way", "keeps the game's own sums", "Undertow cuts this ship itself"]
+
+[[plugin]]
+name = "Lean Memory"
+good = [{ line = "\\d+ large pictures kept compressed" }]
+
+[[plugin]]
+name = "Fast Start"
+early = true
+good = [{ line = "Built \\d+ patched methods once more" }]
+
+[[plugin]]
+name = "Vanilla Markers"
+good = [
+    { line = "New markers or map pictures for \\d+", since = "1.2.0" },
+]
+bad = ["Left as it is"]
+
+[[plugin]]
+name = "Vanilla Weapons"
+good = [{ line = "the game's own weapon display" }]
+bad = ["Game flight profiles: .*ADMM"]
+
+[[plugin]]
+name = "Ground Traffic"
+good = [
+    { line = "\\] Ready" },
+    { line = "MiG-29 Fulcrum may raise its nose by", after = "AI livery: \\w+ MiG-29 ", since = "1.2.2" },
+]
+bad = ["was damaged while taking off and is given up: impact [1-9]"]
+
+[[plugin]]
+name = "Airfield Limits"
+good = [{ line = "\\] Ready" }]
+
+[[plugin]]
+name = "Livery Pack"
+good = [{ line = "own liveries (?:installed|are in place)" }]
+
+[[plugin]]
+name = "Mk.1 Fixes"
+good = [{ line = "\\] Ready" }]
+bad = ["turbines stay silent"]
+
+[[plugin]]
+name = "Rapid Dragon"
+good = [{ line = "\\d+ missile pallets for the cargo hold", when = "mission" }]
+
+[[plugin]]
+name = "Legacy Mod Compat"
+good = [{ line = "Checked ", when = "mission" }]
+
+[[plugin]]
+name = "NOWT-Core"
+noise = [{ line = "Game slow motion ON", why = "Somebody pressed the key." }]
+
+[[plugin]]
+name = "NOWT-UI"
+good = [{ line = "NOWT-UI [\\d.]+ loaded" }]
+bad = ["submarines are shown without their depth", "own damage picture can't be used", "no damage diagram for", "is drawn flat"]
+noise = [
+    { line = "Main menu battle: .*(can't launch|went into the sea)", why = "Another aircraft starts in its place." },
+]
+
+# Mods of other authors.
+
+[[plugin]]
+name = "Blueprinter"
+noise = [
+    { line = "targets game 0\\.\\d+", why = "Older builds, which Legacy Mod Compat makes work." },
+    { line = "has \\d+ matches, using first", why = "It takes the first of several equal materials." },
+    { line = "PatchRunner\\].* Could not set", why = "Loadouts of older builds; Modpack Balance makes its own." },
+    { line = "Could not (load|find)|Game asset .* not found|deferred patches unresolved|Patch .* unresolved", why = "Parts of the game that a mod names and the game no longer has. They are counted for each mod instead." },
+    { line = "\\[Ops\\] .*(Aircraft|Weapon) \\S+ not found", why = "Weapon packs that offer something to mods that aren't in the pack." },
+    { line = "loading screen image limit", why = "Only the pictures while loading." },
+    { line = "CacheMass failed for AntlionWreck|\\] System.NullReferenceException: Object reference not set to an instance of an object$", why = "A wreck without a mass, which stands in the scenery." },
+]
+
+[[plugin]]
+name = "BepInEx"
+noise = [{ line = "Unable to start Unity log writer", why = "The mod loader writes this at every start." }]
+
+[[plugin]]
+name = "HarmonyX"
+noise = [{ line = "Could not find|GetTypesFromAssembly", why = "Mods that ask whether another mod is there." }]
+
+[[plugin]]
+name = "Ace Combat Reloads"
+noise = [{ line = "update loop was destroyed", why = "Written when the game closes. Reloads worked in the matches before it." }]
+
+[[plugin]]
+name = "Vector 2080"
+noise = [{ line = "Unity error|FLOOD", why = "It repeats errors of the game and of others, which Player.log has too." }]
+
+[[plugin]]
+name = "FS-20 Vortex Family"
+noise = [{ line = "catalog incomplete. Missing JP_FS20_AHS, JP_FS20_CHS, JP_FS20_T, JP_FS20_NA, JP_FQ20_A, JP_FS20_EX", why = "These six are hidden on purpose." }]
+
+[[plugin]]
+name = "CFA-44 Nosferatu"
+noise = [{ line = "optional StrigonPack rules", why = "Only for the FS-41's catapults, which it doesn't need." }]
+
+[[plugin]]
+name = "Poeing Pack"
+noise = [{ line = "Skipping the YAL-1 transpiler", why = "Macmillan Compat puts the YAL-1's laser rules in afterwards." }]
+
+[[plugin]]
+name = "EWP Rafale Mounts"
+noise = [{ line = "Unknown Rafale M provider build", why = "The Rafale gets its weapons from Modpack Balance." }]
+
+[[plugin]]
+name = "AH-16N Little Owl"
+noise = [{ line = "Unknown projectile contacts", why = "It then keeps the game's own damage." }]
+
+[[plugin]]
+name = "MRB-100 Centurion"
+noise = [
+    { line = "auger spawn", why = "Only for players who join a match." },
+    { line = "pack racks: .* not offered", why = "It leaves out missiles that are too long for its bays." },
+]
+
+[[plugin]]
+name = "JF-17 Thunder 0.35 Compat"
+noise = [{ line = "JF17StuckDiag", why = "Measurements for its author." }]
+
+[[plugin]]
+name = "J20 wing condensation effects"
+noise = [{ line = "binding pending/retry", why = "It tries again and finds them." }]
+
+[[plugin]]
+name = "PL-10|PL-15|PL-17E|AGM84H|Shahed136|YJ-18|YJ20ASBM"
+noise = [{ line = "Encyclopedia|挂载尚未解析", why = "They ask again until the game's list of units is there." }]
+
+# Exceptions in Player.log that are known.
+[[exception]]
+text = "ChuteHeightPatch"
+why = "The ship pack looks for a method that the game no longer has. Its parachutes open at the game's height."

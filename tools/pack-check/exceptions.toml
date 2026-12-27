@@ -1,0 +1,379 @@
+# Findings that are fine as they are, each with its reason. README.md says how to add one.
+#
+# rule, about, facts: as the check prints them with --facts. An entry counts only as long as the facts stay the same, so a changed
+# number or a new mod in a clash is reported again. Without facts it counts for everything that the rule says of the subject.
+# open = true: a real fault, or one that nobody has judged yet. It waits for a decision or a fix and isn't printed each time.
+
+# Prices and numbers
+
+[[exception]]
+rule = "B1"
+about = "Keres Class USV"
+facts = "200"
+why = "An unmanned boat at more than four times the price of a missile cutter."
+open = true
+
+[[exception]]
+rule = "B1"
+about = "Nekton Class Fast Attack Craft"
+facts = "3"
+why = "Much cheaper than any other boat of its size."
+open = true
+
+[[exception]]
+rule = "B1"
+about = "Type-12 CEV"
+facts = "12"
+why = "Six times the price of the other engineer vehicles."
+open = true
+
+[[exception]]
+rule = "B1"
+about = "Antlion Heavy SPRG"
+facts = "110"
+why = "Eight times the price of other artillery. It is a heavy railgun, so part of that may be right."
+open = true
+
+[[exception]]
+rule = "B1"
+about = "RCWS-14.5"
+facts = "0.25"
+why = "A single heavy machine gun. The low price may be right."
+open = true
+
+[[exception]]
+rule = "B2"
+about = "Su-25 Frogfoot"
+facts = "rcs, speed, g, hp, armour, flares"
+why = "Built from that aircraft, and its numbers were never checked one by one."
+open = true
+
+[[exception]]
+rule = "B2"
+about = "SH-52 Angler"
+facts = "rcs, speed, g, hp, armour, flares"
+why = "Built from that aircraft, and its numbers were never checked one by one."
+open = true
+
+[[exception]]
+rule = "B2"
+about = "MR-7 Skua"
+facts = "rcs, speed, g, radar, hp, armour, flares"
+why = "Built from that aircraft, and its numbers were never checked one by one."
+open = true
+
+[[exception]]
+rule = "B3"
+about = "Kh-58UShK"
+facts = "price 1.2 and 1.595"
+why = "The Su-35S brings its own version. One of the two sets of numbers should win."
+open = true
+
+[[exception]]
+rule = "B3"
+about = "Kh-58UShK"
+facts = "range 140 and 190"
+why = "The Su-35S brings its own version. One of the two sets of numbers should win."
+open = true
+
+[[exception]]
+rule = "B3"
+about = "Kh-59MK2"
+facts = "price 1.5 and 1.76"
+why = "The Su-35S brings its own version. One of the two sets of numbers should win."
+open = true
+
+[[exception]]
+rule = "B3"
+about = "Kh-59MK2"
+facts = "range 100 and 135"
+why = "The Su-35S brings its own version. One of the two sets of numbers should win."
+open = true
+
+[[exception]]
+rule = "N1"
+about = "Radar Container"
+facts = "MC260_RadarContainer, RadarContainer1"
+why = "Two mods use one name."
+open = true
+
+[[exception]]
+rule = "N1"
+about = "weapon names"
+facts = "120 mm Howitzer  (40), 155 mm Guided Artillery  (30), 155 mm Railgun  (24), 20 mm Rotary  (1500), 25 mm Autocannon  (1000), 30 mm Rotary  (900), 35 mm Autocannon  (360), 57 mm Cannon  (180), 76 mm Guided Cannon  (100)"
+why = "The ship pack's guns have two spaces before the count of rounds."
+open = true
+
+[[exception]]
+rule = "W2"
+about = "FQ-102 Hydra (A2A)"
+facts = "FS-3 Ternion"
+why = "The drones may be left over from the mod it was built on."
+open = true
+
+[[exception]]
+rule = "W2"
+about = "FQ-102 Hydra (A2G)"
+facts = "FS-3 Ternion"
+why = "The drones may be left over from the mod it was built on."
+open = true
+
+[[exception]]
+rule = "W2"
+about = "SG-155 Spring Gun"
+facts = "MS-17 Poacher"
+why = "The MS-17 is built around this gun. Everyone else has to be a bomber or superplane."
+
+# Plugins
+
+[[exception]]
+rule = "Load"
+about = "PW-Mk1"
+facts = "Assembly-CSharp: NuclearOption.SceneLoading.MapLoader MapSettingsManager::MapLoader"
+why = "The mod was built for an older game. Its patcher, which starts with it, puts the missing field back."
+
+[[exception]]
+rule = "Clash"
+about = "Airbase.TrySpawnAircraft"
+facts = "C-31F Heavy Transport, Ka-50 Fixes, Mk.1 Fixes, NOWT-UI, QS-46 Vandal"
+why = "All of them were in the match of Dec 27, and none was seen to fail there."
+
+[[exception]]
+rule = "Clash"
+about = "GLOC.SimulateGLOC"
+facts = "ADA-01B ADLER, ADF-01 FALKEN, ADFX-02 Morgan, ASF-X Shinden II, C-31F Heavy Transport, CFA-44 Nosferatu, Dassault Rafale M, EA-36, F-15EX/MTD, FS-20 Vortex Family (E/F-20G compatibility), KR-67U Ifrit, MS-17 Poacher, MiG-31B Foxhound, Mk.1 Fixes, PW-Mk1, QS-46 Vandal, Rockwell B-1B Lancer, Su-33M Flanker-D, Sukhoi Su-57 Felon, X-02S Strike Wyvern, XFA-27 Scarface, XFA-33B Fenrir"
+why = "All of them were in the match of Dec 27, and none was seen to fail there."
+
+[[exception]]
+rule = "Clash"
+about = "IRSeeker.IRSeeker_OnTargetFlare"
+facts = "AH-16N Little Owl • Flight deck, Vanilla Weapons"
+why = "All of them were in the match of Dec 27, and none was seen to fail there."
+
+[[exception]]
+rule = "Clash"
+about = "Warhead.Detonate"
+facts = "Aryx Weaponry Expansion, Legacy Mod Compat"
+why = "All of them were in the match of Dec 27, and none was seen to fail there."
+
+[[exception]]
+rule = "Clash"
+about = "RotorShaft.RotorPhysics"
+facts = "Aerial Fleet (P-1112 / P-1113 / P-1114), Smooth Frames"
+why = "Smooth Frames 1.24.0 is made to work beside the Aigaion, and says in the log that it does."
+
+[[exception]]
+rule = "Clash"
+about = "SARHSeeker.GetTrackingStrength"
+facts = "Aerial Fleet (P-1112 / P-1113 / P-1114), Cold War SAM Pack, Vanilla Weapons, YJ20ASBM"
+why = "All of them were in the match of Dec 27, and none was seen to fail there."
+
+[[exception]]
+rule = "P3"
+about = "Lean Memory"
+facts = "AssignFromBundles"
+why = "It compresses pictures, which are there by then."
+
+[[exception]]
+rule = "P3"
+about = "Plane Breakup"
+facts = "MissionLoading.Prepare"
+why = "It looks up the game's own aircraft there, not modded ones."
+
+[[exception]]
+rule = "P3"
+about = "Smooth Frames"
+facts = "AssignFromBundles"
+why = "It cuts shapes, which are there by then, and touches no materials."
+
+[[exception]]
+rule = "S1"
+about = "NOWT-Core"
+facts = "Barlow"
+why = "Barlow is the game's own font on the cockpit's displays, where the game's look stays."
+
+[[exception]]
+rule = "F1-window"
+about = [
+    "Blueprinter", "Configuration Manager",
+]
+why = "The mod loader for aircraft and the settings window (F1). Neither shows in a match."
+
+[[exception]]
+rule = "F1-window"
+about = [
+    "NOWT-Core", "NOWT-UI", "Theater Command",
+]
+why = "The pack's own interface and its RTS mode. They follow the rulebook's S rules."
+
+[[exception]]
+rule = "F1-window"
+about = [
+    "NO Aces High", "Overwatch | Dynamic Radio Network",
+]
+why = "Ace squadrons and the radio were chosen for what they show and say. NOWT restyles them."
+
+[[exception]]
+rule = "F1-window"
+about = [
+    "B-52J Systems", "F-4E Phantom II Mod", "FS-20 Vortex Family (E/F-20G compatibility)", "KR-67B Ifrit",
+    "KRB-67", "Mercator Family", "MiG-29 Instruments", "MiG-29SMT Instruments",
+    "Submarine Pack", "Undertow", "Vector 2080",
+]
+why = "Instruments of systems that the game doesn't have, such as a sonar, a back seat or a helmet sight."
+
+[[exception]]
+rule = "F1-window"
+about = "Ace Combat Reloads"
+why = "It shows the reload of a weapon, which the game has no place for."
+
+# Keys that do two things
+
+[[exception]]
+rule = "F1-clash"
+about = "CapsLock"
+facts = "nowt.tweaks, nukeops.huntsmen"
+why = "Both work at once in the FR-80."
+open = true
+
+[[exception]]
+rule = "F1-clash"
+about = "Comma"
+facts = "game, vector2080.wingman"
+why = "Both work at once."
+open = true
+
+[[exception]]
+rule = "F1-clash"
+about = "F10"
+facts = "com.tommad.overwatch, nowt.mouseflight"
+why = "Both work at once."
+open = true
+
+[[exception]]
+rule = "F1-clash"
+about = "F10"
+facts = "game, com.tommad.overwatch"
+why = "Both work at once."
+open = true
+
+[[exception]]
+rule = "F1-clash"
+about = "F9"
+facts = "nowt.ui, nukeops.huntsmen"
+why = "Both work at once in the FR-80."
+open = true
+
+[[exception]]
+rule = "F1-clash"
+about = "F9"
+facts = "game, nukeops.huntsmen"
+why = "Both work at once in the FR-80."
+open = true
+
+[[exception]]
+rule = "F1-clash"
+about = "Keypad5"
+facts = "game, com.tommad.overwatch"
+why = "Both work at once."
+open = true
+
+[[exception]]
+rule = "F1-clash"
+about = "LeftAlt"
+facts = "jpt.groundunits.cargoprofiles, nowt.tweaks"
+why = "Both work at once."
+open = true
+
+[[exception]]
+rule = "F1-clash"
+about = "Mouse3"
+facts = "com.tommad.overwatch, nukeops.huntsmen"
+why = "Both work at once in the FR-80."
+open = true
+
+[[exception]]
+rule = "F1-clash"
+about = "Mouse4"
+facts = "com.tommad.overwatch, nukeops.huntsmen"
+why = "Both work at once in the FR-80."
+open = true
+
+[[exception]]
+rule = "F1-clash"
+about = "Z"
+facts = "nowt.mouseflight, nukeops.huntsmen"
+why = "Both work at once in the FR-80."
+open = true
+
+# Copies of one weapon, as a session of the game shows them
+
+[[exception]]
+rule = "B3-game"
+about = [
+    "GBU-12 Paveway II", "Grom-2", "KAB-500L", "Kh-25ML",
+    "Kh-31P", "Kh-38MT", "Kh-58UShK", "Kh-59MK2",
+    "MK 54 MAKO", "R-27ER", "R-27ET", "R-27R",
+    "R-73", "R-77-1", "YJ-91",
+]
+why = "The list of the start on Dec 27, 05:52 UTC, with Modpack Balance 1.50.0. Many are the versions that the Su-35S brings."
+open = true
+
+# Logs
+
+[[exception]]
+rule = "Log-parts"
+about = "1509_shippack1"
+facts = "Ignus Balls"
+why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
+open = true
+
+[[exception]]
+rule = "Log-parts"
+about = "a55bevictor"
+facts = "Metal, afterburner, bulletImpact1, canopyGrime, groundHit_20mm, scratches_detail, waterImpactSmall"
+why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
+open = true
+
+[[exception]]
+rule = "Log-parts"
+about = "ah31_kukri"
+facts = "canopyGrime, scratches_detail"
+why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
+open = true
+
+[[exception]]
+rule = "Log-parts"
+about = "jf17mod"
+facts = "Metal, afterburner, bulletImpact1, fighter1_canopy_int, groundHit_20mm"
+why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
+open = true
+
+[[exception]]
+rule = "Log-parts"
+about = "kestrel"
+facts = "BDF Island Theme 3"
+why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
+open = true
+
+[[exception]]
+rule = "Log-parts"
+about = "pwmk1"
+facts = "compass_turbine"
+why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
+open = true
+
+[[exception]]
+rule = "Log-parts"
+about = "superbuccaneers1a"
+facts = "Metal, ShellSplash_1kg, afterburner, bulletImpact1, cannonHit_50mm_dusty, canopyGrime, engineglow_blue, scratches_detail"
+why = "The mod names a sound, picture or effect that this version of the game no longer has under that name, so it may be silent or plain there."
+open = true
+
+[[exception]]
+rule = "P2"
+about = [
+    "Gunmageddon Expansion", "Eroge_J20B_Weilong", "F-15 Eagle", "Modpack Balance",
+]
+why = "In the pack since before the limit. Most of the memory of Modpack Balance may belong to other mods and only show up at that moment."
+open = true

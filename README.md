@@ -39,6 +39,7 @@ our own work changes another author's model or paint, only our code and the scri
 | `src/` | Source of the plugins ([list](src/README.md)). Building one needs an installed game. |
 | `missions/` | The missions and the scripts that write them ([overview](missions/README.md)) |
 | `tools/pack-guide/` | Builds the pack guide from the plugins' own tables. GitHub publishes it after every change on `main`. |
+| `tools/pack-check/` | Looks through units, plugins, hotkeys and game logs for faults ([how](tools/pack-check/README.md)) |
 | `tools/mission-maps/` | Draws the briefing maps |
 | `pack/` | Records, installs and publishes the pack ([how](pack/README.md)) |
 | `tests/` | The checks that run on every pull request, with those beside the plugins |

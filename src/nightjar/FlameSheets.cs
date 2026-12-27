@@ -5,7 +5,8 @@ namespace Nightjar;
 /// <summary>
 /// Shows the scramjets' flame as a solid body of light. The body is cut into thin sheets in three directions (see model/flame.py).
 /// Seen from any side, the light along a line of sight is the sum over the sheets it passes, times the distance between them. So each
-/// stack is shown the more, the more squarely it faces the eye, and the three shares always make up the whole.
+/// stack is shown the more, the more squarely it faces the eye and the closer its sheets lie, as single sheets show as stripes otherwise.
+/// The three shares always make up the whole.
 /// </summary>
 internal sealed class FlameSheets
 {
@@ -63,17 +64,18 @@ internal sealed class FlameSheets
             int axis = data.Sheets[corner / 4].Axis;
             float fx = Facing(x, distance), fy = Facing(y, distance), fz = Facing(z, distance);
             float facing = axis == 0 ? fx : axis == 1 ? fy : fz;
-            float share = Power(facing) / (Power(fx) + Power(fy) + Power(fz));
+            float px = Power(fx / gaps[0]), py = Power(fy / gaps[1]), pz = Power(fz / gaps[2]);
+            float share = (axis == 0 ? px : axis == 1 ? py : pz) / (px + py + pz);
             weights[corner] = share * gaps[axis] / Math.Max(facing, LeastFacing);
         }
     }
 
     private static float Facing(float along, float distance) => Math.Abs(along) / distance;
 
-    private static float Power(float facing)
+    private static float Power(float of)
     {
-        float result = facing;
-        for (int i = 1; i < Sharpness; i++) result *= facing;
+        float result = of;
+        for (int i = 1; i < Sharpness; i++) result *= of;
         return result;
     }
 }

@@ -73,6 +73,8 @@ internal static class Check
         Plugin.RestStowedHook = config.Bind("a", "g", true);
         Plugin.LightsOnHull = config.Bind("a", "h", true);
         Plugin.LogGearBreaks = config.Bind("a", "c", true);
+        Plugin.WeighPartsInPlace = config.Bind("a", "i", true);
+        Plugin.LogBalance = config.Bind("a", "j", true);
         FakeUnity();
         Plugin.Apply(new Harmony("check.fixes"), log);
         That(Warnings.Count == 0, "every patch finds its method and fields");
@@ -100,6 +102,7 @@ internal static class Check
         CheckJoints();
         CheckJ20();
         CheckLights();
+        CheckWeights();
 
         That(!InteriorOnAfterStart(), "F-35A seen from outside: interior off, so the nose gear and canopy show");
         Plugin.WholeF35Outside.Value = false;
@@ -167,6 +170,32 @@ internal static class Check
         That(lights.All(l => Positions[l] == ShipLights.Places[l.name] + HullAt) && !Positions.ContainsKey(other),
             "Charles de Gaulle: the four lights, and nothing else, move to their places on the hull");
     }
+
+    private static void CheckWeights()
+    {
+        That(Math.Abs(WheelBalance.MainWheels(new[] { 4.4f, -0.7f, -0.8f }) + 0.75f) < 1e-4f, "main wheels: the mean of the rear pair, without the nose wheel");
+        That(Math.Abs(WheelBalance.Centre(new[] { At(1f, 0f), At(3f, 4f) }) - 3f) < 1e-4f, "centre of weight: heavier parts count for more");
+
+        // The MiG-21K's parts with their weights and full tanks in kg, from the mod's own file. The other parts have
+        // origins of their own.
+        var parts = new Dictionary<string, float[]>
+        {
+            [PartWeights.Mig21Body] = new[] { 1100f, 800f }, ["cone"] = new[] { 50f, 0f }, ["Fuselage_cover_nose"] = new[] { 300f, 0f }, ["Cockpit"] = new[] { 500f, 500f },
+            ["Fuselage_cover_middle"] = new[] { 100f, 0f }, ["Fuselage_cover_tail"] = new[] { 350f, 0f }, ["Tail_panel"] = new[] { 80f, 0f },
+            ["Belly_ducts_R"] = new[] { 150f, 0f }, ["Belly_ducts_L"] = new[] { 150f, 0f }, ["Right_wing_panel_inner"] = new[] { 150f, 600f },
+            ["Left_wing_panel_inner"] = new[] { 150f, 600f }, ["Right_wing_panel_outer"] = new[] { 100f, 300f }, ["Left_wing_panel_outer"] = new[] { 100f, 300f },
+            ["Right_gunpod"] = new[] { 150f, 0f }, ["Left_gunpod"] = new[] { 150f, 0f },
+        };
+        var others = new[] { At(200f, -2.57f), At(200f, -2.62f), At(150f, -2.88f), At(150f, -2.92f), At(25f, -5.51f), At(120f, -7.08f), At(75f, -7.43f), At(75f, -7.47f) };
+        That(parts.Keys.OrderBy(k => k).SequenceEqual(PartWeights.Mig21Centres.Keys.OrderBy(k => k)), "MiG-21K: every misplaced part has a centre");
+        float main = WheelBalance.MainWheels(new[] { 4.37f, -0.70f, -0.80f });
+        Func<bool, float, float> ahead = (moved, fuel) => WheelBalance.Centre(others.Concat(
+            parts.Select(p => At(p.Value[0] + p.Value[1] * fuel, moved ? PartWeights.Mig21Centres[p.Key].z : 0f)))) - main;
+        That(ahead(false, 0f) < -0.1f, "MiG-21K as its author made it: empty, it sits on its tail");
+        That(ahead(true, 0f) > 0.15f && ahead(true, 1f) > 0.4f, "MiG-21K with its weights in place: the nose wheel stays down, empty or full");
+    }
+
+    private static WheelBalance.Weight At(float mass, float at) { return new WheelBalance.Weight(mass, at); }
 
     private static Transform NewPart(string name)
     {

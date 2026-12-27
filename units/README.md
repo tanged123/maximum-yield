@@ -64,6 +64,7 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 | `borrowed_skins` | `true` if it still has the Workshop tag of the aircraft it was made from |
 | `skin_names` | Other names that player-made skins for it go by |
 | `in_guide` | `false` to leave it out of the public guide |
+| `in_missions` | `false` if no mission may give it out, for example because its mod isn't installed yet |
 
 Where it may fly from ([Airfield Limits](../src/airfield-limits/README.md)):
 
@@ -89,6 +90,8 @@ FS-20 has 0.001, the FS-12 0.08, the A-19 0.6, the C-75 20, and helicopters 0.02
 | `rename` | `true` if the mod calls it something else |
 | `price` | A price we changed, as for aircraft. For a vehicle it also sets what a kill pays and how much the AI wants the target. |
 | `armour` | Ships only: the hull armour we gave it, as `"pierce/blast/tier/toughness"` |
+| `height` | How far its origin is above the water or ground, in metres. A mission can only place units that have it. |
+| `building` | Vehicles only: `true` if the game counts it as a building |
 | `why`, `note` | For the guide: why we changed a number, and something to know about it |
 
 ## Add a field

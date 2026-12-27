@@ -61,6 +61,10 @@ def metres(value):
     return None if not isinstance(value, bool) and isinstance(value, (int, float)) and value >= 0 else "must be a length in metres"
 
 
+def height(value):
+    return None if not isinstance(value, bool) and isinstance(value, (int, float)) else "must be a height in metres"
+
+
 def ace_tier(value):
     return None if not isinstance(value, bool) and value in (0, 1, 2, 3) else "must be 1, 2 or 3, or 0 for no aces in it"
 
@@ -137,7 +141,7 @@ AIRCRAFT = {
     "ace_tier": ace_tier, "takeoff_music": text, "no_own_music": flag,
     "from_ships": yes_or_no, "tail_hook": yes_or_no, "hook_misleads": flag, "lands_vertically": flag,
     "span": metres, "takeoff": metres, "hangars": some_of(HANGARS), "large_hangar_only": flag,
-    "why": text, "note": text, "drones": text, "in_guide": no,
+    "why": text, "note": text, "drones": text, "in_guide": no, "in_missions": no,
 }
 # What a record can't do without, by its kind. None is an ordinary aircraft, which players find in the hangar.
 AIRCRAFT_NEEDS = {
@@ -149,9 +153,9 @@ AIRCRAFT_NEEDS = {
 
 
 SHIP = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "symbol": one_of(SYMBOLS),
-        "price": changed, "armour": armour, "why": text, "note": text}
+        "price": changed, "armour": armour, "height": height, "why": text, "note": text}
 VEHICLE = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(VEHICLE_CLASSES), "symbol": one_of(SYMBOLS),
-           "price": changed, "why": text, "note": text}
+           "price": changed, "height": height, "building": flag, "why": text, "note": text}
 NEEDS = {None: {"name", "mod", "class", "symbol"}}
 
 # The files in units/: what a record may hold, and what it needs.

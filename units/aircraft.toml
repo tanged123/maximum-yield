@@ -1575,6 +1575,7 @@ rank = { ours = 7, author = 6 }
 why = "The game's joke aircraft sits above everything, so it needs the top rank. It keeps the game's own price."
 ace_tier = 0
 from_ships = false
+in_missions = false
 
 [CFA44_Nosferatu]
 name = "CFA-44 Nosferatu"
@@ -1778,6 +1779,7 @@ from_ships = false
 span = 14.3
 takeoff = 0
 hangars = ["Medium"]
+in_missions = false
 
 # ---- Not in any hangar
 

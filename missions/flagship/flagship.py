@@ -21,7 +21,6 @@ UNITS = ("aircraft", "vehicles", "ships", "buildings", "scenery", "containers")
 
 # Heights of units that parts.py doesn't list. The Aerial Fleet flies, so its number is a real altitude.
 HEIGHTS = LAND["vehicles"] | LAND["buildings"] | {
-    "HLT-M": 0.9, "Truck2-M": 1.3, "HLT-MART": 0.9, "Truck2-MLRS": 1.3, "SPAAG2": 1.3, "6x6_1_AA": 1.4,
     "JP_STRATEGIC_LASER_300M": 0.0,  # its foundation reaches below the ground
     # The pad stands where the middle of the rocket goes. On a map without a launch complex the rocket stands on the
     # ground, and its foot is 61.6 m below its middle (measured on the game's own model).

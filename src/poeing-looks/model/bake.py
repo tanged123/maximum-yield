@@ -51,7 +51,8 @@ def centre(n, v):
     return v[:, :2] * [1, 1]
 
 
-def bake(k, N, data=None):
+def bake(k, N, data=None, panels=None):
+    """panels: a pattern for the sections that count before all others. The last result marks the edges of these."""
     data = data or pickle.load(open(f'{WORK}/{k}.pkl', 'rb'))
     names = [n for n in data if not OUT.search(n) and len(data[n][1])]
     names.sort(key=lambda n: bool(re.search(r'R\d?$', n)))  # the left side first where both share a place
@@ -68,14 +69,29 @@ def bake(k, N, data=None):
         for i, uv, v, t, out in jobs:
             q = t[out == outer]
             fill(uv, v[:, :3], v[:, 3:6], q, np.full(len(q), i), N, pos, nor, own, far, outer and bool(HULL.match(names[i])))
-    return names, pos, nor, own
+    rim = np.zeros((N, N), bool)
+    if panels:
+        far[:] = -1
+        on = np.zeros((N, N), 'i4')
+        for i, uv, v, t, out in jobs:
+            if panels.match(names[i]):
+                faces = t[v[:, 4][t].mean(1) < 0.1]  # not their inner sides
+                fill(uv, v[:, :3], v[:, 3:6], faces, np.full(len(faces), i), N, pos, nor, own, far, False)
+        on[own < 65535] = 1
+        is_panel = np.array([bool(panels.match(n)) for n in names] + [False] * (65536 - len(names)))
+        on[is_panel[own]] = 2 + own[is_panel[own]]
+        for axis in (0, 1):
+            for step in (1, -1):
+                other = np.roll(on, step, axis)
+                rim |= (on > 1) & (other > 0) & (other != on)
+    return names, pos, nor, own, rim
 
 
 if __name__ == '__main__':
     from PIL import Image
 
     k = sys.argv[1]
-    names, pos, nor, own = bake(k, 2048)
+    names, pos, nor, own, _ = bake(k, 2048)
     c = np.random.default_rng(1).integers(60, 255, (65536, 3)).astype('u1')
     c[65535] = 0
     Image.fromarray(c[own]).resize((1000, 1000)).save(f'{WORK}/own_{k}.jpg')

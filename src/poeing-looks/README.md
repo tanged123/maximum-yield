@@ -6,14 +6,16 @@ Rounder models and new paint for the E-9 Blackout, P-5 Mako and YAL-1 of [Poeing
 | Aircraft | Paint | Shape |
 | --- | --- | --- |
 | E-9 | Two greys, with the mod's markings | Engines, coarse edges |
-| P-5 | White over sea grey, and a wavy navy camouflage; 150 instead of 75 dots a metre | Engines, coarse edges, and the left wing's spoilers, which face down in the mod and can't be seen from above, and the walls of its wheel wells |
-| YAL-1 | White over grey with a navy and gold line and a warning ring; 118 instead of 50 to 85 dots a metre | Engines, coarse edges, dents in the hull |
+| P-5 | White over sea grey, and a wavy navy camouflage; 150 instead of 75 dots a metre | Engines, coarse edges, and the left wing's spoilers, which face down in the mod and can't be seen from above, the walls of its wheel wells, and holes at the left wing root |
+| YAL-1 | White over grey with a navy and gold line and a warning ring; 118 instead of 50 to 85 dots a metre | Engines, coarse edges, dents in the hull, and holes beside two fairings under the wing |
 
 The E-9's radome and jammers can also be taken off in the hangar (`Loadouts.cs`). The mod puts them back each time it fits the
 aircraft. The radome's two legs were part of the hull and now belong to the radome's hub (`model/radome.py`), so they go with it.
 This works with the switch below off too, but the mod's own legs then stay on the hull.
 
-All three get panel lines and rivets in relief, bare metal edges and engine lips, and wear that follows the airflow.
+All three get panel lines and rivets in relief, bare metal edges and engine lips, and wear that follows the airflow. The gear's
+doors and panels are painted where they are with the gear up, so lines and stains run through them. The E-9's right doors share the
+left ones' paint, so its stains are the same on both sides.
 
 ## How it works
 
@@ -27,6 +29,9 @@ aircraft changes completely or not at all. If a file is missing or a new version
 says so and the mod's own looks stay.
 
 In `BepInEx/config/tanged123.poeinglooks.cfg`, each aircraft has a switch. It takes effect at the next start.
+
+Other paints for these aircraft, such as those in `../livery-pack`, follow the places on the sheet. Version 1.1.2 moved the P-5's,
+so paints made for an older version don't fit it.
 
 ## Build and check
 
@@ -52,10 +57,11 @@ model/make.sh <PoeingPack.dll> <work folder> <plugin folder>
 | --- | --- |
 | `extract.py` | Takes the models and pictures out of the DLL |
 | `geo.py`, `refine.py`, `smooth_yal.py` | Round the shapes and take out the dents |
+| `mend.py` | Turns around faces that the mod has inside out, which showed as holes |
 | `atlas.py` | Gives the P-5 and YAL-1 new places on their sheets |
 | `prep.py`, `bake.py` | Find where on the aircraft each point of the sheet lies |
 | `paint.py` | Paints in metres on the aircraft, so lines run on from part to part |
-| `covers.py` | Paints the panels at the P-5's wheels like the skin beside them |
+| `covers.py` | Gives the gear's doors and panels the skin's places on the sheet, where they are with the gear up |
 | `radome.py` | Moves the legs of the E-9's radome from the hull to the hub |
 | `export.py` | Writes the plugin's files |
 | `render.py`, `scene.py` | Draw the aircraft with Blender's `bpy`, to judge a change without the game |

@@ -30,7 +30,8 @@ P5 = dict(
     cowl=r'^(engine|intake)_[LR]$',
     pylon=r'^nacelle_[LR]$',
     axes=[(4.95, -1.8)],
-    wing_from=2.6,
+    wing_from=1.85,  # the hull's section holds the wing roots; faces further out than this,
+    wing_tilt=0.6,  # that look this much up or down, are part of the wing
     fin_top=1.75,
     sweep=(0.47, 0.62, 0.75),
     hold=None,
@@ -48,6 +49,7 @@ YAL = dict(
     pylon=r'^pylon(Inner|Outer)_[LR]$',
     axes=[(11.7, -3.45), (20.7, -2.5)],
     wing_from=3.4,
+    wing_tilt=0.35,
     fin_top=3.6,
     sweep=(0.62, 0.72, 0.95),
     hold=(4080, 6500, 5700, 6740),
@@ -88,7 +90,7 @@ def cls(c, name, p, n):
 
     all_ = np.ones(k, bool)
     if re.match(c['hull'], b):
-        far = (np.abs(m[:, 0]) > c['wing_from']) & (np.abs(n[:, 1]) > 0.35)
+        far = (np.abs(m[:, 0]) > c['wing_from']) & (np.abs(n[:, 1]) > c['wing_tilt'])
         up = (m[:, 1] > c['fin_top']) & (np.abs(n[:, 0]) > 0.6) & (m[:, 2] < -12) & (np.abs(m[:, 0]) < 0.9)
         hull(all_)
         wing(far, 'wing', c['sweep'][0])
@@ -312,6 +314,12 @@ if __name__ == '__main__':
     k = sys.argv[1]
     d = pickle.load(open(f'{WORK}/{k}.pkl', 'rb'))
     a, ex, info = build(P5 if k == 'p5' else YAL, d, load('neptune-gear.bin') if k == 'p5' else {})
+    from covers import places
+
+    if k == 'p5':
+        ex = places(k, ex, info['charts'])
+    else:
+        a = places(k, a, info['charts'])
     print(sum(len(x[0]) for x in d.values()), '->', sum(len(x[0]) for x in a.values()))
     pickle.dump((a, ex, info), open(f'{WORK}/{k}_atlas.pkl', 'wb'))
     print(info['charts'], info['deck'] and info['deck']['size'])

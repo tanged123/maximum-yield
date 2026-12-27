@@ -11,6 +11,7 @@ from load import WORK
 from multiprocessing import Pool
 from scipy import ndimage as nd
 from PIL import Image, ImageDraw, ImageFont
+from covers import PANEL
 from prep import K, load_plane
 
 Image.MAX_IMAGE_PIXELS = None
@@ -146,6 +147,11 @@ P = {
         ns=0.013,
     ),
 }
+
+
+WING_ROOT = {'e9': 2.1, 'p5': 1.85, 'yal': 2.9}  # where the hull ends and the underside of the wing begins
+# half length along the aircraft and centre of the main gear, and how far out it reaches: no round plates there
+GEAR = {'e9': (1.2, -1.0, 6.5), 'p5': (1.0, -2.45, 4.4), 'yal': (2.0, 2.97, 6.2)}
 
 
 def cz(k):
@@ -392,9 +398,13 @@ def one(job):
     kd = D['kinds'][own]
     if k == 'e9':  # the radome's legs belong to the hull's section, but aren't a tube
         kd = np.where((kd == I('hull')) & (p[:, 1] > 2.32) & (np.abs(p[:, 2] + 5.5) < 4), I('strut'), kd)
-        # the doors that are closed in flight are part of the hull's skin
-        closed = [i for i, name in enumerate(D['names']) if str(name).startswith(('leafBase', 'leafTip', 'noseLong'))]
-        kd = np.where(np.isin(own, closed), I('hull'), kd)
+    panel = np.zeros(len(p), bool)
+    if k in PANEL:  # the gear's doors are part of the skin they close, and the P-5's hull runs a little way out under the wing
+        panel = np.isin(own, [i for i, name in enumerate(D['names']) if PANEL[k].match(str(name))])
+        out = (np.abs(p[:, 0]) > WING_ROOT[k]) & (np.abs(nn[:, 1]) > 0.6)
+        kd = np.where(panel, np.where(out, I('wing'), I('hull')), kd)
+        if k == 'p5':
+            kd = np.where((kd == I('hull')) & out & (p[:, 2] > -5) & (p[:, 2] < 5), I('wing'), kd)
     if own_:
         kd = own_.sections(p, kd, I)
     x, y, z = p.T
@@ -460,6 +470,11 @@ def one(job):
         riv = np.maximum(riv, 0.8 * dot(span, np.abs(dc) - 0.045, r0) * foil)
     # access plates under the wing
     under = wing & (ny < 0)
+    if k in GEAR:
+        half_length, middle, reach = GEAR[k]
+        plate_x = np.round((ax - 0.4 - rib / 2) / rib) * rib + 0.4 + rib / 2  # centre of the plate that is nearest
+        plate_z = IP('LE', plate_x) - 0.42 * (IP('LE', plate_x) - IP('TE', plate_x)) - 0.35
+        under &= (np.abs(plate_z - middle) > half_length) | (plate_x > reach)
     dd = np.abs(np.hypot(rep(ax - 0.4 - rib / 2, rib), ((ch - 0.42) * np.maximum(le - te, 0.3) - 0.35) * 0.72) - 0.16)
     seam = np.maximum(seam, 0.8 * line(dd, 0.012, soft) * under)
     riv = np.maximum(
@@ -479,7 +494,7 @@ def one(job):
         sd = rg.choice([-1, 1])
         w0, h0 = rg.choice([0.3, 0.45, 0.65]), rg.choice([0.22, 0.32, 0.45])
         b = box(z, arc, zc, a0, w0, h0, 0.05)
-        m = hs & (s == sd)
+        m = hs & ((s == sd) | (k == 'e9'))
         seam = np.maximum(seam, 0.75 * line(b, 0.012, soft) * m)
         riv = np.where(m & (b < 0.02), 0, riv)
         riv = np.maximum(riv, 0.8 * (np.abs(b + 0.03) < r0) * (rep(z + arc, 0.07) < r0 * 1.2) * m)
@@ -494,16 +509,20 @@ def one(job):
     en = np.maximum(en, line((np.pi - np.abs(ea)) * er, 0.016, soft) * (cf > 0.075))
     en = np.maximum(en, 0.7 * line(rep(ea, np.pi / 3) * er, 0.011, soft) * (cf > 0.36))
     seam = np.maximum(seam, en * cw)
+    if k == 'yal':  # its doors lie on the skin without a gap, so the gap is painted
+        seam = np.maximum(seam, D['rim'][sl])
     H += -0.0045 * seam + 0.0011 * riv
     # ------ colours
     old = D['old'][sl].astype('f4') / 255 if 'old' in D else None
     skin = hull | foil | cowl | pyl | door | G('strut')
-    n1 = noise(x / 1.1, y / 1.1, z / 1.1, 1)
-    n2 = noise(x / 0.21, y / 0.21, z / 0.21, 2)
-    streak = noise(z * 0.28, arc * 7.0, s * 3, 3)
-    wst = noise(ax * 6.0, z * 0.35, s * 2 + 3, 4)
-    panel = np.searchsorted(np.sort(cfg['big']), z) * 7 + np.searchsorted(np.sort(cfg['lap']), arc) + (s > 0) * 400
-    pw = np.floor((span - 0.4) / rib + 0.5) * 5 + np.searchsorted([0.14, 0.42, 0.70], ch) + (ny > 0) * 300 + (s > 0) * 600 + kd * 31
+    # the E-9's right gear doors share the left ones' place on the sheet, so its dirt is the same on both sides
+    X, S = (ax, np.ones_like(s)) if k == 'e9' else (x, s)
+    n1 = noise(X / 1.1, y / 1.1, z / 1.1, 1)
+    n2 = noise(X / 0.21, y / 0.21, z / 0.21, 2)
+    streak = noise(z * 0.28, arc * 7.0, S * 3, 3)
+    wst = noise(ax * 6.0, z * 0.35, S * 2 + 3, 4)
+    panel = np.searchsorted(np.sort(cfg['big']), z) * 7 + np.searchsorted(np.sort(cfg['lap']), arc) + (S > 0) * 400
+    pw = np.floor((span - 0.4) / rib + 0.5) * 5 + np.searchsorted([0.14, 0.42, 0.70], ch) + (ny > 0) * 300 + (S > 0) * 600 + kd * 31
     tint = np.random.default_rng(3).normal(0, 1, 5000)[(np.where(foil, pw, panel)).astype(int) % 5000].clip(-1.6, 1.6) * (foil | hull)
     grime = np.array([0.17, 0.155, 0.135], 'f4')
     res = {}
@@ -522,6 +541,7 @@ def one(job):
             r = old / np.array([166, 172, 177], 'f4') * 255
             lum = r.mean(1)
             sat = np.ptp(old, axis=1)
+            lum, sat = np.where(panel, D['plain'], lum), np.where(panel, 0, sat)  # the old doors were a shade darker
             plain = (lum > 0.62) & (sat < 0.12)
             keep = np.where(plain, 1, 0)
             col *= np.clip(lum, 0.55, 1.12)[:, None]
@@ -551,9 +571,9 @@ def one(job):
         )
         put(col, rgb('2a2724'), 0.4 * dirt * pyl * step(0.35, 1.1, cf) + 0.28 * cw * step(0.55, 1.0, cf))
         if wild:  # after heavy damage: scorched and scraped
-            w = step(0.46, 0.80, noise(x / 0.55, y / 0.55, z / 0.55, 11) * 0.65 + noise(x / 0.13, y / 0.13, z / 0.13, 12) * 0.35)
+            w = step(0.46, 0.80, noise(X / 0.55, y / 0.55, z / 0.55, 11) * 0.65 + noise(X / 0.13, y / 0.13, z / 0.13, 12) * 0.35)
             put(col, rgb('1d1b1a'), w * 0.88 * skin)
-            w2 = step(0.72, 0.80, noise(x / 0.3, y / 0.3, z / 0.3, 13) * 0.6 + n2 * 0.4)
+            w2 = step(0.72, 0.80, noise(X / 0.3, y / 0.3, z / 0.3, 13) * 0.6 + n2 * 0.4)
             put(col, rgb('8f9496'), w2 * 0.8 * skin)
         if k == 'p5':
             put(col, rgb('24272a'), hull & (z < -19.9) & (np.hypot(x, y - 0.6) < 0.16))  # exhaust in the tail
@@ -616,6 +636,11 @@ def main(k, only=None):
     N = int(D['N'])
     info = load_plane(k)[2]
     D['old'], base = oldpixels(k, D, info, N)
+    if k == 'e9':  # how light the old paint is on the plain skin under the hull and wing
+        a = D['old'][:: 97].astype('f4')
+        i = (np.abs(D['p'][::97, 2]) < 4) & (D['n'][::97, 1] < -60)
+        D['plain'] = float(np.median((a[i] / [166, 172, 177]).mean(1)))
+        print('old paint under the plane', round(D['plain'], 3))
     _D = D
     n = len(D['r'])
     styles = {'e9': ['std', 'wear'], 'p5': ['std', 'naval', 'wear', 'wearnaval'], 'yal': ['std', 'wear'], 'b52': list(kit('b52').DIRT) if k == 'b52' else []}[k]

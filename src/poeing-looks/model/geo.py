@@ -6,11 +6,14 @@ from load import WORK
 from load import load
 from refine import refine
 from load import PL
+from mend import turn_around
 
 SKIP = re.compile(r'flightdeck|\$deck|\$column|wheelGrip|hrottle|pedal|Handle|Lever|CDU|navlens|\$liner|\$inside|structure|wingframe')
 if __name__ == '__main__':
     k = sys.argv[1]
     d = load(PL[k]['bin'])
+    if k != 'e9':
+        d = turn_around(k, d)
     if k == 'yal':
         from smooth_yal import dedent
 

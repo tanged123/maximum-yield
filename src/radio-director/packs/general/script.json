@@ -1,0 +1,708 @@
+{
+  "cast": {
+    "a": {"name": "Allied pilot", "voices": ["a1", "a2", "a3", "a4"]},
+    "a2": {"name": "Allied pilot", "voices": ["a1", "a2", "a3", "a4"]},
+    "cc": {"name": "Central Command"},
+    "e": {"name": "Enemy pilot", "enemy": true, "voices": ["e1", "e2", "e3", "e4"]},
+    "e2": {"name": "Enemy pilot", "enemy": true, "voices": ["e1", "e2", "e3", "e4"]},
+    "g": {"name": "Ground crew", "voices": ["g1", "g2", "g3"]},
+    "g2": {"name": "Ground crew", "voices": ["g1", "g2", "g3"]},
+    "s": {"name": "Ship", "voices": ["s1", "s2"]},
+    "s2": {"name": "Ship", "voices": ["s1", "s2"]}
+  },
+  "lines": {
+    "aces.arrive-3610ad21": {"by": "a", "say": "Those markings. That's no line squadron.", "feel": "calm"},
+    "aces.arrive-ab9d5012": {"by": "a", "say": "I know that emblem. Oh, I do not like this.", "feel": "calm"},
+    "aces.arrive-f5d78fc1": {"by": "a", "say": "Aces. Real ones. Everybody stay close to somebody.", "feel": "calm"},
+    "aces.arrive-7631b714": {"by": "a", "say": "New contacts, and they are flying way too clean.", "feel": "calm"},
+    "aces.arrive-17afa9a3": {"by": "a", "say": "Somebody tell me those aren't who I think they are.", "feel": "calm"},
+    "aces.arrive-c1a45e02": {"by": "a", "say": "They sent the good ones. I guess we've got their attention.", "feel": "calm"},
+    "aces.arrive-12c75f71": {"by": "a", "say": "Those are aces. Do not try to be a hero.", "feel": "calm"},
+    "aces.arrive-65248afc": {"by": "a", "say": "Look at that formation. Not a wing out of place.", "feel": "calm"},
+    "aces.arrive-267ab57b": {"by": "a", "say": "Are those aces?", "feel": "calm"},
+    "aces.arrive-7c1b6b89": {"by": "a2", "say": "Yeah. Don't stare. Fly.", "feel": "calm"},
+    "aces.arrive-d9e4f18d": {"by": "a", "say": "How many of them?", "feel": "calm"},
+    "aces.arrive-21ef91b2": {"by": "a2", "say": "Enough. Stay on my wing.", "feel": "calm"},
+    "aces.arrive-4c44355c": {"by": "g", "say": "Fast movers overhead, and they're not ours. Heads down.", "feel": "calm"},
+    "aces.arrive-b0f54225": {"by": "g", "say": "Sky just got a lot louder. Whoever's up there, good luck.", "feel": "calm"},
+    "aces.arrive-3773a037": {"by": "s", "say": "Bridge, new air contacts. They fly like they own the place.", "feel": "calm"},
+    "aces.arrive-6610fc81": {"by": "s", "say": "Track those newcomers closely. That is an ace squadron.", "feel": "calm"},
+    "aces.kill-15ce4ba9": {"by": "a", "say": "They got him! He never even turned!", "feel": "shock"},
+    "aces.kill-5bd4e542": {"by": "a", "say": "One pass! They took him in one pass!", "feel": "shock"},
+    "aces.kill-db5068a6": {"by": "a", "say": "I couldn't even see where it came from!", "feel": "shock"},
+    "aces.kill-3a12ab10": {"by": "a", "say": "We can't touch these guys!", "feel": "shock"},
+    "aces.kill-eb03a97b": {"by": "a", "say": "That was our lead! They just took our lead!", "feel": "shock"},
+    "aces.kill-4bdcae69": {"by": "a", "say": "Stay away from the ace, stay away from him!", "feel": "combat"},
+    "aces.kill-e8bf5840": {"by": "a", "say": "He's picking us off one at a time! Stick together!", "feel": "combat"},
+    "aces.kill-1e618ade": {"by": "a", "say": "Do not go one on one with them! Somebody cover me!", "feel": "combat"},
+    "aces.down-2a748330": {"by": "a", "say": "Splash one ace! They do bleed!", "feel": "combat"},
+    "aces.down-d6654d14": {"by": "a", "say": "Did you see that? They got an ace! They actually got one!", "feel": "combat"},
+    "aces.down-17e4de07": {"by": "a", "say": "One of the aces is going down! Keep on them!", "feel": "combat"},
+    "aces.down-7c024be7": {"by": "a", "say": "That's one! They're not ghosts, people, they're just pilots!", "feel": "combat"},
+    "aces.down-1f6ac102": {"by": "a", "say": "Ace down, ace down! I am buying somebody a drink!", "feel": "combat"},
+    "aces.down-c637ef98": {"by": "g", "say": "Big one just came down past the ridge. That was one of theirs.", "feel": "calm"},
+    "aces.down-6f37224f": {"by": "g", "say": "Hey, was that one of their aces? Outstanding.", "feel": "calm"},
+    "aces.defeated-a13ef463": {"by": "a", "say": "That's all of them. That's the whole squadron.", "feel": "calm"},
+    "aces.defeated-ec8aa005": {"by": "a", "say": "They're gone. I don't believe it. They're all gone.", "feel": "calm"},
+    "aces.defeated-58b6aac2": {"by": "a", "say": "Nobody's ever going to believe we were here for this.", "feel": "calm"},
+    "aces.defeated-889359cf": {"by": "a", "say": "Aces are out of the sky. Breathe, everybody.", "feel": "calm"},
+    "aces.defeated-54c88047": {"by": "a", "say": "Tell me somebody recorded that.", "feel": "calm"},
+    "aces.defeated-ec5e3fd4": {"by": "a2", "say": "I was a little busy staying alive.", "feel": "calm"},
+    "aces.defeated-473d83a0": {"by": "a", "say": "We just beat an ace squadron.", "feel": "calm"},
+    "aces.defeated-198bd7e7": {"by": "a2", "say": "We? I saw one aircraft do that.", "feel": "calm"},
+    "aces.defeated-8560a7e7": {"by": "g", "say": "It's gone quiet up there. I think our side won.", "feel": "calm"},
+    "aces.left-a3d8c146": {"by": "a", "say": "They're turning away. They're actually leaving.", "feel": "calm"},
+    "aces.left-4c98b062": {"by": "a", "say": "Aces are leaving. Let them. Count who's still here.", "feel": "calm"},
+    "player.streak3-09f274bd": {"by": "a", "say": "That's three. Who's flying that thing?", "feel": "calm"},
+    "player.streak3-dcb15a86": {"by": "a", "say": "Remind me to stay on your good side.", "feel": "calm"},
+    "player.streak3-8c3f879d": {"by": "a", "say": "Somebody's having a good day.", "feel": "calm"},
+    "player.streak3-34dec8f9": {"by": "a", "say": "Three already? Leave some for the rest of us.", "feel": "calm"},
+    "player.streak3-730f30ad": {"by": "a", "say": "You make it look easy. It is not easy.", "feel": "calm"},
+    "player.streak3-68d58e73": {"by": "a", "say": "Did you see that?", "feel": "calm"},
+    "player.streak3-2970ac33": {"by": "a2", "say": "I saw it. I'm not sure I believe it.", "feel": "calm"},
+    "player.streak6-d5b7a464": {"by": "a", "say": "I've stopped counting. Has anyone been counting?", "feel": "calm"},
+    "player.streak6-6b609735": {"by": "a", "say": "That's not luck any more. That's something else.", "feel": "calm"},
+    "player.streak6-cfa8a2c9": {"by": "a", "say": "I've flown with good pilots. I have never flown with that.", "feel": "calm"},
+    "player.streak6-ab572d61": {"by": "a", "say": "Whoever's paying you, it's not enough.", "feel": "calm"},
+    "player.streak6-a1512060": {"by": "a", "say": "Everybody form up on that one. I mean it.", "feel": "calm"},
+    "player.streak6-410307d6": {"by": "a", "say": "That's six.", "feel": "calm"},
+    "player.streak6-078391f9": {"by": "a2", "say": "Six? In one sortie?", "feel": "calm"},
+    "player.streak6-e1a7b2e6": {"by": "a", "say": "Just stay behind that one and we all go home.", "feel": "calm"},
+    "player.streak6-959e7f4c": {"by": "a2", "say": "Already there.", "feel": "calm"},
+    "player.streak10-547359c3": {"by": "a", "say": "Ten! That's ten! What are we even here for?", "feel": "combat"},
+    "player.streak10-1f51c82c": {"by": "a", "say": "They're running! They're running from one aircraft!", "feel": "combat"},
+    "player.streak10-18063239": {"by": "a", "say": "An ace. We have got ourselves an ace!", "feel": "combat"},
+    "player.streak10-739c844d": {"by": "a", "say": "That's one pilot! That is one pilot doing that!", "feel": "combat"},
+    "player.streak10-c8c7e6be": {"by": "g", "say": "We can see it from down here. Whole company's cheering.", "feel": "calm"},
+    "player.streak10-4909f12e": {"by": "g", "say": "Whoever that is up there, the guys want to name a tank after you.", "feel": "calm"},
+    "player.streak10-969d9321": {"by": "s", "say": "My compliments to that pilot. The whole bridge is watching.", "feel": "calm"},
+    "player.streak10-415c7795": {"by": "cc", "say": "All flights, that is our ace at work. Follow that example.", "feel": "calm"},
+    "player.streak10-77a9b0f6": {"by": "cc", "say": "Command to our lead aircraft. We have seen the numbers. We are checking them twice.", "feel": "calm"},
+    "player.streak10-7b9c6abe": {"by": "cc", "say": "Whatever you are doing up there, do not stop.", "feel": "calm"},
+    "player.ace-59c63e80": {"by": "a", "say": "You shot down an ace. You know that, right? That was an ace.", "feel": "calm"},
+    "player.ace-21789fd1": {"by": "a", "say": "That was you? You got the ace?", "feel": "calm"},
+    "player.ace-bdb06c15": {"by": "a", "say": "Put that one on the side of your jet. Paint it big.", "feel": "calm"},
+    "player.ace-797b677b": {"by": "cc", "say": "Confirmed. That was an ace. Outstanding work.", "feel": "calm"},
+    "player.ship-9e43c7e6": {"by": "s", "say": "Enemy ship is going down. Fine shooting, whoever that was.", "feel": "calm"},
+    "player.ship-1e9498c6": {"by": "s", "say": "She's breaking up. That one won't trouble us again.", "feel": "calm"},
+    "player.ship-8322a177": {"by": "s", "say": "That is a warship you just sank. Splendid work.", "feel": "calm"},
+    "player.ship-fb77e905": {"by": "a", "say": "You sank it. You actually sank it.", "feel": "calm"},
+    "player.ship-0ad0260b": {"by": "a", "say": "Scratch one ship. That's a big splash.", "feel": "calm"},
+    "player.saved-8fe3ae1d": {"by": "a", "say": "He was right on me! Thank you, thank you!", "feel": "combat"},
+    "player.saved-1e2d2225": {"by": "a", "say": "He's off me! I owe you one!", "feel": "combat"},
+    "player.saved-30878169": {"by": "a", "say": "Clear! I'm clear! That was too close!", "feel": "combat"},
+    "player.saved-fbce92c9": {"by": "a", "say": "You just saved my life! I'm not joking!", "feel": "combat"},
+    "player.saved-047888f0": {"by": "a", "say": "You got him! I thought I was done!", "feel": "combat"},
+    "player.saved-ac93563d": {"by": "a", "say": "That one was lined up on me. I won't forget it.", "feel": "calm"},
+    "player.saved-9c77c3bc": {"by": "a", "say": "Okay. Okay, I'm all right. Thanks for that.", "feel": "calm"},
+    "player.saved-218b32ca": {"by": "g", "say": "That armour was about to roll right over us. Thank you.", "feel": "calm"},
+    "player.saved-6abba04d": {"by": "g", "say": "You just made a lot of friends down here.", "feel": "calm"},
+    "player.saved-0f62747d": {"by": "g", "say": "Nice hit. We felt that one in our boots.", "feel": "calm"},
+    "player.saved-484f666d": {"by": "g", "say": "Direct hit. We're still here because of you.", "feel": "calm"},
+    "player.saved-9d7c2ae6": {"by": "g", "say": "Whoever's up there, we love you. Do it again.", "feel": "calm"},
+    "player.saved-6d4c83cd": {"by": "g", "say": "Yes! Right on top of them! Keep it coming!", "feel": "combat"},
+    "player.saved-cca3fbfc": {"by": "g", "say": "They're burning! Go, go, move up while they're down!", "feel": "combat"},
+    "player.saved-7edae388": {"by": "s", "say": "Threat is gone. The ship thanks you.", "feel": "calm"},
+    "player.saved-d85d4569": {"by": "s", "say": "Our guns were pointing the wrong way. You have our gratitude.", "feel": "calm"},
+    "player.down-bc4bc98a": {"by": "a", "say": "No! No, no, we just lost our best!", "feel": "shock"},
+    "player.down-900bfc05": {"by": "a", "say": "They got them! Did anyone see a chute?", "feel": "shock"},
+    "player.down-963ec716": {"by": "a", "say": "Our ace is down! Our ace is down!", "feel": "shock"},
+    "player.down-f371b403": {"by": "a", "say": "Get back up here soon. It's lonely without you.", "feel": "calm"},
+    "player.down-26c2a09e": {"by": "a", "say": "Come back in something fresh. We'll hold.", "feel": "calm"},
+    "player.down-0aae1d55": {"by": "g", "say": "Was that ours? Oh no. That was ours.", "feel": "calm"},
+    "player.back-dd8fba58": {"by": "a", "say": "There you are. I was starting to worry.", "feel": "calm"},
+    "player.back-9246ae47": {"by": "a", "say": "Look who's back. Now it's a fair fight.", "feel": "calm"},
+    "player.back-124b4e4c": {"by": "a", "say": "Good to see that jet again. Let's finish this.", "feel": "calm"},
+    "player.back-9d8f87dd": {"by": "a", "say": "You bring a new one? Try not to scratch it.", "feel": "calm"},
+    "player.fuel-5d3d509d": {"by": "a", "say": "You've been up a long while. Check your fuel.", "feel": "calm"},
+    "player.fuel-cd64f964": {"by": "a", "say": "You're running on fumes. Go home, we've got this.", "feel": "calm"},
+    "player.fuel-176023ff": {"by": "a", "say": "Tank's almost dry over there. Head back while you can.", "feel": "calm"},
+    "ally.down-627e482a": {"by": "a", "say": "He's hit, he's going in! Get out of there!", "feel": "shock"},
+    "ally.down-890d971e": {"by": "a", "say": "We lost one! Oh God, we lost one!", "feel": "shock"},
+    "ally.down-5ae39843": {"by": "a", "say": "Eject! Come on, eject!", "feel": "shock"},
+    "ally.down-18407aba": {"by": "a", "say": "He's gone. He's just gone.", "feel": "shock"},
+    "ally.down-db77a2d2": {"by": "a", "say": "One of ours just went in. Anybody see a chute?", "feel": "calm"},
+    "ally.down-f76c2d0b": {"by": "a", "say": "We're one short. Close up the gap.", "feel": "calm"},
+    "ally.down-7ed8c89e": {"by": "a", "say": "I trained with him. Doesn't matter now. Keep flying.", "feel": "calm"},
+    "first.kill-24162243": {"by": "a", "say": "First one down. Here we go.", "feel": "calm"},
+    "first.kill-8c863f20": {"by": "a", "say": "And there's the first. Long day ahead.", "feel": "calm"},
+    "turn.win-0cf6d1ae": {"by": "cc", "say": "All units, the enemy is losing ground. Keep the pressure on.", "feel": "calm"},
+    "turn.win-10a2e327": {"by": "cc", "say": "Command to all units. The balance has shifted, and it has shifted our way.", "feel": "calm"},
+    "turn.win-ccc7b23d": {"by": "cc", "say": "Their losses are mounting. Do not let them regroup.", "feel": "calm"},
+    "turn.win-da3211b7": {"by": "cc", "say": "All flights, we have the advantage. Use it.", "feel": "calm"},
+    "turn.win-6c60884a": {"by": "a", "say": "You feel that? They're starting to back off.", "feel": "calm"},
+    "turn.win-e9314b4b": {"by": "a", "say": "I think we're winning. Don't jinx it. Forget I said that.", "feel": "calm"},
+    "turn.win-fe760765": {"by": "a", "say": "There's less of them every time I look.", "feel": "calm"},
+    "turn.win-44118353": {"by": "a", "say": "Is it just me, or are they running out of planes?", "feel": "calm"},
+    "turn.win-6952d79d": {"by": "a2", "say": "Not just you.", "feel": "calm"},
+    "turn.win-2410ebee": {"by": "g", "say": "They're falling back. Hey, they're really falling back.", "feel": "calm"},
+    "turn.win-28a2a863": {"by": "g", "say": "We've been pushed all day. Now it's our turn.", "feel": "calm"},
+    "turn.lose-f4fef5e4": {"by": "cc", "say": "All units, we are taking heavy losses. Hold where you can.", "feel": "calm"},
+    "turn.lose-90ae9b1c": {"by": "cc", "say": "Command to all units. The enemy has the upper hand. We need every aircraft.", "feel": "calm"},
+    "turn.lose-0192f5ca": {"by": "cc", "say": "We are being worn down. Pick your fights and stay alive.", "feel": "calm"},
+    "turn.lose-23a3c960": {"by": "cc", "say": "All flights, the line is bending. Do not let it break.", "feel": "calm"},
+    "turn.lose-8e4d724b": {"by": "a", "say": "There's too many of them! Where are they all coming from?", "feel": "combat"},
+    "turn.lose-caf6f81e": {"by": "a", "say": "We're losing this! We need more jets up here!", "feel": "combat"},
+    "turn.lose-775bead3": {"by": "a", "say": "Every time one goes down, two more show up!", "feel": "combat"},
+    "turn.lose-5dac5dd7": {"by": "g", "say": "We can't hold like this much longer. Anybody listening?", "feel": "calm"},
+    "turn.lose-2ca6ab2a": {"by": "g", "say": "Half the platoon's gone. We're still here, but only just.", "feel": "calm"},
+    "turn.back-9a30dca0": {"by": "cc", "say": "We have pulled this back. I did not think we would. Keep going.", "feel": "calm"},
+    "turn.back-8cd98926": {"by": "cc", "say": "All units, we are even again. Now finish it.", "feel": "calm"},
+    "turn.back-19eb6d33": {"by": "a", "say": "Would you look at that. We're back in this.", "feel": "calm"},
+    "turn.back-671f9f78": {"by": "a", "say": "I'd already written my letter home. Tearing it up now.", "feel": "calm"},
+    "base.taken-f93effa5": {"by": "g", "say": "It's ours. Put the flag up, somebody find a flag.", "feel": "calm"},
+    "base.taken-fa1c9e06": {"by": "g", "say": "Base is secure. Tell the pilots they can stop circling.", "feel": "calm"},
+    "base.taken-62789ae6": {"by": "g", "say": "We're in. The base is ours. Watch the hangars.", "feel": "calm"},
+    "base.taken-5f59c76a": {"by": "a", "say": "We've got the base. Somewhere closer to land, finally.", "feel": "calm"},
+    "base.taken-57076a5d": {"by": "a", "say": "Ground pounders took the base! Drinks are on the infantry!", "feel": "calm"},
+    "base.lost-7226370e": {"by": "g", "say": "They're through the gate! We can't hold the field!", "feel": "combat"},
+    "base.lost-4320b1be": {"by": "g", "say": "Fall back! Leave the trucks, just fall back!", "feel": "combat"},
+    "base.lost-99a3c38c": {"by": "a", "say": "They took the base. My coffee was in there.", "feel": "calm"},
+    "base.lost-a841f7fc": {"by": "a", "say": "We just lost the base. So where do we land?", "feel": "calm"},
+    "super.theirs-5d605a3f": {"by": "cc", "say": "All units, enemy strategic launch detected. Take cover. Stand by for impact.", "feel": "calm"},
+    "super.theirs-2871c19e": {"by": "cc", "say": "All units, a heavy weapon has been fired. If you are in the open, get out of it.", "feel": "calm"},
+    "super.theirs-3a2d4aa7": {"by": "a", "say": "What is that? What the hell is that?", "feel": "shock"},
+    "super.theirs-8a51d3bc": {"by": "a", "say": "Something huge just launched! Everybody get away from it!", "feel": "shock"},
+    "super.theirs-68fab5b6": {"by": "g", "say": "Get underground! Get underground right now!", "feel": "combat"},
+    "super.theirs-36396d92": {"by": "g", "say": "Incoming, something big! Get down!", "feel": "combat"},
+    "super.theirs-fa3b7fa2": {"by": "s", "say": "All hands, brace! Heavy weapon inbound!", "feel": "combat"},
+    "super.ours-4e7b0574": {"by": "cc", "say": "All units, our own heavy weapon is away. Stay clear of the target.", "feel": "calm"},
+    "super.ours-4f4edbd9": {"by": "cc", "say": "Strategic weapon released. There is no calling it back.", "feel": "calm"},
+    "super.ours-cf688246": {"by": "a", "say": "That's ours? I'm glad that's ours.", "feel": "calm"},
+    "super.ours-40fd63a4": {"by": "a", "say": "Everyone look away. No, really, look away.", "feel": "calm"},
+    "super.hit-792de64e": {"by": "a", "say": "My God. There's nothing left down there.", "feel": "calm"},
+    "super.hit-ffae829a": {"by": "a", "say": "I saw the flash from here. I felt it from here.", "feel": "calm"},
+    "super.hit-3967407e": {"by": "a", "say": "Is it over?", "feel": "calm"},
+    "super.hit-c1b93eea": {"by": "a2", "say": "For somebody it is.", "feel": "calm"},
+    "super.down-a717b64e": {"by": "a", "say": "It's down! They shot it down! They actually shot it down!", "feel": "combat"},
+    "super.down-010df04a": {"by": "a", "say": "Got it! The big one's breaking up!", "feel": "combat"},
+    "ship.lost-2585c40e": {"by": "s", "say": "We have lost a ship. Mark the position, and look for boats.", "feel": "calm"},
+    "ship.lost-f51cbee6": {"by": "s", "say": "She's gone. She had a full crew aboard. Keep your eyes on the water.", "feel": "calm"},
+    "ship.lost-530b5a96": {"by": "a", "say": "One of our ships just went under. There's people in the water.", "feel": "calm"},
+    "ship.lost-53af9574": {"by": "s", "say": "She's rolling over! Get the boats away! Clear the area!", "feel": "combat"},
+    "ship.sunk-93fd1e69": {"by": "s", "say": "Enemy vessel has sunk. Resume course.", "feel": "calm"},
+    "ship.sunk-4a4c8377": {"by": "s", "say": "Their ship is under. Log the time.", "feel": "calm"},
+    "quiet-89dd79c0": {"by": "a", "say": "Quiet up here. I don't trust quiet.", "feel": "calm"},
+    "quiet-2df821b6": {"by": "a", "say": "Sky's too pretty for this kind of work.", "feel": "calm"},
+    "quiet-7a7c830a": {"by": "a", "say": "Fuel's good, radio's good, nobody's shooting. I'll take it.", "feel": "calm"},
+    "quiet-453e9ef4": {"by": "a", "say": "Anybody else hungry? Just me? Okay.", "feel": "calm"},
+    "quiet-e8918815": {"by": "a", "say": "Somewhere down there somebody's having a normal day.", "feel": "calm"},
+    "quiet-ff03758a": {"by": "a", "say": "My kid thinks I drive a bus. Easier that way.", "feel": "calm"},
+    "quiet-8b74cd6a": {"by": "a", "say": "If I get home on time, that'll be a first.", "feel": "calm"},
+    "quiet-9991a741": {"by": "a", "say": "I miss flying for no reason.", "feel": "calm"},
+    "quiet-959b4a52": {"by": "a", "say": "What are you doing after this?", "feel": "calm"},
+    "quiet-f8f608ef": {"by": "a2", "say": "Sleeping. For a week.", "feel": "calm"},
+    "quiet-673f7154": {"by": "a", "say": "That's the best plan I've heard all day.", "feel": "calm"},
+    "quiet-62f35f5b": {"by": "a", "say": "You ever think about the ones on the other side?", "feel": "calm"},
+    "quiet-81d79676": {"by": "a2", "say": "Every night.", "feel": "calm"},
+    "quiet-f4f4323d": {"by": "a", "say": "Yeah. Me too.", "feel": "calm"},
+    "quiet-4cee8672": {"by": "a", "say": "How's your engine?", "feel": "calm"},
+    "quiet-31f89c9b": {"by": "a2", "say": "Making a noise.", "feel": "calm"},
+    "quiet-3b37693c": {"by": "a", "say": "Good noise?", "feel": "calm"},
+    "quiet-9a37932e": {"by": "a2", "say": "Is there a good noise?", "feel": "calm"},
+    "quiet-1296894b": {"by": "a", "say": "Is that oil on your windscreen?", "feel": "calm"},
+    "quiet-b40915be": {"by": "a2", "say": "Bug.", "feel": "calm"},
+    "quiet-f1fb66b5": {"by": "a", "say": "Big bug.", "feel": "calm"},
+    "quiet-ee4d01ff": {"by": "a2", "say": "Fast bug.", "feel": "calm"},
+    "quiet-01c310d9": {"by": "a", "say": "Bet you twenty I land first.", "feel": "calm"},
+    "quiet-855b5798": {"by": "a2", "say": "You landed on the grass last time.", "feel": "calm"},
+    "quiet-c2aa0a23": {"by": "a", "say": "First is first.", "feel": "calm"},
+    "quiet-d4070d68": {"by": "a", "say": "They told me this would be a quiet sector.", "feel": "calm"},
+    "quiet-06a0640a": {"by": "a2", "say": "They tell everybody that.", "feel": "calm"},
+    "quiet-5f7fbbb2": {"by": "a", "say": "Did you check your six?", "feel": "calm"},
+    "quiet-a5cc8840": {"by": "a2", "say": "Twice.", "feel": "calm"},
+    "quiet-df808b61": {"by": "a", "say": "Check it again.", "feel": "calm"},
+    "quiet-63a1ebf1": {"by": "a", "say": "What's your count?", "feel": "calm"},
+    "quiet-7b15a02a": {"by": "a2", "say": "Of what?", "feel": "calm"},
+    "quiet-071cd2b6": {"by": "a", "say": "Never mind.", "feel": "calm"},
+    "quiet.night-c8bb776f": {"by": "a", "say": "Can't see a thing out here. Just stars and warning lights.", "feel": "calm"},
+    "quiet.night-a1f72c42": {"by": "a", "say": "You ever notice it's always darker over the other side?", "feel": "calm"},
+    "quiet.night-3b44ddca": {"by": "a", "say": "Is that a star or a missile?", "feel": "calm"},
+    "quiet.night-fdb5b78f": {"by": "a2", "say": "It's a star.", "feel": "calm"},
+    "quiet.night-93c56f7e": {"by": "a", "say": "You sure?", "feel": "calm"},
+    "quiet.night-02ea402e": {"by": "a2", "say": "It's not getting bigger.", "feel": "calm"},
+    "quiet-ccdc368f": {"by": "g", "say": "All quiet here. Boots are wet, spirits are average.", "feel": "calm"},
+    "quiet-4690a54a": {"by": "g", "say": "Hey, you flyboys ever get tired of the view?", "feel": "calm"},
+    "quiet-e1bb6909": {"by": "g", "say": "We've got coffee going. Come down and get some.", "feel": "calm"},
+    "quiet-2ccf57fb": {"by": "g", "say": "You hear those jets?", "feel": "calm"},
+    "quiet-213e2746": {"by": "g2", "say": "Ours or theirs?", "feel": "calm"},
+    "quiet-d1e76cf5": {"by": "g", "say": "If you can still hear them, they're ours.", "feel": "calm"},
+    "quiet-dbce352c": {"by": "g", "say": "How long have we been sitting here?", "feel": "calm"},
+    "quiet-7310c10f": {"by": "g2", "say": "Since breakfast.", "feel": "calm"},
+    "quiet-edae3313": {"by": "g", "say": "What breakfast?", "feel": "calm"},
+    "quiet-25e22f26": {"by": "g", "say": "When this is over I'm never walking anywhere again.", "feel": "calm"},
+    "quiet-d9445236": {"by": "g2", "say": "You're in a tank.", "feel": "calm"},
+    "quiet-408c007d": {"by": "g", "say": "I know what I said.", "feel": "calm"},
+    "quiet-fc7c7af5": {"by": "s", "say": "Sea state is moderate. Crew's mood likewise.", "feel": "calm"},
+    "quiet-22009996": {"by": "s", "say": "Nothing on the scope. Keep looking.", "feel": "calm"},
+    "quiet-80c1ea5f": {"by": "s", "say": "Anything out there?", "feel": "calm"},
+    "quiet-a25ded20": {"by": "s2", "say": "Fishing boats.", "feel": "calm"},
+    "quiet-2b65d3ee": {"by": "s", "say": "Are we sure they're fishing?", "feel": "calm"},
+    "enemy.streak3-34ec26a7": {"by": "e", "say": "Who is that? That one, there. Who is flying it?", "feel": "calm"},
+    "enemy.streak3-e22b1544": {"by": "e", "say": "We have lost three to the same aircraft. The same one.", "feel": "calm"},
+    "enemy.streak3-2243c00f": {"by": "e", "say": "Watch that aircraft. That is not a beginner.", "feel": "calm"},
+    "enemy.streak3-5e0daa20": {"by": "e", "say": "Mark that one. Everybody mark that one.", "feel": "calm"},
+    "enemy.streak3-170aadbe": {"by": "e", "say": "That one again! Somebody stay on that one!", "feel": "combat"},
+    "enemy.streak3-c3a60d5a": {"by": "e", "say": "It is all the same plane! It is one plane doing this!", "feel": "combat"},
+    "enemy.streak6-cd56da5d": {"by": "e", "say": "Do not fight that one alone! That is an order!", "feel": "combat"},
+    "enemy.streak6-0ffea58f": {"by": "e", "say": "It is behind me! It is always behind somebody!", "feel": "combat"},
+    "enemy.streak6-da0a51c6": {"by": "e", "say": "We need the aces! Where are our aces?", "feel": "combat"},
+    "enemy.streak6-6ded9efe": {"by": "e", "say": "I can't shake it! Somebody take it off me!", "feel": "combat"},
+    "enemy.streak6-452859e9": {"by": "e", "say": "They did not tell us about this one at the briefing.", "feel": "calm"},
+    "enemy.streak6-2bf1349c": {"by": "e", "say": "Six of us. It took six of us.", "feel": "calm"},
+    "enemy.streak6-23ed6625": {"by": "e", "say": "I have a family. I do not want to go near that thing.", "feel": "calm"},
+    "enemy.streak6-25024ffe": {"by": "e", "say": "Can we get past it?", "feel": "calm"},
+    "enemy.streak6-dbcdf5c3": {"by": "e2", "say": "Nobody has yet.", "feel": "calm"},
+    "enemy.streak10-743224e6": {"by": "e", "say": "It's a monster! That's not a pilot, it's a monster!", "feel": "shock"},
+    "enemy.streak10-5d32a3a3": {"by": "e", "say": "We're all going to die up here! We have to run!", "feel": "shock"},
+    "enemy.streak10-9b006cf4": {"by": "e", "say": "How do you kill it? How do you kill that thing?", "feel": "shock"},
+    "enemy.streak10-fdb0ead2": {"by": "e", "say": "If you see that aircraft, turn around. No shame in it.", "feel": "calm"},
+    "enemy.streak10-ad4527b9": {"by": "e", "say": "My grandmother told me stories about something like this.", "feel": "calm"},
+    "enemy.streak10-05af39a3": {"by": "e", "say": "Which one is it?", "feel": "calm"},
+    "enemy.streak10-6e63cb87": {"by": "e2", "say": "The one everybody is running from.", "feel": "calm"},
+    "enemy.playerdown-5b8c2a43": {"by": "e", "say": "We got it! We got that one! It's burning!", "feel": "combat"},
+    "enemy.playerdown-79f57793": {"by": "e", "say": "It's down! The monster is down!", "feel": "combat"},
+    "enemy.playerdown-52a142e2": {"by": "e", "say": "It was only a person, after all. Good. Good.", "feel": "calm"},
+    "enemy.playerdown-57341f8f": {"by": "e", "say": "Confirm the kill. Then confirm it again.", "feel": "calm"},
+    "enemy.playerdown-178a9415": {"by": "e", "say": "Is it dead?", "feel": "calm"},
+    "enemy.playerdown-dc4808cf": {"by": "e2", "say": "They always send another.", "feel": "calm"},
+    "enemy.down-910a5208": {"by": "e", "say": "He's burning! Get out, get out of it!", "feel": "shock"},
+    "enemy.down-cb685ec3": {"by": "e", "say": "We lost him! We lost him, he's gone!", "feel": "shock"},
+    "enemy.down-756cfc9e": {"by": "e", "say": "No chute! There's no chute!", "feel": "shock"},
+    "enemy.down-08ff2423": {"by": "e", "say": "I'm hit! I can't hold it! I can't hold it!", "feel": "shock"},
+    "enemy.down-e21ce7a3": {"by": "e", "say": "Another empty chair tonight.", "feel": "calm"},
+    "enemy.down-5a695e73": {"by": "e", "say": "He was nineteen. He was only nineteen.", "feel": "calm"},
+    "enemy.down-d39c2371": {"by": "e", "say": "Close the gap. Mourn later.", "feel": "calm"},
+    "enemy.aces-30e6e714": {"by": "e", "say": "Our aces are here. Now we will see something.", "feel": "calm"},
+    "enemy.aces-03ca532b": {"by": "e", "say": "Make room. Let them through. That is their fight now.", "feel": "calm"},
+    "enemy.aces-07d59a3a": {"by": "e", "say": "Finally. I thought they would never send them.", "feel": "calm"},
+    "enemy.aces-fba74444": {"by": "e", "say": "I know those colours! We are saved!", "feel": "calm"},
+    "enemy.acesdown-e762e149": {"by": "e", "say": "That was one of our aces! They shot down one of our aces!", "feel": "shock"},
+    "enemy.acesdown-da210744": {"by": "e", "say": "If they can't do it, how are we supposed to?", "feel": "shock"},
+    "enemy.acesdown-e3e520a5": {"by": "e", "say": "The aces are gone. All of them. What do we do now?", "feel": "calm"},
+    "enemy.acesdown-5d75c86a": {"by": "e", "say": "No. No, those people don't lose.", "feel": "calm"},
+    "enemy.losing-8ef83180": {"by": "e", "say": "Command says hold. Command is not up here.", "feel": "calm"},
+    "enemy.losing-86f516ef": {"by": "e", "say": "How many are left? No, don't tell me.", "feel": "calm"},
+    "enemy.losing-f3fa999a": {"by": "e", "say": "We should not have come here.", "feel": "calm"},
+    "enemy.losing-9b7f3e6b": {"by": "e", "say": "Is anyone still flying? Anyone?", "feel": "calm"},
+    "enemy.losing-4eb40786": {"by": "e", "say": "They are pulling us back.", "feel": "calm"},
+    "enemy.losing-b6504eb9": {"by": "e2", "say": "Back where?", "feel": "calm"},
+    "enemy.losing-c5c12fe0": {"by": "e", "say": "Fall back! Get everyone out of here!", "feel": "combat"},
+    "enemy.losing-24457557": {"by": "e", "say": "There's nothing left to defend! Go, just go!", "feel": "combat"},
+    "enemy.winning-531f2c9a": {"by": "e", "say": "They are breaking. Keep pushing them.", "feel": "calm"},
+    "enemy.winning-2a137525": {"by": "e", "say": "This is easier than they told us.", "feel": "calm"},
+    "enemy.winning-d6afc95c": {"by": "e", "say": "Stay together. Do not get greedy.", "feel": "calm"},
+    "enemy.winning-f7cbee1c": {"by": "e", "say": "We might be home for dinner.", "feel": "calm"},
+    "enemy.super-b6247ac0": {"by": "e", "say": "Look at the sky. Dear God, look at the sky.", "feel": "calm"},
+    "enemy.super-d2f05881": {"by": "e", "say": "They used it. They really used it.", "feel": "calm"},
+    "enemy.ship-046de495": {"by": "e", "say": "The ship is gone. I was supposed to land near that ship.", "feel": "calm"},
+    "win-5f13d79c": {"by": "cc", "say": "All units, cease fire. It is over. We have won.", "feel": "calm"},
+    "win-8adbe5b9": {"by": "cc", "say": "This is Central Command. The day is ours. Thank you, all of you.", "feel": "calm"},
+    "win-69f78b11": {"by": "a", "say": "It's over. It's really over. Let's go home.", "feel": "calm"},
+    "win-4062ae6e": {"by": "a", "say": "We made it. Somebody say something. We made it!", "feel": "calm"},
+    "win-94304a8d": {"by": "g", "say": "That's it? We won? We won! Hey, we won!", "feel": "calm"},
+    "lose-de5cf27b": {"by": "cc", "say": "All units, break off. The area is lost. Come home if you can.", "feel": "calm"},
+    "lose-17f64a43": {"by": "cc", "say": "This is Central Command. We could not hold it. That is not on you.", "feel": "calm"},
+    "lose-c68c3487": {"by": "a", "say": "So that's it, then. I'm sorry, everyone.", "feel": "calm"},
+    "lose-c3269e21": {"by": "a", "say": "We'll be back.", "feel": "calm"},
+    "lose-e031b350": {"by": "a2", "say": "You believe that?", "feel": "calm"},
+    "lose-d97432a9": {"by": "a", "say": "Ask me tomorrow.", "feel": "calm"}
+  },
+  "triggers": [
+    {"on": "aces.arrive", "when": {"kind": "aircraft"}, "priority": "normal", "after": 3, "stale": 20, "play": [
+      ["aces.arrive-3610ad21"],
+      ["aces.arrive-ab9d5012"],
+      ["aces.arrive-f5d78fc1"],
+      ["aces.arrive-7631b714"],
+      ["aces.arrive-17afa9a3"],
+      ["aces.arrive-c1a45e02"],
+      ["aces.arrive-12c75f71"],
+      ["aces.arrive-65248afc"],
+      ["aces.arrive-267ab57b", "aces.arrive-7c1b6b89"],
+      ["aces.arrive-d9e4f18d", "aces.arrive-21ef91b2"]
+    ]},
+    {"on": "aces.arrive", "when": {"kind": "vehicle"}, "priority": "normal", "after": 3, "stale": 20, "play": [
+      ["aces.arrive-4c44355c"],
+      ["aces.arrive-b0f54225"]
+    ]},
+    {"on": "aces.arrive", "when": {"kind": "ship"}, "priority": "normal", "after": 3, "stale": 20, "play": [
+      ["aces.arrive-3773a037"],
+      ["aces.arrive-6610fc81"]
+    ]},
+    {"on": "aces.kill", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 25, "group": "aces.kill", "play": [
+      ["aces.kill-15ce4ba9"],
+      ["aces.kill-5bd4e542"],
+      ["aces.kill-db5068a6"],
+      ["aces.kill-3a12ab10"],
+      ["aces.kill-eb03a97b"],
+      ["aces.kill-4bdcae69"],
+      ["aces.kill-e8bf5840"],
+      ["aces.kill-1e618ade"]
+    ]},
+    {"on": "aces.down", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 8, "group": "ace", "play": [
+      ["aces.down-2a748330"],
+      ["aces.down-d6654d14"],
+      ["aces.down-17e4de07"],
+      ["aces.down-7c024be7"],
+      ["aces.down-1f6ac102"]
+    ]},
+    {"on": "aces.down", "when": {"kind": "vehicle"}, "priority": "normal", "after": 1, "cooldown": 8, "group": "ace", "play": [
+      ["aces.down-c637ef98"],
+      ["aces.down-6f37224f"]
+    ]},
+    {"on": "aces.defeated", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["aces.defeated-a13ef463"],
+      ["aces.defeated-ec8aa005"],
+      ["aces.defeated-58b6aac2"],
+      ["aces.defeated-889359cf"],
+      ["aces.defeated-54c88047", "aces.defeated-ec5e3fd4"],
+      ["aces.defeated-473d83a0", "aces.defeated-198bd7e7"]
+    ]},
+    {"on": "aces.defeated", "when": {"kind": "vehicle"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["aces.defeated-8560a7e7"]
+    ]},
+    {"on": "aces.left", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "stale": 15, "play": [
+      ["aces.left-a3d8c146"],
+      ["aces.left-4c98b062"]
+    ]},
+    {"on": "player.streak3", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 20, "group": "praise", "play": [
+      ["player.streak3-09f274bd"],
+      ["player.streak3-dcb15a86"],
+      ["player.streak3-8c3f879d"],
+      ["player.streak3-34dec8f9"],
+      ["player.streak3-730f30ad"],
+      ["player.streak3-68d58e73", "player.streak3-2970ac33"]
+    ]},
+    {"on": "player.streak6", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "stale": 12, "play": [
+      ["player.streak6-d5b7a464"],
+      ["player.streak6-6b609735"],
+      ["player.streak6-cfa8a2c9"],
+      ["player.streak6-ab572d61"],
+      ["player.streak6-a1512060"],
+      ["player.streak6-410307d6", "player.streak6-078391f9"],
+      ["player.streak6-e1a7b2e6", "player.streak6-959e7f4c"]
+    ]},
+    {"on": "player.streak10", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "stale": 15, "play": [
+      ["player.streak10-547359c3"],
+      ["player.streak10-1f51c82c"],
+      ["player.streak10-18063239"],
+      ["player.streak10-739c844d"]
+    ]},
+    {"on": "player.streak10", "when": {"kind": "vehicle"}, "priority": "normal", "after": 1, "stale": 15, "play": [
+      ["player.streak10-c8c7e6be"],
+      ["player.streak10-4909f12e"]
+    ]},
+    {"on": "player.streak10", "when": {"kind": "ship"}, "priority": "normal", "after": 1, "stale": 15, "play": [
+      ["player.streak10-969d9321"]
+    ]},
+    {"on": "player.streak10", "when": {"kind": "command"}, "priority": "normal", "after": 1, "stale": 15, "play": [
+      ["player.streak10-415c7795"],
+      ["player.streak10-77a9b0f6"],
+      ["player.streak10-7b9c6abe"]
+    ]},
+    {"on": "player.ace", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 8, "group": "ace", "play": [
+      ["player.ace-59c63e80"],
+      ["player.ace-21789fd1"],
+      ["player.ace-bdb06c15"]
+    ]},
+    {"on": "player.ace", "when": {"kind": "command"}, "priority": "normal", "after": 1, "cooldown": 8, "group": "ace", "play": [
+      ["player.ace-797b677b"]
+    ]},
+    {"on": "player.ship", "when": {"kind": "ship"}, "priority": "normal", "after": 1, "cooldown": 20, "group": "praise", "play": [
+      ["player.ship-9e43c7e6"],
+      ["player.ship-1e9498c6"],
+      ["player.ship-8322a177"]
+    ]},
+    {"on": "player.ship", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 20, "group": "praise", "play": [
+      ["player.ship-fb77e905"],
+      ["player.ship-0ad0260b"]
+    ]},
+    {"on": "player.saved", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 45, "chance": 0.8, "group": "praise", "stale": 5, "play": [
+      ["player.saved-8fe3ae1d"],
+      ["player.saved-1e2d2225"],
+      ["player.saved-30878169"],
+      ["player.saved-fbce92c9"],
+      ["player.saved-047888f0"],
+      ["player.saved-ac93563d"],
+      ["player.saved-9c77c3bc"]
+    ]},
+    {"on": "player.saved", "when": {"kind": "vehicle"}, "priority": "normal", "after": 1, "cooldown": 45, "chance": 0.8, "group": "praise", "stale": 5, "play": [
+      ["player.saved-218b32ca"],
+      ["player.saved-6abba04d"],
+      ["player.saved-0f62747d"],
+      ["player.saved-484f666d"],
+      ["player.saved-9d7c2ae6"],
+      ["player.saved-6d4c83cd"],
+      ["player.saved-cca3fbfc"]
+    ]},
+    {"on": "player.saved", "when": {"kind": "ship"}, "priority": "normal", "after": 1, "cooldown": 45, "chance": 0.8, "group": "praise", "stale": 5, "play": [
+      ["player.saved-7edae388"],
+      ["player.saved-d85d4569"]
+    ]},
+    {"on": "player.down", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "play": [
+      ["player.down-bc4bc98a"],
+      ["player.down-900bfc05"],
+      ["player.down-963ec716"],
+      ["player.down-f371b403"],
+      ["player.down-26c2a09e"]
+    ]},
+    {"on": "player.down", "when": {"kind": "vehicle"}, "priority": "normal", "after": 1, "play": [
+      ["player.down-0aae1d55"]
+    ]},
+    {"on": "player.back", "when": {"kind": "aircraft"}, "priority": "normal", "after": 3, "cooldown": 60, "stale": 10, "group": "player.back", "play": [
+      ["player.back-dd8fba58"],
+      ["player.back-9246ae47"],
+      ["player.back-124b4e4c"],
+      ["player.back-9d8f87dd"]
+    ]},
+    {"on": "player.fuel", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 120, "stale": 10, "group": "player.fuel", "play": [
+      ["player.fuel-5d3d509d"],
+      ["player.fuel-cd64f964"],
+      ["player.fuel-176023ff"]
+    ]},
+    {"on": "ally.down", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 40, "chance": 0.6, "group": "ally.down", "play": [
+      ["ally.down-627e482a"],
+      ["ally.down-890d971e"],
+      ["ally.down-5ae39843"],
+      ["ally.down-18407aba"],
+      ["ally.down-db77a2d2"],
+      ["ally.down-f76c2d0b"],
+      ["ally.down-7ed8c89e"]
+    ]},
+    {"on": "first.kill", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "play": [
+      ["first.kill-24162243"],
+      ["first.kill-8c863f20"]
+    ]},
+    {"on": "turn.win", "when": {"kind": "command"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["turn.win-0cf6d1ae"],
+      ["turn.win-10a2e327"],
+      ["turn.win-ccc7b23d"],
+      ["turn.win-da3211b7"]
+    ]},
+    {"on": "turn.win", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["turn.win-6c60884a"],
+      ["turn.win-e9314b4b"],
+      ["turn.win-fe760765"],
+      ["turn.win-44118353", "turn.win-6952d79d"]
+    ]},
+    {"on": "turn.win", "when": {"kind": "vehicle"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["turn.win-2410ebee"],
+      ["turn.win-28a2a863"]
+    ]},
+    {"on": "turn.lose", "when": {"kind": "command"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["turn.lose-f4fef5e4"],
+      ["turn.lose-90ae9b1c"],
+      ["turn.lose-0192f5ca"],
+      ["turn.lose-23a3c960"]
+    ]},
+    {"on": "turn.lose", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["turn.lose-8e4d724b"],
+      ["turn.lose-caf6f81e"],
+      ["turn.lose-775bead3"]
+    ]},
+    {"on": "turn.lose", "when": {"kind": "vehicle"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["turn.lose-5dac5dd7"],
+      ["turn.lose-2ca6ab2a"]
+    ]},
+    {"on": "turn.back", "when": {"kind": "command"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["turn.back-9a30dca0"],
+      ["turn.back-8cd98926"]
+    ]},
+    {"on": "turn.back", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "stale": 20, "play": [
+      ["turn.back-19eb6d33"],
+      ["turn.back-671f9f78"]
+    ]},
+    {"on": "base.taken", "when": {"kind": "vehicle"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.taken", "play": [
+      ["base.taken-f93effa5"],
+      ["base.taken-fa1c9e06"],
+      ["base.taken-62789ae6"]
+    ]},
+    {"on": "base.taken", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.taken", "play": [
+      ["base.taken-5f59c76a"],
+      ["base.taken-57076a5d"]
+    ]},
+    {"on": "base.lost", "when": {"kind": "vehicle"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.lost", "play": [
+      ["base.lost-7226370e"],
+      ["base.lost-4320b1be"]
+    ]},
+    {"on": "base.lost", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.lost", "play": [
+      ["base.lost-99a3c38c"],
+      ["base.lost-a841f7fc"]
+    ]},
+    {"on": "super.theirs", "when": {"kind": "command"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "play": [
+      ["super.theirs-5d605a3f"],
+      ["super.theirs-2871c19e"]
+    ]},
+    {"on": "super.theirs", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "play": [
+      ["super.theirs-3a2d4aa7"],
+      ["super.theirs-8a51d3bc"]
+    ]},
+    {"on": "super.theirs", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "play": [
+      ["super.theirs-68fab5b6"],
+      ["super.theirs-36396d92"]
+    ]},
+    {"on": "super.theirs", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "play": [
+      ["super.theirs-fa3b7fa2"]
+    ]},
+    {"on": "super.ours", "when": {"kind": "command"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.ours", "play": [
+      ["super.ours-4e7b0574"],
+      ["super.ours-4f4edbd9"]
+    ]},
+    {"on": "super.ours", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.ours", "play": [
+      ["super.ours-cf688246"],
+      ["super.ours-40fd63a4"]
+    ]},
+    {"on": "super.hit", "when": {"kind": "aircraft"}, "priority": "normal", "after": 3, "cooldown": 45, "stale": 15, "group": "super.hit", "play": [
+      ["super.hit-792de64e"],
+      ["super.hit-ffae829a"],
+      ["super.hit-3967407e", "super.hit-c1b93eea"]
+    ]},
+    {"on": "super.down", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "stale": 10, "play": [
+      ["super.down-a717b64e"],
+      ["super.down-010df04a"]
+    ]},
+    {"on": "ship.lost", "when": {"kind": "ship"}, "priority": "normal", "after": 2, "cooldown": 40, "stale": 12, "group": "ship.lost", "play": [
+      ["ship.lost-2585c40e"],
+      ["ship.lost-f51cbee6"],
+      ["ship.lost-53af9574"]
+    ]},
+    {"on": "ship.lost", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "cooldown": 40, "stale": 12, "group": "ship.lost", "play": [
+      ["ship.lost-530b5a96"]
+    ]},
+    {"on": "ship.sunk", "when": {"kind": "ship"}, "priority": "normal", "after": 2, "cooldown": 40, "stale": 12, "group": "ship.sunk", "play": [
+      ["ship.sunk-93fd1e69"],
+      ["ship.sunk-4a4c8377"]
+    ]},
+    {"on": "quiet", "when": {"kind": "aircraft"}, "priority": "chatter", "group": "talk", "stale": 6, "play": [
+      ["quiet-89dd79c0"],
+      ["quiet-2df821b6"],
+      ["quiet-7a7c830a"],
+      ["quiet-453e9ef4"],
+      ["quiet-e8918815"],
+      ["quiet-ff03758a"],
+      ["quiet-8b74cd6a"],
+      ["quiet-9991a741"],
+      ["quiet-959b4a52", "quiet-f8f608ef", "quiet-673f7154"],
+      ["quiet-62f35f5b", "quiet-81d79676", "quiet-f4f4323d"],
+      ["quiet-4cee8672", "quiet-31f89c9b", "quiet-3b37693c", "quiet-9a37932e"],
+      ["quiet-1296894b", "quiet-b40915be", "quiet-f1fb66b5", "quiet-ee4d01ff"],
+      ["quiet-01c310d9", "quiet-855b5798", "quiet-c2aa0a23"],
+      ["quiet-d4070d68", "quiet-06a0640a"],
+      ["quiet-5f7fbbb2", "quiet-a5cc8840", "quiet-df808b61"],
+      ["quiet-63a1ebf1", "quiet-7b15a02a", "quiet-071cd2b6"]
+    ]},
+    {"on": "quiet.night", "when": {"kind": "aircraft"}, "priority": "chatter", "group": "talk", "stale": 6, "play": [
+      ["quiet.night-c8bb776f"],
+      ["quiet.night-a1f72c42"],
+      ["quiet.night-3b44ddca", "quiet.night-fdb5b78f", "quiet.night-93c56f7e", "quiet.night-02ea402e"]
+    ]},
+    {"on": "quiet", "when": {"kind": "vehicle"}, "priority": "chatter", "group": "talk", "stale": 6, "play": [
+      ["quiet-ccdc368f"],
+      ["quiet-4690a54a"],
+      ["quiet-e1bb6909"],
+      ["quiet-2ccf57fb", "quiet-213e2746", "quiet-d1e76cf5"],
+      ["quiet-dbce352c", "quiet-7310c10f", "quiet-edae3313"],
+      ["quiet-25e22f26", "quiet-d9445236", "quiet-408c007d"]
+    ]},
+    {"on": "quiet", "when": {"kind": "ship"}, "priority": "chatter", "group": "talk", "stale": 6, "play": [
+      ["quiet-fc7c7af5"],
+      ["quiet-22009996"],
+      ["quiet-80c1ea5f", "quiet-a25ded20", "quiet-2b65d3ee"]
+    ]},
+    {"on": "enemy.streak3", "when": {"kind": "aircraft"}, "priority": "normal", "after": 6, "stale": 12, "play": [
+      ["enemy.streak3-34ec26a7"],
+      ["enemy.streak3-e22b1544"],
+      ["enemy.streak3-2243c00f"],
+      ["enemy.streak3-5e0daa20"],
+      ["enemy.streak3-170aadbe"],
+      ["enemy.streak3-c3a60d5a"]
+    ]},
+    {"on": "enemy.streak6", "when": {"kind": "aircraft"}, "priority": "normal", "after": 6, "stale": 12, "play": [
+      ["enemy.streak6-cd56da5d"],
+      ["enemy.streak6-0ffea58f"],
+      ["enemy.streak6-da0a51c6"],
+      ["enemy.streak6-6ded9efe"],
+      ["enemy.streak6-452859e9"],
+      ["enemy.streak6-2bf1349c"],
+      ["enemy.streak6-23ed6625"],
+      ["enemy.streak6-25024ffe", "enemy.streak6-dbcdf5c3"]
+    ]},
+    {"on": "enemy.streak10", "when": {"kind": "aircraft"}, "priority": "normal", "after": 6, "stale": 15, "play": [
+      ["enemy.streak10-743224e6"],
+      ["enemy.streak10-5d32a3a3"],
+      ["enemy.streak10-9b006cf4"],
+      ["enemy.streak10-fdb0ead2"],
+      ["enemy.streak10-ad4527b9"],
+      ["enemy.streak10-05af39a3", "enemy.streak10-6e63cb87"]
+    ]},
+    {"on": "enemy.playerdown", "when": {"kind": "aircraft"}, "priority": "normal", "after": 4, "stale": 10, "play": [
+      ["enemy.playerdown-5b8c2a43"],
+      ["enemy.playerdown-79f57793"],
+      ["enemy.playerdown-52a142e2"],
+      ["enemy.playerdown-57341f8f"],
+      ["enemy.playerdown-178a9415", "enemy.playerdown-dc4808cf"]
+    ]},
+    {"on": "enemy.down", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 40, "chance": 0.5, "group": "enemy.down", "play": [
+      ["enemy.down-910a5208"],
+      ["enemy.down-cb685ec3"],
+      ["enemy.down-756cfc9e"],
+      ["enemy.down-08ff2423"],
+      ["enemy.down-e21ce7a3"],
+      ["enemy.down-5a695e73"],
+      ["enemy.down-d39c2371"]
+    ]},
+    {"on": "enemy.aces", "when": {"kind": "aircraft"}, "priority": "normal", "after": 9, "chance": 0.8, "stale": 20, "play": [
+      ["enemy.aces-30e6e714"],
+      ["enemy.aces-03ca532b"],
+      ["enemy.aces-07d59a3a"],
+      ["enemy.aces-fba74444"]
+    ]},
+    {"on": "enemy.acesdown", "when": {"kind": "aircraft"}, "priority": "normal", "after": 5, "cooldown": 40, "chance": 0.7, "stale": 12, "group": "enemy.acesdown", "play": [
+      ["enemy.acesdown-e762e149"],
+      ["enemy.acesdown-da210744"],
+      ["enemy.acesdown-e3e520a5"],
+      ["enemy.acesdown-5d75c86a"]
+    ]},
+    {"on": "enemy.losing", "when": {"kind": "aircraft"}, "priority": "normal", "after": 14, "stale": 20, "play": [
+      ["enemy.losing-8ef83180"],
+      ["enemy.losing-86f516ef"],
+      ["enemy.losing-f3fa999a"],
+      ["enemy.losing-9b7f3e6b"],
+      ["enemy.losing-4eb40786", "enemy.losing-b6504eb9"],
+      ["enemy.losing-c5c12fe0"],
+      ["enemy.losing-24457557"]
+    ]},
+    {"on": "enemy.winning", "when": {"kind": "aircraft"}, "priority": "normal", "after": 14, "stale": 20, "play": [
+      ["enemy.winning-531f2c9a"],
+      ["enemy.winning-2a137525"],
+      ["enemy.winning-d6afc95c"],
+      ["enemy.winning-f7cbee1c"]
+    ]},
+    {"on": "enemy.super", "when": {"kind": "aircraft"}, "priority": "normal", "after": 5, "cooldown": 60, "stale": 15, "group": "enemy.super", "play": [
+      ["enemy.super-b6247ac0"],
+      ["enemy.super-d2f05881"]
+    ]},
+    {"on": "enemy.ship", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 4, "stale": 8, "play": [
+      ["enemy.ship-046de495"]
+    ]},
+    {"on": "win", "when": {"kind": "command"}, "priority": "normal", "after": 1, "stale": 30, "play": [
+      ["win-5f13d79c"],
+      ["win-8adbe5b9"]
+    ]},
+    {"on": "win", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "stale": 30, "play": [
+      ["win-69f78b11"],
+      ["win-4062ae6e"]
+    ]},
+    {"on": "win", "when": {"kind": "vehicle"}, "priority": "normal", "after": 1, "stale": 30, "play": [
+      ["win-94304a8d"]
+    ]},
+    {"on": "lose", "when": {"kind": "command"}, "priority": "normal", "after": 1, "stale": 30, "play": [
+      ["lose-de5cf27b"],
+      ["lose-17f64a43"]
+    ]},
+    {"on": "lose", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "stale": 30, "play": [
+      ["lose-c68c3487"],
+      ["lose-c3269e21", "lose-e031b350", "lose-d97432a9"]
+    ]}
+  ]
+}

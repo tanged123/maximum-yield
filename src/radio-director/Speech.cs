@@ -53,8 +53,9 @@ internal static class Speech
     internal static void Begin(MonoBehaviour host, string mission)
     {
         End();
-        List<Script> now = packs.FindAll(p => p.Mission == mission || p.Mission == null && Plugin.General.Value);
+        List<Script> now = packs.FindAll(p => p.Mission == mission || p.Mission == null && Plugin.Reactions.Value != Amount.Off);
         if (now.Count == 0 || !Plugin.Enabled.Value) return;
+        Director.ChatterGap = Plugin.Reactions.Value == Amount.Low ? 45f : 12f;
         Director.Start(now);
         On = true;
         host.StartCoroutine(Load(now.OrderBy(p => p.Mission == null).ToList(), loading));

@@ -1,0 +1,238 @@
+{
+  "cast": {
+    "a": {"name": "Allied pilot", "voices": ["a1", "a2", "a3", "a4"]},
+    "cc": {"name": "Central Command"},
+    "g": {"name": "Ground crew", "voices": ["g1", "g2", "g3"]},
+    "o": {"name": "Operations"},
+    "s": {"name": "Ship", "voices": ["s1", "s2"]},
+    "x": {"name": "Enemy commander", "enemy": true}
+  },
+  "lines": {
+    "order.move-11ac7081": {"by": "g", "say": "Copy, we're moving.", "feel": "calm"},
+    "order.move-f012340e": {"by": "g", "say": "On our way. Mounting up now.", "feel": "calm"},
+    "order.move-6f2f8c3c": {"by": "g", "say": "Understood. Rolling out.", "feel": "calm"},
+    "order.move-4cf435ce": {"by": "g", "say": "New position, got it. Let's go, people.", "feel": "calm"},
+    "order.move-7ea7c9d1": {"by": "g", "say": "Moving. Try to keep the sky clear for us.", "feel": "calm"},
+    "order.move-52937b6a": {"by": "a", "say": "Copy, changing course.", "feel": "calm"},
+    "order.move-dda99311": {"by": "a", "say": "On my way there.", "feel": "calm"},
+    "order.move-46c47c93": {"by": "a", "say": "New heading, got it.", "feel": "calm"},
+    "order.move-73870a89": {"by": "a", "say": "Roger that. Turning now.", "feel": "calm"},
+    "order.move-10304933": {"by": "s", "say": "Aye. Coming to new heading.", "feel": "calm"},
+    "order.move-83cb5926": {"by": "s", "say": "Course laid in. Ahead full.", "feel": "calm"},
+    "order.move-2f6b769f": {"by": "s", "say": "Understood. We are under way.", "feel": "calm"},
+    "order.attack-8c245487": {"by": "g", "say": "Attack order received! Let's go get them!", "feel": "combat"},
+    "order.attack-4e9e1574": {"by": "g", "say": "Engaging! Guns up!", "feel": "combat"},
+    "order.attack-91f6efeb": {"by": "g", "say": "You heard the order! Forward!", "feel": "combat"},
+    "order.attack-88da24f0": {"by": "g", "say": "Target marked! We're on it!", "feel": "combat"},
+    "order.attack-feb06616": {"by": "a", "say": "Target received. Going in.", "feel": "calm"},
+    "order.attack-b52ce3ac": {"by": "a", "say": "Copy, attacking.", "feel": "calm"},
+    "order.attack-540040e0": {"by": "a", "say": "I see it. It won't be there long.", "feel": "calm"},
+    "order.attack-83da3947": {"by": "a", "say": "Roger, weapons are hot.", "feel": "calm"},
+    "order.attack-470468a2": {"by": "s", "say": "Target designated. Launchers ready.", "feel": "calm"},
+    "order.attack-9e978e0f": {"by": "s", "say": "Aye. Bringing weapons to bear.", "feel": "calm"},
+    "order.attack-c5e307bd": {"by": "s", "say": "Understood. Engaging the target.", "feel": "calm"},
+    "order.hold-80b4aac9": {"by": "g", "say": "Holding here. Digging in.", "feel": "calm"},
+    "order.hold-a5c7c7b5": {"by": "g", "say": "Copy. Nobody gets past us.", "feel": "calm"},
+    "order.hold-335f6a9f": {"by": "g", "say": "We'll stay put. Bring snacks.", "feel": "calm"},
+    "order.hold-8564eefa": {"by": "a", "say": "Copy, holding here.", "feel": "calm"},
+    "order.hold-98f6d0b7": {"by": "a", "say": "Roger. I'll circle until you need me.", "feel": "calm"},
+    "order.hold-1e9efb96": {"by": "s", "say": "Holding station.", "feel": "calm"},
+    "order.hold-c5b29418": {"by": "s", "say": "Aye. All stop. We wait.", "feel": "calm"},
+    "order.retreat-d82db51b": {"by": "g", "say": "Copy, pulling back.", "feel": "calm"},
+    "order.retreat-9b92eff6": {"by": "g", "say": "Falling back. We're bringing everyone with us.", "feel": "calm"},
+    "order.retreat-7321df03": {"by": "a", "say": "Breaking off. Heading home.", "feel": "calm"},
+    "order.retreat-84915c6e": {"by": "a", "say": "Copy, coming back. Not going to argue.", "feel": "calm"},
+    "order.retreat-321f9343": {"by": "s", "say": "Withdrawing. Lay smoke if we have it.", "feel": "calm"},
+    "order.retreat-852e63a6": {"by": "s", "say": "Aye. Turning away.", "feel": "calm"},
+    "order.capture-bc0c6bd8": {"by": "g", "say": "We'll take it for you.", "feel": "calm"},
+    "order.capture-15d13819": {"by": "g", "say": "Copy, going for the base.", "feel": "calm"},
+    "order.capture-8dcc720d": {"by": "g", "say": "Understood. We'll knock first.", "feel": "calm"},
+    "order.done-b70424bb": {"by": "g", "say": "We're in position.", "feel": "calm"},
+    "order.done-3bfa25ab": {"by": "g", "say": "That's us. We've arrived.", "feel": "calm"},
+    "order.done-8c90e069": {"by": "g", "say": "Objective reached. What's next?", "feel": "calm"},
+    "order.done-a10ba8d0": {"by": "a", "say": "On station. Ready when you are.", "feel": "calm"},
+    "order.done-f8d17bc8": {"by": "a", "say": "Done here. Give me something else.", "feel": "calm"},
+    "order.done-bc55e73d": {"by": "s", "say": "We are in position.", "feel": "calm"},
+    "order.done-38f9e077": {"by": "s", "say": "Orders carried out. Standing by.", "feel": "calm"},
+    "order.fail-ff8b0979": {"by": "o", "say": "They can't get there, sir. No way through.", "feel": "calm"},
+    "order.fail-ff8b9d76": {"by": "o", "say": "No unit can carry out that order right now.", "feel": "calm"},
+    "built.start-2ce43620": {"by": "o", "say": "Construction has started.", "feel": "calm"},
+    "built.start-928ca467": {"by": "o", "say": "The engineers are on it.", "feel": "calm"},
+    "built.done-3a1759db": {"by": "o", "say": "Construction complete.", "feel": "calm"},
+    "built.done-86a4b08b": {"by": "o", "say": "The new building is ready for use.", "feel": "calm"},
+    "built.done-1d869e1c": {"by": "o", "say": "That one's finished. The crews did good work.", "feel": "calm"},
+    "built.lost-b85988f7": {"by": "o", "say": "We've lost a building.", "feel": "calm"},
+    "built.lost-97e3a7e5": {"by": "o", "say": "One of our installations is gone.", "feel": "calm"},
+    "bought-75cd2271": {"by": "o", "say": "Reinforcements are on the field.", "feel": "calm"},
+    "bought-f0d409af": {"by": "o", "say": "New unit reporting for duty.", "feel": "calm"},
+    "bought-a6e0d102": {"by": "o", "say": "Delivery has arrived.", "feel": "calm"},
+    "bought-7df41e27": {"by": "o", "say": "They're here. Where do you want them?", "feel": "calm"},
+    "nofunds-e89dca1e": {"by": "o", "say": "We can't afford that.", "feel": "calm"},
+    "nofunds-b62cccf2": {"by": "o", "say": "There's no money for it. Not yet.", "feel": "calm"},
+    "research.ours-3bd3ff4c": {"by": "o", "say": "Research complete. The engineers want to show you something.", "feel": "calm"},
+    "research.ours-262cf9bc": {"by": "o", "say": "We have it. The new technology is ready.", "feel": "calm"},
+    "research.theirs-c1d2eefe": {"by": "cc", "say": "All commanders, the enemy has finished work on something large. Expect it on the field.", "feel": "calm"},
+    "research.theirs-7e78ad9c": {"by": "cc", "say": "Intelligence confirms it. The enemy has a new weapon. Prepare for the worst.", "feel": "calm"},
+    "base.attack-2df83a9b": {"by": "o", "say": "Our base is under attack.", "feel": "calm"},
+    "base.attack-0e2d0e07": {"by": "o", "say": "They're hitting the base. We need units back here.", "feel": "calm"},
+    "taunt.start-cd16327b": {"by": "x", "say": "Good morning, commander. I will try not to take all of your afternoon.", "feel": "calm"},
+    "taunt.start-16be28b6": {"by": "x", "say": "So you are the one they sent. Very well. Begin.", "feel": "calm"},
+    "taunt.start-ed3e9a58": {"by": "x", "say": "I have read your file. It was short.", "feel": "calm"},
+    "taunt.win-38634afa": {"by": "x", "say": "You are running out of places to stand.", "feel": "calm"},
+    "taunt.win-27da78a6": {"by": "x", "say": "I expected more. I had cleared my whole schedule.", "feel": "calm"},
+    "taunt.win-10853d4a": {"by": "x", "say": "Do you hear how quiet your radio is getting?", "feel": "calm"},
+    "taunt.win-6668ebcc": {"by": "x", "say": "You may surrender whenever you like. I am in no hurry.", "feel": "calm"},
+    "taunt.lose-cdd8e9a1": {"by": "x", "say": "Well played. I will not make that mistake again.", "feel": "calm"},
+    "taunt.lose-b555391b": {"by": "x", "say": "You are better than your file suggested.", "feel": "calm"},
+    "taunt.lose-d196afd1": {"by": "x", "say": "Enjoy it. You have only met the first half of my army.", "feel": "calm"},
+    "taunt.lose-94c0a340": {"by": "x", "say": "No matter. I never liked that position.", "feel": "calm"},
+    "taunt.super-c1c963c6": {"by": "x", "say": "I have something to show you, commander. Look up.", "feel": "calm"},
+    "taunt.super-e9953bfb": {"by": "x", "say": "I did ask you to surrender. Remember that I asked.", "feel": "calm"},
+    "taunt.end-6f68a3c0": {"by": "x", "say": "So. It is your field, commander. Look after it.", "feel": "calm"},
+    "taunt.end-698cecaa": {"by": "x", "say": "We will meet again. I will read your new file with great care.", "feel": "calm"}
+  },
+  "triggers": [
+    {"on": "order.move", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+      ["order.move-11ac7081"],
+      ["order.move-f012340e"],
+      ["order.move-6f2f8c3c"],
+      ["order.move-4cf435ce"],
+      ["order.move-7ea7c9d1"]
+    ]},
+    {"on": "order.move", "when": {"kind": "aircraft"}, "priority": "normal", "stale": 4, "play": [
+      ["order.move-52937b6a"],
+      ["order.move-dda99311"],
+      ["order.move-46c47c93"],
+      ["order.move-73870a89"]
+    ]},
+    {"on": "order.move", "when": {"kind": "ship"}, "priority": "normal", "stale": 4, "play": [
+      ["order.move-10304933"],
+      ["order.move-83cb5926"],
+      ["order.move-2f6b769f"]
+    ]},
+    {"on": "order.attack", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+      ["order.attack-8c245487"],
+      ["order.attack-4e9e1574"],
+      ["order.attack-91f6efeb"],
+      ["order.attack-88da24f0"]
+    ]},
+    {"on": "order.attack", "when": {"kind": "aircraft"}, "priority": "normal", "stale": 4, "play": [
+      ["order.attack-feb06616"],
+      ["order.attack-b52ce3ac"],
+      ["order.attack-540040e0"],
+      ["order.attack-83da3947"]
+    ]},
+    {"on": "order.attack", "when": {"kind": "ship"}, "priority": "normal", "stale": 4, "play": [
+      ["order.attack-470468a2"],
+      ["order.attack-9e978e0f"],
+      ["order.attack-c5e307bd"]
+    ]},
+    {"on": "order.hold", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+      ["order.hold-80b4aac9"],
+      ["order.hold-a5c7c7b5"],
+      ["order.hold-335f6a9f"]
+    ]},
+    {"on": "order.hold", "when": {"kind": "aircraft"}, "priority": "normal", "stale": 4, "play": [
+      ["order.hold-8564eefa"],
+      ["order.hold-98f6d0b7"]
+    ]},
+    {"on": "order.hold", "when": {"kind": "ship"}, "priority": "normal", "stale": 4, "play": [
+      ["order.hold-1e9efb96"],
+      ["order.hold-c5b29418"]
+    ]},
+    {"on": "order.retreat", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+      ["order.retreat-d82db51b"],
+      ["order.retreat-9b92eff6"]
+    ]},
+    {"on": "order.retreat", "when": {"kind": "aircraft"}, "priority": "normal", "stale": 4, "play": [
+      ["order.retreat-7321df03"],
+      ["order.retreat-84915c6e"]
+    ]},
+    {"on": "order.retreat", "when": {"kind": "ship"}, "priority": "normal", "stale": 4, "play": [
+      ["order.retreat-321f9343"],
+      ["order.retreat-852e63a6"]
+    ]},
+    {"on": "order.capture", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+      ["order.capture-bc0c6bd8"],
+      ["order.capture-15d13819"],
+      ["order.capture-8dcc720d"]
+    ]},
+    {"on": "order.done", "when": {"kind": "vehicle"}, "priority": "normal", "stale": 4, "play": [
+      ["order.done-b70424bb"],
+      ["order.done-3bfa25ab"],
+      ["order.done-8c90e069"]
+    ]},
+    {"on": "order.done", "when": {"kind": "aircraft"}, "priority": "normal", "stale": 4, "play": [
+      ["order.done-a10ba8d0"],
+      ["order.done-f8d17bc8"]
+    ]},
+    {"on": "order.done", "when": {"kind": "ship"}, "priority": "normal", "stale": 4, "play": [
+      ["order.done-bc55e73d"],
+      ["order.done-38f9e077"]
+    ]},
+    {"on": "order.fail", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["order.fail-ff8b0979"],
+      ["order.fail-ff8b9d76"]
+    ]},
+    {"on": "built.start", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["built.start-2ce43620"],
+      ["built.start-928ca467"]
+    ]},
+    {"on": "built.done", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["built.done-3a1759db"],
+      ["built.done-86a4b08b"],
+      ["built.done-1d869e1c"]
+    ]},
+    {"on": "built.lost", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["built.lost-b85988f7"],
+      ["built.lost-97e3a7e5"]
+    ]},
+    {"on": "bought", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["bought-75cd2271"],
+      ["bought-f0d409af"],
+      ["bought-a6e0d102"],
+      ["bought-7df41e27"]
+    ]},
+    {"on": "nofunds", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["nofunds-e89dca1e"],
+      ["nofunds-b62cccf2"]
+    ]},
+    {"on": "research.ours", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["research.ours-3bd3ff4c"],
+      ["research.ours-262cf9bc"]
+    ]},
+    {"on": "research.theirs", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["research.theirs-c1d2eefe"],
+      ["research.theirs-7e78ad9c"]
+    ]},
+    {"on": "base.attack", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["base.attack-2df83a9b"],
+      ["base.attack-0e2d0e07"]
+    ]},
+    {"on": "taunt.start", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["taunt.start-cd16327b"],
+      ["taunt.start-16be28b6"],
+      ["taunt.start-ed3e9a58"]
+    ]},
+    {"on": "taunt.win", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["taunt.win-38634afa"],
+      ["taunt.win-27da78a6"],
+      ["taunt.win-10853d4a"],
+      ["taunt.win-6668ebcc"]
+    ]},
+    {"on": "taunt.lose", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["taunt.lose-cdd8e9a1"],
+      ["taunt.lose-b555391b"],
+      ["taunt.lose-d196afd1"],
+      ["taunt.lose-94c0a340"]
+    ]},
+    {"on": "taunt.super", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["taunt.super-c1c963c6"],
+      ["taunt.super-e9953bfb"]
+    ]},
+    {"on": "taunt.end", "when": {"kind": "command"}, "priority": "normal", "stale": 4, "play": [
+      ["taunt.end-6f68a3c0"],
+      ["taunt.end-698cecaa"]
+    ]}
+  ]
+}

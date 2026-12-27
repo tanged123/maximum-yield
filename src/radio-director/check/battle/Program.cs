@@ -1,0 +1,81 @@
+// Plays battles through Battle.cs and checks what people would talk about. Prints "fine" and returns 0 if all is well.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using RadioDirector;
+using RadioDirector.Battlefield;
+
+int failed = 0;
+void Is(string what, IEnumerable<string> got, params string[] wanted)
+{
+    if (got.SequenceEqual(wanted)) return;
+    failed++;
+    Console.WriteLine($"{what}: wanted [{string.Join(", ", wanted)}], got [{string.Join(", ", got)}]");
+}
+Loss Of(float time, Kind kind, bool ours, float value = 100f, bool me = false, bool wasMe = false, bool ace = false) =>
+    new Loss { Time = time, Kind = kind, Ours = ours, Value = value, ByPlayer = me, WasPlayer = wasMe, WasAce = ace };
+
+// The player's streak: each step is told once, to friends and foes, and starts again after a loss.
+var b = new Battle();
+Is("first kill", b.Add(Of(1, Kind.Aircraft, false, me: true)), "enemy.down", "first.kill");
+Is("second kill", b.Add(Of(2, Kind.Aircraft, false, me: true)), "enemy.down");
+Is("third kill", b.Add(Of(3, Kind.Aircraft, false, me: true)), "player.streak3", "enemy.streak3", "enemy.down");
+Is("fourth kill", b.Add(Of(4, Kind.Aircraft, false, me: true)), "enemy.down");
+Is("shot down", b.Add(Of(5, Kind.Aircraft, true, wasMe: true)), "player.down", "enemy.playerdown");
+Is("shot down again, unnoticed", b.Add(Of(6, Kind.Aircraft, true, wasMe: true)), "player.down");
+Is("one kill after that", b.Add(Of(7, Kind.Aircraft, false, me: true)), "enemy.down");
+
+// A bomb on a column is not ten kills.
+b = new Battle();
+var column = Enumerable.Range(0, 7).SelectMany(i => b.Add(Of(i, Kind.Vehicle, false, 5f, me: true))).ToList();
+Is("seven vehicles", column.Where(e => e.StartsWith("player.")));
+Is("the ninth", Enumerable.Range(7, 2).SelectMany(i => b.Add(Of(i, Kind.Vehicle, false, 5f, me: true))).Where(e => e.StartsWith("player.")), "player.streak3");
+
+// Aces and ships.
+b = new Battle();
+Is("an ace", b.Add(Of(1, Kind.Aircraft, false, me: true, ace: true)), "player.ace", "first.kill");
+Is("a ship", b.Add(Of(2, Kind.Ship, false, me: true)), "player.ship", "player.streak3", "enemy.streak3", "enemy.ship");
+Is("somebody else's ship", b.Add(Of(3, Kind.Ship, false)), "ship.sunk");
+Is("our ship", b.Add(Of(4, Kind.Ship, true)), "ship.lost");
+Is("a building", b.Add(Of(5, Kind.Building, false)));
+
+// Which way it goes: only with enough losses, never twice in a row, and the way back is noticed.
+b = new Battle();
+var even = Enumerable.Range(0, 40).SelectMany(i => b.Add(Of(i * 5, Kind.Vehicle, i % 2 == 0))).ToList();
+Is("an even battle", even.Where(e => e.StartsWith("turn.")));
+b = new Battle();
+var turns = new List<string>();
+for (int i = 0; i < 20; i++) turns.AddRange(b.Add(Of(i * 5, Kind.Vehicle, true)).Where(e => e.Contains("turn.") || e.Contains("ing")));
+Is("a losing battle", turns, "turn.lose", "enemy.winning");
+turns.Clear();
+for (int i = 0; i < 60; i++) turns.AddRange(b.Add(Of(100 + i * 5, Kind.Vehicle, false)).Where(e => e.Contains("turn.") || e.Contains("ing")));
+Is("turned around", turns, "turn.back", "turn.win", "enemy.losing");
+b = new Battle();
+turns = Enumerable.Range(0, 7).SelectMany(i => b.Add(Of(i, Kind.Vehicle, true))).ToList();
+Is("too few losses", turns);
+b = new Battle();
+b.Add(Of(0, Kind.Ship, true, 1000000f));
+turns = Enumerable.Range(1, 20).SelectMany(i => b.Add(Of(i, Kind.Vehicle, false, 100f))).Where(e => e.StartsWith("turn.")).ToList();
+Is("a big ship still counts for more than twenty trucks", turns, "turn.lose");
+
+// The general pack and the code must agree: every event that is raised has lines for everybody who may speak about it.
+string folder = AppContext.BaseDirectory;
+while (!Directory.Exists(Path.Combine(folder, "packs"))) folder = Path.GetDirectoryName(folder) ?? throw new Exception("Run this from the repository");
+Script general = Script.Parse(File.ReadAllText(Path.Combine(folder, "packs", "general", "script.json")));
+var spoken = general.Triggers.Select(t => t.On + " " + t.When.Kind).ToHashSet();
+var expected = new HashSet<string>();
+var kinds = new Dictionary<char, string> { ['p'] = "aircraft", ['g'] = "vehicle", ['s'] = "ship", ['c'] = "command" };
+foreach (Match m in Regex.Matches(File.ReadAllText(Path.Combine(folder, "General", "Tell.cs")), "\\{ \"([a-z0-9.]+)\", \"([pgsc]+)\" \\}"))
+    foreach (char who in m.Groups[2].Value) expected.Add(m.Groups[1].Value + " " + kinds[who]);
+var raised = Directory.GetFiles(Path.Combine(folder, "General"), "*.cs").SelectMany(f => Regex.Matches(File.ReadAllText(f), "\"([a-z]+\\.[a-z0-9.]+|quiet|win|lose)\"").Select(m => m.Groups[1].Value)).ToHashSet();
+foreach (string name in raised.Where(r => r.StartsWith("enemy.") && r != "enemy.")) expected.Add(name + " aircraft");
+expected.UnionWith(new[] { "enemy.streak3 aircraft", "enemy.streak6 aircraft", "enemy.streak10 aircraft" }); // made from the player's
+foreach (string kind in kinds.Values.Where(k => k != "command")) expected.Add("player.saved " + kind);
+Is("events without lines", expected.Except(spoken).OrderBy(x => x));
+Is("lines without an event", spoken.Except(expected).OrderBy(x => x));
+Is("events nobody raises", general.Triggers.Select(t => t.On).Distinct().Except(raised).Where(n => !n.StartsWith("enemy.streak")));
+
+Console.WriteLine(failed == 0 ? "fine" : failed + " wrong");
+return failed == 0 ? 0 : 1;

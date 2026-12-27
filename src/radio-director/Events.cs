@@ -31,10 +31,10 @@ internal static class Events
         Patch(harmony, typeof(Aircraft), Body(typeof(Aircraft), "RpcDamage"), postfix: nameof(Damaged));
     }
 
-    private static string Body(Type type, string rpc) =>
+    internal static string Body(Type type, string rpc) =>
         type.GetMethods(AccessTools.allDeclared).FirstOrDefault(m => m.Name.StartsWith("UserCode_" + rpc + "_", StringComparison.Ordinal))?.Name;
 
-    private static void Patch(Harmony harmony, Type type, string name, string prefix = null, string postfix = null)
+    internal static void Patch(Harmony harmony, Type type, string name, string prefix = null, string postfix = null, Type ours = null)
     {
         MethodInfo target = name == null ? null : AccessTools.Method(type, name);
         if (target == null)
@@ -42,7 +42,7 @@ internal static class Events
             Plugin.Log.LogWarning($"This version of the game is different: nothing listens for {prefix ?? postfix} ({type.Name})");
             return;
         }
-        HarmonyMethod Ours(string method) => method == null ? null : new HarmonyMethod(typeof(Events), method);
+        HarmonyMethod Ours(string method) => method == null ? null : new HarmonyMethod(ours ?? typeof(Events), method);
         harmony.Patch(target, Ours(prefix), Ours(postfix));
     }
 
@@ -73,6 +73,7 @@ internal static class Events
         if (!Speech.On) return;
         MissionManager.onObjectiveStarted.AddListener(typeof(Events), o => Objective("objective started", o));
         MissionManager.onObjectiveComplete.AddListener(typeof(Events), o => Objective("objective done", o));
+        Battlefield.BattleWatch.Reset();
         Radio.Raise(new Happening("mission started"));
     }
 

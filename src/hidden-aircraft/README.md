@@ -30,6 +30,16 @@ of aircraft, weapons and mods match. `VortexMultiplayer.cs` lets it start withou
 to the fingerprint, so the host and every player need the same variants hidden and the same setting. If it is still
 refused, the box says what to change.
 
+## Ifrit variants that are hidden are not built
+
+The Ifrit mod does the same. `IfritVariants.cs` leaves out the hidden ones of the KR-67NG, KR-67Z, KR-67U, KR-67EKT and
+KRB-67B, which took about 0.7 seconds and 110 MB in a start with this pack. The KR-67B, KRB-67A and KR-67-X2 are always
+built. The mod builds the KR-67Z only after the KR-67NG, so the KR-67NG is only left out when both are hidden.
+
+Other mods that list all of the game's aircraft, such as the RTS mode, no longer find the hidden ones either.
+In multiplayer every player needs the same ones hidden, because the game numbers its aircraft in
+order. A mission that places one needs `Skip Hidden Variants` under `Ifrit Family` off, with a restart.
+
 ## How it works
 
 The hangar and the mission editor's supply lists ask the game's `UnitDefinition.NotAllowed` about each aircraft. The
@@ -39,7 +49,8 @@ left alone, so a mission that uses a hidden aircraft still works.
 The Bastion's catalog asks its own `IsItem` about every weapon before it lists, measures or mounts it. The plugin answers
 "no" for the hidden ones.
 
-- The Mercator's hidden aircraft are still loaded. They cost little, as they are made from the game's own C-75.
+- The Mercator's hidden aircraft are still loaded. They cost little, as they are made from the game's own C-75, and the mod
+  allows multiplayer only when all of them are there.
 - It does not control the AI. Equalizer has its own list of hidden variants (`HiddenVariants` in `AiMix.cs`).
 
 ## Build and check
@@ -50,4 +61,4 @@ check/run.sh <game folder>
 ```
 
 The check runs the plugin on the game's own code outside the game. It needs Mono. Pass a folder with the DLLs of the
-Courier and the Vortex as a second argument to check the Bastion and Vortex parts too.
+Courier, the Vortex and the Ifrit family as a second argument to check those parts too.

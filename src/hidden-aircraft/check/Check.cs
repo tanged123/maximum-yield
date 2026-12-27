@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
+using BepInEx.Configuration;
 using HarmonyLib;
 using Plugin = HiddenAircraft.Plugin;
 
@@ -26,6 +27,8 @@ internal static class Check
         else Console.WriteLine("skip  the Bastion's armament organizer: the Courier's DLLs were not given");
         if (File.Exists("VortexConventional.dll")) Vortex();
         else Console.WriteLine("skip  the Vortex variants: the mod's DLL was not given");
+        if (File.Exists("Kr67Ngad.dll")) Ifrit();
+        else Console.WriteLine("skip  the Ifrit variants: the mod's DLLs were not given");
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -107,6 +110,50 @@ internal static class Check
         try { AccessTools.Method(mod.GetType("Japensou.NuclearOption.VortexConventional.Fs20NetworkSignature"), "Create").Invoke(null, null); }
         catch (TargetInvocationException e) { said = e.InnerException.Message; }
         That(said.Contains("Skip Hidden Variants") && said.Contains("restart"), "a refusal says what to change: " + said.Replace("\n", " "));
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Ifrit()
+    {
+        var harmony = new Harmony("check.ifrit");
+        string log = "";
+        That(HiddenAircraft.IfritVariants.Install(harmony, _ => { }) == null, "without the Ifrit mod, nothing is reported");
+        Assembly[] mods = new[] { "Kr67Ngad", "Krb67a", "Kr67U" }.Select(name => Assembly.LoadFrom(Path.GetFullPath(name + ".dll"))).ToArray();
+        string problem = HiddenAircraft.IfritVariants.Install(harmony, line => log += line);
+        That(problem == null, "the plugin finds how the Ifrit family builds its variants " + problem);
+
+        const string space = "Japensou.NuclearOption.Kr67Family.";
+        Type settings = mods[0].GetType(space + "IfritVariants");
+        var keys = (string[])AccessTools.Field(settings, "Keys").GetValue(null);
+        var options = (ConfigEntry<bool>[])AccessTools.Field(settings, "Options").GetValue(null);
+        // BepInEx fills these in when it starts the game.
+        foreach (string path in new[] { "BepInExConfigPath", "ConfigPath" }) AccessTools.PropertySetter(typeof(BepInEx.Paths), path).Invoke(null, new object[] { Path.GetFullPath(path) });
+        var file = new ConfigFile(Path.GetFullPath("ifrit.cfg"), false);
+        for (int i = 0; i < keys.Length; i++) options[i] = file.Bind("Variants", keys[i], true);
+        Action<string, bool> Show = (key, on) => options[Array.IndexOf(keys, key)].Value = on;
+
+        // A build that starts fails at once, as there is no game around it. One that is skipped returns without an error.
+        Func<Assembly, string, string, object[], bool> Builds = (mod, type, method, values) =>
+        {
+            Type owner = mod.GetType(space + type);
+            MethodInfo build = AccessTools.GetDeclaredMethods(owner).Single(m => m.Name == method && m.GetParameters().Length == values.Length);
+            object plugin = build.IsStatic ? null : FormatterServices.GetUninitializedObject(owner);
+            try { return build.Invoke(plugin, values) != null; }
+            catch (TargetInvocationException) { return true; }
+        };
+        Func<bool> Tailless = () => Builds(mods[0], "Kr67NgadPlugin", "Register", new object[] { null });
+        Func<bool> Scramjet = () => Builds(mods[0], "Kr67Z", "Register", new object[] { null, null });
+        Func<bool> Unmanned = () => Builds(mods[2], "Kr67UPlugin", "Register", new object[] { null });
+        Func<bool, bool, bool, bool> Delta = (two, x2, ekt) => Builds(mods[1], "Krb67aPlugin", "RegisterVariant", new object[] { null, two, x2, ekt });
+
+        That(Tailless() && Scramjet() && Unmanned() && Delta(true, false, false) && Delta(false, false, true) && log == "", "shown variants are built");
+        Show("JP_KR67_NGAD", false);
+        That(Tailless(), "the KR-67NG is still built while the KR-67Z is shown");
+        foreach (string key in new[] { "JP_KR67_Z", "JP_KR67_U", "JP_KR67_EKT", "JP_KRB67_B" }) Show(key, false);
+        That(!Tailless() && !Scramjet() && !Unmanned(), "the hidden KR-67NG, KR-67Z and KR-67U are not built");
+        That(!Delta(true, false, false) && !Delta(false, false, true), "nor are the KRB-67B and KR-67EKT");
+        That(Delta(false, false, false) && Delta(true, true, false), "the KRB-67A and KR-67-X2 are built");
+        That(new[] { "NGAD", "67_Z", "67_U", "EKT", "KRB67_B" }.All(log.Contains), "the log names each one");
     }
 
     private static T Unit<T>(string key) where T : UnitDefinition

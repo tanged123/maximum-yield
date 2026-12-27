@@ -10,8 +10,11 @@ namespace HiddenAircraft;
 /// Leaves aircraft variants that this modpack cuts out of the hangar and the mission editor's supply lists, for mods that
 /// have no setting for it. The mods' files stay as their authors made them.
 /// </summary>
-[BepInPlugin("tanged123.hiddenaircraft", "Hidden Aircraft", "1.2.0")]
+[BepInPlugin("tanged123.hiddenaircraft", "Hidden Aircraft", "1.3.0")]
 [BepInDependency("fs20vortexfamily", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("jp.kr67ifritfamily.ngad", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("jp.kr67ifritfamily.krb67a", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("jp.kr67ifritfamily.unmanned", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("br.japensou.nuclearoption.superheavy.groundphysics", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -43,6 +46,12 @@ public sealed class Plugin : BaseUnityPlugin
         {
             problem = VortexVariants.Install(harmony, Logger.LogInfo);
             if (problem != null) Logger.LogWarning($"Vortex Family: {problem}.");
+        }
+        if (Config.Bind("Ifrit Family", "Skip Hidden Variants", true,
+                "Don't build the Ifrit variants that the mod's own \"Variants\" settings hide. Saves startup time and memory. In multiplayer, the host and every player need the same setting and the same variants hidden. Turn off if a mission of yours places one of them. Needs a restart.").Value)
+        {
+            problem = IfritVariants.Install(harmony, Logger.LogInfo);
+            if (problem != null) Logger.LogWarning($"Ifrit Family: {problem}.");
         }
         Logger.LogInfo($"Hiding {hidden.Count} aircraft: {string.Join(", ", hidden)}");
     }

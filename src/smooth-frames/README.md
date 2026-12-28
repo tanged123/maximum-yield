@@ -84,7 +84,9 @@ game's own loop still runs for a new rotor's first 60 steps and for one step in 
 the two: a rotor for which they differ three times in a row keeps the game's loop, and the log says so. The
 game's torque is itself rough far from the map's origin, where positions are only good to millimetres and the blades
 pull with tons: the comparison allows for that, and the shorter sums don't have the error. Another mod may change the same method, but not the
-loop itself: the log then names it, and the game's loop stays. `check/rotor` compares them outside the
+loop itself: the log then names it, and the game's loop stays. A mod that changes the blades of its own aircraft only,
+like the CAH-621 Behemoth's, is listed in `Rotors.cs`: that aircraft keeps the game's loop, and all others get the
+shorter sums. `check/rotor` compares them outside the
 game: `dotnet run -c Release --project src/smooth-frames/check/rotor`. Setting: `Shorter Rotor Sums`.
 
 **Measuring.** Set `Measure Next Flight` to true in `BepInEx/config/tanged123.smoothframes.cfg`, start the game and fly.

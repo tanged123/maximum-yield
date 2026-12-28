@@ -37,6 +37,16 @@ namespace SmoothFrames
             ShaftSpeed = Field<SwashRotor, float>("shaftAngularSpeed");
         private static readonly AccessTools.FieldRef<SwashRotor, Aircraft> Craft = Field<SwashRotor, Aircraft>("aircraft");
 
+        /// <summary>
+        /// Mods that change how a blade works, but on their own aircraft only: who, which method, and the aircraft's key.
+        /// Those aircraft keep the game's loop, and the change with it.
+        /// </summary>
+        private static readonly (string Owner, string Method, string Aircraft)[] OwnAircraftOnly =
+        {
+            ("behemoth.bigvepr.rules", "SetPitch", "Behemoth_BigVepr"), // more forward stick above 90 m/s
+        };
+
+        private static readonly HashSet<string> KeepGameLoop = new HashSet<string>();
         private static readonly ConditionalWeakTable<RotorShaft, State> States = new ConditionalWeakTable<RotorShaft, State>();
         private static readonly HashSet<string> Reported = new HashSet<string>();
         private static bool usable;
@@ -58,8 +68,16 @@ namespace SmoothFrames
         {
             // Another mod that changes how a blade works must keep its say.
             foreach (string name in new[] { "SetPitch", "SampleForce", "SampleForces" })
-                if (Harmony.GetPatchInfo(AccessTools.Method(typeof(SwashRotor), name)) is HarmonyLib.Patches patches && patches.Owners.Any())
-                    throw new NotSupportedException($"{string.Join(", ", patches.Owners)} changes SwashRotor.{name}");
+            {
+                if (!(Harmony.GetPatchInfo(AccessTools.Method(typeof(SwashRotor), name)) is HarmonyLib.Patches patches)) continue;
+                foreach (string owner in patches.Owners)
+                {
+                    string aircraft = OwnAircraftOnly.FirstOrDefault(o => o.Owner == owner && o.Method == name).Aircraft;
+                    if (aircraft == null) throw new NotSupportedException($"{owner} changes SwashRotor.{name}");
+                    KeepGameLoop.Add(aircraft);
+                    Plugin.Log.LogInfo($"SwashRotor.{name} is also changed by {owner}, for {aircraft} only, whose rotors keep the game's own sums.");
+                }
+            }
             MethodInfo physics = AccessTools.Method(typeof(RotorShaft), "RotorPhysics");
             string others = Harmony.GetPatchInfo(physics) is HarmonyLib.Patches physicsPatches
                 ? string.Join(", ", physicsPatches.Transpilers.Select(p => p.owner).Distinct()) : "";
@@ -109,7 +127,11 @@ namespace SmoothFrames
 
         private static bool Run(RotorShaft shaft, Vector3 air, float deltaTime)
         {
-            State state = States.GetOrCreateValue(shaft);
+            if (!States.TryGetValue(shaft, out State state))
+            {
+                state = new State { Off = shaft.aircraft != null && shaft.aircraft.definition != null && KeepGameLoop.Contains(shaft.aircraft.definition.jsonKey) };
+                States.Add(shaft, state);
+            }
             state.Checking = false;
             if (!usable || state.Off || PlayerSettings.debugVis) return false;
             try

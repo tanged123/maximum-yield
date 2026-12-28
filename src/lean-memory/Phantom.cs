@@ -48,8 +48,11 @@ namespace LeanMemory
                 harmony.Patch(Need(loader, "BuildF4PanelCockpit"), postfix: Own(nameof(AfterCockpit)));
             }
 
+            string version = assembly.ManifestModule.ModuleVersionId.ToString("N");
+            if (compress) DrawnOnce.Install(harmony, loader, cache, version);
+
             modFolder = Path.GetDirectoryName(info.Location);
-            meshFolder = Path.Combine(cache, "f4e-" + assembly.ManifestModule.ModuleVersionId.ToString("N"));
+            meshFolder = Path.Combine(cache, "f4e-" + version);
             harmony.Patch(Need(loader, "LoadObjMesh"), Own(nameof(BeforeMesh)), Own(nameof(AfterMesh)));
 
             Type library = assembly.GetType("F4PhantomMod.WsoVoiceLibrary", true);

@@ -137,6 +137,10 @@ name = "UC-48 Bustard"
 good = [{ line = "UC-48 Bustard built in \\d+ ms" }]
 
 [[plugin]]
+name = "FS-9B Lawin"
+good = [{ line = "FS-9B Lawin built in \\d+ ms" }]
+
+[[plugin]]
 name = "New Maps"
 good = [
     { line = "Marisol Islands .* is available" },

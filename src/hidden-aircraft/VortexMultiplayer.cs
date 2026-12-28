@@ -17,7 +17,9 @@ namespace HiddenAircraft;
 internal static class VortexMultiplayer
 {
     private const string Space = "JpT.NuclearOption.VortexConventional.";
-    private const int VariantsAskedFor = 8, WeaponsAskedFor = 4;
+
+    /// <summary>What Vortex 0.8.2.6 asks for: eight variants, the SR-116 when its own plugin is installed, and four weapons.</summary>
+    private const int VariantsAskedFor = 9, WeaponsAskedFor = 4;
 
     /// <summary>Returns what went wrong, or null. When something did, the Vortex mod's own check is as it was.</summary>
     internal static string Install(Harmony harmony, Assembly mod)

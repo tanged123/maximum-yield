@@ -1,8 +1,8 @@
 # Star Front Carriers
 
-Star Front (baanish, 0.1.5) lets each side launch a radar satellite and an orbital strike. Only its ASM-9A
+Star Front (baanish, 0.1.6 or newer) lets each side launch a radar satellite and an orbital strike. Only its ASM-9A
 Mjolnir reaches a satellite, and out of the box only the KR-67 Ifrit and FS-12 Revoker carry it, plus Aryx's FS-41 Eclipse
-and F-22E Strike Raptor. This plugin adds seven superplanes, without changing Star Front's file.
+and F-22E Strike Raptor and the FS-3 Ternion. This plugin adds seven superplanes, without changing Star Front's file.
 
 | Aircraft | Station in the hangar | Where the missile sits |
 |---|---|---|
@@ -17,15 +17,19 @@ and F-22E Strike Raptor. This plugin adds seven superplanes, without changing St
 The missile is 6.5 m long and 0.64 m wide: on a normal wing pylon its middle would sit on the pylon, half inside the wing.
 There is room for one, so only one station offers it, wherever it then sits.
 
-This follows Star Front's own aircraft. On the back, as on the KR-67 and F-22E, the missile is thrown up at 8 m/s and held
-above 5 g. Under the belly, as on the FS-12, it drops at 4 m/s with no limit on g. All seven use the FS-12's adapter model,
+This follows Star Front's own aircraft. On the back, as on the KR-67 and F-22E, the missile is thrown up at 8 m/s.
+Under the belly, as on the FS-12, it drops at 4 m/s. All seven use the FS-12's adapter model,
 upside down on the back. The Falken keeps its missile below because its laser comes out of the back.
 
 One missile per flight: with Ace Combat Reloads it does not reload in the air, only at a base. That is the line
 `Overrides = ASM-9A Mjolnir=0,1` in `BepInEx/config/AceCombatReloads.cfg`. Without it that mod treats the missile like the
 Piledriver and gives 8 spares.
 
-The launch rules are Star Front's: above 60,000 ft, nose at least 20 degrees up, target within 15 degrees.
+The launch rules are Star Front's, whose sight says what is missing until it shows OPTIMAL. For a satellite: above 60,000 ft,
+nose at least 20 degrees up, target within 15 degrees and 120 km. For a climbing rocket: within 35 degrees and 60 km.
+
+Star Front 0.1.5 and older keep their list of carriers differently. With those, 1.2.0 of this plugin adds nothing and says so
+in the log.
 
 ## Where the numbers come from
 

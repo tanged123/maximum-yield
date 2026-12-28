@@ -61,7 +61,7 @@ The Bastion's catalog asks its own `IsItem` about every weapon before it lists, 
 
 ## Which versions of the mods it fits
 
-FS-20 Vortex Family 0.8.2 and KR-67 Ifrit Family 0.1.15, whose code moved from the namespace `Japensou` to `JpT`. With an
+FS-20 Vortex Family 0.8.2.6 and KR-67 Ifrit Family 0.1.16, whose code moved from the namespace `Japensou` to `JpT`. With an
 older version the variants are still hidden, but built.
 
 ## Build and check

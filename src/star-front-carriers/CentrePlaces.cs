@@ -4,7 +4,7 @@ using System.Linq;
 using HarmonyLib;
 using NuclearOption.SavedMission;
 using UnityEngine;
-using Place = System.ValueTuple<string, UnityEngine.Vector3, MountedMissile.RailDirection, float, float, float>;
+using Place = System.ValueTuple<string, UnityEngine.Vector3, MountedMissile.RailDirection, float, float>;
 
 namespace StarFrontCarriers
 {
@@ -19,10 +19,10 @@ namespace StarFrontCarriers
         private const string CarrierModel = "SF_AsatCarrier_";
 
         /// <summary>
-        /// Star Front's own values. Under the fuselage, as on the FS-12: pushed down, no limit on g. On the back, as on the
-        /// KR-67 and F-22E: thrown up faster, and not above 5 g, or the aircraft would climb into the missile.
+        /// Star Front's own values. Under the fuselage, as on the FS-12: pushed down. On the back, as on the KR-67 and F-22E:
+        /// thrown up faster, or the aircraft would climb into the missile.
         /// </summary>
-        private const float DropSpeed = 4f, ThrowSpeed = 8f, MostGOnBack = 5f, CarrierWeight = 120f;
+        private const float DropSpeed = 4f, ThrowSpeed = 8f, CarrierWeight = 120f;
 
         /// <summary>
         /// The one station that offers the missile, the missile's middle in metres from the aircraft's origin, and how far
@@ -59,13 +59,11 @@ namespace StarFrontCarriers
         private static readonly Dictionary<string, Fitting> Fitted = new Dictionary<string, Fitting>();
 
         private readonly Dictionary<string, Place> places;
-        private readonly Dictionary<GameObject, float> launchLimits;
         private readonly HashSet<string> done = new HashSet<string>();
 
-        private CentrePlaces(Dictionary<string, Place> places, Dictionary<GameObject, float> launchLimits)
+        private CentrePlaces(Dictionary<string, Place> places)
         {
             this.places = places;
-            this.launchLimits = launchLimits;
         }
 
         /// <summary>Star Front's list, or null without Star Front or with a version that keeps it differently.</summary>
@@ -78,11 +76,7 @@ namespace StarFrontCarriers
                 return null;
             }
             if (AccessTools.DeclaredField(carrier, "Places")?.GetValue(null) is Dictionary<string, Place> places)
-            {
-                // From 0.1.5 on Star Front reads the limit on g from a second list, which it fills itself for its own aircraft.
-                var limits = AccessTools.DeclaredField(carrier, "LaunchLimits")?.GetValue(null) as Dictionary<GameObject, float>;
-                return new CentrePlaces(places, limits);
-            }
+                return new CentrePlaces(places);
             Plugin.Log.LogWarning("This version of Star Front stores its carriers differently, so the superplanes can't carry the Mjolnir.");
             return null;
         }
@@ -110,8 +104,7 @@ namespace StarFrontCarriers
                 bool onBack = fitting.OnBack;
                 places[definition.unitPrefab.name] = new Place(stationName, new Vector3(0f, fitting.Height, fitting.Forward),
                     onBack ? MountedMissile.RailDirection.Up : MountedMissile.RailDirection.Down, onBack ? ThrowSpeed : DropSpeed,
-                    onBack ? MostGOnBack : float.PositiveInfinity, CarrierWeight);
-                if (onBack && launchLimits != null) launchLimits[definition.unitPrefab] = MostGOnBack;
+                    CarrierWeight);
                 Fitted[definition.unitPrefab.name] = fitting;
 
                 // There is room for one, so no second station may offer it.

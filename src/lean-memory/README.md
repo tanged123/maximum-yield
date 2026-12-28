@@ -60,7 +60,7 @@ too, and their small labels became hard to read.
 
 ## The F-4E Phantom II
 
-Version 1.4.8 of that mod took 12 seconds of every start and 2.2 GB. `Phantom.cs` changes four things in memory, not in its files:
+Version 1.4.8 of that mod took 12 seconds of every start and 2.2 GB. `Phantom.cs` changes these things in memory, not in its files:
 
 - **Pictures:** 27 of them (2048 x 2048) were held unpacked and twice. They now go through the same cache as other mods' pictures. The
   three that its cockpit builder reads, and the two it paints a radar antenna into, are compressed after that. Its icons and damage
@@ -68,6 +68,9 @@ Version 1.4.8 of that mod took 12 seconds of every start and 2.2 GB. `Phantom.cs
   normal map, 32.2 dB) stays unpacked, but is held once.
 - **Models:** 26 MB of text is read line by line. The first start keeps the finished models in `BepInEx/cache/LeanMemory/f4e-<version>`,
   number for number, and later starts read those. A model file that lies beside the mod's DLL is still preferred.
+- **Drawn pictures:** sixteen textures of the cockpit's lamps, arch and radar warner and of three weapons are drawn pixel by pixel, the
+  same ones on every start: 2.3 seconds, and 250 MB of numbers on the way. Most were then held unpacked and twice. `DrawnOnce.cs`
+  keeps them compressed after the first start. They come out at 39 to 54 dB, the radar warner's grainy relief at 32.6.
 - **Voice:** its 447 voice clips are only loaded while `EnableWsoVoice` in the mod's own settings is on.
 
 ## The Su-34

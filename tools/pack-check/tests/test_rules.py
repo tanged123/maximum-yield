@@ -55,6 +55,11 @@ class Units(unittest.TestCase):
             aircraft["ready"][0] = job
         self.assertIn(("W3", name), self.new(empty))
 
+    def test_no_loadouts_before_the_first_report(self):
+        def unseen(data):
+            self.modded(data).update(ready=[], expected=True)
+        self.assertNotIn("W3", {rule for rule, _ in self.new(unseen)})
+
     def test_internal_name(self):
         self.assertIn(("N1", "F-99_LEGACY"), self.new(lambda d: self.modded(d).update(name="F-99_LEGACY")))
 

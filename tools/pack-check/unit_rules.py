@@ -165,7 +165,8 @@ def loadouts(aircraft):
         if not armed:
             continue
         ready = a.get("ready") or []
-        if not 1 <= len(ready) <= MOST_LOADOUTS:
+        # The game lists the loadouts, and it hasn't run with an "expected" aircraft yet.
+        if not 1 <= len(ready) <= MOST_LOADOUTS and not (a.get("expected") and not ready):
             yield Finding("W3", a["name"], f"{a['name']} has {len(ready)} ready-made loadouts, not one to {MOST_LOADOUTS}", str(len(ready)))
         for job, _, carried, *_ in ready:
             if not carried:

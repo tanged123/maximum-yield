@@ -13,6 +13,17 @@ facts = "0.25"
 why = "A single heavy machine gun. The 23 mm gun costs as much."
 
 [[exception]]
+rule = "B1"
+about = "Kolos Land Cruiser"
+facts = "120"
+why = "A land warship with a destroyer's weapons. The computer doesn't buy it."
+
+[[exception]]
+rule = "B1"
+about = ["DLV-2 Drone Launcher", "MSV Shahed Launcher"]
+why = "The DLV-2 is an airbase on wheels that launches a combat drone every two minutes. The Shahed launcher fires one-way drones."
+
+[[exception]]
 rule = "B2"
 about = "Su-25 Frogfoot"
 facts = "rcs, speed, g, hp, armour, flares"

@@ -24,6 +24,12 @@ namespace ModpackBalance
         /// <summary>The names that the mods gave the renamed units, by key.</summary>
         private static readonly Dictionary<string, string> before = new Dictionary<string, string>();
 
+        /// <summary>
+        /// Aircraft whose mod shows a joke instead of the aircraft's name on the player's Steam and Discord profile. The
+        /// Super Ibis is "Didy Ibis" there.
+        /// </summary>
+        private static readonly HashSet<string> JokeOnProfile = new HashSet<string> { "SolFaith_TankHelo1" };
+
         /// <summary>The unit's name before it was changed here.</summary>
         internal static string GivenByMod(UnitDefinition unit)
         {
@@ -77,6 +83,11 @@ namespace ModpackBalance
                 if (UnitTables.Codes.TryGetValue(unit.jsonKey, out string code) && code != unit.code)
                 {
                     unit.code = code;
+                    changed++;
+                }
+                if (JokeOnProfile.Contains(unit.jsonKey) && !string.IsNullOrEmpty(unit.RichPresenceOverride))
+                {
+                    unit.RichPresenceOverride = null; // the game then shows the name that its skins go by
                     changed++;
                 }
                 if (UnitTables.BorrowedTags.Contains(unit.jsonKey) && unit.WorkshopTag != unit.unitName)

@@ -5,7 +5,7 @@
   "Path": "bs.kaizen"
  },
  "missionSettings": {
-  "description": "Kaizen, a floating city on the equator with an elevator into space. Tomorrow Primeva takes it. Tonight the last people leave, and Kaizen International is their only way out.\u000b\u000bTake off and fly to the patrol point beside the elevator. Then three empty C-75s come in from the west to fetch them. Two MiG-29s are after the transports, B-1Bs with an escort come for the airport from the east, and something low follows from the south, between the towers.\u000b\u000bIf two transports are shot down, or four of the airport's six buildings are destroyed, nobody gets out.\u000b\u000bSomebody else is coming to watch the sunset: Even Odds, a pair of mercenaries who toss a coin for every job. Beat them or drive them off. The elevator is 2,400 metres high, so mind your wingtips. You can fly again after being shot down.",
+  "description": "Kaizen, a floating city on the equator with an elevator into space. Tomorrow Primeva takes it. Tonight the last people leave, and Kaizen International is their only way out.\u000b\u000bTake off and fly to the patrol point beside the elevator. Then three empty C-75s come in from the west to fetch them. Two MiG-29s are after the transports, B-1Bs with an escort come for the airport from the east, and something low follows from the south, between the towers.\u000b\u000bIf two transports are shot down, or four of the airport's six buildings are destroyed, nobody gets out.\u000b\u000bTwo mercenary aces, Even Odds, are in the area as well. Shoot them down or drive them off. The elevator is 2,400 metres high, so mind your wingtips. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -1969,14 +1969,14 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
-   "Message": "Kaizen Tower: good evening. We have six hundred people left in the terminal, and three aircraft coming.",
+   "Message": "Kaizen Tower: good evening. We still have six hundred people here, and three transports coming in for them.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 2",
-   "Message": "Kaizen Tower: please go to the patrol point beside the elevator. Runway zero nine is yours.",
+   "Message": "Kaizen Tower: please hold at the patrol point near the elevator. Runway zero nine is clear.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2008,7 +2008,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say ferries",
-   "Message": "Kaizen Tower: Ferry One, Two and Three are inbound from the west. They're empty. They won't be for long.",
+   "Message": "Kaizen Tower: Ferry flight, radar contact, west of the field. Runway zero nine.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2028,14 +2028,14 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say ferries lost",
-   "Message": "Kaizen Tower: that was the second transport. One aircraft for six hundred people. It's over.",
+   "Message": "Kaizen Tower: that's two transports gone. There isn't room for everybody now.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say airport lost",
-   "Message": "Kaizen Tower: no fuel, no power, no radar. The airport is closed. I'm so sorry.",
+   "Message": "Kaizen Tower: the power's out and the radar's gone. We have to close the field.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2057,7 +2057,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say home free",
-   "Message": "Ferry One: we're under your missiles now. Lining up for zero nine. Pretty town.",
+   "Message": "Ferry One: we have the runway in sight. Thanks for the escort.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2072,7 +2072,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say boarding",
-   "Message": "Kaizen Tower: they are boarding now. Two hundred each, standing. Please keep the sky closed.",
+   "Message": "Kaizen Tower: they're boarding now. It's going to take a while.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2111,7 +2111,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Raid 1",
-   "Message": "Kaizen Tower: two large aircraft from the east, high, with fighters. They are coming here.",
+   "Message": "Kaizen Tower: two large aircraft, east, high, with fighters. They're coming straight at us.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2143,7 +2143,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Raid 1 down",
-   "Message": "Kaizen Tower: the bombers are gone. The lights are still on. Thank you.",
+   "Message": "Kaizen Tower: the bombers are gone. Thank you. We're still boarding.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2159,7 +2159,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Raid 2",
-   "Message": "Saber 3: three Brawlers from the south, really low. They're flying between the towers!",
+   "Message": "Saber 3: three Brawlers, south, down low. They're in between the towers!",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2191,7 +2191,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Raid 2 down",
-   "Message": "Kaizen Tower: no more low flying tonight. The city is grateful.",
+   "Message": "Kaizen Tower: I think that was the last of them. There's nothing else on radar.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2205,7 +2205,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say aces",
-   "Message": "Kaizen Tower: two more, fast. They are asking me on the open channel to call heads or tails.",
+   "Message": "Kaizen Tower: two more, very fast. They're calling you on the open frequency.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2229,7 +2229,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say aces gone",
-   "Message": "Kaizen Tower: the scope is empty. Ferry flight, you are cleared for takeoff.",
+   "Message": "Kaizen Tower: nothing on radar. Ferry flight, cleared for takeoff.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2243,7 +2243,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say won",
-   "Message": "Ferry One: six hundred and one on board. She locked the tower and brought the key. Thank you, Kaizen.",
+   "Message": "Ferry One: we're airborne, everybody's aboard, and the controller's up front with us. Thank you.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

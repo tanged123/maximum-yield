@@ -2002,21 +2002,21 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
-   "Message": "Resolute: they are unpacking anti-ship missiles at Storvidda, on the ice, and we are in range.",
+   "Message": "Resolute: Primeva has anti-ship missiles at Storvidda, up on the ice, and we're inside their range.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 2",
-   "Message": "Resolute: three missile sites watch the plateau. Below 300 metres in the fjord, none can see you.",
+   "Message": "Resolute: three missile sites watch the plateau. They can't see into the fjord below 300 metres.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 3",
-   "Message": "Resolute: the mouth of the fjord is due north of the ship. Go in alone and go in low.",
+   "Message": "Resolute: the fjord entrance is due north of the ship. You're going in alone.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2031,7 +2031,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say mouth",
-   "Message": "Resolute: you are in. Thirty-five minutes. Stay below the walls and follow the water.",
+   "Message": "Resolute: you're at the entrance. We think you have thirty-five minutes. Stay low.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2062,7 +2062,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say bend",
-   "Message": "Saber 2: that's the bend. There's a corvette on the water behind it. Hard right, and keep low.",
+   "Message": "Saber 2: that's the bend. Hard right. There's a corvette on the other side.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2085,21 +2085,21 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say head",
-   "Message": "Resolute: that is the head of the fjord. Climb! Storvidda is eight kilometres west of you.",
+   "Message": "Resolute: that's the end of the fjord. Climb! Storvidda is eight kilometres west of you.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say warning",
-   "Message": "Resolute: the first launcher is upright. Ten minutes, no more.",
+   "Message": "Resolute: the first launcher is up. Call it ten minutes.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say launch",
-   "Message": "Resolute: launch at Storvidda. Many. All hands, brace.",
+   "Message": "Resolute: missiles! Launch at Storvidda! All hands, brace!",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2121,7 +2121,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say struck",
-   "Message": "Resolute: Storvidda is burning! Now get back to the sea. Saber flight is coming to meet you.",
+   "Message": "Resolute: good hits, Storvidda is burning! Head back to the sea. Saber flight is coming out to meet you.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2163,7 +2163,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say hunters",
-   "Message": "Saber 2: four fighters from Midtisen, two of them Su-57s. They want to cut you off.",
+   "Message": "Saber 2: four fighters from Midtisen, two of them Su-57s. They're heading to cut you off.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2177,7 +2177,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say hunters down",
-   "Message": "Saber 3: that's all four! Nobody's behind you.",
+   "Message": "Saber 3: that's all four down. You're clear behind.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2195,7 +2195,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say won",
-   "Message": "Resolute: I can see you from the bridge. Well flown. Come aboard.",
+   "Message": "Resolute: we have you in sight. Deck's clear, come on in. Good work.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

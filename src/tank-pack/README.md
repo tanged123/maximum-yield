@@ -1,6 +1,6 @@
 # Tank Pack
 
-Thirteen ground vehicles for depots, missions and the mission editor. Their shapes and paint are our own. When the game starts, the
+Seventeen ground vehicles for depots, missions and the mission editor. Their shapes and paint are our own. When the game starts, the
 plugin makes each one from a copy of a vehicle of the game's, so it drives, aims, takes damage and works in multiplayer
 like that one. Nothing of the game's or of another mod's is in here.
 
@@ -19,6 +19,16 @@ like that one. Nothing of the game's or of another mod's is in here.
 | Type-17 Railgun TD | Primeva | 14M | Tank destroyer without a turret, reaches 8 km | Type-12 |
 | Type-20 Heavy Tank | Primeva | 24M | Two guns, the thickest armor and the lowest speed | Type-12 |
 | M15 Gremlin | Both | 1.6M | Small robot with a gun and two missiles, can be dropped by parachute | AFV8 IFV |
+| HLT Command Post | Boscali | 14M | Shares what its radar sees from a mast over the trees | HLT radar truck |
+| MSV Command Post | Primeva | 14M | The same on the other side's truck | MSV radar truck |
+| DLV-2 Drone Launcher | Primeva | 18M | Launches combat drones without a runway, one every two minutes | MSV radar truck |
+| Kolos Land Cruiser | Neither | 120M | Land warship with a destroyer's weapons. Only missions, players and RTS commanders field it | Type-12 |
+
+The DLV-2 is an airbase with one hangar, as the game's carriers are. So players choose it on the map and in the hangar menu, and the
+computer launches from it too. It has to stand still on level ground. The drone leaves in flight, faster than its take-off speed.
+
+The Kolos takes its small guns, missile cells, laser and radar from the game's ships while the game starts. Its big turrets are two of
+the Type-12's with the shells of the destroyer's railgun.
 
 Boscali's wear the plain green of the Type-12, Primeva's the sand and dark pixels of the Spearhead, as in the game's own missions.
 Those two are more modern and stay ahead of the real ones here.
@@ -31,6 +41,9 @@ weapons late, so it looks again at every scene the game loads. Without that mod,
 
 - `Vehicle.cs` is the table: names, prices, armor, speed, and the weapons in one line each.
 - `Build.cs` puts our parts on the copy; `Build.Weapons.cs` arms it.
+- `Build.CommandPost.cs`, `Build.DroneTruck.cs` and `Build.LandCruiser.cs` build the vehicles that are no tanks or launchers.
+  `Build.Ships.cs` copies a weapon out of a ship and points its scripts at the vehicle.
+- `DroneHangar.cs` holds what the game does only for ships: it registers the truck as an airbase and sends the drone off in flight.
 - `TankFile.cs` reads a vehicle's `.tank` file: shapes near and far, closed shapes for hits, and compressed pictures.
 - `Plugin.cs` enters the vehicles in the game's list, again whenever the game reloads it.
 - `ShipsOnly.cs` keeps the BrahMos for ships. `SidePaint.cs` gives the Gremlin its side's colors.
@@ -55,4 +68,4 @@ so git ignores the `data` folder.
 ## Checking
 
 `check/run.sh <game folder>` runs the plugin's code outside the game. It checks that the game still has every private field, that the hooks fit, and that
-each vehicle has all its parts, stands on its tracks, can't take its own hull for the ground and has a clear line of fire to all sides.
+each vehicle has all its parts, stands on its tracks or wheels, can't take its own hull for the ground and has a clear line of fire to all sides.

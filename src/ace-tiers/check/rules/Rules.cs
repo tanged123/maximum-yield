@@ -1,6 +1,7 @@
 // Tests the plugin's rules without the game: dotnet run --project src/ace-tiers/check/rules
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using AceTiers;
 
@@ -106,12 +107,46 @@ static class Rules
         Check("nothing to fight with", WeaponRules.Load(new[] { Carries(), Carries(new Option { Name = "bomb" }) }, Limits(6), random) == null);
     }
 
+    static void Emblems()
+    {
+        PatchLetters letters;
+        using (Stream packed = typeof(Rules).Assembly.GetManifestResourceStream("patch-letters.bin.gz")) letters = new PatchLetters(packed);
+        Check("a name loses its accents", letters.Sewable("Étoile d'Or") == "ETOILE D'OR");
+        Check("a sign that the font lacks becomes one space", letters.Sewable("Red (( Team)") == "RED TEAM");
+        Check("a name in other letters is left out", letters.Sewable("Крылья") == "" && letters.Sewable(null) == "");
+
+        // A disc as the figure, with a bar in the second colour.
+        const int size = 256;
+        var figure = new float[size * size];
+        var second = new float[size * size];
+        for (int i = 0; i < figure.Length; i++)
+        {
+            int x = i % size - size / 2, y = i / size - size / 2;
+            if (x * x + y * y < 80 * 80) (Math.Abs(y) < 12 ? second : figure)[i] = 1f;
+        }
+        var sewer = new PatchSewer(letters);
+        foreach (PatchShape shape in Enum.GetValues(typeof(PatchShape)))
+            foreach (string scheme in new[] { "lightOnColour", "colourOnDark", "darkOnLight", "lightOnDark" })
+            {
+                byte[] Sew(string name) => sewer.Sew(figure, second, size, PatchThreads.For(new Thread(0.1f, 0.12f, 0.24f), scheme), shape, PatchDevice.Star, name);
+                byte[] patch = Sew("A Name");
+                int Alpha(int x, int y) => patch[(y * size + x) * 4 + 3];
+                Check($"{shape}: the corners are clear and the middle is not", Alpha(0, 0) == 0 && Alpha(size - 1, size - 1) == 0 && Alpha(size / 2, size / 2) == 255);
+                Check($"{shape}: the name is on it", !patch.SequenceEqual(Sew("B Name")));
+                Check($"{shape}: a squadron without a readable name has a patch too", Sew("").Length == patch.Length);
+                Check($"{shape}: a very long name fits", Sew(new string('W', 90)).Length == patch.Length);
+                PatchThreads threads = PatchThreads.For(new Thread(0.1f, 0.12f, 0.24f), scheme);
+                Check($"{scheme}: the figure stands out from its cloth", Math.Abs(threads.Figure.Light - threads.Cloth.Light) > 0.2f);
+            }
+    }
+
     static int Main()
     {
         Tiers();
         Named();
         Jets();
         Weapons();
+        Emblems();
         foreach (string failure in failures) Console.WriteLine("FAILED: " + failure);
         if (failures.Count == 0) Console.WriteLine("Ace Tiers rules: all checks passed.");
         return failures.Count == 0 ? 0 : 1;

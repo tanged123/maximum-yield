@@ -9,5 +9,8 @@
   <ItemGroup>
     <Compile Include="../../SquadronRules.cs" />
     <Compile Include="../../WeaponRules.cs" />
+    <Compile Include="../../PatchArt.cs" />
+    <Compile Include="../../PatchSewer.cs" />
+    <EmbeddedResource Include="../../fonts/patch-letters.bin.gz" LogicalName="patch-letters.bin.gz" />
   </ItemGroup>
 </Project>

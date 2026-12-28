@@ -164,7 +164,9 @@ static class Check
         AccessTools.Method(pluginType, "Awake").Invoke(plugin, null);
         Expect("all seven places in NO Aces High were found and patched", new Harmony("tanged123.acetiers").GetPatchedMethods().Count() == 7);
         Expect("and the eight that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 8);
+        Expect("and the three that draw an emblem", new Harmony("tanged123.acetiers.patches").GetPatchedMethods().Count() == 3);
         CheckIntros(pluginType.Assembly.GetType("AceTiers.IntroScript"));
+        CheckEmblems(plugin);
 
         string[][] tiers = { new[] { "Fighter1", "F16XL", "RafaleM_AC8", "Su33_FlankerD", "JF17_Thunder" }, new[] { "Multirole1", "Su57_Felon" }, new[] { "X02S_StrikeWyvern", "CFA44_Nosferatu" } };
         for (int tier = 1; tier <= 3; tier++)
@@ -309,6 +311,47 @@ static class Check
         jets[0].disabled = true;
         prune.Invoke(null, new[] { flight });
         Expect("the mod does not report an ace that left as down", !lines.Any(line => line.Contains("Ace down")));
+    }
+
+    static bool Readable(ref bool __result) { __result = true; return false; }
+
+    // Lets the mod make emblems the way it does for a new squadron, and looks at the pictures its background tasks return.
+    // They are left in the folder "emblems" (raw, 4 bytes a pixel, rows from the bottom) for a look at them.
+    static void CheckEmblems(object plugin)
+    {
+        Type emblem = mod.GetType("NOAcesHigh.Emblem"), shapes = mod.GetType("NOAcesHigh.EmblemShape"), sides = mod.GetType("NOAcesHigh.Side");
+        MethodInfo generate = AccessTools.Method(emblem, "Generate");
+        // Unity's own part, which holds the pixels, isn't here.
+        new Harmony("check").Patch(AccessTools.PropertyGetter(typeof(Texture2D), "isReadable"), new HarmonyMethod(typeof(Check), "Readable"));
+        var painting = (IList)AccessTools.Field(emblem, "Painting").GetValue(null);
+        Func<string, Color, string, Color32[][]> make = (name, colour, shape) =>
+        {
+            painting.Clear();
+            generate.Invoke(null, new object[] { name, colour, Enum.Parse(shapes, shape), Enum.ToObject(sides, 0), null });
+            return painting.Cast<object>().Select(entry => ((System.Threading.Tasks.Task<Color32[]>)AccessTools.Field(entry.GetType(), "Item2").GetValue(entry)).Result).ToArray();
+        };
+        Directory.CreateDirectory("emblems");
+        string[] names = { "Slate Team", "Umbra Noctis", "Berkut", "The Granite Guard", "Gunmetal Company", "Fulminata", "Epsilon Flight", "Hill Country Free Flyers",
+            "Étoile d'Or", "Крылья", "Midnight Team", "Ferrum Tempestatis", "Rosomakha", "Cobalt Team", "The Oak Guard", "Ivory Team" };
+        for (int i = 0; i < names.Length; i++)
+        {
+            Color colour = names[i] == "Midnight Team" ? new Color(0.1f, 0.12f, 0.24f) : names[i] == "Ivory Team" ? new Color(0.9f, 0.88f, 0.8f) : Color.HSVToRGB(i * 0.31f % 1f, 0.7f, 0.85f);
+            Color32[][] sizes = make(names[i], colour, i % 3 == 2 ? "Skull" : "Composed");
+            Expect("an emblem has a small and a sharp version", sizes.Length == 2 && sizes[0].Length == 256 * 256 && sizes[1].Length == 1024 * 1024);
+            Color32[] sharp = sizes[1];
+            Expect(names[i] + "'s emblem is a patch: clear corners, a full middle", sharp[0].a == 0 && sharp[1023].a == 0 && sharp[512 * 1024 + 512].a == 255);
+            Expect(names[i] + "'s emblem fills its picture", Enumerable.Range(0, 1024).Any(y => sharp[y * 1024 + 60].a > 0) && Enumerable.Range(0, 1024).Any(y => sharp[y * 1024 + 963].a > 0));
+            // Cloth and stitches give a patch hundreds of tones. The mod's own badge has a few and the steps between them.
+            Expect(names[i] + "'s emblem is sewn", sharp.Where((_, at) => at % 7 == 0).Select(p => p.r << 16 | p.g << 8 | p.b).Distinct().Count() > 1500);
+            File.WriteAllBytes($"emblems/{i:00}.raw", sharp.SelectMany(p => new[] { p.r, p.g, p.b, p.a }).ToArray());
+        }
+        Expect("two squadrons with the same figure and colours still differ by name", !make("Alpha", Color.red, "Composed")[1].SequenceEqual(make("Beta", Color.red, "Composed")[1]));
+        object setting = AccessTools.Field(plugin.GetType(), "settings").GetValue(null);
+        var sewn = (ConfigEntry<bool>)AccessTools.Field(setting.GetType(), "sewnEmblems").GetValue(setting);
+        sewn.Value = false;
+        Expect("the mod draws its own badge when the setting is off", make("Gamma", Color.red, "Composed")[1].Select(p => p.r << 16 | p.g << 8 | p.b).Distinct().Count() < 1500);
+        sewn.Value = true;
+        painting.Clear();
     }
 
     // An intro is only seen in the game, but a file that can't be read, a cut off the beat or a camera inside a jet shows here.

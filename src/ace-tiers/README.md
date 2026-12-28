@@ -129,6 +129,18 @@ turn or close up, the camera follows with a delay instead of swinging with them.
 
 The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), under the SIL Open Font License (`fonts/OFL-ArchivoBlack.txt`).
 
+### Emblems
+
+Every named squadron has an `emblem.png`, a sewn patch. How they are made: [emblems](emblems).
+
+Squadrons without a file, which NO Aces High makes up, get a badge from the mod: one of 56 figures, picked by the squadron's name, on a flat
+ground. Ace Tiers sews that figure, in the squadron's colours, into a patch like the others, with stitched cloth, a thick border and the name.
+The same name gives the same patch. It takes the place of the badge inside the mod, so its cards, the paint of the jets and other mods show
+it too. It is drawn beside the game, once for each squadron. `Sewn Emblems` in the settings turns it off.
+
+The patch's shape follows the ground the mod had picked: disc, scalloped disc, shield, arch, octagon or square. Names in letters that the
+font lacks are left out.
+
 ### Music
 
 NO Aces High plays three files from a squadron's `music` folder: `intro.ogg` when it is called in, `theme.ogg` in a loop during the fight
@@ -175,7 +187,7 @@ With `Aircraft` set as well, that jet is used and only the weapons follow the ti
 
 ## Check
 
-`check/rules` tests the rules without the game and runs in CI:
+`check/rules` tests the rules and the sewing of emblems without the game and runs in CI:
 
 ```
 dotnet run --project src/ace-tiers/check/rules
@@ -185,4 +197,4 @@ dotnet run --project src/ace-tiers/check/rules
 aircraft, stations and weapons too.
 
 `check/game/run.sh <game folder>` runs the built plugin against the installed NO Aces High, with Unity replaced by
-stand-ins, lets the mod itself decide whether an attacker leaves, and has it read our squadron files and all intros. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.
+stand-ins, lets the mod itself decide whether an attacker leaves, has it read our squadron files and all intros, and has it make emblems for squadrons without one (left in the work folder's `emblems`). Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.

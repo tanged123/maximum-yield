@@ -12,6 +12,11 @@ Y0, Y1 = 1.44, 3.42
 C = 0.20  # the slanted edge along the roof
 MAST = (-0.98, 2.92)
 DISH = (0.0, -1.72)
+# where its parts turn, over the ground; the mast's three tubes slide straight up from inside the first
+TURNS = dict(turret=(DISH[0], Y1, DISH[1]), **{part: (MAST[0], 3.62, MAST[1]) for part in ("mast1", "mast2", "mast3")}, radar=(MAST[0], 3.62 + 1.42 * 3 + 0.05, MAST[1]))
+SHOTS = []
+FAR = {}  # the game's trucks have no simple shape either
+SOLID = ("chassis",)
 UP, AHEAD, BACK = (0, 1, 0), (0, 0, 1), (0, 0, -1)
 E = np.array([0.707, 0.707, 0])
 

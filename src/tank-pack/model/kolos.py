@@ -16,6 +16,24 @@ TRACKS = (6.42, 8.16)
 HALF = 0.74
 CORNERS = ((3.55, 5.0), (3.55, -5.4))  # the small guns' places on the citadel, right side
 LASER = (0.0, 7.05)
+# where its parts turn, over the ground
+TURNS = dict(turret=(0, DECK, FORE), gun=(0, DECK + TRUNNION, FORE), turret_aft=(0, DECK, AFT), gun_aft=(0, DECK + TRUNNION, AFT), radar=(0, 14.18, 1.6), laser=(LASER[0], 9.45, LASER[1] - 0.1))
+for _i, (_x, _z) in enumerate(CORNERS):
+    for _side, _s in (("L", -1), ("R", 1)):
+        TURNS[f"ciws{_i}{_side}"] = (_x * _s, ROOF + 0.10, _z)
+        TURNS[f"ciws{_i}{_side}_gun"] = (_x * _s, ROOF + 1.22, _z)
+SHOTS = [(-0.62, 0, MUZZLE), (0.62, 0, MUZZLE)]
+FAR = dict(chassis=2400, turret=190, gun=120, turret_aft=190, gun_aft=120, radar=30)
+SOLID = ("turret", "gun", "turret_aft", "gun_aft")
+# the hull's shapes for hits, by the middles of its faces
+BLOCKS = {
+    "chassis": lambda c: (c[:, 1] < DECK + 0.4) & (np.abs(c[:, 0]) < 5.3),
+    "waist": lambda c: (c[:, 1] < 7.3) & (np.abs(c[:, 0]) < 7.4) & (np.abs(c[:, 2] + 0.95) < 3.6),
+    "citadel": lambda c: (c[:, 1] > DECK) & (c[:, 1] < TOP) & (np.abs(c[:, 0]) < 4.4) & (np.abs(c[:, 2]) < 8.5),
+}
+for _i, _z in enumerate(PODS):
+    for _side, _s in (("L", -1), ("R", 1)):
+        BLOCKS[f"track unit {_i}{_side}"] = lambda c, z=_z, s=_s: (c[:, 0] * s > 5.4) & (np.abs(c[:, 2] - z) < 8.2)
 UP, AHEAD, BACK = (0, 1, 0), (0, 0, 1), (0, 0, -1)
 SIDE = "primeva"
 

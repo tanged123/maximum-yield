@@ -17,7 +17,11 @@ HINGE = (1.52, -7.00)
 RAM = ((1.30, -5.20), (1.62, -2.10))  # its foot on the frame, its eye under the box
 UP, AHEAD, BACK = (0, 1, 0), (0, 0, 1), (0, 0, -1)
 RIBS = np.linspace(Z0 + 0.10, Z1 - 0.10, 6)
-WHERE = {}
+# where its parts turn, over the ground: the box and the doors it carries on one hinge, the rams at their foot
+TURNS = dict(gun=(0, *HINGE), door_left=(-1.715, Y0, 3.0), door_right=(1.715, Y0, 3.0), ram=(0, *RAM[0]), rod=(0, *RAM[0]))
+SHOTS = [(0, Y0 + 1.1 - HINGE[0], Z1 + 0.5 - HINGE[1])]  # the drone's middle as it leaves the box
+FAR = dict(chassis=600, gun=160, door_left=16, door_right=16)
+SOLID = ("chassis", "gun")
 DOORS = ("door_left", "door_right")
 # the cab's front: chin, foot of the window, top of the window
 CHIN, SILL, BROW = (1.02, 7.42), (1.98, 7.30), (2.72, 6.62)

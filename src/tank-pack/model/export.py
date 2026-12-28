@@ -20,7 +20,7 @@ from scipy.spatial import ConvexHull
 import make
 from kit import rot
 
-NAMES = ["abrams", "leopard", "t90m", "t72b3", "tos1a", "pereh", "brahmos", "shahed", "escort", "hive", "railgun", "behemoth", "tankette", "tankette_primeva"]  # fmt: skip
+NAMES = ["abrams", "leopard", "t90m", "t72b3", "tos1a", "pereh", "brahmos", "shahed", "escort", "hive", "railgun", "behemoth", "tankette", "tankette_primeva", "command", "command_msv", "drone_truck", "kolos"]  # fmt: skip
 PEAK = 0.15  # metres the hull's shape for hits reaches over the vehicle's own zero, at least
 FAR = dict(chassis=420, turret=190, gun=90, barrel=24)  # triangles of the far shapes; other parts are left out from afar
 
@@ -29,9 +29,16 @@ if 0xF800 not in struct.unpack("<HH", etcpak.compress_bc1(bytes((255, 0, 0, 255)
     raise ImportError("this version of etcpak swaps red and blue")
 
 
+def module(name):
+    """the vehicle's script; its other paint has the same one"""
+    return importlib.import_module(name if (Path(__file__).parent / f"{name}.py").exists() else name.rpartition("_")[0])
+
+
 def shots(name, meshes, gun):
     """where shots leave, from the gun's pivot and with the gun level: the muzzles, or the front of every tube"""
-    unit = importlib.import_module(name.partition("_")[0])
+    unit = module(name)
+    if hasattr(unit, "SHOTS"):
+        return unit.SHOTS
     if name == "tos1a":
         y, z = unit.TRUNNION
         return [(x, y1 - y, unit.Z1 + 0.1 - z) for x, y1 in unit.TUBES]
@@ -54,7 +61,7 @@ def shots(name, meshes, gun):
 
 def level(name, meshes, gun):
     """Some launchers are drawn as they stand at rest. The game tilts them itself, so here they lie flat."""
-    unit = importlib.import_module(name.partition("_")[0])
+    unit = module(name)
     tilt = getattr(unit, "TILT", getattr(unit, "REST", 0))
     if tilt:
         back = rot("x", tilt)
@@ -92,11 +99,29 @@ def solid(mesh, over=None):
     return dict(v=P, n=n / np.linalg.norm(n, axis=1, keepdims=True), uv=np.zeros((len(P), 2)), t=t)
 
 
+def solids(name, meshes, where):
+    """The shapes for hits. A large vehicle has several on its hull, or shots would hit the air between its parts."""
+    # The game looks for the ground straight down from the vehicle's own zero. Only a line that starts inside the hull's
+    # shape passes it. One that starts above it finds the hull, and the springs then lift the vehicle into the sky.
+    inside = dict(chassis=np.array([0, PEAK, 0]))
+    unit, out = module(name), {}
+    for n in getattr(unit, "SOLID", ("chassis", "turret", "gun")):
+        if n in meshes:
+            out[n] = meshes[n], where[n]
+    for n, test in getattr(unit, "BLOCKS", {}).items():
+        m = meshes["chassis"]
+        keep = test(m["v"][m["t"]].mean(1) + [0, unit.PIVOT, 0])
+        out[n] = dict(m, t=m["t"][keep]), where["chassis"]
+    return [shape(n, solid(m, inside.get(n)), p) for n, (m, p) in out.items()]
+
+
 def pivots(name):
     """where each part turns, over the vehicle's own zero"""
-    unit = importlib.import_module(name.partition("_")[0])
+    unit = module(name)
     zero = getattr(unit, "PIVOT", make.PIVOT)
     at = lambda x, y, z: np.array([x, y - zero, z], float)
+    if hasattr(unit, "TURNS"):  # a vehicle with other parts than a tank's names them itself, over the ground
+        return dict(chassis=np.zeros(3), **{part: at(*p) for part, p in unit.TURNS.items()})
     ring = getattr(unit, "RING", (0.0, 0.0))
     if name in ("t90m", "t72b3", "tos1a"):
         import t72
@@ -185,16 +210,13 @@ def export(name, made, out):
     data = b"TANK1" + bytes([len(where)])
     for part, p in where.items():
         data += text(part) + struct.pack("<3f", *p)
-    level(name, meshes, where["gun"])
-    points = shots(name, meshes, where["gun"])
+    level(name, meshes, where.get("gun"))
+    points = shots(name, meshes, where.get("gun"))
     data += bytes([len(points)]) + b"".join(struct.pack("<3f", *p) for p in points)
     near = [shape(n, m, where.get(n, np.zeros(3))) for n, m in meshes.items()]
-    far = [shape(n, simpler(meshes[n], FAR[n]), where[n]) for n in FAR if n in meshes]
-    # The game looks for the ground straight down from the vehicle's own zero. Only a line that starts inside the hull's
-    # shape passes it. One that starts above it finds the hull, and the springs then lift the vehicle into the sky.
-    inside = dict(chassis=np.array([0, PEAK, 0]))
-    solids = [shape(n, solid(meshes[n], inside.get(n)), where[n]) for n in ("chassis", "turret", "gun") if n in meshes]
-    for group in (near, far, solids):
+    few = getattr(module(name), "FAR", FAR)
+    far = [shape(n, simpler(meshes[n], few[n]), where[n]) for n in few if n in meshes]
+    for group in (near, far, solids(name, meshes, where)):
         data += bytes([len(group)]) + b"".join(group)
     # The colour keeps the full sheet. The others are smooth enough for half of it, which saves two thirds of the memory.
     # The robot is so small that half of all that still draws it finer than the tanks.

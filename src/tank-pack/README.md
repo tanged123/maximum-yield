@@ -48,7 +48,8 @@ python make.py abrams <work folder>
 python export.py <work folder> ../data
 ```
 
-`make.py` stops with an error if a surface that stands in the open came out black. It takes one or two minutes for each vehicle. `tankette:primeva` is the Gremlin in the other side's paint. The files are 3 to 4 MB each,
+`make.py` stops with an error if a surface that stands in the open came out black. It takes one or two minutes for each vehicle. `tankette:primeva` is the Gremlin in the other side's paint. `command:msv` is the command post for the other truck.
+A vehicle with other moving parts than a tank's names them in `TURNS`, its muzzles in `SHOTS`, and its shapes for hits in `SOLID` and `BLOCKS`. The files are 3 to 4 MB each,
 so git ignores the `data` folder.
 
 ## Checking

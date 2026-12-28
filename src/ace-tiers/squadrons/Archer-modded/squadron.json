@@ -16,17 +16,16 @@
   "aircraft": [
     "FR-88 Peregrine"
   ],
-  "liveryStyle": "blotch",
-  "generatedLivery": {
-    "palette": {
-      "primary": "#141B1A",
-      "secondary": "#26332E",
-      "accent": "#B5532F"
+  "livery": [
+    {
+      "aircraft": "FR-88 Peregrine",
+      "builtin": "Archer"
     },
-    "leaderMarkings": {
-      "style": "goldFinCap"
+    {
+      "aircraft": "FR-80 Huntsman",
+      "appdata": "MY_FR80_Archer"
     }
-  },
+  ],
   "coordinated": true,
   "members": [
     {

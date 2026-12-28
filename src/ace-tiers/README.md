@@ -60,7 +60,7 @@ Tier 3:
 | Grey Wolves | One of XFA-33B, XFA-27, CFA-44 | The same jet, two of them | |
 | Vermilion Team | One of ADF-01, ADFX-02, XFA-27 | The same jet, three of them | Timed salvos |
 | MISTER X | X-02S | Alone | |
-| Archer | FR-88 Peregrine with lasers and micromissiles | Four FR-80 Huntsman | The hardest: skilled pilots who fire together. Without the [Peregrine](../peregrine) installed it does not fly. |
+| Archer | FR-88 Peregrine with lasers and micromissiles | Four FR-80 Huntsman | The hardest: skilled pilots who fire together. They wear their own paint: the Peregrine's "Archer" and the Livery Pack's `MY_FR80_Archer`. Without the [Peregrine](../peregrine) installed it does not fly. |
 
 Tiers 1 and 2:
 

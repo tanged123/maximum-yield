@@ -33,7 +33,7 @@
     "5": {"by": "solberg", "feel": "calm", "say": "This is Tern. Five minutes. Anyone still flying, get on the ground."},
     "1": {"by": "imber", "feel": "combat", "say": "One minute! Hold that airfield!"},
     "held-1": {"by": "solberg", "feel": "calm", "say": "Tern to all stations. It's here. We're shutting the mast down. Good luck."},
-    "held-2": {"by": "imber", "feel": "calm", "say": "Copy, Tern. All units, Breen is ours. Get inside and stay there. Good work."},
+    "held-2": {"by": "imber", "feel": "calm", "say": "Copy, Tern. All units, Breen is ours. Get inside."},
     "not-held": {"by": "imber", "feel": "shock", "say": "The storm's here, and they've still got Breen. All units, back to the ships, now."},
     "both-1": {"by": "imber", "feel": "combat", "say": "We've got Breen and Polaris Field! They're pulling out!"},
     "both-2": {"by": "imber", "feel": "calm", "say": "That's it, they've got nothing left up here. Good work, everyone."},

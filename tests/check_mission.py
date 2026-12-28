@@ -96,9 +96,10 @@ def play(mission, kills, seconds=7200, finds=lambda name, age: True, delivers=()
     """Runs the mission's objectives by the game's rules, a second at a time. kills(name, age) says whether a unit has
     been destroyed and finds(name, age) whether the player's side has found it, age being the seconds since it
     appeared; the player reaches every waypoint after two minutes. delivers lists cargo drops: the airbase and the second at which
-    it falls to the player's side, if nobody holds it. falls lists airbases taken by force: airbase, second,
-    side. aces gives, for objectives that ask the plugin Ace Tiers for something, the seconds after which it completes them; the others wait for their own time, as without the plugin. crashed is the
-    second at which the player has lost one aircraft too many.
+    it falls to the player's side, if nobody holds it. falls lists airbases taken by force: airbase, second, side.
+    aces gives, for objectives that ask the plugin Ace Tiers for something, the seconds after which it completes them; the
+    others wait for their own time, as without the plugin. crashed is the second at which the player has lost one aircraft
+    too many. hears is told every message that is shown, with its second.
     Returns the side that wins, or None, and the most aircraft that were in the air together."""
     objectives = {item["UniqueName"]: item for item in mission["objectives"]}
     outcomes = {item["UniqueName"]: item for item in mission["outcomes"]}

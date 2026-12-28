@@ -1,0 +1,5130 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "bs.kaizen"
+ },
+ "missionSettings": {
+  "description": "A scenario for Theater Command: open the command view and lead the whole army.\u000b\u000bKaizen, the floating city at the foot of the space elevator. Its airport is the only runway for a thousand kilometres, and both sides want it.\u000b\u000bYou sail from Republic Float in the west, Primeva from PALA Float in the east. The fleets are equal, and both have troops on the way to the airport.\u000b\u000bWhoever holds the airport for thirty minutes wins. The minutes count in total: what you have, nobody takes away, and the same goes for them. The counter runs only while the airport is yours.\u000b\u000bYou also win by taking PALA Float, and you lose if Republic Float falls. There is hardly any room to build on the floats, so this is a war of ships, helicopters and jump jets, until you have the runway.\u000b\u000bOne player or co-op. You can fly yourself whenever you like.",
+  "allowEventContent": false,
+  "Tags": [
+   {
+    "Tag": "Theater Command",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Home Kaizen Strip 2",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Home Kaizen Strip 3",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC AI Commanders 1",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Enemy Difficulty 0",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC AI Head Start 100%",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Builders 2",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Base Income 50",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   }
+  ],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 0,
+  "rankMultiplier": 1.0,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 500.0,
+  "strategicEscalationThreshold": 1200.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": -14600.0,
+     "y": 1000.0,
+     "z": -1000.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.422618,
+     "z": 0.0,
+     "w": 0.906308
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 16.0,
+  "timeFactor": 1.0,
+  "weatherIntensity": 0.15,
+  "cloudAltitude": 2400.0,
+  "windSpeed": 4.0,
+  "windTurbulence": 0.0,
+  "windHeading": 270.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [],
+ "vehicles": [
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "Marines 1",
+   "globalPosition": {
+    "x": -1900.0,
+    "y": 10.4,
+    "z": 10250.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "Marines 2",
+   "globalPosition": {
+    "x": -1900.0,
+    "y": 10.4,
+    "z": 10275.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "Marines 3",
+   "globalPosition": {
+    "x": -1900.0,
+    "y": 10.4,
+    "z": 10300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_APC",
+   "faction": "Boscali",
+   "UniqueName": "Marines 4",
+   "globalPosition": {
+    "x": -1900.0,
+    "y": 10.4,
+    "z": 10325.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_APC",
+   "faction": "Boscali",
+   "UniqueName": "Marines 5",
+   "globalPosition": {
+    "x": -1875.0,
+    "y": 10.4,
+    "z": 10250.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_APC",
+   "faction": "Boscali",
+   "UniqueName": "Marines 6",
+   "globalPosition": {
+    "x": -1875.0,
+    "y": 10.4,
+    "z": 10275.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_SAM",
+   "faction": "Boscali",
+   "UniqueName": "Marines 7",
+   "globalPosition": {
+    "x": -1875.0,
+    "y": 10.6,
+    "z": 10300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-M",
+   "faction": "Boscali",
+   "UniqueName": "Marines 8",
+   "globalPosition": {
+    "x": -1875.0,
+    "y": 9.9,
+    "z": 10325.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column First 1",
+   "globalPosition": {
+    "x": 1900.0,
+    "y": 10.2,
+    "z": 10250.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column First 2",
+   "globalPosition": {
+    "x": 1900.0,
+    "y": 10.2,
+    "z": 10275.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column First 3",
+   "globalPosition": {
+    "x": 1900.0,
+    "y": 10.2,
+    "z": 10300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column First 4",
+   "globalPosition": {
+    "x": 1900.0,
+    "y": 10.2,
+    "z": 10325.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column First 5",
+   "globalPosition": {
+    "x": 1875.0,
+    "y": 10.2,
+    "z": 10250.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column First 6",
+   "globalPosition": {
+    "x": 1875.0,
+    "y": 10.2,
+    "z": 10275.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "SPAAG1",
+   "faction": "Primeva",
+   "UniqueName": "Column First 7",
+   "globalPosition": {
+    "x": 1875.0,
+    "y": 10.3,
+    "z": 10300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Truck2-M",
+   "faction": "Primeva",
+   "UniqueName": "Column First 8",
+   "globalPosition": {
+    "x": 1875.0,
+    "y": 10.3,
+    "z": 10325.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 1",
+   "globalPosition": {
+    "x": 1900.0,
+    "y": 10.2,
+    "z": 10250.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 2",
+   "globalPosition": {
+    "x": 1900.0,
+    "y": 10.2,
+    "z": 10275.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 3",
+   "globalPosition": {
+    "x": 1900.0,
+    "y": 10.2,
+    "z": 10300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 4",
+   "globalPosition": {
+    "x": 1900.0,
+    "y": 10.2,
+    "z": 10325.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 5",
+   "globalPosition": {
+    "x": 1875.0,
+    "y": 10.2,
+    "z": 10250.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 6",
+   "globalPosition": {
+    "x": 1875.0,
+    "y": 10.2,
+    "z": 10275.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 7",
+   "globalPosition": {
+    "x": 1875.0,
+    "y": 10.2,
+    "z": 10300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 8",
+   "globalPosition": {
+    "x": 1875.0,
+    "y": 10.2,
+    "z": 10325.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 9",
+   "globalPosition": {
+    "x": 1850.0,
+    "y": 10.2,
+    "z": 10250.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 10",
+   "globalPosition": {
+    "x": 1850.0,
+    "y": 10.2,
+    "z": 10275.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "SPAAG1",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 11",
+   "globalPosition": {
+    "x": 1850.0,
+    "y": 10.3,
+    "z": 10300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_SAM",
+   "faction": "Primeva",
+   "UniqueName": "Column Second 12",
+   "globalPosition": {
+    "x": 1850.0,
+    "y": 10.3,
+    "z": 10325.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 0.0,
+      "y": 9.0,
+      "z": 10600.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  }
+ ],
+ "ships": [
+  {
+   "type": "FleetCarrier1",
+   "faction": "Boscali",
+   "UniqueName": "Task force 1",
+   "globalPosition": {
+    "x": -19000.0,
+    "y": 5.8,
+    "z": 3000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Destroyer1",
+   "faction": "Boscali",
+   "UniqueName": "Task force 2",
+   "globalPosition": {
+    "x": -20400.0,
+    "y": 7.3,
+    "z": 1600.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Corvette1",
+   "faction": "Boscali",
+   "UniqueName": "Task force 3",
+   "globalPosition": {
+    "x": -21500.0,
+    "y": 7.8,
+    "z": 4200.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Corvette1",
+   "faction": "Boscali",
+   "UniqueName": "Task force 4",
+   "globalPosition": {
+    "x": -19000.0,
+    "y": 7.8,
+    "z": 1000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "FleetCarrier1",
+   "faction": "Primeva",
+   "UniqueName": "Eastern fleet 1",
+   "globalPosition": {
+    "x": 19000.0,
+    "y": 5.8,
+    "z": 3000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Destroyer1",
+   "faction": "Primeva",
+   "UniqueName": "Eastern fleet 2",
+   "globalPosition": {
+    "x": 20400.0,
+    "y": 7.3,
+    "z": 1600.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Corvette1",
+   "faction": "Primeva",
+   "UniqueName": "Eastern fleet 3",
+   "globalPosition": {
+    "x": 21500.0,
+    "y": 7.8,
+    "z": 4200.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Corvette1",
+   "faction": "Primeva",
+   "UniqueName": "Eastern fleet 4",
+   "globalPosition": {
+    "x": 19000.0,
+    "y": 7.8,
+    "z": 1000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Boscali",
+   "UniqueName": "Marine craft 1",
+   "globalPosition": {
+    "x": -8500.0,
+    "y": 5.0,
+    "z": 13600.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.906308,
+    "z": 0.0,
+    "w": 0.422618
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": -2850.0,
+      "y": 0.0,
+      "z": 9100.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Boscali",
+   "UniqueName": "Marine craft 2",
+   "globalPosition": {
+    "x": -8350.0,
+    "y": 5.0,
+    "z": 13350.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.906308,
+    "z": 0.0,
+    "w": 0.422618
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": -2850.0,
+      "y": 0.0,
+      "z": 9100.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column First craft 1",
+   "globalPosition": {
+    "x": 10333.0,
+    "y": 5.0,
+    "z": 16537.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.939693,
+    "z": 0.0,
+    "w": -0.34202
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2850.0,
+      "y": 0.0,
+      "z": 9100.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column First craft 2",
+   "globalPosition": {
+    "x": 10700.0,
+    "y": 5.0,
+    "z": 16900.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.939693,
+    "z": 0.0,
+    "w": -0.34202
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2850.0,
+      "y": 0.0,
+      "z": 9100.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column First craft 3",
+   "globalPosition": {
+    "x": 10900.0,
+    "y": 5.0,
+    "z": 16300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.939693,
+    "z": 0.0,
+    "w": -0.34202
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2850.0,
+      "y": 0.0,
+      "z": 9100.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column Second craft 1",
+   "globalPosition": {
+    "x": 10333.0,
+    "y": 5.0,
+    "z": 16537.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.939693,
+    "z": 0.0,
+    "w": -0.34202
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2850.0,
+      "y": 0.0,
+      "z": 9100.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column Second craft 2",
+   "globalPosition": {
+    "x": 10700.0,
+    "y": 5.0,
+    "z": 16900.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.939693,
+    "z": 0.0,
+    "w": -0.34202
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2850.0,
+      "y": 0.0,
+      "z": 9100.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column Second craft 3",
+   "globalPosition": {
+    "x": 10900.0,
+    "y": 5.0,
+    "z": 16300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.939693,
+    "z": 0.0,
+    "w": -0.34202
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2850.0,
+      "y": 0.0,
+      "z": 9100.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column Second craft 4",
+   "globalPosition": {
+    "x": 10100.0,
+    "y": 5.0,
+    "z": 17200.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.939693,
+    "z": 0.0,
+    "w": -0.34202
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2850.0,
+      "y": 0.0,
+      "z": 9100.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  }
+ ],
+ "buildings": [],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": false,
+   "supplies": [],
+   "startingBalance": 650.0,
+   "playerJoinAllowance": 20.0,
+   "playerTaxRate": 0.2,
+   "regularIncome": 3.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 2,
+   "ignoreCargoSupply": false,
+   "restrictions": {
+    "aircraft": [
+     "UFO"
+    ],
+    "weapons": [
+     "AIR-2_Genie_single"
+    ]
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": -14600.0,
+      "y": 1000.0,
+      "z": -1000.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.422618,
+      "z": 0.0,
+      "w": 0.906308
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": false,
+   "supplies": [],
+   "startingBalance": 650.0,
+   "playerJoinAllowance": 20.0,
+   "playerTaxRate": 0.2,
+   "regularIncome": 3.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 2,
+   "ignoreCargoSupply": false,
+   "restrictions": {
+    "aircraft": [
+     "UFO"
+    ],
+    "weapons": [
+     "AIR-2_Genie_single"
+    ]
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 14600.0,
+      "y": 1000.0,
+      "z": -1000.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.422618,
+      "z": 0.0,
+      "w": -0.906308
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Kaizen Strip 1",
+   "DisplayName": "Kaizen International",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": 0.0,
+    "y": 9.0,
+    "z": 10600.0
+   },
+   "SelectionPosition": {
+    "x": 0.0,
+    "y": 9.0,
+    "z": 10600.0
+   },
+   "Tower": "bs_controlTower1_3",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "Kaizen Strip 2",
+   "DisplayName": "Republic Float",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": -14600.0,
+    "y": 13.0,
+    "z": -1000.0
+   },
+   "SelectionPosition": {
+    "x": -14600.0,
+    "y": 13.0,
+    "z": -1000.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "Kaizen Strip 3",
+   "DisplayName": "PALA Float",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": 14600.0,
+    "y": 13.0,
+    "z": -1000.0
+   },
+   "SelectionPosition": {
+    "x": 14600.0,
+    "y": 13.0,
+    "z": -1000.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Kaizen Strip 4",
+   "DisplayName": "Kaizen Tower",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": 0.0,
+    "y": 800.0,
+    "z": 0.0
+   },
+   "SelectionPosition": {
+    "x": 0.0,
+    "y": 800.0,
+    "z": 0.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1"
+   ],
+   "seconds": 6.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 45.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 3",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 3"
+   ],
+   "seconds": 180.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Marines ashore",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Land marines",
+    "Drop own craft",
+    "Say marines"
+   ],
+   "seconds": 360.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Marines lost",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Drop marines",
+    "Say marines lost"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Marine craft 1",
+    "Marine craft 2"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "First sets off",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn First",
+    "Watch First"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "First call",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say First"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "First sunk",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Drop First",
+    "Say First sunk"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column First craft 1",
+    "Column First craft 2",
+    "Column First craft 3"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "First ashore",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Land First",
+    "Landed First",
+    "Say First ashore",
+    "Fight First"
+   ],
+   "seconds": 480.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "First beaten",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say First beaten"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column First 1",
+    "Column First 2",
+    "Column First 3",
+    "Column First 4",
+    "Column First 5",
+    "Column First 6",
+    "Column First 7",
+    "Column First 8"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Second sets off",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn Second",
+    "Watch Second"
+   ],
+   "seconds": 1920.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Second call",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Second"
+   ],
+   "seconds": 1980.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Second sunk",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Drop Second",
+    "Say Second sunk"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column Second craft 1",
+    "Column Second craft 2",
+    "Column Second craft 3",
+    "Column Second craft 4"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Second ashore",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Land Second",
+    "Landed Second",
+    "Say Second ashore",
+    "Fight Second"
+   ],
+   "seconds": 480.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Second beaten",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Second beaten"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column Second 1",
+    "Column Second 2",
+    "Column Second 3",
+    "Column Second 4",
+    "Column Second 5",
+    "Column Second 6",
+    "Column Second 7",
+    "Column Second 8",
+    "Column Second 9",
+    "Column Second 10",
+    "Column Second 11",
+    "Column Second 12"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 30",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 30 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 30"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 30",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 30 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 29",
+    "Say Ours first"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 29",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 29 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 29"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 29",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 29 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 28"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 28",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 28 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 28"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 28",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 28 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 27"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 27",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 27 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 27"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 27",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 27 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 26"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 26",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 26 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 26"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 26",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 26 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 25"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 25",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 25 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 25"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 25",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 25 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 24"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 24",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 24 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 24"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 24",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 24 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 23"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 23",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 23 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 23"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 23",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 23 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 22"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 22",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 22 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 22"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 22",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 22 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 21"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 21",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 21 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 21"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 21",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 21 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 20",
+    "Say Ours 20"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 20",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 20 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 20"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 20",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 20 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 19"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 19",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 19 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 19"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 19",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 19 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 18"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 18",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 18 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 18"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 18",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 18 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 17"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 17",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 17 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 17"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 17",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 17 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 16"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 16",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 16 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 16"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 16",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 16 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 15"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 15",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 15 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 15"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 15",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 15 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 14"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 14",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 14 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 14"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 14",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 14 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 13"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 13",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 13 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 13"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 13",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 13 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 12"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 12",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 12 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 12"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 12",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 12 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 11"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 11",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 11 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 11"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 11",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 11 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 10",
+    "Say Ours 10"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 10",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 10 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 10"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 10",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 10 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 9"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 9",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 9 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 9"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 9",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 9 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 8"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 8",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 8 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 8"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 8",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 8 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 7"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 7",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 7 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 7"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 7",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 7 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 6"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 6",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 6 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 6"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 6",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 6 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 5",
+    "Say Ours 5"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 5",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 5 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 5"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 5",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 5 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 4"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 4",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 4 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 4"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 4",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 4 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 3"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 3",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 3 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 3"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 3",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 3 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 2"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 2",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 2 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 2"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 2",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 2 MINUTES TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Next Ours 1",
+    "Say Ours 1"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Ours 1",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 1 MINUTE TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "Count Ours 1"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Ours 1",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE AIRPORT: 1 MINUTE TO GO",
+   "Hidden": false,
+   "Outcomes": [
+    "End for Ours",
+    "Say Ours won",
+    "Boscali wins"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 30",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 30"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 30",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 29",
+    "Say Theirs first"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 29",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 29"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 29",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 28"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 28",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 28"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 28",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 27"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 27",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 27"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 27",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 26"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 26",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 26"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 26",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 25"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 25",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 25"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 25",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 24"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 24",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 24"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 24",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 23"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 23",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 23"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 23",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 22"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 22",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 22"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 22",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 21"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 21",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 21"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 21",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 20",
+    "Say Theirs 20"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 20",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 20"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 20",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 19"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 19",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 19"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 19",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 18"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 18",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 18"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 18",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 17"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 17",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 17"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 17",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 16"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 16",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 16"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 16",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 15"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 15",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 15"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 15",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 14"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 14",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 14"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 14",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 13"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 13",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 13"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 13",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 12"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 12",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 12"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 12",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 11"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 11",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 11"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 11",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 10",
+    "Say Theirs 10"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 10",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 10"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 10",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 9"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 9",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 9"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 9",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 8"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 8",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 8"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 8",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 7"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 7",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 7"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 7",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 6"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 6",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 6"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 6",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 5",
+    "Say Theirs 5"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 5",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 5"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 5",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 4"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 4",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 4"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 4",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 3"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 3",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 3"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 3",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 2"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 2",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 2"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 2",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Next Theirs 1",
+    "Say Theirs 1"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Theirs 1",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Count Theirs 1"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 1"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Minute Theirs 1",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End for Theirs",
+    "Say Theirs won",
+    "Primeva wins"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Pala",
+   "Faction": "Boscali",
+   "DisplayName": "OR TAKE PALA FLOAT",
+   "Hidden": false,
+   "Outcomes": [
+    "End counting",
+    "Say Pala",
+    "Boscali wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 3"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Republic",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End counting",
+    "Say Republic",
+    "Primeva wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Kaizen Strip 2"
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "Command: the airport decides this war. Hold it for thirty minutes in all, and it's over.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Command: your marines will be on the quay in about five minutes. Cover them.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 3",
+   "Message": "Command: a carrier can't take an airport. Build something that can stand on it.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Land marines",
+   "UnitsToSpawn": [
+    "Marines 1",
+    "Marines 2",
+    "Marines 3",
+    "Marines 4",
+    "Marines 5",
+    "Marines 6",
+    "Marines 7",
+    "Marines 8"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop own craft",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Marines lost"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say marines",
+   "Message": "Command: the marines are ashore at the west end. Send them to the terminal!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop marines",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Marines ashore"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say marines lost",
+   "Message": "Command: we've lost the landing craft, and the marines with them. We need another way in.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn First",
+   "UnitsToSpawn": [
+    "Column First craft 1",
+    "Column First craft 2",
+    "Column First craft 3"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Watch First",
+   "objectivesToStart": [
+    "First sunk",
+    "First ashore"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say First",
+   "Message": "Command: their landing craft are on the way too. If you can reach them, sink them.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop First",
+   "options": "Stop",
+   "objectivesToStart": [
+    "First ashore",
+    "First call"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say First sunk",
+   "Message": "Command: their landing craft are gone. The airport is ours to take.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Land First",
+   "UnitsToSpawn": [
+    "Column First 1",
+    "Column First 2",
+    "Column First 3",
+    "Column First 4",
+    "Column First 5",
+    "Column First 6",
+    "Column First 7",
+    "Column First 8"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Landed First",
+   "options": "Stop",
+   "objectivesToStart": [
+    "First sunk"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say First ashore",
+   "Message": "Command: enemy troops are ashore at the east end of the airport.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight First",
+   "objectivesToStart": [
+    "First beaten"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say First beaten",
+   "Message": "Command: their first landing is beaten.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Second",
+   "UnitsToSpawn": [
+    "Column Second craft 1",
+    "Column Second craft 2",
+    "Column Second craft 3",
+    "Column Second craft 4"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Watch Second",
+   "objectivesToStart": [
+    "Second sunk",
+    "Second ashore"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Second",
+   "Message": "Command: four more landing craft from the east, and these carry tanks. Seven minutes.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop Second",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Second ashore",
+    "Second call"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Second sunk",
+   "Message": "Command: the tanks went down with their landing craft. Good work.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Land Second",
+   "UnitsToSpawn": [
+    "Column Second 1",
+    "Column Second 2",
+    "Column Second 3",
+    "Column Second 4",
+    "Column Second 5",
+    "Column Second 6",
+    "Column Second 7",
+    "Column Second 8",
+    "Column Second 9",
+    "Column Second 10",
+    "Column Second 11",
+    "Column Second 12"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Landed Second",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Second sunk"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Second ashore",
+   "Message": "Command: tanks at the east end of the airport! Hold the terminal!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight Second",
+   "objectivesToStart": [
+    "Second beaten"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Second beaten",
+   "Message": "Command: their tanks are burning. They have nothing left to throw at the airport.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 30",
+   "objectivesToStart": [
+    "Minute Ours 30"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 29",
+   "objectivesToStart": [
+    "Ours 29"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 29",
+   "objectivesToStart": [
+    "Minute Ours 29"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 28",
+   "objectivesToStart": [
+    "Ours 28"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 28",
+   "objectivesToStart": [
+    "Minute Ours 28"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 27",
+   "objectivesToStart": [
+    "Ours 27"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 27",
+   "objectivesToStart": [
+    "Minute Ours 27"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 26",
+   "objectivesToStart": [
+    "Ours 26"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 26",
+   "objectivesToStart": [
+    "Minute Ours 26"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 25",
+   "objectivesToStart": [
+    "Ours 25"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 25",
+   "objectivesToStart": [
+    "Minute Ours 25"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 24",
+   "objectivesToStart": [
+    "Ours 24"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 24",
+   "objectivesToStart": [
+    "Minute Ours 24"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 23",
+   "objectivesToStart": [
+    "Ours 23"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 23",
+   "objectivesToStart": [
+    "Minute Ours 23"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 22",
+   "objectivesToStart": [
+    "Ours 22"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 22",
+   "objectivesToStart": [
+    "Minute Ours 22"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 21",
+   "objectivesToStart": [
+    "Ours 21"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 21",
+   "objectivesToStart": [
+    "Minute Ours 21"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Ours 20",
+   "Message": "Airport tower: Boscali needs 20 minutes more.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 20",
+   "objectivesToStart": [
+    "Ours 20"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 20",
+   "objectivesToStart": [
+    "Minute Ours 20"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 19",
+   "objectivesToStart": [
+    "Ours 19"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 19",
+   "objectivesToStart": [
+    "Minute Ours 19"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 18",
+   "objectivesToStart": [
+    "Ours 18"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 18",
+   "objectivesToStart": [
+    "Minute Ours 18"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 17",
+   "objectivesToStart": [
+    "Ours 17"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 17",
+   "objectivesToStart": [
+    "Minute Ours 17"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 16",
+   "objectivesToStart": [
+    "Ours 16"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 16",
+   "objectivesToStart": [
+    "Minute Ours 16"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 15",
+   "objectivesToStart": [
+    "Ours 15"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 15",
+   "objectivesToStart": [
+    "Minute Ours 15"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 14",
+   "objectivesToStart": [
+    "Ours 14"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 14",
+   "objectivesToStart": [
+    "Minute Ours 14"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 13",
+   "objectivesToStart": [
+    "Ours 13"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 13",
+   "objectivesToStart": [
+    "Minute Ours 13"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 12",
+   "objectivesToStart": [
+    "Ours 12"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 12",
+   "objectivesToStart": [
+    "Minute Ours 12"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 11",
+   "objectivesToStart": [
+    "Ours 11"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 11",
+   "objectivesToStart": [
+    "Minute Ours 11"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Ours 10",
+   "Message": "Airport tower: Boscali needs 10 minutes more.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 10",
+   "objectivesToStart": [
+    "Ours 10"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 10",
+   "objectivesToStart": [
+    "Minute Ours 10"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 9",
+   "objectivesToStart": [
+    "Ours 9"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 9",
+   "objectivesToStart": [
+    "Minute Ours 9"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 8",
+   "objectivesToStart": [
+    "Ours 8"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 8",
+   "objectivesToStart": [
+    "Minute Ours 8"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 7",
+   "objectivesToStart": [
+    "Ours 7"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 7",
+   "objectivesToStart": [
+    "Minute Ours 7"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 6",
+   "objectivesToStart": [
+    "Ours 6"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 6",
+   "objectivesToStart": [
+    "Minute Ours 6"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Ours 5",
+   "Message": "Airport tower: Boscali needs 5 minutes more.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 5",
+   "objectivesToStart": [
+    "Ours 5"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 5",
+   "objectivesToStart": [
+    "Minute Ours 5"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 4",
+   "objectivesToStart": [
+    "Ours 4"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 4",
+   "objectivesToStart": [
+    "Minute Ours 4"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 3",
+   "objectivesToStart": [
+    "Ours 3"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 3",
+   "objectivesToStart": [
+    "Minute Ours 3"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 2",
+   "objectivesToStart": [
+    "Ours 2"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 2",
+   "objectivesToStart": [
+    "Minute Ours 2"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Ours 1",
+   "Message": "Airport tower: Boscali needs 1 minute more.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Ours 1",
+   "objectivesToStart": [
+    "Ours 1"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Ours 1",
+   "objectivesToStart": [
+    "Minute Ours 1"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 30",
+   "objectivesToStart": [
+    "Minute Theirs 30"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 29",
+   "objectivesToStart": [
+    "Theirs 29"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 29",
+   "objectivesToStart": [
+    "Minute Theirs 29"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 28",
+   "objectivesToStart": [
+    "Theirs 28"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 28",
+   "objectivesToStart": [
+    "Minute Theirs 28"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 27",
+   "objectivesToStart": [
+    "Theirs 27"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 27",
+   "objectivesToStart": [
+    "Minute Theirs 27"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 26",
+   "objectivesToStart": [
+    "Theirs 26"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 26",
+   "objectivesToStart": [
+    "Minute Theirs 26"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 25",
+   "objectivesToStart": [
+    "Theirs 25"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 25",
+   "objectivesToStart": [
+    "Minute Theirs 25"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 24",
+   "objectivesToStart": [
+    "Theirs 24"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 24",
+   "objectivesToStart": [
+    "Minute Theirs 24"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 23",
+   "objectivesToStart": [
+    "Theirs 23"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 23",
+   "objectivesToStart": [
+    "Minute Theirs 23"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 22",
+   "objectivesToStart": [
+    "Theirs 22"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 22",
+   "objectivesToStart": [
+    "Minute Theirs 22"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 21",
+   "objectivesToStart": [
+    "Theirs 21"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 21",
+   "objectivesToStart": [
+    "Minute Theirs 21"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Theirs 20",
+   "Message": "Airport tower: Primeva needs 20 minutes more.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 20",
+   "objectivesToStart": [
+    "Theirs 20"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 20",
+   "objectivesToStart": [
+    "Minute Theirs 20"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 19",
+   "objectivesToStart": [
+    "Theirs 19"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 19",
+   "objectivesToStart": [
+    "Minute Theirs 19"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 18",
+   "objectivesToStart": [
+    "Theirs 18"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 18",
+   "objectivesToStart": [
+    "Minute Theirs 18"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 17",
+   "objectivesToStart": [
+    "Theirs 17"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 17",
+   "objectivesToStart": [
+    "Minute Theirs 17"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 16",
+   "objectivesToStart": [
+    "Theirs 16"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 16",
+   "objectivesToStart": [
+    "Minute Theirs 16"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 15",
+   "objectivesToStart": [
+    "Theirs 15"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 15",
+   "objectivesToStart": [
+    "Minute Theirs 15"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 14",
+   "objectivesToStart": [
+    "Theirs 14"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 14",
+   "objectivesToStart": [
+    "Minute Theirs 14"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 13",
+   "objectivesToStart": [
+    "Theirs 13"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 13",
+   "objectivesToStart": [
+    "Minute Theirs 13"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 12",
+   "objectivesToStart": [
+    "Theirs 12"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 12",
+   "objectivesToStart": [
+    "Minute Theirs 12"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 11",
+   "objectivesToStart": [
+    "Theirs 11"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 11",
+   "objectivesToStart": [
+    "Minute Theirs 11"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Theirs 10",
+   "Message": "Airport tower: Primeva needs 10 minutes more.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 10",
+   "objectivesToStart": [
+    "Theirs 10"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 10",
+   "objectivesToStart": [
+    "Minute Theirs 10"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 9",
+   "objectivesToStart": [
+    "Theirs 9"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 9",
+   "objectivesToStart": [
+    "Minute Theirs 9"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 8",
+   "objectivesToStart": [
+    "Theirs 8"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 8",
+   "objectivesToStart": [
+    "Minute Theirs 8"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 7",
+   "objectivesToStart": [
+    "Theirs 7"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 7",
+   "objectivesToStart": [
+    "Minute Theirs 7"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 6",
+   "objectivesToStart": [
+    "Theirs 6"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 6",
+   "objectivesToStart": [
+    "Minute Theirs 6"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Theirs 5",
+   "Message": "Airport tower: Primeva needs 5 minutes more.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 5",
+   "objectivesToStart": [
+    "Theirs 5"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 5",
+   "objectivesToStart": [
+    "Minute Theirs 5"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 4",
+   "objectivesToStart": [
+    "Theirs 4"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 4",
+   "objectivesToStart": [
+    "Minute Theirs 4"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 3",
+   "objectivesToStart": [
+    "Theirs 3"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 3",
+   "objectivesToStart": [
+    "Minute Theirs 3"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 2",
+   "objectivesToStart": [
+    "Theirs 2"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 2",
+   "objectivesToStart": [
+    "Minute Theirs 2"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Theirs 1",
+   "Message": "Airport tower: Primeva needs 1 minute more.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next Theirs 1",
+   "objectivesToStart": [
+    "Theirs 1"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Theirs 1",
+   "objectivesToStart": [
+    "Minute Theirs 1"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Ours first",
+   "Message": "Command: the airport is ours, and the minutes count. Don't let them back in.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Theirs first",
+   "Message": "Command: they hold the airport, and the minutes count for them. Throw them out!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End for Ours",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Theirs 30",
+    "Minute Theirs 30",
+    "Theirs 29",
+    "Minute Theirs 29",
+    "Theirs 28",
+    "Minute Theirs 28",
+    "Theirs 27",
+    "Minute Theirs 27",
+    "Theirs 26",
+    "Minute Theirs 26",
+    "Theirs 25",
+    "Minute Theirs 25",
+    "Theirs 24",
+    "Minute Theirs 24",
+    "Theirs 23",
+    "Minute Theirs 23",
+    "Theirs 22",
+    "Minute Theirs 22",
+    "Theirs 21",
+    "Minute Theirs 21",
+    "Theirs 20",
+    "Minute Theirs 20",
+    "Theirs 19",
+    "Minute Theirs 19",
+    "Theirs 18",
+    "Minute Theirs 18",
+    "Theirs 17",
+    "Minute Theirs 17",
+    "Theirs 16",
+    "Minute Theirs 16",
+    "Theirs 15",
+    "Minute Theirs 15",
+    "Theirs 14",
+    "Minute Theirs 14",
+    "Theirs 13",
+    "Minute Theirs 13",
+    "Theirs 12",
+    "Minute Theirs 12",
+    "Theirs 11",
+    "Minute Theirs 11",
+    "Theirs 10",
+    "Minute Theirs 10",
+    "Theirs 9",
+    "Minute Theirs 9",
+    "Theirs 8",
+    "Minute Theirs 8",
+    "Theirs 7",
+    "Minute Theirs 7",
+    "Theirs 6",
+    "Minute Theirs 6",
+    "Theirs 5",
+    "Minute Theirs 5",
+    "Theirs 4",
+    "Minute Theirs 4",
+    "Theirs 3",
+    "Minute Theirs 3",
+    "Theirs 2",
+    "Minute Theirs 2",
+    "Theirs 1",
+    "Minute Theirs 1",
+    "Pala",
+    "Republic"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End for Theirs",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Ours 30",
+    "Minute Ours 30",
+    "Ours 29",
+    "Minute Ours 29",
+    "Ours 28",
+    "Minute Ours 28",
+    "Ours 27",
+    "Minute Ours 27",
+    "Ours 26",
+    "Minute Ours 26",
+    "Ours 25",
+    "Minute Ours 25",
+    "Ours 24",
+    "Minute Ours 24",
+    "Ours 23",
+    "Minute Ours 23",
+    "Ours 22",
+    "Minute Ours 22",
+    "Ours 21",
+    "Minute Ours 21",
+    "Ours 20",
+    "Minute Ours 20",
+    "Ours 19",
+    "Minute Ours 19",
+    "Ours 18",
+    "Minute Ours 18",
+    "Ours 17",
+    "Minute Ours 17",
+    "Ours 16",
+    "Minute Ours 16",
+    "Ours 15",
+    "Minute Ours 15",
+    "Ours 14",
+    "Minute Ours 14",
+    "Ours 13",
+    "Minute Ours 13",
+    "Ours 12",
+    "Minute Ours 12",
+    "Ours 11",
+    "Minute Ours 11",
+    "Ours 10",
+    "Minute Ours 10",
+    "Ours 9",
+    "Minute Ours 9",
+    "Ours 8",
+    "Minute Ours 8",
+    "Ours 7",
+    "Minute Ours 7",
+    "Ours 6",
+    "Minute Ours 6",
+    "Ours 5",
+    "Minute Ours 5",
+    "Ours 4",
+    "Minute Ours 4",
+    "Ours 3",
+    "Minute Ours 3",
+    "Ours 2",
+    "Minute Ours 2",
+    "Ours 1",
+    "Minute Ours 1",
+    "Pala",
+    "Republic"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End counting",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Ours 30",
+    "Minute Ours 30",
+    "Ours 29",
+    "Minute Ours 29",
+    "Ours 28",
+    "Minute Ours 28",
+    "Ours 27",
+    "Minute Ours 27",
+    "Ours 26",
+    "Minute Ours 26",
+    "Ours 25",
+    "Minute Ours 25",
+    "Ours 24",
+    "Minute Ours 24",
+    "Ours 23",
+    "Minute Ours 23",
+    "Ours 22",
+    "Minute Ours 22",
+    "Ours 21",
+    "Minute Ours 21",
+    "Ours 20",
+    "Minute Ours 20",
+    "Ours 19",
+    "Minute Ours 19",
+    "Ours 18",
+    "Minute Ours 18",
+    "Ours 17",
+    "Minute Ours 17",
+    "Ours 16",
+    "Minute Ours 16",
+    "Ours 15",
+    "Minute Ours 15",
+    "Ours 14",
+    "Minute Ours 14",
+    "Ours 13",
+    "Minute Ours 13",
+    "Ours 12",
+    "Minute Ours 12",
+    "Ours 11",
+    "Minute Ours 11",
+    "Ours 10",
+    "Minute Ours 10",
+    "Ours 9",
+    "Minute Ours 9",
+    "Ours 8",
+    "Minute Ours 8",
+    "Ours 7",
+    "Minute Ours 7",
+    "Ours 6",
+    "Minute Ours 6",
+    "Ours 5",
+    "Minute Ours 5",
+    "Ours 4",
+    "Minute Ours 4",
+    "Ours 3",
+    "Minute Ours 3",
+    "Ours 2",
+    "Minute Ours 2",
+    "Ours 1",
+    "Minute Ours 1",
+    "Theirs 30",
+    "Minute Theirs 30",
+    "Theirs 29",
+    "Minute Theirs 29",
+    "Theirs 28",
+    "Minute Theirs 28",
+    "Theirs 27",
+    "Minute Theirs 27",
+    "Theirs 26",
+    "Minute Theirs 26",
+    "Theirs 25",
+    "Minute Theirs 25",
+    "Theirs 24",
+    "Minute Theirs 24",
+    "Theirs 23",
+    "Minute Theirs 23",
+    "Theirs 22",
+    "Minute Theirs 22",
+    "Theirs 21",
+    "Minute Theirs 21",
+    "Theirs 20",
+    "Minute Theirs 20",
+    "Theirs 19",
+    "Minute Theirs 19",
+    "Theirs 18",
+    "Minute Theirs 18",
+    "Theirs 17",
+    "Minute Theirs 17",
+    "Theirs 16",
+    "Minute Theirs 16",
+    "Theirs 15",
+    "Minute Theirs 15",
+    "Theirs 14",
+    "Minute Theirs 14",
+    "Theirs 13",
+    "Minute Theirs 13",
+    "Theirs 12",
+    "Minute Theirs 12",
+    "Theirs 11",
+    "Minute Theirs 11",
+    "Theirs 10",
+    "Minute Theirs 10",
+    "Theirs 9",
+    "Minute Theirs 9",
+    "Theirs 8",
+    "Minute Theirs 8",
+    "Theirs 7",
+    "Minute Theirs 7",
+    "Theirs 6",
+    "Minute Theirs 6",
+    "Theirs 5",
+    "Minute Theirs 5",
+    "Theirs 4",
+    "Minute Theirs 4",
+    "Theirs 3",
+    "Minute Theirs 3",
+    "Theirs 2",
+    "Minute Theirs 2",
+    "Theirs 1",
+    "Minute Theirs 1"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Ours won",
+   "Message": "Command: thirty minutes! The city has recognised us, and their fleet is turning away. Well done.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Theirs won",
+   "Message": "Command: that was their thirtieth minute. The city is theirs. All ships, turn west.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Pala",
+   "Message": "Command: PALA Float is ours! They have nowhere left to land.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Republic",
+   "Message": "Command: Republic Float has fallen. All ships, turn west.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 12.0
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 12.0
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "Brief 3",
+    "Marines ashore",
+    "Marines lost",
+    "First sets off",
+    "First call",
+    "Second sets off",
+    "Second call",
+    "Ours 30",
+    "Theirs 30",
+    "Pala",
+    "Republic"
+   ]
+  }
+ ]
+}

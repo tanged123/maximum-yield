@@ -24,7 +24,7 @@ internal sealed class ModelFile
             string name = reader.Text();
             bool colour = reader.Byte() == Colour;
             int width = reader.Short(), height = reader.Short();
-            file.sheets.Add(name, new Sheet(colour ? TextureFormat.DXT1 : TextureFormat.DXT5, !colour, width, height, reader.Many<byte>(reader.Int())));
+            file.sheets.Add(name, new Sheet(colour ? TextureFormat.DXT1 : TextureFormat.DXT5, !colour, width, height, reader.Stretch(reader.Int())));
         }
         reader.End();
         return file;

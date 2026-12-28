@@ -11,6 +11,7 @@ using BepInEx.Logging;
 using Blueprinter;
 using HarmonyLib;
 using Looks;
+using MaximumYield.Shared;
 using UnityEngine;
 
 internal static class Core
@@ -205,10 +206,10 @@ internal static class Core
         var plain = new byte[100000];
         random.NextBytes(plain);
         string whole = Pack("whole.bin", plain);
-        That(Files.Unpack(whole).SequenceEqual(plain), "a packed file comes out as it went in");
+        That(NativeBytes.Unpack(whole).ToArray().SequenceEqual(plain), "a packed file comes out as it went in");
         Files.Ahead(whole);
-        That(Files.Take(whole).SequenceEqual(plain) && Files.Take(whole).SequenceEqual(plain), "also when it is unpacked ahead, and a second time");
-        That(Throws<Exception>(() => Files.Unpack(Pack("cut.bin", plain, 5000))), "a file that is cut off throws an error");
+        That(Files.Take(whole).ToArray().SequenceEqual(plain) && Files.Take(whole).ToArray().SequenceEqual(plain), "also when it is unpacked ahead, and a second time");
+        That(Throws<Exception>(() => NativeBytes.Unpack(Pack("cut.bin", plain, 5000))), "a file that is cut off throws an error");
         Files.Ahead(At("missing.bin"));
         That(Throws<FileNotFoundException>(() => Files.Take(At("missing.bin"))), "a missing file is reported to who takes it");
 
@@ -223,12 +224,12 @@ internal static class Core
             w.Write(1.5f); w.Write(2.5f); w.Write(3.5f);
             w.Write(3); w.Write((ushort)1); w.Write((ushort)2); w.Write((ushort)3);
             byte[] data = memory.ToArray();
-            var r = new Reader(data, "numbers");
+            var r = new Reader(NativeBytes.Of(data), "numbers");
             r.Kind("KIND");
             That(r.Byte() == 7 && r.Short() == 65000 && r.Int() == -3 && r.Text() == "Größe " + new string('x', 200) && r.One<Vector3>() == new Vector3(1.5f, 2.5f, 3.5f) && r.Corners().SequenceEqual(new ushort[] { 1, 2, 3 }), "numbers, texts and points read as they were written");
             r.End();
-            That(Throws<EndOfStreamException>(() => r.Byte()) && Throws<InvalidDataException>(() => new Reader(data, "x").End()) && Throws<InvalidDataException>(() => new Reader(data, "x").Kind("ELSE")) && Throws<EndOfStreamException>(() => new Reader(data, "x").Many<int>(1 << 20))
-                && Throws<Exception>(() => new Reader(data, "x").Many<int>(-1)), "a file that ends early, late or is another one throws an error");
+            That(Throws<EndOfStreamException>(() => r.Byte()) && Throws<InvalidDataException>(() => new Reader(NativeBytes.Of(data), "x").End()) && Throws<InvalidDataException>(() => new Reader(NativeBytes.Of(data), "x").Kind("ELSE")) && Throws<EndOfStreamException>(() => new Reader(NativeBytes.Of(data), "x").Many<int>(1 << 20))
+                && Throws<Exception>(() => new Reader(NativeBytes.Of(data), "x").Many<int>(-1)), "a file that ends early, late or is another one throws an error");
         }
     }
 

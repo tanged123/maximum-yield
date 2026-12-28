@@ -74,6 +74,7 @@ internal sealed class ModelsLook : Look
         LateWeapons.Follow(harmony, () => weapons.Do(() =>
         {
             if (tries > 0) tries = Dress(what, file) ? 0 : tries - 1;
+            if (tries == 0) file = null;     // its pictures would stay in memory
         }));
     }
 

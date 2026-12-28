@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using HarmonyLib;
+using MaximumYield.Shared;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -27,7 +28,7 @@ internal static class Small
         lines = Find.Field(chute, "linesMesh");
         chutePaint = Find.Field(chute, "material");
         MethodInfo shared = Find.Method(chute, "EnsureShared"), body = Find.Method(visual, "MakeBody");
-        file = ModelFile.Read(new Reader(Files.Unpack(Assembly.GetExecutingAssembly().GetManifestResourceStream("small.bin"), "small.bin"), "small.bin"));
+        file = ModelFile.Read(new Reader(NativeBytes.Unpack(Assembly.GetExecutingAssembly().GetManifestResourceStream("small.bin"), "small.bin"), "small.bin"));
         harmony.Patch(shared, prefix: Find.Own(typeof(Small), nameof(Parachute)));
         harmony.Patch(body, postfix: Find.Own(typeof(Small), nameof(Buoy)));
     }

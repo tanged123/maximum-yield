@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using HarmonyLib;
+using MaximumYield.Shared;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -87,12 +88,13 @@ internal static class Swap
     /// <summary>These files aren't packed, because the mod reads them while the game starts.</summary>
     private static Texture2D Load(string file)
     {
-        var reader = new Reader(File.ReadAllBytes(look.At(file)), file);
+        using NativeBytes data = NativeBytes.Read(look.At(file));
+        var reader = new Reader(data, file);
         reader.Kind("PLTX");
         TextureFormat format = Sheet.Format(reader.Byte());
         bool linear = reader.Byte() != 0;
         int width = reader.Short(), height = reader.Short();
-        var picture = new Sheet(format, linear, width, height, reader.Many<byte>(Sheet.Size(format, width, height)));
+        var picture = new Sheet(format, linear, width, height, reader.Stretch(Sheet.Size(format, width, height)));
         reader.End();
         return picture.Upload("Poeing " + file, TextureWrapMode.Clamp, sharpness: 8);
     }

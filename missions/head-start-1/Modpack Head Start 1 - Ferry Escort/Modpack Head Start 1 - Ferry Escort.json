@@ -1456,7 +1456,7 @@
    "Type": "EndGame",
    "UniqueName": "Boscali wins",
    "endType": "Victory",
-   "endDelay": 33.0
+   "endDelay": 29.0
   }
  ]
 }

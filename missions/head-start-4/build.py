@@ -104,7 +104,7 @@ def build():
     story.start("Start breaking off", "Broke off")
     story.wait("Broke off", 6, ["Say broke off", "Boscali wins"])
     story.say("Say broke off", "They're turning away. Archer has broken off. Come home.")
-    story.end("Boscali wins", 34)
+    story.end("Boscali wins", 28)
 
     view = {"Position": vec(-18550, 170, 32192.7), "Rotation": parts.heading(140)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at.

@@ -69,7 +69,7 @@ OWNERS = {name.replace('{s}', s): filled(owner, s) for name, owner in OWNERS.ite
 # What turns: the holder, the part, what carries its axis, a point on it, the axis, and how far it goes.
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 MOVERS = [('cabin', 'cockpit_F', '', (0, -.3, 3.2), Z, 0), ('ball', 'nose', '', (0, -1.33, 5.19), Y, 0), ('leg_F', 'cockpit_F', '', (0, -1.66, 4.8), Y, 0),
-          ('wheel_F', 'cockpit_F', '', (0, -1.66, 4.78), X, 0), ('ramp', 'fuselage', '', (0, -1.37, -2.95), X, 29), ('aftdoor', 'tailboom_R', '', (0, .32, -7.65), X, 22),
+          ('wheel_F', 'cockpit_F', '', (0, -1.66, 4.78), X, 0), ('ramp', 'fuselage', '', (0, -1.37, -2.95), X, 26), ('aftdoor', 'tailboom_R', '', (0, .32, -7.65), X, 22),
           ('elevator', 'elevator', '', (0, 2.62, -8.121), X, 25)]
 for side, s in SIDES:
     out = (.993, -.05 * s, .115 * s)

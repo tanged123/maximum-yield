@@ -78,8 +78,8 @@ internal static class Transport
         definition.width = 17.1f;
         definition.height = 5f;
         definition.mass = PartRules.EmptyWeight;
-        // Its tyres reach 2.1 m below its middle, and most of its length lies behind it.
-        definition.spawnOffset = new Vector3(0f, 2.1f, 1.3f);
+        // Its tyres reach just under 2 m below its middle, and most of its length lies behind it.
+        definition.spawnOffset = new Vector3(0f, 2f, 1.3f);
         definition.aircraftInfo = new AircraftInfo
         {
             emptyWeight = PartRules.EmptyWeight, maxWeight = Handling.MostWeight, maxSpeed = Handling.ListedSpeed, stallSpeed = Handling.StallSpeed, maneuverability = Handling.GLimit

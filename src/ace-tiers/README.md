@@ -138,8 +138,13 @@ ground. Ace Tiers sews that figure, in the squadron's colours, into a patch like
 The same name gives the same patch. It takes the place of the badge inside the mod, so its cards, the paint of the jets and other mods show
 it too. It is drawn beside the game, once for each squadron. `Sewn Emblems` in the settings turns it off.
 
-The patch's shape follows the ground the mod had picked: disc, scalloped disc, shield, arch, octagon or square. Names in letters that the
-font lacks are left out.
+The jets of these squadrons are painted to match. NO Aces High still picks the pattern, the trims and the places. The plugin
+swaps a camouflage whose colours clash with the patch for another of the mod's own, takes the colours of fins and bands from the
+patch, and paints the squadron's figure on the tail in place of the whole patch, a little faded and chipped. Jets whose own mod
+fixes their paint only get the figure. Named squadrons keep the paint that their file asks for.
+
+The patch's shape follows the ground the mod had picked: disc, scalloped disc, shield, arch, octagon or square. Its lettering is one of eight
+fonts, picked by the name too. Names in letters that the fonts lack are left out.
 
 ### Music
 
@@ -149,18 +154,24 @@ All are cut from tracks by Scott Buckley (www.scottbuckley.com.au), released und
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: a ten second lead-in, a loop (for Archer from three parts) and an ending were cut out, with fades
 and even loudness.
 
-Squadrons that the mod makes up have no folder. They fight to one of the themes in `themes/themes.json`, two for each tier and never the
-same one twice in a row, and their intro keeps to its beat. The files are looked for in the folder `themes` beside the plugin, in a folder
+Squadrons that the mod makes up have no folder. They fight to one of the themes in `themes/themes.json`, four for each tier. A tier plays
+all of its themes before one comes again, and the squadron's intro keeps to the beat. The files are looked for in the folder `themes` beside the plugin, in a folder
 of the theme's name; a theme without files is left out. Music in the mod's own `Music` folder goes first.
 
 | Theme | Tier | Track |
 | --- | --- | --- |
 | Pariah | 1 | [Pariah](https://www.scottbuckley.com.au/library/pariah/) |
 | Simulacra | 1 | [Simulacra](https://www.scottbuckley.com.au/library/simulacra/) |
+| Honour Among Thieves | 1 | [Honour Among Thieves](https://www.scottbuckley.com.au/library/honour-among-thieves/) |
+| Electric Dreams | 1 | [Electric Dreams](https://www.scottbuckley.com.au/library/electric-dreams/) |
 | Vanguard | 2 | [Vanguard](https://www.scottbuckley.com.au/library/vanguard/) |
 | Nightfall | 2 | [Nightfall](https://www.scottbuckley.com.au/library/nightfall/) |
+| Neon | 2 | [Neon](https://www.scottbuckley.com.au/library/neon/) |
+| Soldier of Fortune | 2 | [Soldier of Fortune](https://www.scottbuckley.com.au/library/soldier-of-fortune/) |
 | Ambush | 3 | [Ambush](https://www.scottbuckley.com.au/library/ambush/) |
 | Vengeance | 3 | [Vengeance](https://www.scottbuckley.com.au/library/vengeance/) |
+| Supernova | 3 | [Supernova](https://www.scottbuckley.com.au/library/supernova/) |
+| Parasite | 3 | [Parasite](https://www.scottbuckley.com.au/library/parasite/) |
 
 | Squadron | Track |
 | --- | --- |

@@ -10,6 +10,7 @@ using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
 using Looks;
+using MaximumYield.Shared;
 using NuclearOption.SavedMission;
 using UnityEngine;
 
@@ -19,7 +20,7 @@ internal static class Acts
     private const string Lit = "Universal Render Pipeline/Lit", Skin = "Shader Graphs/AircraftSkin";
 
     private static string Data(string file) { return System.IO.Path.Combine(System.IO.Path.GetDirectoryName(typeof(Look).Assembly.Location), "data", file); }
-    private static Reader Read(string file) { return new Reader(Files.Unpack(Data(file)), file); }
+    private static Reader Read(string file) { return new Reader(NativeBytes.Unpack(Data(file)), file); }
     private static object Get(object on, string field) { return AccessTools.Field(on.GetType(), field).GetValue(on); }
 
     private static AircraftDefinition Known(Aircraft aircraft)

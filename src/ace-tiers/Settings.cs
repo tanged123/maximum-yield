@@ -34,7 +34,7 @@ namespace AceTiers
             laterBosses = config.Bind("Squadrons", "No Boss First", true, "The first squadron of a mission is never tier 3, hand-made and returning squadrons included. One you call yourself always comes.");
             attackersFightOn = config.Bind("Squadrons", "Attackers Fight On", true, "An ace that has used up its ground weapons stays and fights while it has two air-to-air missiles or more. Off: it leaves at once.");
             ownIntros = config.Bind("Squadrons", "Own Intros", true, "Squadrons with an intro of their own (intro.json) show that one, all others one of the plugin's. Off: NO Aces High picks one of its own. Multiplayer always has those.");
-            sewnEmblems = config.Bind("Squadrons", "Sewn Emblems", true, "Squadrons without an emblem of their own wear a sewn patch with their name. Off: the flat badge that NO Aces High draws. Counts from the next squadron on.");
+            sewnEmblems = config.Bind("Squadrons", "Sewn Emblems", true, "Squadrons without an emblem of their own wear a sewn patch with their name, and their jets are painted to match it. Off: the flat badge and the paint that NO Aces High makes. Counts from the next squadron on.");
         }
 
         internal bool AttackersFightOn => attackersFightOn.Value;

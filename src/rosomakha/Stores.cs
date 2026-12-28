@@ -23,10 +23,10 @@ internal static class Stores
     private static readonly string[] Shoulder = { "AAM1_single", "AAM2_single", "AAM4_single", "AGM_heavy_single", "bomb_250_single", "bomb_glide1_single", "bomb_250_glide_single" };
     private static readonly string[] Inner =
     {
-        "AAM1_double", "AAM1_single", "AAM2_single", "AAM2_double", "AAM4_single", "AAM4_double", "AGM_heavyx2", "ARM1_single", "AShM1_single", "AShM3_single", "bomb_glide1_triple", "bomb_250_triple",
-        "bomb_500_single", "bomb_500_double", "bomb_penetrator1_mount", "bomb_250_glide_double", "bomb_500_glide_single", "Rocket2_4Pod"
+        "AAM1_double", "AAM1_single", "AAM2_single", "AAM2_double", "AAM4_single", "AGM_heavyx2", "ARM1_single", "AShM1_single", "AShM3_single", "bomb_glide1_triple", "bomb_250_triple",
+        "bomb_500_single", "bomb_penetrator1_mount", "bomb_250_glide_double", "bomb_500_glide_single", "Rocket2_4Pod"
     };
-    private static readonly string[] Outer = { "AAM1_double", "AAM1_single", "AAM2_single", "AAM2_double", "AAM4_single", "AGM_heavyx2", "ARM1_single", "bomb_glide1_triple", "bomb_250_triple", "bomb_500_single", "bomb_250_glide_double", "Rocket2_4Pod" };
+    private static readonly string[] Outer = { "AAM1_single", "AAM2_single", "AGM_heavy_single", "bomb_250_single", "bomb_glide1_single", "bomb_250_glide_single", "Rocket2_4Pod" };
     private static readonly string[] Tip = { "AAM3_single", "IRMS1_single" };
 
     /// <summary>The cells open in a fifth of a second, before the missile has reached their hatch.</summary>
@@ -53,12 +53,14 @@ internal static class Stores
 
         StandardLoadout[] loadouts =
         {
-            Loadout("Multirole", HeatCell, GroundCell, "AGM_heavy_single", "AAM2_single", "AGM_heavyx2", "AAM1_double", "AAM3_single"),
-            Loadout("Air to air", HeatCell, HeatCell, "AAM4_single", "AAM2_single", "AAM4_double", "AAM1_double", "AAM3_single"),
-            Loadout("Strike", HeatCell, GroundCell, "bomb_500_single", "AAM1_single", "bomb_500_double", "bomb_250_triple", "AAM3_single"),
-            Loadout("Anti-ship", HeatCell, HeatCell, "AShM2_single", "AAM1_single", "AShM1_single", "AAM1_double", "AAM3_single"),
+            Loadout("Multirole", HeatCell, GroundCell, "AGM_heavy_single", "AAM2_single", "AGM_heavyx2", "AAM1_single", "AAM3_single"),
+            Loadout("Air to air", HeatCell, HeatCell, "AAM4_single", "AAM2_single", "AAM2_double", "AAM1_single", "AAM3_single"),
+            Loadout("Strike", HeatCell, GroundCell, "bomb_500_single", "AAM1_single", "bomb_250_triple", "bomb_250_single", "AAM3_single"),
+            Loadout("Anti-ship", HeatCell, HeatCell, "AShM2_single", "AAM1_single", "AShM1_single", "AAM1_single", "AAM3_single"),
             Loadout("Vertical take-off", HeatCell, GroundCell, null, "AAM2_single", null, null, "AAM3_single")
         };
+        // Light enough to go straight up: SizeRules leaves little to spare with full tanks.
+        loadouts[4].FuelRatio = .7f;
         parameters.StandardLoadouts = loadouts;
         parameters.DefaultPlayerLoadout = loadouts[0].loadout.Clone();
 

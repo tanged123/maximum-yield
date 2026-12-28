@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using MaximumYield.Shared;
 using UnityEngine;
 
 namespace Peregrine;
@@ -18,7 +19,7 @@ internal static class Liveries
     {
         internal string Name, File;
         internal Color32 Far;
-        internal Task<(byte[] Hull, byte[] Parts)> Loading;
+        internal Task<(NativeBytes Hull, NativeBytes Parts)> Loading;
         internal Paint.Coat Worn;
         internal bool Broken;
     }
@@ -55,8 +56,9 @@ internal static class Liveries
         {
             livery.Loading ??= Task.Run(() => (Unpack("_hull"), Unpack("_parts")));
             if (!livery.Loading.IsCompleted) return null;
-            (byte[] hull, byte[] parts) = livery.Loading.GetAwaiter().GetResult();
-            livery.Worn = paint.Repainted(livery.Name, hull, parts, livery.Far);
+            (NativeBytes hull, NativeBytes parts) = livery.Loading.GetAwaiter().GetResult();
+            using (hull)
+            using (parts) livery.Worn = paint.Repainted(livery.Name, hull, parts, livery.Far);
         }
         catch (Exception problem)
         {
@@ -66,7 +68,7 @@ internal static class Liveries
         livery.Loading = null;
         return livery.Worn ?? All[0].Worn;
 
-        byte[] Unpack(string kind) => PackedFile.Unpack(Path.Combine(folder, livery.File + kind + ".bin"));
+        NativeBytes Unpack(string kind) => NativeBytes.Unpack(Path.Combine(folder, livery.File + kind + ".bin"));
     }
 
     /// <summary>The game would look for our paints in its own files, where they aren't.</summary>

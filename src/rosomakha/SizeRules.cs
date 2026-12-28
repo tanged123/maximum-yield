@@ -13,7 +13,7 @@ internal static class SizeRules
     internal const float Span = 1.9f, Length = 1.5f;
 
     /// <summary>Of both engines together, in newtons. The game's jet for the FS-20 has one engine, and one stands for both here.</summary>
-    internal const float Thrust = 240000f, Afterburner = 95000f;
+    internal const float Thrust = 215000f, Afterburner = 60000f;
 
     /// <summary>What the lift fans take from the engines (N).</summary>
     internal const float FanLoss = 60000f;

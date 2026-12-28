@@ -14,10 +14,10 @@ internal sealed class Sheet
     private readonly TextureFormat format;
     private readonly bool linear;
     private readonly int width, height;
-    private readonly byte[] pixels;
+    private readonly Stretch pixels;
 
     /// <param name="linear">It holds numbers, such as relief or gloss, instead of colours.</param>
-    internal Sheet(TextureFormat format, bool linear, int width, int height, byte[] pixels)
+    internal Sheet(TextureFormat format, bool linear, int width, int height, Stretch pixels)
     {
         if (pixels.Length != Size(format, width, height)) throw new InvalidDataException($"a picture of {width} x {height} has {pixels.Length} bytes instead of {Size(format, width, height)}");
         this.format = format;
@@ -49,12 +49,12 @@ internal sealed class Sheet
     {
         TextureFormat format = Format(file.Byte());
         int size = file.Short();
-        var picture = new Sheet(format, linear, size, size, file.Many<byte>(file.Int()));
+        var picture = new Sheet(format, linear, size, size, file.Stretch(file.Int()));
         file.End();
         return picture;
     }
 
-    /// <summary>The copy in main memory is freed once the graphics card has the picture.</summary>
+    /// <summary>The copy in main memory is freed with the file it came from.</summary>
     /// <param name="sharpness">How sharp it stays when seen at a flat angle: 1 to 16.</param>
     /// <param name="keep">Keeps Unity from throwing it away when nothing in the scene shows it.</param>
     internal Texture2D Upload(string name, TextureWrapMode wrap, int sharpness, HideFlags keep = HideFlags.None)
@@ -62,7 +62,7 @@ internal sealed class Sheet
         var texture = new Texture2D(width, height, format, true, linear) { name = "Looks " + name, hideFlags = keep, wrapMode = wrap, filterMode = FilterMode.Trilinear, anisoLevel = sharpness };
         try
         {
-            texture.LoadRawTextureData(pixels);
+            pixels.Give(texture.LoadRawTextureData);
             texture.Apply(false, true);
             return texture;
         }

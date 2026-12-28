@@ -4,17 +4,20 @@
     <AssemblyName>TankPack</AssemblyName>
     <RootNamespace>TankPack</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <DebugType>none</DebugType>
     <!-- Override with -p:GameDir=... ; must end with a slash. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>
     <!-- The vehicles, made by model/make.py and model/export.py. Not in this repository because of their size. Override with -p:DataDir=... ; must end with a slash. -->
     <DataDir Condition="'$(DataDir)' == ''">$(MSBuildProjectDirectory)/data/</DataDir>
+    <!-- Code that several plugins include. -->
+    <Shared Condition="'$(Shared)' == ''">$(MSBuildProjectDirectory)/../shared/</Shared>
     <Managed>$(GameDir)NuclearOption_Data/Managed/</Managed>
   </PropertyGroup>
   <ItemGroup>
     <!-- check/ and model/ are separate programs that use this plugin outside the game. -->
     <Compile Remove="check/**;model/**" />
+    <Compile Include="$(Shared)NativeBytes.cs" />
     <InternalsVisibleTo Include="check" />
     <Reference Include="$(GameDir)BepInEx/core/BepInEx.dll" Private="false" />
     <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />

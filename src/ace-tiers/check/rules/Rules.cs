@@ -107,13 +107,70 @@ static class Rules
         Check("nothing to fight with", WeaponRules.Load(new[] { Carries(), Carries(new Option { Name = "bomb" }) }, Limits(6), random) == null);
     }
 
+    static void Paint()
+    {
+        Thread Of(int rgb) => new Thread((rgb >> 16) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f);
+        Thread[] woodland = { Of(0x4a6a43), Of(0x25331f), Of(0x7d7a4a) }, desert = { Of(0xc2a374), Of(0x7f6040), Of(0xe0cfa6) }, grey = { Of(0x5f6874), Of(0x30363e), Of(0x8d97a1) };
+        var all = new[] { woodland, desert, grey };
+        float Far(Thread a, Thread b) => Math.Abs(a.R - b.R) + Math.Abs(a.G - b.G) + Math.Abs(a.B - b.B);
+        JetColours Match(int squadron, Thread[] camouflage, bool quiet = false)
+        {
+            var jet = new JetColours { Base = camouflage.Length > 0 ? camouflage[0] : Of(0x9aa3ab), Belly = Of(0x9aa3ab), Camouflage = camouflage };
+            jet.Match(PatchThreads.For(Of(squadron), "lightOnColour"), quiet, all, 3);
+            return jet;
+        }
+
+        JetColours green = Match(0x56d941, woodland), red = Match(0xd94141, woodland);
+        Check("a camouflage that goes with the patch stays", green.Camouflage.Zip(woodland, Far).All(far => far < 0.15f));
+        Check("one that clashes makes way for another of the mod's", all.Skip(1).Any(other => red.Camouflage.Zip(other, Far).All(far => far < 0.2f)));
+        Check("a camouflage keeps its number of tones", Match(0xd94141, woodland.Take(2).ToArray()).Camouflage.Length == 2);
+        Check("plain grey stays nearly grey", Far(Match(0xd94181, new Thread[0]).Base, Of(0x9aa3ab)) < 0.1f);
+        foreach (int squadron in new[] { 0xd94141, 0x56d941, 0xd6d941, 0x7241d9, 0x1a1f3d, 0xe6e0cc })
+            foreach (Thread[] camouflage in all)
+            {
+                JetColours jet = Match(squadron, camouflage);
+                Check($"{squadron:x6}: bands stand out from the paint, and their edge from them", Math.Abs(jet.Accent.Light - jet.Base.Light) >= 0.1f && Math.Abs(jet.Accent2.Light - jet.Accent.Light) >= 0.15f);
+                Check("a quiet livery has fainter bands", Math.Abs(Match(squadron, camouflage, true).Accent.Light - jet.Base.Light) < Math.Abs(jet.Accent.Light - jet.Base.Light));
+            }
+
+        // The figure is a disc again, on every ground from black to white.
+        const int size = 128;
+        var figure = new float[size * size];
+        for (int i = 0; i < figure.Length; i++) figure[i] = Math.Pow(i % size - 64, 2) + Math.Pow(i / size - 64, 2) < 40 * 40 ? 1f : 0f;
+        for (float light = 0f; light <= 1f; light += 0.1f)
+        {
+            var ground = new Thread(light, light, light);
+            PatchThreads patch = PatchThreads.For(Of(0xd6d941), "darkOnLight");
+            var (main, second, line) = Marking.On(ground, patch);
+            Check("the figure or the line round it stands out", Math.Max(Math.Abs(main.Light - light), Math.Abs(line.Light - light)) > 0.2f && Math.Abs(main.Light - line.Light) > 0.2f);
+            Check("the second colour stands out from the figure", Math.Abs(main.Light - second.Light) > 0.08f);
+        }
+        byte[] painted = Marking.Paint(figure, new float[figure.Length], size, Of(0x5f6874), PatchThreads.For(Of(0xd94141), "lightOnDark"));
+        int covered = Enumerable.Range(0, figure.Length).Count(i => painted[i * 4 + 3] > 127), disc = figure.Count(cover => cover > 0);
+        Check("no cloth round the figure", painted[3] == 0);
+        Check("a few chips, not many", covered > disc * 0.93f && covered < disc * 1.12f);
+    }
+
     static void Emblems()
     {
-        PatchLetters letters;
-        using (Stream packed = typeof(Rules).Assembly.GetManifestResourceStream("patch-letters.bin.gz")) letters = new PatchLetters(packed);
+        PatchLetters[] fonts;
+        using (Stream packed = typeof(Rules).Assembly.GetManifestResourceStream("patch-letters.bin.gz")) fonts = PatchLetters.Read(packed);
+        PatchLetters letters = fonts[0];
         Check("a name loses its accents", letters.Sewable("Étoile d'Or") == "ETOILE D'OR");
         Check("a sign that the font lacks becomes one space", letters.Sewable("Red (( Team)") == "RED TEAM");
         Check("a name in other letters is left out", letters.Sewable("Крылья") == "" && letters.Sewable(null) == "");
+        const string all = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'-.&";
+        Check("every font has every letter", fonts.All(font => font.Sewable(all) == all));
+        Check("every letter has a body and ends inside its picture", fonts.All(font => all.All(letter =>
+        {
+            PatchLetters.Line line = font.Set(letter.ToString(), 0);
+            bool Clear(int at) => line.Pixels[at] < 128;
+            return line.Pixels.Any(pixel => pixel > 128) && Enumerable.Range(0, line.Wide).All(x => Clear(x) && Clear(line.Pixels.Length - 1 - x))
+                && Enumerable.Range(0, line.Rows).All(y => Clear(y * line.Wide) && Clear((y + 1) * line.Wide - 1));
+        })));
+        Check("a name keeps its font", PatchLetters.For("Night Heron", fonts) == PatchLetters.For("Night Heron", fonts) && PatchLetters.For(null, fonts) != null);
+        int[] shares = fonts.Select(font => Enumerable.Range(0, 800).Count(i => PatchLetters.For($"Squadron {i}", fonts) == font)).ToArray();
+        Check("the fonts take turns", fonts.Length > 5 && shares.All(share => share > 400 / fonts.Length && share < 1600 / fonts.Length));
 
         // A disc as the figure, with a bar in the second colour.
         const int size = 256;
@@ -124,7 +181,7 @@ static class Rules
             int x = i % size - size / 2, y = i / size - size / 2;
             if (x * x + y * y < 80 * 80) (Math.Abs(y) < 12 ? second : figure)[i] = 1f;
         }
-        var sewer = new PatchSewer(letters);
+        var sewer = new PatchSewer(fonts);
         foreach (PatchShape shape in Enum.GetValues(typeof(PatchShape)))
             foreach (string scheme in new[] { "lightOnColour", "colourOnDark", "darkOnLight", "lightOnDark" })
             {
@@ -147,6 +204,7 @@ static class Rules
         Jets();
         Weapons();
         Emblems();
+        Paint();
         foreach (string failure in failures) Console.WriteLine("FAILED: " + failure);
         if (failures.Count == 0) Console.WriteLine("Ace Tiers rules: all checks passed.");
         return failures.Count == 0 ? 0 : 1;

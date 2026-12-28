@@ -1,5 +1,5 @@
 {
-"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "tank-pack", "peregrine", "nightjar", "sparrowhawk", "rosomakha", "bustard"]},
+"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "tank-pack", "peregrine", "nightjar", "sparrowhawk", "rosomakha", "bustard", "adder", "super-ibis", "behemoth"]},
 "mods": {
     "game": ["Vanilla", "Shockfront Studios", "", ["game_res"]],
     "aryx-f16m": ["F-16M King Viper", "Aryx3D", "https://github.com/Aryx3D/Aryx-F-16M", ["Aryx_F16M"]],
@@ -18,6 +18,9 @@
     "super-buccaneer": ["SB-3 Super Buccaneer", "MangoHabanero99", "https://github.com/MangoHabanero99/SB3-Super-Buccaneer", ["SB-3"]],
     "huntsman": ["FR-80 Huntsman", "oxygenwalrus", "https://github.com/oxygenwalrus/FR-80-Huntsman", ["NukeOps"]],
     "wild-vepr": ["SAH-24 Wild Vepr", "HoneyCEP", "https://github.com/HoneyCEP/sah24-wild-vepr", ["SAH-24"]],
+    "adder": ["SAH-10A Adder", "HoneyCEP", "https://github.com/HoneyCEP/sah10a-adder", ["SAH-10A"]],
+    "behemoth": ["CAH-621 Behemoth", "HoneyCEP", "https://github.com/HoneyCEP/cah621-behemoth", ["CAH-621"]],
+    "super-ibis": ["AH-90 Super Ibis", "Solar and Faith", "https://github.com/KyleisRed/SolFaith-AH-90-Super-Ibis", ["SolFaith_Super_Ibis"]],
     "little-owl": ["AH-16N Little Owl", "Talon One Fighter Squadron", "https://github.com/Talon-One-Fighter-Squadron/AH-16N-Little-Owl", ["AH-16N"]],
     "centurion": ["MRB-100 Centurion", "baanish", "https://github.com/baanish/MRB-100-Centurion", ["centurion"]],
     "praetor": ["SB-150 Praetor", "baanish", "https://github.com/baanish/SB-150-Praetor", ["Praetor"]],

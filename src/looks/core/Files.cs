@@ -1,64 +1,57 @@
 using System;
 using System.Collections.Concurrent;
 using System.IO;
-using System.IO.Compression;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
-using UnityEngine;
+using MaximumYield.Shared;
 
 namespace Looks;
 
 /// <summary>Reads our gzip files.</summary>
 internal static class Files
 {
-    /// <summary>More than any of them holds. A damaged file could otherwise ask for all of the memory.</summary>
-    private const int Largest = 1 << 29;
-
-    private static readonly ConcurrentDictionary<string, Task<byte[]>> started = new ConcurrentDictionary<string, Task<byte[]>>();
+    private static readonly ConcurrentDictionary<string, Task<NativeBytes>> started = new ConcurrentDictionary<string, Task<NativeBytes>>();
 
     /// <summary>Starts unpacking a file on another thread.</summary>
-    internal static void Ahead(string path) => started[path] = Task.Run(() => Unpack(path));
+    internal static void Ahead(string path) => started[path] = Task.Run(() => NativeBytes.Unpack(path));
 
     /// <summary>The unpacked file. One that was started ahead is handed out once and then forgotten, so that it doesn't stay in memory.</summary>
-    internal static byte[] Take(string path) => started.TryRemove(path, out Task<byte[]> task) ? task.GetAwaiter().GetResult() : Unpack(path);
+    internal static NativeBytes Take(string path) => started.TryRemove(path, out Task<NativeBytes> task) ? task.GetAwaiter().GetResult() : NativeBytes.Unpack(path);
+}
 
-    internal static byte[] Unpack(string path)
+/// <summary>A stretch of a file, not copied out of it. It keeps the whole file in memory.</summary>
+internal readonly struct Stretch
+{
+    private readonly NativeBytes file;
+    private readonly int at;
+
+    internal int Length { get; }
+
+    internal Stretch(NativeBytes file, int at, int length)
     {
-        using FileStream file = File.OpenRead(path);
-        return Unpack(file, Path.GetFileName(path));
+        file.At(at, length);
+        this.file = file;
+        this.at = at;
+        Length = length;
     }
 
-    internal static byte[] Unpack(Stream file, string name)
+    /// <summary>Hands the stretch to something that copies it.</summary>
+    internal void Give(Action<IntPtr, int> to)
     {
-        // A gzip file ends with the size of what is in it, so nothing has to grow and be copied on the way.
-        var size = new byte[4];
-        file.Seek(-size.Length, SeekOrigin.End);
-        Fill(file, size, name);
-        file.Position = 0;
-        int length = BitConverter.ToInt32(size, 0);
-        if (length < 0 || length > Largest) throw new InvalidDataException(name + " is damaged");
-        using var plain = new GZipStream(file, CompressionMode.Decompress);
-        var bytes = new byte[length];
-        Fill(plain, bytes, name);
-        return bytes;
-    }
-
-    private static void Fill(Stream from, byte[] into, string name)
-    {
-        for (int done = 0, got; done < into.Length; done += got)
-            if ((got = from.Read(into, done, into.Length - done)) == 0) throw new EndOfStreamException(name + " is cut off");
+        to(file.At(at, Length), Length);
+        GC.KeepAlive(file);
     }
 }
 
 /// <summary>Reads one unpacked file from its start to its end. A file that doesn't fit throws an error with its name.</summary>
 internal sealed class Reader
 {
-    private readonly byte[] data;
+    private readonly NativeBytes data;
     private readonly string name;
     private int at;
 
-    internal Reader(byte[] data, string name)
+    internal Reader(NativeBytes data, string name)
     {
         this.data = data;
         this.name = name;
@@ -67,17 +60,34 @@ internal sealed class Reader
     /// <summary>Unpacks and opens a file.</summary>
     internal static Reader Open(string path) => new Reader(Files.Take(path), Path.GetFileName(path));
 
-    internal ReadOnlySpan<byte> Bytes(int count)
+    /// <summary>The next bytes, only for this class: whoever reads them has to keep the file until then.</summary>
+    private unsafe ReadOnlySpan<byte> Bytes(int count) => new ReadOnlySpan<byte>((void*)data.At(Pass(count), count), count);
+
+    /// <summary>Goes on by this many bytes and returns where it was.</summary>
+    private int Pass(int count)
     {
         if (count < 0 || count > data.Length - at) throw new EndOfStreamException(name + " is cut off");
         at += count;
-        return new ReadOnlySpan<byte>(data, at - count, count);
+        return at - count;
     }
 
-    /// <summary>A number, or a point of several. The files hold them as the memory does.</summary>
-    internal T One<T>() where T : unmanaged => MemoryMarshal.Read<T>(Bytes(Marshal.SizeOf<T>()));
+    /// <summary>A picture's bytes. They are left where they are, because the largest have 85 MB.</summary>
+    internal Stretch Stretch(int count) => new Stretch(data, Pass(count), count);
 
-    internal T[] Many<T>(int count) where T : unmanaged => MemoryMarshal.Cast<byte, T>(Bytes(checked(count * Marshal.SizeOf<T>()))).ToArray();
+    /// <summary>A number, or a point of several. The files hold them as the memory does.</summary>
+    internal T One<T>() where T : unmanaged
+    {
+        T value = MemoryMarshal.Read<T>(Bytes(Marshal.SizeOf<T>()));
+        GC.KeepAlive(data);
+        return value;
+    }
+
+    internal T[] Many<T>(int count) where T : unmanaged
+    {
+        T[] values = MemoryMarshal.Cast<byte, T>(Bytes(checked(count * Marshal.SizeOf<T>()))).ToArray();
+        GC.KeepAlive(data);
+        return values;
+    }
 
     internal byte Byte() => One<byte>();
 
@@ -96,7 +106,7 @@ internal sealed class Reader
             if (part < 128) break;
             if (shift >= 21) throw new InvalidDataException(name + " is damaged");
         }
-        return Encoding.UTF8.GetString(Bytes(length));
+        return Encoding.UTF8.GetString(Many<byte>(length));
     }
 
     /// <summary>The corners of triangles, with their number in front.</summary>
@@ -105,7 +115,7 @@ internal sealed class Reader
     /// <summary>The letters that a file begins with, which say how to read the rest.</summary>
     internal void Kind(string expected)
     {
-        if (Encoding.ASCII.GetString(Bytes(expected.Length)) != expected) throw new InvalidDataException(name + " is of another kind");
+        if (Encoding.ASCII.GetString(Many<byte>(expected.Length)) != expected) throw new InvalidDataException(name + " is of another kind");
     }
 
     internal void End()

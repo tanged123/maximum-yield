@@ -324,6 +324,73 @@ takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium", "Large"]  # wherever the VT-7 is offered
 in_missions = false  # not installed yet
 
+[SAH10A_Adder]
+name = "SAH-10A Adder"
+group = "Helicopters"
+mod = "adder"
+ai = "common"
+ai_jobs = ["attack helicopter"]
+callsign = "Nomad"
+nation = "Boscali"  # its skins are for both sides, and Boscali's other attack helicopters are SAH too
+nation_guessed = true
+tier = "Workhorse"
+weapons_of = ["US", "NATO"]
+# Its mod takes radar guided missiles off again without the radar pod, so the loadout for the air has heat seekers only.
+loadouts = ["Close support: @Antitank | @Rocket", "Gunship", "Air to air: @Short"]
+heavy = true
+radar_size = { ours = 0.03, author = 0.017 }
+why = "It was harder to see than the Chicane, though nothing about it is made for stealth. Now it is as visible as the Ibis."
+note = "A radar pod on the right wing tip lets it carry radar guided missiles, among them its own AAM-21 Estoc."
+from_ships = true
+tail_hook = false
+lands_vertically = true
+takeoff = 0
+in_missions = false  # not installed yet
+
+[SolFaith_TankHelo1]
+name = "AH-90 Super Ibis"
+group = "Helicopters"
+mod = "super-ibis"
+ai = "rare"
+ai_jobs = ["attack helicopter", "utility helicopter"]
+callsign = "Dustoff"  # the Ibis's
+nation = "Primeva"  # "Developed from the UH-90 Ibis"
+nation_guessed = true
+tier = "Workhorse"
+weapons_of = ["US", "NATO"]
+loadouts = ["Close support: @Antitank | @Rocket", "Gunship", "Troops", "Anti-ship"]
+heavy = true
+rank = { ours = 2, author = 3 }
+why = "It fights in the class of the Wild Vepr, the Angler and the Sparrowhawk, so it has their rank. It still costs more than the first two."
+from_ships = true
+tail_hook = false
+lands_vertically = true
+takeoff = 0
+in_missions = false  # not installed yet
+
+[Behemoth_BigVepr]
+name = "CAH-621 Behemoth"
+group = "Helicopters"
+mod = "behemoth"
+ai = "rare"
+ai_jobs = ["attack helicopter"]
+callsign = "Rhino"
+nation = "Boscali"  # the same maker's Wild Vepr is Boscali's
+nation_guessed = true
+tier = "Workhorse"
+weapons_of = ["Russia"]
+loadouts = ["Close support: @Antitank | @Rocket", "Vehicles", "Supplies", "Bombing", "Anti-ship"]
+heavy = true
+rank = { ours = 4, author = 5 }
+radar_size = { ours = 4, author = 2 }
+why = "It ranks with the MC-260 and the C-75, the pack's other armed or heavy transports. It was harder to see than the smaller Tarantula."
+note = "It also lands on water. The hold takes vehicles and supplies, or a Q-4D drone, a ten ton bomb or a power module for its jammers."
+from_ships = true
+tail_hook = false
+lands_vertically = true
+takeoff = 0
+in_missions = false  # not installed yet
+
 [ka50_blackshark]
 name = "Ka-50 Black Shark"
 rename = true
@@ -1061,11 +1128,11 @@ ai_jobs = ["fighter"]
 callsign = "Wolverine"  # what its name means
 nation = "Primeva"  # Boscali Summer gives it to that side
 nation_guessed = true
-tier = "Advanced"
+tier = "Workhorse"
 weapons_of = ["Russia"]
 loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship"]
-note = "A big jump jet: its nozzles swing down and fans behind the cockpit lift it. Full of fuel it takes off straight up with up to 6.5 t of weapons; with more it needs a short run. Twelve small missiles leave through hatches in its back."
-ace_tier = 2
+note = "A big jump jet: its nozzles swing down and fans behind the cockpit lift it. Full of fuel it takes off straight up with up to 1.5 t of weapons; with more it needs a short run. Slower than the other jets of its rank. Twelve small missiles leave through hatches in its back."
+ace_tier = 1
 from_ships = true
 lands_vertically = true
 span = 19.0

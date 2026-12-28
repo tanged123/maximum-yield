@@ -56,7 +56,7 @@ internal sealed class LooksFile
         {
             bool opaque = file.Byte() != 0, linear = file.Byte() != 0;
             int width = file.Short(), height = file.Short();
-            looks.Pictures[i] = new Sheet(opaque ? TextureFormat.DXT1 : TextureFormat.DXT5, linear, width, height, file.Many<byte>(file.Int()));
+            looks.Pictures[i] = new Sheet(opaque ? TextureFormat.DXT1 : TextureFormat.DXT5, linear, width, height, file.Stretch(file.Int()));
         }
         looks.Sheets = new Paint[file.Byte()];
         for (int i = 0; i < looks.Sheets.Length; i++) looks.Sheets[i] = new Paint { Colour = file.Byte(), Mask = file.Byte(), Relief = file.Byte() };

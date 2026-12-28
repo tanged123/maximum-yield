@@ -293,6 +293,12 @@ public static class Engine
     public static int Texture_get_width(Texture t) { return Get<int>(t, "width"); }
     public static int Texture_get_height(Texture t) { return Get<int>(t, "height"); }
     public static void Texture2D_LoadRawTextureData(Texture2D t, byte[] data) { Set(t, "bytes", Hash(data)); }
+    public static void Texture2D_LoadRawTextureData(Texture2D t, IntPtr data, int size)
+    {
+        var bytes = new byte[size];
+        System.Runtime.InteropServices.Marshal.Copy(data, bytes, 0, size);
+        Set(t, "bytes", Hash(bytes));
+    }
     public static void Texture2D_SetPixels32(Texture2D t, Color32[] pixels) { Set(t, "bytes", string.Join(" ", pixels.Select(p => p.ToString()))); }
     public static void Texture2D_Apply(Texture2D t, bool mips, bool close) { Set(t, "apply", mips + " " + close); }
     public static void Texture_set_anisoLevel(Texture t, int value) { Set(t, "aniso", value); }

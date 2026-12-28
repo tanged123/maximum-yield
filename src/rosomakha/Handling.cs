@@ -13,16 +13,16 @@ namespace Rosomakha;
 /// </summary>
 internal static class Handling
 {
-    internal const float GLimit = 7f;
+    internal const float GLimit = 6.5f;
 
     /// <summary>Without fuel and weapons, and the most it takes off with, in kg.</summary>
     internal const float EmptyWeight = 23950f, MostWeight = 40000f;
 
     /// <summary>What it reaches level at sea level, in km/h. model/speeds.py works it out.</summary>
-    internal const float ListedSpeed = 1520f;
+    internal const float ListedSpeed = 1370f;
 
     /// <summary>The game's word for the radar return of the whole aircraft, m² divided by 1,000.</summary>
-    internal const float RadarSize = .05f;
+    internal const float RadarSize = .08f;
 
     /// <summary>Two big engines glow brighter than the FS-20's one.</summary>
     private const float Heat = 1.6f;

@@ -352,6 +352,34 @@ static class Check
         Expect("the mod draws its own badge when the setting is off", make("Gamma", Color.red, "Composed")[1].Select(p => p.r << 16 | p.g << 8 | p.b).Distinct().Count() < 1500);
         sewn.Value = true;
         painting.Clear();
+        CheckPaint(plugin.GetType().Assembly);
+    }
+
+    // How a painted jet looks can't be judged here. This is whether the mod's own livery takes the colours and the figure.
+    static void CheckPaint(Assembly plugin)
+    {
+        Type recipes = mod.GetType("NOAcesHigh.LiveryRecipe"), image = mod.GetType("NOAcesHigh.LiveryImage");
+        MethodInfo design = AccessTools.Method(mod.GetType("NOAcesHigh.LiveryDesign"), "Build"), before = AccessTools.Method(plugin.GetType("AceTiers.JetPaint"), "Before");
+        Expect("the plugin takes part in painting a jet", Harmony.GetPatchInfo(design).Owners.Any(owner => owner.EndsWith(".paint")));
+        Func<string, string, object> recipe = (name, picture) =>
+        {
+            object made = AccessTools.Method(recipes, "For").Invoke(null, new object[] { name, new Color(0.85f, 0.25f, 0.25f), "blotch", null, null, false });
+            if (picture != null) AccessTools.Method(recipes, "Wearing").Invoke(made, new object[] { picture });
+            return made;
+        };
+        Func<object, object> worn = made =>
+        {
+            object patch = Activator.CreateInstance(image, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new object[] { 1, 1, new Color32[1] }, null);
+            var args = new[] { made, patch, null };
+            before.Invoke(null, args);
+            return args[1] == patch ? null : args[1];
+        };
+        object ours = recipe("Alpha", null), style = Get(ours, "Style"), marking = worn(ours);
+        Expect("a made-up squadron's jet wears the figure", marking != null && ((Color32[])Get(marking, "Px")).Length == 512 * 512);
+        Expect("its bands are in the patch's red, not the bare colour", ((Color)Get(style, "Accent")).r < 0.8f && ((Color)Get(style, "Accent")).r > ((Color)Get(style, "Accent")).g * 1.5f);
+        Expect("a camouflaged jet has colour on its tail", new[] { "FinColour", "FinBands", "Rudder" }.Any(trim => (bool)Get(style, trim)));
+        Expect("a squadron with a picture of its own keeps its livery", worn(recipe("Alpha", "emblem.png")) == null);
+        Expect("so does one whose emblem wasn't sewn", worn(recipe("Never Seen", null)) == null);
     }
 
     // An intro is only seen in the game, but a file that can't be read, a cut off the beat or a camera inside a jet shows here.
@@ -422,7 +450,9 @@ static class Check
         for (int tier = 1; tier <= 3; tier++)
         {
             string last = null;
-            for (int i = 0; i < 10; i++)
+            var round = new HashSet<string>();
+            int all = known.Count(theme => (int)Get(theme, "Tier") == tier);
+            for (int i = 0; i < 3 * all; i++)
             {
                 object flight = made(tier, null);
                 string loop = part(flight, "loop"), name = Path.GetFileName(Path.GetDirectoryName(loop));
@@ -431,6 +461,8 @@ static class Check
                 Expect("a part that we don't have stays silent", part(flight, "escape") == null);
                 Expect("not the same theme twice in a row", name != last);
                 last = name;
+                if (i % all == 0) round.Clear();
+                Expect("tier " + tier + " plays all its themes before one comes again", round.Add(name));
             }
         }
         Expect("a hand-made squadron without music stays silent", part(made(3, "x/Somebody"), "loop") == null);

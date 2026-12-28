@@ -34,6 +34,6 @@ internal sealed class WeaponFile
     private static Sheet ReadSheet(Reader file, TextureFormat format, bool linear)
     {
         int width = file.Short(), height = file.Short();
-        return new Sheet(format, linear, width, height, file.Many<byte>(file.Int()));
+        return new Sheet(format, linear, width, height, file.Stretch(file.Int()));
     }
 }

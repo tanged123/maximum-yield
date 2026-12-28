@@ -44,6 +44,10 @@ Every look is a class that derives from `Look` and says what it needs and what i
 (`../shared/PackedPicture.cs`). The mod's picture shows until then. Whoever wants pictures names itself, and only its last wish counts: an aircraft that
 changes its livery twice doesn't end up in the first one.
 
+**Memory.** The game never gives back what its runtime once needed for ordinary arrays. So unpacked files are kept outside of that (`../shared/NativeBytes.cs`), and
+the pictures in them are handed to the graphics card without another copy. Models, weapons and the KR-44 used to hold 400 MB of arrays from the start until their
+mods were loaded.
+
 **Settings.** One switch for each aircraft, and for each mod whose weapons or vehicles change, in `tanged123.looks.cfg`. At the first start, what was switched off
 in one of the eleven earlier plugins stays off. Where one switch stands for several earlier ones, one of them off is enough. Their settings files are only read, so going back to them loses nothing.
 

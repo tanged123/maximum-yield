@@ -1,8 +1,14 @@
 [
   { "name": "Pariah", "tier": 1, "beat": 1.57, "firstBeat": 0.52 },
   { "name": "Simulacra", "tier": 1, "beat": 1.86, "firstBeat": 0.78 },
+  { "name": "Honour Among Thieves", "tier": 1, "beat": 1.85, "firstBeat": 1.18 },
+  { "name": "Electric Dreams", "tier": 1, "beat": 1.605, "firstBeat": 1.18 },
   { "name": "Vanguard", "tier": 2, "beat": 1.802, "firstBeat": 1.36 },
   { "name": "Nightfall", "tier": 2, "beat": 1.502, "firstBeat": 0.04 },
+  { "name": "Neon", "tier": 2, "beat": 1.503, "firstBeat": 0.82 },
+  { "name": "Soldier of Fortune", "tier": 2, "beat": 1.502, "firstBeat": 0.04 },
   { "name": "Ambush", "tier": 3, "beat": 1.865, "firstBeat": 0.94 },
-  { "name": "Vengeance", "tier": 3, "beat": 1.717, "firstBeat": 1.16 }
+  { "name": "Vengeance", "tier": 3, "beat": 1.717, "firstBeat": 1.16 },
+  { "name": "Supernova", "tier": 3, "beat": 1.685, "firstBeat": 0.26 },
+  { "name": "Parasite", "tier": 3, "beat": 1.502, "firstBeat": 1.06 }
 ]

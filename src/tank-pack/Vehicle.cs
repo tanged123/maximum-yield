@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace TankPack;
 
@@ -23,10 +24,15 @@ internal sealed class Vehicle
     /// <summary>The class weapons compare themselves with, 6 for the game's tanks, and how many hits the computer reckons with.</summary>
     internal float ArmourClass, Toughness;
     internal VehicleType Type;
-    internal RoleIdentity Role;
+    /// <summary>What the computer uses it against. Null keeps that of the game's vehicle.</summary>
+    internal RoleIdentity? Role;
     /// <summary>The weapon it borrows from another mod, by the missile's key or the name of its data. Without it there is no such vehicle.</summary>
     internal string Borrows;
-    /// <summary>Gives it its weapons.</summary>
+    /// <summary>How many times harder than on a tank a shell has to hit for the same damage, once it is through the armor. For giants.</summary>
+    internal float Bulk = 1;
+    /// <summary>Rebuilds the game's vehicle into ours. Null for those whose Base already says how.</summary>
+    internal Action<Build> Body;
+    /// <summary>Gives it its weapons. Null for those that have none, or get them with their Body.</summary>
     internal Action<Build> Arm;
 
     /// <summary>Its shapes and paint. One that both sides use has a second paint.</summary>
@@ -161,6 +167,34 @@ internal sealed class Vehicle
             About = "Tracked robot with a 25 mm gun and two anti-tank missiles. Small, cheap and easy to lose. Transport planes can drop it by parachute.",
             Price = 1.6f, HullMass = 4, TurretMass = .5f, Ride = .68f, Road = 70, OffRoad = 50, HullArmour = 60, TurretArmour = 60, ArmourClass = 2, Toughness = .4f,
             Arm = b => b.GremlinWeapons(),
+        },
+        new Vehicle
+        {
+            Key = "TankPack_HLT_CP", File = "command", Name = "HLT Command Post", Code = "CP", Base = "HLT-R", Type = VehicleType.RDR,
+            About = "Truck with a staff shelter. When it stops, a mast lifts its radar four meters over the roof, so it sees past trees and low hills, and shares what it finds with its whole side. Unarmored.",
+            Price = 14, ArmourClass = 1, Toughness = .5f,
+            Body = b => b.CommandPost(new Vector3(0f, .31f, -2.3f)),
+        },
+        new Vehicle
+        {
+            Key = "TankPack_MSV_CP", File = "command_msv", Name = "MSV Command Post", Code = "CP", Base = "Truck2-R", Type = VehicleType.RDR,
+            About = "Truck with a staff shelter. When it stops, a mast lifts its radar four meters over the roof, so it sees past trees and low hills, and shares what it finds with its whole side. Unarmored.",
+            Price = 14, ArmourClass = 1, Toughness = .5f,
+            Body = b => b.CommandPost(new Vector3(0f, .04f, -1.75f)),
+        },
+        new Vehicle
+        {
+            Key = "TankPack_DroneTruck", File = "drone_truck", Name = "DLV-2 Drone Launcher", Code = "UAV", Base = "Truck2-R", Type = VehicleType.TRUCK,
+            About = "Twelve-wheeled truck that launches combat drones without a runway. Choose it on the map like a carrier: it has to stand still, then raises its box and sends the drone off in flight, one every two minutes. Drones can't land on it.",
+            Price = 18, HullMass = 30, TurretMass = 6, Ride = 1.25f, Road = 80, OffRoad = 40, HullArmour = 60, TurretArmour = 60, ArmourClass = 2, Toughness = 1,
+            Body = b => b.DroneTruck(angle: 20, doorAngle: 112, wait: 120),
+        },
+        new Vehicle
+        {
+            Key = "TankPack_Kolos", File = "kolos", Name = "Kolos Land Cruiser", Code = "LC", Base = "MBT", Type = VehicleType.MBT, Role = new RoleIdentity { antiSurface = .9f, antiAir = .8f, antiMissile = .6f },
+            About = "Land warship with a destroyer's weapons: two twin railgun turrets that reach 45 km, 24 missile cells, four small guns, a laser and a radar. It takes about ten heavy hits, and at 22 km/h off the road it can't run from anything.",
+            Price = 120, HullMass = 3600, TurretMass = 100, Ride = 2.66f, Road = 30, OffRoad = 22, HullArmour = 900, TurretArmour = 900, Bulk = 35, ArmourClass = 6, Toughness = 20,
+            Body = b => b.LandCruiser(),
         },
     };
 }

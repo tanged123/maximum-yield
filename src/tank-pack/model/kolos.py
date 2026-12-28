@@ -17,7 +17,7 @@ HALF = 0.74
 CORNERS = ((3.55, 5.0), (3.55, -5.4))  # the small guns' places on the citadel, right side
 LASER = (0.0, 7.05)
 # where its parts turn, over the ground
-TURNS = dict(turret=(0, DECK, FORE), gun=(0, DECK + TRUNNION, FORE), turret_aft=(0, DECK, AFT), gun_aft=(0, DECK + TRUNNION, AFT), radar=(0, 14.18, 1.6), laser=(LASER[0], 9.45, LASER[1] - 0.1))
+TURNS = dict(turret=(0, DECK, FORE), gun=(0, DECK + TRUNNION, FORE), turret_aft=(0, DECK, AFT), gun_aft=(0, DECK + TRUNNION, AFT), radar=(0, 14.18, 1.6), laser=(LASER[0], 9.45, LASER[1] - 0.1), laser_gun=(LASER[0], 9.45, LASER[1] - 0.1))
 for _i, (_x, _z) in enumerate(CORNERS):
     for _side, _s in (("L", -1), ("R", 1)):
         TURNS[f"ciws{_i}{_side}"] = (_x * _s, ROOF + 0.10, _z)
@@ -218,7 +218,7 @@ def island():
     o.append(box(-2.3, 2.3, ROOF - 0.05, ROOF + 0.42, -6.75, -3.95, 0.08, name="cell block"))
     for i in range(6):
         for j in range(4):
-            x, z = -1.80 + i * 0.72, -6.36 + j * 0.67
+            x, z = -1.80 + i * 0.72, -6.36 + j * 0.67  # LandCruiser in Build.LandCruiser.cs launches from here
             o.append(box(x - 0.29, x + 0.29, ROOF + 0.40, ROOF + 0.49, z - 0.27, z + 0.27, 0.02, name="cell", share="cell"))
     # platforms of the small guns, with an armoured foot
     for x, z in CORNERS:
@@ -294,13 +294,14 @@ def ciws_gun(x, z, s):
 
 
 def laser():
+    """its fork, and the head that tilts in it"""
     y = 8.53
     o = [turned([(y, 0.72), (y + 0.16, 0.70), (y + 0.18, 0.5), (y + 0.3, 0.5)], 16, "y", name="laser foot ring", cls=["armour", "steel", "steel"])]
     for q in (L, R):
         o.append(slab([(-0.36, y + 0.25), (0.36, y + 0.25), (0.22, y + 1.15), (-0.22, y + 1.15)], 0.52 * q, 0.68 * q, name="laser arm", share="laser arm %d" % q))
     c = y + 0.92
-    o.append(turned([(-0.55, 0.0), (-0.55, 0.34), (-0.40, 0.44), (0.42, 0.46), (0.62, 0.46), (0.62, 0.36), (0.52, 0.33), (0.52, 0)], 16, at=(0, c, 0), cls=["armour"] * 4 + ["steel", "black", "glass"], name="laser head"))
-    return [p.moved((LASER[0], 0, LASER[1] - 0.1)) for p in o]
+    head = turned([(-0.55, 0.0), (-0.55, 0.34), (-0.40, 0.44), (0.42, 0.46), (0.62, 0.46), (0.62, 0.36), (0.52, 0.33), (0.52, 0)], 16, at=(0, c, 0), cls=["armour"] * 4 + ["steel", "black", "glass"], name="laser head")
+    return [[p.moved((LASER[0], 0, LASER[1] - 0.1)) for p in q] for q in (o, [head])]
 
 
 def radar():
@@ -317,7 +318,8 @@ def parts():
     for i, z in enumerate(PODS):
         for p in pod(z, i == 0):
             o += pair(p, (p.share or p.name) + "~")
-    d = dict(chassis=o, turret=turret(FORE, 1), gun=guns(FORE, 1), turret_aft=turret(AFT, -1), gun_aft=guns(AFT, -1), radar=radar(), laser=laser())
+    d = dict(chassis=o, turret=turret(FORE, 1), gun=guns(FORE, 1), turret_aft=turret(AFT, -1), gun_aft=guns(AFT, -1), radar=radar())
+    d["laser"], d["laser_gun"] = laser()
     for i, (x, z) in enumerate(CORNERS):
         for s in (L, R):
             d["ciws%d%s" % (i, "LR"[s > 0])] = ciws(x, z, s)

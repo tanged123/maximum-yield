@@ -14,10 +14,10 @@ using UnityEngine.SceneManagement;
 namespace TankPack;
 
 /// <summary>
-/// Adds thirteen ground vehicles: real tanks and launchers, and some of our own design. Each is made in memory from one of
+/// Adds seventeen ground vehicles: real tanks and launchers, and some of our own design. Each is made in memory from one of
 /// the game's when it starts, with our shapes and paint. Some carry weapons of other mods; without its mod, such a vehicle is left out.
 /// </summary>
-[BepInPlugin(Guid, "Tank Pack", "1.0.5")]
+[BepInPlugin(Guid, "Tank Pack", "1.1.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal const string Guid = "tanged123.tankpack";
@@ -52,6 +52,7 @@ public sealed class Plugin : BaseUnityPlugin
     {
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), postfix: new HarmonyMethod(typeof(Plugin), nameof(ListLoaded)) { priority = Priority.Last });
         ShipsOnly.Hook(harmony);
+        DroneHangar.Hook(harmony);
     }
 
     private static void ListLoaded(Encyclopedia __instance)
@@ -101,7 +102,7 @@ public sealed class Plugin : BaseUnityPlugin
             {
                 if (Resources.FindObjectsOfTypeAll<NetworkIdentity>().Any(other => other.PrefabHash == vehicle.NetworkId)) throw new InvalidOperationException($"another mod uses the network number 0x{vehicle.NetworkId:X8}");
                 var build = new Build(vehicle, game, bench, name => Files[name].GetAwaiter().GetResult());
-                vehicle.Arm(build);
+                vehicle.Arm?.Invoke(build);
                 Enter(book, build);
                 Built.Add(build);
             }

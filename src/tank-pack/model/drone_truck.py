@@ -18,9 +18,9 @@ RAM = ((1.30, -5.20), (1.62, -2.10))  # its foot on the frame, its eye under the
 UP, AHEAD, BACK = (0, 1, 0), (0, 0, 1), (0, 0, -1)
 RIBS = np.linspace(Z0 + 0.10, Z1 - 0.10, 6)
 # where its parts turn, over the ground: the box and the doors it carries on one hinge, the rams at their foot
-TURNS = dict(gun=(0, *HINGE), door_left=(-1.715, Y0, 3.0), door_right=(1.715, Y0, 3.0), ram=(0, *RAM[0]), rod=(0, *RAM[0]))
+TURNS = dict(gun=(0, *HINGE), door_left=(-1.715, Y0, 3.0), door_right=(1.715, Y0, 3.0), ram=(0, *RAM[0]), rod=(0, *RAM[0]), **{f"axle{i + 1}": (0, TYRE, z) for i, z in enumerate(FRONT + REAR)})
 SHOTS = [(0, Y0 + 1.1 - HINGE[0], Z1 + 0.5 - HINGE[1])]  # the drone's middle as it leaves the box
-FAR = dict(chassis=600, gun=160, door_left=16, door_right=16)
+FAR = dict(chassis=600, gun=160, door_left=16, door_right=16, **{f"axle{i + 1}": 48 for i in range(6)})
 SOLID = ("chassis", "gun")
 DOORS = ("door_left", "door_right")
 # the cab's front: chin, foot of the window, top of the window
@@ -100,7 +100,6 @@ def frame():
     for s in (L, R):
         o.append(slab([(-7.35, 1.02), (3.80, 1.02), (3.80, 1.36), (-7.35, 1.36)], 0.42 * s, 0.60 * s, cls="dark", name="beam", dens=0.6))
         for z in FRONT + REAR:
-            o += truck_wheel(s, z, TYRE, TYRE, 1.02, 1.56)
             o.append(pipe([(1.02 * s, TYRE, z), (0.30 * s, TYRE + 0.05, z)], 0.10, 6, cls="dark", name="axle", share="axle"))
         # one long guard over the rear wheels, its ends bent down
         zs = [(-6.98, 1.02), (-6.86, 1.36), (-0.70, 1.36), (-0.56, 1.02)]
@@ -206,9 +205,14 @@ def rams():
     return cylinders, rods
 
 
+def axles():
+    """the wheels, two and two, because the game rolls them"""
+    return {f"axle{i + 1}": [p for s in (L, R) for p in truck_wheel(s, z, TYRE, TYRE, 1.02, 1.56)] for i, z in enumerate(FRONT + REAR)}
+
+
 def parts():
     cylinders, rods = rams()
-    return dict(chassis=cab() + frame(), gun=chest(), door_left=door(L), door_right=door(R), ram=cylinders, rod=rods), None
+    return dict(chassis=cab() + frame(), gun=chest(), door_left=door(L), door_right=door(R), ram=cylinders, rod=rods, **axles()), None
 
 
 SIDE = "primeva"

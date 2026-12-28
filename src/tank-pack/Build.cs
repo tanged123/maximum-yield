@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using HarmonyLib;
 using Mirage;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -30,6 +32,8 @@ internal sealed partial class Build
     private readonly List<Renderer> near = new List<Renderer>(), far = new List<Renderer>();
     private Turret turret;
     private Weapon weapon;
+    /// <summary>What weighs and is armored on its own, on top of the hull: the turret, or the box of the drone truck.</summary>
+    private UnitPart upper;
 
     /// <param name="holder">The switched-off object.</param>
     /// <param name="read">Reads one of our files by its name.</param>
@@ -47,7 +51,8 @@ internal sealed partial class Build
         copy.GetComponent<NetworkIdentity>().PrefabHash = vehicle.NetworkId;
         paint = Paint(copy.GetComponent<MeshRenderer>().sharedMaterial, file, vehicle.Key);
 
-        switch (vehicle.Base)
+        if (vehicle.Body != null) vehicle.Body(this);
+        else switch (vehicle.Base)
         {
             case "MBT": Tank(); break;
             case "AFV8_IFV": Carrier(); break;
@@ -58,7 +63,7 @@ internal sealed partial class Build
         }
         if (vehicle.HullMass > 0)
         {
-            if (vehicle.Base != "MBT") OnTracks(game["MBT"]);
+            if (vehicle.Body == null && vehicle.Base != "MBT") OnTracks(game["MBT"]);
             Hull();
             LeaveWreck(game["MBT"]);
         }
@@ -81,12 +86,12 @@ internal sealed partial class Build
     private void Describe()
     {
         Vector3 low = Vector3.positiveInfinity, high = Vector3.negativeInfinity;
-        foreach (string part in new[] { "chassis", "turret", "gun" })
+        foreach (KeyValuePair<string, TankFile.Shape> part in file.Solid)
         {
-            if (!file.Solid.TryGetValue(part, out TankFile.Shape shape)) continue;
-            Bounds b = shape.Bounds();
-            low = Vector3.Min(low, b.min + file.Pivots[part]);
-            high = Vector3.Max(high, b.max + file.Pivots[part]);
+            Bounds b = part.Value.Bounds();
+            file.Pivots.TryGetValue(part.Key, out Vector3 pivot);
+            low = Vector3.Min(low, b.min + pivot);
+            high = Vector3.Max(high, b.max + pivot);
         }
         Definition.name = Definition.jsonKey = Vehicle.Key;
         Definition.unitName = unit.unitName = Vehicle.Name;
@@ -96,7 +101,7 @@ internal sealed partial class Build
         Definition.armorTier = Vehicle.ArmourClass;
         Definition.damageTolerance = Vehicle.Toughness;
         Definition.vehicleType = Vehicle.Type;
-        Definition.roleIdentity = Vehicle.Role;
+        Definition.roleIdentity = Vehicle.Role ?? Definition.roleIdentity;
         Definition.unitPrefab = root.gameObject;
         if (Vehicle.HullMass > 0)
         {
@@ -104,7 +109,7 @@ internal sealed partial class Build
             Definition.width = high.x - low.x;
             Definition.height = high.y + Vehicle.Ride;
             // The game stands a parked vehicle this high over the ground, without its springs.
-            Definition.spawnOffset = new Vector3(0f, -file.Near["belt left"].Bounds().min.y, 0f);
+            Definition.spawnOffset = new Vector3(0f, file.Near.TryGetValue("belt left", out TankFile.Shape belt) ? -belt.Bounds().min.y : Vehicle.Ride, 0f);
             Definition.CanSlingLoad = Vehicle.HullMass < 10;
         }
     }
@@ -173,7 +178,7 @@ internal sealed partial class Build
         Transform platform = Find("MLRS_platform"), top = platform.Find("Turret"), tubes = top.Find("launcherElevation");
         turret = top.GetComponent<Turret>();
         weapon = tubes.GetComponent<MissileLauncher>();
-        Fold(Array.CreateInstance(Of.Vehicle.Folding[unit].GetType().GetElementType(), 0));
+        Fold(Enumerable.Empty<object>());
         Object.DestroyImmediate(platform.Find("legs").gameObject);
         Object.DestroyImmediate(top.Find("cylinder").gameObject);
         Object.DestroyImmediate(tubes.Find("Piston").gameObject);
@@ -202,7 +207,7 @@ internal sealed partial class Build
         Transform top = Find("laser_turret"), head = top.Find("laser_barrel");
         turret = top.GetComponent<Turret>();
         weapon = head.GetComponent<Laser>();
-        Fold(Array.CreateInstance(Of.Vehicle.Folding[unit].GetType().GetElementType(), 0));
+        Fold(Enumerable.Empty<object>());
         Object.DestroyImmediate(Find("upfit").gameObject);
         Put(top, "turret", "chassis");
         Put(head, "gun", "turret");
@@ -286,6 +291,11 @@ internal sealed partial class Build
             feel ??= old.sharedMaterial;
             Object.DestroyImmediate(old);
         }
+        AddSolid(part, shape, feel);
+    }
+
+    private void AddSolid(Transform part, string shape, PhysicsMaterial feel)
+    {
         var solid = part.gameObject.AddComponent<MeshCollider>();
         solid.convex = true;
         solid.sharedMaterial = feel;
@@ -306,7 +316,32 @@ internal sealed partial class Build
         part.Find(name).localPosition = new Vector3(0f, Mathf.Max(file.Solid["turret"].Bounds().max.y + file.Pivots["turret"].y, file.Solid["chassis"].Bounds().max.y) - file.Pivots[over].y + .25f, file.Pivots["turret"].z - file.Pivots[over].z);
     }
 
-    private void Fold(Array parts) => Of.Vehicle.Folding[unit] = parts;
+    // ---- what folds away while a vehicle drives. The game's own class for it is private. ----
+
+    private static readonly Type FoldingKind = Of.Vehicle.Folding.Kind.GetElementType();
+    /// <summary>The radar that a folding part switches on once it is up.</summary>
+    private static readonly FieldInfo FoldingRadar = AccessTools.Field(FoldingKind, "radar");
+
+    private void Fold(IEnumerable<object> parts)
+    {
+        object[] all = parts.ToArray();
+        Array own = Array.CreateInstance(FoldingKind, all.Length);
+        all.CopyTo(own, 0);
+        Of.Vehicle.Folding[unit] = own;
+    }
+
+    /// <param name="rate">How much of the way it moves in a second.</param>
+    private static object NewFolding(Transform part, float rate, Vector3 stowed, Vector3 deployed)
+    {
+        object folding = Activator.CreateInstance(FoldingKind, true);
+        SetFolding(folding, "transform", part);
+        SetFolding(folding, "deployRate", rate);
+        SetFolding(folding, "positionStowed", stowed);
+        SetFolding(folding, "positionDeployed", deployed);
+        return folding;
+    }
+
+    private static void SetFolding(object folding, string field, object value) => AccessTools.Field(FoldingKind, field).SetValue(folding, value);
 
     /// <summary>Tracks, springs and engine of the game's tank, for the vehicles made from trucks.</summary>
     private void OnTracks(VehicleDefinition tank)
@@ -352,20 +387,22 @@ internal sealed partial class Build
         Solid(root, "chassis");
         Collider solid = root.GetComponent<MeshCollider>();
         solid.sharedMaterial = feel;
+        // A hull of several blocks: those that don't turn on their own.
+        foreach (string block in file.Solid.Keys.Where(k => !file.Pivots.ContainsKey(k))) AddSolid(root, block, feel);
         var floor = root.gameObject.AddComponent<BoxCollider>();
         floor.enabled = false;
         floor.sharedMaterial = feel;
         floor.center = new Vector3(0f, -Vehicle.Ride * .5f, hull.center.z);
         floor.size = new Vector3(hull.size.x * .9f, Vehicle.Ride, hull.size.z * .75f);
 
-        UnitPart body = root.GetComponent<UnitPart>(), top = turret.GetComponent<UnitPart>();
+        UnitPart body = root.GetComponent<UnitPart>(), top = upper != null ? upper : turret.GetComponent<UnitPart>();
         body.mass = Vehicle.HullMass * 1000f;
         Armour(body, Vehicle.HullArmour);
         Armour(top, Vehicle.TurretArmour);
         // What rides on the turret counts with it.
         foreach (UnitPart part in root.GetComponentsInChildren<UnitPart>(true))
             if (part != body) part.mass = part == top ? Vehicle.TurretMass * 1000f : 0f;
-        UnitPart head = weapon.GetComponent<UnitPart>();
+        UnitPart head = weapon == null ? null : weapon.GetComponent<UnitPart>();
         if (head != null) Armour(head, Vehicle.TurretArmour);
 
         float mass = (Vehicle.HullMass + Vehicle.TurretMass) * 1000f, spring = mass * Stiffness;
@@ -378,14 +415,14 @@ internal sealed partial class Build
         Of.Vehicle.OffRoad[unit] = Vehicle.OffRoad;
     }
 
-    private static void Armour(UnitPart part, float thick)
+    private void Armour(UnitPart part, float thick)
     {
         ArmorProperties armour = Of.Part.Armour[part];
         armour.pierceArmor = thick;
         // Blast works on a tank as on the game's; thin plates give way sooner.
         armour.blastArmor = Mathf.Clamp(thick * 1.1f, 100f, 800f);
-        armour.pierceTolerance = 4f;
-        armour.blastTolerance = thick < 300f ? 2.5f : 4f;
+        armour.pierceTolerance = 4f * Vehicle.Bulk;
+        armour.blastTolerance = (thick < 300f ? 2.5f : 4f) * Vehicle.Bulk;
         armour.fireArmor = 10f;
         armour.fireTolerance = 5f;
         armour.overpressureLimit = 18f;
@@ -435,13 +472,7 @@ internal sealed partial class Build
         burnt.SetFloat("_Smoothness", .15f);
         burnt.SetFloat("_GlossMapScale", .15f);
 
-        Transform body = Child(wreck.transform, "hull"), top = Child(wreck.transform, "turret"), gun = Child(top, "gun");
-        Put(top, "turret", "chassis");
-        Put(gun, "gun", "turret");
-        top.localPosition += new Vector3(.12f, .04f, -.1f);
-        top.localRotation = Quaternion.Euler(-3f, 24f, 4f);
-        gun.localRotation = Quaternion.Euler(6f, 0f, 0f);
-        var pieces = new Dictionary<string, Transform> { ["chassis"] = body, ["turret"] = top, ["gun"] = gun, ["barrel"] = gun };
+        Dictionary<string, Transform> pieces = Vehicle.Body == null ? BlownOpen(wreck.transform) : AsItStood(wreck.transform);
         var steps = new[] { new List<Renderer>(), new List<Renderer>() };
         foreach (KeyValuePair<string, Transform> piece in pieces)
         {
@@ -454,6 +485,29 @@ internal sealed partial class Build
         Bounds hull = file.Solid["chassis"].Bounds();
         Box(wreck.transform, new Vector3(0f, (hull.max.y + .5f - Vehicle.Ride) * .5f, hull.center.z), new Vector3(hull.size.x, hull.max.y + .5f + Vehicle.Ride, hull.size.z));
         Of.Vehicle.Wreck[unit] = wreck;
+    }
+
+    private Dictionary<string, Transform> BlownOpen(Transform wreck)
+    {
+        Transform body = Child(wreck, "hull"), top = Child(wreck, "turret"), gun = Child(top, "gun");
+        Put(top, "turret", "chassis");
+        Put(gun, "gun", "turret");
+        top.localPosition += new Vector3(.12f, .04f, -.1f);
+        top.localRotation = Quaternion.Euler(-3f, 24f, 4f);
+        gun.localRotation = Quaternion.Euler(6f, 0f, 0f);
+        return new Dictionary<string, Transform> { ["chassis"] = body, ["turret"] = top, ["gun"] = gun, ["barrel"] = gun };
+    }
+
+    /// <summary>Every part where it was, for vehicles that are no tanks.</summary>
+    private Dictionary<string, Transform> AsItStood(Transform wreck)
+    {
+        var pieces = new Dictionary<string, Transform>();
+        foreach (string part in file.Near.Keys.Where(file.Pivots.ContainsKey))
+        {
+            pieces[part] = Child(wreck, part);
+            Put(pieces[part], part, "chassis");
+        }
+        return pieces;
     }
 
     /// <summary>A copy of a material of the game's with our pictures in place of all of its own.</summary>

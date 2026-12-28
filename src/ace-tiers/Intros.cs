@@ -21,6 +21,10 @@ namespace AceTiers
         private const float LowFlight = 1500f, OverGround = 15f;
         /// <summary>The card stays this long once the player has the jet back, as long as the mod keeps its own.</summary>
         private const float AfterCut = 0.7f;
+        /// <summary>Below this height (m) the jets are left to the mod, and a move is never slower than this (m/s).</summary>
+        private const float LowestMove = 500f, SlowestMove = 180f;
+        /// <summary>Seconds that the FR-88's exhausts take to close before the flame comes.</summary>
+        private const float ScramjetStart = 0.9f;
 
         private static ManualLogSource log;
         private static Settings settings;
@@ -35,6 +39,9 @@ namespace AceTiers
         private static readonly IntroSteady steady = new IntroSteady();
         private static IntroShot standFor;
         private static GlobalPosition stand;
+        // Which way the flight was heading at its first move, and whether the scramjets are lit.
+        private static Vector3? heading;
+        private static bool lit;
         private static string subtitle;
         private static float subtitleEnds;
 
@@ -50,6 +57,7 @@ namespace AceTiers
             harmony.Patch(mod.UpdatePrewarm, prefix: Own(nameof(Prewarm)));
             harmony.Patch(mod.PlayIntroLine, prefix: Own(nameof(AlreadySpoke)));
             harmony.Patch(mod.Window, postfix: Own(nameof(EntranceTime)));
+            harmony.Patch(mod.Fly, prefix: Own(nameof(Steer)));
             harmony.Patch(mod.DrawCard, prefix: Own(nameof(Draw)));
         }
 
@@ -87,6 +95,8 @@ namespace AceTiers
                 spoke = false;
                 nextLine = 0;
                 standFor = null;
+                heading = null;
+                lit = false;
                 steady.Reset();
                 subtitle = null;
                 mod.SetShots(plan, read.Entrance ?? "classic");
@@ -123,7 +133,10 @@ namespace AceTiers
                 if (!Ours) return true;
                 float seconds = mod.Clock - cut;
                 Speak(seconds);
-                if (!Look(seconds, mod.GameSpeed, out IntroView view)) return true;
+                IntroShot shot = script.ShotAt(seconds);
+                mod.Pace(shot.Pace);
+                LightScramjets(seconds);
+                if (!Look(seconds, Mathf.Min(1f, mod.GameSpeed * shot.Pace), out IntroView view)) return true;
                 cam.cameraPivot.localPosition = view.Position.ToGlobalPosition().AsVector3();
                 cam.transform.localPosition = Vector3.zero;
                 cam.transform.rotation = Quaternion.LookRotation(view.LookAt - cam.transform.position, view.Up);
@@ -190,6 +203,49 @@ namespace AceTiers
             view = shot.Place(subject, shot.Through(seconds), standing);
             view.Position.y = Mathf.Max(view.Position.y, Ground(jet, view.Position) + OverGround);
             return true;
+        }
+
+        /// <summary>
+        /// The mod asks here, for each ace and physics step, whether the intro flies the jet. It steers with the same controls that
+        /// the mod's own entrances use, so the jets fly nothing that they couldn't. Avoiding each other and the ground goes first.
+        /// </summary>
+        private static bool Steer(Aircraft a, ref bool __result)
+        {
+            try
+            {
+                if (!Ours || script.Moves.Count == 0 || !mod.Playing || a == null || a.rb == null || a.radarAlt < LowestMove) return true;
+                object member = mod.Flying(encounter).FirstOrDefault(one => mod.Jet(one) == a);
+                IntroMove move = member == null ? null : script.MoveOf(mod.Callsign(member), mod.Clock - cut);
+                if (move == null) return true;
+                if (heading == null)
+                {
+                    Vector3 course = mod.Jet(mod.Flying(encounter)[0]).rb.linearVelocity;
+                    course.y = 0f;
+                    if (course.sqrMagnitude < 1f) return true;
+                    heading = course.normalized;
+                }
+                if (move.Rolls != 0f) mod.Roll(a, move.Rolls * 2f * Mathf.PI / script.GameTime(move.Start, move.End, mod.GameSpeed));
+                else mod.SteerTo(a, move.Course(heading.Value) * Mathf.Max(a.speed, SlowestMove), move.Bank);
+                __result = true;
+                return false;
+            }
+            catch (Exception ex)
+            {
+                GiveUp(ex);
+                return true;
+            }
+        }
+
+        /// <summary>Asks the FR-88 for its scramjets early enough that the flame is there when the script wants it.</summary>
+        private static void LightScramjets(float seconds)
+        {
+            if (lit || script.Scramjets == null || seconds < 0f || script.GameTime(seconds, script.ScramjetsAt, mod.GameSpeed) > ScramjetStart) return;
+            lit = true;
+            object member = mod.Flying(encounter).FirstOrDefault(one => mod.Callsign(one) == script.Scramjets);
+            Component scramjet = member == null ? null : mod.Jet(member).GetComponent("Scramjet");
+            MethodInfo show = scramjet == null ? null : AccessTools.Method(scramjet.GetType(), "Show", new[] { typeof(float) });
+            if (show != null) show.Invoke(scramjet, new object[] { script.GameTime(seconds, script.Length, mod.GameSpeed) });
+            else log.LogInfo($"{script.Scramjets} has no scramjets to show.");
         }
 
         private static float Size(Aircraft jet) => Mathf.Max(jet.definition.length, jet.definition.width, 10f);
@@ -275,17 +331,19 @@ namespace AceTiers
         /// <summary>What this uses of NO Aces High, by name because none of it is public. Throws if something is gone.</summary>
         private sealed class Mod
         {
-            internal readonly MethodInfo PlanFor, Start, UpdateCamera, UpdatePrewarm, PlayIntroLine, Window, DrawCard;
+            internal readonly MethodInfo PlanFor, Start, UpdateCamera, UpdatePrewarm, PlayIntroLine, Window, Fly, DrawCard;
 
             private readonly Type shots;
             private readonly FieldInfo planShots, cutIn, cardAt, cameraEnd, total, currentPlan, primedPlan, prewarm, linePlayed;
             private readonly FieldInfo def, folder, name, title, designation, emblem, members, met, supporting, mission, netId;
             private readonly FieldInfo aircraft, callsign, pilotName, alive, lead;
-            private readonly FieldInfo sectionStart, musicState, playingUntil, slowMotion, subtitles;
+            private readonly FieldInfo sectionStart, musicState, playingUntil, slowMotion, ownsTime, setScale, subtitles;
             private readonly MethodInfo colourOf, showLocal, readingTime, frameAt;
             private readonly Func<float> clock, now;
             private readonly Func<bool> playing, multiplayer, slowAllowed;
             private readonly Func<Vector3, float> groundY;
+            private readonly Action<Aircraft, Vector3, float, float, float, float> steerTo;
+            private readonly Action<Aircraft, Vector3, float, float> applyRates;
 
             internal Mod(Assembly mod)
             {
@@ -304,6 +362,7 @@ namespace AceTiers
                 UpdatePrewarm = Method(director, "UpdatePrewarm");
                 PlayIntroLine = Method(director, "PlayIntroLine");
                 Window = Method(Find("Entrances"), "Window");
+                Fly = Method(Find("Entrances"), "Fly");
                 DrawCard = Method(Find("TitleCard"), "OnGUI");
 
                 planShots = Field(introPlan, "Shots");
@@ -315,6 +374,8 @@ namespace AceTiers
                 primedPlan = Field(director, "_primedPlan");
                 prewarm = Field(director, "_prewarm");
                 linePlayed = Field(director, "_linePlayed");
+                ownsTime = Field(director, "_ownsTime");
+                setScale = Field(director, "_setScale");
 
                 def = Field(flight, "Def");
                 folder = Field(Find("SquadronDef"), "Folder");
@@ -348,6 +409,10 @@ namespace AceTiers
                 slowAllowed = Getter<bool>(director, "SlowMotionAllowed");
                 multiplayer = Getter<bool>(Find("Session"), "MultiplayerRules");
                 groundY = (Func<Vector3, float>)Delegate.CreateDelegate(typeof(Func<Vector3, float>), Method(Find("TerrainTactics"), "GroundY"));
+                steerTo = (Action<Aircraft, Vector3, float, float, float, float>)Delegate.CreateDelegate(
+                    typeof(Action<Aircraft, Vector3, float, float, float, float>), Method(Find("FormationFlying"), "SteerTo"));
+                applyRates = (Action<Aircraft, Vector3, float, float>)Delegate.CreateDelegate(
+                    typeof(Action<Aircraft, Vector3, float, float>), Method(Find("PostStall"), "ApplyRates"));
             }
 
             internal float Clock => clock();
@@ -355,6 +420,26 @@ namespace AceTiers
             internal bool Multiplayer => multiplayer();
             internal bool Subtitles => ((ConfigEntry<bool>)subtitles.GetValue(null)).Value;
             internal float GameSpeed => slowAllowed() ? Mathf.Clamp(((ConfigEntry<float>)slowMotion.GetValue(null)).Value, 0.05f, 1f) : 1f;
+            /// <summary>
+            /// Runs the game faster or slower than the mod's slow motion, within the cut only: the mod keeps what is set here and goes back
+            /// to full speed at the end, provided that its own note of the speed is right.
+            /// </summary>
+            internal void Pace(float pace)
+            {
+                if (!(bool)ownsTime.GetValue(null)) return;
+                float now = (float)setScale.GetValue(null), wanted = Mathf.Min(1f, GameSpeed * pace);
+                // A different speed is somebody else's, such as the pause menu's.
+                if (Mathf.Abs(UnityEngine.Time.timeScale - now) > 0.001f || Mathf.Abs(wanted - now) < 0.001f) return;
+                setScale.SetValue(null, wanted);
+                UnityEngine.Time.timeScale = wanted;
+            }
+
+            /// <summary>Flies towards a velocity at full throttle, rolling into the turn faster than the mod does by itself.</summary>
+            internal void SteerTo(Aircraft jet, Vector3 velocity, float bank) => steerTo(jet, velocity, 1f, bank, 3f, 2.6f);
+
+            /// <param name="rate">Radians a second, to the right when positive.</param>
+            internal void Roll(Aircraft jet, float rate) => applyRates(jet, jet.rb.transform.forward * -rate, 1f, 1f);
+
             internal object CurrentPlan => currentPlan.GetValue(null);
             internal object PrimedPlan => primedPlan.GetValue(null);
             internal Camera PrewarmCamera => (Camera)prewarm.GetValue(null);

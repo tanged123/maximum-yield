@@ -43,6 +43,8 @@ namespace AceTiers
         internal bool Stays;
         /// <summary>Shows who the pilot is.</summary>
         internal bool Named;
+        /// <summary>How fast the game runs during the shot, as a multiple of the player's slow motion setting.</summary>
+        internal float Pace;
 
         internal float Through(float seconds) => Mathf.Clamp01((seconds - Start) / (End - Start));
 
@@ -96,6 +98,29 @@ namespace AceTiers
         }
     }
 
+    /// <summary>Something the jets fly for the camera. Directions count from where the flight was heading when the first one began.</summary>
+    internal sealed class IntroMove
+    {
+        /// <summary>The callsigns of those who fly it; null for everyone.</summary>
+        internal string[] Pilots;
+        /// <summary>Seconds after the camera has cut away.</summary>
+        internal float Start, End;
+        /// <summary>Degrees: to the right, up, and how far they may bank on the way.</summary>
+        internal float Turn, Climb, Bank;
+        /// <summary>How many times they roll all the way round, to the right when positive. Then they fly straight on.</summary>
+        internal float Rolls;
+
+        internal bool Has(string pilot) => Pilots == null || Pilots.Contains(pilot);
+
+        /// <param name="ahead">The level heading that the directions count from.</param>
+        internal Vector3 Course(Vector3 ahead)
+        {
+            float turn = Turn * Mathf.Deg2Rad, climb = Climb * Mathf.Deg2Rad;
+            Vector3 level = ahead * Mathf.Cos(turn) + Vector3.Cross(Vector3.up, ahead) * Mathf.Sin(turn);
+            return level * Mathf.Cos(climb) + Vector3.up * Mathf.Sin(climb);
+        }
+    }
+
     internal struct IntroLine
     {
         internal float At;
@@ -113,6 +138,8 @@ namespace AceTiers
         internal const float Longest = 16f;
         /// <summary>The title card needs this long to be read.</summary>
         internal const float CardTime = 3f;
+        /// <summary>The mod's slow motion is about a third of the game's speed. Twice that is as fast as an intro gets.</summary>
+        private const float FastestPace = 2f, SlowestPace = 0.5f;
         /// <summary>The screen needs a moment to go dark before the first cut.</summary>
         private const float Earliest = 0.4f;
 
@@ -122,15 +149,28 @@ namespace AceTiers
 
         internal readonly List<IntroShot> Shots = new List<IntroShot>();
         internal readonly List<IntroLine> Radio = new List<IntroLine>();
+        internal readonly List<IntroMove> Moves = new List<IntroMove>();
+        /// <summary>Who lights the scramjets, and when their flame is there. Null for nobody.</summary>
+        internal string Scramjets;
+        internal float ScramjetsAt;
         /// <summary>Seconds after the cut: when the title card comes, and when the flight starts its entrance.</summary>
         internal float Card, EntranceAt;
         /// <summary>One of NO Aces High's entrances, which the jets really fly. Null for none.</summary>
         internal string Entrance;
 
         internal float Length => Shots[Shots.Count - 1].End;
-        internal IEnumerable<string> Pilots => Shots.Select(shot => shot.Pilot).Concat(Radio.Select(line => line.Pilot)).Where(pilot => pilot != null).Distinct();
+        internal IEnumerable<string> Pilots => Shots.Select(shot => shot.Pilot).Concat(Radio.Select(line => line.Pilot))
+            .Concat(Moves.SelectMany(move => move.Pilots ?? new string[0])).Concat(new[] { Scramjets }).Where(pilot => pilot != null).Distinct();
 
         internal IntroShot ShotAt(float seconds) => Shots.FirstOrDefault(shot => seconds < shot.End) ?? Shots[Shots.Count - 1];
+
+        /// <summary>What a pilot flies now: of the moves that are on, the one that began last. Null leaves it to the mod.</summary>
+        internal IntroMove MoveOf(string pilot, float seconds) =>
+            Moves.LastOrDefault(move => seconds >= move.Start && seconds < move.End && move.Has(pilot));
+
+        /// <summary>How long a stretch of the intro is for the jets, with the game at the player's slow motion speed.</summary>
+        internal float GameTime(float from, float to, float slowMotion) =>
+            Shots.Sum(shot => Mathf.Max(0f, Mathf.Min(to, shot.End) - Mathf.Max(from, shot.Start)) * Mathf.Min(1f, slowMotion * shot.Pace));
 
         /// <summary>When to cut away, in seconds from now, so that it falls on a beat of the theme.</summary>
         internal float CutIn(float themeTime)
@@ -158,11 +198,13 @@ namespace AceTiers
                 {
                     Pilot = (string)shot["pilot"], Start = at, End = at += length, Stays = (bool?)shot["stays"] ?? false, Named = (bool?)shot["name"] ?? false,
                     From = from, To = Point(shot, "to", from), Look = look, LookTo = Point(shot, "lookTo", look),
-                    View = view.x, ViewTo = view.y, Tilt = tilt.x, TiltTo = tilt.y
+                    View = view.x, ViewTo = view.y, Tilt = tilt.x, TiltTo = tilt.y,
+                    Pace = Number(shot, "pace", 1f)
                 };
                 if (made.Named && made.Pilot == null) throw new FormatException("a shot with a name needs a pilot");
                 if (made.Stays && shot["to"] != null) throw new FormatException("a camera that stays has no \"to\"");
                 if (Mathf.Min(view.x, view.y) < 2f || Mathf.Max(view.x, view.y) > 90f) throw new FormatException("a view has to be 2 to 90 degrees");
+                if (made.Pace < SlowestPace || made.Pace > FastestPace) throw new FormatException($"a pace has to be {SlowestPace} to {FastestPace:0}");
                 script.Shots.Add(made);
             }
             if (script.Shots.Count == 0) throw new FormatException("it has no shots");
@@ -181,11 +223,34 @@ namespace AceTiers
             }
             script.Radio.Sort((a, b) => a.At.CompareTo(b.At));
 
+            foreach (JObject move in file["moves"] as JArray ?? new JArray())
+            {
+                var flown = new IntroMove
+                {
+                    Pilots = move["pilots"]?.ToObject<string[]>(), Start = Number(move, "at") * script.beat, End = Number(move, "until") * script.beat,
+                    Turn = Number(move, "turn", 0f), Climb = Number(move, "climb", 0f), Bank = Number(move, "bank", 80f), Rolls = Number(move, "rolls", 0f)
+                };
+                if (flown.Start < 0f || flown.End <= flown.Start || flown.End > script.Length + 0.01f) throw new FormatException("a move has to begin and end within the intro");
+                if (Mathf.Abs(flown.Climb) > 80f) throw new FormatException("a climb has to be 80 degrees or less");
+                if (flown.Rolls != 0f && (flown.Turn != 0f || flown.Climb != 0f)) throw new FormatException("a move is either a roll or a turn");
+                script.Moves.Add(flown);
+            }
+            // The one that began last counts, wherever it is in the file.
+            script.Moves.Sort((a, b) => a.Start.CompareTo(b.Start));
+
+            if (file["scramjets"] is JObject scramjets)
+            {
+                script.Scramjets = (string)scramjets["pilot"] ?? throw new FormatException("the scramjets need a pilot");
+                script.ScramjetsAt = Number(scramjets, "at") * script.beat;
+                if (script.ScramjetsAt < 0f || script.ScramjetsAt > script.Length) throw new FormatException("the scramjets have to light during the intro");
+            }
+
             if (file["entrance"] is JObject entrance)
             {
                 script.Entrance = (string)entrance["kind"];
                 if (!Entrances.Contains(script.Entrance)) throw new FormatException($"there is no entrance \"{script.Entrance}\"");
                 script.EntranceAt = Number(entrance, "at") * script.beat;
+                if (script.Moves.Count > 0) throw new FormatException("it has an entrance and moves; only one of them can steer the jets");
             }
             return script;
         }

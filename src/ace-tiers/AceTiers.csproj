@@ -4,7 +4,7 @@
     <AssemblyName>AceTiers</AssemblyName>
     <RootNamespace>AceTiers</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.3.2</Version>
+    <Version>1.5.0</Version>
     <DebugType>none</DebugType>
     <!-- The game's own libraries name two versions of System.IO.Compression; nothing here uses it. -->
     <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>

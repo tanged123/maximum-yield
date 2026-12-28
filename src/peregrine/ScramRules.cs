@@ -22,7 +22,10 @@ internal sealed class ScramRules
     internal const float CloseTime = .9f, OpenTime = 1.6f;
     private const float LightUpTime = .45f, DieTime = .5f;
 
-    internal bool Burning { get; private set; }
+    private bool burst;
+    private float showTime;
+
+    internal bool Burning => burst || showTime > 0f;
 
     /// <summary>0 when cool, 1 when too hot to go on.</summary>
     internal float Heat { get; private set; }
@@ -43,19 +46,25 @@ internal sealed class ScramRules
 
     internal bool WeaponsLocked(float speed) => Burning || (Slowing && speed > WeaponSpeed);
 
+    /// <summary>
+    /// Burns them for a while at any speed, height and throttle, for a camera. That costs nothing: the real burst is ready right after.
+    /// </summary>
+    internal void Show(float seconds) => showTime = Math.Max(showTime, seconds);
+
     /// <param name="able">Both engines run and there is fuel.</param>
     internal void Step(float time, float throttle, float speed, float height, bool able)
     {
         if (time <= 0f) return;
-        if (Burning)
+        showTime = able ? Math.Max(0f, showTime - time) : 0f;
+        if (burst)
         {
             Heat = Math.Min(1f, Heat + time / BurnTime);
-            if (Heat >= 1f || !able || throttle < KeepThrottle || speed < KeepSpeed || height < KeepHeight) Burning = false;
+            if (Heat >= 1f || !able || throttle < KeepThrottle || speed < KeepSpeed || height < KeepHeight) burst = false;
         }
         else
         {
             Heat = Math.Max(0f, Heat - time / CoolTime);
-            if (Heat <= 0f && able && throttle >= LightThrottle && speed >= LightSpeed && height >= LightHeight) Burning = Slowing = true;
+            if (Heat <= 0f && able && throttle >= LightThrottle && speed >= LightSpeed && height >= LightHeight) burst = Slowing = true;
         }
         if (!Burning && speed <= NormalSpeed + 1f) Slowing = false;
 

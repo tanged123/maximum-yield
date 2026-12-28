@@ -163,7 +163,7 @@ static class Check
         AccessTools.Field(typeof(BaseUnityPlugin), "<Config>k__BackingField").SetValue(plugin, new ConfigFile(Path.GetFullPath("tiers.cfg"), false));
         AccessTools.Method(pluginType, "Awake").Invoke(plugin, null);
         Expect("all seven places in NO Aces High were found and patched", new Harmony("tanged123.acetiers").GetPatchedMethods().Count() == 7);
-        Expect("and the seven that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 7);
+        Expect("and the eight that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 8);
         CheckIntros(pluginType.Assembly.GetType("AceTiers.IntroScript"));
 
         string[][] tiers = { new[] { "Fighter1", "F16XL", "RafaleM_AC8", "Su33_FlankerD", "JF17_Thunder" }, new[] { "Multirole1", "Su57_Felon" }, new[] { "X02S_StrikeWyvern", "CFA44_Nosferatu" } };
@@ -329,6 +329,13 @@ static class Check
         Expect("only the mod's entrances", refusal(file("], \"card\": 1, \"entrance\": {\"kind\": \"loop\", \"at\": 1}")).Contains("loop"));
         Expect("a line needs its pilot", refusal(file("], \"card\": 1, \"radio\": [{\"at\": 0, \"text\": \"Hello\"}]")).Contains("needs a pilot"));
 
+        Expect("a move is within the intro", refusal(file("], \"card\": 1, \"moves\": [{\"at\": 2, \"until\": 5}]")).Contains("within the intro"));
+        Expect("a move rolls or turns", refusal(file("], \"card\": 1, \"moves\": [{\"at\": 1, \"until\": 2, \"rolls\": 1, \"turn\": 30}]")).Contains("either"));
+        Expect("only one thing steers the jets", refusal(file("], \"card\": 1, \"moves\": [{\"at\": 1, \"until\": 2}], \"entrance\": {\"kind\": \"vertical\", \"at\": 1}")).Contains("only one"));
+        Expect("no shot in full speed", refusal("{\"beat\": 1, \"card\": 1, \"shots\": [{\"beats\": 4, \"pace\": 3, \"from\": [0, 0, 2]}]}").Contains("pace"));
+        Expect("scramjets need a pilot", refusal(file("], \"card\": 1, \"scramjets\": {\"at\": 1}")).Contains("pilot"));
+        CheckMoves(script, read);
+
         int intros = 0;
         foreach (string path in Directory.GetFiles("squadrons", "intro.json", SearchOption.AllDirectories))
         {
@@ -350,10 +357,27 @@ static class Check
                     var at = (Vector3)Get(shown, point);
                     Expect(name + "'s camera keeps out of the jets", Get(shown, "Pilot") == null || new Vector3(at.x, at.y * 2f, at.z).magnitude > 0.65f);
                 }
+            float game = (float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { 0f, 100f, 0.35f });
+            Expect($"{name}'s intro leaves the player's jet alone for {game:0.0} s at most", game < 9f);
             CheckCamera(name, script, intro);
         }
         Console.WriteLine(intros + " squadrons have an intro of their own");
         CheckSteady(script);
+    }
+
+    /// Who flies what and when, which way that is, and how much of the game's time a stretch with different paces takes.
+    static void CheckMoves(Type script, MethodInfo read)
+    {
+        object intro = read.Invoke(null, new object[] { @"{""beat"": 2, ""card"": 0, ""shots"": [{""beats"": 1, ""pace"": 2, ""from"": [0, 0, 2]}, {""beats"": 2, ""from"": [0, 0, 2]}],
+            ""moves"": [{""at"": 1, ""until"": 2, ""pilots"": [""B""], ""climb"": 90e-1}, {""at"": 0, ""until"": 2, ""turn"": 90}]}" });
+        Func<string, float, object> of = (pilot, seconds) => AccessTools.Method(script, "MoveOf").Invoke(intro, new object[] { pilot, seconds });
+        Func<object, Vector3> course = move => (Vector3)AccessTools.Method(move.GetType(), "Course").Invoke(move, new object[] { Vector3.forward });
+        Expect("a move for all is for all", of("A", 1f) != null && of("A", 1f) == of("B", 1f) && of("A", 3f) == of("A", 1f));
+        Expect("the move that began last counts", of("B", 3f) != of("A", 3f));
+        Expect("no move before or after", of("A", -0.1f) == null && of("A", 4f) == null);
+        Expect("a turn goes to the right", (course(of("A", 1f)) - Vector3.right).magnitude < 0.01f);
+        Expect("a climb goes up", course(of("B", 3f)).y > 0.1f && course(of("B", 3f)).z > 0.9f);
+        Expect("the pace changes the game's time", Mathf.Abs((float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { 1f, 4f, 0.3f }) - (0.6f + 0.6f)) < 0.001f);
     }
 
     /// Films a flight that goes straight on, picture by picture. A camera that crosses the vertical spins at hundreds of degrees a second.

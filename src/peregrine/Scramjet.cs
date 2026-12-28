@@ -47,6 +47,9 @@ public sealed class Scramjet : MonoBehaviour
 
     internal bool WeaponsLocked => rules.WeaponsLocked(aircraft.speed);
 
+    /// <summary>Lights the scramjets for a camera, wherever the aircraft is. Ace Tiers calls this by its name for an ace squadron's intro.</summary>
+    public void Show(float seconds) => rules.Show(seconds);
+
     private void FixedUpdate()
     {
         ControlInputs inputs = aircraft.GetInputs();

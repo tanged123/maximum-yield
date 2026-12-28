@@ -138,6 +138,26 @@ var dive = new ScramRules();
 dive.Step(step, .5f, 900f, 12000f, true);
 Check(dive.WantedPush(900f) == null && !dive.WeaponsLocked(900f), "a fast dive without scramjets is left alone");
 
+// ---- lit for a camera
+var shown = new ScramRules();
+shown.Show(3f);
+bool stayed = true, shownLocked = true;
+for (float t = 0f; t < 2.9f; t += step)
+{
+    shown.Step(step, .5f, 230f, 3000f, true);
+    stayed &= shown.Burning;
+    shownLocked &= shown.WeaponsLocked(230f);
+}
+Check(stayed && shownLocked && shown.Flame == 1f && shown.WantedPush(250f) > 0f, "for a camera they burn at any speed, height and throttle, and push");
+for (float t = 0f; t < 1f; t += step) shown.Step(step, .5f, 300f, 3000f, true);
+Check(!shown.Burning && shown.Heat == 0f && !shown.Slowing && !shown.WeaponsLocked(300f) && shown.WantedPush(300f) == null, "then they go out and leave no heat, brake or lock behind");
+shown.Step(step, 1f, 640f, 12000f, true);
+Check(shown.Burning, "and the real burst is ready at once");
+var broken = new ScramRules();
+broken.Show(3f);
+broken.Step(step, 1f, 230f, 3000f, false);
+Check(!broken.Burning, "without engines or fuel a camera gets nothing");
+
 // ---- the sweeping wings
 var wingRules = new WingRules();
 float sweptBefore = 0f, jump = 0f, sweptAfter = 0f;

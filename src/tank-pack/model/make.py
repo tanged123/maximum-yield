@@ -17,6 +17,7 @@ import sheet
 
 HIDDEN, OPEN = 0.2, 0.35  # shares of free sky
 BLACK = 0.05  # square metres in the open that may come out black
+REACH = 1.6  # metres over which things shade each other; a giant may have its own
 PIVOT = 1.36  # height of the vehicle's own zero over the ground, as in the game's tanks; a unit may have its own
 
 
@@ -43,10 +44,11 @@ def everything(pieces, belts):
     return BVHTree.FromPolygons(V.tolist(), T.tolist())
 
 
-def to_shade(C, pieces, tree):
+def to_shade(C, pieces, tree, reach):
     """The faces whose shade goes on the sheet. Copies share one place there, so if a face of the first is hidden while the
-    same face of another stands in the open, the open one is shaded: too light where nobody looks beats black in the open."""
-    light = lambda face: bake.openness(tree, pieces[face[0]].v[pieces[face[0]].f[face[1]]])
+    same face of another stands in the open, the open one is shaded: too light where nobody looks beats black in the open.
+    tree: gives what stands around a piece, by its number; reach: how far things cast shade, in metres."""
+    light = lambda face: bake.openness(tree(face[0]), pieces[face[0]].v[pieces[face[0]].f[face[1]]], reach)
     out = []
     for c in C:
         faces = []
@@ -61,7 +63,7 @@ def to_shade(C, pieces, tree):
     return out
 
 
-def black(C, pieces, tree, dark, W):
+def black(C, pieces, tree, dark, W, reach):
     """square metres that stand in the open and still came out black, by the name of their piece"""
     bad = {}
     for c in C:
@@ -72,14 +74,17 @@ def black(C, pieces, tree, dark, W):
                 continue
             m = q.mean(0)
             x, y = np.clip([m + (a - m) * t for a in q for t in (0, 0.3, 0.6)], 0, W - 1).astype(int).T
-            if dark[y, x].mean() < 0.1 and bake.openness(tree, P) > OPEN:
+            if dark[y, x].mean() < 0.1 and bake.openness(tree(p), P, reach) > OPEN:
                 bad[pieces[p].name] = bad.get(pieces[p].name, 0) + area
     return bad
 
 
 def _belts(belt, side):
     """the belts of one side as one skin; a vehicle may have several"""
-    all_ = [kit.belt(belt["path"], x * side, belt["half"]) for x in np.atleast_1d(belt["x"])]
+    k = belt.get("scale", 1)  # a giant's belts are the tank's, only larger
+    paths = belt["path"] if isinstance(belt["path"][0], list) else [belt["path"]]
+    all_ = [kit.belt([(z / k, y / k, a, b) for z, y, a, b in path], x * side / k, belt["half"] / k) for path in paths for x in np.atleast_1d(belt["x"])]
+    all_ = [dict(b, v=b["v"] * k) for b in all_]
     out = {k: np.concatenate([b[k] for b in all_]) for k in ("v", "n", "uv")}
     return dict(out, t=np.concatenate([b["t"] + len(b["v"]) * i for i, b in enumerate(all_)]))
 
@@ -96,19 +101,28 @@ def make(name, out, W=2048):
         owner += [part] * len(ps)
     body = [i for i, o in enumerate(owner) if o == "chassis"]
     top = [i for i, o in enumerate(owner) if o != "chassis"]
-    ok = (sheet.seen([pieces[i] for i in body]) if body else []) + sheet.seen([pieces[i] for i in top])
+    # Doors that open are judged and shaded by themselves, so that the room behind them isn't taken for hidden.
+    doors = [i for i, o in enumerate(owner) if o in getattr(unit, "DOORS", ())]
+    top = [i for i in top if i not in doors]
+    ok = [None] * len(pieces)
+    for mine in filter(None, (body, top, doors)):
+        for i, q in zip(mine, sheet.seen([pieces[i] for i in mine])):
+            ok[i] = q
     C, place = sheet.charts(pieces, ok)
     ppm = sheet.pack(C, W)
     belts = [_belts(belt, s) for s in (-1, 1)] if belt else []
     pivot = getattr(unit, "PIVOT", PIVOT)
 
-    tree = everything(pieces, belts)
-    shaded = to_shade(C, pieces, tree)
+    inside = everything([q for i, q in enumerate(pieces) if i not in doors], belts)
+    alone = everything([pieces[i] for i in doors], []) if doors else inside
+    tree = lambda i: alone if i in doors else inside
+    reach = getattr(unit, "REACH", REACH)
+    shaded = to_shade(C, pieces, tree, reach)
     groups = []
-    for mine in filter(None, (body, top)):
+    for mine in filter(None, (body, top, doors)):
         own = {(p, f): sheet.put(c, uv) for c, faces in shaded for p, f, uv in faces if p in mine}
         V, T, U = soup(pieces, [(p, f, uv) for (p, f), uv in own.items()], W)
-        rest = [(p, f, None) for p in range(len(pieces)) if p in mine or mine is top for f in range(len(pieces[p].f)) if (p, f) not in own]
+        rest = [(p, f, None) for p in range(len(pieces)) if p in mine or (mine is top and p not in doors) for f in range(len(pieces[p].f)) if (p, f) not in own]
         V2, T2, _ = soup(pieces, rest)
         if mine is body:
             for b in belts:
@@ -121,7 +135,7 @@ def make(name, out, W=2048):
     if os.path.exists(kept):
         shade = np.load(kept)
     else:
-        shade = bake.shade(groups)
+        shade = bake.shade(groups, reach=reach)
         np.save(kept, shade)
 
     spots = sheet.Spots(pieces, C, W)
@@ -133,7 +147,7 @@ def make(name, out, W=2048):
     unit.look(p)
     colour, normal, metal, dark = p.pictures()
 
-    wrong = {k: round(a, 2) for k, a in black(C, pieces, tree, dark, W).items() if a > BLACK}
+    wrong = {k: round(a, 2) for k, a in black(C, pieces, tree, dark, W, reach).items() if a > BLACK}
     if wrong:
         raise SystemExit(f"{name}: black in the open, square metres: {wrong}")
 

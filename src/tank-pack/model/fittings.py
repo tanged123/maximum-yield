@@ -8,7 +8,7 @@ L, R = -1, 1
 # colour (0 to 255), smoothness and metal of everything that isn't painted armour
 STUFF = dict(
     rubber=((38, 37, 36), 0.22, 0), dark=((46, 44, 41), 0.2, 0), black=((14, 14, 15), 0.15, 0), steel=((92, 88, 82), 0.42, 0.65),
-    gunmetal=((44, 45, 49), 0.5, 0.45), cable=((70, 64, 57), 0.35, 0.5), glass=((24, 104, 124), 0.93, 0.1), lamp=((214, 218, 222), 0.85, 0.2),
+    gunmetal=((44, 45, 49), 0.5, 0.45), cable=((70, 64, 57), 0.35, 0.5), glass=((24, 104, 124), 0.93, 0.1), pane=((34, 66, 74), 0.93, 0.1), lamp=((214, 218, 222), 0.85, 0.2),
     amber=((214, 128, 26), 0.75, 0), red=((128, 22, 18), 0.75, 0), canvas=((104, 98, 72), 0.08, 0), grille=((74, 72, 64), 0.25, 0.1),
     slat=((84, 80, 70), 0.25, 0.1), mesh=((70, 66, 58), 0.25, 0.2), wood=((112, 86, 58), 0.1, 0),
 )  # fmt: skip
@@ -68,6 +68,53 @@ def sprocket(sd, z, y, r, a, half, n=11):
 
 def roller(sd, z, y, r, a, half):
     return turned([((a - half * 0.8) * sd, r), ((a + half * 0.8) * sd, r)], 8, "x", (0, y, z), cls="steel", share="roller", name="roller")
+
+
+def truck_wheel(sd, z, y, r, x0, x1, share="truck wheel", n=20):
+    """a wheel with a big tyre; x0 and x1: its inner and outer face, seen from the middle of the vehicle"""
+    w, rim = x1 - x0, r * 0.60
+    P = [(x0, rim), (x0, r * 0.90), (x0 + w * 0.13, r * 0.985), (x0 + w * 0.30, r), (x1 - w * 0.30, r), (x1 - w * 0.13, r * 0.985), (x1, r * 0.90), (x1 - w * 0.02, rim * 1.06),
+        (x1 - w * 0.10, rim), (x1 - w * 0.30, rim * 0.90), (x1 - w * 0.24, rim * 0.56), (x1 - w * 0.10, rim * 0.50), (x1 - w * 0.02, rim * 0.36), (x1 - w * 0.02, 0)]  # fmt: skip
+    C = ["rubber"] * 7 + ["wheel"] * 6
+    return [
+        turned([(t * sd, q) for t, q in P], n, "x", (0, y, z), cls=C, share=share, name="tyre", smooth=38),
+        turned([((x0 + w * 0.25) * sd, rim), ((x0 + w * 0.3) * sd, r * 0.2), ((x0 - 0.12) * sd, r * 0.2)], 10, "x", (0, y, z), cls="dark", share=share + " in", name="wheel in"),
+    ]
+
+
+def tread(p, blocks=22):
+    """a tyre's pattern: blocks that meet in a V over the middle, and a ring on its flank"""
+    for i in np.unique(p.s.I[p.named("tyre")] // 1000):
+        q = np.where((p.s.I // 1000 == i) & p.kind("rubber"))[0]
+        if not len(q):
+            continue
+        v = p.pieces[i].v
+        lo, hi = v.min(0), v.max(0)
+        c, r = (lo + hi) / 2, (hi[2] - lo[2]) / 2
+        a, b = p.P[q, 1] - c[1], p.P[q, 2] - c[2]
+        d, x = np.hypot(a, b) / r, (p.P[q, 0] - c[0]) / (hi[0] - lo[0]) * 2
+        t = np.arctan2(a, b) / 2 / np.pi * blocks
+        far = d > 0.86
+        cut = np.abs((t + np.abs(x) * 0.55 + (x > 0) * 0.5) % 1 - 0.5) < 0.17
+        gap = (cut | ((np.abs(x) < 0.05) & (d > 0.97))) & far
+        p.ht[q] -= gap * 9.0
+        p.c[q] *= np.where(gap, 0.55, np.where(far, 1.18, 1.0))[:, None]
+        ring = (np.abs(d - 0.70) < 0.012) | (np.abs(d - 0.80) < 0.008)
+        p.ht[q] += ring * 2.0
+        p.c[q] *= np.where(ring, 1.25, 1.0)[:, None]
+
+
+def fans(p, i, j, blades=7):
+    """blades and a guard on every piece called fan; i and j: the two axes it lies in"""
+    for n in np.unique(p.s.I[p.named("fan")] // 1000):
+        q = np.where((p.s.I // 1000 == n) & p.kind("grille"))[0]
+        v = p.pieces[n].v
+        m = (v.max(0) + v.min(0)) / 2
+        a, b = p.P[q, i] - m[i], p.P[q, j] - m[j]
+        r = np.hypot(a, b)
+        t = (np.arctan2(a, b) / 2 / np.pi * blades + r * 3) % 1
+        p.put(((t < 0.45) & (r > 0.05)) * 0.85, np.array([12, 12, 12]) / 255, at=q)
+        p.put((np.abs((r / 0.028) % 1 - 0.5) < 0.13) * 0.8, np.array([96, 94, 86]) / 255, at=q)
 
 
 def smoke_tubes(sd, at, rows, cols, first=18, fan=14, up=22, gap=(0.065, 0.135), share="tube"):

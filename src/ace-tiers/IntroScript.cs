@@ -105,8 +105,10 @@ namespace AceTiers
         internal string[] Pilots;
         /// <summary>Seconds after the camera has cut away.</summary>
         internal float Start, End;
-        /// <summary>Degrees: to the right, up, and how far they may bank on the way.</summary>
-        internal float Turn, Climb, Bank;
+        /// <summary>Degrees to the right and up.</summary>
+        internal float Turn, Climb;
+        /// <summary>How hard they pull at most, in g. The more, the further they bank.</summary>
+        internal float G;
         /// <summary>How many times they roll all the way round, to the right when positive. Then they fly straight on.</summary>
         internal float Rolls;
 
@@ -119,6 +121,27 @@ namespace AceTiers
             Vector3 level = ahead * Mathf.Cos(turn) + Vector3.Cross(Vector3.up, ahead) * Mathf.Sin(turn);
             return level * Mathf.Cos(climb) + Vector3.up * Mathf.Sin(climb);
         }
+
+        /// <summary>
+        /// How fast the jet should turn now (radians a second, about the axes of the world): first it rolls until its lift points where
+        /// the course needs it, then it pulls. Never faster than a fighter can.
+        /// </summary>
+        internal static Vector3 Rates(Vector3 forward, Vector3 up, Vector3 velocity, Vector3 course, float g)
+        {
+            float speed = Mathf.Max(velocity.magnitude, 100f);
+            Vector3 along = velocity.normalized, aside = course - along * Vector3.Dot(course, along);
+            float off = Mathf.Atan2(aside.magnitude, Vector3.Dot(course, along));
+            Vector3 pull = aside.normalized * Mathf.Min(g * Gravity, off * TurnGain * speed), lift = pull + Vector3.up * Gravity;
+            lift -= forward * Vector3.Dot(lift, forward);
+            float roll = lift.magnitude < 0.5f ? 0f : Mathf.Atan2(Vector3.Dot(Vector3.Cross(up, lift), forward), Vector3.Dot(up, lift));
+            // Pulling before the wings are there would take it the wrong way.
+            Vector3 right = Vector3.Cross(up, forward), turn = Vector3.Cross(along, pull) / speed * Mathf.Clamp01(1.5f - Mathf.Abs(roll) * Mathf.Rad2Deg / 60f);
+            return forward * Mathf.Clamp(roll * RollGain, -FastestRoll, FastestRoll) + right * Vector3.Dot(turn, right);
+        }
+
+        private const float Gravity = 9.81f, TurnGain = 1.2f, RollGain = 3f;
+        /// <summary>Radians a second.</summary>
+        internal const float FastestRoll = 3.3f;
     }
 
     internal struct IntroLine
@@ -228,9 +251,10 @@ namespace AceTiers
                 var flown = new IntroMove
                 {
                     Pilots = move["pilots"]?.ToObject<string[]>(), Start = Number(move, "at") * script.beat, End = Number(move, "until") * script.beat,
-                    Turn = Number(move, "turn", 0f), Climb = Number(move, "climb", 0f), Bank = Number(move, "bank", 80f), Rolls = Number(move, "rolls", 0f)
+                    Turn = Number(move, "turn", 0f), Climb = Number(move, "climb", 0f), G = Number(move, "g", 5f), Rolls = Number(move, "rolls", 0f)
                 };
                 if (flown.Start < 0f || flown.End <= flown.Start || flown.End > script.Length + 0.01f) throw new FormatException("a move has to begin and end within the intro");
+                if (flown.G < 1f || flown.G > 9f) throw new FormatException("a move has to be 1 to 9 g");
                 if (Mathf.Abs(flown.Climb) > 80f) throw new FormatException("a climb has to be 80 degrees or less");
                 if (flown.Rolls != 0f && (flown.Turn != 0f || flown.Climb != 0f)) throw new FormatException("a move is either a roll or a turn");
                 script.Moves.Add(flown);

@@ -21,8 +21,8 @@ namespace AceTiers
         private const float LowFlight = 1500f, OverGround = 15f;
         /// <summary>The card stays this long once the player has the jet back, as long as the mod keeps its own.</summary>
         private const float AfterCut = 0.7f;
-        /// <summary>Below this height (m) the jets are left to the mod, and a move is never slower than this (m/s).</summary>
-        private const float LowestMove = 500f, SlowestMove = 180f;
+        /// <summary>Below this height (m) the jets are left to the mod.</summary>
+        private const float LowestMove = 500f;
         /// <summary>Seconds that the FR-88's exhausts take to close before the flame comes.</summary>
         private const float ScramjetStart = 0.9f;
 
@@ -224,8 +224,12 @@ namespace AceTiers
                     if (course.sqrMagnitude < 1f) return true;
                     heading = course.normalized;
                 }
-                if (move.Rolls != 0f) mod.Roll(a, move.Rolls * 2f * Mathf.PI / script.GameTime(move.Start, move.End, mod.GameSpeed));
-                else mod.SteerTo(a, move.Course(heading.Value) * Mathf.Max(a.speed, SlowestMove), move.Bank);
+                Transform body = a.rb.transform;
+                Vector3 to = move.Course(heading.Value);
+                if (a.radarAlt < LowFlight) to.y = Mathf.Max(to.y, 0f);
+                mod.Turn(a, move.Rolls != 0f
+                    ? body.forward * (-move.Rolls * 2f * Mathf.PI / script.GameTime(move.Start, move.End, mod.GameSpeed))
+                    : IntroMove.Rates(body.forward, body.up, a.rb.linearVelocity, to.normalized, move.G));
                 __result = true;
                 return false;
             }
@@ -342,7 +346,6 @@ namespace AceTiers
             private readonly Func<float> clock, now;
             private readonly Func<bool> playing, multiplayer, slowAllowed;
             private readonly Func<Vector3, float> groundY;
-            private readonly Action<Aircraft, Vector3, float, float, float, float> steerTo;
             private readonly Action<Aircraft, Vector3, float, float> applyRates;
 
             internal Mod(Assembly mod)
@@ -409,8 +412,6 @@ namespace AceTiers
                 slowAllowed = Getter<bool>(director, "SlowMotionAllowed");
                 multiplayer = Getter<bool>(Find("Session"), "MultiplayerRules");
                 groundY = (Func<Vector3, float>)Delegate.CreateDelegate(typeof(Func<Vector3, float>), Method(Find("TerrainTactics"), "GroundY"));
-                steerTo = (Action<Aircraft, Vector3, float, float, float, float>)Delegate.CreateDelegate(
-                    typeof(Action<Aircraft, Vector3, float, float, float, float>), Method(Find("FormationFlying"), "SteerTo"));
                 applyRates = (Action<Aircraft, Vector3, float, float>)Delegate.CreateDelegate(
                     typeof(Action<Aircraft, Vector3, float, float>), Method(Find("PostStall"), "ApplyRates"));
             }
@@ -434,11 +435,11 @@ namespace AceTiers
                 UnityEngine.Time.timeScale = wanted;
             }
 
-            /// <summary>Flies towards a velocity at full throttle, rolling into the turn faster than the mod does by itself.</summary>
-            internal void SteerTo(Aircraft jet, Vector3 velocity, float bank) => steerTo(jet, velocity, 1f, bank, 3f, 2.6f);
-
-            /// <param name="rate">Radians a second, to the right when positive.</param>
-            internal void Roll(Aircraft jet, float rate) => applyRates(jet, jet.rb.transform.forward * -rate, 1f, 1f);
+            /// <summary>
+            /// Moves the stick for a turn (radians a second, about the axes of the world) at full throttle. This is what the mod flies its own
+            /// manoeuvres with, and it keeps the jet within the g that its wings can take.
+            /// </summary>
+            internal void Turn(Aircraft jet, Vector3 rates) => applyRates(jet, rates, 1f, 1f);
 
             internal object CurrentPlan => currentPlan.GetValue(null);
             internal object PrimedPlan => primedPlan.GetValue(null);

@@ -359,6 +359,11 @@ static class Check
                 }
             float game = (float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { 0f, 100f, 0.35f });
             Expect($"{name}'s intro leaves the player's jet alone for {game:0.0} s at most", game < 9f);
+            foreach (object move in (IEnumerable)Get(intro, "Moves"))
+            {
+                float rolls = Mathf.Abs((float)Get(move, "Rolls")), time = (float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { Get(move, "Start"), Get(move, "End"), 0.35f });
+                Expect(name + "'s jets can roll that fast", rolls * 2f * Mathf.PI / time < 3.4f);
+            }
             CheckCamera(name, script, intro);
         }
         Console.WriteLine(intros + " squadrons have an intro of their own");
@@ -377,6 +382,12 @@ static class Check
         Expect("no move before or after", of("A", -0.1f) == null && of("A", 4f) == null);
         Expect("a turn goes to the right", (course(of("A", 1f)) - Vector3.right).magnitude < 0.01f);
         Expect("a climb goes up", course(of("B", 3f)).y > 0.1f && course(of("B", 3f)).z > 0.9f);
+        MethodInfo rates = AccessTools.Method(of("A", 1f).GetType(), "Rates");
+        Func<Vector3, Vector3, Vector3> turning = (up, to) => (Vector3)rates.Invoke(null, new object[] { Vector3.forward, up, Vector3.forward * 230f, to, 5f });
+        Vector3 level = turning(Vector3.up, Vector3.right), banked = turning(new Vector3(0.98f, 0.2f, 0f).normalized, Vector3.right);
+        Expect("a jet rolls into its turn first", level.z < -2f && Mathf.Abs(level.y) < 0.01f);
+        Expect("then it pulls round to the right", banked.y > 0.15f && Mathf.Abs(banked.z) < 0.2f);
+        Expect("on course it does nothing", turning(Vector3.up, Vector3.forward).magnitude < 0.001f);
         Expect("the pace changes the game's time", Mathf.Abs((float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { 1f, 4f, 0.3f }) - (0.6f + 0.6f)) < 0.001f);
     }
 

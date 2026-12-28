@@ -30,6 +30,9 @@ radial menu. The orders and the wheel are the mod's.
 - `DroneOrders.Carried.Is(aircraft)`: true for a drone that a carrier launched, on the host. Theater Command uses it so
   that such drones take no supply of their own.
 
+- `DroneOrders.Calls.Heard`: set it to hear what a drone would say on the radio, such as `attack`, with the drone's
+  number, or 0 for several at once. Only the pilot of the carrier gets these. Radio Director speaks them.
+
 ## Build and check
 
 ```

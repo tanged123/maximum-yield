@@ -25,6 +25,7 @@ internal static class Check
         Assembly.LoadFrom(Path.GetFullPath("MercatorStealthPods.dll"));
         Key();
         Words();
+        Radio();
         Rows();
         Patches();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
@@ -76,6 +77,35 @@ internal static class Check
         Says("Hammerhead 1: hold here", "");
         Says("Hammerheads: select a target first", "Hammerheads: select a target first");
         Says("No Hammerheads out", "No Hammerheads out");
+    }
+
+    private static void Called(string text, string wanted)
+    {
+        string got = string.Join(" ", Calls.In(text).Select(call => call.What + call.Number));
+        That(got == wanted, $"\"{text.Replace('\n', '/')}\" is said as \"{got}\"" + (got == wanted ? "" : $", not \"{wanted}\""));
+    }
+
+    private static void Radio()
+    {
+        Called("Hammerhead 3 launched (Q-4D (Strike))", "away3");
+        Called("Hammerhead launched (Q-4D (Strike))", "");
+        Called("3 Hammerheads: attack T9K41\nHammerhead 2: nothing against that target", "attack0 unable2");
+        Called("Hammerhead 1, 2: nothing against that target", "unable0");
+        Called("Hammerhead 1: attack 3 targets", "attack1");
+        Called("Hammerhead 1: escort me", "escort1");
+        Called("4 Hammerheads: hold there", "hold0");
+        Called("Hammerheads 1, 2 returning", "returning0");
+        Called("Hammerhead 12 returning", "returning12");
+        Called("Hammerhead 2 (RADAR HUNTER) lost to T9K41 Boltstrike", "lost2");
+        Called("Hammerhead 2: out of weapons, target still there", "empty.target2");
+        Called("Hammerhead 2: out of weapons, coming home", "empty2");
+        Called("Hammerhead 2 is out of fuel and lands at a base", "fuel2");
+        Called("Hammerhead 5: R-77 shot down", "missile5");
+        Called("Hammerhead 3 recovered, rearming; 1 left in this drop bay", "aboard3");
+        Called("Hammerhead 3 back in its pod, rearming with the pod's supplies", "aboard3");
+        Called("Hammerhead 3 rearmed and ready (Q-4D (Strike)); 4 reloads left aboard", "ready3");
+        Called("Hammerhead 3 rearmed and ready (Q-4D (Strike)); that was the last reload", "last3");
+        Called("Hammerheads: select a target first\nEmpty stealth pod released", "");
     }
 
     private static void Rows()

@@ -42,6 +42,15 @@ The recordings are mono, 24,000 Hz, `.ogg`, and lie next to that file. They have
 Overwatch wants a checksum of every file it plays. The plugin takes them all at the start, on a thread of its own, so that no call
 holds up the picture. Log line: "N recordings of the pilots prepared in N ms, beside the game."
 
+## Drones
+
+A drone has nobody aboard, so no pilot's voice answers for a Hammerhead, Hydra, Poacher or Kestrel. When one is hit by its own
+side, Overwatch's controller calls it out.
+
+The drones of the player's own carrier report in one machine voice, from the pack `packs/drones`. The
+[Drone Orders](../../drone-orders/README.md) plugin tells what they report. Drones that do the same thing within 0.7 seconds make one call.
+Launches, returns and reloads are only said when the radio is quiet. Without the recordings nothing is said.
+
 ## Ground crews and towers
 
 Here our characters work beside Overwatch's own. With a pack in `packs/crews`, a crew whose callsign is in it ("Hunter 2") always

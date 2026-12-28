@@ -110,5 +110,14 @@ namespace RadioDirector
             ["MY_FR88_Peregrine"] = "Comet",
             ["BS_Nightjar"] = "Ember",
         };
+
+        /// <summary>The squadrons of drones, which have nobody aboard to speak.</summary>
+        internal static readonly HashSet<string> Uncrewed = new HashSet<string>
+        {
+            "Gopher",
+            "Gnat",
+            "Hopper",
+            "Dart",
+        };
     }
 }

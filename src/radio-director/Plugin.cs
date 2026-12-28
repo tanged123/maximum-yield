@@ -49,6 +49,8 @@ public sealed class Plugin : BaseUnityPlugin
         catch (Exception e) { Log.LogError($"Overwatch's ground crews and towers keep its own voices: {e}"); }
         try { Battlefield.RtsWatch.Install(); }
         catch (Exception e) { Log.LogError($"Nobody answers orders in the RTS mode: {e}"); }
+        try { Battlefield.DroneWatch.Install(); }
+        catch (Exception e) { Log.LogError($"The drones don't report on the radio: {e}"); }
     }
 
     private void Update()
@@ -59,6 +61,7 @@ public sealed class Plugin : BaseUnityPlugin
             Events.Update();
         }
         catch (Exception e) { Speech.GiveUp(e); }
+        Battlefield.Tell.Guard(Battlefield.DroneWatch.Update);
         Battlefield.Tell.Guard(Battlefield.BattleWatch.Update); // on its own: a story goes on without the reactions
     }
 }

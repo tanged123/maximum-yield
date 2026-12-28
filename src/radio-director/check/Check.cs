@@ -107,6 +107,8 @@ internal static class Check
         string voice = voiceOf("Viper 2-1").Substring("__radio_pool__:".Length);
         Expect("a pilot of ours has a voice of ours", voice.Contains("Viper 2-1") && Radio.HasOwnVoice("Viper 2-1"));
         Expect("others don't", (voiceOf("Nomad 1-1") ?? "").Contains("Nomad") == false && !Radio.HasOwnVoice("Nomad 1-1"));
+        Expect("a drone has nobody to speak", voiceOf("Gopher 1-1") == null && castType.GetMethod("AssignedVoice", All).Invoke(cast, new object[] { "air", "Kestrel 1-1" }) != null
+            && castType.GetMethod("AssignedVoice", All).Invoke(cast, new object[] { "air", "Dart 2-1" }) == null);
         Expect("hit by a friend it is the same", (string)castType.GetMethod("AssignedVoice", All).Invoke(cast, new object[] { "air", "Viper 2-1" }) == voice);
 
         var call = new object[] { voice, "air_fox_two", new Dictionary<string, string>(), null, null };

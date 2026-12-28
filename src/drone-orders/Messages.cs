@@ -24,6 +24,7 @@ internal static class Messages
     /// <summary>Without a list on the screen the messages are the only news, so all of them stay.</summary>
     private static void BeforeReport(ref string text)
     {
+        Calls.Tell(text);
         if (DroneList.Draw != null) text = Needed(text);
     }
 

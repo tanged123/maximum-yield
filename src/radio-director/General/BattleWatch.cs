@@ -31,6 +31,7 @@ namespace RadioDirector.Battlefield
             Listener.Reset();
             AceWatch.Reset();
             RtsWatch.Reset();
+            DroneWatch.Reset();
         }
 
         private static bool Playing(out FactionHQ ours)

@@ -105,23 +105,23 @@ def build():
 
     story.begin(["Begin"])
     briefs = story.brief(
-        (6, "Command: you have Marisol Main, they have Isla Brava. Everything between is water. Rule it."),
-        (45, "Command: ships, aircraft or a research lab. You can't pay for all of it yet."),
-        (150, "Command: Cayo Largo lies halfway to them, and nobody holds it. Think about that."))
+        (6, "Command: the enemy is on Isla Brava, across the strait. Get control of the water first."),
+        (45, "Command: funds are short. Decide what you want first, ships and aircraft or a research lab."),
+        (150, "Command: Cayo Largo, halfway to Isla Brava, is empty. Take it."))
 
     # Part 1: the two landings. In between, the enemy's own commander does what it likes.
     landings = story.landing("North", north, north_troops, NORTH_SETS_OFF, NORTH_CALL, NORTH_ASHORE, {
         "call": "Command: landing craft from the north, bound for the coast at Punta Ceniza. Sink them!",
-        "sunk": "Command: the northern landing is at the bottom of the sea.",
+        "sunk": "Command: the northern landing is sunk.",
         "ashore": "Command: enemy vehicles are ashore east of Punta Ceniza. They will go for the airstrip.",
         "beaten": "Command: the force at Punta Ceniza is finished."})
     landings += story.landing("West", west, west_troops, WEST_SETS_OFF, WEST_CALL, WEST_ASHORE, {
         "call": "Command: a bigger landing, coming in from the west. Twelve minutes to our own coast.",
-        "sunk": "Command: their second landing never reached us. Well done.",
+        "sunk": "Command: the second landing is sunk. None of them made it ashore.",
         "ashore": "Command: tanks on our west coast. They are on the road to Marisol Main!",
-        "beaten": "Command: the west coast is ours again. They have few tanks left to send."})
+        "beaten": "Command: the west coast is clear. That was most of their armour."})
     story.take("Punta", PUNTA, ["Say Punta"], title="TAKE PUNTA CENIZA")
-    story.say("Say Punta", "Command: Punta Ceniza is ours. Our island is whole.")
+    story.say("Say Punta", "Command: Punta Ceniza is ours. We hold the whole island.")
     story.take("Cayo", CAYO, ["Say Cayo"], title="TAKE CAYO LARGO")
     story.say("Say Cayo", "Command: we hold Cayo Largo. Isla Brava is eighteen kilometres away.")
 
@@ -131,9 +131,9 @@ def build():
     story.say("Say fleet", "Command: a relief fleet has sailed for Isla Brava. It will be there in thirty minutes.")
     story.start("Start fleet", "Fleet sunk", "Fleet arrives", f"Within {FLEET_NEEDS}")
     story.kill("Fleet sunk", "SINK THE RELIEF FLEET", relief, ["End clock", "Say fleet sunk"])
-    story.say("Say fleet sunk", "Command: their fleet is gone. Nobody is coming to help them now.")
+    story.say("Say fleet sunk", "Command: their fleet is sunk. Isla Brava is cut off.")
     story.wait("Fleet arrives", 60 * FLEET_NEEDS, ["End hunt", "Say arrives", "Primeva wins"], side=PRIMEVA)
-    story.say("Say arrives", "Command: their fleet has reached Isla Brava. We can't win this any more. Break off.")
+    story.say("Say arrives", "Command: their fleet has reached Isla Brava. We can't take it now. Break off.")
     clocks = ["Fleet arrives", *story.clock("Relief fleet arrives within {}", FLEET_NEEDS, CALLS,
                                             "Command: {} until their fleet arrives.")]
     story.stop("End clock", *clocks)
@@ -141,7 +141,7 @@ def build():
 
     # The ends.
     story.take("Brava", ENEMY_HOME, ["End clock", "Say Brava", "Boscali wins"], title="TAKE ISLA BRAVA")
-    story.say("Say Brava", "Command: Isla Brava is ours! The strait is quiet. Well done, all of you.")
+    story.say("Say Brava", "Command: Isla Brava is ours! Good work, everyone.")
     story.take("Main", HOME, ["End clock", "Say Main", "Primeva wins"], side=PRIMEVA)
     story.say("Say Main", "Command: Marisol Main has fallen. All ships, take our people off the beaches.")
     story.end("Boscali wins", 12)

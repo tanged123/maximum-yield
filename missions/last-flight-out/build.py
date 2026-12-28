@@ -75,7 +75,7 @@ the south, between the towers.
 
 If two transports are shot down, or four of the airport's six buildings are destroyed, nobody gets out.
 
-Somebody else is coming to watch the sunset: Even Odds, a pair of mercenaries who toss a coin for every job. Beat them or \
+Two mercenary aces, Even Odds, are in the area as well. Shoot them down or \
 drive them off. The elevator is 2,400 metres high, so mind your wingtips. You can fly again after being shot down."""
 
 
@@ -91,9 +91,9 @@ def build():
     story.begin(["Begin"])
     story.start("Begin", "Brief 1", "Brief 2", "Patrol", "Patrol trigger")
     story.wait("Brief 1", 4, ["Say brief 1"])
-    story.say("Say brief 1", "Kaizen Tower: good evening. We have six hundred people left in the terminal, and three aircraft coming.")
+    story.say("Say brief 1", "Kaizen Tower: good evening. We still have six hundred people here, and three transports coming in for them.")
     story.wait("Brief 2", 18, ["Say brief 2"])
-    story.say("Say brief 2", "Kaizen Tower: please go to the patrol point beside the elevator. Runway zero nine is yours.")
+    story.say("Say brief 2", "Kaizen Tower: please hold at the patrol point near the elevator. Runway zero nine is clear.")
     # The hidden trigger is wide, but doesn't reach the runway. The marker's own ring stays small, because the HUD draws it.
     story.reach("Patrol", "PATROL POINT", PATROL, 1500, [])
     story.reach("Patrol trigger", "", PATROL, 5000,
@@ -101,25 +101,25 @@ def build():
     story.stop("End patrol", "Patrol")
     story.fly("Spawn Sabers", BOSCALI, WINGMEN)
     ferries = story.fly("Spawn ferries", BOSCALI, FERRIES)
-    story.say("Say ferries", "Kaizen Tower: Ferry One, Two and Three are inbound from the west. They're empty. They won't be for long.")
+    story.say("Say ferries", "Kaizen Tower: Ferry flight, radar contact, west of the field. Runway zero nine.")
     story.start("Start evening", "Join", "Shoot the ferries", "Destroy the airport", "Home free", "Fulcrums delay",
                 "Raid 1 delay", "Raid 2 delay")
     story.join("Join", "TRANSPORT", ferries, [])
 
     # Primeva's goals also show its pilots where to go.
     story.lose("Shoot the ferries", "Shoot down the transports", ferries, 0.6, ["Say ferries lost", "Primeva wins"])
-    story.say("Say ferries lost", "Kaizen Tower: that was the second transport. One aircraft for six hundred people. It's over.")
+    story.say("Say ferries lost", "Kaizen Tower: that's two transports gone. There isn't room for everybody now.")
     story.lose("Destroy the airport", "Destroy the airport", [name for name, *_ in AIRPORT], TOO_MANY, ["Say airport lost", "Primeva wins"])
-    story.say("Say airport lost", "Kaizen Tower: no fuel, no power, no radar. The airport is closed. I'm so sorry.")
+    story.say("Say airport lost", "Kaizen Tower: the power's out and the radar's gone. We have to close the field.")
     story.end("Primeva wins", 17)
 
     # The transports.
     story.wait("Home free", HOME_FREE, ["End escort", "Say home free", "Start landing"])
     story.stop("End escort", "Join", "Shoot the ferries")
-    story.say("Say home free", "Ferry One: we're under your missiles now. Lining up for zero nine. Pretty town.")
+    story.say("Say home free", "Ferry One: we have the runway in sight. Thanks for the escort.")
     story.start("Start landing", "Boarding", "Evening over")
     story.wait("Boarding", LANDING, ["Say boarding"])
-    story.say("Say boarding", "Kaizen Tower: they are boarding now. Two hundred each, standing. Please keep the sky closed.")
+    story.say("Say boarding", "Kaizen Tower: they're boarding now. It's going to take a while.")
     story.wait("Fulcrums delay", FULCRUMS_DELAY, ["Spawn Fulcrums", "Say Fulcrums", "Fight Fulcrums"])
     fulcrums = story.fly("Spawn Fulcrums", PRIMEVA, FULCRUMS)
     story.say("Say Fulcrums", "Saber 2: with you. Two MiG-29s from the north-west, going for the transports.")
@@ -128,10 +128,10 @@ def build():
 
     # The raids on the airport. One that takes too long counts as over, so that the evening goes on.
     for number, title, delay, flights, message, down in (
-            (1, "BOMBERS", RAID_1_DELAY, RAID_1, "Kaizen Tower: two large aircraft from the east, high, with fighters. They are coming here.",
-             "Kaizen Tower: the bombers are gone. The lights are still on. Thank you."),
-            (2, "ATTACK JETS", RAID_2_DELAY, RAID_2, "Saber 3: three Brawlers from the south, really low. They're flying between the towers!",
-             "Kaizen Tower: no more low flying tonight. The city is grateful.")):
+            (1, "BOMBERS", RAID_1_DELAY, RAID_1, "Kaizen Tower: two large aircraft, east, high, with fighters. They're coming straight at us.",
+             "Kaizen Tower: the bombers are gone. Thank you. We're still boarding."),
+            (2, "ATTACK JETS", RAID_2_DELAY, RAID_2, "Saber 3: three Brawlers, south, down low. They're in between the towers!",
+             "Kaizen Tower: I think that was the last of them. There's nothing else on radar.")):
         raid = f"Raid {number}"
         story.wait(f"{raid} delay", delay, [f"Spawn {raid}", f"Say {raid}", f"Fight {raid}"])
         names = story.fly(f"Spawn {raid}", PRIMEVA, flights)
@@ -149,16 +149,16 @@ def build():
     story.after("Evening over", ["Raid 1 over", "Raid 2 over", "Boarding"], ["Start pause"])
     story.start("Start pause", "Pause")
     story.wait("Pause", PAUSE, ["Say aces", "Call aces"])
-    story.say("Say aces", "Kaizen Tower: two more, fast. They are asking me on the open channel to call heads or tails.")
+    story.say("Say aces", "Kaizen Tower: two more, very fast. They're calling you on the open frequency.")
     story.start("Call aces", "Ace down: Heads", "Ace down: Tails", "Aces: Even Odds")
     for callsign in ("Heads", "Tails"):
         story.ace_down(callsign, [])  # for the radio only
     story.aces("Even Odds", ["End evening", "Say aces gone", "Last words"])
     story.stop("End evening", "Destroy the airport")
-    story.say("Say aces gone", "Kaizen Tower: the scope is empty. Ferry flight, you are cleared for takeoff.")
+    story.say("Say aces gone", "Kaizen Tower: nothing on radar. Ferry flight, cleared for takeoff.")
     story.start("Last words", "Farewell")
     story.wait("Farewell", 22, ["Say won", "Boscali wins"])
-    story.say("Say won", "Ferry One: six hundred and one on board. She locked the tower and brought the key. Thank you, Kaizen.")
+    story.say("Say won", "Ferry One: we're airborne, everybody's aboard, and the controller's up front with us. Thank you.")
     story.end("Boscali wins", 28)
 
     view = {"Position": vec(-900, 90, 9500), "Rotation": parts.heading(150)}

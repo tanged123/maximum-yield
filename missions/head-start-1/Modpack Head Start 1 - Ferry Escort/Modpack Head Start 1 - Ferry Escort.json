@@ -5,7 +5,7 @@
   "Path": "Terrain1"
  },
  "missionSettings": {
-  "description": "Head Start, part 1 of 4. Dusk over the Heartland. The south is lost, and the last three C-75s are bringing people out.\u000b\u000bTake a fighter from North Boscali and fly south to the meeting point. Two Rafales join you there, and the transports are on their way. Cover them until they are under our own missiles. If all three are shot down, the mission is lost.\u000b\u000bAn ordinary patrol comes first. After that, radar has smoke, low down: the Lamplighters, four very old pilots in very new jets.\u000b\u000bBring missiles for long and short range. The F-22E, the YF-23 and the FS-41 are yours once you reach rank 5. You can fly again after being shot down.",
+  "description": "Head Start, part 1 of 4. Dusk over the Heartland. The south is lost, and the last three C-75s are bringing people out.\u000b\u000bTake a fighter from North Boscali and fly south to the meeting point. Two Rafales join you there, and the transports are on their way. Cover them until they are under our own missiles. If all three are shot down, the mission is lost.\u000b\u000bAn ordinary patrol comes first. The Lamplighters may be in the area too: four veterans, all past sixty, in very new jets.\u000b\u000bBring missiles for long and short range. The F-22E, the YF-23 and the FS-41 are yours once you reach rank 5. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -1285,7 +1285,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
-   "Message": "Three transports are coming out of the south with four hundred people. They are the last.",
+   "Message": "Three transports are coming from the south with four hundred people. They are the last.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -1409,7 +1409,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say aces",
-   "Message": "Four more, low, and there is smoke all over them. Those are aces, and they're coming for you.",
+   "Message": "Four aircraft, low. That's the Lamplighters, and they're coming for you.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -1427,7 +1427,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say aces gone",
-   "Message": "The sky is clear. No more smoke.",
+   "Message": "The Lamplighters are gone.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -1448,7 +1448,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say won",
-   "Message": "Somebody sent the Lamplighters for you, and nobody told them why. Come home.",
+   "Message": "The Lamplighters were only after you, and somebody recorded the fight. Come home.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -1456,7 +1456,7 @@
    "Type": "EndGame",
    "UniqueName": "Boscali wins",
    "endType": "Victory",
-   "endDelay": 33.0
+   "endDelay": 29.0
   }
  ]
 }

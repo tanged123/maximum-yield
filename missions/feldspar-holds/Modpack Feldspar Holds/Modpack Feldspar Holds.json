@@ -2993,14 +2993,14 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
-   "Message": "Command: you are on your own, Feldspar. Help needs an hour. Hold the city until then.",
+   "Message": "Command: relief is an hour out, Feldspar. Hold the city until then.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 2",
-   "Message": "Command: every depot and every gun counts now. Research can wait, or it can save you. Your choice.",
+   "Message": "Command: depots and guns first. Research if you can spare the money.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3120,7 +3120,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say North sunk",
-   "Message": "Command: the second landing is sunk. Not one of them reached the beach.",
+   "Message": "Command: the second landing is sunk. Nobody got ashore.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3256,7 +3256,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Last beaten",
-   "Message": "Command: the last landing is broken. Hold on, it can't be long now.",
+   "Message": "Command: the last landing is broken. Hold your positions, relief is close.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3364,7 +3364,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Atoll",
-   "Message": "Command: Broken Atoll is ours? Then there is nobody left to besiege us. Well done!",
+   "Message": "Command: Broken Atoll is ours. The siege is over. Good work!",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

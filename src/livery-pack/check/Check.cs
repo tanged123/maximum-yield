@@ -42,7 +42,13 @@ static class Check
                 ("Boscali Pride", Theme.Show), ("Pink Digital", Theme.Show), ("Archer", Theme.Show), ("Primevan Royal Family", Theme.Show), ("Standard", Theme.Plain), ("PALAN Splinter", Theme.Sea), ("Matte Tangerine", Theme.Plain),
             })
                 Expect(AiPaint.ThemeOf(name) == theme, $"\"{name}\" is {theme}");
-            Expect(AiPaint.OtherSide("BDF Two-Tone Navy", "Primeva") && !AiPaint.OtherSide("BDF Two-Tone Navy", "Boscali") && AiPaint.OtherSide("PALAN Blue", "Boscali") && !AiPaint.OtherSide("Matte Gray", "Primeva"), "no side wears the other's name");
+            foreach ((string title, string folder, string whose) in new[]
+            {
+                ("BDF Two-Tone Navy (workshop)", null, "Boscali"), ("Boscali Air Force | 00-0001", null, "Boscali"), ("PALAN Blue", null, "Primeva"), ("Primeva Link Service", null, "Primeva"),
+                ("Desert Watch (app data)", "MY_E9_Desert", "Boscali"), ("PALA Matte Black (app data)", "MY_YAL1_PALA", "Primeva"), ("Matte Gray", null, null), ("P-LINK Demonstrator", null, null),
+            })
+                Expect(AiPaint.OtherSide(title, folder, "Primeva") == (whose == "Boscali") && AiPaint.OtherSide(title, folder, "Boscali") == (whose == "Primeva") && !AiPaint.OtherSide(title, folder, ""),
+                    $"\"{title}\" is {(whose == null ? "for both sides" : whose + "'s alone")}");
 
             Theme[] all = (Theme[])Enum.GetValues(typeof(Theme));
             foreach (Land land in Enum.GetValues(typeof(Land)))

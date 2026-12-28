@@ -1,4 +1,4 @@
-"""Sews a squadron's artwork into a finished patch: frame, stitched border, name and motto.
+"""Sews a squadron's artwork into a finished patch: frame, stitched border, name, and a motto or a few signs.
 
 Usage: patch.py <artwork.png> <name in patches.json> <out.png>
 "font" in patches.json is one of lettering.py. The result is 1024 x 1024 with a clear background, as NO Aces High wants it. Needs Chromium; name its program in
@@ -54,16 +54,34 @@ def fitted(spec, text, high, wide, spacing):
     return size, size * tall
 
 
+def sign(kind, x, y, size, turn=0):
+    """One of the small signs that a patch without a motto has in its place. PatchSewer.cs has the same ones."""
+    star = " ".join(f"{(r := 1 if i % 2 == 0 else 0.42) * math.sin(i * math.pi / 5):.3f},{-r * math.cos(i * math.pi / 5):.3f}" for i in range(10))
+    path = {
+        "star": f"M{star} Z",
+        "bars": "M-.75 -.9 H-.25 V.9 H-.75 Z M.25 -.9 H.75 V.9 H.25 Z",
+        "dots": "M-.62 0 a.62 .62 0 1 1 1.24 0 a.62 .62 0 1 1 -1.24 0 Z",
+        "crescent": "M.45 -.84 A.95 .95 0 1 0 .93 .2 A.78 .78 0 1 1 .45 -.84 Z",
+        "chevron": "M-.95 .1 L0 -.7 L.95 .1 V.75 L0 -.05 L-.95 .75 Z",
+        "diamond": "M0 -1 L.77 0 L0 1 L-.77 0 Z",
+    }[kind]
+    return f'<path d="{path}" class="sign" transform="translate({x:.1f} {y:.1f}) rotate({turn:.1f}) scale({size})"/>'
+
+
 def ring(spec, art):
-    """Name and motto on a band round the picture."""
+    """The name on a band round the picture, and the motto or signs below."""
     inner = 356
-    name, motto = html.escape(spec["name"]), html.escape(spec["motto"])
+    name, motto = html.escape(spec["name"]), html.escape(spec.get("motto", ""))
     high, scale = 57, 1
     if spec["shape"] == "sun":  # The waves take room from the band.
         inner, high, scale = 334, 46, 0.85
     size, tall = fitted(spec, spec["name"], high, 860 * scale, 0.06)
-    small, low = fitted(spec, spec["motto"], 38 * scale, 680 * scale, 0.08)
+    small, low = fitted(spec, motto, 38 * scale, 680 * scale, 0.08)
     top, low = inner + 28 + (high - tall) / 2, inner + 28 + (high + low) / 2
+    signs = ""
+    if not motto:
+        far = inner + 28 + high / 2
+        signs = "".join(sign(spec["sign"], 512 + far * math.sin(a), 512 + far * math.cos(a), 24 * scale, -math.degrees(a)) for a in (-0.24, 0, 0.24))
     return f"""
     <path d="{SHAPES[spec['shape']]}" fill="{spec['ground']}"/>
     <clipPath id="hole"><circle cx="512" cy="512" r="{inner}"/></clipPath>
@@ -75,7 +93,8 @@ def ring(spec, art):
     <path id="down" d="M{512 - low} 512 A{low} {low} 0 0 0 {512 + low} 512" fill="none"/>
     <text class="name" font-size="{size:.0f}" letter-spacing="{size * 0.06:.1f}"><textPath href="#up" startOffset="50%" text-anchor="middle">{name}</textPath></text>
     <text class="name motto" font-size="{small:.0f}" letter-spacing="{small * 0.08:.1f}"><textPath href="#down" startOffset="50%" text-anchor="middle">{motto}</textPath></text>
-    <path d="M122 484 l14 28 -14 28 -14 -28Z M902 484 l14 28 -14 28 -14 -28Z" fill="{spec['thread']}"/>"""
+    <path d="M122 484 l14 28 -14 28 -14 -28Z M902 484 l14 28 -14 28 -14 -28Z" fill="{spec['thread']}"/>
+    {signs}"""
 
 
 def scroll(spec, art):
@@ -88,7 +107,7 @@ def scroll(spec, art):
         motto = spec["number"]
         small, low = fitted(spec, motto, 46, 200, 0.06)
     else:
-        small, low = fitted(spec, spec["motto"], 34, {"octagon": 400, "square": 780, "arch": 740}[shape], 0.06)
+        small, low = fitted(spec, motto, 34, {"octagon": 400, "square": 780, "arch": 740}[shape], 0.06)
     high, bend = 132, 34
     left, right = middle - half, middle + half
     box = {"shield": (76, 16, 872), "octagon": (40, -10, 944), "square": (40, -30, 944), "arch": (76, 40, 872)}[shape]
@@ -96,6 +115,10 @@ def scroll(spec, art):
     tails = (f"M{left + 78} {y + 34} L{left} {y + 22} L{left + 34} {y + 88} L{left} {y + high + 22} L{left + 110} {y + high + 36} Z "
              f"M{right - 78} {y + 34} L{right} {y + 22} L{right - 34} {y + 88} L{right} {y + high + 22} L{right - 110} {y + high + 36} Z")
     base = y + high / 2 + tall * 0.48
+    signs = ""
+    if not motto:
+        count, place = {"octagon": (1, 934), "square": (3, 936), "arch": (2, 940)}[shape]
+        signs = "".join(sign(spec["sign"], 512 + 74 * i, place, 24) for i in range(-count, count + 1))
     under = 946 if shape == "shield" else y + high + bend + 26 + low
     return f"""
     <clipPath id="hole"><path d="{SHAPES[shape]}"/></clipPath>
@@ -110,7 +133,8 @@ def scroll(spec, art):
     <path d="{ribbon}" fill="none" class="stitch" stroke-width="14"/>
     <path id="up" d="M{left + 60} {base} Q{middle} {base + 2 * bend} {right - 60} {base}" fill="none"/>
     <text class="name" font-size="{size:.0f}" letter-spacing="{size * 0.04:.1f}"><textPath href="#up" startOffset="50%" text-anchor="middle">{name}</textPath></text>
-    <text class="name motto" x="512" y="{under:.0f}" font-size="{small:.0f}" letter-spacing="{small * 0.06:.1f}" text-anchor="middle">{motto}</text>"""
+    <text class="name motto" x="512" y="{under:.0f}" font-size="{small:.0f}" letter-spacing="{small * 0.06:.1f}" text-anchor="middle">{motto}</text>
+    {signs}"""
 
 
 def page(spec, artwork):
@@ -125,6 +149,7 @@ def page(spec, artwork):
     body{{margin:0}} .dark{{fill:none;stroke:{spec['edge']}}} .thread{{fill:none;stroke:{spec['thread']}}}
     .stitch{{fill:none;stroke:#000;opacity:.3;stroke-dasharray:2.2 4.6}} .shade{{fill:none;stroke:url(#light)}}
     .name{{font-family:Sewn;font-weight:{WEIGHTS.get(spec["font"], 400)};fill:{spec['ink']};stroke:{spec['edge']};stroke-width:7px;paint-order:stroke}} .motto{{fill:{spec['thread']};stroke-width:4px}}
+    .sign{{fill:{spec['thread']};stroke:{spec['edge']};stroke-width:4px;vector-effect:non-scaling-stroke;paint-order:stroke}}
     #cloth{{mix-blend-mode:overlay}}</style>
     <svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
     <defs><clipPath id="edge"><path d="{path}"/></clipPath>

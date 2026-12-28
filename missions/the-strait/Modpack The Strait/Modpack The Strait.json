@@ -2493,21 +2493,21 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
-   "Message": "Command: you have Marisol Main, they have Isla Brava. Everything between is water. Rule it.",
+   "Message": "Command: the enemy is on Isla Brava, across the strait. Get control of the water first.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 2",
-   "Message": "Command: ships, aircraft or a research lab. You can't pay for all of it yet.",
+   "Message": "Command: funds are short. Decide what you want first, ships and aircraft or a research lab.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 3",
-   "Message": "Command: Cayo Largo lies halfway to them, and nobody holds it. Think about that.",
+   "Message": "Command: Cayo Largo, halfway to Isla Brava, is empty. Take it.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2548,7 +2548,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say North sunk",
-   "Message": "Command: the northern landing is at the bottom of the sea.",
+   "Message": "Command: the northern landing is sunk.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2633,7 +2633,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say West sunk",
-   "Message": "Command: their second landing never reached us. Well done.",
+   "Message": "Command: the second landing is sunk. None of them made it ashore.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2679,14 +2679,14 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say West beaten",
-   "Message": "Command: the west coast is ours again. They have few tanks left to send.",
+   "Message": "Command: the west coast is clear. That was most of their armour.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Punta",
-   "Message": "Command: Punta Ceniza is ours. Our island is whole.",
+   "Message": "Command: Punta Ceniza is ours. We hold the whole island.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2726,14 +2726,14 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say fleet sunk",
-   "Message": "Command: their fleet is gone. Nobody is coming to help them now.",
+   "Message": "Command: their fleet is sunk. Isla Brava is cut off.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say arrives",
-   "Message": "Command: their fleet has reached Isla Brava. We can't win this any more. Break off.",
+   "Message": "Command: their fleet has reached Isla Brava. We can't take it now. Break off.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2818,7 +2818,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Brava",
-   "Message": "Command: Isla Brava is ours! The strait is quiet. Well done, all of you.",
+   "Message": "Command: Isla Brava is ours! Good work, everyone.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

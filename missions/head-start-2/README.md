@@ -1,4 +1,4 @@
-# Modpack Head Start 2 - Eight for Breakfast
+# Modpack Head Start 2 - Defend Resolute
 
 Morning over the Ignus Archipelago, for one player or co-op. Harbour Watch, eight aces from one ship, come for the pilot
 who flies in front of the carrier *Resolute*.
@@ -6,7 +6,7 @@ who flies in front of the carrier *Resolute*.
 Part 2 of the four [Head Start](../README.md#head-start) missions. They share people and a story, but nothing is saved
 between them, so they can be flown in any order.
 
-To install it by hand, copy the folder `Modpack Head Start 2 - Eight for Breakfast` into
+To install it by hand, copy the folder `Modpack Head Start 2 - Defend Resolute` into
 `%USERPROFILE%\AppData\LocalLow\Shockfront\NuclearOption\Missions`. The game lists it under **User** missions.
 
 ## How it plays

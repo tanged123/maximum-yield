@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the "Modpack Head Start 3 - Please Hold" mission.
+"""Writes the "Modpack Head Start 3 - Listening Posts" mission.
 
 Usage: python missions/head-start-3/build.py
 
@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import parts
 from parts import BOSCALI, INVERNO, PRIMEVA, Story, building, mobile, vec
 
-OUT = Path(__file__).parent / "Modpack Head Start 3 - Please Hold"
+OUT = Path(__file__).parent / "Modpack Head Start 3 - Listening Posts"
 
 # One weapon per station, in the aircraft's own order (BepInEx/ModpackBalance-loadouts.txt lists the stations).
 LOADOUTS = {
@@ -33,7 +33,7 @@ STATIONS = {  # name on the marker: (the station, its batteries, message when th
         (RADAR, (29573.1, 1358.8, 21004.5), 180),
         [("SPAAG1", (29558.4, 1350.2, 20969.3), 180), ("RadarSAM1", (29521.3, 1350.4, 20975.3), 180),
          ("RadarSAM1", (21231.2, 433.0, 18389.1), 210)],
-        "North station is off the air, and its batteries have stopped looking."),
+        "North station is down. Its batteries have lost guidance."),
     "EAST STATION": (
         (RADAR, (45773.4, 2015.9, -9891.5), 0),
         [("Linebreaker_SAM", (45794.0, 2008.0, -9897.3), 0), ("RadarSAM1", (49511.1, 388.6, 2710.6), 70)],
@@ -42,7 +42,7 @@ STATIONS = {  # name on the marker: (the station, its batteries, message when th
         (RADAR, (31209.0, 1353.7, -35057.5), 113),
         [("RadarSAM1", (31142.6, 1344.8, -35030.5), 15), ("Truck2-CRAM", (31154.5, 1344.6, -35034.3), 15),
          ("RadarSAM1", (33457.5, 600.4, -33072.5), 330), ("Linebreaker_SAM", (33360.4, 600.2, -32918.0), 315)],
-        "South station is down, and everything around it with it."),
+        "South station is down. Its batteries have lost guidance."),
 }
 ENOUGH = 0.6  # of the three, so two: then Switchboard comes
 
@@ -67,15 +67,15 @@ Aryx_F22E_StrikeRaptor AC7_YF23_BlackWidowII Aryx_Interceptor1
 """.split()
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together
 
-DESCRIPTION = """Head Start, part 3 of 4. Night and low cloud over the Inverno Highlands. Somebody in these mountains \
-has been writing down how you fly.
+DESCRIPTION = """Head Start, part 3 of 4. Night and low cloud over the Inverno Highlands. An enemy \
+intelligence unit has been recording how you fly, from three listening stations in these mountains.
 
 Take off from Lahar and meet two Rafales at the entry point. Then find three listening stations, on the peaks at the \
 north, the east and the south, and destroy them. Each one also guides the missile batteries around it, so the sky gets \
 safer as you go. You choose the order.
 
 They pack up and leave with their recordings forty minutes after you cross the entry point. When two stations are \
-gone, Switchboard comes to answer in person: an EA-36 and three FS-41.
+gone, Switchboard comes up to defend the last one: an EA-36 and three FS-41.
 
 Bring something for the ground and missiles for the air. You can fly again after being shot down."""
 
@@ -88,7 +88,7 @@ def build():
     story.begin(["Begin"])
     story.start("Begin", "Brief 1", "Brief 2", "Entry", "Entry trigger")
     story.wait("Brief 1", 4, ["Say brief 1"])
-    story.say("Say brief 1", "We found the voice from Harbour Watch's channel. Three listening stations, in these mountains.")
+    story.say("Say brief 1", "We traced the woman on Harbour Watch's radio to three listening stations in these mountains.")
     story.wait("Brief 2", 18, ["Say brief 2"])
     story.say("Say brief 2", "Cross the entry point, then take the stations in any order. Each one guides the missiles around it.")
     # The hidden trigger is wide. The marker's own ring stays small, because the game draws it on the HUD.
@@ -114,7 +114,7 @@ def build():
     story.after("Two stations", STATIONS, ["Say aces", "Call aces"], share=ENOUGH)
 
     # Switchboard.
-    story.say("Say aces", "One jammer and three fast interceptors. That's Switchboard, and she's asking for you by name.")
+    story.say("Say aces", "One jammer and three fighters, coming straight at you. That's Switchboard.")
     story.start("Call aces", "Ace down: Switchboard", "Ace down: Line One", "Ace down: Line Two", "Ace down: Line Three",
                 "Aces: Switchboard")
     for callsign in ("Switchboard", "Line One", "Line Two", "Line Three"):
@@ -139,7 +139,7 @@ def build():
     story.after("Line closed", ["All stations", "Aces: Switchboard"], ["Last words"])
     story.start("Last words", "Open line")
     story.wait("Open line", 14, ["Say won", "Boscali wins"])
-    story.say("Say won", "One line is still open. Somebody says thank you, and that you have a head start. Go home, fast.")
+    story.say("Say won", "They sent the recordings before you hit the first station. Archer has them. Go home, fast.")
     story.end("Boscali wins", 32)
 
     view = {"Position": vec(58800, 620, 64500), "Rotation": parts.heading(215)}

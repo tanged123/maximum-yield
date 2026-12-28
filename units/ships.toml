@@ -9,6 +9,7 @@ mod = "game"
 class = "Carrier"
 arsenal = "Boscali"
 symbol = "assault_ship"
+height = 5.8
 
 [Frigate1]
 name = "Argus Class Frigate"
@@ -16,6 +17,7 @@ mod = "game"
 class = "Frigate"
 arsenal = "Boscali"
 symbol = "frigate"
+height = 6.3
 
 [SmallCarrier1]
 name = "Cursor Class LFD"
@@ -23,6 +25,7 @@ mod = "game"
 class = "Carrier"
 arsenal = "Boscali"
 symbol = "assault_ship"
+height = 5.8
 
 [Destroyer1]
 name = "Dynamo Class Destroyer"
@@ -30,6 +33,7 @@ mod = "game"
 class = "Destroyer"
 arsenal = "Primeva"
 symbol = "destroyer"
+height = 7.3
 
 [FleetCarrier1]
 name = "Hyperion Class Carrier"
@@ -37,6 +41,7 @@ mod = "game"
 class = "Carrier"
 arsenal = "both"
 symbol = "carrier"
+height = 5.8
 
 [LandingCraft1]
 name = "OTB-31 landing craft"
@@ -44,6 +49,7 @@ mod = "game"
 class = "Support"
 arsenal = "both"
 symbol = "landing_craft"
+height = 5
 
 [Corvette1]
 name = "Shard Class Corvette"
@@ -51,6 +57,7 @@ mod = "game"
 class = "Corvette"
 arsenal = "both"
 symbol = "corvette"
+height = 7.8
 
 [PatrolBoat1]
 name = "Surf Class Patrol Boat"
@@ -58,6 +65,7 @@ mod = "game"
 class = "Patrol boat"
 arsenal = "both"
 symbol = "patrol_boat"
+height = 2.7
 
 # ---- FS-41 Eclipse
 

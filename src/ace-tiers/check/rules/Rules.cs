@@ -153,11 +153,24 @@ static class Rules
 
     static void Emblems()
     {
-        PatchLetters letters;
-        using (Stream packed = typeof(Rules).Assembly.GetManifestResourceStream("patch-letters.bin.gz")) letters = new PatchLetters(packed);
+        PatchLetters[] fonts;
+        using (Stream packed = typeof(Rules).Assembly.GetManifestResourceStream("patch-letters.bin.gz")) fonts = PatchLetters.Read(packed);
+        PatchLetters letters = fonts[0];
         Check("a name loses its accents", letters.Sewable("Étoile d'Or") == "ETOILE D'OR");
         Check("a sign that the font lacks becomes one space", letters.Sewable("Red (( Team)") == "RED TEAM");
         Check("a name in other letters is left out", letters.Sewable("Крылья") == "" && letters.Sewable(null) == "");
+        const string all = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'-.&";
+        Check("every font has every letter", fonts.All(font => font.Sewable(all) == all));
+        Check("every letter has a body and ends inside its picture", fonts.All(font => all.All(letter =>
+        {
+            PatchLetters.Line line = font.Set(letter.ToString(), 0);
+            bool Clear(int at) => line.Pixels[at] < 128;
+            return line.Pixels.Any(pixel => pixel > 128) && Enumerable.Range(0, line.Wide).All(x => Clear(x) && Clear(line.Pixels.Length - 1 - x))
+                && Enumerable.Range(0, line.Rows).All(y => Clear(y * line.Wide) && Clear((y + 1) * line.Wide - 1));
+        })));
+        Check("a name keeps its font", PatchLetters.For("Night Heron", fonts) == PatchLetters.For("Night Heron", fonts) && PatchLetters.For(null, fonts) != null);
+        int[] shares = fonts.Select(font => Enumerable.Range(0, 800).Count(i => PatchLetters.For($"Squadron {i}", fonts) == font)).ToArray();
+        Check("the fonts take turns", fonts.Length > 5 && shares.All(share => share > 400 / fonts.Length && share < 1600 / fonts.Length));
 
         // A disc as the figure, with a bar in the second colour.
         const int size = 256;
@@ -168,7 +181,7 @@ static class Rules
             int x = i % size - size / 2, y = i / size - size / 2;
             if (x * x + y * y < 80 * 80) (Math.Abs(y) < 12 ? second : figure)[i] = 1f;
         }
-        var sewer = new PatchSewer(letters);
+        var sewer = new PatchSewer(fonts);
         foreach (PatchShape shape in Enum.GetValues(typeof(PatchShape)))
             foreach (string scheme in new[] { "lightOnColour", "colourOnDark", "darkOnLight", "lightOnDark" })
             {

@@ -73,26 +73,40 @@ namespace AceTiers
     /// <summary>The capital letters of the font on our emblems, as pictures of distances. Made by emblems/letters.py.</summary>
     internal sealed class PatchLetters
     {
-        internal const int Margin = 8;
+        // The same numbers as in emblems/letters.py.
+        internal const int Margin = 8, Above = 28, Capital = 64;
+        private const int Rows = Above + Capital + 40;
         private readonly Dictionary<char, (int Wide, int Step, byte[] Pixels)> letters = new Dictionary<char, (int, int, byte[])>();
-        private readonly int rows;
 
-        internal PatchLetters(Stream packed)
+        private PatchLetters(BinaryReader file, int count)
         {
-            using (var file = new BinaryReader(new GZipStream(packed, CompressionMode.Decompress)))
+            for (; count > 0; count--)
             {
-                rows = file.ReadByte();
-                for (int left = file.ReadByte(); left > 0; left--)
-                {
-                    char letter = (char)file.ReadUInt16();
-                    int wide = file.ReadByte(), step = file.ReadByte();
-                    letters[letter] = (wide, step, file.ReadBytes(wide * rows));
-                }
+                char letter = (char)file.ReadUInt16();
+                int wide = file.ReadByte(), step = file.ReadByte();
+                letters[letter] = (wide, step, file.ReadBytes(wide * Rows));
             }
         }
 
-        /// <summary>The height of a capital in the pictures. All other lengths count in these pixels.</summary>
-        internal int Capital => rows - 2 * Margin;
+        /// <summary>All fonts of the file. They have the same letters.</summary>
+        internal static PatchLetters[] Read(Stream packed)
+        {
+            using (var file = new BinaryReader(new GZipStream(packed, CompressionMode.Decompress)))
+            {
+                var fonts = new PatchLetters[file.ReadByte()];
+                int count = file.ReadByte();
+                for (int i = 0; i < fonts.Length; i++) fonts[i] = new PatchLetters(file, count);
+                return fonts;
+            }
+        }
+
+        /// <summary>The font of a squadron: always the same one for a name, on every PC.</summary>
+        internal static PatchLetters For(string name, PatchLetters[] fonts)
+        {
+            uint mix = 2166136261;
+            foreach (char sign in name ?? "") mix = unchecked((mix ^ sign) * 16777619);
+            return fonts[(mix ^ mix >> 15) % (uint)fonts.Length];
+        }
 
         /// <summary>The name as it can be sewn: capitals without accents. Signs that the font lacks become spaces.</summary>
         internal string Sewable(string name)
@@ -107,21 +121,25 @@ namespace AceTiers
             return text.ToString().Trim();
         }
 
-        private int Step(char letter) => letter == ' ' ? Capital / 2 : letters[letter].Step;
+        private int Step(char letter) => letter == ' ' ? letters['N'].Step / 2 : letters[letter].Step;
 
         /// <summary>One line of text as a picture of distances, with the margin all round.</summary>
         internal Line Set(string text, int spacing)
         {
-            int wide = 2 * Margin - spacing;
-            foreach (char letter in text) wide += Step(letter) + spacing;
-            var line = new Line(Math.Max(1, wide), rows);
-            int at = 0;
+            int at = 0, wide = 2 * Margin;
+            foreach (char letter in text)
+            {
+                wide = Math.Max(wide, at + (letter == ' ' ? 0 : letters[letter].Wide)); // A tail can reach past the next letter's start.
+                at += Step(letter) + spacing;
+            }
+            var line = new Line(wide, Rows);
+            at = 0;
             foreach (char letter in text)
             {
                 if (letter != ' ')
                 {
                     var (width, _, pixels) = letters[letter];
-                    for (int y = 0; y < rows; y++)
+                    for (int y = 0; y < Rows; y++)
                         for (int x = 0; x < width && at + x < line.Wide; x++)
                             line.Pixels[y * line.Wide + at + x] = Math.Max(line.Pixels[y * line.Wide + at + x], pixels[y * width + x]);
                 }

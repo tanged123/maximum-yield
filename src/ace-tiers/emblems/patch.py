@@ -1,7 +1,7 @@
 """Sews a squadron's artwork into a finished patch: frame, stitched border, name and motto.
 
-Usage: patch.py <artwork.png> <name in patches.json> <out.png> [font.ttf]
-The result is 1024 x 1024 with a clear background, as NO Aces High wants it. Needs Chromium; name its program in
+Usage: patch.py <artwork.png> <name in patches.json> <out.png>
+"font" in patches.json is one of lettering.py. The result is 1024 x 1024 with a clear background, as NO Aces High wants it. Needs Chromium; name its program in
 CHROMIUM if it isn't called that.
 """
 import base64
@@ -14,8 +14,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+from lettering import FONTS, WEIGHTS, capital, load
+
 HERE = Path(__file__).parent
-FONT = HERE / "Graduate-Regular.ttf"
 
 
 def star_circle(radius, depth, points):
@@ -44,15 +45,25 @@ SHAPES = {
 ROUND = {"circle", "sun"}
 
 
+def fitted(spec, text, high, wide, spacing):
+    """Font size and height of the capitals for a line that is at most this high and wide. Spacing counts in font sizes."""
+    if not text:
+        return 0, 0
+    tall = capital(spec["font"])
+    size = min(high / tall, wide / (load(spec["font"], 1000).getlength(text) / 1000 + spacing * len(text)))
+    return size, size * tall
+
+
 def ring(spec, art):
     """Name and motto on a band round the picture."""
     inner = 356
     name, motto = html.escape(spec["name"]), html.escape(spec["motto"])
-    size = min(76, 1180 / len(spec["name"]))
-    small = min(50, 900 / len(spec["motto"]))
+    high, scale = 57, 1
     if spec["shape"] == "sun":  # The waves take room from the band.
-        inner, size, small = 334, size * 0.8, small * 0.9
-    top, low = inner + 28, inner + 28 + small * 0.72
+        inner, high, scale = 334, 46, 0.85
+    size, tall = fitted(spec, spec["name"], high, 860 * scale, 0.06)
+    small, low = fitted(spec, spec["motto"], 38 * scale, 680 * scale, 0.08)
+    top, low = inner + 28 + (high - tall) / 2, inner + 28 + (high + low) / 2
     return f"""
     <path d="{SHAPES[spec['shape']]}" fill="{spec['ground']}"/>
     <clipPath id="hole"><circle cx="512" cy="512" r="{inner}"/></clipPath>
@@ -72,18 +83,20 @@ def scroll(spec, art):
     shape = spec["shape"]
     middle, half, y = {"shield": (512, 470, 716), "octagon": (512, 480, 730), "square": (512, 494, 716), "arch": (512, 484, 734)}[shape]
     name, motto = html.escape(spec["name"]), html.escape(spec.get("motto", ""))
-    size = min(112, 1050 / len(spec["name"]))
-    small = 0 if shape == "shield" else min(46, {"octagon": 400, "square": 800, "arch": 760}[shape] / max(1, len(motto)) / 0.74)
+    size, tall = fitted(spec, spec["name"], 84, 760, 0.04)
+    if shape == "shield":  # Its tip has room for the squadron's number only.
+        motto = spec["number"]
+        small, low = fitted(spec, motto, 46, 200, 0.06)
+    else:
+        small, low = fitted(spec, spec["motto"], 34, {"octagon": 400, "square": 780, "arch": 740}[shape], 0.06)
     high, bend = 132, 34
     left, right = middle - half, middle + half
     box = {"shield": (76, 16, 872), "octagon": (40, -10, 944), "square": (40, -30, 944), "arch": (76, 40, 872)}[shape]
     ribbon = (f"M{left + 60} {y} Q{middle} {y + 2 * bend} {right - 60} {y} V{y + high} Q{middle} {y + high + 2 * bend} {left + 60} {y + high} Z")
     tails = (f"M{left + 78} {y + 34} L{left} {y + 22} L{left + 34} {y + 88} L{left} {y + high + 22} L{left + 110} {y + high + 36} Z "
              f"M{right - 78} {y + 34} L{right} {y + 22} L{right - 34} {y + 88} L{right} {y + high + 22} L{right - 110} {y + high + 36} Z")
-    base = y + high / 2 + size * 0.36
-    under = y + high + bend + 14 + small
-    if shape == "shield":  # Its tip has room for the squadron's number only.
-        motto, small, under = spec["number"], 62, 946
+    base = y + high / 2 + tall * 0.48
+    under = 946 if shape == "shield" else y + high + bend + 26 + low
     return f"""
     <clipPath id="hole"><path d="{SHAPES[shape]}"/></clipPath>
     <g clip-path="url(#hole)"><rect width="1024" height="1024" fill="{spec['ground']}"/>
@@ -100,18 +113,18 @@ def scroll(spec, art):
     <text class="name motto" x="512" y="{under:.0f}" font-size="{small:.0f}" letter-spacing="{small * 0.06:.1f}" text-anchor="middle">{motto}</text>"""
 
 
-def page(spec, artwork, font):
+def page(spec, artwork):
     art = "data:image/png;base64," + base64.b64encode(Path(artwork).read_bytes()).decode()
-    letters = base64.b64encode(Path(font).read_bytes()).decode()
+    letters = base64.b64encode((HERE / FONTS[spec["font"]]).read_bytes()).decode()
     path = SHAPES[spec["shape"]]
     # Strokes lie half outside the shape. The clip cuts that half off, so each is given at twice its width.
     border = f"""<g clip-path="url(#edge)"><path d="{path}" class="dark" stroke-width="104"/><path d="{path}" class="thread" stroke-width="84"/>
     <path d="{path}" class="stitch" stroke-width="84"/><path d="{path}" class="shade" stroke-width="84"/><path d="{path}" class="dark" stroke-width="12"/></g>"""
     body = ring(spec, art) + border if spec["shape"] in ROUND else scroll(spec, art).replace("BORDER", border)
-    return f"""<style>@font-face{{font-family:Sewn;src:url(data:font/ttf;base64,{letters})}}
+    return f"""<style>@font-face{{font-family:Sewn;font-weight:100 900;src:url(data:font/ttf;base64,{letters})}}
     body{{margin:0}} .dark{{fill:none;stroke:{spec['edge']}}} .thread{{fill:none;stroke:{spec['thread']}}}
     .stitch{{fill:none;stroke:#000;opacity:.3;stroke-dasharray:2.2 4.6}} .shade{{fill:none;stroke:url(#light)}}
-    .name{{font-family:Sewn;fill:{spec['ink']};stroke:{spec['edge']};stroke-width:7px;paint-order:stroke}} .motto{{fill:{spec['thread']};stroke-width:4px}}
+    .name{{font-family:Sewn;font-weight:{WEIGHTS.get(spec["font"], 400)};fill:{spec['ink']};stroke:{spec['edge']};stroke-width:7px;paint-order:stroke}} .motto{{fill:{spec['thread']};stroke-width:4px}}
     #cloth{{mix-blend-mode:overlay}}</style>
     <svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
     <defs><clipPath id="edge"><path d="{path}"/></clipPath>
@@ -123,11 +136,10 @@ def page(spec, artwork, font):
 
 def main():
     artwork, name, out = sys.argv[1:4]
-    font = sys.argv[4] if len(sys.argv) > 4 else FONT
     spec = json.loads((HERE / "patches.json").read_text())[name]
     with tempfile.TemporaryDirectory() as folder:
         sheet = Path(folder) / "patch.html"
-        sheet.write_text(page(spec, artwork, font), encoding="utf-8")
+        sheet.write_text(page(spec, artwork), encoding="utf-8")
         subprocess.run([os.environ.get("CHROMIUM", "chromium"), "--headless", "--no-sandbox", "--hide-scrollbars", "--default-background-color=00000000",
                         "--window-size=1024,1024", f"--screenshot={Path(out).resolve()}", sheet.as_uri()], check=True, capture_output=True)
 

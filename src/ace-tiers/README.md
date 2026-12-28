@@ -143,8 +143,8 @@ swaps a camouflage whose colours clash with the patch for another of the mod's o
 patch, and paints the squadron's figure on the tail in place of the whole patch, a little faded and chipped. Jets whose own mod
 fixes their paint only get the figure. Named squadrons keep the paint that their file asks for.
 
-The patch's shape follows the ground the mod had picked: disc, scalloped disc, shield, arch, octagon or square. Names in letters that the
-font lacks are left out.
+The patch's shape follows the ground the mod had picked: disc, scalloped disc, shield, arch, octagon or square. Its lettering is one of eight
+fonts, picked by the name too. Names in letters that the fonts lack are left out.
 
 ### Music
 

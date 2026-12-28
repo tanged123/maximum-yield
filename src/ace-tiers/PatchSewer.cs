@@ -16,9 +16,9 @@ namespace AceTiers
         private const float RibbonHigh = 132f, Bend = 68f;  // The ribbon's middle hangs this much lower than its ends.
         private const float Outline = 9f, ShadeWide = 15f;
 
-        private readonly PatchLetters letters;
+        private readonly PatchLetters[] fonts;
 
-        internal PatchSewer(PatchLetters letters) { this.letters = letters; }
+        internal PatchSewer(PatchLetters[] fonts) { this.fonts = fonts; }
 
         /// <param name="figure">How much of each pixel the figure covers, from 0 to 1, row by row from the top. Its circle of
         /// radius 0.7 (of half the picture) is what has to be seen.</param>
@@ -80,18 +80,19 @@ namespace AceTiers
                 sheet.Mix(i, Cord(threads.Border, along[i], slope), Math.Min(Cover(depth - BorderWide, unit), Cover(Trim - depth, unit)));
             });
 
+            PatchLetters letters = PatchLetters.For(name, fonts);
             string text = letters.Sewable(name);
-            if (round) Band(sheet, threads, device, text, hole, shape == PatchShape.Sun ? 0.8f : 1f);
-            else Ribbon(sheet, threads, device, text, frame);
+            if (round) Band(sheet, letters, threads, device, text, hole, shape == PatchShape.Sun ? 0.8f : 1f);
+            else Ribbon(sheet, letters, threads, device, text, frame);
             return sheet.Pixels();
         }
 
         // ---- Words -----------------------------------------------------------------------------------------------------
 
-        private void Band(Sheet sheet, PatchThreads threads, PatchDevice device, string text, float hole, float scale)
+        private void Band(Sheet sheet, PatchLetters letters, PatchThreads threads, PatchDevice device, string text, float hole, float scale)
         {
             PatchLetters.Line line = letters.Set(text, 6);
-            float high = Math.Min(58f * scale, letters.Capital * 1000f * scale / line.Wide), grow = letters.Capital / high;
+            float high = Math.Min(58f * scale, PatchLetters.Capital * 1000f * scale / line.Wide), grow = PatchLetters.Capital / high;
             // The letters stand in the middle of the band.
             float foot = hole + 6f + (Middle - 16f - BorderDark - hole - 6f - (scale < 1f ? 12f : 0f)) / 2f - high / 2f;
             sheet.Each((i, x, y) =>
@@ -99,7 +100,7 @@ namespace AceTiers
                 float right = x - Middle, up = Middle - y, far = Length(right, up);
                 if (far < hole + 14f || far > Middle) return;
                 float turn = (float)Math.Atan2(right, up);
-                Write(sheet, threads, i, line, turn * (foot + high / 2f) * grow + line.Wide / 2f, (foot + high - far) * grow + PatchLetters.Margin, grow);
+                Write(sheet, threads, i, line, turn * (foot + high / 2f) * grow + line.Wide / 2f, (foot + high - far) * grow + PatchLetters.Above, grow);
                 for (int k = -1; k <= 1; k++)
                 {
                     float angle = (float)Math.PI + k * 0.24f, middle = foot + high / 2f;
@@ -110,11 +111,11 @@ namespace AceTiers
             });
         }
 
-        private void Ribbon(Sheet sheet, PatchThreads threads, PatchDevice device, string text, Frame frame)
+        private void Ribbon(Sheet sheet, PatchLetters letters, PatchThreads threads, PatchDevice device, string text, Frame frame)
         {
             PatchLetters.Line line = letters.Set(text, 4);
             float half = frame.RibbonHalf, top = frame.Ribbon, inner = half - 60f;
-            float high = Math.Min(80f, letters.Capital * (2f * inner - 70f) / line.Wide), grow = letters.Capital / high;
+            float high = Math.Min(80f, PatchLetters.Capital * (2f * inner - 70f) / line.Wide), grow = PatchLetters.Capital / high;
             float unit = sheet.Unit;
             sheet.Each((i, x, y) =>
             {
@@ -137,7 +138,7 @@ namespace AceTiers
                     sheet.Mix(i, Cord(threads.Border, Math.Abs(height) - RibbonHigh / 2f > far - inner ? x : y, 0f), Cover(edge - 7f, unit));
                     sheet.Mix(i, threads.Edge, Cover(edge + 7f, unit));
                     sheet.Mix(i, threads.Band, Cover(edge + 9f, unit));
-                    Write(sheet, threads, i, line, right * grow + line.Wide / 2f, (height + high / 2f) * grow + PatchLetters.Margin, grow);
+                    Write(sheet, threads, i, line, right * grow + line.Wide / 2f, (height + high / 2f) * grow + PatchLetters.Above, grow);
                 }
                 else if (y > frame.Device - 40f)
                     for (int k = -frame.Devices; k <= frame.Devices; k++)

@@ -40,7 +40,7 @@ namespace AceTiers
             Type emblem = Bind(mod);
             MethodInfo older = AccessTools.DeclaredMethod(emblem, "Paint") ?? throw new MissingMethodException("Emblem", "Paint");
             MethodInfo generate = AccessTools.DeclaredMethod(emblem, "Generate") ?? throw new MissingMethodException("Emblem", "Generate");
-            using (Stream letters = typeof(Patches).Assembly.GetManifestResourceStream(Letters)) sewer = new PatchSewer(new PatchLetters(letters));
+            using (Stream letters = typeof(Patches).Assembly.GetManifestResourceStream(Letters)) sewer = new PatchSewer(PatchLetters.Read(letters));
 
             HarmonyMethod Own(string name) => new HarmonyMethod(typeof(Patches), name);
             harmony.Patch(generate, prefix: Own(nameof(Begin)), finalizer: Own(nameof(End)));

@@ -18,7 +18,7 @@ namespace AceTiers
     /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, and sews an emblem
     /// for those that have none.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.7.0")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.7.1")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {

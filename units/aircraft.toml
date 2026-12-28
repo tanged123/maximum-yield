@@ -1052,6 +1052,27 @@ span = 14.3
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
+[BS_KR37Rosomakha]
+name = "KR-37 Rosomakha"
+group = "Fighters"
+mod = "rosomakha"
+ai = "rare"
+ai_jobs = ["fighter"]
+callsign = "Wolverine"  # what its name means
+nation = "Primeva"  # Boscali Summer gives it to that side
+nation_guessed = true
+tier = "Advanced"
+weapons_of = ["Russia"]
+loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship"]
+note = "A big jump jet: its nozzles swing down and fans behind the cockpit lift it. Full of fuel it takes off straight up with up to 6.5 t of weapons; with more it needs a short run. Twelve small missiles leave through hatches in its back."
+ace_tier = 2
+from_ships = true
+lands_vertically = true
+span = 19.0
+takeoff = 180
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the KR-67 is offered
+in_missions = false  # not installed yet
+
 [JP_KR67_B]
 name = "KR-67B Ifrit"
 group = "Fighters"

@@ -58,6 +58,7 @@ namespace RadioDirector
             ["P220Primrose"] = "Lookout",
             ["Su57_Felon"] = "Anthem",
             ["Multirole1"] = "Hornet",
+            ["BS_KR37Rosomakha"] = "Wolverine",
             ["JP_KR67_B"] = "Hornet",
             ["JP_KRB67_A"] = "Hornet",
             ["JP_KR67_X2"] = "Hornet",

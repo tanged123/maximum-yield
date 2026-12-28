@@ -54,7 +54,7 @@ static class Check
 
     static string Direction(IDictionary list, string name)
     {
-        return ((ValueTuple<string, Vector3, MountedMissile.RailDirection, float, float, float>)list[name]).Item3.ToString();
+        return ((ValueTuple<string, Vector3, MountedMissile.RailDirection, float, float>)list[name]).Item3.ToString();
     }
 
     static string Adapter(string model)
@@ -105,8 +105,6 @@ static class Check
         }
         Same("ADF-01 hangs", Direction(list, "ADF01_FALKEN_prefab"), "Down");
         Same("XFA-27 throws up", Direction(list, "XFA27_Scarface_prefab"), "Up");
-        var limits = (IDictionary)AccessTools.Field(starFront.GetType("StarFront.CentreCarrier"), "LaunchLimits").GetValue(null);
-        Same("Limits on g", string.Join(", ", limits.Keys.Cast<object>().Select(k => names[k] + " " + limits[k])), "XFA27_Scarface_prefab 5");
         Same("Adapter, XFA-27", Adapter("SF_AsatCarrier_XFA27_Scarface_prefab"), "SF_AsatCarrier_Fighter1 turned over");
         Same("Adapter, ADF-01", Adapter("SF_AsatCarrier_ADF01_FALKEN_prefab"), "SF_AsatCarrier_Fighter1");
         Same("Adapter, F-22E keeps its own", Adapter("SF_AsatCarrier_Aryx_KingRaptor"), "SF_AsatCarrier_Aryx_KingRaptor");

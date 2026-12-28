@@ -14,7 +14,8 @@ What we changed is read from the plugins' own source, so the page cannot disagre
     src/airfield-limits/README.md         the airbases that became too small for some aircraft
     missions/README.md                    what each mission starts you with
 Everything else comes from two files here:
-    pack-data.json   stats as the mods ship them, and what each station offered in the game (read_units.py updates both)
+    pack-data.json   stats as the mods ship them, and what each station offered in the game (read_units.py updates both, and
+                     explains "expected")
     notes.json       since: the newest published version, and the mods that came after it. Empty the list when a version is published.
                      Also mods (name, author, page, file names), the source of weapons whose file does not say, reasons for changes to weapons,
                      what each mission is about, and the money a player has had by each rank; edit by hand
@@ -220,7 +221,7 @@ def collect():
                          "price": price, "rank": rank, "rcs": rcs, "speed": a.get("speed"), "g": a.get("g"), "radar": a.get("radar"),
                          "hp": a.get("hp"), "armour": a.get("armour"), "flares": a.get("flares"), "changed": changed,
                          "why": plane.get("why"), "drones": plane.get("drones"), "note": plane.get("note"), "chosen": "carries" in plane, "ready": ready, "stations": stations,
-                         "ships": plane.get("from_ships"), "closed": closed.get(key),
+                         "ships": plane.get("from_ships"), "closed": closed.get(key), "expected": a.get("expected"),
                          "lost": "tail_hook" in plane and not plane["from_ships"] or None})
 
     by_key = {a["key"]: a for a in aircraft}
@@ -289,7 +290,7 @@ def collect():
         price, price_change = tune("GroundPrice", v["key"], v.get("price"))
         unit = records["vehicles"][v["key"]]
         vehicles.append({"key": v["key"], "name": v["name"], "cls": unit["class"], "battery": unit.get("note"), "mod": unit["mod"],
-                         "why": unit.get("why"), "price": price, "tier": v.get("tier"), "tough": v.get("tough"),
+                         "why": unit.get("why"), "price": price, "tier": v.get("tier"), "tough": v.get("tough"), "expected": v.get("expected"),
                          "changed": {"price": price_change} if price_change else {}})
 
     since = notes["since"]

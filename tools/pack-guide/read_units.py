@@ -10,6 +10,9 @@ weapons that are new there are added. The last file holds the ready-made loadout
 
 A price, rank, radar signature or armour that a record in units/ or BalanceTable.cs changes is left alone, because the game
 shows our value and pack-data.json holds the author's. Units that are new here are added, and then need a record in units/.
+
+A unit with "expected" in pack-data.json was entered by hand from its mod before the game had listed it, and the page says so.
+Its first report replaces those numbers and stations and takes the mark away.
 """
 import json
 import re
@@ -90,6 +93,7 @@ def merge(data, lines, tuned):
             added.append(f"{name} ({key})")
         if kind == "vehicle":
             unit["name"] = name
+            unit.pop("expected", None)
         fields.pop("roles", None)  # for finding weapons that a mod left unrated; the guide doesn't show it
         for field, value in fields.items():
             if {key, unit.get("key")} & tuned.get((kind, field), set()):
@@ -138,13 +142,17 @@ def merge_stations(data, report):
     seen = {key: offered for key, offered in stations(report).items() if key in planes}  # not submarines or hidden variants
     for plane in data["aircraft"]:
         if plane["key"] in seen:
-            missing = [name for name, _, _ in plane["stations"] if name not in seen[plane["key"]]]
+            by_hand = plane.pop("expected", False)
+            missing = [name for name, _, _ in plane["stations"] if name not in seen[plane["key"]] and not by_hand]
             if missing:
                 print(f"{plane['name']} kept as it was: the report lacks its {', '.join(missing)}. Take its stations out of {DATA.name} if they are gone.")
                 continue
             plane["stations"] = [[name, count, [[w, sorted(q)] for w, q in items.items()]] for name, (count, items) in seen[plane["key"]].items()]
     new = sorted({w for plane in seen.values() for _, items in plane.values() for w in items} - known)
     data["weapons"] += [{"name": name} for name in new]
+    # Weapons entered by hand with their aircraft: the report may call them something else.
+    carried = {weapon for plane in data["aircraft"] for _, _, items in plane["stations"] for weapon, _ in items}
+    data["weapons"] = [weapon for weapon in data["weapons"] if weapon["name"] in carried or not weapon.get("expected")]
     return new
 
 

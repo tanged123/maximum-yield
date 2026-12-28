@@ -2,11 +2,19 @@
   "beat": 2.027,
   "firstBeat": 0.14,
   "shots": [
-    { "beats": 2, "from": [1.35, 0.05, 0.12], "to": [1.3, 0.09, 0.3], "look": [0, 0, 0], "view": [24, 26] },
-    { "beats": 1, "pilot": "Harbour 5", "stays": true, "from": [4.4, -0.84, 0.5], "look": [0, -0.08, 0.05], "view": [12, 10], "name": true },
-    { "beats": 1, "pilot": "Harbour 2", "from": [-0.78, 0.55, 0.68], "to": [-0.7, 0.6, 0.5], "look": [0, -0.16, 0.2], "view": [48, 48], "tilt": [6, 10], "name": true },
-    { "beats": 1, "pilot": "Harbour 1", "from": [0.42, 0.13, 0.86], "to": [0.36, 0.13, 0.8], "look": [0, -0.17, 0.27], "view": [40, 38], "name": true },
-    { "beats": 2, "pilot": "Harbour 1", "from": [-0.62, 0.12, 0.85], "to": [-0.7, 0.16, 1.0], "look": [0.5, -0.24, -0.1], "view": [50, 54] }
+    { "beats": 2, "pace": 1.6, "from": [1.35, 0.05, 0.12], "to": [1.3, 0.09, 0.3], "look": [0, 0, 0], "view": [24, 26] },
+    { "beats": 1, "pace": 1.5, "pilot": "Harbour 5", "stays": true, "from": [4.4, -0.84, 0.5], "look": [0, -0.08, 0.05], "view": [12, 10], "name": true },
+    { "beats": 1, "pace": 1.5, "pilot": "Harbour 2", "from": [-0.78, 0.55, 0.68], "to": [-0.7, 0.6, 0.5], "look": [0, -0.16, 0.2], "view": [48, 48], "tilt": [6, 10], "name": true },
+    { "beats": 1, "pace": 1.3, "pilot": "Harbour 1", "from": [0.42, 0.13, 0.86], "to": [0.36, 0.13, 0.8], "look": [0, -0.09, 0.27], "view": [40, 38], "name": true },
+    { "beats": 2, "pace": 1.7, "pilot": "Harbour 1", "from": [-0.62, 0.12, 0.85], "to": [-0.7, 0.16, 1.0], "look": [0.5, -0.24, -0.1], "view": [50, 54] }
+  ],
+  "moves": [
+    { "at": 0.3, "until": 1.7, "turn": -60, "climb": 5, "g": 5 },
+    { "at": 1.7, "until": 3.6, "turn": 60, "climb": -3, "g": 5 },
+    { "at": 3.6, "until": 7, "pilots": ["Harbour 1"], "turn": 0, "climb": 8, "g": 4 },
+    { "at": 3.6, "until": 5, "pilots": ["Harbour 2", "Harbour 3", "Harbour 4", "Harbour 5", "Harbour 6", "Harbour 7", "Harbour 8"], "turn": 0, "climb": 5, "g": 4 },
+    { "at": 5, "until": 7, "pilots": ["Harbour 2", "Harbour 4", "Harbour 6", "Harbour 8"], "turn": 90, "climb": 25, "g": 6 },
+    { "at": 5, "until": 7, "pilots": ["Harbour 3", "Harbour 5", "Harbour 7"], "turn": -90, "climb": 25, "g": 6 }
   ],
   "card": 5,
   "radio": [

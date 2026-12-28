@@ -1803,7 +1803,7 @@
    "Type": "EndGame",
    "UniqueName": "Primeva wins",
    "endType": "Victory",
-   "endDelay": 12.0
+   "endDelay": 15.0
   },
   {
    "Type": "StopOrCompleteObjective",

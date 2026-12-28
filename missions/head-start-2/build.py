@@ -85,7 +85,7 @@ def build():
     story.start("Begin", "Brief 1", "Brief 2", "Patrol", "Patrol trigger", "Sink Resolute")
     story.lose("Sink Resolute", "Sink the carrier", [CARRIER], 1.0, ["Say lost", "Primeva wins"])
     story.say("Say lost", "Resolute is going down. All aircraft, divert to Ashwood.")
-    story.end("Primeva wins", 14)
+    story.end("Primeva wins", 16)
     story.wait("Brief 1", 4, ["Say brief 1"])
     story.say("Say brief 1", "Resolute: good morning. The Lamplighters went for you in the south, and we don't know why.")
     story.wait("Brief 2", 18, ["Say brief 2"])
@@ -138,7 +138,7 @@ def build():
     story.start("Last words", "Question")
     story.wait("Question", 12, ["Say won", "Boscali wins"])
     story.say("Say won", "Resolute: they came for you, not for my ship. Somebody wants to know how you fly. Come home.")
-    story.end("Boscali wins", 28)
+    story.end("Boscali wins", 30)
 
     view = {"Position": vec(41400, 120, -36500), "Rotation": parts.heading(300)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at.

@@ -129,7 +129,7 @@ def build():
     story.wait("Packed up", TIME_LIMIT, ["End stations", "Say packed", "Primeva wins"], side=PRIMEVA)
     story.stop("End stations", *STATIONS, "Two stations", "All stations", "Line closed")
     story.say("Say packed", "They're gone, and so are the recordings. We were too slow.")
-    story.end("Primeva wins", 12)
+    story.end("Primeva wins", 15)
 
     # Both must be done. This starts with the first and completes with the second.
     story.after("All stations", STATIONS, ["Stop clock", "Say stations", "Check end"])

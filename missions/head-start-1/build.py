@@ -94,7 +94,7 @@ def build():
     story.join("Join", "TRANSPORT", ferries, [])
     story.lose("Shoot the ferries", "Shoot down the transports", ferries, 1.0, ["Say lost", "Primeva wins"])
     story.say("Say lost", "All three transports are gone. Come home, everyone.")
-    story.end("Primeva wins", 12)
+    story.end("Primeva wins", 15)
     story.wait("Home free", HOME_FREE, ["End escort", "Say home free", "Check end"])
     story.stop("End escort", "Join", "Shoot the ferries")
     story.say("Say home free", "The transports are under our own missiles now. They're safe.")
@@ -127,7 +127,7 @@ def build():
     story.start("Last words", "Question")
     story.wait("Question", 15, ["Say won", "Boscali wins"])
     story.say("Say won", "Somebody sent the Lamplighters for you, and nobody told them why. Come home.")
-    story.end("Boscali wins", 30)
+    story.end("Boscali wins", 33)
 
     view = {"Position": vec(-18550, 170, 32192.7), "Rotation": parts.heading(170)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at. Home is

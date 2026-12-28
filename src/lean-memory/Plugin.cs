@@ -11,7 +11,7 @@ using UnityEngine.Rendering;
 namespace LeanMemory
 {
     /// <summary>Makes a large mod list take less memory without removing anything from it.</summary>
-    [BepInPlugin("tanged123.leanmemory", "Lean Memory", "1.11.0")]
+    [BepInPlugin("tanged123.leanmemory", "Lean Memory", "1.12.0")]
     [BepInDependency("ddsd.leviathan", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.user.f4phantom", BepInDependency.DependencyFlags.SoftDependency)]

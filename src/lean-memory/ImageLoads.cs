@@ -92,6 +92,11 @@ namespace LeanMemory
         /// <summary>A script has filled a texture and says that it won't look at the pixels again.</summary>
         private static bool BeforeApply(Texture2D __instance, bool updateMipmaps, ref bool makeNoLongerReadable)
         {
+            if (DrawnOnce.Drawing)
+            {
+                makeNoLongerReadable = false;
+                return true;
+            }
             if (!makeNoLongerReadable && !passing && __instance.width >= 2048 && SecondCopies.IsDrawn(__instance)) makeNoLongerReadable = true;
             if (!makeNoLongerReadable || passing || (long)__instance.width * __instance.height < LargeArea // small ones are often made anew for each aircraft
                 || Whole(__instance.width) != __instance.width || Whole(__instance.height) != __instance.height) return true;

@@ -191,6 +191,18 @@ static class Check
         Set(ours, "Handmade", true);
         Set(ours, "Folder", "x/Grey-Wolves-modded");
         Expect("our copies use every jet they list", Enumerable.Range(0, 20).Select(_ => Fly(ours).jsonKey).Distinct().Count() == 2);
+        object plain = Squadron(3, "RafaleM_AC8");
+        Set(plain, "Handmade", true);
+        Set(plain, "Folder", "x/Harbour-Watch-modded");
+        AircraftDefinition rafale = Fly(plain);
+        Expect("ours are armed as bosses in an ordinary jet", Arm(plain, rafale, true).Contains("Tactical Laser System") && Arm(plain, rafale, false).Contains("Nova"));
+        Expect("a wingman still has no super weapons", !Arm(plain, rafale, false).Contains("Tactical Laser System"));
+        IList pair = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(member));
+        for (int i = 0; i < 2; i++) pair.Add(Activator.CreateInstance(member, true));
+        Set(plain, "Members", pair);
+        Expect("both of a pair have them", Arm(plain, rafale, false).Contains("Tactical Laser System"));
+        Set(plain, "Folder", "x/Harbour-Watch");
+        Expect("other files are armed by the jet", !Arm(plain, rafale, true).Contains("Tactical Laser System"));
         Set(ours, "Folder", "x/Grey-Wolves");
         Expect("other files keep their first jet", Enumerable.Range(0, 20).All(_ => Fly(ours).jsonKey == "X02S_StrikeWyvern"));
 

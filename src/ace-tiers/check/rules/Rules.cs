@@ -45,6 +45,15 @@ static class Rules
         Check("the mod's own highest tier holds", Enumerable.Range(0, 100).All(roll => SquadronRules.RollTier(9, 1, roll) == 1));
     }
 
+    static void Named()
+    {
+        Check("generated squadrons are armed by their own tier", SquadronRules.WeaponTier(1, 2, false, false) == 1);
+        Check("our squadrons are bosses in any jet", SquadronRules.WeaponTier(3, 1, true, true) == 3);
+        Check("other hand-made ones are armed by their jet", SquadronRules.WeaponTier(3, 1, true, false) == 1);
+        Check("the leader is a boss, a wingman is not", SquadronRules.Boss(true, 0) && SquadronRules.Boss(true, 5) && !SquadronRules.Boss(false, 0) && !SquadronRules.Boss(false, 5));
+        Check("both of a named pair are", SquadronRules.Boss(false, 2));
+    }
+
     static void Jets()
     {
         var jets = new[] { "a", "b", "c", "d", "e", "f" };
@@ -100,6 +109,7 @@ static class Rules
     static int Main()
     {
         Tiers();
+        Named();
         Jets();
         Weapons();
         foreach (string failure in failures) Console.WriteLine("FAILED: " + failure);

@@ -8,7 +8,7 @@ not change NO Aces High's own file.
 | --- | --- | --- |
 | 1 | Ordinary fighters: F-16M, F-16XL, F-15D, KR-33, Rafale M, Su-33M, FS-12, JF-17, F-99, MiG-29, MiG-29SMT, MiG-21K, F-4E | At most 6 ordinary missiles. The best ones (AAM-36, AIM-120D, PL-15E and so on) are held back. |
 | 2 | Advanced and elite jets: FS-20, FS-20C, F-15EX, F-15E, Su-34, Su-35S, MiG-31B, KR-44, FS-3, Su-57, KR-67, KR-67B, KR-67-X2, F-22E, YF-23, F-35A, J-20, FS-41, Shinden II, J-36 | At most 12 of the best missiles below 5 million each |
-| 3 | Superplanes: CFA-44, XFA-27, ADF-01, ADFX-02, X-02S, XFA-33B, ADA-01B, ADF-11F, FR-88 | The leader has its jet's super weapons (lasers, railguns, ADMM, MSTM, the ADF-11F's Weapon UAVs). Everyone has up to 16 missiles, AAM-I and Darkfire included. |
+| 3 | Superplanes: CFA-44, XFA-27, ADF-01, ADFX-02, X-02S, XFA-33B, ADA-01B, ADF-11F, FR-88 | The leader (both in a named pair) has its jet's super weapons (lasers, railguns, ADMM, MSTM, the ADF-11F's Weapon UAVs). Everyone has up to 16 missiles, AAM-I and Darkfire included. |
 
 Nuclear weapons and UAV-45 drones are never picked. The jet tiers follow Modpack Balance (`tier` in `units/aircraft.toml`), and the
 weapons are the ones that the hangar would offer, so its limits hold here as well.
@@ -24,9 +24,11 @@ weapons are the ones that the hangar would offer, so its limits hold here as wel
 
 - "Never" for the first holds for hand-made and returning squadrons too. A squadron you call yourself always comes.
 - The last four jets are not used again until the others have had their turn.
+- The named squadrons below are meant to be rare. How often one comes is NO Aces High's `HandmadeSquadronChance`: 0.13 makes them
+  about one in ten in a mission with four squadrons, since none comes first. All others are generated, tier 3 ones included.
 - A squadron that returns keeps its jet, unless it has moved up a tier.
-- Hand-made squadrons keep their own jets and weapons. Only our copies (folders ending in `-modded`) choose freely
-  among the jets they list. If such a jet is in a tier above, it gets that tier's weapons.
+- Hand-made squadrons keep their own jets, and are armed by the tier of the jet. Our own (folders ending in `-modded`) choose
+  freely among the jets they list and are armed as tier 3 whatever they fly. In a pair both pilots carry super weapons.
 - Attack missions keep NO Aces High's choice of bombs and anti-radar missiles.
 - An attacker that has used up its ground weapons stays and fights while it has two air-to-air missiles or more
   (`Attackers Fight On`). NO Aces High sends it home at once. Bombers and the aircraft of a convoy still go.
@@ -43,10 +45,9 @@ made them.
 
 ## Named squadrons
 
-`squadrons/` holds the hand-made squadrons, one folder each. They go into `BepInEx/config/NOAcesHigh/Squadrons`. The
-bosses are tier 3, so none of them comes first in a mission. The others can.
-
-Tier 3:
+`squadrons/` holds the hand-made squadrons, one folder each. They go into `BepInEx/config/NOAcesHigh/Squadrons`. All are tier 3,
+so none of them comes first in a mission. Their pilots are better than the tier's usual 2.5: leaders have a `skill` of 2.8 to 3.2.
+A squadron wins by better jets or by more of them. In flights of six and more the wingmen have 2.0 to 2.3, to make up for the number.
 
 | Squadron | Leader | Others | How they fight |
 | --- | --- | --- | --- |
@@ -61,20 +62,15 @@ Tier 3:
 | Vermilion Team | One of ADF-01, ADFX-02, XFA-27 | The same jet, three of them | Timed salvos |
 | MISTER X | X-02S | Alone | |
 | Archer | FR-88 Peregrine with lasers and micromissiles | Four FR-80 Huntsman | The hardest: skilled pilots who fire together. They wear their own paint: the Peregrine's "Archer" and the Livery Pack's `MY_FR80_Archer`. Without the [Peregrine](../peregrine) installed it does not fly. |
-
-Tiers 1 and 2:
-
-| Squadron | Tier | Leader | Others | How they fight |
-| --- | --- | --- | --- | --- |
-| Lamplighters | 1 | F-4E | One more F-4E, two MiG-21K | Old friends in old jets. They stay together. |
-| Harbour Watch | 1 | Rafale M | Three Rafale M, four Su-33M | A wall of eight. All but the leader fly below the tier's usual skill (`skill` 1.0), to make up for the number. |
-| Even Odds | 2 | Su-35S | YF-23 | One is easy to see on radar, the other isn't |
-| Switchboard | 2 | EA-36 with its jamming field | Three MiG-31B | High and fast, with long shots |
+| Lamplighters | ADFX-02 Morgan | YF-23, two Su-57 | Old friends in new jets. They stay together. |
+| Harbour Watch | CFA-44 Nosferatu | Three F-22E, four Su-33M | A wall of eight, all from carriers |
+| Even Odds | ADF-01 Falken | XFA-27 Scarface | Two bosses, both with super weapons |
+| Switchboard | EA-36 with its jamming field | Three FS-41 | High and fast, with long shots |
 
 Switchboard's leader isn't an E-9, which carries no weapons: NO Aces High sends an ace home that has none left.
 
-Each has its own radio lines, conversations and emblem. In the nine that aren't from NO Aces High (the four of tiers 1 and 2,
-Archer, Black Meridian, Jade Court, Pale Riders and Saint Elmo) every pilot has their own lines, and the mod's general ones are switched off (`radio`). So a line that is added or
+Each has its own radio lines, conversations and emblem. In the nine that aren't from NO Aces High (Archer, Black Meridian, Even Odds,
+Harbour Watch, Jade Court, Lamplighters, Pale Riders, Saint Elmo and Switchboard) every pilot has their own lines, and the mod's general ones are switched off (`radio`). So a line that is added or
 changed there stays text only until it is recorded.
 
 Six of them are copies of NO Aces High's own squadrons. The originals stay switched off in its settings

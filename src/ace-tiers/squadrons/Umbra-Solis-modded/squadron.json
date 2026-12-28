@@ -31,6 +31,7 @@
     {
       "callsign": "Vesper 22",
       "name": "Vera Ilyina",
+      "skill": 2.8,
       "lead": true,
       "personality": "veteran",
       "lines": {

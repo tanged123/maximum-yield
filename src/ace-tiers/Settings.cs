@@ -27,7 +27,7 @@ namespace AceTiers
             price[1] = config.Bind("Weapons", "Tier 2 Price Limit", 4.9f, "Millions per missile. From 5 on it counts as a super weapon.");
             heldBack = config.Bind("Weapons", "Not On Tier 1", "AAM-36 Scimitar, AIM-54C, AIM-120D, AIM-174B, Derby, AAM-4, PL-15E, PL-16E, PL-17E, R-77-1", "The best ordinary missiles, by the name the hangar shows.");
             bossMissiles = config.Bind("Weapons", "Boss Missiles", "AAM-I, Darkfire", "Missiles that only tier 3 carries, wingmen included.");
-            super = config.Bind("Weapons", "Super Weapons", "ADMM Pod, Electromagnetic Launcher, Arclight EML, Tactical Laser System, Z.O.E. Tactical Laser System, Zoisite TLS Pod, Tactical Laser (TLS), Weapon UAV (PLSL), MSTM Multi-Role, MSTM Multi-Role Missile, LSWM", "Weapons that only the leader of a tier 3 squadron carries.");
+            super = config.Bind("Weapons", "Super Weapons", "ADMM Pod, Electromagnetic Launcher, Arclight EML, Tactical Laser System, Z.O.E. Tactical Laser System, Zoisite TLS Pod, Tactical Laser (TLS), Weapon UAV (PLSL), MSTM Multi-Role, MSTM Multi-Role Missile, LSWM", "Weapons that only the leader of a tier 3 squadron carries, and both pilots of a named pair.");
             wingmenToo = config.Bind("Weapons", "Super Weapons For Wingmen", false, "Gives them to every pilot of a tier 3 squadron.");
             never = config.Bind("Weapons", "Never", "UAV-45 Malgebolg, AGR-18 Lynchpin AA, AGR-24 Kingpin AA, AIR-2 Genie, AAM-45N Sabre", "Weapons that no ace gets from this plugin. Nuclear ones are always left out.");
 
@@ -42,14 +42,14 @@ namespace AceTiers
 
         internal string[] Jets(int tier) => Split(jets[tier - 1].Value).ToArray();
 
-        internal WeaponLimits Limits(int tier, bool lead)
+        internal WeaponLimits Limits(int tier, bool boss)
         {
             var limits = new WeaponLimits { MostMissiles = missiles[tier - 1].Value, Best = tier > 1 };
             if (tier < 3) limits.HighestPrice = price[tier - 1].Value;
             limits.Never.UnionWith(Split(never.Value));
             if (tier == 1) limits.Never.UnionWith(Split(heldBack.Value));
             if (tier < 3) limits.Never.UnionWith(Split(bossMissiles.Value));
-            (tier == 3 && (lead || wingmenToo.Value) ? limits.Super : limits.Never).UnionWith(Split(super.Value));
+            (tier == 3 && (boss || wingmenToo.Value) ? limits.Super : limits.Never).UnionWith(Split(super.Value));
             return limits;
         }
 

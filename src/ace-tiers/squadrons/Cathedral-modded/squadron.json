@@ -38,12 +38,13 @@
     {
       "callsign": "Cathedral One",
       "name": "Airframe 7-01",
+      "skill": 2.8,
       "lead": true
     },
     {
       "callsign": "Cathedral Two",
       "name": "Airframe 7-02",
-      "skill": 2.2
+      "skill": 2.5
     },
     {
       "callsign": "Cathedral Three",
@@ -60,7 +61,7 @@
           "Tail Hook": "empty"
         }
       },
-      "skill": 1.8
+      "skill": 2.2
     },
     {
       "callsign": "Cathedral Four",
@@ -77,7 +78,7 @@
           "Tail Hook": "empty"
         }
       },
-      "skill": 1.8
+      "skill": 2.2
     },
     {
       "callsign": "Cathedral Five",
@@ -94,7 +95,7 @@
           "Tail Hook": "empty"
         }
       },
-      "skill": 1.8
+      "skill": 2.2
     },
     {
       "callsign": "Cathedral Six",
@@ -111,7 +112,7 @@
           "Tail Hook": "empty"
         }
       },
-      "skill": 1.8
+      "skill": 2.2
     }
   ],
   "lines": {

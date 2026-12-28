@@ -12,9 +12,10 @@
   "formation": "echelonright",
   "altitude": "medium, high",
   "mission": "hunt",
-  "tier": 2,
+  "tier": 3,
+  "coordinated": true,
   "aircraft": [
-    "Su-35S Flanker-E"
+    "ADF-01 Falken"
   ],
   "liveryStyle": "split",
   "generatedLivery": {
@@ -31,6 +32,7 @@
     {
       "callsign": "Heads",
       "name": "Nadia Castellane",
+      "skill": 3.0,
       "lead": true,
       "personality": "cocky",
       "lines": {
@@ -161,8 +163,9 @@
     {
       "callsign": "Tails",
       "name": "Theo Castellane",
+      "skill": 3.0,
       "aircraft": [
-        "YF-23 Black Widow II"
+        "XFA-27 Scarface"
       ],
       "personality": "sardonic",
       "lines": {
@@ -265,7 +268,7 @@
   },
   "lines": {
     "awacs": [
-      "AWACS: Two contacts, one shows up nicely and one barely at all. That's Even Odds. Find the quiet one.",
+      "AWACS: Two contacts, two superplanes, one argument. That's Even Odds.",
       "AWACS: A married couple in two very fast jets. Yes, really. Even Odds. Don't get between them.",
       "AWACS: They're flipping a coin on an open channel. Even Odds, inbound."
     ],

@@ -16,7 +16,7 @@ namespace AceTiers
     /// skill only, and picks jet and weapons without looking at it. Also keeps attackers in the fight while they have
     /// missiles, tells apart who left and who was shot down, and gives squadrons intros of their own.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.3.1")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.3.2")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -177,13 +177,15 @@ namespace AceTiers
             List<string> named = aces.Aircraft(def);
             bool listed = named != null && named.Count > 0;
             if (aces.Handmade(def))
-                return listed && aces.Folder(def).EndsWith(OurCopies, StringComparison.OrdinalIgnoreCase) ? OneOf(Installed(named)) : null;
+                return listed && Ours(def) ? OneOf(Installed(named)) : null;
 
             int tier = Clamp(aces.Tier(def) ?? 1);
             // A returning squadron keeps its jet, unless it has moved up a tier since. A jet asked for by name always stays.
             if (listed && !(aces.Returning(def) && !Installed(named).Any(jet => TierOf(jet) == tier))) return null;
             return OneOf(Installed(settings.Jets(tier)).Where(aces.Allowed));
         }
+
+        private static bool Ours(object def) => aces.Folder(def).EndsWith(OurCopies, StringComparison.OrdinalIgnoreCase);
 
         private static AircraftDefinition OneOf(IEnumerable<AircraftDefinition> jets)
         {
@@ -216,11 +218,12 @@ namespace AceTiers
                 if (WrittenByHand(aces.MemberLoadout(member)) || WrittenByHand(aces.Loadout(def))) return true;
                 int jetTier = TierOf(airframe);
                 if (aces.Handmade(def) && jetTier == 0) return true;
-                int tier = Clamp(aces.Handmade(def) ? jetTier : aces.Tier(def) ?? 1);
+                int tier = Clamp(SquadronRules.WeaponTier(aces.Tier(def) ?? 1, jetTier, aces.Handmade(def), Ours(def)));
+                bool boss = SquadronRules.Boss(aces.Lead(member), aces.Handmade(def) ? aces.Pilots(def) : 0);
 
                 if (!airframe.unitPrefab.TryGetComponent(out Aircraft aircraft)) return true;
                 HardpointSet[] sets = aircraft.weaponManager.hardpointSets;
-                WeaponLimits limits = settings.Limits(tier, aces.Lead(member));
+                WeaponLimits limits = settings.Limits(tier, boss);
                 Option[] load = WeaponRules.Load(sets.Select((set, i) => Read(set, i, airframe, enemy, limits)).ToList(), limits, random);
                 if (load == null || !load.Any(option => option != null && (option.AirMissile || limits.Super.Contains(option.Name)))) return true;
 

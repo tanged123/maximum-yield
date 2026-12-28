@@ -12,9 +12,10 @@
   "formation": "fingerfour",
   "altitude": "low, medium",
   "mission": "hunt",
-  "tier": 1,
+  "tier": 3,
+  "coordinated": true,
   "aircraft": [
-    "F-4E Phantom II"
+    "ADFX-02 Morgan"
   ],
   "liveryStyle": "blotch",
   "generatedLivery": {
@@ -32,6 +33,7 @@
     {
       "callsign": "Lamp 1",
       "name": "Walter Pryce",
+      "skill": 2.9,
       "lead": true,
       "personality": "veteran",
       "lines": {
@@ -152,8 +154,9 @@
     {
       "callsign": "Lamp 2",
       "name": "Anton Belov",
+      "skill": 2.5,
       "aircraft": [
-        "MiG-21K Koshchei"
+        "Su-57 Felon"
       ],
       "personality": "sardonic",
       "lines": {
@@ -234,6 +237,10 @@
     {
       "callsign": "Lamp 3",
       "name": "Dolores Quayle",
+      "skill": 2.6,
+      "aircraft": [
+        "YF-23 Black Widow II"
+      ],
       "personality": "protective",
       "lines": {
         "break": [
@@ -317,8 +324,9 @@
     {
       "callsign": "Lamp 4",
       "name": "Grigor Sava",
+      "skill": 2.5,
       "aircraft": [
-        "MiG-21K Koshchei"
+        "Su-57 Felon"
       ],
       "personality": "veteran",
       "lines": {
@@ -403,20 +411,20 @@
   },
   "lines": {
     "awacs": [
-      "AWACS: Four slow movers, very old engines. That's the Lamplighters. Don't laugh, they've all outlived better pilots than us.",
-      "AWACS: Two Phantoms and two Fishbeds in one formation. Either it's an air show or it's the Lamplighters.",
+      "AWACS: That's the Lamplighters. Somebody finally gave them new jets. I liked our chances better before.",
+      "AWACS: Four very old pilots, and nothing old about the jets. Lamplighters, inbound.",
       "AWACS: Lots of smoke, low down. That'll be the Lamplighters. Mind your manners and mind your tail."
     ],
     "awacsRematch": [
-      "AWACS: The Lamplighters are back. Somebody must have found spare parts.",
-      "AWACS: Those old jets again. They remember you, and they remember everything."
+      "AWACS: The Lamplighters again. They remember you, and they remember everything.",
+      "AWACS: The Lamplighters are back. Somebody must have found spare parts."
     ],
     "awacsGrudge": [
       "AWACS: Lamplighters inbound, one short. I've never seen them fly this fast."
     ],
     "allied": [
-      "Hangar Control: The old boys are up. Leave the lights on for them.",
-      "Hangar Control: Lamplighters are airborne. All four engines started. Well, all six."
+      "Hangar Control: Lamplighters are airborne. New jets, same thermos.",
+      "Hangar Control: The old boys are up. Leave the lights on for them."
     ],
     "alliedSupport": [
       "Hangar Control: The Lamplighters heard you had trouble. They're coming as fast as they can, so be patient."

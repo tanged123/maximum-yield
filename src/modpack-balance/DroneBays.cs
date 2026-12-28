@@ -36,6 +36,9 @@ namespace ModpackBalance
             ["baanish_praetor"] = new[] { "baanish_centurion_q4d_a2a_forward" }
         };
 
+        /// <summary>The start of the keys of the Q-4D classes that the C-75 Mothership mod adds.</summary>
+        private const string MothershipClass = "Msp_UCAV1_";
+
         /// <summary>
         /// From where a Q-4D hangs to where a Hydra must hang so that both have the same centre, in metres. Measured from
         /// their models: from its own origin the Q-4D reaches 0.61 to 2.83 up, and the Hydra 0.20 to 1.65.
@@ -84,6 +87,18 @@ namespace ModpackBalance
             return added;
         }
 
+        /// <summary>Whether this drone comes back aboard the aircraft that launched it, which only the C-75 Mothership mod makes possible.</summary>
+        internal static bool ComesBack(string key) => key != null && key.StartsWith(MothershipClass, StringComparison.Ordinal);
+
+        /// <summary>
+        /// Whether a station has drones that come back aboard, and this is one of another mod that would be lost. The
+        /// Mothership only takes the game's own Q-4D back, and it has a class for each of the others' jobs.
+        /// </summary>
+        internal static bool IsLeftOut(WeaponMount[] options, WeaponMount mount)
+        {
+            return IsAdded(mount.jsonKey) && options.Any(other => ComesBack(other.jsonKey));
+        }
+
         /// <summary>Runs before MountedUnit.AttachToHardpoint, which notes the position that a reload returns to.</summary>
         internal static void BeforeAttach(MountedUnit __instance, Aircraft aircraft, WeaponMount mount)
         {
@@ -116,13 +131,13 @@ namespace ModpackBalance
 
         internal static void AcceptDrone(string key, ref bool __result)
         {
-            __result = __result || IsNewOnTransport(key);
+            __result = __result || IsAdded(key);
         }
 
         /// <summary>The C-31F stores four drones per bay.</summary>
         internal static void NameDrone(WeaponMount item, ref string __result)
         {
-            if (item != null && IsNewOnTransport(item.jsonKey)) __result = item.mountName + " x4";
+            if (item != null && IsAdded(item.jsonKey)) __result = item.mountName + " x4";
         }
 
         internal static void NoteRow(Aircraft carrier, int row)
@@ -142,7 +157,7 @@ namespace ModpackBalance
 
         private static string Label(string otherwise)
         {
-            return shown != null && IsNewOnTransport(shown.jsonKey) ? ShortName(shown.mountName) : otherwise;
+            return shown != null && IsAdded(shown.jsonKey) ? ShortName(shown.mountName) : otherwise;
         }
 
         /// <summary>"FQ-102 Hydra (A2A)" is "HYDRA A2A" and "Q-4D (Strike)" is "Q-4D STRIKE".</summary>
@@ -151,7 +166,7 @@ namespace ModpackBalance
             return name.Replace("FQ-102 ", "").Replace("(", "").Replace(")", "").ToUpperInvariant();
         }
 
-        private static bool IsNewOnTransport(string key)
+        private static bool IsAdded(string key)
         {
             return Hammerheads.Contains(key) || Hydras.Contains(key);
         }

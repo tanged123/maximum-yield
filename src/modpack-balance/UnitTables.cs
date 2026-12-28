@@ -759,7 +759,7 @@ namespace ModpackBalance
             ["YAL1"] = "Missile defence",
             ["BS_UC48Bustard"] = "Supplies; Vehicles",
             ["JP_KC75"] = "Refuelling; AWACS",
-            ["CargoJet1"] = "Supplies; Vehicles; AWACS; Air defence; Cruise missiles: Rapid Dragon; Bombing: PAB-3000LR/@Bomb",
+            ["CargoJet1"] = "Supplies; Vehicles; AWACS; Air defence; Cruise missiles: Rapid Dragon; Drones: GX-5 Power Module|Q-4D (Strike)|Q-4D (Guardian)",
             ["Aryx_CargoPlane1"] = "Supplies; Vehicles; Gunship; AWACS; Submarine hunt; Cruise missiles: Rapid Dragon",
             ["JP_AC75"] = "Gunship: 30 mm Rotary | 120 mm Howitzer; AWACS",
             ["C31F_Transport"] = "Supplies; Vehicles; Drones; AWACS; Air defence; Cruise missiles: Rapid Dragon",

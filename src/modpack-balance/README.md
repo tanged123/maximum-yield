@@ -164,6 +164,11 @@ C-31F and MC-260 every Q-4D type that another mod adds. The Hydra was made to ha
 it where the Q-4D hangs and drops it the same way. The C-31F has its own feed for four drones per bay, which is patched
 to accept them. Fighters get no drones. `More Drones On Carriers` turns this off.
 
+With [C-75 Mothership](https://github.com/0reo1/Project-C-75-Mothership) installed, the C-75 takes its drones back aboard, but only
+the Q-4D with the game's two loads and that mod's eleven. The other mods' Q-4D types and the Hydra are then left out on the C-75.
+Its ready-made "Drones" loadout may cost half the aircraft's price instead of a quarter, because the drones are used again. The
+radar stays behind.
+
 ## Ready-made loadouts
 
 Every armed aircraft has one to six ready-made loadouts, named by their job: Air to air, Long range, Multirole, Close

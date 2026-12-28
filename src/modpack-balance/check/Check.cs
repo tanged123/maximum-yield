@@ -515,6 +515,10 @@ static class Check
 
         Same("Drone on a transport", Offered(Station("CargoJet1", none, Option("Q-4D (EWAR)", 18f, "drone"), Option("AGM-111 Nemesis", 5f, "nemesis"))), "- drone");
 
+        WeaponMount[] bay = new[] { "UCAV1_internal_A2A", "Aryx_UCAV1_internal_Strike", "P_MiniDrone1_single_A2A" }.Select(key => Option("Q-4D " + key, 18f, key, missile: false)).ToArray();
+        Same("Drones without the Mothership", Offered(Station("CargoJet1", none, bay)), "- " + string.Join(" ", bay.Select(mount => mount.jsonKey)));
+        Same("Drones the Mothership can't take back", Offered(Station("CargoJet1", none, bay.Append(Option("Q-4D (Strike)", 20f, "Msp_UCAV1_GroundStrike", missile: false)).ToArray())), "- UCAV1_internal_A2A Msp_UCAV1_GroundStrike");
+
         // Quantities: the smallest and the largest, all of them for vanilla on vanilla, one from the middle in a long list.
         WeaponMount[] racks = new[] { 1, 2, 3, 4, 6 }.Select(n => Option("IRM-S2 x" + n, rack: "irm" + n, ammo: n)).ToArray();
         WeaponMount[] nukes = new[] { 1, 2, 4 }.Select(n => Option("GPO-N (250kt) x" + n, 28f, "nuke" + n, n, true)).ToArray();
@@ -1257,6 +1261,23 @@ static class Check
         };
         Same("AWACS", Planned(giant, "AWACS"), "AWACS: AWACS Radar x1, -, -, -");
         Same("Drones without the dear laser", Planned(giant, "Drones"), "Drones: AWACS Radar x1, -, Q-4D (Strike) x1, -");
+        // The C-75 with the Mothership mod: its drones come back, so six of them may cost more than bombs would, but the dear radar goes.
+        Func<string, float, LoadoutPlanner.Option> hammerhead = (name, cost) => Store("Q-4D (" + name + ")", 1, cost, 5000f);
+        LoadoutPlanner.Option[] classes = { hammerhead("Strike", 20f), hammerhead("Guardian", 20f), hammerhead("Interceptor", 23f) };
+        var mothership = new LoadoutPlanner.Craft
+        {
+            Price = 280f, Heavy = true, TakesDronesBack = true,
+            Stations = new[]
+            {
+                Place("Cargo Bay", 1, new int[0], full), Place("Forward Drop Bays", 2, new int[0], classes.Append(Store("GX-5 Power Module", 1, 1f, 1000f)).ToArray()), Place("Rear Drop Bays", 2, new int[0], classes),
+                Place("Nose Mount", 1, new int[0], Store("laser_CargoJet1", 1, 2.5f, 1300f, LoadoutPlanner.Sort.Laser)), Place("Dorsal Mount", 1, new int[0], Store("Radar_CJ1", 1, 45f, 18600f, LoadoutPlanner.Sort.Radar)),
+                Place("Left Wingtip Stealth Pod", 1, new int[0], classes), Place("Right Wingtip Stealth Pod", 1, new int[0], classes), Place("Left Inner Stealth Pod", 1, new int[0], classes), Place("Right Inner Stealth Pod", 1, new int[0], classes)
+            }
+        };
+        string drones = UnitTables.Wanted["CargoJet1"].Split(';').Single(job => job.Trim().StartsWith("Drones"));
+        Same("Mothership", Planned(mothership, drones), "Drones: -, GX-5 Power Module x1, Q-4D (Strike) x1, laser_CargoJet1 x1, -, Q-4D (Interceptor) x1, Q-4D (Interceptor) x1, Q-4D (Guardian) x1, Q-4D (Guardian) x1");
+        mothership.TakesDronesBack = false;
+        Same("Fewer drones that are lost", LoadoutPlanner.All(mothership, drones).Single().Cost <= LoadoutPlanner.Budget(280f, true), true);
         Same("Cargo that the aircraft can lift", Planned(giant, "Supplies"), "Supplies: AWACS Radar x1, -, -, Supplies x2");
         var hunter = new LoadoutPlanner.Craft { Price = 170f, Stations = new[] { Place("Weapon Bay", 1, new int[0], torpedo, scythe), Place("Sonobuoy chutes", 1, new int[0], buoys) } };
         Same("Submarine hunt", Planned(hunter, "Submarine hunt"), "Submarine hunt: LT-324 x6, SB-Hunt x25");

@@ -136,6 +136,8 @@ namespace ModpackBalance
             if (settings.NuclearDrone && key == NuclearDrone.Key)
                 foreach (WeaponMount mount in options.Where(mount => NuclearDrone.Refuses(station, mount))) verdict.Hidden[mount] = "not for this drone";
 
+            foreach (WeaponMount mount in options.Where(mount => DroneBays.IsLeftOut(options, mount))) verdict.Hidden[mount] = "can't come back aboard";
+
             if (settings.HideDuplicates) HideOldRacks(verdict, options);
             if (settings.BastionRacks && key == BastionRacks.Bastion) HideReplaced(verdict, options);
             if (settings.HideDuplicates && UnitTables.OwnRacks.TryGetValue(key, out string ownRacks)) HideOtherRacks(verdict, options, ownRacks);

@@ -177,6 +177,7 @@ namespace ModpackBalance
                 Heavy = UnitTables.Heavy.Contains(definition.jsonKey),
                 Real = UnitTables.Chosen.ContainsKey(definition.jsonKey) || UnitTables.AlsoReal.Contains(definition.jsonKey),
                 Own = UnitTables.Own.TryGetValue(definition.jsonKey, out string own) ? LoadoutPlanner.OwnOf(own) : new Dictionary<string, string[]>(),
+                TakesDronesBack = offered.Any(station => station.Keys.Any(DroneBays.ComesBack)),
                 Payload = limited ? room - fuel * LeastFuel : 0f,
                 Stations = stations.Select((station, i) => new LoadoutPlanner.Station
                 {

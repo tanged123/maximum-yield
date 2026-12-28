@@ -37,6 +37,7 @@ MY_VL85_Desert_Hauler  desert  Desert Hauler
 MY_OH58G_Prairie  desert  Prairie Hawk
 MY_Su35_Desert  desert  Desert Splinter
 MY_E9_Desert  desert  Desert Watch
+MY_E9_PALA  desert  PALA Desert Camo
 
 # sea
 3681905042  sea  BDF Two-Tone Navy (p51guy16)
@@ -55,6 +56,7 @@ MY_Praetor_Sea  sea  BDF Maritime Blue
 MY_QS46_Ocean  sea  Ocean Digital
 MY_Su35_Fleet  sea  Fleet Blue
 MY_P5_Storm  sea  Storm Camo
+MY_P5_PALA  sea  PALAN Blue Camo
 
 # snow
 3264537064  snow  PALA Digital Winter (jonitro)
@@ -89,3 +91,4 @@ MY_YAL1_Storm  grey  Storm Camo
 3713064526  night  BDF Spec-Ops Camo (Rocketman_02)
 3743507724  night  Spec-Ops (Radium)
 MY_YAL1_Night  night  Night Laser
+MY_YAL1_PALA  night  PALA Matte Black

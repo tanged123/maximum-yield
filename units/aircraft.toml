@@ -507,6 +507,25 @@ span = 14.5
 takeoff = 500
 hangars = ["Revetment", "Shelter", "Medium"]
 
+[BS_FS9BLawin]
+name = "FS-9B Lawin"
+group = "Attack and trainers"
+mod = "lawin"
+ai = "rare"
+ai_jobs = ["attack"]
+callsign = "Falconer"  # its name means hawk
+nation = "Primeva"  # Boscali Summer gives it to that side
+nation_guessed = true
+tier = "Workhorse"
+weapons_of = ["Russia"]
+loadouts = ["Strike", "Close support", "Bombing", "Anti-ship"]
+note = "A cheap strike jet with a crew of two. It is much faster than the other attack jets of its rank, but it has thin armour, four pylons and no radar."
+from_ships = false
+span = 8.9
+takeoff = 280
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the T/A-30 is offered
+in_missions = false  # not installed yet
+
 [SuperBuccaneerS1A_Local]
 name = "SB-3 Super Buccaneer"
 group = "Attack and trainers"

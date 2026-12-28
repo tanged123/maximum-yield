@@ -9,7 +9,7 @@ using UnityEngine;
 namespace RadioDirector;
 
 /// <summary>Voices on the radio that react to the battle: the stories of the pack's missions, and packs for every mission.</summary>
-[BepInPlugin("tanged123.radiodirector", "Radio Director", "1.4.4")]
+[BepInPlugin("tanged123.radiodirector", "Radio Director", "1.4.5")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log = new ManualLogSource("Radio Director");

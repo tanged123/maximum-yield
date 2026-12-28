@@ -85,6 +85,7 @@ namespace RadioDirector
             ["EA36_AC8"] = "Whisper",
             ["E9_Blackout"] = "Wizard",
             ["YAL1"] = "Prism",
+            ["BS_UC48Bustard"] = "Packhorse",
             ["JP_KC75"] = "Bigbird",
             ["CargoJet1"] = "Bigbird",
             ["Aryx_CargoPlane1"] = "Wayfarer",

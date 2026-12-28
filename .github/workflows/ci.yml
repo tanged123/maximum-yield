@@ -61,6 +61,8 @@ jobs:
         run: dotnet run --project src/sparrowhawk/check
       - name: Check the Rosomakha's model reader, nozzles and flaps
         run: dotnet run --project src/rosomakha/check
+      - name: Check the Bustard's model reader, balance and flaps
+        run: dotnet run --project src/bustard/check
       - name: Drive a simulated Courier on its landing gear
         run: dotnet run --project src/courier-fixes/check/gear
       - name: "Radio Director: who reacts to what, and that every event has lines"

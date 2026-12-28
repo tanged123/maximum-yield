@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using HarmonyLib;
+using MaximumYield.Shared;
 using Mirage;
 using UnityEngine;
 

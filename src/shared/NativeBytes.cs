@@ -73,7 +73,7 @@ internal sealed class NativeBytes : IDisposable
     internal static NativeBytes Read(string path)
     {
         using FileStream file = File.OpenRead(path);
-        return Fill(file, file.Length, Path.GetFileName(path));
+        return From(file, file.Length, Path.GetFileName(path));
     }
 
     /// <summary>What is in a gzip file.</summary>
@@ -93,10 +93,11 @@ internal sealed class NativeBytes : IDisposable
             if ((got = file.Read(size, done, size.Length - done)) == 0) throw new EndOfStreamException(name + " is cut off");
         file.Position = 0;
         using var plain = new GZipStream(file, CompressionMode.Decompress);
-        return Fill(plain, BitConverter.ToInt32(size, 0), name);
+        return From(plain, BitConverter.ToInt32(size, 0), name);
     }
 
-    private static NativeBytes Fill(Stream from, long length, string name)
+    /// <summary>The next bytes of a stream.</summary>
+    internal static NativeBytes From(Stream stream, long length, string name)
     {
         var bytes = new NativeBytes(length, name);
         try
@@ -104,7 +105,7 @@ internal sealed class NativeBytes : IDisposable
             var block = new byte[Block];
             for (int done = 0, got; done < bytes.Length; done += got)
             {
-                if ((got = from.Read(block, 0, Math.Min(Block, bytes.Length - done))) == 0) throw new EndOfStreamException(name + " is cut off");
+                if ((got = stream.Read(block, 0, Math.Min(Block, bytes.Length - done))) == 0) throw new EndOfStreamException(name + " is cut off");
                 Marshal.Copy(block, 0, bytes.start + done, got);
             }
             return bytes;

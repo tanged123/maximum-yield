@@ -76,7 +76,7 @@ on as before.
 | File | What it does |
 | --- | --- |
 | `Plugin.cs`, `Superplane.cs` | Copies the Huntsman, gives the copy its name and numbers, and enters it in the game's list |
-| `PackedFile.cs`, `Shapes.cs`, `Meshes.cs` | Unpacks the files, reads them and builds the shapes |
+| `Shapes.cs`, `Meshes.cs` | Read the unpacked files (`../shared/PackedFile.cs`) and build the shapes |
 | `Airframe.cs`, `Warp.cs`, `Paint.cs` | Enlarges inlets and exhausts, adds our shapes to the parts beneath them, and paints |
 | `Liveries.cs`, `Outfit.cs` | The liveries, and putting one on an aircraft |
 | `Exhaust.cs`, `FlameSheets.cs` | The exhausts' flaps, tiles and flame |

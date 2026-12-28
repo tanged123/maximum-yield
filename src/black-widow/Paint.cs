@@ -25,7 +25,7 @@ internal sealed class Paint
     /// <param name="like">The KR-67's skin, for the game's aircraft shader with its bullet holes and scorch marks.</param>
     internal Paint(string folder, Material like)
     {
-        Texture2D Read(string file, bool linear) => Picture(PackedFile.Take(Path.Combine(folder, file + ".bin")), "YF-23 " + file, linear);
+        Texture2D Read(string file, bool linear) => WholePicture.Read(Path.Combine(folder, file + ".bin"), "YF-23 " + file, linear);
         Texture2D relief = Read("relief", true), gloss = Read("gloss", true), shine = Read("gloss_heritage", true);
         // The game's baked shading is drawn for the KR-67's picture. Its shadows would lie anywhere on this one.
         var plain = new Texture2D(1, 1, TextureFormat.RGBA32, false, true) { name = "YF-23 no shading" };
@@ -52,17 +52,5 @@ internal sealed class Paint
             return skin;
         }).ToArray();
         Current = this;
-    }
-
-    /// <summary>One block-compressed square picture with all its smaller sizes, ready for the graphics card.</summary>
-    private static Texture2D Picture(byte[] data, string name, bool linear)
-    {
-        using var reader = new BinaryReader(new MemoryStream(data, false));
-        TextureFormat format = reader.ReadByte() == 7 ? TextureFormat.BC7 : TextureFormat.DXT5;
-        int size = reader.ReadUInt16();
-        var picture = new Texture2D(size, size, format, true, linear) { name = name, anisoLevel = 8, filterMode = FilterMode.Trilinear };
-        picture.LoadRawTextureData(reader.ReadBytes(reader.ReadInt32()));
-        picture.Apply(false, true);
-        return picture;
     }
 }

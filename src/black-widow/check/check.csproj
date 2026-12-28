@@ -7,6 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- The parts of the plugin that need neither Unity nor the game. -->
-    <Compile Include="../Model.cs;../../shared/PackedFile.cs;../../shared/Silhouette.cs" />
+    <Compile Include="../Model.cs;../../shared/NativeBytes.cs;../../shared/PackedFile.cs;../../shared/Silhouette.cs" />
   </ItemGroup>
 </Project>

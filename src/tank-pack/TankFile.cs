@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Text;
+using MaximumYield.Shared;
 using UnityEngine;
 
 namespace TankPack;
@@ -57,7 +58,8 @@ internal sealed class TankFile
         internal string Use;
         internal bool Opaque, Linear;
         internal int Width, Height;
-        internal byte[] Pixels;
+        /// <summary>Freed once the graphics card has them.</summary>
+        internal NativeBytes Pixels;
 
         internal Texture2D Upload(string name)
         {
@@ -65,8 +67,9 @@ internal sealed class TankFile
             {
                 name = name + Use, hideFlags = HideFlags.DontUnloadUnusedAsset, filterMode = FilterMode.Trilinear, anisoLevel = 4, wrapMode = TextureWrapMode.Clamp,
             };
-            texture.LoadRawTextureData(Pixels);
+            texture.LoadRawTextureData(Pixels.At(0, Pixels.Length), Pixels.Length);
             texture.Apply(false, true);
+            Pixels.Dispose();
             return texture;
         }
     }
@@ -95,9 +98,7 @@ internal sealed class TankFile
 
     internal static TankFile Read(Stream packed)
     {
-        using var plain = new MemoryStream();
-        using (var gzip = new GZipStream(packed, CompressionMode.Decompress)) gzip.CopyTo(plain);
-        plain.Position = 0;
+        using var plain = new BufferedStream(new GZipStream(packed, CompressionMode.Decompress), 1 << 16);
         using var reader = new BinaryReader(plain, Encoding.UTF8);
         if (Encoding.ASCII.GetString(reader.ReadBytes(Kind.Length)) != Kind) throw new InvalidDataException("its file is of another kind");
         var tank = new TankFile();
@@ -107,7 +108,7 @@ internal sealed class TankFile
         tank.Far = Shapes(reader);
         tank.Solid = Shapes(reader);
         tank.Paint = new[] { ReadPicture(reader, "_BaseMap", true, false), ReadPicture(reader, "_BumpMap", false, true), ReadPicture(reader, "_MetallicGlossMap", false, true), ReadPicture(reader, "_OcclusionMap", true, true) };
-        if (plain.Position != plain.Length) throw new InvalidDataException("its file is longer than expected");
+        if (plain.ReadByte() >= 0) throw new InvalidDataException("its file is longer than expected");
         return tank;
     }
 
@@ -130,7 +131,7 @@ internal sealed class TankFile
 
     private static Picture ReadPicture(BinaryReader reader, string use, bool opaque, bool linear) => new Picture
     {
-        Use = use, Opaque = opaque, Linear = linear, Width = reader.ReadUInt16(), Height = reader.ReadUInt16(), Pixels = Bytes(reader, reader.ReadInt32()),
+        Use = use, Opaque = opaque, Linear = linear, Width = reader.ReadUInt16(), Height = reader.ReadUInt16(), Pixels = NativeBytes.From(reader.BaseStream, reader.ReadInt32(), "its file"),
     };
 
     private static Vector3 Point(BinaryReader reader) => new Vector3(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());

@@ -17,7 +17,7 @@ namespace Sparrowhawk;
 /// If a game update changes the VT-7, or a file of the model is missing, building fails with a line in the log and only this
 /// aircraft is missing.
 /// </summary>
-[BepInPlugin(Guid, "RH-68 Sparrowhawk", "1.0.0")]
+[BepInPlugin(Guid, "RH-68 Sparrowhawk", "1.0.1")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {

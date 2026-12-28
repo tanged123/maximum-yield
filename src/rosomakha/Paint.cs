@@ -15,7 +15,7 @@ internal static class Paint
     /// <param name="like">The FS-20's skin, for the game's aircraft shader with its bullet holes and scorch marks.</param>
     internal static Material Make(string folder, string kind, Material like)
     {
-        Texture2D Read(string file, bool linear) => Picture(PackedFile.Take(Path.Combine(folder, kind + file + ".bin")), "KR-37 " + kind + file, linear);
+        Texture2D Read(string file, bool linear) => WholePicture.Read(Path.Combine(folder, kind + file + ".bin"), "KR-37 " + kind + file, linear);
         Texture2D colour = Read("colour", false), relief = Read("relief", true), gloss = Read("gloss", true);
         // The game's baked shading is drawn for the FS-20's picture. Its shadows would lie anywhere on this one.
         var plain = new Texture2D(1, 1, TextureFormat.RGBA32, false, true) { name = "KR-37 no shading" };
@@ -37,18 +37,6 @@ internal static class Paint
         skin.SetFloat("_Glossiness", 0f);       // ours is in the gloss picture
         skin.SetFloat("_HitPoints", 100f);
         return skin;
-    }
-
-    /// <summary>One block-compressed square picture with all its smaller sizes, ready for the graphics card.</summary>
-    private static Texture2D Picture(byte[] data, string name, bool linear)
-    {
-        using var reader = new BinaryReader(new MemoryStream(data, false));
-        TextureFormat format = reader.ReadByte() == 7 ? TextureFormat.BC7 : TextureFormat.DXT5;
-        int size = reader.ReadUInt16();
-        var picture = new Texture2D(size, size, format, true, linear) { name = name, anisoLevel = 8, filterMode = FilterMode.Trilinear };
-        picture.LoadRawTextureData(reader.ReadBytes(reader.ReadInt32()));
-        picture.Apply(false, true);
-        return picture;
     }
 
     /// <summary>There is one paint, and it is on already. The game would look for it in its own files, where it isn't.</summary>

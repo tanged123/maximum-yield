@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Text;
+using MaximumYield.Shared;
 using Peregrine;
 
 // Checks the parts of the plugin that need neither Unity nor the game. With shapes.bin and wings.bin as arguments, also checks those files.
@@ -253,7 +254,7 @@ Check(worst < .2, $"the flame is as bright from every side, within {worst:P0}");
 
 if (args.Length > 0)
 {
-    var shapes = new Shapes(PackedFile.Unpack(args[0]));
+    var shapes = new Shapes(NativeBytes.Unpack(args[0]).ToArray());
     string[] ours = { "dome", "NX_Canopy_Frame", "bay_R", "bay_L", "cap_R", "cap_L", "missile_R", "missile_L", "door_R0", "door_L7" };
     Check(ours.All(name => shapes.Pieces.Any(piece => piece.Part == name)), "all own parts are there");
     Check(shapes.Doors.Length == 8 && shapes.Cells.Length == 16, "8 doors and 16 cells on each side");
@@ -264,7 +265,7 @@ if (args.Length > 0)
 
 if (args.Length > 1)
 {
-    var wings = new WingShapes(PackedFile.Unpack(args[1]));
+    var wings = new WingShapes(NativeBytes.Unpack(args[1]).ToArray());
     Check(wings.Pieces.Where(piece => piece.Part.Contains("Slat") || piece.Part.Contains("Tiperon")).All(piece => piece.Turns), "slats and tips belong to the wing");
     Check(new[] { "NX_Elevon_Inner_", "NX_Elevon_OuterUpper_", "NX_Elevon_OuterLower_", "NX_Slat_Inner_", "NX_Slat_Mid_", "NX_Slat_Outer_", "FOLD_Tiperon_" }
         .All(flap => wings.Pieces.Any(piece => piece.Part.StartsWith(flap) && !piece.OfHull)), "each flap and slat has its own stretch of the dark edge");
@@ -278,8 +279,8 @@ if (args.Length > 2)
     static int Blocks(int size) => size == 0 ? 0 : Math.Max(1, size / 4) * Math.Max(1, size / 4) * 16 + Blocks(size / 2);
     string[] hulls = Directory.GetFiles(args[2], "*_hull.bin");
     Check(hulls.Length == 4, "there are four liveries besides the standard one");
-    Check(hulls.All(file => PackedFile.Unpack(file).Length - Blocks(4096) is >= 0 and < 64), "each has a whole picture for the hull");
-    Check(hulls.All(file => PackedFile.Unpack(file.Replace("_hull", "_parts")).Length - Blocks(2048) is >= 0 and < 64), "each has a whole picture for our shapes");
+    Check(hulls.All(file => NativeBytes.Unpack(file).Length - Blocks(4096) is >= 0 and < 64), "each has a whole picture for the hull");
+    Check(hulls.All(file => NativeBytes.Unpack(file.Replace("_hull", "_parts")).Length - Blocks(2048) is >= 0 and < 64), "each has a whole picture for our shapes");
 }
 
 Console.WriteLine(failed == 0 ? "All good." : $"{failed} failed.");

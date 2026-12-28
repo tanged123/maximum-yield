@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using MaximumYield.Shared;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -57,7 +58,7 @@ internal sealed class Paint
         Dictionary<string, Material> own = huntsman.GetComponentsInChildren<Renderer>(true).SelectMany(renderer => renderer.sharedMaterials)
             .Where(material => material != null).GroupBy(material => material.name).ToDictionary(group => group.Key, group => group.First());
         Material Like(string name) => own.TryGetValue(name, out Material found) ? found : throw new InvalidOperationException($"the Huntsman has no {name} any more");
-        Texture2D Read(string file, bool linear = false) => Picture(PackedFile.Take(Path.Combine(folder, file + ".bin")), "FR-88 " + file, linear);
+        Texture2D Read(string file, bool linear = false) => WholePicture.Read(Path.Combine(folder, file + ".bin"), "FR-88 " + file, linear);
         Texture2D white = Plain("white", 255, 255, 255, 255);
 
         Hull = Skin(Like(HuntsmanSkin), "hull", Read("hull"));
@@ -145,21 +146,10 @@ internal sealed class Paint
         return picture;
     }
 
-    private static Texture2D Picture(byte[] data, string name, bool linear)
-    {
-        using var reader = new BinaryReader(new MemoryStream(data, false));
-        TextureFormat format = reader.ReadByte() == 7 ? TextureFormat.BC7 : TextureFormat.DXT5;
-        int size = reader.ReadUInt16();
-        var picture = new Texture2D(size, size, format, true, linear) { name = name, anisoLevel = 8, filterMode = FilterMode.Trilinear };
-        picture.LoadRawTextureData(reader.ReadBytes(reader.ReadInt32()));
-        picture.Apply(false, true);
-        return picture;
-    }
-
     /// <summary>The mark on the map: the FR-88's outline from above, as large as the one it replaces.</summary>
     internal static Sprite Icon(string folder, Sprite like)
     {
-        Texture2D picture = Picture(PackedFile.Take(Path.Combine(folder, "icon.bin")), "mapIcon_FR88", false);
+        Texture2D picture = WholePicture.Read(Path.Combine(folder, "icon.bin"), "mapIcon_FR88", false);
         Vector2 pivot = like != null ? like.pivot / like.rect.size : new Vector2(.5f, .5f);
         float perUnit = like != null ? like.pixelsPerUnit * picture.width / like.rect.width : 100f;
         return Sprite.Create(picture, new Rect(0f, 0f, picture.width, picture.height), pivot, perUnit);
@@ -168,12 +158,12 @@ internal sealed class Paint
     internal Coat Standard => new Coat { Hull = Hull, Parts = Parts, Far = Far };
 
     /// <summary>The same surfaces in other colours.</summary>
-    internal Coat Repainted(string name, byte[] hull, byte[] parts, Color far)
+    internal Coat Repainted(string name, NativeBytes hull, NativeBytes parts, Color far)
     {
         var coat = new Coat
         {
-            Hull = Skin(Hull, "hull " + name, Picture(hull, HullName + " " + name, false)),
-            Parts = Skin(Parts, "parts " + name, Picture(parts, PartsName + " " + name, false)),
+            Hull = Skin(Hull, "hull " + name, WholePicture.Make(hull, HullName + " " + name, false)),
+            Parts = Skin(Parts, "parts " + name, WholePicture.Make(parts, PartsName + " " + name, false)),
             Far = Named(new Material(Far), "far " + name)
         };
         coat.Far.SetColor("_BaseColor", far);

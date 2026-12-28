@@ -25,8 +25,9 @@ This repository and the guide are ahead of that version. Added since, still bein
   Poeing Pack and the weapons of several mods, and a set of new liveries
 - **Weapons:** Rapid Dragon, boxes of cruise missiles that cargo planes drop
 - **Missions:** Theater Command, a real-time strategy mode with its own missions, a scenario for it called Countdown, and
-  Head Start, four linked missions against the named ace squadrons
-- **Radio:** spoken stories for eight missions, and pilots, ships and ground units that react to the battle
+  Head Start, four linked missions against the named ace squadrons, and three missions on the new maps: Fjord Run, Landfall and
+  Last Flight Out
+- **Radio:** spoken stories for sixteen missions, and pilots, ships and ground units that react to the battle
 - **Computer pilots:** they take turns on runways and taxiways, so airfields no longer jam
 
 The [mod list](docs/MODS.md) says which mod is in which of the two.

@@ -191,6 +191,24 @@ of the theme's name; a theme without files is left out. Music in the mod's own `
 | Umbra Solis | [Signal to Noise](https://www.scottbuckley.com.au/library/signal-to-noise/) |
 | Vermilion Team | [Legionnaire (2022 Remaster)](https://www.scottbuckley.com.au/library/legionnaire-2022/) |
 
+## For missions
+
+A mission can call a named squadron when its story needs it. It asks through the unique names of its objectives:
+
+| Name | What happens | The objective is done |
+| --- | --- | --- |
+| `Aces: Archer` | Archer comes for the objective's side, with intro and music, once a player of that side is in the air | when the fight is over: all shot down, or the rest left |
+| `Allied aces: Lamplighters` | The Lamplighters help against the squadron that is up | as soon as they are on their way, or at once when nobody is up |
+| `Ace down: Archer 1` | nothing | when the pilot with that callsign is shot down |
+| `Aces left: Archer 2` | nothing | when at most two of Archer are left; pilots that flew home still count |
+
+Squadrons are named as in the field `squadron` of their file. Use hidden objectives of the type "Wait Seconds" for this, with a time
+long enough for the whole fight (1800 is good): the time still moves the mission on when this plugin is missing. A squadron that isn't
+there, or can't be launched after three tries, is given up and its objective is done, so a mission never gets stuck.
+
+A mission with an `Aces: ` objective gets no other squadrons, neither by threat nor by chance. In multiplayer only the host calls them. Aces leave
+when fuel or missiles run out, 15 minutes at the latest, so a mission shouldn't count on every one being shot down.
+
 ## For other mods
 
 `Encounters.DebugSpawnNow` with a new `SquadronDef` that has only `Tier` set calls a random squadron of that tier.

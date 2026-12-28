@@ -28,6 +28,7 @@ def check(story, mission):
     messages = {item["Message"] for item in mission["outcomes"] if item["Type"] == "ShowMessage"}
     warnings = set(re.findall(r'Say\(___target, \$"([^"{]+)', DUEL)) if "Stonehenge (duel)" in json.dumps(mission) else set()
     units = {item["UniqueName"] for key in ("aircraft", "ships", "vehicles", "buildings") for item in mission[key]}
+    objectives = {item["UniqueName"] for item in mission["objectives"]}
     raised = {flag for t in story["triggers"] for flag in t.get("set", []) if flag[0] != "!"}
     asked = {flag.lstrip("!") for t in story["triggers"] for flag in t.get("if", [])}
     errors += [f"nothing puts up the flag {flag}" for flag in sorted(asked - raised)]
@@ -37,7 +38,9 @@ def check(story, mission):
         when = t.get("when", {})
         if t["on"] == "message" and "text" not in when:
             errors.append("a trigger answers every message")
-        if "text" in when and when["text"] not in messages and not (
+        if t["on"] in ("objective started", "objective done") and when.get("text") not in objectives:
+            errors.append(f"the mission has no objective {when.get('text')}")
+        if t["on"] == "message" and "text" in when and when["text"] not in messages and not (
                 when["text"].endswith("*") and when["text"][:-1].strip() in {w.strip() for w in warnings} | {
                     w[:len(when["text"]) - 1].strip() for w in warnings}):
             errors.append(f"the mission has no message {when['text']}")

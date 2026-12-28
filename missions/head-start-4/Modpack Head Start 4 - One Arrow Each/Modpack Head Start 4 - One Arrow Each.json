@@ -1,0 +1,965 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Terrain1"
+ },
+ "missionSettings": {
+  "description": "Head Start, part 4 of 4. A moonlit night over the Heartland. Archer hunts one target a night, and tonight it's you.\u000b\u000bTake off from North Boscali and fly to the clearing. Your wingmen are far away and you are alone. From there you have two quiet minutes: climb, run or hide in the valleys, but choose your ground.\u000b\u000bThen five of them come: Rowan Hale in the FR-88 Peregrine, with four FR-80 Huntsman. Bring Hale down, or last until Archer breaks off the hunt.\u000b\u000bIf you are shot down three times, the mission is lost. Archer keeps a peg on the wall for every coat. Going home for missiles is allowed. Shooting them down brings rank, and there is one ADF-01 at rank 7.",
+  "allowEventContent": false,
+  "Tags": [],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 5,
+  "rankMultiplier": 2.5,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 10000.0,
+  "strategicEscalationThreshold": 10000.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": -18550.0,
+     "y": 170.0,
+     "z": 32192.7
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.939693,
+     "z": 0.0,
+     "w": 0.34202
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 23.0,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.15,
+  "cloudAltitude": 3500.0,
+  "windSpeed": 2.0,
+  "windTurbulence": 0.0,
+  "windHeading": 320.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [],
+ "vehicles": [],
+ "ships": [],
+ "buildings": [],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": true,
+   "supplies": [
+    {
+     "UnitType": "F15EX_MTD",
+     "Count": 4
+    },
+    {
+     "UnitType": "Multirole1",
+     "Count": 4
+    },
+    {
+     "UnitType": "Su35S",
+     "Count": 4
+    },
+    {
+     "UnitType": "Su57_Felon",
+     "Count": 4
+    },
+    {
+     "UnitType": "J20_NativeMinimum",
+     "Count": 4
+    },
+    {
+     "UnitType": "ASFX_ShindenII",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_F22E_StrikeRaptor",
+     "Count": 4
+    },
+    {
+     "UnitType": "AC7_YF23_BlackWidowII",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_Interceptor1",
+     "Count": 4
+    },
+    {
+     "UnitType": "ADF01_FALKEN",
+     "Count": 1
+    }
+   ],
+   "startingBalance": 1000.0,
+   "playerJoinAllowance": 100.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 4.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 2.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [
+     "COIN",
+     "trainer",
+     "VTOLTrainer1",
+     "AttackHelo1",
+     "UtilityHelo1",
+     "QuadVTOL1",
+     "CAS1",
+     "EW1",
+     "Fighter1",
+     "SmallFighter1",
+     "FastBomber1",
+     "Darkreach",
+     "CargoJet1",
+     "UCAV1",
+     "Aryx_F16M_KingViper",
+     "Aryx_LightFighter1",
+     "Aryx_CargoPlane1",
+     "Aryx_PropAttacker1",
+     "Aryx_LightHelicopter1",
+     "P_MiniDrone1",
+     "P_Trisurface1",
+     "A55BEvictor_Local",
+     "SuperBuccaneerS1A_Local",
+     "NukeOps_Huntsmen",
+     "SAH24_WildVepr",
+     "1509_palafighter1",
+     "kestrel",
+     "PALA_KR44_Revenant",
+     "Eroge_J36_Yulong",
+     "JF17_Thunder",
+     "F35A_Vector2080",
+     "baanish_centurion",
+     "baanish_praetor",
+     "AH16N_LittleOwl",
+     "PB22Trident",
+     "OH58D_Kiowa",
+     "E9_Blackout",
+     "P5_Mako",
+     "YAL1",
+     "CFA44_Nosferatu",
+     "X02S_StrikeWyvern",
+     "XFA27_Scarface",
+     "XFA33B_Fenrir",
+     "ADFX02_Morgan",
+     "ADA01B_Adler",
+     "ADF11F_Raven",
+     "EA36_AC8",
+     "C31F_Transport",
+     "B1B_Lancer",
+     "F15C_Eagle",
+     "F15E_StrikeEagle",
+     "F16XL",
+     "MiG31B",
+     "RafaleM_AC8",
+     "Su33_FlankerD",
+     "qs46",
+     "A10E_Thunderbolt",
+     "AH31_Kukri",
+     "JP_FS20_CTOL",
+     "JP_FS20_E",
+     "JP_EF20_G",
+     "JP_KR67_B",
+     "JP_KRB67_A",
+     "JP_KR67_X2",
+     "JP_KC75",
+     "JP_AC75",
+     "jp_superheavy_ground_test",
+     "jp_bg280_bomber",
+     "BlueThunder",
+     "ka50_blackshark",
+     "MiG21K",
+     "Su25_Frogfoot",
+     "mig29_Fulcrum",
+     "mig29smt_Fulcrum",
+     "Su34_Fullback",
+     "P220Primrose",
+     "HeavyLiftTandem1",
+     "ms17poacher",
+     "B52J",
+     "UT_Angler",
+     "UT_Skua",
+     "F4E_Phantom",
+     "JP_FQ20_AN",
+     "UFO",
+     "ADF11F_WeaponUAV",
+     "PWMK1",
+     "LVT_Leviathan",
+     "LVT_Borei",
+     "LVT_Ohio",
+     "LVT_Columbia",
+     "LVT_Belgorod",
+     "BS_RH68Sparrowhawk",
+     "SAH10A_Adder",
+     "SolFaith_TankHelo1",
+     "Behemoth_BigVepr",
+     "BS_FS9BLawin",
+     "BS_KR37Rosomakha",
+     "BS_UC48Bustard",
+     "JP_B75",
+     "MY_FR88_Peregrine",
+     "BS_Nightjar"
+    ],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": -18550.0,
+      "y": 170.0,
+      "z": 32192.7
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.939693,
+      "z": 0.0,
+      "w": 0.34202
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": true,
+   "supplies": [],
+   "startingBalance": 999999.0,
+   "playerJoinAllowance": 99999.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": -18550.0,
+      "y": 170.0,
+      "z": 32192.7
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.939693,
+      "z": 0.0,
+      "w": 0.34202
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "North Boscali Airbase",
+   "DisplayName": "North Boscali Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1561.0,
+   "Center": {
+    "x": -18632.0,
+    "y": 138.8,
+    "z": 32049.0
+   },
+   "SelectionPosition": {
+    "x": -18550.0,
+    "y": 137.1,
+    "z": 32192.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Maris Airport",
+   "DisplayName": "Maris Airport",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1473.0,
+   "Center": {
+    "x": 13042.0,
+    "y": 135.4,
+    "z": 19565.0
+   },
+   "SelectionPosition": {
+    "x": 12651.2,
+    "y": 136.3,
+    "z": 19059.4
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "K92 Highway Strip",
+   "DisplayName": "K92 Highway Strip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 746.0,
+   "Center": {
+    "x": 18756.0,
+    "y": 136.2,
+    "z": 12406.0
+   },
+   "SelectionPosition": {
+    "x": 18943.9,
+    "y": 132.8,
+    "z": 12575.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Dustbowl Highway Strip",
+   "DisplayName": "Dustbowl Highway Strip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 746.0,
+   "Center": {
+    "x": 13326.0,
+    "y": 146.1,
+    "z": -7450.0
+   },
+   "SelectionPosition": {
+    "x": 13351.4,
+    "y": 145.9,
+    "z": -7709.1
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Sandrift Airbase",
+   "DisplayName": "Sandrift Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 975.0,
+   "Center": {
+    "x": 27807.9,
+    "y": 135.4,
+    "z": -18907.2
+   },
+   "SelectionPosition": {
+    "x": 27574.7,
+    "y": 135.4,
+    "z": -19348.6
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "Agrapol Airbase",
+   "DisplayName": "Agrapol Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1463.0,
+   "Center": {
+    "x": -1178.0,
+    "y": 140.0,
+    "z": -26941.0
+   },
+   "SelectionPosition": {
+    "x": -1300.6,
+    "y": 141.5,
+    "z": -26787.9
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Vigil Cay Naval Airbase",
+   "DisplayName": "Vigil Cay Naval Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1332.0,
+   "Center": {
+    "x": -33994.5,
+    "y": 18.4,
+    "z": -12111.0
+   },
+   "SelectionPosition": {
+    "x": -34213.6,
+    "y": 20.0,
+    "z": -12459.1
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "South Boscali General Aviation",
+   "DisplayName": "South Boscali General Aviation",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 900.0,
+   "Center": {
+    "x": -9895.2,
+    "y": 136.6,
+    "z": -6309.6
+   },
+   "SelectionPosition": {
+    "x": -10265.0,
+    "y": 136.4,
+    "z": -6532.1
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 18.0
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Clearing",
+   "Faction": "Boscali",
+   "DisplayName": "CLEARING",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": -6000.0,
+      "y": 3500.0,
+      "z": 12000.0
+     },
+     "Range": 1500.0
+    }
+   ]
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Clearing trigger",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End clearing",
+    "Say head start",
+    "Start head start"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": -6000.0,
+      "y": 3500.0,
+      "z": 12000.0
+     },
+     "Range": 7000.0
+    }
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Head start",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say aces",
+    "Call aces"
+   ],
+   "seconds": 120.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Archer 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Archer 3",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Archer 4",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Archer 5",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Aces left: Archer 5",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Start help"
+   ],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Help delay",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End help",
+    "Call help"
+   ],
+   "seconds": 270.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Aces left: Archer 3",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End help",
+    "Call help"
+   ],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Allied aces: Lamplighters",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say help"
+   ],
+   "seconds": 1800.0
+  },
+  {
+   "Type": "CrashAircraft",
+   "UniqueName": "Coats",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End hunt",
+    "Say lost",
+    "Third coat"
+   ],
+   "livesPerPlayer": 1,
+   "extraLives": 2,
+   "includeDestroy": true,
+   "includeEject": false
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Peg",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Primeva wins"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Archer 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Hale",
+    "Not broken off",
+    "Count Hale"
+   ],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "CompleteOtherObjective",
+   "UniqueName": "Hale is down",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say won",
+    "Boscali wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetObjectives": [
+    "Ace down: Archer 1",
+    "Aces: Archer"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Aces: Archer",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End lives",
+    "Start breaking off"
+   ],
+   "seconds": 1800.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Broke off",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say broke off",
+    "Boscali wins"
+   ],
+   "seconds": 6.0
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "Clearing",
+    "Clearing trigger"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "Archer knows how you fly, and they know where you sleep. We won't wait for them on the ground.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Fly to the clearing, south-east of the base. The Sabers are three hundred kilometres away.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End clearing",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Clearing"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say head start",
+   "Message": "A voice on the open channel: you have two minutes. Use them.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start head start",
+   "objectivesToStart": [
+    "Head start",
+    "Coats"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say aces",
+   "Message": "Here they come! One Peregrine and four Huntsmen. That's Archer.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Call aces",
+   "objectivesToStart": [
+    "Ace down: Archer 1",
+    "Ace down: Archer 2",
+    "Ace down: Archer 3",
+    "Ace down: Archer 4",
+    "Ace down: Archer 5",
+    "Aces left: Archer 5",
+    "Aces: Archer"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start help",
+   "objectivesToStart": [
+    "Help delay",
+    "Aces left: Archer 3"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End help",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Help delay",
+    "Aces left: Archer 3"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Call help",
+   "objectivesToStart": [
+    "Allied aces: Lamplighters"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say help",
+   "Message": "Smoke in the north! It's the Lamplighters, and they're on your side!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End hunt",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Head start",
+    "Aces: Archer",
+    "Ace down: Archer 1",
+    "Aces left: Archer 5",
+    "Help delay",
+    "Aces left: Archer 3",
+    "Allied aces: Lamplighters",
+    "Broke off",
+    "Hale is down"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say lost",
+   "Message": "That was the third time. Archer has your coat, and the peg to go with it.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Third coat",
+   "objectivesToStart": [
+    "Peg"
+   ]
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 16.0
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Hale",
+   "Message": "The Peregrine is down! Rowan Hale is down!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Not broken off",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Broke off"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Hale",
+   "objectivesToStart": [
+    "Hale is down"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say won",
+   "Message": "Nobody has ever brought Archer's leader home on foot. Come back, pilot. The night is yours.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End lives",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Coats",
+    "Help delay",
+    "Aces left: Archer 3",
+    "Allied aces: Lamplighters"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start breaking off",
+   "objectivesToStart": [
+    "Broke off"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say broke off",
+   "Message": "They're turning away. Archer has broken off the hunt, and you're still flying. Come home.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 34.0
+  }
+ ]
+}

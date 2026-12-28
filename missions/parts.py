@@ -258,6 +258,9 @@ def mission(terrain, description, view, factions, airbases, environment, setting
     } | lists | {"factions": factions, "airbases": airbases} | units
 
 
+NEVER = 86400  # seconds, for something that only a plugin can bring about
+
+
 class Story:
     """Collects the flights, objectives and outcomes of a scripted mission. "done" is always a list of outcomes."""
 
@@ -354,6 +357,38 @@ class Story:
         self.objectives.append(objective("CompleteOtherObjective", name, outcomes=done,
                                          completeOrder="CompleteSome" if share else "CompleteAll",
                                          completeSomePercent=share or 0.5, targetObjectives=list(targets)))
+
+
+    # The ace squadrons of the plugin Ace Tiers. Its README, "For missions", explains the names, by which it finds these.
+
+    def aces(self, squadron, done):
+        """Calls a named squadron against the player's side. Done when it is beaten or has left. Without the plugin the
+        time runs out instead, so the mission still gets to its end."""
+        self.wait(f"Aces: {squadron}", 1800, done)
+
+    def allied_aces(self, squadron, done):
+        """Calls a named squadron to help against the one that is up. Done as soon as it is on its way."""
+        self.wait(f"Allied aces: {squadron}", 1800, done)
+
+    def ace_down(self, callsign, done):
+        """Done when this pilot is shot down, and never if they leave."""
+        self.wait(f"Ace down: {callsign}", NEVER, done)
+
+    def aces_left(self, squadron, left, done):
+        """Done when no more than so many of the squadron haven't been shot down."""
+        self.wait(f"Aces left: {squadron} {left}", NEVER, done)
+
+    def crashes(self, name, title, lives, done):
+        """Losing so many aircraft. Every further player brings one more life. Bailing out counts when the aircraft hits
+        the ground, not twice."""
+        self.objectives.append(objective("CrashAircraft", name, title, not title, done, livesPerPlayer=1,
+                                         extraLives=lives - 1, includeDestroy=True, includeEject=False))
+
+    def join(self, name, title, units, done):
+        """Shows friendly units on the HUD until a player has flown past one of them."""
+        self.objectives.append(objective("ReachUnits", name, title, False, done, completeOrder="CompleteAny",
+                                         completeSomePercent=0.5,
+                                         targets=[{"TargetUnit": unit_name, "Range": 1500.0} for unit_name in units]))
 
 
 def write(folder, mission):

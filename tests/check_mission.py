@@ -8,6 +8,8 @@ from pathlib import Path
 
 MISSIONS = Path(__file__).resolve().parent.parent / "missions"
 LARGEST_RING = 1500
+SQUADRONS = {squadron["squadron"]: [pilot["callsign"] for pilot in squadron["members"]] for squadron in (
+    json.loads(path.read_text("utf-8")) for path in MISSIONS.parent.glob("src/ace-tiers/squadrons/*/squadron.json"))}
 sys.path.insert(0, str(MISSIONS))
 import parts  # noqa: E402
 
@@ -45,10 +47,12 @@ def check_any(module, mission):
         resolve(item["UniqueName"], "outcome", item["Outcomes"])
         resolve(item["UniqueName"], "unit", item.get("targetUnits", []))
         resolve(item["UniqueName"], "objective", item.get("targetObjectives", []))
+        resolve(item["UniqueName"], "unit", [target["TargetUnit"] for target in item.get("targets", [])])
         resolve(item["UniqueName"], "airbase", item.get("targetAirbases", []))
         ranges = [point["Range"] for point in item.get("waypoints", [])]
         if ranges and not item["Hidden"] and max(ranges) > LARGEST_RING:
             errors.append(f"{item['UniqueName']}: a marker this wide draws a huge ring on the HUD")
+    errors += check_asks(mission)
     scripted = module.OUT.name != "Modpack Ignus War"  # there the game itself launches both sides' aircraft
     if scripted and any(faction["AIAircraftLimit"] for faction in mission["factions"]):
         errors.append("AIAircraftLimit must be 0 on both sides, or aircraft take off that the script doesn't know of")
@@ -58,6 +62,25 @@ def check_any(module, mission):
     return errors, {name for item in mission["outcomes"] for name in item.get("UnitsToSpawn", [])}, known["unit"]
 
 
+def check_asks(mission):
+    """The names by which a mission calls ace squadrons must be ones that the plugin Ace Tiers knows."""
+    errors = []
+    for item in mission["objectives"]:
+        name = item["UniqueName"]
+        if not name.startswith(ACE_ASKS):
+            continue
+        kind, who = name.split(": ", 1)
+        squadron = who.rsplit(" ", 1)[0] if kind == "Aces left" else who
+        known = {pilot for crew in SQUADRONS.values() for pilot in crew} if kind == "Ace down" else SQUADRONS
+        if squadron not in known:
+            errors.append(f"{name}: Ace Tiers has nobody of that name")
+        if item["Type"] != "WaitSeconds" or not item["Hidden"] or item["Faction"] != "Boscali":
+            errors.append(f"{name}: must be a hidden wait of the player's side")
+        if kind == "Aces left" and int(who.rsplit(" ", 1)[1]) > len(SQUADRONS.get(squadron, ())):
+            errors.append(f"{name}: there aren't that many")
+    return errors
+
+
 def check_range(mission, spawned, units):
     always = units - spawned
     if always != {name for name in units if name.startswith("TR_home_")}:
@@ -65,11 +88,18 @@ def check_range(mission, spawned, units):
     return []
 
 
-def play(mission, kills, seconds=7200, finds=lambda name, age: True, delivers=()):
+ACE_ASKS = ("Aces: ", "Allied aces: ", "Ace down: ", "Aces left: ")  # objectives that the plugin Ace Tiers completes
+
+
+def play(mission, kills, seconds=7200, finds=lambda name, age: True, delivers=(), falls=(),
+         aces=None, crashed=None, hears=lambda name, now: None):
     """Runs the mission's objectives by the game's rules, a second at a time. kills(name, age) says whether a unit has
     been destroyed and finds(name, age) whether the player's side has found it, age being the seconds since it
     appeared; the player reaches every waypoint after two minutes. delivers lists cargo drops: the airbase and the second at which
-    it falls to the player's side, if nobody holds it.
+    it falls to the player's side, if nobody holds it. falls lists airbases taken by force: airbase, second, side.
+    aces gives, for objectives that ask the plugin Ace Tiers for something, the seconds after which it completes them; the
+    others wait for their own time, as without the plugin. crashed is the second at which the player has lost one aircraft
+    too many. hears is told every message that is shown, with its second.
     Returns the side that wins, or None, and the most aircraft that were in the air together."""
     objectives = {item["UniqueName"]: item for item in mission["objectives"]}
     outcomes = {item["UniqueName"]: item for item in mission["outcomes"]}
@@ -97,6 +127,9 @@ def play(mission, kills, seconds=7200, finds=lambda name, age: True, delivers=()
                 holder[name] = there.pop()
             if (name, now) in delivers and base["Capturable"] and holder[name] == parts.NEUTRAL:
                 holder[name] = "Boscali"
+        for name, when, side in falls:
+            if when == now:
+                holder[name] = side
 
     def finish(name, now):
         if status[name] == "complete":
@@ -113,15 +146,19 @@ def play(mission, kills, seconds=7200, finds=lambda name, age: True, delivers=()
             elif outcome["Type"] == "SpawnUnit":
                 for unit in outcome["UnitsToSpawn"]:
                     born.setdefault(unit, now)
+            elif outcome["Type"] == "ShowMessage":
+                hears(outcome["UniqueName"], now)
             elif outcome["Type"] == "EndGame":
                 winner.append(objectives[name]["Faction"])
 
     def done(item, now):
         kind, age = item["Type"], now - started[item["UniqueName"]]
         if kind == "WaitSeconds":
-            return age > item["seconds"]
-        if kind == "ReachWaypoints":
+            return age > (aces or {}).get(item["UniqueName"], item["seconds"])
+        if kind in ("ReachWaypoints", "ReachUnits"):
             return age >= 120
+        if kind == "CrashAircraft":
+            return crashed is not None and now >= crashed
         if kind == "None":
             return True
         if kind == "CaptureAirbase":
@@ -350,6 +387,161 @@ def check_airlift(mission, spawned, units):
     return errors
 
 
+def check_countdown(mission, spawned, units):
+    """An RTS scenario: it ends within 82 minutes at the latest, and always by one of its own four ends."""
+    build = load(MISSIONS / "countdown" / "build.py")
+    rocket, columns = build.ROCKET, {name for name in units if name.startswith("Column ")}
+    errors = []
+
+    def case(what, expected, latest, kills=lambda name, age: False, falls=()):
+        winner, _ = play(mission, kills, seconds=60 * latest, falls=falls)
+        if winner != expected:
+            errors.append(f"when {what}, {winner} wins within {latest} minutes instead of {expected}")
+
+    def down(after):
+        return lambda name, age: name == rocket and age > 60 * after
+
+    fallen = [(build.STRIP, 1800, "Boscali")]
+    case("nobody does anything", "Primeva", 82)
+    case("nobody does anything", None, 80)  # and not a minute too early
+    case("the rocket is destroyed in the last minute", "Boscali", 82, down(29))
+    case("the rocket is destroyed too late", "Primeva", 82, down(31))
+    case("K92 falls early", "Primeva", 61, falls=fallen)
+    case("K92 falls early", None, 60, falls=fallen)
+    case("K92 falls early and the rocket is destroyed", "Boscali", 45, down(10), fallen)
+    case("K92 falls after the rocket was found", "Primeva", 82, falls=[(build.STRIP, 3600, "Boscali")])
+    case("Maris falls", "Boscali", 31, falls=[(build.ENEMY_HOME, 1800, "Boscali")])
+    case("Agrapol falls", "Primeva", 31, falls=[(build.HOME, 1800, "Primeva")])
+    case("both columns are beaten at once", "Primeva", 82, lambda name, age: name in columns)
+
+    later = {name for name in units if name.startswith(("Column Centre", "Column West", "Site ")) or name == rocket}
+    if spawned != later:
+        errors.append("the two attacks and the rocket's site, and nothing else, must come later")
+    tags = [tag["Tag"] for tag in mission["missionSettings"]["Tags"]]
+    held = {base["UniqueName"]: base["faction"] for base in mission["airbases"]}
+    if [held.get(tag.removeprefix("GC Home ")) for tag in tags if tag.startswith("GC Home ")] != ["Boscali", "Primeva"]:
+        errors.append("each side needs one home that it holds from the start")
+    if "Theater Command" not in tags or "GC Objectives Win" in tags:
+        errors.append("the rules of Theater Command must be on, and the loss of a home base must count")
+    goals = {point["objective"] for item in mission["vehicles"] for point in item["waypoints"]} - {"Unit Spawn"}
+    if not goals <= {item["UniqueName"] for item in mission["objectives"]}:
+        errors.append("a column waits for an objective that isn't there")
+    return errors
+
+
+def check_aces(mission, cases, most_aircraft):
+    """cases: description -> (kills for play(), aces for play(), the side that must win, crashed for play() if any).
+    The aces themselves aren't in the mission, so they aren't counted."""
+    errors = []
+    for case, (kills, aces, expected, *crashed) in cases.items():
+        winner, most = play(mission, kills, aces=aces, crashed=crashed[0] if crashed else None)
+        if winner != expected:
+            errors.append(f"when {case}, {winner} wins instead of {expected}")
+        if most > most_aircraft:
+            errors.append(f"when {case}, {most} aircraft are up at once, more than {most_aircraft}")
+    return errors
+
+
+def nobody(name, age):
+    return False
+
+
+def check_smoke(mission, spawned, units):
+    ferries = {item["UniqueName"] for item in mission["aircraft"] if item["UniqueName"].startswith("Ferry")}
+    patrol = {item["UniqueName"] for item in mission["aircraft"] if item["faction"] == "Primeva"}
+    beaten, driven_off = {"Aces: Lamplighters": 300, "Ace down: Lamp 1": 200}, {"Aces: Lamplighters": 890}
+    errors = check_aces(mission, {
+        "you beat everybody": (lambda name, age: name in patrol and age > 60, beaten, "Boscali"),
+        "the aces are gone at once": (lambda name, age: name in patrol, {"Aces: Lamplighters": 5}, "Boscali"),
+        "nobody shoots anything": (nobody, driven_off, "Boscali"),
+        "the plugin is missing": (nobody, {}, "Boscali"),
+        "two transports are lost": (lambda name, age: name in ferries - {"Ferry 2"} and age > 90, driven_off, "Boscali"),
+        "all transports are lost": (lambda name, age: name in ferries and age > 200, driven_off, "Primeva"),
+        "they have landed": (lambda name, age: name in ferries and age > 296, driven_off, "Boscali"),
+    }, 7)
+    # The game counts an aircraft that has landed as gone, so the way must be longer than the time they are at risk.
+    home = next(item["Center"] for item in mission["airbases"] if item["faction"] == "Boscali")
+    limit = next(item["seconds"] for item in mission["objectives"] if item["UniqueName"] == "Home free")
+    for item in mission["aircraft"]:
+        way = math.dist([item["globalPosition"][axis] for axis in "xz"], [home[axis] for axis in "xz"])
+        if item["UniqueName"] in ferries and way / FASTEST_C75 < limit + 10:
+            errors.append(f"{item['UniqueName']} could land while the mission still counts losses")
+    return errors
+
+
+FASTEST_C75 = 264  # metres a second
+
+
+def check_breakfast(mission, spawned, units):
+    gulls = {item["UniqueName"] for item in mission["aircraft"] if item["faction"] == "Primeva"}
+    beaten, driven_off = {"Aces: Harbour Watch": 600, "Aces left: Harbour Watch 4": 300}, {"Aces: Harbour Watch": 890}
+    errors = check_aces(mission, {
+        "you beat everybody": (lambda name, age: name in gulls and age > 120, beaten, "Boscali"),
+        "the strikes are shot down at once": (lambda name, age: name in gulls, beaten, "Boscali"),
+        "the aces are gone before the strikes": (lambda name, age: name in gulls and age > 300, {"Aces: Harbour Watch": 60}, "Boscali"),
+        "nobody shoots anything": (nobody, driven_off, "Boscali"),
+        "the plugin is missing": (nobody, {}, "Boscali"),
+        "Resolute sinks": (lambda name, age: name == "BDFS Resolute" and age > 700, driven_off, "Primeva"),
+    }, 10)
+    if units - spawned != {item["UniqueName"] for item in mission["ships"]}:
+        errors.append("the carrier group, and nothing else, must be there from the start")
+    return errors
+
+
+def check_hold(mission, spawned, units):
+    posts = [item["UniqueName"] for item in mission["buildings"]]
+    batteries = {item["UniqueName"] for item in mission["vehicles"]}
+    beaten = {"Aces: Switchboard": 300, "Ace down: Switchboard": 200}
+    slow = {post: 300 + 500 * number for number, post in enumerate(posts)}
+    errors = check_aces(mission, {
+        "you take the stations one by one": (lambda name, age: name in slow and age > slow[name], beaten, "Boscali"),
+        "you take them all at once": (lambda name, age: name in slow and age > 600, beaten, "Boscali"),
+        "Switchboard outlasts the stations": (lambda name, age: name in slow and age > 600, {"Aces: Switchboard": 890}, "Boscali"),
+        "the plugin is missing": (lambda name, age: name in slow and age > slow[name], {}, "Boscali"),
+        "one station is left": (lambda name, age: name in posts[:2] and age > 600, beaten, "Primeva"),
+        "you only destroy the batteries": (lambda name, age: name in batteries, beaten, "Primeva"),
+        "nobody shoots anything": (nobody, beaten, "Primeva"),
+    }, 4)
+    if units - spawned != batteries | set(posts) or len(posts) != 3:
+        errors.append("the three stations and their batteries, and nothing else, must be there from the start")
+    return errors
+
+
+def check_arrow(mission, spawned, units):
+    up = {"Aces left: Archer 5": 30}
+    hale, broke_off = up | {"Aces: Archer": 700, "Ace down: Archer 1": 700}, up | {"Aces: Archer": 890}
+    cases = {
+        "you bring them all down": (nobody, hale, "Boscali"),
+        "Hale goes down first": (nobody, hale | {"Ace down: Archer 1": 100}, "Boscali"),
+        "Hale counts a moment late": (nobody, hale | {"Ace down: Archer 1": 702}, "Boscali"),
+        "Archer breaks off": (nobody, broke_off, "Boscali"),
+        "the plugin is missing": (nobody, {}, "Boscali"),
+        "you are shot down three times": (nobody, broke_off, "Primeva", 600),
+        "you lose your last life in the head start": (nobody, broke_off, "Primeva", 180),
+    }
+    errors = check_aces(mission, cases, 0)
+    said = lambda aces: {name for name, _ in spoken(mission, aces)}
+    if "Say broke off" in said(hale) or "Say won" not in said(hale):
+        errors.append("the ending with Hale shot down is the wrong one")
+    if "Say won" in said(broke_off) or "Say broke off" not in said(broke_off):
+        errors.append("the ending with Archer breaking off is the wrong one")
+    for name, now in spoken(mission, broke_off | {"Allied aces: Lamplighters": 5}):
+        if name == "Say help" and now > 1200:
+            errors.append("help comes too late")
+    if "Say help" not in said(broke_off | {"Allied aces: Lamplighters": 5}):
+        errors.append("the Lamplighters never come")
+    if units:
+        errors.append("nobody but the two ace squadrons may fly here")
+    return errors
+
+
+def spoken(mission, aces):
+    """The messages that play() shows, with their second."""
+    heard = []
+    play(mission, nobody, aces=aces, hears=lambda name, now: heard.append((name, now)))
+    return heard
+
+
 def check_limits(mission):
     """A story mission starts with a short list of aircraft, little money and no nuclear weapons."""
     errors, settings = [], mission["missionSettings"]
@@ -391,7 +583,10 @@ def check_pictures(folder, mission):
 CHECKS = {"test-range": check_range, "bomber-intercept": check_intercept, "iron-curtain": check_curtain,
           "low-and-slow": check_slow, "fleet-duel": check_fleet,
           "superweapon": check_superweapon, "fleet-strike": check_strike,
-          "ignus-war": check_war, "sub-hunt": check_hunt, "airlift": check_airlift}
+          "ignus-war": check_war, "sub-hunt": check_hunt, "airlift": check_airlift,
+          "countdown": check_countdown,
+          "head-start-1": check_smoke, "head-start-2": check_breakfast, "head-start-3": check_hold,
+          "head-start-4": check_arrow}
 
 
 def check_with_packs(script):
@@ -416,7 +611,7 @@ def main():
         errors, spawned, units = check_any(module, mission)
         errors += CHECKS[script.parent.name](mission, spawned, units)
         errors += check_pictures(module.OUT, mission)
-        if script.parent.name != "test-range":
+        if script.parent.name not in ("test-range", "countdown"):  # in the RTS mode, research decides what there is
             errors += check_limits(mission)
         if len(parts.PACKS_IN) < len(parts.PACKS):
             errors += check_with_packs(script)

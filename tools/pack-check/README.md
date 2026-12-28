@@ -40,7 +40,7 @@ It needs Python 3.11, and the .NET SDK for `--plugins`. It ends with 1 if there 
 | N3 | A nuclear weapon whose name doesn't show its yield; in a session, not the yield that the game uses |
 | W1 | A station that nothing fits on; an aircraft that newly goes without some of the game's weapons |
 | W2 | Weapons for bombers and superplanes on smaller aircraft |
-| W3, W4 | Not one to six ready-made loadouts, empty ones, ones that don't do what their name says; "Stealth" that isn't first |
+| W3, W4 | Not one to six ready-made loadouts (none is fine until the game has listed the aircraft), empty ones, ones that don't do what their name says; "Stealth" that isn't first |
 | A1 | A unit without an entry in the guide or a rule for the computer; a plugin's `UnitTables.cs` that doesn't match `units/` |
 | F1 | A hotkey that isn't in `keys.toml`, two mods on one key, a mod on a key of the game, windows of a mod's own |
 | S1 | Other fonts in our plugins |

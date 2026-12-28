@@ -58,6 +58,12 @@ why = "All of them were in the match of Dec 27, and none was seen to fail there.
 
 [[exception]]
 rule = "Clash"
+about = "Hangar.SpawnAircraft"
+facts = "ADFX-02 Morgan, ASF-X Shinden II, B-52J Systems, CFA-44 Nosferatu, Dassault Rafale M, EA-36, Su-33M Flanker-D, Submarine Pack, Sukhoi Su-57 Felon, Tank Pack, X-02S Strike Wyvern, XFA-27 Scarface"
+why = "Each of the others only acts on its own aircraft, and Tank Pack only on its drone truck, which launches none of those. Read in the code, not seen in the game yet."
+
+[[exception]]
+rule = "Clash"
 about = "IRSeeker.IRSeeker_OnTargetFlare"
 facts = "AH-16N Little Owl • Flight deck, Vanilla Weapons"
 why = "All of them were in the match of Dec 27, and none was seen to fail there."

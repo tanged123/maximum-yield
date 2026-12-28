@@ -36,6 +36,7 @@ namespace AceTiers
                     at => GUI.DrawTexture(at, emblem, ScaleMode.ScaleToFit, true));
             }
             Line(name.ToUpperInvariant(), NameSize, NameY, room, colour, age - Stagger, fade);
+            if (string.IsNullOrEmpty(first)) (first, second) = (second, null); // a squadron without a tagline
             Line(first, LineSize, FirstY, room, colour, age - 2f * Stagger, fade);
             Line(second, LineSize, SecondY, room, colour, age - 3f * Stagger, fade);
         }

@@ -2,24 +2,17 @@
   "beat": 1.925,
   "firstBeat": 0.12,
   "shots": [
-    { "beats": 2, "pace": 1.3, "pilot": "Leviathan One", "stays": true, "from": [0.12, -0.36, 2.6], "look": [0, 0, 0], "view": [32, 60] },
-    { "beats": 1, "pace": 1.6, "pilot": "Remora One", "from": [-1.0, 0.16, -0.7], "to": [-0.85, 0.12, -0.8], "look": [0.6, -0.02, 0.3], "view": [48, 46], "tilt": [-4, 0] },
-    { "beats": 1, "pace": 1.5, "pilot": "Siren One", "from": [-0.55, 0.12, 0.9], "to": [-0.4, 0.1, 0.92], "look": [0, -0.06, 0.12], "view": [42, 40], "tilt": [6, 3], "name": true },
-    { "beats": 2, "pace": 1.2, "pilot": "Leviathan One", "from": [0.3, 0.02, 0.72], "to": [0.16, 0.05, 0.68], "look": [0.02, -0.02, 0.36], "view": [44, 40], "name": true },
-    { "beats": 2, "pace": 1.7, "pilot": "Leviathan One", "from": [-0.42, -0.1, 0.9], "to": [-0.55, -0.12, 1.15], "look": [-0.14, -0.13, 0.0], "view": [46, 44] }
+    { "beats": 2, "pace": 1.4, "from": [0.18, 0.05, 1.5], "to": [0.12, 0.07, 1.72], "look": [0, -0.1, 0], "view": [29, 30] },
+    { "beats": 2, "pace": 1.3, "pilot": "Leviathan One", "from": [0.62, 0.2, 0.95], "to": [0.5, 0.16, 0.8], "look": [0, -0.12, 0.15], "view": [40, 38], "name": true },
+    { "beats": 4, "pace": 1.8, "from": [0.35, 0.12, 1.45], "to": [0.1, 0.2, 1.75], "look": [0, -0.24, 0], "view": [34, 38] }
   ],
   "moves": [
-    { "at": 1.8, "until": 3.8, "pilots": ["Remora One", "Remora Three"], "rolls": -1 },
-    { "at": 1.8, "until": 3.8, "pilots": ["Remora Two", "Remora Four"], "rolls": 1 },
-    { "at": 2.6, "until": 4.4, "pilots": ["Siren One"], "turn": -40, "climb": 8 },
-    { "at": 2.6, "until": 4.4, "pilots": ["Siren Two"], "turn": 40, "climb": 8 },
-    { "at": 4.4, "until": 6, "pilots": ["Siren One"], "turn": 5 },
-    { "at": 4.4, "until": 6, "pilots": ["Siren Two"], "turn": -5 },
-    { "at": 6, "until": 8, "pilots": ["Leviathan One"], "turn": 25, "climb": 4, "g": 1.5 },
-    { "at": 6, "until": 8, "pilots": ["Remora One", "Remora Three", "Siren One"], "turn": -80, "climb": 35, "g": 7 },
-    { "at": 6, "until": 8, "pilots": ["Remora Two", "Remora Four", "Siren Two"], "turn": 80, "climb": 35, "g": 7 }
+    { "at": 0, "until": 8, "pilots": ["Leviathan One"], "g": 2 },
+    { "at": 0, "until": 5, "pilots": ["Leviathan One", "Remora One", "Remora Two", "Siren One", "Siren Two", "Remora Three", "Remora Four"], "g": 2 },
+    { "at": 5, "until": 8, "pilots": ["Leviathan One"], "g": 2 },
+    { "at": 5, "until": 8, "pilots": ["Remora One", "Remora Two", "Siren One", "Siren Two", "Remora Three", "Remora Four"], "turn": 75, "climb": 22, "g": 7, "outward": true, "delay": 0.35 }
   ],
-  "card": 6,
+  "card": 5.5,
   "radio": [
     { "at": 0.4, "pilot": "Leviathan One", "text": "Leviathan One, steady. Call anything that comes close." }
   ]

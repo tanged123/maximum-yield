@@ -41,11 +41,11 @@ namespace AceTiers
         private static readonly IntroSteady steady = new IntroSteady();
         private static IntroShot standFor;
         private static GlobalPosition stand;
-        // Which way the flight was heading at its first move, and whether the scramjets are lit.
-        private static Vector3? heading;
+        // How the jets fly it, up to which physics step it has seen them, and whether the scramjets are lit.
+        private static IntroFlight flight;
+        private static float seen;
+        private static readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
         private static bool lit;
-        // On which side of the leader each jet was at its first move away from it.
-        private static readonly Dictionary<object, float> sides = new Dictionary<object, float>();
         private static string lastShared;
         private static string subtitle;
         private static float subtitleEnds;
@@ -63,6 +63,7 @@ namespace AceTiers
             harmony.Patch(mod.PlayIntroLine, prefix: Own(nameof(AlreadySpoke)));
             harmony.Patch(mod.Window, postfix: Own(nameof(EntranceTime)));
             harmony.Patch(mod.Fly, prefix: Own(nameof(Steer)));
+            harmony.Patch(mod.Deconflict, prefix: Own(nameof(Together)));
             harmony.Patch(mod.DrawCard, prefix: Own(nameof(Draw)));
         }
 
@@ -85,8 +86,8 @@ namespace AceTiers
                 spoke = false;
                 nextLine = 0;
                 standFor = null;
-                heading = null;
-                sides.Clear();
+                flight = null;
+                seen = -1f;
                 lit = false;
                 steady.Reset();
                 subtitle = null;
@@ -120,7 +121,7 @@ namespace AceTiers
             if (flying.Any(member => mod.IsHelicopter(mod.Jet(member)))) return null;
             bool large = flying.Any(member => mod.Jet(member).maxRadius > LargeJet);
             List<IntroScript> fit = IntroShelf.Read().Where(one => flying.Count >= one.Fewest && flying.Count <= one.Most
-                && !(large && one.Moves.Any(move => move.Rolls != 0f))).ToList();
+                && !(large && one.Moves.Any(move => move.Rolls != 0f || move.Scissors != 0f))).ToList();
             if (fit.Count == 0) return null;
             if (fit.Count > 1) fit.RemoveAll(one => one.Name == lastShared);
             IntroScript chosen = fit[UnityEngine.Random.Range(0, fit.Count)];
@@ -233,29 +234,16 @@ namespace AceTiers
 
         /// <summary>
         /// The mod asks here, for each ace and physics step, whether the intro flies the jet. It steers with the same controls that
-        /// the mod's own entrances use, so the jets fly nothing that they couldn't. Avoiding each other and the ground goes first.
+        /// the mod's own entrances use, and a push keeps the jet in its place, see <see cref="IntroFlight"/>. The ground goes first.
         /// </summary>
         private static bool Steer(Aircraft a, ref bool __result)
         {
             try
             {
-                if (!Ours || script.Moves.Count == 0 || !mod.Playing || a == null || a.rb == null || a.radarAlt < LowestMove) return true;
-                object member = mod.Flying(encounter).FirstOrDefault(one => mod.Jet(one) == a);
-                IntroMove move = member == null ? null : script.MoveOf(mod.Callsign(member), mod.Clock - cut);
-                if (move == null) return true;
-                if (heading == null)
-                {
-                    Vector3 course = mod.Jet(mod.Flying(encounter)[0]).rb.linearVelocity;
-                    course.y = 0f;
-                    if (course.sqrMagnitude < 1f) return true;
-                    heading = course.normalized;
-                }
-                Transform body = a.rb.transform;
-                Vector3 to = move.Course(heading.Value, move.Outward ? SideOf(member, a) : 1f);
-                if (a.radarAlt < LowFlight) to.y = Mathf.Max(to.y, 0f);
-                mod.Turn(a, move.Rolls != 0f
-                    ? body.forward * (-move.Rolls * 2f * Mathf.PI / script.GameTime(move.Start, move.End, mod.GameSpeed))
-                    : IntroMove.Rates(body.forward, body.up, a.rb.linearVelocity, to.normalized, move.G));
+                if (!Moving(a, out string pilot)) return true;
+                if (!flight.Fly(pilot, mod.Clock - cut, a.radarAlt < LowFlight ? 0f : -1f, out Vector3 rates, out Vector3 push)) return true;
+                mod.Turn(a, rates);
+                if (a.LocalSim) Push(a, push);
                 __result = true;
                 return false;
             }
@@ -266,14 +254,51 @@ namespace AceTiers
             }
         }
 
-        /// <summary>1 for a jet to the right of the leader, -1 for one to the left. Those right behind take turns.</summary>
-        private static float SideOf(object member, Aircraft jet)
+        /// <summary>The mod pulls two aces apart that come within 50 m of each other. In a move they are meant to be that close.</summary>
+        private static bool Together(Aircraft a, ref bool __result)
         {
-            if (sides.TryGetValue(member, out float side)) return side;
-            List<object> flying = mod.Flying(encounter);
-            float beside = Vector3.Dot(jet.transform.position - mod.Jet(flying[0]).transform.position, Vector3.Cross(Vector3.up, heading.Value));
-            side = Mathf.Abs(beside) > Size(jet) ? Mathf.Sign(beside) : flying.IndexOf(member) % 2 == 0 ? 1f : -1f;
-            return sides[member] = side;
+            try
+            {
+                if (!Moving(a, out string pilot) || script.MoveOf(pilot, mod.Clock - cut) == null || flight.TooClose(pilot)) return true;
+                __result = false;
+                return false;
+            }
+            catch (Exception ex)
+            {
+                GiveUp(ex);
+                return true;
+            }
+        }
+
+        /// <summary>Whether the intro has moves for this jet's flight now, and knows where everybody is.</summary>
+        private static bool Moving(Aircraft a, out string pilot)
+        {
+            pilot = null;
+            if (!Ours || script.Moves.Count == 0 || !mod.Playing || mod.Clock < cut || a == null || a.rb == null || a.radarAlt < LowestMove) return false;
+            List<object> flying = mod.Flying(encounter).Where(one => mod.Jet(one).rb != null).ToList();
+            object member = flying.FirstOrDefault(one => mod.Jet(one) == a);
+            if (member == null) return false;
+            pilot = mod.Callsign(member);
+            if (flight == null) flight = new IntroFlight(script, mod.GameSpeed);
+            if (seen == UnityEngine.Time.fixedTime) return true;
+            seen = UnityEngine.Time.fixedTime;
+            flight.See(seen, flying.Select(one =>
+            {
+                Aircraft jet = mod.Jet(one);
+                Transform body = jet.rb.transform;
+                return new IntroJet { Pilot = mod.Callsign(one), Position = body.position.ToGlobalPosition().AsVector3(), Velocity = jet.rb.linearVelocity, Forward = body.forward, Up = body.up, Size = Size(jet) };
+            }).ToList());
+            return true;
+        }
+
+        /// <summary>Every piece of the aircraft gets the same, so nothing pulls at its joints.</summary>
+        private static void Push(Aircraft jet, Vector3 push)
+        {
+            bodies.Clear();
+            bodies.Add(jet.rb);
+            foreach (UnitPart part in jet.partLookup)
+                if (part != null && part.rb != null && !part.IsDetached()) bodies.Add(part.rb);
+            foreach (Rigidbody body in bodies) body.AddForce(push, ForceMode.Acceleration);
         }
 
         /// <summary>Asks the FR-88 for its scramjets early enough that the flame is there when the script wants it.</summary>
@@ -371,7 +396,7 @@ namespace AceTiers
         /// <summary>What this uses of NO Aces High, by name because none of it is public. Throws if something is gone.</summary>
         private sealed class Mod
         {
-            internal readonly MethodInfo PlanFor, Start, UpdateCamera, UpdatePrewarm, PlayIntroLine, Window, Fly, DrawCard;
+            internal readonly MethodInfo PlanFor, Start, UpdateCamera, UpdatePrewarm, PlayIntroLine, Window, Fly, Deconflict, DrawCard;
 
             private readonly Type shots;
             private readonly FieldInfo planShots, cutIn, cardAt, cameraEnd, total, currentPlan, primedPlan, prewarm, linePlayed;
@@ -403,6 +428,7 @@ namespace AceTiers
                 PlayIntroLine = Method(director, "PlayIntroLine");
                 Window = Method(Find("Entrances"), "Window");
                 Fly = Method(Find("Entrances"), "Fly");
+                Deconflict = Method(Find("FormationFlying"), "Deconflict");
                 DrawCard = Method(Find("TitleCard"), "OnGUI");
 
                 planShots = Field(introPlan, "Shots");

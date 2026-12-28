@@ -1,6 +1,5 @@
 {
   "squadron": "Leviathan",
-  "title": "The Weight of Heaven",
   "unit": "1st",
   "designation": "Strategic Airlift and Experimental Weapons Group",
   "naming": "experimental",
@@ -68,10 +67,6 @@
       ],
       "personality": "veteran",
       "lines": {
-        "chatterIngressStrike": [
-          "There's a cup rattling somewhere. I'll find it when we're down.",
-          "I want everyone on this channel. Even the quiet ones."
-        ],
         "chatterFightGround": [
           "Keep talking. I can hear you over the engines.",
           {
@@ -79,14 +74,6 @@
             "conditions": {
               "aliveMin": 2
             }
-          },
-          {
-            "text": "There used to be a voice in each ear.",
-            "conditions": {
-              "lastSurvivor": true
-            },
-            "weight": 3,
-            "cooldown": 40
           },
           {
             "text": "Ilse, your light is the only one I can find.",
@@ -99,9 +86,7 @@
           }
         ],
         "memberDamaged": [
-          "I felt that through the floor.",
-          "The wheel kicked. I've got it back.",
-          "She's making a new sound. One moment."
+          "The wheel kicked. I've got it back."
         ],
         "memberSaved": [
           "Thank you. I had my hands full."
@@ -133,24 +118,10 @@
           }
         ],
         "lastMan": [
-          "No more calls. Just these four engines.",
           "Group, if I say something, answer me straight away."
-        ],
-        "vitalLeaving": [
-          "Give me the whole sky for a moment. Coming around."
         ],
         "withdrawGround": [
           "Group, this is Reyne. I'll bring her home."
-        ],
-        "wingmanDown": [
-          {
-            "text": "Siren One? Ilse, call me twice.",
-            "conditions": {
-              "subject": "Siren One"
-            },
-            "weight": 3,
-            "cooldown": 40
-          }
         ]
       }
     },
@@ -390,8 +361,7 @@
       "personality": "protective",
       "lines": {
         "chatterIngressStrike": [
-          "Siren One. I can see both your wingtips, Magda.",
-          "One, your microphone's open. Leave it."
+          "Siren One. I can see both your wingtips, Magda."
         ],
         "chatterFightGround": [
           "Hold the turn. I'll tell you when you're clear.",
@@ -403,9 +373,6 @@
         ],
         "memberDamaged": [
           "Hit aft. I still have control."
-        ],
-        "memberSaved": [
-          "Thank you. I was running out of ideas."
         ],
         "firstLoss": [
           "{callsign}, Ilse here. Try the other set.",
@@ -470,8 +437,7 @@
       "personality": "professional",
       "lines": {
         "chatterIngressStrike": [
-          "Siren Two. I've got the spare set up.",
-          "There's a whistle on this channel. Anybody else hear it?"
+          "Siren Two. I've got the spare set up."
         ],
         "chatterFightGround": [
           "Don't all talk at once. I'm trying to hear something."
@@ -481,14 +447,10 @@
           "Off clean. Waiting for quiet."
         ],
         "radarKill": [
-          "There. Hear the difference?",
           "Quiet now."
         ],
         "hold": [
           "Still noisy. Give me a moment."
-        ],
-        "memberDamaged": [
-          "I've lost a receiver. Talk into the other ear."
         ],
         "evade": [
           "Passed under me. I heard it."
@@ -743,11 +705,6 @@
     "alliedSupport": [
       "Group Control: Leviathan on frequency. Give the screen room."
     ],
-    "introStrike": [
-      "Leviathan One. I have the course. The rest of you have the sky.",
-      "Remora, mind the wings. Siren, mind the noise. I'll take us in.",
-      "This is Colonel Reyne. If you need my attention, say my name once."
-    ],
     "intro": [
       "Leviathan One, steady. Call anything that comes close."
     ],
@@ -755,11 +712,9 @@
       "Friendly flights, keep clear of my wings. Good to have you here."
     ],
     "introRematch": [
-      "Same crew chief. Same lecture about bringing her home in one piece.",
       "I know that voice on the other channel. Mind the gaps."
     ],
     "introGrudge": [
-      "I left {fallen} on the board. I'll fix it when we get back.",
       "We know where the line broke last time. Watch it for {fallen}."
     ],
     "duel": [
@@ -837,8 +792,7 @@
       "Clear."
     ],
     "radarKill": [
-      "It's quieter already.",
-      "One less voice on the set."
+      "It's quieter already."
     ],
     "rifle": [
       "Away.",
@@ -874,8 +828,7 @@
       "Just the pair now. Stay close."
     ],
     "lastMan": [
-      "One voice on the net. Still here.",
-      "Group, I have the frequency to myself."
+      "One voice on the net. Still here."
     ],
     "leadDown": [
       "Lead off the net. Group, take the watch."
@@ -920,19 +873,7 @@
     ],
     "chatterIngressStrike": [
       {
-        "text": "Preflight signed. Someone owes the crew chief a pencil.",
-        "conditions": {
-          "personality": "!autonomous"
-        }
-      },
-      {
         "text": "Keep the channel open for One.",
-        "conditions": {
-          "personality": "!autonomous"
-        }
-      },
-      {
-        "text": "There's a lot of empty air under us today.",
         "conditions": {
           "personality": "!autonomous"
         }
@@ -963,14 +904,6 @@
     "chatterFightGrudge": [
       {
         "text": "Watch the gap where we lost {fallen}.",
-        "conditions": {
-          "personality": "!autonomous"
-        }
-      }
-    ],
-    "chatterFightRematch": [
-      {
-        "text": "Same voices on the other side.",
         "conditions": {
           "personality": "!autonomous"
         }
@@ -1070,72 +1003,6 @@
   "conversations": {
     "chatterIngress": [
       {
-        "id": "the_pencil",
-        "turns": [
-          {
-            "speaker": "Siren One",
-            "text": "Who signed for my pencil?"
-          },
-          {
-            "speaker": "Leviathan One",
-            "text": "I did.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Siren One",
-            "text": "It was chained to the desk.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Leviathan One",
-            "text": "I know. It's a very short chain.",
-            "delay": 0.9
-          }
-        ],
-        "onCombatStarted": [
-          {
-            "speaker": "Leviathan One",
-            "text": "Later, Ilse. Watch my tail."
-          }
-        ]
-      },
-      {
-        "id": "four_notes",
-        "turns": [
-          {
-            "speaker": "Siren Two",
-            "text": "One, I can hear four different notes when you talk."
-          },
-          {
-            "speaker": "Leviathan One",
-            "text": "That's good.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Siren Two",
-            "text": "Why?",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Leviathan One",
-            "text": "There are four engines.",
-            "delay": 0.45
-          }
-        ],
-        "onCombatStarted": [
-          {
-            "speaker": "Siren Two",
-            "text": "Clear on my side."
-          }
-        ],
-        "onLeadLost": [
-          {
-            "speaker": "Group Control",
-            "text": "Leviathan One, radio check."
-          }
-        ]
-      },
-      {
         "id": "roll_call",
         "turns": [
           {
@@ -1197,25 +1064,6 @@
           {
             "speaker": "Group Control",
             "text": "Leviathan One, acknowledge."
-          }
-        ]
-      },
-      {
-        "id": "dial_tone",
-        "turns": [
-          {
-            "speaker": "Siren One",
-            "text": "Eleven, try the short reply."
-          },
-          {
-            "speaker": "Remora One",
-            "text": "L11 / SHORT REPLY",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Siren One",
-            "text": "We'll work on it.",
-            "delay": 0.8
           }
         ]
       },

@@ -101,7 +101,7 @@ namespace AceTiers
     /// <summary>Something the jets fly for the camera. Directions count from where the flight was heading when the first one began.</summary>
     internal sealed class IntroMove
     {
-        /// <summary>The callsigns of those who fly it; null for everyone.</summary>
+        /// <summary>The callsigns of those who fly it; null for everyone. The first one leads, the others keep their places beside this one.</summary>
         internal string[] Pilots;
         /// <summary>Seconds after the camera has cut away.</summary>
         internal float Start, End;
@@ -111,13 +111,27 @@ namespace AceTiers
         internal float G;
         /// <summary>How many times they roll all the way round, to the right when positive. Then they fly straight on.</summary>
         internal float Rolls;
-        /// <summary>The turn counts away from the leader: to the right for whoever flies on the right, to the left for the others.</summary>
+        /// <summary>They break apart: the turn counts to the right for whoever flies on the right, to the left for the others.</summary>
         internal bool Outward;
+        /// <summary>
+        /// Seconds between one pilot and the next, so that a turn runs through the flight as a wave. It goes in the order of <see cref="Pilots"/>,
+        /// or from the side that they turn to when no pilots are named.
+        /// </summary>
+        internal float Delay;
+        /// <summary>How often two pilots circle each other, to the right when positive.</summary>
+        internal float Scissors;
+
+        /// <summary>How long after the first pilot this one begins and ends. Those who break apart do so two by two.</summary>
+        internal float Late(string pilot)
+        {
+            int place = Delay == 0f || Pilots == null ? 0 : Mathf.Max(0, Array.IndexOf(Pilots, pilot));
+            return Delay * (Outward ? place / 2 : place);
+        }
 
         internal bool Has(string pilot) => Pilots == null || Pilots.Contains(pilot);
 
         /// <param name="ahead">The level heading that the directions count from.</param>
-        /// <param name="side">1 for a jet to the right of the leader, -1 for one to the left.</param>
+        /// <param name="side">1 for a jet on the right, -1 for one on the left. Only counts when they break apart.</param>
         internal Vector3 Course(Vector3 ahead, float side)
         {
             float turn = (Outward ? side : 1f) * Turn * Mathf.Deg2Rad, climb = Climb * Mathf.Deg2Rad;
@@ -131,18 +145,23 @@ namespace AceTiers
         /// </summary>
         internal static Vector3 Rates(Vector3 forward, Vector3 up, Vector3 velocity, Vector3 course, float g)
         {
-            float speed = Mathf.Max(velocity.magnitude, 100f);
             Vector3 along = velocity.normalized, aside = course - along * Vector3.Dot(course, along);
             float off = Mathf.Atan2(aside.magnitude, Vector3.Dot(course, along));
-            Vector3 pull = aside.normalized * Mathf.Min(g * Gravity, off * TurnGain * speed), lift = pull + Vector3.up * Gravity;
+            return Pull(forward, up, velocity, aside.normalized * Mathf.Min(g * Gravity, off * TurnGain * Mathf.Max(velocity.magnitude, SlowestTurn)));
+        }
+
+        /// <param name="pull">Where to, and how hard, in metres a second squared.</param>
+        internal static Vector3 Pull(Vector3 forward, Vector3 up, Vector3 velocity, Vector3 pull)
+        {
+            Vector3 lift = pull + Vector3.up * Gravity;
             lift -= forward * Vector3.Dot(lift, forward);
             float roll = lift.magnitude < 0.5f ? 0f : Mathf.Atan2(Vector3.Dot(Vector3.Cross(up, lift), forward), Vector3.Dot(up, lift));
             // Pulling before the wings are there would take it the wrong way.
-            Vector3 right = Vector3.Cross(up, forward), turn = Vector3.Cross(along, pull) / speed * Mathf.Clamp01(1.5f - Mathf.Abs(roll) * Mathf.Rad2Deg / 60f);
+            Vector3 right = Vector3.Cross(up, forward), turn = Vector3.Cross(velocity.normalized, pull) / Mathf.Max(velocity.magnitude, SlowestTurn) * Mathf.Clamp01(1.5f - Mathf.Abs(roll) * Mathf.Rad2Deg / 60f);
             return forward * Mathf.Clamp(roll * RollGain, -FastestRoll, FastestRoll) + right * Vector3.Dot(turn, right);
         }
 
-        private const float Gravity = 9.81f, TurnGain = 1.2f, RollGain = 3f;
+        private const float Gravity = 9.81f, TurnGain = 1.2f, RollGain = 3f, SlowestTurn = 100f;
         /// <summary>Radians a second.</summary>
         internal const float FastestRoll = 3.3f;
     }
@@ -176,6 +195,8 @@ namespace AceTiers
         internal readonly List<IntroShot> Shots = new List<IntroShot>();
         internal readonly List<IntroLine> Radio = new List<IntroLine>();
         internal readonly List<IntroMove> Moves = new List<IntroMove>();
+        /// <summary>How close the jets fly, as a share of the distance that the mod's formation has.</summary>
+        internal float Spacing;
         /// <summary>Who lights the scramjets, and when their flame is there. Null for nobody.</summary>
         internal string Scramjets;
         internal float ScramjetsAt;
@@ -219,6 +240,7 @@ namespace AceTiers
             {
                 move.Start *= stretch;
                 move.End *= stretch;
+                move.Delay *= stretch;
             }
         }
 
@@ -232,7 +254,7 @@ namespace AceTiers
 
         /// <summary>What a pilot flies now: of the moves that are on, the one that began last. Null leaves it to the mod.</summary>
         internal IntroMove MoveOf(string pilot, float seconds) =>
-            Moves.LastOrDefault(move => seconds >= move.Start && seconds < move.End && move.Has(pilot));
+            Moves.LastOrDefault(move => move.Has(pilot) && seconds >= move.Start + move.Late(pilot) && seconds < move.End + move.Late(pilot));
 
         /// <summary>How long a stretch of the intro is for the jets, with the game at the player's slow motion speed.</summary>
         internal float GameTime(float from, float to, float slowMotion) =>
@@ -250,8 +272,9 @@ namespace AceTiers
         internal static IntroScript Read(string json)
         {
             JObject file = JObject.Parse(json);
-            var script = new IntroScript { beat = Number(file, "beat"), firstBeat = Number(file, "firstBeat", 0f) };
+            var script = new IntroScript { beat = Number(file, "beat"), firstBeat = Number(file, "firstBeat", 0f), Spacing = Number(file, "spacing", 1f) };
             if (script.beat < 0.2f || script.beat > 5f) throw new FormatException("a beat has to be 0.2 to 5 seconds");
+            if (script.Spacing < 0.3f || script.Spacing > 1f) throw new FormatException("the spacing has to be 0.3 to 1");
 
             if (file["flight"] != null)
             {
@@ -303,12 +326,14 @@ namespace AceTiers
                 {
                     Pilots = move["pilots"]?.ToObject<string[]>(), Start = Number(move, "at") * script.beat, End = Number(move, "until") * script.beat,
                     Turn = Number(move, "turn", 0f), Climb = Number(move, "climb", 0f), G = Number(move, "g", 5f), Rolls = Number(move, "rolls", 0f),
-                    Outward = (bool?)move["outward"] ?? false
+                    Outward = (bool?)move["outward"] ?? false, Delay = Number(move, "delay", 0f) * script.beat, Scissors = Number(move, "scissors", 0f)
                 };
                 if (flown.Start < 0f || flown.End <= flown.Start || flown.End > script.Length + 0.01f) throw new FormatException("a move has to begin and end within the intro");
                 if (flown.G < 1f || flown.G > 9f) throw new FormatException("a move has to be 1 to 9 g");
                 if (Mathf.Abs(flown.Climb) > 80f) throw new FormatException("a climb has to be 80 degrees or less");
                 if (flown.Rolls != 0f && (flown.Turn != 0f || flown.Climb != 0f)) throw new FormatException("a move is either a roll or a turn");
+                if (flown.Scissors != 0f && (flown.Rolls != 0f || flown.Turn != 0f || flown.Climb != 0f || flown.Pilots?.Length != 2)) throw new FormatException("scissors are for two pilots and nothing else");
+                if (flown.Delay < 0f || flown.Delay > 0f && flown.Outward && flown.Pilots == null) throw new FormatException("a delay for jets that break apart needs their names");
                 script.Moves.Add(flown);
             }
             // The one that began last counts, wherever it is in the file.

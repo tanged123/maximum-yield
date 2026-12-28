@@ -1,6 +1,5 @@
 {
   "squadron": "Even Odds",
-  "title": "Call It in the Air",
   "unit": "2nd",
   "designation": "Independent Pair",
   "naming": "mercenary",
@@ -37,72 +36,91 @@
       "personality": "cocky",
       "lines": {
         "intro": [
-          "Heads. I go first.",
-          "Good evening. My husband says hello. He's behind you.",
-          "We flipped for you, and I won."
+          "Theo, one target. I'll go in, you stay high.",
+          "There he is. Usual way?",
+          "One aircraft. They're paying us for one aircraft?"
         ],
         "introRematch": [
+          "Oh, it's you. Theo, it's him again."
+        ],
+        "introGrudge": [
+          "You shot down my husband."
+        ],
+        "introSupport": [
+          "Hi. We're the help. Who's giving you trouble?"
+        ],
+        "break": [
           {
-            "text": "He's the one from the anniversary, Theo!",
+            "text": "Go left, I'll go right!",
+            "conditions": {
+              "flying": "Tails"
+            }
+          },
+          "Breaking!"
+        ],
+        "rejoin": [
+          {
+            "text": "Theo, where are you? Come back to me.",
             "conditions": {
               "flying": "Tails"
             }
           }
         ],
-        "introGrudge": [
-          "You broke the coin. Do you understand what that means?"
-        ],
-        "introSupport": [
-          "Evening, all. We were in the neighbourhood."
-        ],
-        "break": [
-          "Race you, darling!",
-          "My side! Stay off my side!"
-        ],
         "salvo": [
-          "On three, love. Three!"
+          {
+            "text": "Both of us, now. Fire!",
+            "conditions": {
+              "flying": "Tails"
+            }
+          }
         ],
         "dark": [
           {
-            "text": "Lights off. No, all of them, Theo.",
+            "text": "Radar off. Stay close to me.",
             "conditions": {
               "flying": "Tails"
             }
           }
         ],
         "duel": [
-          "Oh, look, couples' night."
-        ],
-        "duelSupport": [
           {
-            "text": "Big one's mine. You can have the leftovers, Theo.",
+            "text": "That's a whole squadron. Theo, are you seeing this?",
             "conditions": {
               "flying": "Tails"
             }
           }
         ],
+        "duelSupport": [
+          "We'll take the leader. Leave us some room."
+        ],
         "snap": [
-          "For you!"
+          "Fox three!",
+          "Heads, fox two!"
         ],
         "parthian": [
-          "I do my best work leaving!"
-        ],
-        "evade": [
-          "Not in front of my husband!",
-          "Oh, that was a good one! Do another!"
-        ],
-        "overshoot": [
-          "Whoops! After you!"
-        ],
-        "cover": [
           {
-            "text": "Hands off! That one's taken!",
+            "text": "He's behind me, Theo, he's behind me!",
             "conditions": {
               "flying": "Tails"
             }
-          },
+          }
+        ],
+        "evade": [
+          "Defending!",
+          "Whoa. Okay. I'm okay.",
+          "It missed. Where'd it come from?"
+        ],
+        "overshoot": [
           {
-            "text": "Theo, down! I'm coming over the top!",
+            "text": "He overshot! Theo, he's yours!",
+            "conditions": {
+              "flying": "Tails"
+            }
+          }
+        ],
+        "cover": [
+          {
+            "text": "Theo, break right, right now!",
             "conditions": {
               "flying": "Tails"
             }
@@ -110,53 +128,54 @@
         ],
         "pincer": [
           {
-            "text": "He's looking at me. He always looks at me. Now, Theo.",
+            "text": "Keep him looking at me. Come up from under him.",
             "conditions": {
               "flying": "Tails"
             }
           }
         ],
-        "intercept": [
-          "Swatted it!"
-        ],
         "splash": [
-          "That's the washing-up you owe me!",
-          "One to me! What's the score?"
+          "Splash one!",
+          "Got him! Did you see that?"
         ],
         "memberDamaged": [
-          "I'm hit. Don't you dare turn round.",
-          "It's a scratch. I've had worse from the cat."
+          "I'm hit. Right wing. It's fine."
         ],
         "memberSaved": [
-          "That's why I married you."
+          "Love you. Get the next one."
         ],
         "failedAttack": [
-          "He's lucky! I hate lucky!"
+          "Come on! He dropped flares at the last second."
         ],
         "playerDamaged": [
-          "He's limping! Your turn, darling!"
-        ],
-        "playerGunsKill": [
-          "With guns? That's personal."
+          "He's hit! Theo, finish him!",
+          "Good hit, he's smoking."
         ],
         "wingmanDown": [
-          "Theo? ...Theo, it's not funny.",
-          "No. We go home together. That's the rule."
+          "Theo? Theo, talk to me.",
+          "No. No, no, no. Theo!"
         ],
-        "extendedFight": [
-          "We're going to miss the film."
+        "lastMan": [
+          "I'm not going home."
         ],
         "winchester": [
-          "I'm out. You always take more than I do."
+          {
+            "text": "I'm out. All yours, Theo.",
+            "conditions": {
+              "flying": "Tails"
+            }
+          }
         ],
         "bingo": [
-          "I'm low, love. Walk me home?"
+          {
+            "text": "I'm low on fuel. Theo, one more pass and we go.",
+            "conditions": {
+              "flying": "Tails"
+            }
+          }
         ],
         "withdraw": [
-          "We're leaving, sweetheart. Bring your coat."
-        ],
-        "chatterFight": [
-          "Is it my turn? I think it's my turn."
+          "That's enough for what they pay. Going home."
         ]
       }
     },
@@ -170,38 +189,37 @@
       "personality": "sardonic",
       "lines": {
         "break": [
-          "You always win those races."
-        ],
-        "salvo": [
-          "You always say three."
+          "On it.",
+          "Left. Going left."
         ],
         "snap": [
-          "There we are."
+          "Fox three.",
+          "Tails, fox two."
         ],
         "parthian": [
-          "One for the road."
+          "He's on me. Take your time."
         ],
         "evade": [
+          "Defending.",
+          "That was closer than I like."
+        ],
+        "overshoot": [
           {
-            "text": "I'm fine, Nadia. Watch the road.",
+            "text": "He's past me. In front of you.",
             "conditions": {
               "flying": "Heads"
             }
-          },
-          "Missed. She'd have hit me."
-        ],
-        "overshoot": [
-          "He's past me. He's all yours, dear."
+          }
         ],
         "cover": [
           {
-            "text": "Behind you, love. No, don't look, just turn.",
+            "text": "Nadia, break left. Now, please.",
             "conditions": {
               "flying": "Heads"
             }
           },
           {
-            "text": "He's got too close to my wife.",
+            "text": "Behind you! Nadia, behind you!",
             "conditions": {
               "flying": "Heads"
             }
@@ -209,54 +227,53 @@
         ],
         "pincer": [
           {
-            "text": "He never saw me. Nobody does, next to you.",
+            "text": "I'm under him. Hold him there.",
             "conditions": {
               "flying": "Heads"
             }
           }
         ],
         "splash": [
-          "Quietly done.",
-          "That makes us even."
+          "Splash one.",
+          "He's down. You can breathe."
         ],
         "memberDamaged": [
-          "I've been hit. Please don't shout."
+          "Hit. I've still got both engines.",
+          "That's going to be expensive."
         ],
         "memberSaved": [
-          "Thank you, dear. Yes, I know. You told me so."
+          "Thanks. Where are you?"
         ],
         "failedAttack": [
-          "I'm having an off night."
+          "Missed. My fault."
         ],
         "playerDamaged": [
-          "He's hurt. End it kindly."
+          "He's hit. Left side."
         ],
-        "playerGunsKill": [
-          "He's got a steady hand. Careful."
+        "wingmanDown": [
+          "Nadia?",
+          "Nadia, say something."
         ],
         "leadDown": [
-          "Nadia. Nadia, please.",
-          "She went first. She always goes first."
+          "Nadia? Nadia!",
+          "She's down. Oh God, she's down."
         ],
         "newLead": [
-          "I don't want to lead. I never wanted to lead."
+          "It's just me now."
         ],
-        "extendedFight": [
-          "The babysitter charges by the hour."
+        "lastMan": [
+          "Broker, it's Tails. She's gone. I'm staying."
         ],
         "winchester": [
-          "That was the last of mine, dear."
+          "I'm empty. You?"
         ],
         "bingo": [
           {
-            "text": "Fuel, Nadia. We've talked about this.",
+            "text": "Bingo. Nadia, we have to leave.",
             "conditions": {
               "flying": "Heads"
             }
           }
-        ],
-        "chatterFight": [
-          "You left the oven on, by the way."
         ]
       }
     }
@@ -268,30 +285,30 @@
   },
   "lines": {
     "awacs": [
-      "AWACS: Two contacts, two superplanes, one argument. That's Even Odds.",
-      "AWACS: A married couple in two very fast jets. Yes, really. Even Odds. Don't get between them.",
-      "AWACS: They're flipping a coin on an open channel. Even Odds, inbound."
+      "AWACS: Two contacts, close together. That's Even Odds, the Castellanes. Married, and very good.",
+      "AWACS: Even Odds is here. One will turn you, the other one shoots.",
+      "AWACS: Two mercenaries, a Falken and a Scarface. Don't lose sight of the second one."
     ],
     "awacsRematch": [
-      "AWACS: Even Odds again. They've probably swapped who goes first.",
-      "AWACS: The happy couple is back."
+      "AWACS: The Castellanes again.",
+      "AWACS: Even Odds is back. Someone must be paying them well."
     ],
     "awacsGrudge": [
-      "AWACS: Only half of Even Odds got home last time. The other half has not forgiven you."
+      "AWACS: One contact. It's Even Odds, but there's only one of them."
     ],
     "allied": [
-      "Wager Control: Heads and Tails are up. Place your bets.",
-      "Wager Control: Even Odds is airborne. Do not interrupt them while they argue."
+      "Broker Control: Even Odds has arrived. Both of them.",
+      "Broker Control: The contract pilots are on station."
     ],
     "alliedSupport": [
-      "Wager Control: Even Odds is joining you. She'll go first. Or he will."
+      "Broker Control: Even Odds is on the way. They'll want your fuel later."
     ],
     "defeated": [
-      "AWACS: Both of them are down. Even Odds is finished.",
-      "AWACS: Heads and Tails, both lost. At least it was both."
+      "AWACS: Both of Even Odds are down.",
+      "AWACS: That's the pair of them. The sky's clear."
     ],
     "defeatedSupport": [
-      "AWACS: Even Odds is gone. Someone should have told them to stay home."
+      "AWACS: Even Odds is down. Both of them."
     ]
   },
   "conversations": {
@@ -305,29 +322,24 @@
         },
         "turns": [
           {
-            "speaker": "Heads",
-            "text": "Heads. I go first."
-          },
-          {
             "speaker": "Tails",
-            "text": "You always call heads.",
-            "delay": 0.5
+            "text": "Why do you always go in first?"
           },
           {
             "speaker": "Heads",
-            "text": "And I always go first.",
+            "text": "Because you shoot better.",
             "delay": 0.5
           },
           {
             "speaker": "Tails",
-            "text": "I've looked at that coin, you know.",
+            "text": "That's true.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
             "speaker": "Heads",
-            "text": "Then you know how this goes!"
+            "text": "Going in. Stay with me!"
           }
         ]
       },
@@ -335,34 +347,33 @@
         "id": "wedding",
         "conditions": {
           "alive": 2,
-          "support": false,
-          "grudge": false
+          "support": false
         },
         "turns": [
           {
-            "speaker": "Tails",
-            "text": "Your sister rang about the wedding."
-          },
-          {
             "speaker": "Heads",
-            "text": "Tell her we're flying.",
-            "delay": 0.5
+            "text": "Did you lock the front door?"
           },
           {
             "speaker": "Tails",
-            "text": "I told her that for the last one.",
+            "text": "Yes.",
             "delay": 0.5
           },
           {
             "speaker": "Heads",
-            "text": "We were flying for the last one.",
+            "text": "Are you sure?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Tails",
+            "text": "I was until you asked.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
             "speaker": "Tails",
-            "text": "And now we really are flying."
+            "text": "We'll check later."
           }
         ]
       },
@@ -370,35 +381,28 @@
         "id": "anniversary",
         "conditions": {
           "alive": 2,
-          "met": true,
-          "support": false,
-          "grudge": false
+          "support": false
         },
         "turns": [
           {
-            "speaker": "Heads",
-            "text": "Do you know what day it is?"
-          },
-          {
             "speaker": "Tails",
-            "text": "Of course I do.",
-            "delay": 0.5
+            "text": "This is the last contract this year."
           },
           {
             "speaker": "Heads",
-            "text": "Theo.",
+            "text": "You said that in March.",
             "delay": 0.5
           },
           {
             "speaker": "Tails",
-            "text": "...I'm looking for something nice to shoot down for you.",
+            "text": "I meant it in March.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
             "speaker": "Heads",
-            "text": "That one will do!"
+            "text": "Talk later. He's turning."
           }
         ]
       },
@@ -410,23 +414,13 @@
         "turns": [
           {
             "speaker": "Heads",
-            "text": "I've got the coin with me."
-          },
-          {
-            "speaker": "Tails",
-            "text": "Call it.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Heads",
-            "text": "No. This time we both go first.",
-            "delay": 0.5
+            "text": "Broker, don't talk to me for a while."
           }
         ],
         "onCombatStarted": [
           {
             "speaker": "Heads",
-            "text": "Together, then."
+            "text": "That's him."
           }
         ]
       }
@@ -441,21 +435,11 @@
         "turns": [
           {
             "speaker": "Heads",
-            "text": "What's the score?"
+            "text": "He's better than they told us."
           },
           {
             "speaker": "Tails",
-            "text": "You're ahead.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Heads",
-            "text": "Are you letting me win?",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Tails",
-            "text": "Since the day we met.",
+            "text": "They always say that. After.",
             "delay": 0.5
           }
         ]
@@ -469,16 +453,11 @@
         "turns": [
           {
             "speaker": "Tails",
-            "text": "You're pulling too hard."
+            "text": "Too fast, Nadia. You'll pass him."
           },
           {
             "speaker": "Heads",
-            "text": "Are you telling me how to drive?",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Tails",
-            "text": "I'm telling the wings.",
+            "text": "I've got it. I've got it.",
             "delay": 0.5
           }
         ]

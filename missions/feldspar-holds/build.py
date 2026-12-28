@@ -113,8 +113,8 @@ def build():
 
     story.begin(["Begin"])
     briefs = story.brief(
-        (6, "Command: you are on your own, Feldspar. Help needs an hour. Hold the city until then."),
-        (30, "Command: every depot and every gun counts now. Research can wait, or it can save you. Your choice."))
+        (6, "Command: relief is an hour out, Feldspar. Hold the city until then."),
+        (30, "Command: depots and guns first. Research if you can spare the money."))
 
     # Part 1: the three landings. In between, the enemy's own commander does what it likes.
     landings = story.landing("West", west, west_troops, WEST_SETS_OFF, WEST_SETS_OFF + CALL, ASHORE, {
@@ -124,14 +124,14 @@ def build():
         "beaten": "Command: the first landing is beaten."})
     landings += story.landing("North", north, north_troops, NORTH_SETS_OFF, NORTH_SETS_OFF + CALL, ASHORE, {
         "call": "Command: three landing craft from the north. They are heading for the north-west shore.",
-        "sunk": "Command: the second landing is sunk. Not one of them reached the beach.",
+        "sunk": "Command: the second landing is sunk. Nobody got ashore.",
         "ashore": "Command: tanks on the north-west shore, ten vehicles. They have thirteen kilometres to go.",
         "beaten": "Command: the second landing is beaten. The road to the north-west is clear."})
     landings += story.landing("Last", last, last_troops, BOTH_SET_OFF, BOTH_SET_OFF + CALL, ASHORE, {
         "call": "Command: this is the big one. Landing craft from the west and from the east, at the same time.",
         "sunk": "Command: both groups are sunk! They have no landing craft left.",
         "ashore": "Command: they are ashore on both sides of the city. Don't let them meet!",
-        "beaten": "Command: the last landing is broken. Hold on, it can't be long now."})
+        "beaten": "Command: the last landing is broken. Hold your positions, relief is close."})
 
     # Part 2: help is on the way.
     story.wait("Relief in sight", 60 * RELIEF_IN_SIGHT, ["Spawn relief", "Say relief"])
@@ -145,7 +145,7 @@ def build():
     story.stop("End siege", "Atoll", "City")
     story.stop("End clock", *clocks)
     story.take("Atoll", ENEMY_HOME, ["End clock", "Say Atoll", "Boscali wins"], title="OR TAKE BROKEN ATOLL")
-    story.say("Say Atoll", "Command: Broken Atoll is ours? Then there is nobody left to besiege us. Well done!")
+    story.say("Say Atoll", "Command: Broken Atoll is ours. The siege is over. Good work!")
     story.take("City", HOME, ["End clock", "Say City", "Primeva wins"], side=PRIMEVA)
     story.say("Say City", "Command: the airport has fallen. Get the people out of the city, any way you can.")
     story.end("Boscali wins", 12)

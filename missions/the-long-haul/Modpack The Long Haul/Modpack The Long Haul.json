@@ -3140,7 +3140,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 2",
-   "Message": "Command: we can hold the convoy for forty minutes. Then it has to go, ready or not.",
+   "Message": "Command: you have forty minutes to clear the road. Then the convoy leaves anyway.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3304,7 +3304,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Ambush beaten",
-   "Message": "Command: the ambush is beaten. Nothing stands between the trucks and the town.",
+   "Message": "Command: the ambush is broken. The road to Pathara is clear.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3394,7 +3394,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say too late",
-   "Message": "Command: Pathara has put out the white flag. The trucks can turn round.",
+   "Message": "Command: Pathara has surrendered. The convoy is turning around.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3408,7 +3408,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say trucks lost",
-   "Message": "Command: the convoy is destroyed. There is nothing left to bring them.",
+   "Message": "Command: we've lost the convoy. Break off.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

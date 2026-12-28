@@ -3391,28 +3391,28 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
-   "Message": "Command: your vanguard is on the road to Dustbowl. An enemy column is racing you there. Move!",
+   "Message": "Command: your vanguard is on the road to Dustbowl. An enemy column is on the same road. Get there first!",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 2",
-   "Message": "Command: you can afford a research lab or more tanks, not both. Choose early.",
+   "Message": "Command: there is enough money for a research lab or a few more tanks. Decide early.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Dustbowl",
-   "Message": "Command: Dustbowl is ours. Dig in there. They will want it back.",
+   "Message": "Command: Dustbowl is secure. Dig in and expect a counterattack.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Dustbowl lost",
-   "Message": "Command: Dustbowl is in enemy hands. We need that road. Take it back!",
+   "Message": "Command: we've lost Dustbowl. The road north goes through it. Take it back!",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3460,7 +3460,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say centre beaten",
-   "Message": "Command: their attack down the centre is broken. K92 has fewer tanks now.",
+   "Message": "Command: the attack on Dustbowl is broken. K92 has lost most of its armour.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3504,7 +3504,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say west beaten",
-   "Message": "Command: the western force is finished. That coast is quiet again.",
+   "Message": "Command: the west coast is clear.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3656,7 +3656,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say won",
-   "Message": "Command: the rocket is burning! That was the last thing they had. Well done, all of you.",
+   "Message": "Command: the rocket is destroyed on the pad. Good work, everyone.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3670,7 +3670,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Maris",
-   "Message": "Command: Maris is ours! Their army is laying down its arms.",
+   "Message": "Command: Maris is ours! The garrison is surrendering.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

@@ -100,24 +100,24 @@ def build():
     story.begin(["Begin"])
     briefs = story.brief(
         (6, "Command: the storm is ninety minutes away. When it comes, Breen must be ours."),
-        (45, "Command: your vanguard is on the road north. Vestbreen is the first step."),
-        (120, "Command: tanks are slow up there. Think about helicopters and transports early."))
+        (45, "Command: your vanguard is on the road north. First objective: Vestbreen."),
+        (120, "Command: tanks are slow on the ice. Get helicopters and transports early."))
 
     # Part 1: the two attacks. In between, the enemy's own commander does what it likes.
     attacks = story.attack("Coast", flank, FLANK_SETS_OFF, FLANK_CALL,
                            "Command: a column from Polaris Field is coming along the coast, about twelve minutes from Nordkapp.",
-                           "Command: the coast road is clear. Polaris Field has little left to send.")
+                           "Command: the coast road is clear.")
     attacks += story.attack("Ice", ice, ICE_SETS_OFF, ICE_CALL,
                             "Command: tanks are coming down off the ice, twelve minutes from Vestbreen. Hold that strip!",
-                            "Command: their attack down the ice is broken. The way up is open.")
+                            "Command: the attack on Vestbreen is broken. Push north while they are weak.")
     for name, base, title, text in (
             ("Vestbreen", VESTBREEN, "TAKE VESTBREEN", "Command: Vestbreen is ours. Next is Blåis, thirty-three kilometres up the ice."),
-            ("Blais", BLAIS, "TAKE BLÅIS", "Command: we hold Blåis. From there you can see Breen on a clear day."),
-            ("Polaris", POLARIS, "", "Command: Polaris Field has fallen. Our flank is safe, and now they are alone up there.")):
+            ("Blais", BLAIS, "TAKE BLÅIS", "Command: we hold Blåis. Breen is sixteen kilometres up the road."),
+            ("Polaris", POLARIS, "", "Command: Polaris Field is ours. Breen is cut off.")):
         story.take(name, base, [f"Say {name}"], title=title)
         story.say(f"Say {name}", text)
     story.take("Breen", ENEMY_HOME, ["Say Breen", "Watch Breen"], title="TAKE BREEN AND HOLD IT")
-    story.say("Say Breen", "Command: Breen is ours! Dig in, and don't let go of it until the storm is here.")
+    story.say("Say Breen", "Command: Breen is ours! Dig in and hold it until the storm is here.")
     story.start("Watch Breen", "Breen lost")
     story.take("Breen lost", ENEMY_HOME, ["Say Breen lost"], side=PRIMEVA)
     story.say("Say Breen lost", "Command: they have Breen again. Get it back before the storm!")
@@ -134,7 +134,7 @@ def build():
     story.start("Ask for Breen", "Breen held", "Breen not held")
     story.take("Breen held", ENEMY_HOME, ["End doubt", "Say held", "Boscali wins"])
     story.stop("End doubt", "Breen not held")
-    story.say("Say held", "Command: the storm is here, and Breen is ours. The coast is safe until spring. Well done.")
+    story.say("Say held", "Command: the storm is here, and Breen is ours. Good work, everyone.")
     story.wait("Breen not held", 5, ["End hope", "Say not held", "Primeva wins"], side=PRIMEVA)
     story.stop("End hope", "Breen held")
     story.say("Say not held", "Command: the storm is here, and Breen is theirs. Everyone back to the ships.")

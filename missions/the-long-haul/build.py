@@ -122,7 +122,7 @@ def build():
     story.begin(["Begin"])
     briefs = story.brief(
         (6, "Command: ten trucks for Pathara are waiting on the road. Two roadblocks are in their way. Clear them."),
-        (45, "Command: we can hold the convoy for forty minutes. Then it has to go, ready or not."))
+        (45, "Command: you have forty minutes to clear the road. Then the convoy leaves anyway."))
 
     # Part 1: open the road.
     raids = story.attack("Raid", raid, RAID_SETS_OFF, RAID_CALL,
@@ -146,7 +146,7 @@ def build():
     story.open_base("Open Pathara", TOWN, TOWN_DEFENCE)
     ambushes = story.attack("Ambush", ambush, AMBUSH_SETS_OFF, AMBUSH_CALL,
                             "Command: tanks from Kuria are driving for Pathara. They want to be there before the convoy!",
-                            "Command: the ambush is beaten. Nothing stands between the trucks and the town.")
+                            "Command: the ambush is broken. The road to Pathara is clear.")
     story.start("Roll", "Convoy on the road", "Pathara", "Halfway", *ambushes, "Too late", f"Within {LIMIT}")
     # It is there for the trucks only. Nobody plays on their side, so it never completes.
     story.reach("Convoy on the road", "", INVERNO[TOWN][0], 1, [], hidden=True)
@@ -161,12 +161,12 @@ def build():
     clocks = ["Too late", *story.clock("Bring the convoy to Pathara within {}", LIMIT, CALLS,
                                        "Command: {} until Pathara gives up.")]
     story.wait("Too late", 60 * LIMIT, ["End hope", "Say too late", "Primeva wins"], side=PRIMEVA)
-    story.say("Say too late", "Command: Pathara has put out the white flag. The trucks can turn round.")
+    story.say("Say too late", "Command: Pathara has surrendered. The convoy is turning around.")
     story.take("Pathara", TOWN, ["End clock", "Say Pathara", "Boscali wins"])
     story.say("Say Pathara", "Command: the trucks are in Pathara! They are unloading in the market square. Well done.")
     story.lose("Trucks lost", "", trucks, LOST, ["End clock", "Say trucks lost", "Primeva wins"])
     story.objectives[-1]["Hidden"] = True
-    story.say("Say trucks lost", "Command: the convoy is destroyed. There is nothing left to bring them.")
+    story.say("Say trucks lost", "Command: we've lost the convoy. Break off.")
     story.take("Kuria", ENEMY_HOME, ["End clock", "Say Kuria", "Boscali wins"], title="OR TAKE KURIA")
     story.say("Say Kuria", "Command: Kuria is ours! The road is safe all the way. Well done.")
     story.take("Badlands", HOME, ["End clock", "Say Badlands", "Primeva wins"], side=PRIMEVA)

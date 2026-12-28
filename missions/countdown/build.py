@@ -143,12 +143,12 @@ def build():
     story.begin(["Begin"])
     story.start("Begin", "Brief 1", "Brief 2", "Dustbowl", "Dustbowl lost", "K92", "Maris", "Agrapol", "Centre sets off", "Centre call",
                 "West sets off", "West call", "At the latest")
-    story.brief((6, "Command: your vanguard is on the road to Dustbowl. An enemy column is racing you there. Move!"),
-                (45, "Command: you can afford a research lab or more tanks, not both. Choose early."))
+    story.brief((6, "Command: your vanguard is on the road to Dustbowl. An enemy column is on the same road. Get there first!"),
+                (45, "Command: there is enough money for a research lab or a few more tanks. Decide early."))
     story.take("Dustbowl", DUSTBOWL, ["Say Dustbowl"], title="TAKE DUSTBOWL")
-    story.say("Say Dustbowl", "Command: Dustbowl is ours. Dig in there. They will want it back.")
+    story.say("Say Dustbowl", "Command: Dustbowl is secure. Dig in and expect a counterattack.")
     story.take("Dustbowl lost", DUSTBOWL, ["Say Dustbowl lost"], side=PRIMEVA)
-    story.say("Say Dustbowl lost", "Command: Dustbowl is in enemy hands. We need that road. Take it back!")
+    story.say("Say Dustbowl lost", "Command: we've lost Dustbowl. The road north goes through it. Take it back!")
 
     # Part 2: the two attacks. In between, the enemy's own commander does what it likes.
     story.wait("Centre sets off", 60 * CENTRE_SETS_OFF, ["Spawn centre", "Watch centre"])
@@ -158,13 +158,13 @@ def build():
     story.say("Say centre", "Command: tanks on the road south of K92, about ten minutes from Dustbowl.")
     story.kill("Centre beaten", "", names["Column Centre"], ["End centre", "Say centre beaten"], share=BEATEN, hidden=True)
     story.stop("End centre", "Centre call")
-    story.say("Say centre beaten", "Command: their attack down the centre is broken. K92 has fewer tanks now.")
+    story.say("Say centre beaten", "Command: the attack on Dustbowl is broken. K92 has lost most of its armour.")
     story.wait("West sets off", 60 * WEST_SETS_OFF, ["Spawn west", "Watch west"])
     story.appear("Spawn west", names["Column West"])
     story.start("Watch west", "West goes on", "West beaten")
     story.kill("West beaten", "", names["Column West"], ["End west", "Say west beaten"], share=BEATEN, hidden=True)
     story.stop("End west", "West call", "West goes on")
-    story.say("Say west beaten", "Command: the western force is finished. That coast is quiet again.")
+    story.say("Say west beaten", "Command: the west coast is clear.")
     story.wait("West call", 60 * WEST_CALL, ["Say west"])
     story.say("Say west", "Command: a second force is coming down the west coast, about ten minutes from South Boscali.")
     story.wait("West goes on", 60 * WEST_GOES_ON, ["Say west goes on", "Send west"])
@@ -190,10 +190,10 @@ def build():
     # The ends.
     story.stop("End countdown", *clocks)
     story.stop("End hunt", "Rocket down")
-    story.say("Say won", "Command: the rocket is burning! That was the last thing they had. Well done, all of you.")
+    story.say("Say won", "Command: the rocket is destroyed on the pad. Good work, everyone.")
     story.say("Say launch", "Launch control: ignition. It is out of your hands now.")
     story.take("Maris", ENEMY_HOME, ["End countdown", "Say Maris", "Boscali wins"], title="OR TAKE MARIS AIRPORT")
-    story.say("Say Maris", "Command: Maris is ours! Their army is laying down its arms.")
+    story.say("Say Maris", "Command: Maris is ours! The garrison is surrendering.")
     story.take("Agrapol", HOME, ["End countdown", "Say Agrapol", "Primeva wins"], side=PRIMEVA)
     story.say("Say Agrapol", "Command: Agrapol has fallen. All units, fall back to the coast.")
     story.end("Boscali wins", 12)

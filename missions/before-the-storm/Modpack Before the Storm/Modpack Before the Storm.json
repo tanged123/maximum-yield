@@ -2481,14 +2481,14 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 2",
-   "Message": "Command: your vanguard is on the road north. Vestbreen is the first step.",
+   "Message": "Command: your vanguard is on the road north. First objective: Vestbreen.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 3",
-   "Message": "Command: tanks are slow up there. Think about helicopters and transports early.",
+   "Message": "Command: tanks are slow on the ice. Get helicopters and transports early.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2532,7 +2532,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Coast beaten",
-   "Message": "Command: the coast road is clear. Polaris Field has little left to send.",
+   "Message": "Command: the coast road is clear.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2579,7 +2579,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Ice beaten",
-   "Message": "Command: their attack down the ice is broken. The way up is open.",
+   "Message": "Command: the attack on Vestbreen is broken. Push north while they are weak.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2593,21 +2593,21 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Blais",
-   "Message": "Command: we hold Blåis. From there you can see Breen on a clear day.",
+   "Message": "Command: we hold Blåis. Breen is sixteen kilometres up the road.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Polaris",
-   "Message": "Command: Polaris Field has fallen. Our flank is safe, and now they are alone up there.",
+   "Message": "Command: Polaris Field is ours. Breen is cut off.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Breen",
-   "Message": "Command: Breen is ours! Dig in, and don't let go of it until the storm is here.",
+   "Message": "Command: Breen is ours! Dig in and hold it until the storm is here.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2842,7 +2842,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say held",
-   "Message": "Command: the storm is here, and Breen is ours. The coast is safe until spring. Well done.",
+   "Message": "Command: the storm is here, and Breen is ours. Good work, everyone.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

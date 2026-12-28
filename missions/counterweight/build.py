@@ -87,9 +87,9 @@ def build():
 
     story.begin(["Begin"])
     briefs = story.brief(
-        (6, "Command: the airport decides this war. Hold it for thirty minutes in all, and it's over."),
+        (6, "Command: the objective is Kaizen airport. Hold it for thirty minutes in all."),
         (45, "Command: your marines will be on the quay in about five minutes. Cover them."),
-        (180, "Command: a carrier can't take an airport. Build something that can stand on it."))
+        (180, "Command: aircraft can't hold the airport. Get vehicles over there."))
 
     # Part 1: the landings.
     story.wait("Marines ashore", 60 * OWN_ASHORE, ["Land marines", "Drop own craft", "Say marines"])
@@ -101,14 +101,14 @@ def build():
     story.say("Say marines lost", "Command: we've lost the landing craft, and the marines with them. We need another way in.")
     landings = story.landing("First", first, first_troops, 0, FIRST_CALL, FIRST_ASHORE, {
         "call": "Command: their landing craft are on the way too. If you can reach them, sink them.",
-        "sunk": "Command: their landing craft are gone. The airport is ours to take.",
+        "sunk": "Command: their landing craft are sunk. Take the airport!",
         "ashore": "Command: enemy troops are ashore at the east end of the airport.",
         "beaten": "Command: their first landing is beaten."})
     landings += story.landing("Second", second, second_troops, SECOND_SETS_OFF, SECOND_CALL, SECOND_ASHORE, {
         "call": "Command: four more landing craft from the east, and these carry tanks. Seven minutes.",
-        "sunk": "Command: the tanks went down with their landing craft. Good work.",
+        "sunk": "Command: all four landing craft are sunk.",
         "ashore": "Command: tanks at the east end of the airport! Hold the terminal!",
-        "beaten": "Command: their tanks are burning. They have nothing left to throw at the airport."})
+        "beaten": "Command: their armour is destroyed. The airport is clear."})
 
     # Part 2: the counting. One step for each minute and side: it waits until the side holds the airport, then counts a minute.
     for side, name, title, text in (

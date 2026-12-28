@@ -3673,7 +3673,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
-   "Message": "Command: the airport decides this war. Hold it for thirty minutes in all, and it's over.",
+   "Message": "Command: the objective is Kaizen airport. Hold it for thirty minutes in all.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3687,7 +3687,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 3",
-   "Message": "Command: a carrier can't take an airport. Build something that can stand on it.",
+   "Message": "Command: aircraft can't hold the airport. Get vehicles over there.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3771,7 +3771,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say First sunk",
-   "Message": "Command: their landing craft are gone. The airport is ours to take.",
+   "Message": "Command: their landing craft are sunk. Take the airport!",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3855,7 +3855,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Second sunk",
-   "Message": "Command: the tanks went down with their landing craft. Good work.",
+   "Message": "Command: all four landing craft are sunk.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -3902,7 +3902,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Second beaten",
-   "Message": "Command: their tanks are burning. They have nothing left to throw at the airport.",
+   "Message": "Command: their armour is destroyed. The airport is clear.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

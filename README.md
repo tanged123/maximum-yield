@@ -17,7 +17,8 @@ This repository and the guide are ahead of that version. Added since, still bein
 
 - **Aircraft:** MiG-21K, F-4E Phantom II, YF-23 Black Widow II, PW-Mk.I, XF-72 Nightjar, FR-88 Peregrine, Su-25, MiG-29 and MiG-29SMT, Su-34, Su-35S, B-52J, P220 Primrose, VL-85 Goliath, MS-17 Poacher,
   RH-68 Sparrowhawk, KR-37 Rosomakha, UC-48 Bustard, FS-9B Lawin, B-75 Mercator, SAH-10A Adder, AH-90 Super Ibis, CAH-621 Behemoth
-- **On land:** seventeen tanks and other vehicles of our own, such as the M1A2 Abrams, T-90M, a truck that launches drones and a land cruiser
+- **On land:** seventeen tanks and other vehicles of our own, such as the M1A2 Abrams, T-90M, a truck that launches drones and a land cruiser,
+  and baanish's Birdshot, a truck with a 155 mm flak gun
 - **Maps:** Marisol Islands, Hvitsund and Kaizen, each with a war
 - **At sea:** Undertow's submarine hunters and submarines, and a tsunami after a nuclear blast
 - **Looks:** new models or paint for the Su-25, B-52J, B-1B, Centurion, Praetor, P220, KR-44, ADA-01B, XFA-27, J-36 and PB-22, the

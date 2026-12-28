@@ -13,7 +13,7 @@ namespace VanillaMarkers
             ["apc"] = "6x6_1_APC AFV8_APC Linebreaker_APC",
             ["anti_tank"] = "6x6_1_AT LightTruck1_AT TankPack_Pereh",
             ["ifv"] = "6x6_1_IFV AFV8_IFV Linebreaker_IFV jp_afv8_dual30",
-            ["aa_gun"] = "SPAAG1 SPAAG2 LightTruck1_AA Truck2-CRAM jp_aerosentry_57_2 jp_anvil_30 jp_anvil_twin57 jp_lcv25_aa23 jp_lcv45_anvil57 cwsp_Shilka",
+            ["aa_gun"] = "SPAAG1 SPAAG2 LightTruck1_AA Truck2-CRAM jp_aerosentry_57_2 jp_anvil_30 jp_anvil_twin57 jp_lcv25_aa23 jp_lcv45_anvil57 cwsp_Shilka baanish_hlt_flak155",
             ["sam_fixed"] = "SAMTurret1 SAMTrailer1 MC260_SAMTurret1 Aryx_MC260_IRSAM_Turret cwsp_Neva cwsp_Gammon cwsp_Launcher",
             ["engineer"] = "HLT-E UGVDozer1 Aryx_HeavyCEV",
             ["command"] = "HLT-FC Truck2-FC TankPack_HLT_CP TankPack_MSV_CP cwsp_SquarePair cwsp_HPIR cwsp_MPQ53 cwsp_FlapLid cwsp_SNR125 cwsp_Director Gunmaggedon_Stonehenge_JammingFacility",

@@ -1386,3 +1386,17 @@ mod = "poacher"
 class = "Other"
 symbol = "gun"
 ai = "never"
+
+# ---- Baanish Industries
+
+# It shares the game's artillery truck and stands as high. Both sides get it, as in its own mod.
+[baanish_hlt_flak155]
+name = "HLT Birdshot Flak Gun"
+rename = true
+mod = "baanish-industries"
+class = "Air defence gun"
+symbol = "aa_gun"
+ai = "rare"
+stands_in_for = ["SPAAG2"]
+height = 0.9
+note = "Six 155 mm shells that burst in front of missiles and aircraft, out to 8 km, then ten seconds to reload. It has to stop and lower its legs before it can fire."

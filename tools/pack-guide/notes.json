@@ -1,5 +1,5 @@
 {
-"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "tank-pack", "peregrine", "nightjar", "sparrowhawk", "rosomakha", "bustard", "lawin", "adder", "super-ibis", "behemoth"]},
+"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "tank-pack", "peregrine", "nightjar", "sparrowhawk", "rosomakha", "bustard", "lawin", "adder", "super-ibis", "behemoth", "baanish-industries"]},
 "mods": {
     "game": ["Vanilla", "Shockfront Studios", "", ["game_res"]],
     "aryx-f16m": ["F-16M King Viper", "Aryx3D", "https://github.com/Aryx3D/Aryx-F-16M", ["Aryx_F16M"]],
@@ -25,6 +25,7 @@
     "centurion": ["MRB-100 Centurion", "baanish", "https://github.com/baanish/MRB-100-Centurion", ["centurion"]],
     "praetor": ["SB-150 Praetor", "baanish", "https://github.com/baanish/SB-150-Praetor", ["Praetor"]],
     "baanish-armory": ["Baanish Armory", "baanish", "https://github.com/baanish/baanish-armory", ["Baanish"]],
+    "baanish-industries": ["Baanish Industries", "baanish", "https://github.com/baanish/baanish-industries", ["baanish_hlt"]],
     "pb22-trident": ["PB-22 Trident", "NicksSoftwareFun", "https://github.com/NicksSoftwareFun/Nuclear-Option-PB-22-Trident-Aircraft-Mod", ["PB22"]],
     "kr44-revenant": ["KR-44 Revenant", "XBarni999", "https://github.com/XBarni999/KR-44-Revenant", ["Phantasm"]],
     "kr33": ["KR-33", "phoenix15099", "https://github.com/phoenix15099/KR-33", ["1509_Pala"]],

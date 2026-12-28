@@ -195,8 +195,11 @@ static class Check
         Set(plain, "Handmade", true);
         Set(plain, "Folder", "x/Harbour-Watch-modded");
         AircraftDefinition rafale = Fly(plain);
-        Expect("ours are armed as bosses in an ordinary jet", Arm(plain, rafale, true).Contains("Tactical Laser System") && Arm(plain, rafale, false).Contains("Nova"));
-        Expect("a wingman still has no super weapons", !Arm(plain, rafale, false).Contains("Tactical Laser System"));
+        Expect("ours are armed as bosses in an ordinary jet", Arm(plain, rafale, true).Contains("Tactical Laser System"));
+        // Each wingman gets one of the two strongest missiles at random, so only many of them show what is allowed.
+        List<string[]> wingmen = Enumerable.Range(0, 100).Select(_ => Arm(plain, rafale, false)).ToList();
+        Expect("and their wingmen may carry what only tier 3 can", wingmen.Any(load => load.Contains("Nova")));
+        Expect("a wingman still has no super weapons", !wingmen.Any(load => load.Contains("Tactical Laser System")));
         IList pair = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(member));
         for (int i = 0; i < 2; i++) pair.Add(Activator.CreateInstance(member, true));
         Set(plain, "Members", pair);

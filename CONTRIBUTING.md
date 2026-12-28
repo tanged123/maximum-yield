@@ -44,6 +44,7 @@ dotnet run --project src/peregrine/check
 dotnet run --project src/nightjar/check
 dotnet run --project src/sparrowhawk/check
 dotnet run --project src/rosomakha/check
+dotnet run --project src/bustard/check
 dotnet run --project src/courier-fixes/check/gear
 ```
 

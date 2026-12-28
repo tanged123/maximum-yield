@@ -1635,6 +1635,25 @@ span = 64.4
 takeoff = 900
 hangars = ["Large"]
 
+[BS_UC48Bustard]
+name = "UC-48 Bustard"
+group = "Support"
+mod = "bustard"
+ai = "rare"
+ai_jobs = ["transport"]
+callsign = "Packhorse"
+nation = "Boscali"  # the side of the other transports
+nation_guessed = true
+tier = "Workhorse"
+weapons_of = ["US", "NATO"]
+loadouts = ["Supplies", "Vehicles"]
+note = "A small transport for short fields: 6.5 t through its ramp, a gun at each side door and four light pylons. It is slow and hardly armoured."
+from_ships = false
+span = 17.1
+takeoff = 310
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the CI-22 is offered
+in_missions = false  # not installed yet
+
 [JP_KC75]
 name = "KC-75 Mercator"
 rename = true

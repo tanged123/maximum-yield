@@ -23,6 +23,9 @@ The [Test Range](test-range/README.md) unlocks everything. The others start you 
 | [Head Start 2](head-start-2/README.md) | 5 | 80M | Twelve fighters, the F-22E, YF-23 and FS-41 among them | Nothing |
 | [Head Start 3](head-start-3/README.md) | 5 | 90M | Twelve jets, the F-35A, EA-36 and A-55B among them | Nothing |
 | [Head Start 4](head-start-4/README.md) | 5 | 100M | Nine fighters, the F-22E, YF-23 and FS-41 among them | One ADF-01 at rank 7 |
+| [Fjord Run](fjord-run/README.md) | 5 | 80M | Twelve carrier jets, from the FS-12 to the F-22E | Nothing |
+| [Landfall](landfall/README.md) | 4 | 70M | Seventeen types: carrier jets, two light attackers, a gunship, the VL-49 and four land-based strike jets | EA-36 and FS-41 Eclipse at rank 5 |
+| [Last Flight Out](last-flight-out/README.md) | 5 | 80M | Fourteen fighters, the F-22E, YF-23 and Su-57 among them | Nothing |
 
 - There are four of each aircraft for everyone together, six in Ignus War, and one of each superplane.
 - An aircraft is free once you have its rank. You can also buy one earlier, at its full price.
@@ -60,6 +63,10 @@ scripts are here.
 
 [Three wars](new-maps/README.md) on the maps of the New Maps plugin. They are made from Boscali Summer's own missions, so only their script is
 here.
+
+Three shorter missions are our own and work like the rest of the set, with a story on the radio: [Fjord Run](fjord-run/README.md) on
+Hvitsund, [Landfall](landfall/README.md) on the Marisol Islands and [Last Flight Out](last-flight-out/README.md) on Kaizen. Without New
+Maps they can't be loaded either.
 
 ## Pictures
 

@@ -91,8 +91,8 @@ marines take the gravel strip in the middle of the island, and you can land ther
 Hold it for seven minutes against gunships and attack jets. Then strike Isla Brava, eighteen kilometres to the north-west: \
 five of the six targets beside its runway, under fresh air defences and two Su-33s.
 
-Fly from the carrier Resolute. The F-15E, F-35A, A-55B and PB-22 need a long runway and are at Marisol Main, far to the east. Helicopters, jump jets \
-and light aircraft can use Cayo Largo. You can fly again after being shot down."""
+Fly from the carrier Resolute. The F-15E, F-35A, A-55B and PB-22 need a long runway and are at Marisol Main, far to the \
+east. Helicopters, jump jets and light aircraft can use Cayo Largo. You can fly again after being shot down."""
 
 
 def build():

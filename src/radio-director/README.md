@@ -1,7 +1,7 @@
 # Radio Director
 
 People talk on the radio while you fly, and react to what happens. This plugin gives a mission a story: a briefing, characters
-on both sides, warnings, and an ending that fits how it went. Thirteen of the pack's missions have one, in the `story.json` of
+on both sides, warnings, and an ending that fits how it went. Sixteen of the pack's missions have one, in the `story.json` of
 their [folders](../../missions/README.md).
 
 - The mission's own messages are spoken instead of shown in the message box. Warnings that must be read stay there as well.

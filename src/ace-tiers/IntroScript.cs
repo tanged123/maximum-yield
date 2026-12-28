@@ -203,6 +203,25 @@ namespace AceTiers
             foreach (IntroMove move in Moves) move.Pilots = move.Pilots?.Select(part => PilotOf(part, pilots)).ToArray();
         }
 
+        /// <summary>Stretches an intro that belongs to no squadron to the beat of the theme that is playing.</summary>
+        internal void KeepTime(float seconds, float first)
+        {
+            float stretch = seconds / beat;
+            beat = seconds;
+            firstBeat = first;
+            Card *= stretch;
+            foreach (IntroShot shot in Shots)
+            {
+                shot.Start *= stretch;
+                shot.End *= stretch;
+            }
+            foreach (IntroMove move in Moves)
+            {
+                move.Start *= stretch;
+                move.End *= stretch;
+            }
+        }
+
         private static string PilotOf(string part, IReadOnlyList<string> pilots)
         {
             if (part == null || !part.StartsWith("#") || !int.TryParse(part.Substring(1), out int place)) return part;

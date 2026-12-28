@@ -75,7 +75,7 @@ namespace AceTiers
                 plan = script = null;
                 if (!settings.OwnIntros || mod.Multiplayer) return;
                 List<object> flying = mod.Flying(enc);
-                IntroScript read = Own(enc, flying) ?? Shared(flying);
+                IntroScript read = Own(enc, flying) ?? Shared(enc, flying);
                 if (read == null) return;
                 plan = __result;
                 encounter = enc;
@@ -114,7 +114,7 @@ namespace AceTiers
         }
 
         /// <summary>One of the intros for any squadron that suits this many jets, but not the last one again. Null when none does.</summary>
-        private static IntroScript Shared(List<object> flying)
+        private static IntroScript Shared(object enc, List<object> flying)
         {
             // Helicopters can't fly the moves, and a large aircraft doesn't roll for show.
             if (flying.Any(member => mod.IsHelicopter(mod.Jet(member)))) return null;
@@ -126,6 +126,8 @@ namespace AceTiers
             IntroScript chosen = fit[UnityEngine.Random.Range(0, fit.Count)];
             lastShared = chosen.Name;
             chosen.Cast(flying.Select(mod.Callsign).ToList());
+            SharedTheme theme = SharedThemes.For(enc);
+            if (theme != null) chosen.KeepTime(theme.Beat, theme.FirstBeat);
             return chosen;
         }
 

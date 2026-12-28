@@ -10,8 +10,8 @@
   ],
   "moves": [
     { "at": 0.3, "until": 2, "turn": -60, "climb": 5, "g": 6 },
-    { "at": 2, "until": 4.1, "rolls": 1 },
-    { "at": 4.1, "until": 5.5, "turn": -30, "climb": 8 },
+    { "at": 2, "until": 4.35, "rolls": 1 },
+    { "at": 4.35, "until": 5.5, "turn": -30, "climb": 8 },
     { "at": 5.5, "until": 8, "turn": -110, "climb": 35, "g": 7 }
   ],
   "card": 5.5

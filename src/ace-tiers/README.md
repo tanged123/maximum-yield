@@ -137,6 +137,19 @@ All are cut from tracks by Scott Buckley (www.scottbuckley.com.au), released und
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: a ten second lead-in, a loop (for Archer from three parts) and an ending were cut out, with fades
 and even loudness.
 
+Squadrons that the mod makes up have no folder. They fight to one of the themes in `themes/themes.json`, two for each tier and never the
+same one twice in a row, and their intro keeps to its beat. The files are looked for in the folder `themes` beside the plugin, in a folder
+of the theme's name; a theme without files is left out. Music in the mod's own `Music` folder goes first.
+
+| Theme | Tier | Track |
+| --- | --- | --- |
+| Pariah | 1 | [Pariah](https://www.scottbuckley.com.au/library/pariah/) |
+| Simulacra | 1 | [Simulacra](https://www.scottbuckley.com.au/library/simulacra/) |
+| Vanguard | 2 | [Vanguard](https://www.scottbuckley.com.au/library/vanguard/) |
+| Nightfall | 2 | [Nightfall](https://www.scottbuckley.com.au/library/nightfall/) |
+| Ambush | 3 | [Ambush](https://www.scottbuckley.com.au/library/ambush/) |
+| Vengeance | 3 | [Vengeance](https://www.scottbuckley.com.au/library/vengeance/) |
+
 | Squadron | Track |
 | --- | --- |
 | Archer | [Pursuit](https://www.scottbuckley.com.au/library/pursuit/) |

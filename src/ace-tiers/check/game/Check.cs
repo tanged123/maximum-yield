@@ -348,7 +348,54 @@ static class Check
         }
         Console.WriteLine(intros + " squadrons have an intro of their own");
         CheckShelf(script);
+        CheckThemes(script.Assembly);
         CheckSteady(script);
+    }
+
+    /// The mod itself looks for music: a squadron it made up gets a theme of its tier, the player's own music goes first.
+    static void CheckThemes(Assembly tiers)
+    {
+        Type themes = tiers.GetType("AceTiers.SharedThemes"), track = AccessTools.Inner(mod.GetType("NOAcesHigh.Music"), "TrackRef");
+        string shelf = Path.GetFullPath("themes"), players = (string)AccessTools.Property(mod.GetType("NOAcesHigh.Music"), "Folder").GetValue(null, null);
+        if (Directory.Exists(players)) Directory.Delete(players, true);
+        var known = ((IEnumerable)AccessTools.Method(themes, "Read").Invoke(null, null)).Cast<object>().ToList();
+        foreach (object theme in known)
+            foreach (string file in new[] { "intro.ogg", "theme.ogg", "outro.ogg" })
+            {
+                Directory.CreateDirectory(Path.Combine(shelf, (string)Get(theme, "Name")));
+                File.WriteAllText(Path.Combine(shelf, (string)Get(theme, "Name"), file), "");
+            }
+        AccessTools.Method(themes, "Apply").Invoke(null, new object[] { new Harmony("themes"), mod, shelf, new ManualLogSource("themes") });
+        MethodInfo find = AccessTools.Method(mod.GetType("NOAcesHigh.Music"), "Find");
+        Func<object, string, string> part = (flight, slot) => { object found = find.Invoke(null, new[] { flight, slot }); return found == null ? null : (string)AccessTools.Field(track, "Path").GetValue(found); };
+        Func<int, string, object> made = (tier, folder) =>
+        {
+            object flight = Activator.CreateInstance(mod.GetType("NOAcesHigh.ActiveEncounter"), true), def = Squadron(tier);
+            Set(def, "Folder", folder);
+            Set(flight, "Def", def);
+            Set(flight, "Tier", tier);
+            return flight;
+        };
+        for (int tier = 1; tier <= 3; tier++)
+        {
+            string last = null;
+            for (int i = 0; i < 10; i++)
+            {
+                object flight = made(tier, null);
+                string loop = part(flight, "loop"), name = Path.GetFileName(Path.GetDirectoryName(loop));
+                Expect("a squadron of tier " + tier + " gets a theme of its tier", known.Any(theme => (string)Get(theme, "Name") == name && (int)Get(theme, "Tier") == tier));
+                Expect("all parts are from one theme", File.Exists(loop) && part(flight, "intro") == Path.Combine(shelf, name, "intro.ogg") && part(flight, "outro") == Path.Combine(shelf, name, "outro.ogg"));
+                Expect("a part that we don't have stays silent", part(flight, "escape") == null);
+                Expect("not the same theme twice in a row", name != last);
+                last = name;
+            }
+        }
+        Expect("a hand-made squadron without music stays silent", part(made(3, "x/Somebody"), "loop") == null);
+        Directory.CreateDirectory(players);
+        File.WriteAllText(Path.Combine(players, "loop.mp3"), "");
+        object theirs = made(1, null);
+        Expect("the player's own music goes first", part(theirs, "loop") == Path.Combine(players, "loop.mp3") && part(theirs, "intro") == null);
+        Directory.Delete(players, true);
     }
 
     static void CheckIntro(string name, Type script, object intro)
@@ -394,6 +441,12 @@ static class Check
             AccessTools.Method(script, "Cast").Invoke(intro, new object[] { pilots });
             Expect(name + " is flown by the squadron's pilots", ((IEnumerable)Get(intro, "Shots")).Cast<object>().All(shot => Get(shot, "Pilot") == null || pilots.Contains((string)Get(shot, "Pilot"))));
             CheckIntro(name, script, intro);
+            foreach (object theme in (IEnumerable)AccessTools.Method(tiers.GetType("AceTiers.SharedThemes"), "Read").Invoke(null, null))
+            {
+                AccessTools.Method(script, "KeepTime").Invoke(intro, new object[] { Get(theme, "Beat"), Get(theme, "FirstBeat") });
+                Expect(name + " is short enough for " + Get(theme, "Name"), (float)AccessTools.Property(script, "Length").GetValue(intro, null) <= 16f);
+                CheckIntro(name + " to " + Get(theme, "Name"), script, intro);
+            }
         }
         for (int jets = 1; jets <= 12; jets++)
         {

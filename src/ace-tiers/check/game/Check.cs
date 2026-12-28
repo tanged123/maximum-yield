@@ -450,7 +450,9 @@ static class Check
         for (int tier = 1; tier <= 3; tier++)
         {
             string last = null;
-            for (int i = 0; i < 10; i++)
+            var round = new HashSet<string>();
+            int all = known.Count(theme => (int)Get(theme, "Tier") == tier);
+            for (int i = 0; i < 3 * all; i++)
             {
                 object flight = made(tier, null);
                 string loop = part(flight, "loop"), name = Path.GetFileName(Path.GetDirectoryName(loop));
@@ -459,6 +461,8 @@ static class Check
                 Expect("a part that we don't have stays silent", part(flight, "escape") == null);
                 Expect("not the same theme twice in a row", name != last);
                 last = name;
+                if (i % all == 0) round.Clear();
+                Expect("tier " + tier + " plays all its themes before one comes again", round.Add(name));
             }
         }
         Expect("a hand-made squadron without music stays silent", part(made(3, "x/Somebody"), "loop") == null);

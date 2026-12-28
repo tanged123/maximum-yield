@@ -36,6 +36,8 @@ namespace AceTiers
         private static List<SharedTheme> themes = new List<SharedTheme>();
         private static ConditionalWeakTable<object, SharedTheme> chosen = new ConditionalWeakTable<object, SharedTheme>();
         private static readonly Random random = new Random();
+        /// <summary>What was played since a tier last ran out of themes, and the newest of all.</summary>
+        private static readonly HashSet<string> heard = new HashSet<string>();
         private static string last;
         private static FieldInfo def, squadronFolder, tier, path;
         private static Type track;
@@ -79,13 +81,23 @@ namespace AceTiers
             if (squadron != null && string.IsNullOrEmpty((string)squadronFolder.GetValue(squadron)) && !HasMusic(playersMusic()))
             {
                 int level = Math.Max(1, Math.Min(3, (int)tier.GetValue(encounter)));
-                List<SharedTheme> fit = themes.Where(one => one.Tier == level).ToList();
-                if (fit.Count > 1) fit.RemoveAll(one => one.Name == last);
-                theme = fit.Count == 0 ? null : fit[random.Next(fit.Count)];
-                last = theme?.Name ?? last;
+                theme = Next(themes.Where(one => one.Tier == level).ToList());
             }
             chosen.Add(encounter, theme);
             return theme;
+        }
+
+        /// <summary>A random theme that wasn't heard yet. Once all of them were, they start again, but not with the newest.</summary>
+        private static SharedTheme Next(List<SharedTheme> tierThemes)
+        {
+            if (tierThemes.Count == 0) return null;
+            if (tierThemes.All(one => heard.Contains(one.Name))) heard.ExceptWith(tierThemes.Select(one => one.Name));
+            List<SharedTheme> fit = tierThemes.Where(one => !heard.Contains(one.Name)).ToList();
+            if (fit.Count > 1) fit.RemoveAll(one => one.Name == last);
+            SharedTheme next = fit[random.Next(fit.Count)];
+            heard.Add(next.Name);
+            last = next.Name;
+            return next;
         }
 
         private static bool HasMusic(string where) => Directory.Exists(where)

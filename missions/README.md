@@ -19,6 +19,10 @@ The [Test Range](test-range/README.md) unlocks everything. The others start you 
 | [Airlift](airlift/README.md) | 6 | 100M | Courier, C-75, MC-260 and VL-49 for cargo; A-10E, A-19, FS-12 and F-15EX | Nothing |
 | [Ignus War](ignus-war/README.md) | 3 | 60M | Eleven types, from helicopters to the Rafale M | Thirteen more at ranks 4 and 5, three superplanes at rank 7 |
 | [Countdown](countdown/README.md) | 0 | 20M | Nothing. You lead an army and can buy a seat in any aircraft | Everything, by rank |
+| [Head Start 1](head-start-1/README.md) | 4 | 60M | Ten fighters, from the FS-12 to the ASF-X Shinden II | F-22E, YF-23 and FS-41 at rank 5 |
+| [Head Start 2](head-start-2/README.md) | 5 | 80M | Twelve fighters, the F-22E, YF-23 and FS-41 among them | Nothing |
+| [Head Start 3](head-start-3/README.md) | 5 | 90M | Twelve jets, the F-35A, EA-36 and A-55B among them | Nothing |
+| [Head Start 4](head-start-4/README.md) | 5 | 100M | Nine fighters, the F-22E, YF-23 and FS-41 among them | One ADF-01 at rank 7 |
 
 - There are four of each aircraft for everyone together, six in Ignus War, and one of each superplane.
 - An aircraft is free once you have its rank. You can also buy one earlier, at its full price.
@@ -33,6 +37,12 @@ The bans need Equalizer 2.6.0 or newer. Older versions lift them for modded airc
 
 [Countdown](countdown/README.md) is a scenario for the RTS mode, Theater Command. There, research decides what each side can build, so the rules
 below the table don't apply to it.
+
+## Head Start
+
+Four missions with one story, against the named squadrons of [Ace Tiers](../src/ace-tiers/README.md): the Lamplighters, Harbour
+Watch and Switchboard come for you one after another, and each knows a little more about how you fly. They work for the
+fourth, Archer. Each mission has its own win and loss, and nothing is saved between them.
 
 ## Stories
 

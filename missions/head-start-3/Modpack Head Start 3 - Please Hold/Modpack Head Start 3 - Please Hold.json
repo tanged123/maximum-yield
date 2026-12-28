@@ -1,0 +1,1852 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Inland"
+ },
+ "missionSettings": {
+  "description": "Head Start, part 3 of 4. Night and low cloud over the Inverno Highlands. Somebody in these mountains has been writing down how you fly.\u000b\u000bTake off from Lahar and meet two Rafales at the entry point. Then find three listening stations, on the peaks at the north, the east and the south, and destroy them. Each one also guides the missile batteries around it, so the sky gets safer as you go. You choose the order.\u000b\u000bThey pack up and leave with their recordings forty minutes after you cross the entry point. When two stations are gone, Switchboard comes to answer in person: an EA-36 and three FS-41.\u000b\u000bBring something for the ground and missiles for the air. You can fly again after being shot down.",
+  "allowEventContent": false,
+  "Tags": [],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 5,
+  "rankMultiplier": 1.5,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 10000.0,
+  "strategicEscalationThreshold": 10000.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": 58800.0,
+     "y": 620.0,
+     "z": 64500.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.953717,
+     "z": 0.0,
+     "w": -0.300706
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 1.0,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.5,
+  "cloudAltitude": 2300.0,
+  "windSpeed": 5.0,
+  "windTurbulence": 0.0,
+  "windHeading": 40.0,
+  "windRandom": 0.0,
+  "moonPhase": 10.0
+ },
+ "aircraft": [
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 2",
+   "globalPosition": {
+    "x": 50000.0,
+    "y": 4700.0,
+    "z": 50000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.953717,
+    "z": 0.0,
+    "w": -0.300706
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AGM_heavy_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 3",
+   "globalPosition": {
+    "x": 52000.0,
+    "y": 4700.0,
+    "z": 48000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.953717,
+    "z": 0.0,
+    "w": -0.300706
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AGM_heavy_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "MiG31B",
+   "faction": "Primeva",
+   "UniqueName": "Foxhound 1",
+   "globalPosition": {
+    "x": 12000.0,
+    "y": 7000.0,
+    "z": -30000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.258819,
+    "z": 0.0,
+    "w": 0.965926
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "MiG31B_GSh623M_23mm"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "MiG31B_Belly_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "MiG31B_Belly_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "MiG31B_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "MiG31B_APU60_IRM_x2"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 0.8,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "MiG31B",
+   "faction": "Primeva",
+   "UniqueName": "Foxhound 2",
+   "globalPosition": {
+    "x": 14000.0,
+    "y": 7000.0,
+    "z": -32000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.258819,
+    "z": 0.0,
+    "w": 0.965926
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "MiG31B_GSh623M_23mm"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "MiG31B_Belly_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "MiG31B_Belly_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "MiG31B_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "MiG31B_APU60_IRM_x2"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 0.8,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  }
+ ],
+ "vehicles": [
+  {
+   "type": "SPAAG1",
+   "faction": "Primeva",
+   "UniqueName": "NORTH STATION battery 1 SPAAG1",
+   "globalPosition": {
+    "x": 29558.4,
+    "y": 1350.2,
+    "z": 20969.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "RadarSAM1",
+   "faction": "Primeva",
+   "UniqueName": "NORTH STATION battery 2 RadarSAM1",
+   "globalPosition": {
+    "x": 29521.3,
+    "y": 1350.4,
+    "z": 20975.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "RadarSAM1",
+   "faction": "Primeva",
+   "UniqueName": "NORTH STATION battery 3 RadarSAM1",
+   "globalPosition": {
+    "x": 21231.2,
+    "y": 433.0,
+    "z": 18389.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.965926,
+    "z": 0.0,
+    "w": -0.258819
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_SAM",
+   "faction": "Primeva",
+   "UniqueName": "EAST STATION battery 1 Linebreaker_SAM",
+   "globalPosition": {
+    "x": 45794.0,
+    "y": 2008.0,
+    "z": -9897.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "RadarSAM1",
+   "faction": "Primeva",
+   "UniqueName": "EAST STATION battery 2 RadarSAM1",
+   "globalPosition": {
+    "x": 49511.1,
+    "y": 388.6,
+    "z": 2710.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.573576,
+    "z": 0.0,
+    "w": 0.819152
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "RadarSAM1",
+   "faction": "Primeva",
+   "UniqueName": "SOUTH STATION battery 1 RadarSAM1",
+   "globalPosition": {
+    "x": 31142.6,
+    "y": 1344.8,
+    "z": -35030.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.130526,
+    "z": 0.0,
+    "w": 0.991445
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-CRAM",
+   "faction": "Primeva",
+   "UniqueName": "SOUTH STATION battery 2 Truck2-CRAM",
+   "globalPosition": {
+    "x": 31154.5,
+    "y": 1344.6,
+    "z": -35034.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.130526,
+    "z": 0.0,
+    "w": 0.991445
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "RadarSAM1",
+   "faction": "Primeva",
+   "UniqueName": "SOUTH STATION battery 3 RadarSAM1",
+   "globalPosition": {
+    "x": 33457.5,
+    "y": 600.4,
+    "z": -33072.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.258819,
+    "z": 0.0,
+    "w": -0.965926
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_SAM",
+   "faction": "Primeva",
+   "UniqueName": "SOUTH STATION battery 4 Linebreaker_SAM",
+   "globalPosition": {
+    "x": 33360.4,
+    "y": 600.2,
+    "z": -32918.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.382683,
+    "z": 0.0,
+    "w": -0.92388
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  }
+ ],
+ "ships": [],
+ "buildings": [
+  {
+   "type": "radarStation1",
+   "faction": "Primeva",
+   "UniqueName": "NORTH STATION listening post",
+   "globalPosition": {
+    "x": 29573.1,
+    "y": 1358.8,
+    "z": 21004.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "radarStation1",
+   "faction": "Primeva",
+   "UniqueName": "EAST STATION listening post",
+   "globalPosition": {
+    "x": 45773.4,
+    "y": 2015.9,
+    "z": -9891.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "radarStation1",
+   "faction": "Primeva",
+   "UniqueName": "SOUTH STATION listening post",
+   "globalPosition": {
+    "x": 31209.0,
+    "y": 1353.7,
+    "z": -35057.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.833886,
+    "z": 0.0,
+    "w": 0.551937
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  }
+ ],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": true,
+   "supplies": [
+    {
+     "UnitType": "F16XL",
+     "Count": 4
+    },
+    {
+     "UnitType": "RafaleM_AC8",
+     "Count": 4
+    },
+    {
+     "UnitType": "F15EX_MTD",
+     "Count": 4
+    },
+    {
+     "UnitType": "Multirole1",
+     "Count": 4
+    },
+    {
+     "UnitType": "Su57_Felon",
+     "Count": 4
+    },
+    {
+     "UnitType": "J20_NativeMinimum",
+     "Count": 4
+    },
+    {
+     "UnitType": "A55BEvictor_Local",
+     "Count": 4
+    },
+    {
+     "UnitType": "F35A_Vector2080",
+     "Count": 4
+    },
+    {
+     "UnitType": "EA36_AC8",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_F22E_StrikeRaptor",
+     "Count": 4
+    },
+    {
+     "UnitType": "AC7_YF23_BlackWidowII",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_Interceptor1",
+     "Count": 4
+    }
+   ],
+   "startingBalance": 1000.0,
+   "playerJoinAllowance": 90.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 4.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 2.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [
+     "COIN",
+     "trainer",
+     "VTOLTrainer1",
+     "AttackHelo1",
+     "UtilityHelo1",
+     "QuadVTOL1",
+     "CAS1",
+     "EW1",
+     "Fighter1",
+     "SmallFighter1",
+     "FastBomber1",
+     "Darkreach",
+     "CargoJet1",
+     "UCAV1",
+     "Aryx_F16M_KingViper",
+     "Aryx_LightFighter1",
+     "Aryx_CargoPlane1",
+     "Aryx_PropAttacker1",
+     "Aryx_LightHelicopter1",
+     "P_MiniDrone1",
+     "P_Trisurface1",
+     "SuperBuccaneerS1A_Local",
+     "NukeOps_Huntsmen",
+     "SAH24_WildVepr",
+     "1509_palafighter1",
+     "kestrel",
+     "PALA_KR44_Revenant",
+     "Eroge_J36_Yulong",
+     "JF17_Thunder",
+     "baanish_centurion",
+     "baanish_praetor",
+     "AH16N_LittleOwl",
+     "PB22Trident",
+     "OH58D_Kiowa",
+     "E9_Blackout",
+     "P5_Mako",
+     "YAL1",
+     "ASFX_ShindenII",
+     "CFA44_Nosferatu",
+     "X02S_StrikeWyvern",
+     "XFA27_Scarface",
+     "XFA33B_Fenrir",
+     "ADF01_FALKEN",
+     "ADFX02_Morgan",
+     "ADA01B_Adler",
+     "ADF11F_Raven",
+     "C31F_Transport",
+     "B1B_Lancer",
+     "F15C_Eagle",
+     "F15E_StrikeEagle",
+     "MiG31B",
+     "Su33_FlankerD",
+     "qs46",
+     "A10E_Thunderbolt",
+     "AH31_Kukri",
+     "JP_FS20_CTOL",
+     "JP_FS20_E",
+     "JP_EF20_G",
+     "JP_KR67_B",
+     "JP_KRB67_A",
+     "JP_KR67_X2",
+     "JP_KC75",
+     "JP_AC75",
+     "jp_superheavy_ground_test",
+     "jp_bg280_bomber",
+     "BlueThunder",
+     "ka50_blackshark",
+     "MiG21K",
+     "Su25_Frogfoot",
+     "mig29_Fulcrum",
+     "mig29smt_Fulcrum",
+     "Su34_Fullback",
+     "P220Primrose",
+     "HeavyLiftTandem1",
+     "ms17poacher",
+     "B52J",
+     "UT_Angler",
+     "UT_Skua",
+     "Su35S",
+     "F4E_Phantom",
+     "JP_FQ20_AN",
+     "UFO",
+     "ADF11F_WeaponUAV",
+     "PWMK1",
+     "LVT_Leviathan",
+     "LVT_Borei",
+     "LVT_Ohio",
+     "LVT_Columbia",
+     "LVT_Belgorod",
+     "BS_RH68Sparrowhawk",
+     "SAH10A_Adder",
+     "SolFaith_TankHelo1",
+     "Behemoth_BigVepr",
+     "BS_FS9BLawin",
+     "BS_KR37Rosomakha",
+     "BS_UC48Bustard",
+     "JP_B75",
+     "MY_FR88_Peregrine",
+     "BS_Nightjar"
+    ],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 58800.0,
+      "y": 620.0,
+      "z": 64500.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.953717,
+      "z": 0.0,
+      "w": -0.300706
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": true,
+   "supplies": [],
+   "startingBalance": 999999.0,
+   "playerJoinAllowance": 99999.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 58800.0,
+      "y": 620.0,
+      "z": 64500.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.953717,
+      "z": 0.0,
+      "w": -0.300706
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase1",
+   "DisplayName": "Airbase1",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": -11267.0,
+    "y": 583.5,
+    "z": -30358.0
+   },
+   "SelectionPosition": {
+    "x": -11248.9,
+    "y": 583.6,
+    "z": -30197.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase2",
+   "DisplayName": "Airbase2",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1250.0,
+   "Center": {
+    "x": -37870.8,
+    "y": 337.7,
+    "z": 17986.0
+   },
+   "SelectionPosition": {
+    "x": -37753.0,
+    "y": 337.9,
+    "z": 18560.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase3",
+   "DisplayName": "Airbase3",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1000.0,
+   "Center": {
+    "x": -29634.0,
+    "y": 1355.0,
+    "z": -27806.0
+   },
+   "SelectionPosition": {
+    "x": -29748.3,
+    "y": 1354.6,
+    "z": -27643.6
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase4",
+   "DisplayName": "Airbase4",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2000.0,
+   "Center": {
+    "x": 66087.0,
+    "y": 548.2,
+    "z": -22457.0
+   },
+   "SelectionPosition": {
+    "x": 66491.0,
+    "y": 543.9,
+    "z": -22544.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase5",
+   "DisplayName": "Airbase5",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": 40392.0,
+    "y": 1085.0,
+    "z": -66836.0
+   },
+   "SelectionPosition": {
+    "x": 40264.0,
+    "y": 1082.8,
+    "z": -66474.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase6",
+   "DisplayName": "Airbase6",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": -48724.0,
+    "y": 1683.0,
+    "z": 5622.0
+   },
+   "SelectionPosition": {
+    "x": -48673.9,
+    "y": 1684.9,
+    "z": 5882.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase7",
+   "DisplayName": "Airbase7",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1200.0,
+   "Center": {
+    "x": 15374.0,
+    "y": 849.7,
+    "z": -15775.0
+   },
+   "SelectionPosition": {
+    "x": 15548.1,
+    "y": 849.4,
+    "z": -16036.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase8",
+   "DisplayName": "Airbase8",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": -3029.0,
+    "y": 1251.1,
+    "z": 6879.0
+   },
+   "SelectionPosition": {
+    "x": -3209.3,
+    "y": 1252.8,
+    "z": 7372.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase9",
+   "DisplayName": "Airbase9",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1000.0,
+   "Center": {
+    "x": 23083.0,
+    "y": 341.8,
+    "z": 11047.0
+   },
+   "SelectionPosition": {
+    "x": 23369.2,
+    "y": 337.9,
+    "z": 11614.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase10",
+   "DisplayName": "Airbase10",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2500.0,
+   "Center": {
+    "x": -52089.0,
+    "y": 697.9,
+    "z": -64254.0
+   },
+   "SelectionPosition": {
+    "x": -52396.4,
+    "y": 698.2,
+    "z": -64195.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "Airbase11",
+   "DisplayName": "Lahar Air Base",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2000.0,
+   "Center": {
+    "x": 57441.0,
+    "y": 512.0,
+    "z": 63596.0
+   },
+   "SelectionPosition": {
+    "x": 58308.5,
+    "y": 494.3,
+    "z": 63714.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase12",
+   "DisplayName": "Airbase12",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1300.0,
+   "Center": {
+    "x": -36117.0,
+    "y": 112.0,
+    "z": 62250.0
+   },
+   "SelectionPosition": {
+    "x": -35828.0,
+    "y": 110.7,
+    "z": 62619.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase13",
+   "DisplayName": "Airbase13",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 800.0,
+   "Center": {
+    "x": 49574.0,
+    "y": 385.2,
+    "z": 2830.0
+   },
+   "SelectionPosition": {
+    "x": 49922.2,
+    "y": 384.6,
+    "z": 2545.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "Airport1",
+   "DisplayName": "Pathara Airport",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": 50994.0,
+    "y": 601.5,
+    "z": -51544.0
+   },
+   "SelectionPosition": {
+    "x": 50510.4,
+    "y": 604.5,
+    "z": -51994.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airport2",
+   "DisplayName": "Airport2",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2500.0,
+   "Center": {
+    "x": -15673.0,
+    "y": 99.0,
+    "z": 50629.0
+   },
+   "SelectionPosition": {
+    "x": -14680.0,
+    "y": 97.7,
+    "z": 51216.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "Airport3",
+   "DisplayName": "Kramenka Airport",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2000.0,
+   "Center": {
+    "x": 2853.0,
+    "y": 634.8,
+    "z": -50393.0
+   },
+   "SelectionPosition": {
+    "x": 3414.0,
+    "y": 637.6,
+    "z": -50396.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 18.0
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Entry",
+   "Faction": "Boscali",
+   "DisplayName": "ENTRY POINT",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 46000.0,
+      "y": 4500.0,
+      "z": 44000.0
+     },
+     "Range": 1500.0
+    }
+   ]
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Entry trigger",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End entry",
+    "Spawn wingmen",
+    "Say go",
+    "Open the stations",
+    "Start clock"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 46000.0,
+      "y": 4500.0,
+      "z": 44000.0
+     },
+     "Range": 6000.0
+    }
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "NORTH STATION",
+   "Faction": "Boscali",
+   "DisplayName": "NORTH STATION",
+   "Hidden": false,
+   "Outcomes": [
+    "Say NORTH STATION",
+    "Blind NORTH STATION"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "NORTH STATION listening post"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "EAST STATION",
+   "Faction": "Boscali",
+   "DisplayName": "EAST STATION",
+   "Hidden": false,
+   "Outcomes": [
+    "Say EAST STATION",
+    "Blind EAST STATION"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "EAST STATION listening post"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "SOUTH STATION",
+   "Faction": "Boscali",
+   "DisplayName": "SOUTH STATION",
+   "Hidden": false,
+   "Outcomes": [
+    "Say SOUTH STATION",
+    "Blind SOUTH STATION"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "SOUTH STATION listening post"
+   ]
+  },
+  {
+   "Type": "CompleteOtherObjective",
+   "UniqueName": "First station",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn interceptors",
+    "Say interceptors"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.3333333333333333,
+   "targetObjectives": [
+    "NORTH STATION",
+    "EAST STATION",
+    "SOUTH STATION"
+   ]
+  },
+  {
+   "Type": "CompleteOtherObjective",
+   "UniqueName": "Two stations",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say aces",
+    "Call aces"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.6,
+   "targetObjectives": [
+    "NORTH STATION",
+    "EAST STATION",
+    "SOUTH STATION"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Switchboard",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Line One",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Line Two",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Line Three",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Aces: Switchboard",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say aces gone",
+    "Check end"
+   ],
+   "seconds": 1800.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Warning",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say warning"
+   ],
+   "seconds": 1800.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Packed up",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End stations",
+    "Say packed",
+    "Primeva wins"
+   ],
+   "seconds": 2400.0
+  },
+  {
+   "Type": "CompleteOtherObjective",
+   "UniqueName": "All stations",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Stop clock",
+    "Say stations",
+    "Check end"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetObjectives": [
+    "NORTH STATION",
+    "EAST STATION",
+    "SOUTH STATION"
+   ]
+  },
+  {
+   "Type": "CompleteOtherObjective",
+   "UniqueName": "Line closed",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Last words"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetObjectives": [
+    "All stations",
+    "Aces: Switchboard"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Open line",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say won",
+    "Boscali wins"
+   ],
+   "seconds": 14.0
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "Entry",
+    "Entry trigger"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "We found the voice from Harbour Watch's channel. Three listening stations, in these mountains.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Cross the entry point, then take the stations in any order. Each one guides the missiles around it.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End entry",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Entry"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn wingmen",
+   "UnitsToSpawn": [
+    "Saber 2",
+    "Saber 3"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say go",
+   "Message": "Saber 2: with you. They can hear us from here on. Forty minutes until they pack up.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Open the stations",
+   "objectivesToStart": [
+    "NORTH STATION",
+    "EAST STATION",
+    "SOUTH STATION",
+    "First station",
+    "Two stations",
+    "All stations"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say NORTH STATION",
+   "Message": "North station is off the air, and its batteries have stopped looking.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ModifyUnit",
+   "UniqueName": "Blind NORTH STATION",
+   "UnitsToModify": [
+    "NORTH STATION battery 1 SPAAG1",
+    "NORTH STATION battery 2 RadarSAM1",
+    "NORTH STATION battery 3 RadarSAM1"
+   ],
+   "ammoLevel": {
+    "IsOverride": true,
+    "Value": 0.0
+   }
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say EAST STATION",
+   "Message": "East station is gone. The batteries in the valley are blind.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ModifyUnit",
+   "UniqueName": "Blind EAST STATION",
+   "UnitsToModify": [
+    "EAST STATION battery 1 Linebreaker_SAM",
+    "EAST STATION battery 2 RadarSAM1"
+   ],
+   "ammoLevel": {
+    "IsOverride": true,
+    "Value": 0.0
+   }
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say SOUTH STATION",
+   "Message": "South station is down, and everything around it with it.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ModifyUnit",
+   "UniqueName": "Blind SOUTH STATION",
+   "UnitsToModify": [
+    "SOUTH STATION battery 1 RadarSAM1",
+    "SOUTH STATION battery 2 Truck2-CRAM",
+    "SOUTH STATION battery 3 RadarSAM1",
+    "SOUTH STATION battery 4 Linebreaker_SAM"
+   ],
+   "ammoLevel": {
+    "IsOverride": true,
+    "Value": 0.0
+   }
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn interceptors",
+   "UnitsToSpawn": [
+    "Foxhound 1",
+    "Foxhound 2"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say interceptors",
+   "Message": "They noticed. Two MiG-31s are coming up from the south-west.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say aces",
+   "Message": "One jammer and three fast interceptors. That's Switchboard, and she's asking for you by name.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Call aces",
+   "objectivesToStart": [
+    "Ace down: Switchboard",
+    "Ace down: Line One",
+    "Ace down: Line Two",
+    "Ace down: Line Three",
+    "Aces: Switchboard"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say aces gone",
+   "Message": "Switchboard is off the air.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start clock",
+   "objectivesToStart": [
+    "Warning",
+    "Packed up"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say warning",
+   "Message": "Trucks at the stations. They are packing. You have ten minutes.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End stations",
+   "options": "Stop",
+   "objectivesToStart": [
+    "NORTH STATION",
+    "EAST STATION",
+    "SOUTH STATION",
+    "Two stations",
+    "All stations",
+    "Line closed"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say packed",
+   "Message": "They're gone, and so are the recordings. We were too slow.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 12.0
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Stop clock",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Warning",
+    "Packed up"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say stations",
+   "Message": "That was the last station. Finish Switchboard and go home.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Check end",
+   "objectivesToStart": [
+    "Line closed"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Last words",
+   "objectivesToStart": [
+    "Open line"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say won",
+   "Message": "One line is still open. Somebody says thank you, and that you have a head start. Go home, fast.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 32.0
+  }
+ ]
+}

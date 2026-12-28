@@ -1,0 +1,1989 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Terrain_naval"
+ },
+ "missionSettings": {
+  "description": "Head Start, part 2 of 4. Morning over the Ignus Archipelago. The supercarrier Resolute is sailing west, and somebody is singing on an open channel.\u000b\u000bFly from Resolute, or from Ashwood Air Base behind it. Land-based jets such as the YF-23 and the F-15EX are at Ashwood only. Two Rafales meet you at the patrol point, and four more cover the carrier.\u000b\u000bHarbour Watch is eight aces from one ship: a CFA-44, three F-22E and four Su-33M. Beat them or drive them off, and stop the J-36s that use the noise to go for Resolute. If Resolute sinks, the mission is lost.\u000b\u000bEight are too many for one pilot. Fight near your own ships and let their missiles help. You can fly again after being shot down.",
+  "allowEventContent": false,
+  "Tags": [],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 5,
+  "rankMultiplier": 1.5,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 10000.0,
+  "strategicEscalationThreshold": 10000.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": 41400.0,
+     "y": 120.0,
+     "z": -36500.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.5,
+     "z": 0.0,
+     "w": -0.866025
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 7.3,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.2,
+  "cloudAltitude": 3000.0,
+  "windSpeed": 3.0,
+  "windTurbulence": 0.0,
+  "windHeading": 270.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 2",
+   "globalPosition": {
+    "x": 30000.0,
+    "y": 3700.0,
+    "z": -35500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 3",
+   "globalPosition": {
+    "x": 30000.0,
+    "y": 3700.0,
+    "z": -37500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Dagger 1",
+   "globalPosition": {
+    "x": 35000.0,
+    "y": 4500.0,
+    "z": -31000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Dagger 2",
+   "globalPosition": {
+    "x": 35500.0,
+    "y": 4500.0,
+    "z": -32500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Dagger 3",
+   "globalPosition": {
+    "x": 35500.0,
+    "y": 4500.0,
+    "z": -40500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Dagger 4",
+   "globalPosition": {
+    "x": 35000.0,
+    "y": 4500.0,
+    "z": -42000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "Eroge_J36_Yulong",
+   "faction": "Primeva",
+   "UniqueName": "Gull 1",
+   "globalPosition": {
+    "x": -30000.0,
+    "y": 6000.0,
+    "z": -30000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": 0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "Eroge_J36_Yulong",
+   "faction": "Primeva",
+   "UniqueName": "Gull 2",
+   "globalPosition": {
+    "x": -30500.0,
+    "y": 6200.0,
+    "z": -32000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": 0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "Eroge_J36_Yulong",
+   "faction": "Primeva",
+   "UniqueName": "Gull 3",
+   "globalPosition": {
+    "x": 12000.0,
+    "y": 1200.0,
+    "z": -88000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.258819,
+    "z": 0.0,
+    "w": 0.965926
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "Eroge_J36_Yulong",
+   "faction": "Primeva",
+   "UniqueName": "Gull 4",
+   "globalPosition": {
+    "x": 10000.0,
+    "y": 1400.0,
+    "z": -89000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.258819,
+    "z": 0.0,
+    "w": 0.965926
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AShM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  }
+ ],
+ "vehicles": [],
+ "ships": [
+  {
+   "type": "Aryx_Supercarrier1",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Resolute",
+   "globalPosition": {
+    "x": 40942.6,
+    "y": 8.8,
+    "z": -36095.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 25942.6,
+      "y": 8.8,
+      "z": -36095.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Ticonderoga_CG",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Ticonderoga",
+   "globalPosition": {
+    "x": 41045.7,
+    "y": 10.2,
+    "z": -38228.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.700909,
+    "z": 0.0,
+    "w": -0.71325
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 26045.699999999997,
+      "y": 10.2,
+      "z": -38228.6
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Gravely_DD",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Gravely",
+   "globalPosition": {
+    "x": 40913.6,
+    "y": 8.8,
+    "z": -34949.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.71325,
+    "z": 0.0,
+    "w": -0.700909
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 25913.6,
+      "y": 8.8,
+      "z": -34949.9
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Takanami_DD",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Takanami",
+   "globalPosition": {
+    "x": 42861.7,
+    "y": 7.7,
+    "z": -37289.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.700909,
+    "z": 0.0,
+    "w": -0.71325
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 27861.699999999997,
+      "y": 7.7,
+      "z": -37289.5
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Mogami_FFG",
+   "faction": "Boscali",
+   "UniqueName": "BDFS Mogami",
+   "globalPosition": {
+    "x": 30325.0,
+    "y": 6.2,
+    "z": -26970.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 15325.0,
+      "y": 6.2,
+      "z": -26970.1
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  }
+ ],
+ "buildings": [],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": true,
+   "supplies": [
+    {
+     "UnitType": "SmallFighter1",
+     "Count": 4
+    },
+    {
+     "UnitType": "RafaleM_AC8",
+     "Count": 4
+    },
+    {
+     "UnitType": "Su33_FlankerD",
+     "Count": 4
+    },
+    {
+     "UnitType": "Multirole1",
+     "Count": 4
+    },
+    {
+     "UnitType": "ASFX_ShindenII",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_F22E_StrikeRaptor",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_Interceptor1",
+     "Count": 4
+    },
+    {
+     "UnitType": "F15EX_MTD",
+     "Count": 4
+    },
+    {
+     "UnitType": "Su35S",
+     "Count": 4
+    },
+    {
+     "UnitType": "Su57_Felon",
+     "Count": 4
+    },
+    {
+     "UnitType": "J20_NativeMinimum",
+     "Count": 4
+    },
+    {
+     "UnitType": "AC7_YF23_BlackWidowII",
+     "Count": 4
+    }
+   ],
+   "startingBalance": 1000.0,
+   "playerJoinAllowance": 80.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 4.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 2.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [
+     "COIN",
+     "trainer",
+     "VTOLTrainer1",
+     "AttackHelo1",
+     "UtilityHelo1",
+     "QuadVTOL1",
+     "CAS1",
+     "EW1",
+     "Fighter1",
+     "FastBomber1",
+     "Darkreach",
+     "CargoJet1",
+     "UCAV1",
+     "Aryx_F16M_KingViper",
+     "Aryx_LightFighter1",
+     "Aryx_CargoPlane1",
+     "Aryx_PropAttacker1",
+     "Aryx_LightHelicopter1",
+     "P_MiniDrone1",
+     "P_Trisurface1",
+     "A55BEvictor_Local",
+     "SuperBuccaneerS1A_Local",
+     "NukeOps_Huntsmen",
+     "SAH24_WildVepr",
+     "1509_palafighter1",
+     "kestrel",
+     "PALA_KR44_Revenant",
+     "Eroge_J36_Yulong",
+     "JF17_Thunder",
+     "F35A_Vector2080",
+     "baanish_centurion",
+     "baanish_praetor",
+     "AH16N_LittleOwl",
+     "PB22Trident",
+     "OH58D_Kiowa",
+     "E9_Blackout",
+     "P5_Mako",
+     "YAL1",
+     "CFA44_Nosferatu",
+     "X02S_StrikeWyvern",
+     "XFA27_Scarface",
+     "XFA33B_Fenrir",
+     "ADF01_FALKEN",
+     "ADFX02_Morgan",
+     "ADA01B_Adler",
+     "ADF11F_Raven",
+     "EA36_AC8",
+     "C31F_Transport",
+     "B1B_Lancer",
+     "F15C_Eagle",
+     "F15E_StrikeEagle",
+     "F16XL",
+     "MiG31B",
+     "qs46",
+     "A10E_Thunderbolt",
+     "AH31_Kukri",
+     "JP_FS20_CTOL",
+     "JP_FS20_E",
+     "JP_EF20_G",
+     "JP_KR67_B",
+     "JP_KRB67_A",
+     "JP_KR67_X2",
+     "JP_KC75",
+     "JP_AC75",
+     "jp_superheavy_ground_test",
+     "jp_bg280_bomber",
+     "BlueThunder",
+     "ka50_blackshark",
+     "MiG21K",
+     "Su25_Frogfoot",
+     "mig29_Fulcrum",
+     "mig29smt_Fulcrum",
+     "Su34_Fullback",
+     "P220Primrose",
+     "HeavyLiftTandem1",
+     "ms17poacher",
+     "B52J",
+     "UT_Angler",
+     "UT_Skua",
+     "F4E_Phantom",
+     "JP_FQ20_AN",
+     "UFO",
+     "ADF11F_WeaponUAV",
+     "PWMK1",
+     "LVT_Leviathan",
+     "LVT_Borei",
+     "LVT_Ohio",
+     "LVT_Columbia",
+     "LVT_Belgorod",
+     "BS_RH68Sparrowhawk",
+     "SAH10A_Adder",
+     "SolFaith_TankHelo1",
+     "Behemoth_BigVepr",
+     "BS_FS9BLawin",
+     "BS_KR37Rosomakha",
+     "BS_UC48Bustard",
+     "JP_B75",
+     "MY_FR88_Peregrine",
+     "BS_Nightjar"
+    ],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 41400.0,
+      "y": 120.0,
+      "z": -36500.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.5,
+      "z": 0.0,
+      "w": -0.866025
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": true,
+   "supplies": [],
+   "startingBalance": 999999.0,
+   "playerJoinAllowance": 99999.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 41400.0,
+      "y": 120.0,
+      "z": -36500.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.5,
+      "z": 0.0,
+      "w": -0.866025
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "City Airport",
+   "DisplayName": "City Airport",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2100.0,
+   "Center": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "SelectionPosition": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "SE Airbase",
+   "DisplayName": "Ashwood Air Base",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2600.0,
+   "Center": {
+    "x": 74648.0,
+    "y": 0.0,
+    "z": -28520.0
+   },
+   "SelectionPosition": {
+    "x": 73798.7,
+    "y": 13.29,
+    "z": -30105.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NW Airbase",
+   "DisplayName": "NW Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2283.0,
+   "Center": {
+    "x": -75861.84,
+    "y": 13.6,
+    "z": 33605.49
+   },
+   "SelectionPosition": {
+    "x": -76375.84,
+    "y": 10.97,
+    "z": 33652.69
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island7 Airstrip",
+   "DisplayName": "Island7 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 713.0,
+   "Center": {
+    "x": -37929.88,
+    "y": 14.6,
+    "z": 11240.94
+   },
+   "SelectionPosition": {
+    "x": -38201.08,
+    "y": 14.6,
+    "z": 11257.04
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island9 Airstrip",
+   "DisplayName": "Island9 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1100.0,
+   "Center": {
+    "x": -13454.6,
+    "y": 11.0,
+    "z": 30503.2
+   },
+   "SelectionPosition": {
+    "x": -13327.36,
+    "y": 11.04,
+    "z": 31289.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island14 Airstrip",
+   "DisplayName": "Island14 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1032.0,
+   "Center": {
+    "x": 55365.0,
+    "y": 10.0,
+    "z": -27038.0
+   },
+   "SelectionPosition": {
+    "x": 55121.8,
+    "y": 9.84,
+    "z": -27373.5
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "SW Airbase",
+   "DisplayName": "SW Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1394.0,
+   "Center": {
+    "x": -74591.8,
+    "y": 12.5,
+    "z": -28639.36
+   },
+   "SelectionPosition": {
+    "x": -75528.51,
+    "y": 9.38,
+    "z": -28557.09
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NE Airbase",
+   "DisplayName": "NE Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1592.0,
+   "Center": {
+    "x": 69687.6,
+    "y": 11.58,
+    "z": 26056.8
+   },
+   "SelectionPosition": {
+    "x": 70792.99,
+    "y": 7.73,
+    "z": 26749.83
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island5 Airstrip",
+   "DisplayName": "Island5 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 879.0,
+   "Center": {
+    "x": 42140.1,
+    "y": 9.64,
+    "z": -213.2
+   },
+   "SelectionPosition": {
+    "x": 42324.8,
+    "y": 6.65,
+    "z": 95.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Sink Resolute",
+   "Faction": "Primeva",
+   "DisplayName": "Sink the carrier",
+   "Hidden": true,
+   "Outcomes": [
+    "Say lost",
+    "Primeva wins"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 1.0,
+   "targetUnits": [
+    "BDFS Resolute"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 18.0
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Patrol",
+   "Faction": "Boscali",
+   "DisplayName": "PATROL POINT",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 24000.0,
+      "y": 3500.0,
+      "z": -36500.0
+     },
+     "Range": 1500.0
+    }
+   ]
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Patrol trigger",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End patrol",
+    "Spawn wingmen",
+    "Say wingmen",
+    "Start quiet"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 24000.0,
+      "y": 3500.0,
+      "z": -36500.0
+     },
+     "Range": 7000.0
+    }
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Quiet",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say aces",
+    "Call aces"
+   ],
+   "seconds": 40.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Harbour 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Harbour 3",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Harbour 7",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ace down: Harbour 8",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Aces left: Harbour Watch 4",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say half"
+   ],
+   "seconds": 86400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Aces: Harbour Watch",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End aces",
+    "Say aces gone",
+    "Check end"
+   ],
+   "seconds": 1800.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Voice",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say voice"
+   ],
+   "seconds": 100.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Strike 1 delay",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn Strike 1",
+    "Say Strike 1",
+    "Fight Strike 1"
+   ],
+   "seconds": 150.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Strike 1 down",
+   "Faction": "Boscali",
+   "DisplayName": "J-36",
+   "Hidden": false,
+   "Outcomes": [
+    "End Strike 1",
+    "Say Strike 1 down",
+    "Count Strike 1"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Gull 1",
+    "Gull 2"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Strike 1 limit",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Strike 1",
+    "Count Strike 1"
+   ],
+   "seconds": 900.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Strike 1 over",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 0.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Strike 2 delay",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn Strike 2",
+    "Say Strike 2",
+    "Fight Strike 2"
+   ],
+   "seconds": 420.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Strike 2 down",
+   "Faction": "Boscali",
+   "DisplayName": "J-36",
+   "Hidden": false,
+   "Outcomes": [
+    "End Strike 2",
+    "Say Strike 2 down",
+    "Count Strike 2"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Gull 3",
+    "Gull 4"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Strike 2 limit",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Strike 2",
+    "Count Strike 2"
+   ],
+   "seconds": 900.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Strike 2 over",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "seconds": 0.0
+  },
+  {
+   "Type": "CompleteOtherObjective",
+   "UniqueName": "Morning over",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End battle",
+    "Last words"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetObjectives": [
+    "Strike 1 over",
+    "Strike 2 over",
+    "Aces: Harbour Watch"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Question",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say won",
+    "Boscali wins"
+   ],
+   "seconds": 12.0
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "Patrol",
+    "Patrol trigger",
+    "Sink Resolute"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say lost",
+   "Message": "Resolute is going down. All aircraft, divert to Ashwood.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 14.0
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "Resolute: good morning. The Lamplighters went for you in the south, and we don't know why.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Resolute: fly west to the patrol point. Saber flight will meet you there.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End patrol",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Patrol"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn wingmen",
+   "UnitsToSpawn": [
+    "Saber 2",
+    "Saber 3",
+    "Dagger 1",
+    "Dagger 2",
+    "Dagger 3",
+    "Dagger 4"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say wingmen",
+   "Message": "Saber 2: with you. Dagger flight is behind us, over the ship.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start quiet",
+   "objectivesToStart": [
+    "Quiet"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say aces",
+   "Message": "Resolute: eight contacts, line abreast. That is Harbour Watch, all of them. Protect the ship!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Call aces",
+   "objectivesToStart": [
+    "Ace down: Harbour 1",
+    "Ace down: Harbour 3",
+    "Ace down: Harbour 7",
+    "Ace down: Harbour 8",
+    "Aces left: Harbour Watch 4",
+    "Aces: Harbour Watch",
+    "Voice",
+    "Strike 1 delay",
+    "Strike 2 delay"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say half",
+   "Message": "Resolute: that is half of them. Keep going.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End aces",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Voice"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say aces gone",
+   "Message": "Resolute: Harbour Watch is off the scope.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say voice",
+   "Message": "Saber 3: there is somebody else on their channel. She calls your turns before you make them.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Strike 1",
+   "UnitsToSpawn": [
+    "Gull 1",
+    "Gull 2"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Strike 1",
+   "Message": "Resolute: two J-36s from the west with anti-ship missiles! They are using the noise.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight Strike 1",
+   "objectivesToStart": [
+    "Strike 1 down",
+    "Strike 1 limit"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Strike 1",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Strike 1 down",
+    "Strike 1 limit"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Strike 1",
+   "objectivesToStart": [
+    "Strike 1 over",
+    "Morning over"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Strike 2",
+   "UnitsToSpawn": [
+    "Gull 3",
+    "Gull 4"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Strike 2",
+   "Message": "Resolute: two more J-36s, low, from the south!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight Strike 2",
+   "objectivesToStart": [
+    "Strike 2 down",
+    "Strike 2 limit"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Strike 2",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Strike 2 down",
+    "Strike 2 limit"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Count Strike 2",
+   "objectivesToStart": [
+    "Strike 2 over",
+    "Morning over"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Strike 1 down",
+   "Message": "Resolute: both J-36s are down. Thank you.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Strike 2 down",
+   "Message": "Resolute: that was the second pair. The ship is safe.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Check end",
+   "objectivesToStart": [
+    "Morning over"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End battle",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Sink Resolute"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Last words",
+   "objectivesToStart": [
+    "Question"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say won",
+   "Message": "Resolute: they came for you, not for my ship. Somebody wants to know how you fly. Come home.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 28.0
+  }
+ ]
+}

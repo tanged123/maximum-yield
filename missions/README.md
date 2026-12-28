@@ -18,6 +18,7 @@ The [Test Range](test-range/README.md) unlocks everything. The others start you 
 | [Superweapon](superweapon/README.md) | 5 | 80M | F-22E, F-35A, EA-36 and five more jets | One X-02S and one ADFX-02 at rank 7 |
 | [Airlift](airlift/README.md) | 6 | 100M | Courier, C-75, MC-260 and VL-49 for cargo; A-10E, A-19, FS-12 and F-15EX | Nothing |
 | [Ignus War](ignus-war/README.md) | 3 | 60M | Eleven types, from helicopters to the Rafale M | Thirteen more at ranks 4 and 5, three superplanes at rank 7 |
+| [Countdown](countdown/README.md) | 0 | 20M | Nothing. You lead an army and can buy a seat in any aircraft | Everything, by rank |
 
 - There are four of each aircraft for everyone together, six in Ignus War, and one of each superplane.
 - An aircraft is free once you have its rank. You can also buy one earlier, at its full price.
@@ -27,6 +28,11 @@ The [Test Range](test-range/README.md) unlocks everything. The others start you 
 Ranks and prices come from [Modpack Balance](../src/modpack-balance). When a rank changes there, check the lists here.
 
 The bans need Equalizer 2.6.0 or newer. Older versions lift them for modded aircraft when the mission loads.
+
+## Countdown
+
+[Countdown](countdown/README.md) is a scenario for the RTS mode, Theater Command. There, research decides what each side can build, so the rules
+below the table don't apply to it.
 
 ## Stories
 

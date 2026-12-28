@@ -65,11 +65,11 @@ def check_range(mission, spawned, units):
     return []
 
 
-def play(mission, kills, seconds=7200, finds=lambda name, age: True, delivers=()):
+def play(mission, kills, seconds=7200, finds=lambda name, age: True, delivers=(), falls=()):
     """Runs the mission's objectives by the game's rules, a second at a time. kills(name, age) says whether a unit has
     been destroyed and finds(name, age) whether the player's side has found it, age being the seconds since it
     appeared; the player reaches every waypoint after two minutes. delivers lists cargo drops: the airbase and the second at which
-    it falls to the player's side, if nobody holds it.
+    it falls to the player's side, if nobody holds it. falls lists airbases taken by force: airbase, second, side.
     Returns the side that wins, or None, and the most aircraft that were in the air together."""
     objectives = {item["UniqueName"]: item for item in mission["objectives"]}
     outcomes = {item["UniqueName"]: item for item in mission["outcomes"]}
@@ -97,6 +97,9 @@ def play(mission, kills, seconds=7200, finds=lambda name, age: True, delivers=()
                 holder[name] = there.pop()
             if (name, now) in delivers and base["Capturable"] and holder[name] == parts.NEUTRAL:
                 holder[name] = "Boscali"
+        for name, when, side in falls:
+            if when == now:
+                holder[name] = side
 
     def finish(name, now):
         if status[name] == "complete":
@@ -350,6 +353,48 @@ def check_airlift(mission, spawned, units):
     return errors
 
 
+def check_countdown(mission, spawned, units):
+    """An RTS scenario: it ends within 82 minutes at the latest, and always by one of its own four ends."""
+    build = load(MISSIONS / "countdown" / "build.py")
+    rocket, columns = build.ROCKET, {name for name in units if name.startswith("Column ")}
+    errors = []
+
+    def case(what, expected, latest, kills=lambda name, age: False, falls=()):
+        winner, _ = play(mission, kills, seconds=60 * latest, falls=falls)
+        if winner != expected:
+            errors.append(f"when {what}, {winner} wins within {latest} minutes instead of {expected}")
+
+    def down(after):
+        return lambda name, age: name == rocket and age > 60 * after
+
+    fallen = [(build.STRIP, 1800, "Boscali")]
+    case("nobody does anything", "Primeva", 82)
+    case("nobody does anything", None, 80)  # and not a minute too early
+    case("the rocket is destroyed in the last minute", "Boscali", 82, down(29))
+    case("the rocket is destroyed too late", "Primeva", 82, down(31))
+    case("K92 falls early", "Primeva", 61, falls=fallen)
+    case("K92 falls early", None, 60, falls=fallen)
+    case("K92 falls early and the rocket is destroyed", "Boscali", 45, down(10), fallen)
+    case("K92 falls after the rocket was found", "Primeva", 82, falls=[(build.STRIP, 3600, "Boscali")])
+    case("Maris falls", "Boscali", 31, falls=[(build.ENEMY_HOME, 1800, "Boscali")])
+    case("Agrapol falls", "Primeva", 31, falls=[(build.HOME, 1800, "Primeva")])
+    case("both columns are beaten at once", "Primeva", 82, lambda name, age: name in columns)
+
+    later = {name for name in units if name.startswith(("Column Centre", "Column West", "Site ")) or name == rocket}
+    if spawned != later:
+        errors.append("the two attacks and the rocket's site, and nothing else, must come later")
+    tags = [tag["Tag"] for tag in mission["missionSettings"]["Tags"]]
+    held = {base["UniqueName"]: base["faction"] for base in mission["airbases"]}
+    if [held.get(tag.removeprefix("GC Home ")) for tag in tags if tag.startswith("GC Home ")] != ["Boscali", "Primeva"]:
+        errors.append("each side needs one home that it holds from the start")
+    if "Theater Command" not in tags or "GC Objectives Win" in tags:
+        errors.append("the rules of Theater Command must be on, and the loss of a home base must count")
+    goals = {point["objective"] for item in mission["vehicles"] for point in item["waypoints"]} - {"Unit Spawn"}
+    if not goals <= {item["UniqueName"] for item in mission["objectives"]}:
+        errors.append("a column waits for an objective that isn't there")
+    return errors
+
+
 def check_limits(mission):
     """A story mission starts with a short list of aircraft, little money and no nuclear weapons."""
     errors, settings = [], mission["missionSettings"]
@@ -391,7 +436,8 @@ def check_pictures(folder, mission):
 CHECKS = {"test-range": check_range, "bomber-intercept": check_intercept, "iron-curtain": check_curtain,
           "low-and-slow": check_slow, "fleet-duel": check_fleet,
           "superweapon": check_superweapon, "fleet-strike": check_strike,
-          "ignus-war": check_war, "sub-hunt": check_hunt, "airlift": check_airlift}
+          "ignus-war": check_war, "sub-hunt": check_hunt, "airlift": check_airlift,
+          "countdown": check_countdown}
 
 
 def check_with_packs(script):
@@ -416,7 +462,7 @@ def main():
         errors, spawned, units = check_any(module, mission)
         errors += CHECKS[script.parent.name](mission, spawned, units)
         errors += check_pictures(module.OUT, mission)
-        if script.parent.name != "test-range":
+        if script.parent.name not in ("test-range", "countdown"):  # in the RTS mode, research decides what there is
             errors += check_limits(mission)
         if len(parts.PACKS_IN) < len(parts.PACKS):
             errors += check_with_packs(script)

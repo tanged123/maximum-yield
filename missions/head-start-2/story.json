@@ -25,7 +25,7 @@
     "wing-3": {"by": "saber2", "feel": "calm", "say": "Harbour Watch, I'd say. That's eight aircraft. Don't get too far from the ships."},
     "aces-1": {"by": "adeyemi", "feel": "combat", "say": "Eight contacts, line abreast, closing! It is Harbour Watch! All ships, weapons free!"},
     "aces-2": {"by": "saber3", "feel": "combat", "say": "Three, tally! I count eight!"},
-    "hello-1": {"by": "tolland", "feel": "calm", "say": "Harbour One. Leave the ship alone. We want the lead Saber."},
+    "hello-1": {"by": "tolland", "feel": "calm", "say": "Harbour One. Pairs, go. Leave the ship alone, we want the lead Saber."},
     "hello-2": {"by": "adeyemi", "feel": "calm", "say": "Saber One, did you hear that? They are here for you."},
     "hello-3": {"by": "achterberg", "feel": "calm", "say": "Harbour Three, I've got the leader on radar."},
     "voice-1": {"by": "hartl", "feel": "calm", "say": "Target will break left, then dive. Now."},

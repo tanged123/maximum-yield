@@ -1409,7 +1409,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say aces",
-   "Message": "Four aircraft, low, trailing smoke. That's the Lamplighters, and they're coming for you.",
+   "Message": "Four aircraft, low. That's the Lamplighters, and they're coming for you.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

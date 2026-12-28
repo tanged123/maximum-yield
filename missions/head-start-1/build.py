@@ -112,7 +112,7 @@ def build():
     story.wait("Pause", ACES_PAUSE, ["Say aces", "Call aces"])
 
     # The Lamplighters.
-    story.say("Say aces", "Four aircraft, low, trailing smoke. That's the Lamplighters, and they're coming for you.")
+    story.say("Say aces", "Four aircraft, low. That's the Lamplighters, and they're coming for you.")
     # Pryce comes first in the list, so that his line is spoken before the end of the fight.
     story.start("Call aces", "Ace down: Lamp 1", "Ace down: Lamp 2", "Ace down: Lamp 3", "Ace down: Lamp 4",
                 "Aces: Lamplighters")

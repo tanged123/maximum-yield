@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the "Modpack Head Start 1 - Last Ones Out" mission.
+"""Writes the "Modpack Head Start 1 - Ferry Escort" mission.
 
 Usage: python missions/head-start-1/build.py
 
@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import parts
 from parts import BOSCALI, HEARTLAND, PRIMEVA, Story, mobile, vec
 
-OUT = Path(__file__).parent / "Modpack Head Start 1 - Last Ones Out"
+OUT = Path(__file__).parent / "Modpack Head Start 1 - Ferry Escort"
 
 # One weapon per station, in the aircraft's own order (BepInEx/ModpackBalance-loadouts.txt lists the stations).
 LOADOUTS = {

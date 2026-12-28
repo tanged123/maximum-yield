@@ -1,4 +1,4 @@
-# Modpack Head Start 1 - Last Ones Out
+# Modpack Head Start 1 - Ferry Escort
 
 Dusk over the Heartland, for one player or co-op. Three C-75s bring people out of the south, and the Lamplighters come
 for you: four veterans in very new jets.
@@ -6,7 +6,7 @@ for you: four veterans in very new jets.
 Part 1 of the four [Head Start](../README.md#head-start) missions. They share people and a story, but nothing is saved
 between them, so they can be flown in any order.
 
-To install it by hand, copy the folder `Modpack Head Start 1 - Last Ones Out` into
+To install it by hand, copy the folder `Modpack Head Start 1 - Ferry Escort` into
 `%USERPROFILE%\AppData\LocalLow\Shockfront\NuclearOption\Missions`. The game lists it under **User** missions.
 
 ## How it plays

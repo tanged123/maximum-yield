@@ -103,7 +103,7 @@ VIEWS = {
                                "arrows": [(P, (-14, 14), (-2.5, 3.8)), (P, (-6, 22), (-4.9, 6.9)), (P, (16, 14), (4.9, 4.4)), (B, (26, 20), (14, 9.5), (6.5, 5.4))]},
     "Modpack Fleet Duel": {"at": (0, -37, 115), "surprises": ALL, "arrows": [(B, (24, -38), (6, -37)), (P, (-29, -37), (-10, -37))]},
     "Modpack Fleet Strike": {"at": (38, -31, 95), "surprises": ALL, "arrows": [(B, (70, -31), (41, -44)), (B, (70, -29), (36, -19)), (B, (69, -27), (12, -27))]},
-    "Modpack Head Start 1 - Last Ones Out": {"at": (0, -7, 165), "surprises": ALL,
+    "Modpack Head Start 1 - Ferry Escort": {"at": (0, -7, 165), "surprises": ALL,
                                          "arrows": [(B, (-14, -40), (-15, 0), (-18, 28)), (P, (22, -15), (6, -10), (-10, -6))]},
     "Modpack Head Start 2 - Defend Resolute": {"at": (18, -50, 142), "surprises": ALL,
                                                    "arrows": [(B, (38, -34), (26, -35)), (P, (-26, -31), (22, -34)), (P, (13, -84), (36, -42))]},

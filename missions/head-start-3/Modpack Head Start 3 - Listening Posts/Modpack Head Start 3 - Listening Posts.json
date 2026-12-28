@@ -5,7 +5,7 @@
   "Path": "Inland"
  },
  "missionSettings": {
-  "description": "Head Start, part 3 of 4. Night and low cloud over the Inverno Highlands. Somebody in these mountains has been writing down how you fly.\u000b\u000bTake off from Lahar and meet two Rafales at the entry point. Then find three listening stations, on the peaks at the north, the east and the south, and destroy them. Each one also guides the missile batteries around it, so the sky gets safer as you go. You choose the order.\u000b\u000bThey pack up and leave with their recordings forty minutes after you cross the entry point. When two stations are gone, Switchboard comes to answer in person: an EA-36 and three FS-41.\u000b\u000bBring something for the ground and missiles for the air. You can fly again after being shot down.",
+  "description": "Head Start, part 3 of 4. Night and low cloud over the Inverno Highlands. An enemy intelligence unit has been recording how you fly, from three listening stations in these mountains.\u000b\u000bTake off from Lahar and meet two Rafales at the entry point. Then find three listening stations, on the peaks at the north, the east and the south, and destroy them. Each one also guides the missile batteries around it, so the sky gets safer as you go. You choose the order.\u000b\u000bThey pack up and leave with their recordings forty minutes after you cross the entry point. When two stations are gone, Switchboard comes up to defend the last one: an EA-36 and three FS-41.\u000b\u000bBring something for the ground and missiles for the air. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -1618,7 +1618,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
-   "Message": "We found the voice from Harbour Watch's channel. Three listening stations, in these mountains.",
+   "Message": "We traced the woman on Harbour Watch's radio to three listening stations in these mountains.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -1667,7 +1667,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say NORTH STATION",
-   "Message": "North station is off the air, and its batteries have stopped looking.",
+   "Message": "North station is down. Its batteries have lost guidance.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -1706,7 +1706,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say SOUTH STATION",
-   "Message": "South station is down, and everything around it with it.",
+   "Message": "South station is down. Its batteries have lost guidance.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -1742,7 +1742,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say aces",
-   "Message": "One jammer and three fast interceptors. That's Switchboard, and she's asking for you by name.",
+   "Message": "One jammer and three fighters, coming straight at you. That's Switchboard.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -1838,7 +1838,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say won",
-   "Message": "One line is still open. Somebody says thank you, and that you have a head start. Go home, fast.",
+   "Message": "They sent the recordings before you hit the first station. Archer has them. Go home, fast.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

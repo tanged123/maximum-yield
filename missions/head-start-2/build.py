@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the "Modpack Head Start 2 - Eight for Breakfast" mission.
+"""Writes the "Modpack Head Start 2 - Defend Resolute" mission.
 
 Usage: python missions/head-start-2/build.py
 
@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import parts
 from parts import BOSCALI, IGNUS, PRIMEVA, SHIPS, Story, driving, vec
 
-OUT = Path(__file__).parent / "Modpack Head Start 2 - Eight for Breakfast"
+OUT = Path(__file__).parent / "Modpack Head Start 2 - Defend Resolute"
 
 # One weapon per station, in the aircraft's own order (BepInEx/ModpackBalance-loadouts.txt lists the stations).
 LOADOUTS = {
@@ -63,13 +63,13 @@ F15EX_MTD Su35S Su57_Felon J20_NativeMinimum AC7_YF23_BlackWidowII
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together
 
 DESCRIPTION = """Head Start, part 2 of 4. Morning over the Ignus Archipelago. The supercarrier Resolute is sailing \
-west, and somebody is singing on an open channel.
+west, and Harbour Watch is known to be in the area.
 
 Fly from Resolute, or from Ashwood Air Base behind it. Land-based jets such as the YF-23 and the F-15EX are at Ashwood \
 only. Two Rafales meet you at the patrol point, and four more cover the carrier.
 
 Harbour Watch is eight aces from one ship: a CFA-44, three F-22E and four Su-33M. Beat them or drive them off, and \
-stop the J-36s that use the noise to go for Resolute. If Resolute sinks, the mission is lost.
+stop the J-36s that go for Resolute. If Resolute sinks, the mission is lost.
 
 Eight are too many for one pilot. Fight near your own ships and let their missiles help. You can fly again after being \
 shot down."""
@@ -116,7 +116,7 @@ def build():
 
     # The strikes on the carrier.
     for number, delay, flights, message in (
-            (1, STRIKE_1_DELAY, STRIKE_1, "Resolute: two J-36s from the west with anti-ship missiles! They are using the noise."),
+            (1, STRIKE_1_DELAY, STRIKE_1, "Resolute: two J-36s from the west with anti-ship missiles!"),
             (2, STRIKE_2_DELAY, STRIKE_2, "Resolute: two more J-36s, low, from the south!")):
         strike = f"Strike {number}"
         story.wait(f"{strike} delay", delay, [f"Spawn {strike}", f"Say {strike}", f"Fight {strike}"])
@@ -137,7 +137,7 @@ def build():
     story.stop("End battle", "Sink Resolute")
     story.start("Last words", "Question")
     story.wait("Question", 12, ["Say won", "Boscali wins"])
-    story.say("Say won", "Resolute: they came for you, not for my ship. Somebody wants to know how you fly. Come home.")
+    story.say("Say won", "Resolute: they were after you again. We have a bearing on the woman on their radio. Come home.")
     story.end("Boscali wins", 30)
 
     view = {"Position": vec(41400, 120, -36500), "Rotation": parts.heading(300)}

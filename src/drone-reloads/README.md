@@ -29,6 +29,8 @@ Ace Combat Reloads itself goes by weight for weapons it doesn't know, which gave
 Change both numbers in `BepInEx/config/tanged123.dronereloads.cfg`. An entry for one drone under `Per-weapon overrides` in
 `AceCombatReloads.cfg` wins over them, and that mod's multipliers still apply.
 
+A C-75 with the C-75 Mothership mod gets no such spares: it takes its drones back aboard and rearms them from its own supplies.
+
 In multiplayer every player needs the plugin, with the same two numbers.
 
 Each reload writes a line to `LogOutput.log`, such as `Q-4D (A2A): 1 back on the rack, 8 of 8 ready.`

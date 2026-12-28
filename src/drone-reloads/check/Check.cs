@@ -94,6 +94,7 @@ internal static class Check
         That(original && NextRack(station) == 4, "missile stations are left to the game");
 
         CheckSpares();
+        CheckMothership();
         WithAceCombatReloads(reserve: 8, consecutive: false);
         WithAceCombatReloads(reserve: 8, consecutive: true);
     }
@@ -138,6 +139,29 @@ internal static class Check
         AccessTools.Field(typeof(WeaponInfo), "massPerRound").SetValue(missiles.WeaponInfo, 90f);
         settings.Overrides.Entry.Value = "Other=5,7";
         That(Is(WeaponRules.For(missiles, 4, settings), 5, 7), "missiles keep their own values");
+    }
+
+    // The mod itself isn't loaded here, so the look for its Deck is answered here.
+    private static void CheckMothership()
+    {
+        Harmony.Patch(AccessTools.DeclaredMethod(typeof(DroneRack), "HasOwnReloads"), prefix: new HarmonyMethod(typeof(Check), nameof(FakeHasOwnReloads)));
+        ownReloads = true;
+        WeaponStation station = Station<MountedUnit>(2);
+        AccessTools.Field(typeof(WeaponInfo), "massPerRound").SetValue(station.WeaponInfo, 90f);
+        var settings = new AceCombatReloads.Settings(new ConfigFile(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName(), "reloads.cfg"), false));
+        That(WeaponRules.For(station, 2, settings).Category == Category.None, "a C-75 Mothership gets no spare drones");
+        LaunchTimes(station, 2);
+        That(DroneRack.BeforeRearm(station, 2) && NextRack(station) == 2, "its racks are left to its own mod");
+        ownReloads = false;
+        That(Is(WeaponRules.For(station, 2, settings), 8, 60), "any other aircraft still gets 8 spares");
+    }
+
+    private static bool ownReloads;
+
+    private static bool FakeHasOwnReloads(ref bool __result)
+    {
+        __result = ownReloads;
+        return false;
     }
 
     private static bool Is(StationParams p, int reserve, float seconds) =>

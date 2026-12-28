@@ -3,6 +3,7 @@
 ace-tiers
 airfield-limits
 carrier-fixes
+drone-orders
 drone-reloads
 eroge-compat
 far-horizon

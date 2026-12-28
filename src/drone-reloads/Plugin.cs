@@ -8,8 +8,9 @@ using HarmonyLib;
 namespace DroneReloads;
 
 /// <summary>Lets aircraft launch the drones that a reload or rearm puts back on their racks, and limits the spares.</summary>
-[BepInPlugin("tanged123.dronereloads", "Drone Reloads", "1.1.0")]
+[BepInPlugin("tanged123.dronereloads", "Drone Reloads", "1.2.0")]
 [BepInDependency(AceCombatReloadsId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("c75.mothership", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
     private const string AceCombatReloadsId = "AceCombatReloads";

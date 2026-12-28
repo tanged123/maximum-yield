@@ -138,6 +138,7 @@ These are being tested and may still change or be left out of the next version.
 | [MS-17 Poacher](https://github.com/bingusbelovd/ms17poacher) | 1.1.3 | Unmanned twin-hull carrier aircraft. | MIT code, CC BY 4.0 model |
 | [Undertow](https://github.com/worldfish5212-design/Undertow) | 0.11.1 | Two submarine-hunting aircraft, sonar, torpedoes, and more submarines and ships. | MIT |
 | [Cosmetic Enhancement](https://github.com/RandomRandomRando/NuclearOption-CosmeticEnhancement) | 0.9.1, only two parts | Sharper outsides for the Chicane and Brawler. | Noncommercial, with credit |
+| [C-75 Mothership](https://github.com/0reo1/Project-C-75-Mothership) | 1.2.0 | The C-75 launches drones, gives them orders and takes them back aboard in flight. | MIT |
 
 ### Our own
 
@@ -157,6 +158,7 @@ These are being tested and may still change or be left out of the next version.
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.2.4 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
 | [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.3 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
 | Theater Command | 0.34.0 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
+| [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.0 | Fits the C-75 Mothership's drone orders into the pack: a key of their own and a short drone list. Needs C-75 Mothership. | Ours |
 
 ### Updated since 1.0.0
 
@@ -193,3 +195,4 @@ These mods are in version 1.0.0 too, and are newer now.
 | [SB-150 Praetor](https://github.com/baanish/SB-150-Praetor) | 0.1.1 | 0.1.2 |
 | [J-20B Weilong](https://github.com/MarineRaider01/J-20B-Weilong-Test) | 0.1.0 | 0.1.3 |
 | Ka-50 | 0.9.2 | 0.9.2, with smaller pictures |
+| [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | 1.2.0 |

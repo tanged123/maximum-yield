@@ -1,0 +1,124 @@
+// Runs the plugin on the real code of the game and of C-75 Mothership, outside the game. run.sh stubs Unity's native calls first.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using BepInEx.Configuration;
+using DroneOrders;
+using HarmonyLib;
+using UnityEngine;
+
+internal static class Check
+{
+    private static int failures;
+
+    private static int Main(string[] folders)
+    {
+        AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+        {
+            string name = new AssemblyName(e.Name).Name;
+            return AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == name)
+                ?? folders.Select(f => Path.GetFullPath(Path.Combine(f, name + ".dll"))).Where(File.Exists).Select(Assembly.LoadFrom).FirstOrDefault();
+        };
+        Assembly.LoadFrom(Path.GetFullPath("MercatorStealthPods.dll"));
+        Key();
+        Words();
+        Rows();
+        Patches();
+        Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
+        return failures == 0 ? 0 : 1;
+    }
+
+    private static void That(bool ok, string what)
+    {
+        Console.WriteLine((ok ? "ok    " : "FAIL  ") + what);
+        if (!ok) failures++;
+    }
+
+    private static void Says(string text, string wanted)
+    {
+        string got = Messages.Needed(text);
+        That(got == wanted, $"\"{text.Replace('\n', '/')}\" -> \"{got.Replace('\n', '/')}\"" + (got == wanted ? "" : $", not \"{wanted}\""));
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Key()
+    {
+        AccessTools.PropertySetter(typeof(BepInEx.Paths), "BepInExConfigPath").Invoke(null, new object[] { Path.GetFullPath("BepInEx.cfg") });
+        var file = new ConfigFile(Path.GetFullPath("key.cfg"), false);
+        ConfigEntry<KeyCode> key = file.Bind("Orders", "WheelKey", KeyCode.C, "");
+        DroneOrders.Plugin.FreeKey(key);
+        That(key.Value == KeyCode.O, "the mod's default key C becomes O");
+        key.Value = KeyCode.J;
+        DroneOrders.Plugin.FreeKey(key);
+        That(key.Value == KeyCode.J, "a key that the player chose stays");
+    }
+
+    // The texts are those the mod builds in Recovery.cs, Flight.cs and Relaunch.cs.
+    private static void Words()
+    {
+        Says("Hammerhead 3 on approach: arrestor arm down", "");
+        Says("Hammerhead 3 recovered, rearming; 1 left in this drop bay", "");
+        Says("Hammerhead 3 recovered; nothing left to rearm it with: rearm at a base", "Hammerhead 3 recovered; nothing left to rearm it with: rearm at a base");
+        Says("Hammerhead 3 rearmed and ready (Q-4D (Strike)); 4 reloads left aboard", "");
+        Says("Hammerhead 3 rearmed and ready (Q-4D (Strike)); that was the last reload", "Hammerhead 3 ready, that was the last reload");
+        Says("Hammerhead 3 rearmed and ready (Q-4D (Strike), not enough money for a RADAR HUNTER); 4 reloads left aboard", "Hammerhead 3 ready, not enough money for a RADAR HUNTER");
+        Says("Empty stealth pod released", "");
+        Says("Hammerheads 1, 2 returning", "");
+        Says("Hammerhead 2 goes out again (Q-4D (Strike))", "");
+        Says("Missile inbound: Guardian launched", "Missile inbound: Guardian launched");
+        Says("Hammerhead 2 (STRIKE) lost to T9K41 Boltstrike", "Hammerhead 2 (STRIKE) lost to T9K41 Boltstrike");
+        Says("Hammerhead 2: out of weapons, coming home", "Hammerhead 2: out of weapons, coming home");
+        Says("Hammerhead 2 is out of fuel and lands at a base", "Hammerhead 2 is out of fuel and lands at a base");
+        Says("3 Hammerheads: attack T9K41\nHammerhead 2: nothing against that target", "Hammerhead 2: nothing against that target");
+        Says("Hammerhead 1: hold here", "");
+        Says("Hammerheads: select a target first", "Hammerheads: select a target first");
+        Says("No Hammerheads out", "No Hammerheads out");
+    }
+
+    private static void Rows()
+    {
+        Row row = Row.Flying(2, "STRIKE", "Attacking", "T9K41 Boltstrike Launcher", "2+1", 0.64f);
+        That(row.Text == "2 STRIKE  ATTACK T9K41 BOLTSTRIKE  2+1  64%" && !row.Warn, row.Text);
+        row = Row.Flying(1, "SWARM", "Returning", "", "0+0", 0.5f);
+        That(row.Text == "1 SWARM  RETURNING  EMPTY  50%" && row.Warn, row.Text + " is a warning");
+        That(Row.Flying(1, "SCOUT", "Holding", "", "4+2", 0.2f).Warn, "little fuel is a warning");
+        That(Row.Rearming(4, "HIVE", 44.2f).Text == "4 HIVE  REARMING 45S", "a drone being rearmed counts down");
+        That(Row.Reloads(0).Warn && !Row.Reloads(1).Warn, "no reloads left is a warning");
+        foreach (string name in Enum.GetNames(AccessTools.TypeByName("MercatorStealthPods.Doing")))
+            That(Row.Doing(name, "") != "", $"{name} reads \"{Row.Doing(name, "")}\"");
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Patches()
+    {
+        var harmony = new Harmony("check");
+        Installs("the drone list", () => DroneList.Install(harmony));
+        Installs("the messages", () => Messages.Install(harmony));
+        Installs("the aircraft limit", () => SideLimit.Install(harmony));
+        Installs("the drones of a carrier", Carried.Find);
+        That(!Carried.Is(null), "no aircraft is no drone");
+        Prefixed("StatusPanel", "Show");
+        Prefixed("Deck", "Report");
+        List<Patch> before = Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(FactionHQ), "DeployAIAircraft")).Prefixes.ToList();
+        That(before.Count == 1 && before[0].priority > Priority.First, "the drones are left out before any other mod counts");
+    }
+
+    private static void Prefixed(string type, string method) =>
+        That(Harmony.GetPatchInfo(Mothership.Method(type, method))?.Prefixes.Count == 1, $"{type}.{method} is patched");
+
+    private static void Installs(string what, Action install)
+    {
+        try
+        {
+            install();
+            That(true, what + " fits this version of the mod");
+        }
+        catch (Exception e)
+        {
+            That(false, what + " doesn't fit: " + e);
+        }
+    }
+}

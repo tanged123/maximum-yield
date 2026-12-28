@@ -10,7 +10,7 @@ namespace HiddenAircraft;
 /// Leaves aircraft variants that this modpack cuts out of the hangar and the mission editor's supply lists, for mods that
 /// have no setting for it, and copies of the game's own vehicles out of the lists of vehicles. The mods' files stay as their authors made them.
 /// </summary>
-[BepInPlugin("tanged123.hiddenaircraft", "Hidden Aircraft", "1.4.1")]
+[BepInPlugin("tanged123.hiddenaircraft", "Hidden Aircraft", "1.4.2")]
 [BepInDependency("fs20vortexfamily", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("jp.kr67ifritfamily.ngad", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("jp.kr67ifritfamily.krb67a", BepInDependency.DependencyFlags.SoftDependency)]

@@ -25,8 +25,8 @@ MATERIALS = {'FS9_Skin': 'skin', 'FS9_Mech': 'metal', 'FS9_Cockpit': 'cabin', 'F
 SIDES = (('L', -1), ('R', 1))
 WIDE = 99.
 
-# Two plain patches that are painted into the metal picture: primer for the wheel wells, and the glass of lamps that are off.
-PATCHES = {'FS9_Mech_Green': (92, 112, 74, 255), 'FS9_Lamp': (205, 208, 200, 255)}
+# Plain patches that are painted into the metal picture: primer for the wheel wells, the glass of lamps that are off, and the cockpit's walls.
+PATCHES = {'FS9_Mech_Green': (92, 112, 74, 255), 'FS9_Lamp': (205, 208, 200, 255), 'Tub': (44, 48, 50, 255)}
 
 # The hull, cut from the back to the front. Outside of INTAKE its middle belongs to the intakes.
 HULL = ((-3.2, 'nozzle_{s}'), (.5, 'engine_{s}'), (2.4, '$'), (4.3, 'cockpit_R'), (6.6, 'cockpit_F'), (WIDE, 'nose'))
@@ -35,6 +35,10 @@ WING = ((1.6, 'wingroot2_{s}'), (2.9, 'wing1_{s}'), (4.0, 'wing2_{s}'), (WIDE, '
 FIN = 1.3
 # The frame between the windscreen, which stays, and the canopy, which opens.
 WINDSCREEN = 5.45
+
+# The opening for the crew: half as wide as here at these z, from the back to the front, and the height of the floor below it.
+OPENING_Z, OPENING_X = (2.5, 2.8, 3.4, 4.2, 4.9, 5.4, 5.8, 6.0, 6.12, 6.2), (.32, .34, .372, .38, .358, .323, .267, .215, .17, .1)
+FLOOR = -.36
 
 # The piece, and the part and holder that carry it. {s} is the side.
 OWNERS = {
@@ -148,8 +152,41 @@ def halves(mesh):
     return zip('LR', cut(mesh, 0, 0))
 
 
+def opened(hull, side):
+    """Half the hull without the skin over the cockpit, and the walls and the floor that show in its place."""
+    left, whole = hull, []
+    for axis, at, keep_low in ((2, OPENING_Z[0], True), (2, OPENING_Z[-1], False), (1, 0, True)):
+        low, high = cut(left, axis, at)
+        whole.append(low if keep_low else high)
+        left = high if keep_low else low
+    # Counted from the opening's curved edge, so that the cut along it is a straight one.
+    v = left[0] * (side, 1, 1)
+    v[:, 0] -= np.interp(v[:, 2], OPENING_Z, OPENING_X)
+    lid, beside = cut((v, *left[1:]), 0, 0)
+
+    def back(mesh):
+        v = mesh[0].copy()
+        v[:, 0] = (v[:, 0] + np.interp(v[:, 2], OPENING_Z, OPENING_X)) * side
+        return v, *mesh[1:]
+    lid = back(lid)
+    places, weld = np.unique(lid[0].round(4), axis=0, return_inverse=True)
+    t = weld.reshape(-1)[lid[3]]
+    t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 2] != t[:, 0])]
+    edges = np.sort(np.concatenate([t[:, :2], t[:, 1:], t[:, ::2]]), 1)
+    edges, uses = np.unique(edges, axis=0, return_counts=True)
+    rim = edges[(uses == 1) & (np.abs(places[edges][:, :, 0]).max(1) > .002)]
+    a, b = places[rim[:, 0]], places[rim[:, 1]]
+    inwards = np.cross(b - a, (0, 1, 0))
+    inwards *= np.where((inwards * ((0, 0, 4.4) - (a + b) / 2)).sum(1) < 0, -1, 1)[:, None] / np.linalg.norm(inwards, axis=1, keepdims=True).clip(1e-9)
+    i, down = 4 * np.arange(len(rim))[:, None], (1, 0, 1)
+    walls = (np.stack([a, b, b * down + (0, FLOOR, 0), a * down + (0, FLOOR, 0)], 1).reshape(-1, 3), np.repeat(inwards, 4, 0), None,
+             np.concatenate([i + (0, 1, 2), i + (0, 2, 3)]))
+    floor = (places * down + (0, FLOOR, 0), np.tile((0., 1., 0.), (len(places), 1)), None, t)
+    return merge([*whole, back(beside)]), walls, floor
+
+
 def bay_door(hull, side):
-    """The door that shuts a main wheel's well: the hull's own skin across the hole, painted like the skin beside it."""
+    """The door that shuts a main wheel's well: the hull's own skin across the hole, painted in the tone of the skin beside it."""
     v, n = hull[0] * (side, 1, 1), hull[1]
     x0, x1, z0, z1 = WELL
     around = (n[:, 1] < -.3) & (v[:, 0] > x0 - .12) & (v[:, 0] < x1 + .06) & (v[:, 2] > z0 - .25) & (v[:, 2] < z1 + .25) & (v[:, 1] < -.2)
@@ -206,8 +243,13 @@ def gathered():
         side = -1 if letter == 'L' else 1
         seen.add(name)
         if name.startswith('Hull_'):
+            mesh, *tub = opened(mesh, side)
             pairs = [(part, '', piece) for part, piece in along(mesh, side)]
             skins[letter].append(mesh)
+            for wall in tub:
+                wall = (*wall[:2], np.tile(patches['Tub'], (len(wall[0]), 1)), wall[3])
+                for part, piece in along(wall, side):
+                    sets[part, '', 'metal'].append(piece)
         elif name in ('Wing_L', 'Wing_R'):
             pairs = [(part, '', piece) for part, piece in outwards(mesh, WING, side)]
         elif name in ('Fin', 'Fin_Cap', 'Rudder'):
@@ -258,7 +300,7 @@ def without_bits(mesh, size):
 
 
 def levels(mesh):
-    near = simpler(*tidy(*mesh), .0015)
+    near = simpler(*tidy(*mesh), .0015, True)
     mid = simpler(*without_bits(near, .1), .012)
     mid = mid if len(mid[3]) else near
     far = simpler(*without_bits(mid, .4), .05)

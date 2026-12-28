@@ -52,8 +52,9 @@ def tidy(v, n, uv, t):
     return corners[:, :3], corners[:, 3:6], corners[:, 6:], t.reshape(-1, 3)
 
 
-def simpler(v, n, uv, t, error):
-    """For far away: fewer triangles, no further than `error` metres off."""
+def simpler(v, n, uv, t, error, keep_rim=False):
+    """For far away: fewer triangles, no further than `error` metres off. With keep_rim, open edges stay as they are, so that the light
+    doesn't shine through between two parts that meet there."""
     floats, whole, size = ctypes.POINTER(ctypes.c_float), ctypes.POINTER(ctypes.c_uint), ctypes.c_size_t
     # The wrapper leaves out what the function takes, and without that ctypes passes sizes and fractions wrongly.
     function = meshoptimizer.simplifier.lib.meshopt_simplifyWithAttributes
@@ -62,7 +63,7 @@ def simpler(v, n, uv, t, error):
     index, out = t.ravel().astype('u4'), np.zeros(t.size, 'u4')
     looks = np.ascontiguousarray(np.c_[n, uv], 'f4')
     count = meshoptimizer.simplify_with_attributes(out, index, np.ascontiguousarray(v, 'f4'), looks, np.array([.004, .004, .004, .1, .1], 'f4'),
-                                                   target_index_count=0, target_error=error, options=meshoptimizer.SIMPLIFY_ERROR_ABSOLUTE)
+                                                   target_index_count=0, target_error=error, options=meshoptimizer.SIMPLIFY_ERROR_ABSOLUTE | (meshoptimizer.SIMPLIFY_LOCK_BORDER if keep_rim else 0))
     used, t = np.unique(out[:count], return_inverse=True)
     return v[used], n[used], uv[used], t.reshape(-1, 3)
 

@@ -1186,6 +1186,7 @@ class = "Artillery"
 price = { ours = 40, author = 110 }
 why = "A 155 mm railgun that reaches 50 km. It costs as much as the fixed railguns, where 110M is the price of an F-15."
 symbol = "artillery"
+arsenal = "Primeva"   # its paint carries Primeva's logo
 ai = "never"
 height = 4.5
 

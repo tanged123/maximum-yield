@@ -459,14 +459,8 @@ def check_smoke(mission, spawned, units):
         "all transports are lost": (lambda name, age: name in ferries and age > 200, driven_off, "Primeva"),
         "they have landed": (lambda name, age: name in ferries and age > 296, driven_off, "Boscali"),
     }, 7)
-    # The game counts an aircraft that has landed as gone, so the way must be longer than the time they are at risk.
-    home = next(item["Center"] for item in mission["airbases"] if item["faction"] == "Boscali")
-    limit = next(item["seconds"] for item in mission["objectives"] if item["UniqueName"] == "Home free")
-    for item in mission["aircraft"]:
-        way = math.dist([item["globalPosition"][axis] for axis in "xz"], [home[axis] for axis in "xz"])
-        if item["UniqueName"] in ferries and way / FASTEST_C75 < limit + 10:
-            errors.append(f"{item['UniqueName']} could land while the mission still counts losses")
-    return errors
+    home = next(item["UniqueName"] for item in mission["airbases"] if item["faction"] == "Boscali")
+    return errors + check_way_home(mission, home)
 
 
 FASTEST_C75 = 264  # metres a second
@@ -580,13 +574,98 @@ def check_pictures(folder, mission):
     return errors
 
 
+def names_of(mission, *lists, side="Primeva"):
+    return {item["UniqueName"] for key in lists for item in mission[key] if item["faction"] == side}
+
+
+def check_fjord(mission, spawned, units):
+    targets, hunters = names_of(mission, "buildings"), names_of(mission, "aircraft")
+    errors = check_outcomes(mission, {
+        "you destroy everything": (lambda name, age: name in targets | hunters and age > 900, "Boscali"),
+        "you destroy the targets before you reach the fjord": (lambda name, age: name in targets and age > 60, "Boscali"),
+        "one target is left and the fighters live": (
+            lambda name, age: name in targets - {"Storvidda radar"} and age > 900, "Boscali"),
+        "two targets are left": (lambda name, age: name in targets - {"Storvidda radar", "Fuel tank 1"}, "Primeva"),
+        "you're too late": (lambda name, age: name in targets and age > 2400, "Primeva"),
+        "nobody shoots anything": (nobody, "Primeva"),
+        "Resolute sinks": (lambda name, age: name == "BDFS Resolute" and age > 200, "Primeva"),
+    }, 8)
+    if spawned != {item["UniqueName"] for item in mission["aircraft"]}:
+        errors.append("everything on the ground and at sea must be there from the start, and no aircraft")
+    return errors
+
+
+def check_landfall(mission, spawned, units):
+    guns = {name for name in units if name.startswith("Coastal gun")}
+    targets = names_of(mission, "buildings") - guns
+    marines, craft = ({name for name in units if name.startswith(kind)} for kind in ("Marines ", "Landing craft "))
+    enemies = names_of(mission, "aircraft", "vehicles", "ships")
+
+    def case(also=(), after=60, spare=(), lost=(), when=0):
+        """Everything of theirs is destroyed a while after it appears, the targets much later, and some of ours too."""
+        return lambda name, age: (name in guns | enemies and name not in spare and age > after
+                                  or name in targets - set(spare) and age > 1800 or name in lost and age > when)
+
+    errors = check_outcomes(mission, {
+        "you destroy everything": (case(), "Boscali"),
+        "the targets burn before the landing": (lambda name, age: name in guns | targets and age > 100, "Boscali"),
+        "their aircraft and boats live": (case(spare=enemies), "Boscali"),
+        "one target is left": (case(spare={"Brava radar"}), "Boscali"),
+        "two targets are left": (case(spare={"Brava radar", "Fuel tank 1"}), None),  # you may go on trying
+        "one gun is left": (case(spare={"Coastal gun 1"}), "Primeva"),
+        "two boats are lost": (case(lost=sorted(craft)[:2], when=200), "Boscali"),
+        "three boats are lost": (case(lost=sorted(craft)[:3], when=200), "Primeva"),
+        "the marines are lost on the beach": (case(lost=marines, when=30), "Primeva"),
+        "the marines are lost in the counterattack": (case(lost=sorted(marines)[:5], when=300), "Primeva"),
+        "one marine vehicle is left after the counterattack": (case(lost=sorted(marines)[:5], when=600), "Boscali"),
+        "nobody shoots anything": (nobody, "Primeva"),
+        "Resolute sinks": (lambda name, age: name == "BDFS Resolute" and age > 200, "Primeva"),
+    }, 8)
+    early = {name for name in spawned if name.startswith(("Coastal", "Cayo", "BDFS")) or name in targets}
+    if early or not marines | craft <= spawned:
+        errors.append("the guns, the garrison and the targets must be there from the start, the landing must come later")
+    return errors
+
+
+def check_last_flight(mission, spawned, units):
+    ferries = {name for name in units if name.startswith("Ferry")}
+    airport, raiders = names_of(mission, "buildings", side="Boscali"), names_of(mission, "aircraft")
+    beaten, driven_off = {"Aces: Even Odds": 300, "Ace down: Heads": 200}, {"Aces: Even Odds": 890}
+    errors = check_aces(mission, {
+        "you beat everybody": (lambda name, age: name in raiders and age > 90, beaten, "Boscali"),
+        "the raids are shot down at once": (lambda name, age: name in raiders, {"Aces: Even Odds": 5}, "Boscali"),
+        "nobody shoots anything": (nobody, driven_off, "Boscali"),
+        "the plugin is missing": (nobody, {}, "Boscali"),
+        "one transport is lost": (lambda name, age: name == "Ferry 1" and age > 90, driven_off, "Boscali"),
+        "two transports are lost": (lambda name, age: name in ferries - {"Ferry 2"} and age > 90, driven_off, "Primeva"),
+        "they have landed": (lambda name, age: name in ferries and age > 222, driven_off, "Boscali"),
+        "three buildings are lost": (lambda name, age: name in sorted(airport)[:3] and age > 500, driven_off, "Boscali"),
+        "four buildings are lost": (lambda name, age: name in sorted(airport)[:4] and age > 500, driven_off, "Primeva"),
+        "four buildings are lost while the aces are here": (
+            lambda name, age: name in sorted(airport)[:4] and age > 1500, driven_off, "Primeva"),
+    }, 14)
+    return errors + check_way_home(mission, "Kaizen Strip 1")
+
+
+def check_way_home(mission, base):
+    """The game counts an aircraft that has landed as gone, so the way must be longer than the time they are at risk."""
+    errors, limit = [], next(item["seconds"] for item in mission["objectives"] if item["UniqueName"] == "Home free")
+    home = next(item["Center"] for item in mission["airbases"] if item["UniqueName"] == base)
+    for item in mission["aircraft"]:
+        way = math.dist([item["globalPosition"][axis] for axis in "xz"], [home[axis] for axis in "xz"])
+        if item["UniqueName"].startswith("Ferry") and way / FASTEST_C75 < limit + 10:
+            errors.append(f"{item['UniqueName']} could land while the mission still counts losses")
+    return errors
+
+
 CHECKS = {"test-range": check_range, "bomber-intercept": check_intercept, "iron-curtain": check_curtain,
           "low-and-slow": check_slow, "fleet-duel": check_fleet,
           "superweapon": check_superweapon, "fleet-strike": check_strike,
           "ignus-war": check_war, "sub-hunt": check_hunt, "airlift": check_airlift,
           "countdown": check_countdown,
           "head-start-1": check_smoke, "head-start-2": check_breakfast, "head-start-3": check_hold,
-          "head-start-4": check_arrow}
+          "head-start-4": check_arrow,
+          "fjord-run": check_fjord, "landfall": check_landfall, "last-flight-out": check_last_flight}
 
 
 def check_with_packs(script):

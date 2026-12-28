@@ -128,6 +128,44 @@ INVERNO = {  # Inland, the Inverno Highlands
 }
 
 
+# The maps of the New Maps plugin. Centres and towers as missions/new-maps/wars.py takes them from the map data.
+
+
+def strips(map_name, *places):
+    """The airfields of one of these maps, which are numbered in the map's own order: centre, control tower."""
+    return {f"{map_name} Strip {number}": (centre, 1500.0, centre, tower)
+            for number, (centre, tower) in enumerate(places, 1)}
+
+
+HVITSUND = strips(  # bs.hvitsund, a fjord in the Antarctic
+    "Hvitsund",
+    ((9121.0, 124.29, -18578.0), "bs_controlTower1_6"),  # Polaris Field
+    ((-9421.0, 81.36, -20070.0), ""),  # Nordkapp
+    ((-11469.0, 1573.89, 21299.0), "bs_controlTower1_68"),  # Breen
+    ((-21300.0, 1264.79, 11470.0), ""),  # Blåis
+    ((25600.0, 178.16, -12950.0), ""),  # Tørrdal
+    ((1000.0, 521.09, -6100.0), ""),  # Midtisen
+    ((-17260.0, 542.41, -6500.0), ""),  # Vestbreen
+    ((16460.0, 1521.89, 21460.0), ""),  # Storvidda
+)
+
+MARISOL = strips(  # bs.marisol, two tropical islands
+    "Marisol Islands",
+    ((37168.0, 15.92, -12698.0), "bs_controlTower1_10"),  # Marisol Main
+    ((-38100.0, 9.32, 11469.0), "bs_controlTower1_29"),  # Isla Brava
+    ((36650.0, 2.04, 5550.0), ""),  # Punta Ceniza
+    ((-30195.0, 1.91, -5325.0), ""),  # Cayo Largo
+)
+
+KAIZEN = strips(  # bs.kaizen, a floating city around a space elevator
+    "Kaizen",
+    ((0.0, 9.0, 10600.0), "bs_controlTower1_3"),  # Kaizen International
+    ((-14600.0, 13.0, -1000.0), ""),  # Republic Float
+    ((14600.0, 13.0, -1000.0), ""),  # PALA Float
+    ((0.0, 800.0, 0.0), ""),  # Kaizen Tower
+)
+
+
 def vec(x, y, z):
     return {"x": float(x), "y": float(y), "z": float(z)}
 
@@ -226,11 +264,11 @@ def airbases(table, sides, capturable=(), capture_defense=10.0):
     hands when units with a CaptureStrength outweigh its owner's within its capture range. That takes about
     capture_defense / strength seconds."""
     def entry(name, side=None, title=None):
-        centre, capture_range, view = table[name]
+        centre, capture_range, view, *tower = table[name]
         return {"IsOverride": True, "faction": side or "None", "UniqueName": name,
                 "DisplayName": title or name, "Disabled": side is None, "Capturable": name in capturable,
                 "CaptureDefense": float(capture_defense), "CaptureRange": capture_range, "Center": vec(*centre),
-                "SelectionPosition": vec(*view), "Tower": "", "VerticalLandingPoints": [], "ServicePoints": [],
+                "SelectionPosition": vec(*view), "Tower": tower[0] if tower else "", "VerticalLandingPoints": [], "ServicePoints": [],
                 "roads": {"roads": []}, "runways": []}
 
     return [entry(name, *sides.get(name, ())) for name in table]

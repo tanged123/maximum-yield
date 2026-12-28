@@ -138,6 +138,11 @@ ground. Ace Tiers sews that figure, in the squadron's colours, into a patch like
 The same name gives the same patch. It takes the place of the badge inside the mod, so its cards, the paint of the jets and other mods show
 it too. It is drawn beside the game, once for each squadron. `Sewn Emblems` in the settings turns it off.
 
+The jets of these squadrons are painted to match. NO Aces High still picks the pattern, the trims and the places. The plugin
+swaps a camouflage whose colours clash with the patch for another of the mod's own, takes the colours of fins and bands from the
+patch, and paints the squadron's figure on the tail in place of the whole patch, a little faded and chipped. Jets whose own mod
+fixes their paint only get the figure. Named squadrons keep the paint that their file asks for.
+
 The patch's shape follows the ground the mod had picked: disc, scalloped disc, shield, arch, octagon or square. Names in letters that the
 font lacks are left out.
 

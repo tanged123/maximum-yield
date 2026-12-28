@@ -25,6 +25,8 @@ namespace AceTiers
         /// <summary>The figure, its shaded side and its second colour.</summary>
         internal Thread Figure, Shade, Second;
         internal Thread Border, Edge, Letters;
+        /// <summary>The squadron's colour itself, as thread.</summary>
+        internal Thread Hue;
 
         /// <summary>The colours of one of NO Aces High's four schemes, a little faded, as thread is.</summary>
         internal static PatchThreads For(Thread colour, string scheme)
@@ -38,7 +40,7 @@ namespace AceTiers
             var bright = new Thread(Math.Min(0.92f, faded.R * lift), Math.Min(0.92f, faded.G * lift), Math.Min(0.92f, faded.B * lift));
             var threads = new PatchThreads
             {
-                Band = bright.To(black, 0.82f), Edge = bright.To(black, 0.94f), Letters = cream, Border = bright,
+                Band = bright.To(black, 0.82f), Edge = bright.To(black, 0.94f), Letters = cream, Border = bright, Hue = bright,
                 Figure = cream, Shade = cream.To(bright.To(black, 0.35f), 0.5f), Second = bright
             };
             switch (scheme)

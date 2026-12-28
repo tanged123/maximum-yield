@@ -11,6 +11,7 @@
     <Compile Include="../../WeaponRules.cs" />
     <Compile Include="../../PatchArt.cs" />
     <Compile Include="../../PatchSewer.cs" />
+    <Compile Include="../../JetColours.cs" />
     <EmbeddedResource Include="../../fonts/patch-letters.bin.gz" LogicalName="patch-letters.bin.gz" />
   </ItemGroup>
 </Project>

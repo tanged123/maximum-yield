@@ -22,7 +22,7 @@ namespace AceTiers
         private static ManualLogSource log;
         private static Settings settings;
         private static PatchSewer sewer;
-        private static MethodInfo paint, crestOf, schemeOf;
+        private static MethodInfo paint, crestOf, schemeOf, seedOf;
         private static FieldInfo figure, field, frame, device;
         private static Type crest;
         private static int failed;
@@ -37,12 +37,7 @@ namespace AceTiers
         {
             settings = chosen;
             log = logger;
-            Type emblem = mod.GetType("NOAcesHigh.Emblem", true);
-            crest = mod.GetType("NOAcesHigh.CrestDesign", true);
-            figure = Field("Figure"); field = Field("Field"); frame = Field("Frame"); device = Field("Device");
-            crestOf = Method(crest, "Of", typeof(int));
-            schemeOf = Method(crest, "SchemeOf", typeof(int));
-            paint = Method(crest, "Paint", typeof(Color), typeof(string), typeof(int));
+            Type emblem = Bind(mod);
             MethodInfo older = AccessTools.DeclaredMethod(emblem, "Paint") ?? throw new MissingMethodException("Emblem", "Paint");
             MethodInfo generate = AccessTools.DeclaredMethod(emblem, "Generate") ?? throw new MissingMethodException("Emblem", "Generate");
             using (Stream letters = typeof(Patches).Assembly.GetManifestResourceStream(Letters)) sewer = new PatchSewer(new PatchLetters(letters));
@@ -51,6 +46,18 @@ namespace AceTiers
             harmony.Patch(generate, prefix: Own(nameof(Begin)), finalizer: Own(nameof(End)));
             harmony.Patch(paint, prefix: Own(nameof(SewCrest)));
             harmony.Patch(older, prefix: Own(nameof(SewOlder)));
+        }
+
+        internal static Type Bind(Assembly mod)
+        {
+            Type emblem = mod.GetType("NOAcesHigh.Emblem", true);
+            crest = mod.GetType("NOAcesHigh.CrestDesign", true);
+            figure = Field("Figure"); field = Field("Field"); frame = Field("Frame"); device = Field("Device");
+            crestOf = Method(crest, "Of", typeof(int));
+            schemeOf = Method(crest, "SchemeOf", typeof(int));
+            paint = Method(crest, "Paint", typeof(Color), typeof(string), typeof(int));
+            seedOf = Method(emblem, "Seed", typeof(string));
+            return emblem;
         }
 
         private static void Begin(string squadronName) => squadron.Value = settings.SewnEmblems ? squadronName : null;
@@ -74,16 +81,11 @@ namespace AceTiers
             try
             {
                 int large = Math.Max(size, Smallest);
-                object plain = Activator.CreateInstance(crest, true);
-                figure.SetValue(plain, figure.GetValue(design));
-                field.SetValue(plain, "disc");
-                frame.SetValue(plain, "plain");
-                device.SetValue(plain, "bare");
-                var drawn = (Color32[])paint.Invoke(plain, new object[] { Color.red, "colourOnDark", large });
-                Separate(drawn, large, out float[] body, out float[] second);
+                FigureOf(design, large, out float[] body, out float[] second);
                 byte[] patch = sewer.Sew(body, second, large, PatchThreads.For(new Thread(colour.r, colour.g, colour.b), scheme),
                     ShapeOf((string)field.GetValue(design), (string)frame.GetValue(design)), DeviceOf((string)device.GetValue(design)), name);
                 result = Turned(patch, large, size);
+                JetPaint.Know(name, colour);
                 return true;
             }
             catch (Exception ex)
@@ -92,6 +94,26 @@ namespace AceTiers
                 return false;
             }
             finally { squadron.Value = name; }
+        }
+
+        /// <summary>The figure alone, as the mod draws it.</summary>
+        private static void FigureOf(object design, int size, out float[] body, out float[] second)
+        {
+            object plain = Activator.CreateInstance(crest, true);
+            figure.SetValue(plain, figure.GetValue(design));
+            field.SetValue(plain, "disc");
+            frame.SetValue(plain, "plain");
+            device.SetValue(plain, "bare");
+            Separate((Color32[])paint.Invoke(plain, new object[] { Color.red, "colourOnDark", size }), size, out body, out second);
+        }
+
+        /// <summary>The figure and the colouring of a squadron's emblem, for its jets.</summary>
+        /// <param name="design">The mod's design, or null for its older badges, whose figure the name picks.</param>
+        internal static void Read(string name, object design, string scheme, int size, out float[] body, out float[] second, out string colouring)
+        {
+            var seed = new object[] { seedOf.Invoke(null, new object[] { name }) };
+            colouring = scheme ?? (string)schemeOf.Invoke(null, seed);
+            FigureOf(design ?? crestOf.Invoke(null, seed), size, out body, out second);
         }
 
         /// <summary>

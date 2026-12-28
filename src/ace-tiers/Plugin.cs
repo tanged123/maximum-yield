@@ -18,7 +18,7 @@ namespace AceTiers
     /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, and sews an emblem
     /// for those that have none.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.7.1")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.8.0")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -74,6 +74,13 @@ namespace AceTiers
             {
                 patches.UnpatchSelf();
                 log.LogError($"This version of NO Aces High draws its emblems in another way, so they stay as it makes them: {ex}");
+            }
+            var paint = new Harmony(Guid + ".paint");
+            try { JetPaint.Apply(paint, aces.Mod, log); }
+            catch (Exception ex)
+            {
+                paint.UnpatchSelf();
+                log.LogError($"This version of NO Aces High paints its jets in another way, so their colours aren't matched to the emblems: {ex}");
             }
             var themes = new Harmony(Guid + ".themes");
             try { SharedThemes.Apply(themes, aces.Mod, Path.Combine(Path.GetDirectoryName(typeof(Plugin).Assembly.Location), "themes"), log); }

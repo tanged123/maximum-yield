@@ -12,9 +12,10 @@
   "formation": "lineabreast",
   "altitude": "medium",
   "mission": "hunt",
-  "tier": 1,
+  "tier": 3,
+  "coordinated": true,
   "aircraft": [
-    "Rafale M"
+    "CFA-44 Nosferatu"
   ],
   "liveryStyle": "air-superiority",
   "generatedLivery": {
@@ -31,6 +32,7 @@
     {
       "callsign": "Harbour 1",
       "name": "Maeve Tolland",
+      "skill": 2.8,
       "lead": true,
       "personality": "veteran",
       "lines": {
@@ -145,7 +147,10 @@
     {
       "callsign": "Harbour 2",
       "name": "Luc Ferrand",
-      "skill": 1.0,
+      "aircraft": [
+        "F-22E Strike Raptor"
+      ],
+      "skill": 2.2,
       "personality": "cocky",
       "lines": {
         "break": [
@@ -201,7 +206,10 @@
     {
       "callsign": "Harbour 3",
       "name": "Benny Achterberg",
-      "skill": 1.0,
+      "aircraft": [
+        "F-22E Strike Raptor"
+      ],
+      "skill": 2.2,
       "personality": "sardonic",
       "lines": {
         "break": [
@@ -257,7 +265,10 @@
     {
       "callsign": "Harbour 4",
       "name": "Signe Dahl",
-      "skill": 1.0,
+      "aircraft": [
+        "F-22E Strike Raptor"
+      ],
+      "skill": 2.2,
       "personality": "taciturn",
       "lines": {
         "break": [
@@ -316,7 +327,7 @@
       "aircraft": [
         "Su-33M Flanker-D"
       ],
-      "skill": 1.0,
+      "skill": 2.3,
       "personality": "veteran",
       "lines": {
         "break": [
@@ -376,7 +387,7 @@
       "aircraft": [
         "Su-33M Flanker-D"
       ],
-      "skill": 1.0,
+      "skill": 2.0,
       "personality": "analytical",
       "lines": {
         "break": [
@@ -434,7 +445,7 @@
       "aircraft": [
         "Su-33M Flanker-D"
       ],
-      "skill": 1.0,
+      "skill": 2.0,
       "personality": "nervous",
       "lines": {
         "break": [
@@ -492,7 +503,7 @@
       "aircraft": [
         "Su-33M Flanker-D"
       ],
-      "skill": 1.0,
+      "skill": 2.0,
       "personality": "cocky",
       "lines": {
         "break": [

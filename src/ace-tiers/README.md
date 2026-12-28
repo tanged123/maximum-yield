@@ -8,7 +8,7 @@ not change NO Aces High's own file.
 | --- | --- | --- |
 | 1 | Ordinary fighters: F-16M, F-16XL, F-15D, KR-33, Rafale M, Su-33M, FS-12, JF-17, F-99, MiG-29, MiG-29SMT, MiG-21K, F-4E | At most 6 ordinary missiles. The best ones (AAM-36, AIM-120D, PL-15E and so on) are held back. |
 | 2 | Advanced and elite jets: FS-20, FS-20C, F-15EX, F-15E, Su-34, Su-35S, MiG-31B, KR-44, FS-3, Su-57, KR-67, KR-67B, KR-67-X2, F-22E, YF-23, F-35A, J-20, FS-41, Shinden II, J-36 | At most 12 of the best missiles below 5 million each |
-| 3 | Superplanes: CFA-44, XFA-27, ADF-01, ADFX-02, X-02S, XFA-33B, ADA-01B, ADF-11F, FR-88 | The leader has its jet's super weapons (lasers, railguns, ADMM, MSTM, the ADF-11F's Weapon UAVs). Everyone has up to 16 missiles, AAM-I and Darkfire included. |
+| 3 | Superplanes: CFA-44, XFA-27, ADF-01, ADFX-02, X-02S, XFA-33B, ADA-01B, ADF-11F, FR-88 | The leader (both in a named pair) has its jet's super weapons (lasers, railguns, ADMM, MSTM, the ADF-11F's Weapon UAVs). Everyone has up to 16 missiles, AAM-I and Darkfire included. |
 
 Nuclear weapons and UAV-45 drones are never picked. The jet tiers follow Modpack Balance (`tier` in `units/aircraft.toml`), and the
 weapons are the ones that the hangar would offer, so its limits hold here as well.
@@ -24,9 +24,11 @@ weapons are the ones that the hangar would offer, so its limits hold here as wel
 
 - "Never" for the first holds for hand-made and returning squadrons too. A squadron you call yourself always comes.
 - The last four jets are not used again until the others have had their turn.
+- The named squadrons below are meant to be rare. How often one comes is NO Aces High's `HandmadeSquadronChance`: 0.13 makes them
+  about one in ten in a mission with four squadrons, since none comes first. All others are generated, tier 3 ones included.
 - A squadron that returns keeps its jet, unless it has moved up a tier.
-- Hand-made squadrons keep their own jets and weapons. Only our copies (folders ending in `-modded`) choose freely
-  among the jets they list. If such a jet is in a tier above, it gets that tier's weapons.
+- Hand-made squadrons keep their own jets, and are armed by the tier of the jet. Our own (folders ending in `-modded`) choose
+  freely among the jets they list and are armed as tier 3 whatever they fly. In a pair both pilots carry super weapons.
 - Attack missions keep NO Aces High's choice of bombs and anti-radar missiles.
 - An attacker that has used up its ground weapons stays and fights while it has two air-to-air missiles or more
   (`Attackers Fight On`). NO Aces High sends it home at once. Bombers and the aircraft of a convoy still go.
@@ -43,10 +45,9 @@ made them.
 
 ## Named squadrons
 
-`squadrons/` holds the hand-made squadrons, one folder each. They go into `BepInEx/config/NOAcesHigh/Squadrons`. The
-bosses are tier 3, so none of them comes first in a mission. The others can.
-
-Tier 3:
+`squadrons/` holds the hand-made squadrons, one folder each. They go into `BepInEx/config/NOAcesHigh/Squadrons`. All are tier 3,
+so none of them comes first in a mission. Their pilots are better than the tier's usual 2.5: leaders have a `skill` of 2.8 to 3.2.
+A squadron wins by better jets or by more of them. In flights of six and more the wingmen have 2.0 to 2.3, to make up for the number.
 
 | Squadron | Leader | Others | How they fight |
 | --- | --- | --- | --- |
@@ -61,20 +62,15 @@ Tier 3:
 | Vermilion Team | One of ADF-01, ADFX-02, XFA-27 | The same jet, three of them | Timed salvos |
 | MISTER X | X-02S | Alone | |
 | Archer | FR-88 Peregrine with lasers and micromissiles | Four FR-80 Huntsman | The hardest: skilled pilots who fire together. They wear their own paint: the Peregrine's "Archer" and the Livery Pack's `MY_FR80_Archer`. Without the [Peregrine](../peregrine) installed it does not fly. |
-
-Tiers 1 and 2:
-
-| Squadron | Tier | Leader | Others | How they fight |
-| --- | --- | --- | --- | --- |
-| Lamplighters | 1 | F-4E | One more F-4E, two MiG-21K | Old friends in old jets. They stay together. |
-| Harbour Watch | 1 | Rafale M | Three Rafale M, four Su-33M | A wall of eight. All but the leader fly below the tier's usual skill (`skill` 1.0), to make up for the number. |
-| Even Odds | 2 | Su-35S | YF-23 | One is easy to see on radar, the other isn't |
-| Switchboard | 2 | EA-36 with its jamming field | Three MiG-31B | High and fast, with long shots |
+| Lamplighters | ADFX-02 Morgan | YF-23, two Su-57 | Old friends in new jets. They stay together. |
+| Harbour Watch | CFA-44 Nosferatu | Three F-22E, four Su-33M | A wall of eight, all from carriers |
+| Even Odds | ADF-01 Falken | XFA-27 Scarface | Two bosses, both with super weapons |
+| Switchboard | EA-36 with its jamming field | Three FS-41 | High and fast, with long shots |
 
 Switchboard's leader isn't an E-9, which carries no weapons: NO Aces High sends an ace home that has none left.
 
-Each has its own radio lines, conversations and emblem. In the nine that aren't from NO Aces High (the four of tiers 1 and 2,
-Archer, Black Meridian, Jade Court, Pale Riders and Saint Elmo) every pilot has their own lines, and the mod's general ones are switched off (`radio`). So a line that is added or
+Each has its own radio lines, conversations and emblem. In the nine that aren't from NO Aces High (Archer, Black Meridian, Even Odds,
+Harbour Watch, Jade Court, Lamplighters, Pale Riders, Saint Elmo and Switchboard) every pilot has their own lines, and the mod's general ones are switched off (`radio`). So a line that is added or
 changed there stays text only until it is recorded.
 
 Six of them are copies of NO Aces High's own squadrons. The originals stay switched off in its settings
@@ -87,7 +83,10 @@ A squadron with an `intro.json` beside its `squadron.json` has an intro of its o
 name, a radio line, and a card with its emblem. NO Aces High still decides when it is safe to show it, slows the game down, ends it when
 a missile comes and lets the player skip it. Everything in it is the real flight, seen by another camera.
 
-Without that file, in multiplayer, when a pilot it names is missing, or with "Own Intros" off, the squadron gets one of the mod's intros.
+Every other squadron gets one of the intros in the folder `intros`, which are built into the plugin: two for a single jet, two for a pair
+and four for three jets or more, never the same one twice in a row. So does a squadron that comes without a pilot its file names. They have
+the same cards, camera and flying, and the mod's own opening line comes after them. In multiplayer, for helicopters, and with "Own Intros"
+off, it is one of the mod's intros.
 
 | Entry | Meaning |
 | --- | --- |
@@ -95,7 +94,10 @@ Without that file, in multiplayer, when a pilot it names is missing, or with "Ow
 | `shots` | One after the other, at most 16 seconds together |
 | `card` | When the squadron's card comes. It needs three seconds. |
 | `radio` | `at`, `pilot`, `text`: lines of the squadron's script, so that they have a recording. They are left out when the squadron comes back or helps a friend. |
-| `entrance` | `kind` (`bombburst`, `peeloff` or `vertical`) and `at`: a manoeuvre of NO Aces High that the jets fly |
+| `moves` | What the jets fly meanwhile, see below |
+| `scramjets` | `pilot`, `at`: when an FR-88 Peregrine has its scramjets lit |
+| `flight` | Only in the folder `intros`: the fewest and the most jets it is for. Its pilots are `#1` for the leader, `#2` and so on. |
+| `entrance` | `kind` (`bombburst`, `peeloff` or `vertical`) and `at`: a manoeuvre of NO Aces High that the jets fly, in place of `moves` |
 
 All times are in beats. A shot has these entries:
 
@@ -107,12 +109,37 @@ All times are in beats. A shot has these entries:
 | `from`, `to` | Where the camera is at the start and at the end: right, up and ahead of the jet. 1 is the jet's length, or the radius of the flight. |
 | `look`, `lookTo` | What it looks at, counted the same way. Look below the jet to keep it above the card. |
 | `view`, `tilt` | Angle of view, and roll in degrees (to the right when positive), at the start and at the end |
+| `pace` | How fast the game runs, as a multiple of the player's slow motion, 0.5 to 2. Turns need about 1.6 to be seen; a face-on shot likes less. |
 | `stays` | `true`: the camera stands in the air and the jet flies past, closest halfway through. Keep it well to the side, or let the shot end before the jet is overhead: a camera under the jet has to spin round. |
+
+A move has these entries. The jets fly it themselves, with the controls that the mod uses for its own manoeuvres, so they fly nothing that
+they couldn't in a fight. Keeping clear of each other and of the ground comes first, and below 500 m they fly on as they were.
+
+| Entry | Meaning |
+| --- | --- |
+| `at`, `until` | When it begins and ends. Of two at the same time, the one that began last counts. |
+| `pilots` | Who flies it. Without it: everyone. |
+| `turn`, `climb` | The course to take, in degrees to the right of where the flight was heading at first, and up |
+| `outward` | `true`: `turn` counts away from the leader, to the right for a jet on the right and to the left for one on the left |
+| `g` | How hard they pull at most, 1 to 9. The more, the further they bank. |
+| `rolls` | Rolls all the way round, to the right when positive, in place of a course. One needs about two seconds of the game's time. |
 
 The camera keeps itself level. Seen from almost straight above or below there is no horizon, so the jet's nose is at the top there. When the jets
 turn or close up, the camera follows with a delay instead of swinging with them.
 
 The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), under the SIL Open Font License (`fonts/OFL-ArchivoBlack.txt`).
+
+### Emblems
+
+Every named squadron has an `emblem.png`, a sewn patch. How they are made: [emblems](emblems).
+
+Squadrons without a file, which NO Aces High makes up, get a badge from the mod: one of 56 figures, picked by the squadron's name, on a flat
+ground. Ace Tiers sews that figure, in the squadron's colours, into a patch like the others, with stitched cloth, a thick border and the name.
+The same name gives the same patch. It takes the place of the badge inside the mod, so its cards, the paint of the jets and other mods show
+it too. It is drawn beside the game, once for each squadron. `Sewn Emblems` in the settings turns it off.
+
+The patch's shape follows the ground the mod had picked: disc, scalloped disc, shield, arch, octagon or square. Names in letters that the
+font lacks are left out.
 
 ### Music
 
@@ -121,6 +148,19 @@ and `outro.ogg` when it is beaten. Only the hunted side hears them. The files ar
 All are cut from tracks by Scott Buckley (www.scottbuckley.com.au), released under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: a ten second lead-in, a loop (for Archer from three parts) and an ending were cut out, with fades
 and even loudness.
+
+Squadrons that the mod makes up have no folder. They fight to one of the themes in `themes/themes.json`, two for each tier and never the
+same one twice in a row, and their intro keeps to its beat. The files are looked for in the folder `themes` beside the plugin, in a folder
+of the theme's name; a theme without files is left out. Music in the mod's own `Music` folder goes first.
+
+| Theme | Tier | Track |
+| --- | --- | --- |
+| Pariah | 1 | [Pariah](https://www.scottbuckley.com.au/library/pariah/) |
+| Simulacra | 1 | [Simulacra](https://www.scottbuckley.com.au/library/simulacra/) |
+| Vanguard | 2 | [Vanguard](https://www.scottbuckley.com.au/library/vanguard/) |
+| Nightfall | 2 | [Nightfall](https://www.scottbuckley.com.au/library/nightfall/) |
+| Ambush | 3 | [Ambush](https://www.scottbuckley.com.au/library/ambush/) |
+| Vengeance | 3 | [Vengeance](https://www.scottbuckley.com.au/library/vengeance/) |
 
 | Squadron | Track |
 | --- | --- |
@@ -147,7 +187,7 @@ With `Aircraft` set as well, that jet is used and only the weapons follow the ti
 
 ## Check
 
-`check/rules` tests the rules without the game and runs in CI:
+`check/rules` tests the rules and the sewing of emblems without the game and runs in CI:
 
 ```
 dotnet run --project src/ace-tiers/check/rules
@@ -157,4 +197,4 @@ dotnet run --project src/ace-tiers/check/rules
 aircraft, stations and weapons too.
 
 `check/game/run.sh <game folder>` runs the built plugin against the installed NO Aces High, with Unity replaced by
-stand-ins, lets the mod itself decide whether an attacker leaves, and has it read our squadron files and intros. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.
+stand-ins, lets the mod itself decide whether an attacker leaves, has it read our squadron files and all intros, and has it make emblems for squadrons without one (left in the work folder's `emblems`). Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.

@@ -12,9 +12,10 @@
   "formation": "trail",
   "altitude": "high",
   "mission": "hunt",
-  "tier": 2,
+  "tier": 3,
+  "coordinated": true,
   "aircraft": [
-    "MiG-31B Foxhound"
+    "FS-41 Eclipse"
   ],
   "liveryStyle": "squadron",
   "generatedLivery": {
@@ -31,6 +32,7 @@
     {
       "callsign": "Switchboard",
       "name": "Imogen Hartl",
+      "skill": 2.8,
       "aircraft": [
         "EA-36"
       ],
@@ -166,6 +168,7 @@
     {
       "callsign": "Line One",
       "name": "Osip Karras",
+      "skill": 2.6,
       "personality": "professional",
       "lines": {
         "break": [
@@ -249,6 +252,7 @@
     {
       "callsign": "Line Two",
       "name": "Hana Sefcik",
+      "skill": 2.5,
       "personality": "protective",
       "lines": {
         "break": [
@@ -326,6 +330,7 @@
     {
       "callsign": "Line Three",
       "name": "Emil Strand",
+      "skill": 2.5,
       "personality": "sardonic",
       "lines": {
         "break": [

@@ -32,7 +32,7 @@
       "callsign": "Elmo",
       "name": "Marguerite Sable",
       "lead": true,
-      "skill": 2.7,
+      "skill": 2.9,
       "personality": "fanatical",
       "lines": {
         "intro": [
@@ -152,7 +152,7 @@
       "aircraft": [
         "ASF-X Shinden II"
       ],
-      "skill": 2.2,
+      "skill": 2.6,
       "personality": "protective",
       "lines": {
         "break": [
@@ -254,7 +254,7 @@
       "aircraft": [
         "ASF-X Shinden II"
       ],
-      "skill": 2.2,
+      "skill": 2.6,
       "personality": "professional",
       "lines": {
         "break": [

@@ -41,6 +41,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `black-widow` | A YF-23 on the flight systems of the game's KR-67; the model and paint are not included ([details](black-widow/README.md)) |
 | `nightjar` | The XF-72 Nightjar, a hypersonic superplane on the flight systems of the KR-67; the model and paint are not included ([details](nightjar/README.md)) |
 | `sparrowhawk` | The RH-68 Sparrowhawk, an attack tiltrotor on the flight systems of the VT-7; the model and paint are not included ([details](sparrowhawk/README.md)) |
+| `rosomakha` | The KR-37 Rosomakha, a heavy jump jet on the flight systems of the FS-20; the model and paint are not included ([details](rosomakha/README.md)) |
 | `peregrine` | The FR-88 Peregrine, a tailless superplane with scramjets, built from the installed FR-80 Huntsman ([details](peregrine/README.md)) |
 | `mk1-fixes` | Makes the Project Wingman Mk.1 run on the current game, and turns its weapons and speed down to those of the other superplanes, and gives it a new model; the aircraft itself is not included ([details](mk1-fixes/README.md)) |
 | `courier-fixes` | A new landing gear, engines and skin detail for the Courier and Bastion, and the game's own cargo rules ([details](courier-fixes/README.md)) |

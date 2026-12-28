@@ -32,6 +32,7 @@
     {
       "callsign": "Meridian 1",
       "name": "Tomas Reinholt",
+      "skill": 2.8,
       "lead": true,
       "personality": "taciturn",
       "loadout": {
@@ -159,7 +160,7 @@
     {
       "callsign": "Meridian 2",
       "name": "Edda Falk",
-      "skill": 2.2,
+      "skill": 2.5,
       "personality": "professional",
       "loadout": {
         "fuel": 0.9,
@@ -259,7 +260,7 @@
       "aircraft": [
         "MiG-31B Foxhound"
       ],
-      "skill": 2.0,
+      "skill": 2.4,
       "personality": "aggressive",
       "lines": {
         "break": [
@@ -349,7 +350,7 @@
       "aircraft": [
         "MiG-31B Foxhound"
       ],
-      "skill": 2.0,
+      "skill": 2.4,
       "personality": "nervous",
       "lines": {
         "break": [

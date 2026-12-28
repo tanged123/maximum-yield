@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using BepInEx;
@@ -14,9 +15,10 @@ namespace AceTiers
     /// <summary>
     /// Makes the tier of a NO Aces High squadron decide what it flies and carries. By itself the mod uses the tier for
     /// skill only, and picks jet and weapons without looking at it. Also keeps attackers in the fight while they have
-    /// missiles, tells apart who left and who was shot down, and gives squadrons intros of their own.
+    /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, and sews an emblem
+    /// for those that have none.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.3.1")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.7.1")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -65,6 +67,20 @@ namespace AceTiers
             {
                 intros.UnpatchSelf();
                 log.LogError($"This version of NO Aces High shows its intros in another way, so squadrons have none of their own: {ex}");
+            }
+            var patches = new Harmony(Guid + ".patches");
+            try { Patches.Apply(patches, aces.Mod, settings, log); }
+            catch (Exception ex)
+            {
+                patches.UnpatchSelf();
+                log.LogError($"This version of NO Aces High draws its emblems in another way, so they stay as it makes them: {ex}");
+            }
+            var themes = new Harmony(Guid + ".themes");
+            try { SharedThemes.Apply(themes, aces.Mod, Path.Combine(Path.GetDirectoryName(typeof(Plugin).Assembly.Location), "themes"), log); }
+            catch (Exception ex)
+            {
+                themes.UnpatchSelf();
+                log.LogError($"This version of NO Aces High finds its music in another way, so only named squadrons have some: {ex}");
             }
         }
 
@@ -177,13 +193,15 @@ namespace AceTiers
             List<string> named = aces.Aircraft(def);
             bool listed = named != null && named.Count > 0;
             if (aces.Handmade(def))
-                return listed && aces.Folder(def).EndsWith(OurCopies, StringComparison.OrdinalIgnoreCase) ? OneOf(Installed(named)) : null;
+                return listed && Ours(def) ? OneOf(Installed(named)) : null;
 
             int tier = Clamp(aces.Tier(def) ?? 1);
             // A returning squadron keeps its jet, unless it has moved up a tier since. A jet asked for by name always stays.
             if (listed && !(aces.Returning(def) && !Installed(named).Any(jet => TierOf(jet) == tier))) return null;
             return OneOf(Installed(settings.Jets(tier)).Where(aces.Allowed));
         }
+
+        private static bool Ours(object def) => aces.Folder(def).EndsWith(OurCopies, StringComparison.OrdinalIgnoreCase);
 
         private static AircraftDefinition OneOf(IEnumerable<AircraftDefinition> jets)
         {
@@ -216,11 +234,12 @@ namespace AceTiers
                 if (WrittenByHand(aces.MemberLoadout(member)) || WrittenByHand(aces.Loadout(def))) return true;
                 int jetTier = TierOf(airframe);
                 if (aces.Handmade(def) && jetTier == 0) return true;
-                int tier = Clamp(aces.Handmade(def) ? jetTier : aces.Tier(def) ?? 1);
+                int tier = Clamp(SquadronRules.WeaponTier(aces.Tier(def) ?? 1, jetTier, aces.Handmade(def), Ours(def)));
+                bool boss = SquadronRules.Boss(aces.Lead(member), aces.Handmade(def) ? aces.Pilots(def) : 0);
 
                 if (!airframe.unitPrefab.TryGetComponent(out Aircraft aircraft)) return true;
                 HardpointSet[] sets = aircraft.weaponManager.hardpointSets;
-                WeaponLimits limits = settings.Limits(tier, aces.Lead(member));
+                WeaponLimits limits = settings.Limits(tier, boss);
                 Option[] load = WeaponRules.Load(sets.Select((set, i) => Read(set, i, airframe, enemy, limits)).ToList(), limits, random);
                 if (load == null || !load.Any(option => option != null && (option.AirMissile || limits.Super.Contains(option.Name)))) return true;
 

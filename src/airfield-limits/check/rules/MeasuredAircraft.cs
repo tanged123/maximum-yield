@@ -49,6 +49,7 @@ namespace AirfieldLimits
             new Plane("kestrel", "FQ-106 Kestrel", 9.3f, 100f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium),
             new Plane("P220Primrose", "P-220 Primrose", 35.1f, 1800f, Hangars.Medium),
             new Plane("Su57_Felon", "Su-57 Felon", 14f, 1100f, Hangars.Medium | Hangars.BunkerSmall | Hangars.BunkerMedium),
+            new Plane("BS_KR37Rosomakha", "KR-37 Rosomakha", 19.0f, 180f, Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
             new Plane("Aryx_F22E_StrikeRaptor", "F-22E Strike Raptor", 13.6f, 350f, Hangars.Medium | Hangars.Large | Hangars.BunkerMedium),
             new Plane("AC7_YF23_BlackWidowII", "YF-23 Black Widow II", 13.3f, 600f, Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
             new Plane("F35A_Vector2080", "F-35A Lightning II", 11f, 1200f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),

@@ -17,7 +17,7 @@ namespace AceTiers
         internal readonly MethodInfo SpawnInner, PickAirframe, PickLoadout, PickSquadron, BoostFlares, RetreatMember, Despawn;
 
         private readonly Type squadron;
-        private readonly FieldInfo tier, aircraft, loadout, folder, handmade, returning, lead, callsign, memberLoadout, launched, maxTier;
+        private readonly FieldInfo tier, aircraft, loadout, folder, handmade, returning, lead, callsign, memberLoadout, pilots, launched, maxTier;
         private readonly FieldInfo members, mission, memberAircraft, memberCallsign, alive, role, vital;
         private readonly MethodInfo setRole, isAttacker;
         private readonly object hunt, fighter;
@@ -47,6 +47,7 @@ namespace AceTiers
             folder = Field(squadron, "Folder");
             handmade = Field(squadron, "Handmade");
             returning = Field(squadron, "Returning");
+            pilots = Field(squadron, "Members");
             lead = Field(member, "Lead");
             callsign = Field(member, "Callsign");
             memberLoadout = Field(member, "Loadout");
@@ -84,6 +85,8 @@ namespace AceTiers
         internal void SetTier(object def, int value) => tier.SetValue(def, (int?)value);
         internal List<string> Aircraft(object def) => (List<string>)aircraft.GetValue(def);
         internal bool Handmade(object def) => (bool)handmade.GetValue(def);
+        /// <summary>Pilots named in a squadron file. 0 when the mod makes them up.</summary>
+        internal int Pilots(object def) => (pilots.GetValue(def) as System.Collections.ICollection)?.Count ?? 0;
         internal bool Returning(object def) => returning.GetValue(def) != null;
         internal string Folder(object def) => (string)folder.GetValue(def) ?? "";
         internal JToken Loadout(object def) => (JToken)loadout.GetValue(def);

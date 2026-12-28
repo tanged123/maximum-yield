@@ -29,6 +29,11 @@ Save the finished emblem with 256 colours: it looks the same and takes about 200
 An emblem is a 1024 x 1024 PNG with a clear background. It has to be readable at 90 pixels, so the subject fills the picture and the
 border is thick.
 
+## Squadrons without a file
+
+The plugin does steps 2 and 3 itself for these (`../PatchSewer.cs`), with a figure that NO Aces High draws. It has the shapes of `patch.py`.
+Its letters come from `../fonts/patch-letters.bin.gz`; `letters.py` makes that file from the font.
+
 ## Credits and licences
 
 - **Pictures:** made with [FLUX.2 [klein] 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) by Black Forest Labs, under the

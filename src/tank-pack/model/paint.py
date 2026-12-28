@@ -14,6 +14,8 @@ SCHEMES = {
     "primeva": dict(base=hexed(157, 141, 119), camo=hexed(74, 72, 70), dust=hexed(122, 104, 84), chip=hexed(192, 180, 160), ink=hexed(48, 46, 44), pale=hexed(206, 200, 186), pixels={}),
     # the paint of the game's MSV trucks
     "msv": dict(base=hexed(150, 136, 124), camo=hexed(92, 86, 80), dust=hexed(108, 92, 78), chip=hexed(196, 188, 178), ink=hexed(50, 46, 44), pale=hexed(206, 200, 190)),
+    # the paint of the game's HLT trucks
+    "hlt": dict(base=hexed(92, 96, 84), camo=hexed(60, 62, 56), dust=hexed(74, 62, 50), chip=hexed(150, 154, 146), ink=hexed(30, 31, 28), pale=hexed(196, 198, 192), pixels=dict(cell=0.075, much=0.16)),
 }
 
 
@@ -48,7 +50,7 @@ class Paint:
         s.dirt = np.zeros(n, "f4")
         s.wear = np.zeros(n, "f4")
         s.ao = ao
-        s.glow = None
+        s.scale = 1.0  # how coarse the wear, the grain and the relief are; more for something as large as a ship
         # each spot seen along its main direction: right side, top, front
         a = np.abs(s.N)
         s.side = np.where(a[:, 1] > 0.62, 1, np.where(a[:, 0] >= a[:, 2], 0, 2)).astype("u1")
@@ -269,7 +271,7 @@ class Paint:
         q, x, y = s.at(c, n, up, w, h, **a)
         i = s.aa(s.rbox(x, y, w, h, 0.004), q)
         t = ((np.abs(x) if v else x) + y * 0.9) / step % 1
-        s.put(i * np.clip((0.25 - np.abs(t - 0.5)) * step * 0.74 / s.px[q] + 0.5, 0, 1) * 0.85, s.k[col], at=q)
+        s.put(i * np.clip((0.25 - np.abs(t - 0.5)) * step * 0.74 / s.px[q] + 0.5, 0, 1) * 0.85, s.k[col] if isinstance(col, str) else col, at=q)
 
     # ---- the coats ----
 
@@ -285,47 +287,49 @@ class Paint:
 
     def armour(s, where):
         """the feel of painted steel: patches, brush, grain"""
+        k = s.scale
         w = where.astype("f4")
-        n = 0.5 * s.noise(0.45, 11) + 0.3 * s.noise(0.12, 12) + 0.2 * s.noise(0.035, 13) - 0.5
-        g = s.noise(0.011, 14) - 0.5
-        run = s.noise(0.03, 15, 9.0) - 0.5
+        n = 0.5 * s.noise(0.45 * k, 11) + 0.3 * s.noise(0.12 * k, 12) + 0.2 * s.noise(0.035 * k, 13) - 0.5
+        g = s.noise(0.011 * k, 14) - 0.5
+        run = s.noise(0.03 * k, 15, 9.0) - 0.5
         s.c *= (1 + w * (0.20 * n + 0.06 * g + 0.05 * run))[:, None]
         s.sm += w * (0.10 * n + 0.03 * g)
         s.ht += w * g * 0.16
 
     def grip(s, where):
         """sanded paint where the crew walks"""
+        k = s.scale
         w = where * (s.N[:, 1] > 0.93)
-        g = s.noise(0.0145, 21)
+        g = s.noise(0.0145 * k, 21)
         s.ht += w * g * 0.5
         s.c *= (1 - w * (0.05 + 0.09 * (g > 0.62)))[:, None]
         s.sm -= w * 0.10
 
     def finish(s, low=0.45, high=1.5, dust=1.0, chips=1.0):
-        paint = s.painted
+        paint, k = s.painted, s.scale
         # soft edges: every sharp outer edge is rounded over a centimetre, and chipped
         e, i = s.s.E[:, 0], s.s.E[:, 1]
-        s.ht -= np.exp(-e / 0.010) * 4.0
-        s.ht += np.exp(-i / 0.010) * 1.5
-        hit = 0.55 * s.noise(0.05, 31) + 0.45 * s.noise(0.016, 32)
-        edge = np.exp(-e / 0.013) * 1.0 + np.clip(s.wear, 0, 0.8)
+        s.ht -= np.exp(-e / 0.010 / k) * 4.0
+        s.ht += np.exp(-i / 0.010 / k) * 1.5
+        hit = 0.55 * s.noise(0.05 * k, 31) + 0.45 * s.noise(0.016 * k, 32)
+        edge = np.exp(-e / 0.013 / k) * 1.0 + np.clip(s.wear, 0, 0.8)
         m = np.clip((hit + edge * 0.62 - 1.0) * 7, 0, 1) * paint * chips
         s.put(m * 0.75, s.k["chip"], 0.45, 0.25)
-        deep = np.clip((hit + np.exp(-e / 0.006) * 0.62 - 1.16) * 9, 0, 1) * paint * chips
+        deep = np.clip((hit + np.exp(-e / 0.006 / k) * 0.62 - 1.16) * 9, 0, 1) * paint * chips
         s.put(deep * 0.85, hexed(74, 62, 54), 0.4, 0.55, -0.6)
         # scratches and scuffs
-        a = s.noise(0.008, 33, 16.0)
-        b = s.noise(0.35, 34)
+        a = s.noise(0.008 * k, 33, 16.0)
+        b = s.noise(0.35 * k, 34)
         m = np.clip((a - 0.80) * 8, 0, 1) * np.clip((b - 0.62) * 6, 0, 1) * paint * chips
         s.put(m * 0.45, s.k["chip"], ht=-0.25)
         # grime in the corners and lines
         ao = s.ao
         g = np.clip(s.dirt, 0, 1) * 0.55 + np.clip(0.78 - ao, 0, 1) * 0.75
-        g = np.clip(g * (0.55 + 0.9 * s.noise(0.09, 35)), 0, 0.85) * dust
+        g = np.clip(g * (0.55 + 0.9 * s.noise(0.09 * k, 35)), 0, 0.85) * dust
         s.put(g, s.k["dust"] * 0.62, 0.12, 0)
         # dust from the tracks, thicker towards the ground, in smears that run backwards
         y = np.clip((high - s.P[:, 1]) / (high - low), 0, 1)
-        r = 0.5 * s.noise(0.16, 36, 3.0) + 0.3 * s.noise(0.05, 37, 4.0) + 0.2 * s.noise(0.02, 38)
+        r = 0.5 * s.noise(0.16 * k, 36, 3.0) + 0.3 * s.noise(0.05 * k, 37, 4.0) + 0.2 * s.noise(0.02 * k, 38)
         m = np.clip(y * 1.5 + r * 1.2 - 0.9, 0, 1) * (0.35 + 0.65 * y) * (s.side != 1) * dust
         s.put(np.clip(m, 0, 0.8) * np.where(s.kind("rubber"), 0.5, 1), s.k["dust"], 0.1, 0)
         s.sm = np.clip(s.sm, 0.04, 0.95)
@@ -334,7 +338,7 @@ class Paint:
         """the four pictures the game's material wants, at the size of the sheet: colour, normal, metal and smoothness, shade"""
         S, ss = s.s.S, s.s.ss
         cover = s.s.image(np.ones(len(s.P), "f4"))
-        h = s.s.image(s.ht)
+        h = s.s.image(s.ht * s.scale)
         px = np.ones((S, S), "f4")
         px[s.s.rows, s.s.cols] = s.px * 1000
         gx, gy = np.zeros_like(h), np.zeros_like(h)

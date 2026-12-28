@@ -27,6 +27,15 @@ internal sealed class TankFile
             return new Bounds((low + high) * .5f, high - low);
         }
 
+        internal Shape Moved(Vector3 by) => new Shape { Points = Array.ConvertAll(Points, p => p + by), Normals = Normals, Places = Places, Corners = Corners };
+
+        /// <summary>Facing backward.</summary>
+        internal Shape Turned()
+        {
+            static Vector3 Around(Vector3 p) => new Vector3(-p.x, p.y, -p.z);
+            return new Shape { Points = Array.ConvertAll(Points, Around), Normals = Array.ConvertAll(Normals, Around), Places = Places, Corners = Corners };
+        }
+
         /// <param name="solid">For hits only, so it needs no paint.</param>
         internal Mesh Upload(string name, bool solid = false)
         {
@@ -70,6 +79,13 @@ internal sealed class TankFile
     internal Vector3[] Shots;
     internal Dictionary<string, Shape> Near, Far, Solid;
     internal Picture[] Paint;
+
+    /// <summary>Changes a part's shape, the simple one and the one for hits with it.</summary>
+    internal void Change(string part, Func<Shape, Shape> how)
+    {
+        foreach (Dictionary<string, Shape> shapes in new[] { Near, Far, Solid })
+            if (shapes.TryGetValue(part, out Shape shape)) shapes[part] = how(shape);
+    }
 
     internal static TankFile Read(string path)
     {

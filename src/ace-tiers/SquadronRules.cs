@@ -28,6 +28,16 @@ namespace AceTiers
         /// <summary>The highest tier that may appear by itself as the squadron after this many. The first is never a boss.</summary>
         internal static int HighestTier(int launched) => Odds[Math.Max(0, Math.Min(launched, Odds.Length - 1))][2] == 0 ? 2 : 3;
 
+        /// <summary>The tier of an ace's weapons.</summary>
+        /// <param name="squadron">Tier of its squadron.</param>
+        /// <param name="jet">Tier of the jet it flies.</param>
+        /// <param name="handmade">From a squadron file: such a squadron flies what its file says, whatever the jet's tier.</param>
+        /// <param name="ours">One of our own files, which are meant to be bosses in any jet.</param>
+        internal static int WeaponTier(int squadron, int jet, bool handmade, bool ours) => !handmade ? squadron : ours ? Math.Max(squadron, jet) : jet;
+
+        /// <summary>Whether an ace of a boss squadron carries super weapons. A pair has no wingman: both are the boss.</summary>
+        internal static bool Boss(bool lead, int namedPilots) => lead || namedPilots == 2;
+
         /// <summary>
         /// One of the jets, leaving out the ones flown last. When all have been flown lately, the one that was longest ago.
         /// </summary>

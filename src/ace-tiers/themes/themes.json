@@ -1,0 +1,8 @@
+[
+  { "name": "Pariah", "tier": 1, "beat": 1.57, "firstBeat": 0.52 },
+  { "name": "Simulacra", "tier": 1, "beat": 1.86, "firstBeat": 0.78 },
+  { "name": "Vanguard", "tier": 2, "beat": 1.802, "firstBeat": 1.36 },
+  { "name": "Nightfall", "tier": 2, "beat": 1.502, "firstBeat": 0.04 },
+  { "name": "Ambush", "tier": 3, "beat": 1.865, "firstBeat": 0.94 },
+  { "name": "Vengeance", "tier": 3, "beat": 1.717, "firstBeat": 1.16 }
+]

@@ -163,8 +163,10 @@ static class Check
         AccessTools.Field(typeof(BaseUnityPlugin), "<Config>k__BackingField").SetValue(plugin, new ConfigFile(Path.GetFullPath("tiers.cfg"), false));
         AccessTools.Method(pluginType, "Awake").Invoke(plugin, null);
         Expect("all seven places in NO Aces High were found and patched", new Harmony("tanged123.acetiers").GetPatchedMethods().Count() == 7);
-        Expect("and the seven that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 7);
+        Expect("and the eight that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 8);
+        Expect("and the three that draw an emblem", new Harmony("tanged123.acetiers.patches").GetPatchedMethods().Count() == 3);
         CheckIntros(pluginType.Assembly.GetType("AceTiers.IntroScript"));
+        CheckEmblems(plugin);
 
         string[][] tiers = { new[] { "Fighter1", "F16XL", "RafaleM_AC8", "Su33_FlankerD", "JF17_Thunder" }, new[] { "Multirole1", "Su57_Felon" }, new[] { "X02S_StrikeWyvern", "CFA44_Nosferatu" } };
         for (int tier = 1; tier <= 3; tier++)
@@ -191,6 +193,18 @@ static class Check
         Set(ours, "Handmade", true);
         Set(ours, "Folder", "x/Grey-Wolves-modded");
         Expect("our copies use every jet they list", Enumerable.Range(0, 20).Select(_ => Fly(ours).jsonKey).Distinct().Count() == 2);
+        object plain = Squadron(3, "RafaleM_AC8");
+        Set(plain, "Handmade", true);
+        Set(plain, "Folder", "x/Harbour-Watch-modded");
+        AircraftDefinition rafale = Fly(plain);
+        Expect("ours are armed as bosses in an ordinary jet", Arm(plain, rafale, true).Contains("Tactical Laser System") && Arm(plain, rafale, false).Contains("Nova"));
+        Expect("a wingman still has no super weapons", !Arm(plain, rafale, false).Contains("Tactical Laser System"));
+        IList pair = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(member));
+        for (int i = 0; i < 2; i++) pair.Add(Activator.CreateInstance(member, true));
+        Set(plain, "Members", pair);
+        Expect("both of a pair have them", Arm(plain, rafale, false).Contains("Tactical Laser System"));
+        Set(plain, "Folder", "x/Harbour-Watch");
+        Expect("other files are armed by the jet", !Arm(plain, rafale, true).Contains("Tactical Laser System"));
         Set(ours, "Folder", "x/Grey-Wolves");
         Expect("other files keep their first jet", Enumerable.Range(0, 20).All(_ => Fly(ours).jsonKey == "X02S_StrikeWyvern"));
 
@@ -299,6 +313,47 @@ static class Check
         Expect("the mod does not report an ace that left as down", !lines.Any(line => line.Contains("Ace down")));
     }
 
+    static bool Readable(ref bool __result) { __result = true; return false; }
+
+    // Lets the mod make emblems the way it does for a new squadron, and looks at the pictures its background tasks return.
+    // They are left in the folder "emblems" (raw, 4 bytes a pixel, rows from the bottom) for a look at them.
+    static void CheckEmblems(object plugin)
+    {
+        Type emblem = mod.GetType("NOAcesHigh.Emblem"), shapes = mod.GetType("NOAcesHigh.EmblemShape"), sides = mod.GetType("NOAcesHigh.Side");
+        MethodInfo generate = AccessTools.Method(emblem, "Generate");
+        // Unity's own part, which holds the pixels, isn't here.
+        new Harmony("check").Patch(AccessTools.PropertyGetter(typeof(Texture2D), "isReadable"), new HarmonyMethod(typeof(Check), "Readable"));
+        var painting = (IList)AccessTools.Field(emblem, "Painting").GetValue(null);
+        Func<string, Color, string, Color32[][]> make = (name, colour, shape) =>
+        {
+            painting.Clear();
+            generate.Invoke(null, new object[] { name, colour, Enum.Parse(shapes, shape), Enum.ToObject(sides, 0), null });
+            return painting.Cast<object>().Select(entry => ((System.Threading.Tasks.Task<Color32[]>)AccessTools.Field(entry.GetType(), "Item2").GetValue(entry)).Result).ToArray();
+        };
+        Directory.CreateDirectory("emblems");
+        string[] names = { "Slate Team", "Umbra Noctis", "Berkut", "The Granite Guard", "Gunmetal Company", "Fulminata", "Epsilon Flight", "Hill Country Free Flyers",
+            "Étoile d'Or", "Крылья", "Midnight Team", "Ferrum Tempestatis", "Rosomakha", "Cobalt Team", "The Oak Guard", "Ivory Team" };
+        for (int i = 0; i < names.Length; i++)
+        {
+            Color colour = names[i] == "Midnight Team" ? new Color(0.1f, 0.12f, 0.24f) : names[i] == "Ivory Team" ? new Color(0.9f, 0.88f, 0.8f) : Color.HSVToRGB(i * 0.31f % 1f, 0.7f, 0.85f);
+            Color32[][] sizes = make(names[i], colour, i % 3 == 2 ? "Skull" : "Composed");
+            Expect("an emblem has a small and a sharp version", sizes.Length == 2 && sizes[0].Length == 256 * 256 && sizes[1].Length == 1024 * 1024);
+            Color32[] sharp = sizes[1];
+            Expect(names[i] + "'s emblem is a patch: clear corners, a full middle", sharp[0].a == 0 && sharp[1023].a == 0 && sharp[512 * 1024 + 512].a == 255);
+            Expect(names[i] + "'s emblem fills its picture", Enumerable.Range(0, 1024).Any(y => sharp[y * 1024 + 60].a > 0) && Enumerable.Range(0, 1024).Any(y => sharp[y * 1024 + 963].a > 0));
+            // Cloth and stitches give a patch hundreds of tones. The mod's own badge has a few and the steps between them.
+            Expect(names[i] + "'s emblem is sewn", sharp.Where((_, at) => at % 7 == 0).Select(p => p.r << 16 | p.g << 8 | p.b).Distinct().Count() > 1500);
+            File.WriteAllBytes($"emblems/{i:00}.raw", sharp.SelectMany(p => new[] { p.r, p.g, p.b, p.a }).ToArray());
+        }
+        Expect("two squadrons with the same figure and colours still differ by name", !make("Alpha", Color.red, "Composed")[1].SequenceEqual(make("Beta", Color.red, "Composed")[1]));
+        object setting = AccessTools.Field(plugin.GetType(), "settings").GetValue(null);
+        var sewn = (ConfigEntry<bool>)AccessTools.Field(setting.GetType(), "sewnEmblems").GetValue(setting);
+        sewn.Value = false;
+        Expect("the mod draws its own badge when the setting is off", make("Gamma", Color.red, "Composed")[1].Select(p => p.r << 16 | p.g << 8 | p.b).Distinct().Count() < 1500);
+        sewn.Value = true;
+        painting.Clear();
+    }
+
     // An intro is only seen in the game, but a file that can't be read, a cut off the beat or a camera inside a jet shows here.
     static void CheckIntros(Type script)
     {
@@ -317,6 +372,13 @@ static class Check
         Expect("only the mod's entrances", refusal(file("], \"card\": 1, \"entrance\": {\"kind\": \"loop\", \"at\": 1}")).Contains("loop"));
         Expect("a line needs its pilot", refusal(file("], \"card\": 1, \"radio\": [{\"at\": 0, \"text\": \"Hello\"}]")).Contains("needs a pilot"));
 
+        Expect("a move is within the intro", refusal(file("], \"card\": 1, \"moves\": [{\"at\": 2, \"until\": 5}]")).Contains("within the intro"));
+        Expect("a move rolls or turns", refusal(file("], \"card\": 1, \"moves\": [{\"at\": 1, \"until\": 2, \"rolls\": 1, \"turn\": 30}]")).Contains("either"));
+        Expect("only one thing steers the jets", refusal(file("], \"card\": 1, \"moves\": [{\"at\": 1, \"until\": 2}], \"entrance\": {\"kind\": \"vertical\", \"at\": 1}")).Contains("only one"));
+        Expect("no shot in full speed", refusal("{\"beat\": 1, \"card\": 1, \"shots\": [{\"beats\": 4, \"pace\": 3, \"from\": [0, 0, 2]}]}").Contains("pace"));
+        Expect("scramjets need a pilot", refusal(file("], \"card\": 1, \"scramjets\": {\"at\": 1}")).Contains("pilot"));
+        CheckMoves(script, read);
+
         int intros = 0;
         foreach (string path in Directory.GetFiles("squadrons", "intro.json", SearchOption.AllDirectories))
         {
@@ -325,23 +387,139 @@ static class Check
             if (why != null) continue;
             intros++;
             object intro = read.Invoke(null, new object[] { File.ReadAllText(path) });
-            float beat = (float)Get(intro, "beat"), first = (float)Get(intro, "firstBeat");
-            for (float theme = 0f; theme < 5f; theme += 0.1f)
-            {
-                float cut = (float)AccessTools.Method(script, "CutIn").Invoke(intro, new object[] { theme }), beats = (theme + cut - first) / beat;
-                Expect(name + "'s intro starts on a beat, soon but not at once", cut >= 0.39f && cut <= beat + 0.41f && Mathf.Abs(beats - Mathf.Round(beats)) < 0.01f);
-            }
-            foreach (object shown in (IEnumerable)Get(intro, "Shots"))
-                foreach (string point in new[] { "From", "To" })
-                {
-                    // Offsets are in jet lengths. A jet is flat, so a camera above or below it may come twice as close.
-                    var at = (Vector3)Get(shown, point);
-                    Expect(name + "'s camera keeps out of the jets", Get(shown, "Pilot") == null || new Vector3(at.x, at.y * 2f, at.z).magnitude > 0.65f);
-                }
-            CheckCamera(name, script, intro);
+            CheckIntro(name, script, intro);
         }
         Console.WriteLine(intros + " squadrons have an intro of their own");
+        CheckShelf(script);
+        CheckThemes(script.Assembly);
         CheckSteady(script);
+    }
+
+    /// The mod itself looks for music: a squadron it made up gets a theme of its tier, the player's own music goes first.
+    static void CheckThemes(Assembly tiers)
+    {
+        Type themes = tiers.GetType("AceTiers.SharedThemes"), track = AccessTools.Inner(mod.GetType("NOAcesHigh.Music"), "TrackRef");
+        string shelf = Path.GetFullPath("themes"), players = (string)AccessTools.Property(mod.GetType("NOAcesHigh.Music"), "Folder").GetValue(null, null);
+        if (Directory.Exists(players)) Directory.Delete(players, true);
+        var known = ((IEnumerable)AccessTools.Method(themes, "Read").Invoke(null, null)).Cast<object>().ToList();
+        foreach (object theme in known)
+            foreach (string file in new[] { "intro.ogg", "theme.ogg", "outro.ogg" })
+            {
+                Directory.CreateDirectory(Path.Combine(shelf, (string)Get(theme, "Name")));
+                File.WriteAllText(Path.Combine(shelf, (string)Get(theme, "Name"), file), "");
+            }
+        AccessTools.Method(themes, "Apply").Invoke(null, new object[] { new Harmony("themes"), mod, shelf, new ManualLogSource("themes") });
+        MethodInfo find = AccessTools.Method(mod.GetType("NOAcesHigh.Music"), "Find");
+        Func<object, string, string> part = (flight, slot) => { object found = find.Invoke(null, new[] { flight, slot }); return found == null ? null : (string)AccessTools.Field(track, "Path").GetValue(found); };
+        Func<int, string, object> made = (tier, folder) =>
+        {
+            object flight = Activator.CreateInstance(mod.GetType("NOAcesHigh.ActiveEncounter"), true), def = Squadron(tier);
+            Set(def, "Folder", folder);
+            Set(flight, "Def", def);
+            Set(flight, "Tier", tier);
+            return flight;
+        };
+        for (int tier = 1; tier <= 3; tier++)
+        {
+            string last = null;
+            for (int i = 0; i < 10; i++)
+            {
+                object flight = made(tier, null);
+                string loop = part(flight, "loop"), name = Path.GetFileName(Path.GetDirectoryName(loop));
+                Expect("a squadron of tier " + tier + " gets a theme of its tier", known.Any(theme => (string)Get(theme, "Name") == name && (int)Get(theme, "Tier") == tier));
+                Expect("all parts are from one theme", File.Exists(loop) && part(flight, "intro") == Path.Combine(shelf, name, "intro.ogg") && part(flight, "outro") == Path.Combine(shelf, name, "outro.ogg"));
+                Expect("a part that we don't have stays silent", part(flight, "escape") == null);
+                Expect("not the same theme twice in a row", name != last);
+                last = name;
+            }
+        }
+        Expect("a hand-made squadron without music stays silent", part(made(3, "x/Somebody"), "loop") == null);
+        Directory.CreateDirectory(players);
+        File.WriteAllText(Path.Combine(players, "loop.mp3"), "");
+        object theirs = made(1, null);
+        Expect("the player's own music goes first", part(theirs, "loop") == Path.Combine(players, "loop.mp3") && part(theirs, "intro") == null);
+        Directory.Delete(players, true);
+    }
+
+    static void CheckIntro(string name, Type script, object intro)
+    {
+        float beat = (float)Get(intro, "beat"), first = (float)Get(intro, "firstBeat");
+        for (float theme = 0f; theme < 5f; theme += 0.1f)
+        {
+            float cut = (float)AccessTools.Method(script, "CutIn").Invoke(intro, new object[] { theme }), beats = (theme + cut - first) / beat;
+            Expect(name + "'s intro starts on a beat, soon but not at once", cut >= 0.39f && cut <= beat + 0.41f && Mathf.Abs(beats - Mathf.Round(beats)) < 0.01f);
+        }
+        foreach (object shown in (IEnumerable)Get(intro, "Shots"))
+            foreach (string point in new[] { "From", "To" })
+            {
+                // Offsets are in jet lengths. A jet is flat, so a camera above or below it may come twice as close.
+                var at = (Vector3)Get(shown, point);
+                Expect(name + "'s camera keeps out of the jets", Get(shown, "Pilot") == null || new Vector3(at.x, at.y * 2f, at.z).magnitude > 0.65f);
+            }
+        float game = (float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { 0f, 100f, 0.35f });
+        Expect($"{name}'s intro leaves the player's jet alone for {game:0.0} s at most", game < 9f);
+        foreach (object move in (IEnumerable)Get(intro, "Moves"))
+        {
+            float rolls = Mathf.Abs((float)Get(move, "Rolls")), time = (float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { Get(move, "Start"), Get(move, "End"), 0.35f });
+            Expect(name + "'s jets can roll that fast", rolls * 2f * Mathf.PI / time < 3.4f);
+        }
+        CheckCamera(name, script, intro);
+    }
+
+    /// The intros for any squadron: each flight of fighters finds some, whoever flies in it, and not the same one twice.
+    static void CheckShelf(Type script)
+    {
+        Assembly tiers = script.Assembly;
+        MethodInfo all = AccessTools.Method(tiers.GetType("AceTiers.IntroShelf"), "Read");
+        Func<List<object>> shelf = () => ((IEnumerable)all.Invoke(null, null)).Cast<object>().ToList();
+        foreach (object intro in shelf())
+        {
+            string name = (string)Get(intro, "Name");
+            var parts = ((IEnumerable)AccessTools.Property(script, "Pilots").GetValue(intro, null)).Cast<string>().ToList();
+            Expect(name + " names parts, not pilots", parts.Count > 0 && parts.All(part => part.StartsWith("#")));
+            int fewest = (int)Get(intro, "Fewest");
+            foreach (object shot in (IEnumerable)Get(intro, "Shots"))
+                Expect(name + " shows nobody who may be missing", Get(shot, "Pilot") == null || int.Parse(((string)Get(shot, "Pilot")).Substring(1)) <= fewest);
+            string[] pilots = Enumerable.Range(1, fewest).Select(i => "Ace " + i).ToArray();
+            AccessTools.Method(script, "Cast").Invoke(intro, new object[] { pilots });
+            Expect(name + " is flown by the squadron's pilots", ((IEnumerable)Get(intro, "Shots")).Cast<object>().All(shot => Get(shot, "Pilot") == null || pilots.Contains((string)Get(shot, "Pilot"))));
+            CheckIntro(name, script, intro);
+            foreach (object theme in (IEnumerable)AccessTools.Method(tiers.GetType("AceTiers.SharedThemes"), "Read").Invoke(null, null))
+            {
+                AccessTools.Method(script, "KeepTime").Invoke(intro, new object[] { Get(theme, "Beat"), Get(theme, "FirstBeat") });
+                Expect(name + " is short enough for " + Get(theme, "Name"), (float)AccessTools.Property(script, "Length").GetValue(intro, null) <= 16f);
+                CheckIntro(name + " to " + Get(theme, "Name"), script, intro);
+            }
+        }
+        for (int jets = 1; jets <= 12; jets++)
+        {
+            var fit = shelf().Where(one => jets >= (int)Get(one, "Fewest") && jets <= (int)Get(one, "Most")).ToList();
+            Expect("two intros or more for " + jets + " jets", fit.Count >= 2);
+            Expect("one without rolls for " + jets + " large aircraft", fit.Any(one => ((IEnumerable)Get(one, "Moves")).Cast<object>().All(move => (float)Get(move, "Rolls") == 0f)));
+        }
+        Console.WriteLine(shelf().Count + " intros are for any squadron");
+    }
+
+    /// Who flies what and when, which way that is, and how much of the game's time a stretch with different paces takes.
+    static void CheckMoves(Type script, MethodInfo read)
+    {
+        object intro = read.Invoke(null, new object[] { @"{""beat"": 2, ""card"": 0, ""shots"": [{""beats"": 1, ""pace"": 2, ""from"": [0, 0, 2]}, {""beats"": 2, ""from"": [0, 0, 2]}],
+            ""moves"": [{""at"": 1, ""until"": 2, ""pilots"": [""B""], ""climb"": 90e-1}, {""at"": 0, ""until"": 2, ""turn"": 90}, {""at"": 0, ""until"": 1, ""pilots"": [""C""], ""turn"": 90, ""outward"": true}]}" });
+        Func<string, float, object> of = (pilot, seconds) => AccessTools.Method(script, "MoveOf").Invoke(intro, new object[] { pilot, seconds });
+        Func<object, Vector3> course = move => (Vector3)AccessTools.Method(move.GetType(), "Course").Invoke(move, new object[] { Vector3.forward, -1f });
+        Expect("a move for all is for all", of("A", 1f) != null && of("A", 1f) == of("B", 1f) && of("A", 3f) == of("A", 1f));
+        Expect("the move that began last counts", of("B", 3f) != of("A", 3f));
+        Expect("no move before or after", of("A", -0.1f) == null && of("A", 4f) == null);
+        Expect("a turn goes to the right", (course(of("A", 1f)) - Vector3.right).magnitude < 0.01f);
+        Expect("a turn outward goes away from the leader", (course(of("C", 1f)) - Vector3.left).magnitude < 0.01f);
+        Expect("a climb goes up", course(of("B", 3f)).y > 0.1f && course(of("B", 3f)).z > 0.9f);
+        MethodInfo rates = AccessTools.Method(of("A", 1f).GetType(), "Rates");
+        Func<Vector3, Vector3, Vector3> turning = (up, to) => (Vector3)rates.Invoke(null, new object[] { Vector3.forward, up, Vector3.forward * 230f, to, 5f });
+        Vector3 level = turning(Vector3.up, Vector3.right), banked = turning(new Vector3(0.98f, 0.2f, 0f).normalized, Vector3.right);
+        Expect("a jet rolls into its turn first", level.z < -2f && Mathf.Abs(level.y) < 0.01f);
+        Expect("then it pulls round to the right", banked.y > 0.15f && Mathf.Abs(banked.z) < 0.2f);
+        Expect("on course it does nothing", turning(Vector3.up, Vector3.forward).magnitude < 0.001f);
+        Expect("the pace changes the game's time", Mathf.Abs((float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { 1f, 4f, 0.3f }) - (0.6f + 0.6f)) < 0.001f);
     }
 
     /// Films a flight that goes straight on, picture by picture. A camera that crosses the vertical spins at hundreds of degrees a second.

@@ -32,6 +32,7 @@
     {
       "callsign": "Vermilion I",
       "name": "Konrad Varga",
+      "skill": 2.8,
       "lead": true,
       "personality": "cocky",
       "lines": {

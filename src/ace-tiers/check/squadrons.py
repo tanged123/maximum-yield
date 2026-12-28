@@ -39,8 +39,8 @@ def check(folder, squadron, arsenal):
     names = [member["callsign"] for member in members]
     if not folder.name.endswith("-modded"):
         yield "the folder's name has to end in -modded"
-    if squadron.get("tier") not in (1, 2, 3):
-        yield "its tier has to be 1, 2 or 3"
+    if squadron.get("tier") != 3:
+        yield "its tier has to be 3: tiers 1 and 2 belong to the generated squadrons"
     if len(set(names)) != len(names):
         yield "two pilots share a callsign"
     if sum(member.get("lead", False) for member in members) != 1:

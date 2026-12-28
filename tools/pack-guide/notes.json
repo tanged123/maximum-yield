@@ -1,5 +1,5 @@
 {
-"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "tank-pack", "peregrine", "nightjar", "sparrowhawk"]},
+"since": {"version": "1.0.0", "mods": ["mig21k", "f4", "su25", "mig29", "mig29smt", "su34", "su35", "b52j", "p220", "goliath", "poacher", "undertow", "rapid-dragon", "yf23", "tank-pack", "peregrine", "nightjar", "sparrowhawk", "rosomakha"]},
 "mods": {
     "game": ["Vanilla", "Shockfront Studios", "", ["game_res"]],
     "aryx-f16m": ["F-16M King Viper", "Aryx3D", "https://github.com/Aryx3D/Aryx-F-16M", ["Aryx_F16M"]],
@@ -62,6 +62,7 @@
     "yf23": ["YF-23 Black Widow II, rebuilt from QL81's mod", "QL81", "", []],
     "nightjar": ["XF-72 Nightjar, rebuilt from GrabowMar's Boscali Summer", "GrabowMar", "https://github.com/GrabowMar/Boscali-Summer", ["BS_"]],
     "sparrowhawk": ["RH-68 Sparrowhawk, rebuilt from GrabowMar's Boscali Summer", "GrabowMar", "https://github.com/GrabowMar/Boscali-Summer", ["BS_RH68"]],
+    "rosomakha": ["KR-37 Rosomakha, rebuilt from GrabowMar's Boscali Summer", "GrabowMar", "https://github.com/GrabowMar/Boscali-Summer", ["BS_KR37"]],
     "peregrine": ["FR-88 Peregrine, made for this pack from the FR-80 Huntsman", "oxygenwalrus", "", ["MY_"]],
     "su35": ["Su-35S Flanker-E", "M58A3-MICLIC", "https://github.com/M58A3-MICLIC/Su-35S-Flanker-E", ["Su35S_"]],
     "p220": ["P220 Primrose", "NicksSoftwareFun", "", ["P220"]],

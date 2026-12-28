@@ -31,9 +31,16 @@ internal sealed partial class Build
     internal void Railgun(string info, float range, float reload, int rounds)
     {
         WeaponInfo theirs = Info(info);
-        var gun = (Gun)weapon;
-        gun.info = Like(theirs, "Railgun", 0, range);
-        // On its jet it is for things that stand still. A tank has to hit tanks on the move.
+        Rails((Gun)weapon, theirs, Resources.FindObjectsOfTypeAll<Gun>().FirstOrDefault(g => g.info == theirs && Of.Gun.Sounds[g]?.Length > 0), "Railgun", range, reload, rounds);
+        Muzzles((Gun)weapon, file.Shots);
+    }
+
+    /// <summary>Makes a tank's gun a railgun.</summary>
+    /// <param name="sounding">The gun it sounds like, or null.</param>
+    private void Rails(Gun gun, WeaponInfo theirs, Gun sounding, string name, float range, float reload, int rounds)
+    {
+        gun.info = Like(theirs, name, 0, range);
+        // Such guns are for things that stand still. A tank has to hit tanks on the move.
         TargetRequirements wanted = gun.info.targetRequirements;
         wanted.maxSpeed = 60f;
         gun.info.targetRequirements = wanted;
@@ -41,11 +48,9 @@ internal sealed partial class Build
         Of.Gun.Reload[gun] = reload;
         Of.Gun.Spread[gun] = .6f;
         Of.Gun.Magazines[gun] = rounds;
-        Gun jets = Resources.FindObjectsOfTypeAll<Gun>().FirstOrDefault(g => g.info == theirs && Of.Gun.Sounds[g]?.Length > 0);
-        if (jets != null) Of.Gun.Sounds[gun] = Of.Gun.Sounds[jets];
+        if (sounding != null) Of.Gun.Sounds[gun] = Of.Gun.Sounds[sounding];
         // No powder, no smoke.
         Of.Gun.Flashes[gun] = Of.Gun.Flashes[gun].Where(p => !p.name.Contains("moke")).ToArray();
-        Muzzles(gun, file.Shots);
     }
 
     /// <summary>The Spearhead's missiles, launched through the gun.</summary>
@@ -151,19 +156,10 @@ internal sealed partial class Build
         // The game's truck never lowers a gun, so it has nothing here. Ours does when it drives on.
         Of.Turret.Tilts[turret] = Child(turret.transform, "level");
 
-        Type kind = Of.Vehicle.Folding.Kind.GetElementType();
-        object rack = Activator.CreateInstance(kind, true);
-        void Set(string name, object value) => AccessTools.Field(kind, name).SetValue(rack, value);
-        Set("transform", weapon.transform);
-        Set("deployRate", rate);
-        Set("angleDeployed", new Vector3(-angle, 0f, 0f));
-        Set("positionStowed", weapon.transform.localPosition);
-        Set("positionDeployed", weapon.transform.localPosition);
-        Set("turret", turret);
-        Array old = Of.Vehicle.Folding[unit], all = Array.CreateInstance(kind, old.Length + 1);
-        old.CopyTo(all, 0);
-        all.SetValue(rack, old.Length);
-        Fold(all);
+        object rack = NewFolding(weapon.transform, rate, weapon.transform.localPosition, weapon.transform.localPosition);
+        SetFolding(rack, "angleDeployed", new Vector3(-angle, 0f, 0f));
+        SetFolding(rack, "turret", turret);
+        Fold(Of.Vehicle.Folding[unit].Cast<object>().Append(rack));
 
         var driver = root.gameObject.AddComponent<MobileArtilleryAI>();
         Of.Artillery.Turret[driver] = turret;
@@ -199,7 +195,7 @@ internal sealed partial class Build
     private void Load(MissileLauncher launcher, Vector3[] tubes, int count, float interval, float reload)
     {
         foreach (Transform old in Of.Launcher.Tubes[launcher] ?? Array.Empty<Transform>())
-            if (old != null) Object.DestroyImmediate(old.gameObject);
+            if (old != null && old.IsChildOf(root)) Object.DestroyImmediate(old.gameObject);
         Of.Launcher.Tubes[launcher] = tubes.Select((at, i) =>
         {
             Transform tube = Child(launcher.transform, "tube " + (i + 1));
@@ -240,11 +236,13 @@ internal sealed partial class Build
         foreach (TargetDetector eyes in root.GetComponentsInChildren<TargetDetector>(true)) Of.Detector.Range[eyes] = range;
     }
 
-    private void AddStation(Weapon more)
+    private void AddStation(Weapon more) => Of.Turret.Stations[turret] = Of.Turret.Stations[turret].Append(Station(more)).ToArray();
+
+    private WeaponStation Station(Weapon with)
     {
-        var station = new WeaponStation(unit, false, false, false, false) { WeaponInfo = more.info };
-        station.Weapons.Add(more);
-        Of.Turret.Stations[turret] = Of.Turret.Stations[turret].Append(station).ToArray();
+        var station = new WeaponStation(unit, false, false, false, false) { WeaponInfo = with.info };
+        station.Weapons.Add(with);
+        return station;
     }
 
     private WeaponInfo Like(WeaponInfo info, string name, float from, float to)

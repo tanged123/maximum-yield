@@ -1837,6 +1837,30 @@ rank = { ours = 2, author = 3 }
 why = "It carries more than the Tarantula, but it is slower, bigger and hardly armed, so it ranks just below it."
 from_ships = false
 
+[JP_B75]
+name = "B-75 Mercator"
+group = "Superheavies"
+mod = "japensou-mercator"
+ai = "rare"
+ai_jobs = ["bomber"]
+callsign = "Quarry"
+nation = "Boscali"
+nation_guessed = true
+tier = "Bomber"
+weapons_of = ["Any"]
+# Named, because the 1,656 PAB-125 or 1,368 PAB-80LR that also fit are more bombs than a battle needs from one AI pilot.
+loadouts = ["Bombing: GPO-500", "Cruise missiles", "Strike: PAB-250LR | AGM-68"]
+heavy = true
+price = { ours = 420, author = 342 }
+rank = { ours = 6, author = 4 }
+no_nuclear = true  # Its mod fills the bays with up to 18 nuclear weapons each.
+why = "A bomber on the C-75's airframe. Its four bays hold more bombs than the Praetor's, so it has the big bombers' rank. It costs less than the Bastion because it has only a third of its armour."
+from_ships = false
+span = 75
+takeoff = 900
+hangars = ["Large"]
+in_missions = false  # not installed yet
+
 [jp_bg280_bomber]
 name = "BG-280 Bastion"
 group = "Superheavies"

@@ -70,6 +70,7 @@ namespace AirfieldLimits
             new Plane("BS_UC48Bustard", "UC-48 Bustard", 17.1f, 310f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
             new Plane("Aryx_CargoPlane1", "MC-260 Chimera", 40.2f, 800f, Hangars.Medium | Hangars.Large | Hangars.BunkerMedium),
             new Plane("C31F_Transport", "C-31F Heavy Transport", 102f, 1200f, Hangars.Medium | Hangars.Large),
+            new Plane("JP_B75", "B-75 Mercator", 75f, 900f, Hangars.Large),
             new Plane("CFA44_Nosferatu", "CFA-44 Nosferatu", 14.6f, 1200f, Hangars.Medium | Hangars.BunkerMedium),
             new Plane("ADA01B_Adler", "ADA-01B Adler", 32f, 1200f, Hangars.Medium | Hangars.BunkerMedium),
             new Plane("XFA27_Scarface", "XFA-27 Scarface", 14f, 950f, Hangars.Medium | Hangars.BunkerMedium),

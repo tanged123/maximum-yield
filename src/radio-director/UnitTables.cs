@@ -95,6 +95,7 @@ namespace RadioDirector
             ["JP_AC75"] = "Broadaxe",
             ["C31F_Transport"] = "Samson",
             ["HeavyLiftTandem1"] = "Mammoth",
+            ["JP_B75"] = "Quarry",
             ["jp_bg280_bomber"] = "Foundry",
             ["jp_superheavy_ground_test"] = "Caravan",
             ["CFA44_Nosferatu"] = "Hickory",

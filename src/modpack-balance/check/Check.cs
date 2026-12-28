@@ -1193,6 +1193,24 @@ static class Check
             }
         };
         Same("AC-75's guns", Planned(gunship, UnitTables.Wanted["JP_AC75"]).Split(';')[0], "Gunship: 30 mm Rotary x2700, 120 mm Howitzer x120, AESA Radar x1");
+        // Since Mercator 0.1.5.3 it also has two retractable guns below, each on a station of its own.
+        gunship.Stations = gunship.Stations.Concat(new[] { Place("Lower / Fwd", 1, new int[0], bayGun("30 mm ventral", 9000, 5000f)), Place("Lower / Aft", 1, new int[0], bayGun("57 mm ventral", 720, 5000f)) }).ToArray();
+        Same("AC-75's lower guns", Planned(gunship, UnitTables.Wanted["JP_AC75"]).Split(';')[0], "Gunship: 30 mm Rotary x2700, 120 mm Howitzer x120, AESA Radar x1, 30 mm ventral x9000, 57 mm ventral x720");
+
+        // The B-75 fits its load to its weight and price, and never takes the smallest bombs only because most of them fit.
+        Func<string, int, float, float, LoadoutPlanner.Option> rack75 = (name, rounds, cost, mass) => Store(name, rounds, rounds * cost, rounds * mass);
+        Func<string, bool, LoadoutPlanner.Station> bay75 = (name, front) => Place(name, 1, new int[0],
+            rack75("PAB-250", front ? 144 : 180, 0.015f, 250f), rack75("PAB-250LR", front ? 108 : 144, 0.105f, 270f), rack75("GPO-500", front ? 48 : 72, 0.02f, 500f),
+            rack75("PAB-125", front ? 360 : 468, 0.01f, 125f), rack75("PAB-250", 36, 0.015f, 250f), rack75("GPO-500", 16, 0.02f, 500f), rack75("PAB-80LR", front ? 288 : 396, 0.06f, 125f),
+            rack75("ALM-C450", front ? 18 : 24, 1.5f, 900f), rack75("AGM-68", front ? 60 : 72, 0.12f, 250f), rack75("AShM-300", front ? 16 : 20, 2f, 600f));
+        Func<float, string> b75 = payload => Planned(new LoadoutPlanner.Craft { Price = 420f, Heavy = true, Payload = payload, Stations = new[]
+        {
+            bay75("Fwd Left Bay", true), bay75("Fwd Right Bay", true), bay75("Aft Left Bay", false), bay75("Aft Right Bay", false),
+            Place("Dorsal Mount", 1, new int[0], Store("AESA Radar", 1, 45f, 2000f, LoadoutPlanner.Sort.Radar))
+        } }, UnitTables.Wanted["JP_B75"]);
+        Same("B-75, room for 90 t", b75(90000f), "Bombing: GPO-500 x48, GPO-500 x48, GPO-500 x16, GPO-500 x16, AESA Radar x1; "
+            + "Cruise missiles: ALM-C450 x18, ALM-C450 x18, -, -, AESA Radar x1; Strike: AGM-68 x60, AGM-68 x60, AGM-68 x72, AGM-68 x72, AESA Radar x1");
+        Same("B-75, room for 200 t", b75(200000f).Split(';')[0], "Bombing: GPO-500 x48, GPO-500 x48, GPO-500 x72, GPO-500 x72, AESA Radar x1");
 
         // A loadout carries what its name says. Glide bombs are no cruise missiles, even where a bay offers nothing else.
         LoadoutPlanner.Option cruise = Store("ALM-C450", 30, 45f, 27000f), glide = Store("PAB-250LR", 200, 15f, 50000f), radar = Store("Kh-31P", 1, 0.7f, 600f);

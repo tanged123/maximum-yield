@@ -15,10 +15,10 @@ namespace AceTiers
     /// <summary>
     /// Makes the tier of a NO Aces High squadron decide what it flies and carries. By itself the mod uses the tier for
     /// skill only, and picks jet and weapons without looking at it. Also keeps attackers in the fight while they have
-    /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, and sews an emblem
-    /// for those that have none.
+    /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, sews an emblem
+    /// for those that have none, and lets a mission call in a squadron by name.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.9.0")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.10.0")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -88,6 +88,13 @@ namespace AceTiers
             {
                 themes.UnpatchSelf();
                 log.LogError($"This version of NO Aces High finds its music in another way, so only named squadrons have some: {ex}");
+            }
+            var missions = new Harmony(Guid + ".missions");
+            try { MissionAces.Apply(missions, aces.Mod, log); }
+            catch (Exception ex)
+            {
+                missions.UnpatchSelf();
+                log.LogError($"This version of NO Aces High launches its squadrons in another way, so missions can't call them: {ex}");
             }
         }
 

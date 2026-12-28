@@ -197,6 +197,16 @@ static class Rules
             }
     }
 
+    static void Asks()
+    {
+        MissionAsk enemy = MissionAsk.Read("Aces: Harbour Watch"), ally = MissionAsk.Read("Allied aces: Lamplighters"), down = MissionAsk.Read("Ace down: Archer 1"), left = MissionAsk.Read("Aces left: Harbour Watch 2");
+        Check("a mission calls a squadron", enemy.Kind == MissionAskKind.Enemy && enemy.Who == "Harbour Watch");
+        Check("a mission calls friends", ally.Kind == MissionAskKind.Ally && ally.Who == "Lamplighters");
+        Check("a mission waits for one pilot", down.Kind == MissionAskKind.PilotDown && down.Who == "Archer 1");
+        Check("a mission waits until few are left", left.Kind == MissionAskKind.Left && left.Who == "Harbour Watch" && left.Left == 2);
+        Check("ordinary objectives ask for nothing", new[] { null, "", "Aces", "Aces: ", "aces: Archer", "Defeat Aces: Archer", "Aces left: Archer", "Aces left: Archer -1" }.All(name => MissionAsk.Read(name) == null));
+    }
+
     static int Main()
     {
         Tiers();
@@ -205,6 +215,7 @@ static class Rules
         Weapons();
         Emblems();
         Paint();
+        Asks();
         foreach (string failure in failures) Console.WriteLine("FAILED: " + failure);
         if (failures.Count == 0) Console.WriteLine("Ace Tiers rules: all checks passed.");
         return failures.Count == 0 ? 0 : 1;

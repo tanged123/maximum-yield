@@ -165,6 +165,8 @@ static class Check
         Expect("all seven places in NO Aces High were found and patched", new Harmony("tanged123.acetiers").GetPatchedMethods().Count() == 7);
         Expect("and the eight that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 8);
         Expect("and the three that draw an emblem", new Harmony("tanged123.acetiers.patches").GetPatchedMethods().Count() == 3);
+        Expect("and the two that a mission listens to", new Harmony("tanged123.acetiers.missions").GetPatchedMethods().Count() == 2);
+        CheckMissions(pluginType.Assembly.GetType("AceTiers.MissionAces"));
         CheckIntros(pluginType.Assembly.GetType("AceTiers.IntroScript"));
         CheckEmblems(plugin);
 
@@ -197,7 +199,9 @@ static class Check
         Set(plain, "Handmade", true);
         Set(plain, "Folder", "x/Harbour-Watch-modded");
         AircraftDefinition rafale = Fly(plain);
-        Expect("ours are armed as bosses in an ordinary jet", Arm(plain, rafale, true).Contains("Tactical Laser System") && Arm(plain, rafale, false).Contains("Nova"));
+        Expect("ours are armed as bosses in an ordinary jet", Arm(plain, rafale, true).Contains("Tactical Laser System") &&
+            // Which of the dear missiles it takes is up to chance.
+            Enumerable.Range(0, 20).Any(_ => Arm(plain, rafale, false).Contains("Nova")));
         Expect("a wingman still has no super weapons", !Arm(plain, rafale, false).Contains("Tactical Laser System"));
         IList pair = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(member));
         for (int i = 0; i < 2; i++) pair.Add(Activator.CreateInstance(member, true));
@@ -311,6 +315,141 @@ static class Check
         jets[0].disabled = true;
         prune.Invoke(null, new[] { flight });
         Expect("the mod does not report an ace that left as down", !lines.Any(line => line.Contains("Ace down")));
+    }
+
+    static bool Yes(ref bool __result) { __result = true; return false; }
+
+    static MissionRunner running;
+    static Mission mission;
+    static bool Running(ref MissionRunner __result) { __result = running; return false; }
+    static bool Current(ref Mission __result) { __result = mission; return false; }
+
+    // A mission that calls squadrons through its objectives, played with the game's own objectives. Only the launch and the pilots are made up.
+    static void CheckMissions(Type missions)
+    {
+        var harmony = new Harmony("check.missions");
+        Func<string, HarmonyMethod> own = name => new HarmonyMethod(typeof(Check), name);
+        harmony.Patch(AccessTools.PropertyGetter(mod.GetType("NOAcesHigh.Session"), "Authoritative"), own("Yes"));
+        harmony.Patch(AccessTools.PropertyGetter(typeof(MissionManager), "Runner"), own("Running"));
+        harmony.Patch(AccessTools.PropertyGetter(typeof(MissionManager), "CurrentMission"), own("Current"));
+        Type encounter = mod.GetType("NOAcesHigh.ActiveEncounter");
+        FieldInfo skip = AccessTools.Field(mod.GetType("NOAcesHigh.SettingsMenu"), "SkipThisMission");
+        MethodInfo look = AccessTools.Method(missions, "Look"), countDown = AccessTools.Method(missions, "CountDown");
+        Action<string, object> put = (field, value) => AccessTools.Field(missions, field).SetValue(null, value);
+        var handmade = (IList)AccessTools.Field(mod.GetType("NOAcesHigh.Squadrons"), "Handmade").GetValue(null);
+        foreach (string folder in new[] { "x/Archer", "x/Archer-modded", "x/Lamplighters-modded" })
+        {
+            object def = Squadron(3);
+            Set(def, "Squadron", folder.Substring(2).Split('-')[0]);
+            Set(def, "Folder", folder);
+            handmade.Add(def);
+        }
+        bool flying = false, works = true;
+        var launched = new List<string>();
+        object fight = null, helped = null;
+        Func<object, object> launch = def =>
+        {
+            launched.Add((string)Get(def, "Folder"));
+            if (!works) return null;
+            object made = Activator.CreateInstance(encounter, true);
+            for (int i = 1; i <= 3; i++)
+            {
+                object pilot = Activator.CreateInstance(mod.GetType("NOAcesHigh.AceMember"), true);
+                Set(pilot, "Callsign", (string)Get(def, "Squadron") + " " + i);
+                ((IList)Get(made, "Members")).Add(pilot);
+            }
+            return made;
+        };
+        put("flies", (Func<FactionHQ, bool>)(_ => flying));
+        put("enemy", (Func<object, FactionHQ, object>)((def, _) => fight = launch(def)));
+        put("ally", (Func<object, object, object>)((def, against) => { helped = against; return launch(def); }));
+        var side = New<FactionHQ>();
+        var all = new Dictionary<string, Objective>();
+        Action<string[]> play = names =>
+        {
+            launched.Clear();
+            all = names.ToDictionary(name => name, name =>
+            {
+                var saved = New<NuclearOption.SavedMission.Objectives.WaitTimeSavedObjective>();
+                saved.UniqueName = name;
+                var made = (Objective)New2(typeof(Objective).Assembly.GetType("NuclearOption.SavedMission.Objectives.WaitTimeObjective"));
+                AccessTools.Field(typeof(Objective), "SavedObjective").SetValue(made, saved);
+                AccessTools.Field(typeof(Objective), "Outcomes").SetValue(made, new List<Outcome>());
+                AccessTools.Field(typeof(Objective), "hq").SetValue(made, side);
+                made.Status = ObjectiveStatus.Running;
+                return made;
+            });
+            mission = New<Mission>();
+            var objectives = new MissionObjectives(all.Values.ToList(), new List<Outcome>(), all.Values.First());
+            mission.RuntimeObjectives = objectives;
+            running = new MissionRunner(objectives);
+            running.ActiveObjectives.AddRange(all.Values);
+            running.activeByFaction[side] = all.Values.ToList();
+        };
+        Action step = () => { put("nextLook", -1f); look.Invoke(null, null); };
+        Func<string, bool> done = name => all[name].Status == ObjectiveStatus.Complete;
+        Action<object, int> shoot = (squad, i) => { object pilot = ((IList)Get(squad, "Members"))[i]; countDown.Invoke(null, new[] { squad, pilot }); Set(pilot, "Alive", false); };
+
+        skip.SetValue(null, false);
+        play(new[] { "Destroy the bridge" });
+        step();
+        Expect("an ordinary mission keeps its random squadrons", !(bool)skip.GetValue(null) && launched.Count == 0);
+
+        play(new[] { "Aces: Archer", "Ace down: Archer 1", "Ace down: Archer 2", "Aces left: Archer 1", "Wait" });
+        step();
+        Expect("a mission with its own squadrons gets no others", (bool)skip.GetValue(null));
+        Expect("nobody is called before the player flies", launched.Count == 0);
+        flying = true;
+        step(); step();
+        Expect("the squadron is called once, from our own copy", launched.SequenceEqual(new[] { "x/Archer-modded" }));
+        Expect("nothing is done while all fly", !all.Keys.Any(done));
+        Set(((IList)Get(fight, "Members"))[1], "Alive", false);
+        shoot(fight, 1);
+        step();
+        Expect("a pilot that left isn't shot down", !done("Ace down: Archer 2") && !done("Aces left: Archer 1"));
+        shoot(fight, 0);
+        step();
+        Expect("a pilot that was shot down is", done("Ace down: Archer 1") && !done("Aces left: Archer 1"));
+        shoot(fight, 2);
+        step();
+        Expect("the mission hears when few are left", done("Aces left: Archer 1") && !done("Aces: Archer"));
+        Set(fight, "Ended", true);
+        step();
+        Expect("and when the fight is over", done("Aces: Archer") && !done("Wait"));
+
+        play(new[] { "Aces: Archer" });
+        step();
+        Expect("a restarted mission starts over", launched.Count == 1 && !done("Aces: Archer"));
+        Objective help = null;
+        play(new[] { "Aces: Archer", "Allied aces: Lamplighters" });
+        help = all["Allied aces: Lamplighters"];
+        running.ActiveObjectives.Remove(help);
+        step();
+        running.ActiveObjectives.Add(help);
+        step();
+        Expect("friends help against the squadron that is up", launched.Last() == "x/Lamplighters-modded" && helped == fight && done("Allied aces: Lamplighters"));
+        Set(fight, "Ended", true);
+        play(new[] { "Aces: Nobody", "Allied aces: Lamplighters" });
+        step();
+        Expect("a mission goes on without a squadron that isn't there", done("Aces: Nobody") && done("Allied aces: Lamplighters") && launched.Count == 0);
+        works = false;
+        play(new[] { "Aces: Archer" });
+        step();
+        Expect("a failed launch is tried again later", launched.Count == 1 && !done("Aces: Archer"));
+        var tries = (IDictionary)AccessTools.Field(missions, "tries").GetValue(null);
+        for (int i = 0; i < 2; i++)
+        {
+            foreach (object key in tries.Keys.Cast<object>().ToList()) tries[key] = (((ValueTuple<int, float>)tries[key]).Item1, -1f);
+            step();
+        }
+        Expect("and given up after three", launched.Count == 3 && done("Aces: Archer"));
+
+        int expected = lines.RemoveAll(line => line.Contains("there is no such squadron") || line.Contains("goes on without it"));
+        Expect("both are in the log", expected == 2);
+        harmony.UnpatchSelf();
+        running = null;
+        handmade.Clear();
+        skip.SetValue(null, false);
     }
 
     static bool Readable(ref bool __result) { __result = true; return false; }

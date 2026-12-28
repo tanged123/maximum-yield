@@ -83,7 +83,10 @@ A squadron with an `intro.json` beside its `squadron.json` has an intro of its o
 name, a radio line, and a card with its emblem. NO Aces High still decides when it is safe to show it, slows the game down, ends it when
 a missile comes and lets the player skip it. Everything in it is the real flight, seen by another camera.
 
-Without that file, in multiplayer, when a pilot it names is missing, or with "Own Intros" off, the squadron gets one of the mod's intros.
+Every other squadron gets one of the intros in the folder `intros`, which are built into the plugin: two for a single jet, two for a pair
+and four for three jets or more, never the same one twice in a row. So does a squadron that comes without a pilot its file names. They have
+the same cards, camera and flying, and the mod's own opening line comes after them. In multiplayer, for helicopters, and with "Own Intros"
+off, it is one of the mod's intros.
 
 | Entry | Meaning |
 | --- | --- |
@@ -91,7 +94,10 @@ Without that file, in multiplayer, when a pilot it names is missing, or with "Ow
 | `shots` | One after the other, at most 16 seconds together |
 | `card` | When the squadron's card comes. It needs three seconds. |
 | `radio` | `at`, `pilot`, `text`: lines of the squadron's script, so that they have a recording. They are left out when the squadron comes back or helps a friend. |
-| `entrance` | `kind` (`bombburst`, `peeloff` or `vertical`) and `at`: a manoeuvre of NO Aces High that the jets fly |
+| `moves` | What the jets fly meanwhile, see below |
+| `scramjets` | `pilot`, `at`: when an FR-88 Peregrine has its scramjets lit |
+| `flight` | Only in the folder `intros`: the fewest and the most jets it is for. Its pilots are `#1` for the leader, `#2` and so on. |
+| `entrance` | `kind` (`bombburst`, `peeloff` or `vertical`) and `at`: a manoeuvre of NO Aces High that the jets fly, in place of `moves` |
 
 All times are in beats. A shot has these entries:
 
@@ -103,7 +109,20 @@ All times are in beats. A shot has these entries:
 | `from`, `to` | Where the camera is at the start and at the end: right, up and ahead of the jet. 1 is the jet's length, or the radius of the flight. |
 | `look`, `lookTo` | What it looks at, counted the same way. Look below the jet to keep it above the card. |
 | `view`, `tilt` | Angle of view, and roll in degrees (to the right when positive), at the start and at the end |
+| `pace` | How fast the game runs, as a multiple of the player's slow motion, 0.5 to 2. Turns need about 1.6 to be seen; a face-on shot likes less. |
 | `stays` | `true`: the camera stands in the air and the jet flies past, closest halfway through. Keep it well to the side, or let the shot end before the jet is overhead: a camera under the jet has to spin round. |
+
+A move has these entries. The jets fly it themselves, with the controls that the mod uses for its own manoeuvres, so they fly nothing that
+they couldn't in a fight. Keeping clear of each other and of the ground comes first, and below 500 m they fly on as they were.
+
+| Entry | Meaning |
+| --- | --- |
+| `at`, `until` | When it begins and ends. Of two at the same time, the one that began last counts. |
+| `pilots` | Who flies it. Without it: everyone. |
+| `turn`, `climb` | The course to take, in degrees to the right of where the flight was heading at first, and up |
+| `outward` | `true`: `turn` counts away from the leader, to the right for a jet on the right and to the left for one on the left |
+| `g` | How hard they pull at most, 1 to 9. The more, the further they bank. |
+| `rolls` | Rolls all the way round, to the right when positive, in place of a course. One needs about two seconds of the game's time. |
 
 The camera keeps itself level. Seen from almost straight above or below there is no horizon, so the jet's nose is at the top there. When the jets
 turn or close up, the camera follows with a delay instead of swinging with them.
@@ -153,4 +172,4 @@ dotnet run --project src/ace-tiers/check/rules
 aircraft, stations and weapons too.
 
 `check/game/run.sh <game folder>` runs the built plugin against the installed NO Aces High, with Unity replaced by
-stand-ins, lets the mod itself decide whether an attacker leaves, and has it read our squadron files and intros. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.
+stand-ins, lets the mod itself decide whether an attacker leaves, and has it read our squadron files and all intros. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.

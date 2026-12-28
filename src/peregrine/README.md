@@ -16,6 +16,7 @@ So it is the best at getting in and out, average in weapons and the worst in a t
 - **Scramjets:** above 8 km and 1,800 km/h, full throttle closes the exhausts to a slot and lights them. They burn for about 20 seconds
   and need 90 to cool. Weapons stay locked from then until it is slower than 2,900 km/h, it hardly turns, and infrared missiles see it
   from much further away. There is no key or message for it: the exhaust's tiles glow until the scramjets are ready again.
+  For an intro, `Scramjet.Show(seconds)` lights them at any height and speed. They push as usual, but need no time to cool afterwards.
 - **Swing wings:** with the scramjets the wings turn back 21 degrees about the shoulder and slide into the hull, under plates that are
   always there (span 22 m to 16 m). First the flaps and slats come to rest, then the wing turns. The wings spread again once the weapons
   are free. That is only for the eye: parts, colliders, lift and the AI's flying stay as they are. Our own skin is drawn on the wings all

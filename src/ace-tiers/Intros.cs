@@ -12,9 +12,9 @@ using UnityEngine;
 namespace AceTiers
 {
     /// <summary>
-    /// Plays a squadron's own <see cref="IntroScript"/> in place of NO Aces High's stock shots. The mod still decides
+    /// Plays a squadron's own <see cref="IntroScript"/>, or one for any squadron, in place of NO Aces High's stock shots. The mod still decides
     /// when it is safe to cut away, slows the game down, ends the cut when a missile comes and
-    /// lets the player skip it. Without a script, or when one doesn't fit the flight, everything is as the mod made it.
+    /// lets the player skip it. When no script fits the flight, everything is as the mod made it.
     /// </summary>
     internal static class Intros
     {
@@ -25,6 +25,8 @@ namespace AceTiers
         private const float LowestMove = 500f;
         /// <summary>Seconds that the FR-88's exhausts take to close before the flame comes.</summary>
         private const float ScramjetStart = 0.9f;
+        /// <summary>The radius (m) from which NO Aces High counts an aircraft as large.</summary>
+        private const float LargeJet = 13f;
 
         private static ManualLogSource log;
         private static Settings settings;
@@ -42,6 +44,9 @@ namespace AceTiers
         // Which way the flight was heading at its first move, and whether the scramjets are lit.
         private static Vector3? heading;
         private static bool lit;
+        // On which side of the leader each jet was at its first move away from it.
+        private static readonly Dictionary<object, float> sides = new Dictionary<object, float>();
+        private static string lastShared;
         private static string subtitle;
         private static float subtitleEnds;
 
@@ -69,24 +74,9 @@ namespace AceTiers
                 if (!cinematic) return;
                 plan = script = null;
                 if (!settings.OwnIntros || mod.Multiplayer) return;
-                string folder = mod.Folder(enc);
-                string file = string.IsNullOrEmpty(folder) ? null : Path.Combine(folder, IntroScript.FileName);
-                if (file == null || !File.Exists(file)) return;
-
-                IntroScript read;
-                try { read = IntroScript.Read(File.ReadAllText(file)); }
-                catch (Exception ex)
-                {
-                    log.LogWarning($"{mod.Name(enc)}'s own intro can't be used: {ex.Message}. It gets one of NO Aces High's.");
-                    return;
-                }
-                List<string> flying = mod.Flying(enc).Select(mod.Callsign).ToList();
-                string missing = read.Pilots.FirstOrDefault(pilot => !flying.Contains(pilot));
-                if (missing != null)
-                {
-                    log.LogInfo($"{mod.Name(enc)} comes without {missing}, so it gets one of NO Aces High's intros.");
-                    return;
-                }
+                List<object> flying = mod.Flying(enc);
+                IntroScript read = Own(enc, flying) ?? Shared(flying);
+                if (read == null) return;
                 plan = __result;
                 encounter = enc;
                 script = read;
@@ -96,6 +86,7 @@ namespace AceTiers
                 nextLine = 0;
                 standFor = null;
                 heading = null;
+                sides.Clear();
                 lit = false;
                 steady.Reset();
                 subtitle = null;
@@ -103,6 +94,39 @@ namespace AceTiers
                 Time(0f);
             }
             catch (Exception ex) { GiveUp(ex); }
+        }
+
+        /// <summary>The intro in the squadron's folder, or null when there is none for these pilots.</summary>
+        private static IntroScript Own(object enc, List<object> flying)
+        {
+            string folder = mod.Folder(enc);
+            string file = string.IsNullOrEmpty(folder) ? null : Path.Combine(folder, IntroScript.FileName);
+            if (file == null || !File.Exists(file)) return null;
+            try
+            {
+                IntroScript read = IntroScript.Read(File.ReadAllText(file));
+                string missing = read.Pilots.FirstOrDefault(pilot => flying.All(member => mod.Callsign(member) != pilot));
+                if (missing == null) return read;
+                log.LogInfo($"{mod.Name(enc)} comes without {missing}, so it gets an intro for any squadron.");
+            }
+            catch (Exception ex) { log.LogWarning($"{mod.Name(enc)}'s own intro can't be used: {ex.Message}. It gets one for any squadron."); }
+            return null;
+        }
+
+        /// <summary>One of the intros for any squadron that suits this many jets, but not the last one again. Null when none does.</summary>
+        private static IntroScript Shared(List<object> flying)
+        {
+            // Helicopters can't fly the moves, and a large aircraft doesn't roll for show.
+            if (flying.Any(member => mod.IsHelicopter(mod.Jet(member)))) return null;
+            bool large = flying.Any(member => mod.Jet(member).maxRadius > LargeJet);
+            List<IntroScript> fit = IntroShelf.Read().Where(one => flying.Count >= one.Fewest && flying.Count <= one.Most
+                && !(large && one.Moves.Any(move => move.Rolls != 0f))).ToList();
+            if (fit.Count == 0) return null;
+            if (fit.Count > 1) fit.RemoveAll(one => one.Name == lastShared);
+            IntroScript chosen = fit[UnityEngine.Random.Range(0, fit.Count)];
+            lastShared = chosen.Name;
+            chosen.Cast(flying.Select(mod.Callsign).ToList());
+            return chosen;
         }
 
         /// <summary>The intro starts now: cut away on the next beat of the theme, which has been playing for a moment.</summary>
@@ -113,7 +137,7 @@ namespace AceTiers
                 if (!Ours) return;
                 float theme = mod.ThemeTime;
                 Time(theme);
-                log.LogInfo($"{mod.Name(encounter)} has its own intro: {script.Shots.Count} shots in {script.Length:0.0} s, cut away {theme + cut:0.00} s into the theme.");
+                log.LogInfo($"{mod.Name(encounter)} has {(script.Name == null ? "its own intro" : $"the intro \"{script.Name}\"")}: {script.Shots.Count} shots in {script.Length:0.0} s, cut away {theme + cut:0.00} s into the theme.");
             }
             catch (Exception ex) { GiveUp(ex); }
         }
@@ -225,7 +249,7 @@ namespace AceTiers
                     heading = course.normalized;
                 }
                 Transform body = a.rb.transform;
-                Vector3 to = move.Course(heading.Value);
+                Vector3 to = move.Course(heading.Value, move.Outward ? SideOf(member, a) : 1f);
                 if (a.radarAlt < LowFlight) to.y = Mathf.Max(to.y, 0f);
                 mod.Turn(a, move.Rolls != 0f
                     ? body.forward * (-move.Rolls * 2f * Mathf.PI / script.GameTime(move.Start, move.End, mod.GameSpeed))
@@ -238,6 +262,16 @@ namespace AceTiers
                 GiveUp(ex);
                 return true;
             }
+        }
+
+        /// <summary>1 for a jet to the right of the leader, -1 for one to the left. Those right behind take turns.</summary>
+        private static float SideOf(object member, Aircraft jet)
+        {
+            if (sides.TryGetValue(member, out float side)) return side;
+            List<object> flying = mod.Flying(encounter);
+            float beside = Vector3.Dot(jet.transform.position - mod.Jet(flying[0]).transform.position, Vector3.Cross(Vector3.up, heading.Value));
+            side = Mathf.Abs(beside) > Size(jet) ? Mathf.Sign(beside) : flying.IndexOf(member) % 2 == 0 ? 1f : -1f;
+            return sides[member] = side;
         }
 
         /// <summary>Asks the FR-88 for its scramjets early enough that the flame is there when the script wants it.</summary>
@@ -329,7 +363,7 @@ namespace AceTiers
         {
             script = null;
             plan = null;
-            log.LogError($"A squadron's own intro failed, NO Aces High's own goes on: {ex}");
+            log.LogError($"An intro of ours failed, NO Aces High's own goes on: {ex}");
         }
 
         /// <summary>What this uses of NO Aces High, by name because none of it is public. Throws if something is gone.</summary>
@@ -346,6 +380,7 @@ namespace AceTiers
             private readonly Func<float> clock, now;
             private readonly Func<bool> playing, multiplayer, slowAllowed;
             private readonly Func<Vector3, float> groundY;
+            private readonly Func<Aircraft, bool> isHelicopter;
             private readonly Action<Aircraft, Vector3, float, float> applyRates;
 
             internal Mod(Assembly mod)
@@ -412,6 +447,8 @@ namespace AceTiers
                 slowAllowed = Getter<bool>(director, "SlowMotionAllowed");
                 multiplayer = Getter<bool>(Find("Session"), "MultiplayerRules");
                 groundY = (Func<Vector3, float>)Delegate.CreateDelegate(typeof(Func<Vector3, float>), Method(Find("TerrainTactics"), "GroundY"));
+                isHelicopter = (Func<Aircraft, bool>)Delegate.CreateDelegate(typeof(Func<Aircraft, bool>),
+                    AccessTools.DeclaredMethod(Find("Helos"), "Is", new[] { typeof(Aircraft) }) ?? throw new MissingMethodException("Helos", "Is"));
                 applyRates = (Action<Aircraft, Vector3, float, float>)Delegate.CreateDelegate(
                     typeof(Action<Aircraft, Vector3, float, float>), Method(Find("PostStall"), "ApplyRates"));
             }
@@ -475,6 +512,7 @@ namespace AceTiers
             internal Aircraft Jet(object member) => (Aircraft)aircraft.GetValue(member);
             internal string Callsign(object member) => (string)callsign.GetValue(member);
             internal string PilotName(object member) => (string)pilotName.GetValue(member);
+            internal bool IsHelicopter(Aircraft jet) => isHelicopter(jet);
             internal float GroundY(Vector3 at) => groundY(at);
             internal void LineIsPlayed() => linePlayed.SetValue(null, true);
 

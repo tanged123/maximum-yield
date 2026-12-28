@@ -111,13 +111,16 @@ namespace AceTiers
         internal float G;
         /// <summary>How many times they roll all the way round, to the right when positive. Then they fly straight on.</summary>
         internal float Rolls;
+        /// <summary>The turn counts away from the leader: to the right for whoever flies on the right, to the left for the others.</summary>
+        internal bool Outward;
 
         internal bool Has(string pilot) => Pilots == null || Pilots.Contains(pilot);
 
         /// <param name="ahead">The level heading that the directions count from.</param>
-        internal Vector3 Course(Vector3 ahead)
+        /// <param name="side">1 for a jet to the right of the leader, -1 for one to the left.</param>
+        internal Vector3 Course(Vector3 ahead, float side)
         {
-            float turn = Turn * Mathf.Deg2Rad, climb = Climb * Mathf.Deg2Rad;
+            float turn = (Outward ? side : 1f) * Turn * Mathf.Deg2Rad, climb = Climb * Mathf.Deg2Rad;
             Vector3 level = ahead * Mathf.Cos(turn) + Vector3.Cross(Vector3.up, ahead) * Mathf.Sin(turn);
             return level * Mathf.Cos(climb) + Vector3.up * Mathf.Sin(climb);
         }
@@ -181,9 +184,30 @@ namespace AceTiers
         /// <summary>One of NO Aces High's entrances, which the jets really fly. Null for none.</summary>
         internal string Entrance;
 
+        /// <summary>What an intro that belongs to no squadron is called; null for a squadron's own.</summary>
+        internal string Name;
+        /// <summary>For how many jets an intro is that belongs to no squadron.</summary>
+        internal int Fewest, Most;
+
         internal float Length => Shots[Shots.Count - 1].End;
         internal IEnumerable<string> Pilots => Shots.Select(shot => shot.Pilot).Concat(Radio.Select(line => line.Pilot))
             .Concat(Moves.SelectMany(move => move.Pilots ?? new string[0])).Concat(new[] { Scramjets }).Where(pilot => pilot != null).Distinct();
+
+        /// <summary>
+        /// Gives the parts of an intro that belongs to no squadron to the pilots of one: "#1" is its leader, "#2" the next. Moves may
+        /// name more jets than there are.
+        /// </summary>
+        internal void Cast(IReadOnlyList<string> pilots)
+        {
+            foreach (IntroShot shot in Shots) shot.Pilot = PilotOf(shot.Pilot, pilots);
+            foreach (IntroMove move in Moves) move.Pilots = move.Pilots?.Select(part => PilotOf(part, pilots)).ToArray();
+        }
+
+        private static string PilotOf(string part, IReadOnlyList<string> pilots)
+        {
+            if (part == null || !part.StartsWith("#") || !int.TryParse(part.Substring(1), out int place)) return part;
+            return place >= 1 && place <= pilots.Count ? pilots[place - 1] : part;
+        }
 
         internal IntroShot ShotAt(float seconds) => Shots.FirstOrDefault(shot => seconds < shot.End) ?? Shots[Shots.Count - 1];
 
@@ -209,6 +233,14 @@ namespace AceTiers
             JObject file = JObject.Parse(json);
             var script = new IntroScript { beat = Number(file, "beat"), firstBeat = Number(file, "firstBeat", 0f) };
             if (script.beat < 0.2f || script.beat > 5f) throw new FormatException("a beat has to be 0.2 to 5 seconds");
+
+            if (file["flight"] != null)
+            {
+                Vector2 flight = Pair(file, "flight", Vector2.zero);
+                script.Fewest = (int)flight.x;
+                script.Most = (int)flight.y;
+                if (script.Fewest < 1 || script.Most < script.Fewest) throw new FormatException("\"flight\" needs the fewest and the most jets");
+            }
 
             float at = 0f;
             foreach (JObject shot in file["shots"] as JArray ?? throw new FormatException("it has no shots"))
@@ -251,7 +283,8 @@ namespace AceTiers
                 var flown = new IntroMove
                 {
                     Pilots = move["pilots"]?.ToObject<string[]>(), Start = Number(move, "at") * script.beat, End = Number(move, "until") * script.beat,
-                    Turn = Number(move, "turn", 0f), Climb = Number(move, "climb", 0f), G = Number(move, "g", 5f), Rolls = Number(move, "rolls", 0f)
+                    Turn = Number(move, "turn", 0f), Climb = Number(move, "climb", 0f), G = Number(move, "g", 5f), Rolls = Number(move, "rolls", 0f),
+                    Outward = (bool?)move["outward"] ?? false
                 };
                 if (flown.Start < 0f || flown.End <= flown.Start || flown.End > script.Length + 0.01f) throw new FormatException("a move has to begin and end within the intro");
                 if (flown.G < 1f || flown.G > 9f) throw new FormatException("a move has to be 1 to 9 g");

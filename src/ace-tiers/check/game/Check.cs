@@ -344,43 +344,78 @@ static class Check
             if (why != null) continue;
             intros++;
             object intro = read.Invoke(null, new object[] { File.ReadAllText(path) });
-            float beat = (float)Get(intro, "beat"), first = (float)Get(intro, "firstBeat");
-            for (float theme = 0f; theme < 5f; theme += 0.1f)
-            {
-                float cut = (float)AccessTools.Method(script, "CutIn").Invoke(intro, new object[] { theme }), beats = (theme + cut - first) / beat;
-                Expect(name + "'s intro starts on a beat, soon but not at once", cut >= 0.39f && cut <= beat + 0.41f && Mathf.Abs(beats - Mathf.Round(beats)) < 0.01f);
-            }
-            foreach (object shown in (IEnumerable)Get(intro, "Shots"))
-                foreach (string point in new[] { "From", "To" })
-                {
-                    // Offsets are in jet lengths. A jet is flat, so a camera above or below it may come twice as close.
-                    var at = (Vector3)Get(shown, point);
-                    Expect(name + "'s camera keeps out of the jets", Get(shown, "Pilot") == null || new Vector3(at.x, at.y * 2f, at.z).magnitude > 0.65f);
-                }
-            float game = (float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { 0f, 100f, 0.35f });
-            Expect($"{name}'s intro leaves the player's jet alone for {game:0.0} s at most", game < 9f);
-            foreach (object move in (IEnumerable)Get(intro, "Moves"))
-            {
-                float rolls = Mathf.Abs((float)Get(move, "Rolls")), time = (float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { Get(move, "Start"), Get(move, "End"), 0.35f });
-                Expect(name + "'s jets can roll that fast", rolls * 2f * Mathf.PI / time < 3.4f);
-            }
-            CheckCamera(name, script, intro);
+            CheckIntro(name, script, intro);
         }
         Console.WriteLine(intros + " squadrons have an intro of their own");
+        CheckShelf(script);
         CheckSteady(script);
+    }
+
+    static void CheckIntro(string name, Type script, object intro)
+    {
+        float beat = (float)Get(intro, "beat"), first = (float)Get(intro, "firstBeat");
+        for (float theme = 0f; theme < 5f; theme += 0.1f)
+        {
+            float cut = (float)AccessTools.Method(script, "CutIn").Invoke(intro, new object[] { theme }), beats = (theme + cut - first) / beat;
+            Expect(name + "'s intro starts on a beat, soon but not at once", cut >= 0.39f && cut <= beat + 0.41f && Mathf.Abs(beats - Mathf.Round(beats)) < 0.01f);
+        }
+        foreach (object shown in (IEnumerable)Get(intro, "Shots"))
+            foreach (string point in new[] { "From", "To" })
+            {
+                // Offsets are in jet lengths. A jet is flat, so a camera above or below it may come twice as close.
+                var at = (Vector3)Get(shown, point);
+                Expect(name + "'s camera keeps out of the jets", Get(shown, "Pilot") == null || new Vector3(at.x, at.y * 2f, at.z).magnitude > 0.65f);
+            }
+        float game = (float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { 0f, 100f, 0.35f });
+        Expect($"{name}'s intro leaves the player's jet alone for {game:0.0} s at most", game < 9f);
+        foreach (object move in (IEnumerable)Get(intro, "Moves"))
+        {
+            float rolls = Mathf.Abs((float)Get(move, "Rolls")), time = (float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { Get(move, "Start"), Get(move, "End"), 0.35f });
+            Expect(name + "'s jets can roll that fast", rolls * 2f * Mathf.PI / time < 3.4f);
+        }
+        CheckCamera(name, script, intro);
+    }
+
+    /// The intros for any squadron: each flight of fighters finds some, whoever flies in it, and not the same one twice.
+    static void CheckShelf(Type script)
+    {
+        Assembly tiers = script.Assembly;
+        MethodInfo all = AccessTools.Method(tiers.GetType("AceTiers.IntroShelf"), "Read");
+        Func<List<object>> shelf = () => ((IEnumerable)all.Invoke(null, null)).Cast<object>().ToList();
+        foreach (object intro in shelf())
+        {
+            string name = (string)Get(intro, "Name");
+            var parts = ((IEnumerable)AccessTools.Property(script, "Pilots").GetValue(intro, null)).Cast<string>().ToList();
+            Expect(name + " names parts, not pilots", parts.Count > 0 && parts.All(part => part.StartsWith("#")));
+            int fewest = (int)Get(intro, "Fewest");
+            foreach (object shot in (IEnumerable)Get(intro, "Shots"))
+                Expect(name + " shows nobody who may be missing", Get(shot, "Pilot") == null || int.Parse(((string)Get(shot, "Pilot")).Substring(1)) <= fewest);
+            string[] pilots = Enumerable.Range(1, fewest).Select(i => "Ace " + i).ToArray();
+            AccessTools.Method(script, "Cast").Invoke(intro, new object[] { pilots });
+            Expect(name + " is flown by the squadron's pilots", ((IEnumerable)Get(intro, "Shots")).Cast<object>().All(shot => Get(shot, "Pilot") == null || pilots.Contains((string)Get(shot, "Pilot"))));
+            CheckIntro(name, script, intro);
+        }
+        for (int jets = 1; jets <= 12; jets++)
+        {
+            var fit = shelf().Where(one => jets >= (int)Get(one, "Fewest") && jets <= (int)Get(one, "Most")).ToList();
+            Expect("two intros or more for " + jets + " jets", fit.Count >= 2);
+            Expect("one without rolls for " + jets + " large aircraft", fit.Any(one => ((IEnumerable)Get(one, "Moves")).Cast<object>().All(move => (float)Get(move, "Rolls") == 0f)));
+        }
+        Console.WriteLine(shelf().Count + " intros are for any squadron");
     }
 
     /// Who flies what and when, which way that is, and how much of the game's time a stretch with different paces takes.
     static void CheckMoves(Type script, MethodInfo read)
     {
         object intro = read.Invoke(null, new object[] { @"{""beat"": 2, ""card"": 0, ""shots"": [{""beats"": 1, ""pace"": 2, ""from"": [0, 0, 2]}, {""beats"": 2, ""from"": [0, 0, 2]}],
-            ""moves"": [{""at"": 1, ""until"": 2, ""pilots"": [""B""], ""climb"": 90e-1}, {""at"": 0, ""until"": 2, ""turn"": 90}]}" });
+            ""moves"": [{""at"": 1, ""until"": 2, ""pilots"": [""B""], ""climb"": 90e-1}, {""at"": 0, ""until"": 2, ""turn"": 90}, {""at"": 0, ""until"": 1, ""pilots"": [""C""], ""turn"": 90, ""outward"": true}]}" });
         Func<string, float, object> of = (pilot, seconds) => AccessTools.Method(script, "MoveOf").Invoke(intro, new object[] { pilot, seconds });
-        Func<object, Vector3> course = move => (Vector3)AccessTools.Method(move.GetType(), "Course").Invoke(move, new object[] { Vector3.forward });
+        Func<object, Vector3> course = move => (Vector3)AccessTools.Method(move.GetType(), "Course").Invoke(move, new object[] { Vector3.forward, -1f });
         Expect("a move for all is for all", of("A", 1f) != null && of("A", 1f) == of("B", 1f) && of("A", 3f) == of("A", 1f));
         Expect("the move that began last counts", of("B", 3f) != of("A", 3f));
         Expect("no move before or after", of("A", -0.1f) == null && of("A", 4f) == null);
         Expect("a turn goes to the right", (course(of("A", 1f)) - Vector3.right).magnitude < 0.01f);
+        Expect("a turn outward goes away from the leader", (course(of("C", 1f)) - Vector3.left).magnitude < 0.01f);
         Expect("a climb goes up", course(of("B", 3f)).y > 0.1f && course(of("B", 3f)).z > 0.9f);
         MethodInfo rates = AccessTools.Method(of("A", 1f).GetType(), "Rates");
         Func<Vector3, Vector3, Vector3> turning = (up, to) => (Vector3)rates.Invoke(null, new object[] { Vector3.forward, up, Vector3.forward * 230f, to, 5f });

@@ -274,7 +274,7 @@ namespace ModpackBalance
             new AircraftRule("P220Primrose", "P-220 Primrose", Tier.Advanced, "Europe, NATO", nationsBefore: "Any", tierBefore: Tier.Advanced),
             new AircraftRule("Su57_Felon", "Su-57 Felon", Tier.Advanced, "Russia"),
             new AircraftRule("Multirole1", "KR-67 Ifrit", Tier.Elite, "Russia"),
-            new AircraftRule("BS_KR37Rosomakha", "KR-37 Rosomakha", Tier.Advanced, "Russia"),
+            new AircraftRule("BS_KR37Rosomakha", "KR-37 Rosomakha", Tier.Workhorse, "Russia"),
             new AircraftRule("JP_KR67_B", "KR-67B Ifrit", Tier.Elite, "Russia"),
             new AircraftRule("JP_KRB67_A", "KRB-67A Ifrit", Tier.Elite, "Russia"),
             new AircraftRule("JP_KR67_X2", "KR-67-X2 Ifrit", Tier.Elite, "Russia"),

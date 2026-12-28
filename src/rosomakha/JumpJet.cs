@@ -21,12 +21,12 @@ internal static class JumpJet
     private const int NetworkId = 0x42534B37;
 
     private const string Name = "KR-37 Rosomakha", Code = "KR-37";
-    private const float Price = 110f;
-    private const int Rank = 4;
+    private const float Price = 70f;
+    private const int Rank = 3;
     private const string Description =
         "A heavy jump jet with a crew of two, built to fight from roads, clearings and small decks. Two swivelling engines and four lift fans "
-        + "hold it in the air, and it carries as much as a big fighter once it has a short run to take off. Twelve cells in its back throw "
-        + "small missiles upwards. It is heavy: it turns wide, radar sees it from far away, and all its fans hang on one drive, so a "
+        + "hold it in the air, and it carries a full load of bombs and missiles once it has a short run to take off. Twelve cells in its back throw "
+        + "small missiles upwards. It is heavy for its engines: it is slow for a fighter, turns wide, radar sees it from far away, and all its fans hang on one drive, so a "
         + "hit there ends the hovering.\n\n"
         + "Based on the KR-37 Rosomakha of Boscali Summer by GrabowMar, with changes.";
 

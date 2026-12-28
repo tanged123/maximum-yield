@@ -1,29 +1,29 @@
 # KR-37 Rosomakha
 
-A heavy jump jet with a crew of two for rank 4, with the model from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by
+A heavy jump jet with a crew of two for rank 3, with the model from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by
 GrabowMar. Once Blueprinter has loaded all its packs, the plugin copies the game's own FS-20 Vortex in memory and dresses the copy:
 hull, paint, nozzles, fans, landing gear and doors are the Rosomakha's; controls, hovering and first-person cockpit stay the FS-20's.
 Weights, wings and engines grow to its size. The FS-20 stays as it was, and Boscali Summer isn't needed.
 
 | | KR-37 | FS-20 Vortex | KR-67 Ifrit |
 | --- | --- | --- | --- |
-| Price, rank | 110M, rank 4 | 90M, rank 3 | 126M, rank 4 |
-| Top speed at sea level | 1,520 km/h | 1,495 km/h | 1,500 km/h |
-| G limit | 7 | 9 | 9 |
-| Radar signature | 0.05 | 0.001 | 0.0015 |
+| Price, rank | 70M, rank 3 | 90M, rank 3 | 126M, rank 4 |
+| Top speed at sea level | 1,370 km/h | 1,495 km/h | 1,500 km/h |
+| G limit | 6.5 | 9 | 9 |
+| Radar signature | 0.08 | 0.001 | 0.0015 |
 | Weapons | Gun, 12 cells, 8 pylons, 2 rails | Gun, bays, pylons | Gun, bays, pylons |
-| Straight up, full of fuel | with 6.7 t of weapons | with 1.8 t | no |
+| Straight up, full of fuel | with 1.5 t of weapons | with 1.8 t | no |
 | Key for missions and settings | `BS_KR37Rosomakha` | `SmallFighter1` | `Multirole1` |
 
-So it carries what a big fighter carries and needs no runway for most of it. It pays for that with wide turns, no stealth and one drive
-for all its fans.
+So it can fight from a small deck or a clearing, and a short run gets it off the ground with a full load. It pays for that by being slower
+than the other jets of its rank, with wide turns, no stealth and one drive for all its fans.
 
 - **Nozzles:** three slanted joints turn each engine's end down, as on the Yak-141. They follow the FS-20's nozzle.
 - **Lift fans:** four behind the cockpit, under louvres that open in the hover. When the part with the fans is lost, it can't hover.
 - **Cells:** twelve small missiles stand in its back, each under a hatch that opens for the shot. The author's drones are left out.
 - **Size:** `SizeRules.cs` holds how the FS-20 grows. `model/speeds.py` works out from it how fast it flies and what it lifts.
 - **Ready-made loadouts:** Multirole, Air to air, Strike and Anti-ship, chosen by Modpack Balance, and one light enough to go
-  straight up.
+  straight up, with the tanks at 70%.
 - **Left out:** the author's other paints, and the drones in its back.
 
 It needs Blueprinter. It has no hotkeys, menus or messages of its own. If Boscali Summer is installed too, this one stays out and

@@ -86,7 +86,7 @@ Check(SurfaceRules.Limit(40f, 18f) == 18f && SurfaceRules.Limit(-40f, 18f) == -1
 // The whole aircraft, full of fuel, has to lift off straight up with some weapons. The FS-20 weighs 9,580 kg and holds 2,950 kg of fuel.
 // The nozzles push 5.28 m behind the middle of the weight, and the fans 4.91 m ahead of it.
 double holds = (SizeRules.Thrust - SizeRules.FanLoss) * (1 + 5.28 / 4.91) / 9.81, full = (9580 + 2950) * SizeRules.Weight;
-Check(holds - full > 4000 && holds - full < 9000, $"size: it hovers full of fuel with {holds - full:0} kg of weapons");
+Check(holds - full > 1000 && holds - full < 3000, $"size: it hovers full of fuel with {holds - full:0} kg of weapons");
 
 if (args.Length > 0)
 {

@@ -39,9 +39,10 @@ black square. The hangar, the encyclopedia and the RTS mode show the same pictur
   type it shows, then by what it is armed against.
 - Aircraft keep their outline, but white on a clear ground, centred, and all of one size in lists. On the map they stay as large
   as they were.
-- On the maps, every symbol and aircraft has the colour of its side and a dark edge, which sets it off from roads and from the
-  marks beside it. Vehicles, emplaced guns and ships stand upright, are larger than the game's marks and of one size. Aircraft
-  turn with their heading, and their thin parts, such as rotor blades, are drawn thicker. Lists show the plain symbol.
+- On the maps, vehicles, emplaced guns, ships and containers stand upright in a thin frame on a dark plate, like the game's marks on
+  the HUD, so they stay readable over roads and beside each other. They are larger than the game's marks and of one size.
+  Aircraft have a dark edge instead of a frame, because they turn with their heading, and their thin parts, such as rotor
+  blades, are drawn thicker. Everything has the colour of its side. Lists show the plain symbol.
 - The cockpit HUD keeps the game's markers.
 
 ![The symbols](symbols/symbols.png)
@@ -67,8 +68,7 @@ The plugin reads the game's pictures before any mod adds its units to the game's
 loads, it writes them into the definitions of units with other pictures. It also looks at a unit when its marker is made, for
 definitions that a mod adds or changes later. The rules are in `MarkerRules.cs` and
 `MapSymbols.cs`, and `OutlineShape.cs` cleans the outlines.
-`MapMark.cs` draws the dark edges, and `MapMarks.cs` puts them on the game's map.
-Another plugin can get a unit's picture with the dark edge from `VanillaMarkers.MapIcons.WithDarkEdge`.
+`MapMark.cs` draws the frames and dark edges, and `MapMarks.cs` puts them on the game's map.
 
 ## Build and check
 

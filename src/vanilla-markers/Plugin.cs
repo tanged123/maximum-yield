@@ -12,7 +12,7 @@ namespace VanillaMarkers;
 /// Gives modded units the game's own markers on the HUD and the map. The rules are in <see cref="MarkerRules"/>. The
 /// other mods' files stay as their authors made them. Also repairs their weapon screens, see <see cref="WeaponScreen"/>.
 /// </summary>
-[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.4.2")]
+[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.5.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static ManualLogSource log;
@@ -31,7 +31,7 @@ public sealed class Plugin : BaseUnityPlugin
             "Vehicles and ships show one symbol per type, such as tank or radar, on the maps and in lists. Aircraft keep their outline, all drawn alike. Needs a restart.").Value)
         {
             MapPictures.WithMarks = Config.Bind("Map Symbols", "Dark Edges On Maps", true,
-                "On the maps, symbols and aircraft have a dark edge and are larger, and vehicles and ships stand upright. Off, the maps show the plain symbols. Needs a restart.").Value;
+                "On the maps, vehicles and ships stand upright in a thin frame on a dark plate, and aircraft have a dark edge. Off, the maps show the plain symbols. Needs a restart.").Value;
             Guard(MapPictures.Load);
         }
         Install(harmony);

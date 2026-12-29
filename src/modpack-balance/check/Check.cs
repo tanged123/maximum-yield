@@ -1283,6 +1283,11 @@ static class Check
         Same("Submarine hunt", Planned(hunter, "Submarine hunt"), "Submarine hunt: LT-324 x6, SB-Hunt x25");
         var helicopter = new LoadoutPlanner.Craft { Price = 30f, Stations = new[] { Place("Cargo Bay", 1, new int[0], squad), Place("Fuselage Pylon", 2, new int[0], rockets) } };
         Same("Troops", Planned(helicopter, "Troops"), "Troops: Troops x8, AGR-24 Kingpin x12");
+        helicopter.Payload = 1000f;
+        Same("Rockets make room for troops", Planned(helicopter, "Troops"), "Troops: Troops x8, -");
+        helicopter.Payload = 700f;
+        Same("No troops too heavy to lift", Planned(helicopter, "Troops"), "");
+        helicopter.Payload = 0f;
         helicopter.Stations = helicopter.Stations.Skip(1).ToArray();
         Same("No troops without a cabin", Planned(helicopter, "Troops"), "");
 
@@ -1406,6 +1411,17 @@ static class Check
         ReadyLoadouts.SetDefaults(book);
         Same("The hangar starts with the fuel of the default", heavy.aircraftParameters.DefaultFuelLevel, light[0].FuelRatio);
         Same("Less than a full tank", light[0].FuelRatio < 1f && light[0].FuelRatio >= 0.5f, true);
+
+        // The Ibis's squad: 20 t by its rack, eight soldiers of 90 kg in flight.
+        WeaponMount soldiers = Option("Infantry Squad", missile: false);
+        soldiers.Troops = true;
+        soldiers.mass = 20000f;
+        soldiers.info.massPerRound = 90f;
+        soldiers.prefab = New<GameObject>();
+        var infantry = New<MountedTroops>();
+        AccessTools.Field(typeof(MountedTroops), "captureStrength").SetValue(infantry, 8f);
+        parts[soldiers.prefab] = new object[] { infantry };
+        Same("A squad weighs what its soldiers do", ReadyLoadouts.MassOf(soldiers), 720f);
 
         WeaponMount cargo = Option("Crates", missile: false);
         cargo.Cargo = true;

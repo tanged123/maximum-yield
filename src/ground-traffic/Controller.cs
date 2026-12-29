@@ -46,7 +46,14 @@ internal sealed class Controller
     /// <summary>After this long behind somebody who is parked in the way, such as a player who left the keyboard, it goes.</summary>
     private const float ParkedLeavesAfter = 120f;
 
+    /// <summary>
+    /// How long an aircraft stands for a ground vehicle. One that is parked there never goes away, so then the aircraft
+    /// drives on for a while, whatever comes of it, and doesn't hold up everybody behind it.
+    /// </summary>
+    private const float VehiclePatience = 20f, VehicleIgnoredFor = 20f;
+
     internal readonly List<Mover> Movers = new List<Mover>();
+    internal readonly List<Vehicle> Vehicles = new List<Vehicle>();
     private readonly IReadOnlyList<Strip> strips;
     private readonly List<Mover> ring = new List<Mover>();
     private float now;
@@ -71,14 +78,18 @@ internal sealed class Controller
             else if (mover.Phase == Phase.TakingOff) SetTakeoff(mover);
             else if (mover.Phase == Phase.Landing) SetLanding(mover);
         }
-        foreach (Mover mover in Movers) Untangle(mover, seconds);
+        foreach (Mover mover in Movers)
+        {
+            LosePatience(mover, seconds);
+            Untangle(mover, seconds);
+        }
     }
 
     private void Prepare(Mover mover, float seconds)
     {
         mover.StoodFor = mover.Speed < 0.5f ? mover.StoodFor + seconds : 0f;
         mover.WaitsFor = mover.RunwayHeldBy = null;
-        mover.IsHeld = mover.IsWaitingForRunway = mover.ShouldLeave = false;
+        mover.IsHeld = mover.IsWaitingForRunway = mover.IsBehindVehicle = mover.ShouldLeave = false;
         mover.FreeAhead = mover.ToRunway = float.MaxValue;
         mover.NextRunway = null;
         mover.Ahead.Clear();
@@ -141,28 +152,47 @@ internal sealed class Controller
             if (other == mover || other.Airborne) continue;
             float reach = LookAhead + other.HalfLength + mover.HalfLength;
             if ((other.Position - mover.Position).Length > reach) continue;
-            float free = DistanceTo(mover, other);
+            float free = DistanceTo(mover, other.Position, other.Heading, other.HalfLength, other.HalfWidth, SideGap);
             if (other.IsTaxiing && now >= mover.PushUntil) free = Math.Min(free, DistanceToMeeting(mover, other));
             if (free >= mover.FreeAhead) continue;
             mover.FreeAhead = free;
             mover.WaitsFor = other;
         }
+        if (now < mover.IgnoresVehiclesUntil) return;
+        foreach (Vehicle vehicle in Vehicles)
+        {
+            if ((vehicle.Position - mover.Position).Length > LookAhead) continue;
+            // Many stand close beside a taxiway, so only what a wing would touch counts.
+            float free = DistanceTo(mover, vehicle.Position, vehicle.Heading, vehicle.HalfLength, vehicle.HalfWidth, 0f);
+            if (free >= mover.FreeAhead) continue;
+            mover.FreeAhead = free;
+            mover.WaitsFor = null;
+            mover.IsBehindVehicle = true;
+        }
     }
 
-    /// <summary>How far its nose may go before it touches where another aircraft is now.</summary>
-    private static float DistanceTo(Mover mover, Mover other)
+    private void LosePatience(Mover mover, float seconds)
+    {
+        mover.StoodForVehicle = mover.IsHeld && mover.IsBehindVehicle && !mover.IsWaitingForRunway ? mover.StoodForVehicle + seconds : 0f;
+        if (mover.StoodForVehicle > VehiclePatience) mover.IgnoresVehiclesUntil = now + VehicleIgnoredFor;
+    }
+
+    /// <summary>How far its nose may go before it touches where something else is now.</summary>
+    private static float DistanceTo(Mover mover, Point place, Point heading, float halfLength, float halfWidth, float sideGap)
     {
         for (int i = 0; i < mover.Ahead.Count; i++)
         {
             Point ahead = mover.Ahead[i];
             Point direction = i + 1 < mover.Ahead.Count ? (mover.Ahead[i + 1] - ahead).Unit : i > 0 ? (ahead - mover.Ahead[i - 1]).Unit : mover.Heading;
-            float along = MathF.Abs(Point.Dot(direction, other.Heading)), across = MathF.Abs(Point.Cross(direction, other.Heading));
-            Point offset = ahead - other.Position;
-            if (MathF.Abs(Point.Dot(offset, other.Heading)) > other.HalfLength + mover.HalfWidth * across + SideGap) continue;
-            if (MathF.Abs(Point.Cross(offset, other.Heading)) > other.HalfWidth + mover.HalfWidth * along + SideGap) continue;
+            float along = MathF.Abs(Point.Dot(direction, heading)), across = MathF.Abs(Point.Cross(direction, heading));
+            // The points ahead are some metres apart, so nothing thin may slip through between two of them.
+            float between = StepLength * 0.5f;
+            Point offset = ahead - place;
+            if (MathF.Abs(Point.Dot(offset, heading)) > halfLength + mover.HalfWidth * across + MathF.Max(sideGap, between * along)) continue;
+            if (MathF.Abs(Point.Cross(offset, heading)) > halfWidth + mover.HalfWidth * along + MathF.Max(sideGap, between * across)) continue;
             float distance = i * StepLength - mover.HalfLength - Gap;
             // Close together already, such as side by side at their hangars: only the one behind waits.
-            if (distance <= 0f && Point.Dot(direction, other.Position - mover.Position) <= 0f) continue;
+            if (distance <= 0f && Point.Dot(direction, place - mover.Position) <= 0f) continue;
             return Math.Max(distance, 0f);
         }
         return float.MaxValue;

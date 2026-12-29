@@ -78,7 +78,9 @@ internal sealed class Airframe
         AddBays();
         root.gameObject.AddComponent<Scramjet>().Set(aircraft, AddExhausts(), new[] { AddWing("R"), AddWing("L") });
         ShowFromAfar();
-        root.gameObject.AddComponent<Outfit>().enabled = false;
+        var outfit = root.gameObject.AddComponent<Outfit>();
+        outfit.Set(paint.Standard);
+        outfit.enabled = false;
     }
 
     private Transform Part(string name) =>

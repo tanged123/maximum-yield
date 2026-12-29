@@ -40,7 +40,8 @@ same person. A callsign or an event that isn't in the pack keeps Overwatch's voi
 The recordings are mono, 24,000 Hz, `.ogg`, and lie next to that file. They have no radio effect: Overwatch adds its own. They aren't in this repository.
 
 Overwatch wants a checksum of every file it plays. The plugin takes them all at the start, on a thread of its own, so that no call
-holds up the picture. Log line: "N recordings of the pilots prepared in N ms, beside the game."
+holds up the picture. Checksums are kept in `BepInEx/cache/RadioDirector` for the next start, which reads only new or changed
+files. Log line: "N recordings of the pilots prepared in N ms, beside the game. N were new or changed."
 
 ## Drones
 

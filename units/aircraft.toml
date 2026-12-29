@@ -200,7 +200,7 @@ nation = "US"  # the real AH-6 Little Bird, renamed
 nation_guessed = true
 tier = "Fodder"
 weapons_of = ["US", "NATO", "Israel"]
-loadouts = ["Close support: @Rocket | @Antitank", "Gunship", "Troops", "Air to air"]
+loadouts = ["Close support: @Rocket | @Antitank", "Gunship", "Air to air"]  # a squad and a little fuel are over its takeoff weight
 heavy = true
 from_ships = true
 tail_hook = false
@@ -320,14 +320,14 @@ nation = "Boscali"  # its base, the VT-7, flies for that side
 nation_guessed = true
 tier = "Workhorse"
 weapons_of = ["US", "NATO"]
-loadouts = ["Close support: @Antitank | @Rocket", "Stealth: @Antitank", "Air to air", "Bombing"]
+loadouts = ["Stealth: @Antitank", "Close support: @Antitank | @Rocket", "Air to air", "Bombing"]
 note = "A tiltrotor: it hovers like a helicopter and reaches 600 km/h with its rotors tilted forward. The gun under the nose turns by itself."
 from_ships = true
 lands_vertically = true
 span = 18.4  # from blade tip to blade tip
 takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium", "Large"]  # wherever the VT-7 is offered
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [SAH10A_Adder]
 name = "SAH-10A Adder"
@@ -350,7 +350,7 @@ from_ships = true
 tail_hook = false
 lands_vertically = true
 takeoff = 0
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [SolFaith_TankHelo1]
 name = "AH-90 Super Ibis"
@@ -371,7 +371,7 @@ from_ships = true
 tail_hook = false
 lands_vertically = true
 takeoff = 0
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [Behemoth_BigVepr]
 name = "CAH-621 Behemoth"
@@ -395,7 +395,7 @@ from_ships = true
 tail_hook = false
 lands_vertically = true
 takeoff = 0
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [ka50_blackshark]
 name = "Ka-50 Black Shark"
@@ -532,7 +532,7 @@ from_ships = false
 span = 8.9
 takeoff = 280
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the T/A-30 is offered
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [SuperBuccaneerS1A_Local]
 name = "SB-3 Super Buccaneer"
@@ -1165,7 +1165,7 @@ lands_vertically = true
 span = 19.0
 takeoff = 180
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the KR-67 is offered
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [JP_KR67_B]
 name = "KR-67B Ifrit"
@@ -1748,7 +1748,7 @@ from_ships = false
 span = 17.1
 takeoff = 310
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the CI-22 is offered
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [JP_KC75]
 name = "KC-75 Mercator"
@@ -1890,7 +1890,7 @@ from_ships = false
 span = 75
 takeoff = 900
 hangars = ["Large"]
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 drones = "Launches four Q-4D and takes them back aboard, with one reload for each."
 
 [jp_bg280_bomber]
@@ -2193,7 +2193,7 @@ no_nuclear = true  # it is meant to be average in weapons
 span = 22.1  # the wings fold on the ground, and hit things only as far out as the Huntsman's
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [BS_Nightjar]
 name = "XF-72 Nightjar"
@@ -2213,7 +2213,7 @@ from_ships = false
 span = 11.8
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the KR-67 is offered
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 # ---- One weapon for each station, apart from the nuclear bomb. The names are from Mk.1 Fixes.
 

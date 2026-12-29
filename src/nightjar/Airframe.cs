@@ -58,6 +58,9 @@ internal sealed class Airframe
         ["GearF0"] = "gearHinge_F", ["GearL0"] = "gearHinge_L", ["GearR0"] = "gearHinge_R"
     };
 
+    /// <summary>How far the KR-67's front gear door, which carries the landing light, turns when it opens, in degrees.</summary>
+    private const float LampDoorOpen = -86.57f;
+
     private readonly Aircraft aircraft;
     private readonly Transform root;
     private readonly Kit kit;
@@ -287,6 +290,12 @@ internal sealed class Airframe
         Transform lamp = Find(root, "gearLight_F"), leg = Find(root, "gear_F_sprung");
         lamp.SetParent(leg, true);
         lamp.position = leg.position + root.TransformVector(new Vector3(.1f, .24f, .68f));
+        // The KR-67's lamp hangs on a door and looks down until that door opens. On the leg it would shine onto the leg, so it is turned
+        // as the open door turns it, about the light itself, which stays where it is.
+        Transform beam = Find(lamp, "gearLight_F_effects");
+        Vector3 at = beam.position;
+        lamp.localRotation = Quaternion.Euler(LampDoorOpen, 0f, 0f);
+        lamp.position += at - beam.position;
 
         FieldInfo list = Field(typeof(NavLights), "navLights");
         Type kind = list.FieldType.GetElementType();

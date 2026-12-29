@@ -74,7 +74,8 @@ namespace ModpackBalance
             ["Su33_nuclearBomb1_external"] = "GPO-N (1.5kt)",
             ["MiG31B_S_nuclearBomb1_external"] = "GPO-N (1.5kt)",
             ["XFA33B_M_AIR2"] = "AIR-2 Genie",
-            ["jf17_yan1_quad"] = "yan-1 Escort Missile x4"
+            ["jf17_yan1_quad"] = "yan-1 Escort Missile x4",
+            ["Behemoth_NoseGuns"] = "GN-85 Hrim and GN-30 Dzhmil" // the game names a rack after its first gun only
         };
 
         private const string OldRack = "LEGACY: ";

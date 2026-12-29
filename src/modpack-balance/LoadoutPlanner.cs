@@ -329,7 +329,7 @@ namespace ModpackBalance
             }
             bool mothership = craft.TakesDronesBack && name == Drones;
             if (!job.BuiltIn) LeaveOutDearGear(craft, choices, racks, mothership);
-            KeepAffordable(craft, choices, racks, mothership ? craft.Price * DroneShare : Budget(craft.Price, craft.Heavy));
+            KeepAffordable(craft, choices, racks, mothership ? craft.Price * DroneShare : Budget(craft.Price, craft.Heavy), job.NeedsFirst ? inner[0] : null);
             KeepPromise(craft, name, inner, racks);
             bool fits = job.Radar ? racks.Any(rack => rack != null && rack.Sort == Sort.Radar) : job.NeedsFirst ? racks.Any(rack => rack != null && rack.Is(inner[0])) : Enumerable.Range(0, stations.Length).Any(i => racks[i] != null && inner.Any(entry => Choices(craft, stations[i], entry).Contains(racks[i])));
             return (new Plan
@@ -399,11 +399,14 @@ namespace ModpackBalance
             }
         }
 
-        /// <summary>Takes the dearest or heaviest rack down a step until the whole load fits the aircraft and its price.</summary>
-        private static void KeepAffordable(Craft craft, List<Option>[] choices, Option[] racks, float budget)
+        /// <summary>
+        /// Takes the dearest or heaviest rack down a step until the whole load fits the aircraft and its price. What the job
+        /// can't do without stays: a squad is the heaviest thing aboard a light helicopter, and rockets make room for it.
+        /// </summary>
+        private static void KeepAffordable(Craft craft, List<Option>[] choices, Option[] racks, float budget, string needed)
         {
-            Lower(craft, choices, racks, budget, rack => rack.Cost);
-            if (craft.Payload > 0f) Lower(craft, choices, racks, craft.Payload, rack => rack.Mass);
+            Lower(craft, choices, racks, budget, rack => rack.Cost, needed);
+            if (craft.Payload > 0f) Lower(craft, choices, racks, craft.Payload, rack => rack.Mass, needed);
         }
 
         /// <summary>
@@ -431,11 +434,11 @@ namespace ModpackBalance
             }
         }
 
-        private static void Lower(Craft craft, List<Option>[] choices, Option[] racks, float limit, Func<Option, float> figure)
+        private static void Lower(Craft craft, List<Option>[] choices, Option[] racks, float limit, Func<Option, float> figure, string needed)
         {
             while (Sum(craft.Stations, racks, figure) > limit)
             {
-                int[] open = Enumerable.Range(0, racks.Length).Where(i => racks[i] != null && choices[i] != null && choices[i].Count > 0 && figure(racks[i]) > 0f).ToArray();
+                int[] open = Enumerable.Range(0, racks.Length).Where(i => racks[i] != null && choices[i] != null && choices[i].Count > 0 && figure(racks[i]) > 0f && (needed == null || !racks[i].Is(needed))).ToArray();
                 if (open.Length == 0) return;
                 int most = open.OrderByDescending(i => figure(racks[i]) * craft.Stations[i].Points).First();
                 // Left and right step down together. Without a smaller rack they stay empty.

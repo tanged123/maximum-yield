@@ -211,6 +211,17 @@ internal sealed class Airframe
             FoldMotion(gear) = Up(hinge, MainGearLift);
         }
 
+        int dulled = 0;
+        foreach (LandingGear leg in aircraft.GetComponentsInChildren<LandingGear>(true))
+            foreach (Renderer renderer in leg.GetComponentsInChildren<Renderer>(true))
+            {
+                Material[] theirs = renderer.sharedMaterials, ours = theirs.Select(kit.Dulled).ToArray();
+                if (ours.SequenceEqual(theirs)) continue;
+                renderer.sharedMaterials = ours;
+                dulled++;
+            }
+        if (dulled == 0) Plugin.Log.LogWarning("The KR-67's landing gear has other materials now, so it stays as shiny as theirs.");
+
         Vector3 Up(Transform hinge, float lift) => hinge.parent.InverseTransformVector(root.TransformVector(new Vector3(0f, lift, 0f)));
 
         // The brace leaves the leg on the side that it folds to.

@@ -35,7 +35,7 @@ The model, its paint and the idea are GrabowMar's. Boscali Summer's code is unde
 the paint are not covered by that licence and are not included here**, so what is in this repository builds a plugin without an
 aircraft until you make the files from your own copy of the mod.
 
-Changed: new engine housings, intakes and exhausts, the KR-67's landing gear, and other numbers and weapons.
+Changed: new engine housings, intakes and exhausts, the KR-67's landing gear in dull dark grey, and other numbers and weapons.
 
 ## The model
 

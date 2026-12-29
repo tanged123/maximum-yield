@@ -6,7 +6,8 @@ namespace DroneOrders;
 
 /// <summary>
 /// What the drones would say on the radio, read from the mod's own reports. Radio Director speaks it in one voice for all
-/// drones. The mod only reports to the pilot of the carrier, so nobody hears another player's or an enemy's drones.
+/// drones. A pilot only hears the drones of the own carrier. What happens to the drones of a carrier that the computer flies
+/// is told apart, for the command view, where that carrier's pilot speaks about it.
 /// </summary>
 public static class Calls
 {
@@ -15,6 +16,9 @@ public static class Calls
 
     /// <summary>Set by whoever speaks: what the drone reports, one of the names below, and its number or <see cref="Several"/>.</summary>
     public static Action<string, int> Heard;
+
+    /// <summary>The same for a carrier that no player flies, on either side, with that carrier. Only on the host.</summary>
+    public static Action<Aircraft, string> HeardFrom;
 
     // The first that fits a line counts, so the more exact ones come first.
     private static readonly (string Name, Regex Text)[] Reports =
@@ -49,6 +53,16 @@ public static class Calls
                 yield return (name, one.Success ? int.Parse(one.Groups[1].Value) : Several);
                 break;
             }
+    }
+
+    /// <summary>Whether this report is for the player at this machine. One from the computer's carrier goes to the command view.</summary>
+    internal static bool OfPlayer(Aircraft carrier, string report)
+    {
+        if (carrier == null) return false;
+        if (SceneSingleton<CombatHUD>.i != null && SceneSingleton<CombatHUD>.i.aircraft == carrier) return true;
+        if (HeardFrom != null && carrier.Player == null && Fleet.Host)
+            foreach ((string what, int _) in In(report)) HeardFrom(carrier, what);
+        return false;
     }
 
     internal static void Tell(string report)

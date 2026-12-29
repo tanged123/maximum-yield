@@ -17,6 +17,9 @@ namespace RadioDirector.Battlefield
         private static float reported;
         private static Func<string> subject; // what Theater Command's event is about, if it says so
 
+        /// <summary>Whether the player has given an order in this mission.</summary>
+        public static bool Commanding => commanding;
+
         public static void Reset() => commanding = false;
 
         /// <summary>Called when every plugin has been loaded, because this one may come first.</summary>

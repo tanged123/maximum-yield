@@ -51,6 +51,9 @@ The drones of the player's own carrier report in one machine voice, from the pac
 [Drone Orders](../../drone-orders/README.md) plugin tells what they report. Drones that do the same thing within 0.7 seconds make one call.
 Launches, returns and reloads are only said when the radio is quiet. Without the recordings nothing is said.
 
+In the RTS mode the pilot of a carrier speaks for its drones: launched, coming back aboard, the last reload, one lost. A loss is
+also marked on the map. The pilot answers the three orders about drones too. The words are in `packs/rts`.
+
 ## Ground crews and towers
 
 Here our characters work beside Overwatch's own. With a pack in `packs/crews`, a crew whose callsign is in it ("Hunter 2") always

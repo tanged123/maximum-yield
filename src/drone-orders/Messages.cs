@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 using HarmonyLib;
+using UnityEngine;
 
 namespace DroneOrders;
 
@@ -22,7 +23,10 @@ internal static class Messages
         harmony.Patch(Mothership.Method("Deck", "Report"), prefix: new HarmonyMethod(typeof(Messages), nameof(BeforeReport)));
 
     /// <summary>Without a list on the screen the messages are the only news, so all of them stay.</summary>
-    private static void BeforeReport(ref string text) => text = For(text);
+    private static void BeforeReport(Component __instance, ref string text)
+    {
+        if (Calls.OfPlayer(__instance.GetComponent<Aircraft>(), text)) text = For(text);
+    }
 
     /// <summary>What the pilot reads of a report, after the radio has had it.</summary>
     internal static string For(string text)

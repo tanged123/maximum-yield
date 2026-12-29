@@ -69,7 +69,7 @@ internal static class Homeless
 
     private static void Show(Aircraft carrier, string text)
     {
-        if (carrier == null || SceneSingleton<CombatHUD>.i == null || SceneSingleton<CombatHUD>.i.aircraft != carrier) return;
+        if (!Calls.OfPlayer(carrier, text)) return;
         text = Messages.For(text.Replace(NoRoom, ""));
         if (text == "") return;
         if (SceneSingleton<AircraftActionsReport>.i != null) SceneSingleton<AircraftActionsReport>.i.ReportText(text, 4f);

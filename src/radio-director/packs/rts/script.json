@@ -8,6 +8,30 @@
     "x": {"name": "Enemy commander", "enemy": true}
   },
   "lines": {
+    "order.drones.send-1": {"by": "a", "say": "Copy, drones are on it.", "feel": "calm"},
+    "order.drones.send-2": {"by": "a", "say": "Sending them over now.", "feel": "calm"},
+    "order.drones.send-3": {"by": "a", "say": "Drones on the way. We'll hold here.", "feel": "calm"},
+    "order.drones.send-4": {"by": "a", "say": "Copy. New job for the drones.", "feel": "calm"},
+    "order.drones.keep-1": {"by": "a", "say": "Copy, keeping them close.", "feel": "calm"},
+    "order.drones.keep-2": {"by": "a", "say": "Drones stay with us.", "feel": "calm"},
+    "order.drones.keep-3": {"by": "a", "say": "Pulling them in. They'll cover us.", "feel": "calm"},
+    "order.drones.recall-1": {"by": "a", "say": "Copy, calling them back.", "feel": "calm"},
+    "order.drones.recall-2": {"by": "a", "say": "Recalling the drones.", "feel": "calm"},
+    "order.drones.recall-3": {"by": "a", "say": "Bringing them home. Give us a few minutes.", "feel": "calm"},
+    "drones.away-1": {"by": "a", "say": "Drones away.", "feel": "calm"},
+    "drones.away-2": {"by": "a", "say": "Launching drones.", "feel": "calm"},
+    "drones.away-3": {"by": "a", "say": "Drones are out.", "feel": "calm"},
+    "drones.away-4": {"by": "a", "say": "Putting drones up now.", "feel": "calm"},
+    "drones.lost-1": {"by": "a", "say": "We lost a drone.", "feel": "calm"},
+    "drones.lost-2": {"by": "a", "say": "One of our drones is down.", "feel": "calm"},
+    "drones.lost-3": {"by": "a", "say": "Drone's gone. Didn't see what got it.", "feel": "calm"},
+    "drones.lost-4": {"by": "a", "say": "That's a drone down.", "feel": "calm"},
+    "drones.aboard-1": {"by": "a", "say": "Taking a drone back aboard.", "feel": "calm"},
+    "drones.aboard-2": {"by": "a", "say": "Drone coming in. Holding steady for it.", "feel": "calm"},
+    "drones.aboard-3": {"by": "a", "say": "Picking up a drone. Can't turn right now.", "feel": "calm"},
+    "drones.last-1": {"by": "a", "say": "That was our last reload for the drones.", "feel": "calm"},
+    "drones.last-2": {"by": "a", "say": "No more drone reloads aboard.", "feel": "calm"},
+    "drones.last-3": {"by": "a", "say": "Out of drone reloads. We need a base for more.", "feel": "calm"},
     "order.move-11ac7081": {"by": "g", "say": "Copy, we're moving.", "feel": "calm"},
     "order.move-f012340e": {"by": "g", "say": "On our way. Mounting up now.", "feel": "calm"},
     "order.move-6f2f8c3c": {"by": "g", "say": "Understood. Rolling out.", "feel": "calm"},
@@ -295,6 +319,44 @@
     "taunt.start-be8da32b": {"by": "x", "say": "You have a small force. I know exactly how small.", "feel": "calm"}
   },
   "triggers": [
+    {"on": "order.drones.send", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.drones.send-1"],
+      ["order.drones.send-2"],
+      ["order.drones.send-3"],
+      ["order.drones.send-4"]
+    ]},
+    {"on": "order.drones.keep", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.drones.keep-1"],
+      ["order.drones.keep-2"],
+      ["order.drones.keep-3"]
+    ]},
+    {"on": "order.drones.recall", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["order.drones.recall-1"],
+      ["order.drones.recall-2"],
+      ["order.drones.recall-3"]
+    ]},
+    {"on": "drones.away", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "drones.away", "play": [
+      ["drones.away-1"],
+      ["drones.away-2"],
+      ["drones.away-3"],
+      ["drones.away-4"]
+    ]},
+    {"on": "drones.lost", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 25, "stale": 6, "group": "drones.lost", "play": [
+      ["drones.lost-1"],
+      ["drones.lost-2"],
+      ["drones.lost-3"],
+      ["drones.lost-4"]
+    ]},
+    {"on": "drones.aboard", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 120, "stale": 6, "group": "drones.aboard", "play": [
+      ["drones.aboard-1"],
+      ["drones.aboard-2"],
+      ["drones.aboard-3"]
+    ]},
+    {"on": "drones.last", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "drones.last", "play": [
+      ["drones.last-1"],
+      ["drones.last-2"],
+      ["drones.last-3"]
+    ]},
     {"on": "order.move", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
       ["order.move-32f36ab3"],
       ["order.move-1d0ec52f"],

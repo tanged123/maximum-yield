@@ -26,6 +26,17 @@ namespace RadioDirector.Battlefield
             }
             heard.SetValue(null, new Action<string, int>((what, number) => { if (Speech.On) calls.Add(what, number, Speech.Clock); }));
             Plugin.Log.LogInfo("The player's drones report on the radio.");
+            FieldInfo from = heard.DeclaringType.GetField("HeardFrom");
+            if (from?.FieldType == typeof(Action<Aircraft, string>)) from.SetValue(null, new Action<Aircraft, string>((carrier, what) => Tell.Guard(() => Heard(carrier, what))));
+        }
+
+        /// <summary>In the RTS mode the pilot of the carrier tells the commander about its drones, and a loss is marked on the map.</summary>
+        private static void Heard(Aircraft carrier, string what)
+        {
+            string report = RtsWords.Drones(what);
+            if (report == null || !RtsWatch.Commanding || !Speech.On || carrier == null || carrier.disabled || !Listener.Side(out FactionHQ ours) || carrier.NetworkHQ != ours) return;
+            if (what == "lost") Radio.Report(report, "", carrier, carrier.transform.position);
+            if (Speakers.PoolOf(carrier) != null && !AceWatch.IsAce(carrier)) Tell.From(report, carrier);
         }
 
         /// <summary>Every frame.</summary>

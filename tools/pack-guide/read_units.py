@@ -39,7 +39,7 @@ NOT_STATIONS = {"SHGT_ArmamentCatalog"}
 
 # The loadout report shortens some names, and the guide lists a weapon once.
 SAME = {"AAM-29": "AAM-29 Scythe", "AAM-36": "AAM-36 Scimitar", "AGR-18": "AGR-18 Lynchpin", "AGR-24": "AGR-24 Kingpin",
-        "AIR-2": "AIR-2 Genie (1.5kt)", "ASHM-300": "AShM-300", "DARKFIRE": "Darkfire", "STARFIRE": "Starfire",
+        "AGM-111": "AGM-111 Nemesis", "AIR-2": "AIR-2 Genie (1.5kt)", "HSM-750": "HSM-750 Starfall", "ASHM-300": "AShM-300", "DARKFIRE": "Darkfire", "STARFIRE": "Starfire",
         "Tusko-B": "Tusko-B (HE)"}
 # Weapons whose rack has another name than the weapon in the units file.
 UNIT_NAMES = {"Chin Laser 80kW": "Chin Laser Cannon", "QS-46 Vandal (AGM-48 x21)": "QS-46 (AGM-48)", "QS-46 Vandal (Anti-Armor)": "QS-46 (ARMOR)",
@@ -113,6 +113,8 @@ def weapon_and_quantity(rack):
     name = re.sub(r"^LEGACY: | \(Internal\)|APU-60 ", "", rack)
     count = None if " + " in name else re.match(r"(.+?) ?(?:[x×](\d+)|\(x(\d+)\))(?: \((?:[Rr]otary|HSAB)\))?$", name)
     name, quantity = (count[1], int(count[2] or count[3])) if count else (name, 1)
+    if name == "20mm Rotary Cannon" and quantity > 1:  # the Adder's; every other gun has its rounds in brackets
+        name, quantity = f"{name} ({quantity} rounds)", 1
     return SAME.get(name.strip(), name.strip()), quantity
 
 
@@ -148,11 +150,15 @@ def merge_stations(data, report):
                 print(f"{plane['name']} kept as it was: the report lacks its {', '.join(missing)}. Take its stations out of {DATA.name} if they are gone.")
                 continue
             plane["stations"] = [[name, count, [[w, sorted(q)] for w, q in items.items()]] for name, (count, items) in seen[plane["key"]].items()]
-    new = sorted({w for plane in seen.values() for _, items in plane.values() for w in items} - known)
+    listed = {w for plane in seen.values() for _, items in plane.values() for w in items}
+    new = sorted(listed - known)
     data["weapons"] += [{"name": name} for name in new]
     # Weapons entered by hand with their aircraft: the report may call them something else.
     carried = {weapon for plane in data["aircraft"] for _, _, items in plane["stations"] for weapon, _ in items}
     data["weapons"] = [weapon for weapon in data["weapons"] if weapon["name"] in carried or not weapon.get("expected")]
+    for weapon in data["weapons"]:
+        if weapon["name"] in listed and weapon.pop("expected", False):
+            new.append(weapon["name"])
     return new
 
 

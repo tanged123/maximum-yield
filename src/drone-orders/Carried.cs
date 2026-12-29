@@ -11,5 +11,5 @@ public static class Carried
 
     /// <summary>True for a drone that a carrier launched, also after that carrier is gone. On the host.</summary>
     public static bool Is(Aircraft aircraft) =>
-        known != null && aircraft != null && (bool)known.Invoke(null, new object[] { aircraft.persistentID });
+        known != null && aircraft != null && ((bool)known.Invoke(null, new object[] { aircraft.persistentID }) || Wingmen.IsComing(aircraft));
 }

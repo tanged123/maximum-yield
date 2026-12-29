@@ -20,5 +20,9 @@ internal static class SideLimit
             prefix: new HarmonyMethod(typeof(SideLimit), nameof(BeforeDeploy)) { priority = Priority.First + 100 });
     }
 
-    private static void BeforeDeploy(FactionHQ __instance, List<Aircraft> ___activeAIAircraft) => leaveOut(__instance, ___activeAIAircraft);
+    private static void BeforeDeploy(FactionHQ __instance, List<Aircraft> ___activeAIAircraft) 
+    {
+        leaveOut(__instance, ___activeAIAircraft);
+        ___activeAIAircraft.RemoveAll(Wingmen.IsComing);
+    }
 }

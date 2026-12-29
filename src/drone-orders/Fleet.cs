@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
@@ -16,9 +17,9 @@ internal static class Fleet
     internal enum Order { Attack, Escort, Hold, Hunt, Home }
 
     private static Type deck, flight;
-    private static MethodInfo make, launched, launchedAboard, adopt, grab, act, find;
-    private static FieldInfo ships, craft, mother;
-    private static PropertyInfo host;
+    private static MethodInfo make, launched, launchedAboard, adopt, grab, act, find, report, shortName;
+    private static FieldInfo ships, craft, mother, kind, name, number, allKnown, bays;
+    private static PropertyInfo host, full;
     private static Type order;
 
     internal static void Find()
@@ -36,6 +37,13 @@ internal static class Fleet
         ships = Mothership.Field("Flight", "Out");
         mother = Mothership.Field("Flight", "Mother");
         craft = Mothership.Field("Drone", "Craft");
+        bays = Mothership.Field("Deck", "Bays");
+        kind = Mothership.Field("Drone", "Kind");
+        name = Mothership.Field("Drone", "Name");
+        number = Mothership.Field("Drone", "Number");
+        allKnown = Mothership.Field("Flight", "Known");
+        report = Mothership.Method("Flight", "Report");
+        shortName = Mothership.Method("Hammerheads", "ShortName");
         host = Mothership.Property("Deck", "Server");
         foreach (Order name in Enum.GetValues(typeof(Order))) Enum.Parse(order, name.ToString());
     }
@@ -47,6 +55,13 @@ internal static class Fleet
     internal static Component Flight(Component aircraft) => aircraft != null ? aircraft.GetComponent(flight) : null;
     internal static Component Make(Aircraft carrier) => (Component)make.Invoke(null, new object[] { carrier });
     internal static Aircraft Mother(Component flight) => (Aircraft)mother.GetValue(flight);
+
+    /// <summary>Whether it has bays with drones in them that it takes back.</summary>
+    internal static bool Loaded(Component aircraft)
+    {
+        Component its = Deck(aircraft);
+        return its != null && ((IEnumerable)bays.GetValue(its)).Cast<object>().Any(bay => (bool)(full ??= AccessTools.DeclaredProperty(bay.GetType(), "Loaded")).GetValue(bay));
+    }
 
     /// <summary>The drones that are out, as the mod's own objects.</summary>
     internal static IList Out(Component flight) => (IList)ships.GetValue(flight);
@@ -80,6 +95,31 @@ internal static class Fleet
         launched.Invoke(Make(carrier), new object[] { drone, from });
     }
 
+    /// <summary>A drone that took off by itself goes with this aircraft from now on, first as its escort.</summary>
+    internal static void Join(Aircraft drone, Aircraft leader)
+    {
+        Launched(drone, leader, null);
+        Component flight = Flight(leader);
+        object its = DroneOf(drone, out _);
+        if (its == null) return;
+        Name(flight, its, drone.definition.jsonKey);
+        Give(flight, its, Order.Escort, null, leader.GlobalPosition());
+    }
+
+    /// <summary>What kind of drone it is. The mod knows that only from the rack that a drone came from.</summary>
+    internal static void Name(Component flight, object drone, string key)
+    {
+        kind.SetValue(drone, key);
+        name.SetValue(drone, (string)shortName.Invoke(null, new object[] { key }));
+        var known = (IDictionary)allKnown.GetValue(null);
+        known[Craft(drone).persistentID] = Activator.CreateInstance(allKnown.FieldType.GetGenericArguments()[1], flight, number.GetValue(drone), key);
+    }
+
+    internal static string Kind(object drone) => (string)kind.GetValue(drone);
+
+    /// <summary>To the pilot, on whichever machine he plays.</summary>
+    internal static void Report(Component flight, string text) => report.Invoke(flight, new object[] { text });
+
     private static object Default(ParameterInfo parameter)
     {
         object value = parameter.HasDefaultValue ? parameter.DefaultValue : null;
@@ -87,6 +127,6 @@ internal static class Fleet
     }
 
     /// <summary>On the host: this drone's next order, as if its pilot had given it.</summary>
-    internal static void Give(Component flight, object drone, Order what, System.Collections.Generic.List<Unit> targets, GlobalPosition at, bool there = false) =>
-        act.Invoke(flight, new[] { drone, Enum.Parse(order, what.ToString()), targets ?? new System.Collections.Generic.List<Unit>(), at, "", false, there });
+    internal static void Give(Component flight, object drone, Order what, System.Collections.Generic.List<Unit> targets, GlobalPosition at, bool there = false, bool again = false) =>
+        act.Invoke(flight, new[] { drone, Enum.Parse(order, what.ToString()), targets ?? new System.Collections.Generic.List<Unit>(), at, "", again, there });
 }

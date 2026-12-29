@@ -27,7 +27,7 @@ public static class Calls
         ("fuel", new Regex(@"^Hammerhead \d+ is out of fuel")),
         ("empty.target", new Regex(@"^Hammerhead \d+: out of weapons, target still there$")),
         ("empty", new Regex(@"^Hammerhead \d+: out of weapons")),
-        ("unable", new Regex(@"^Hammerhead [\d, ]+: (nothing against that target|target not found)")),
+        ("unable", new Regex(@"^Hammerhead [\d, ]+: (nothing against that target|target not found|link jammed)")),
         ("missile", new Regex(@"^Hammerhead \d+: .* shot down$")),
         ("returning", new Regex(@"^Hammerheads? [\d, ]+ returning$")),
         ("attack", new Regex(@"^(Hammerhead \d+|\d+ Hammerheads): attack ")),

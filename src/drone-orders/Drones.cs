@@ -23,7 +23,7 @@ internal static class Drones
     {
         ("Aryx_UCAV1_internal_Fighter", "FIGHTER"), ("Aryx_UCAV1_internal_Strike", "STRIKE"), ("Aryx_UCAV1_internal_EWAR", "EWAR"),
         ("baanish_ucav1_karambit6", "SUPPRESSION"), ("P_MiniDrone1_single_A2A", "HYDRA A2A"), ("P_MiniDrone1_single_A2G", "HYDRA A2G"),
-        (Hammerhead, "Q-4D"), (Hydra, "HYDRA"), (Kestrel, "KESTREL"), (Vortex, "FQ-20A")
+        (Hammerhead, "Q-4D"), (Hydra, "HYDRA"), (Kestrel, "KESTREL"), (Vortex, "FQ-20A"), (Raven.Drone, "LASER")
     };
 
     /// <summary>Whether this type of aircraft has nobody aboard and is meant to come back.</summary>

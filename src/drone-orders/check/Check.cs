@@ -30,6 +30,7 @@ internal static class Check
         Rails();
         Patches();
         Kinds();
+        Plans();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -133,6 +134,9 @@ internal static class Check
         Installs("the launches", () => Launches.Install(harmony));
         Installs("orders without bays", () => Homeless.Install(harmony));
         Installs("the larger carriers", () => Carriers.Install(harmony));
+        Installs("wingmen", () => Wingmen.Install(harmony));
+        Installs("a jammed drone", () => Jammed.Install(harmony));
+        Installs("tactics", () => Tactics.Install(harmony));
         Installs("the drone list", () => DroneList.Install(harmony));
         Installs("the messages", () => Messages.Install(harmony));
         Installs("the aircraft limit", () => SideLimit.Install(harmony));
@@ -174,6 +178,24 @@ internal static class Check
             That(index == Drones.FirstIndex + i && Ask<string>("KeyAt", index) == key && Ask<string>("ShortName", key) == name, $"{key} is {name}, number {index}");
         }
         That(Ask<int>("IndexOf", "bomb") == 0 && Ask<string>("KeyAt", 63) == "", "anything else stays unknown");
+    }
+
+    /// <summary>What drones do for a task, and which one stays as a guard.</summary>
+    private static void Plans()
+    {
+        That(Tactics.SkillOf("UCAV1_internal_A2A") == Tactics.Skill.Air && Tactics.SkillOf("JP_FQ20_A") == Tactics.Skill.Any && Tactics.SkillOf(null) == Tactics.Skill.Any, "skills");
+        foreach (Tactics.Skill skill in Enum.GetValues(typeof(Tactics.Skill)))
+        {
+            That(Tactics.For(Tactics.Task.Ready, skill) == Tactics.Role.Aboard, "ready keeps " + skill);
+            That(Tactics.For(Command.Say.Keep, skill) == Tactics.Role.Guard, "keep " + skill);
+            That(Tactics.For(Command.Say.Recall, skill) == Tactics.Role.Aboard, "recall " + skill);
+        }
+        That(Tactics.For(Tactics.Task.HelpArmy, Tactics.Skill.Ground) == Tactics.Role.Hunt && Tactics.For(Tactics.Task.HelpArmy, Tactics.Skill.Air) == Tactics.Role.Guard, "help army");
+        That(Tactics.For(Tactics.Task.FightAir, Tactics.Skill.Ground) == Tactics.Role.Aboard && Tactics.For(Tactics.Task.FightAir, Tactics.Skill.Air) == Tactics.Role.Hunt, "fight air");
+        That(Tactics.For(Command.Say.Send, Tactics.Skill.Shield) == Tactics.Role.Guard, "a guardian isn't sent");
+        var a = Tactics.Skill.Air; var g = Tactics.Skill.Ground;
+        That(Tactics.Guard(new[] { g, a }) == -1 && Tactics.Guard(new[] { g, a, a }) == 1 && Tactics.Guard(new[] { g, g, g }) == -1 && Tactics.Guard(new[] { a, a, Tactics.Skill.Shield }) == -1, "one guard");
+        That(Wingmen.Choices.All(choice => Drones.Others.Any(kind => kind.Key == choice.Drone)), "every wingman has a name in the list");
     }
 
     private static void Prefixed(string type, string method) =>

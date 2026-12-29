@@ -20,9 +20,9 @@ FIELD = (53720, 10.09, -30740)  # level ground, where the test range has its arm
 ROWS, COLUMNS, SPACING = 5, 10, 36  # metres between squads
 SOUTH, NORTH = -150, 200  # metres from the middle of the field to the middle of each side's squads
 
-# The eight kinds we would start with, one after the other.
+# The eight kinds on offer, one after the other.
 TEAMS = [f"LEO_INF_{key}" for key in ("STANDARD_SQUAD", "AT_SQUAD", "MANPADS", "MG_TEAM", "GROUND_MORTAR", "RECON",
-                                      "PARATROOPER", "ENGINEER")]
+                                      "PARATROOPER", "ASSAULT_SQUAD")]
 
 # Smooth Frames writes a line per minute, so each phase holds at least two whole ones.
 PHASE = 180

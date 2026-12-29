@@ -69,13 +69,52 @@ internal static class Check
             .Select(patch => patch.PatchMethod.DeclaringType.Name).Where(LeftOut.Contains).ToArray();
         Expect(left.Length == 0, "the mod's own screens and deck crews are out", left);
 
+        CheckSquads(infantry, plugin.GetType().Assembly);
+
         Type settings = infantry.GetType("NOInfantry.Squads.Plugin");
         string[] keys = { "TransportKey", "CommandMapKey", "PickupShortcut", "MortarFireShortcut", "AutoDeployShortcut", "MarkLZShortcut" };
         Expect(keys.All(key => Setting(settings, key) == "None" || Setting(settings, key) == "Not set"), "it has no keys", keys.Select(key => Setting(settings, key)));
         Expect(Setting(settings, "BaseGuardEnabled") == "False", "bases get no guards by themselves");
+        Expect(Setting(settings, "AutoMissionObjectives") == "False" && Setting(settings, "AutoEngageNearby") == "False",
+            "squads stay where they were sent");
         Expect(Setting(settings, "RecommendedBalance") == "True" && Setting(settings, "RifleMagazines") == "8", "it uses its present balance");
         return failures;
     }
+
+    /// <summary>The parts that need no scene: which kinds are offered, how big they are, and that the game drops them.</summary>
+    private static void CheckSquads(Assembly infantry, Assembly own)
+    {
+        Type catalog = infantry.GetType("NOInfantry.Squads.Catalog");
+        var specs = (Array)AccessTools.Field(catalog, "Specs").GetValue(null);
+        string[] kinds = specs.Cast<object>().Select(spec => (string)AccessTools.Field(spec.GetType(), "Key").GetValue(spec)).ToArray();
+        var offered = (HashSet<string>)AccessTools.Field(own.GetType("InfantryCompat.Roster"), "Offered").GetValue(null);
+        Expect(offered.Count == 8 && offered.All(key => kinds.Contains(key.Substring("LEO_INF_".Length))), "the mod has all eight kinds", kinds);
+
+        var book = Blank<Encyclopedia>();
+        book.vehicles = new List<VehicleDefinition>();
+        book.buildings = new List<BuildingDefinition>();
+        foreach (string key in kinds.Select(kind => "LEO_INF_" + kind).Concat(new[] { "LEO_FIELD_AA23", "MBT1" }))
+        {
+            var unit = Blank<VehicleDefinition>();
+            unit.jsonKey = key;
+            unit.width = 4.2f;
+            unit.manpower = 8;
+            book.vehicles.Add(unit);
+        }
+        AccessTools.Method(own.GetType("InfantryCompat.Roster"), "Sort").Invoke(null, new object[] { book });
+        VehicleDefinition[] shown = book.vehicles.Where(unit => unit.IsAllowed(false)).ToArray();
+        Expect(shown.Length == 9 && shown.Any(unit => unit.jsonKey == "MBT1"), "eight kinds and the game's own vehicles are on offer",
+            shown.Select(unit => unit.jsonKey));
+        VehicleDefinition squad = shown.First(unit => unit.jsonKey == "LEO_INF_STANDARD_SQUAD");
+        Expect(squad.width < 2f && Math.Abs(squad.length - 3.6f) < 0.01f && shown.First(unit => unit.jsonKey == "MBT1").width > 4f,
+            "a squad packs small, a tank doesn't");
+
+        string[] owners = new[] { "get_IsAirdroppable", "DeployFromRamp", "MoveFromDepot", "Initialize", "InitiallyAutonomous" }.Where(name =>
+            !Harmony.GetAllPatchedMethods().Any(method => method.Name == name && Harmony.GetPatchInfo(method).Owners.Contains("compat.infantry"))).ToArray();
+        Expect(owners.Length == 0, "ramp, parachute, depot door and orders are taken care of", owners);
+    }
+
+    private static T Blank<T>() => (T)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(T));
 
     private static bool Skip() => false;
 

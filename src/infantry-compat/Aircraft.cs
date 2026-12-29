@@ -5,15 +5,16 @@ using HarmonyLib;
 namespace InfantryCompat;
 
 /// <summary>
-/// Keeps squads out of aircraft for now. NO Infantry adds cargo bays to some transports and squads, boats, drones and
-/// supply gliders to their weapons, which NOWT's cargo panel, the ready-made loadouts and the AI's choices don't know yet.
+/// Leaves out NO Infantry's own transports: it adds cargo bays to some aircraft and squads, boats, drones and supply gliders
+/// to their weapons, which the cargo panel, the ready-made loadouts and the AI don't know. <see cref="Cargo"/> does it the
+/// game's way instead.
 /// It also takes any aircraft with "Ibis" in its name for the game's Ibis.
 /// </summary>
 internal static class Aircraft
 {
     private const string OwnKey = "LEO_";
 
-    internal static void KeepSquadsOut(Harmony harmony, Assembly infantry)
+    internal static void LeaveOut(Harmony harmony, Assembly infantry)
     {
         HarmonyMethod skip = Patching.Own(typeof(Patching), nameof(Patching.Skip));
         harmony.Patch(Patching.Method(Patching.Type(infantry, "Transport"), "Supported"), Patching.Own(typeof(Aircraft), nameof(No)));

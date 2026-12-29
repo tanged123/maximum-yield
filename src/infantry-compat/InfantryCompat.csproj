@@ -4,7 +4,7 @@
     <AssemblyName>InfantryCompat</AssemblyName>
     <RootNamespace>InfantryCompat</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <DebugType>none</DebugType>
     <!-- The game was built against another version of a system library that this plugin doesn't use. -->
     <NoWarn>$(NoWarn);MSB3277</NoWarn>

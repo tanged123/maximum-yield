@@ -245,7 +245,7 @@
    "waypoints": []
   },
   {
-   "type": "LEO_INF_ENGINEER",
+   "type": "LEO_INF_ASSAULT_SQUAD",
    "faction": "Boscali",
    "UniqueName": "Boscali squad 8",
    "globalPosition": {
@@ -461,7 +461,7 @@
    "waypoints": []
   },
   {
-   "type": "LEO_INF_ENGINEER",
+   "type": "LEO_INF_ASSAULT_SQUAD",
    "faction": "Boscali",
    "UniqueName": "Boscali squad 16",
    "globalPosition": {
@@ -704,7 +704,7 @@
    ]
   },
   {
-   "type": "LEO_INF_ENGINEER",
+   "type": "LEO_INF_ASSAULT_SQUAD",
    "faction": "Boscali",
    "UniqueName": "Boscali squad 24",
    "globalPosition": {
@@ -992,7 +992,7 @@
    ]
   },
   {
-   "type": "LEO_INF_ENGINEER",
+   "type": "LEO_INF_ASSAULT_SQUAD",
    "faction": "Boscali",
    "UniqueName": "Boscali squad 32",
    "globalPosition": {
@@ -1280,7 +1280,7 @@
    ]
   },
   {
-   "type": "LEO_INF_ENGINEER",
+   "type": "LEO_INF_ASSAULT_SQUAD",
    "faction": "Boscali",
    "UniqueName": "Boscali squad 40",
    "globalPosition": {
@@ -1568,7 +1568,7 @@
    ]
   },
   {
-   "type": "LEO_INF_ENGINEER",
+   "type": "LEO_INF_ASSAULT_SQUAD",
    "faction": "Boscali",
    "UniqueName": "Boscali squad 48",
    "globalPosition": {
@@ -1865,7 +1865,7 @@
    "waypoints": []
   },
   {
-   "type": "LEO_INF_ENGINEER",
+   "type": "LEO_INF_ASSAULT_SQUAD",
    "faction": "Primeva",
    "UniqueName": "Primeva squad 8",
    "globalPosition": {
@@ -2081,7 +2081,7 @@
    "waypoints": []
   },
   {
-   "type": "LEO_INF_ENGINEER",
+   "type": "LEO_INF_ASSAULT_SQUAD",
    "faction": "Primeva",
    "UniqueName": "Primeva squad 16",
    "globalPosition": {

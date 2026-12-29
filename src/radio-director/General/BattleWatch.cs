@@ -31,6 +31,7 @@ namespace RadioDirector.Battlefield
             Listener.Reset();
             AceWatch.Reset();
             RtsWatch.Reset();
+            SquadWatch.Reset();
         }
 
         private static bool Playing(out FactionHQ ours)
@@ -49,6 +50,7 @@ namespace RadioDirector.Battlefield
             if (!Playing(out FactionHQ ours) || ended) return;
             AceWatch.Look(ours);
             RtsWatch.Look(battle.Verdict);
+            SquadWatch.Look(ours);
             Me(now);
             if (now - quietSince > (Plugin.Reactions.Value == Amount.Low ? 150f : 60f))
             {
@@ -120,6 +122,7 @@ namespace RadioDirector.Battlefield
                 WasAce = AceWatch.IsAce(lostUnit.unit)
             };
             if (loss.WasPlayer) lost = true;
+            if (loss.Ours) SquadWatch.Lost(lostUnit.unit);
             if (loss.ByPlayer && !loss.Ours) Saved(lostUnit.unit, ours);
             if (loss.Ours && !loss.WasPlayer && loss.Kind == Kind.Aircraft && killer != null && AceWatch.IsAce(killer.unit))
                 Tell.About("aces.kill", lostUnit.unit);
@@ -181,7 +184,8 @@ namespace RadioDirector.Battlefield
             // The first seconds of a mission hand every base to its owner; a ship's deck goes down with the ship.
             if (__state == newHQ || __instance.AttachedAirbase || Speech.Clock < startedAt + 20f || !Playing(out FactionHQ ours)) return;
             Vector3 at = __instance.center != null ? __instance.center.position : __instance.transform.position;
-            if (newHQ == ours) Tell.Report("base.taken", __instance.SavedAirbase?.DisplayName, null, at);
+            if (newHQ == ours && SquadWatch.Took(at)) Radio.Report("base.taken", __instance.SavedAirbase?.DisplayName, null, at);
+            else if (newHQ == ours) Tell.Report("base.taken", __instance.SavedAirbase?.DisplayName, null, at);
             else if (__state == ours) Tell.Report("base.lost", __instance.SavedAirbase?.DisplayName, null, at);
         });
 

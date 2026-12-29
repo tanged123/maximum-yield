@@ -94,5 +94,48 @@ var named = "gun sam tank truck heli jet ship sub mine factory dock lab radar de
 Is("subjects nobody gives", rts.Triggers.Select(t => t.When.Text).Where(t => t != null).Distinct().Except(named));
 Is("RTS lines without an event", answered.Except(told));
 
+// Squads of soldiers: what one says as it lands, fights and loses people.
+var squad = new SquadTalk();
+var news = new List<string>();
+void Squad(int from, int to, bool foot, bool fire, int alive)
+{
+    for (int second = from; second < to; second++)
+        if (squad.Look(new SquadLook { OnFoot = foot, UnderFire = fire, Alive = alive }, second) is string said) news.Add(second + " " + said);
+}
+Squad(0, 10, true, false, 8);
+Is("a squad that stands around", news);
+Squad(10, 20, false, false, 8);
+Squad(20, 40, true, false, 8);
+Is("a squad flown in", news, "24 squad.landed");
+news.Clear();
+Squad(40, 45, true, true, 8);
+Squad(45, 46, true, true, 7);
+Squad(46, 50, true, false, 7);
+Squad(50, 55, true, true, 7); // the same fight goes on
+Squad(55, 90, true, false, 7);
+Is("a fight", news, "40 squad.contact", "45 squad.hurt", "74 squad.clear");
+news.Clear();
+Squad(90, 91, true, true, 3);
+Squad(91, 92, true, true, 3);
+Squad(92, 93, true, true, 2);
+Squad(93, 94, true, true, 0);
+Is("a squad nearly gone, and then gone", news, "90 squad.contact", "92 squad.few");
+squad = new SquadTalk();
+news.Clear();
+Squad(0, 5, false, false, 8);
+Squad(5, 6, true, true, 8);
+Squad(6, 12, true, false, 8);
+Is("shot at on landing", news, "5 squad.contact");
+
+Script soldiers = Script.Parse(File.ReadAllText(Path.Combine(folder, "packs", "squads", "script.json")));
+var heard = soldiers.Triggers.Select(t => t.On).ToHashSet();
+var says = new HashSet<string>(new[] { SquadWords.Contact, SquadWords.Hurt, SquadWords.Few, SquadWords.Clear, SquadWords.Landed, SquadWords.Taken, SquadWords.Lost });
+says.UnionWith(words.Select(w => SquadWords.Instead(RtsWords.Answer(w) ?? RtsWords.Report(w, true) ?? "")).Where(w => w != null));
+Is("squad events without lines", says.Except(heard));
+Is("squad lines without an event", heard.Except(says));
+var called = "mortar aa at recon infantry tank truck gun sam heli jet ship sub".Split(' ');
+Is("subjects no squad gives", soldiers.Triggers.Select(t => t.When.Text).Where(t => t != null).Distinct().Except(called));
+Is("the kinds of squad", new[] { "LEO_INF_MANPADS", "LEO_INF_STANDARD_SQUAD", "MBT1" }.Select(k => SquadWords.Kind(k) ?? "none"), "aa", "none", "none");
+
 Console.WriteLine(failed == 0 ? "fine" : failed + " wrong");
 return failed == 0 ? 0 : 1;

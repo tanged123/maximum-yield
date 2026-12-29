@@ -49,6 +49,8 @@ public sealed class Plugin : BaseUnityPlugin
         catch (Exception e) { Log.LogError($"Overwatch's ground crews and towers keep its own voices: {e}"); }
         try { Battlefield.RtsWatch.Install(); }
         catch (Exception e) { Log.LogError($"Nobody answers orders in the RTS mode: {e}"); }
+        try { Battlefield.SquadWatch.Install(); }
+        catch (Exception e) { Log.LogError($"Squads of soldiers report nothing: {e}"); }
     }
 
     private void Update()

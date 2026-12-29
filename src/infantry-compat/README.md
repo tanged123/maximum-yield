@@ -1,15 +1,22 @@
 # Infantry Compat
 
 Makes [NO Infantry](https://github.com/Leopodeo/NOInfantry) (plugin `leo.no.infantry`, checked with 0.9.24) fit beside the rest of
-the pack, without touching its files. NO Infantry is **not in the pack**. This is for a trial that shows what squads cost in frame
+the pack, without touching its files. NO Infantry is **not in the pack** yet. A trial comes first and shows what squads cost in frame
 rate, memory and loading time ([issue 244](https://github.com/tanged123/maximum-yield/issues/244)).
 
 | Part | What it does |
 | --- | --- |
 | `NearMisses.cs` | Lets the Aigaion and the AH-16N's flight deck start. NO Infantry replaces two line casts in the game's bullet code, and those two mods don't start if any of them is missing. Its change comes out before they start. Once every mod has started, one that leaves the line casts alone goes in, so soldiers still go down when bullets land beside them. |
 | `OwnScreens.cs` | Leaves out the mod's page on the map, its cargo page in the hangar, its landing mark on the HUD and its message bar. On the map, squads take the game's own orders. |
-| `Aircraft.cs` | Keeps squads, boats, drones and supply gliders out of aircraft for now. |
-| `Plugin.cs` | Also leaves out the crews that the mod puts on flight decks, so that the trial measures squads only. |
+| `Roster.cs` | Offers eight kinds of squad and nothing else of the mod: riflemen, assault, anti-tank, anti-air, machine gun, mortar, recon and paratroopers. A squad takes up a cargo bay by its number of soldiers. |
+| `Cargo.cs` | Squads ride in the game's own cargo bays, chosen in the ordinary cargo panel. They walk off the ramp of a landed aircraft, and get a parachute each from one in flight. |
+| `Orders.cs` | Lets the computer give orders to squads of every kind, and puts a squad bought at a depot outside its door. |
+| `Aircraft.cs` | Leaves out the mod's own seats and racks in aircraft, with their boats, drones and supply gliders. |
+| `Plugin.cs` | Also leaves out the crews that the mod puts on flight decks. |
+
+What uses this elsewhere: [Theater Command](https://github.com/tanged123/theater-command) sells squads at depots, and its computer
+commanders buy, post and fly them. [Radio Director](../radio-director/General/README.md#squads-of-soldiers) gives them a voice. Each
+works without the others.
 
 If a later version of the mod is built differently, the plugin leaves that part out and says so in `BepInEx/LogOutput.log`.
 
@@ -23,6 +30,8 @@ guards at airbases and its squads with the computer's pilots. `RecommendedCombat
 one of an old version and uses that version's ammunition and prices.
 
 From the mod's own files, leave out `Missions` (it would copy them into the player's folder) and `MissionModChecker` (it downloads mods).
+
+The plugin has one setting of its own, `Squads In Cargo Bays` in `compat.infantry.cfg`. Off, no aircraft carries squads.
 
 ## The trial
 

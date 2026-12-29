@@ -12,7 +12,8 @@ seconds to the main menu without it, 85 with it, and 69 with [Lean Memory](../le
 | `ConfigSaves` | BepInEx rewrites a mod's whole settings file for each new setting; now once per plugin |
 | `OverwatchPreload` | Overwatch reads its list of 165,000 recordings; now in the background from the moment it loads |
 | `EmbeddedPacks` | Mods unpack large gzip files from inside their DLL while the game waits; now in the background as soon as the mod is loaded, for any mod |
-| `ColdFiles` | When Windows hasn't got the mods' files at hand, each first opening waits for the disk or the virus scanner, one after another; now several at once in the background |
+| `ColdFiles` | When Windows hasn't got the mods' files at hand, each first opening waits for the disk or the virus scanner, one after another; now several at once in the background, WSOYappinator's voice lines too |
+| `ModFileSearch` | BepInEx and some mods search every folder of `plugins`, and list Overwatch's 165,000 recordings on the way: 1.6 to 2.4 seconds for the first search after Windows has started. These searches now leave the recordings' folder out |
 | `SongStreams` | Aircraft mods load their takeoff songs whole, and Unity unpacks each at once: about 4 s and 0.6 GB for 17 songs. Streamed, they stay packed in memory and are unpacked while they play |
 | `BuildOnce` | Harmony builds a patched game method anew for every mod that patches it; further plain prefixes and postfixes now wait, and each method is built once more when the last mod has loaded. Patches that might not fit, and all other kinds, are still built at once, so a mod gets the same errors as before |
 | `PhantomWeapons` | The F-4E Phantom searches all weapons of all mods for those it can carry, and works the same answers out again for every pylon and loadout: about 2.6 s. Now once per search |

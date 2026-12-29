@@ -8,8 +8,9 @@ using UnityEngine;
 namespace DroneOrders;
 
 /// <summary>
-/// Makes the drones of the C-75 Mothership mod part of the pack: a key that nothing else uses, a short list in the
-/// pack's own HUD, and only the messages a pilot needs. The mod's own file stays as its author made it.
+/// Makes the drones of the C-75 Mothership mod part of the pack, and gives the drones of every other aircraft the same
+/// orders: a key that nothing else uses, a short list in the pack's own HUD, and only the messages a pilot needs. The mod's
+/// own file stays as its author made it.
 /// </summary>
 [BepInPlugin("tanged123.droneorders", "Drone Orders", "1.0.0")]
 [BepInDependency(Mothership.Guid, BepInDependency.DependencyFlags.SoftDependency)]
@@ -28,6 +29,11 @@ public sealed class Plugin : BaseUnityPlugin
 
         var harmony = new Harmony("tanged123.droneorders");
         Try("a key of its own for the orders", () => FreeKey(Mothership.WheelKey()));
+        Try("the parts of the mod that other carriers need", Fleet.Find);
+        Try("names and prices for other mods' drones", () => Drones.Install(harmony));
+        Try("orders for the drones of every aircraft", () => Launches.Install(harmony));
+        Try("orders without bays to come back to", () => Homeless.Install(harmony));
+        Try("larger carriers that take drones back", () => Carriers.Install(harmony));
         Try("the drone list", () => DroneList.Install(harmony));
         Try("fewer messages", () => Messages.Install(harmony));
         Try("the aircraft limit without a carrier's drones", () => SideLimit.Install(harmony));

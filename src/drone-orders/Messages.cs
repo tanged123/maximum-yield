@@ -22,11 +22,18 @@ internal static class Messages
         harmony.Patch(Mothership.Method("Deck", "Report"), prefix: new HarmonyMethod(typeof(Messages), nameof(BeforeReport)));
 
     /// <summary>Without a list on the screen the messages are the only news, so all of them stay.</summary>
-    private static void BeforeReport(ref string text)
+    private static void BeforeReport(ref string text) => text = For(text);
+
+    /// <summary>What the pilot reads of a report, after the radio has had it.</summary>
+    internal static string For(string text)
     {
         Calls.Tell(text);
         if (DroneList.Draw != null) text = Needed(text);
+        return Named(text);
     }
+
+    /// <summary>Not every drone is a Hammerhead, and on the radio they are all "drone" too.</summary>
+    internal static string Named(string text) => text.Replace("No Hammerhead", "No drone").Replace("A Hammerhead", "A drone").Replace("Those Hammerhead", "Those drone").Replace(" Hammerhead", " drone").Replace("Hammerhead", "Drone").Replace("hammerhead", "drone").Replace("your last Mercator", "your last aircraft");
 
     /// <summary>The lines worth a message; empty when there are none, which the mod doesn't show.</summary>
     internal static string Needed(string text) => string.Join("\n", text.Split('\n').Select(Line).Where(line => line.Length > 0));

@@ -27,7 +27,9 @@ internal static class Check
         Words();
         Radio();
         Rows();
+        Rails();
         Patches();
+        Kinds();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -77,6 +79,7 @@ internal static class Check
         Says("Hammerhead 1: hold here", "");
         Says("Hammerheads: select a target first", "Hammerheads: select a target first");
         Says("No Hammerheads out", "No Hammerheads out");
+        That(Messages.Named("Hammerhead 2 (HYDRA A2A) lost") == "Drone 2 (HYDRA A2A) lost" && Messages.Named("No Hammerheads out") == "No drones out", "every type is called a drone");
     }
 
     private static void Called(string text, string wanted)
@@ -125,6 +128,11 @@ internal static class Check
     private static void Patches()
     {
         var harmony = new Harmony("check");
+        Installs("what other carriers need of the mod", Fleet.Find);
+        Installs("other drones' names", () => Drones.Install(harmony));
+        Installs("the launches", () => Launches.Install(harmony));
+        Installs("orders without bays", () => Homeless.Install(harmony));
+        Installs("the larger carriers", () => Carriers.Install(harmony));
         Installs("the drone list", () => DroneList.Install(harmony));
         Installs("the messages", () => Messages.Install(harmony));
         Installs("the aircraft limit", () => SideLimit.Install(harmony));
@@ -134,6 +142,38 @@ internal static class Check
         Prefixed("Deck", "Report");
         List<Patch> before = Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(FactionHQ), "DeployAIAircraft")).Prefixes.ToList();
         That(before.Count == 1 && before[0].priority > Priority.First, "the drones are left out before any other mod counts");
+    }
+
+    private static void Hung(string wanted, params float?[] readyAt)
+    {
+        string got = string.Join(" ", Carriers.Places(readyAt));
+        That(got == wanted, $"rails ({string.Join(", ", readyAt.Select(at => at?.ToString() ?? "empty"))}) hang at {got}" + (got == wanted ? "" : $", not {wanted}"));
+    }
+
+    // The C-31F's own places come from its DropDoor.Park.
+    private static void Rails()
+    {
+        Hung("0 1 2 3", 0f, 0f, 0f, 0f);
+        Hung("0 1 2 3", null, 0f, 0f, 0f);
+        Hung("3 0 1 2", 60f, null, 0f, 0f);
+        Hung("0 0 3 0", null, null, 50f, null);
+        Hung("2 0 1 3", 70f, 50f, 60f, float.PositiveInfinity);
+        That(Carriers.Place(new Vector3(0f, -4.48f, 0f)) == 0 && Carriers.Place(new Vector3(0f, -2.09f, 0f)) == 1, "the two rails in the middle are told apart");
+        That(Carriers.Place(new Vector3(-1.095f, -1.95f, 0f)) == 2 && Carriers.Place(new Vector3(1.095f, -1.95f, 0f)) == 3, "and the two at the sides");
+    }
+
+    private static T Ask<T>(string method, object about) => (T)Mothership.Method("Hammerheads", method).Invoke(null, new[] { about });
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Kinds()
+    {
+        for (int i = 0; i < Drones.Others.Length; i++)
+        {
+            string key = Drones.Others[i].Key, name = Drones.Others[i].Name;
+            int index = Ask<int>("IndexOf", key);
+            That(index == Drones.FirstIndex + i && Ask<string>("KeyAt", index) == key && Ask<string>("ShortName", key) == name, $"{key} is {name}, number {index}");
+        }
+        That(Ask<int>("IndexOf", "bomb") == 0 && Ask<string>("KeyAt", 63) == "", "anything else stays unknown");
     }
 
     private static void Prefixed(string type, string method) =>

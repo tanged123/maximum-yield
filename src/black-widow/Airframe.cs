@@ -34,6 +34,9 @@ internal sealed class Airframe
     /// <summary>The YF-23's cockpit sits a little lower and further back than the KR-67's.</summary>
     private static readonly Vector3 CockpitShift = new Vector3(0f, -0.12f, -0.08f);
 
+    /// <summary>How far the KR-67's front gear door, which carries the landing light, turns when it opens, in degrees.</summary>
+    private const float LampDoorOpen = -86.57f;
+
     private readonly Aircraft aircraft;
     private readonly Transform root;
     private readonly Kit kit;
@@ -295,6 +298,12 @@ internal sealed class Airframe
         Transform lamp = Find(root, "gearLight_F");
         lamp.SetParent(Find(root, "gear_F_sprung"), true);
         lamp.position += root.TransformVector(new Vector3(0.1f, -0.75f, 0.42f));
+        // The KR-67's lamp hangs on a door and looks down until that door opens. On the leg it would shine onto the leg, so it is turned
+        // as the open door turns it, about the light itself, which stays where it is.
+        Transform beam = Find(lamp, "gearLight_F_effects");
+        Vector3 at = beam.position;
+        lamp.localRotation = Quaternion.Euler(LampDoorOpen, 0f, 0f);
+        lamp.position += at - beam.position;
 
         FieldInfo list = Field(typeof(NavLights), "navLights");
         Type kind = list.FieldType.GetElementType();

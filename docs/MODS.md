@@ -158,7 +158,7 @@ These are being tested and may still change or be left out of the next version.
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.2.4 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
 | [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.3 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
 | Theater Command | 0.34.0 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
-| [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.0 | Fits the C-75 Mothership's drone orders into the pack: a key of their own and a short drone list. Needs C-75 Mothership. | Ours |
+| [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.0 | One set of orders for the drones of every carrier, the F-35A's wingmen and the Raven, also in the RTS mode, with a short drone list. | Ours |
 
 ### Updated since 1.0.0
 

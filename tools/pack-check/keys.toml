@@ -45,7 +45,7 @@ keys = [
 
 [mods."c75.mothership.cfg"]
 when = "C-75"
-why = "Orders to the drones that the C-75 has out. The game has a radial menu for such things, but no key for it. The mod's own C is Free Look."
+why = "Orders to the drones that belong to your aircraft. The game has a radial menu for such things, but no key for it. The mod's own C is Free Look."
 keys = [
     "Orders / WheelKey = O",
 ]

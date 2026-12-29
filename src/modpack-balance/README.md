@@ -169,6 +169,17 @@ the Q-4D with the game's two loads and that mod's eleven. The other mods' Q-4D t
 Its ready-made "Drones" loadout may cost half the aircraft's price instead of a quarter, because the drones are used again. The
 radar stays behind.
 
+The C-31F, Praetor, Bastion and B-75 take Q-4D back aboard as well, with [Drone Orders](../drone-orders/README.md). Their "Drones" loadouts:
+
+| Aircraft | Drones | Reloads for each |
+| --- | --- | --- |
+| C-31F | 8 | 2 |
+| Praetor | 8 | 1 |
+| Bastion | 6 | 1 |
+| B-75 | 4 | 1 |
+
+The Courier gets none: its belly bay is 1.2 m high, and a Q-4D needs 2.2 m.
+
 ## Ready-made loadouts
 
 Every armed aircraft has one to six ready-made loadouts, named by their job: Air to air, Long range, Multirole, Close

@@ -1266,6 +1266,7 @@ nation = "US"
 tier = "Elite"
 weapons_of = ["US", "NATO", "Europe", "Israel"]
 loadouts = ["Stealth: GBU-53/B SDB II/@Glide", "Air to air", "Strike", "SEAD"]
+drones = "Its Wingmen station brings two Q-4D or FQ-102, or one FQ-20A or FQ-106. They take off from the same airbase, follow your orders and land at a base."
 price = { ours = 140, author = 65, earlier = 170 }
 rank = { ours = 4, author = 3, earlier = 5 }
 carries = [
@@ -1573,7 +1574,7 @@ loadouts = ["Bombing", "Strike", "Cruise missiles", "Anti-ship", "AWACS"]
 heavy = true
 price = { ours = 400, author = 450 }
 why = "It is much easier to see than the Alkyon, which costs 390M."
-drones = "Also launches the FQ-102 Hydra."
+drones = "Also launches the FQ-102 Hydra. They follow your orders and land at a base."
 from_ships = false
 span = 43.6
 takeoff = 1907
@@ -1799,7 +1800,7 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Supplies", "Vehicles", "Gunship", "AWACS", "Submarine hunt", "Cruise missiles: Rapid Dragon"]
 heavy = true
 note = "Its cargo hold takes up to 3 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets. Only with missiles of NATO countries and fictional ones."
-drones = "Also launches every installed Q-4D type and the FQ-102 Hydra."
+drones = "Also launches every installed Q-4D type and the FQ-102 Hydra. They follow your orders and land at a base."
 from_ships = false
 span = 40.2
 takeoff = 800
@@ -1916,6 +1917,7 @@ borrowed_skins = true  # one test name for the Courier and the Bastion
 why = "A bomber on the Courier's airframe. Its three large bays hold about as much as the Praetor's four, so it costs almost as much."
 drones = "Launches six Q-4D and takes them back aboard, with one reload for each."
 
+# No drones aboard: its belly bay is 1.2 m high, and a Q-4D needs 2.2 m.
 [jp_superheavy_ground_test]
 name = "JFD-28 Courier"
 group = "Superheavies"
@@ -2138,6 +2140,7 @@ price = { ours = 435, author = 360 }
 rank = { ours = 7, author = 6 }
 own_weapons.Long = "Weapon UAV (PLSL)"
 why = "A superplane. Rank 7 and the higher price make superplanes the last thing you earn."
+drones = "Its weapon drones follow your orders too. They fly for under four minutes and can't land."
 ace_tier = 3
 from_ships = false
 span = 18.7
@@ -2325,6 +2328,7 @@ name = "FS-20EX Vortex"  # more thrust, two seats
 kind = "hidden"
 mod = "japensou-vortex"
 
+# Not in the hangar, but the F-35A brings it as a wingman. It keeps the author's price of 80M, less than the crewed Vortex.
 [JP_FQ20_A]
 name = "FQ-20A Vortex"  # unmanned
 kind = "hidden"

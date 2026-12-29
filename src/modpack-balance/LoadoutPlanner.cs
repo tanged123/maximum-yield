@@ -259,7 +259,7 @@ namespace ModpackBalance
         /// <summary>The same for a bomber or other big aircraft: a bay full of cruise missiles alone costs 45M.</summary>
         private const float CostMostHeavy = 100f;
 
-        /// <summary>The same for drones that come back aboard: six of them on the C-75.</summary>
+        /// <summary>The same for drones that come back aboard: six of them on the C-75. The computer flies these too, as a carrier that stays back.</summary>
         private const float DroneShare = 0.5f;
 
         /// <summary>What an aircraft flies that is not in <see cref="UnitTables.Wanted"/>, such as a new mod's.</summary>
@@ -334,7 +334,7 @@ namespace ModpackBalance
             bool fits = job.Radar ? racks.Any(rack => rack != null && rack.Sort == Sort.Radar) : job.NeedsFirst ? racks.Any(rack => rack != null && rack.Is(inner[0])) : Enumerable.Range(0, stations.Length).Any(i => racks[i] != null && inner.Any(entry => Choices(craft, stations[i], entry).Contains(racks[i])));
             return (new Plan
             {
-                Job = name, Racks = racks, ForAi = job.ForAi, Fits = fits,
+                Job = name, Racks = racks, ForAi = job.ForAi || mothership, Fits = fits,
                 Cost = Sum(stations, racks, rack => rack.Cost), Mass = Sum(stations, racks, rack => rack.Mass)
             }, load);
         }

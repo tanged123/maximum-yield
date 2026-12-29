@@ -49,7 +49,11 @@ namespace ModpackBalance
             if (settings.SubmarinesAiOnly) AiOnly.Install(harmony);
             if (settings.RankSeven) Ranks.Install(harmony, settings.RankSevenScore);
             if (settings.FewerShipHypersonics) ShipMissiles.Install(harmony, settings.ShipHypersonicShare, settings.ShipHypersonicSeconds);
-            if (settings.BastionRacks) BastionRacks.Install(harmony);
+            if (settings.BastionRacks)
+            {
+                BastionRacks.Install(harmony);
+                BastionDrones.Install(harmony);
+            }
             if (settings.ReadyLoadouts) ReadyLoadouts.Install(harmony);
             if (settings.MoreDrones)
                 harmony.Patch(AccessTools.DeclaredMethod(typeof(MountedUnit), nameof(MountedUnit.AttachToHardpoint)),

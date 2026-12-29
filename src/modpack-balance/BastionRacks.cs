@@ -212,6 +212,11 @@ namespace ModpackBalance
                     stations[bay].weaponOptions.Add(mount);
                     added++;
                 }
+                foreach (WeaponMount drones in BastionDrones.Racks(book).Where(drones => !stations[bay].weaponOptions.Contains(drones)))
+                {
+                    stations[bay].weaponOptions.Add(drones);
+                    added++;
+                }
             }
             if (added > 0) AddLoadouts(definition.aircraftParameters, stations);
             return added;
@@ -268,10 +273,20 @@ namespace ModpackBalance
 
         private static void BeforeFire(MountedMissile __instance, out float __state)
         {
-            __state = -1f;
-            if (__instance.ammo <= 0 || !IsOurs(__instance)) return;
-            BayDoor[] doors = HardpointOf(__instance)?.bayDoors;
-            if (doors == null) return;
+            __state = __instance.ammo > 0 && IsOurs(__instance) ? Wait(__instance) : -1f;
+            if (__state >= 0f) RackBuilder.RailDelay(__instance) = __state;
+        }
+
+        private static void AfterFire(MountedMissile __instance, float __state)
+        {
+            if (__state >= 0f) KeepOpen(__instance, __state);
+        }
+
+        /// <summary>How long a weapon fired now has to wait for its bay's doors and for the one before it; less than 0 without doors.</summary>
+        internal static float Wait(Weapon weapon, float spacing = Spacing)
+        {
+            BayDoor[] doors = HardpointOf(weapon)?.bayDoors;
+            if (doors == null) return -1f;
             float now = Time.timeSinceLevelLoad, release = now;
             foreach (BayDoor door in doors)
             {
@@ -280,17 +295,15 @@ namespace ModpackBalance
                 release = ReleaseTime(release, OpenAmount(door), OpenSpeed(door), nextRelease.GetOrCreateValue(door).Value);
             }
             foreach (BayDoor door in doors)
-                if (door != null) nextRelease.GetOrCreateValue(door).Value = release + Spacing;
-            __state = release - now;
-            RackBuilder.RailDelay(__instance) = __state;
+                if (door != null) nextRelease.GetOrCreateValue(door).Value = release + spacing;
+            return release - now;
         }
 
         /// <summary>The game opens the doors for a fixed time. They stay open until this weapon is out.</summary>
-        private static void AfterFire(MountedMissile __instance, float __state)
+        internal static void KeepOpen(Weapon weapon, float seconds)
         {
-            if (__state < 0f) return;
-            foreach (BayDoor door in HardpointOf(__instance).bayDoors)
-                if (door != null) door.OpenDoor(__state + HoldOpen);
+            foreach (BayDoor door in HardpointOf(weapon).bayDoors)
+                if (door != null) door.OpenDoor(seconds + HoldOpen);
         }
 
         private static bool IsOurs(MountedMissile weapon) => weapon.name.StartsWith("mpb_bastion_", StringComparison.Ordinal);

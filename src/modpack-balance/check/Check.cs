@@ -1581,6 +1581,26 @@ static class Check
         Same("Centurion", Keys(centurion), bomber + hydras);
         Same("Fighter", Keys(fighter), q4d);
 
+        // With the C-75 Mothership mod, its classes go where they can come back aboard, and what can't is hidden there.
+        foreach (string name in DroneBays.Stock.Concat(DroneBays.Classes.Select(name => "Msp_UCAV1_" + name))) Encyclopedia.WeaponLookup[name] = Option("Q-4D (Strike)", 18f, name);
+        string classes = string.Join(" ", DroneBays.Returning());
+        HardpointSet praetor = Rail(bomber), raised = Rail("bomb"), tail = Rail("bomb");
+        raised.name = "Aft Left Bay";
+        Carrier(DroneBays.Praetor, praetor);
+        Carrier(DroneBays.Mercator75, raised, tail);
+        DroneBays.AddOptions(book);
+        Same("Classes", DroneBays.Returning().Count(), 11);
+        Same("Praetor, classes", Keys(praetor), bomber + " " + classes + hydras);
+        Same("C-31F, classes", Keys(front), q4d + all + " " + classes);
+        Same("MC-260, no classes", chimera.weaponOptions.Count, 7);
+        Same("B-75", Keys(raised) + "|" + Keys(tail), "bomb " + string.Join(" ", DroneBays.Stock) + " " + classes + "|bomb");
+        Same("Drones added twice, with classes", DroneBays.AddOptions(book), 0);
+        WeaponMount[] offered = praetor.weaponOptions.Append(Option("Q-4D (Fighter)", 18f, "baanish_centurion_Aryx_UCAV1_internal_Fighter_forward")).ToArray();
+        Same("Praetor, left out", string.Join(" ", offered.Where(mount => DroneBays.IsLeftOut(offered, mount)).Select(mount => mount.jsonKey)), hydras.Trim() + " baanish_centurion_Aryx_UCAV1_internal_Fighter_forward");
+        Same("Bastion drones fit side by side", BastionDrones.Side >= BastionDrones.HalfWidth && BastionDrones.Side + BastionDrones.HalfWidth <= 3.04f, true);
+        Same("Bastion drones fit in height", BastionDrones.Height + BastionDrones.Bottom >= BastionRacks.Floor && BastionDrones.Height + BastionDrones.Top <= BastionRacks.Ceiling, true);
+        Same("Bastion drones fit in length", BastionDrones.HalfLength <= BastionRacks.HalfLengthEnds, true);
+
         // StarFront's answers go where one AShM-300 fits, on strong aircraft only, and nowhere without StarFront.
         var settings = (Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null);
         Encyclopedia.WeaponLookup[Counters.Pylon] = Option("AShM-300", 2f, Counters.Pylon);

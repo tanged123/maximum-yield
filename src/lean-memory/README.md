@@ -55,6 +55,11 @@ Of 91 pictures from eleven mods, nearly all paint and metal maps come out at 44 
 Normal maps come out at 34 to 52. The lowest are the damage maps, where the edges of bullet holes look slightly
 rougher up close. One picture (21 dB) is refused and stays as it is.
 
+Since 1.13.0 a picture that is seen for the first time ever during a mission, such as another paint scheme, no longer stops the
+game while it is compressed (`InFlight.cs`). It is shown unpacked, compressed beside the game on two processors, and swapped.
+The F-16XL also no longer reads its relief and damage pictures again for each paint scheme (`SharedPaint.cs`): its first Strike
+Viper of a match in a new one stood still for 0.35 seconds.
+
 Halving the largest paints was tried and left out: the Poeing Pack's 8192 and 6144 pictures hold the cockpit's gauges
 too, and their small labels became hard to read.
 

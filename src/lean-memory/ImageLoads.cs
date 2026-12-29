@@ -76,6 +76,7 @@ namespace LeanMemory
             {
                 double least = LeastFor(tex.width, tex.height);
                 Stretch.ToWholeBlocks(tex);
+                if (InFlight.Take(tex, __state, least)) return;
                 if (TextureCache.Compress(tex, __state, least)) Count(tex.width, tex.height, tex.mipmapCount);
             }
             catch (Exception e)
@@ -84,6 +85,12 @@ namespace LeanMemory
             }
             // The mod asked for a texture without a second copy for scripts.
             if (!tex.isReadable) return;
+            DropCopy(tex);
+        }
+
+        /// <summary>Hands a texture to the graphics card as it is and lets go of the copy for scripts.</summary>
+        internal static void DropCopy(Texture2D tex)
+        {
             passing = true;
             try { tex.Apply(false, true); }
             finally { passing = false; }
@@ -134,7 +141,7 @@ namespace LeanMemory
         /// <summary>Compressed textures are made of blocks of 4 x 4 pixels. The next size up that fits.</summary>
         internal static int Whole(int side) => (side + 3) / 4 * 4;
 
-        private static void Count(int width, int height, int mips)
+        internal static void Count(int width, int height, int mips)
         {
             count++;
             // The graphics card has no 3-byte format, so an unpacked picture takes 4 bytes a pixel there.

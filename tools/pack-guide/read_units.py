@@ -37,6 +37,9 @@ KEEP = {("E9_Blackout", "radar"), ("R-27ER", "price"), ("R-27ER", "mass"), ("R-2
 # A list the Bastion keeps for its own armament organizer. It repeats the weapons of its real stations.
 NOT_STATIONS = {"SHGT_ArmamentCatalog"}
 
+# Some mods add racks to these two later in a session, so a report often lacks weapons that they do have.
+KEEP_STATIONS = {"JP_KRB67_A", "PALA_KR44_Revenant"}
+
 # The loadout report shortens some names, and the guide lists a weapon once.
 SAME = {"AAM-29": "AAM-29 Scythe", "AAM-36": "AAM-36 Scimitar", "AGR-18": "AGR-18 Lynchpin", "AGR-24": "AGR-24 Kingpin",
         "AGM-111": "AGM-111 Nemesis", "AIR-2": "AIR-2 Genie (1.5kt)", "HSM-750": "HSM-750 Starfall", "ASHM-300": "AShM-300", "DARKFIRE": "Darkfire", "STARFIRE": "Starfire",
@@ -143,7 +146,7 @@ def merge_stations(data, report):
     planes = {plane["key"] for plane in data["aircraft"]}
     seen = {key: offered for key, offered in stations(report).items() if key in planes}  # not submarines or hidden variants
     for plane in data["aircraft"]:
-        if plane["key"] in seen:
+        if plane["key"] in seen and plane["key"] not in KEEP_STATIONS:
             by_hand = plane.pop("expected", False)
             missing = [name for name, _, _ in plane["stations"] if name not in seen[plane["key"]] and not by_hand]
             if missing:

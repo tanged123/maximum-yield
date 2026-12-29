@@ -108,7 +108,7 @@ anybody stands still for four minutes. It runs in CI. With `--game` it also uses
 | Airfield | Rules | Take-offs in 20 minutes | From hangar to air | Stuck for 4 minutes, in 4 runs |
 | --- | --- | --- | --- | --- |
 | Hangars on both sides | The game's | 37.5 | 416 s | 116 |
-| | Ours | 45.8 | 159 s | 0 |
+| | Ours | 46.8 | 155 s | 0 |
 | Crossing runways | The game's | 45.3 | 491 s | 71 |
 | | Ours | 40.8 | 201 s | 0 |
 

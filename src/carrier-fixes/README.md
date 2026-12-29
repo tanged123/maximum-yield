@@ -15,7 +15,7 @@ Carrier handling fixes for modded ships and jets. The other mods' files are not 
 | A J-20 keeps its flight controls while its joints cannot break | The J-20 checks its own joints and switches its controls off for good when one is stronger than its author made it. Up to 1.3.0 the fix above set that off, and AI J-20s dived into the sea with the stick pulled. The check now waits until the joints are back to normal. |
 | The Charles de Gaulle's red and green lights sit on its bow and island | The ship is built from the Penumbra, with a new hull. The lights only move in with the ship's length, so two of them hung in the air where the Penumbra's island would be. The deck's landing lights are the mod's own and stay as they are. |
 | The MiG-21K no longer sits back on its tail in the encyclopedia, or when the AI taxis it far from the camera | Far from the camera the game puts each part's weight at the part's origin. Nearly all of this mod's origins are at the middle of the aircraft, so with empty tanks its weight was 13 cm behind the main wheels. The parts now weigh where their shapes are, as they always did near the camera: 22 cm ahead. Weight, fuel and your own flying stay the same. |
-| AI MiG-29s and MiG-29SMTs no longer flip onto their backs just after take-off. The Su-35S and F-22E are as steady far from the camera as nearby | Far from the camera the game lets each part's lift act at a point its author placed. On these jets the points of the inner wings are 1.4 m too far forward and those of the tail 0.7 m too close, so the nose rises on its own and full nose-down controls can't stop it. The other two have the same in a milder form. The lift now acts where the parts are, as it always did near the camera. See below. |
+| AI MiG-29s and MiG-29SMTs no longer flip onto their backs just after take-off. The Su-35S, F-22E, KRB-67A, F-16XL and ADFX-02 are as steady far from the camera as nearby | Far from the camera the game lets each part's lift act at a point its author placed. On these jets the points of the inner wings are 1.4 m too far forward and those of the tail 0.7 m too close, so the nose rises on its own and full nose-down controls can't stop it. The others have the same in a milder form. The lift now acts where the parts are, as it always did near the camera. See below. |
 | A log line at the menu with the aircraft that have the least weight on the nose wheel | Adds up each aircraft's parts, fuel and ready-made loadouts the way the game does far from the camera, and warns about any that would sit on its tail. |
 | A log line when a wheel breaks on your own aircraft, on any MiG-29 or A-10E, or on an AI jet on its way to a catapult | Says what the wheel stood on and how far it was compressed. The game itself logs nothing. |
 | A log line when an AI pilot gives up a jet before a catapult launch | Names the damage, the lost parts and how long the jet stood. What damaged the jets on the Type 004 is not known yet. If it is their landing gear, they are still lost, and this line and the one above say so. |
@@ -76,7 +76,7 @@ the controls fully nose down, tumble, and hit the ground. A calculation with the
 | Far from the camera, with this plugin | drops, 0.7 | drops, 0.1 | drops, 0.1 |
 | Near the camera | drops, 0.5 | holds, rises 0.1 | holds, rises 0.1 |
 
-Simulated take-offs of both jets, with full and half tanks, tumbled in six of eight cases before and in none after. Not yet seen in the game.
+Simulated take-offs of both jets, with full and half tanks, tumbled in six of eight cases before and in none after. In the first match with it, on Dec 29, one of each took off undamaged at 105 m/s.
 
 The same sum was done on Dec 27 for the 29 modded aircraft whose files hold a finished model. What matters is where the lift acts on
 average, against the weight: behind it, the nose comes back down by itself. In metres ahead of the weight, slow and with high-lift devices out:
@@ -94,7 +94,8 @@ their weight near the camera as well, so their controls have to cope with it any
 less than 0.1 m.
 
 Macmillan's jets, the F-35A, F-15 and other aircraft that are built in code can't be read from their files. The menu check covers them: it
-logs each aircraft that is steady near the camera and not far from it, and moves nothing.
+logs each aircraft that is steady near the camera and not far from it, and moves nothing. On Dec 29 it checked 115 aircraft and named three,
+whose lift is moved as well since then: the KRB-67A (0.32 m ahead of its weight), the F-16XL (0.13 m) and the ADFX-02 (0.12 m).
 
 ## Weight over the wheels
 

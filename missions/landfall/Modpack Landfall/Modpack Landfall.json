@@ -2274,21 +2274,21 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say sunk",
-   "Message": "Varga: Resolute is lost. Turn the boats around. We go home, those of us who can.",
+   "Message": "Varga: Resolute is going down. All boats, turn back and pick up survivors.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
-   "Message": "Varga: four landing craft, sixty marines, and two guns on Cayo Largo that can sink them all.",
+   "Message": "Varga: there are two coastal guns on Cayo Largo. My boats can't cross until they're gone.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 2",
-   "Message": "Varga: silence the guns within thirty minutes. Then I send the boats.",
+   "Message": "Varga: you have thirty minutes. After that the tide's out, and we can't reach the beach.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2319,21 +2319,21 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Sabers",
-   "Message": "Saber 2: with you. The island's the flat green thing with the guns on it.",
+   "Message": "Saber 2: with you. Cayo Largo is the flat island to the north-west.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say guns warning",
-   "Message": "Varga: ten minutes. The tide will not wait, and neither will their aircraft.",
+   "Message": "Varga: ten minutes left on the tide. Are you going to make it?",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say too late",
-   "Message": "Varga: the tide is gone and the guns still fire. I am turning the boats around.",
+   "Message": "Varga: that's it, the tide's gone. Turn the boats around.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2366,7 +2366,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say boats",
-   "Message": "Varga: both guns are silent! All boats, go. Seven minutes to the beach. Keep them alive.",
+   "Message": "Varga: both guns are down! All boats, go. Seven minutes to the beach.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2382,7 +2382,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say boats lost",
-   "Message": "Varga: three boats are gone. Bring back the last one. It's over.",
+   "Message": "Varga: three boats are gone. Last boat, turn back.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2397,7 +2397,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say missile boats",
-   "Message": "Saber 3: two missile boats, coming south from Isla Brava. They're after the landing craft!",
+   "Message": "Saber 3: two missile boats, coming south from Isla Brava. They're going for the landing craft!",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2411,7 +2411,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say missile boats down",
-   "Message": "Varga: both missile boats are gone. My coxswains send their regards.",
+   "Message": "Varga: both missile boats are down. Landing craft, keep going.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2438,7 +2438,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say ashore",
-   "Message": "Marines: we're ashore! Moving on the strip.",
+   "Message": "Marines: we're on the beach! Moving up to the strip.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2453,14 +2453,14 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say marines lost",
-   "Message": "Varga: the beach is silent. We have lost them. Come home, pilot.",
+   "Message": "Varga: we've lost the marines. All aircraft, come home.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say taken",
-   "Message": "Marines: Cayo Largo is ours. The strip's open, if you need fuel or missiles.",
+   "Message": "Marines: we have the strip. Runway's good, if you need fuel or weapons.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2528,7 +2528,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say held",
-   "Message": "Marines: they're falling back. We're staying. Go and give them a reason not to return.",
+   "Message": "Marines: they're pulling back. We can hold it from here.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2553,7 +2553,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say strike",
-   "Message": "Varga: now Isla Brava. Its stores, its fuel, its radar. They have brought up a Buk, so stay low.",
+   "Message": "Varga: now Isla Brava. Hit the stores, the fuel and the radar. They have a Buk there, so stay low.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -2577,7 +2577,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say won",
-   "Message": "Varga: Isla Brava is burning from end to end. That was their last airfield here. Come home, my friend.",
+   "Message": "Varga: that's enough, Isla Brava is finished. Come home. Good flying today.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

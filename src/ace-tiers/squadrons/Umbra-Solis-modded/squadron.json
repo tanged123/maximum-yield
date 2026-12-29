@@ -4,7 +4,6 @@
   "naming": "unit",
   "unit": "41st Unit",
   "designation": "BDF 3rd Tactical Fighter Wing, 8th Aggressor Squadron",
-  "title": "The Shade at Noon",
   "color": "#C9B26B",
   "emblem": "emblem.png",
   "emblemShape": "shield",
@@ -36,61 +35,13 @@
       "personality": "veteran",
       "lines": {
         "chatterIngress": [
-          "Everyone has a pencil? Good. Leave it down until we land.",
           "I want the first thing you saw. Even if it was wrong."
-        ],
-        "chatterFight": [
-          "I used to mark people down for that.",
-          "I may have to change a diagram.",
-          {
-            "text": "I'll put the chalk down now.",
-            "conditions": {
-              "lastSurvivor": true
-            },
-            "weight": 3,
-            "cooldown": 40
-          },
-          {
-            "text": "All right, {target}. You have the floor.",
-            "conditions": {
-              "respectMin": 0.55,
-              "support": false
-            },
-            "weight": 3,
-            "cooldown": 40
-          },
-          {
-            "text": "I gave you that turn, and it cost us a pilot.",
-            "conditions": {
-              "lossesMin": 1
-            },
-            "weight": 3,
-            "cooldown": 40
-          }
-        ],
-        "snap": [
-          "There. One frame."
-        ],
-        "evade": [
-          "Nearly. Do you know why?"
         ],
         "overshoot": [
           "Too eager. I know the feeling."
         ],
-        "failedAttack": [
-          "I taught the first two of those. Where did the third come from?"
-        ],
         "memberDamaged": [
           "That's my fault. I told you that side was clear."
-        ],
-        "firstLoss": [
-          "Stop the film. ...No. Keep it running."
-        ],
-        "lastMan": [
-          "Put my name on all four reports."
-        ],
-        "withdraw": [
-          "I'll take the morning class. Leave the board as it is."
         ]
       },
       "aircraft": [
@@ -103,7 +54,6 @@
       "personality": "analytical",
       "lines": {
         "chatterIngress": [
-          "I set the four clocks myself. No excuses today.",
           "The range clock is fast again."
         ],
         "chatterFight": [
@@ -127,9 +77,6 @@
         "failedAttack": [
           "I'd like to hear their warning tone against our launch times."
         ],
-        "playerGunsKill": [
-          "They were inside before the turn. Roll it back."
-        ],
         "memberDamaged": [
           "Hit. I'm checking what I still have."
         ],
@@ -138,12 +85,6 @@
         ],
         "leadDown": [
           "I have the time of the hit. I need the position."
-        ],
-        "lastMan": [
-          "One witness. Put a question mark beside everything."
-        ],
-        "withdraw": [
-          "Range, keep the room open. I have a correction."
         ]
       }
     },
@@ -151,69 +92,7 @@
       "callsign": "Vesper 358",
       "name": "Radek Ferro",
       "personality": "sardonic",
-      "lines": {
-        "chatterIngress": [
-          "Three digits or one, you get the same time on the range.",
-          "I've got chalk on the inside of my visor."
-        ],
-        "chatterFight": [
-          {
-            "text": "Somebody's been doing the reading.",
-            "conditions": {
-              "losses": 0
-            }
-          },
-          {
-            "text": "We could charge admission for this.",
-            "conditions": {
-              "losses": 0
-            }
-          },
-          {
-            "text": "It's very quiet up here, class.",
-            "conditions": {
-              "lastSurvivor": true
-            },
-            "weight": 3,
-            "cooldown": 40
-          },
-          {
-            "text": "No jokes today. I can't make them land.",
-            "conditions": {
-              "lossesMin": 1
-            },
-            "weight": 3,
-            "cooldown": 40
-          }
-        ],
-        "snap": [
-          "Hold that thought."
-        ],
-        "overshoot": [
-          "Welcome to the front row."
-        ],
-        "evade": [
-          "Missed. I'll take the half mark."
-        ],
-        "failedAttack": [
-          "I'll be in the back row on Monday."
-        ],
-        "memberDamaged": [
-          "Got me. That'll come out of my pay."
-        ],
-        "memberSaved": [
-          "You can borrow my car after all."
-        ],
-        "newLead": [
-          "Three-Five-Eight has it. Yes, really."
-        ],
-        "lastMan": [
-          "Range, can somebody sit in with me?"
-        ],
-        "withdraw": [
-          "First one in puts the coffee on. I'll do it."
-        ]
-      }
+      "lines": {}
     },
     {
       "callsign": "Vesper 7",
@@ -275,7 +154,6 @@
       "AWACS: Umbra Solis. If one of them makes a mistake, check where the other three are."
     ],
     "awacsRematch": [
-      "AWACS: The instructors again. Assume they've seen the film.",
       "AWACS: Vespers back up. They know the way you broke last time."
     ],
     "awacsGrudge": [
@@ -291,33 +169,7 @@
     "reinforcementArrival": [
       "AWACS: The 41st just joined in. Watch for them."
     ],
-    "intro": [
-      "Vesper flight. When we land, I want four different accounts of the same fight.",
-      "{target}, this is Vesper Twenty-Two. You made the syllabus.",
-      "Shadows, pick a pilot. By the time we turn I want to know what frightens them."
-    ],
     "introRematch": [
-      {
-        "text": "I used your last pass in a lecture. Half the room missed it.",
-        "conditions": {
-          "support": false
-        }
-      },
-      {
-        "text": "{target}, I owe a roomful of cadets an answer. Try that again.",
-        "conditions": {
-          "support": false
-        }
-      },
-      {
-        "text": "Last time you got away. My students applauded.",
-        "conditions": {
-          "lastOutcome": "escaped",
-          "support": false
-        },
-        "weight": 3,
-        "cooldown": 40
-      },
       {
         "text": "Friends, keep your course. Let them think you're alone.",
         "conditions": {
@@ -326,18 +178,6 @@
       }
     ],
     "introGrudge": [
-      {
-        "text": "I stopped the film just before we lost {fallen}. Every hand went up. Easy, from a chair.",
-        "conditions": {
-          "support": false
-        }
-      },
-      {
-        "text": "I had to teach {fallen}'s class on Monday. They knew your name.",
-        "conditions": {
-          "support": false
-        }
-      },
       {
         "text": "Friends, keep your course. Let them think you're alone.",
         "conditions": {
@@ -349,21 +189,12 @@
       "Friends, keep your course. Let them think you're alone.",
       "Friendly pilots, keep an eye on the one we let through."
     ],
-    "duel": [
-      "{rival}. Visiting instructors, then.",
-      "Save a copy of this for {rival}. They might want to compare notes."
-    ],
     "duelSupport": [
-      "{rival} have had the floor long enough.",
       "Let us take {rival}. Watch the trailing pair."
     ],
     "rivalWithdraw": [
       "They've broken it off. Sensible.",
       "They know when to leave."
-    ],
-    "rivalDefeated": [
-      "That's their last aircraft. I'd like their tape.",
-      "Save the other flight's radio calls."
     ],
     "defeated": [
       "AWACS: Umbra Solis is down. We just took out their instructors.",
@@ -386,7 +217,6 @@
       "Friends, we're handing this back to you. Good luck."
     ],
     "break": [
-      "Vespers, show them the opening.",
       "Pair off. Keep a Shadow out of sight."
     ],
     "split": [
@@ -422,7 +252,6 @@
     ],
     "evade": [
       "Clean. Mark the time.",
-      "Good shot. A little later next time.",
       "Past me."
     ],
     "snap": [
@@ -442,11 +271,9 @@
       "Intercepted."
     ],
     "splash": [
-      "One down. Save that pass.",
       "Confirmed. Mark it."
     ],
     "aceKill": [
-      "One of {rival} down. Save the approach.",
       "That was one of theirs. Good pilot."
     ],
     "memberDamaged": [
@@ -462,15 +289,12 @@
       "All wide. Keep that sequence."
     ],
     "playerDamaged": [
-      "Hit confirmed. Watch the recovery.",
-      "They're hurt. Leave them room to make a choice."
+      "Hit confirmed. Watch the recovery."
     ],
     "playerMultiKill": [
-      "That's two before I could call the first.",
-      "Check the times. Same pilot?"
+      "That's two before I could call the first."
     ],
     "playerGunsKill": [
-      "Guns. How long were they in there?",
       "That close. Who saw them get in?"
     ],
     "playerDisappeared": [
@@ -478,19 +302,13 @@
       "Lost the picture."
     ],
     "playerReacquired": [
-      "There. Pick up the tape.",
       "Contact again. Mark the gap."
     ],
     "playerEjected": [
       "Seat away. Give rescue the position.",
       "Pilot out. That's the end of it."
     ],
-    "extendedFight": [
-      "Five minutes. A whole class could have flown by now.",
-      "Command, ask the next class to wait outside."
-    ],
     "baseLost": [
-      "Our field's gone. Find the students an alternate.",
       "Get the training flights diverted."
     ],
     "carrierLost": [
@@ -541,7 +359,6 @@
       "Two voices. Keep talking."
     ],
     "lastMan": [
-      "One aircraft. I'll give my account now.",
       "Range, keep listening. I'm alone."
     ],
     "severalDown": [
@@ -551,25 +368,18 @@
       "Half gone. Pair up."
     ],
     "wingmanDown": [
-      "{callsign} is down. Did anyone see the hit?",
-      "Lost {callsign}. Save the last ten seconds."
-    ],
-    "winchester": [
-      "{self}, empty. Save the film.",
-      "Out of weapons. I'll see you at debrief."
+      "{callsign} is down. Did anyone see the hit?"
     ],
     "bingo": [
       "{self}, bingo. Heading back.",
       "That's my fuel. Calling it."
     ],
     "chatterIngress": [
-      "Somebody put the old range markers back. I liked them better crooked.",
       "For the record, this frequency is still being taped."
     ],
     "chatterFight": [
       "I'd like to see that from the other cockpit.",
-      "Watch where the nose goes after the first turn.",
-      "Save the commentary for the ground."
+      "Watch where the nose goes after the first turn."
     ],
     "chatterFightRematch": [
       {
@@ -610,263 +420,14 @@
     ],
     "chatterFightSupport": [
       "Friendly flights, keep a little height in hand."
+    ],
+    "intro": [
+      "Vesper flight, one target. Work in pairs. Seven, take the outside.",
+      "There's our contact. Watch how he turns before you commit."
     ]
   },
   "conversations": {
-    "chatterIngress": [
-      {
-        "id": "four_accounts",
-        "turns": [
-          {
-            "speaker": "Vesper 22",
-            "text": "First rule of debrief?"
-          },
-          {
-            "speaker": "Vesper 7",
-            "text": "Write it down before you talk to anyone.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 358",
-            "text": "Second rule. Sit next to somebody with good eyes.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "That's why I moved.",
-            "delay": 0.45
-          }
-        ],
-        "conditions": {
-          "alive": 4
-        },
-        "onCombatStarted": [
-          {
-            "speaker": "Vesper 22",
-            "text": "Pencils down. Look up."
-          }
-        ]
-      },
-      {
-        "id": "the_shadow",
-        "turns": [
-          {
-            "speaker": "Vesper 7",
-            "text": "First time I flew against you, I never saw your aeroplane."
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "You still called the break.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 7",
-            "text": "Your shadow went up the wall of the hangar.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "That's why I hired you.",
-            "delay": 0.9
-          }
-        ],
-        "onCombatStarted": [
-          {
-            "speaker": "Vesper 7",
-            "text": "I've got you this time."
-          }
-        ]
-      },
-      {
-        "id": "chalk",
-        "turns": [
-          {
-            "speaker": "Vesper 358",
-            "text": "Who put the red chalk back in my pocket?"
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "You left it on my desk.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 358",
-            "text": "I left it there because it was in two pieces.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "It's in three now.",
-            "delay": 0.45
-          }
-        ]
-      },
-      {
-        "id": "night_class",
-        "turns": [
-          {
-            "speaker": "Vesper 358",
-            "text": "Seven, are you still teaching the night class?"
-          },
-          {
-            "speaker": "Vesper 7",
-            "text": "Yes. Why?",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 358",
-            "text": "One of them waved at me in the street.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 7",
-            "text": "You can wave back, Radek.",
-            "delay": 0.45
-          }
-        ],
-        "onCombatStarted": [
-          {
-            "speaker": "Vesper 7",
-            "text": "Later. Stay with me."
-          }
-        ]
-      },
-      {
-        "id": "visitors",
-        "turns": [
-          {
-            "speaker": "Vesper 99",
-            "text": "The back row's full again."
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "Cadets?",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "Instructors.",
-            "delay": 0.45
-          }
-        ],
-        "conditions": {
-          "met": true,
-          "support": false
-        }
-      },
-      {
-        "id": "wrong_answer",
-        "turns": [
-          {
-            "speaker": "Vesper 22",
-            "text": "I showed them your last turn, {target}."
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "I asked where I'd gone wrong.",
-            "delay": 0.9
-          },
-          {
-            "speaker": "Vesper 358",
-            "text": "How many got it?",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "The lad who runs the projector.",
-            "delay": 0.45
-          }
-        ],
-        "conditions": {
-          "met": true,
-          "support": false
-        }
-      },
-      {
-        "id": "erasure",
-        "turns": [
-          {
-            "speaker": "Vesper 99",
-            "text": "I took {fallen} off the duty board."
-          },
-          {
-            "speaker": "Vesper 7",
-            "text": "Thank you.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "The letters are still there when the light hits it.",
-            "delay": 0.45
-          }
-        ],
-        "conditions": {
-          "grudge": true
-        }
-      },
-      {
-        "id": "guest_flight",
-        "turns": [
-          {
-            "speaker": "Vesper 7",
-            "text": "Our people are still in there."
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "Good. They'll see it from both sides.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 7",
-            "text": "I'd like them to see it from home.",
-            "delay": 0.45
-          }
-        ],
-        "conditions": {
-          "support": true
-        }
-      }
-    ],
     "chatterFight": [
-      {
-        "id": "two_clocks",
-        "turns": [
-          {
-            "speaker": "Vesper 99",
-            "text": "Mark. Did you see the roll start?"
-          },
-          {
-            "speaker": "Vesper 358",
-            "text": "After the shot.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "I have it before.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "Separate rooms for you two.",
-            "delay": 0.45
-          }
-        ],
-        "conditions": {
-          "alive": 4
-        },
-        "onSpeakerLost": [
-          {
-            "speaker": "BDF Command",
-            "text": "Vespers, lost a return. Confirm."
-          }
-        ],
-        "onLeadLost": [
-          {
-            "speaker": "BDF Command",
-            "text": "Twenty-Two is down. Who has the flight?"
-          }
-        ]
-      },
       {
         "id": "blind_spot",
         "turns": [
@@ -916,184 +477,6 @@
           "aliveMin": 3,
           "losses": 0
         }
-      },
-      {
-        "id": "correction",
-        "turns": [
-          {
-            "speaker": "Vesper 22",
-            "text": "I told you they'd turn out."
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "I wrote that down.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "Strike it.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "I'm leaving it in.",
-            "delay": 1.0
-          }
-        ],
-        "conditions": {
-          "lossesMin": 1
-        }
-      },
-      {
-        "id": "attendance",
-        "turns": [
-          {
-            "speaker": "Vesper 358",
-            "text": "I keep waiting for the correction."
-          },
-          {
-            "speaker": "Vesper 7",
-            "text": "So do I.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 358",
-            "text": "She'd have stopped us twice by now.",
-            "delay": 0.45
-          }
-        ],
-        "conditions": {
-          "leadLost": true
-        }
-      },
-      {
-        "id": "red_pencil",
-        "turns": [
-          {
-            "speaker": "Vesper 7",
-            "text": "Are you still taking notes?"
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "Only the times.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 7",
-            "text": "Why?",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "Rescue asks.",
-            "delay": 0.45
-          }
-        ],
-        "conditions": {
-          "lossesMin": 1
-        }
-      },
-      {
-        "id": "changing_sides",
-        "turns": [
-          {
-            "speaker": "Vesper 358",
-            "text": "You know what bothers me about {target}?"
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "Go on.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 358",
-            "text": "I'm starting to root for them.",
-            "delay": 0.45
-          }
-        ],
-        "conditions": {
-          "met": true,
-          "support": false,
-          "aliveMin": 3
-        }
-      },
-      {
-        "id": "the_board",
-        "turns": [
-          {
-            "speaker": "Vesper 22",
-            "text": "Nadia, I had a clean view. I didn't see it."
-          },
-          {
-            "speaker": "Vesper 7",
-            "text": "Then put that on the board.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "I will.",
-            "delay": 1.1
-          }
-        ],
-        "conditions": {
-          "alive": 2
-        }
-      },
-      {
-        "id": "the_chair",
-        "turns": [
-          {
-            "speaker": "Vesper 358",
-            "text": "What do we say to the class?"
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "What we saw.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 358",
-            "text": "I was looking the other way.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "Start there.",
-            "delay": 0.45
-          }
-        ],
-        "conditions": {
-          "alive": 2
-        }
-      }
-    ],
-    "extendedFight": [
-      {
-        "id": "overtime",
-        "turns": [
-          {
-            "speaker": "BDF Command",
-            "text": "Twenty-Two, the next flight is waiting."
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "Let them listen.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "BDF Command",
-            "text": "They have been.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "Then let them tell me what to do.",
-            "delay": 1.5
-          }
-        ],
-        "conditions": {
-          "aliveMin": 2
-        }
       }
     ],
     "firstLoss": [
@@ -1126,60 +509,7 @@
         ]
       }
     ],
-    "leadDown": [
-      {
-        "id": "a_minute",
-        "turns": [
-          {
-            "speaker": "BDF Command",
-            "text": "Ninety-Nine, I need your account of Twenty-Two."
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "I'm still flying it.",
-            "delay": 0.45
-          }
-        ],
-        "conditions": {
-          "alive": 3,
-          "lost": "Vesper 22"
-        }
-      }
-    ],
     "lastTwo": [
-      {
-        "id": "both_wrong",
-        "turns": [
-          {
-            "speaker": "Vesper 22",
-            "text": "I put us on the wrong side."
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "I agreed with you.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "They only need one signature.",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "They'll get two.",
-            "delay": 0.9
-          }
-        ],
-        "conditions": {
-          "alive": 2
-        },
-        "onSpeakerLost": [
-          {
-            "speaker": "BDF Command",
-            "text": "Vesper, only one of you left on my scope."
-          }
-        ]
-      },
       {
         "id": "the_mirror",
         "turns": [
@@ -1211,52 +541,6 @@
     ],
     "lastMan": [
       {
-        "id": "first_account",
-        "turns": [
-          {
-            "speaker": "BDF Command",
-            "text": "Twenty-Two. Can you give us the first account?"
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "I saw the opening.",
-            "delay": 1.3
-          },
-          {
-            "speaker": "Vesper 22",
-            "text": "I thought I'd made it.",
-            "delay": 1.6
-          }
-        ],
-        "conditions": {
-          "alive": 1,
-          "flying": "Vesper 22"
-        }
-      },
-      {
-        "id": "one_clock",
-        "turns": [
-          {
-            "speaker": "Vesper 99",
-            "text": "All four clocks agree."
-          },
-          {
-            "speaker": "BDF Command",
-            "text": "Ninety-Nine, say again?",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 99",
-            "text": "I was hoping one was wrong.",
-            "delay": 1.2
-          }
-        ],
-        "conditions": {
-          "alive": 1,
-          "flying": "Vesper 99"
-        }
-      },
-      {
         "id": "three_digits",
         "turns": [
           {
@@ -1282,29 +566,6 @@
         "conditions": {
           "alive": 1,
           "flying": "Vesper 358"
-        }
-      },
-      {
-        "id": "the_wall",
-        "turns": [
-          {
-            "speaker": "Vesper 7",
-            "text": "Range, would you send someone out to the hangar?"
-          },
-          {
-            "speaker": "BDF Command",
-            "text": "What are they looking for?",
-            "delay": 0.45
-          },
-          {
-            "speaker": "Vesper 7",
-            "text": "Shadows. I keep thinking I missed one.",
-            "delay": 1.4
-          }
-        ],
-        "conditions": {
-          "alive": 1,
-          "flying": "Vesper 7"
         }
       }
     ]

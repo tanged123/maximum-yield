@@ -1,6 +1,5 @@
 {
   "squadron": "Saint Elmo",
-  "title": "Fire on the Mast",
   "unit": "11th",
   "designation": "11th Directed Energy Trials Flight",
   "naming": "unit",
@@ -36,113 +35,115 @@
       "personality": "fanatical",
       "lines": {
         "intro": [
-          "Look for the light. Everyone does, in the end.",
-          "Lantern, Beacon, keep them busy. I need them to hold still.",
-          "Eleven years they told me it wouldn't work. Come and see."
+          "Lasers on. Idris, Yuna, one target.",
+          "We have him. Wait until you're close, the beam needs a second.",
+          "Good, a clear sky. Saint Elmo, begin."
         ],
         "introRematch": [
-          "You moved, last time. I've allowed for that."
+          "He's back. Did you change anything on my beam, Yuna?"
         ],
         "introGrudge": [
-          "A light went out because of you. I've turned mine up."
+          "This is the one. Full power."
         ],
         "introSupport": [
-          "Friends ahead. Stay out of the blue, darlings."
+          "Saint Elmo here. Please stay behind us when we fire."
         ],
         "break": [
-          "Go, my lights, go!",
-          "Spread out. I need a clear line."
+          "Elmo, break."
         ],
-        "split": [
+        "rejoin": [
+          "On me. Let them cool down."
+        ],
+        "salvo": [
+          "Everyone, hold your beams on him. Now."
+        ],
+        "dark": [
+          "Everything off. Glide."
+        ],
+        "duel": [
+          "Another squadron. Interesting. Watch your heat."
+        ],
+        "duelSupport": [
+          "I'll burn their leader. Cover me."
+        ],
+        "snap": [
+          "Firing.",
+          "Beam's on.",
+          "Fox three."
+        ],
+        "parthian": [
           {
-            "text": "Lantern, take the one behind. I'm busy.",
+            "text": "He's behind me and I can't turn the laser. Idris!",
             "conditions": {
               "flying": "Lantern"
             }
           }
         ],
-        "rejoin": [
-          "Come back to the light."
-        ],
-        "salvo": [
-          "Everything at once. Make him turn into me."
-        ],
-        "dark": [
-          "Lamps out. Let the night do some work."
-        ],
-        "duel": [
-          "Other aces! Oh, I hope they brought something new."
-        ],
-        "duelSupport": [
-          "Hold him there, whoever you are. One second is plenty."
-        ],
-        "snap": [
-          "A spark for you."
-        ],
-        "parthian": [
-          "Even going away, I shine."
-        ],
         "evade": [
-          "No, no, I'm not finished yet!",
-          "It bent round me. Did you see?"
+          "Defending.",
+          "Missile! Burning it.",
+          "Got through that."
         ],
         "overshoot": [
-          "You flew past the lighthouse, dear."
+          "He crossed right in front of me."
         ],
         "cover": [
           {
-            "text": "Idris, shut your eyes. This is bright.",
+            "text": "Idris, break, he's above you!",
             "conditions": {
               "flying": "Lantern"
             }
           },
           {
-            "text": "Yuna, down! I'm firing over you!",
+            "text": "Yuna, down, I'll take the missile.",
             "conditions": {
               "flying": "Beacon"
             }
           }
         ],
         "pincer": [
-          "Bring him across my nose. Slowly."
+          {
+            "text": "Hold him still for two seconds.",
+            "conditions": {
+              "flying": "Lantern"
+            }
+          }
         ],
         "intercept": [
-          "Caught it in the air. That's what she's for."
+          "Missile's burned. You're safe."
         ],
         "splash": [
-          "There. Didn't it look like a star?",
-          "It works. It works!"
+          "Splash one.",
+          "He's burning. He's going down."
         ],
         "memberDamaged": [
-          "Not the mirror. Tell me it wasn't the mirror."
+          "I'm hit. The laser still works."
         ],
         "memberSaved": [
-          "Bless you. She was still cooling."
+          "Oh, that was good. Thank you."
         ],
         "failedAttack": [
-          "The light doesn't miss. I miss. Again!"
+          "He won't stay in the beam."
         ],
         "playerDamaged": [
-          "See? He glows."
+          "I burned his wing.",
+          "He's hit. Keep the beam on him."
         ],
         "wingmanDown": [
-          "One of my lights is out.",
-          "They only had to give me a few seconds."
+          "Who? Who is it?",
+          "No. Answer me, please."
         ],
         "lastMan": [
-          "Then I'll burn everything she has left."
+          "Mast, I'm alone. The equipment's fine. They're gone."
         ],
         "winchester": [
-          "She's cold. There's nothing more in her tonight."
+          "No missiles. I still have the beam."
         ],
         "bingo": [
-          "She's thirsty. We go home, my girl."
+          "Elmo, low on fuel."
         ],
         "withdraw": [
-          "Not tonight. We'll come back brighter."
-        ],
-        "chatterFight": [
-          "Hear that hum? That's eleven years."
+          "Shut the lasers off. We're leaving."
         ]
       }
     },
@@ -156,95 +157,67 @@
       "personality": "protective",
       "lines": {
         "break": [
-          "Lantern's out. I'll take the near one."
+          "Lantern, breaking."
         ],
         "snap": [
-          "That's to keep you honest."
-        ],
-        "parthian": [
-          "Stay away from her."
+          "Lantern, fox three.",
+          "Firing."
         ],
         "evade": [
-          {
-            "text": "Clear. Marguerite, you all right?",
-            "conditions": {
-              "flying": "Elmo"
-            }
-          },
-          "They went for me. Good. That's the job."
-        ],
-        "overshoot": [
-          {
-            "text": "He's past me. Yuna, coming your way.",
-            "conditions": {
-              "flying": "Beacon"
-            }
-          }
+          "Lantern, defending.",
+          "I'm okay. Singed a bit."
         ],
         "cover": [
           {
-            "text": "Stay off her. She's charging.",
+            "text": "Marguerite, missile, left!",
             "conditions": {
               "flying": "Elmo"
             }
           },
           {
-            "text": "I'm on him, Yuna. Pull up and breathe.",
+            "text": "Yuna, get behind me!",
             "conditions": {
               "flying": "Beacon"
             }
           }
         ],
-        "pincer": [
-          "I'll push him. Gently, towards the light."
+        "intercept": [
+          "Got it. That one was for you."
         ],
         "splash": [
-          "Got him. She won't have to.",
-          {
-            "text": "One down. Sorry, Marguerite, I know you wanted him.",
-            "conditions": {
-              "flying": "Elmo"
-            }
-          }
+          "Lantern, splash one."
         ],
         "memberDamaged": [
-          "I'm hit. She doesn't need to know."
+          "I'm hit. I'm still with you."
         ],
         "memberSaved": [
-          "Thanks. I was running out of ideas."
+          "Thank you. I didn't see it."
         ],
         "failedAttack": [
-          "He won't take the bait. Smart lad."
+          "No good. He rolled out of it."
         ],
         "playerDamaged": [
-          "He's trailing. Easy now, don't let him near her."
+          "He's hit. There's smoke."
         ],
         "wingmanDown": [
-          {
-            "text": "I told her mother I'd bring her back.",
-            "conditions": {
-              "flying": "Elmo"
-            }
-          }
+          "Can anyone see a chute?",
+          "No. Come on, no."
         ],
         "leadDown": [
-          "The light's gone out. Elmo is down.",
-          "Marguerite! Get out of it! Get out!"
+          "Marguerite! Eject, eject!",
+          "Elmo's down."
         ],
         "newLead": [
-          "Lantern has the flight. What's left of it."
+          "Lantern has the lead. Stay close."
         ],
         "lastMan": [
-          "One small light left. Come and get it."
+          "Mast, Lantern. Both of them are down."
         ],
         "winchester": [
-          "Nothing left. I'll fly in front of her instead."
+          "Lantern's out of missiles."
         ],
         "bingo": [
-          "I'm on fumes. Don't let her stay out alone."
-        ],
-        "chatterFight": [
-          "She hums when she's aiming. The jet does too."
+          "Lantern, bingo."
         ]
       }
     },
@@ -258,75 +231,72 @@
       "personality": "professional",
       "lines": {
         "break": [
-          "Beacon, engaging. Beam corridor is north to south."
+          "Beacon, right."
         ],
         "snap": [
-          "Shot away."
-        ],
-        "parthian": [
-          "Shot away, aft."
+          "Beacon, fox three.",
+          "Beam on."
         ],
         "evade": [
-          "Defended. Resuming.",
-          "Missile spent. Corridor still clear."
-        ],
-        "overshoot": [
-          "Overshoot. He's crossing the corridor."
+          "Beacon, defending.",
+          "It missed. My beam's too hot, I need a minute."
         ],
         "cover": [
           {
-            "text": "Lantern, break left on three. Three.",
+            "text": "Idris, break right!",
             "conditions": {
               "flying": "Lantern"
             }
           },
           {
-            "text": "Elmo, hold your charge. I have him.",
+            "text": "Elmo, he's on you, turn it off and run!",
             "conditions": {
               "flying": "Elmo"
             }
           }
         ],
-        "pincer": [
-          "Boxing him in. Ten seconds."
+        "intercept": [
+          "Missile down."
         ],
         "splash": [
-          "Target destroyed. No beam required.",
-          "Splash. Saving the lady some power."
+          "Beacon, splash one."
         ],
         "memberDamaged": [
-          "Damage to the left wing. Within limits. My limits."
+          "Beacon's hit. I've lost the cooling."
         ],
         "memberSaved": [
-          "Noted with thanks. A lot of thanks."
+          {
+            "text": "Thanks, Idris.",
+            "conditions": {
+              "flying": "Lantern"
+            }
+          },
+          "Thank you!"
         ],
         "failedAttack": [
-          "Hit rate is embarrassing. Mine included."
+          "Too far for the beam."
         ],
         "playerDamaged": [
-          "Good hit. He's losing speed."
+          "Good burn. He's losing something."
         ],
         "wingmanDown": [
-          "One aircraft lost. Continuing the trial.",
-          "I had a checklist for this. It doesn't help."
+          "I've lost their signal.",
+          "Oh no."
         ],
         "leadDown": [
-          "Beam is offline. Elmo is... Elmo is offline."
+          "Elmo isn't answering."
         ],
         "newLead": [
-          "Beacon has control. Trial continues."
+          "Beacon has the lead."
         ],
         "lastMan": [
-          "Single aircraft, no beam. Continuing anyway."
+          "Mast, Beacon. I'm the only one left."
         ],
         "winchester": [
-          "Magazine empty. Test complete."
+          "Beacon, no missiles."
         ],
         "bingo": [
-          "Fuel at minimum. Leaving the range."
-        ],
-        "chatterFight": [
-          "Capacitor at eighty. Do not say hurry up."
+          "Beacon, bingo."
         ]
       }
     }
@@ -338,226 +308,180 @@
   },
   "lines": {
     "awacs": [
-      "AWACS: Saint Elmo is inbound. The big one carries a laser. Don't fly straight in front of it.",
-      "AWACS: Blue light in the clouds and there's no storm today. That's Saint Elmo. Keep turning.",
-      "AWACS: Three contacts. Two will chase you and one will wait. Worry about the one that waits."
+      "AWACS: Three contacts, and I'm reading a lot of heat from them. That's Saint Elmo. They carry lasers.",
+      "AWACS: Saint Elmo is here. You won't get a missile warning from a laser, so keep moving.",
+      "AWACS: Laser aircraft, three of them. Saint Elmo. Stay out of their line of sight."
     ],
     "awacsRematch": [
-      "AWACS: That blue light is back. Saint Elmo wants another look at you.",
-      "AWACS: Saint Elmo again. She'll have fixed whatever went wrong last time."
+      "AWACS: Saint Elmo again. Watch out for the lasers.",
+      "AWACS: The laser flight is back."
     ],
     "awacsGrudge": [
-      "AWACS: Saint Elmo is back with one light missing. They'll be pushing that laser hard."
+      "AWACS: Saint Elmo, two aircraft. One's missing."
     ],
     "allied": [
-      "Trials Control: Eleventh Trials Flight is up. Nobody cross the beam, please, we have had this talk.",
-      "Trials Control: Saint Elmo is charging. Clear the line ahead of her."
+      "Mast Control: Saint Elmo is on station, lasers ready.",
+      "Mast Control: The trials flight is airborne. Stay out of their beams."
     ],
     "alliedSupport": [
-      "Trials Control: Saint Elmo is coming to help. If you see blue, turn away from it."
+      "Mast Control: Saint Elmo is coming to help you. Keep clear of their noses."
     ],
     "defeated": [
-      "AWACS: Saint Elmo is down. The light over there is just wreckage.",
-      "AWACS: The blue light's out. All three of Saint Elmo are gone."
+      "AWACS: Saint Elmo is down. All three.",
+      "AWACS: That's the last laser aircraft. You can fly straight again."
     ],
     "defeatedSupport": [
-      "AWACS: We've lost Saint Elmo. It's dark up there now."
+      "AWACS: We've lost Saint Elmo."
     ]
   },
   "conversations": {
-    "chatterFight": [
+    "chatterIngress": [
       {
-        "id": "ten_seconds",
+        "id": "charge",
         "conditions": {
           "alive": 3,
-          "support": false
+          "support": false,
+          "grudge": false
         },
         "turns": [
           {
-            "speaker": "Elmo",
-            "text": "Lantern, ten more seconds."
+            "speaker": "Beacon",
+            "text": "Mine's running hot again."
           },
           {
-            "speaker": "Lantern",
-            "text": "You said that ten seconds ago.",
+            "speaker": "Elmo",
+            "text": "How hot?",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Beacon",
+            "text": "Hot enough that I'd land, normally.",
             "delay": 0.5
           },
           {
             "speaker": "Elmo",
-            "text": "These are different ones.",
+            "text": "Ten more minutes.",
             "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Elmo",
+            "text": "Lasers on!"
           }
         ]
       },
       {
-        "id": "charge",
+        "id": "manual",
         "conditions": {
           "aliveMin": 2,
           "support": false
         },
         "turns": [
           {
-            "speaker": "Beacon",
-            "text": "Charge?"
+            "speaker": "Lantern",
+            "text": "Did anyone write up the last flight?"
           },
           {
             "speaker": "Elmo",
-            "text": "Sixty.",
+            "text": "What did we learn?",
             "delay": 0.5
           },
           {
-            "speaker": "Beacon",
-            "text": "Charge?",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Elmo",
-            "text": "If you ask again it goes slower.",
-            "delay": 0.5
-          }
-        ]
-      }
-    ],
-    "chatterIngress": [
-      {
-        "id": "permit",
-        "conditions": {
-          "alive": 3,
-          "support": false,
-          "grudge": false
-        },
-        "turns": [
-          {
-            "speaker": "Beacon",
-            "text": "The safety office called again."
-          },
-          {
-            "speaker": "Elmo",
-            "text": "Tell them I'm flying.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Beacon",
-            "text": "I did. They asked where.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Elmo",
-            "text": "What did you say?",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Beacon",
-            "text": "Up.",
+            "speaker": "Lantern",
+            "text": "Don't fly in front of you.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
-            "speaker": "Elmo",
-            "text": "Forms later. Go!"
+            "speaker": "Lantern",
+            "text": "And don't do it today, either. Break!"
           }
         ]
       },
       {
         "id": "eyebrows",
         "conditions": {
-          "alive": 3,
-          "support": false,
-          "grudge": false
-        },
-        "turns": [
-          {
-            "speaker": "Lantern",
-            "text": "My eyebrows grew back."
-          },
-          {
-            "speaker": "Beacon",
-            "text": "Congratulations.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Elmo",
-            "text": "I said I was sorry, Idris.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Lantern",
-            "text": "You said it was a good reading.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Elmo",
-            "text": "It was a very good reading.",
-            "delay": 0.5
-          }
-        ],
-        "onCombatStarted": [
-          {
-            "speaker": "Lantern",
-            "text": "Mind the eyebrows!"
-          }
-        ]
-      },
-      {
-        "id": "name",
-        "conditions": {
-          "alive": 3,
+          "aliveMin": 2,
           "support": false
         },
         "turns": [
           {
-            "speaker": "Beacon",
-            "text": "Why Saint Elmo?"
-          },
-          {
             "speaker": "Elmo",
-            "text": "Sailors saw blue fire on the mast and knew the storm was nearly over.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Beacon",
-            "text": "Nearly?",
-            "delay": 0.5
+            "text": "He's staying above the clouds."
           },
           {
             "speaker": "Lantern",
-            "text": "That's the part I ask about too.",
+            "text": "Good for us.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Elmo",
+            "text": "Very good for us.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
             "speaker": "Elmo",
-            "text": "Here's the storm."
+            "text": "Firing!"
           }
         ]
       },
       {
-        "id": "grudge_lamp",
+        "id": "grudge_light",
         "conditions": {
           "grudge": true
         },
         "turns": [
           {
-            "speaker": "Lantern",
-            "text": "I left the hangar lamp on for them."
-          },
-          {
-            "speaker": "Beacon",
-            "text": "It's daylight.",
-            "delay": 0.5
+            "speaker": "Elmo",
+            "text": "Is that the aircraft?"
           },
           {
             "speaker": "Lantern",
-            "text": "I know.",
+            "text": "That's the one.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
             "speaker": "Elmo",
-            "text": "Let's give him a lamp of his own."
+            "text": "Stay out of my way."
+          }
+        ]
+      }
+    ],
+    "chatterFight": [
+      {
+        "id": "learning",
+        "conditions": {
+          "aliveMin": 2,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Lantern",
+            "text": "He's hiding in the cloud."
+          },
+          {
+            "speaker": "Elmo",
+            "text": "He has to come out.",
+            "delay": 0.5
+          }
+        ]
+      },
+      {
+        "id": "dim",
+        "conditions": {
+          "aliveMax": 1,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Elmo",
+            "text": "Idris? Yuna?"
           }
         ]
       }

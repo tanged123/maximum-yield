@@ -5,7 +5,7 @@
   "Path": "Terrain1"
  },
  "missionSettings": {
-  "description": "Head Start, part 4 of 4. A moonlit night over the Heartland. Archer hunts one target a night, and tonight it's you.\u000b\u000bTake off from North Boscali and fly to the clearing. Your wingmen are far away and you are alone. From there you have two quiet minutes: climb, run or hide in the valleys, but choose your ground.\u000b\u000bThen five of them come: Rowan Hale in the FR-88 Peregrine, with four FR-80 Huntsman. Bring Hale down, or last until Archer breaks off the hunt.\u000b\u000bIf you are shot down three times, the mission is lost. Archer keeps a peg on the wall for every coat. Going home for missiles is allowed. Shooting them down brings rank, and there is one ADF-01 at rank 7.",
+  "description": "Head Start, part 4 of 4. A moonlit night over the Heartland. Archer has the recordings of your last fights and is coming for you.\u000b\u000bTake off from North Boscali and fly to the clearing. Your wingmen are far away and you are alone. From there you have two minutes before Archer arrives. Use them to gain height or to get into the valleys.\u000b\u000bThen five of them come: Rowan Hale in the FR-88 Peregrine, with four FR-80 Huntsman. Bring Hale down, or last until Archer breaks off the hunt.\u000b\u000bIf you are shot down three times, the mission is lost. Going home for missiles is allowed. Shooting them down brings rank, and there is one ADF-01 at rank 7.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -686,14 +686,14 @@
   },
   {
    "Type": "CrashAircraft",
-   "UniqueName": "Coats",
+   "UniqueName": "Lives",
    "Faction": "Boscali",
    "DisplayName": "",
    "Hidden": true,
    "Outcomes": [
     "End hunt",
     "Say lost",
-    "Third coat"
+    "Last life"
    ],
    "livesPerPlayer": 1,
    "extraLives": 2,
@@ -702,7 +702,7 @@
   },
   {
    "Type": "WaitSeconds",
-   "UniqueName": "Peg",
+   "UniqueName": "Last moment",
    "Faction": "Primeva",
    "DisplayName": "",
    "Hidden": true,
@@ -780,7 +780,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
-   "Message": "Archer knows how you fly, and they know where you sleep. We won't wait for them on the ground.",
+   "Message": "Archer has your file and knows this base. We want you in the air before they get here.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -802,7 +802,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say head start",
-   "Message": "A voice on the open channel: you have two minutes. Use them.",
+   "Message": "Five contacts, two minutes out. It's Archer. Get some height.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -811,7 +811,7 @@
    "UniqueName": "Start head start",
    "objectivesToStart": [
     "Head start",
-    "Coats"
+    "Lives"
    ]
   },
   {
@@ -861,7 +861,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say help",
-   "Message": "Smoke in the north! It's the Lamplighters, and they're on your side!",
+   "Message": "Four contacts from the north. It's the Lamplighters, and they're with us!",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -884,15 +884,15 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say lost",
-   "Message": "That was the third time. Archer has your coat, and the peg to go with it.",
+   "Message": "That was our last jet. Archer has won tonight.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "StartObjective",
-   "UniqueName": "Third coat",
+   "UniqueName": "Last life",
    "objectivesToStart": [
-    "Peg"
+    "Last moment"
    ]
   },
   {
@@ -926,7 +926,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say won",
-   "Message": "Nobody has ever brought Archer's leader home on foot. Come back, pilot. The night is yours.",
+   "Message": "Archer is gone, and Rowan Hale was shot down. Come home.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -935,7 +935,7 @@
    "UniqueName": "End lives",
    "options": "Stop",
    "objectivesToStart": [
-    "Coats",
+    "Lives",
     "Help delay",
     "Aces left: Archer 3",
     "Allied aces: Lamplighters"
@@ -951,7 +951,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say broke off",
-   "Message": "They're turning away. Archer has broken off the hunt, and you're still flying. Come home.",
+   "Message": "They're turning away. Archer has broken off. Come home.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -959,7 +959,7 @@
    "Type": "EndGame",
    "UniqueName": "Boscali wins",
    "endType": "Victory",
-   "endDelay": 34.0
+   "endDelay": 28.0
   }
  ]
 }

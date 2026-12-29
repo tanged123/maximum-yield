@@ -61,8 +61,13 @@ internal static class AiPaint
         return Theme.Plain;
     }
 
-    /// <summary>Some liveries say in their name whose they are, but are offered to both sides.</summary>
-    internal static bool OtherSide(string name, string side) => (side == "Primeva" && Boscali.IsMatch(name)) || (side == "Boscali" && Primeva.IsMatch(name));
+    /// <summary>Folders of our own liveries that have Boscali's name painted on, though their title doesn't say so.</summary>
+    private static readonly HashSet<string> BoscaliFolders = new HashSet<string> { "MY_E9_Desert", "MY_E9_Sentry", "MY_P5_Coast", "MY_P5_Storm", "MY_YAL1_Night", "MY_YAL1_Storm" };
+
+    /// <summary>Some liveries show whose they are in their title or paint, but the game offers them to both sides.</summary>
+    /// <param name="folder">The livery's folder, or null if it isn't a file.</param>
+    internal static bool OtherSide(string title, string folder, string side) =>
+        (side == "Primeva" && (Boscali.IsMatch(title) || (folder != null && BoscaliFolders.Contains(folder)))) || (side == "Boscali" && Primeva.IsMatch(title));
 
     /// <summary>
     /// Picks one of an aircraft's liveries. Without any that suits the land, a military one for elsewhere is still better than a

@@ -122,11 +122,11 @@ def build():
     story.say("Say sunk", "Mogami: Resolute is going down! All aircraft, break off.")
     story.end("Primeva wins", 14)
     story.wait("Brief 1", 4, ["Say brief 1"])
-    story.say("Say brief 1", "Resolute: they are unpacking anti-ship missiles at Storvidda, on the ice, and we are in range.")
+    story.say("Say brief 1", "Resolute: Primeva has anti-ship missiles at Storvidda, up on the ice, and we're inside their range.")
     story.wait("Brief 2", 18, ["Say brief 2"])
-    story.say("Say brief 2", "Resolute: three missile sites watch the plateau. Below 300 metres in the fjord, none can see you.")
+    story.say("Say brief 2", "Resolute: three missile sites watch the plateau. They can't see into the fjord below 300 metres.")
     story.wait("Brief 3", 34, ["Say brief 3"])
-    story.say("Say brief 3", "Resolute: the mouth of the fjord is due north of the ship. Go in alone and go in low.")
+    story.say("Say brief 3", "Resolute: the fjord entrance is due north of the ship. You're going in alone.")
 
     # The way in. A hidden trigger is wide. The marker's own ring stays small, because the game draws it on the HUD.
     def leg(name, title, position, size, done):
@@ -135,42 +135,42 @@ def build():
         story.stop(f"End {name}", name)
 
     leg("Mouth", "FJORD", MOUTH, 4000, ["Say mouth", "Start clock", "Start bend"])
-    story.say("Say mouth", "Resolute: you are in. Thirty-five minutes. Stay below the walls and follow the water.")
+    story.say("Say mouth", "Resolute: you're at the entrance. We think you have thirty-five minutes. Stay low.")
     story.start("Start clock", "Warning", "Missiles ready")
     story.start("Start bend", "Bend", "Bend trigger")
     leg("Bend", "BEND", BEND, 2500, ["Say bend", "Start head"])
-    story.say("Say bend", "Saber 2: that's the bend. There's a corvette on the water behind it. Hard right, and keep low.")
+    story.say("Say bend", "Saber 2: that's the bend. Hard right. There's a corvette on the other side.")
     story.start("Start head", "Head", "Head trigger")
     leg("Head", "CLIMB HERE", HEAD, 2500, ["Say head"])
-    story.say("Say head", "Resolute: that is the head of the fjord. Climb! Storvidda is eight kilometres west of you.")
+    story.say("Say head", "Resolute: that's the end of the fjord. Climb! Storvidda is eight kilometres west of you.")
 
     # The clock belongs to Primeva, so when it runs out, Primeva wins.
     story.wait("Warning", WARNING, ["Say warning"])
-    story.say("Say warning", "Resolute: the first launcher is upright. Ten minutes, no more.")
+    story.say("Say warning", "Resolute: the first launcher is up. Call it ten minutes.")
     story.wait("Missiles ready", TIME_LIMIT, ["Say launch", "Primeva wins"], side=PRIMEVA)
-    story.say("Say launch", "Resolute: launch at Storvidda. Many. All hands, brace.")
+    story.say("Say launch", "Resolute: missiles! Launch at Storvidda! All hands, brace!")
 
     # Storvidda.
     story.kill("Storvidda", "STORVIDDA", [name for name, *_ in TARGETS],
                ["End way in", "Say struck", "Spawn Daggers", "Spawn Sabers", "Start home"], share=ENOUGH)
     story.stop("End way in", "Mouth", "Mouth trigger", "Bend", "Bend trigger", "Head", "Head trigger", "Warning",
                "Missiles ready")
-    story.say("Say struck", "Resolute: Storvidda is burning! Now get back to the sea. Saber flight is coming to meet you.")
+    story.say("Say struck", "Resolute: good hits, Storvidda is burning! Head back to the sea. Saber flight is coming out to meet you.")
     story.fly("Spawn Daggers", BOSCALI, DAGGERS)
     story.fly("Spawn Sabers", BOSCALI, WINGMEN)
     story.start("Start home", "Hunters delay", "Home", "Home trigger")
     story.wait("Hunters delay", 20, ["Spawn hunters", "Say hunters", "Fight hunters"])
     hunters = story.fly("Spawn hunters", PRIMEVA, HUNTERS)
-    story.say("Say hunters", "Saber 2: four fighters from Midtisen, two of them Su-57s. They want to cut you off.")
+    story.say("Say hunters", "Saber 2: four fighters from Midtisen, two of them Su-57s. They're heading to cut you off.")
     story.start("Fight hunters", "Hunters")
     story.kill("Hunters", "FIGHTERS", hunters, ["Say hunters down"])
-    story.say("Say hunters down", "Saber 3: that's all four! Nobody's behind you.")
+    story.say("Say hunters down", "Saber 3: that's all four down. You're clear behind.")
 
     # Home is the open sea. You needn't land, and needn't have shot anybody down.
     story.reach("Home", "OPEN SEA", HOME, 1500, [])
     story.reach("Home trigger", "", HOME, 6000, ["End all", "Say won", "Boscali wins"], hidden=True)
     story.stop("End all", "Home", "Hunters delay", "Hunters", "Sink Resolute")
-    story.say("Say won", "Resolute: I can see you from the bridge. Well flown. Come aboard.")
+    story.say("Say won", "Resolute: we have you in sight. Deck's clear, come on in. Good work.")
     story.end("Boscali wins", 22)
 
     view = {"Position": vec(38000, 120, -33600), "Rotation": parts.heading(330)}

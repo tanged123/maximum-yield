@@ -5,7 +5,8 @@ Every emblem in `../squadrons` except Archer's is a sewn patch made in three ste
 1. **Drawing:** an image model draws the subject flat, on a plain ground. `prompts.txt` has a line per squadron: name, subject,
    colours, ground. The rest of the request is the same for all, see below.
 2. **Thread:** `sew.py` keeps only the squadron's few thread colours, drops small detail, smooths the edges and fills each shape with stitches.
-3. **Patch:** `patch.py` adds shape, border, ribbon, name and motto.
+3. **Patch:** `patch.py` adds shape, border, ribbon and name, and a `motto` where the squadron has one. The others have a small `sign` there: `star`,
+   `bars`, `dots`, `crescent`, `chevron` or `diamond`.
 
 ```
 python3 sew.py drawing.png pale-riders sewn.png

@@ -1,0 +1,3410 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Terrain_naval"
+ },
+ "missionSettings": {
+  "description": "A scenario for Theater Command: open the command view and lead the whole army.\u000b\u000bFeldspar City is cut off. Its airport is all you have, Primeva holds Broken Atoll far in the west, and help is an hour away.\u000b\u000bThey will land three times, each time on another shore and with more vehicles than before. The radio tells you when the landing craft are on their way. You have about eight minutes then: what you sink never comes ashore. In between, their commander does what it likes, mostly by air.\u000b\u000bHold the city for sixty minutes and you win. You lose if the airport falls. If you are strong enough to take Broken Atoll yourself, the war is over at once.\u000b\u000bOne player or co-op. You can fly yourself whenever you like.",
+  "allowEventContent": false,
+  "Tags": [
+   {
+    "Tag": "Theater Command",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Home City Airport",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Home SW Airbase",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC AI Commanders 1",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Enemy Difficulty 0",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC AI Head Start 100%",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Builders 2",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   }
+  ],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 0,
+  "rankMultiplier": 1.0,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 500.0,
+  "strategicEscalationThreshold": 1200.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": 2206.0,
+     "y": 1000.0,
+     "z": 4153.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.573576,
+     "z": 0.0,
+     "w": -0.819152
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 5.0,
+  "timeFactor": 1.0,
+  "weatherIntensity": 0.3,
+  "cloudAltitude": 1900.0,
+  "windSpeed": 5.0,
+  "windTurbulence": 0.0,
+  "windHeading": 60.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [],
+ "vehicles": [
+  {
+   "type": "MBT",
+   "faction": "Boscali",
+   "UniqueName": "City guard 1",
+   "globalPosition": {
+    "x": 2256.0,
+    "y": 9.8,
+    "z": 3923.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "MBT",
+   "faction": "Boscali",
+   "UniqueName": "City guard 2",
+   "globalPosition": {
+    "x": 2256.0,
+    "y": 9.8,
+    "z": 3911.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "City guard 3",
+   "globalPosition": {
+    "x": 2336.0,
+    "y": 9.700000000000001,
+    "z": 3843.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "City guard 4",
+   "globalPosition": {
+    "x": 2336.0,
+    "y": 9.700000000000001,
+    "z": 3831.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_APC",
+   "faction": "Boscali",
+   "UniqueName": "City guard 5",
+   "globalPosition": {
+    "x": 2216.0,
+    "y": 9.700000000000001,
+    "z": 3803.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_SAM",
+   "faction": "Boscali",
+   "UniqueName": "City guard 6",
+   "globalPosition": {
+    "x": 2216.0,
+    "y": 9.9,
+    "z": 3791.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_SAM",
+   "faction": "Boscali",
+   "UniqueName": "City guard 7",
+   "globalPosition": {
+    "x": 2096.0,
+    "y": 9.9,
+    "z": 3843.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-M",
+   "faction": "Boscali",
+   "UniqueName": "City guard 8",
+   "globalPosition": {
+    "x": 2496.0,
+    "y": 9.200000000000001,
+    "z": 3963.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column West 1",
+   "globalPosition": {
+    "x": -3055.6,
+    "y": 7.8,
+    "z": 3364.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.909961,
+    "z": 0.0,
+    "w": 0.414693
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column West 2",
+   "globalPosition": {
+    "x": -3072.8,
+    "y": 8.0,
+    "z": 3378.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.898794,
+    "z": 0.0,
+    "w": 0.438371
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column West 3",
+   "globalPosition": {
+    "x": -3090.1,
+    "y": 8.2,
+    "z": 3392.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.898794,
+    "z": 0.0,
+    "w": 0.438371
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column West 4",
+   "globalPosition": {
+    "x": -3107.3,
+    "y": 8.299999999999999,
+    "z": 3405.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.898794,
+    "z": 0.0,
+    "w": 0.438371
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column West 5",
+   "globalPosition": {
+    "x": -3124.6,
+    "y": 8.4,
+    "z": 3419.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.898794,
+    "z": 0.0,
+    "w": 0.438371
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column West 6",
+   "globalPosition": {
+    "x": -3141.9,
+    "y": 8.799999999999999,
+    "z": 3433.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.898794,
+    "z": 0.0,
+    "w": 0.438371
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column North 1",
+   "globalPosition": {
+    "x": -4774.9,
+    "y": 6.0,
+    "z": 4763.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column North 2",
+   "globalPosition": {
+    "x": -4796.0,
+    "y": 5.9,
+    "z": 4769.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column North 3",
+   "globalPosition": {
+    "x": -4817.0,
+    "y": 5.7,
+    "z": 4776.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column North 4",
+   "globalPosition": {
+    "x": -4838.1,
+    "y": 5.6000000000000005,
+    "z": 4782.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column North 5",
+   "globalPosition": {
+    "x": -4859.1,
+    "y": 5.6000000000000005,
+    "z": 4789.2
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column North 6",
+   "globalPosition": {
+    "x": -4880.2,
+    "y": 5.7,
+    "z": 4795.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column North 7",
+   "globalPosition": {
+    "x": -4901.2,
+    "y": 5.8,
+    "z": 4802.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column North 8",
+   "globalPosition": {
+    "x": -4922.3,
+    "y": 5.7,
+    "z": 4808.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "SPAAG1",
+   "faction": "Primeva",
+   "UniqueName": "Column North 9",
+   "globalPosition": {
+    "x": -4943.3,
+    "y": 5.5,
+    "z": 4814.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Truck2-M",
+   "faction": "Primeva",
+   "UniqueName": "Column North 10",
+   "globalPosition": {
+    "x": -4964.4,
+    "y": 5.5,
+    "z": 4821.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last west 1",
+   "globalPosition": {
+    "x": -1774.0,
+    "y": 11.1,
+    "z": 2269.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.5373,
+    "z": 0.0,
+    "w": 0.843391
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last west 2",
+   "globalPosition": {
+    "x": -1793.2,
+    "y": 11.1,
+    "z": 2259.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.522499,
+    "z": 0.0,
+    "w": 0.85264
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last west 3",
+   "globalPosition": {
+    "x": -1813.6,
+    "y": 11.1,
+    "z": 2250.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.522499,
+    "z": 0.0,
+    "w": 0.85264
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Last west 4",
+   "globalPosition": {
+    "x": -1834.1,
+    "y": 11.1,
+    "z": 2242.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.522499,
+    "z": 0.0,
+    "w": 0.85264
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Last west 5",
+   "globalPosition": {
+    "x": -1855.8,
+    "y": 11.1,
+    "z": 2244.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.636078,
+    "z": 0.0,
+    "w": 0.771625
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column Last west 6",
+   "globalPosition": {
+    "x": -1876.6,
+    "y": 11.1,
+    "z": 2250.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column Last west 7",
+   "globalPosition": {
+    "x": -1896.6,
+    "y": 11.1,
+    "z": 2259.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.803857,
+    "z": 0.0,
+    "w": 0.594823
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "SPAAG1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last west 8",
+   "globalPosition": {
+    "x": -1913.9,
+    "y": 11.200000000000001,
+    "z": 2273.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.882948,
+    "z": 0.0,
+    "w": 0.469472
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last east 1",
+   "globalPosition": {
+    "x": 3813.6,
+    "y": 9.799999999999999,
+    "z": 3473.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": -0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last east 2",
+   "globalPosition": {
+    "x": 3832.6,
+    "y": 9.799999999999999,
+    "z": 3484.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": -0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last east 3",
+   "globalPosition": {
+    "x": 3851.6,
+    "y": 9.799999999999999,
+    "z": 3495.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": -0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Last east 4",
+   "globalPosition": {
+    "x": 3870.6,
+    "y": 9.799999999999999,
+    "z": 3506.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": -0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Last east 5",
+   "globalPosition": {
+    "x": 3889.6,
+    "y": 9.799999999999999,
+    "z": 3517.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": -0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column Last east 6",
+   "globalPosition": {
+    "x": 3908.6,
+    "y": 9.799999999999999,
+    "z": 3528.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": -0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 2206.0,
+      "y": 8.08,
+      "z": 4153.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  }
+ ],
+ "ships": [
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column West craft 1",
+   "globalPosition": {
+    "x": -14000.0,
+    "y": 5.0,
+    "z": 14000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.913545,
+    "z": 0.0,
+    "w": 0.406737
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": -2076.0,
+      "y": 0.0,
+      "z": 3351.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column West craft 2",
+   "globalPosition": {
+    "x": -14600.0,
+    "y": 5.0,
+    "z": 13500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.913545,
+    "z": 0.0,
+    "w": 0.406737
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": -2076.0,
+      "y": 0.0,
+      "z": 3351.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column North craft 1",
+   "globalPosition": {
+    "x": -6000.0,
+    "y": 5.0,
+    "z": 22000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.999391,
+    "z": 0.0,
+    "w": 0.034899
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": -4897.0,
+      "y": 0.0,
+      "z": 6448.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column North craft 2",
+   "globalPosition": {
+    "x": -6500.0,
+    "y": 5.0,
+    "z": 22600.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.999391,
+    "z": 0.0,
+    "w": 0.034899
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": -4897.0,
+      "y": 0.0,
+      "z": 6448.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column North craft 3",
+   "globalPosition": {
+    "x": -5300.0,
+    "y": 5.0,
+    "z": 22500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.999391,
+    "z": 0.0,
+    "w": 0.034899
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": -4897.0,
+      "y": 0.0,
+      "z": 6448.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last craft west 1",
+   "globalPosition": {
+    "x": -14000.0,
+    "y": 5.0,
+    "z": 14000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.913545,
+    "z": 0.0,
+    "w": 0.406737
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": -2076.0,
+      "y": 0.0,
+      "z": 3351.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last craft west 2",
+   "globalPosition": {
+    "x": -14600.0,
+    "y": 5.0,
+    "z": 13500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.913545,
+    "z": 0.0,
+    "w": 0.406737
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": -2076.0,
+      "y": 0.0,
+      "z": 3351.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last craft west 3",
+   "globalPosition": {
+    "x": -13500.0,
+    "y": 5.0,
+    "z": 14700.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.913545,
+    "z": 0.0,
+    "w": 0.406737
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": -2076.0,
+      "y": 0.0,
+      "z": 3351.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last craft east 1",
+   "globalPosition": {
+    "x": 16000.0,
+    "y": 5.0,
+    "z": 14000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.909961,
+    "z": 0.0,
+    "w": -0.414693
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 4439.0,
+      "y": 0.0,
+      "z": 3898.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "LandingCraft1",
+   "faction": "Primeva",
+   "UniqueName": "Column Last craft east 2",
+   "globalPosition": {
+    "x": 16500.0,
+    "y": 5.0,
+    "z": 14600.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.909961,
+    "z": 0.0,
+    "w": -0.414693
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 4439.0,
+      "y": 0.0,
+      "z": 3898.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Destroyer1",
+   "faction": "Boscali",
+   "UniqueName": "Relief 1",
+   "globalPosition": {
+    "x": 24000.0,
+    "y": 7.3,
+    "z": 18000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.891007,
+    "z": 0.0,
+    "w": -0.45399
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 6000.0,
+      "y": 0.0,
+      "z": 5000.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Frigate1",
+   "faction": "Boscali",
+   "UniqueName": "Relief 2",
+   "globalPosition": {
+    "x": 24800.0,
+    "y": 6.3,
+    "z": 18700.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.891007,
+    "z": 0.0,
+    "w": -0.45399
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 6000.0,
+      "y": 0.0,
+      "z": 5000.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "AssaultCarrier1",
+   "faction": "Boscali",
+   "UniqueName": "Relief 3",
+   "globalPosition": {
+    "x": 25400.0,
+    "y": 5.8,
+    "z": 19300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.891007,
+    "z": 0.0,
+    "w": -0.45399
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 6000.0,
+      "y": 0.0,
+      "z": 5000.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "type": "VehicleDepot1",
+   "faction": "Boscali",
+   "UniqueName": "Boscali VehicleDepot1 1",
+   "globalPosition": {
+    "x": 3453.0,
+    "y": 8.4,
+    "z": 4438.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.5,
+    "z": 0.0,
+    "w": 0.866025
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "VehicleDepot1",
+   "faction": "Boscali",
+   "UniqueName": "Boscali VehicleDepot1 2",
+   "globalPosition": {
+    "x": 2008.2,
+    "y": 8.4,
+    "z": 3664.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.798636,
+    "z": 0.0,
+    "w": 0.601815
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_23mm",
+   "faction": "Boscali",
+   "UniqueName": "Boscali Emplacement1_23mm 3",
+   "globalPosition": {
+    "x": 3614.0,
+    "y": 8.9,
+    "z": 3455.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.970296,
+    "z": 0.0,
+    "w": 0.241922
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_23mm",
+   "faction": "Boscali",
+   "UniqueName": "Boscali Emplacement1_23mm 4",
+   "globalPosition": {
+    "x": 818.4,
+    "y": 6.8,
+    "z": 4679.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.566406,
+    "z": 0.0,
+    "w": -0.824126
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_MANPADS",
+   "faction": "Boscali",
+   "UniqueName": "Boscali Emplacement1_MANPADS 5",
+   "globalPosition": {
+    "x": 873.4,
+    "y": 6.7,
+    "z": 4524.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.594823,
+    "z": 0.0,
+    "w": -0.803857
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_MANPADS",
+   "faction": "Boscali",
+   "UniqueName": "Boscali Emplacement1_MANPADS 6",
+   "globalPosition": {
+    "x": 3794.1,
+    "y": 7.6,
+    "z": 4903.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.594823,
+    "z": 0.0,
+    "w": 0.803857
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "VehicleDepot1",
+   "faction": "Primeva",
+   "UniqueName": "Primeva VehicleDepot1 1",
+   "globalPosition": {
+    "x": -74792.2,
+    "y": 10.1,
+    "z": -29796.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.681998,
+    "z": 0.0,
+    "w": 0.731354
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "VehicleDepot1",
+   "faction": "Primeva",
+   "UniqueName": "Primeva VehicleDepot1 2",
+   "globalPosition": {
+    "x": -75375.9,
+    "y": 10.0,
+    "z": -29113.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.104528,
+    "z": 0.0,
+    "w": -0.994522
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "storageTank",
+   "faction": "Boscali",
+   "UniqueName": "GC Gas Export Terminal 1",
+   "globalPosition": {
+    "x": 2616.0,
+    "y": 10.3,
+    "z": 4003.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "storageTank",
+   "faction": "Boscali",
+   "UniqueName": "GC Gas Export Terminal 2",
+   "globalPosition": {
+    "x": 2536.0,
+    "y": 10.3,
+    "z": 4083.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "storageTank",
+   "faction": "Primeva",
+   "UniqueName": "GC Gas Export Terminal 3",
+   "globalPosition": {
+    "x": -75477.0,
+    "y": 12.0,
+    "z": -30040.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "storageTank",
+   "faction": "Primeva",
+   "UniqueName": "GC Gas Export Terminal 4",
+   "globalPosition": {
+    "x": -75281.4,
+    "y": 12.0,
+    "z": -30044.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  }
+ ],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": false,
+   "supplies": [],
+   "startingBalance": 650.0,
+   "playerJoinAllowance": 20.0,
+   "playerTaxRate": 0.2,
+   "regularIncome": 3.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 2,
+   "ignoreCargoSupply": false,
+   "restrictions": {
+    "aircraft": [
+     "UFO"
+    ],
+    "weapons": [
+     "AIR-2_Genie_single"
+    ]
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 2206.0,
+      "y": 1000.0,
+      "z": 4153.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.573576,
+      "z": 0.0,
+      "w": -0.819152
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": false,
+   "supplies": [],
+   "startingBalance": 650.0,
+   "playerJoinAllowance": 20.0,
+   "playerTaxRate": 0.2,
+   "regularIncome": 3.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 2,
+   "ignoreCargoSupply": false,
+   "restrictions": {
+    "aircraft": [
+     "UFO"
+    ],
+    "weapons": [
+     "AIR-2_Genie_single"
+    ]
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": -74591.8,
+      "y": 1000.0,
+      "z": -28639.36
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.573576,
+      "z": 0.0,
+      "w": 0.819152
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "City Airport",
+   "DisplayName": "Feldspar International Airport",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2100.0,
+   "Center": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "SelectionPosition": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "SE Airbase",
+   "DisplayName": "Ashwood Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2600.0,
+   "Center": {
+    "x": 74648.0,
+    "y": 0.0,
+    "z": -28520.0
+   },
+   "SelectionPosition": {
+    "x": 73798.7,
+    "y": 13.29,
+    "z": -30105.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "NW Airbase",
+   "DisplayName": "Harmony Sands Airstrip",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2283.0,
+   "Center": {
+    "x": -75861.84,
+    "y": 13.6,
+    "z": 33605.49
+   },
+   "SelectionPosition": {
+    "x": -76375.84,
+    "y": 10.97,
+    "z": 33652.69
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "Island7 Airstrip",
+   "DisplayName": "Bifurca Airport",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 713.0,
+   "Center": {
+    "x": -37929.88,
+    "y": 14.6,
+    "z": 11240.94
+   },
+   "SelectionPosition": {
+    "x": -38201.08,
+    "y": 14.6,
+    "z": 11257.04
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island9 Airstrip",
+   "DisplayName": "Hogshead Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1100.0,
+   "Center": {
+    "x": -13454.6,
+    "y": 11.0,
+    "z": 30503.2
+   },
+   "SelectionPosition": {
+    "x": -13327.36,
+    "y": 11.04,
+    "z": 31289.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island14 Airstrip",
+   "DisplayName": "Ashwood Auxiliary Airstrip",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1032.0,
+   "Center": {
+    "x": 55365.0,
+    "y": 10.0,
+    "z": -27038.0
+   },
+   "SelectionPosition": {
+    "x": 55121.8,
+    "y": 9.84,
+    "z": -27373.5
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "SW Airbase",
+   "DisplayName": "Broken Atoll Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1394.0,
+   "Center": {
+    "x": -74591.8,
+    "y": 12.5,
+    "z": -28639.36
+   },
+   "SelectionPosition": {
+    "x": -75528.51,
+    "y": 9.38,
+    "z": -28557.09
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NE Airbase",
+   "DisplayName": "Cliffline Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1592.0,
+   "Center": {
+    "x": 69687.6,
+    "y": 11.58,
+    "z": 26056.8
+   },
+   "SelectionPosition": {
+    "x": 70792.99,
+    "y": 7.73,
+    "z": 26749.83
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island5 Airstrip",
+   "DisplayName": "Opal Airport",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 879.0,
+   "Center": {
+    "x": 42140.1,
+    "y": 9.64,
+    "z": -213.2
+   },
+   "SelectionPosition": {
+    "x": 42324.8,
+    "y": 6.65,
+    "z": 95.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1"
+   ],
+   "seconds": 6.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 30.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "West sets off",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn West",
+    "Watch West"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "West call",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say West"
+   ],
+   "seconds": 60.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "West sunk",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Drop West",
+    "Say West sunk"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column West craft 1",
+    "Column West craft 2"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "West ashore",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Land West",
+    "Landed West",
+    "Say West ashore",
+    "Fight West"
+   ],
+   "seconds": 540.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "West beaten",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say West beaten"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column West 1",
+    "Column West 2",
+    "Column West 3",
+    "Column West 4",
+    "Column West 5",
+    "Column West 6"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "North sets off",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn North",
+    "Watch North"
+   ],
+   "seconds": 780.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "North call",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say North"
+   ],
+   "seconds": 840.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "North sunk",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Drop North",
+    "Say North sunk"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column North craft 1",
+    "Column North craft 2",
+    "Column North craft 3"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "North ashore",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Land North",
+    "Landed North",
+    "Say North ashore",
+    "Fight North"
+   ],
+   "seconds": 540.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "North beaten",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say North beaten"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column North 1",
+    "Column North 2",
+    "Column North 3",
+    "Column North 4",
+    "Column North 5",
+    "Column North 6",
+    "Column North 7",
+    "Column North 8",
+    "Column North 9",
+    "Column North 10"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Last sets off",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn Last",
+    "Watch Last"
+   ],
+   "seconds": 1740.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Last call",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Last"
+   ],
+   "seconds": 1800.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Last sunk",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Drop Last",
+    "Say Last sunk"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column Last craft west 1",
+    "Column Last craft west 2",
+    "Column Last craft west 3",
+    "Column Last craft east 1",
+    "Column Last craft east 2"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Last ashore",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Land Last",
+    "Landed Last",
+    "Say Last ashore",
+    "Fight Last"
+   ],
+   "seconds": 540.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Last beaten",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Last beaten"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column Last west 1",
+    "Column Last west 2",
+    "Column Last west 3",
+    "Column Last west 4",
+    "Column Last west 5",
+    "Column Last west 6",
+    "Column Last west 7",
+    "Column Last west 8",
+    "Column Last east 1",
+    "Column Last east 2",
+    "Column Last east 3",
+    "Column Last east 4",
+    "Column Last east 5",
+    "Column Last east 6"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Relief in sight",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn relief",
+    "Say relief"
+   ],
+   "seconds": 3000.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Within 60",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE CITY: HELP ARRIVES WITHIN 60 MINUTES",
+   "Hidden": false,
+   "Outcomes": [
+    "Say 30",
+    "Next 30"
+   ],
+   "seconds": 1800.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Within 30",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE CITY: HELP ARRIVES WITHIN 30 MINUTES",
+   "Hidden": false,
+   "Outcomes": [
+    "Say 15",
+    "Next 15"
+   ],
+   "seconds": 900.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Within 15",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE CITY: HELP ARRIVES WITHIN 15 MINUTES",
+   "Hidden": false,
+   "Outcomes": [
+    "Say 5",
+    "Next 5"
+   ],
+   "seconds": 600.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Within 5",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE CITY: HELP ARRIVES WITHIN 5 MINUTES",
+   "Hidden": false,
+   "Outcomes": [
+    "Say 1",
+    "Next 1"
+   ],
+   "seconds": 240.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Within 1",
+   "Faction": "Boscali",
+   "DisplayName": "HOLD THE CITY: HELP ARRIVES WITHIN 1 MINUTE",
+   "Hidden": false,
+   "Outcomes": [],
+   "seconds": 60.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Help",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End siege",
+    "Say help",
+    "Boscali wins"
+   ],
+   "seconds": 3600.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Atoll",
+   "Faction": "Boscali",
+   "DisplayName": "OR TAKE BROKEN ATOLL",
+   "Hidden": false,
+   "Outcomes": [
+    "End clock",
+    "Say Atoll",
+    "Boscali wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "SW Airbase"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "City",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End clock",
+    "Say City",
+    "Primeva wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "City Airport"
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "Command: relief is an hour out, Feldspar. Hold the city until then.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Command: depots and guns first. Research if you can spare the money.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn West",
+   "UnitsToSpawn": [
+    "Column West craft 1",
+    "Column West craft 2"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Watch West",
+   "objectivesToStart": [
+    "West sunk",
+    "West ashore"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say West",
+   "Message": "Command: two landing craft from the north-west, eight minutes from the west shore.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop West",
+   "options": "Stop",
+   "objectivesToStart": [
+    "West ashore",
+    "West call"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say West sunk",
+   "Message": "Command: the first landing is sunk. They will come back with more.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Land West",
+   "UnitsToSpawn": [
+    "Column West 1",
+    "Column West 2",
+    "Column West 3",
+    "Column West 4",
+    "Column West 5",
+    "Column West 6"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Landed West",
+   "options": "Stop",
+   "objectivesToStart": [
+    "West sunk"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say West ashore",
+   "Message": "Command: they are ashore in the west, six vehicles. Meet them outside the city!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight West",
+   "objectivesToStart": [
+    "West beaten"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say West beaten",
+   "Message": "Command: the first landing is beaten.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn North",
+   "UnitsToSpawn": [
+    "Column North craft 1",
+    "Column North craft 2",
+    "Column North craft 3"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Watch North",
+   "objectivesToStart": [
+    "North sunk",
+    "North ashore"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say North",
+   "Message": "Command: three landing craft from the north. They are heading for the north-west shore.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop North",
+   "options": "Stop",
+   "objectivesToStart": [
+    "North ashore",
+    "North call"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say North sunk",
+   "Message": "Command: the second landing is sunk. Nobody got ashore.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Land North",
+   "UnitsToSpawn": [
+    "Column North 1",
+    "Column North 2",
+    "Column North 3",
+    "Column North 4",
+    "Column North 5",
+    "Column North 6",
+    "Column North 7",
+    "Column North 8",
+    "Column North 9",
+    "Column North 10"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Landed North",
+   "options": "Stop",
+   "objectivesToStart": [
+    "North sunk"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say North ashore",
+   "Message": "Command: tanks on the north-west shore, ten vehicles. They have thirteen kilometres to go.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight North",
+   "objectivesToStart": [
+    "North beaten"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say North beaten",
+   "Message": "Command: the second landing is beaten. The road to the north-west is clear.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Last",
+   "UnitsToSpawn": [
+    "Column Last craft west 1",
+    "Column Last craft west 2",
+    "Column Last craft west 3",
+    "Column Last craft east 1",
+    "Column Last craft east 2"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Watch Last",
+   "objectivesToStart": [
+    "Last sunk",
+    "Last ashore"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Last",
+   "Message": "Command: this is the big one. Landing craft from the west and from the east, at the same time.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop Last",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Last ashore",
+    "Last call"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Last sunk",
+   "Message": "Command: both groups are sunk! They have no landing craft left.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Land Last",
+   "UnitsToSpawn": [
+    "Column Last west 1",
+    "Column Last west 2",
+    "Column Last west 3",
+    "Column Last west 4",
+    "Column Last west 5",
+    "Column Last west 6",
+    "Column Last west 7",
+    "Column Last west 8",
+    "Column Last east 1",
+    "Column Last east 2",
+    "Column Last east 3",
+    "Column Last east 4",
+    "Column Last east 5",
+    "Column Last east 6"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Landed Last",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Last sunk"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Last ashore",
+   "Message": "Command: they are ashore on both sides of the city. Don't let them meet!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight Last",
+   "objectivesToStart": [
+    "Last beaten"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Last beaten",
+   "Message": "Command: the last landing is broken. Hold your positions, relief is close.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn relief",
+   "UnitsToSpawn": [
+    "Relief 1",
+    "Relief 2",
+    "Relief 3"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say relief",
+   "Message": "Command: our ships are in sight in the north-east. Ten more minutes!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say 30",
+   "Message": "Command: 30 minutes until help arrives.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next 30",
+   "objectivesToStart": [
+    "Within 30"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say 15",
+   "Message": "Command: 15 minutes until help arrives.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next 15",
+   "objectivesToStart": [
+    "Within 15"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say 5",
+   "Message": "Command: 5 minutes until help arrives.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next 5",
+   "objectivesToStart": [
+    "Within 5"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say 1",
+   "Message": "Command: 1 minute until help arrives.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next 1",
+   "objectivesToStart": [
+    "Within 1"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say help",
+   "Message": "Command: the marines are on the pier. Feldspar has held! Well done, every one of you.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End siege",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Atoll",
+    "City"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End clock",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Help",
+    "Within 60",
+    "Within 30",
+    "Within 15",
+    "Within 5",
+    "Within 1"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Atoll",
+   "Message": "Command: Broken Atoll is ours. The siege is over. Good work!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say City",
+   "Message": "Command: the airport has fallen. Get the people out of the city, any way you can.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 12.0
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 12.0
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "West sets off",
+    "West call",
+    "North sets off",
+    "North call",
+    "Last sets off",
+    "Last call",
+    "Relief in sight",
+    "Help",
+    "Within 60",
+    "Atoll",
+    "City"
+   ]
+  }
+ ]
+}

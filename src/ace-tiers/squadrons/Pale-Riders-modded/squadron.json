@@ -1,6 +1,5 @@
 {
   "squadron": "Pale Riders",
-  "title": "Four Were Sent",
   "unit": "0th",
   "designation": "Unit Zero, Final Sanction Flight",
   "naming": "unit",
@@ -36,115 +35,132 @@
       "personality": "veteran",
       "lines": {
         "intro": [
-          "White, Red, Black. Come and see.",
-          "Four seals. Yours is the last one.",
-          "They only send us when someone has signed for it. Someone has."
+          "One target. White goes first, then Red.",
+          "Target in sight. Riders, take your places.",
+          "That's him. Do it quickly."
         ],
         "introRematch": [
-          "I read your name twice. That's unusual."
+          "He's still alive. I was told this was finished."
         ],
         "introGrudge": [
-          "One of mine is in the ground. I asked for this flight."
+          "You're the reason there are three of us."
         ],
         "introSupport": [
-          "We're not here for you. Be glad, and keep flying."
+          "Unit Zero. We'll deal with them. Stay out of the way."
         ],
         "break": [
-          "Ride.",
-          "You know the order. Go."
+          "Riders, break."
         ],
         "split": [
           {
-            "text": "White, Red, take the ones who run.",
+            "text": "Red, take the others.",
             "conditions": {
-              "flying": "White",
-              "aliveMin": 3
+              "flying": "Red"
             }
           }
         ],
         "rejoin": [
-          "Back to me. All of you."
+          "On me. Start again."
         ],
         "salvo": [
-          "Together. Let it be quick.",
-          "All hands. One bell."
+          "Everyone, fire."
         ],
         "dark": [
-          "Go quiet. Let them hear their own hearts."
+          "Radars off."
         ],
         "duel": [
-          "More riders. The road is getting crowded."
+          "There's another squadron here. They're not our target."
         ],
         "duelSupport": [
-          "Their lead is old, like me. I'll take him gently."
+          "Their leader's mine."
         ],
         "snap": [
-          "Sit still."
+          "Fox three.",
+          "Pale, fox three."
         ],
         "parthian": [
-          "I've been followed by worse."
-        ],
-        "evade": [
-          "Not my day. I'd have been told.",
-          "Close. I felt the heat on my neck."
-        ],
-        "overshoot": [
-          "Go on ahead. I'll catch up."
-        ],
-        "cover": [
           {
-            "text": "Red, stop bleeding on people and turn.",
-            "conditions": {
-              "flying": "Red"
-            }
-          },
-          {
-            "text": "Corinne, left. Now, child.",
+            "text": "He's behind me. White, now.",
             "conditions": {
               "flying": "White"
             }
           }
         ],
+        "evade": [
+          "Defending.",
+          "Pale's defending.",
+          "Missed."
+        ],
+        "overshoot": [
+          {
+            "text": "He went past. Red.",
+            "conditions": {
+              "flying": "Red"
+            }
+          }
+        ],
+        "cover": [
+          {
+            "text": "White, break off, he has you.",
+            "conditions": {
+              "flying": "White"
+            }
+          },
+          {
+            "text": "Black, climb. I've got him.",
+            "conditions": {
+              "flying": "Black"
+            }
+          }
+        ],
         "pincer": [
-          "I'll come from in front. They never expect it from in front."
+          {
+            "text": "Red, other side. Don't let him turn.",
+            "conditions": {
+              "flying": "Red"
+            }
+          }
         ],
         "intercept": [
-          "Not that one either."
+          "Missile's gone."
         ],
         "splash": [
-          "Rest now.",
-          "Another name I'll have to remember."
+          "Splash one.",
+          "He's down. Leave him."
         ],
         "memberDamaged": [
-          "Old bones. Both of us."
+          "I'm hit. Carry on."
         ],
         "memberSaved": [
-          "You pulled me back. I won't forget it."
+          "Thank you."
         ],
         "failedAttack": [
-          "He's not ready to go. I respect that."
+          {
+            "text": "No hit. White, your turn.",
+            "conditions": {
+              "flying": "White"
+            }
+          }
         ],
         "playerDamaged": [
-          "He's slowing. They all think they're not."
+          "He's hit. Finish it.",
+          "He's slowing down. Stay on him."
         ],
         "wingmanDown": [
-          "One horse without a rider. Keep going.",
-          "I'll say the words later."
+          "Which one?",
+          "Say who's left."
         ],
         "lastMan": [
-          "Last again. It was always going to be me."
+          "Zero, this is Pale. The other three are down. Continuing."
         ],
         "winchester": [
-          "The scythe's blunt. I'm going."
+          "Pale's out of missiles."
         ],
         "bingo": [
-          "Even I run dry."
+          "Pale is bingo."
         ],
         "withdraw": [
-          "Not today, then. I know where you live."
-        ],
-        "chatterFight": [
-          "Thirty years. You'd think one of them would ask my name."
+          "Break off. We'll find him again."
         ]
       }
     },
@@ -158,82 +174,67 @@
       "personality": "cocky",
       "lines": {
         "break": [
-          {
-            "text": "White leads! Try to keep up, Bastian!",
-            "conditions": {
-              "flying": "Red"
-            }
-          },
-          "Oh, let me go first. I look so good going first."
+          "White's in!",
+          "White, going left."
         ],
         "snap": [
-          "Say thank you!"
-        ],
-        "parthian": [
-          "Still watching me? I would."
+          "White, fox three!",
+          "Fox two!"
         ],
         "evade": [
-          "Darling, no.",
-          "Not in this paint!"
-        ],
-        "overshoot": [
-          "Too eager!"
+          "White, defending!",
+          "Oh, that was close."
         ],
         "cover": [
           {
-            "text": "Odile, sweetheart, behind you!",
-            "conditions": {
-              "flying": "Black"
-            }
-          },
-          {
-            "text": "Hands off the old man!",
+            "text": "Ansel, behind you!",
             "conditions": {
               "flying": "Pale"
             }
+          },
+          {
+            "text": "Bastian, he's locked you, move!",
+            "conditions": {
+              "flying": "Red"
+            }
           }
         ],
-        "pincer": [
-          "You scare him, I'll finish him."
-        ],
         "splash": [
-          "And they said white was for weddings.",
-          "That's how you make an entrance!"
+          "Splash one!",
+          "Got him."
         ],
         "memberDamaged": [
-          "They got oil on me. Oil!"
+          "I'm hit! I can still fly."
         ],
         "memberSaved": [
-          "My hero. Don't let it go to your head."
+          "That was a nice shot. Thanks."
         ],
         "failedAttack": [
-          "He's cheating. He must be cheating."
+          "He's quick. I missed."
         ],
         "playerDamaged": [
-          "Ooh, that left a mark!"
+          "Hit! Good hit!",
+          "He's burning. Who wants him?"
         ],
         "wingmanDown": [
-          "No, that's not how this goes.",
-          "We don't lose people. We're the ones who... We don't."
+          "Who was that? Who'd we lose?",
+          "No. No, that's not right."
         ],
         "leadDown": [
-          "Pale is down. That was not in the book.",
-          "Ansel? Come on, old man, say something grim."
+          "Ansel!",
+          "They got Ansel. How did they get Ansel?"
         ],
         "newLead": [
-          "White has it. Pretty things last. Follow me."
+          "White has the lead. Same plan."
         ],
         "lastMan": [
-          "One left, and it's the best one. Lucky you."
+          "Zero, White. It's just me."
         ],
         "winchester": [
-          "Empty! I'll just have to be gorgeous."
+          "White, no missiles."
         ],
         "bingo": [
-          "I'm out of fuel. I refuse to glide home."
-        ],
-        "chatterFight": [
-          "Four different jets, and guess which one has the mirror."
+          "White, bingo."
         ]
       }
     },
@@ -247,76 +248,66 @@
       "personality": "aggressive",
       "lines": {
         "break": [
-          "War's here!",
-          "Red's going straight through the middle!"
+          "Red's going in.",
+          "Get out of my way."
         ],
         "snap": [
-          "Take it!"
-        ],
-        "parthian": [
-          "Come closer! Come on!"
+          "Red, fox three!",
+          "Fox three, fox three!"
         ],
         "evade": [
-          "I've had haircuts closer than that!",
-          "Is that all of it?"
-        ],
-        "overshoot": [
-          "Get back here!"
+          "Defending!",
+          "Is that all you've got?"
         ],
         "cover": [
           {
-            "text": "Leave the old man be! Fight me!",
+            "text": "Corinne, move, he's mine!",
             "conditions": {
-              "flying": "Pale"
+              "flying": "White"
             }
           },
           {
-            "text": "Black, duck! I'm shooting over you!",
+            "text": "Odile, down!",
             "conditions": {
               "flying": "Black"
             }
           }
         ],
-        "pincer": [
-          "Hold him still for me!"
-        ],
         "splash": [
-          "That's one! Who's next?",
-          "Ha! Straight through him!"
+          "Splash one!",
+          "That's a kill! Next!"
         ],
         "memberDamaged": [
-          "Bit of fire. I like fire."
+          "I'm hit. So what."
         ],
         "memberSaved": [
-          "Good shooting. Do it again."
+          "I had him. But thanks."
         ],
         "failedAttack": [
-          "Stop moving and take it like a soldier!"
+          "Missed! Damn it!"
         ],
         "playerDamaged": [
-          "He's bleeding! I can smell it from here!"
+          "He's hit! Stay on him!",
+          "I hit him, I hit him!"
         ],
         "wingmanDown": [
-          "Right. Now it's a war.",
-          "You'll pay for that one, every bolt of it."
+          "Who did that? Where is he?"
         ],
         "leadDown": [
-          "They got the old man. They got the old man!"
+          "Pale's down!",
+          "Ansel's gone. Kill this guy."
         ],
         "newLead": [
-          "Red leads. No more waiting."
+          "Red has the lead. All in."
         ],
         "lastMan": [
-          "All of them against me. That's the first fair fight all year."
+          "They're all down? Then it's me and him."
         ],
         "winchester": [
-          "Guns dry, rails dry. I'm still angry."
+          "Red's out. Guns."
         ],
         "bingo": [
-          "Tank's empty. War's postponed."
-        ],
-        "chatterFight": [
-          "I used to be in the infantry. Too quiet."
+          "I'm at bingo. I don't care."
         ]
       }
     },
@@ -330,76 +321,63 @@
       "personality": "fanatical",
       "lines": {
         "break": [
-          "It is written. Go.",
-          "I have waited all week for this."
+          "Black, right."
         ],
         "snap": [
-          "Be weighed."
-        ],
-        "parthian": [
-          "You cannot leave a thing behind you by passing it."
+          "Black, fox three.",
+          "Fox three."
         ],
         "evade": [
-          "It was not mine to receive.",
-          "I am still permitted."
-        ],
-        "overshoot": [
-          "He passes over us."
+          "Black, defending.",
+          "It went by."
         ],
         "cover": [
           {
-            "text": "White, bow your head.",
+            "text": "Ansel, break. Break now.",
             "conditions": {
-              "flying": "White"
+              "flying": "Pale"
             }
           },
           {
-            "text": "Red, he hunts you. I hunt him.",
+            "text": "White, there's one under you.",
             "conditions": {
-              "flying": "Red"
+              "flying": "White"
             }
           }
         ],
-        "pincer": [
-          "Two scales. He stands between them."
-        ],
         "splash": [
-          "Measured, and found light.",
-          "So it ends. Quietly, as promised."
+          "Black, splash one."
         ],
         "memberDamaged": [
-          "A mark on me. Good. I was too clean."
+          "Black is hit. I'll stay."
         ],
         "memberSaved": [
-          "You were sent. Thank you."
+          "I saw that. Thank you."
         ],
         "failedAttack": [
-          "Why is he spared? Tell me why."
+          "It didn't track."
         ],
         "playerDamaged": [
-          "He begins to understand."
+          "He's hit. He won't last long."
         ],
         "wingmanDown": [
-          "A page torn out.",
-          "It was not yet the hour. It was not!"
+          "They're gone.",
+          "I didn't hear them eject."
         ],
         "leadDown": [
-          "The pale one has fallen. Then who carries the book?"
+          "Pale is down."
         ],
         "newLead": [
-          "I will carry it now."
+          "Black leads. We still have a job."
         ],
         "lastMan": [
-          "I can still finish it. One is enough."
+          "Zero, Black. I'll finish this."
         ],
         "winchester": [
-          "I have given all that was given to me."
+          "Black, no missiles."
         ],
         "bingo": [
-          "I am called home."
-        ],
-        "chatterFight": [
-          "Do you hear it? Under the engines? It's almost singing."
+          "Black, bingo. I can stay a little longer."
         ]
       }
     }
@@ -411,36 +389,36 @@
   },
   "lines": {
     "awacs": [
-      "AWACS: All aircraft, the Pale Riders are here. Four jets, four different types. Nobody has to stay for this.",
-      "AWACS: White, red, black and pale. I thought that flight was a story. Watch yourselves.",
-      "AWACS: Unit Zero just lit up its transponders, all four, on purpose. The Pale Riders want you to know."
+      "AWACS: Four contacts, wide apart. That's the Pale Riders. Don't take them on alone.",
+      "AWACS: Pale Riders inbound, four aircraft. They came for you.",
+      "AWACS: Four colours, four aircraft. It's the Pale Riders. Everyone else, stay clear."
     ],
     "awacsRematch": [
-      "AWACS: The Pale Riders are back. They don't usually have to come twice.",
-      "AWACS: Pale Riders again. You're still on their list."
+      "AWACS: The Pale Riders are back.",
+      "AWACS: Pale Riders again, all four, straight at you."
     ],
     "awacsGrudge": [
-      "AWACS: The Pale Riders are back, and the ground crews say nobody spoke at breakfast."
+      "AWACS: Pale Riders. Only three this time, and very fast."
     ],
     "allied": [
-      "Sanction Control: Unit Zero has been released. There is no recall code.",
-      "Sanction Control: The Pale Riders are airborne. Log it and look away."
+      "Zero Control: The Riders are airborne. Keep out of their way.",
+      "Zero Control: Unit Zero is on station."
     ],
     "alliedSupport": [
-      "Sanction Control: The Riders are coming to you. Point them at the aces and stand clear."
+      "Zero Control: Unit Zero is coming to you. Clear the area."
     ],
     "defeated": [
-      "AWACS: That was the last of the Pale Riders. I can't believe I get to say that.",
-      "AWACS: All four Riders are down. Somebody tell the chaplain he can stop."
+      "AWACS: All four Pale Riders are down. I didn't think I'd say that.",
+      "AWACS: That's it. The Pale Riders are gone."
     ],
     "defeatedSupport": [
-      "AWACS: The Pale Riders are gone. That leaves us, everyone."
+      "AWACS: Unit Zero is down. All four."
     ]
   },
   "conversations": {
     "chatterIngress": [
       {
-        "id": "mirror",
+        "id": "order",
         "conditions": {
           "alive": 4,
           "support": false,
@@ -449,38 +427,33 @@
         "turns": [
           {
             "speaker": "White",
-            "text": "Bastian, is my left side catching the sun?"
+            "text": "Is he alone?"
           },
           {
-            "speaker": "Red",
-            "text": "What?",
+            "speaker": "Pale",
+            "text": "Looks like it.",
             "delay": 0.5
           },
           {
             "speaker": "White",
-            "text": "My left side.",
+            "text": "Did they tell us why him?",
             "delay": 0.5
           },
           {
-            "speaker": "Red",
-            "text": "It's an aeroplane, Corinne.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Black",
-            "text": "It is, though. It's beautiful.",
+            "speaker": "Pale",
+            "text": "They told us where.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
-            "speaker": "White",
-            "text": "They've all seen it now."
+            "speaker": "Pale",
+            "text": "White, go."
           }
         ]
       },
       {
-        "id": "hats",
+        "id": "quiet",
         "conditions": {
           "aliveMin": 3,
           "support": false
@@ -488,158 +461,127 @@
         "turns": [
           {
             "speaker": "Red",
-            "text": "The new lad at the gate saluted, then he crossed himself."
+            "text": "He's just one pilot."
           },
           {
-            "speaker": "White",
-            "text": "That's sweet.",
+            "speaker": "Black",
+            "text": "So was the last one.",
             "delay": 0.5
           },
           {
             "speaker": "Red",
-            "text": "Then he asked who we were here for.",
+            "text": "And we got the last one.",
             "delay": 0.5
           },
           {
-            "speaker": "Pale",
-            "text": "What did you tell him?",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Red",
-            "text": "Lunch.",
+            "speaker": "Black",
+            "text": "After forty minutes.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
-            "speaker": "Pale",
-            "text": "Lunch is over."
+            "speaker": "Red",
+            "text": "Then let's hurry up."
           }
         ]
       },
       {
-        "id": "retire",
+        "id": "promise",
         "conditions": {
-          "alive": 4,
-          "support": false,
-          "grudge": false
+          "aliveMin": 3,
+          "support": false
         },
         "turns": [
           {
-            "speaker": "White",
-            "text": "What will you do after, Ansel?"
-          },
-          {
             "speaker": "Pale",
-            "text": "After what?",
-            "delay": 0.5
+            "text": "Odile, how's the engine?"
           },
           {
-            "speaker": "White",
-            "text": "All this.",
+            "speaker": "Black",
+            "text": "Hot. It's fine.",
             "delay": 0.5
           },
           {
             "speaker": "Pale",
-            "text": "Bees, I think.",
+            "text": "If it isn't fine, you go home.",
             "delay": 0.5
           },
           {
-            "speaker": "Red",
-            "text": "Bees?",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Pale",
-            "text": "They mind their own business.",
+            "speaker": "Black",
+            "text": "It's fine.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
             "speaker": "Pale",
-            "text": "The bees will wait."
+            "text": "Riders, go."
           }
         ]
       },
       {
-        "id": "grudge_grave",
+        "id": "grudge_three",
         "conditions": {
           "grudge": true
         },
         "turns": [
           {
             "speaker": "Red",
-            "text": "They put him by the wall. Nice spot. Sun till four."
-          },
-          {
-            "speaker": "White",
-            "text": "He'd have hated that. He burned like paper.",
-            "delay": 0.5
+            "text": "I want the first shot."
           },
           {
             "speaker": "Pale",
-            "text": "He'd have hated us going to look.",
+            "text": "Take it.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
-            "speaker": "Pale",
-            "text": "For the one by the wall. Ride."
+            "speaker": "Red",
+            "text": "Red's in!"
           }
         ]
       }
     ],
     "chatterFight": [
       {
-        "id": "smoke",
+        "id": "dutch",
         "conditions": {
           "aliveMin": 3,
           "support": false
         },
         "turns": [
           {
-            "speaker": "Pale",
-            "text": "Red, you're smoking."
-          },
-          {
-            "speaker": "Red",
-            "text": "I know. It suits me.",
-            "delay": 0.5
+            "speaker": "White",
+            "text": "He's turning inside us!"
           },
           {
             "speaker": "Pale",
-            "text": "Keep flying.",
+            "text": "Don't turn with him. Go up.",
             "delay": 0.5
           }
         ]
       },
       {
-        "id": "prayer",
+        "id": "not_easy",
         "conditions": {
           "aliveMax": 2,
           "support": false
         },
         "turns": [
           {
-            "speaker": "White",
-            "text": "Odile, are you praying?"
+            "speaker": "Pale",
+            "text": "How's your fuel?"
           },
           {
-            "speaker": "Black",
-            "text": "Yes.",
+            "speaker": "Red",
+            "text": "Bad. Yours?",
             "delay": 0.5
           },
           {
-            "speaker": "White",
-            "text": "Put me in.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Black",
-            "text": "You were always in.",
+            "speaker": "Pale",
+            "text": "Bad.",
             "delay": 0.5
           }
         ]

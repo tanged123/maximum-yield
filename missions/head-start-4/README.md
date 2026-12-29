@@ -1,18 +1,18 @@
-# Modpack Head Start 4 - One Arrow Each
+# Modpack Head Start 4 - Night Hunt
 
-A moonlit night over the Heartland, for one player or co-op. Archer hunts one target a night, and tonight it's you.
+A moonlit night over the Heartland, for one player or co-op. Archer has the recordings of your last fights and is coming for you.
 
 Part 4 of the four [Head Start](../README.md#head-start) missions. They share people and a story, but nothing is saved
 between them, so they can be flown in any order.
 
-To install it by hand, copy the folder `Modpack Head Start 4 - One Arrow Each` into
+To install it by hand, copy the folder `Modpack Head Start 4 - Night Hunt` into
 `%USERPROFILE%\AppData\LocalLow\Shockfront\NuclearOption\Missions`. The game lists it under **User** missions.
 
 ## How it plays
 
 | | When | What |
 | --- | --- | --- |
-| Clearing | Within 7 km of it | Two quiet minutes, while Archer talks to you |
+| Clearing | Within 7 km of it | Two minutes until Archer arrives |
 | Archer | After that | The FR-88 Peregrine and four FR-80 Huntsman |
 | Lamplighters | After four and a half minutes of the hunt, or once two of Archer are down | The four from the first mission, on your side |
 

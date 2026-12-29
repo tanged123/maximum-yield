@@ -95,6 +95,7 @@ off, it is one of the mod's intros.
 | `card` | When the squadron's card comes. It needs three seconds. |
 | `radio` | `at`, `pilot`, `text`: lines of the squadron's script, so that they have a recording. They are left out when the squadron comes back or helps a friend. |
 | `moves` | What the jets fly meanwhile, see below |
+| `spacing` | How close the flight draws up, as a part of the formation's own distances: 0.3 to 1, 1 without it. Never closer than 1.7 times the size of the jets. |
 | `scramjets` | `pilot`, `at`: when an FR-88 Peregrine has its scramjets lit |
 | `flight` | Only in the folder `intros`: the fewest and the most jets it is for. Its pilots are `#1` for the leader, `#2` and so on. |
 | `entrance` | `kind` (`bombburst`, `peeloff` or `vertical`) and `at`: a manoeuvre of NO Aces High that the jets fly, in place of `moves` |
@@ -112,15 +113,19 @@ All times are in beats. A shot has these entries:
 | `pace` | How fast the game runs, as a multiple of the player's slow motion, 0.5 to 2. Turns need about 1.6 to be seen; a face-on shot likes less. |
 | `stays` | `true`: the camera stands in the air and the jet flies past, closest halfway through. Keep it well to the side, or let the shot end before the jet is overhead: a camera under the jet has to spin round. |
 
-A move has these entries. The jets fly it themselves, with the controls that the mod uses for its own manoeuvres, so they fly nothing that
-they couldn't in a fight. Keeping clear of each other and of the ground comes first, and below 500 m they fly on as they were.
+A move has these entries. The flight flies it as one: the first pilot of the move steers, and the others copy the turn and keep their places
+beside that jet. They use the controls that the mod has for its own manoeuvres, and a small push holds the places, because different jets don't
+accelerate alike. Give each shot one thing that happens: hold the formation long enough to be seen, turn together, then break apart. A jet
+that comes too close to another one, or below 500 m, goes back to the mod's own flying.
 
 | Entry | Meaning |
 | --- | --- |
 | `at`, `until` | When it begins and ends. Of two at the same time, the one that began last counts. |
 | `pilots` | Who flies it. Without it: everyone. |
 | `turn`, `climb` | The course to take, in degrees to the right of where the flight was heading at first, and up |
-| `outward` | `true`: `turn` counts away from the leader, to the right for a jet on the right and to the left for one on the left |
+| `outward` | `true`: `turn` counts away from the leader, to the right for a jet on the right and to the left for one on the left. If the leader breaks as well, away from their middle. |
+| `delay` | Beats between one jet and the next, for a wave: it starts on the side the flight turns to, or in the order of `pilots`. Those who break `outward` go two by two, the outermost first. |
+| `scissors` | Two pilots roll round each other this many times, always on opposite sides, in place of a course |
 | `g` | How hard they pull at most, 1 to 9. The more, the further they bank. |
 | `rolls` | Rolls all the way round, to the right when positive, in place of a course. One needs about two seconds of the game's time. |
 

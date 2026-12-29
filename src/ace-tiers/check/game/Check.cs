@@ -163,7 +163,7 @@ static class Check
         AccessTools.Field(typeof(BaseUnityPlugin), "<Config>k__BackingField").SetValue(plugin, new ConfigFile(Path.GetFullPath("tiers.cfg"), false));
         AccessTools.Method(pluginType, "Awake").Invoke(plugin, null);
         Expect("all seven places in NO Aces High were found and patched", new Harmony("tanged123.acetiers").GetPatchedMethods().Count() == 7);
-        Expect("and the eight that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 8);
+        Expect("and the nine that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 9);
         Expect("and the three that draw an emblem", new Harmony("tanged123.acetiers.patches").GetPatchedMethods().Count() == 3);
         Expect("and the two that a mission listens to", new Harmony("tanged123.acetiers.missions").GetPatchedMethods().Count() == 2);
         CheckMissions(pluginType.Assembly.GetType("AceTiers.MissionAces"));
@@ -222,6 +222,19 @@ static class Check
             spawn.Invoke(null, args);
             return (int?)Get(def, "Tier");
         };
+        MethodInfo untitled = AccessTools.Method(pluginType, "LeaveUntitled");
+        Func<string, bool, string> tagline = (title, written) =>
+        {
+            object def = Squadron(null), flight = Activator.CreateInstance(mod.GetType("NOAcesHigh.ActiveEncounter"), true);
+            Set(def, "Title", title);
+            Set(def, "Handmade", written);
+            Set(flight, "Title", title ?? "Invented");
+            untitled.Invoke(null, new[] { def, flight });
+            return (string)Get(flight, "Title");
+        };
+        Expect("a named squadron without a tagline has none", tagline(null, true) == "");
+        Expect("one with a tagline keeps it", tagline("The Old Guard", true) == "The Old Guard");
+        Expect("a generated squadron keeps the mod's", tagline(null, false) == "Invented");
         var first = Enumerable.Range(0, 300).Select(_ => launch(Squadron(null), 0)).ToList();
         var later = Enumerable.Range(0, 300).Select(_ => launch(Squadron(null), 5)).ToList();
         Expect("first squadrons are tier 1 and 2", first.Contains(1) && first.Contains(2) && !first.Contains(3));
@@ -539,6 +552,8 @@ static class Check
         Expect("only the mod's entrances", refusal(file("], \"card\": 1, \"entrance\": {\"kind\": \"loop\", \"at\": 1}")).Contains("loop"));
         Expect("a line needs its pilot", refusal(file("], \"card\": 1, \"radio\": [{\"at\": 0, \"text\": \"Hello\"}]")).Contains("needs a pilot"));
 
+        Expect("scissors are for two", refusal(file("], \"card\": 1, \"moves\": [{\"at\": 0, \"until\": 2, \"pilots\": [\"A\"], \"scissors\": 1}]")).Contains("scissors are for two"));
+        Expect("a flight can't be drawn into itself", refusal(file("], \"card\": 1, \"spacing\": 0.1")) != null);
         Expect("a move is within the intro", refusal(file("], \"card\": 1, \"moves\": [{\"at\": 2, \"until\": 5}]")).Contains("within the intro"));
         Expect("a move rolls or turns", refusal(file("], \"card\": 1, \"moves\": [{\"at\": 1, \"until\": 2, \"rolls\": 1, \"turn\": 30}]")).Contains("either"));
         Expect("only one thing steers the jets", refusal(file("], \"card\": 1, \"moves\": [{\"at\": 1, \"until\": 2}], \"entrance\": {\"kind\": \"vertical\", \"at\": 1}")).Contains("only one"));
@@ -555,6 +570,9 @@ static class Check
             intros++;
             object intro = read.Invoke(null, new object[] { File.ReadAllText(path) });
             CheckIntro(name, script, intro);
+            JObject squadron = JObject.Parse(File.ReadAllText(Path.Combine(Path.GetDirectoryName(path), "squadron.json")));
+            string[] members = squadron["members"].Select(member => (string)member["callsign"]).ToArray();
+            foreach (string formation in ((string)squadron["formation"] ?? "vic").Split(',')) CheckFormation(name, script, intro, members, formation.Trim());
         }
         Console.WriteLine(intros + " squadrons have an intro of their own");
         CheckShelf(script);
@@ -655,6 +673,15 @@ static class Check
             AccessTools.Method(script, "Cast").Invoke(intro, new object[] { pilots });
             Expect(name + " is flown by the squadron's pilots", ((IEnumerable)Get(intro, "Shots")).Cast<object>().All(shot => Get(shot, "Pilot") == null || pilots.Contains((string)Get(shot, "Pilot"))));
             CheckIntro(name, script, intro);
+            // The mod makes flights of up to four. In larger ones a long echelon may close up; then the mod itself pulls the jets apart.
+            for (int jets = fewest; jets <= Mathf.Min(6, (int)Get(intro, "Most")); jets++)
+                foreach (string formation in new[] { "vic", "diamond", "fingerfour", "echelonright", "trail", "lineabreast" })
+                {
+                    object flown = shelf().First(one => (string)Get(one, "Name") == name);
+                    string[] flight = Enumerable.Range(1, jets).Select(i => "Ace " + i).ToArray();
+                    AccessTools.Method(script, "Cast").Invoke(flown, new object[] { flight });
+                    CheckFormation(name + " with " + jets, script, flown, flight, formation);
+                }
             foreach (object theme in (IEnumerable)AccessTools.Method(tiers.GetType("AceTiers.SharedThemes"), "Read").Invoke(null, null))
             {
                 AccessTools.Method(script, "KeepTime").Invoke(intro, new object[] { Get(theme, "Beat"), Get(theme, "FirstBeat") });
@@ -674,6 +701,7 @@ static class Check
     /// Who flies what and when, which way that is, and how much of the game's time a stretch with different paces takes.
     static void CheckMoves(Type script, MethodInfo read)
     {
+        CheckFlying(script, read);
         object intro = read.Invoke(null, new object[] { @"{""beat"": 2, ""card"": 0, ""shots"": [{""beats"": 1, ""pace"": 2, ""from"": [0, 0, 2]}, {""beats"": 2, ""from"": [0, 0, 2]}],
             ""moves"": [{""at"": 1, ""until"": 2, ""pilots"": [""B""], ""climb"": 90e-1}, {""at"": 0, ""until"": 2, ""turn"": 90}, {""at"": 0, ""until"": 1, ""pilots"": [""C""], ""turn"": 90, ""outward"": true}]}" });
         Func<string, float, object> of = (pilot, seconds) => AccessTools.Method(script, "MoveOf").Invoke(intro, new object[] { pilot, seconds });
@@ -691,6 +719,105 @@ static class Check
         Expect("then it pulls round to the right", banked.y > 0.15f && Mathf.Abs(banked.z) < 0.2f);
         Expect("on course it does nothing", turning(Vector3.up, Vector3.forward).magnitude < 0.001f);
         Expect("the pace changes the game's time", Mathf.Abs((float)AccessTools.Method(script, "GameTime").Invoke(intro, new object[] { 1f, 4f, 0.3f }) - (0.6f + 0.6f)) < 0.001f);
+    }
+
+    /// Jets as points with lift and a different thrust each, flown by an intro. Calls back at every step with their places and directions.
+    static object FlyIntro(Type script, object intro, string name, string[] pilots, Vector3[] places, float size, Action<float, Vector3[], Vector3[], Vector3[]> seen)
+    {
+        const float step = 1f / 60f, slow = 0.35f;
+        Type flightType = script.Assembly.GetType("AceTiers.IntroFlight"), jetType = script.Assembly.GetType("AceTiers.IntroJet");
+        object flight = Activator.CreateInstance(flightType, BindingFlags.Instance | BindingFlags.NonPublic, null, new object[] { intro, slow }, null);
+        MethodInfo see = AccessTools.Method(flightType, "See"), fly = AccessTools.Method(flightType, "Fly"), close = AccessTools.Method(flightType, "TooClose"), game = AccessTools.Method(script, "GameTime");
+        Vector3[] at = (Vector3[])places.Clone(), way = places.Select(_ => Vector3.forward * 230f).ToArray(), up = places.Select(_ => Vector3.up).ToArray();
+        float length = (float)AccessTools.Property(script, "Length").GetValue(intro, null), time = 0f;
+        for (float seconds = 0f; seconds < length; seconds += step)
+        {
+            var jets = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(jetType));
+            for (int i = 0; i < pilots.Length; i++)
+            {
+                object jet = Activator.CreateInstance(jetType, true);
+                Set(jet, "Pilot", pilots[i]);
+                Set(jet, "Position", at[i]);
+                Set(jet, "Velocity", way[i]);
+                Set(jet, "Forward", way[i].normalized);
+                Set(jet, "Up", up[i]);
+                Set(jet, "Size", size);
+                jets.Add(jet);
+            }
+            see.Invoke(flight, new object[] { time, jets });
+            float passed = (float)game.Invoke(intro, new object[] { seconds, seconds + step, slow });
+            for (int i = 0; i < pilots.Length; i++)
+            {
+                Expect($"in {name}'s intro {pilots[i]} keeps clear of the others at {seconds:0.0} s", !(bool)close.Invoke(flight, new object[] { pilots[i] }));
+                object[] args = { pilots[i], seconds, -1f, null, null };
+                if ((bool)fly.Invoke(flight, args))
+                {
+                    var turning = (Vector3)args[3];
+                    float angle = turning.magnitude * passed;
+                    Vector3 axis = turning.magnitude > 0.0001f ? turning.normalized : Vector3.up;
+                    Func<Vector3, Vector3> turned = v => v * Mathf.Cos(angle) + Vector3.Cross(axis, v) * Mathf.Sin(angle) + axis * (Vector3.Dot(axis, v) * (1f - Mathf.Cos(angle)));
+                    way[i] = turned(way[i]) + ((Vector3)args[4] + way[i].normalized * (i % 3 - 1f) * 2f) * passed;
+                    up[i] = turned(up[i]);
+                    up[i] = (up[i] - way[i].normalized * Vector3.Dot(up[i], way[i].normalized)).normalized;
+                }
+                at[i] += way[i] * passed;
+            }
+            time += passed;
+            seen(seconds, at, way, up);
+        }
+        return flight;
+    }
+
+    /// The whole intro from the places the mod gives the jets.
+    static void CheckFormation(string name, Type script, object intro, string[] pilots, string formation)
+    {
+        if (!((IEnumerable)Get(intro, "Moves")).Cast<object>().Any()) return;
+        object kind = Enum.Parse(mod.GetType("NOAcesHigh.FormationKind"), formation, true);
+        MethodInfo offset = AccessTools.Method(mod.GetType("NOAcesHigh.Formations"), "Offset");
+        // The mod counts a place's third part backwards.
+        Vector3[] places = pilots.Select((_, i) => Vector3.Scale((Vector3)offset.Invoke(null, new[] { kind, i }), new Vector3(1f, 1f, -1f))).ToArray();
+        FlyIntro(script, intro, name + " in " + formation, pilots, places, 18f, (time, at, way, up) => { });
+    }
+
+    /// A flight turns as one, a wave runs through it, and two that scissor stay on opposite sides of each other.
+    static void CheckFlying(Type script, MethodInfo read)
+    {
+        Func<string, object> intro = moves => read.Invoke(null, new object[] { @"{""beat"": 1, ""card"": 0, ""spacing"": 0.5, ""shots"": [{""beats"": 9, ""pace"": 2, ""from"": [0, 0, 2]}], ""moves"": [" + moves + "]}" });
+        string[] four = { "A", "B", "C", "D" };
+        var line = new[] { Vector3.zero, Vector3.right * 80f, Vector3.left * 80f, Vector3.right * 160f };
+        const float size = 18f;
+
+        float apart = 0f;
+        Vector3[] end = null, heading = null;
+        FlyIntro(script, intro(@"{""at"": 0, ""until"": 9, ""turn"": 60}"), "a", four, line, size, (time, at, way, up) =>
+        {
+            apart = Mathf.Max(apart, up.Max(one => Vector3.Angle(one, up[0])));
+            end = (Vector3[])at.Clone();
+            heading = (Vector3[])way.Clone();
+        });
+        Expect($"all bank alike in a turn together ({apart:0} degrees apart at most)", apart < 8f);
+        Expect("all have turned", heading.All(way => Vector3.Angle(way, new Vector3(Mathf.Sin(Mathf.PI / 3f), 0f, 0.5f)) < 8f));
+        Expect("and all are in their places, drawn closer", Enumerable.Range(1, 3).All(i => (end[i] - end[0] - line[i] * 0.5f).magnitude < 4f));
+
+        var banked = new Dictionary<int, float>();
+        FlyIntro(script, intro(@"{""at"": 1, ""until"": 9, ""turn"": 60, ""delay"": 0.5}"), "a", four, line, size, (time, at, way, up) =>
+        {
+            for (int i = 0; i < 4; i++) if (!banked.ContainsKey(i) && up[i].y < 0.9f) banked[i] = time;
+        });
+        Expect("a wave runs from the side of the turn to the other", banked.Count == 4 && banked[3] < banked[1] && banked[1] < banked[0] && banked[0] < banked[2]);
+        Expect("half a beat after one another", Mathf.Abs(banked[2] - banked[3] - 1.5f) < 0.2f);
+
+        float nearest = float.MaxValue, turns = 0f;
+        Vector3 before = Vector3.zero;
+        FlyIntro(script, intro(@"{""at"": 0, ""until"": 9, ""pilots"": [""A"", ""B""], ""scissors"": 1}"), "a", new[] { "A", "B" }, new[] { Vector3.zero, Vector3.right * 80f }, size, (time, at, way, up) =>
+        {
+            Vector3 between = at[1] - at[0];
+            nearest = Mathf.Min(nearest, between.magnitude);
+            if (before != Vector3.zero) turns += Vector3.Angle(before, between) / 360f;
+            before = between;
+        });
+        Expect($"two that scissor go once round each other ({turns:0.00})", turns > 0.85f && turns < 1.2f);
+        Expect($"and never touch ({nearest:0} m)", nearest > size * 1.4f);
     }
 
     /// Films a flight that goes straight on, picture by picture. A camera that crosses the vertical spins at hundreds of degrees a second.

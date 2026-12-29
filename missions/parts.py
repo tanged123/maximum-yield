@@ -165,6 +165,25 @@ KAIZEN = strips(  # bs.kaizen, a floating city around a space elevator
     ((0.0, 800.0, 0.0), ""),  # Kaizen Tower
 )
 
+BASE_NAMES = {  # the names that players read, where a mission wants them instead of the keys above
+    "City Airport": "Feldspar International Airport", "SE Airbase": "Ashwood Airbase", "NW Airbase": "Harmony Sands Airstrip",
+    "Island7 Airstrip": "Bifurca Airport", "Island9 Airstrip": "Hogshead Airbase",
+    "Island14 Airstrip": "Ashwood Auxiliary Airstrip", "SW Airbase": "Broken Atoll Airbase",
+    "NE Airbase": "Cliffline Airbase", "Island5 Airstrip": "Opal Airport",
+    "Airbase1": "Baftan Airbase", "Airbase2": "Karst Airbase", "Airbase3": "Red Belt Airstrip", "Airbase4": "Kuria Airbase",
+    "Airbase5": "Durgha Mountain Complex", "Airbase6": "Murani Airbase", "Airbase7": "Badlands Airbase",
+    "Airbase8": "Tyrzo Airbase", "Airbase9": "Bayer Airbase", "Airbase10": "Turowicz Spaceport", "Airbase11": "Lahar Airbase",
+    "Airbase12": "Larix Airbase", "Airbase13": "Olis Airbase", "Airport1": "Pathara Airport",
+    "Airport2": "Borealis International Airport", "Airport3": "Kramenka Airport",
+    "Hvitsund Strip 1": "Polaris Field", "Hvitsund Strip 2": "Nordkapp", "Hvitsund Strip 3": "Breen",
+    "Hvitsund Strip 4": "Blåis", "Hvitsund Strip 5": "Tørrdal", "Hvitsund Strip 6": "Midtisen",
+    "Hvitsund Strip 7": "Vestbreen", "Hvitsund Strip 8": "Storvidda",
+    "Marisol Islands Strip 1": "Marisol Main", "Marisol Islands Strip 2": "Isla Brava",
+    "Marisol Islands Strip 3": "Punta Ceniza", "Marisol Islands Strip 4": "Cayo Largo",
+    "Kaizen Strip 1": "Kaizen International", "Kaizen Strip 2": "Republic Float", "Kaizen Strip 3": "PALA Float",
+    "Kaizen Strip 4": "Kaizen Tower",
+}
+
 
 def vec(x, y, z):
     return {"x": float(x), "y": float(y), "z": float(z)}
@@ -384,11 +403,25 @@ class Story:
                                          completeSomePercent=0.5, completeOnEnterRange=True,
                                          waypoints=[{"Position": vec(*position), "Range": float(size)}]))
 
+    def weather(self, name, minutes, **changes):
+        """Changes the weather over so many minutes: weather (0 to 1), cloudAltitude, windSpeed and so on."""
+        fields = ("timeOfDay", "weather", "cloudAltitude", "windSpeed", "windTurbulence", "windHeading")
+        self.outcomes.append(outcome("ModifyEnvironment", name, **{key: override(changes.get(key)) for key in fields},
+                                     changeDelay=override(60.0 * minutes)))
+
+    def open_base(self, name, airbase, defence):
+        """From now on an airbase can be captured, against this much defence."""
+        same = {"IsOverride": False, "Value": False}
+        self.outcomes.append(outcome("ModifyAirbase", name, airbase=airbase, faction={"IsOverride": False, "Value": ""},
+                                     disabled=same, capturable={"IsOverride": True, "Value": True},
+                                     captureDefense=override(float(defence))))
+
     def take(self, name, airbase, done, side=BOSCALI, title=""):
-        """Capturing an airbase. It also shows the side's pilots where to go, and the player too if it has a title."""
+        """Capturing an airbase, or holding several at the same time. Done at once if the side holds them already. It also
+        shows the side's pilots where to go, and the player too if it has a title."""
         self.objectives.append(objective("CaptureAirbase", name, title, not title, done, side,
                                          completeOrder="CompleteAll", completeSomePercent=0.5,
-                                         targetAirbases=[airbase]))
+                                         targetAirbases=[airbase] if isinstance(airbase, str) else list(airbase)))
 
     def after(self, name, targets, done, share=None):
         """When all these objectives are complete, or this share of them."""

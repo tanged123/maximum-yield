@@ -97,6 +97,25 @@ internal sealed class Strip
     }
 }
 
+/// <summary>A ground vehicle near a taxiway. It drives where it likes, so aircraft have to look out for it.</summary>
+internal readonly struct Vehicle
+{
+    /// <summary>It counts as being everywhere that it can reach in this many seconds straight ahead.</summary>
+    private const float SecondsAhead = 3f;
+
+    internal readonly Point Position, Heading;
+    internal readonly float HalfLength, HalfWidth;
+
+    internal Vehicle(Point position, Point heading, float speed, float length, float width)
+    {
+        float reach = speed * SecondsAhead;
+        Position = position + heading * (reach * 0.5f);
+        Heading = heading;
+        HalfLength = (length + reach) * 0.5f;
+        HalfWidth = width * 0.5f;
+    }
+}
+
 /// <summary>One aircraft. The caller fills the first part before each step and reads the second part after it.</summary>
 internal sealed class Mover
 {
@@ -126,6 +145,9 @@ internal sealed class Mover
     /// <summary>It stands for a runway, not for another aircraft in its way.</summary>
     internal bool IsWaitingForRunway;
 
+    /// <summary>A ground vehicle is the nearest thing in its way.</summary>
+    internal bool IsBehindVehicle;
+
     /// <summary>Two or more aircraft block each other, and this one has to go for the others to move.</summary>
     internal bool ShouldLeave;
 
@@ -141,7 +163,7 @@ internal sealed class Mover
     internal Strip Cleared;
     internal bool Rolling;
     internal int WentRound;
-    internal float WaitingSince = float.MaxValue, PushUntil, BlockedFor, FreeAhead, ToRunway;
+    internal float WaitingSince = float.MaxValue, PushUntil, BlockedFor, StoodForVehicle, IgnoresVehiclesUntil, FreeAhead, ToRunway;
     internal Strip NextRunway;
 
     internal Mover(int id) => Id = id;
@@ -151,7 +173,7 @@ internal sealed class Mover
     {
         Cleared = null;
         Rolling = MayRoll = ShouldLeave = ShouldGoAround = IsHeld = IsWaitingForRunway = false;
-        SpeedLimit = StoodFor = BlockedFor = PushUntil = 0f;
+        SpeedLimit = StoodFor = BlockedFor = PushUntil = StoodForVehicle = IgnoresVehiclesUntil = 0f;
         WaitingSince = float.MaxValue;
     }
 

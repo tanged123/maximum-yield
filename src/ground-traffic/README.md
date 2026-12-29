@@ -21,6 +21,9 @@ AI commander on each side, four of them get in each other's way:
 - **Landings come first**, until somebody has waited a minute. Then a lander that is still far out has to go round, three
   times at most. A lander also goes round when somebody stands on its runway eight seconds before it touches down.
 - **Give way.** An aircraft stops behind another one, and before a point where a nearer one crosses its way.
+- **Look out for trucks.** The game's pilots look at other aircraft only. An F-4E lost its wing to a truck on a highway strip, and an
+  A-19 to an engineer vehicle. Now aircraft stop for a ground vehicle in their way, or about to cross it. If it doesn't go
+  away, they drive on after 20 seconds, so a parked one can't close an airfield.
 - **Nearest end.** Aircraft use the runway end that is closest to them.
 - **Launches wait** while three aircraft stand in line or six are on their way, one more of each for every further runway.
   The AI then uses another airbase, or tries again later.

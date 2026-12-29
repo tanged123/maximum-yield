@@ -106,7 +106,7 @@ namespace RadioDirector.Battlefield
         public static string Instead(string name)
         {
             if (name == "bought") return "squad.ready";
-            return name.StartsWith("order.", StringComparison.Ordinal) && name != "order.fail" ? "squad." + name.Substring("order.".Length) : null;
+            return name.StartsWith("order.", StringComparison.Ordinal) && name != "order.fail" && !name.StartsWith("order.drones.", StringComparison.Ordinal) ? "squad." + name.Substring("order.".Length) : null;
         }
     }
 }

@@ -212,9 +212,14 @@ namespace ModpackBalance
             return prefab.GetComponentsInChildren<UnitPart>(true).Sum(part => part.mass);
         }
 
-        /// <summary>A rack's own mass figure can be older than its number of rounds.</summary>
-        private static float MassOf(WeaponMount mount)
+        /// <summary>
+        /// A rack's own mass figure can be older than its number of rounds. The Ibis's squad of eight says 20 t there, but the
+        /// game weighs a squad by its soldiers.
+        /// </summary>
+        internal static float MassOf(WeaponMount mount)
         {
+            MountedTroops[] squads = mount.Troops && mount.info != null && mount.prefab != null ? mount.prefab.GetComponentsInChildren<MountedTroops>(true) : Array.Empty<MountedTroops>();
+            if (squads.Length > 0) return mount.emptyMass + squads.Sum(squad => squad.GetAmmoTotal()) * mount.info.massPerRound;
             return Math.Max(mount.mass, mount.emptyMass + (mount.info != null ? mount.info.massPerRound * mount.ammo : 0f));
         }
 

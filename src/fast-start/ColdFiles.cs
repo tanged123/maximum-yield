@@ -32,6 +32,7 @@ namespace FastStart
             {
                 files = LargestFirst(Paths.PluginPath);
                 count = files.Count;
+                foreach (string sound in WsoVoiceLines(Paths.PluginPath, Paths.ConfigPath)) files.Enqueue(sound);
                 for (int i = 1; i < Threads; i++) Run(OpenAll);
                 OpenAll();
             });
@@ -53,9 +54,24 @@ namespace FastStart
         {
             found.AddRange(folder.GetFiles("*.dll"));
             foreach (DirectoryInfo inner in folder.GetDirectories())
+                if (!ModFileSearch.HoldsRecordings(inner.Name)) Find(inner, found);
+        }
+
+        /// <summary>
+        /// WSOYappinator loads its chosen set of about 200 voice lines one after another while the game waits, 2.5 seconds
+        /// when Windows hasn't got them at hand. None if the mod isn't there or names its set in another way.
+        /// </summary>
+        internal static string[] WsoVoiceLines(string plugins, string config)
+        {
+            const string Setting = "Voiceline Set = ";
+            try
             {
-                // Overwatch's recordings: tens of thousands of files and no DLL.
-                if (!inner.Name.StartsWith("bank-", StringComparison.OrdinalIgnoreCase)) Find(inner, found);
+                string set = File.ReadLines(Path.Combine(config, "com.nikkorap.WSOYappinator.cfg")).First(l => l.StartsWith(Setting, StringComparison.Ordinal));
+                return Directory.GetFiles(Path.Combine(plugins, "WSOYappinator", set.Substring(Setting.Length)));
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidOperationException || e is ArgumentException)
+            {
+                return new string[0];
             }
         }
 
@@ -69,10 +85,17 @@ namespace FastStart
                     if (files.Count == 0) break;
                     file = files.Dequeue();
                 }
-                Open(file);
+                if (file.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)) Open(file);
+                else ReadWhole(file);
             }
             if (Interlocked.Decrement(ref running) == 0)
                 Patcher.Log.LogInfo($"Opened {count} plugin files in the background in {clock.Elapsed.TotalSeconds:0.0} s.");
+        }
+
+        private static void ReadWhole(string file)
+        {
+            try { File.ReadAllBytes(file); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { } // the mod finds out by itself
         }
 
         /// <summary>Reads the parts that BepInEx and the FS-41 read: the list of what is in the file, not its content.</summary>

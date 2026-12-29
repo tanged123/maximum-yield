@@ -78,7 +78,7 @@ on as before.
 | `Plugin.cs`, `Superplane.cs` | Copies the Huntsman, gives the copy its name and numbers, and enters it in the game's list |
 | `Shapes.cs`, `Meshes.cs` | Read the unpacked files (`../shared/PackedFile.cs`) and build the shapes |
 | `Airframe.cs`, `Warp.cs`, `Paint.cs` | Enlarges inlets and exhausts, adds our shapes to the parts beneath them, and paints |
-| `Liveries.cs`, `Outfit.cs` | The liveries, and putting one on an aircraft |
+| `Liveries.cs`, `Outfit.cs` | The liveries, and putting one on an aircraft. The game takes an aircraft near the camera apart, so its surfaces are listed while it is built |
 | `Exhaust.cs`, `FlameSheets.cs` | The exhausts' flaps, tiles and flame |
 | `WingShapes.cs`, `WingRules.cs`, `SwingWing.cs` | The sweeping wings: their shapes, their timing, and what is drawn meanwhile |
 | `Handling.cs`, `Scramjet.cs`, `ScramRules.cs` | Speed and G limit, and the scramjets |

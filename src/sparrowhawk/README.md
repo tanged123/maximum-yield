@@ -23,7 +23,7 @@ So it gets there faster than any helicopter, and most of what it carries is hidd
 - **Losing a wingtip** stops that side's rotor. The lift comes from the VT-7's jets underneath, so it doesn't drop at once.
 - **Gun:** the game's 20 mm turret does the shooting, out of sight. The gun of the model points where that one does.
 - **Bays:** the weapons of the side bays hang on the doors and swing out with them.
-- **Ready-made loadouts:** Close support, Stealth, Air to air and Bombing. Modpack Balance chooses them.
+- **Ready-made loadouts:** Stealth, Close support, Air to air and Bombing. Modpack Balance chooses them.
 - **Left out:** the author's missile cells in the nose and four of the five paints.
 
 It needs Blueprinter. It has no hotkeys, menus or messages of its own. If Boscali Summer is installed too, this one stays out and

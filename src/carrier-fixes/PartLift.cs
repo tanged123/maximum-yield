@@ -8,7 +8,7 @@ namespace CarrierFixes;
 
 /// <summary>
 /// Near the camera each part of an aircraft is a body of its own, and its lift acts at the centre of its shape. Far from it the
-/// game joins the parts and lets the same lift act at the part's "lift normal", a transform its author placed. On four jets those
+/// game joins the parts and lets the same lift act at the part's "lift normal", a transform its author placed. On a few jets those
 /// points are so far forward that a jet that is steady near the camera is not steady far from it: its nose rises on its own. The
 /// MiG-29s flipped onto their backs at take-off speed with their controls fully against it. This moves the points to the centres
 /// of the shapes. How much lift there is, and all flying near the camera, stay the same.
@@ -19,7 +19,7 @@ internal static class PartLift
     private const float Worrying = 0.1f;
 
     /// <summary>The jets this is done for, by their keys in the game.</summary>
-    internal static readonly HashSet<string> Moved = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor" };
+    internal static readonly HashSet<string> Moved = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan" };
 
     private static readonly AccessTools.FieldRef<AeroPart, Transform> LiftNormal = AccessTools.FieldRefAccess<AeroPart, Transform>("liftNormal");
     private static readonly AccessTools.FieldRef<HighLiftDevice, AeroPart> HighLiftPart = AccessTools.FieldRefAccess<HighLiftDevice, AeroPart>("aeroPart");

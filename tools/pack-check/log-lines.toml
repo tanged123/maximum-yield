@@ -159,7 +159,7 @@ good = [{ line = "F-15E Strike Eagle built from" }]
 [[plugin]]
 name = "Radio Director"
 good = [
-    { line = "10 packs", since = "1.1.0" },
+    { line = "\\d+ packs: .*\\bgeneral\\b.*\\brts\\b", since = "1.1.0" },
     { line = "Units answer orders in the RTS mode", since = "1.1.0" },
     { line = "\\d+ recordings ready", when = "mission", since = "1.1.0" },
     { line = "24 pilots of our own on Overwatch's radio", since = "1.3.2" },

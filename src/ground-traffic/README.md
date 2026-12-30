@@ -21,12 +21,16 @@ AI commander on each side, four of them get in each other's way:
 - **Landings come first**, until somebody has waited a minute. Then a lander that is still far out has to go round, three
   times at most. A lander also goes round when somebody stands on its runway eight seconds before it touches down.
 - **Give way.** An aircraft stops behind another one, and before a point where a nearer one crosses its way.
-- **Look out for trucks.** The game's pilots look at other aircraft only. An F-4E lost its wing to a truck on a highway strip, and an
+- **Look out for trucks.** The game's pilots look at other aircraft only. An F-4E lost its wing to a truck, and an
   A-19 to an engineer vehicle. Now aircraft stop for a ground vehicle in their way, or about to cross it. If it doesn't go
   away, they drive on after 20 seconds, so a parked one can't close an airfield.
 - **Nearest end.** Aircraft use the runway end that is closest to them.
 - **Launches wait** while three aircraft stand in line or six are on their way, one more of each for every further runway.
   The AI then uses another airbase, or tries again later.
+- **No runway, no jets.** The game's pilots only take off from runways, also in jump jets. At a place with nothing but pads,
+  such as the floats of Kaizen, a jet rolled straight ahead into a wall or into the sea. Now the AI launches only
+  helicopters and tiltrotors there. A jet that stands there anyway keeps its brakes on until its pilot gives up. Players can
+  still lift off from pads.
 - **A way out.** If aircraft still block each other, one of them pushes through after five seconds. If that doesn't help,
   one leaves the way an aircraft leaves that has reached its stand: the pilot gets out and it goes back into stock. That is
   one that has landed, if there is one, after 12 seconds, and otherwise after 45. Behind a parked aircraft, such as a
@@ -75,7 +79,8 @@ A mod that launches aircraft itself can ask first:
 bool room = GroundTraffic.Plugin.HasRoom(airbase, aircraftDefinition);
 ```
 
-It is cheap, and covers ships as well, where two may be on their way at once. It is always true for aircraft that don't taxi.
+It is cheap, and covers ships as well, where two may be on their way at once. It is always true for aircraft that don't taxi, and false for a plane
+where there is no runway.
 
 A mod with ground control of its own can ask `Directs(airbase)`, and leave the airfields alone where that is true. And
 `WasPutAway(aircraft)` tells whether an aircraft that gives up on the ground was only in the way.

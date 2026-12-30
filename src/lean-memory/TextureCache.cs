@@ -133,7 +133,27 @@ namespace LeanMemory
             return levels;
         }
 
-        private static bool TryLayout(TextureFormat format, out PixelLayout layout)
+        /// <summary>
+        /// The slow part of <see cref="Compress"/>, for any thread: compresses pixels that the caller has copied and
+        /// keeps the result, or notes that it is further from the source than the given number of dB.
+        /// </summary>
+        public static void CompressCopy(IntPtr pixels, PixelLayout layout, int width, int height, int mips, string key, double leastQuality, int workers)
+        {
+            long size = Bc7Encoder.SizeOf(width, height, mips);
+            IntPtr packed = Marshal.AllocHGlobal((IntPtr)size);
+            try
+            {
+                double quality = Bc7Encoder.EncodeChain((byte*)pixels, (byte*)packed, width, height, mips, layout, workers);
+                if (quality < leastQuality) Refuse(key, quality);
+                else Save(key, width, height, mips, (byte*)packed, size);
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(packed);
+            }
+        }
+
+        public static bool TryLayout(TextureFormat format, out PixelLayout layout)
         {
             switch (format)
             {
@@ -145,7 +165,7 @@ namespace LeanMemory
             }
         }
 
-        private static long PixelBytes(int width, int height, int mips, int pixelSize)
+        public static long PixelBytes(int width, int height, int mips, int pixelSize)
         {
             long total = 0;
             for (int m = 0; m < mips; m++) total += (long)Math.Max(1, width >> m) * Math.Max(1, height >> m) * pixelSize;

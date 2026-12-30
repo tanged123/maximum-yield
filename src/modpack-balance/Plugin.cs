@@ -16,7 +16,7 @@ namespace ModpackBalance
     /// Nothing runs during flight. The numbers are written when the game loads its unit list, each time a mod sorts
     /// that list, and when a scene loads, which catches units that a mod adds late.
     /// </summary>
-    [BepInPlugin(Guid, "Modpack Balance", "1.73.0")]
+    [BepInPlugin(Guid, "Modpack Balance", "1.74.0")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "tanged123.modpackbalance";
@@ -46,6 +46,7 @@ namespace ModpackBalance
             LoadoutHooks.Install(harmony, settings);
             if (settings.HideUnused) UnusedWeapons.Install(harmony);
             if (settings.ClearNames) UnitNames.Install(harmony);
+            if (settings.HonestOverspeed) Overspeed.Install(harmony);
             if (settings.SubmarinesAiOnly) AiOnly.Install(harmony);
             if (settings.RankSeven) Ranks.Install(harmony, settings.RankSevenScore);
             if (settings.FewerShipHypersonics) ShipMissiles.Install(harmony, settings.ShipHypersonicShare, settings.ShipHypersonicSeconds);

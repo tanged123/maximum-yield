@@ -11,10 +11,11 @@ using UnityEngine.Rendering;
 namespace LeanMemory
 {
     /// <summary>Makes a large mod list take less memory without removing anything from it.</summary>
-    [BepInPlugin("tanged123.leanmemory", "Lean Memory", "1.12.0")]
+    [BepInPlugin("tanged123.leanmemory", "Lean Memory", "1.13.0")]
     [BepInDependency("ddsd.leviathan", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.user.f4phantom", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("local.f16xl.strikeviper", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("su34.fullback", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("local.nuclearoption.vortexhd", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("local.nuclearoption.chicanehd", BepInDependency.DependencyFlags.SoftDependency)]
@@ -44,7 +45,12 @@ namespace LeanMemory
             bool canCompress = SystemInfo.SupportsTextureFormat(TextureFormat.BC7);
             shrinkJ20 &= canCompress;
             var harmony = new Harmony("tanged123.leanmemory");
-            if (compress && canCompress) Try("large pictures", () => ImageLoads.Install(harmony));
+            if (compress && canCompress)
+            {
+                Try("large pictures", () => ImageLoads.Install(harmony));
+                StartCoroutine(InFlight.Run());
+            }
+            Try("the F-16XL", () => SharedPaint.Install(harmony));
 
             if (phantom) Try("the F-4E", () => Phantom.Install(harmony, cache, compress && canCompress));
             if (finished) Try("the Su-34", () => FinishedPictures.Install(harmony, cache));

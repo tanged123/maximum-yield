@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using BepInEx;
@@ -8,7 +9,7 @@ using HarmonyLib;
 namespace GroundTraffic;
 
 /// <summary>Ground control for computer-flown aircraft at airfields: they queue, give way and share the runways.</summary>
-[BepInPlugin("tanged123.groundtraffic", "Ground Traffic", "1.3.0")]
+[BepInPlugin("tanged123.groundtraffic", "Ground Traffic", "1.3.1")]
 public sealed class Plugin : BaseUnityPlugin
 {
     /// <summary>On a ship there is less room to wait than on an airfield.</summary>
@@ -43,14 +44,25 @@ public sealed class Plugin : BaseUnityPlugin
 
     /// <summary>
     /// Whether an airbase, on land or on a ship, has room for one more computer-flown aircraft on its way to the runway.
-    /// Cheap, so mods that launch aircraft can ask as often as they like. Always true for aircraft that don't taxi.
+    /// Cheap, so mods that launch aircraft can ask as often as they like. Always true for aircraft that don't taxi, and
+    /// never for one that does where there is no runway to taxi to.
     /// </summary>
     public static bool HasRoom(Airbase airbase, AircraftDefinition aircraft)
     {
         if (!IsOn || airbase == null || aircraft != null && !Taxis(aircraft)) return true;
+        if (aircraft != null && !CanTakeOff(airbase, aircraft)) return false;
         Tower tower = Tower.For(airbase);
         return tower != null ? tower.HasRoom() : CountLeaving(airbase.ControlledAircraft) < MostOnDeck;
     }
+
+    /// <summary>
+    /// Whether the game's pilots can leave from here. Those of planes only know how to take off from a runway, jump jets
+    /// included, so a place on land with nothing but pads is for helicopters and tiltrotors. Ships are left to the game.
+    /// </summary>
+    internal static bool CanTakeOff(Airbase airbase, AircraftDefinition aircraft) => HasWayOut(airbase) || !Taxis(aircraft);
+
+    internal static bool HasWayOut(Airbase airbase) =>
+        airbase.AttachedAirbase || airbase.runways != null && Array.Exists(airbase.runways, runway => runway.Takeoff);
 
     /// <summary>Whether this plugin directs the traffic of an airbase. Mods with their own ground control should leave it alone then.</summary>
     public static bool Directs(Airbase airbase) => IsOn && Tower.For(airbase) != null;

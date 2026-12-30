@@ -38,17 +38,17 @@ namespace LeanMemory
         }
 
         /// <summary>
-        /// Compresses a whole mip chain, using all but one processor. Source and target hold the levels one after
+        /// Compresses a whole mip chain, by default with all but one processor. Source and target hold the levels one after
         /// the other, largest first, without padding, which is how Unity keeps them.
         /// Returns how close the largest level is in dB; from about 44 the two are hard to tell apart.
         /// </summary>
-        public static double EncodeChain(byte* source, byte* target, int width, int height, int mips, PixelLayout layout)
+        public static double EncodeChain(byte* source, byte* target, int width, int height, int mips, PixelLayout layout, int mostWorkers = int.MaxValue)
         {
             double quality = 0;
             for (int m = 0; m < mips; m++)
             {
                 int w = Math.Max(1, width >> m), h = Math.Max(1, height >> m);
-                long error = EncodeLevel(source, target, w, h, layout);
+                long error = EncodeLevel(source, target, w, h, layout, mostWorkers);
                 // Alpha is often solid and would flatter the result, so it is not counted as a channel.
                 if (m == 0) quality = 10 * Math.Log10(255.0 * 255.0 * w * h * 3 / Math.Max(1, error));
                 source += (long)w * h * layout.Size;
@@ -57,10 +57,10 @@ namespace LeanMemory
             return quality;
         }
 
-        private static long EncodeLevel(byte* source, byte* target, int width, int height, PixelLayout layout)
+        private static long EncodeLevel(byte* source, byte* target, int width, int height, PixelLayout layout, int mostWorkers)
         {
             int columns = (width + 3) / 4, rows = (height + 3) / 4;
-            int workers = rows < 32 ? 1 : Math.Max(1, Environment.ProcessorCount - 1);
+            int workers = rows < 32 ? 1 : Math.Min(mostWorkers, Math.Max(1, Environment.ProcessorCount - 1));
             int next = -1;
             long total = 0;
             void Work()

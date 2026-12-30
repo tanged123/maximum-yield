@@ -19,6 +19,8 @@ internal sealed class Kit
     /// <summary>The game's skin where nothing is lit. The formation lights glow in another of the game's materials.</summary>
     internal Material Unlit { get; }
 
+    internal Cabin Cabin { get; }
+
     internal Kit(string folder, Aircraft ifrit)
     {
         Unlit = ifrit.GetComponentsInChildren<MeshRenderer>(true).SelectMany(renderer => renderer.sharedMaterials)
@@ -27,5 +29,6 @@ internal sealed class Kit
         Model = Model.Read(PackedFile.Take(Path.Combine(folder, "shapes.bin")));
         Pieces = Model.Pieces.Select(piece => (piece, Meshes.Make(piece))).ToArray();
         Skin = Paint.Make(folder, Unlit);
+        Cabin = new Cabin(folder);
     }
 }

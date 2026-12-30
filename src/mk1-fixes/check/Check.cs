@@ -252,6 +252,7 @@ internal static class Check
         That(Undercarriage.Progress(legs) == 0.5f, "the way of the legs can be read");
         That(Patches(AccessTools.DeclaredMethod(typeof(LiveryBehaviour), "SetLivery"), "check") == 1, "liveries are exchanged");
         That(Patches(AccessTools.DeclaredMethod(typeof(AeroPart), "CreateJoints"), "check") == 1, "the hull's joints are stiffened");
+        That(Patches(AccessTools.DeclaredMethod(typeof(AeroPart), "CreateRB"), "check") == 2, "the hull's middle is kept with the aircraft");
         AircraftDefinition mk1 = New<AircraftDefinition>();
         mk1.jsonKey = Plugin.Key;
         Aircraft aircraft = New<Aircraft>(), other = New<Aircraft>();

@@ -50,8 +50,11 @@ The scripts in `model/` make all of it from numbers: `hull.py`, `wings.py` and `
 about 90,000 triangles, `shade.py` and `paint.py` the paint, `export.py` the files for the plugin. The files hold a few faces of the author's
 cockpit, so they aren't in this repository. Without them, or with another version of the mod, the aircraft keeps the author's look as below.
 
-`Joints.cs` holds the hull together. The front is a 4 t body of its own and sagged on its joint, which left a gap behind the cockpit.
-The physics now works that joint out more exactly, and a dark collar inside the seam hides what is left. How it breaks apart doesn't change.
+`Joints.cs` keeps the hull in one piece. Near the camera the game takes every part out of its parent and gives it a body of its own. On its
+own planes the middle part is the aircraft itself. On the Mk.1 it is a part below, which got no body, so it hung in the air where
+the aircraft had appeared while the nose, wings and tail dropped 10 cm onto the wheels. That was the cut behind the cockpit. The middle
+now stays with the aircraft. The heavy front's joints are also worked out more exactly, and a dark collar inside the seam hides what
+is left. How it breaks apart doesn't change. The log says how well the first Mk.1's hull fits, five seconds after it appears.
 
 The pilot's visor threw the sun back as a white star; it is dull now.
 

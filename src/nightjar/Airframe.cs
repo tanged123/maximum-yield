@@ -88,6 +88,7 @@ internal sealed class Airframe
         }
 
         foreach (string name in new[] { "pilot", "canopyFrame_F", "cockpit_int", "tacScreen", "canopyHinge" }) Child(Part("cockpit").transform, name).position += root.TransformVector(CockpitShift);
+        HideCrew();
         MoveGear();
         foreach (Model.Mover mover in kit.Model.Movers.Values) hinges.Add(mover.Name, Hinge(mover));
         foreach ((Model.Piece piece, Mesh[] meshes) in kit.Pieces) shown.Add((piece, meshes, Show(piece, meshes[0], layer)));
@@ -149,6 +150,23 @@ internal sealed class Airframe
         }
         if (emptied < 60) throw new InvalidOperationException($"only {emptied} of the KR-67's surfaces were found");
         return kept.Where(renderer => renderer is MeshRenderer or SkinnedMeshRenderer && !GroundEquipment(aircraft).Any(thing => renderer.transform.IsChildOf(thing.transform))).ToArray();
+    }
+
+    /// <summary>
+    /// The hull is closed and too thin for the KR-67's pilot and seat, whose feet would hang 0.4 m below the belly. Nobody can see them
+    /// from outside, so the pilot loses their shape, and the seat only shows in the pilot's own view. Whoever ejects is a separate
+    /// figure of the game's with a seat of its own.
+    /// </summary>
+    private void HideCrew()
+    {
+        Transform pilot = Child(Part("cockpit").transform, "pilot");
+        // The game switches this one on and off with the view, so it is emptied instead of switched off.
+        foreach (SkinnedMeshRenderer figure in pilot.GetComponentsInChildren<SkinnedMeshRenderer>(true)) figure.sharedMesh = null;
+        MeshRenderer[] seat = pilot.GetComponentsInChildren<MeshRenderer>(true);
+        if (seat.Length == 0) throw new InvalidOperationException("the KR-67's pilot has no seat");
+        Inside(aircraft) = Inside(aircraft).Concat(seat).ToArray();
+        // The game shows these when somebody looks out of the cockpit, and hides them again afterwards.
+        foreach (Renderer renderer in Inside(aircraft)) renderer.enabled = false;
     }
 
     /// <summary>

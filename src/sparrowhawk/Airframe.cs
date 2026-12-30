@@ -175,6 +175,9 @@ internal sealed class Airframe
         Transform front = Part("cockpit_F").transform, rear = Part("cockpit_R").transform;
         foreach (string name in new[] { "pilot", "cockpit_F_int", "canopyHinge_F1" }) Child(front, name).position += shift;
         foreach (string name in new[] { "WSO", "cockpit_R_int_simple", "canopyHinge_R" }) Child(rear, name).position += shift;
+        // The headrests would stand 11 and 3 cm out of the lower canopy.
+        Child(Child(front, "pilot"), "EjectionSeat").localScale = new Vector3(1f, .86f, 1f);
+        Child(Child(rear, "WSO"), "EjectionSeat").localScale = new Vector3(1f, .95f, 1f);
         Find(root, "ladder").position += root.TransformVector(new Vector3(0f, 0f, CrewShift.z));
     }
 

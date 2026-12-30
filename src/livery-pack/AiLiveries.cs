@@ -56,7 +56,7 @@ internal static class AiLiveries
         var known = new List<(LiveryKey Key, string Label, Theme Theme)>();
         foreach ((LiveryKey key, string label) in options)
         {
-            if (AiPaint.OtherSide(label, side)) continue;
+            if (AiPaint.OtherSide(label, key.AppDataName, side)) continue;
             if (key.Type == LiveryKey.KeyType.Builtin) known.Add((key, label, AiPaint.ThemeOf(label)));
             else if (files.TryGetValue(key.Type == LiveryKey.KeyType.Workshop ? key.Id.ToString() : key.AppDataName, out Theme theme)) known.Add((key, label, theme));
         }

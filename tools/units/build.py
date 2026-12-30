@@ -220,6 +220,9 @@ def equalizer(records):
     def sides(units_of_a_kind):
         return [(key, quote(units_of_a_kind[key]["side"])) for key in having(units_of_a_kind, "side")]
 
+    arsenals = [(key, quote(owner)) for records_of_a_kind in (planes, ships, vehicles) for key, record in records_of_a_kind.items()
+                if (owner := units.arsenal(record, vehicles)) in units.SIDES]
+
     return source("EqualizerMod", [
         dictionary("How freely the AI may fly each aircraft, and the jobs it can stand in for.", "Aircraft", "(AiUse Use, AiJob Jobs)",
                    [(key, aircraft(record)) for key, record in planes.items()
@@ -234,6 +237,10 @@ def equalizer(records):
         keys("Older vehicles, for the start of a match.", "EarlyVehicles", having(vehicles, "ai", "early"), IGNORE_CASE),
         keys("Vehicles whose weapons only work against ships.", "ShipHunters", having(vehicles, "needs_enemy_ships"), IGNORE_CASE),
         dictionary("Ships of one side only.", "ShipSide", "string", sides(ships), IGNORE_CASE),
+        dictionary("The side whose arsenal a unit is in, for missions that keep each side to its own. The rest are for both.", "Arsenal",
+                   "string", arsenals, IGNORE_CASE),
+        dictionary("What a depot sends out for a vehicle of the game that is in the other side's arsenal.", "Counterpart", "string",
+                   [(key, quote(vehicles[key]["counterpart"])) for key in having(vehicles, "counterpart")], IGNORE_CASE),
         keys("Ships for now and then.", "RareShips", having(ships, "ai", "rare"), IGNORE_CASE),
         keys("Superweapons that a dock can launch.", "EarnedShips", having(ships, "ai", "earned"), IGNORE_CASE),
         keys("Superweapons that only a mission can place.", "PlacedShips", having(ships, "ai", "placed"), IGNORE_CASE),

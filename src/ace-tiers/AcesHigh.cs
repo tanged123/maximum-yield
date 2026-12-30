@@ -17,6 +17,7 @@ namespace AceTiers
         internal readonly MethodInfo SpawnInner, PickAirframe, PickLoadout, PickSquadron, BoostFlares, RetreatMember, Despawn;
 
         private readonly Type squadron;
+        private readonly FieldInfo title, encounterTitle;
         private readonly FieldInfo tier, aircraft, loadout, folder, handmade, returning, lead, callsign, memberLoadout, pilots, launched, maxTier;
         private readonly FieldInfo members, mission, memberAircraft, memberCallsign, alive, role, vital;
         private readonly MethodInfo setRole, isAttacker;
@@ -42,6 +43,7 @@ namespace AceTiers
             RetreatMember = Method(encounters, "RetreatMember", "aircraft", "lineKey");
             Despawn = Method(encounters, "Despawn", "aircraft");
             tier = Field(squadron, "Tier");
+            title = Field(squadron, "Title");
             aircraft = Field(squadron, "Aircraft");
             loadout = Field(squadron, "Loadout");
             folder = Field(squadron, "Folder");
@@ -55,6 +57,7 @@ namespace AceTiers
             maxTier = Field(Find(mod, "Plugin"), "MaxTier");
 
             Type encounter = Find(mod, "ActiveEncounter"), ace = Find(mod, "AceMember"), roles = Find(mod, "Roles"), aceRole = Find(mod, "AceRole");
+            encounterTitle = Field(encounter, "Title");
             members = Field(encounter, "Members");
             mission = Field(encounter, "Mission");
             memberAircraft = Field(ace, "Aircraft");
@@ -128,6 +131,13 @@ namespace AceTiers
         private static Type Find(Assembly mod, string name) => mod.GetType("NOAcesHigh." + name, true);
 
         private static FieldInfo Field(Type type, string name) => AccessTools.DeclaredField(type, name) ?? throw new MissingFieldException(type.Name, name);
+
+        /// <summary>The mod invents a tagline for a hand-made squadron that has none. This takes it away again.</summary>
+        internal void KeepUntitled(object def, object encounter)
+        {
+            bool written = (bool)handmade.GetValue(def) || returning.GetValue(def) != null;
+            if (encounter != null && written && string.IsNullOrWhiteSpace((string)title.GetValue(def))) encounterTitle.SetValue(encounter, "");
+        }
 
         private static MethodInfo Method(Type type, string name, params string[] parameters)
         {

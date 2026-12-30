@@ -48,6 +48,7 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 | `no_own_music` | `true` if its mod brings no track, so that `takeoff_music` only fills the gap |
 | `kind` | Only for what isn't an ordinary aircraft: `submarine` (computer only), `weapon` (a drone that is fired like a missile) or `hidden` (a variant that the pack hides). These need fewer fields. |
 | `rename` | `true` if the mod calls it something else, so that Modpack Balance has to rename it |
+| `arsenal` | `Boscali`, `Primeva` or `both`: who gets it in a mission with "Faction arsenals" on. Only needed if it differs from what its nation says: Western, Japanese, Osean and Usean aircraft are Boscali's, Russian, Chinese and the other Ace Combat ones Primeva's. |
 | `code` | A short code to show instead of the mod's |
 | `price`, `rank`, `radar_size` | A number we changed: `{ ours = 95, author = 60 }`. Prices are in millions. If a published version had another number, add `earlier`, so that saved settings follow. |
 | `rule_earlier` | The same for `tier` and `weapons_of` |
@@ -93,6 +94,8 @@ FS-20 has 0.001, the FS-12 0.08, the A-19 0.6, the C-75 20, and helicopters 0.02
 | `ai` | Needed for modded ones: how often a side fields it, see below |
 | `side` | `Boscali` or `Primeva`, if only that side gets it: Western and Japanese ships sail for Boscali, Russian and Chinese ones for Primeva. A vehicle needs it only if both sides have the one it stands in for. |
 | `stands_in_for` | Vehicles only: the game's vehicles that do the same work. A depot may send it out instead of one of them. |
+| `arsenal` | `Boscali`, `Primeva` or `both`: who gets it in a mission with "Faction arsenals" on. A ship needs it if it has no `side`. A vehicle goes by its `side`, or by the vehicles it stands in for. |
+| `counterpart` | The game's own vehicles of one side only: what a depot sends out instead when such a mission stocks the other side with it |
 | `needs_enemy_ships` | Vehicles only: `true` if its missiles only work against ships, so that it waits until the side knows of one |
 | `hunts_submarines` | Ships only: `true` if it is built to find submarines |
 | `rename` | `true` if the mod calls it something else |

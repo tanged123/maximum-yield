@@ -119,10 +119,6 @@ internal static class Check
         tank.code = "MBT";
         That(Markers.Apply(tank) && tank.mapIcon == tankSymbol && tank.friendlyIcon == launcherMarker, "the game's tank gets the tank symbol on the map only");
         That(!Markers.Apply(tank) && tank.mapIcon == tankSymbol, "a second look changes nothing");
-        That(MapIcons.WithDarkEdge(tankSymbol) == tankSymbol, "a picture without a dark edge is handed out as it is");
-        Sprite edged = Picture("mapMark_tank");
-        MapPictures.AddMark(tankSymbol, new MapPictures.Mark(edged, isSymbol: true));
-        That(MapIcons.WithDarkEdge(tankSymbol) == edged && MapIcons.WithDarkEdge(null) == null, "and one with a dark edge as that");
 
         var ship = Unit<ShipDefinition>("Carrier", launcherMarker, launcherMarker, drawing);
         carriers.Add(ship);

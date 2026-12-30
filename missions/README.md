@@ -19,10 +19,18 @@ The [Test Range](test-range/README.md) unlocks everything. The others start you 
 | [Airlift](airlift/README.md) | 6 | 100M | Courier, C-75, MC-260 and VL-49 for cargo; A-10E, A-19, FS-12 and F-15EX | Nothing |
 | [Ignus War](ignus-war/README.md) | 3 | 60M | Eleven types, from helicopters to the Rafale M | Thirteen more at ranks 4 and 5, three superplanes at rank 7 |
 | [Countdown](countdown/README.md) | 0 | 20M | Nothing. You lead an army and can buy a seat in any aircraft | Everything, by rank |
+| [The Strait](the-strait/README.md) | 0 | 20M | As in Countdown | Everything, by rank |
+| [Before the Storm](before-the-storm/README.md) | 0 | 20M | As in Countdown | Everything, by rank |
+| [Counterweight](counterweight/README.md) | 0 | 20M | As in Countdown | Everything, by rank |
+| [Feldspar Holds](feldspar-holds/README.md) | 0 | 20M | As in Countdown | Everything, by rank |
+| [The Long Haul](the-long-haul/README.md) | 0 | 20M | As in Countdown | Everything, by rank |
 | [Head Start 1](head-start-1/README.md) | 4 | 60M | Ten fighters, from the FS-12 to the ASF-X Shinden II | F-22E, YF-23 and FS-41 at rank 5 |
 | [Head Start 2](head-start-2/README.md) | 5 | 80M | Twelve fighters, the F-22E, YF-23 and FS-41 among them | Nothing |
 | [Head Start 3](head-start-3/README.md) | 5 | 90M | Twelve jets, the F-35A, EA-36 and A-55B among them | Nothing |
 | [Head Start 4](head-start-4/README.md) | 5 | 100M | Nine fighters, the F-22E, YF-23 and FS-41 among them | One ADF-01 at rank 7 |
+| [Fjord Run](fjord-run/README.md) | 5 | 80M | Twelve carrier jets, from the FS-12 to the F-22E | Nothing |
+| [Landfall](landfall/README.md) | 4 | 70M | Seventeen types: carrier jets, two light attackers, a gunship, the VL-49 and four land-based strike jets | EA-36 and FS-41 Eclipse at rank 5 |
+| [Last Flight Out](last-flight-out/README.md) | 5 | 80M | Fourteen fighters, the F-22E, YF-23 and Su-57 among them | Nothing |
 
 - There are four of each aircraft for everyone together, six in Ignus War, and one of each superplane.
 - An aircraft is free once you have its rank. You can also buy one earlier, at its full price.
@@ -33,10 +41,10 @@ Ranks and prices come from [Modpack Balance](../src/modpack-balance). When a ran
 
 The bans need Equalizer 2.6.0 or newer. Older versions lift them for modded aircraft when the mission loads.
 
-## Countdown
+## Scenarios for the RTS mode
 
-[Countdown](countdown/README.md) is a scenario for the RTS mode, Theater Command. There, research decides what each side can build, so the rules
-below the table don't apply to it.
+Countdown and the five below it in the table are scenarios for Theater Command, each on a map of its own. There, research decides
+what each side can build, so the rules below the table don't apply to them.
 
 ## Head Start
 
@@ -60,6 +68,10 @@ scripts are here.
 
 [Three wars](new-maps/README.md) on the maps of the New Maps plugin. They are made from Boscali Summer's own missions, so only their script is
 here.
+
+Three shorter missions are our own and work like the rest of the set, with a story on the radio: [Fjord Run](fjord-run/README.md) on
+Hvitsund, [Landfall](landfall/README.md) on the Marisol Islands and [Last Flight Out](last-flight-out/README.md) on Kaizen. Without New
+Maps they can't be loaded either.
 
 ## Pictures
 

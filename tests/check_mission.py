@@ -387,45 +387,162 @@ def check_airlift(mission, spawned, units):
     return errors
 
 
-def check_countdown(mission, spawned, units):
-    """An RTS scenario: it ends within 82 minutes at the latest, and always by one of its own four ends."""
-    build = load(MISSIONS / "countdown" / "build.py")
-    rocket, columns = build.ROCKET, {name for name in units if name.startswith("Column ")}
+RTS = ("countdown", "the-strait", "before-the-storm", "counterweight", "feldspar-holds", "the-long-haul")
+
+
+def nobody(name, age):
+    return False
+
+
+def named(*starts):
+    """For play(): everything whose name starts like this is destroyed as soon as it appears."""
+    return lambda name, age: name.startswith(starts)
+
+
+def check_rts(mission, spawned, units, later, cases, home_counts=True):
+    """What holds for every scenario of the RTS mode. later: how the names start of what comes later. cases: what happens ->
+    (the side that wins, or None, within so many minutes; kills and falls for play())."""
     errors = []
-
-    def case(what, expected, latest, kills=lambda name, age: False, falls=()):
-        winner, _ = play(mission, kills, seconds=60 * latest, falls=falls)
+    for what, (expected, minutes, kills, *falls) in cases.items():
+        winner, _ = play(mission, kills, seconds=60 * minutes, falls=falls)
         if winner != expected:
-            errors.append(f"when {what}, {winner} wins within {latest} minutes instead of {expected}")
-
-    def down(after):
-        return lambda name, age: name == rocket and age > 60 * after
-
-    fallen = [(build.STRIP, 1800, "Boscali")]
-    case("nobody does anything", "Primeva", 82)
-    case("nobody does anything", None, 80)  # and not a minute too early
-    case("the rocket is destroyed in the last minute", "Boscali", 82, down(29))
-    case("the rocket is destroyed too late", "Primeva", 82, down(31))
-    case("K92 falls early", "Primeva", 61, falls=fallen)
-    case("K92 falls early", None, 60, falls=fallen)
-    case("K92 falls early and the rocket is destroyed", "Boscali", 45, down(10), fallen)
-    case("K92 falls after the rocket was found", "Primeva", 82, falls=[(build.STRIP, 3600, "Boscali")])
-    case("Maris falls", "Boscali", 31, falls=[(build.ENEMY_HOME, 1800, "Boscali")])
-    case("Agrapol falls", "Primeva", 31, falls=[(build.HOME, 1800, "Primeva")])
-    case("both columns are beaten at once", "Primeva", 82, lambda name, age: name in columns)
-
-    later = {name for name in units if name.startswith(("Column Centre", "Column West", "Site ")) or name == rocket}
-    if spawned != later:
-        errors.append("the two attacks and the rocket's site, and nothing else, must come later")
+            errors.append(f"when {what}, {winner} wins within {minutes} minutes instead of {expected}")
+    if spawned != {name for name in units if name.startswith(later)}:
+        errors.append(f"only what is named {', '.join(later)} may come later")
     tags = [tag["Tag"] for tag in mission["missionSettings"]["Tags"]]
     held = {base["UniqueName"]: base["faction"] for base in mission["airbases"]}
     if [held.get(tag.removeprefix("GC Home ")) for tag in tags if tag.startswith("GC Home ")] != ["Boscali", "Primeva"]:
         errors.append("each side needs one home that it holds from the start")
-    if "Theater Command" not in tags or "GC Objectives Win" in tags:
-        errors.append("the rules of Theater Command must be on, and the loss of a home base must count")
-    goals = {point["objective"] for item in mission["vehicles"] for point in item["waypoints"]} - {"Unit Spawn"}
-    if not goals <= {item["UniqueName"] for item in mission["objectives"]}:
-        errors.append("a column waits for an objective that isn't there")
+    if "Theater Command" not in tags or ("GC Objectives Win" in tags) == home_counts:
+        errors.append("the rules of Theater Command must be on, and the loss of a home base must count, or not")
+    goals = {point["objective"] for key in ("vehicles", "ships") for item in mission[key] for point in item["waypoints"]}
+    if not goals - {"Unit Spawn"} <= {item["UniqueName"] for item in mission["objectives"]}:
+        errors.append("somebody waits for an objective that isn't there")
+    # Otherwise the enemy's commander would order them about.
+    errors += [f"{item['UniqueName']}: a planned attack must be named Column" for key in ("vehicles", "ships") for item in mission[key]
+               if item["faction"] == "Primeva" and item["waypoints"] and not item["UniqueName"].startswith("Column ")]
+    return errors
+
+
+def check_countdown(mission, spawned, units):
+    build = load(MISSIONS / "countdown" / "build.py")
+
+    def down(after):
+        return lambda name, age: name == build.ROCKET and age > 60 * after
+
+    fallen = (build.STRIP, 1800, "Boscali")
+    return check_rts(mission, spawned, units, ("Column Centre", "Column West", "Site ", build.ROCKET), {
+        "nobody does anything": ("Primeva", 82, nobody),
+        "nobody does anything yet": (None, 80, nobody),
+        "the rocket is destroyed in the last minute": ("Boscali", 82, down(29)),
+        "the rocket is destroyed too late": ("Primeva", 82, down(31)),
+        "K92 falls early": ("Primeva", 61, nobody, fallen),
+        "K92 has fallen early": (None, 60, nobody, fallen),
+        "K92 falls early and the rocket is destroyed": ("Boscali", 45, down(10), fallen),
+        "K92 falls after the rocket was found": ("Primeva", 82, nobody, (build.STRIP, 3600, "Boscali")),
+        "Maris falls": ("Boscali", 31, nobody, (build.ENEMY_HOME, 1800, "Boscali")),
+        "Agrapol falls": ("Primeva", 31, nobody, (build.HOME, 1800, "Primeva")),
+        "both columns are beaten at once": ("Primeva", 82, named("Column ")),
+    })
+
+
+def check_strait(mission, spawned, units):
+    build = load(MISSIONS / "the-strait" / "build.py")
+    brava, main = (build.ENEMY_HOME, 3600, "Boscali"), (build.HOME, 3600, "Primeva")
+    return check_rts(mission, spawned, units, ("Column ",), {
+        "nobody does anything": ("Primeva", 76, nobody),
+        "nobody does anything yet": (None, 75, nobody),
+        "Isla Brava falls": ("Boscali", 61, nobody, brava),
+        "Isla Brava falls before the fleet sails": ("Boscali", 21, nobody, (build.ENEMY_HOME, 1200, "Boscali")),
+        "Marisol Main falls": ("Primeva", 61, nobody, main),
+        "the fleet is sunk": (None, 110, named("Column Relief")),
+        "the fleet is sunk and Isla Brava falls": ("Boscali", 101, named("Column Relief"), (build.ENEMY_HOME, 6000, "Boscali")),
+        "one ship of the fleet gets through": ("Primeva", 76, named("Column Relief 1", "Column Relief 2", "Column Relief 3")),
+        "no landing craft gets through": ("Primeva", 76, named("Column North", "Column West")),
+    })
+
+
+def check_storm(mission, spawned, units):
+    build = load(MISSIONS / "before-the-storm" / "build.py")
+
+    def breen(minute, side="Boscali"):
+        return build.ENEMY_HOME, 60 * minute, side
+
+    return check_rts(mission, spawned, units, ("Column ",), {
+        "nobody does anything": ("Primeva", 91, nobody),
+        "nobody does anything yet": (None, 90, nobody),
+        "Breen falls and is held": ("Boscali", 91, nobody, breen(60)),
+        "Breen is held and the storm isn't there yet": (None, 90, nobody, breen(60)),
+        "Breen falls in the last minute": ("Boscali", 91, nobody, breen(89)),
+        "Breen falls and is lost again": ("Primeva", 91, nobody, breen(60), breen(80, "Primeva")),
+        "Breen changes hands three times": ("Boscali", 91, nobody, breen(60), breen(70, "Primeva"), breen(80)),
+        "Breen and Polaris Field fall": ("Boscali", 71, nobody, breen(60), (build.POLARIS, 4200, "Boscali")),
+        "Polaris Field alone falls": ("Primeva", 91, nobody, (build.POLARIS, 1200, "Boscali")),
+        "Nordkapp falls": ("Primeva", 31, nobody, (build.HOME, 1800, "Primeva")),
+        "both columns are beaten at once": ("Primeva", 91, named("Column ")),
+    }, home_counts=False)
+
+
+def check_counterweight(mission, spawned, units):
+    build = load(MISSIONS / "counterweight" / "build.py")
+
+    def airport(minute, side="Boscali"):
+        return build.AIRPORT, 60 * minute, side
+
+    return check_rts(mission, spawned, units, ("Column First ", "Column Second ", "Marines "), {
+        "nobody gets there": (None, 110, nobody),
+        "Boscali holds it": ("Boscali", 42, nobody, airport(10)),
+        "Boscali holds it, but not for long enough": (None, 40, nobody, airport(10)),
+        "Primeva holds it": ("Primeva", 42, named("Marine"), airport(10, "Primeva")),
+        "each side holds it for 25 minutes": (None, 62, nobody, airport(10), airport(35, "Primeva"),
+                                             airport(60, parts.NEUTRAL)),
+        "Boscali comes back for the last minutes": ("Boscali", 68, nobody, airport(10), airport(35, "Primeva"),
+                                                    airport(60)),
+        "Primeva comes back for the last minutes": ("Primeva", 68, nobody, airport(10, "Primeva"), airport(35),
+                                                    airport(60, "Primeva")),
+        "PALA Float falls": ("Boscali", 21, nobody, (build.ENEMY_HOME, 1200, "Boscali")),
+        "Republic Float falls": ("Primeva", 21, nobody, (build.HOME, 1200, "Primeva")),
+    })
+
+
+def check_feldspar(mission, spawned, units):
+    build = load(MISSIONS / "feldspar-holds" / "build.py")
+    return check_rts(mission, spawned, units, ("Column ", "Relief "), {
+        "the city holds": ("Boscali", 61, nobody),
+        "the city holds so far": (None, 60, nobody),
+        "every landing is sunk": ("Boscali", 61, named("Column ")),
+        "the airport falls": ("Primeva", 41, nobody, (build.HOME, 2400, "Primeva")),
+        "Broken Atoll falls": ("Boscali", 41, nobody, (build.ENEMY_HOME, 2400, "Boscali")),
+    })
+
+
+def check_haul(mission, spawned, units):
+    build = load(MISSIONS / "the-long-haul" / "build.py")
+    trucks = [f"Convoy {number}" for number in range(1, len(build.TRUCKS) + 1)]
+
+    def lost(count, after=0, *also):
+        return lambda name, age: name in trucks[:count] and age > 60 * after or name.startswith(also or "nothing")
+
+    def arrives(minute):
+        return build.TOWN, 60 * minute, "Boscali"
+
+    errors = check_rts(mission, spawned, units, ("Column ",), {
+        "nobody does anything": ("Primeva", 116, nobody),
+        "nobody does anything yet": (None, 115, nobody),
+        "the convoy leaves at the latest and arrives": ("Boscali", 86, nobody, arrives(85)),
+        "the road is open at once and the convoy never arrives": ("Primeva", 76, named("Site ")),
+        "the road is open at once and the convoy arrives": ("Boscali", 46, named("Site "), arrives(45)),
+        "six trucks are lost": ("Boscali", 86, lost(6, 50), arrives(85)),
+        "seven trucks are lost": ("Primeva", 51, lost(7, 50), arrives(85)),
+        "seven trucks are lost before they leave": ("Primeva", 21, lost(7, 20)),
+        "Badlands falls": ("Primeva", 21, nobody, (build.HOME, 1200, "Primeva")),
+        "Kuria falls": ("Boscali", 21, nobody, (build.ENEMY_HOME, 1200, "Boscali")),
+    })
+    # Theater Command: what the average vehicle brings, times how many more there are, against the town's defence.
+    if build.TRUCK_STRENGTH < build.TOWN_DEFENCE / 100:
+        errors.append("the trucks would need minutes to open the town")
+    if any(base["Capturable"] for base in mission["airbases"] if base["UniqueName"] == build.TOWN):
+        errors.append("the town must be closed until the convoy leaves")
     return errors
 
 
@@ -442,10 +559,6 @@ def check_aces(mission, cases, most_aircraft):
     return errors
 
 
-def nobody(name, age):
-    return False
-
-
 def check_smoke(mission, spawned, units):
     ferries = {item["UniqueName"] for item in mission["aircraft"] if item["UniqueName"].startswith("Ferry")}
     patrol = {item["UniqueName"] for item in mission["aircraft"] if item["faction"] == "Primeva"}
@@ -459,14 +572,8 @@ def check_smoke(mission, spawned, units):
         "all transports are lost": (lambda name, age: name in ferries and age > 200, driven_off, "Primeva"),
         "they have landed": (lambda name, age: name in ferries and age > 296, driven_off, "Boscali"),
     }, 7)
-    # The game counts an aircraft that has landed as gone, so the way must be longer than the time they are at risk.
-    home = next(item["Center"] for item in mission["airbases"] if item["faction"] == "Boscali")
-    limit = next(item["seconds"] for item in mission["objectives"] if item["UniqueName"] == "Home free")
-    for item in mission["aircraft"]:
-        way = math.dist([item["globalPosition"][axis] for axis in "xz"], [home[axis] for axis in "xz"])
-        if item["UniqueName"] in ferries and way / FASTEST_C75 < limit + 10:
-            errors.append(f"{item['UniqueName']} could land while the mission still counts losses")
-    return errors
+    home = next(item["UniqueName"] for item in mission["airbases"] if item["faction"] == "Boscali")
+    return errors + check_way_home(mission, home)
 
 
 FASTEST_C75 = 264  # metres a second
@@ -580,13 +687,99 @@ def check_pictures(folder, mission):
     return errors
 
 
+def names_of(mission, *lists, side="Primeva"):
+    return {item["UniqueName"] for key in lists for item in mission[key] if item["faction"] == side}
+
+
+def check_fjord(mission, spawned, units):
+    targets, hunters = names_of(mission, "buildings"), names_of(mission, "aircraft")
+    errors = check_outcomes(mission, {
+        "you destroy everything": (lambda name, age: name in targets | hunters and age > 900, "Boscali"),
+        "you destroy the targets before you reach the fjord": (lambda name, age: name in targets and age > 60, "Boscali"),
+        "one target is left and the fighters live": (
+            lambda name, age: name in targets - {"Storvidda radar"} and age > 900, "Boscali"),
+        "two targets are left": (lambda name, age: name in targets - {"Storvidda radar", "Fuel tank 1"}, "Primeva"),
+        "you're too late": (lambda name, age: name in targets and age > 2400, "Primeva"),
+        "nobody shoots anything": (nobody, "Primeva"),
+        "Resolute sinks": (lambda name, age: name == "BDFS Resolute" and age > 200, "Primeva"),
+    }, 8)
+    if spawned != {item["UniqueName"] for item in mission["aircraft"]}:
+        errors.append("everything on the ground and at sea must be there from the start, and no aircraft")
+    return errors
+
+
+def check_landfall(mission, spawned, units):
+    guns = {name for name in units if name.startswith("Coastal gun")}
+    targets = names_of(mission, "buildings") - guns
+    marines, craft = ({name for name in units if name.startswith(kind)} for kind in ("Marines ", "Landing craft "))
+    enemies = names_of(mission, "aircraft", "vehicles", "ships")
+
+    def case(also=(), after=60, spare=(), lost=(), when=0):
+        """Everything of theirs is destroyed a while after it appears, the targets much later, and some of ours too."""
+        return lambda name, age: (name in guns | enemies and name not in spare and age > after
+                                  or name in targets - set(spare) and age > 1800 or name in lost and age > when)
+
+    errors = check_outcomes(mission, {
+        "you destroy everything": (case(), "Boscali"),
+        "the targets burn before the landing": (lambda name, age: name in guns | targets and age > 100, "Boscali"),
+        "their aircraft and boats live": (case(spare=enemies), "Boscali"),
+        "one target is left": (case(spare={"Brava radar"}), "Boscali"),
+        "two targets are left": (case(spare={"Brava radar", "Fuel tank 1"}), None),  # you may go on trying
+        "one gun is left": (case(spare={"Coastal gun 1"}), "Primeva"),
+        "two boats are lost": (case(lost=sorted(craft)[:2], when=200), "Boscali"),
+        "three boats are lost": (case(lost=sorted(craft)[:3], when=200), "Primeva"),
+        "the marines are lost on the beach": (case(lost=marines, when=30), "Primeva"),
+        "the marines are lost in the counterattack": (case(lost=sorted(marines)[:5], when=300), "Primeva"),
+        "one marine vehicle is left after the counterattack": (case(lost=sorted(marines)[:5], when=600), "Boscali"),
+        "nobody shoots anything": (nobody, "Primeva"),
+        "Resolute sinks": (lambda name, age: name == "BDFS Resolute" and age > 200, "Primeva"),
+    }, 8)
+    early = {name for name in spawned if name.startswith(("Coastal", "Cayo", "BDFS")) or name in targets}
+    if early or not marines | craft <= spawned:
+        errors.append("the guns, the garrison and the targets must be there from the start, the landing must come later")
+    return errors
+
+
+def check_last_flight(mission, spawned, units):
+    ferries = {name for name in units if name.startswith("Ferry")}
+    airport, raiders = names_of(mission, "buildings", side="Boscali"), names_of(mission, "aircraft")
+    beaten, driven_off = {"Aces: Even Odds": 300, "Ace down: Heads": 200}, {"Aces: Even Odds": 890}
+    errors = check_aces(mission, {
+        "you beat everybody": (lambda name, age: name in raiders and age > 90, beaten, "Boscali"),
+        "the raids are shot down at once": (lambda name, age: name in raiders, {"Aces: Even Odds": 5}, "Boscali"),
+        "nobody shoots anything": (nobody, driven_off, "Boscali"),
+        "the plugin is missing": (nobody, {}, "Boscali"),
+        "one transport is lost": (lambda name, age: name == "Ferry 1" and age > 90, driven_off, "Boscali"),
+        "two transports are lost": (lambda name, age: name in ferries - {"Ferry 2"} and age > 90, driven_off, "Primeva"),
+        "they have landed": (lambda name, age: name in ferries and age > 222, driven_off, "Boscali"),
+        "three buildings are lost": (lambda name, age: name in sorted(airport)[:3] and age > 500, driven_off, "Boscali"),
+        "four buildings are lost": (lambda name, age: name in sorted(airport)[:4] and age > 500, driven_off, "Primeva"),
+        "four buildings are lost while the aces are here": (
+            lambda name, age: name in sorted(airport)[:4] and age > 1500, driven_off, "Primeva"),
+    }, 14)
+    return errors + check_way_home(mission, "Kaizen Strip 1")
+
+
+def check_way_home(mission, base):
+    """The game counts an aircraft that has landed as gone, so the way must be longer than the time they are at risk."""
+    errors, limit = [], next(item["seconds"] for item in mission["objectives"] if item["UniqueName"] == "Home free")
+    home = next(item["Center"] for item in mission["airbases"] if item["UniqueName"] == base)
+    for item in mission["aircraft"]:
+        way = math.dist([item["globalPosition"][axis] for axis in "xz"], [home[axis] for axis in "xz"])
+        if item["UniqueName"].startswith("Ferry") and way / FASTEST_C75 < limit + 10:
+            errors.append(f"{item['UniqueName']} could land while the mission still counts losses")
+    return errors
+
+
 CHECKS = {"test-range": check_range, "bomber-intercept": check_intercept, "iron-curtain": check_curtain,
           "low-and-slow": check_slow, "fleet-duel": check_fleet,
           "superweapon": check_superweapon, "fleet-strike": check_strike,
           "ignus-war": check_war, "sub-hunt": check_hunt, "airlift": check_airlift,
-          "countdown": check_countdown,
+          "countdown": check_countdown, "the-strait": check_strait, "before-the-storm": check_storm,
+          "counterweight": check_counterweight, "feldspar-holds": check_feldspar, "the-long-haul": check_haul,
           "head-start-1": check_smoke, "head-start-2": check_breakfast, "head-start-3": check_hold,
-          "head-start-4": check_arrow}
+          "head-start-4": check_arrow,
+          "fjord-run": check_fjord, "landfall": check_landfall, "last-flight-out": check_last_flight}
 
 
 def check_with_packs(script):
@@ -611,7 +804,7 @@ def main():
         errors, spawned, units = check_any(module, mission)
         errors += CHECKS[script.parent.name](mission, spawned, units)
         errors += check_pictures(module.OUT, mission)
-        if script.parent.name not in ("test-range", "countdown"):  # in the RTS mode, research decides what there is
+        if script.parent.name not in ("test-range", *RTS):  # in the RTS mode, research decides what there is
             errors += check_limits(mission)
         if len(parts.PACKS_IN) < len(parts.PACKS):
             errors += check_with_packs(script)

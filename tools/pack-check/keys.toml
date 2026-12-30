@@ -247,7 +247,9 @@ keys = [
 [mods."nowt.tweaks.cfg"]
 when = "flight"
 why = "NOWT is the pack's own interface."
+elsewhere = { "Let Go Key" = "spectating" }
 keys = [
+    "1. General / Let Go Key = Space",
     "2. Weapons / Multi Lock Key = LeftAlt",
     "2. Weapons / Defensive Target Key = CapsLock",
     "6. Countermeasures / Flares And ECM Key = Y",

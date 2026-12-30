@@ -127,6 +127,7 @@ internal sealed class Coat : MonoBehaviour
             worn.Add((surface, before, ours));
         }
         coating.Refresh(worn.Select(w => w.Surface), livery);
+        coating.Mark(worn.Select(w => w.Surface), wanted, made);
         watchUntil = Time.unscaledTime + Watch;
         Plugin.Log.LogInfo($"{wanted} on {worn.Count} surfaces of the {aircraft.definition.unitName}.");
     }
@@ -153,8 +154,11 @@ internal sealed class Coat : MonoBehaviour
         if (worn.Count == 0 || Time.unscaledTime < next) return;
         next = Time.unscaledTime + Interval;
         if (Time.unscaledTime < watchUntil)
+        {
             foreach ((Renderer surface, Material _, Material ours) in worn)
                 if (surface != null && !IsOurs(surface.sharedMaterial)) surface.sharedMaterial = ours;
+            coating.Mark(worn.Select(w => w.Surface), wanted, made);
+        }
         coating.Refresh(worn.Select(w => w.Surface), livery);
     }
 
@@ -196,6 +200,9 @@ internal abstract class Coating
 
     /// <summary>For a mod that sets the picture on each surface again when it changes.</summary>
     internal virtual void Refresh(IEnumerable<Renderer> surfaces, LiveryData livery) { }
+
+    /// <summary>For a mod that puts one side's badge on top of every paint.</summary>
+    internal virtual void Mark(IEnumerable<Renderer> surfaces, string folder, List<UnityEngine.Object> made) { }
 
     internal virtual void Clean(Renderer surface) { }
 
@@ -325,7 +332,11 @@ internal abstract class Coating
     {
         private static readonly string[] Paints = { "YAL-1 eagle.jpg", "YAL-1 neptune.jpg", "neptune-naval.jpg", "P-5 neptune gear covers", "YAL-1 paint.png" };
         private static readonly int Picture = Shader.PropertyToID("_BaseMap"), OldPicture = Shader.PropertyToID("_MainTex");
+        /// <summary>Surfaces with a badge have three materials: paint, inside, badge.</summary>
+        private const int BadgeSlot = 2;
+        private const string ModBadge = " BDF insignia";
         private readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
+        private Material badge, boscali;
 
         internal override bool SkipsLoader => true;
 
@@ -351,7 +362,62 @@ internal abstract class Coating
             }
         }
 
-        internal override void Clean(Renderer surface) => surface.SetPropertyBlock(null, 0);
+        /// <summary>The mod's badge is always Boscali's. On a Primeva paint it becomes Primeva's, in the same places.</summary>
+        internal override void Mark(IEnumerable<Renderer> surfaces, string folder, List<UnityEngine.Object> made)
+        {
+            if (!folder.EndsWith("_PALA", StringComparison.Ordinal)) return;
+            foreach (Renderer surface in surfaces)
+            {
+                if (surface == null) continue;
+                Material[] materials = surface.sharedMaterials;
+                if (materials.Length != 3 || materials[BadgeSlot] == null || !materials[BadgeSlot].name.EndsWith(ModBadge, StringComparison.Ordinal)) continue;
+                if (badge == null)
+                {
+                    boscali = materials[BadgeSlot];
+                    made.Add(badge = Primeva(boscali));
+                }
+                materials[BadgeSlot] = badge;
+                surface.sharedMaterials = materials;
+            }
+        }
+
+        private static Material Primeva(Material before)
+        {
+            var ours = new Material(before) { name = "Primeva insignia" };
+            Rect from = Place(Logo("Boscali")), to = Place(Logo("Primeva"));
+            var scale = new Vector2(to.width / from.width, to.height / from.height);
+            int picture = ours.HasProperty(Picture) ? Picture : OldPicture;
+            ours.SetTexture(picture, Logo("Primeva").texture);
+            ours.SetTextureScale(picture, scale);
+            ours.SetTextureOffset(picture, to.position - from.position * scale);
+            return ours;
+        }
+
+        private static Sprite Logo(string side) => Encyclopedia.i.TryGetFaction(side, out Faction faction) && faction.factionColorLogo != null ? faction.factionColorLogo : throw new MissingMemberException(side, "logo");
+
+        /// <summary>Where the whole logo, with its clear margin, lies on its picture (0 to 1). The mod places its badge the same way.</summary>
+        private static Rect Place(Sprite logo)
+        {
+            Vector2[] corners = logo.vertices, places = logo.uv;
+            var shape = new Bounds(corners[0], Vector3.zero);
+            var picture = new Bounds(places[0], Vector3.zero);
+            for (int i = 1; i < corners.Length; i++)
+            {
+                shape.Encapsulate(corners[i]);
+                picture.Encapsulate(places[i]);
+            }
+            Vector2 perUnit = new Vector2(picture.size.x / shape.size.x, picture.size.y / shape.size.y);
+            return new Rect((Vector2)picture.min - ((Vector2)shape.min + logo.pivot / logo.pixelsPerUnit) * perUnit, logo.rect.size / logo.pixelsPerUnit * perUnit);
+        }
+
+        internal override void Clean(Renderer surface)
+        {
+            surface.SetPropertyBlock(null, 0);
+            Material[] materials = surface.sharedMaterials;
+            if (badge == null || materials.Length != 3 || materials[BadgeSlot] != badge) return;
+            materials[BadgeSlot] = boscali;
+            surface.sharedMaterials = materials;
+        }
     }
 }
 
@@ -361,6 +427,17 @@ internal static class Hooks
 {
     [HarmonyPatch(typeof(LoadoutSelector), nameof(LoadoutSelector.GetLiveryOptions)), HarmonyPrefix]
     private static void BeforeList(AircraftDefinition aircraft) => Coating.Tag(aircraft);
+
+    /// <summary>
+    /// Nobody flies under the other side's name. The game goes by a livery's own side, which many mods and Workshop liveries leave
+    /// open. If nothing else is left, they stay.
+    /// </summary>
+    [HarmonyPatch(typeof(LoadoutSelector), nameof(LoadoutSelector.GetLiveryOptions)), HarmonyPostfix]
+    private static void AfterList(List<(LiveryKey key, string label)> resultsList, string aircraftFaction)
+    {
+        bool Other((LiveryKey key, string label) option) => AiPaint.OtherSide(option.label, option.key.AppDataName, aircraftFaction);
+        if (!resultsList.TrueForAll(Other)) resultsList.RemoveAll(Other);
+    }
 
     [HarmonyPatch(typeof(Skins), nameof(Skins.CanLoad), new[] { typeof(LiveryKey), typeof(AircraftDefinition), typeof(string), typeof(string) }, new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out })]
     [HarmonyPrefix]

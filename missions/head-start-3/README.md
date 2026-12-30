@@ -1,12 +1,12 @@
-# Modpack Head Start 3 - Please Hold
+# Modpack Head Start 3 - Listening Posts
 
-Night and low cloud over the Inverno Highlands, for one player or co-op. Three listening stations in the mountains write
-down how you fly, and Switchboard comes to answer in person.
+Night and low cloud over the Inverno Highlands, for one player or co-op. Three listening stations in the mountains record
+how you fly, and Switchboard defends them.
 
 Part 3 of the four [Head Start](../README.md#head-start) missions. They share people and a story, but nothing is saved
 between them, so they can be flown in any order.
 
-To install it by hand, copy the folder `Modpack Head Start 3 - Please Hold` into
+To install it by hand, copy the folder `Modpack Head Start 3 - Listening Posts` into
 `%USERPROFILE%\AppData\LocalLow\Shockfront\NuclearOption\Missions`. The game lists it under **User** missions.
 
 ## How it plays

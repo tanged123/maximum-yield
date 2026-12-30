@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "Head Start, part 2 of 4. Morning over the Ignus Archipelago. The supercarrier Resolute is sailing west, and somebody is singing on an open channel.\u000b\u000bFly from Resolute, or from Ashwood Air Base behind it. Land-based jets such as the YF-23 and the F-15EX are at Ashwood only. Two Rafales meet you at the patrol point, and four more cover the carrier.\u000b\u000bHarbour Watch is eight aces from one ship: a CFA-44, three F-22E and four Su-33M. Beat them or drive them off, and stop the J-36s that use the noise to go for Resolute. If Resolute sinks, the mission is lost.\u000b\u000bEight are too many for one pilot. Fight near your own ships and let their missiles help. You can fly again after being shot down.",
+  "description": "Head Start, part 2 of 4. Morning over the Ignus Archipelago. The supercarrier Resolute is sailing west, and Harbour Watch is known to be in the area.\u000b\u000bFly from Resolute, or from Ashwood Air Base behind it. Land-based jets such as the YF-23 and the F-15EX are at Ashwood only. Two Rafales meet you at the patrol point, and four more cover the carrier.\u000b\u000bHarbour Watch is eight aces from one ship: a CFA-44, three F-22E and four Su-33M. Beat them or drive them off, and stop the J-36s that go for Resolute. If Resolute sinks, the mission is lost.\u000b\u000bEight are too many for one pilot. Fight near your own ships and let their missiles help. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -1867,7 +1867,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Strike 1",
-   "Message": "Resolute: two J-36s from the west with anti-ship missiles! They are using the noise.",
+   "Message": "Resolute: two J-36s from the west with anti-ship missiles!",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -1975,7 +1975,7 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say won",
-   "Message": "Resolute: they came for you, not for my ship. Somebody wants to know how you fly. Come home.",
+   "Message": "Resolute: they were after you again. We have a bearing on the woman on their radio. Come home.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
@@ -1983,7 +1983,7 @@
    "Type": "EndGame",
    "UniqueName": "Boscali wins",
    "endType": "Victory",
-   "endDelay": 30.0
+   "endDelay": 24.0
   }
  ]
 }

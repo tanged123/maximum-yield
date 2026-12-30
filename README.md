@@ -24,9 +24,10 @@ This repository and the guide are ahead of that version. Added since, still bein
 - **Looks:** new models or paint for the Su-25, B-52J, B-1B, Centurion, Praetor, P220, KR-44, ADA-01B, XFA-27, J-36 and PB-22, the
   Poeing Pack and the weapons of several mods, and a set of new liveries
 - **Weapons:** Rapid Dragon, boxes of cruise missiles that cargo planes drop
-- **Missions:** Theater Command, a real-time strategy mode with its own missions, a scenario for it called Countdown, and
-  Head Start, four linked missions against the named ace squadrons
-- **Radio:** spoken stories for eight missions, and pilots, ships and ground units that react to the battle
+- **Missions:** Theater Command, a real-time strategy mode with its own missions, six scenarios for it, each on a map of its
+  own, Head Start, four linked missions against the named ace squadrons, and three missions on the new maps: Fjord Run, Landfall and
+  Last Flight Out
+- **Radio:** spoken stories for twenty-one missions, and pilots, ships and ground units that react to the battle
 - **Computer pilots:** they take turns on runways and taxiways, so airfields no longer jam
 
 The [mod list](docs/MODS.md) says which mod is in which of the two.

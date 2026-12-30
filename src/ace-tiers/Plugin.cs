@@ -18,7 +18,7 @@ namespace AceTiers
     /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, sews an emblem
     /// for those that have none, and lets a mission call in a squadron by name.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.10.0")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.10.1")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -47,7 +47,8 @@ namespace AceTiers
                 aces = new AcesHigh(Chainloader.PluginInfos[AcesHighGuid].Instance.GetType().Assembly);
                 var harmony = new Harmony(Guid);
                 harmony.Patch(aces.PickSquadron, postfix: new HarmonyMethod(typeof(Plugin), nameof(NoBossFirst)));
-                harmony.Patch(aces.SpawnInner, prefix: new HarmonyMethod(typeof(Plugin), nameof(ChooseTier)));
+                harmony.Patch(aces.SpawnInner, prefix: new HarmonyMethod(typeof(Plugin), nameof(ChooseTier)),
+                    postfix: new HarmonyMethod(typeof(Plugin), nameof(LeaveUntitled)));
                 harmony.Patch(aces.PickAirframe, prefix: new HarmonyMethod(typeof(Plugin), nameof(ChooseJet)));
                 harmony.Patch(aces.PickLoadout, prefix: new HarmonyMethod(typeof(Plugin), nameof(ChooseWeapons)));
                 harmony.Patch(aces.BoostFlares, prefix: new HarmonyMethod(typeof(Plugin), nameof(AddJ20Flares)));
@@ -142,6 +143,13 @@ namespace AceTiers
                 Report(ex);
                 return true;
             }
+        }
+
+        /// <summary>Not every named squadron needs a tagline, so one without a title in its file shows none.</summary>
+        private static void LeaveUntitled(object def, object __result)
+        {
+            try { aces.KeepUntitled(def, __result); }
+            catch (Exception ex) { Report(ex); }
         }
 
         private static int AirMissiles(Aircraft aircraft) =>

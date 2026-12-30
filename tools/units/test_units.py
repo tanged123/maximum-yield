@@ -70,6 +70,33 @@ class Records(unittest.TestCase):
         self.broken("twice", weapons_of=["US", "US"])
         self.broken("not under \"mods\"", mod="unknown")
 
+    def test_the_arsenal_follows_the_nation_unless_the_record_says_otherwise(self):
+        self.assertEqual(units.arsenal(GOOD, {}), "Boscali")
+        self.assertEqual(units.arsenal({**GOOD, "nation": "Russia"}, {}), "Primeva")
+        self.assertEqual(units.arsenal({**GOOD, "arsenal": "both"}, {}), "both")
+        self.assertEqual(set(units.ARSENAL_OF), units.NATIONS)
+        self.broken("must be one of", arsenal="Atlantis")
+
+    def test_a_vehicle_goes_to_the_side_that_has_what_it_stands_in_for(self):
+        game = {"A": {"arsenal": "Boscali"}, "B": {"arsenal": "Primeva"}, "C": {}}
+        self.assertEqual(units.arsenal({"stands_in_for": ["A"]}, game), "Boscali")
+        self.assertEqual(units.arsenal({"stands_in_for": ["A", "B"]}, game), "both")
+        self.assertEqual(units.arsenal({"stands_in_for": ["C"]}, game), "both")
+        self.assertIsNone(units.arsenal({}, game))
+
+    def test_a_ship_needs_a_side_or_an_arsenal(self):
+        def says(file, record, known=None):
+            return list(units.problems_with_the_arsenal(file, record, known or {}))
+
+        self.assertIn("arsenal is missing", says("ships", {"ai": "common"})[0])
+        self.assertEqual(says("ships", {"ai": "placed"}), [])
+        self.assertIn("repeats", says("ships", {"side": "Boscali", "arsenal": "Boscali"})[0])
+        tank = {"mod": "game", "arsenal": "Boscali"}
+        self.assertIn("counterpart", says("vehicles", tank)[0])
+        other = {"T": {"mod": "game", "arsenal": "Primeva"}, "S": tank}
+        self.assertEqual(says("vehicles", {**tank, "counterpart": "T"}, other), [])
+        self.assertIn("other side", says("vehicles", {**tank, "counterpart": "S"}, other)[0])
+
     def test_an_unknown_kind(self):
         problems = found({**GOOD, "kind": "zeppelin"})
         self.assertTrue(any("kind must be one of" in problem for problem in problems), problems)
@@ -114,7 +141,7 @@ class Records(unittest.TestCase):
 
 
 class ShipsAndVehicles(unittest.TestCase):
-    SHIP = {"name": "Example Class Frigate", "mod": "example", "class": "Frigate", "ai": "common", "symbol": "frigate"}
+    SHIP = {"name": "Example Class Frigate", "mod": "example", "class": "Frigate", "ai": "common", "symbol": "frigate", "arsenal": "both"}
 
     def ship(self, **fields):
         return units.problems({"ships": {"Ship1": {**self.SHIP, **fields}}}, ["example"], {})

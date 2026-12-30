@@ -18,44 +18,25 @@ public sealed class SwingWing : MonoBehaviour
     [SerializeField] private SkinnedMeshRenderer[] skin, lining, afar;
     [SerializeField] private Transform[] pivots;
     [SerializeField] private Quaternion[] pivotRest;
-    [SerializeField] private Rider[] riders;
+    // What hangs on a flap or a part of the Huntsman's and has to go along with the wing: where it is on its own holder, and where on the
+    // wing's pivot. These are plain lists because Unity copies no lists of a plugin's own classes to a new aircraft.
+    [SerializeField] private Transform[] riders, riderPivots;
+    [SerializeField] private Vector3[] riderRest, riderOnPivot;
+    [SerializeField] private Quaternion[] riderRestTurn, riderTurnOnPivot;
     [SerializeField] private float side;
 
     private float shown;
     private bool broken;
 
-    /// <summary>Something that hangs on a flap or a part of the Huntsman's, and has to go along with the wing.</summary>
-    [Serializable]
-    internal sealed class Rider
+    /// <summary>Something that goes along with the wing, and the pivot that carries it.</summary>
+    internal readonly struct Rider
     {
-        [SerializeField] private Transform what, pivot;
-        [SerializeField] private Vector3 rest, onPivot;
-        [SerializeField] private Quaternion restTurn, turnOnPivot;
+        internal readonly Transform What, Pivot;
 
-        internal Rider(Transform rider, Transform on)
+        internal Rider(Transform what, Transform pivot)
         {
-            what = rider;
-            pivot = on;
-            rest = rider.localPosition;
-            restTurn = rider.localRotation;
-            onPivot = on.InverseTransformPoint(rider.position);
-            turnOnPivot = Quaternion.Inverse(on.rotation) * rider.rotation;
-        }
-
-        /// <param name="held">0 where its own flap has it, 1 where the wing has it.</param>
-        internal void Follow(float held)
-        {
-            if (what == null || pivot == null) return;
-            Transform own = what.parent;
-            what.SetPositionAndRotation(Vector3.Lerp(own.TransformPoint(rest), pivot.TransformPoint(onPivot), held),
-                Quaternion.Slerp(own.rotation * restTurn, pivot.rotation * turnOnPivot, held));
-        }
-
-        internal void Return()
-        {
-            if (what == null) return;
-            what.localPosition = rest;
-            what.localRotation = restTurn;
+            What = what;
+            Pivot = pivot;
         }
     }
 
@@ -84,7 +65,12 @@ public sealed class SwingWing : MonoBehaviour
         afar = looks.Afar;
         pivots = turning;
         pivotRest = Array.ConvertAll(turning, pivot => pivot.localRotation);
-        riders = along;
+        riders = Array.ConvertAll(along, rider => rider.What);
+        riderPivots = Array.ConvertAll(along, rider => rider.Pivot);
+        riderRest = Array.ConvertAll(riders, rider => rider.localPosition);
+        riderRestTurn = Array.ConvertAll(riders, rider => rider.localRotation);
+        riderOnPivot = Array.ConvertAll(along, rider => rider.Pivot.InverseTransformPoint(rider.What.position));
+        riderTurnOnPivot = Array.ConvertAll(along, rider => Quaternion.Inverse(rider.Pivot.rotation) * rider.What.rotation);
         side = left ? -1f : 1f;
         Draw();
     }
@@ -98,8 +84,12 @@ public sealed class SwingWing : MonoBehaviour
         // A wing that has lost something shows what is left of the Huntsman's own.
         bool lost = Array.Exists(parts, part => part == null || part.IsDetached());
         if (lost) far = 0f;
-        // While the flaps come to rest, they still move.
-        if (far == shown && lost == broken && (far == 0f || far >= WingRules.FlapsUntil)) return;
+        if (far == shown && lost == broken)
+        {
+            // Steering goes on with the wings swept, so what hangs on a flap is put back in line with the wing in every frame.
+            if (far > 0f) Follow(WingRules.Held(far));
+            return;
+        }
         bool redraw = lost != broken || far > 0f != shown > 0f;
         shown = far;
         broken = lost;
@@ -112,10 +102,31 @@ public sealed class SwingWing : MonoBehaviour
         Bend(skin, turn);
         Bend(lining, turn);
         Bend(afar, turn);
-        float held = WingRules.Held(far);
-        foreach (Rider rider in riders)
-            if (far > 0f) rider.Follow(held);
-            else rider.Return();
+        if (far > 0f) Follow(WingRules.Held(far));
+        else Return();
+    }
+
+    /// <param name="held">0 where its own flap has it, 1 where the wing has it.</param>
+    private void Follow(float held)
+    {
+        for (int i = 0; i < riders.Length; i++)
+        {
+            Transform rider = riders[i], pivot = riderPivots[i];
+            if (rider == null || pivot == null) continue;
+            Transform own = rider.parent;
+            rider.SetPositionAndRotation(Vector3.Lerp(own.TransformPoint(riderRest[i]), pivot.TransformPoint(riderOnPivot[i]), held),
+                Quaternion.Slerp(own.rotation * riderRestTurn[i], pivot.rotation * riderTurnOnPivot[i], held));
+        }
+    }
+
+    private void Return()
+    {
+        for (int i = 0; i < riders.Length; i++)
+        {
+            if (riders[i] == null) continue;
+            riders[i].localPosition = riderRest[i];
+            riders[i].localRotation = riderRestTurn[i];
+        }
     }
 
     private static void Bend(SkinnedMeshRenderer[] pieces, float turn)

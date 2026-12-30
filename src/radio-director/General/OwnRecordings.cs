@@ -8,6 +8,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
+using BepInEx;
 using HarmonyLib;
 using Newtonsoft.Json;
 
@@ -24,6 +25,8 @@ namespace RadioDirector.Battlefield
 
         /// <summary>What a line says about itself. Overwatch fills in more, which a copy keeps.</summary>
         public static readonly string[] Facts = { "Voice", "Key", "Text", "Aircraft", "Delivery", "Location", "Status" };
+
+        private const int Sha256Length = 64; // in hexadecimal digits
 
         private static Type lineType;
         private static MethodInfo recipeOf, copy;
@@ -98,7 +101,8 @@ namespace RadioDirector.Battlefield
 
         /// <summary>
         /// Takes the checksums of all recordings beside the game's own work, and makes one call for nobody, because the first
-        /// call is the slowest. Done while somebody calls, reading the files held up the picture by up to 40 ms.
+        /// call is the slowest. Done while somebody calls, reading the files held up the picture by up to 40 ms. Checksums
+        /// are kept for the next start: reading thousands of files slows down everything else that loads at that time.
         /// </summary>
         public void Prepare(string whose, IEnumerable<string> files, params string[] example)
         {
@@ -108,8 +112,8 @@ namespace RadioDirector.Battlefield
                 {
                     Stopwatch watch = Stopwatch.StartNew();
                     Line("Nobody", "", null, example);
-                    foreach (string name in files) Hash(name);
-                    Plugin.Log.LogInfo($"{hashes.Count} recordings of the {whose} prepared in {watch.ElapsedMilliseconds} ms, beside the game.");
+                    int read = HashAll(files, Path.Combine(Paths.CachePath, "RadioDirector", Path.GetFileName(folder) + ".txt"));
+                    Plugin.Log.LogInfo($"{hashes.Count} recordings of the {whose} prepared in {watch.ElapsedMilliseconds} ms, beside the game. {read} were new or changed.");
                 }
                 catch (Exception e)
                 {
@@ -117,6 +121,41 @@ namespace RadioDirector.Battlefield
                     Plugin.Log.LogWarning($"The {whose}' recordings couldn't be prepared: {e.Message}");
                 }
             }) { IsBackground = true, Priority = ThreadPriority.BelowNormal, Name = "Recordings of the " + whose }.Start();
+        }
+
+        /// <summary>
+        /// Takes the checksums of these files, from the list of the last start where a file has the same size and date.
+        /// Returns how many had to be read. A wrong checksum would only keep Overwatch from playing that file.
+        /// </summary>
+        internal int HashAll(IEnumerable<string> files, string list)
+        {
+            var known = new Dictionary<string, string>(); // the file's name, size and date, and its checksum
+            if (File.Exists(list))
+                foreach (string line in File.ReadLines(list))
+                    if (line.Length > Sha256Length && line[Sha256Length] == ' ') known[line.Substring(Sha256Length + 1)] = line.Substring(0, Sha256Length);
+
+            var lines = new List<string>();
+            int read = 0;
+            foreach (string name in files.Distinct())
+            {
+                var info = new FileInfo(Path.Combine(folder, name));
+                string facts = $"{info.Length} {info.LastWriteTimeUtc.Ticks} {name}";
+                if (known.TryGetValue(facts, out string sum)) hashes[name] = sum;
+                else
+                {
+                    sum = Hash(name);
+                    read++;
+                }
+                lines.Add(sum + " " + facts);
+            }
+            if (read == 0 && lines.Count == known.Count) return 0;
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(list));
+                File.WriteAllLines(list, lines);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { } // the next start reads them again
+            return read;
         }
 
         /// <summary>Overwatch only plays a file whose checksum it was given.</summary>

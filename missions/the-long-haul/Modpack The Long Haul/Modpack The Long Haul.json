@@ -1,0 +1,3484 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Inland"
+ },
+ "missionSettings": {
+  "description": "A scenario for Theater Command: open the command view and lead the whole army.\u000b\u000bPathara has food for a few more days. Ten trucks with everything the town needs wait on the mountain road, thirty-two kilometres away, and Primeva has blocked that road twice.\u000b\u000bYou hold Badlands, Primeva holds Kuria. Clear both roadblocks and the convoy moves out. After forty minutes it leaves anyway, whatever is still on the road. From then on you can't give it orders: go ahead of it, watch the side roads, and keep the sky clear.\u000b\u000bYou win when the trucks reach Pathara. Only they can open the town for us. You lose if seven of the ten trucks are lost, if Badlands falls, or if the convoy takes longer than seventy-five minutes. Taking Kuria ends the war at once.\u000b\u000bOne player or co-op. You can fly yourself whenever you like.",
+  "allowEventContent": false,
+  "Tags": [
+   {
+    "Tag": "Theater Command",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Home Airbase7",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Home Airbase4",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC AI Commanders 1",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Enemy Difficulty 0",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC AI Head Start 100%",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   },
+   {
+    "Tag": "GC Builders 2",
+    "Color": {
+     "r": 0.8,
+     "g": 0.688,
+     "b": 0.52,
+     "a": 1.0
+    },
+    "SortOrder": 9
+   }
+  ],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 0,
+  "rankMultiplier": 1.0,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 500.0,
+  "strategicEscalationThreshold": 1200.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": 15374.0,
+     "y": 1900.0,
+     "z": -15775.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.965926,
+     "z": 0.0,
+     "w": 0.258819
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 7.0,
+  "timeFactor": 1.0,
+  "weatherIntensity": 0.25,
+  "cloudAltitude": 3200.0,
+  "windSpeed": 4.0,
+  "windTurbulence": 0.0,
+  "windHeading": 310.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [],
+ "vehicles": [
+  {
+   "type": "MBT",
+   "faction": "Boscali",
+   "UniqueName": "Home guard 1",
+   "globalPosition": {
+    "x": 15334.0,
+    "y": 850.6,
+    "z": -15595.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": 0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "MBT",
+   "faction": "Boscali",
+   "UniqueName": "Home guard 2",
+   "globalPosition": {
+    "x": 15322.0,
+    "y": 850.6,
+    "z": -15595.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": 0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "Home guard 3",
+   "globalPosition": {
+    "x": 15174.0,
+    "y": 852.6999999999999,
+    "z": -15715.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": 0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "Home guard 4",
+   "globalPosition": {
+    "x": 15162.0,
+    "y": 852.6999999999999,
+    "z": -15715.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": 0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_APC",
+   "faction": "Boscali",
+   "UniqueName": "Home guard 5",
+   "globalPosition": {
+    "x": 15074.0,
+    "y": 850.1999999999999,
+    "z": -15435.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": 0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "AFV8_SAM",
+   "faction": "Boscali",
+   "UniqueName": "Home guard 6",
+   "globalPosition": {
+    "x": 15062.0,
+    "y": 850.4,
+    "z": -15435.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.866025,
+    "z": 0.0,
+    "w": 0.5
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-M",
+   "faction": "Boscali",
+   "UniqueName": "Convoy 1",
+   "globalPosition": {
+    "x": 26786.9,
+    "y": 669.5,
+    "z": -39764.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.91706,
+    "z": 0.0,
+    "w": 0.398749
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 100000.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "HLT-L",
+   "faction": "Boscali",
+   "UniqueName": "Convoy 2",
+   "globalPosition": {
+    "x": 26767.3,
+    "y": 671.6999999999999,
+    "z": -39749.2
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.91706,
+    "z": 0.0,
+    "w": 0.398749
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 100000.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "HLT-M",
+   "faction": "Boscali",
+   "UniqueName": "Convoy 3",
+   "globalPosition": {
+    "x": 26746.3,
+    "y": 673.6999999999999,
+    "z": -39735.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.882948,
+    "z": 0.0,
+    "w": 0.469472
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 100000.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "HLT-L",
+   "faction": "Boscali",
+   "UniqueName": "Convoy 4",
+   "globalPosition": {
+    "x": 26724.7,
+    "y": 675.5,
+    "z": -39723.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.87462,
+    "z": 0.0,
+    "w": 0.48481
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 100000.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "HLT-M",
+   "faction": "Boscali",
+   "UniqueName": "Convoy 5",
+   "globalPosition": {
+    "x": 26704.1,
+    "y": 677.1,
+    "z": -39709.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.87462,
+    "z": 0.0,
+    "w": 0.48481
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 100000.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "HLT-L",
+   "faction": "Boscali",
+   "UniqueName": "Convoy 6",
+   "globalPosition": {
+    "x": 26684.1,
+    "y": 678.6999999999999,
+    "z": -39694.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.894934,
+    "z": 0.0,
+    "w": 0.446198
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 100000.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "HLT-M",
+   "faction": "Boscali",
+   "UniqueName": "Convoy 7",
+   "globalPosition": {
+    "x": 26665.0,
+    "y": 680.4,
+    "z": -39678.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.894934,
+    "z": 0.0,
+    "w": 0.446198
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 100000.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "HLT-L",
+   "faction": "Boscali",
+   "UniqueName": "Convoy 8",
+   "globalPosition": {
+    "x": 26648.7,
+    "y": 682.1,
+    "z": -39659.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.93358,
+    "z": 0.0,
+    "w": 0.358368
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 100000.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "HLT-M",
+   "faction": "Boscali",
+   "UniqueName": "Convoy 9",
+   "globalPosition": {
+    "x": 26633.9,
+    "y": 683.8,
+    "z": -39639.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.93358,
+    "z": 0.0,
+    "w": 0.358368
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 100000.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "HLT-L",
+   "faction": "Boscali",
+   "UniqueName": "Convoy 10",
+   "globalPosition": {
+    "x": 26620.0,
+    "y": 685.6,
+    "z": -39619.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.95882,
+    "z": 0.0,
+    "w": 0.284015
+   },
+   "CaptureStrength": {
+    "IsOverride": true,
+    "Value": 100000.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "Convoy escort 1",
+   "globalPosition": {
+    "x": 26804.1,
+    "y": 667.6,
+    "z": -39782.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.930418,
+    "z": 0.0,
+    "w": 0.366501
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "AFV8_SAM",
+   "faction": "Boscali",
+   "UniqueName": "Convoy escort 2",
+   "globalPosition": {
+    "x": 26607.5,
+    "y": 688.0,
+    "z": -39597.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.95882,
+    "z": 0.0,
+    "w": 0.284015
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "AFV8_IFV",
+   "faction": "Boscali",
+   "UniqueName": "Convoy escort 3",
+   "globalPosition": {
+    "x": 26595.0,
+    "y": 689.5,
+    "z": -39575.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.95882,
+    "z": 0.0,
+    "w": 0.284015
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Convoy on the road"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Site Pass 1",
+   "globalPosition": {
+    "x": 33776.6,
+    "y": 664.4000000000001,
+    "z": -42217.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.725374,
+    "z": 0.0,
+    "w": -0.688355
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Site Pass 2",
+   "globalPosition": {
+    "x": 33806.6,
+    "y": 664.2,
+    "z": -42217.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.725374,
+    "z": 0.0,
+    "w": -0.688355
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Site Pass 3",
+   "globalPosition": {
+    "x": 33836.6,
+    "y": 664.1,
+    "z": -42218.2
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.725374,
+    "z": 0.0,
+    "w": -0.688355
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "SPAAG1",
+   "faction": "Primeva",
+   "UniqueName": "Site Pass 4",
+   "globalPosition": {
+    "x": 33866.4,
+    "y": 663.9,
+    "z": -42220.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.67559,
+    "z": 0.0,
+    "w": -0.737277
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Site Pass 5",
+   "globalPosition": {
+    "x": 33895.9,
+    "y": 663.4000000000001,
+    "z": -42226.2
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.67559,
+    "z": 0.0,
+    "w": -0.737277
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_SAM",
+   "faction": "Primeva",
+   "UniqueName": "Site Pass 6",
+   "globalPosition": {
+    "x": 33925.4,
+    "y": 663.0999999999999,
+    "z": -42231.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.67559,
+    "z": 0.0,
+    "w": -0.737277
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Site Bridge 1",
+   "globalPosition": {
+    "x": 40009.3,
+    "y": 608.8000000000001,
+    "z": -48986.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.694658,
+    "z": 0.0,
+    "w": -0.71934
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Site Bridge 2",
+   "globalPosition": {
+    "x": 40039.3,
+    "y": 609.1,
+    "z": -48987.2
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.694658,
+    "z": 0.0,
+    "w": -0.71934
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Site Bridge 3",
+   "globalPosition": {
+    "x": 40069.3,
+    "y": 609.3000000000001,
+    "z": -48988.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.694658,
+    "z": 0.0,
+    "w": -0.71934
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "SPAAG1",
+   "faction": "Primeva",
+   "UniqueName": "Site Bridge 4",
+   "globalPosition": {
+    "x": 40099.3,
+    "y": 609.6999999999999,
+    "z": -48988.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.694658,
+    "z": 0.0,
+    "w": -0.71934
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Site Bridge 5",
+   "globalPosition": {
+    "x": 40129.3,
+    "y": 609.9000000000001,
+    "z": -48989.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.694658,
+    "z": 0.0,
+    "w": -0.71934
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "Linebreaker_SAM",
+   "faction": "Primeva",
+   "UniqueName": "Site Bridge 6",
+   "globalPosition": {
+    "x": 40159.3,
+    "y": 610.1999999999999,
+    "z": -48990.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.694658,
+    "z": 0.0,
+    "w": -0.71934
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Raid 1",
+   "globalPosition": {
+    "x": 26381.9,
+    "y": 467.2,
+    "z": -16390.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.414693,
+    "z": 0.0,
+    "w": 0.909961
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 15374.0,
+      "y": 849.7,
+      "z": -15775.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Raid 2",
+   "globalPosition": {
+    "x": 26364.1,
+    "y": 469.2,
+    "z": -16403.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.414693,
+    "z": 0.0,
+    "w": 0.909961
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 15374.0,
+      "y": 849.7,
+      "z": -15775.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Raid 3",
+   "globalPosition": {
+    "x": 26347.3,
+    "y": 470.9,
+    "z": -16417.2
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.430511,
+    "z": 0.0,
+    "w": 0.902585
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 15374.0,
+      "y": 849.7,
+      "z": -15775.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Raid 4",
+   "globalPosition": {
+    "x": 26331.4,
+    "y": 472.5,
+    "z": -16432.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.430511,
+    "z": 0.0,
+    "w": 0.902585
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 15374.0,
+      "y": 849.7,
+      "z": -15775.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Raid 5",
+   "globalPosition": {
+    "x": 26315.9,
+    "y": 474.0,
+    "z": -16447.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.333807,
+    "z": 0.0,
+    "w": 0.942641
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 15374.0,
+      "y": 849.7,
+      "z": -15775.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Raid 6",
+   "globalPosition": {
+    "x": 26305.9,
+    "y": 475.5,
+    "z": -16467.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.333807,
+    "z": 0.0,
+    "w": 0.942641
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 15374.0,
+      "y": 849.7,
+      "z": -15775.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column Raid 7",
+   "globalPosition": {
+    "x": 26300.6,
+    "y": 477.0,
+    "z": -16487.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.121869,
+    "z": 0.0,
+    "w": 0.992546
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 15374.0,
+      "y": 849.7,
+      "z": -15775.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_APC",
+   "faction": "Primeva",
+   "UniqueName": "Column Raid 8",
+   "globalPosition": {
+    "x": 26300.8,
+    "y": 478.7,
+    "z": -16509.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.121869,
+    "z": 0.0,
+    "w": 0.992546
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 15374.0,
+      "y": 849.7,
+      "z": -15775.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "SPAAG1",
+   "faction": "Primeva",
+   "UniqueName": "Column Raid 9",
+   "globalPosition": {
+    "x": 26310.3,
+    "y": 480.8,
+    "z": -16529.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.121869,
+    "z": 0.0,
+    "w": -0.992546
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 15374.0,
+      "y": 849.7,
+      "z": -15775.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Truck2-M",
+   "faction": "Primeva",
+   "UniqueName": "Column Raid 10",
+   "globalPosition": {
+    "x": 26321.2,
+    "y": 482.90000000000003,
+    "z": -16548.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.275637,
+    "z": 0.0,
+    "w": -0.961262
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 15374.0,
+      "y": 849.7,
+      "z": -15775.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 1",
+   "globalPosition": {
+    "x": 56579.3,
+    "y": 656.4000000000001,
+    "z": -44545.1
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.999657,
+    "z": 0.0,
+    "w": 0.026177
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 2",
+   "globalPosition": {
+    "x": 56576.6,
+    "y": 656.3000000000001,
+    "z": -44523.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.996917,
+    "z": 0.0,
+    "w": 0.078459
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 3",
+   "globalPosition": {
+    "x": 56572.6,
+    "y": 656.1,
+    "z": -44501.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.996917,
+    "z": 0.0,
+    "w": 0.078459
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 4",
+   "globalPosition": {
+    "x": 56568.6,
+    "y": 656.0,
+    "z": -44480.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.996917,
+    "z": 0.0,
+    "w": 0.078459
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "MBT1",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 5",
+   "globalPosition": {
+    "x": 56564.1,
+    "y": 655.9000000000001,
+    "z": -44458.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.995396,
+    "z": 0.0,
+    "w": 0.095846
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 6",
+   "globalPosition": {
+    "x": 56559.3,
+    "y": 655.8000000000001,
+    "z": -44437.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.995396,
+    "z": 0.0,
+    "w": 0.095846
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 7",
+   "globalPosition": {
+    "x": 56555.6,
+    "y": 655.7,
+    "z": -44415.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.996195,
+    "z": 0.0,
+    "w": 0.087156
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 8",
+   "globalPosition": {
+    "x": 56552.7,
+    "y": 655.7,
+    "z": -44393.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.996195,
+    "z": 0.0,
+    "w": 0.087156
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_IFV",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 9",
+   "globalPosition": {
+    "x": 56549.9,
+    "y": 655.7,
+    "z": -44371.7
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.998135,
+    "z": 0.0,
+    "w": 0.061049
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "SPAAG1",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 10",
+   "globalPosition": {
+    "x": 56547.8,
+    "y": 655.8,
+    "z": -44349.8
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.998135,
+    "z": 0.0,
+    "w": 0.061049
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Linebreaker_SAM",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 11",
+   "globalPosition": {
+    "x": 56545.8,
+    "y": 655.8,
+    "z": -44327.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.998135,
+    "z": 0.0,
+    "w": 0.061049
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  },
+  {
+   "type": "Truck2-M",
+   "faction": "Primeva",
+   "UniqueName": "Column Ambush 12",
+   "globalPosition": {
+    "x": 56544.8,
+    "y": 655.8,
+    "z": -44305.9
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.999391,
+    "z": 0.0,
+    "w": 0.034899
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.7,
+   "waypoints": [
+    {
+     "position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "objective": "Unit Spawn"
+    }
+   ]
+  }
+ ],
+ "ships": [],
+ "buildings": [
+  {
+   "type": "VehicleDepot1",
+   "faction": "Boscali",
+   "UniqueName": "Boscali VehicleDepot1 1",
+   "globalPosition": {
+    "x": 15554.0,
+    "y": 849.1,
+    "z": -16155.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_23mm",
+   "faction": "Boscali",
+   "UniqueName": "Boscali Emplacement1_23mm 2",
+   "globalPosition": {
+    "x": 15074.0,
+    "y": 851.2,
+    "z": -15655.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.5,
+    "z": 0.0,
+    "w": 0.866025
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_MANPADS",
+   "faction": "Boscali",
+   "UniqueName": "Boscali Emplacement1_MANPADS 3",
+   "globalPosition": {
+    "x": 15394.0,
+    "y": 847.7,
+    "z": -15855.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "VehicleDepot1",
+   "faction": "Primeva",
+   "UniqueName": "Primeva VehicleDepot1 1",
+   "globalPosition": {
+    "x": 65363.8,
+    "y": 544.6,
+    "z": -22568.4
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_23mm",
+   "faction": "Primeva",
+   "UniqueName": "Primeva Emplacement1_23mm 2",
+   "globalPosition": {
+    "x": 65807.0,
+    "y": 543.3,
+    "z": -22557.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.939693,
+    "z": 0.0,
+    "w": -0.34202
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_MANPADS",
+   "faction": "Primeva",
+   "UniqueName": "Primeva Emplacement1_MANPADS 3",
+   "globalPosition": {
+    "x": 66167.0,
+    "y": 544.3,
+    "z": -22777.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "storageTank",
+   "faction": "Boscali",
+   "UniqueName": "GC Gas Export Terminal 1",
+   "globalPosition": {
+    "x": 15674.0,
+    "y": 851.1,
+    "z": -16215.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "storageTank",
+   "faction": "Boscali",
+   "UniqueName": "GC Gas Export Terminal 2",
+   "globalPosition": {
+    "x": 15494.0,
+    "y": 851.1,
+    "z": -16235.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "storageTank",
+   "faction": "Primeva",
+   "UniqueName": "GC Gas Export Terminal 3",
+   "globalPosition": {
+    "x": 65927.0,
+    "y": 545.1,
+    "z": -22517.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "storageTank",
+   "faction": "Primeva",
+   "UniqueName": "GC Gas Export Terminal 4",
+   "globalPosition": {
+    "x": 65987.0,
+    "y": 545.9,
+    "z": -22617.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  }
+ ],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": false,
+   "supplies": [],
+   "startingBalance": 650.0,
+   "playerJoinAllowance": 20.0,
+   "playerTaxRate": 0.2,
+   "regularIncome": 3.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 2,
+   "ignoreCargoSupply": false,
+   "restrictions": {
+    "aircraft": [
+     "UFO"
+    ],
+    "weapons": [
+     "AIR-2_Genie_single"
+    ]
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 15374.0,
+      "y": 1900.0,
+      "z": -15775.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.965926,
+      "z": 0.0,
+      "w": 0.258819
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": false,
+   "supplies": [],
+   "startingBalance": 650.0,
+   "playerJoinAllowance": 20.0,
+   "playerTaxRate": 0.2,
+   "regularIncome": 3.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 2,
+   "ignoreCargoSupply": false,
+   "restrictions": {
+    "aircraft": [
+     "UFO"
+    ],
+    "weapons": [
+     "AIR-2_Genie_single"
+    ]
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 66087.0,
+      "y": 1600.0,
+      "z": -22457.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.965926,
+      "z": 0.0,
+      "w": -0.258819
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase1",
+   "DisplayName": "Baftan Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": -11267.0,
+    "y": 583.5,
+    "z": -30358.0
+   },
+   "SelectionPosition": {
+    "x": -11248.9,
+    "y": 583.6,
+    "z": -30197.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase2",
+   "DisplayName": "Karst Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1250.0,
+   "Center": {
+    "x": -37870.8,
+    "y": 337.7,
+    "z": 17986.0
+   },
+   "SelectionPosition": {
+    "x": -37753.0,
+    "y": 337.9,
+    "z": 18560.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase3",
+   "DisplayName": "Red Belt Airstrip",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1000.0,
+   "Center": {
+    "x": -29634.0,
+    "y": 1355.0,
+    "z": -27806.0
+   },
+   "SelectionPosition": {
+    "x": -29748.3,
+    "y": 1354.6,
+    "z": -27643.6
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "Airbase4",
+   "DisplayName": "Kuria Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2000.0,
+   "Center": {
+    "x": 66087.0,
+    "y": 548.2,
+    "z": -22457.0
+   },
+   "SelectionPosition": {
+    "x": 66491.0,
+    "y": 543.9,
+    "z": -22544.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase5",
+   "DisplayName": "Durgha Mountain Complex",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": 40392.0,
+    "y": 1085.0,
+    "z": -66836.0
+   },
+   "SelectionPosition": {
+    "x": 40264.0,
+    "y": 1082.8,
+    "z": -66474.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase6",
+   "DisplayName": "Murani Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": -48724.0,
+    "y": 1683.0,
+    "z": 5622.0
+   },
+   "SelectionPosition": {
+    "x": -48673.9,
+    "y": 1684.9,
+    "z": 5882.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "Airbase7",
+   "DisplayName": "Badlands Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1200.0,
+   "Center": {
+    "x": 15374.0,
+    "y": 849.7,
+    "z": -15775.0
+   },
+   "SelectionPosition": {
+    "x": 15548.1,
+    "y": 849.4,
+    "z": -16036.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase8",
+   "DisplayName": "Tyrzo Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": -3029.0,
+    "y": 1251.1,
+    "z": 6879.0
+   },
+   "SelectionPosition": {
+    "x": -3209.3,
+    "y": 1252.8,
+    "z": 7372.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase9",
+   "DisplayName": "Bayer Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1000.0,
+   "Center": {
+    "x": 23083.0,
+    "y": 341.8,
+    "z": 11047.0
+   },
+   "SelectionPosition": {
+    "x": 23369.2,
+    "y": 337.9,
+    "z": 11614.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase10",
+   "DisplayName": "Turowicz Spaceport",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2500.0,
+   "Center": {
+    "x": -52089.0,
+    "y": 697.9,
+    "z": -64254.0
+   },
+   "SelectionPosition": {
+    "x": -52396.4,
+    "y": 698.2,
+    "z": -64195.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase11",
+   "DisplayName": "Lahar Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2000.0,
+   "Center": {
+    "x": 57441.0,
+    "y": 512.0,
+    "z": 63596.0
+   },
+   "SelectionPosition": {
+    "x": 58308.5,
+    "y": 494.3,
+    "z": 63714.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase12",
+   "DisplayName": "Larix Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1300.0,
+   "Center": {
+    "x": -36117.0,
+    "y": 112.0,
+    "z": 62250.0
+   },
+   "SelectionPosition": {
+    "x": -35828.0,
+    "y": 110.7,
+    "z": 62619.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airbase13",
+   "DisplayName": "Olis Airbase",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 800.0,
+   "Center": {
+    "x": 49574.0,
+    "y": 385.2,
+    "z": 2830.0
+   },
+   "SelectionPosition": {
+    "x": 49922.2,
+    "y": 384.6,
+    "z": 2545.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airport1",
+   "DisplayName": "Pathara Airport",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": 50994.0,
+    "y": 601.5,
+    "z": -51544.0
+   },
+   "SelectionPosition": {
+    "x": 50510.4,
+    "y": 604.5,
+    "z": -51994.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airport2",
+   "DisplayName": "Borealis International Airport",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2500.0,
+   "Center": {
+    "x": -15673.0,
+    "y": 99.0,
+    "z": 50629.0
+   },
+   "SelectionPosition": {
+    "x": -14680.0,
+    "y": 97.7,
+    "z": 51216.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Airport3",
+   "DisplayName": "Kramenka Airport",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2000.0,
+   "Center": {
+    "x": 2853.0,
+    "y": 634.8,
+    "z": -50393.0
+   },
+   "SelectionPosition": {
+    "x": 3414.0,
+    "y": 637.6,
+    "z": -50396.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1"
+   ],
+   "seconds": 6.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 45.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Raid sets off",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn Raid",
+    "Watch Raid"
+   ],
+   "seconds": 120.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Raid call",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Raid"
+   ],
+   "seconds": 840.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Raid beaten",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Raid",
+    "Say Raid beaten"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column Raid 1",
+    "Column Raid 2",
+    "Column Raid 3",
+    "Column Raid 4",
+    "Column Raid 5",
+    "Column Raid 6",
+    "Column Raid 7",
+    "Column Raid 8",
+    "Column Raid 9",
+    "Column Raid 10"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Pass",
+   "Faction": "Boscali",
+   "DisplayName": "CLEAR THE ROADBLOCK AT THE PASS",
+   "Hidden": false,
+   "Outcomes": [
+    "Say Pass"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Site Pass 1",
+    "Site Pass 2",
+    "Site Pass 3",
+    "Site Pass 4",
+    "Site Pass 5",
+    "Site Pass 6"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Bridge",
+   "Faction": "Boscali",
+   "DisplayName": "CLEAR THE SECOND ROADBLOCK",
+   "Hidden": false,
+   "Outcomes": [
+    "Say Bridge"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Site Bridge 1",
+    "Site Bridge 2",
+    "Site Bridge 3",
+    "Site Bridge 4",
+    "Site Bridge 5",
+    "Site Bridge 6"
+   ]
+  },
+  {
+   "Type": "CompleteOtherObjective",
+   "UniqueName": "Road open",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say open",
+    "Drop the wait",
+    "Go"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetObjectives": [
+    "Pass",
+    "Bridge"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "At the latest",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say late",
+    "Drop the road",
+    "Go"
+   ],
+   "seconds": 2400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Move out",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Open Pathara",
+    "Roll"
+   ],
+   "seconds": 8.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ambush sets off",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn Ambush",
+    "Watch Ambush"
+   ],
+   "seconds": 1080.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ambush call",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say Ambush"
+   ],
+   "seconds": 1680.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Ambush beaten",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End Ambush",
+    "Say Ambush beaten"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Column Ambush 1",
+    "Column Ambush 2",
+    "Column Ambush 3",
+    "Column Ambush 4",
+    "Column Ambush 5",
+    "Column Ambush 6",
+    "Column Ambush 7",
+    "Column Ambush 8",
+    "Column Ambush 9",
+    "Column Ambush 10",
+    "Column Ambush 11",
+    "Column Ambush 12"
+   ]
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Convoy on the road",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 50994.0,
+      "y": 601.5,
+      "z": -51544.0
+     },
+     "Range": 1.0
+    }
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Halfway",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say halfway"
+   ],
+   "seconds": 1320.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Some trucks lost",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say some lost"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.3,
+   "targetUnits": [
+    "Convoy 1",
+    "Convoy 2",
+    "Convoy 3",
+    "Convoy 4",
+    "Convoy 5",
+    "Convoy 6",
+    "Convoy 7",
+    "Convoy 8",
+    "Convoy 9",
+    "Convoy 10"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Within 75",
+   "Faction": "Boscali",
+   "DisplayName": "BRING THE CONVOY TO PATHARA WITHIN 75 MINUTES",
+   "Hidden": false,
+   "Outcomes": [
+    "Say 30",
+    "Next 30"
+   ],
+   "seconds": 2700.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Within 30",
+   "Faction": "Boscali",
+   "DisplayName": "BRING THE CONVOY TO PATHARA WITHIN 30 MINUTES",
+   "Hidden": false,
+   "Outcomes": [
+    "Say 15",
+    "Next 15"
+   ],
+   "seconds": 900.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Within 15",
+   "Faction": "Boscali",
+   "DisplayName": "BRING THE CONVOY TO PATHARA WITHIN 15 MINUTES",
+   "Hidden": false,
+   "Outcomes": [
+    "Say 5",
+    "Next 5"
+   ],
+   "seconds": 600.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Within 5",
+   "Faction": "Boscali",
+   "DisplayName": "BRING THE CONVOY TO PATHARA WITHIN 5 MINUTES",
+   "Hidden": false,
+   "Outcomes": [
+    "Say 1",
+    "Next 1"
+   ],
+   "seconds": 240.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Within 1",
+   "Faction": "Boscali",
+   "DisplayName": "BRING THE CONVOY TO PATHARA WITHIN 1 MINUTE",
+   "Hidden": false,
+   "Outcomes": [],
+   "seconds": 60.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Too late",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End hope",
+    "Say too late",
+    "Primeva wins"
+   ],
+   "seconds": 4500.0
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Pathara",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End clock",
+    "Say Pathara",
+    "Boscali wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Airport1"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Trucks lost",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End clock",
+    "Say trucks lost",
+    "Primeva wins"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.7,
+   "targetUnits": [
+    "Convoy 1",
+    "Convoy 2",
+    "Convoy 3",
+    "Convoy 4",
+    "Convoy 5",
+    "Convoy 6",
+    "Convoy 7",
+    "Convoy 8",
+    "Convoy 9",
+    "Convoy 10"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Kuria",
+   "Faction": "Boscali",
+   "DisplayName": "OR TAKE KURIA",
+   "Hidden": false,
+   "Outcomes": [
+    "End clock",
+    "Say Kuria",
+    "Boscali wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Airbase4"
+   ]
+  },
+  {
+   "Type": "CaptureAirbase",
+   "UniqueName": "Badlands",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End clock",
+    "Say Badlands",
+    "Primeva wins"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetAirbases": [
+    "Airbase7"
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "Command: ten trucks for Pathara are waiting on the road. Two roadblocks are in their way. Clear them.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Command: you have forty minutes to clear the road. Then the convoy leaves anyway.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Raid",
+   "UnitsToSpawn": [
+    "Column Raid 1",
+    "Column Raid 2",
+    "Column Raid 3",
+    "Column Raid 4",
+    "Column Raid 5",
+    "Column Raid 6",
+    "Column Raid 7",
+    "Column Raid 8",
+    "Column Raid 9",
+    "Column Raid 10"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Watch Raid",
+   "objectivesToStart": [
+    "Raid beaten"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Raid",
+   "Message": "Command: a column from Kuria is on the road to Badlands, about ten minutes out.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Raid",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Raid call"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Raid beaten",
+   "Message": "Command: the column from Kuria is finished. Badlands is safe for now.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Pass",
+   "Message": "Command: the pass is clear.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Bridge",
+   "Message": "Command: the second roadblock is gone.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say open",
+   "Message": "Command: the road is open. Convoy, move out!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop the wait",
+   "options": "Stop",
+   "objectivesToStart": [
+    "At the latest"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say late",
+   "Message": "Command: we can't wait any longer. Convoy, move out. The road isn't clear, so go ahead of them!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop the road",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Road open"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Go",
+   "objectivesToStart": [
+    "Move out"
+   ]
+  },
+  {
+   "Type": "ModifyAirbase",
+   "UniqueName": "Open Pathara",
+   "airbase": "Airport1",
+   "faction": {
+    "IsOverride": false,
+    "Value": ""
+   },
+   "disabled": {
+    "IsOverride": false,
+    "Value": false
+   },
+   "capturable": {
+    "IsOverride": true,
+    "Value": true
+   },
+   "captureDefense": {
+    "IsOverride": true,
+    "Value": 1000000.0
+   }
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Ambush",
+   "UnitsToSpawn": [
+    "Column Ambush 1",
+    "Column Ambush 2",
+    "Column Ambush 3",
+    "Column Ambush 4",
+    "Column Ambush 5",
+    "Column Ambush 6",
+    "Column Ambush 7",
+    "Column Ambush 8",
+    "Column Ambush 9",
+    "Column Ambush 10",
+    "Column Ambush 11",
+    "Column Ambush 12"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Watch Ambush",
+   "objectivesToStart": [
+    "Ambush beaten"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Ambush",
+   "Message": "Command: tanks from Kuria are driving for Pathara. They want to be there before the convoy!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End Ambush",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Ambush call"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Ambush beaten",
+   "Message": "Command: the ambush is broken. The road to Pathara is clear.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Roll",
+   "objectivesToStart": [
+    "Convoy on the road",
+    "Pathara",
+    "Halfway",
+    "Ambush sets off",
+    "Ambush call",
+    "Too late",
+    "Within 75"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say halfway",
+   "Message": "Command: the convoy should be about halfway now. Keep the road ahead of it clear.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say some lost",
+   "Message": "Command: three trucks are gone. We need at least four of them in Pathara.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say 30",
+   "Message": "Command: 30 minutes until Pathara gives up.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next 30",
+   "objectivesToStart": [
+    "Within 30"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say 15",
+   "Message": "Command: 15 minutes until Pathara gives up.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next 15",
+   "objectivesToStart": [
+    "Within 15"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say 5",
+   "Message": "Command: 5 minutes until Pathara gives up.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next 5",
+   "objectivesToStart": [
+    "Within 5"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say 1",
+   "Message": "Command: 1 minute until Pathara gives up.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Next 1",
+   "objectivesToStart": [
+    "Within 1"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say too late",
+   "Message": "Command: Pathara has surrendered. The convoy is turning around.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Pathara",
+   "Message": "Command: the trucks are in Pathara! They are unloading in the market square. Well done.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say trucks lost",
+   "Message": "Command: we've lost the convoy. Break off.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Kuria",
+   "Message": "Command: Kuria is ours! The road is safe all the way. Well done.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Badlands",
+   "Message": "Command: Badlands has fallen. The convoy is on its own now.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End clock",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Too late",
+    "Within 75",
+    "Within 30",
+    "Within 15",
+    "Within 5",
+    "Within 1"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End hope",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Pathara",
+    "Kuria",
+    "Badlands",
+    "Trucks lost"
+   ]
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 12.0
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 12.0
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "Raid sets off",
+    "Raid call",
+    "Pass",
+    "Bridge",
+    "Road open",
+    "At the latest",
+    "Some trucks lost",
+    "Trucks lost",
+    "Kuria",
+    "Badlands"
+   ]
+  }
+ ]
+}

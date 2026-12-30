@@ -32,6 +32,8 @@ symbol = "ifv"
 name = "AFV8 APC"
 mod = "game"
 class = "Troop carrier"
+arsenal = "Boscali"
+counterpart = "Linebreaker_APC"
 symbol = "apc"
 height = 1.4
 
@@ -39,6 +41,8 @@ height = 1.4
 name = "AFV8 IFV"
 mod = "game"
 class = "Fighting vehicle"
+arsenal = "Boscali"
+counterpart = "Linebreaker_IFV"
 symbol = "ifv"
 height = 1.4
 
@@ -46,6 +50,8 @@ height = 1.4
 name = "AFV8 Mobile Air Defense"
 mod = "game"
 class = "Infrared SAM"
+arsenal = "Boscali"
+counterpart = "Linebreaker_SAM"
 symbol = "sam_ir"
 height = 1.6
 
@@ -79,12 +85,16 @@ symbol = "engineer"
 name = "HLT Fire Control"
 mod = "game"
 class = "Fire control"
+arsenal = "Boscali"
+counterpart = "Truck2-FC"
 symbol = "command"
 
 [HLT-L]
 name = "HLT Flatbed"
 mod = "game"
 class = "Supply"
+arsenal = "Boscali"
+counterpart = "Truck2-L"
 symbol = "supply"
 height = 0.9
 
@@ -92,12 +102,16 @@ height = 0.9
 name = "HLT Fuel Tanker"
 mod = "game"
 class = "Supply"
+arsenal = "Boscali"
+counterpart = "Truck2-FT"
 symbol = "fuel"
 
 [HLT-MART]
 name = "HLT Mobile Artillery"
 mod = "game"
 class = "Artillery"
+arsenal = "Boscali"
+counterpart = "Truck2-MLRS"
 symbol = "artillery"
 height = 0.9
 
@@ -105,6 +119,8 @@ height = 0.9
 name = "HLT Munitions Truck"
 mod = "game"
 class = "Supply"
+arsenal = "Boscali"
+counterpart = "Truck2-M"
 symbol = "ammo"
 height = 0.9
 
@@ -112,12 +128,16 @@ height = 0.9
 name = "HLT Nuclear TBM Launcher"
 mod = "game"
 class = "Ballistic missiles"
+arsenal = "Boscali"
+counterpart = "Truck2-TBM-N"
 symbol = "ballistic_missile"
 
 [HLT-R]
 name = "HLT Radar Truck"
 mod = "game"
 class = "Radar"
+arsenal = "Boscali"
+counterpart = "Truck2-R"
 symbol = "radar"
 height = 0.9
 
@@ -125,12 +145,16 @@ height = 0.9
 name = "HLT TBM Launcher"
 mod = "game"
 class = "Ballistic missiles"
+arsenal = "Boscali"
+counterpart = "Truck2-TBM"
 symbol = "ballistic_missile"
 
 [HLT-T]
 name = "HLT Tractor"
 mod = "game"
 class = "Supply"
+arsenal = "Boscali"
+counterpart = "Truck2-T"
 symbol = "supply"
 height = 0.9
 
@@ -181,6 +205,8 @@ height = 1.3
 name = "Linebreaker APC"
 mod = "game"
 class = "Troop carrier"
+arsenal = "Primeva"
+counterpart = "AFV8_APC"
 symbol = "apc"
 height = 1.2
 
@@ -188,6 +214,8 @@ height = 1.2
 name = "Linebreaker IFV"
 mod = "game"
 class = "Fighting vehicle"
+arsenal = "Primeva"
+counterpart = "AFV8_IFV"
 symbol = "ifv"
 height = 1.2
 
@@ -195,6 +223,8 @@ height = 1.2
 name = "Linebreaker SAM"
 mod = "game"
 class = "Infrared SAM"
+arsenal = "Primeva"
+counterpart = "AFV8_SAM"
 symbol = "sam_ir"
 height = 1.3
 
@@ -208,6 +238,8 @@ symbol = "engineer"
 name = "MSV Ballistic Missile Launcher"
 mod = "game"
 class = "Ballistic missiles"
+arsenal = "Primeva"
+counterpart = "HLT-TBM"
 symbol = "ballistic_missile"
 height = 1.3
 
@@ -215,36 +247,48 @@ height = 1.3
 name = "MSV CRAM"
 mod = "game"
 class = "Air defence gun"
+arsenal = "Primeva"
+counterpart = "SPAAG1"
 symbol = "aa_gun"
 
 [Truck2-FC]
 name = "MSV Fire Control"
 mod = "game"
 class = "Fire control"
+arsenal = "Primeva"
+counterpart = "HLT-FC"
 symbol = "command"
 
 [Truck2-L]
 name = "MSV Flatbed"
 mod = "game"
 class = "Supply"
+arsenal = "Primeva"
+counterpart = "HLT-L"
 symbol = "supply"
 
 [Truck2-FT]
 name = "MSV Fuel Tanker"
 mod = "game"
 class = "Supply"
+arsenal = "Primeva"
+counterpart = "HLT-FT"
 symbol = "fuel"
 
 [Truck2-LADS]
 name = "MSV LADS"
 mod = "game"
 class = "Laser defence"
+arsenal = "Primeva"
+counterpart = "SPAAG1"
 symbol = "laser"
 
 [Truck2-MLRS]
 name = "MSV MLRS"
 mod = "game"
 class = "Artillery"
+arsenal = "Primeva"
+counterpart = "HLT-MART"
 symbol = "rocket_artillery"
 height = 1.3
 
@@ -252,6 +296,8 @@ height = 1.3
 name = "MSV MRAP"
 mod = "game"
 class = "Light vehicle"
+arsenal = "Primeva"
+counterpart = "LCV45"
 symbol = "recon"
 height = 1.4
 
@@ -259,6 +305,8 @@ height = 1.4
 name = "MSV Munitions"
 mod = "game"
 class = "Supply"
+arsenal = "Primeva"
+counterpart = "HLT-M"
 symbol = "ammo"
 height = 1.3
 
@@ -266,24 +314,32 @@ height = 1.3
 name = "MSV Nuclear Ballistic Missile Launcher"
 mod = "game"
 class = "Ballistic missiles"
+arsenal = "Primeva"
+counterpart = "HLT-TBM-N"
 symbol = "ballistic_missile"
 
 [Truck2-RSAM]
 name = "MSV R9 Stratolance Launcher"
 mod = "game"
 class = "Radar SAM"
+arsenal = "Primeva"
+counterpart = "RadarSAM1"
 symbol = "sam_radar"
 
 [Truck2-R]
 name = "MSV Radar"
 mod = "game"
 class = "Radar"
+arsenal = "Primeva"
+counterpart = "HLT-R"
 symbol = "radar"
 
 [Truck2-T]
 name = "MSV Tractor"
 mod = "game"
 class = "Supply"
+arsenal = "Primeva"
+counterpart = "HLT-T"
 symbol = "supply"
 height = 1.3
 
@@ -297,6 +353,8 @@ symbol = "radar_fixed"
 name = "Spearhead MBT"
 mod = "game"
 class = "Tank"
+arsenal = "Primeva"
+counterpart = "MBT"
 symbol = "tank"
 height = 1.2
 
@@ -318,6 +376,8 @@ height = 1.5
 name = "Type-12 MBT"
 mod = "game"
 class = "Tank"
+arsenal = "Boscali"
+counterpart = "MBT1"
 symbol = "tank"
 height = 1.5
 
@@ -821,6 +881,7 @@ height = 1.3
 name = "36D6 Tin Shield"
 mod = "cold-war-sam"
 class = "Radar"
+arsenal = "Primeva"
 symbol = "radar_fixed"
 ai = "never"
 height = 1.5
@@ -829,6 +890,7 @@ height = 1.5
 name = "5N62 Square Pair (S-200)"
 mod = "cold-war-sam"
 class = "Fire control"
+arsenal = "Primeva"
 price = { ours = 10, author = 20 }
 why = "Fire control radars only guide the launchers beside them, so they cost half of a search radar."
 symbol = "command"
@@ -839,6 +901,7 @@ height = 1.5
 name = "76N6 Clam Shell"
 mod = "cold-war-sam"
 class = "Radar"
+arsenal = "Primeva"
 symbol = "radar_fixed"
 ai = "never"
 height = 1.5
@@ -877,6 +940,7 @@ height = 1.6
 name = "9S18 (Buk)"
 mod = "cold-war-sam"
 class = "Radar"
+arsenal = "Primeva"
 symbol = "radar"
 ai = "never"
 height = 1.5
@@ -897,6 +961,7 @@ name = "HLT AN/MPQ-46 HPIR (MIM-23)"
 rename = true
 mod = "cold-war-sam"
 class = "Fire control"
+arsenal = "Boscali"
 price = { ours = 10, author = 20 }
 why = "Fire control radars only guide the launchers beside them, so they cost half of a search radar."
 symbol = "command"
@@ -908,6 +973,7 @@ name = "HLT AN/MPQ-50 PAR (MIM-23)"
 rename = true
 mod = "cold-war-sam"
 class = "Radar"
+arsenal = "Boscali"
 symbol = "radar"
 ai = "never"
 height = 0.9
@@ -917,6 +983,7 @@ name = "HLT AN/MPQ-53 (Patriot)"
 rename = true
 mod = "cold-war-sam"
 class = "Fire control"
+arsenal = "Boscali"
 price = { ours = 10, author = 20 }
 why = "Fire control radars only guide the launchers beside them, so they cost half of a search radar."
 symbol = "command"
@@ -928,6 +995,7 @@ name = "HLT AN/MPQ-62 CWAR (MIM-23)"
 rename = true
 mod = "cold-war-sam"
 class = "Radar"
+arsenal = "Boscali"
 symbol = "radar"
 ai = "never"
 height = 0.9
@@ -937,6 +1005,7 @@ name = "HLT AN/TPS-77"
 rename = true
 mod = "cold-war-sam"
 class = "Radar"
+arsenal = "Boscali"
 symbol = "radar"
 ai = "never"
 height = 0.9
@@ -946,6 +1015,7 @@ name = "HLT MIM-23 Hawk Launcher"
 rename = true
 mod = "cold-war-sam"
 class = "Radar SAM"
+arsenal = "Boscali"
 note = "Needs an AN/MPQ-46 HPIR within 1 km."
 symbol = "sam_radar"
 ai = "never"
@@ -956,6 +1026,7 @@ name = "HLT PAC-1 Patriot Launcher"
 rename = true
 mod = "cold-war-sam"
 class = "Radar SAM"
+arsenal = "Boscali"
 price = { ours = 14, author = 12.5 }
 why = "70 km of range."
 note = "Needs an AN/MPQ-53 within 1 km."
@@ -968,6 +1039,7 @@ name = "HLT PAC-2 Patriot Launcher"
 rename = true
 mod = "cold-war-sam"
 class = "Radar SAM"
+arsenal = "Boscali"
 price = { ours = 20, author = 12.5 }
 why = "160 km of range, for the price of a 30 km launcher."
 note = "Needs an AN/MPQ-53 within 1 km."
@@ -980,6 +1052,7 @@ name = "MSV 5N63S Flap Lid (S-300P)"
 rename = true
 mod = "cold-war-sam"
 class = "Fire control"
+arsenal = "Primeva"
 price = { ours = 10, author = 20 }
 why = "Fire control radars only guide the launchers beside them, so they cost half of a search radar."
 symbol = "command"
@@ -991,6 +1064,7 @@ name = "MSV P-12"
 rename = true
 mod = "cold-war-sam"
 class = "Radar"
+arsenal = "Primeva"
 symbol = "radar"
 ai = "never"
 height = 1.5
@@ -1000,6 +1074,7 @@ name = "MSV P-15"
 rename = true
 mod = "cold-war-sam"
 class = "Radar"
+arsenal = "Primeva"
 symbol = "radar"
 ai = "never"
 height = 1.5
@@ -1009,6 +1084,7 @@ name = "MSV S-300P Launcher"
 rename = true
 mod = "cold-war-sam"
 class = "Radar SAM"
+arsenal = "Primeva"
 price = { ours = 15, author = 12.5 }
 why = "85 km of range."
 note = "Needs a Flap Lid within 1 km. A Tin Shield radar extends its range."
@@ -1020,6 +1096,7 @@ height = 1.5
 name = "P-35"
 mod = "cold-war-sam"
 class = "Radar"
+arsenal = "Primeva"
 symbol = "radar_fixed"
 ai = "never"
 height = 1.5
@@ -1028,6 +1105,7 @@ height = 1.5
 name = "PRV-17 (S-200)"
 mod = "cold-war-sam"
 class = "Radar"
+arsenal = "Primeva"
 symbol = "radar_fixed"
 ai = "never"
 height = 1.5
@@ -1036,6 +1114,7 @@ height = 1.5
 name = "S-125 Launcher"
 mod = "cold-war-sam"
 class = "Radar SAM"
+arsenal = "Primeva"
 price = { ours = 10, author = 12.5 }
 why = "30 km of range is worth less than the Hawk's 40 km."
 note = "Needs an SNR-125 within 1 km."
@@ -1048,6 +1127,7 @@ name = "S-200 Launcher"
 rename = true
 mod = "cold-war-sam"
 class = "Radar SAM"
+arsenal = "Primeva"
 price = { ours = 15, author = 12.5 }
 why = "200 km of range, but only one missile and nothing below 300 m."
 note = "Needs a Square Pair within 1 km. A P-35 radar extends its range."
@@ -1059,6 +1139,7 @@ height = 2
 name = "S-75 Launcher"
 mod = "cold-war-sam"
 class = "Radar SAM"
+arsenal = "Primeva"
 note = "Needs an SNR-75 within 1 km. A P-12, P-15 or P-35 radar extends its range."
 symbol = "sam_fixed"
 ai = "never"
@@ -1068,6 +1149,7 @@ height = 2
 name = "SNR-125 (S-125)"
 mod = "cold-war-sam"
 class = "Fire control"
+arsenal = "Primeva"
 price = { ours = 10, author = 20 }
 why = "Fire control radars only guide the launchers beside them, so they cost half of a search radar."
 symbol = "command"
@@ -1078,6 +1160,7 @@ height = 1.5
 name = "SNR-75 (S-75)"
 mod = "cold-war-sam"
 class = "Fire control"
+arsenal = "Primeva"
 price = { ours = 10, author = 20 }
 why = "Fire control radars only guide the launchers beside them, so they cost half of a search radar."
 symbol = "command"
@@ -1103,6 +1186,7 @@ class = "Artillery"
 price = { ours = 40, author = 110 }
 why = "A 155 mm railgun that reaches 50 km. It costs as much as the fixed railguns, where 110M is the price of an F-15."
 symbol = "artillery"
+arsenal = "Primeva"   # its paint carries Primeva's logo
 ai = "never"
 height = 4.5
 

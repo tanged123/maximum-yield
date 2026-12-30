@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the "Modpack Head Start 4 - One Arrow Each" mission.
+"""Writes the "Modpack Head Start 4 - Night Hunt" mission.
 
 Usage: python missions/head-start-4/build.py
 
@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import parts
 from parts import BOSCALI, HEARTLAND, PRIMEVA, Story, vec
 
-OUT = Path(__file__).parent / "Modpack Head Start 4 - One Arrow Each"
+OUT = Path(__file__).parent / "Modpack Head Start 4 - Night Hunt"
 
 # ---------------------------------------------------------------- the hunt. Nobody else flies: both squadrons are aces.
 
@@ -33,16 +33,16 @@ Aryx_Interceptor1
 SUPERPLANES = "ADF01_FALKEN".split()  # free from rank 7
 AIRCRAFT = dict.fromkeys(FREE, 4) | dict.fromkeys(SUPERPLANES, 1)  # how many of each, for everyone together
 
-DESCRIPTION = """Head Start, part 4 of 4. A moonlit night over the Heartland. Archer hunts one target a night, and \
-tonight it's you.
+DESCRIPTION = """Head Start, part 4 of 4. A moonlit night over the Heartland. Archer has the recordings of \
+your last fights and is coming for you.
 
 Take off from North Boscali and fly to the clearing. Your wingmen are far away and you are alone. From there you have \
-two quiet minutes: climb, run or hide in the valleys, but choose your ground.
+two minutes before Archer arrives. Use them to gain height or to get into the valleys.
 
 Then five of them come: Rowan Hale in the FR-88 Peregrine, with four FR-80 Huntsman. Bring Hale down, or last until \
 Archer breaks off the hunt.
 
-If you are shot down three times, the mission is lost. Archer keeps a peg on the wall for every coat. Going home for \
+If you are shot down three times, the mission is lost. Going home for \
 missiles is allowed. Shooting them down brings rank, and there is one ADF-01 at rank 7."""
 
 
@@ -53,7 +53,7 @@ def build():
     story.begin(["Begin"])
     story.start("Begin", "Brief 1", "Brief 2", "Clearing", "Clearing trigger")
     story.wait("Brief 1", 4, ["Say brief 1"])
-    story.say("Say brief 1", "Archer knows how you fly, and they know where you sleep. We won't wait for them on the ground.")
+    story.say("Say brief 1", "Archer has your file and knows this base. We want you in the air before they get here.")
     story.wait("Brief 2", 18, ["Say brief 2"])
     story.say("Say brief 2", "Fly to the clearing, south-east of the base. The Sabers are three hundred kilometres away.")
     # The hidden trigger is wide. The marker's own ring stays small, because the game draws it on the HUD.
@@ -61,10 +61,10 @@ def build():
     story.reach("Clearing trigger", "", CLEARING, 7000, ["End clearing", "Say head start", "Start head start"],
                 hidden=True)
     story.stop("End clearing", "Clearing")
-    story.say("Say head start", "A voice on the open channel: you have two minutes. Use them.")
+    story.say("Say head start", "Five contacts, two minutes out. It's Archer. Get some height.")
 
     # The head start, and three lives from now on.
-    story.start("Start head start", "Head start", "Coats")
+    story.start("Start head start", "Head start", "Lives")
     story.wait("Head start", HEAD_START, ["Say aces", "Call aces"])
     story.say("Say aces", "Here they come! One Peregrine and four Huntsmen. That's Archer.")
     # Hale's own end comes before the end of the hunt in this list, so that the ending fits when both come at once.
@@ -81,15 +81,15 @@ def build():
     story.stop("End help", "Help delay", f"Aces left: Archer {HELP_LEFT}")
     story.start("Call help", "Allied aces: Lamplighters")
     story.allied_aces("Lamplighters", ["Say help"])
-    story.say("Say help", "Smoke in the north! It's the Lamplighters, and they're on your side!")
+    story.say("Say help", "Four contacts from the north. It's the Lamplighters, and they're with us!")
 
-    # Three coats. The end of the mission belongs to Primeva, so Primeva wins.
-    story.crashes("Coats", "", LIVES, ["End hunt", "Say lost", "Third coat"])
+    # Three lives. The end of the mission belongs to Primeva, so Primeva wins.
+    story.crashes("Lives", "", LIVES, ["End hunt", "Say lost", "Last life"])
     story.stop("End hunt", "Head start", "Aces: Archer", "Ace down: Archer 1", "Aces left: Archer 5", "Help delay",
                f"Aces left: Archer {HELP_LEFT}", "Allied aces: Lamplighters", "Broke off", "Hale is down")
-    story.say("Say lost", "That was the third time. Archer has your coat, and the peg to go with it.")
-    story.start("Third coat", "Peg")
-    story.wait("Peg", 1, ["Primeva wins"], side=PRIMEVA)
+    story.say("Say lost", "That was our last jet. Archer has won tonight.")
+    story.start("Last life", "Last moment")
+    story.wait("Last moment", 1, ["Primeva wins"], side=PRIMEVA)
     story.end("Primeva wins", 16)
 
     # Two endings: Hale was shot down, or Archer broke off. The second waits, so that the first can still stop it.
@@ -98,13 +98,13 @@ def build():
     story.stop("Not broken off", "Broke off")
     story.start("Count Hale", "Hale is down")
     story.after("Hale is down", ["Ace down: Archer 1", "Aces: Archer"], ["Say won", "Boscali wins"])
-    story.say("Say won", "Nobody has ever brought Archer's leader home on foot. Come back, pilot. The night is yours.")
+    story.say("Say won", "Archer is gone, and Rowan Hale was shot down. Come home.")
     story.aces("Archer", ["End lives", "Start breaking off"])
-    story.stop("End lives", "Coats", "Help delay", f"Aces left: Archer {HELP_LEFT}", "Allied aces: Lamplighters")
+    story.stop("End lives", "Lives", "Help delay", f"Aces left: Archer {HELP_LEFT}", "Allied aces: Lamplighters")
     story.start("Start breaking off", "Broke off")
     story.wait("Broke off", 6, ["Say broke off", "Boscali wins"])
-    story.say("Say broke off", "They're turning away. Archer has broken off the hunt, and you're still flying. Come home.")
-    story.end("Boscali wins", 34)
+    story.say("Say broke off", "They're turning away. Archer has broken off. Come home.")
+    story.end("Boscali wins", 28)
 
     view = {"Position": vec(-18550, 170, 32192.7), "Rotation": parts.heading(140)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at.

@@ -10,7 +10,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import parts
-from parts import BOSCALI, HEARTLAND, LAND, NEUTRAL, PRIMEVA, SAM_PACK, Story, building, driving, mobile, pick, vec
+import rts
+from parts import BOSCALI, HEARTLAND, LAND, PRIMEVA, SAM_PACK, building, mobile, pick, vec
+from rts import BEATEN
 
 OUT = Path(__file__).parent / "Modpack Countdown"
 
@@ -19,12 +21,7 @@ DUSTBOWL, SOUTH_BOSCALI = "Dustbowl Highway Strip", "South Boscali General Aviat
 
 # ---------------------------------------------------------------- the rules, as Theater Command reads them from tags
 
-RULES = [
-    "Theater Command",
-    f"GC Home {HOME}", f"GC Home {ENEMY_HOME}",  # whoever loses this base loses the war
-    "GC AI Commanders 1",  # one for the enemy, none beside the player
-    "GC Enemy Difficulty 0", "GC AI Head Start 100%", "GC Builders 2",
-]
+RULES = rts.rules(HOME, ENEMY_HOME)
 # Millions for each side, beside two Gas Export Terminals that pay 25 a minute each. A research lab costs 600.
 # A first guess, until a long match on an ordinary map has been measured.
 FUNDS = 650
@@ -51,8 +48,7 @@ BASES = {
               ("VehicleDepot1", (19153.1, 133.6, 12765.6), 121), ("Emplacement1_23mm", (18190.2, 133.5, 11996.0), 198),
               ("Emplacement1_MANPADS", (19117.7, 136.8, 11839.3), 188)],
 }
-# Theater Command knows an income building by its name. (x, height of the ground, z)
-INCOME, INCOME_KEY = "GC Gas Export Terminal", "storageTank"
+# The income buildings. (x, height of the ground, z)
 TERMINALS = {BOSCALI: [(-1166, 139.3, -27225), (-1166, 138.8, -27336)],
              PRIMEVA: [(13464, 140.4, 19159), (13774, 141.4, 19770)]}
 # The enemy's commander may use these as it likes. (x, height of the ground, z)
@@ -94,7 +90,6 @@ COLUMNS = {
     "Column West": (["MBT1"] * 2 + ["Linebreaker_IFV"] * 2 + ["Linebreaker_APC"] * 2 + ["SPAAG1", "Linebreaker_SAM"]
                     + ["MBT1"] * 3 + ["Linebreaker_IFV", "Linebreaker_APC", "SPAAG1"], WEST_ROAD, SOUTH_BOSCALI),
 }
-BEATEN = 0.8  # the share of a column that has to be lost before the radio calls it beaten
 WEST_STAYS = 8  # so many of the western column keep South Boscali, the rest go on
 
 # ---------------------------------------------------------------- the rocket, in the far north-east
@@ -125,26 +120,14 @@ One player or co-op. You can fly yourself whenever you like."""
 
 
 def build():
-    story = Story({})
-    vehicles, buildings = [], []
-
-    for side, entries in BASES.items():
-        for number, (key, place, degrees) in enumerate(entries, 1):
-            buildings.append(building(key, side, f"{side} {key} {number}", place, degrees))
-    for number, (side, (x, ground, z)) in enumerate(((s, place) for s, places in TERMINALS.items() for place in places), 1):
-        buildings.append(building(INCOME_KEY, side, f"{INCOME} {number}", (x, ground + LAND["buildings"][INCOME_KEY], z), 0))
-    for number, (key, (x, ground, z), degrees) in enumerate(GARRISON, 1):
-        vehicles.append(mobile(key, PRIMEVA, f"K92 garrison {number}", (x, ground + LAND["vehicles"][key], z), degrees))
-    for number, (key, ((x, ground, z), degrees)) in enumerate(zip(VANGUARD, VANGUARD_ROAD, strict=True), 1):
-        vehicles.append(mobile(key, BOSCALI, f"Vanguard {number}", (x, ground + LAND["vehicles"][key], z), degrees))
-
-    names = {}
-    for column, (keys, road, goal) in COLUMNS.items():
-        names[column] = [f"{column} {number}" for number in range(1, len(keys) + 1)]
-        for name, key, ((x, ground, z), degrees) in zip(names[column], keys, road, strict=True):
-            vehicles.append(driving(key, PRIMEVA, name, (x, ground + LAND["vehicles"][key], z), degrees, to=HEARTLAND[goal][0]))
+    story = rts.Scenario()
+    story.bases(BASES)
+    story.terminals(TERMINALS)
+    story.guards("K92 garrison", PRIMEVA, [key for key, *_ in GARRISON], [place for _, *place in GARRISON])
+    story.guards("Vanguard", BOSCALI, VANGUARD, VANGUARD_ROAD)
+    names = {column: story.column(column, PRIMEVA, keys, road, HEARTLAND[goal][0]) for column, (keys, road, goal) in COLUMNS.items()}
     # A vehicle sets off for its second goal when the objective named there starts.
-    for item in vehicles:
+    for item in story.vehicles:
         if item["UniqueName"] in names["Column West"][WEST_STAYS:]:
             item["waypoints"].append({"position": vec(*HEARTLAND[HOME][0]), "objective": "West at Agrapol"})
 
@@ -152,22 +135,20 @@ def build():
     site = []
     for number, (key, east, north) in enumerate(SITE, 1):
         site.append(f"Site guard {number}")
-        vehicles.append(mobile(key, PRIMEVA, site[-1], (x + east, ground + LAND["vehicles"][key], z + north), 216))
+        story.vehicles.append(mobile(key, PRIMEVA, site[-1], (x + east, ground + LAND["vehicles"][key], z + north), 216))
     x, ground, z = ROCKET_PLACE
-    buildings.append(building(ROCKET_KEY, PRIMEVA, ROCKET, (x, ground + ROCKET_HEIGHT, z), 216))
+    story.buildings.append(building(ROCKET_KEY, PRIMEVA, ROCKET, (x, ground + ROCKET_HEIGHT, z), 216))
 
     # Part 1: the race for Dustbowl.
     story.begin(["Begin"])
     story.start("Begin", "Brief 1", "Brief 2", "Dustbowl", "Dustbowl lost", "K92", "Maris", "Agrapol", "Centre sets off", "Centre call",
                 "West sets off", "West call", "At the latest")
-    story.wait("Brief 1", 6, ["Say brief 1"])
-    story.say("Say brief 1", "Command: your vanguard is on the road to Dustbowl. An enemy column is racing you there. Move!")
-    story.wait("Brief 2", 45, ["Say brief 2"])
-    story.say("Say brief 2", "Command: you can afford a research lab or more tanks, not both. Choose early.")
+    story.brief((6, "Command: your vanguard is on the road to Dustbowl. An enemy column is on the same road. Get there first!"),
+                (45, "Command: there is enough money for a research lab or a few more tanks. Decide early."))
     story.take("Dustbowl", DUSTBOWL, ["Say Dustbowl"], title="TAKE DUSTBOWL")
-    story.say("Say Dustbowl", "Command: Dustbowl is ours. Dig in there. They will want it back.")
+    story.say("Say Dustbowl", "Command: Dustbowl is secure. Dig in and expect a counterattack.")
     story.take("Dustbowl lost", DUSTBOWL, ["Say Dustbowl lost"], side=PRIMEVA)
-    story.say("Say Dustbowl lost", "Command: Dustbowl is in enemy hands. We need that road. Take it back!")
+    story.say("Say Dustbowl lost", "Command: we've lost Dustbowl. The road north goes through it. Take it back!")
 
     # Part 2: the two attacks. In between, the enemy's own commander does what it likes.
     story.wait("Centre sets off", 60 * CENTRE_SETS_OFF, ["Spawn centre", "Watch centre"])
@@ -177,13 +158,13 @@ def build():
     story.say("Say centre", "Command: tanks on the road south of K92, about ten minutes from Dustbowl.")
     story.kill("Centre beaten", "", names["Column Centre"], ["End centre", "Say centre beaten"], share=BEATEN, hidden=True)
     story.stop("End centre", "Centre call")
-    story.say("Say centre beaten", "Command: their attack down the centre is broken. K92 has fewer tanks now.")
+    story.say("Say centre beaten", "Command: the attack on Dustbowl is broken. K92 has lost most of its armour.")
     story.wait("West sets off", 60 * WEST_SETS_OFF, ["Spawn west", "Watch west"])
     story.appear("Spawn west", names["Column West"])
     story.start("Watch west", "West goes on", "West beaten")
     story.kill("West beaten", "", names["Column West"], ["End west", "Say west beaten"], share=BEATEN, hidden=True)
     story.stop("End west", "West call", "West goes on")
-    story.say("Say west beaten", "Command: the western force is finished. That coast is quiet again.")
+    story.say("Say west beaten", "Command: the west coast is clear.")
     story.wait("West call", 60 * WEST_CALL, ["Say west"])
     story.say("Say west", "Command: a second force is coming down the west coast, about ten minutes from South Boscali.")
     story.wait("West goes on", 60 * WEST_GOES_ON, ["Say west goes on", "Send west"])
@@ -204,49 +185,28 @@ def build():
     story.start("Start countdown", "Rocket down", "Launch", f"Within {LAUNCH}")
     story.kill("Rocket down", "DESTROY THE ROCKET", [ROCKET], ["End countdown", "Say won", "Boscali wins"])
     story.wait("Launch", 60 * LAUNCH, ["End hunt", "Say launch", "Primeva wins"], side=PRIMEVA)
-    # The clock that the player sees: one goal after the other, each with the minutes that are left.
-    for minutes, left in zip([LAUNCH, *CALLS], [*CALLS, None]):
-        done = [f"Say {left}", f"Next {left}"] if left else []
-        story.wait(f"Within {minutes}", 60 * (minutes - (left or 0)), done)
-        story.objectives[-1] |= {"Hidden": False, "DisplayName": f"LAUNCH WITHIN {minutes} MINUTE{'S' * (minutes > 1)}"}
-        if left:
-            story.say(f"Say {left}", f"Launch control: {left} minute{'s' * (left > 1)}.")
-            story.start(f"Next {left}", f"Within {left}")
+    clocks = ["Launch", *story.clock("Launch within {}", LAUNCH, CALLS, "Launch control: {}.")]
 
     # The ends.
-    clocks = ["Launch", *(f"Within {minutes}" for minutes in (LAUNCH, *CALLS))]
     story.stop("End countdown", *clocks)
     story.stop("End hunt", "Rocket down")
-    story.say("Say won", "Command: the rocket is burning! That was the last thing they had. Well done, all of you.")
+    story.say("Say won", "Command: the rocket is destroyed on the pad. Good work, everyone.")
     story.say("Say launch", "Launch control: ignition. It is out of your hands now.")
     story.take("Maris", ENEMY_HOME, ["End countdown", "Say Maris", "Boscali wins"], title="OR TAKE MARIS AIRPORT")
-    story.say("Say Maris", "Command: Maris is ours! Their army is laying down its arms.")
+    story.say("Say Maris", "Command: Maris is ours! The garrison is surrendering.")
     story.take("Agrapol", HOME, ["End countdown", "Say Agrapol", "Primeva wins"], side=PRIMEVA)
     story.say("Say Agrapol", "Command: Agrapol has fallen. All units, fall back to the coast.")
     story.end("Boscali wins", 12)
     story.end("Primeva wins", 10)
 
-    x, _, z = HEARTLAND[HOME][0]
-    view = {"Position": vec(x, 1137, z), "Rotation": parts.heading(25)}
-    x, _, z = HEARTLAND[ENEMY_HOME][0]
-    enemy_view = {"Position": vec(x, 1137, z), "Rotation": parts.heading(200)}
-    # Money, wages and stock as on Theater Command's own maps. It opens the aircraft by research, so nothing is in stock.
-    side = {"startingBalance": float(FUNDS), "playerJoinAllowance": 20.0, "playerTaxRate": 0.2, "regularIncome": 3.0,
-            "preventDonation": False, "ignoreCargoSupply": False, "reserveVehicles": 2,
-            "restrictions": {"aircraft": ["UFO"], "weapons": ["AIR-2_Genie_single"]}}
-    bases = {name: (NEUTRAL, name) for name in HEARTLAND}
-    bases |= {HOME: (BOSCALI, HOME), ENEMY_HOME: (PRIMEVA, ENEMY_HOME), STRIP: (PRIMEVA, STRIP)}
-    tag = {"Color": {"r": 0.8, "g": 0.688, "b": 0.52, "a": 1.0}, "SortOrder": 9}
-    return parts.mission(
-        "Terrain1", DESCRIPTION, view,
-        factions=[parts.faction(BOSCALI, view, **side), parts.faction(PRIMEVA, enemy_view, preventJoin=True, **side)],
-        airbases=parts.airbases(HEARTLAND, bases, capturable=set(HEARTLAND)),
-        settings={"Tags": [{"Tag": rule} | tag for rule in RULES], "allowEventContent": False, "playerStartingRank": 0,
-                  "nuclearEscalationThreshold": 500.0, "strategicEscalationThreshold": 1200.0},
+    (x, _, z), (enemy_x, _, enemy_z) = HEARTLAND[HOME][0], HEARTLAND[ENEMY_HOME][0]
+    return story.mission(
+        "Terrain1", HEARTLAND, RULES, DESCRIPTION, FUNDS,
+        held={HOME: BOSCALI, ENEMY_HOME: PRIMEVA, STRIP: PRIMEVA},
+        views=[((x, 1137, z), 25), ((enemy_x, 1137, enemy_z), 200)],
         # The clock runs ten times as fast: from dawn to dusk, so that the rocket stands in the evening light.
         environment={"timeOfDay": 5.5, "timeFactor": 1.0, "weatherIntensity": 0.15, "cloudAltitude": 2400.0,
-                     "windSpeed": 3.0, "windHeading": 90.0},
-        vehicles=vehicles, buildings=buildings, objectives=story.objectives, outcomes=story.outcomes)
+                     "windSpeed": 3.0, "windHeading": 90.0})
 
 
 if __name__ == "__main__":

@@ -37,6 +37,12 @@ VEHICLE_AI = {"common", "rare", "early", "never"}
 AI_JOBS = {"prop", "light", "fighter", "attack", "bomber", "attack helicopter", "utility helicopter", "transport", "support", "drone",
            "submarine hunter"}
 SIDES = {"Boscali", "Primeva"}
+ARSENALS = SIDES | {"both"}
+
+# Whose arsenal an aircraft is in when a mission's "Faction arsenals" switch is on, unless its record says otherwise.
+ARSENAL_OF = {"Boscali": "Boscali", "US": "Boscali", "Europe": "Boscali", "Japan": "Boscali", "Osea": "Boscali", "Usea": "Boscali",
+              "Primeva": "Primeva", "Russia": "Primeva", "China": "Primeva", "Belka": "Primeva", "Erusea": "Primeva", "Estovakia": "Primeva",
+              "Leasath": "Primeva", "Pacific Federation": "both", "none": "both"}
 
 
 # A field's rule takes its value and returns what is wrong with it, or None.
@@ -141,7 +147,7 @@ AIRCRAFT = {
     "name": shown_name, "rename": flag, "code": text, "mod": text,
     "kind": one_of({"submarine", "weapon", "hidden"}),
     "group": one_of(GROUPS), "ai": one_of(AI), "ai_jobs": some_of(AI_JOBS), "callsign": callsign, "earned": flag,
-    "nation": one_of(NATIONS), "nation_guessed": flag,
+    "nation": one_of(NATIONS), "nation_guessed": flag, "arsenal": one_of(ARSENALS),
     "tier": one_of(TIERS), "weapons_of": some_of(WEAPON_NATIONS), "rule_earlier": rule_earlier,
     "loadouts": jobs, "heavy": flag, "prefers_real_weapons": flag, "own_weapons": table_of(text),
     "price": changed, "rank": rank, "radar_size": changed,
@@ -163,15 +169,44 @@ AIRCRAFT_NEEDS = {
 
 
 SHIP = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "symbol": one_of(SYMBOLS),
-        "ai": one_of(SHIP_AI), "side": one_of(SIDES), "hunts_submarines": flag,
+        "ai": one_of(SHIP_AI), "side": one_of(SIDES), "arsenal": one_of(ARSENALS), "hunts_submarines": flag,
         "price": changed, "armour": armour, "height": height, "why": text, "note": text}
 VEHICLE = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(VEHICLE_CLASSES), "symbol": one_of(SYMBOLS),
-           "ai": one_of(VEHICLE_AI), "stands_in_for": texts, "side": one_of(SIDES), "needs_enemy_ships": flag,
+           "ai": one_of(VEHICLE_AI), "stands_in_for": texts, "side": one_of(SIDES), "arsenal": one_of(ARSENALS), "counterpart": text,
+           "needs_enemy_ships": flag,
            "price": changed, "height": height, "building": flag, "why": text, "note": text}
 NEEDS = {None: {"name", "mod", "class", "symbol"}}
 
 # The files in units/: what a record may hold, and what it needs.
 FILES = {"aircraft": (AIRCRAFT, AIRCRAFT_NEEDS), "ships": (SHIP, NEEDS), "vehicles": (VEHICLE, NEEDS)}
+
+
+def arsenal(record, vehicles):
+    """The side whose arsenal a unit is in, "both", or None if its record doesn't settle it."""
+    if chosen := record.get("arsenal") or record.get("side") or ARSENAL_OF.get(record.get("nation")):
+        return chosen
+    replaced = record.get("stands_in_for")
+    if not isinstance(replaced, list) or not replaced:
+        return None
+    owners = {vehicles.get(str(key), {}).get("arsenal", "both") for key in replaced}
+    return owners.pop() if len(owners) == 1 else "both"
+
+
+def problems_with_the_arsenal(file, record, known):
+    """What is wrong with the side a ship or vehicle is kept to."""
+    if "side" in record and "arsenal" in record:
+        yield "arsenal repeats side: leave one out"
+    if file == "ships" and record.get("ai") != "placed" and arsenal(record, {}) is None:
+        yield "arsenal is missing, which every ship without a side needs"
+    if file != "vehicles":
+        return
+    kept_to_a_side = record.get("mod") == "game" and record.get("arsenal") in SIDES
+    if kept_to_a_side != ("counterpart" in record):
+        yield "counterpart goes with the game's own vehicles of one side, and only with those"
+    elif kept_to_a_side:
+        other = known.get(str(record["counterpart"]), {})
+        if other.get("mod") != "game" or other.get("arsenal") == record["arsenal"]:
+            yield "counterpart must be a vehicle of the game that the other side has"
 
 
 def problems_of(record, fields, needs):
@@ -231,6 +266,7 @@ def problems(records, mods, reported):
                 found.append(f"{file}, {key}: mod {record['mod']} is not under \"mods\" in tools/pack-guide/notes.json")
             if file != "aircraft":
                 found += [f"{file}, {key}: {problem}" for problem in problems_with_the_ai(file, record, units)]
+                found += [f"{file}, {key}: {problem}" for problem in problems_with_the_arsenal(file, record, units)]
         by_name = {}
         for key, record in units.items():
             by_name.setdefault(record.get("name"), []).append(key)

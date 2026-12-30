@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the "Modpack Head Start 1 - Old Smoke" mission.
+"""Writes the "Modpack Head Start 1 - Ferry Escort" mission.
 
 Usage: python missions/head-start-1/build.py
 
@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import parts
 from parts import BOSCALI, HEARTLAND, PRIMEVA, Story, mobile, vec
 
-OUT = Path(__file__).parent / "Modpack Head Start 1 - Old Smoke"
+OUT = Path(__file__).parent / "Modpack Head Start 1 - Ferry Escort"
 
 # One weapon per station, in the aircraft's own order (BepInEx/ModpackBalance-loadouts.txt lists the stations).
 LOADOUTS = {
@@ -61,7 +61,7 @@ bringing people out.
 Take a fighter from North Boscali and fly south to the meeting point. Two Rafales join you there, and the transports \
 are on their way. Cover them until they are under our own missiles. If all three are shot down, the mission is lost.
 
-An ordinary patrol comes first. After that, radar has smoke, low down: the Lamplighters, four very old pilots in very \
+An ordinary patrol comes first. The Lamplighters may be in the area too: four veterans, all past sixty, in very \
 new jets.
 
 Bring missiles for long and short range. The F-22E, the YF-23 and the FS-41 are yours once you reach rank 5. You can \
@@ -77,7 +77,7 @@ def build():
     story.begin(["Begin"])
     story.start("Begin", "Brief 1", "Brief 2", "Meeting", "Meeting trigger")
     story.wait("Brief 1", 4, ["Say brief 1"])
-    story.say("Say brief 1", "Three transports are coming out of the south with four hundred people. They are the last.")
+    story.say("Say brief 1", "Three transports are coming from the south with four hundred people. They are the last.")
     story.wait("Brief 2", 18, ["Say brief 2"])
     story.say("Say brief 2", "Take off and fly south to the meeting point. Saber flight will join you there.")
     # The hidden trigger is wide. The marker's own ring stays small, because the game draws it on the HUD.
@@ -112,22 +112,22 @@ def build():
     story.wait("Pause", ACES_PAUSE, ["Say aces", "Call aces"])
 
     # The Lamplighters.
-    story.say("Say aces", "Four more, low, and there is smoke all over them. Those are aces, and they're coming for you.")
+    story.say("Say aces", "Four aircraft, low. That's the Lamplighters, and they're coming for you.")
     # Pryce comes first in the list, so that his line is spoken before the end of the fight.
     story.start("Call aces", "Ace down: Lamp 1", "Ace down: Lamp 2", "Ace down: Lamp 3", "Ace down: Lamp 4",
                 "Aces: Lamplighters")
     for number in range(1, 5):
         story.ace_down(f"Lamp {number}", [])  # for the radio only
     story.aces("Lamplighters", ["Say aces gone", "Check end"])
-    story.say("Say aces gone", "The sky is clear. No more smoke.")
+    story.say("Say aces gone", "The Lamplighters are gone.")
 
     # Both must be done. This starts with the first and completes with the second.
     story.start("Check end", "All home")
     story.after("All home", ["Home free", "Aces: Lamplighters"], ["Last words"])
     story.start("Last words", "Question")
     story.wait("Question", 15, ["Say won", "Boscali wins"])
-    story.say("Say won", "Somebody sent the Lamplighters for you, and nobody told them why. Come home.")
-    story.end("Boscali wins", 33)
+    story.say("Say won", "The Lamplighters were only after you, and somebody recorded the fight. Come home.")
+    story.end("Boscali wins", 29)
 
     view = {"Position": vec(-18550, 170, 32192.7), "Rotation": parts.heading(170)}
     # Primeva needs a base: without one, the game makes its pilots eject when they have nothing left to shoot at. Home is

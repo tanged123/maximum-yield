@@ -1,6 +1,5 @@
 {
   "squadron": "Archer",
-  "title": "One Arrow Each",
   "unit": "13th",
   "designation": "Night Pursuit Lodge",
   "naming": "unit",
@@ -49,115 +48,126 @@
       },
       "lines": {
         "intro": [
-          "Good evening. You have a head start. Use it.",
-          "We've been behind you since the coast. You fly nicely.",
-          "One arrow each. That's the rule of this house."
+          "Archer, one target. Two and Three left, Four and Five right.",
+          "He hasn't seen us yet. Hold your radars.",
+          "Contact, twelve o'clock, single. Archer, spread out."
         ],
         "introRematch": [
-          "You got away once. I've thought of little else."
+          "It's the same pilot. Don't give him any room this time."
         ],
         "introGrudge": [
-          "There's an empty peg in my hall. You know whose."
+          "That's the one who got her. Archer, weapons free."
         ],
         "introSupport": [
-          "Stand still, friends. It isn't you we came for."
+          "Friendlies, this is Archer. We have the fighters. Keep doing your job."
         ],
         "break": [
-          "Loose the pack.",
-          "He's seen us. Good. Run him."
+          "Archer, break.",
+          "He's seen us. Go, go."
         ],
         "split": [
           {
-            "text": "Ines, the others are yours. Leave me the stag.",
+            "text": "Three, take the others. I want this one.",
             "conditions": {
               "flying": "Archer 3"
             }
           }
         ],
         "rejoin": [
-          "To me. Close the ring."
+          "Archer, on me."
         ],
         "salvo": [
-          "All bows. Draw. And loose.",
-          "Together, now. Fill the sky."
+          "All of you, one missile each, on my call. Now.",
+          "Stand by. Fire."
         ],
         "dark": [
-          "Cover the lamps. We walk from here."
+          "Radars off. Follow my lights."
         ],
         "duel": [
-          "Another hunt, on my ground? How rude."
+          "Another squadron. Keep clear of them, we have our own job."
         ],
         "duelSupport": [
-          "I'll take the one who leads. The rest will scatter."
+          "We'll take their leader. You take the rest."
         ],
         "snap": [
-          "Loosed.",
-          "Hold your breath."
+          "Fox three.",
+          "Archer One, fox three, single."
         ],
         "parthian": [
-          "The best shots are always over the shoulder."
+          "He's behind me. Good, stay there."
         ],
         "evade": [
-          "It heard me coming. Clever thing.",
-          "Close enough to part the feathers."
+          "Defending.",
+          "Archer One, defending east.",
+          "That was close. Still here."
         ],
         "overshoot": [
-          "Past me. Now I'm behind you again."
+          {
+            "text": "He went past. Four, he's yours.",
+            "conditions": {
+              "flying": "Archer 4"
+            }
+          }
         ],
         "cover": [
           {
-            "text": "Wren, fold and drop, child. I have him.",
+            "text": "Five, dive. Dive now. I'm on him.",
             "conditions": {
               "flying": "Archer 5"
             }
           },
           {
-            "text": "Halvard, lead him across my front.",
+            "text": "Four, hold your turn, he's crossing my nose.",
             "conditions": {
               "flying": "Archer 4"
             }
           }
         ],
         "pincer": [
-          "Drive him to me. I'm already waiting."
+          {
+            "text": "Two, push him to me.",
+            "conditions": {
+              "flying": "Archer 2"
+            }
+          }
         ],
         "intercept": [
-          "I shoot smaller things than that."
+          "Got the missile. You're clear."
         ],
         "splash": [
-          "Clean. That's all one can ask.",
-          "Thank you. You ran well."
+          "Splash one.",
+          "He's down.",
+          "Good kill. Next one, north."
         ],
         "memberDamaged": [
-          "I'm bleeding a little. Don't tell the hounds."
+          "I'm hit. Still flying.",
+          "One's losing hydraulics on the left side."
         ],
         "memberSaved": [
-          "You turned him for me. That's worth a feather."
+          "Thanks for that."
         ],
         "failedAttack": [
-          "I hurried it. I never hurry."
+          "Missed. I shot too early."
         ],
         "playerDamaged": [
-          "He's hit. Follow, but give him room."
+          "He's hit, he's slowing down. Stay on him.",
+          "He's trailing smoke. Don't rush it."
         ],
         "wingmanDown": [
-          "Mark where they fell. We don't leave ours in the wood.",
-          "No. Not one of mine."
+          "Who was that? Check in.",
+          "Did anyone see a chute? Anyone?"
         ],
         "lastMan": [
-          "Just the two of us, then. That's how it should end."
+          "Lodge, Archer One. I'm alone up here. Staying."
         ],
         "winchester": [
-          "The quiver's empty."
+          "Archer One is out of missiles."
         ],
         "bingo": [
-          "It's a long walk home. I'll start now."
+          "Archer One, bingo. Heading home."
         ],
         "withdraw": [
-          "Let him go. He'll be bigger next year."
-        ],
-        "chatterFight": [
-          "Don't watch his nose. Watch where he looks."
+          "Archer, break off. We're going home."
         ]
       }
     },
@@ -185,75 +195,64 @@
       },
       "lines": {
         "break": [
-          "I'll beat the left side. Make plenty of noise."
+          "Two, breaking left."
         ],
         "snap": [
-          "Mind your antlers."
-        ],
-        "parthian": [
-          "Don't you follow me down there, lad."
+          "Two, fox three."
         ],
         "evade": [
-          "Och, away with you.",
-          "That took the paint off my good side."
-        ],
-        "overshoot": [
-          "He's gone over the wall!"
+          "Two, defending.",
+          "Christ, that was close."
         ],
         "cover": [
           {
-            "text": "Ines, he's on your heel. Turn into me!",
+            "text": "Three, he's on your tail. Turn into me.",
             "conditions": {
               "flying": "Archer 3"
             }
           },
           {
-            "text": "Get off her. Get OFF her!",
+            "text": "Rowan, break right!",
             "conditions": {
-              "flying": "Archer 5"
+              "flying": "Archer 1"
             }
           }
         ],
-        "pincer": [
-          "He's turning from me. That's what I'm for."
-        ],
         "splash": [
-          "Down in the heather.",
-          "That's one for the pot."
+          "Two, splash one.",
+          "He's gone in. No chute."
         ],
         "memberDamaged": [
-          "She's limping, but she'll walk."
+          "Two's hit. Left engine's gone."
         ],
         "memberSaved": [
-          "I owe you a dram. A big one."
+          "I owe you a pint."
         ],
         "failedAttack": [
-          "Into the bushes, that one."
+          "No good, he dragged it into the ground."
         ],
         "playerDamaged": [
-          "There's blood on the leaves. He's slowing."
+          "Good hit. He's losing fuel."
         ],
         "wingmanDown": [
-          "I taught them that turn. I taught them that bloody turn."
+          "Oh, hell.",
+          "No. No, no. Who's got eyes on them?"
         ],
         "leadDown": [
-          "She's hit. She's... no. No, she's gone.",
-          "Rowan! Answer me, Rowan!"
+          "Rowan? Rowan, answer me.",
+          "Lead's down. She's down."
         ],
         "newLead": [
-          "I've got the horn. Pack to me. We finish this for her."
+          "Two has the lead. Stay together, all of you."
         ],
         "lastMan": [
-          "An old keeper and an empty wood."
+          "It's only me left. Lodge, did you copy that?"
         ],
         "winchester": [
-          "No more shot. I'll just shout at him."
+          "Two's empty."
         ],
         "bingo": [
-          "I'm on the last of the flask."
-        ],
-        "chatterFight": [
-          "Quiet, you lot. You'll frighten him."
+          "Two's bingo. I have to go."
         ]
       }
     },
@@ -281,75 +280,66 @@
       },
       "lines": {
         "break": [
-          "Finally! I was dying up there!"
+          "Finally. Three, going in."
         ],
         "snap": [
-          "Run, run, run!"
-        ],
-        "parthian": [
-          "You chase me? Me?"
+          "Three, fox three!",
+          "Fox two!"
         ],
         "evade": [
-          "Ha! Is that how you throw?",
-          "Again! Do it again!"
-        ],
-        "overshoot": [
-          "Too fast, too fast, damn it!"
+          "Three, defending!",
+          "Missed me. Where is he?"
         ],
         "cover": [
           {
-            "text": "Halvard, move, you old tree!",
-            "conditions": {
-              "flying": "Archer 4"
-            }
-          },
-          {
-            "text": "Tobias, down! He's right on you!",
+            "text": "Tobias, down, down, he's right on you!",
             "conditions": {
               "flying": "Archer 2"
             }
+          },
+          {
+            "text": "Halvard, move!",
+            "conditions": {
+              "flying": "Archer 4"
+            }
           }
         ],
-        "pincer": [
-          "I go in his face. You go in his back."
-        ],
         "splash": [
-          "Mine! That one was mine!",
-          "He ran so beautifully."
+          "Splash! That one's mine.",
+          "Got him!"
         ],
         "memberDamaged": [
-          "It bit me! The little thing bit me!"
+          "I'm hit. I'm fine. I'm staying."
         ],
         "memberSaved": [
-          "Fine, yes, thank you. Now move, you're in my way."
+          "Okay. Okay, thank you."
         ],
         "failedAttack": [
-          "He went left! Who goes left?"
+          "He went left. I had him, and he went left."
         ],
         "playerDamaged": [
-          "He's hurt! Let me finish, let me finish!"
+          "He's hit! Let me finish it.",
+          "He's burning. Three's going back in."
         ],
         "wingmanDown": [
-          "Who did that? Which one of them did that?"
+          "Which one did that? Which one?"
         ],
         "leadDown": [
-          "She said wait. I should have waited.",
-          "No! She was right there, she was right in front of me!"
+          "She was right in front of me.",
+          "No. No! Rowan!"
         ],
         "newLead": [
-          "No more waiting. All of you, straight at him!"
+          "Three has the lead. Everybody on this guy, now."
         ],
         "lastMan": [
-          "Then I don't have to share you."
+          "They're all gone. Fine. Come here."
         ],
         "winchester": [
-          "Nothing left! Give me one of yours!"
+          "I'm out. Somebody give me something."
         ],
         "bingo": [
-          "Not now! I had him, I had him!"
-        ],
-        "chatterFight": [
-          "How long do we have to be polite?"
+          "I'm at bingo. Two more minutes.",
+          "Three, bingo. Damn it."
         ]
       }
     },
@@ -377,74 +367,63 @@
       },
       "lines": {
         "break": [
-          "Going wide."
+          "Four, right."
         ],
         "snap": [
-          "Four left."
-        ],
-        "parthian": [
-          "Behind me. Noted."
+          "Fox three.",
+          "Four, fox three."
         ],
         "evade": [
-          "Wind took it.",
-          "No."
-        ],
-        "overshoot": [
-          "He passed. I let him."
+          "Defending.",
+          "Missed."
         ],
         "cover": [
           {
-            "text": "Turn, Tobias. My shot.",
+            "text": "Two, turn. My shot.",
             "conditions": {
               "flying": "Archer 2"
             }
           },
           {
-            "text": "Wren. Down.",
+            "text": "Wren, down.",
             "conditions": {
               "flying": "Archer 5"
             }
           }
         ],
-        "pincer": [
-          "I'm across his path."
-        ],
         "splash": [
-          "It's done.",
-          "He didn't hear it."
+          "Splash one.",
+          "Four, one down."
         ],
         "memberDamaged": [
-          "Torn wing. It holds."
+          "Four's hit. It still flies."
         ],
         "memberSaved": [
-          "Good shot. I'll carve it on the bow."
+          "Good shot."
         ],
         "failedAttack": [
-          "Missed. That was a wasted arrow."
+          "Miss."
         ],
         "playerDamaged": [
-          "He leaves a trail now."
+          "He's hit. Right wing."
         ],
         "wingmanDown": [
-          "One less at the fire."
+          "One down. No chute."
         ],
         "leadDown": [
-          "The Peregrine has fallen."
+          "Lead is down."
         ],
         "newLead": [
-          "I lead. Walk quietly."
+          "Four has the lead. Form on me."
         ],
         "lastMan": [
-          "I hunted alone before them, too."
+          "Four. Nobody else on this frequency."
         ],
         "winchester": [
-          "None left."
+          "Four, no missiles."
         ],
         "bingo": [
-          "Cold tank. Home."
-        ],
-        "chatterFight": [
-          "Snow tonight. He'll be easy to follow."
+          "Four, bingo. Leaving."
         ]
       }
     },
@@ -472,74 +451,69 @@
       },
       "lines": {
         "break": [
-          "Fifth bow, going. Don't lose me."
+          "Five, breaking right!",
+          {
+            "text": "Going right. Four, I'm on your wing.",
+            "conditions": {
+              "flying": "Archer 4"
+            }
+          }
         ],
         "snap": [
-          "Is this... yes. Loosed!"
-        ],
-        "parthian": [
-          "I looked back and he was still there!"
+          "Five, fox three. I think that's good."
         ],
         "evade": [
-          "I felt that! I felt it go under me!",
-          "Don't freeze. Don't freeze. Don't freeze."
-        ],
-        "overshoot": [
-          "I let him slip. I'm sorry!"
+          "Missile, missile! Five's defending!",
+          "It went under me. It went right under me."
         ],
         "cover": [
           {
-            "text": "Ines! There's one behind you! Please look!",
+            "text": "Ines, behind you! Behind you!",
             "conditions": {
               "flying": "Archer 3"
             }
           },
           {
-            "text": "Rowan, on your right, on your right!",
+            "text": "Rowan, on your right!",
             "conditions": {
               "flying": "Archer 1"
             }
           }
         ],
-        "pincer": [
-          "He's watching me. Someone go now!"
-        ],
         "splash": [
-          "I did it. Oh. I really did it.",
-          "He just stopped."
+          "I got him. Did I get him?",
+          "Splash. Five, splash one."
         ],
         "memberDamaged": [
-          "There's a hole. I can see the ground through it."
+          "I'm hit. There's a lot of red lights in here."
         ],
         "memberSaved": [
-          "I thought that was it. I really thought that was it."
+          "Thank you. Oh God, thank you."
         ],
         "failedAttack": [
-          "My hands won't stay still."
+          "Sorry. Sorry, I missed."
         ],
         "playerDamaged": [
-          "I hit him. He's still going. Why is he still going?"
+          "I hit him. He's still flying."
         ],
         "wingmanDown": [
-          "They were right beside me. I could see their face."
+          "They were right next to me.",
+          "Somebody just blew up. Who was that?"
         ],
         "leadDown": [
-          "She said she'd stay in front of me. She promised."
+          "Is she out? Tell me she got out."
         ],
         "newLead": [
-          "I don't know the way back. Follow me anyway."
+          "Five has... who else is left? Okay. Follow me."
         ],
         "lastMan": [
-          "It's my turn to be the one that's hunted."
+          "Lodge, it's Five. I'm the only one. What do I do?"
         ],
         "winchester": [
-          "I've shot everything. Did any of it matter?"
+          "Five's out of missiles. What now?"
         ],
         "bingo": [
-          "I can see the lodge lights from here. I'm going in."
-        ],
-        "chatterFight": [
-          "Does he know how many of us there are?"
+          "Five, bingo. Which way is home?"
         ]
       }
     }
@@ -551,30 +525,30 @@
   },
   "lines": {
     "awacs": [
-      "AWACS: One clean contact, almost nothing on the scope, and four Huntsmen around it. That's Archer. They've been following you for a while.",
-      "AWACS: Five aircraft, very dark, very quiet. Archer. If you can see them, they let you.",
-      "AWACS: Archer is up. They hunt one target a night, and they've just turned toward you."
+      "AWACS: Five contacts, north, high. Four Huntsmen and a Peregrine. That's Archer.",
+      "AWACS: New group, five aircraft, very faint. I think it's Archer. Watch your six.",
+      "AWACS: Archer is up tonight. They'll shoot from a long way out, so keep moving."
     ],
     "awacsRematch": [
-      "AWACS: Archer again. They don't like it when one gets away.",
-      "AWACS: It's Archer. They've picked up your trail."
+      "AWACS: Archer again, same five.",
+      "AWACS: That's Archer coming back for you."
     ],
     "awacsGrudge": [
-      "AWACS: Archer is back with a rider missing. This isn't sport for them any more."
+      "AWACS: Archer's back, one short. They came straight for you."
     ],
     "allied": [
-      "Lodge Control: Archer has left the lodge. All five, lights out.",
-      "Lodge Control: Archer is hunting tonight. Stay out of the trees."
+      "Lodge Control: Archer is airborne, five aircraft.",
+      "Lodge Control: Archer is on station."
     ],
     "alliedSupport": [
-      "Lodge Control: Archer has your scent, and theirs. They're coming to you."
+      "Lodge Control: Archer is diverting to you. Six minutes."
     ],
     "defeated": [
-      "AWACS: That's all of Archer. I never thought I'd say that.",
-      "AWACS: The Peregrine is down and so are the Huntsmen. Archer is finished."
+      "AWACS: Archer is down, all five. Nice work.",
+      "AWACS: That's the last of Archer. I didn't think we'd ever get them."
     ],
     "defeatedSupport": [
-      "AWACS: We've lost Archer. The woods are theirs now."
+      "AWACS: We've lost Archer. All of them."
     ]
   },
   "conversations": {
@@ -589,127 +563,96 @@
         "turns": [
           {
             "speaker": "Archer 5",
-            "text": "Why do we give them a head start?"
+            "text": "One, he's turning. Has he seen us?"
           },
           {
             "speaker": "Archer 1",
-            "text": "So that they know it was a hunt.",
+            "text": "No. He's looking for a tanker.",
             "delay": 0.5
           },
           {
-            "speaker": "Archer 3",
-            "text": "I say we stop doing that.",
+            "speaker": "Archer 5",
+            "text": "So we just wait?",
             "delay": 0.5
           },
           {
             "speaker": "Archer 1",
-            "text": "You say that every time.",
+            "text": "We just wait.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
             "speaker": "Archer 1",
-            "text": "That's far enough. Loose."
+            "text": "All right. Now."
           }
         ]
       },
       {
         "id": "tracks",
         "conditions": {
-          "aliveMin": 4,
+          "aliveMin": 3,
           "support": false
         },
         "turns": [
           {
-            "speaker": "Archer 2",
-            "text": "He climbed here, then he thought better of it."
+            "speaker": "Archer 3",
+            "text": "How long are we going to sit here?"
           },
           {
-            "speaker": "Archer 5",
-            "text": "How can you tell?",
+            "speaker": "Archer 2",
+            "text": "Until she says.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 3",
+            "text": "You always say that.",
             "delay": 0.5
           },
           {
             "speaker": "Archer 2",
-            "text": "Smoke bends where a man changes his mind.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Archer 4",
-            "text": "Also, radar.",
+            "text": "And she always says when.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
-            "speaker": "Archer 2",
-            "text": "And he's changed it again!"
+            "speaker": "Archer 3",
+            "text": "Thank you!"
           }
         ]
       },
       {
         "id": "first_night",
         "conditions": {
-          "alive": 5,
-          "met": false,
+          "aliveMin": 4,
           "support": false
         },
         "turns": [
           {
-            "speaker": "Archer 3",
-            "text": "You're shaking, Wren."
+            "speaker": "Archer 1",
+            "text": "Five, how are you doing?"
           },
           {
             "speaker": "Archer 5",
-            "text": "It's cold.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Archer 3",
-            "text": "It is not cold in there.",
+            "text": "Good. I'm good.",
             "delay": 0.5
           },
           {
             "speaker": "Archer 1",
-            "text": "Leave her. I shook on every one of mine.",
+            "text": "Stay on Halvard's wing and do what he does.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Archer 4",
+            "text": "Don't do what I do.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
-            "speaker": "Archer 1",
-            "text": "Now, Wren. Breathe out."
-          }
-        ]
-      },
-      {
-        "id": "trophy",
-        "conditions": {
-          "met": true,
-          "support": false,
-          "grudge": false
-        },
-        "turns": [
-          {
-            "speaker": "Archer 3",
-            "text": "I cleared a place on the wall for this one."
-          },
-          {
-            "speaker": "Archer 2",
-            "text": "You cleared it last time, too.",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Archer 3",
-            "text": "So it's clean.",
-            "delay": 0.5
-          }
-        ],
-        "onCombatStarted": [
-          {
-            "speaker": "Archer 3",
-            "text": "Come here, you!"
+            "speaker": "Archer 4",
+            "text": "Five, stay close."
           }
         ]
       },
@@ -720,24 +663,19 @@
         },
         "turns": [
           {
-            "speaker": "Archer 5",
-            "text": "I hung their coat back up. I hope that's all right."
-          },
-          {
             "speaker": "Archer 2",
-            "text": "That's right, lass. That's where it goes.",
-            "delay": 0.5
+            "text": "Her locker's still full."
           },
           {
             "speaker": "Archer 1",
-            "text": "No head start tonight.",
+            "text": "I know. I'll call her mother when we're back.",
             "delay": 0.5
           }
         ],
         "onCombatStarted": [
           {
             "speaker": "Archer 1",
-            "text": "Run, then."
+            "text": "Archer, that's him. Weapons free."
           }
         ]
       }
@@ -751,22 +689,12 @@
         },
         "turns": [
           {
-            "speaker": "Archer 1",
-            "text": "Halvard, how many have you left?"
-          },
-          {
-            "speaker": "Archer 4",
-            "text": "Enough.",
-            "delay": 0.5
+            "speaker": "Archer 3",
+            "text": "He's good."
           },
           {
             "speaker": "Archer 1",
-            "text": "How many is enough?",
-            "delay": 0.5
-          },
-          {
-            "speaker": "Archer 4",
-            "text": "One.",
+            "text": "Yes, he is. Keep your speed up.",
             "delay": 0.5
           }
         ]
@@ -775,17 +703,16 @@
         "id": "thinning",
         "conditions": {
           "aliveMax": 3,
-          "leadLost": false,
           "support": false
         },
         "turns": [
           {
-            "speaker": "Archer 1",
-            "text": "Sound off, those who can."
+            "speaker": "Archer 2",
+            "text": "That's two we've lost."
           },
           {
             "speaker": "Archer 1",
-            "text": "...Again. Louder.",
+            "text": "I can count. Close it up.",
             "delay": 0.5
           }
         ]

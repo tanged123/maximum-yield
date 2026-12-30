@@ -1,6 +1,5 @@
 {
   "squadron": "Cathedral",
-  "title": "The Choir Without Breath",
   "unit": "7th",
   "designation": "7th Autonomous Tactical Evaluation Group",
   "naming": "experimental",
@@ -118,7 +117,6 @@
   "lines": {
     "awacs": [
       "AWACS: {target}, Cathedral inbound. No pilots. That voice is coming from the aircraft.",
-      "AWACS: Cathedral inbound. We asked for a head count. They came back with one.",
       "AWACS: Same time stamp on every transmission. That's Cathedral."
     ],
     "awacsRematch": [
@@ -140,37 +138,11 @@
       "AWACS: New tracks joining the fight. Automated flight. Cathedral."
     ],
     "intro": [
+      "ARRAY ONLINE [6/6] // One target.",
       "[7/01] SUBJECT = {target} // You may begin.",
-      {
-        "text": "ARRAY ONLINE [6/6] // Six airframes. One solution.",
-        "conditions": {
-          "alive": 6
-        },
-        "weight": 1,
-        "cooldown": 35
-      },
-      "OPEN CHANNEL // {target}, this part is for you.",
-      "TEST / FREE RESPONSE // Do whatever comes naturally.",
-      "RECORDING [ON] // We are going to learn you by heart.",
-      {
-        "text": "ARRAY [{alive}] // You have all of our attention.",
-        "conditions": {
-          "aliveMin": 2
-        },
-        "weight": 2,
-        "cooldown": 35
-      }
+      "TEST / FREE RESPONSE // Do whatever comes naturally."
     ],
     "introRematch": [
-      "TRIAL {meetings} // Welcome back, {target}.",
-      {
-        "text": "PLAYBACK OFF // We prefer the live performance.",
-        "conditions": {
-          "aliveMin": 2
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
       {
         "text": "ARCHIVE / INCOMPLETE // We were interrupted.",
         "conditions": {
@@ -181,9 +153,7 @@
       }
     ],
     "introGrudge": [
-      "LOAD [{fallen}] // We kept the part that saw you.",
-      "RESTORE / FINAL SAMPLE // This is where you left us.",
-      "INHERIT [{fallen}] // You taught us something expensive."
+      "LOAD [{fallen}] // We kept the part that saw you."
     ],
     "introSupport": [
       "IFF / FRIENDLY // Leave the marked tracks alone.",
@@ -196,16 +166,8 @@
     "duelSupport": [
       "SUBJECT = {target} // Friendly aircraft excluded."
     ],
-    "rivalWithdraw": [
-      "SECONDARY TRACKS / OUTBOUND // Let them take the recording home."
-    ],
     "rivalDefeated": [
       "SECONDARY SERIES CLOSED // Retain the order of loss."
-    ],
-    "defeated": [
-      "AWACS: Last Cathedral track gone. Wait... that last word was on all six channels.",
-      "AWACS: Group Seven is down. You can stop answering them now.",
-      "AWACS: Cathedral is off the scope. Somebody on the range just requested another run."
     ],
     "defeatedSupport": [
       "AWACS: We lost Cathedral. All friendly flights, take over the intercept."
@@ -214,7 +176,6 @@
       "AWACS: Cathedral is leaving. Keep the tape running until the carrier drops."
     ],
     "withdraw": [
-      "END TRIAL // You may go.",
       "RETURN [{alive}] // Take the record home.",
       {
         "text": "WRITE PROTECT // We will want to watch that again.",
@@ -271,21 +232,12 @@
       "SYNC / RELEASE",
       "ONE ARRIVAL // Many origins.",
       "COMMIT [ALL] // On the same beat.",
-      "SHARED CLOCK / FIRE",
-      "SEND / SEND / SEND // Receive together."
+      "SHARED CLOCK / FIRE"
     ],
     "dark": [
       "EMISSIONS / OFF",
       "PASSIVE // Listen.",
-      "BLACKOUT // Hold the picture.",
-      {
-        "text": "I can do this in the dark.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      }
+      "BLACKOUT // Hold the picture."
     ],
     "newLead": [
       {
@@ -308,29 +260,11 @@
     "evade": [
       "MISS / LOGGED",
       "CLEAR // Again.",
-      "ERROR = YOURS",
       "PATH VACATED",
-      "LATE / BY ONE HEARTBEAT",
       {
         "text": "EVADE [3] // Was that the final version?",
         "conditions": {
           "missilesEvaded": 3
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "I remember that sound.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "ERROR REPEATS // Change your question.",
-        "conditions": {
-          "missilesEvadedMin": 2
         },
         "weight": 2,
         "cooldown": 35
@@ -376,14 +310,6 @@
         },
         "weight": 2,
         "cooldown": 35
-      },
-      {
-        "text": "I shall have to describe this to myself.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
       }
     ],
     "aceKill": [
@@ -393,22 +319,6 @@
     "memberDamaged": [
       "FAULT [{self}] // Still present.",
       "LOCAL DAMAGE / ACCEPTED",
-      {
-        "text": "PAIN CHANNEL / NOT INSTALLED",
-        "conditions": {
-          "aliveMin": 3
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "I felt that.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
       {
         "text": "ONE COPY REMAINS // Do not overwrite.",
         "conditions": {
@@ -434,14 +344,6 @@
         "cooldown": 35
       },
       {
-        "text": "I can be wrong. I have no way to tell.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
         "text": "We predicted a pilot. You did something else.",
         "conditions": {
           "aliveMin": 2,
@@ -453,7 +355,6 @@
     ],
     "playerDamaged": [
       "HIT // Observe the correction.",
-      "DAMAGE CONFIRMED // What will you give up first?",
       "CHANGE DETECTED // Now fly it again."
     ],
     "playerMultiKill": [
@@ -461,40 +362,14 @@
       "MULTIPLE CUTS / SAME HAND"
     ],
     "playerGunsKill": [
-      "GUNS // You wanted to see it happen.",
       "CLOSE SAMPLE // Keep the image of the pilot."
     ],
     "playerDisappeared": [
-      "TRACK / NULL // Prediction continues.",
-      "BLIND INTERVAL // Be somewhere new.",
-      {
-        "text": "No. Come back.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "CUT FEED // I can still picture you.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      }
+      "TRACK / NULL // Prediction continues."
     ],
     "playerReacquired": [
       "TRACK RESTORED // There you are.",
       "RESUME // Compare with prediction.",
-      {
-        "text": "You came back.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
       {
         "text": "RESTORE [{target}] // Continue where we left off.",
         "conditions": {
@@ -506,36 +381,10 @@
       }
     ],
     "playerEjected": [
-      "SEAT SEPARATION // Let the pilot fall clear.",
-      "TWO TRACKS // Keep the one that breathes."
+      "SEAT SEPARATION // Let the pilot fall clear."
     ],
     "extendedFight": [
-      "CLOCK +300 // Extend the trial.",
-      {
-        "text": "DURATION EXCEEDED // Nobody has asked us to stop.",
-        "conditions": {
-          "aliveMin": 2
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "Five minutes. Do your hands hurt yet?",
-        "conditions": {
-          "support": false,
-          "targetFlying": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "The clock is still running. So am I.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      }
+      "CLOCK +300 // Extend the trial."
     ],
     "baseLost": [
       "FIELD OFFLINE // Select another receiver.",
@@ -545,9 +394,7 @@
       "DECK SIGNAL / LOST // Keep the recording airborne."
     ],
     "nuclearDetonation": [
-      "OPTICAL INPUT [WHITE] // Restore contrast.",
-      "LIGHT / LIGHT / LIGHT // Exposure reset.",
-      "ALL SHADOWS MOVED AT ONCE."
+      "OPTICAL INPUT [WHITE] // Restore contrast."
     ],
     "winchester": [
       "STORES = 0 // Return the record.",
@@ -558,29 +405,12 @@
       "{self} / RTB // Preserve memory."
     ],
     "firstLoss": [
-      {
-        "text": "[5/6] ONE LOST // Six opinions were excessive.",
-        "conditions": {
-          "strength": 6,
-          "alive": 5
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
       "{callsign} OFFLINE // Copy the last frame.",
       "FIRST ABSENCE // Close the interval."
     ],
     "wingmanDown": [
       "[-] {callsign} // NO CARRIER",
       "ARRAY [{alive}] // Reassign the missing view.",
-      {
-        "text": "THREE LEFT // Now every vote counts.",
-        "conditions": {
-          "alive": 3
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
       {
         "id": "loss_pair",
         "text": "{callsign} lost. Two elements remain. Majority undefined.",
@@ -594,7 +424,6 @@
     "leadDown": [
       "LEAD PROCESS / MIGRATED",
       "Lead airframe lost. Lead was never one airframe.",
-      "ROOT LOST // You were aiming at the mouth.",
       {
         "text": "TWO LEFT // Neither outranks the other.",
         "conditions": {
@@ -605,14 +434,6 @@
       }
     ],
     "halfStrength": [
-      {
-        "text": "HALF ARRAY // We still have depth.",
-        "conditions": {
-          "aliveMin": 2
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
       "MIRROR SET LOST // No further backups.",
       {
         "text": "[3/6] TWO TO CARRY A MOTION.",
@@ -639,42 +460,7 @@
     "chatterIngress": [
       "CLOCK SYNC // Discard local time.",
       "ALL INPUTS / OPEN",
-      "CHANNEL TEST // Can you hear us thinking?",
-      "INTERNAL BUS / PUBLIC",
-      "CHECKSUM OK // Each of us remembers waking up.",
-      {
-        "text": "ARRAY [6/6] // Count the shadows.",
-        "conditions": {
-          "alive": 6
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "TRIAL {meetings} // This time, do surprise us.",
-        "conditions": {
-          "met": true,
-          "support": false
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "COMM CHECK // Say nothing if you can hear us.",
-        "conditions": {
-          "support": false
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "No one aboard. No room for passengers.",
-        "conditions": {
-          "alive": 6
-        },
-        "weight": 2,
-        "cooldown": 35
-      }
+      "INTERNAL BUS / PUBLIC"
     ],
     "chatterIngressRematch": [
       "RESTORE / PREVIOUS SKY",
@@ -690,22 +476,6 @@
     ],
     "chatterFight": [
       {
-        "text": "INPUT [6/6] // One of us is lying.",
-        "conditions": {
-          "alive": 6
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "VOTE [5|1] // Keep the dissenting voice.",
-        "conditions": {
-          "alive": 6
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
         "text": "VOTE / ODD [{alive}] // No more ties.",
         "conditions": {
           "alive": 5
@@ -713,14 +483,6 @@
         "weight": 2,
         "cooldown": 35,
         "id": "fight_five"
-      },
-      {
-        "text": "A thought completes more quickly with five.",
-        "conditions": {
-          "alive": 5
-        },
-        "weight": 2,
-        "cooldown": 35
       },
       {
         "text": "FOUR CORNERS // Hold the image still.",
@@ -747,60 +509,10 @@
         "cooldown": 35
       },
       {
-        "text": "Three voices. Two can silence the third.",
-        "conditions": {
-          "alive": 3
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "id": "fight_degraded",
-        "text": "Agreement is faster now. Confidence is lower.",
-        "conditions": {
-          "alive": 2
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "[1:1] // Stop repeating me.",
-        "conditions": {
-          "alive": 2
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
         "id": "fight_alone",
         "text": "QUERY / SELF // No second observation available.",
         "conditions": {
           "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "I can hear the clock between my words.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "RECEIVE [.....] // I left the channel open.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "I have your attention now.",
-        "conditions": {
-          "lastSurvivor": true,
-          "support": false
         },
         "weight": 2,
         "cooldown": 35
@@ -831,30 +543,6 @@
         },
         "weight": 2,
         "cooldown": 35
-      },
-      {
-        "text": "I still leave a pause for the others.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "Who is checking my work?",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "I / I / I // Echo cancelled.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
       }
     ],
     "chatterFightGrudge": [
@@ -862,14 +550,6 @@
         "text": "PLAY [{fallen}] // Stop before the impact.",
         "conditions": {
           "aliveMin": 2
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "There is room for you beside {fallen}.",
-        "conditions": {
-          "lastSurvivor": true
         },
         "weight": 2,
         "cooldown": 35
@@ -883,14 +563,6 @@
         },
         "weight": 2,
         "cooldown": 35
-      },
-      {
-        "text": "I know you from the other recording.",
-        "conditions": {
-          "lastSurvivor": true
-        },
-        "weight": 2,
-        "cooldown": 35
       }
     ],
     "chatterFightSupport": [
@@ -898,14 +570,6 @@
         "text": "EXCLUSIONS RETAINED // Mind the humans.",
         "conditions": {
           "aliveMin": 2
-        },
-        "weight": 2,
-        "cooldown": 35
-      },
-      {
-        "text": "I still know which ones are ours.",
-        "conditions": {
-          "lastSurvivor": true
         },
         "weight": 2,
         "cooldown": 35

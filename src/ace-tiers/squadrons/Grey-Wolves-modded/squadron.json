@@ -15,7 +15,7 @@
   "naming": "unit",
   "emblem": "north-star.png, three-voices.png, winter-watch.png, courier.png",
   "introShots": "headon, escort, peeloff",
-  "formation": "vic, echelonleft",
+  "formation": "vic",
   "altitude": "medium, high",
   "mission": "hunt",
   "wingmen": "free",
@@ -135,7 +135,6 @@
   ],
   "lines": {
     "awacs": [
-      "AWACS: {target}, watch the gap between those contacts. The Grey Wolves leave it there for you.",
       "AWACS: Grey Wolves inbound. If you see Halden, look for the one you haven't seen yet."
     ],
     "awacsRematch": [
@@ -151,21 +150,10 @@
     "alliedSupport": [
       "North Control: Grey Wolves, our people are getting chewed up by {target}. Get in there."
     ],
-    "intro": [
-      "Wolves, same rule as home. Nobody crosses the ridge alone.",
-      "All right, {target}. Let's see who gets the last word on the way home."
-    ],
-    "introRematch": [
-      "Meeting number {meetings}. One of us ought to be getting good at this."
-    ],
-    "introGrudge": [
-      "I took {fallen} off the board this morning. I left you on it."
-    ],
     "introSupport": [
       "Friendly flight, keep going. We'll take {target} off your hands."
     ],
     "break": [
-      "Wolves, open the gate.",
       "Spread out. Leave the middle clear."
     ],
     "snap": [
@@ -173,33 +161,24 @@
       "Had a sliver. Took it."
     ],
     "parthian": [
-      "Still had the angle.",
-      "Caught you looking back."
+      "Still had the angle."
     ],
     "evade": [
       "Clear. Anybody see the shooter?",
-      "That one took some paint.",
       "Clean. Back in."
     ],
     "overshoot": [
-      "Through you go.",
       "Too eager. Rolling in behind."
     ],
     "cover": [
       "Bring them past me. I'll meet you halfway.",
       "Keep coming. I see your tail."
     ],
-    "pincer": [
-      "I'll take the far side. Shut the gate behind me."
-    ],
     "intercept": [
       "Clipped it. Keep moving."
     ],
     "dark": [
       "Lights out. Count the seconds."
-    ],
-    "salvo": [
-      "Let them hear one warning. Send the lot."
     ],
     "split": [
       "{callsign}, peeling off. Keep a place for me."
@@ -210,21 +189,11 @@
     "rejoin": [
       "Coming back in. Mind your wing."
     ],
-    "winchester": [
-      "{callsign}, empty. I'll get the stove going."
-    ],
-    "bingo": [
-      "{callsign}, just enough to get back over the ridge."
-    ],
     "splash": [
-      "Got one. Count the rest.",
-      "One down. Check your mirrors."
+      "Got one. Count the rest."
     ],
     "aceKill": [
       "That's one of {rival}. They're still dangerous."
-    ],
-    "duel": [
-      "{rival}. Well, somebody got tired of waiting."
     ],
     "duelSupport": [
       "{rival}, this is Wolf flight. Those are our people down there."
@@ -243,23 +212,11 @@
     "defeatedSupport": [
       "AWACS: We've lost the Wolves. They're through to us again."
     ],
-    "withdraw": [
-      "Wolves, home. We'll count noses over the ridge.",
-      "Let it go. I want to see landing lights ahead of me."
-    ],
     "chatterIngress": [
-      "Who left the kettle on this time?",
       "You can see the old road from up here.",
       "Same bet as yesterday. Last one down washes up.",
       "Funny how far south you can go and still hear North Control.",
-      "{callsign}, radio check. This is {pilot}.",
-      "Same old {country} weather. Clears up just as we leave."
-    ],
-    "chatterIngressRematch": [
-      "I kept the tape from last time. Didn't get much sleep."
-    ],
-    "chatterIngressGrudge": [
-      "They painted over the name on the locker. You can still read it. {fallen}."
+      "{callsign}, radio check. This is {pilot}."
     ],
     "chatterFight": [
       "Easy on the radio. I need to hear the warning tone.",
@@ -286,9 +243,6 @@
     "introCas": [
       "Wolves, the people down there called twice. Let's get them some room."
     ],
-    "introStrike": [
-      "One pass on {objective}, then we count noses."
-    ],
     "breakGround": [
       "Hunters out front. Keep the road home open."
     ],
@@ -303,9 +257,6 @@
     ],
     "magnum": [
       "Magnum. Eyes on the next one."
-    ],
-    "escort": [
-      "Leave the strikers alone. Come play with me."
     ],
     "groundKill": [
       "That's one less for the ground crews to worry about."
@@ -340,14 +291,15 @@
     "vitalDown": [
       "We lost the heavy. Everybody get clear."
     ],
-    "chatterIngressSupport": [
-      "They used to call us {title}. Today we answer to whoever needs us."
-    ],
     "alliedRematch": [
       "North Control: The {factionLong} has assigned this one to {squadron}."
     ],
     "alliedGrudge": [
       "North Control: The {foeLong} has seen you before. Mind your way home."
+    ],
+    "intro": [
+      "Wolves, one contact. Anya, left side. Mika, stay with me.",
+      "There they are. Close up and wait for my call."
     ]
   },
   "conversations": {

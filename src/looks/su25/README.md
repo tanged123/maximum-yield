@@ -1,7 +1,7 @@
 # Su-25 Frogfoot
 
-A new skin, a rounder hull, a landing gear that folds properly and an aircraft that breaks apart where it is hit, for the Su-25
-Frogfoot. The mod's own files stay as their
+A new skin, a rounder hull, a landing gear that folds properly, an aircraft that breaks apart where it is hit and a whole cockpit, for
+the Su-25 Frogfoot. The mod's own files stay as their
 author made them.
 
 - **Skin**: panel lines, rivets, wear and gloss in relief at 4096 x 4096, with the mod's own camouflage, number and stars redrawn
@@ -14,6 +14,9 @@ author made them.
   with the game's own parts, along torn edges, with bulkheads and broken beams inside. In the mod only flaps, rudders and
   small fittings did; a shot-off wing stayed in place. How much the aircraft takes, and how it flies damaged, is the game's and the
   mod's as before.
+- **Cockpit**: from the pilot's seat the mod has no floor and no side walls, so you look at the ground through it. Now they are there,
+  with switch panels on the consoles, pedals, cables along the walls, a stick and throttles that move with yours, and worn paint. The
+  mod's instruments, seat and sight stay. The switches are only for the eye.
 
 The layout of the skin sheet is the mod's, so every livery made for the Su-25 fits, and shows with our relief and gloss.
 
@@ -42,6 +45,13 @@ insides are switched off until a part next to them comes off. The landing gear g
 `BepInEx/LogOutput.log` says `Su-25 shapes`, `Su-25 landing gear`, `Su-25 breakup` and `Su-25 skin` for the first Su-25. If a
 new version of the mod or the game doesn't fit, a warning says which part stopped, and the mod's own look stays.
 
+The game hides the outside of an aircraft while someone looks from its seat, and the mod lists its cockpit's tub as outside. `Cabin.cs`
+adds a second one to what is seen from inside, and hides the mod's bare panel and frames, which ours contains. The game already
+turns a stick and a throttle here that have no shape in this mod. Ours hang on them, moved to where they belong, and the throttles go
+further than the 3 degrees they had. This takes about 8 MB of graphics memory.
+
+`BepInEx/LogOutput.log` then says `Su-25 cockpit: 4 shapes in place of 4`.
+
 ## Make the files again
 
 The shapes and pictures come from the mod's own model, so they are not in this repository. The scripts in `model/` need Python with `numpy`, `scipy`, `numba`, `scikit-image`, `Pillow`,
@@ -57,11 +67,13 @@ python3 gearpaint.py                   # and its paint
 python3 hit.py                         # prints whatever touches: nothing while the gear folds, nor on the ground until 17 cm
 python3 export.py <data folder>/su25   # or some of them: add shapes,gear
 python3 cut.py <data folder>/su25      # the hull in pieces, and the picture of torn metal; needs only extract.py before it
+python3 cabin_bake.py <data folder>/su25   # the cockpit; needs only extract.py before it
 ```
 
 `render.py 0 q,nose,gearL look` draws the aircraft from a few sides to judge it without the game. Like the game it
 shows a face only from its lit side, and `SHADE=1` takes the sun away; judge every new look in both. `newgear.py` holds the landing
-gear's movement, `GearPose.cs` the same for the game: change both.
+gear's movement, `GearPose.cs` the same for the game: change both. `cabin.py` holds the cockpit's equipment, `cabin_paint.py` its switch
+panels; the places where stick and throttles turn are in `Cabin.cs` too, and `cabin_bake.py` prints them.
 
 ## Credit and licence
 

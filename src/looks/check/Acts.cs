@@ -287,6 +287,22 @@ internal static class Acts
             }
             foreach (string name in Sides(FrogfootDoors)) Stage.Show(Stage.Node(name, old), Stage.Shape(name, 9), plain);
             Stage.Show(Stage.Node("LeverUpLeft", root), Stage.Shape("lever", 9), plain);
+            // The mod's cockpit, below the game's part, and the game's own levers without a shape. A strange version lacks its panel.
+            var inside = new List<Renderer> { null };
+            if (parts.ContainsKey("cockpit"))
+            {
+                Node cockpit = Engine.Of(parts["cockpit"]), cabin = Stage.Node("Su25Cockpit", cockpit, new Vector3(0f, -1.75f, 0f)), body = Stage.Node("Cockpit_root", cabin), levers = Stage.Node("cockpit_int", cockpit);
+                foreach (string name in new[] { "Panel", "Hub", "Seat" }.Skip(strange == 2 ? 1 : 0)) inside.Add(Stage.Show(Stage.Node(name, body), Stage.Shape("in " + name, 9), paint("Su25CockpitPanel")).Transform.GetComponent<Renderer>());
+                foreach (string name in new[] { "FrontArchInner_Interior", "CanopyArchInner_Interior" }) inside.Add(Stage.Show(Stage.Node(name, cabin), Stage.Shape(name, 9), plain).Transform.GetComponent<Renderer>());
+                Stage.Node("joystick", levers, new Vector3(0f, .5f, .2f));
+                Stage.Node("throttle", Stage.Node("throttleZero", levers));
+                var moves = Engine.Add<Cockpit>(cockpit);
+                FieldInfo throttles = AccessTools.Field(typeof(Cockpit), "throttles");
+                Array one_ = Array.CreateInstance(throttles.FieldType.GetElementType(), 1);
+                one_.SetValue(Activator.CreateInstance(throttles.FieldType.GetElementType(), true), 0);
+                throttles.SetValue(moves, one_);
+            }
+            AccessTools.Field(typeof(Aircraft), "cockpitRenderers").SetValue(plane, inside.ToArray());
             Stage.Show(Stage.Node("PanelInterior", root), Stage.Shape("panel", 9), plain);
             Stage.Show(Stage.Node("RudderUp", Engine.Of(parts["tail"])), Stage.Shape("rudder", 9), plain);
             AccessTools.Field(typeof(Aircraft), "exteriorRenderers").SetValue(plane, seen.ToArray());

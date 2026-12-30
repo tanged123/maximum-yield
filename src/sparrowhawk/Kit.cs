@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using MaximumYield.Shared;
+using MaximumYield.Shared.Deck;
 using UnityEngine;
 
 namespace Sparrowhawk;
@@ -17,6 +18,9 @@ internal sealed class Kit
     /// <summary>The disc of a spinning rotor and its sound. Both are the game's own, from the VL-49 Tarantula.</summary>
     internal RotorLooks Rotor { get; }
 
+    /// <summary>What the crew sees from inside.</summary>
+    internal DeckKit Cockpit { get; }
+
     private readonly Material skin, metal, unlit;
 
     internal Kit(string folder, Aircraft vagrant, Aircraft tarantula)
@@ -29,6 +33,7 @@ internal sealed class Kit
         skin = Paint.Make(folder, "", unlit);
         metal = Paint.Make(folder, "metal-", unlit);
         Rotor = new RotorLooks(tarantula);
+        Cockpit = new DeckKit(folder, "RH-68");
     }
 
     /// <summary>The formation strips wear the game's own skin while they are off. The game swaps in the glowing one.</summary>

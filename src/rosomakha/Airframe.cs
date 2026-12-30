@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using MaximumYield.Shared.Deck;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -28,8 +29,11 @@ internal sealed class Airframe
     /// </summary>
     private static readonly Vector3 Origin = new Vector3(0f, 0f, -2.1f);
 
-    /// <summary>From the FS-20's cockpit to the left seat here, and from there to the right seat.</summary>
-    private static readonly Vector3 CrewShift = new Vector3(-.4f, .08f, 1.45f), SecondSeat = new Vector3(.8f, 0f, 0f);
+    /// <summary>From the left seat to the right one.</summary>
+    private static readonly Vector3 SecondSeat = new Vector3(.8f, 0f, 0f);
+
+    /// <summary>The frame between the seats that the author made for the missile warning, from the aircraft's middle, and how much the FS-20's lamps shrink to fit.</summary>
+    private static readonly Vector3 WarningsAt = new Vector3(0f, .597f, 6.592f), WarningsSize = new Vector3(.32f, .55f, 1f);
 
     /// <summary>Where the push of the engines leaves when they point back, the fans' middle, and the jets for rolling, on the right side.</summary>
     private static readonly Vector3 PushPlace = new Vector3(0f, -.35f, -5.72f), FanPlace = new Vector3(0f, -.75f, 5.04f), RollPlace = new Vector3(9.4f, -.01f, 1.64f);
@@ -105,11 +109,10 @@ internal sealed class Airframe
         foreach (Model.Mover door in kit.Model.Movers.Values.Where(mover => mover.Name.StartsWith("gear", StringComparison.Ordinal))) hinges[door.Name].localRotation = Quaternion.AngleAxis(door.Angle, Vector3.forward);
         foreach (AeroPart part in parts.Values)
             if (Damage(part) != null) Damage(part).renderers = Of(piece => piece.Sheet == Model.Sheet.Skin && Part(piece.Part) == part).ToList();
-        // From the inside the crew looks out of the FS-20's cockpit, which the nose and the closed canopy would cover.
-        Renderer inside = Of(piece => piece.Holder == "inside").Single();
-        inside.enabled = Inside(aircraft)[0].enabled;
-        Inside(aircraft) = Inside(aircraft).Append(inside).ToArray();
-        Outside(aircraft) = Of(piece => piece.Part is "nose" or "cockpit" or "liftFan" && piece.Holder != "inside").Concat(second).ToArray();
+        // The canopy's frame and glass, as the crew sees them, open with it.
+        foreach (Renderer lid in Inside(aircraft).Where(renderer => renderer.name is "own_cockpit_lid" or "own_cockpit_canopy")) lid.transform.SetParent(hinges["canopy"], true);
+        // From the inside, the cockpit covers these.
+        Outside(aircraft) = Of(piece => piece.Part is "nose" or "cockpit" or "liftFan").Concat(second).ToArray();
         Detail detail = root.gameObject.AddComponent<Detail>();
         detail.Set(shown.Select(piece => piece.Renderer.GetComponent<MeshFilter>()).ToArray(), shown.SelectMany(piece => piece.Meshes).ToArray());
 
@@ -229,15 +232,18 @@ internal sealed class Airframe
 
     private static int Depth(Transform thing) => thing.parent == null ? 0 : 1 + Depth(thing.parent);
 
-    /// <summary>The FS-20's pilot and cockpit move to the left seat. The right one gets a copy of the figure, which is only seen from outside.</summary>
+    /// <summary>The FS-20's pilot moves to the left seat of the KR-37's own cockpit. The right one gets a copy of the figure.</summary>
     private Renderer[] MoveCrew()
     {
         Transform cockpit = Part("cockpit").transform, pilot = Child(cockpit, "pilot");
-        foreach (Transform thing in new[] { pilot, Child(cockpit, "cockpit_int"), Child(cockpit, "canopyHinge") }) thing.position = root.TransformPoint(before[thing] + CrewShift);
+        DeckFitter.Seat(aircraft, kit.Cockpit, new[] { pilot, Child(cockpit, "cockpit_int"), Child(cockpit, "canopyHinge") });
+        Vector3 moved = root.InverseTransformPoint(pilot.position) - before[pilot];
+        DeckFitter.Fit(aircraft, cockpit, kit.Cockpit);
+        DeckFitter.MoveWarnings(root, cockpit, Find(cockpit, "warningLights"), Find(cockpit, "warningLightsTerrain"), WarningsAt, WarningsSize);
         // The headrests would stand 8 cm out of the canopy. The second seat is a copy of this one.
         Child(pilot, "EjectionSeat").localScale = new Vector3(1f, .89f, 1f);
         Transform ladder = Find(root, "ladder");
-        ladder.position = root.TransformPoint(before[ladder] + new Vector3(-.5f, 0f, CrewShift.z));
+        ladder.position = root.TransformPoint(before[ladder] + new Vector3(-.5f, 0f, moved.z));
 
         Transform seat = Mark("second", cockpit, root.InverseTransformPoint(pilot.position) - Origin + SecondSeat, Quaternion.identity);
         seat.rotation = pilot.rotation;
@@ -247,7 +253,9 @@ internal sealed class Airframe
             copy.name = "KR37_second_" + name;
             foreach (Collider shape in copy.GetComponentsInChildren<Collider>(true)) UnityEngine.Object.DestroyImmediate(shape);
         }
-        return seat.GetComponentsInChildren<Renderer>(true);
+        Renderer[] second = seat.GetComponentsInChildren<Renderer>(true);
+        DeckFitter.ShowNeighbour(aircraft, cockpit, seat);
+        return second;
     }
 
     private void MakeHinges()

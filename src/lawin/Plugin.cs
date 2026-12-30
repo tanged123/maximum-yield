@@ -11,13 +11,13 @@ namespace Lawin;
 
 /// <summary>
 /// Adds the FS-9B Lawin, a light strike jet with two seats. It copies the game's T/A-30 Compass in memory each time the
-/// game starts, for its controls, first-person cockpit and engines, gives the copy its own size and weight, and dresses it in
+/// game starts, for its controls and engines, gives the copy its own size and weight, and dresses it in
 /// a model of our own after the one in Boscali Summer. No file of the game or of another mod is changed.
 ///
 /// If a game update changes the T/A-30, or a file of the model is missing, building fails with a line in the log and only this
 /// aircraft is missing.
 /// </summary>
-[BepInPlugin(Guid, "FS-9B Lawin", "1.0.1")]
+[BepInPlugin(Guid, "FS-9B Lawin", "1.1.0")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {

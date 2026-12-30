@@ -28,6 +28,7 @@ def build(path):
     deck.picture('cabin-glow', cockpit.picture('_EmissionMap'), 512)
     deck.picture('labels', model.materials['RH68_Displays_Emit'].picture('_EmissionMap'), 2048)
     deck.finish('labels', glow='labels', tint=(.004, .005, .006, 1), light=(1.1, 1.1, 1.1), smooth=.6)
+    deck.finish('blank', tint=(.004, .005, .006, 1), smooth=.6)
     # Four plain colours.
     deck.picture('lamps', model.materials['RH68_Lights_Emit'].picture('_EmissionMap'), 64)
     deck.finish('lamps', glow='lamps', tint=(.01, .01, .01, 1), light=(.8, .8, .8))
@@ -52,7 +53,8 @@ def build(path):
 
     for name, pages in (('Tacscreen', ((MAP, 'without camera'), (CAMERA, 'with camera'))), ('CenterSysDisplay', ((ENGINES, 'always'),)),
                         ('XVS_SidePanel_L', ((WEAPONS, 'always'),)), ('XVS_SidePanel_R', ((FLIGHT, 'always'),))):
-        put(name, 'labels')
+        # The author's picture for the first one was the game's own.
+        put(name, 'blank' if name == 'Tacscreen' else 'labels')
         glass = corners(model.parts[name].v + SHIFT)
         for part, page in pages:
             deck.screen(fitted(glass, part), part, page)

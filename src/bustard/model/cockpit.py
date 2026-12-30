@@ -20,9 +20,9 @@ RIGHT, UP = np.array([1., 0, 0]), np.array([0, .9903, .1392])
 
 # What stands around the author's needles.
 FLIGHT = {'Needle_ASI_{s}': (.036, dict(drive='speed', title='KM/H x100', values=(0, 6), high=600 * KNOTS, step=1)),
-          'Ball_{s}': (.038, dict(drive='roll')), 'Card_{s}': (.038, dict(drive='heading')),
-          'Needle_ALT_{s}': (.033, dict(drive='height', title='KM', values=(0, 10), high=10000 * FEET)),
-          'Needle_VSI_{s}': (.033, dict(drive='climb', title='M/S', values=(-20, 20), low=-1200 * FEET, high=1200 * FEET, step=10))}
+          'Ball_{s}': (.031, dict(drive='roll')), 'Card_{s}': (.038, dict(drive='heading')),
+          'Needle_ALT_{s}': (.029, dict(drive='height', title='KM', values=(0, 10), high=10000 * FEET)),
+          'Needle_VSI_{s}': (.029, dict(drive='climb', title='M/S', values=(-20, 20), low=-1200 * FEET, high=1200 * FEET, step=10))}
 ENGINES = {'Needle_TQ_1': (.027, dict(drive='load', title='G', values=(0, 4), step=1)),
            'Needle_TQ_2': (.027, dict(drive='clock', values=(0, 12), low=0, high=12, step=3, start=0, sweep=360, endless=True)),
            'Needle_NP_1': (.027, dict(drive='left engine', title='RPM 1', values=(0, 100), high=1, step=50)),

@@ -21,6 +21,36 @@ internal sealed class Model
         internal ushort[] Triangles;
 
         internal int Count => Corners.Length / Numbers;
+
+        internal static Shape Read(BinaryReader reader)
+        {
+            int corners = Model.Count(reader, 65536), triangles = Model.Count(reader, 1000000);
+            return new Shape { Corners = Floats(reader, corners * Numbers), Triangles = Shorts(reader, triangles) };
+        }
+
+        /// <summary>The triangles that lie wholly ahead of a point, or null if there are none.</summary>
+        internal Shape Ahead(float z)
+        {
+            var places = new Dictionary<ushort, ushort>();
+            var corners = new List<float>();
+            var triangles = new List<ushort>();
+            for (int i = 0; i + 2 < Triangles.Length; i += 3)
+            {
+                if (Z(i) < z || Z(i + 1) < z || Z(i + 2) < z) continue;
+                for (int k = i; k < i + 3; k++)
+                {
+                    if (!places.TryGetValue(Triangles[k], out ushort place))
+                    {
+                        places.Add(Triangles[k], place = (ushort)places.Count);
+                        for (int n = 0; n < Numbers; n++) corners.Add(Corners[Triangles[k] * Numbers + n]);
+                    }
+                    triangles.Add(place);
+                }
+            }
+            return triangles.Count == 0 ? null : new Shape { Corners = corners.ToArray(), Triangles = triangles.ToArray() };
+
+            float Z(int corner) => Corners[Triangles[corner] * Numbers + 2];
+        }
     }
 
     internal sealed class Piece
@@ -72,11 +102,7 @@ internal sealed class Model
         for (int i = Count(reader, 1000); i > 0; i--)
         {
             var piece = new Piece { Part = reader.ReadString(), Holder = reader.ReadString(), Light = reader.ReadByte() == 1, Shapes = new Shape[Levels] };
-            for (int level = 0; level < Levels; level++)
-            {
-                int corners = Count(reader, 65536), triangles = Count(reader, 1000000);
-                piece.Shapes[level] = new Shape { Corners = Floats(reader, corners * Shape.Numbers), Triangles = Shorts(reader, triangles) };
-            }
+            for (int level = 0; level < Levels; level++) piece.Shapes[level] = Shape.Read(reader);
             model.Pieces.Add(piece);
         }
         for (int i = Count(reader, 100); i > 0; i--)
@@ -100,7 +126,7 @@ internal sealed class Model
         return model;
     }
 
-    private static int Count(BinaryReader reader, int most)
+    internal static int Count(BinaryReader reader, int most)
     {
         int count = reader.ReadInt32();
         return count >= 0 && count <= most ? count : throw new InvalidDataException($"{count} is not a sensible number");

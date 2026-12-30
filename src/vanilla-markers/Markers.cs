@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace VanillaMarkers;
 
@@ -15,6 +16,9 @@ internal static class Markers
     internal static Func<Sprite, string> NameOf = sprite => sprite.name;
     internal static Func<UnitDefinition, bool> IsSubmarine = unit => unit.unitPrefab != null && unit.unitPrefab.GetComponent("SubController") != null;
     internal static Func<UnitDefinition, bool> HasAirbase = unit => unit.unitPrefab != null && unit.unitPrefab.GetComponentInChildren<Airbase>(true) != null;
+
+    /// <summary>What the map shows for a unit whose list picture is ours: the picture that it had, or the game's.</summary>
+    private static readonly Dictionary<UnitDefinition, Sprite> onMap = new Dictionary<UnitDefinition, Sprite>();
 
     internal static bool Ready => known.Count > 0;
 
@@ -59,30 +63,47 @@ internal static class Markers
             if (swapped) unit.iconSize = MarkerRules.Size(kind);
             changed |= swapped;
         }
-        if (map && IsForeign(unit.mapIcon) && !MarkerRules.HasOwnMapPicture(kind) && Replace(ref unit.mapIcon, MarkerRules.Map(kind)))
-        {
-            unit.mapIconSize = MarkerRules.Size(kind);
-            changed = true;
-        }
+        if (map && IsForeign(unit.mapIcon)) changed |= ReplaceMap(unit, kind);
         return changed;
     }
 
-    /// <summary>Gives a vehicle or ship its symbol, and an aircraft its own outline in the shared form.</summary>
+    private static bool ReplaceMap(UnitDefinition unit, UnitKind kind)
+    {
+        if (MarkerRules.HasOwnMapPicture(kind) || !Replace(ref unit.mapIcon, MarkerRules.Map(kind))) return false;
+        unit.mapIconSize = MarkerRules.Size(kind);
+        return true;
+    }
+
+    /// <summary>Whether the map shows another picture than the lists. Null is a rectangle, as the game draws it.</summary>
+    internal static bool TryMap(UnitDefinition unit, out Sprite picture)
+    {
+        picture = null;
+        return unit != null && MapPictures.IsOurs(unit.mapIcon) && onMap.TryGetValue(unit, out picture);
+    }
+
+    internal static void ShowOnMap(Image mark, Unit unit)
+    {
+        if (mark != null && unit is not null && TryMap(unit.definition, out Sprite picture)) mark.sprite = picture;
+    }
+
+    /// <summary>Remembers the game's picture for the map, and gives a vehicle or ship its symbol, and an aircraft its outline, for the lists.</summary>
     private static bool Draw(UnitDefinition unit, UnitKind kind)
     {
         if (!MapPictures.Ready) return false;
         if (kind == UnitKind.Aircraft)
         {
             if (unit.mapIcon == null) return false;
-            MapPictures.Outline outline = MapPictures.OutlineOf(unit.mapIcon);
-            if (outline.Sprite == unit.mapIcon) return false;
-            unit.mapIcon = outline.Sprite;
-            unit.mapIconSize *= outline.Scale;
+            Sprite outline = MapPictures.OutlineOf(unit.mapIcon);
+            if (outline == unit.mapIcon) return false;
+            onMap[unit] = unit.mapIcon;
+            unit.mapIcon = outline;
             return true;
         }
         string name = MapSymbols.For(kind, unit.jsonKey, unit.code, unit.roleIdentity.antiAir, unit.roleIdentity.antiSurface, unit.typeIdentity.radar, unit.unitName);
         Sprite symbol = name == null ? null : MapPictures.Symbol(name);
         if (symbol == null) return false;
+        if (IsForeign(unit.mapIcon)) ReplaceMap(unit, kind);
+        onMap[unit] = unit.mapIcon;
         unit.mapIcon = symbol;
         return true;
     }

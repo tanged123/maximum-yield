@@ -234,6 +234,8 @@ internal sealed class Airframe
     {
         Transform cockpit = Part("cockpit").transform, pilot = Child(cockpit, "pilot");
         foreach (Transform thing in new[] { pilot, Child(cockpit, "cockpit_int"), Child(cockpit, "canopyHinge") }) thing.position = root.TransformPoint(before[thing] + CrewShift);
+        // The headrests would stand 8 cm out of the canopy. The second seat is a copy of this one.
+        Child(pilot, "EjectionSeat").localScale = new Vector3(1f, .89f, 1f);
         Transform ladder = Find(root, "ladder");
         ladder.position = root.TransformPoint(before[ladder] + new Vector3(-.5f, 0f, CrewShift.z));
 

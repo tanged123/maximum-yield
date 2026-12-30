@@ -55,8 +55,8 @@ and bars don't lie over NOWT's screens.
 
 ## Icons
 
-**I1. Small: one solid symbol by type. [check]** Maps, lists, the cargo panel and the RTS mode show a vehicle's, gun's or ship's symbol from
-Vanilla Markers, which is the unit's `mapIcon`. Aircraft show their own outline, white and all one size.
+**I1. Small: one solid symbol by type. [check]** Lists, the cargo panel and the RTS mode's panels show a vehicle's, gun's or ship's symbol from
+Vanilla Markers, which is the unit's `mapIcon`. Aircraft show their own outline, white and all one size. The maps show the game's own pictures.
 *Good:* every modded tank has the tank symbol. *Bad:* a ship picture on a black square, or a list that takes `friendlyIcon`.
 [Vanilla Markers](../src/vanilla-markers/README.md)
 

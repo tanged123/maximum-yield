@@ -25,8 +25,8 @@ internal sealed class Airframe
     private static readonly AccessTools.FieldRef<LandingGear, float>
         FoldDegrees = AccessTools.FieldRefAccess<LandingGear, float>("foldDegrees"), StrutRotation = AccessTools.FieldRefAccess<LandingGear, float>("strutRotation");
 
-    /// <summary>The Nightjar's seat is further ahead and a little lower than the KR-67's.</summary>
-    private static readonly Vector3 CockpitShift = new Vector3(0f, -.32f, 2.35f);
+    /// <summary>How much further ahead the ladder stands beside a parked aircraft.</summary>
+    private const float LadderAhead = 2.35f;
 
     /// <summary>The nose leg stands this much further ahead, and the main legs this much further out.</summary>
     private const float NoseGearAhead = 3.05f, MainGearOut = 1.07f;
@@ -87,15 +87,24 @@ internal sealed class Airframe
             part.GetComponent<MeshCollider>().sharedMesh = Meshes.Make(solid, root, part.transform);
         }
 
-        foreach (string name in new[] { "pilot", "canopyFrame_F", "cockpit_int", "tacScreen", "canopyHinge" }) Child(Part("cockpit").transform, name).position += root.TransformVector(CockpitShift);
+        // The pilot sits where the flight deck was drawn around them.
+        Vector3 seat = root.TransformPoint(FlightDeck.Eye) - ((Unit)aircraft).cockpitViewPoint.position;
+        foreach (string name in new[] { "pilot", "canopyFrame_F", "cockpit_int", "tacScreen", "canopyHinge" }) Child(Part("cockpit").transform, name).position += seat;
+        HideCrew();
         MoveGear();
         foreach (Model.Mover mover in kit.Model.Movers.Values) hinges.Add(mover.Name, Hinge(mover));
         foreach ((Model.Piece piece, Mesh[] meshes) in kit.Pieces) shown.Add((piece, meshes, Show(piece, meshes[0], layer)));
 
         foreach (AeroPart part in parts.Values)
             if (Damage(part) != null) Damage(part).renderers = Of(piece => !piece.Light && Part(piece.Part) == part).ToList();
-        // From the inside the pilot looks out of the KR-67's cockpit, which the closed nose would cover.
-        Outside(aircraft) = Of(piece => piece.Part is "cockpit" or "nose" or "fuselage_F");
+        // From the inside the closed nose would cover the view, so only what lies ahead of the windows stays.
+        bool Front(Model.Piece piece) => piece.Part is "cockpit" or "nose" or "fuselage_F";
+        Outside(aircraft) = Of(Front);
+        Renderer[] ahead = kit.Pieces.Where(one => Front(one.Piece) && !one.Piece.Light).Select(one => (one.Piece, Shape: one.Piece.Shapes[0].Ahead(FlightDeck.NoseFrom)))
+            .Where(one => one.Shape != null).Select(one => (Renderer)Show(one.Piece, Meshes.Make(one.Shape, "XF-72 nose ahead"), layer)).ToArray();
+        Inside(aircraft) = FlightDeck.Fit(aircraft, Part("cockpit").transform, kit.Cabin).Concat(ahead).ToArray();
+        // The game shows these when somebody looks out of the cockpit, and hides them again afterwards.
+        foreach (Renderer renderer in Inside(aircraft)) renderer.enabled = false;
         Detail detail = root.gameObject.AddComponent<Detail>();
         detail.Set(shown.Select(piece => piece.Renderer.GetComponent<MeshFilter>()).ToArray(), shown.SelectMany(piece => piece.Meshes).ToArray());
 
@@ -149,6 +158,23 @@ internal sealed class Airframe
         }
         if (emptied < 60) throw new InvalidOperationException($"only {emptied} of the KR-67's surfaces were found");
         return kept.Where(renderer => renderer is MeshRenderer or SkinnedMeshRenderer && !GroundEquipment(aircraft).Any(thing => renderer.transform.IsChildOf(thing.transform))).ToArray();
+    }
+
+    /// <summary>
+    /// The hull is closed and too thin for the KR-67's pilot and seat, whose feet would hang 0.4 m below the belly. Nobody can see them
+    /// from outside, so the pilot loses their shape. The seat and the KR-67's cockpit go too, because the Nightjar has its own. Whoever
+    /// ejects is a separate figure of the game's with a seat of its own.
+    /// </summary>
+    private void HideCrew()
+    {
+        Transform pilot = Child(Part("cockpit").transform, "pilot");
+        // The game switches this one on and off with the view, so it is emptied instead of switched off.
+        foreach (SkinnedMeshRenderer figure in pilot.GetComponentsInChildren<SkinnedMeshRenderer>(true)) figure.sharedMesh = null;
+        foreach (Renderer renderer in Inside(aircraft).Concat(pilot.GetComponentsInChildren<MeshRenderer>(true)))
+        {
+            renderer.enabled = false;
+            if (renderer.TryGetComponent(out MeshFilter filter)) filter.sharedMesh = null;
+        }
     }
 
     /// <summary>
@@ -369,7 +395,7 @@ internal sealed class Airframe
         }
         // Below the nose, so that the targeting camera doesn't look at the inside of the hull.
         Find(root, "targetCamForward").position = root.TransformPoint(0f, -.12f, 11f);
-        Find(root, "ladder").position += root.TransformVector(new Vector3(0f, 0f, CockpitShift.z));
+        Find(root, "ladder").position += root.TransformVector(new Vector3(0f, 0f, LadderAhead));
     }
 
     private static FieldInfo Field(Type type, string name) => AccessTools.Field(type, name) ?? throw new MissingFieldException(type.Name, name);

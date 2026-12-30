@@ -198,6 +198,8 @@ internal sealed class Airframe
         Transform front = Part("cockpit_F").transform, rear = Part("cockpit_R").transform;
         foreach (string name in new[] { "pilot", "cockpit_F", "canopyframe_FF", "canopyHinge_Fa", "targetscreen", "joystick", "throttle" }) Move(Child(front, name), FrontShift);
         foreach (string name in new[] { "WSO", "canopyHinge_Ra" }) Move(Child(rear, name), RearShift);
+        // The front headrest would stand 10 cm out of the low canopy.
+        Child(Child(front, "pilot"), "EjectionSeat").localScale = new Vector3(1f, .87f, 1f);
         Move(Find(root, "ladder"), new Vector3(.45f, 0f, FrontShift.z));
 
         void Move(Transform thing, Vector3 by) => thing.position = root.TransformPoint(before[thing] + by);

@@ -2,7 +2,7 @@
 
 A hypersonic superplane for rank 7, with the model from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar.
 Once Blueprinter has loaded all its packs, the plugin copies the game's own KR-67 Ifrit in memory and dresses the copy: hull, paint,
-doors, flaps, fins and exhausts are the Nightjar's; physics, controls, landing gear and first-person cockpit stay the KR-67's. The
+doors, flaps, fins, exhausts and the first-person cockpit are the Nightjar's; physics, controls and landing gear stay the KR-67's. The
 KR-67 itself stays as it was, and Boscali Summer isn't needed.
 
 | | XF-72 | FR-88 Peregrine | The other superplanes |
@@ -23,6 +23,9 @@ So it is the fastest by far and the worst in a fight.
   side. No pylons and no tail hook. The KR-67's nuclear bombs fit too. To drop one, it has to slow down
   below 2,900 km/h like for any other weapon, which gives defenses a short chance.
 - **Ready-made loadouts:** Long range, Air to air and Strike. Modpack Balance chooses them.
+- **Cockpit:** the author's flight deck, with two side windows and no view straight ahead. The two large screens are the game's own radar
+  map and flight display. The small ones show Mach, height, climb and the last minute's height, and engines, fuel, heat and whether the
+  weapons are locked. Three dials show climb, height and voltage. All other switches are for show.
 - **Left out:** the author's cloak, rocket boosters and hypersonic missiles.
 
 It needs Blueprinter. It has no hotkeys, menus or messages of its own. If Boscali Summer is installed too, this one stays out and
@@ -35,7 +38,7 @@ The model, its paint and the idea are GrabowMar's. Boscali Summer's code is unde
 the paint are not covered by that licence and are not included here**, so what is in this repository builds a plugin without an
 aircraft until you make the files from your own copy of the mod.
 
-Changed: new engine housings, intakes and exhausts, the KR-67's landing gear, and other numbers and weapons.
+Changed: values and drawing of the small screens, a dial for height instead of the rocket's seconds, new engine housings, intakes and exhausts, the KR-67's landing gear, and other numbers and weapons.
 
 ## The model
 
@@ -47,12 +50,16 @@ cd model
 python3 source.py <the mod's model file>
 python3 paint.py <a folder with the mod's paint as pictures>
 python3 export.py ../data
+python3 deck.py <the mod's cockpit file> <a folder with its cockpit pictures> ../data
 ```
 
 | File, next to `Nightjar.dll` | What it holds |
 | --- | --- |
 | `shapes.bin` | Every part in three levels of detail (63,000, 13,000 and 7,000 triangles), hinges, and the closed shapes that shots hit |
 | `colour.bin`, `relief.bin`, `gloss.bin` | The paint, the seams between the heat tiles, and how metallic and smooth they are |
+| `deck.bin` | The flight deck, 49,000 triangles, joined by material |
+| `deck-*.bin` | Its pictures, about 23 MB of graphics memory |
+| `plates.bin` | The two small screens without their values, and the signs to write those with |
 
 ## If something is wrong
 

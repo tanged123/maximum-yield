@@ -9,7 +9,7 @@ its own way of waiting for the mods, loading pictures and coping with a changed 
 | --- | --- | --- |
 | [`b52j`](b52j/README.md) | B-52J: paint, shapes, weapons that fly nose first | `b52j` |
 | [`bombers`](bombers/README.md) | MRB-100 Centurion and SB-150 Praetor: paint and fittings. PB-22 Trident: paint | `centurion`, `praetor`, `trident` |
-| [`jets`](jets/README.md) | B-1B Lancer and ADA-01B Adler: paint and shapes. XFA-27 Scarface: paint | `b1b`, `adler`, `scarface` |
+| [`jets`](jets/README.md) | B-1B Lancer: paint, shapes and cockpit. ADA-01B Adler: paint and shapes. XFA-27 Scarface: paint | `b1b`, `adler`, `scarface` |
 | [`kr44`](kr44/README.md) | KR-44 Revenant: paint and shapes | `kr44` |
 | [`j36`](j36/README.md) | J-36 Yulong: paint | `j36` |
 | [`poeing`](poeing/README.md) | E-9, P-5 and YAL-1: models and paint, and an E-9 without its radome | `poeing` |

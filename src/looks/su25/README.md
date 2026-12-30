@@ -73,7 +73,7 @@ python3 cabin_bake.py <data folder>/su25   # the cockpit; needs only extract.py 
 `render.py 0 q,nose,gearL look` draws the aircraft from a few sides to judge it without the game. Like the game it
 shows a face only from its lit side, and `SHADE=1` takes the sun away; judge every new look in both. `newgear.py` holds the landing
 gear's movement, `GearPose.cs` the same for the game: change both. `cabin.py` holds the cockpit's equipment, `cabin_paint.py` its switch
-panels; the places where stick and throttles turn are in `Cabin.cs` too, and `cabin_bake.py` prints them.
+panels, both from the kit in `../../shared/model`; the places where stick and throttles turn are in `Cabin.cs` too, and `cabin_bake.py` prints them.
 
 ## Credit and licence
 

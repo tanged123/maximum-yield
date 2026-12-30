@@ -27,7 +27,6 @@ internal static class Cabin
 
     internal static readonly string[] Files = { Shapes, Paint, Labels };
 
-    private static readonly AccessTools.FieldRef<Aircraft, Renderer[]> insides = AccessTools.FieldRefAccess<Aircraft, Renderer[]>("cockpitRenderers");
     private static readonly System.Reflection.FieldInfo throttles = AccessTools.Field(typeof(Cockpit), "throttles");
     private static Look look;
     private static Part part;
@@ -38,7 +37,7 @@ internal static class Cabin
     {
         look = owner;
         part = ours;
-        shapes = new ModelFile(look.At(Shapes));
+        shapes = new ModelFile(look.At(Shapes), "Su-25");
     }
 
     internal static IEnumerable<bool> Steps() => shapes.Steps();
@@ -68,20 +67,15 @@ internal static class Cabin
             foreach (object throttle in moved) AccessTools.Field(throttle.GetType(), "range").SetValue(throttle, Travel);
         var made = new List<Renderer> { Show(Tub, cabin, Vector3.zero, paint), Show(Panels, cabin, Vector3.zero, labels), Show(Stick, stick, stickAt, paint), Show(Throttles, lever, throttlesAt, paint) };
         foreach (MeshRenderer renderer in old) renderer.gameObject.SetActive(false);
-        insides(aircraft) = insides(aircraft).Where(renderer => renderer != null && !old.Contains(renderer)).Concat(made).ToArray();
+        Inside.Exchange(aircraft, old, made);
         Fetch();
         return $"{made.Count} shapes in place of {old.Length}";
 
         Renderer Show(string name, Transform under, Vector3 at, Material material)
         {
-            var shape = new GameObject("Looks " + name) { layer = like.gameObject.layer };
-            shape.transform.SetParent(under, false);
+            Renderer shape = Inside.Show(meshes[name], material, under, like);
             Place(shape.transform, aircraft, at);
-            shape.AddComponent<MeshFilter>().sharedMesh = meshes[name];
-            MeshRenderer renderer = shape.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = material;
-            renderer.enabled = like.enabled;
-            return renderer;
+            return shape;
         }
     }
 

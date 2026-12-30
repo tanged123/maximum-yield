@@ -1,37 +1,25 @@
-"""cabin_paint.py: the faces of the Su-25's console units, 1024 x 1024: labels, rings and frames in worn white on dark grey."""
-import math
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
-import numpy as np
+"""The faces of the Su-25's console units, 1024 x 1024: labels, rings and frames in worn white on dark grey."""
+import os
+import sys
+from PIL import Image
+
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../shared/model'))
+import cabin_labels
 
 S = 1024
 # name: (left, top, width, height) in points; the front of a unit is at the top
 PLACES = {'breakers': (0, 0, 380, 420), 'breakers2': (390, 0, 380, 312), 'radio': (0, 430, 380, 300), 'start': (390, 322, 380, 280), 'nav': (390, 612, 380, 278),
           'supply': (0, 740, 380, 250), 'trim': (780, 0, 244, 146), 'oxygen': (780, 156, 244, 141), 'lights': (780, 307, 244, 145)}
-INK = (196, 199, 190)
 
 
 def sheet():
     """Each unit's corners on the sheet, back left and front right, with v upwards"""
-    return {n: ((x + 1) / S, 1 - (y + h - 1) / S, (x + w - 1) / S, 1 - (y + 1) / S) for n, (x, y, w, h) in PLACES.items()}
-
-
-def face(name, width, depth, draw):
-    """draw(t, line, ring) gets places in metres from the middle, as cabin.py puts its switches."""
-    x, y, w, h = PLACES[name]; k = 3; im = Image.new('RGB', (w * k, h * k), (38, 41, 43)); d = ImageDraw.Draw(im); sx, sy = w * k / (2 * width), h * k / (2 * depth)
-    P = lambda a, b: (w * k / 2 + a * sx, h * k / 2 - b * sy)
-    font = lambda mm: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', max(6, round(mm / 1000 * sy * 1.35)))
-    def t(a, b, words, mm=4.2, ink=INK): d.text(P(a, b), words, ink, font(mm), 'mm')
-    def line(*pts, wide=.0007): d.line([P(*q) for q in pts], INK, max(1, round(wide * sx)))
-    def ring(a, b, r, n=10, sweep=270):
-        for i in range(n + 1):
-            q = math.radians(-sweep / 2 + sweep * i / n); line((a + math.sin(q) * r, b + math.cos(q) * r), (a + math.sin(q) * (r + .0035), b + math.cos(q) * (r + .0035)))
-    m = .0028; line((-width + m, -depth + m), (width - m, -depth + m), (width - m, depth - m), (-width + m, depth - m), (-width + m, -depth + m), wide=.0005)
-    draw(t, line, ring); return im.resize((w, h), Image.LANCZOS)
+    return {n: cabin_labels.corners(place, S) for n, place in PLACES.items()}
 
 
 def paint(sizes):
     """sizes: name -> (half width, half depth) in metres"""
-    im = Image.new('RGB', (S, S), (38, 41, 43)); D = {}
+    im = Image.new('RGB', (S, S), cabin_labels.GROUND); D = {}
     def breakers(rows, z0, dz, first):
         words = ('ГЕН', 'АКК', 'ПТО', 'НАСОС', 'РСБН', 'АРК', 'СПО', 'РВ', 'ОБОГР', 'КИСЛ', 'ФАРЫ', 'АНО', 'САУ', 'ДИСС', 'ШАССИ', 'ЗАКР', 'ПОЖ', 'ТОПЛ', 'СВЯЗЬ', 'СРО', 'АВАР', 'ГИДРО', 'ТРИМ', 'ОСВ')
         def f(t, line, ring):
@@ -64,8 +52,5 @@ def paint(sizes):
         for x, w in zip((-.05, -.017, .017, .05), ('ПРИБ', 'ПУЛЬТ', 'АНО', 'ФАРЫ')): ring(x, -.004, .0125, 8); t(x, .021, w, 3.6)
         t(0, .036, 'ОСВЕЩЕНИЕ', 4)
     D['lights'] = lights
-    for n, (x, y, w, h) in PLACES.items(): im.paste(face(n, *sizes[n], D[n]), (x, y))
-    a = np.asarray(im).astype(float); g = np.random.default_rng(25)
-    grime = np.asarray(Image.fromarray((g.random((64, 64)) * 255).astype('uint8')).resize((S, S), Image.BICUBIC).filter(ImageFilter.GaussianBlur(6))) / 255.
-    fine = np.asarray(Image.fromarray((g.random((S // 2, S // 2)) * 255).astype('uint8')).resize((S, S), Image.BILINEAR)) / 255.
-    return Image.fromarray(np.clip(a * (.82 + .3 * grime + .1 * (fine - .5))[..., None], 0, 255).astype('uint8'))
+    for n, (x, y, w, h) in PLACES.items(): im.paste(cabin_labels.face(w, h, *sizes[n], D[n]), (x, y))
+    return cabin_labels.worn(im, 25)

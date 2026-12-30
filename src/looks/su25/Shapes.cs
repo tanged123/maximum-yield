@@ -19,7 +19,7 @@ internal static class Shapes
 
     internal static List<Model> All => hull.All;
 
-    internal static void Install(Look look) => hull = new ModelFile(look.At(Files[0]));
+    internal static void Install(Look look) => hull = new ModelFile(look.At(Files[0]), "Su-25");
 
     internal static IEnumerable<bool> Steps() => hull.Steps();
 

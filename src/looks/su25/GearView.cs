@@ -45,7 +45,7 @@ internal sealed class GearView : MonoBehaviour
     {
         look = owner;
         painting = new Part(owner, "landing gear's paint");
-        models = new ModelFile(owner.At(ModelsFile));
+        models = new ModelFile(owner.At(ModelsFile), "Su-25");
     }
 
     /// <summary>What the first aircraft would wait for.</summary>

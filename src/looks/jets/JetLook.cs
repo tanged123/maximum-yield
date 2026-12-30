@@ -32,6 +32,9 @@ internal sealed class JetLook : Look
     /// <summary>Whether the file with the shapes also says how parts bend.</summary>
     private bool bends;
 
+    /// <summary>What is added to the cockpit, or null.</summary>
+    private FlightDeck deck;
+
     private readonly Part paint, shapes, breaks;
 
     private JetLook(string name, string folder, string mod, Switch wanted)
@@ -45,12 +48,17 @@ internal sealed class JetLook : Look
         breaks = new Part(this, "faces that close a break");
     }
 
-    internal static JetLook Lancer() => new JetLook("B-1B", "b1b", LancerId,
-        new Switch(Switch.Aircraft, "B-1B Lancer", "Rounder shapes and four sharper liveries.", Bombers.BomberLook.AllPaint, Bombers.BomberLook.AllShapes))
+    internal static JetLook Lancer()
     {
-        model = "B1B.B1BModel", paintShop = "B1B.B1BLiveries", bends = true,
-        liveries = new[] { ("B1B Airframe 00", "b1b_dyess.bin"), ("B1B Airframe 01", "b1b_dark.bin"), ("B1B Airframe 02", "b1b_euro.bin"), ("B1B Airframe 03", "b1b_white.bin") },
-    };
+        var lancer = new JetLook("B-1B", "b1b", LancerId,
+            new Switch(Switch.Aircraft, "B-1B Lancer", "Rounder shapes, four sharper liveries and a cockpit without blank panels.", Bombers.BomberLook.AllPaint, Bombers.BomberLook.AllShapes))
+        {
+            model = "B1B.B1BModel", paintShop = "B1B.B1BLiveries", bends = true,
+            liveries = new[] { ("B1B Airframe 00", "b1b_dyess.bin"), ("B1B Airframe 01", "b1b_dark.bin"), ("B1B Airframe 02", "b1b_euro.bin"), ("B1B Airframe 03", "b1b_white.bin") },
+        };
+        lancer.deck = new FlightDeck(lancer);
+        return lancer;
+    }
 
     internal static JetLook Adler() => new JetLook("ADA-01B Adler", "adler", AdlerId,
         new Switch(Switch.Aircraft, "ADA-01B Adler", "Rounder shapes and sharper paint.", new Earlier(Before, "Looks", "ADA-01B Adler")))
@@ -87,11 +95,12 @@ internal sealed class JetLook : Look
     private string Shapes => Folder + "_shapes.bin";
 
     internal override IEnumerable<string> Files =>
-        liveries.Select(livery => livery.picture).Append(Relief).Append(Gloss).Concat(model == null ? new string[0] : new[] { Shapes }).Distinct();
+        liveries.Select(livery => livery.picture).Append(Relief).Append(Gloss).Concat(model == null ? new string[0] : new[] { Shapes }).Concat(deck == null ? new string[0] : FlightDeck.Files).Distinct();
 
     internal override void Start(Harmony harmony, Assembly mod)
     {
         jets[mod] = this;
+        deck?.Install(harmony, mod);
         if (model != null)
         {
             // If one of these is missing, Starter takes the other back: with new shapes, but without the last step, a broken aircraft would show faces at random.

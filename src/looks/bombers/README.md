@@ -66,7 +66,10 @@ gaps beside them. Colliders are untouched. Made for version 1.1.6.
 
 `BepInEx/LogOutput.log` says `Centurion paint: on ... surfaces` and `Centurion shapes: 5 of 5 parts changed` for the first
 Centurion, and the same with 11 parts for the first Praetor.
-For the B-1B it says `B-1B shapes: 97 parts changed` while the game loads, and `B-1B paint: livery ...` when one appears.
+After the mod's `B1BCockpit.Bind`, `../jets/FlightDeck.cs` hangs switch panels, pedals and wall fittings on the mod's cockpit, for both pilots, and a grip
+on each stick, which moves with it. The mod leaves those places blank. The switches are only for the eye. This takes about 8 MB of graphics memory.
+
+For the B-1B it says `B-1B shapes: 97 parts changed` while the game loads, and `B-1B paint: livery ...` when one appears. `B-1B cockpit: 4 shapes added` comes with the first B-1B that the mod builds.
 The B-1B's own mod then says `[FleetSeams] B1B_Lancer added ... breakaway faces`, not `retained original seams`. If a new version of a mod or the game doesn't fit, a warning says
 what stopped, and the mod's own look stays.
 
@@ -100,6 +103,7 @@ python3 smooth.py                      # the rounder parts
 python3 raster.py b1b
 python3 b1paint.py layers maps dyess dark euro white
 python3 export.py <out> b1b_{dyess,dark,euro,white,relief,gloss,shapes}
+python3 ../jets/model/lancer_cabin.py $LOOKS_WORK/b1b/acts.pkl <data folder>/b1b $LOOKS_WORK   # the cockpit; needs only b1b_extract.py before it, and bpy
 ```
 
 The PB-22 is painted by the scripts of `../jets/model`, with `trident.py` for what is its own. The names are `grey`,

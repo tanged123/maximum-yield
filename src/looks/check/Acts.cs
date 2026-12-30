@@ -377,7 +377,28 @@ internal static class Acts
         if (listeners != null) listeners.DynamicInvoke(with);
     }
 
-    private static void lancer() { Jet("B1B.Lancer", "B1B.B1BModel", "B1B.B1BLiveries", "b1b", "B1B Airframe 00", "B1B Airframe 01 (x)", "B1B Airframe 02 (x)", "B1B Airframe 03 (x)"); }
+    private static void lancer()
+    {
+        Jet("B1B.Lancer", "B1B.B1BModel", "B1B.B1BLiveries", "b1b", "B1B Airframe 00", "B1B Airframe 01 (x)", "B1B Airframe 02 (x)", "B1B Airframe 03 (x)");
+        // The mod builds its cockpit and gives back the pivots. The second one lacks a stick.
+        MethodInfo bind = AccessTools.DeclaredMethod(Stage.Mod("B1B.Lancer", "B1B.B1BCockpit"), "Bind");
+        Stage.Give<Transform[]>(bind);
+        foreach (int count in new[] { 3, 2, 0 })
+        {
+            Node root = Stage.Node("lancer " + count), deck = Stage.Node("B1B_Cockpit", root);
+            Aircraft plane = Stage.Plane(root, "lancer");
+            Node[] pivots = new[] { "B1B_Cockpit_Root", "Stick_L_1P", "Stick_R_1P" }.Take(count).Select((name, i) => Stage.Node(name, deck, new Vector3(i * .5f, 0f, 0f))).ToArray();
+            Renderer tub = count == 0 ? null : Stage.Show(Stage.Node("Cockpit_1P_Tub", pivots[0]), Stage.Shape("tub", 9), Stage.Paint("B1B_Cockpit_C1", Lit, "_BaseMap")).Transform.GetComponent<Renderer>();
+            if (tub != null) tub.enabled = false;
+            AccessTools.Field(typeof(Aircraft), "cockpitRenderers").SetValue(plane, new[] { tub });
+            Stage.Answer = pivots.Select(pivot => pivot.Transform).ToArray();
+            bind.Invoke(null, new object[] { plane, null, null, null, null, null });
+            Stage.Tree("cockpit at once " + count, root);
+            Stage.Wait();
+            Stage.Tree("cockpit " + count, root);
+            Stage.Say("seen from inside: " + ((Renderer[])AccessTools.Field(typeof(Aircraft), "cockpitRenderers").GetValue(plane)).Length);
+        }
+    }
 
     private static void adler() { Jet("ADA01B.Adler", "ADA01B.ADA01BModel", "ADA01B.ADA01BLiveries", "adler", "ADA01B Airframe", "ADA01B ACI Livery Arctic_Splinter (x)", "ADA01B ACI Livery Woodland_Desert (x)", "ADA01B ACI Livery Vanquish_ZOE (x)"); }
 

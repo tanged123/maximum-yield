@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using MaximumYield.Shared.Deck;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -25,6 +26,8 @@ internal sealed class Airframe
 
     /// <summary>From the T/A-30's front and rear seat to the ones here.</summary>
     private static readonly Vector3 FrontShift = new Vector3(0f, -.08f, .55f), RearShift = new Vector3(0f, -.13f, .86f);
+    /// <summary>The top row of the author's caption lights, and how much the T/A-30's warning strips shrink to fit on it.</summary>
+    private static readonly Vector3 WarningsAt = new Vector3(0f, .4855f, 5.147f), WarningsSize = new Vector3(.18f, .6f, 1f);
     /// <summary>Where weapons hang, on the right side, and where the gun fires.</summary>
     private static readonly Vector3 InnerPlace = new Vector3(1.95f, .05f, .05f), OuterPlace = new Vector3(3.15f, -.01f, -.6f), TipPlace = new Vector3(4.36f, .1f, -.7f), GunPlace = new Vector3(0f, -.77f, 3.2f);
     /// <summary>The end of each half of the engine, where the game pushes.</summary>
@@ -80,7 +83,9 @@ internal sealed class Airframe
         foreach (Model.Mover door in kit.Model.Movers.Values.Where(mover => IsDoor(mover.Name))) hinges[door.Name].localRotation = Quaternion.AngleAxis(door.Angle, Vector3.forward);
         foreach (AeroPart part in parts.Values)
             if (Damage(part) != null) Damage(part).renderers = Of(piece => piece.Sheet == Model.Sheet.Skin && Part(piece.Part) == part).ToList();
-        // From the inside the crew looks out of the T/A-30's cockpit, which the nose and the closed canopy would cover.
+        // The canopy as the crew sees it opens with the one that others see.
+        foreach (Renderer lid in Inside(aircraft).Where(renderer => renderer.name is "own_cockpit_lid" or "own_cockpit_lid paint")) lid.transform.SetParent(hinges["canopy"], true);
+        // The crew sees the author's cockpit at its full width, which these would cut into.
         Outside(aircraft) = Of(piece => piece.Part is "nose" or "cockpit_F" or "cockpit_R");
 
         Detail detail = root.gameObject.AddComponent<Detail>();
@@ -192,7 +197,7 @@ internal sealed class Airframe
 
     private static int Depth(Transform thing) => thing.parent == null ? 0 : 1 + Depth(thing.parent);
 
-    /// <summary>Both seats and the T/A-30's cockpit go to where the Lawin has them.</summary>
+    /// <summary>Both seats go to where the Lawin has them, and its own cockpit takes the place of the T/A-30's.</summary>
     private void MoveCrew()
     {
         Transform front = Part("cockpit_F").transform, rear = Part("cockpit_R").transform;
@@ -200,6 +205,8 @@ internal sealed class Airframe
         foreach (string name in new[] { "WSO", "canopyHinge_Ra" }) Move(Child(rear, name), RearShift);
         // The front headrest would stand 10 cm out of the low canopy.
         Child(Child(front, "pilot"), "EjectionSeat").localScale = new Vector3(1f, .87f, 1f);
+        DeckFitter.Fit(aircraft, front, kit.Cockpit);
+        DeckFitter.MoveWarnings(root, front, Find(front, "warningLights"), Find(front, "warningLightsTerrain"), WarningsAt, WarningsSize);
         Move(Find(root, "ladder"), new Vector3(.45f, 0f, FrontShift.z));
 
         void Move(Transform thing, Vector3 by) => thing.position = root.TransformPoint(before[thing] + by);

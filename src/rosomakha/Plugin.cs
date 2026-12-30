@@ -17,7 +17,7 @@ namespace Rosomakha;
 /// If a game update changes the FS-20, or a file of the model is missing, building fails with a line in the log and only this
 /// aircraft is missing.
 /// </summary>
-[BepInPlugin(Guid, "KR-37 Rosomakha", "1.1.2")]
+[BepInPlugin(Guid, "KR-37 Rosomakha", "1.2.0")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {

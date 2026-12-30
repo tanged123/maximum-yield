@@ -7,7 +7,7 @@ using HarmonyLib;
 namespace Looks.Su25;
 
 /// <summary>
-/// A new skin, a rounder hull, a landing gear that folds properly and an aircraft that breaks apart where it is hit, for the Su-25 Frogfoot.
+/// A new skin, a rounder hull, a landing gear that folds properly, an aircraft that breaks apart where it is hit and a whole cockpit, for the Su-25 Frogfoot.
 /// Each Su-25 gets them when the game sets it up, in the hangar, the encyclopedia and in flight alike.
 /// </summary>
 internal sealed class FrogfootLook : Look
@@ -18,7 +18,7 @@ internal sealed class FrogfootLook : Look
     private static FrogfootLook look;
 
     private readonly HashSet<string> said = new HashSet<string>();
-    private readonly Part shapes, gear, breakup, skin;
+    private readonly Part shapes, gear, breakup, skin, cabin;
 
     internal FrogfootLook()
     {
@@ -26,15 +26,16 @@ internal sealed class FrogfootLook : Look
         gear = new Part(this, "landing gear");
         breakup = new Part(this, "breakup");
         skin = new Part(this, "skin");
+        cabin = new Part(this, "cockpit");
     }
 
     internal override string Name => "Su-25";
     internal override string Folder => "su25";
-    internal override IEnumerable<string> Files => Shapes.Files.Concat(GearView.Files).Concat(Breakup.Files).Concat(Skin.Files);
+    internal override IEnumerable<string> Files => Shapes.Files.Concat(GearView.Files).Concat(Breakup.Files).Concat(Skin.Files).Concat(Cabin.Files);
 
     internal override IReadOnlyList<Switch> Switches { get; } = new[]
     {
-        new Switch(Switch.Aircraft, "Su-25 Frogfoot", "A skin with panels, rivets and wear on which liveries and damage show, a rounder hull that breaks apart where it is hit, and landing gear that folds smoothly into its bays.",
+        new Switch(Switch.Aircraft, "Su-25 Frogfoot", "A skin with panels, rivets and wear on which liveries and damage show, a rounder hull that breaks apart where it is hit, landing gear that folds smoothly into its bays, and a cockpit with floor, walls and full consoles.",
             new Earlier(Before, "Looks", "New skin"), new Earlier(Before, "Looks", "New shapes"), new Earlier(Before, "Looks", "New landing gear")),
     };
 
@@ -49,6 +50,7 @@ internal sealed class FrogfootLook : Look
         Shapes.Install(this);
         GearView.Install(this);
         Breakup.Install(this);
+        Cabin.Install(this, cabin);
     }
 
     internal override IEnumerable<bool> Steps() => Find.Aircraft(Key) == null ? base.Steps() : All();
@@ -60,6 +62,8 @@ internal sealed class FrogfootLook : Look
         Breakup.Torn();
         yield return true;
         foreach (bool worked in GearView.Steps()) yield return worked;
+        foreach (bool worked in Cabin.Steps()) yield return worked;
+        Cabin.Fetch();
     }
 
     private static void AfterAwake(Aircraft __instance)
@@ -69,6 +73,7 @@ internal sealed class FrogfootLook : Look
         look.Change(look.gear, "landing gear", () => GearView.Attach(__instance));
         look.Change(look.breakup, "breakup", () => Breakup.Attach(__instance));
         look.Change(look.skin, "skin", () => Skin.Connect(__instance));
+        look.Change(look.cabin, "cockpit", () => Cabin.Attach(__instance));
     }
 
     /// <summary>Says what was done, once if it is the same for every aircraft.</summary>

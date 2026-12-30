@@ -287,6 +287,22 @@ internal static class Acts
             }
             foreach (string name in Sides(FrogfootDoors)) Stage.Show(Stage.Node(name, old), Stage.Shape(name, 9), plain);
             Stage.Show(Stage.Node("LeverUpLeft", root), Stage.Shape("lever", 9), plain);
+            // The mod's cockpit, below the game's part, and the game's own levers without a shape. A strange version lacks its panel.
+            var inside = new List<Renderer> { null };
+            if (parts.ContainsKey("cockpit"))
+            {
+                Node cockpit = Engine.Of(parts["cockpit"]), cabin = Stage.Node("Su25Cockpit", cockpit, new Vector3(0f, -1.75f, 0f)), body = Stage.Node("Cockpit_root", cabin), levers = Stage.Node("cockpit_int", cockpit);
+                foreach (string name in new[] { "Panel", "Hub", "Seat" }.Skip(strange == 2 ? 1 : 0)) inside.Add(Stage.Show(Stage.Node(name, body), Stage.Shape("in " + name, 9), paint("Su25CockpitPanel")).Transform.GetComponent<Renderer>());
+                foreach (string name in new[] { "FrontArchInner_Interior", "CanopyArchInner_Interior" }) inside.Add(Stage.Show(Stage.Node(name, cabin), Stage.Shape(name, 9), plain).Transform.GetComponent<Renderer>());
+                Stage.Node("joystick", levers, new Vector3(0f, .5f, .2f));
+                Stage.Node("throttle", Stage.Node("throttleZero", levers));
+                var moves = Engine.Add<Cockpit>(cockpit);
+                FieldInfo throttles = AccessTools.Field(typeof(Cockpit), "throttles");
+                Array one_ = Array.CreateInstance(throttles.FieldType.GetElementType(), 1);
+                one_.SetValue(Activator.CreateInstance(throttles.FieldType.GetElementType(), true), 0);
+                throttles.SetValue(moves, one_);
+            }
+            AccessTools.Field(typeof(Aircraft), "cockpitRenderers").SetValue(plane, inside.ToArray());
             Stage.Show(Stage.Node("PanelInterior", root), Stage.Shape("panel", 9), plain);
             Stage.Show(Stage.Node("RudderUp", Engine.Of(parts["tail"])), Stage.Shape("rudder", 9), plain);
             AccessTools.Field(typeof(Aircraft), "exteriorRenderers").SetValue(plane, seen.ToArray());
@@ -361,7 +377,28 @@ internal static class Acts
         if (listeners != null) listeners.DynamicInvoke(with);
     }
 
-    private static void lancer() { Jet("B1B.Lancer", "B1B.B1BModel", "B1B.B1BLiveries", "b1b", "B1B Airframe 00", "B1B Airframe 01 (x)", "B1B Airframe 02 (x)", "B1B Airframe 03 (x)"); }
+    private static void lancer()
+    {
+        Jet("B1B.Lancer", "B1B.B1BModel", "B1B.B1BLiveries", "b1b", "B1B Airframe 00", "B1B Airframe 01 (x)", "B1B Airframe 02 (x)", "B1B Airframe 03 (x)");
+        // The mod builds its cockpit and gives back the pivots. The second one lacks a stick.
+        MethodInfo bind = AccessTools.DeclaredMethod(Stage.Mod("B1B.Lancer", "B1B.B1BCockpit"), "Bind");
+        Stage.Give<Transform[]>(bind);
+        foreach (int count in new[] { 3, 2, 0 })
+        {
+            Node root = Stage.Node("lancer " + count), deck = Stage.Node("B1B_Cockpit", root);
+            Aircraft plane = Stage.Plane(root, "lancer");
+            Node[] pivots = new[] { "B1B_Cockpit_Root", "Stick_L_1P", "Stick_R_1P" }.Take(count).Select((name, i) => Stage.Node(name, deck, new Vector3(i * .5f, 0f, 0f))).ToArray();
+            Renderer tub = count == 0 ? null : Stage.Show(Stage.Node("Cockpit_1P_Tub", pivots[0]), Stage.Shape("tub", 9), Stage.Paint("B1B_Cockpit_C1", Lit, "_BaseMap")).Transform.GetComponent<Renderer>();
+            if (tub != null) tub.enabled = false;
+            AccessTools.Field(typeof(Aircraft), "cockpitRenderers").SetValue(plane, new[] { tub });
+            Stage.Answer = pivots.Select(pivot => pivot.Transform).ToArray();
+            bind.Invoke(null, new object[] { plane, null, null, null, null, null });
+            Stage.Tree("cockpit at once " + count, root);
+            Stage.Wait();
+            Stage.Tree("cockpit " + count, root);
+            Stage.Say("seen from inside: " + ((Renderer[])AccessTools.Field(typeof(Aircraft), "cockpitRenderers").GetValue(plane)).Length);
+        }
+    }
 
     private static void adler() { Jet("ADA01B.Adler", "ADA01B.ADA01BModel", "ADA01B.ADA01BLiveries", "adler", "ADA01B Airframe", "ADA01B ACI Livery Arctic_Splinter (x)", "ADA01B ACI Livery Woodland_Desert (x)", "ADA01B ACI Livery Vanquish_ZOE (x)"); }
 

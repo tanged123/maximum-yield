@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using MaximumYield.Shared.Deck;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -26,8 +27,10 @@ internal sealed class Airframe
 
     /// <summary>The model is measured from a point this far behind the aircraft's own middle. All places below are the model's.</summary>
     private static readonly Vector3 Origin = new Vector3(0f, 0f, .2f);
-    /// <summary>From the CI-22's two seats, one behind the other, to the left and the right seat here.</summary>
-    private static readonly Vector3 PilotShift = new Vector3(-.43f, -.25f, .09f), SecondShift = new Vector3(.43f, -.24f, 1.03f);
+    /// <summary>From the CI-22's rear seat to the right one here. The pilot goes to where the cockpit was drawn for.</summary>
+    private static readonly Vector3 SecondShift = new Vector3(.43f, -.322f, 1.192f);
+    /// <summary>On top of the panel, before the pilot, and how much the CI-22's warning strips shrink to fit there.</summary>
+    private static readonly Vector3 WarningsAt = new Vector3(-.43f, -.18f, 3.87f), WarningsSize = new Vector3(.35f, .6f, 1f);
     /// <summary>Where weapons hang and guns stand, on the right side.</summary>
     private static readonly Vector3 InnerPlace = new Vector3(3.75f, .44f, .35f), OuterPlace = new Vector3(6.3f, .42f, .35f), DoorGunPlace = new Vector3(.86f, -.42f, -1.95f);
     /// <summary>The middle of the hold's floor.</summary>
@@ -91,8 +94,8 @@ internal sealed class Airframe
         foreach (AeroPart part in parts.Values)
             if (Damage(part) != null) Damage(part).renderers = Of(piece => piece.Sheet == Model.Sheet.Skin && Part(piece.Part) == part).ToList();
 
-        // From the inside the crew looks out of the CI-22's cockpit, which the nose, the roof and the author's cabin would cover.
-        Outside(aircraft) = Of(piece => piece.Part is "nose" or "cockpit_F" or "cockpit_R").Concat(second).ToArray();
+        // From the inside, the cockpit covers these.
+        Outside(aircraft) = Of(piece => piece.Part is "cockpit_F" or "cockpit_R").Concat(second).ToArray();
 
         Detail detail = root.gameObject.AddComponent<Detail>();
         detail.Set(shown.Select(piece => piece.Renderer.GetComponent<MeshFilter>()).ToArray(), shown.SelectMany(piece => piece.Meshes).ToArray());
@@ -212,20 +215,20 @@ internal sealed class Airframe
         return shape;
     }
 
-    /// <summary>The pilot and the CI-22's cockpit go to the left seat, and the second crew member beside them.</summary>
+    /// <summary>The pilot goes to the left seat, and the second crew member beside them. The Bustard's own cockpit takes the place of the CI-22's.</summary>
     /// <returns>The second crew member, who is only seen from outside.</returns>
     private Renderer[] MoveCrew()
     {
         Transform front = Part("cockpit_F").transform, rear = Part("cockpit_R").transform;
-        foreach (string name in new[] { "pilot", "cockpit_F_interior", "targetScreen", "canopyHingeFa", "intlight1" }) Move(Find(front, name), PilotShift);
-        Move(Find(rear, "canopyHingeRa"), PilotShift);
+        DeckFitter.Seat(aircraft, kit.Cockpit, new[] { "pilot", "cockpit_F_interior", "targetScreen", "canopyHingeFa", "intlight1" }.Select(name => Find(front, name)));
         Transform second = Find(rear, "WSO");
-        Move(second, SecondShift);
+        second.position = root.TransformPoint(before[second] + SecondShift);
+        DeckFitter.Fit(aircraft, front, kit.Cockpit);
+        DeckFitter.ShowNeighbour(aircraft, front, second);
+        DeckFitter.MoveWarnings(root, front, Find(front, "warninglightMissile"), Find(front, "warninglightTerrain"), WarningsAt, WarningsSize);
         Transform ladder = Find(root, "ladder");
         ladder.position = root.TransformPoint(before[ladder] + new Vector3(-.3f, 0f, 1.35f));
         return Find(second, "WSOrenderer").GetComponentsInChildren<Renderer>(true);
-
-        void Move(Transform thing, Vector3 by) => thing.position = root.TransformPoint(before[thing] + by);
     }
 
     private void MakeHinges()

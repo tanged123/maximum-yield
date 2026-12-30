@@ -2,8 +2,7 @@
 
 An attack tiltrotor with a crew of two for rank 2, with the model from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer)
 by GrabowMar. Once Blueprinter has loaded all its packs, the plugin copies the game's own VT-7 Vagrant in memory and dresses the copy:
-hull, paint, engines, rotors, landing gear and doors are the Sparrowhawk's; physics, controls, hovering and first-person cockpit stay
-the VT-7's. The spinning rotors look and sound like the VL-49 Tarantula's. The VT-7 and the VL-49 stay as they were, and Boscali
+hull, paint, engines, rotors, landing gear and doors are the Sparrowhawk's; physics, controls and hovering stay the VT-7's. The spinning rotors look and sound like the VL-49 Tarantula's. The VT-7 and the VL-49 stay as they were, and Boscali
 Summer isn't needed.
 
 | | RH-68 | SAH-46 Chicane | VT-7 Vagrant |
@@ -21,6 +20,8 @@ So it gets there faster than any helicopter, and most of what it carries is hidd
   while it rolls, but never so far that the blades would touch the ground. They push hardest in the hover and weakly at speed, as
   rotors do. `model/speeds.py` works the top speed out with the game's formulas.
 - **Losing a wingtip** stops that side's rotor. The lift comes from the VT-7's jets underneath, so it doesn't drop at once.
+- **First-person cockpit:** the author's, without windows. The outside shows between thin frames, as if on screens, and four displays hold
+  the VT-7's map or targeting camera, engines, weapons and flight data.
 - **Gun:** the game's 20 mm turret does the shooting, out of sight. The gun of the model points where that one does.
 - **Bays:** the weapons of the side bays hang on the doors and swing out with them.
 - **Ready-made loadouts:** Stealth, Close support, Air to air and Bombing. Modpack Balance chooses them.
@@ -46,17 +47,22 @@ scheme, and other numbers and weapons. The stub wings are shorter, because in fo
 ```
 export SPARROWHAWK_WORK=<a folder with flat.pkl and paint/>
 python3 model/export.py ../data
+python3 model/cockpit.py <the mod's RH68Sparrowhawk.rh68 bundle> ../data
 ```
 
 `flat.pkl` holds two lists of meshes, those with our paint and the rest, each as (name, material, corners, normals, places on the paint,
 triangles), in metres on the aircraft. `paint/` holds `colour.png`, `relief.png` and `gloss.png` for the first list and the author's
 `RH68_GearMech` pictures for the second.
 
+`model/cockpit.py` reads the first-person cockpit from the author's own Unity bundle, which is packed into the end of
+`BoscaliSummer.dll`. It also needs UnityPy. [shared/deck](../shared/deck) puts it into the copy.
+
 | File, next to `Sparrowhawk.dll` | What it holds |
 | --- | --- |
 | `shapes.bin` | Every part in three levels of detail (85,000, 31,000 and 22,000 triangles), hinges, and the closed shapes that shots hit |
 | `colour.bin`, `relief.bin`, `gloss.bin` | The paint, its seams, and how metallic and smooth it is |
 | `metal-colour.bin`, `metal-relief.bin`, `metal-gloss.bin` | The same for the landing gear, the wells and the bays |
+| `deck.bin`, `deck-*.bin` | The cockpit as its crew sees it (5,000 triangles), its instruments, and its paint |
 
 ## If something is wrong
 
@@ -77,7 +83,7 @@ worked. `No RH-68 Sparrowhawk` says what is missing; the aircraft is then left o
 | `Stores.cs` | Gun, bays, pylons and what fits them |
 | `Pictures.cs` | Map icon and damage display, drawn from the model |
 | `Hangars.cs` | Offers it wherever the VT-7 is offered |
-| `../shared/` | Unpacking files and drawing outlines, shared with the YF-23 and the Nightjar |
+| `../shared/` | Unpacking files and drawing outlines, shared with the YF-23 and the Nightjar. `deck/` holds the first-person cockpits |
 
 ## Build and check
 

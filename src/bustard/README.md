@@ -2,8 +2,7 @@
 
 A small transport with two propellers for rank 1, with the model from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by
 GrabowMar. Once Blueprinter has loaded all its packs, the plugin copies the game's own CI-22 Cricket in memory and dresses the copy:
-hull, paint, propellers, landing gear and ramp are the Bustard's; controls, propeller and engine scripts and the first-person cockpit
-stay the CI-22's. Every part gets its own weight, wing and drag. The CI-22 stays as it was, and Boscali Summer isn't needed.
+hull, paint, propellers, landing gear and ramp are the Bustard's; controls, propeller and engine scripts stay the CI-22's. Every part gets its own weight, wing and drag. The CI-22 stays as it was, and Boscali Summer isn't needed.
 
 | | UC-48 | CI-22 Cricket |
 | --- | --- | --- |
@@ -24,6 +23,8 @@ armoured, and can't take a tank.
 - **Landing gear:** fixed. The key for the gear does nothing.
 - **Small propellers:** eight along the wing turn when the flaps are down and fold away otherwise. They are only seen: `PartRules.cs`
   counts what they add as part of the flaps.
+- **First-person cockpit:** the author's, for two side by side. The yokes, pedals, throttles and dials on both sides work, and the screen
+  between them shows the CI-22's map with its weapons, or its targeting camera.
 - **Numbers:** `PartRules.cs` holds what each part weighs and lifts. `model/speeds.py` works out from it how it flies.
 - **Left out:** the author's other paints.
 
@@ -45,17 +46,22 @@ Changed: the paint drawn again at a higher resolution in the author's pattern, a
 ```
 export BUSTARD_WORK=<a folder with shape.pkl and paint/>
 python3 model/export.py ../data
+python3 model/cockpit.py <the mod's UC48Bustard.uc48-bustard bundle> ../data
 ```
 
 `shape.pkl` holds a list of meshes, each with its name, place, corners, normals, places on the paint and triangles by material, in metres
 on the aircraft, with its doors shut. `paint/` holds `colour.png` and the author's other `UC48_` pictures.
+
+`model/cockpit.py` reads the first-person cockpit from the author's own Unity bundle, which is packed into the end of
+`BoscaliSummer.dll`, and draws new dials that work. It also needs UnityPy. [shared/deck](../shared/deck) puts it into the copy.
 
 | File, next to `Bustard.dll` | What it holds |
 | --- | --- |
 | `shapes.bin` | Every part in three levels of detail (77,000, 29,000 and 12,000 triangles), hinges, and the closed shapes that shots hit |
 | `colour.bin`, `relief.bin`, `gloss.bin` | The paint, its seams, and how metallic and smooth it is |
 | `metal-*.bin` | The same for the landing gear, propellers, ramp and flap tracks |
-| `cabin-*.bin` | The same for the cabin and the hold |
+| `cabin-*.bin` | The same for the cabin, seen from outside, and the hold |
+| `deck.bin`, `deck-*.bin` | The cockpit as its crew sees it (25,000 triangles), its instruments, and its paint |
 
 ## If something is wrong
 
@@ -76,7 +82,7 @@ The log (`BepInEx/LogOutput.log`) has lines from `UC-48 Bustard` at start-up. `U
 | `Stores.cs` | Hold, door guns, pylons and what fits them |
 | `Pictures.cs` | Map icon and damage display, drawn from the model |
 | `Hangars.cs` | Offers it wherever the CI-22 is offered |
-| `../shared/` | Unpacking files and drawing outlines, shared with our other aircraft |
+| `../shared/` | Unpacking files and drawing outlines, shared with our other aircraft. `deck/` holds the first-person cockpits |
 
 ## Build and check
 

@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using MaximumYield.Shared;
+using MaximumYield.Shared.Deck;
 using UnityEngine;
 
 namespace BlackWidow;
@@ -24,6 +25,8 @@ internal sealed class Kit
     /// <summary>The game's skin where nothing is lit. The formation lights glow in another of the game's materials.</summary>
     internal Material Unlit { get; }
 
+    internal DeckKit Cockpit { get; }
+
     internal Kit(string folder, Aircraft ifrit)
     {
         Material[] materials = ifrit.GetComponentsInChildren<MeshRenderer>(true).SelectMany(renderer => renderer.sharedMaterials).Where(material => material != null).Distinct().ToArray();
@@ -39,6 +42,7 @@ internal sealed class Kit
             for (int level = 0; level < Model.Levels; level++)
                 if (level != Pictures.Level) piece.Shapes[level] = null;
         Paint = new Paint(folder, skin);
+        Cockpit = new DeckKit(folder, "YF-23", Find("Multirole1_glass_int"));
         Current = this;
     }
 

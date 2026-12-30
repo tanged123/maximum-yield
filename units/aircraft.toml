@@ -2174,7 +2174,7 @@ nation_guessed = true
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
 loadouts = ["Air to air", "Strike", "Long range", "Anti-ship"]
-burst_speed = 3600  # its scramjets, for 20 seconds
+fastest = 3600  # its scramjets, for 20 seconds
 own_weapons.Short = "AIM-Y Archangel/Micromissile"
 own_weapons.Medium = "AIM-X Stratos/AIM-Y Archangel/Micromissile"
 own_weapons.Long = "AIM-X Stratos"
@@ -2225,6 +2225,7 @@ tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
 loadouts = ["Multirole: Cordium Railgun | BML-U Burst Missile Launcher | RAM-45D"]
 rank = { ours = 7, author = 4 }
+fastest = 2900  # its mod still lists the KR-67's 1,500
 in_guide = false  # its author asks not to spread it in public
 ace_tier = 0
 from_ships = false

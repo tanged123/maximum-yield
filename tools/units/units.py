@@ -157,7 +157,7 @@ AIRCRAFT = {
     "price": changed, "rank": rank, "radar_size": changed,
     "carries": weapons, "carries_added": weapons, "never_carries": texts, "not_on_station": table_of(texts),
     "no_nuclear": flag, "ignore_author_loadouts": flag, "own_racks": text,
-    "borrowed_skins": flag, "skin_names": texts, "burst_speed": speed,
+    "borrowed_skins": flag, "skin_names": texts, "fastest": speed,
     "ace_tier": ace_tier, "takeoff_music": text, "no_own_music": flag,
     "from_ships": yes_or_no, "tail_hook": yes_or_no, "hook_misleads": flag, "lands_vertically": flag,
     "span": metres, "takeoff": metres, "hangars": some_of(HANGARS), "large_hangar_only": flag,

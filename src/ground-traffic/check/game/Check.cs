@@ -51,6 +51,19 @@ internal static class Check
         That(Tower.For(null) == null && Plugin.HasRoom(null, null), "no airbase does no harm");
         That(Plugin.HasRoom(airfield, null) && Plugin.HasRoom(deck, null), "empty airbases have room");
 
+        Airbase pads = Base(null), padDeck = Base(New<Ship>());
+        AircraftDefinition plane = New<AircraftDefinition>();
+        That(Plugin.HasRoom(airfield, plane), "a plane may start from an airfield");
+        pads.runways[0].Takeoff = padDeck.runways[0].Takeoff = false;
+        That(!Plugin.HasRoom(pads, plane) && !Plugin.CanTakeOff(pads, plane), "but not where no runway is for take-offs");
+        pads.runways = new Airbase.Runway[0];
+        That(!Plugin.HasRoom(pads, plane), "nor from a place with nothing but pads");
+        pads.runways = null;
+        That(!Plugin.HasRoom(pads, plane) && Plugin.HasRoom(pads, null), "a missing list of runways does no harm");
+        That(Plugin.HasRoom(padDeck, plane), "ships are left to the game");
+        CheckLaunch(airfield, pads, plane);
+        CheckBrakes(airfield, pads);
+
         for (int i = 0; i < 2; i++) deck.ControlledAircraft.Add(Leaving(deck));
         That(!Plugin.HasRoom(deck, null), "a deck with two aircraft on their way has no room");
         deck.ControlledAircraft[0].pilots[0].flightInfo.HasTakenOff = true;
@@ -118,6 +131,38 @@ internal static class Check
         That(!Plugin.WasPutAway(jet) && !Plugin.WasPutAway(null), "nobody was put away");
         Plugin.Configure(false, true);
         That(!Plugin.Directs(airfield) && Plugin.HasRoom(airfield, null), "switched off, it directs nothing and has room everywhere");
+    }
+
+    /// <summary>The AI's launches are refused without a runway, whether or not they wait for the queue. Players' never are.</summary>
+    private static void CheckLaunch(Airbase airfield, Airbase pads, AircraftDefinition plane)
+    {
+        Func<Airbase, bool> Refused = airbase =>
+        {
+            object[] arguments = { airbase, plane, true };
+            return !(bool)AccessTools.Method(typeof(Patches), "BeforeCanSpawn").Invoke(null, arguments) && !(bool)arguments[2];
+        };
+        That(!Refused(pads), "a player may start a jump jet from a pad");
+        AccessTools.Method(typeof(Patches), "BeforeDeploy").Invoke(null, null);
+        That(Refused(pads) && !Refused(airfield), "the AI only launches planes where there is a runway");
+        Plugin.Configure(true, false);
+        That(Refused(pads) && !Refused(airfield), "also when launches don't wait");
+        Plugin.Configure(false, true);
+        That(!Refused(pads), "switched off, it's the game's choice");
+        Plugin.Configure(true, true);
+        AccessTools.Method(typeof(Patches), "AfterDeploy").Invoke(null, null);
+    }
+
+    private static void CheckBrakes(Airbase airfield, Airbase pads)
+    {
+        Func<Airbase, bool, bool> Stays = (airbase, hasFlown) =>
+        {
+            Pilot pilot = Leaving(airfield).pilots[0];
+            Set(pilot.currentState, "airbase", airbase);
+            pilot.flightInfo.HasTakenOff = hasFlown;
+            return (bool)AccessTools.Method(typeof(Patches), "HasNowhereToGo").Invoke(null, new object[] { pilot.currentState, pilot });
+        };
+        That(Stays(pads, false), "a jet without a runway keeps its brakes on");
+        That(!Stays(airfield, false) && !Stays(pads, true) && !Stays(null, false), "one with a runway, one that has landed and one still looking don't");
     }
 
     private static void CheckTakeoffPitch()

@@ -77,6 +77,13 @@ internal static class Patches
     private static void AfterTaxi(AIPilotTaxiState __instance, Pilot pilot, bool ___disembarking, ref float ___stuckTimerSpeed, ref float ___stuckTimerYaw)
     {
         if (___disembarking) return;
+        if (HasNowhereToGo(__instance, pilot))
+        {
+            ControlInputs still = pilot.aircraft.GetInputs();
+            still.throttle = 0f;
+            still.brake = 1f;
+            return;
+        }
         Mover mover = Direct(pilot.aircraft);
         if (mover == null || !mover.IsTaxiing) return;
         ControlInputs inputs = pilot.aircraft.GetInputs();
@@ -99,6 +106,16 @@ internal static class Patches
             inputs.brake = 0f;
         }
         if (___stuckTimerSpeed > ReportStuckAfter && ___stuckTimerSpeed - Time.deltaTime <= ReportStuckAfter) ReportStuck(pilot.aircraft, inputs);
+    }
+
+    /// <summary>
+    /// Whether an aircraft that wants to take off has no runway to go to. The game rolls it straight ahead then, without
+    /// steering, into a wall or off the edge. With the brakes on, its pilot gives up after the game's 30 seconds.
+    /// </summary>
+    private static bool HasNowhereToGo(AIPilotTaxiState taxi, Pilot pilot)
+    {
+        Airbase airbase = TaxiAirbase(taxi);
+        return Plugin.IsOn && airbase != null && !pilot.flightInfo.HasTakenOff && !Plugin.HasWayOut(airbase);
     }
 
     private static void ReportStuck(Aircraft aircraft, ControlInputs inputs)
@@ -237,10 +254,11 @@ internal static class Patches
 
     private static void AfterDeploy() => isDeploying = false;
 
-    /// <summary>Lets the AI launch from the next airbase, or a little later, while this one is full.</summary>
+    /// <summary>Lets the AI launch from the next airbase, or a little later, while this one is full or has no runway for it.</summary>
     private static bool BeforeCanSpawn(Airbase __instance, AircraftDefinition definition, ref bool __result)
     {
-        if (!isDeploying || !Plugin.HoldsLaunches || Plugin.HasRoom(__instance, definition)) return true;
+        if (!isDeploying || !Plugin.IsOn) return true;
+        if (Plugin.HoldsLaunches ? Plugin.HasRoom(__instance, definition) : Plugin.CanTakeOff(__instance, definition)) return true;
         __result = false;
         return false;
     }

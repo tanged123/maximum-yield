@@ -1,6 +1,7 @@
 # Vanilla Markers
 
-Modded units use the game's own markers on the HUD, and every unit has a clear symbol on the maps and in lists.
+Modded units use the game's own markers on the HUD, and every unit has a clear symbol in lists. The maps look as the
+game draws them.
 
 The game marks every aircraft on the HUD with the same picture, and every missile with another. Ships, vehicles and buildings
 have a small set by type. Some mods bring a picture of their own instead: the J-20A put its map outline on the HUD, where it
@@ -10,16 +11,16 @@ looks like a tiny plane rather than a target.
 
 A unit that already has one of the game's markers is left alone. The others get these:
 
-| Unit | HUD | Map |
-| --- | --- | --- |
-| Aircraft, helicopter, drone | The game's aircraft marker | Its own outline stays |
-| Submarine (built as an aircraft by its mod) | Ship | The submarine symbol |
-| Ship | Ship, or carrier if aircraft fly from it | The symbol of its class |
-| Missile, bomb, shell | The game's missile marker | The game's missile |
-| Vehicle | By the type it shows, such as MBT or SAM R, otherwise by what it is armed against | The symbol of its type |
-| Emplaced gun or launcher | The same | The symbol of its type |
-| Container or pallet of ammunition or fuel | Building | The symbol of its load |
-| Building | By the type it shows, otherwise radar or building | A rectangle of its size |
+| Unit | HUD | Lists | Map |
+| --- | --- | --- | --- |
+| Aircraft, helicopter, drone | The game's aircraft marker | Its own outline, cleaned | Its own outline |
+| Submarine (built as an aircraft by its mod) | Ship | The submarine symbol | Its own outline |
+| Ship | Ship, or carrier if aircraft fly from it | The symbol of its class | Its own outline |
+| Missile, bomb, shell | The game's missile marker | The game's missile | The game's missile |
+| Vehicle | By the type it shows, such as MBT or SAM R, otherwise by what it is armed against | The symbol of its type | The game's square |
+| Emplaced gun or launcher | The same | The symbol of its type | The game's picture, or a rectangle of its size |
+| Container or pallet of ammunition or fuel | Building | The symbol of its load | The game's square |
+| Building | By the type it shows, otherwise radar or building | None | A rectangle of its size |
 
 - Aircraft keep their outlines on the map because the game gives each of its own one too.
 - Colours of the sides, the box around a target and every other sign on the HUD are not touched.
@@ -29,20 +30,16 @@ A unit that already has one of the game's markers is left alone. The others get 
 In the pack this changes the J-20A, the F-35A, the P-1112 family and the submarines. `BepInEx/LogOutput.log` names every
 unit that was changed.
 
-## The map symbols
+## The symbols in lists
 
-The game draws every vehicle on the map as the same box, and mods add ship and aircraft pictures of different sizes, some on a
-black square. The hangar, the encyclopedia and the RTS mode show the same pictures in their lists. So the plugin replaces them:
+The hangar, the encyclopedia and the RTS mode show a unit's map picture in their lists. The game has the same box for every
+vehicle, and mods add ship and aircraft pictures of different sizes, some on a black square. So the plugin replaces them there:
 
 - Vehicles, emplaced guns, ships and supply containers get one of 51 solid symbols by type: tank, anti-aircraft gun, radar, frigate and so on.
   The game's own units get them too. `symbol` in a unit's [record](../../units/README.md) says which it gets. A unit without a record goes by the
   type it shows, then by what it is armed against.
-- Aircraft keep their outline, but white on a clear ground, centred, and all of one size in lists. On the map they stay as large
-  as they were.
-- On the maps, vehicles, emplaced guns, ships and containers stand upright in a thin frame on a dark plate, like the game's marks on
-  the HUD, so they stay readable over roads and beside each other. They are larger than the game's marks and of one size.
-  Aircraft have a dark edge instead of a frame, because they turn with their heading, and their thin parts, such as rotor
-  blades, are drawn thicker. Everything has the colour of its side. Lists show the plain symbol.
+- Aircraft keep their outline, but white on a clear ground, centred, and all of one size.
+- The maps show none of this. Their marks keep the game's pictures, sizes and look.
 - The cockpit HUD keeps the game's markers.
 
 ![The symbols](symbols/symbols.png)
@@ -59,8 +56,8 @@ drawn. The log names the aircraft.
 
 ## Settings
 
-`Enabled` under `Vanilla Markers`, `Map Symbols` and `Weapon Screen` in `BepInEx/config/tanged123.vanillamarkers.cfg`, and
-`Dark Edges On Maps` under `Map Symbols`. They need a restart. The symbols also need `Vanilla Markers` to be on.
+`Enabled` under `Vanilla Markers`, `Map Symbols` and `Weapon Screen` in `BepInEx/config/tanged123.vanillamarkers.cfg`. They
+need a restart. The symbols also need `Vanilla Markers` to be on.
 
 ## How it works
 
@@ -68,7 +65,7 @@ The plugin reads the game's pictures before any mod adds its units to the game's
 loads, it writes them into the definitions of units with other pictures. It also looks at a unit when its marker is made, for
 definitions that a mod adds or changes later. The rules are in `MarkerRules.cs` and
 `MapSymbols.cs`, and `OutlineShape.cs` cleans the outlines.
-`MapMark.cs` draws the frames and dark edges, and `MapMarks.cs` puts them on the game's map.
+The map takes its pictures from the same definitions, so the plugin remembers the game's one and puts it back on each map mark.
 
 ## Build and check
 

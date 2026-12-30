@@ -113,34 +113,41 @@ internal static class Check
         Sprite tankSymbol = Picture("mapSymbol_tank"), carrierSymbol = Picture("mapSymbol_carrier"), clean = Picture("clean"), broken = Picture("broken");
         MapPictures.Add("tank", tankSymbol);
         MapPictures.Add("carrier", carrierSymbol);
-        MapPictures.Clean = sprite => sprite == broken ? throw new InvalidOperationException() : new MapPictures.Outline(clean, 0.5f);
+        MapPictures.Clean = sprite => sprite == broken ? throw new InvalidOperationException() : clean;
 
         var tank = Unit<VehicleDefinition>("Tank", launcherMarker, launcherMarker, square);
         tank.code = "MBT";
-        That(Markers.Apply(tank) && tank.mapIcon == tankSymbol && tank.friendlyIcon == launcherMarker, "the game's tank gets the tank symbol on the map only");
+        That(Markers.Apply(tank) && tank.mapIcon == tankSymbol && tank.friendlyIcon == launcherMarker, "the game's tank gets the tank symbol in lists, not on the HUD");
+        That(Markers.TryMap(tank, out Sprite shown) && shown == square, "and keeps the game's square on the map");
         That(!Markers.Apply(tank) && tank.mapIcon == tankSymbol, "a second look changes nothing");
 
         var ship = Unit<ShipDefinition>("Carrier", launcherMarker, launcherMarker, drawing);
         carriers.Add(ship);
         That(Markers.Apply(ship) && ship.mapIcon == carrierSymbol, "a carrier gets the carrier symbol");
+        That(Markers.TryMap(ship, out shown) && shown == drawing, "and keeps its own picture on the map");
 
         var jet = Unit<AircraftDefinition>("Jet", plane, plane, drawing);
         jet.mapIconSize = 2f;
-        That(Markers.Apply(jet) && jet.mapIcon == clean && jet.mapIconSize == 1f, "an aircraft gets its cleaned outline at the same size on the map");
-        That(!Markers.Apply(jet) && jet.mapIconSize == 1f, "and only once");
+        That(Markers.Apply(jet) && jet.mapIcon == clean && jet.mapIconSize == 2f, "an aircraft gets its cleaned outline in lists");
+        That(Markers.TryMap(jet, out shown) && shown == drawing, "and keeps its own picture and size on the map");
+        That(!Markers.Apply(jet) && Markers.TryMap(jet, out shown) && shown == drawing, "and only once");
 
         var odd = Unit<AircraftDefinition>("Odd", plane, plane, broken);
-        That(!Markers.Apply(odd) && odd.mapIcon == broken, "an outline that can't be read stays");
+        That(!Markers.Apply(odd) && odd.mapIcon == broken && !Markers.TryMap(odd, out _), "an outline that can't be read stays");
 
         var radar = Unit<VehicleDefinition>("Radar", launcherMarker, launcherMarker, drawing);
         radar.code = "RDR";
         That(Markers.Apply(radar) && radar.mapIcon == square, "without its symbol a vehicle still gets the game's square");
+        var truckOfMod = Unit<VehicleDefinition>("Mod tank", launcherMarker, launcherMarker, drawing);
+        truckOfMod.code = "MBT";
+        That(Markers.Apply(truckOfMod) && truckOfMod.mapIcon == tankSymbol && Markers.TryMap(truckOfMod, out shown) && shown == square, "a mod's own vehicle picture gives way to the square on the map");
         var hut = Unit<BuildingDefinition>("Hut", launcherMarker, launcherMarker, drawing);
         That(Markers.Apply(hut) && hut.mapIcon == null, "buildings stay rectangles");
         MapPictures.Add("aa_gun_fixed", tankSymbol);
         var gun = Unit<BuildingDefinition>("Gun", launcherMarker, launcherMarker, null);
         gun.jsonKey = "Emplacement1_23mm";
         That(Markers.Apply(gun) && gun.mapIcon == tankSymbol && !Markers.Apply(gun), "an emplaced gun gets its symbol, though it is a building without a picture");
+        That(Markers.TryMap(gun, out shown) && shown == null, "and stays a rectangle on the map");
     }
 
     /// <summary>

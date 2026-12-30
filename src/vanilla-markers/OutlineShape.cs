@@ -16,11 +16,9 @@ internal static class OutlineShape
 
     /// <summary>
     /// Takes RGBA bytes and returns how solid each point of the new square picture is, or null if nothing is drawn.
-    /// <paramref name="scale"/> is the drawing's old share of its picture divided by the new one.
     /// </summary>
-    internal static byte[] Fit(byte[] rgba, int width, int height, int size, out float scale)
+    internal static byte[] Fit(byte[] rgba, int width, int height, int size)
     {
-        scale = 1f;
         float[] solid = Solid(rgba, width, height);
         int left = width, right = -1, bottom = height, top = -1;
         for (int y = 0; y < height; y++)
@@ -34,7 +32,6 @@ internal static class OutlineShape
 
         int wide = right - left + 1, high = top - bottom + 1;
         float longest = Math.Max(wide, high), step = longest / (size * Fill);
-        scale = Math.Max(wide / (float)width, high / (float)height) / Fill;
         float middleX = (left + right + 1) / 2f, middleY = (bottom + top + 1) / 2f;
         var made = new byte[size * size];
         for (int y = 0; y < size; y++)

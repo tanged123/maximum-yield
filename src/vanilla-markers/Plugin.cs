@@ -12,7 +12,7 @@ namespace VanillaMarkers;
 /// Gives modded units the game's own markers on the HUD and the map. The rules are in <see cref="MarkerRules"/>. The
 /// other mods' files stay as their authors made them. Also repairs their weapon screens, see <see cref="WeaponScreen"/>.
 /// </summary>
-[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.5.0")]
+[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.6.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static ManualLogSource log;
@@ -28,14 +28,9 @@ public sealed class Plugin : BaseUnityPlugin
         if (!Config.Bind("Vanilla Markers", "Enabled", true,
             "Modded units use the game's own markers on the HUD and the map instead of pictures from their mod. Needs a restart.").Value) return;
         if (Config.Bind("Map Symbols", "Enabled", true,
-            "Vehicles and ships show one symbol per type, such as tank or radar, on the maps and in lists. Aircraft keep their outline, all drawn alike. Needs a restart.").Value)
-        {
-            MapPictures.WithMarks = Config.Bind("Map Symbols", "Dark Edges On Maps", true,
-                "On the maps, vehicles and ships stand upright in a thin frame on a dark plate, and aircraft have a dark edge. Off, the maps show the plain symbols. Needs a restart.").Value;
+            "Vehicles and ships show one symbol per type, such as tank or radar, in lists. Aircraft keep their outline, all drawn alike. The maps show the game's own pictures. Needs a restart.").Value)
             Guard(MapPictures.Load);
-        }
         Install(harmony);
-        if (MapPictures.Ready && MapPictures.WithMarks) MapMarks.Install(harmony);
         SceneManager.sceneLoaded += (_, _) => Sweep();
     }
 
@@ -45,7 +40,9 @@ public sealed class Plugin : BaseUnityPlugin
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes),
             prefix: Hook(nameof(BeforeLoad), int.MaxValue), postfix: Hook(nameof(AfterLoad), int.MinValue));
         // Catches units that a mod adds or changes later. The 3D HUD reads the definition itself, every frame.
-        harmony.Patch(AccessTools.DeclaredMethod(typeof(UnitMapIcon), nameof(UnitMapIcon.SetIcon)), prefix: Hook(nameof(BeforeMarker), int.MaxValue));
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(UnitMapIcon), nameof(UnitMapIcon.SetIcon)), prefix: Hook(nameof(BeforeMarker), int.MaxValue),
+            postfix: Hook(nameof(OnMap), int.MaxValue));
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(UnitMapIcon), nameof(UnitMapIcon.ClearMissileWarning)), postfix: Hook(nameof(OnMap), int.MaxValue));
         harmony.Patch(AccessTools.DeclaredConstructor(typeof(HUDUnitMarker), new[] { typeof(Unit), typeof(Image) }), prefix: Hook(nameof(BeforeMarker), int.MaxValue));
     }
 
@@ -70,6 +67,9 @@ public sealed class Plugin : BaseUnityPlugin
         UnitDefinition definition = unit.definition;
         Guard(() => { if (Markers.Apply(definition)) Report(new List<string> { definition.unitName }); });
     }
+
+    /// <summary>The game takes a map mark's picture from the definition, where the lists' picture is.</summary>
+    private static void OnMap(UnitMapIcon __instance) => Guard(() => Markers.ShowOnMap(__instance.iconImage, __instance.unit));
 
     private static void BeforeWeaponScreen(PylonIndicator __instance) => Guard(() =>
     {

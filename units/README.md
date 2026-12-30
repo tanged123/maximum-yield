@@ -59,6 +59,7 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 | `carries_added` | More of them, added in a later version. They are listed only here, so that saved settings get them too. |
 | `never_carries` | Weapons of the game that it may not select |
 | `not_on_station` | The same for single stations, by the start of the station's name |
+| `burst_speed` | Speed in km/h that it reaches for a short while, if more than its listed top speed. The overspeed warning waits for it. |
 | `no_nuclear` | `true` for no nuclear weapons at all |
 | `ignore_author_loadouts` | `true` if its author's loadouts shouldn't widen what it may select |
 | `own_weapons` | The weapons its own mod brings, by kind, the best first. Its loadouts take these first. |

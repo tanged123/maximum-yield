@@ -135,6 +135,8 @@ def modpack_balance(records):
         dictionary("Short codes of aircraft that differ from the designation in the name. The hangar and the encyclopedia show the two side by side "
                    "and leave out what the name repeats, which fails for \"E9\" next to \"E-9 Blackout\".", "Codes", "string",
                    [(key, quote(value)) for key, value in having("code")]),
+        dictionary("The speed in km/h that an aircraft reaches for a short while, if that is more than its listed top speed.", "BurstSpeed", "float",
+                   [(key, number(value)) for key, value in having("burst_speed")]),
         keys("Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. "
              "Their tag becomes their name.", "BorrowedTags", flagged("borrowed_skins")),
         dictionary("Further names that player-made skins for an aircraft go by.", "SkinNames", "string[]",

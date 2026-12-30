@@ -958,6 +958,12 @@ namespace ModpackBalance
             ["PWMK1"] = "PW-Mk.I",
         };
 
+        /// <summary>The speed in km/h that an aircraft reaches for a short while, if that is more than its listed top speed.</summary>
+        internal static readonly Dictionary<string, float> BurstSpeed = new Dictionary<string, float>
+        {
+            ["MY_FR88_Peregrine"] = 3600f,
+        };
+
         /// <summary>Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. Their tag becomes their name.</summary>
         internal static readonly HashSet<string> BorrowedTags = new HashSet<string>
         {

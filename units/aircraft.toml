@@ -2174,6 +2174,7 @@ nation_guessed = true
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
 loadouts = ["Air to air", "Strike", "Long range", "Anti-ship"]
+burst_speed = 3600  # its scramjets, for 20 seconds
 own_weapons.Short = "AIM-Y Archangel/Micromissile"
 own_weapons.Medium = "AIM-X Stratos/AIM-Y Archangel/Micromissile"
 own_weapons.Long = "AIM-X Stratos"

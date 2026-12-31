@@ -15,7 +15,8 @@ loaded = "\\] Loading: [\\d.]+ s without sound"
 [[plugin]]
 name = "Looks"
 good = [
-    { line = "New looks for: B-52J, Centurion, Praetor, PB-22, B-1B, ADA-01B Adler, XFA-27 Scarface, KR-44, J-36, Poeing Pack, P220, Su-25, Eroge Weapon Pack, Models, Undertow" },
+    { line = "New looks for: B-52J, Centurion, Praetor, PB-22, B-1B, ADA-01B Adler, XFA-27 Scarface, KR-44, J-36, Poeing Pack, P220, Su-25, Eroge Weapon Pack, Models, Undertow, First-person pilot" },
+    { line = "First-person pilot sits below the eye, hands on the controls" },
     { line = "Looks prepared while the mission loads" },
     { line = "Models of Gunmageddon: (\\d+) of \\1 new models" },
     { line = "Models of SL-300: (\\d+) of \\1 new models" },

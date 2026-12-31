@@ -6,6 +6,8 @@ A slimmer nose, a rounder hull and sharper paint for the KR-44 Revenant. The mod
   the canopy slope into it. The canopy, the cockpit and everything in it stay where they are.
 - **Nose probe**: one, in line with the nose. The mod's model has two from the same point, a level one and a longer one that points
   down a little, which looks like two antennas.
+- **Main landing gear**: its wells end at the hull and its doors follow it. In the mod the wells are boxes 5 cm wider than the hull, which
+  stick out on both sides with their ribs showing.
 - **Hull, wings and tails**: twice the triangles on the round parts, and one even shading across all of them. Thin parts keep their
   straight edges.
 - **Gun**: its open pit is closed, and only the fairing with the barrel shows. The muzzle moves inwards with it, by 16 cm.
@@ -24,7 +26,7 @@ doesn't stop a battle, and the aircraft shows the first livery until they are th
 
 Before it swaps shapes, the plugin compares the number of corners of each with the version it was made for (1.2.1), and leaves all of them
 alone if one differs. After any other problem the mod's own look stays too, with a warning in the log. `BepInEx/LogOutput.log`
-says `KR-44 shapes: 79 parts changed` and `KR-44 paint: 5 materials changed`.
+says `KR-44 shapes: 85 parts changed` and `KR-44 paint: 5 materials changed`.
 
 The pictures are block-compressed. They take about 100 MB of graphics memory, and the mod's, which they replace, are not compressed.
 

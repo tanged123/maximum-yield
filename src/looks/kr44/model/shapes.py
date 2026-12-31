@@ -5,6 +5,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from smooth import smooth, weld
+from wells import fit
 
 SKIN = lambda x: x['mats'][0][:4] in ('1001', '1002', '1003', '1004', '1005')
 # ---- the nose. Stations along the aircraft: half width now, half width wanted, height factor
@@ -275,7 +276,7 @@ def build(xs):
             fr.append(y)
             continue
         fr.append(bend(y, y['path'].startswith('Cannon')))
-    return one_probe(fr)
+    return fit(one_probe(fr))
 
 
 if __name__ == '__main__':

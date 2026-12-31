@@ -18,7 +18,7 @@ namespace AceTiers
     /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, sews an emblem
     /// for those that have none, and lets a mission call in a squadron by name.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.10.2")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.10.3")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -82,6 +82,13 @@ namespace AceTiers
             {
                 paint.UnpatchSelf();
                 log.LogError($"This version of NO Aces High paints its jets in another way, so their colours aren't matched to the emblems: {ex}");
+            }
+            var skins = new Harmony(Guid + ".skins");
+            try { VisibleSkin.Apply(skins, aces.Mod, log); }
+            catch (Exception ex)
+            {
+                skins.UnpatchSelf();
+                log.LogError($"This version of NO Aces High dresses its jets in another way, so its paint can miss the KR-44 and the F-35A: {ex}");
             }
             var themes = new Harmony(Guid + ".themes");
             try { SharedThemes.Apply(themes, aces.Mod, Path.Combine(Path.GetDirectoryName(typeof(Plugin).Assembly.Location), "themes"), log); }

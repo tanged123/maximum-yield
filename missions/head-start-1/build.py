@@ -43,7 +43,7 @@ PATROL_DELAY, PATROL_LIMIT = 40, 110  # seconds
 # Then the transports are close to home and nobody can take the win away any more. It must pass before the first of them
 # lands: 78 km at the C-75's full 264 m/s take 296 s, and the game counts a plane that has landed as gone.
 HOME_FREE = 280
-ACES_PAUSE = 10
+ACES_PAUSE = 60  # seconds between the patrol and the aces, to regroup
 
 # ---------------------------------------------------------------- what you can fly
 

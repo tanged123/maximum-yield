@@ -1192,7 +1192,7 @@
     "Say aces",
     "Call aces"
    ],
-   "seconds": 10.0
+   "seconds": 60.0
   },
   {
    "Type": "WaitSeconds",

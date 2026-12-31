@@ -174,6 +174,7 @@ namespace ModpackBalance
             ["Gunship"] = new Job("@Rocket", "@Rocket", "@Rocket|@Antitank") { ForAi = false, BuiltIn = true },
             ["Jamming"] = new Job("@Antiradar|@Jammer", "@Jammer", "@Jammer|@Antiradar|@Medium|@Short"),
             ["Submarine hunt"] = new Job("@Torpedo|@Sonobuoy", "@Torpedo", "@Torpedo|@Sonobuoy|@Antiship|@Short"),
+            ["Anti-satellite"] = new Job("ASM-9A Mjolnir|@Long", "@Short", "@Long|@Medium|@Short") { ForAi = false, NeedsFirst = true },
             ["AWACS"] = new Job("@Medium", "@Short", "@Medium|@Short|@Jammer") { Radar = true },
             ["Missile defence"] = new Job("@Medium", "@Short", "@Medium|@Short|@Jammer") { BuiltIn = true },
             ["Refuelling"] = new Job(Rockets, Rockets, Rockets) { ForAi = false, BuiltIn = true },

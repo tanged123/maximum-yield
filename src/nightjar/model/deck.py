@@ -122,7 +122,7 @@ def drive_plate(author):
     draw.rectangle((4, 242, 506, 507), fill=BLACK)
     for y in (242, 330, 418):
         draw.line((14, y, 494, y), fill=DARK, width=2)
-    for y, label in ((286, 'FUEL'), (374, 'WEAPONS'), (462, 'SKIN HEAT')):
+    for y, label in ((286, 'FUEL'), (374, 'SCRAMJETS'), (462, 'SKIN HEAT')):
         draw.text((20, y), label, font=font(29), fill=WHITE, anchor='lm')
     draw.rectangle((196, 270, 396, 302), outline=CYAN, width=2)
     draw.text((490, 286), '%', font=font(28), fill=CYAN, anchor='rm')
@@ -142,12 +142,12 @@ def flight_plate(author, feet):
 
 
 def signs(author):
-    """A sheet with the signs for values above and the two words for the weapons below, white on clear."""
+    """A sheet with the signs for values above and the two words for the scramjets below, white on clear."""
     sheet = Image.new('L', (408, HIGH + 44))
     for i in range(len(SIGNS)):
         sheet.paste(author.convert('L').crop((i * 64, 0, i * 64 + 64, 96)).resize((WIDE, HIGH), Image.LANCZOS), (i * WIDE, 0))
     draw = ImageDraw.Draw(sheet)
-    for x, word in ((0, 'READY'), (204, 'LOCKED')):
+    for x, word in ((0, 'OFF'), (204, 'LIT')):
         draw.rectangle((x, HIGH, x + 203, HIGH + 43), outline=255, width=3)
         draw.text((x + 102, HIGH + 22), word, font=font(30), fill=255, anchor='mm')
     return sheet

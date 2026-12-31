@@ -42,6 +42,9 @@ internal sealed class Airframe
     /// <summary>The slot that the exhaust leaves through, on the right side, and its width and height compared with the KR-67's flame.</summary>
     private static readonly Vector3 Slot = new Vector3(2.02f, -.15f, -6.95f), SlotSize = new Vector3(1.41f, .33f, 1f);
 
+    /// <summary>How far behind that the scramjet's flame starts (m).</summary>
+    private const float ScramBehind = .3f;
+
     /// <summary>How far the KR-67's doors open, in degrees. They differ even within a pair.</summary>
     private static readonly Dictionary<string, float> DoorTravel = new Dictionary<string, float>(StringComparer.Ordinal)
     {
@@ -377,6 +380,17 @@ internal sealed class Airframe
                 flame.SetValue(burner, renderer);
                 burners.SetValue(burner, i);
             }
+            var scram = new GameObject("XF72_scramflame") { layer = old.gameObject.layer };
+            scram.transform.SetParent(nozzle, false);
+            scram.transform.SetPositionAndRotation(Place(0f, ScramBehind), root.rotation);
+            scram.AddComponent<MeshFilter>();
+            MeshRenderer light = scram.AddComponent<MeshRenderer>();
+            light.sharedMaterial = kit.Flame;
+            light.shadowCastingMode = ShadowCastingMode.Off;
+            light.receiveShadows = false;
+            light.enabled = false;
+            scram.AddComponent<ScramFlame>().Set(root.GetComponent<HighSpeed>(), Part("nozzle_" + side), light, renderer);
+
             Transform glow = Find(nozzle, "afterburner_glow_" + side);
             glow.position = Place(.05f, -.75f);
             glow.localScale = Vector3.Scale(glow.localScale, new Vector3(SlotSize.x, SlotSize.y, .6f));

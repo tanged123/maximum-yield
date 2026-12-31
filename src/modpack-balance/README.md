@@ -282,6 +282,11 @@ The AGM-111 Nemesis cost as much as four AShM-300 for about twice the damage of 
 use. The smaller racks stay selectable. Fighters keep theirs, because more would stick out. The price stays at 5M because
 ordinary AI and aircraft below `Bomber` may not carry anything from there up. `More Nemesis Missiles` turns the racks off.
 
+## Sabres for the XF-72
+
+The FS-41's AAM-45 Sabre is 4.3 m long and the XF-72's two large bays are 4.0 and 4.1 m. `SabreRacks.cs` hangs two in each, 7 percent
+smaller than they are; what flies off is the full missile. This goes with `Fill Weapon Gaps`. The missile and its price stay as they are.
+
 ## One price for one weapon
 
 Several mods bring the same real weapon, each with the price of whatever vanilla weapon it was copied from. A 2000 lb JDAM

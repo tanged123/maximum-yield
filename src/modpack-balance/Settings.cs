@@ -184,7 +184,7 @@ namespace ModpackBalance
                 "Offers racks with more AGM-111 Nemesis in the bays of the Praetor, Centurion, Darkreach, Alkyon and PB-22.").Value;
 
             FillWeaponGaps = enabled & config.Bind("Loadouts", "Fill Weapon Gaps", true,
-                "Gives aircraft with too few or only fictional weapons more to choose: real ones for the F-16XL and ASF-X, bombs and missiles under the Rafale, and a first loadout for the J-36.").Value;
+                "Gives aircraft with too few or only fictional weapons more to choose: real ones for the F-16XL and ASF-X, bombs and missiles under the Rafale, the FS-41's Sabre in the XF-72's bays, and a first loadout for the J-36.").Value;
             ReadyLoadouts = enabled & config.Bind("Loadouts", "Ready-Made Loadouts", true,
                 "Gives every aircraft up to six ready-made loadouts by job, cargo, troops and AWACS included. The first shows off what the aircraft is best at and is what the hangar starts with. Loadouts that you saved, and the weapons you used last, stay.").Value;
             ClearNames = enabled & config.Bind("Loadouts", "Clear Names", true,

@@ -215,6 +215,20 @@ of the theme's name; a theme without files is left out. Music in the mod's own `
 | Umbra Solis | [Signal to Noise](https://www.scottbuckley.com.au/library/signal-to-noise/) |
 | Vermilion Team | [Legionnaire (2022 Remaster)](https://www.scottbuckley.com.au/library/legionnaire-2022/) |
 
+## Where squadrons appear
+
+NO Aces High puts a squadron 60 km from the player it hunts, towards its own nearest airbase. On a map 82 km across that is mostly
+outside the map, and for a player who has left the map it is far outside. The plugin leaves a place inside the map alone and moves
+any other to the inner edge, 5 km from the border:
+
+- at least 35 km from every player of the hunted side, and out of reach of its ships and air defences, as far as the map has room,
+- at about the distance and from the side that the mod had chosen,
+- for a player outside the map, at the edge facing them.
+
+This counts for squadrons that come by themselves, that a mission, the test range or a commander calls, and for friendly aces. In
+multiplayer only the host needs it. Launches from NO Aces High's own test menu at a fixed distance stay as they are. The log says
+"Aces arrive inside the map" with the distance when it moved one.
+
 ## Hard manoeuvres
 
 In NO Aces High's own manoeuvres (pulling up from the ground, breaking from a missile, the hunt) the mod moves the control surfaces
@@ -254,7 +268,7 @@ With `Aircraft` set as well, that jet is used and only the weapons follow the ti
 
 ## Check
 
-`check/rules` tests the rules, the sewing of emblems and the pull of a model jet without the game and runs in CI:
+`check/rules` tests the rules, the places where squadrons appear, the sewing of emblems and the pull of a model jet without the game and runs in CI:
 
 ```
 dotnet run --project src/ace-tiers/check/rules

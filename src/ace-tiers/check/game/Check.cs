@@ -167,6 +167,7 @@ static class Check
         Expect("and the three that draw an emblem", new Harmony("tanged123.acetiers.patches").GetPatchedMethods().Count() == 3);
         Expect("and the two that a mission listens to", new Harmony("tanged123.acetiers.missions").GetPatchedMethods().Count() == 2);
         Expect("and the two that a hard manoeuvre goes through", new Harmony("tanged123.acetiers.flying").GetPatchedMethods().Count() == 2);
+        CheckArrivals();
         CheckMissions(pluginType.Assembly.GetType("AceTiers.MissionAces"));
         CheckIntros(pluginType.Assembly.GetType("AceTiers.IntroScript"));
         CheckEmblems(plugin);
@@ -464,6 +465,52 @@ static class Check
         running = null;
         handmade.Clear();
         skip.SetValue(null, false);
+    }
+
+    static Vector2 halfMap;
+    static bool Half(ref Vector2 half, ref bool __result) { half = halfMap; __result = true; return false; }
+    static bool East(ref Vector3 __result) { __result = new Vector3(1f, 0f, 0f); return false; }
+    static bool Side(ref FactionHQ __result) { __result = New<FactionHQ>(); return false; }
+    static object[] helped;
+    static bool Note(float? distanceOverride) { helped = new[] { AccessTools.Field(spawner, "Placement").GetValue(null), distanceOverride }; return false; }
+
+    // The mod's own search for a safe place, with nobody on the map, and its launch of friendly aces up to the point where they'd appear.
+    static void CheckArrivals()
+    {
+        var harmony = new Harmony("check.arrivals");
+        harmony.Patch(AccessTools.Method(mod.GetType("NOAcesHigh.Encounters"), "TryGetMapHalfExtents"), new HarmonyMethod(typeof(Check), "Half"));
+        harmony.Patch(AccessTools.Method(spawner, "DirectionToNearestBase"), new HarmonyMethod(typeof(Check), "East"));
+        harmony.Patch(AccessTools.Method(spawner, "AceSideFor"), new HarmonyMethod(typeof(Check), "Side"));
+        halfMap = new Vector2(41000f, 41000f);
+        MethodInfo safe = AccessTools.Method(spawner, "SafeSpawn"), spawn = AccessTools.Method(spawner, "SpawnInner");
+        FactionHQ hunted = New<FactionHQ>();
+        Func<GlobalPosition, float, Vector3> place = (player, distance) =>
+        {
+            var args = new object[] { hunted, player, new Vector3(1f, 0f, 0f), distance };
+            safe.Invoke(null, args);
+            Vector3 dir = (Vector3)args[2];
+            float metres = (float)args[3];
+            return new Vector3(player.x + dir.x * metres, metres, player.z + dir.z * metres);
+        };
+        Func<Vector3, bool> inside = spot => Math.Abs(spot.x) <= 36001f && Math.Abs(spot.z) <= 36001f;
+        Vector3 at = place(new GlobalPosition(-30000f, 3000f, 0f), 60000f);
+        Expect("a place inside the map is left alone", at.y == 60000f && at.x == 30000f);
+        at = place(new GlobalPosition(0f, 3000f, 0f), 60000f);
+        Expect("the mod's usual distance no longer ends outside the map", inside(at) && at.x > 0f && at.y >= 34999f);
+        at = place(new GlobalPosition(-250000f, 30000f, 10000f), 60000f);
+        Expect("nor does flying far away before they come", inside(at) && at.x < -35000f);
+
+        harmony.Patch(spawn, new HarmonyMethod(typeof(Check), "Note") { priority = Priority.Last });
+        Action<GlobalPosition, float?, bool> launch = (anchor, distance, stagger) =>
+            spawn.Invoke(null, new object[] { Squadron(2), anchor, null, hunted, 0, distance, null, stagger });
+        launch(new GlobalPosition(20000f, 3000f, 0f), 36000f, true);
+        var sent = (ValueTuple<Vector3, bool>)helped[0];
+        Expect("friendly aces arrive inside it too", inside(new Vector3(20000f + sent.Item1.x * (float)helped[1], 0f, sent.Item1.z * (float)helped[1])) && !sent.Item2);
+        Expect("and the next squadron gets its own direction", AccessTools.Field(spawner, "Placement").GetValue(null) == null);
+        launch(new GlobalPosition(20000f, 3000f, 0f), 3000f, false);
+        Expect("test launches at a distance stay", helped[0] == null && (float)helped[1] == 3000f);
+        harmony.UnpatchSelf();
+        Expect("every move is in the log", lines.RemoveAll(line => line.Contains("Aces arrive inside the map")) == 3);
     }
 
     static bool Readable(ref bool __result) { __result = true; return false; }

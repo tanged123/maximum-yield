@@ -52,10 +52,11 @@ internal static class Markers
     /// <summary>Returns the names of the units that were changed.</summary>
     internal static List<string> ApplyAll(Encyclopedia book) => Units(book).Where(Apply).Select(unit => unit.unitName).ToList();
 
-    /// <summary>Returns whether anything was changed. Units without a picture stay without one, except those that have a map symbol.</summary>
+    /// <summary>Returns whether anything was changed. Units without a picture stay without one, except missiles and those that have a map symbol.</summary>
     internal static bool Apply(UnitDefinition unit)
     {
         if (unit == null || !Ready) return false;
+        if (unit is MissileDefinition) return ApplyMissile(unit);
         // Many mods copy one of the game's units after it got our picture, so the copy never had another one.
         if (MapPictures.IsOurs(unit.mapIcon) && !onMap.ContainsKey(unit) && before.TryGetValue(unit.mapIcon, out Sprite original)) unit.mapIcon = original;
         bool friendly = IsForeign(unit.friendlyIcon), hostile = IsForeign(unit.hostileIcon);
@@ -75,6 +76,29 @@ internal static class Markers
             changed |= swapped;
         }
         if (map && IsForeign(unit.mapIcon)) changed |= ReplaceMap(unit, kind);
+        return changed;
+    }
+
+    /// <summary>
+    /// All of the game's missiles have both pictures. A mod's missile without one is a plain square on the map, such as a copy that was
+    /// made before the original got its pictures.
+    /// </summary>
+    private static bool ApplyMissile(UnitDefinition unit)
+    {
+        bool changed = false;
+        if (known.TryGetValue(MarkerRules.ForSide("missile", hostile: false), out Sprite marker) && (unit.friendlyIcon != marker || unit.hostileIcon != marker))
+        {
+            unit.friendlyIcon = unit.hostileIcon = marker;
+            unit.iconSize = MarkerRules.Size(UnitKind.Missile);
+            changed = true;
+        }
+        if (known.TryGetValue(MarkerRules.MissileMap, out Sprite picture) && unit.mapIcon != picture)
+        {
+            unit.mapIcon = picture;
+            unit.mapIconSize = MarkerRules.Size(UnitKind.Missile);
+            unit.mapOrient = true;
+            changed = true;
+        }
         return changed;
     }
 

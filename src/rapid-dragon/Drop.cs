@@ -50,7 +50,14 @@ namespace RapidDragon
 
         internal static void AfterLoaded(CarriedUnit __instance, UnitDefinition definition)
         {
-            if (Pallets.TryGet(definition, out Pallet pallet)) Object.Instantiate(pallet.Cassette, __instance.transform, false).name = "Cassette";
+            if (!Pallets.TryGet(definition, out Pallet pallet)) return;
+            // The game has copied every mesh of the template into the hold. That copy would stay behind on the ramp when the pallet leaves.
+            foreach (Transform copy in __instance.transform)
+            {
+                copy.gameObject.SetActive(false);
+                Object.Destroy(copy.gameObject);
+            }
+            Object.Instantiate(pallet.Cassette, __instance.transform, false).name = "Cassette";
         }
 
         /// <summary>Whether the station's next piece of cargo is a pallet.</summary>
@@ -111,6 +118,8 @@ namespace RapidDragon
             try
             {
                 cassette.SetParent(load.parent, true);
+                // The load stays for a moment to keep the hold busy. Nothing of it may be seen.
+                foreach (Renderer left in load.GetComponentsInChildren<Renderer>(true)) left.enabled = false;
                 __instance.TryGetComponent(out Aim aim);
                 DropSystem.Start(cassette, ___unitCargo.GetAircraft(), aim != null ? aim.Plan : null, pallet, PointOf(___unitCargo), ___definition.length * .5f + Clear);
             }

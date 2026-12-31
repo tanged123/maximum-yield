@@ -86,6 +86,13 @@ internal static class Check
         var bomb = Unit<MissileDefinition>("Bomb", own, own, own);
         That(Markers.Apply(bomb) && bomb.hostileIcon == missile && bomb.mapIcon == rocket && bomb.iconSize == 0.5f, "a missile gets the missile pictures at their size");
 
+        var bare = Unit<MissileDefinition>("Copy without pictures", null, null, null);
+        bare.mapIconSize = 1f;
+        That(Markers.Apply(bare) && bare.friendlyIcon == missile && bare.hostileIcon == missile && bare.mapIcon == rocket && bare.mapIconSize == 0.5f && bare.mapOrient, "a missile without pictures gets them, not a square on the map");
+        var boxed = Unit<MissileDefinition>("Missile with a vehicle's box", missile, missile, truck);
+        That(Markers.Apply(boxed) && boxed.mapIcon == rocket, "nor a vehicle's box");
+        That(!Markers.Apply(bare) && !Markers.Apply(boxed), "and only once");
+
         var launcher = Unit<VehicleDefinition>("Launcher", own, samEnemy, own);
         launcher.code = "SAM R";
         That(Markers.Apply(launcher) && launcher.friendlyIcon == samFriend && launcher.hostileIcon == samEnemy && launcher.mapIcon == truck, "a launcher gets the launcher marker");

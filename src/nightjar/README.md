@@ -9,8 +9,8 @@ KR-67 itself stays as it was, and Boscali Summer isn't needed.
 | --- | --- | --- | --- |
 | Price, rank | 450M, rank 7 | 450M, rank 7 | 425M to 475M, rank 7 |
 | Top speed | 5,250 km/h at 22 km, for as long as the fuel lasts | 2,400 km/h, 3,600 for 20 seconds | 2,120 to 2,950 km/h |
-| Speed at sea level | 1,390 km/h | | |
-| G limit | 5 | 7.5 | 7.8 to 19.5 |
+| Speed at sea level | 1,500 km/h | | |
+| G limit | 6 | 7.5 | 7.8 to 19.5 |
 | Radar signature | 0.0015 | 0.001 | 0.001 |
 | Key for missions and settings | `BS_Nightjar` | `MY_FR88_Peregrine` | |
 
@@ -18,9 +18,9 @@ So it is the fastest by far and the worst in a fight. It is made to stay high: a
 
 - **Speed comes with height.** Full throttle above 11 km and 1,800 km/h lights the scramjets. Then they burn for as long as there is
   fuel, also at half throttle, and hold more than 5,000 km/h between 18 and 31 km. Above 33 km they have no thrust left. Getting from
-  take-off to full speed takes some six minutes, 270 km and more than half of the fuel. `model/speeds.py` works these numbers out with the game's formulas.
-- **Down low it is weak.** Below 9 km the turbines alone make it slower than most fighters. It needs 900 km/h to pull its 5 g, and at
-  540 km/h it only pulls 2. At 5,000 km/h it turns 2 degrees a second. The take-off run is about a kilometre.
+  take-off to full speed takes some five minutes, 235 km and half of the fuel. `model/speeds.py` works these numbers out with the game's formulas.
+- **Down low it is weak.** Below 9 km the turbines alone make it slower than most fighters. It needs 720 km/h to pull its 6 g, and at
+  540 km/h it only pulls 3.4. At 5,000 km/h it turns 2.4 degrees a second. The take-off run is some 600 m.
 - **Hard to see on radar, easy to see by its heat.** At full speed the hot skin shows to heat seekers four times as brightly.
 - **Weapons:** missiles and bombs, all inside: two bays in the belly and one short range missile on each side. No gun, no pylons and no
   tail hook, and no speed at which the weapons are locked. The KR-67's nuclear bombs fit too. Modpack Balance adds two of the FS-41's

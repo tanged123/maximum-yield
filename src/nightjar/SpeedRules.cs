@@ -24,14 +24,17 @@ internal sealed class SpeedRules
     internal const float TurbineSpeed = 700f, ScramSpeed = 1350f;
 
     /// <summary>How much of the KR-67's thrust the turbines alone have at each height, and the scramjets.</summary>
-    internal static readonly (float Height, float Value)[] Turbine = { (0f, .36f), (6000f, .55f), (12000f, .75f), (18000f, .35f), (24000f, .08f) };
-    internal static readonly (float Height, float Value)[] Scram = { (11000f, 1.2f), (16000f, 1.2f), (20000f, .72f), (25000f, .36f), (30000f, .16f), (33000f, 0f) };
+    internal static readonly (float Height, float Value)[] Turbine = { (0f, .55f), (6000f, .8f), (12000f, 1.05f), (18000f, .45f), (24000f, .08f) };
+    internal static readonly (float Height, float Value)[] Scram = { (11000f, 1.6f), (16000f, 1.5f), (20000f, .77f), (25000f, .36f), (30000f, .16f), (33000f, 0f) };
 
     /// <summary>The engines go out where the air is thinner than this (kg/m³), and light again further down.</summary>
     internal const float ThinnestAir = .003f;
 
     /// <summary>The skin gets hot between these speeds. At the upper one heat seekers see it this many times as brightly.</summary>
     internal const float WarmSpeed = 2000f / 3.6f, HotSpeed = 4800f / 3.6f, Hotter = 4f;
+
+    /// <summary>The flame is this strong just after lighting, and grows to its full length and brightness up to this speed.</summary>
+    internal const float LeastFlame = .7f, FullFlameSpeed = 5000f / 3.6f;
 
     private bool burning;
 
@@ -54,6 +57,13 @@ internal sealed class SpeedRules
     internal float EngineSpeed => Between(TurbineSpeed, ScramSpeed);
 
     private float Between(float turbine, float scram) => turbine + (scram - turbine) * Flame;
+
+    /// <summary>How long and bright the scramjets' flame is at this speed, 0 to 1.</summary>
+    internal float Show(float speed)
+    {
+        float t = Math.Min(1f, Math.Max(0f, (speed - LightSpeed) / (FullFlameSpeed - LightSpeed)));
+        return Flame * (LeastFlame + (1f - LeastFlame) * t);
+    }
 
     internal static float Heat(float speed)
     {

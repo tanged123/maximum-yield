@@ -678,6 +678,12 @@ static class Check
         Same("New weapons, PB-22", Offered(Station("PB22Trident", none, late)), "- bifrost");
         Same("New weapons, superplane", Offered(Station("CFA44_Nosferatu", none, late)), "- zircon mjolnir bifrost");
 
+        // A copy may stand in where the original has no rack, by the original's rules.
+        WeaponMount[] copies = { Option("AIM-9X Sidewinder", rack: "copy9x"), Option("AIM-9M Sidewinder", rack: "copy9m"), Option("AIM-120D AMRAAM", rack: "copy120") };
+        Same("Copies alone, F-22E", Offered(Station("Aryx_F22E_StrikeRaptor", none, copies)), "- copy9x");
+        Same("Copies alone, Cavalier", Offered(Station("Aryx_PropAttacker1", none, copies)), "- copy9x copy9m");
+        Same("Copies alone, Ifrit", Offered(Station("JP_KR67_B", none, copies.Append(Option("AAM-29 Scythe", rack: "scythe")).ToArray())), "- scythe");
+
         WeaponMount[] torpedoes =
         {
             Option("AAM-29 Scythe", rack: "scythe"), Option("SCT-350 'Mako' x2", 2f, "fast"), Option("Type-88 'Lemon' x4", 1.25f, "light"), Option("HT-200 'Hammerhead'", 3f, "big")
@@ -1015,7 +1021,8 @@ static class Check
         Vector3 seated = WeaponGaps.Seated(new Vector3(0f, -0.52f, 0.1f), new Vector3(0f, -0.5f, 0f), new Vector3(0.01f, -0.12f, 0f));
         Same("Real missile on a bare wing", $"{seated.x:0.00} {seated.y:0.00} {seated.z:0.00}", "0.01 -0.14 0.10");
         Same("New keys", WeaponGaps.Stores.Select(store => store.Key).Distinct().Count(), WeaponGaps.Stores.Length);
-        foreach (string aircraft in WeaponGaps.Stores.Select(store => store.Aircraft).Concat(WeaponGaps.Shared.Select(gap => gap.Item1)).Concat(WeaponGaps.FirstLoadout.Keys))
+        foreach (string aircraft in WeaponGaps.Stores.Select(store => store.Aircraft).Concat(WeaponGaps.Shared.Select(gap => gap.Item1))
+                     .Concat(WeaponGaps.Twins.SelectMany(twin => new[] { twin.Item1, twin.Item3 })).Concat(WeaponGaps.Fits.SelectMany(fit => fit.Item3)).Distinct().Concat(WeaponGaps.FirstLoadout.Keys))
             Same("Gap on a known aircraft, " + aircraft, UnitTables.Aircraft.Any(rule => rule.Key == aircraft), true);
 
         Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount>();
@@ -1031,6 +1038,20 @@ static class Check
         Same("Gaps, F-16XL", WeaponGaps.AddOptions(book), 1);
         Same("Gaps filled twice", WeaponGaps.AddOptions(book), 0);
         Same("Gaps", string.Join("|", new[] { tip, belly, centre, wing }.Select(Keys)), seat + " " + sidewinder + "|tank|tank " + exocet + "|tank");
+
+        // A jet that the weapon pack doesn't know: its bays follow a twin's, its pylons follow the game's racks.
+        foreach (WeaponMount mount in new[] { Option("AIM-120D", rack: "bay120"), Option("PL-15E", rack: "bay15"), Option("Scythe", rack: "scythe") }) Encyclopedia.WeaponLookup[mount.jsonKey] = mount;
+        HardpointSet raptor = Rail("bay120", "bay15", "scythe"), widow = Rail("tank"), other = Rail("tank");
+        raptor.name = widow.name = "Left Bay";
+        other.name = "Internal Cannon";
+        Carrier("Aryx_F22E_StrikeRaptor", raptor);
+        Carrier("AC7_YF23_BlackWidowII", widow, other);
+        Same("Real weapons for the YF-23", WeaponGaps.AddOptions(book) + " " + Keys(widow) + "|" + Keys(other), "1 tank bay120|tank");
+        foreach (string key in new[] { "ARM1_single", "EWP_KH31P" }) Encyclopedia.WeaponLookup[key] = Option(key);
+        HardpointSet armed = Rail("ARM1_single"), plain = Rail("tank");
+        Carrier("PALA_KR44_Revenant", armed, plain);
+        Same("Real weapons for the KR-44", WeaponGaps.AddOptions(book) + " " + Keys(armed) + "|" + Keys(plain), "1 ARM1_single EWP_KH31P|tank");
+        Same("Real weapons twice", WeaponGaps.AddOptions(book), 0);
 
         // Names, and an old rack next to a newer one.
         WeaponMount oldBombs = Option("LEGACY: GPO-N (250kt) x60", 28f, "baanish_centurion_gpon250legacy_60", 60, true), bombs = Option("GPO-N (250kt) x16", 28f, "bombs", 16, true),

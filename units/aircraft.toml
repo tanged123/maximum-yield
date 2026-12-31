@@ -579,7 +579,7 @@ tier = "Fodder"
 weapons_of = ["China"]
 loadouts = ["Multirole", "Air to air", "Anti-ship", "SEAD"]
 radar_size = { ours = 0.1, author = 1.5 }
-carries = ["PL-5EII", "PL-10", "PL-12A", "LS-6 250", "LS-6 500", "GB250", "GB500", "LD-10", "CM-102"]
+carries = ["PL-5EII", "PL-10", "PL-12A", "PL-15E", "LS-6 250", "LS-6 500", "GB250", "GB500", "LD-10", "CM-102"]
 why = "It was about 19 times as visible as the Revoker. The F-16M is 0.1."
 ace_tier = 1
 from_ships = false
@@ -855,7 +855,7 @@ loadouts = [
     "Anti-ship",
 ]
 price = { ours = 75, author = 95 }
-carries = ["MICA-EM", "AASM 250 HAMMER", "AS-30L", "GBU-12 Paveway II", "GBU-24 Paveway III", "Stratus RS"]
+carries = ["MICA-EM", "IRIS-T", "AASM 250 HAMMER", "AS-30L", "GBU-12 Paveway II", "GBU-24 Paveway III", "Stratus RS"]
 carries_added = ["MBDA METEOR", "AM39E Exocet", "StormX Shadow"]
 why = "It cost more than the stealthy Vortex. Now it sits between the F-16XL and the Su-33M."
 ace_tier = 1
@@ -1270,6 +1270,7 @@ nation = "US"
 tier = "Elite"
 weapons_of = ["US", "NATO"]
 loadouts = ["Stealth", "Long range", "Strike", "SEAD"]
+prefers_real_weapons = true
 why = "The other American stealth fighter, so it has the F-22E's rank and price. It is faster and harder to see, but turns less and carries weapons only inside."
 ace_tier = 2
 from_ships = false

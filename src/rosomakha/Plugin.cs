@@ -17,7 +17,7 @@ namespace Rosomakha;
 /// If a game update changes the FS-20, or a file of the model is missing, building fails with a line in the log and only this
 /// aircraft is missing.
 /// </summary>
-[BepInPlugin(Guid, "KR-37 Rosomakha", "1.2.1")]
+[BepInPlugin(Guid, "KR-37 Rosomakha", "1.2.3")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -60,6 +60,7 @@ public sealed class Plugin : BaseUnityPlugin
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), postfix: new HarmonyMethod(typeof(Plugin), nameof(ListLoaded)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Airbase), nameof(Airbase.AddHangar)), prefix: new HarmonyMethod(typeof(Hangars), nameof(Hangars.BeforeAddHangar)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Aircraft), nameof(Aircraft.SetLiveryKey)), prefix: new HarmonyMethod(typeof(Paint), nameof(Paint.BeforeSetLivery)));
+        NozzleGaugeSource.Apply(harmony, JumpJet.Key);
     }
 
     private static void ListLoaded(Encyclopedia __instance)

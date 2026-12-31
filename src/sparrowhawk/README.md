@@ -24,6 +24,9 @@ So it gets there faster than any helicopter, and most of what it carries is hidd
   the VT-7's map or targeting camera, engines, weapons and flight data.
 - **Gun:** the game's 20 mm turret does the shooting, out of sight. The gun of the model points where that one does.
 - **Bays:** the weapons of the side bays hang on the doors and swing out with them.
+- **Main wheels:** the legs pull in while they fold and turn about a slanted line, because the hull is hardly wider than a wheel is high.
+  `model/wells.py` cuts the openings and makes the doors out of the same skin. The line in `Undercarriage.cs` comes from a search for a way
+  that only leads through the opening.
 - **Ready-made loadouts:** Stealth, Close support, Air to air and Bombing. Modpack Balance chooses them.
 - **Left out:** the author's missile cells in the nose and four of the five paints.
 

@@ -24,6 +24,7 @@ internal static class MapPictures
 
     // Replaced by the check, which runs without Unity.
     internal static Func<Sprite, Sprite> Clean = Read;
+    internal static Func<Sprite, float> LengthOf = Measure;
 
     internal static bool Ready => symbols.Count > 0;
 
@@ -80,9 +81,17 @@ internal static class MapPictures
     /// <summary>Copies a mod's or the game's picture back from the graphics card and puts it in the shared form.</summary>
     private static Sprite Read(Sprite sprite)
     {
+        byte[] alpha = OutlineShape.Fit(Pixels(sprite, out int width, out int height), width, height, Cell);
+        return alpha == null ? sprite : ToSprite(White, alpha, sprite.name);
+    }
+
+    private static float Measure(Sprite sprite) => OutlineShape.Length(Pixels(sprite, out int width, out int height), width, height);
+
+    private static byte[] Pixels(Sprite sprite, out int width, out int height)
+    {
         Texture2D texture = sprite.texture;
         Rect part = sprite.textureRect;
-        int width = Mathf.RoundToInt(part.width), height = Mathf.RoundToInt(part.height);
+        width = Mathf.RoundToInt(part.width); height = Mathf.RoundToInt(part.height);
         RenderTexture before = RenderTexture.active;
         RenderTexture whole = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         Texture2D copy = null;
@@ -92,9 +101,7 @@ internal static class MapPictures
             RenderTexture.active = whole;
             copy = new Texture2D(width, height, TextureFormat.RGBA32, false);
             copy.ReadPixels(new Rect(part.x, part.y, width, height), 0, 0, false);
-            byte[] alpha = OutlineShape.Fit(copy.GetRawTextureData(), width, height, Cell);
-            if (alpha == null) return sprite;
-            return ToSprite(White, alpha, sprite.name);
+            return copy.GetRawTextureData();
         }
         finally
         {

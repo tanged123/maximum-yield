@@ -132,7 +132,8 @@ that comes too close to another one, or below 500 m, goes back to the mod's own 
 The camera keeps itself level. Seen from almost straight above or below there is no horizon, so the jet's nose is at the top there. When the jets
 turn or close up, the camera follows with a delay instead of swinging with them.
 
-The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), under the SIL Open Font License (`fonts/OFL-ArchivoBlack.txt`).
+The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), under the SIL Open Font License (`fonts/OFL-ArchivoBlack.txt`). They are drawn with TextMeshPro on a canvas
+of the plugin's own, because Unity's older `GUI` text can't use a font that comes with a plugin. A soft dark edge keeps them readable over clouds.
 
 ### Emblems
 

@@ -66,6 +66,12 @@ internal static class MarkerRules
     internal static string Map(UnitKind kind) =>
         kind == UnitKind.Missile ? MissileMap : kind == UnitKind.Building ? null : VehicleMap;
 
+    /// <summary>The longest that a ship's drawing gets on the map, where 1 is the square around a vehicle's box.</summary>
+    internal const float LongestShip = 2f;
+
+    /// <summary>Large ships cover each other and the names on the map. <paramref name="drawn"/> is the share of its picture that a ship fills.</summary>
+    internal static float ShipSize(float size, float drawn) => drawn > 0f && size * drawn > LongestShip ? LongestShip / drawn : size;
+
     /// <summary>The size that goes with a marker: the game draws missiles at half size.</summary>
     internal static float Size(UnitKind kind) => kind == UnitKind.Missile ? 0.5f : 1f;
 }

@@ -124,6 +124,7 @@ internal static class Check
         AccessTools.Field(typeof(Plugin), "Log").SetValue(null, new ManualLogSource("check"));
         AccessTools.PropertySetter(typeof(BepInEx.Paths), "BepInExConfigPath").Invoke(null, new object[] { Path.GetFullPath("bepinex.cfg") });
         Surfaces();
+        WarningLights();
         Settings();
         ConfigEntry<bool> hide = CanopyGlass.Hide;
 
@@ -165,6 +166,28 @@ internal static class Check
         Renderer orphanPane = Fakes.Pane(orphan);
         InCockpit(orphanPane).SetCockpitRenderers(true);
         That(Fakes.Of(orphan).Colour == White && Fakes.Shown.Contains(orphanPane), "without the Chicane the cockpit still opens, unrepaired");
+    }
+
+    /// <summary>The game's own terrain warning, for an aircraft with cockpit warning lights and one without.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void WarningLights()
+    {
+        Fakes.InstallWarning();
+        Aircraft bare = New<Aircraft>(), complete = New<Aircraft>();
+        complete.cockpitWarningLights = New<CockpitWarningLights>();
+        Func<Action, bool> Fails = action => { try { action(); return false; } catch (NullReferenceException) { return true; } };
+        That(Fails(() => New<PhysicalTerrainWarning>().Initialize(bare)), "the game's terrain warning fails in an aircraft without warning lights");
+
+        new Harmony("check").PatchAll(typeof(MissingWarningLights));
+        PhysicalTerrainWarning skipped = New<PhysicalTerrainWarning>(), kept = New<PhysicalTerrainWarning>();
+        That(!Fails(() => skipped.Initialize(bare)), "now it doesn't");
+        That(Fakes.SwitchedOff == 1, "and is switched off there");
+        var destroy = (Action)Delegate.CreateDelegate(typeof(Action), skipped, AccessTools.Method(typeof(PhysicalTerrainWarning), "Unsubscribe"));
+        That(!Fails(destroy), "and can be destroyed again");
+        kept.Initialize(complete);
+        That(Fakes.SwitchedOff == 1 && AccessTools.Field(typeof(CockpitWarningLights), "OnTerrainWarningOn").GetValue(complete.cockpitWarningLights) != null,
+            "an aircraft with warning lights keeps its terrain warning");
+        That(!Fails(() => New<PhysicalTerrainWarning>().Initialize(null)), "no aircraft at all is left to the game");
     }
 
     /// <summary>Installs the repair, with and without settings of the plugin that did it before.</summary>
@@ -227,6 +250,22 @@ internal static class Check
         }
 
         private static bool SurfaceOf(Collider __instance, ref PhysicsMaterial __result) { Surface.TryGetValue(__instance, out __result); return false; }
+
+        /// <summary>The warning's looks need Unity, its subscriptions don't.</summary>
+        internal static void InstallWarning()
+        {
+            var harmony = new Harmony("fakes");
+            foreach (string looks in new[] { "WarningOff", "RefreshSettings" })
+                harmony.Patch(AccessTools.DeclaredMethod(typeof(PhysicalTerrainWarning), looks), new HarmonyMethod(typeof(Fakes), nameof(Nothing)));
+            harmony.Patch(AccessTools.PropertyGetter(typeof(Component), "gameObject"), new HarmonyMethod(typeof(Fakes), nameof(AnyObject)));
+            harmony.Patch(AccessTools.Method(typeof(GameObject), "SetActive"), new HarmonyMethod(typeof(Fakes), nameof(SetActive)));
+        }
+
+        internal static int SwitchedOff;
+
+        private static bool Nothing() => false;
+        private static bool AnyObject(ref GameObject __result) { __result = New<GameObject>(); return false; }
+        private static bool SetActive(bool value) { if (!value) SwitchedOff++; return false; }
 
         internal static Values Of(Material material) => Materials[material];
 

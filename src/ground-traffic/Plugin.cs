@@ -9,7 +9,7 @@ using HarmonyLib;
 namespace GroundTraffic;
 
 /// <summary>Ground control for computer-flown aircraft at airfields: they queue, give way and share the runways.</summary>
-[BepInPlugin("tanged123.groundtraffic", "Ground Traffic", "1.3.3")]
+[BepInPlugin("tanged123.groundtraffic", "Ground Traffic", "1.3.4")]
 public sealed class Plugin : BaseUnityPlugin
 {
     /// <summary>On a ship there is less room to wait than on an airfield.</summary>
@@ -56,7 +56,8 @@ public sealed class Plugin : BaseUnityPlugin
     /// <summary>
     /// Whether an airbase, on land or on a ship, has room for one more computer-flown aircraft on its way to the runway.
     /// Cheap, so mods that launch aircraft can ask as often as they like. Always true for aircraft that don't taxi, and
-    /// never for one that does where there is no runway to taxi to.
+    /// never for one that does where there is no runway to taxi to. Without an aircraft (null) it only tells whether the
+    /// line has room, whatever the type.
     /// </summary>
     public static bool HasRoom(Airbase airbase, AircraftDefinition aircraft)
     {

@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using GroundTraffic;
 using HarmonyLib;
+using RoadPathfinding;
 using UnityEngine;
 using Patches = GroundTraffic.Patches;
 using Plugin = GroundTraffic.Plugin;
@@ -72,6 +73,7 @@ internal static class Check
         Lengthen(airfield, before);
         CheckLaunch(airfield, pads, plane);
         CheckBrakes(airfield, pads);
+        CheckNewTaxiways(airfield);
 
         for (int i = 0; i < 2; i++) deck.ControlledAircraft.Add(Leaving(deck));
         That(!Plugin.HasRoom(deck, null), "a deck with two aircraft on their way has no room");
@@ -172,6 +174,66 @@ internal static class Check
         };
         That(Stays(pads, false), "a jet without a runway keeps its brakes on");
         That(!Stays(airfield, false) && !Stays(pads, true) && !Stays(null, false), "one with a runway, one that has landed and one still looking don't");
+    }
+
+    /// <summary>A jet at zero on its way past the first junction of three taxiways in a row, while a hangar is joined to them.</summary>
+    private static void CheckNewTaxiways(Airbase airfield)
+    {
+        AccessTools.Field(typeof(SceneSingleton<CameraStateManager>), "i")?.SetValue(null, New<CameraStateManager>());
+        Func<float, float, float, float, Road> Taxiway = (x, z, toX, toZ) =>
+        {
+            Road road = new Road();
+            for (int i = 0; i <= 5; i++) road.AddPoint(new GlobalPosition(x + (toX - x) * i / 5f, 0f, z + (toZ - z) * i / 5f));
+            road.CalcLength();
+            return road;
+        };
+        RoadNetwork network = new RoadNetwork();
+        network.roads.Add(Taxiway(0f, -20f, 0f, 200f));
+        network.roads.Add(Taxiway(0f, 200f, 200f, 200f));
+        network.roads.Add(Taxiway(200f, 200f, 200f, 500f));
+        network.RegenerateNetwork();
+        Set(airfield, "taxiNetwork", network);
+        GlobalPosition goal = new GlobalPosition(60f, 0f, 205f);
+
+        // Follows the way to its end, as the game does when the aircraft gets to each point.
+        Func<PathfindingAgent, GlobalPosition?> Follow = way =>
+        {
+            var points = (List<GlobalPosition>)AccessTools.Field(typeof(PathfindingAgent), "waypoints").GetValue(way);
+            GlobalPosition? last = null;
+            try
+            {
+                for (int i = 0; i < 100 && way.GetSteerpoint(new GlobalPosition(0f, 0f, 0f), Vector3.forward, 5f, false).HasValue; i++)
+                {
+                    if (points.Count == 0) break;
+                    last = points[0];
+                    points.RemoveAt(0);
+                }
+            }
+            catch (ArgumentOutOfRangeException) { return null; }
+            return last;
+        };
+        Func<bool, PathfindingAgent> Start = rebuild =>
+        {
+            Aircraft jet = Leaving(airfield);
+            var way = new PathfindingAgent(jet);
+            Set(jet.pilots[0].currentState, "pathfinder", way);
+            way.Pathfind(network, goal, null);
+            if (rebuild)
+            {
+                network.roads.Add(Taxiway(200f, 200f, 300f, 200f));
+                network.RegenerateNetwork();
+            }
+            return way;
+        };
+        Func<GlobalPosition?, bool> Arrives = at => at.HasValue && FastMath.InRange(at.Value, goal, 1f);
+        That(Arrives(Follow(Start(false))), "a taxiing jet finds its way");
+        PathfindingAgent kept = Start(false);
+        That(!TaxiRoute.Renew(kept, network) && Arrives(Follow(kept)), "which stays as it is while the taxiways do");
+        That(Follow(Start(true)) == null, "in the game the pathfinder fails when the taxiways are rebuilt");
+        PathfindingAgent renewed = Start(true);
+        That(TaxiRoute.Renew(renewed, network) && !TaxiRoute.Renew(renewed, network) && Arrives(Follow(renewed)), "now it gets a new one, once");
+        That(!TaxiRoute.Renew(null, network) && !TaxiRoute.Renew(renewed, null) && !TaxiRoute.Renew(renewed, new RoadNetwork()), "without a way or taxiways nothing happens");
+        Set(airfield, "taxiNetwork", null);
     }
 
     private static void CheckTakeoffPitch()

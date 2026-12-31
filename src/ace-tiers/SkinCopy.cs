@@ -146,6 +146,7 @@ namespace AceTiers
         /// <summary>True if most of what wears the game's livery isn't drawn, and something else is.</summary>
         private static bool HidesItsOwn(Aircraft aircraft)
         {
+            Wake(aircraft);
             float shown = 0f, hidden = 0f;
             foreach (MeshRenderer surface in All(aircraft))
             {
@@ -156,9 +157,16 @@ namespace AceTiers
             return hidden > shown && SheetsOf(Seen(aircraft), false, false).Count > 0;
         }
 
+        /// <summary>
+        /// Draws a far jet again. NO_Optimisation switches off every part of aircraft more than 15 km from the camera, where aces
+        /// arrive, and then a jet looks as if it had no skin at all. It switches a far jet off again by itself within half a second.
+        /// </summary>
+        internal static Action<Aircraft> Wake = _ => { };
+
         /// <summary>Solid parts that are drawn now, without weapons.</summary>
         internal static List<SkinPiece> Seen(Aircraft aircraft)
         {
+            Wake(aircraft);
             var pylons = new HashSet<Transform>();
             if (aircraft.weaponManager != null && aircraft.weaponManager.hardpointSets != null)
                 foreach (Hardpoint point in aircraft.weaponManager.hardpointSets.Where(set => set?.hardpoints != null).SelectMany(set => set.hardpoints))

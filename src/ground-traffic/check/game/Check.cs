@@ -41,7 +41,7 @@ internal static class Check
     {
         Plugin.Configure(true, true);
         Patches.Install(new Harmony("check"));
-        foreach (string type in new[] { "Tower", "TaxiRoute", "HangarExit", "TakeoffPitch", "TakeoffRecorder" })
+        foreach (string type in new[] { "Tower", "TaxiRoute", "HangarExit", "VehiclePass", "TakeoffPitch", "TakeoffRecorder" })
             RuntimeHelpers.RunClassConstructor(typeof(Plugin).Assembly.GetType("GroundTraffic." + type).TypeHandle);
         That(true, "every method and field of the game that the plugin uses is there");
 
@@ -182,6 +182,11 @@ internal static class Check
         That(TakeoffPitch.Pitch(0.5f, 0f, 0f, onRunway) == 0.5f, "a pilot who pushes is left alone");
         That(!TakeoffPitch.MayPull(53f, 75f, 0f) && !TakeoffPitch.MayPull(53f, 75f, 3f), "the pilot doesn't pull at 70% of the take-off speed, even in a hop");
         That(TakeoffPitch.MayPull(83f, 75f, 0f), "but does once the jet is fast enough");
+        That(TakeoffPitch.IsTailStrike(65f, 16.6f, 2f, "airbase_mountains"), "a tail on the runway makes a type careful");
+        That(!TakeoffPitch.IsTailStrike(71f, -1.4f, 0f, "terrain2"), "an A-10E that ran off the end doesn't");
+        That(!TakeoffPitch.IsTailStrike(100f, 2.4f, 24f, "airbase_city") && !TakeoffPitch.IsTailStrike(80f, 8f, 24f, "airbase_city"), "nor does a wingtip");
+        That(!TakeoffPitch.IsTailStrike(60f, 8f, 0f, "gear_R_sprung"), "nor its own broken leg");
+        That(VehiclePass.Gap(20f, 14f, 8f, 7f) < 10f && VehiclePass.Gap(45f, 14f, 8f, 7f) > 20f, "a vehicle beside the wing is passed, one far off is not");
         That(TakeoffPitch.MayPull(60f, 75f, 20f), "and always well above the runway");
     }
 

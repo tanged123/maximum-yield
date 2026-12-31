@@ -9,7 +9,7 @@ using HarmonyLib;
 namespace GroundTraffic;
 
 /// <summary>Ground control for computer-flown aircraft at airfields: they queue, give way and share the runways.</summary>
-[BepInPlugin("tanged123.groundtraffic", "Ground Traffic", "1.3.1")]
+[BepInPlugin("tanged123.groundtraffic", "Ground Traffic", "1.3.2")]
 public sealed class Plugin : BaseUnityPlugin
 {
     /// <summary>On a ship there is less room to wait than on an airfield.</summary>
@@ -34,7 +34,11 @@ public sealed class Plugin : BaseUnityPlugin
         Logger.LogInfo("Ready");
     }
 
-    private void FixedUpdate() => HangarExit.Update();
+    private void FixedUpdate()
+    {
+        HangarExit.Update();
+        VehiclePass.Update();
+    }
 
     internal static void Configure(bool on, bool holdLaunches)
     {

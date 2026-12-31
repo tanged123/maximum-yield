@@ -167,7 +167,8 @@ internal static class Patches
         bool carriesOn = !__0.detached && __0.hitPoints >= SoundHull;
         Report(__0, ___aircraft, "taking off", carriesOn);
         TakeoffRecorder.Report(___aircraft);
-        if (__0.impactDamage > 0f && ___aircraft.pilots?.Length > 0 && ___aircraft.pilots[0].currentState is AIPilotTakeoffState) TakeoffPitch.AfterBump(___aircraft);
+        if (__0.impactDamage > 0f && ___aircraft.pilots?.Length > 0 && ___aircraft.pilots[0].currentState is AIPilotTakeoffState)
+            TakeoffPitch.AfterBump(___aircraft, lastBumped == ___aircraft && lastTouched != null ? lastTouched.name : null);
         return !carriesOn;
     }
 

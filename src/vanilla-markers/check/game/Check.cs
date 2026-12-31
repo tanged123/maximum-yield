@@ -115,6 +115,7 @@ internal static class Check
         MapPictures.Add("carrier", carrierSymbol);
         MapPictures.Clean = sprite => sprite == broken ? throw new InvalidOperationException() : clean;
 
+        MapPictures.LengthOf = sprite => 1f;
         var tank = Unit<VehicleDefinition>("Tank", launcherMarker, launcherMarker, square);
         tank.code = "MBT";
         That(Markers.Apply(tank) && tank.mapIcon == tankSymbol && tank.friendlyIcon == launcherMarker, "the game's tank gets the tank symbol in lists, not on the HUD");
@@ -122,9 +123,11 @@ internal static class Check
         That(!Markers.Apply(tank) && tank.mapIcon == tankSymbol, "a second look changes nothing");
 
         var ship = Unit<ShipDefinition>("Carrier", launcherMarker, launcherMarker, drawing);
+        ship.mapIconSize = 4f;
         carriers.Add(ship);
         That(Markers.Apply(ship) && ship.mapIcon == carrierSymbol, "a carrier gets the carrier symbol");
-        That(Markers.TryMap(ship, out shown) && shown == drawing, "and keeps its own picture on the map");
+        That(Markers.TryMap(ship, out shown) && shown == drawing && ship.mapIconSize == 2f, "and keeps its own picture on the map, drawn smaller");
+        That(!Markers.Apply(ship) && ship.mapIconSize == 2f, "and is made smaller only once");
 
         var jet = Unit<AircraftDefinition>("Jet", plane, plane, drawing);
         jet.mapIconSize = 2f;

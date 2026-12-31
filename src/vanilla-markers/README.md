@@ -39,7 +39,8 @@ vehicle, and mods add ship and aircraft pictures of different sizes, some on a b
   The game's own units get them too. `symbol` in a unit's [record](../../units/README.md) says which it gets. A unit without a record goes by the
   type it shows, then by what it is armed against.
 - Aircraft keep their outline, but white on a clear ground, centred, and all of one size.
-- The maps show none of this. Their marks keep the game's pictures, sizes and look.
+- The maps show none of this. Their marks keep the game's pictures, sizes and look, except that
+  no ship is drawn longer than two vehicle boxes. Before, the ships of one group covered each other.
 - The cockpit HUD keeps the game's markers.
 
 ![The symbols](symbols/symbols.png)

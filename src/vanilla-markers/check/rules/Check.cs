@@ -93,6 +93,10 @@ foreach (bool onBlack in new[] { false, true })
     That(made[32 * 64 + 32] == 255 && made[5 * 64 + 32] == 255 && made[1 * 64 + 32] < 128, $"and its drawing {ground} fills the middle up to the margin");
 }
 That(OutlineShape.Fit(new byte[8 * 8 * 4], 8, 8, 64) == null, "an empty picture stays as it is");
+That(OutlineShape.Length(Bar(false), 32, 32) == 0.5f && OutlineShape.Length(Bar(true), 32, 32) == 0.5f, "a drawing that takes half its picture is measured, on both grounds");
+That(OutlineShape.Length(new byte[8 * 8 * 4], 8, 8) == 0f, "and an empty picture has no length");
+That(MarkerRules.ShipSize(4f, 1f) == 2f && MarkerRules.ShipSize(5f, 0.8f) == 2.5f, "a long ship becomes two boxes long on the map");
+That(MarkerRules.ShipSize(1.5f, 1f) == 1.5f && MarkerRules.ShipSize(3f, 0.5f) == 3f && MarkerRules.ShipSize(4f, 0f) == 4f, "a short one keeps its size, as does one that can't be measured");
 
 Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
 return failures == 0 ? 0 : 1;

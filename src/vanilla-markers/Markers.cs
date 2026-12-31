@@ -104,8 +104,15 @@ internal static class Markers
         if (symbol == null) return false;
         if (IsForeign(unit.mapIcon)) ReplaceMap(unit, kind);
         onMap[unit] = unit.mapIcon;
+        if (unit.mapIcon != null && (kind is UnitKind.Ship or UnitKind.Carrier or UnitKind.Submarine)) Shrink(unit);
         unit.mapIcon = symbol;
         return true;
+    }
+
+    private static void Shrink(UnitDefinition unit)
+    {
+        try { unit.mapIconSize = MarkerRules.ShipSize(unit.mapIconSize, MapPictures.LengthOf(unit.mapIcon)); }
+        catch (Exception) { } // a picture that can't be read keeps its size
     }
 
     private static bool IsForeign(Sprite sprite) =>

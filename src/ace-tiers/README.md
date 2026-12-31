@@ -152,6 +152,11 @@ fixes their paint only get the figure. Named squadrons keep the paint that their
 The patch's shape follows the ground the mod had picked: disc, scalloped disc, shield, arch, octagon or square. Its lettering is one of eight
 fonts, picked by the name too. Names in letters that the fonts lack are left out.
 
+Some mods build their aircraft around one of the game's and hide that one once it flies: the KR-44 has a KR-67 inside, the F-35A an
+FS-12. NO Aces High would paint the hidden one and hang the emblems in the air at its wings and fins. The plugin shows it the parts that
+can be seen instead and puts the paint on them: the squadron's livery takes the place of the mod's own, of which only the panel lines
+stay. Bays, rails and small parts keep their paint. Every aircraft that hides its base this way is found by itself.
+
 ### Music
 
 NO Aces High plays three files from a squadron's `music` folder: `intro.ogg` when it is called in, `theme.ogg` in a loop during the fight

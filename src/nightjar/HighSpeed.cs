@@ -19,6 +19,11 @@ public sealed class HighSpeed : MonoBehaviour
     [SerializeField] private JetNozzle[] nozzles = Array.Empty<JetNozzle>();
     [SerializeField] private float[] push = Array.Empty<float>(), most = Array.Empty<float>(), least = Array.Empty<float>();
 
+    [SerializeField] private AeroPart[] wings = Array.Empty<AeroPart>();
+
+    /// <summary>Each wing part's own area, and what this last made of it. Slats and flaps change it, too.</summary>
+    private float[] area, made;
+
     private readonly SpeedRules rules = new SpeedRules();
 
     /// <summary>How long and bright the scramjets' flame is, 0 to 1.</summary>
@@ -30,6 +35,7 @@ public sealed class HighSpeed : MonoBehaviour
         engines = on.GetComponentsInChildren<Turbojet>(true);
         nozzles = on.GetComponentsInChildren<JetNozzle>(true);
         if (engines.Length != 2 || nozzles.Length != 2) throw new InvalidOperationException("the KR-67 no longer has two engines");
+        wings = Array.FindAll(on.GetComponentsInChildren<AeroPart>(true), part => part.WingArea > 0f);
         push = Array.ConvertAll(engines, engine => engine.maxThrust);
         most = Array.ConvertAll(nozzles, nozzle => MostHeat(nozzle));
         least = Array.ConvertAll(nozzles, nozzle => LeastHeat(nozzle));
@@ -56,6 +62,22 @@ public sealed class HighSpeed : MonoBehaviour
             // Hot skin glows with the throttle shut, too.
             MostHeat(nozzles[i]) = most[i] * heat;
             LeastHeat(nozzles[i]) = least[i] * heat;
+        }
+        Ride(SpeedRules.Wings(aircraft.speed, height));
+    }
+
+    private void Ride(float times)
+    {
+        area ??= Array.ConvertAll(wings, part => part.WingArea);
+        made ??= (float[])area.Clone();
+        for (int i = 0; i < wings.Length; i++)
+        {
+            if (wings[i] == null) continue;
+            // A slat or flap that has just moved has set a new area.
+            if (wings[i].WingArea != made[i]) area[i] = wings[i].WingArea;
+            float now = area[i] * times;
+            if (now != wings[i].WingArea) wings[i].SetWingArea(now);
+            made[i] = now;
         }
     }
 }

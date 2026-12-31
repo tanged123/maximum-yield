@@ -2,7 +2,7 @@
 
 The model has its own parts. This shares them out among the T/A-30's parts and cuts the hull, the wings and the fin where the T/A-30 has a
 joint. The one fin and the one engine are the left and right halves of the T/A-30's two. It also adds what the drawing leaves out: the
-doors of the main wheels and the strips that glow for formation flying."""
+doors of the wheels and the strips that glow for formation flying."""
 import collections, itertools, os, pickle, struct, sys
 import numpy as np
 from PIL import Image
@@ -17,7 +17,7 @@ for other in ('../../courier-fixes/model', '../../shared/model', '../../black-wi
     sys.path.append(os.path.join(HERE, other))
 import pack  # noqa: E402
 from meshes import picture, shape, simpler, text, tidy  # noqa: E402
-from smooth import cut, merge  # noqa: E402
+from smooth import both, cut, merge  # noqa: E402
 
 WORK = os.environ.get('LAWIN_WORK', '.')
 SHEETS = ('skin', 'metal', 'light', 'glass', 'cabin')
@@ -59,6 +59,7 @@ OWNERS = {name.replace('{s}', s): tuple(x.replace('{s}', s) for x in owner) for 
 # The model has every door shut and the legs down.
 X, Z = (1, 0, 0), (0, 0, 1)
 WELL = (.62, 1.03, -.66, .46)                          # of the right main wheel: least and most x, least and most z
+NOSE_WELL = (0, .152, 4.197, 5.918)                    # the right half of the nose wheel's
 MOVERS = [('canopy', 'cockpit_F', '', (0, .62, 2.46), X, 35), ('cabin', 'cockpit_F', '', (0, 0, 4.3), Z, 0),
           ('leg_F', 'cockpit_F', '', (0, -.62, 5.84), X, 90), ('foot_F', 'cockpit_F', '', (0, -1.85, 5.59), X, 0), ('wheel_F', 'cockpit_F', '', (0, -1.85, 5.59), X, 0)]
 for side, s in SIDES:
@@ -185,16 +186,23 @@ def opened(hull, side):
     return merge([*whole, back(beside)]), walls, floor
 
 
-def bay_door(hull, side):
-    """The door that shuts a main wheel's well: the hull's own skin across the hole, painted in the tone of the skin beside it."""
+def door(hull, side, well):
+    """The door that shuts a well, or half of it: the hull's own skin across the hole, painted in the tone of the skin beside it."""
     v, n = hull[0] * (side, 1, 1), hull[1]
-    x0, x1, z0, z1 = WELL
+    x0, x1, z0, z1 = well
     around = (n[:, 1] < -.3) & (v[:, 0] > x0 - .12) & (v[:, 0] < x1 + .06) & (v[:, 2] > z0 - .25) & (v[:, 2] < z1 + .25) & (v[:, 1] < -.2)
-    skin = LinearNDInterpolator(v[around][:, [0, 2]], v[around][:, 1])
-    x, z = np.meshgrid(np.linspace(x0 + .004, x1 - .004, 9), np.linspace(z0 + .004, z1 - .004, 9), indexing='ij')
-    outer = np.stack([x, skin(x, z), z], -1).reshape(-1, 3)
+    x, z = np.meshgrid(np.linspace(x0 + .003, x1 - .003, 9), np.linspace(z0 + .003, z1 - .003, 9), indexing='ij')
+    if x0:
+        y = LinearNDInterpolator(v[around][:, [0, 2]], v[around][:, 1])(x, z)
+    else:
+        # The belly is round, and there is no skin on the middle line to go by.
+        def terms(x, z):
+            return np.stack([x**0, z, z**2, z**3, x**2, x**2 * z], -1)
+        level = (n[:, 1] < -.9) & (v[:, 1] < -.55) & (v[:, 0] > x1 + .01) & (v[:, 0] < x1 + .2) & (v[:, 2] > z0 - .1) & (v[:, 2] < z1 + .1)
+        y = terms(x, z) @ np.linalg.lstsq(terms(v[level, 0], v[level, 2]), v[level, 1], rcond=None)[0]
+    outer = np.stack([x, y, z], -1).reshape(-1, 3)
     if np.isnan(outer).any():
-        raise SystemExit('the hull has no skin around the main well')
+        raise SystemExit('the hull has no skin around a well')
     # One tone all over: that of the skin beside the hole, away from its lines and hatches.
     paint = np.asarray(Image.open(f'{WORK}/paint/colour.png').convert('RGB'))
     beside = hull[2][around]
@@ -239,6 +247,9 @@ def gathered():
         uv = np.tile(patches[material], (len(v), 1)) if material in PATCHES else np.asarray(uv, float)
         sheet = 'metal' if material in PATCHES else MATERIALS.get(material)
         name = {'Flank1': 'Hull_R', 'Flank2': 'Hull_L'}.get(name, name)
+        if name.startswith('NoseDoor_'):                   # they lie too deep in the hull and wear the paint of its back
+            seen.add(name)
+            continue
         mesh, letter = (np.array(v, float), np.asarray(n, float), uv, np.asarray(t)), name[-1]
         side = -1 if letter == 'L' else 1
         seen.add(name)
@@ -261,9 +272,9 @@ def gathered():
                 else:
                     pairs.append((f'vstab2_{letter}', '', half) if name == 'Fin_Cap' else (f'rudder_{letter}', f'rudder_{letter}', half))
         elif name in ('Canopy_Glass', 'Canopy_Frames'):
-            pairs = [('cockpit_F', holder, piece) for holder, piece in zip(('canopy', ''), cut(mesh, 2, WINDSCREEN + .012))]
+            pairs = [('cockpit_F', holder, both(piece)) for holder, piece in zip(('canopy', ''), cut(mesh, 2, WINDSCREEN + .012))]
         elif name in OWNERS:
-            pairs = [(*OWNERS[name], mesh)]
+            pairs = [(*OWNERS[name], both(mesh) if sheet == 'cabin' else mesh)]
         else:
             raise SystemExit(f'nothing carries {name}')
         for part, holder, piece in pairs:
@@ -275,9 +286,10 @@ def gathered():
     strips = []
     for letter, side in SIDES:
         hull, fin = merge(skins[letter]), merge(skins['fin_' + letter])
-        painted, inside = bay_door(hull, side)
-        sets[f'engine_{letter}', f'bay_{letter}', 'skin'].append(painted)
-        sets[f'engine_{letter}', f'bay_{letter}', 'metal'].append((*inside[:2], np.tile(patches['FS9_Mech_Green'], (len(inside[0]), 1)), inside[3]))
+        for part, holder, well in ((f'engine_{letter}', f'bay_{letter}', WELL), ('cockpit_F', f'gearF_{letter}', NOSE_WELL)):
+            painted, inside = door(hull, side, well)
+            sets[part, holder, 'skin'].append(painted)
+            sets[part, holder, 'metal'].append((*inside[:2], np.tile(patches['FS9_Mech_Green'], (len(inside[0]), 1)), inside[3]))
         strips.append(strip(hull, (.08, 6.1), (.05, .55), side))
         sets[f'vstab2_{letter}', '', 'light'].append(strip(fin, (2., -4.35), (.05, .42), side))
         sets[f'wingtip_{letter}', '', 'light'].append(bulb((4.40 * side, .166, .05), fin[2][0]))

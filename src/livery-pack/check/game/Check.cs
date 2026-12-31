@@ -101,6 +101,12 @@ internal static class Check
         internal string Wears(string part) => visible.Children.First(child => child.Name == part).Components.OfType<MeshRenderer>().First().sharedMaterial.name;
 
         internal bool AllOurs => new[] { Hull, Wing, Trim }.All(part => Wears(part).StartsWith("Livery Pack ")) && Wears(Glass) == Glass;
+        /// <summary>Whether a part wears a picture that is already thrown away.</summary>
+        internal bool WearsLeftovers => new[] { Hull, Wing }.Any(part =>
+        {
+            Material material = visible.Children.First(child => child.Name == part).Components.OfType<MeshRenderer>().First().sharedMaterial;
+            return new[] { "_BaseMap", "_MainTex" }.Any(place => material.GetTexture(place) is Texture picture && Engine.Destroyed.Contains(picture));
+        });
         internal bool AllTheirs(string prefix) => new[] { Hull, Wing, Trim }.All(part => Wears(part) == prefix + part);
     }
 
@@ -152,6 +158,9 @@ internal static class Check
         jet.Pick("MY_KR44_Arrow");
         for (int i = 0; i < 3; i++) jet.Frame();
         Expect("ours goes over it", jet.AllOurs);
+        jet.Pick("MY_KR44_Steppe");
+        for (int i = 0; i < 3; i++) jet.Frame();
+        Expect("one of ours right after another gets pictures of its own", jet.AllOurs && !jet.WearsLeftovers);
         jet.Pick(Original);
         for (int i = 0; i < 3; i++) jet.Frame();
         Expect("the first of the mod's comes back as it was", jet.AllTheirs(""));

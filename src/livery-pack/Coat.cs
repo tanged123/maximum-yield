@@ -189,6 +189,9 @@ internal sealed class Coat : MonoBehaviour
         copies.Clear();
         foreach (UnityEngine.Object thing in made) Destroy(thing);
         made.Clear();
+        // Unity only destroys at the end of the frame. Until then the old pictures still look alive, and the next livery, which
+        // often follows at once, would take them for its own and end up on memory that is gone.
+        coating = Coating.For(aircraft.definition.jsonKey);
     }
 
     private IEnumerable<Renderer> Painted() => worn.Select(w => w.Surface).Distinct();

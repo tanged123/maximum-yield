@@ -60,14 +60,14 @@ internal static class HangarExit
             }
             else if (entry.Aircraft.disabled || !Plugin.IsOn || IsOut(entry.Aircraft, entry.Hangar))
             {
-                Ignore(entry, false);
+                Hulls.Ignore(entry.Walls, entry.Body, false);
                 leaving.RemoveAt(i);
             }
             else if (Time.frameCount <= entry.RepeatUntilFrame || Time.timeSinceLevelLoad >= entry.NextTime)
             {
                 entry.NextTime = Time.timeSinceLevelLoad + Interval;
-                FindBody(entry);
-                Ignore(entry, true);
+                Hulls.Find(entry.Aircraft, entry.Body);
+                Hulls.Ignore(entry.Walls, entry.Body, true);
             }
         }
     }
@@ -75,27 +75,4 @@ internal static class HangarExit
     private static bool IsOut(Aircraft aircraft, Hangar hangar) =>
         aircraft.radarAlt > AirborneHeight
         || Vector3.Distance(aircraft.transform.position, hangar.GetSpawnTransform().position) > aircraft.definition.length + Margin;
-
-    /// <summary>Parts that move on their own are no longer below the aircraft in the scene.</summary>
-    private static void FindBody(Leaving entry)
-    {
-        entry.Body.Clear();
-        entry.Body.UnionWith(entry.Aircraft.GetComponentsInChildren<Collider>());
-        if (entry.Aircraft.simplePhysics) return;
-        foreach (UnitPart part in entry.Aircraft.partLookup)
-            if (part != null && !part.IsDetached()) entry.Body.UnionWith(part.GetComponentsInChildren<Collider>());
-    }
-
-    private static void Ignore(Leaving entry, bool ignore)
-    {
-        foreach (Collider wall in entry.Walls)
-        {
-            if (!IsSolid(wall)) continue;
-            foreach (Collider part in entry.Body)
-                if (IsSolid(part)) Physics.IgnoreCollision(part, wall, ignore);
-        }
-    }
-
-    private static bool IsSolid(Collider collider) =>
-        collider != null && collider.enabled && !collider.isTrigger && collider.gameObject.activeInHierarchy;
 }

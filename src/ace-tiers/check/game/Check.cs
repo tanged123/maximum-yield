@@ -166,6 +166,7 @@ static class Check
         Expect("and the nine that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 9);
         Expect("and the three that draw an emblem", new Harmony("tanged123.acetiers.patches").GetPatchedMethods().Count() == 3);
         Expect("and the two that a mission listens to", new Harmony("tanged123.acetiers.missions").GetPatchedMethods().Count() == 2);
+        Expect("and the two that a hard manoeuvre goes through", new Harmony("tanged123.acetiers.flying").GetPatchedMethods().Count() == 2);
         CheckMissions(pluginType.Assembly.GetType("AceTiers.MissionAces"));
         CheckIntros(pluginType.Assembly.GetType("AceTiers.IntroScript"));
         CheckEmblems(plugin);
@@ -505,6 +506,7 @@ static class Check
         sewn.Value = true;
         painting.Clear();
         CheckPaint(plugin.GetType().Assembly);
+        CheckSkins(plugin.GetType().Assembly);
     }
 
     // How a painted jet looks can't be judged here. This is whether the mod's own livery takes the colours and the figure.
@@ -535,6 +537,40 @@ static class Check
     }
 
     // An intro is only seen in the game, but a file that can't be read, a cut off the beat or a camera inside a jet shows here.
+    // Jets that hide the aircraft they were made from. Their look needs the game; this is whether the hooks hold and the sheets are joined well.
+    static void CheckSkins(Assembly plugin)
+    {
+        Type forge = mod.GetType("NOAcesHigh.LiveryForge"), surface = mod.GetType("NOAcesHigh.LiverySurface");
+        foreach (MethodInfo hooked in new[] { "Dress", "GetAirframe", "Hang" }.Select(name => AccessTools.Method(forge, name)).Concat(new[] { "Read", "Print" }.Select(name => AccessTools.Method(surface, name))))
+            Expect("the plugin takes part in " + hooked.Name, Harmony.GetPatchInfo(hooked)?.Owners.Any(owner => owner.EndsWith(".skins")) == true);
+        Type iterator = forge.GetNestedTypes(BindingFlags.NonPublic).First(type => type.Name.StartsWith("<GetAirframe>"));
+        Expect("the shape of a jet can be caught on its way", AccessTools.Field(iterator, "done") != null);
+
+        Type sheets = plugin.GetType("AceTiers.SkinSheets");
+        Func<int, object> layout = count => Activator.CreateInstance(sheets, BindingFlags.Instance | BindingFlags.NonPublic, null, new object[] { count, new Dictionary<string, int> { { "wing", count - 1 } } }, null);
+        Func<object, int, Vector2, Vector2> place = (made, sheet, at) => (Vector2)AccessTools.Method(sheets, "Place").Invoke(made, new object[] { sheet, at });
+        object one = layout(1), five = layout(5);
+        Expect("one sheet stays as it is", place(one, 0, new Vector2(0.3f, 0.7f)) == new Vector2(0.3f, 0.7f));
+        Vector2 middle = place(five, 4, new Vector2(0.5f, 0.5f)), over = place(five, 0, new Vector2(1.2f, -0.1f));
+        Expect("the fifth of five sheets starts the second row", Mathf.Abs(middle.x - 0.125f) < 0.001f && Mathf.Abs(middle.y - 0.375f) < 0.001f);
+        Expect("paint never comes from the sheet beside it", over.x < 0.25f && over.y > 0f);
+        MethodInfo sheetOf = AccessTools.Method(sheets, "SheetOf");
+        Expect("a part without a sheet keeps its paint", (int)sheetOf.Invoke(five, new object[] { "wing" }) == 4 && (int)sheetOf.Invoke(five, new object[] { "door" }) == -1);
+
+        const int size = 512;
+        var old = Enumerable.Repeat(new Color32(150, 160, 170, 255), size * size).ToArray();
+        for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                if (x == 60) old[y * size + x] = new Color32(90, 100, 110, 255);
+                if (x >= 150 && x < 250) old[y * size + x] = new Color32(70, 75, 80, 255);
+                if (x >= 350 && x < 400) old[y * size + x] = x == 375 ? new Color32(20, 20, 20, 255) : new Color32(170, 20, 20, 255);
+            }
+        var lines = (byte[])AccessTools.Method(sheets, "Lines").Invoke(null, new object[] { old, size });
+        Expect("a panel line stays", lines[size * 200 + 60] < 110);
+        Expect("camouflage and roundels don't", Enumerable.Range(0, size).Where(x => x != 60).All(x => lines[size * 200 + x] == 128));
+    }
+
     static void CheckIntros(Type script)
     {
         MethodInfo read = AccessTools.Method(script, "Read");

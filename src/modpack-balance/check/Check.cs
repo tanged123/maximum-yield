@@ -654,7 +654,7 @@ static class Check
 
         // The overspeed call: modded aircraft go by their own top speed, unless their gauge already warns later.
         Same("Overspeed, XF-72", OverspeedKmh("BS_Nightjar", 5250f, 2520f, 1900f), 5775);
-        Same("Overspeed, FR-88 in its burst", OverspeedKmh("MY_FR88_Peregrine", 2400f, 2016f, 1900f), 3960);
+        Same("Overspeed, FR-88 in its scramjets", OverspeedKmh("MY_FR88_Peregrine", 2400f, 2016f, 1900f), 3300);
         Same("Overspeed, slower than its gauge", OverspeedKmh("JP_KR67_B", 1500f, 1500f, 1900f), 1900);
         Same("Overspeed, Mk.1", OverspeedKmh("PWMK1", 1500f, 0f, 1900f), 3190);
         Same("Overspeed, faster engines than its mod lists", OverspeedKmh("X02S_StrikeWyvern", 1500f, 2800f, 1900f), 3080);

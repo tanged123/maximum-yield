@@ -173,6 +173,20 @@ internal static class Check
         That(Hover.Lever(0.8f, 1f, 0.1f) == 0.8f && Hover.Lever(0.2f, -1f, 0.1f) == 0.2f, "a held climb key moves the lever as before");
         That(Near(Hover.Lever(0.8f, 0f, 0.1f), 0.65f) && Hover.Lever(0.55f, 0f, 0.1f) == 0.5f && Near(Hover.Lever(0.2f, 0f, 0.1f), 0.35f), "let go, it returns to the middle and stays there");
         That(Patches(AccessTools.DeclaredMethod(typeof(PilotPlayerState), "PlayerThrottleAxis1Controls"), "check") == 1, "the player's levers are patched");
+        CheckDrive(mod);
+    }
+
+    private static void CheckDrive(Assembly mod)
+    {
+        That(Hover.Drive(1f, 0f, 0f, 0.5f, 50f).Equals((1f, 0.5f)) && Hover.Drive(-1f, 0f, 0f, 0.5f, 50f).Equals((-1f, 0.5f)), "without throttle the pitch keys drive it as before");
+        That(Hover.Drive(0f, 1f, 0f, 0.5f, 0f).Equals((Hover.FullThrottle, 0.5f)), "full throttle alone drives it off");
+        That(Near(Hover.Drive(0f, 0.5f, 0f, 0.5f, 0f).Pitch, Hover.FullThrottle / 2f), "half throttle half as fast");
+        That(Hover.Drive(0f, 1f, 1f, 0.5f, 50f).Pitch == 0f, "the brake stops it");
+        That(Hover.Drive(-1f, 1f, 0f, 0.5f, 60f).Equals((Hover.FullThrottle, 1f)), "pulling back at speed climbs and doesn't brake");
+        That(Near(Hover.Drive(-1f, 1f, 0f, 0.5f, 10f).Pitch, 0.5f) && Hover.Drive(-1f, 1f, 0f, 0.5f, 10f).Lever == 0.5f, "slow, it still brakes");
+        Type controls = mod.GetType("PWMk1.PWControlsFilter");
+        ParameterInfo[] asked = AccessTools.DeclaredMethod(controls, "Filter").GetParameters();
+        That(asked[0].ParameterType == typeof(ControlInputs) && asked[2].ParameterType == typeof(Rigidbody), "the mod's filter takes what the patch changes");
     }
 
     private static void CheckWaiting()
@@ -233,6 +247,8 @@ internal static class Check
                     if (Vector3.Dot(face, part.Normals[piece.Corners[i]] + part.Normals[piece.Corners[i + 1]] + part.Normals[piece.Corners[i + 2]]) > 0f) right += face.magnitude;
                 }
             That(right > 0.995f * all, $"{part.Name}: {right / all:P1} of its faces look outwards");
+            // The normals were made from the faces, so they can't tell a part that is inside out. The wheels and struts were.
+            if (part.Name.Contains("wheel") || part.Name.StartsWith("VTOL_")) That(Volume(part) > 0f, $"{part.Name} isn't inside out");
             That(part.Normals.All(normal => Mathf.Abs(normal.magnitude - 1f) < 0.01f), part.Name + ": unit normals");
             That(Mathf.Abs(new Vector4(part.Turn.x, part.Turn.y, part.Turn.z, part.Turn.w).magnitude - 1f) < 0.001f, part.Name + ": a proper rotation");
             var pieces = Model.Pieces(part);
@@ -240,6 +256,16 @@ internal static class Check
             That(pieces.Select(piece => piece.Stuff).Distinct().Count() == pieces.Count, part.Name + ": one piece for each material");
         }
         foreach (string name in new[] { "relief", "gloss", "shade", "finish_colour", "finish_gloss" }.Concat(Model.Liveries.Values)) That(File.Exists(Path.Combine(folder, name + ".bin")), name + ".bin is there");
+    }
+
+    /// <summary>What the faces of a part enclose. Below zero when they look inwards.</summary>
+    private static float Volume(Model.Part part)
+    {
+        float volume = 0f;
+        foreach (var piece in part.Pieces)
+            for (int i = 0; i < piece.Corners.Length; i += 3)
+                volume += Vector3.Dot(part.Points[piece.Corners[i]], Vector3.Cross(part.Points[piece.Corners[i + 1]], part.Points[piece.Corners[i + 2]])) / 6f;
+        return volume;
     }
 
     private static void CheckUndercarriage(Assembly mod)

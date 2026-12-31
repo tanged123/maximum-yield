@@ -25,6 +25,7 @@ internal static class MapPictures
     // Replaced by the check, which runs without Unity.
     internal static Func<Sprite, Sprite> Clean = Read;
     internal static Func<Sprite, float> LengthOf = Measure;
+    internal static Func<UnitDefinition, Sprite> OfModel = FromModel;
 
     internal static bool Ready => symbols.Count > 0;
 
@@ -46,6 +47,14 @@ internal static class MapPictures
         catch (Exception) { made = sprite; }
         ours.Add(made);
         return outlines[sprite] = made;
+    }
+
+    /// <summary>The unit's own model from above, or null if it has nothing to draw.</summary>
+    internal static Sprite Model(UnitDefinition unit)
+    {
+        Sprite made = OfModel(unit);
+        if (made != null) ours.Add(made);
+        return made;
     }
 
     /// <summary>Cuts the sheet that is built into the plugin.</summary>
@@ -83,6 +92,12 @@ internal static class MapPictures
     {
         byte[] alpha = OutlineShape.Fit(Pixels(sprite, out int width, out int height), width, height, Cell);
         return alpha == null ? sprite : ToSprite(White, alpha, sprite.name);
+    }
+
+    private static Sprite FromModel(UnitDefinition unit)
+    {
+        byte[] alpha = ModelShape.Draw(unit, out int size) is byte[] drawn ? OutlineShape.Fit(drawn, size, size, Cell) : null;
+        return alpha == null ? null : ToSprite(White, alpha, "mapIcon_" + unit.jsonKey);
     }
 
     private static float Measure(Sprite sprite) => OutlineShape.Length(Pixels(sprite, out int width, out int height), width, height);

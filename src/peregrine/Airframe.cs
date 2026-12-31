@@ -76,7 +76,9 @@ internal sealed class Airframe
         AddSurfaces();
         CloseCockpit();
         AddBays();
-        root.gameObject.AddComponent<Scramjet>().Set(aircraft, AddExhausts(), new[] { AddWing("R"), AddWing("L") });
+        SwingWing[] sweeping = { AddWing("R"), AddWing("L") };
+        root.gameObject.AddComponent<Scramjet>().Set(aircraft, AddExhausts(), sweeping);
+        root.gameObject.AddComponent<SweepGauge>().Set(sweeping);
         ShowFromAfar();
         var outfit = root.gameObject.AddComponent<Outfit>();
         outfit.Set(paint.Standard);
@@ -199,7 +201,11 @@ internal sealed class Airframe
         riders.AddRange(Riders.Select(name => Part(name.Contains("*") ? name.Replace("*", side) : name + side))
             .Select(rider => new SwingWing.Rider(rider, PivotOn(rider.GetComponentInParent<UnitPart>(true).transform), OnTip(rider))));
         SwingWing wing = root.gameObject.AddComponent<SwingWing>();
-        wing.Set(belongs.ToArray(), new SwingWing.Looks
+        var hinge = new GameObject("FR88 sweep " + side).transform;
+        hinge.SetParent(root, false);
+        hinge.localPosition = new Vector3(left ? -WingPivot.x : WingPivot.x, WingPivot.y, WingPivot.z);
+        hinge.localRotation = Quaternion.LookRotation(left ? Vector3.down : Vector3.up, Vector3.forward);
+        wing.Set(belongs.ToArray(), Part("NX_Wing_Root_" + side).GetComponent<UnitPart>(), hinge, new SwingWing.Looks
         {
             Ordinary = ordinary, Inside = before.Where(renderer => InsideWing.IsMatch(renderer.name)).Concat(longerAfar).ToArray(),
             Skin = skin.ToArray(), Lining = lining.ToArray(), Afar = skinAfar.ToArray(),

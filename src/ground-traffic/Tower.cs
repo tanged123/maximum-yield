@@ -114,8 +114,11 @@ internal sealed class Tower
                 if (!controller.Movers[i].IsTaxiing) continue;
                 BattlefieldGrid.GetUnitsInRangeNonAlloc(present[i].GlobalPosition(), VehicleRange, near);
                 foreach (Unit unit in near)
-                    if (unit is GroundVehicle vehicle && !vehicles.Contains(vehicle)
-                        && FastMath.InRange(vehicle.transform.position, present[i].transform.position, VehicleRange)) vehicles.Add(vehicle);
+                {
+                    if (!(unit is GroundVehicle vehicle) || !FastMath.InRange(vehicle.transform.position, present[i].transform.position, VehicleRange)) continue;
+                    if (!vehicles.Contains(vehicle)) vehicles.Add(vehicle);
+                    VehiclePass.Look(present[i], vehicle);
+                }
             }
         }
         controller.Vehicles.Clear();

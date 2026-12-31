@@ -12,15 +12,17 @@ namespace VanillaMarkers;
 /// Gives modded units the game's own markers on the HUD and the map. The rules are in <see cref="MarkerRules"/>. The
 /// other mods' files stay as their authors made them. Also repairs their weapon screens, see <see cref="WeaponScreen"/>.
 /// </summary>
-[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.6.1")]
+[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.7.1")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static ManualLogSource log;
     private static Encyclopedia book;
+    private static string alike = "";
 
     private void Awake()
     {
         log = Logger;
+        Markers.Warn = line => log.LogWarning(line);
         var harmony = new Harmony(Info.Metadata.GUID);
         if (Config.Bind("Weapon Screen", "Enabled", true,
             "The cockpit's weapon screen also works in modded aircraft that have more pylons than it shows. Needs a restart.").Value)
@@ -58,7 +60,9 @@ public sealed class Plugin : BaseUnityPlugin
 
     private static void Sweep()
     {
-        if (book != null) Guard(() => Report(Markers.ApplyAll(book)));
+        if (book == null) return;
+        Guard(() => Report(Markers.ApplyAll(book)));
+        Guard(ReportAlike);
     }
 
     private static void BeforeMarker(Unit unit)
@@ -77,6 +81,14 @@ public sealed class Plugin : BaseUnityPlugin
         int added = WeaponScreen.Fit(__instance, aircraft.weaponManager);
         if (added > 0) log?.LogInfo($"Weapon screen of {aircraft.definition.unitName}: {added} pylons have no picture on it.");
     });
+
+    private static void ReportAlike()
+    {
+        string now = string.Join("; ", Markers.Alike(book));
+        if (now == alike) return;
+        alike = now;
+        if (now != "") log?.LogInfo($"Same map picture: {now}");
+    }
 
     private static void Report(List<string> changed)
     {

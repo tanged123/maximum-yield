@@ -16,9 +16,9 @@ namespace AceTiers
     /// Makes the tier of a NO Aces High squadron decide what it flies and carries. By itself the mod uses the tier for
     /// skill only, and picks jet and weapons without looking at it. Also keeps attackers in the fight while they have
     /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, sews an emblem
-    /// for those that have none, and lets a mission call in a squadron by name.
+    /// for those that have none, lets a mission call in a squadron by name, and keeps aces from shaking a fast jet apart.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.10.2")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.10.4")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -83,6 +83,13 @@ namespace AceTiers
                 paint.UnpatchSelf();
                 log.LogError($"This version of NO Aces High paints its jets in another way, so their colours aren't matched to the emblems: {ex}");
             }
+            var skins = new Harmony(Guid + ".skins");
+            try { VisibleSkin.Apply(skins, aces.Mod, log); }
+            catch (Exception ex)
+            {
+                skins.UnpatchSelf();
+                log.LogError($"This version of NO Aces High dresses its jets in another way, so its paint can miss the KR-44 and the F-35A: {ex}");
+            }
             var themes = new Harmony(Guid + ".themes");
             try { SharedThemes.Apply(themes, aces.Mod, Path.Combine(Path.GetDirectoryName(typeof(Plugin).Assembly.Location), "themes"), log); }
             catch (Exception ex)
@@ -96,6 +103,13 @@ namespace AceTiers
             {
                 missions.UnpatchSelf();
                 log.LogError($"This version of NO Aces High launches its squadrons in another way, so missions can't call them: {ex}");
+            }
+            var flying = new Harmony(Guid + ".flying");
+            try { HardFlying.Apply(flying, aces.Mod, log); }
+            catch (Exception ex)
+            {
+                flying.UnpatchSelf();
+                log.LogError($"This version of NO Aces High flies its manoeuvres in another way, which can shake a superplane apart: {ex}");
             }
         }
 

@@ -204,15 +204,18 @@ internal static class Tuning
     }
 
     /// <summary>
-    /// The mod's displays repeat what the HUD already shows. Two of them sit on the root, beside the game's own gauges,
-    /// so only the component is switched off there.
+    /// The mod's displays repeat what the HUD already shows. Switching their objects off isn't enough: when the HUD starts, the
+    /// game switches every display on again that its 3D HUD has no match for. So the components are off, which stops them from
+    /// being updated, and the objects are shrunk to nothing. Two sit on the root, beside the game's own gauges, which must stay.
     /// </summary>
     private static void HideDisplays(GameObject extras)
     {
         if (extras == null) return;
         foreach (string name in OwnDisplays)
             foreach (Component display in extras.GetComponentsInChildren(Types[name], true))
-                if (display.gameObject == extras) ((Behaviour)display).enabled = false;
-                else display.gameObject.SetActive(false);
+            {
+                ((Behaviour)display).enabled = false;
+                if (display.gameObject != extras) display.transform.localScale = Vector3.zero;
+            }
     }
 }

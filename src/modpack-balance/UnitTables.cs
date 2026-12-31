@@ -963,7 +963,7 @@ namespace ModpackBalance
         /// <summary>The speed in km/h that an aircraft reaches, if that is more than the top speed its mod lists.</summary>
         internal static readonly Dictionary<string, float> Fastest = new Dictionary<string, float>
         {
-            ["MY_FR88_Peregrine"] = 3600f,
+            ["MY_FR88_Peregrine"] = 3000f,
             ["PWMK1"] = 2900f,
         };
 

@@ -22,6 +22,16 @@ namespace HarmonyLib
     {
         public string Text { get; } = type + method;
     }
+
+    internal static class AccessTools
+    {
+        internal static object Method(string name) => name;
+    }
+
+    internal static class Harmony
+    {
+        internal static object GetPatchInfo(object method) => method;
+    }
 }
 
 namespace UnityEngine

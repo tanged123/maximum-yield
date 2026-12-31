@@ -207,8 +207,69 @@ static class Rules
         Check("ordinary objectives ask for nothing", new[] { null, "", "Aces", "Aces: ", "aces: Archer", "Defeat Aces: Archer", "Aces left: Archer", "Aces left: Archer -1" }.All(name => MissionAsk.Read(name) == null));
     }
 
+    /// <summary>
+    /// A model jet at sea level is asked for 5 g. Its controls turn it by `power` degrees a second squared at 220 m/s and full stick,
+    /// more with the square of the speed; the stick reaches them a step late and they need time to move, as in the game.
+    /// </summary>
+    /// <returns>The highest g, how far it fell back from its highest, and the average of the last two seconds.</returns>
+    /// <param name="steer">Stick for the rate asked for and the rate flown, both in radians a second, nose up positive.</param>
+    static (float Most, float Drop, float Settled) Pull(float power, float speed, Func<float, float, float> steer)
+    {
+        const float seconds = 1f / 60f, stability = 10f, damping = 1.75f, servo = 5f;
+        const int parts = 4, steps = 240;
+        float pressure = speed * speed * 1.2f / 48400f, gPerDegree = 1.5f * (speed / 460f) * (speed / 460f);
+        float ask = 5f * SteadyPull.Gravity / speed, angle = 0.45f, rate = 0f, surface = stability * angle / power, stick = surface;
+        float most = 0f, drop = 0f, settled = 0f;
+        for (int step = 0; step < steps; step++)
+        {
+            float next = steer(ask, rate / SteadyPull.Degrees);
+            for (int part = 0; part < parts; part++)
+            {
+                const float time = seconds / parts;
+                surface += SteadyPull.Clamp(stick - surface, -servo * time, servo * time);
+                rate += time * pressure * (power * surface - stability * angle - damping * rate * 220f / speed);
+                angle += time * (rate - gPerDegree * angle * SteadyPull.Gravity / speed * SteadyPull.Degrees);
+            }
+            stick = next;
+            float g = gPerDegree * angle;
+            most = Math.Max(most, g);
+            drop = Math.Max(drop, most - g);
+            if (step >= steps / 2) settled += g / (steps / 2);
+        }
+        return (most, drop, settled);
+    }
+
+    static void Pulls()
+    {
+        foreach (float speed in new[] { 240f, 300f, 400f, 460f, 520f })
+            foreach (float power in new[] { 300f, 600f, 1000f, 1700f, 2400f })
+            {
+                float trim = 0f;
+                var flown = Pull(power, speed, (ask, rate) => SteadyPull.Step(ref trim, ask - rate, speed, 1f / 60f));
+                string jet = $"controls of {power} at {speed * 3.6f:0} km/h";
+                Check($"{jet}: never more than asked for", flown.Most < 5.3f);
+                Check($"{jet}: no swinging", flown.Drop < 0.5f);
+                Check($"{jet}: pulls what was asked for", flown.Settled > 3.6f);
+            }
+        // NO Aces High's own way, so that the model stays one in which the fault can be seen.
+        var before = Pull(1700f, 460f, (ask, rate) => SteadyPull.Clamp(3f * 0.35f * (ask - rate), -1f, 1f));
+        Check("the model shakes a superplane that is steered as before", before.Most > 15f && before.Drop > 15f);
+
+        Check("slow manoeuvres are left alone", SteadyPull.Takeover(200f) == 0f && SteadyPull.Takeover(170f) == 0f);
+        Check("fast ones are not", SteadyPull.Takeover(240f) == 1f && SteadyPull.Takeover(530f) == 1f);
+
+        var computer = new ComputerLimits(13f, 5f, 49f, 260f, 22f);
+        float five = 5f * SteadyPull.Gravity / 460f * SteadyPull.Degrees;
+        Check("5 g of 13 are 5/13 of the stick, nose up", Math.Abs(computer.PitchStick(-five, 460f) + 5f / 13f) < 0.001f);
+        Check("nose down has its own limit", computer.PitchStick(five, 460f) > 0.999f);
+        Check("a slow jet is limited by its turn rate", Math.Abs(computer.PitchStick(-24.5f, 100f) + 0.5f) < 0.001f);
+        Check("roll goes the other way round", computer.RollStick(100f, 460f, 1.2f) < 0f && computer.RollStick(-100f, 460f, 1.2f) > 0f);
+        Check("no stick past its end", computer.RollStick(-900f, 460f, 1.2f) == 1f && computer.YawStick(-900f, 460f, 1.2f) == -1f);
+    }
+
     static int Main()
     {
+        Pulls();
         Tiers();
         Named();
         Jets();

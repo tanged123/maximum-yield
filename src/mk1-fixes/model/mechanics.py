@@ -1,6 +1,7 @@
 """The Mk.1's nozzles, intake faces and landing gear, all in the aircraft's space, gear down, right side.
 
-Every piece is points, triangles and the name of the finish it gets on the second sheet (see paint.py).
+Every piece is points, triangles and the name of the finish it gets on the second sheet (see paint.py). The game shows only the side of a
+triangle from which its corners run clockwise, so all faces have to look outwards: cross(b - a, c - a) points at the viewer.
 """
 import numpy as np
 
@@ -17,8 +18,10 @@ class Kit:
         self.points.append(points); self.faces.append(faces + self.count); self.finish += [finish] * len(faces); self.count += len(points)
         return self
 
-    def turned(self, start, along, sides, finish, *profile, first=0., last=2 * np.pi):
-        """A part from a lathe: (distance along the line, radius) pairs. Each ring has its own corners where the finish needs a hard edge."""
+    def turned(self, start, along, sides, finish, *profile, first=0., last=2 * np.pi, inside=False):
+        """A part from a lathe: (distance along the line, radius) pairs. Each ring has its own corners where the finish needs a hard edge.
+        It is seen from outside where the profile runs along the line, and a disc drawn from its middle outwards from behind.
+        `inside` turns that round."""
         start, along = np.array(start, float), np.array(along, float) / np.linalg.norm(along)
         across = np.cross(along, [0, 1, 0] if abs(along[1]) < .9 else [1, 0, 0]); across /= np.linalg.norm(across)
         third = np.cross(along, across)
@@ -27,7 +30,8 @@ class Kit:
         n = sides + 1
         i, j = np.meshgrid(np.arange(len(profile) - 1), np.arange(sides), indexing='ij')
         q = (i * n + j).ravel()
-        return self.add(rings, np.concatenate([np.stack([q, q + 1, q + n + 1], 1), np.stack([q, q + n + 1, q + n], 1)]), finish)
+        faces = np.concatenate([np.stack([q, q + 1, q + n + 1], 1), np.stack([q, q + n + 1, q + n], 1)])
+        return self.add(rings, faces[:, ::-1] if inside else faces, finish)
 
     def rod(self, a, b, radius, finish, sides=10):
         a, b = np.array(a, float), np.array(b, float)
@@ -39,7 +43,8 @@ class Kit:
         if turn is not None:
             c = c @ np.asarray(turn).T
         f = [[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1], [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]]
-        return self.add(c + middle, f, finish)
+        mirrored = turn is not None and np.linalg.det(turn) < 0
+        return self.add(c + middle, np.array(f)[:, ::-1] if mirrored else f, finish)
 
     def done(self):
         return np.concatenate(self.points), np.concatenate(self.faces), np.array(self.finish)
@@ -53,7 +58,7 @@ def engine():
     k.turned(at(-9.1), back, 48, 'dark', (0, .60), (.50, .605), (.505, .655), (.62, .655), (.625, .635))
     k.turned(at(-9.71), back, 48, 'blue', (0, .640), (.05, .650), (.30, .632), (.31, .615))
     k.turned(at(-10.02), back, 48, 'dark', (0, .60), (.0, .50), (-.9, .52), (-1.6, .50))
-    k.turned(at(-8.45), back, 48, 'glow', (0, .0), (-.10, .14), (-.02, .20), (0, .50))
+    k.turned(at(-8.45), back, 48, 'glow', (0, .0), (-.10, .14), (-.02, .20), (0, .50), inside=True)
     for i in range(18):
         a = 2 * np.pi * i / 18
         d = np.array([np.cos(a), np.sin(a), 0])
@@ -94,7 +99,7 @@ def nozzle(petals=12):
             for a, b in zip(rim, rim[1:] + rim[:1]):
                 faces += [[a, b, b + n], [a, b + n, a + n]]
             k.add(p, faces, finish)
-    k.turned((ENGINE_X, ENGINE_Y, -9.95), (0, 0, -1), 48, 'dark', (0, .50), (.35, .53), (.8, .462))
+    k.turned((ENGINE_X, ENGINE_Y, -9.95), (0, 0, -1), 48, 'dark', (0, .50), (.35, .53), (.8, .462), inside=True)
     return k.done()
 
 
@@ -127,7 +132,7 @@ def wheel(k, middle, radius, width, side):
         for i in range(8):
             a = 2 * np.pi * i / 8
             at = np.array(middle) + np.array([side * s * w * .37, np.cos(a) * radius * .335, np.sin(a) * radius * .335])
-            k.turned(at, (side * s, 0, 0), 8, 'hole', (0.004, 0), (0.004, radius * .062))
+            k.turned(at, (side * s, 0, 0), 8, 'hole', (0.004, 0), (0.004, radius * .062), inside=True)
 
 
 def tube(k, top, bottom, x, z, r, finish, *bumps):
@@ -152,7 +157,7 @@ def nose_gear():
     strut.box((0, -1.10, z + .10), (.10, .10, .07), 'white')
     for s in (-1, 1):
         strut.turned((s * .10, -.92, z + .075), (0, 0, 1), 16, 'rim', (0, 0), (0, .062), (.07, .062), (.07, .05))
-        strut.turned((s * .10, -.92, z + .135), (0, 0, 1), 16, 'lamp', (0, 0), (0, .05))
+        strut.turned((s * .10, -.92, z + .135), (0, 0, 1), 16, 'lamp', (0, 0), (0, .05), inside=True)
     tube(piston, -1.30, -2.52, x, z, .046, 'chrome')
     # The scissor links in front of the piston.
     for s in (-1, 1):

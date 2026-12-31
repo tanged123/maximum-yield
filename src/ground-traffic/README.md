@@ -23,7 +23,8 @@ AI commander on each side, four of them get in each other's way:
 - **Give way.** An aircraft stops behind another one, and before a point where a nearer one crosses its way.
 - **Look out for trucks.** The game's pilots look at other aircraft only. An F-4E lost its wing to a truck, and an
   A-19 to an engineer vehicle. Now aircraft stop for a ground vehicle in their way, or about to cross it. If it doesn't go
-  away, they drive on after 20 seconds, so a parked one can't close an airfield.
+  away, they drive on after 20 seconds, so a parked one can't close an airfield. Close to a vehicle a taxiing aircraft
+  doesn't collide with it, because a scrape at walking pace along a parked launcher was enough to lose a MiG-21K.
 - **Nearest end.** Aircraft use the runway end that is closest to them.
 - **Launches wait** while three aircraft stand in line or six are on their way, one more of each for every further runway.
   The AI then uses another airbase, or tries again later.
@@ -43,8 +44,9 @@ AI commander on each side, four of them get in each other's way:
 - **Tails off the runway.** The game's pilots pull up at 70% of the take-off speed and keep pulling until they climb. The
   MiG-29 can't fly that slowly, so it tipped back onto its tail, and all of them were lost. A MiG-29 now raises its nose no
   further than its tail allows, which the plugin works out from its shape, and its pilot only pulls from 110% of the
-  take-off speed. Any other type does the same after the first one
-  of it has touched the runway, until the game is closed. Players and ships' decks are left alone.
+  take-off speed. Any other type does the same after the first one of it has struck the runway with its tail, until the
+  game is closed. That takes a raised nose and level wings: a jet that ran off the end or dropped a wing doesn't count,
+  since a later pull only makes the run longer. Players and ships' decks are left alone.
 - **Time for heavy rotors.** In the game a helicopter pilot leaves after 30 seconds on the ground. The VL-85's rotors take
   most of that to speed up, so none ever lifted off. Now the 30 seconds start when the rotor has its speed, or after two
   minutes at the latest.

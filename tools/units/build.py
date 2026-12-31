@@ -152,7 +152,9 @@ def vanilla_markers(records):
             drawn.setdefault(record["symbol"], []).append(key)
     return source("VanillaMarkers", [
         dictionary("The units that get each map symbol, with a space between them.", "BySymbol", "string",
-                   [(symbol, quote(" ".join(keys))) for symbol, keys in drawn.items()])])
+                   [(symbol, quote(" ".join(users))) for symbol, users in drawn.items()]),
+        keys("Units whose mod left them another unit's map picture. Theirs is drawn from their model.", "MapFromModel",
+             [key for file in ("aircraft", "ships") for key, record in records[file].items() if "map_from_model" in record])])
 
 
 def airfield_limits(records):

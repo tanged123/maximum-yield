@@ -83,7 +83,7 @@ def clashes(dlls):
         if ours(dll):
             # A target that it looks up and that others rewrite: how it patches it isn't known, so it counts as rewriting.
             known = {p["Target"].replace("/", ".") for p in dll["Patches"]}
-            for target in {t.replace("/", ".") for t in dll["Lookups"]} - known:
+            for target in {t.replace("/", ".") for t in dll["MayPatch"]} - known:
                 if target in rewrites:
                     rewrites[target].add(name(dll))
     for target, writers in sorted(rewrites.items()):

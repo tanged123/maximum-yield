@@ -8,8 +8,11 @@ internal sealed class Facts
     public List<PluginFact> Plugins { get; } = new();
     public List<PatchFact> Patches { get; } = new();
 
-    /// <summary>Methods of the game or of other mods that it looks up by name, to patch them somewhere else in its code.</summary>
+    /// <summary>Methods of the game or of other mods that it looks up by name.</summary>
     public SortedSet<string> Lookups { get; } = new();
+
+    /// <summary>Those that it may patch somewhere else in its code: all but the ones it only asks Harmony about.</summary>
+    public SortedSet<string> MayPatch { get; } = new();
 
     /// <summary>Types and members it uses that the DLL they should be in doesn't have. DLLs that weren't given aren't judged.</summary>
     public SortedSet<string> Missing { get; } = new();

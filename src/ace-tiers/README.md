@@ -166,6 +166,9 @@ For the first three the plugin shows NO Aces High the parts that can be seen, wi
 them. Of the mod's own paint only the panel lines stay. Bays, rails, nozzles, the cockpit and small parts keep theirs. For the last it lays the
 squadron's paint over the mod's, again after each hit. The log names every such jet and the number of surfaces.
 
+Aces arrive farther away than 15 km, where NO_Optimisation switches off every part of an aircraft. The plugin has it switch the jet on for
+the moment in which it looks at the skin.
+
 NO Aces High measures a kind of jet the first time an ace flies it, which can take half a minute, and the ace flies without paint and emblem
 until then. While a mission runs, the plugin has it measure the jets of the tiers that it doesn't know yet, one after the other. That is needed once.
 The first three kinds above are measured again when their first ace flies, because only a flying one shows what can be seen. Painting takes about three seconds each time.

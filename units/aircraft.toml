@@ -1912,7 +1912,7 @@ from_ships = false
 
 [JP_B75]
 name = "B-75 Mercator"
-group = "Superheavies"
+group = "Bombers"
 mod = "japensou-mercator"
 ai = "rare"
 ai_jobs = ["bomber"]

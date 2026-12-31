@@ -573,7 +573,7 @@ namespace ModpackBalance
             ["JP_AC75"] = "Support",
             ["C31F_Transport"] = "Superheavies",
             ["HeavyLiftTandem1"] = "Helicopters",
-            ["JP_B75"] = "Superheavies",
+            ["JP_B75"] = "Bombers",
             ["jp_bg280_bomber"] = "Superheavies",
             ["jp_superheavy_ground_test"] = "Superheavies",
             ["UFO"] = "Superplanes",

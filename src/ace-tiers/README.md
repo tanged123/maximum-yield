@@ -202,6 +202,20 @@ of the theme's name; a theme without files is left out. Music in the mod's own `
 | Umbra Solis | [Signal to Noise](https://www.scottbuckley.com.au/library/signal-to-noise/) |
 | Vermilion Team | [Legionnaire (2022 Remaster)](https://www.scottbuckley.com.au/library/legionnaire-2022/) |
 
+## Hard manoeuvres
+
+In NO Aces High's own manoeuvres (pulling up from the ground, breaking from a missile, the hunt) the mod moves the control surfaces
+itself. From about 1,030 km/h on it stops easing off with speed. Strong controls then answer more than was asked for and are steered
+back too hard. The XFA-33B Fenrir swung to 28 and 40 g that way with 5 g asked for, and lost its wings.
+
+From 720 km/h on, and fully from 860, the plugin steers instead. It asks for the same turn with the same g limit:
+
+- Macmillan jets have a flight computer that knows their controls. It gets the turn and flies it.
+- All others are steered directly, but easing off at every speed, with a trim that holds the pull.
+
+Formations, intros, the game's own AI and the player's aircraft are not touched. The log names each type once: "its own flight
+computer flies an ace's hard manoeuvres" or "an ace's hard manoeuvres are steered gently at speed".
+
 ## For missions
 
 A mission can call a named squadron when its story needs it. It asks through the unique names of its objectives:
@@ -227,7 +241,7 @@ With `Aircraft` set as well, that jet is used and only the weapons follow the ti
 
 ## Check
 
-`check/rules` tests the rules and the sewing of emblems without the game and runs in CI:
+`check/rules` tests the rules, the sewing of emblems and the pull of a model jet without the game and runs in CI:
 
 ```
 dotnet run --project src/ace-tiers/check/rules

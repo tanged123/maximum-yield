@@ -166,6 +166,7 @@ static class Check
         Expect("and the nine that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 9);
         Expect("and the three that draw an emblem", new Harmony("tanged123.acetiers.patches").GetPatchedMethods().Count() == 3);
         Expect("and the two that a mission listens to", new Harmony("tanged123.acetiers.missions").GetPatchedMethods().Count() == 2);
+        Expect("and the two that a hard manoeuvre goes through", new Harmony("tanged123.acetiers.flying").GetPatchedMethods().Count() == 2);
         CheckMissions(pluginType.Assembly.GetType("AceTiers.MissionAces"));
         CheckIntros(pluginType.Assembly.GetType("AceTiers.IntroScript"));
         CheckEmblems(plugin);

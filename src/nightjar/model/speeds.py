@@ -11,6 +11,7 @@ HANDLING = (HERE.parent / 'Handling.cs').read_text(encoding='utf-8')
 MORE_THRUST, LIFT, CORNER, G_LIMIT = (float(re.search(rf'\b{name} = ([\d.]+)f', HANDLING).group(1)) for name in ('MoreThrust', 'Lift', 'CornerSpeed', 'GLimit'))
 # The KR-67: weight without fuel, fuel, dry thrust and afterburner of both engines, drag area, wing area, afterburner fuel each second.
 EMPTY, FUEL, DRY, BURNER, DRAG_AREA, WING, BURN = 17300, 8200, 200000, 74000, 1.8636, 102.5 * LIFT, 13
+MILESTONES = (1000, 1500, 1800, 2500, 3500, 4500)
 # The game's air: height in km, density in kg/m³, slope.
 AIR = [(0, 1.225, -.0982), (9.983, .4031, -.0589), (14.996, .1922, -.032), (19.99, .0833, -.0153), (34.99, 0, 0)]
 
@@ -72,8 +73,9 @@ def top(height, mass=EMPTY + FUEL / 2):
 
 
 def climb(height=22000):
-    """From just after take-off to its best speed: seconds, metres flown, fuel left, and when the scramjets lit."""
+    """From just after take-off to its best speed: seconds, metres flown, fuel left, when the scramjets lit, and when it passed the MILESTONES."""
     v, h, angle, t, x, fuel, lit = 150, 50, 0, 0, 0, FUEL, None
+    passed = {}
     best = top(height)
     while fuel > 0 and not (h > height - 300 and v > .97 * best):
         mass = EMPTY + fuel
@@ -84,8 +86,20 @@ def climb(height=22000):
         steep = max(-5, min(14 if v > 250 else 4, (goal - h) / 60))
         angle += max(-.03, min(.03, radians(steep) - angle))
         v += (thrust(v, h, lit is not None) - drag(v, h, mass)) / mass - 9.81 * sin(angle)
+        for speed in MILESTONES:
+            if v * 3.6 >= speed:
+                passed.setdefault(speed, t)
         h, x, fuel, t = h + v * sin(angle), x + v * cos(angle), fuel - BURN, t + 1
-    return t, x, fuel, lit
+    return t, x, fuel, lit, passed
+
+
+def dash(height, start, end, mass=EMPTY + .7 * FUEL):
+    """Seconds from one speed to another in level flight (km/h)."""
+    v, t = start / 3.6, 0
+    while v < end / 3.6 and t < 1000:
+        v += (thrust(v, height) - drag(v, height, mass)) / mass
+        t += 1
+    return t
 
 
 def take_off(mass=EMPTY + FUEL + 3000, angle=12):
@@ -104,8 +118,11 @@ if __name__ == '__main__':
         turbines = next((v for v in range(2000, 100, -1) if thrust(v, height, False) > drag(v, height, EMPTY + FUEL / 2)), 0)
         print(f'{height / 1000:4.0f} km {top(height) * 3.6:6.0f} km/h {turbines * 3.6:6.0f} km/h')
     for goal in (20000, 22000, 25000):
-        seconds, metres, left, lit = climb(goal)
+        seconds, metres, left, lit, passed = climb(goal)
         print(f'to 97% of its best speed at {goal / 1000:.0f} km: {seconds} s, {metres / 1000:.0f} km, scramjets after {lit} s, {left} kg of {FUEL} left')
+        print('   km/h after seconds:', ', '.join(f'{speed}: {after}' for speed, after in passed.items()))
+    for height, start, end in ((500, 600, 1100), (3000, 900, 1500), (6000, 800, 1500), (12000, 900, 1800), (15000, 1900, 3600)):
+        print(f'level at {height / 1000:g} km from {start} to {end} km/h: {dash(height, start, end)} s')
     for speed in (150, 250, 400, 800, 1400):
         g = min(G_LIMIT, G_LIMIT * max(.3, min(1, (speed / CORNER)**2)))
         print(f'{speed * 3.6:5.0f} km/h: at most {g:.1f} g, {g * 9.81 / speed * 57.3:.1f} degrees a second')

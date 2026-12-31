@@ -7,13 +7,13 @@ using UnityEngine;
 namespace Nightjar;
 
 /// <summary>
-/// How it flies: like a yacht. It is weak and slow to turn down low, needs a lot of speed to do anything at all, and is at home above
-/// 15 km, where its scramjets drive it faster than anything else for as long as the fuel lasts. See <see cref="SpeedRules"/>.
+/// How it flies: heavily. It is weaker down low and turns less tightly than the other superplanes, needs speed to turn at all, and is
+/// at home above 15 km, where its scramjets drive it faster than anything else for as long as the fuel lasts. See <see cref="SpeedRules"/>.
 /// Weights and fuel stay the KR-67's.
 /// </summary>
 internal static class Handling
 {
-    internal const float GLimit = 5f, StallSpeed = 275f;
+    internal const float GLimit = 6f, StallSpeed = 250f;
 
     /// <summary>What it reaches level at 22 km with half its fuel. model/speeds.py works it out.</summary>
     internal const float ListedSpeed = 5250f;
@@ -23,15 +23,15 @@ internal static class Handling
     /// <summary>
     /// How much of the KR-67's lift its small wings have. The same share for every part, so that it stays as well balanced.
     /// </summary>
-    private const float Lift = .7f;
+    private const float Lift = .85f;
 
     /// <summary>
     /// Below this speed (m/s, at sea level; higher up it is more) the controls no longer allow a full turn. The KR-67 has 160.
     /// </summary>
-    private const float CornerSpeed = 240f;
+    private const float CornerSpeed = 200f;
 
     /// <summary>How much faster than the KR-67 the computer flies it where it needs lift: landing, taking off and turning.</summary>
-    private const float Faster = 1.2f;
+    private const float Faster = 1.1f;
 
     /// <summary>The game's word for the radar return of the whole aircraft, m² divided by 1,000.</summary>
     internal const float RadarSize = .0015f;
@@ -58,8 +58,8 @@ internal static class Handling
         object controls = aircraft.GetComponentInChildren<ControlsFilter>(true).GetFlyByWire();
         Set(controls, "gLimitPositive", GLimit);
         Set(controls, "cornerSpeed", CornerSpeed);
-        Set(controls, "maxPitchAngularVel", .3f);
-        Set(controls, "maxRollAngularVel", 4f);
+        Set(controls, "maxPitchAngularVel", .4f);
+        Set(controls, "maxRollAngularVel", 5f);
         parameters.aircraftGLimit = GLimit;
         foreach (AeroPart part in aircraft.GetComponentsInChildren<AeroPart>(true)) part.SetWingArea(part.WingArea * Lift);
         parameters.takeoffSpeed *= Faster;

@@ -7,6 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- The parts of the plugin that need neither Unity nor the game. -->
-    <Compile Include="../CabinData.cs;../Model.cs;../Screens.cs;../SpeedRules.cs;../SurfaceRules.cs" />
+    <Compile Include="../CabinData.cs;../FireShape.cs;../Model.cs;../Screens.cs;../SpeedRules.cs;../SurfaceRules.cs" />
   </ItemGroup>
 </Project>

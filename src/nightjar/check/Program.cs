@@ -82,7 +82,24 @@ Check(Flown(1f, 1900f, 9000f, 3f).Flame == 0f && Flown(1f, 1700f, 12000f, 3f).Fl
 Check(Flown(.6f, 5000f, 25000f, 1200f, Flown(1f, 1900f, 12000f, 3f)).Flame > .99f, "scramjets: once lit they burn on, also with less throttle and for as long as there is fuel");
 Check(Flown(.2f, 5000f, 25000f, 3f, Flown(1f, 1900f, 12000f, 3f)).Flame == 0f && Flown(1f, 5000f, 25000f, 3f, Flown(1f, 1900f, 12000f, 3f), false).Flame == 0f, "scramjets: closing the throttle, or a dead engine or empty tank, puts them out");
 Check(Near(new SpeedRules().EngineSpeed, SpeedRules.TurbineSpeed) && Near(Flown(1f, 1900f, 12000f, 3f).EngineSpeed, SpeedRules.ScramSpeed), "speed: the engines work up to a higher speed with the scramjets lit");
+Check(Near(Flown(1f, 1900f, 12000f, 3f).Show(SpeedRules.LightSpeed), .7f) && Near(Flown(1f, 1900f, 12000f, 3f).Show(2000f), 1f) && new SpeedRules().Show(2000f) == 0f, "scramjets: the flame grows with speed, and there is none unlit");
 Check(Near(SpeedRules.Heat(0f), 1f) && Near(SpeedRules.Heat(SpeedRules.WarmSpeed), 1f) && Near(SpeedRules.Heat(SpeedRules.HotSpeed), 4f) && Near(SpeedRules.Heat(3000f), 4f), "heat: none when slow, four times as bright at most");
+
+Model.Shape fire = FireShape.Make();
+bool inside = true, backwards = true;
+for (int i = 0; i < fire.Count; i++)
+{
+    float x = fire.Corners[i * 12], y = fire.Corners[i * 12 + 1];
+    (float roof, float floor) = FireShape.At(fire.Corners[i * 12 + 2]);
+    inside &= Math.Abs(x) < FireShape.HalfWidth && y < roof && y > floor;
+}
+for (int i = 0; i < fire.Triangles.Length; i += 3)
+{
+    int a = fire.Triangles[i] * 12, b = fire.Triangles[i + 1] * 12, c = fire.Triangles[i + 2] * 12;
+    float[] f = fire.Corners;
+    backwards &= (f[b] - f[a]) * (f[c + 1] - f[a + 1]) - (f[b + 1] - f[a + 1]) * (f[c] - f[a]) < 0f;
+}
+Check(inside && backwards, "fire: every layer stays inside the exhaust and is seen from behind");
 
 Check(SurfaceRules.Flaps(0f, 0f, 0f, 0f, 0f) == (0f, 0f) && SurfaceRules.Fins(0f, 0f) == 0f, "surfaces: at rest when the KR-67's are");
 (float inner, float outer) = SurfaceRules.Flaps(0f, 0f, 0f, 10f, 10f);

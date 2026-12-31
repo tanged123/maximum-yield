@@ -21,8 +21,8 @@ public sealed class HighSpeed : MonoBehaviour
 
     private readonly SpeedRules rules = new SpeedRules();
 
-    /// <summary>How strongly the scramjets burn, 0 to 1.</summary>
-    internal float Flame => rules.Flame;
+    /// <summary>How long and bright the scramjets' flame is, 0 to 1.</summary>
+    internal float Flame => rules.Show(aircraft.speed);
 
     internal void Set(Aircraft on)
     {

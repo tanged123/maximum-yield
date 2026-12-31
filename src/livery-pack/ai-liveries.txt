@@ -23,6 +23,8 @@ MY_OH58G_Lakeland  woodland  Lakeland Splinter
 MY_RH68_Woodland  woodland  Woodland
 MY_KR37_Woodland  woodland  Woodland
 MY_UC48_Woodland  woodland  Woodland
+MY_SH52_Temperate  woodland  BDF Temperate
+MY_MR7_Pixel  woodland  BDF Pixel Green
 
 # desert
 3435482070  desert  "Almuharib" (Dubeard)
@@ -46,6 +48,8 @@ MY_RH68_Desert  desert  Desert
 MY_KR37_Desert  desert  Desert
 MY_UC48_Desert  desert  Desert
 MY_XF72_Desert  desert  Desert
+MY_SH52_Desert  desert  PALA Desert Stripe
+MY_MR7_Desert  desert  PALA Desert Camo
 
 # sea
 3681905042  sea  BDF Two-Tone Navy (p51guy16)
@@ -67,6 +71,9 @@ MY_P5_Storm  sea  Storm Camo
 MY_P5_PALA  sea  PALAN Blue Camo
 MY_FS9B_Sea_Grey  sea  Sea Grey
 MY_RH68_Sea_Grey  sea  Sea Grey
+MY_SH52_Navy  sea  PALA Navy
+MY_MR7_Hex  sea  BDF Navy Hex
+MY_MR7_Splinter  sea  PALA Navy Splinter
 
 # snow
 3264537064  snow  PALA Digital Winter (jonitro)
@@ -95,6 +102,7 @@ MY_XF72_Arctic  snow  Arctic
 MY_Su25_Grey  grey  Two-Tone Grey
 MY_Su35_Grey  grey  Frontline Grey
 MY_YAL1_Storm  grey  Storm Camo
+MY_MR7_Grey  grey  BDF Matte Gray
 
 # night
 3585355950  night  Spec-Ops (Radium)
@@ -103,3 +111,4 @@ MY_YAL1_Storm  grey  Storm Camo
 3743507724  night  Spec-Ops (Radium)
 MY_YAL1_Night  night  Night Laser
 MY_YAL1_PALA  night  PALA Matte Black
+MY_SH52_Black  night  PALA Black

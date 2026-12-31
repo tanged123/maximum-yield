@@ -12,7 +12,10 @@ internal static class LiveryList
     /// Aircraft with a list that belongs to the one they were made from. Their mods only take a livery's main colour, so a
     /// camouflage comes out as one plain colour.
     /// </summary>
-    private static readonly HashSet<string> plain = new HashSet<string> { "HeavyLiftTandem1" };
+    private static readonly HashSet<string> plain = new HashSet<string> { "HeavyLiftTandem1", "UT_Angler", "UT_Skua" };
+
+    /// <summary>What the first livery of such an aircraft really looks like, where its name is another paint's.</summary>
+    private static readonly Dictionary<string, string> standard = new Dictionary<string, string> { ["UT_Angler"] = "BDF Sea Gray", ["UT_Skua"] = "PALA Charcoal" };
 
     /// <summary>
     /// Jets with wings of their own, which their mod paints for its own liveries only. It lets every KR-67 livery onto the list,
@@ -27,6 +30,9 @@ internal static class LiveryList
         // The first one stays: every aircraft arrives in it, and a menu that opens on it has to be able to name it.
         if (plain.Contains(aircraft.jsonKey ?? "") && list.Exists(option => option.key.Type != LiveryKey.KeyType.Builtin))
             list.RemoveAll(option => option.key.Type == LiveryKey.KeyType.Builtin && option.key.Index != 0);
+        if (standard.TryGetValue(aircraft.jsonKey ?? "", out string name))
+            for (int i = 0; i < list.Count; i++)
+                if (list[i].key.Type == LiveryKey.KeyType.Builtin && list[i].key.Index == 0) list[i] = (list[i].key, name);
         OnlyOnce(list, aircraft.aircraftParameters);
     }
 

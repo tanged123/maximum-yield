@@ -57,7 +57,7 @@ internal static class Check
         {
             node.Children.Remove(visible);
             IList worn = (IList)AccessTools.Field(Coat, "worn").GetValue(Ours);
-            for (int i = 0; i < worn.Count; i++) worn[i] = Activator.CreateInstance(worn[i].GetType(), null, null, null);
+            for (int i = 0; i < worn.Count; i++) worn[i] = ValueTuple.Create<Renderer, int, Material, Material>(null, 0, null, null);
         }
 
         private Component Ours => node.Components.FirstOrDefault(Coat.IsInstanceOfType);
@@ -167,6 +167,7 @@ internal static class Check
         CheckWholeSkin();
         CheckLists();
         CheckFlanker();
+        CheckUndertow();
 
         Console.WriteLine(failed == 0 ? "Livery Pack with the KR-44: all checks passed." : failed + " checks failed.");
         return failed == 0 ? 0 : 1;
@@ -228,6 +229,7 @@ internal static class Check
         var donor = new[] { "Grey/1", "Desert/2", "Navy/3" };
         Expect("the VL-85 lists what it can show", Listed("HeavyLiftTandem1", donor, "MY_VL85_Woodland") == "Grey, MY_VL85_Woodland");
         Expect("and its own colours if there is nothing else", Listed("HeavyLiftTandem1", donor) == "Grey, Desert, Navy");
+        Expect("the SH-52 lists its own liveries and calls its standard paint what it is", Listed("UT_Angler", donor, "MY_SH52_Navy") == "BDF Sea Gray, MY_SH52_Navy");
         Expect("a KR-67 with wings of its own lists no liveries for the plain one", Listed("JP_KR67_X2", donor, "Steam") == "Grey, Desert, Navy" && Listed("JP_KR67_B", donor, "Steam") == "Grey, Desert, Navy, Steam");
     }
 
@@ -262,6 +264,32 @@ internal static class Check
         AccessTools.Field(typeof(Aircraft), "LiveryKey").SetValue(aircraft, new LiveryKey(0));
         AccessTools.Method(Coat, "Chosen").Invoke(null, new object[] { aircraft });
         Expect("and gets its own paint back", hull.sharedMaterial.GetTexture("_BaseMap") == standard);
+    }
+
+    /// <summary>Undertow gives a surface several materials, and the skin isn't always the first.</summary>
+    private static void CheckUndertow()
+    {
+        foreach (string key in new[] { "UT_Angler", "UT_Skua" })
+        {
+            Node plane = Engine.Of(new GameObject(key));
+            var aircraft = Engine.Add<Aircraft>(plane);
+            var kind = Engine.New<AircraftDefinition>();
+            kind.jsonKey = kind.unitName = key;
+            ((Unit)aircraft).definition = kind;
+            ((Unit)aircraft).partLookup = new List<UnitPart>();
+            Texture2D standard = Picture(key + "_albedo"), rubber = Picture("rubber");
+            MeshRenderer hull = Lit(plane, "UT_LiveryAtlas_" + key, standard), tyre = Lit(plane, "Rubber", rubber);
+            Material skin = hull.sharedMaterial, black = tyre.sharedMaterial;
+            hull.sharedMaterials = new[] { black, skin, black, skin };
+            var livery = Engine.New<LiveryData>();
+            livery.Texture = Picture("camouflage");
+            AccessTools.Field(typeof(Aircraft), "LiveryKey").SetValue(aircraft, File("MY_Test"));
+            AccessTools.Method(Coat, "Wear").Invoke(null, new object[] { aircraft, livery });
+            Expect(key + ": every slot with the skin wears the livery, and the others keep their material", hull.sharedMaterials.Select(m => m.GetTexture("_BaseMap")).SequenceEqual(new Texture[] { rubber, livery.Texture, rubber, livery.Texture }) && hull.sharedMaterials[0] == black && tyre.sharedMaterial == black);
+            AccessTools.Field(typeof(Aircraft), "LiveryKey").SetValue(aircraft, new LiveryKey(0));
+            AccessTools.Method(Coat, "Chosen").Invoke(null, new object[] { aircraft });
+            Expect(key + ": and gets its own paint back", hull.sharedMaterials.SequenceEqual(new[] { black, skin, black, skin }));
+        }
     }
 
     private static MeshRenderer Lit(Node parent, string name, Texture picture)

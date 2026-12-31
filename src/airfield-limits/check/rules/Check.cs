@@ -17,10 +17,7 @@ internal enum Hangars
 internal sealed record Field(string Map, string Name, Hangars Hangars, params Strip[] Runways);
 
 /// <summary>Hangars are the ones its mod puts it in.</summary>
-internal sealed record Plane(string Key, string Name, float Span, float Takeoff, Hangars Hangars)
-{
-    internal Airframe Frame => new(Key, Span, Takeoff, false);
-}
+internal sealed record Plane(string Key, string Name, float Span, float Takeoff, float Length, Hangars Hangars);
 
 internal static class Check
 {
@@ -72,11 +69,15 @@ internal static class Check
     /// <summary>Whether the mod offers the aircraft here.</summary>
     private static bool Offered(Plane plane, Field field) => (plane.Hangars & field.Hangars) != 0;
 
+    private static readonly (Hangars, string)[] Small = { (Shelter, "shelter1"), (BunkerSmall, "hangar_underground_small"), (Revetment, "revetment1") };
+
     /// <summary>Whether one of the hangars that offer it still does.</summary>
     private static bool Kept(Plane plane, Field field, string key = null)
     {
-        var frame = new Airframe(key ?? plane.Key, plane.Span, plane.Takeoff, false);
+        var frame = new Airframe(key ?? plane.Key, plane.Span, plane.Takeoff, false, plane.Length);
         Hangars both = plane.Hangars & field.Hangars;
+        foreach (var (hangar, name) in Small)
+            if (AirfieldRules.RefuseHangar(frame, name) != null) both &= ~hangar;
         return (both & Large) != 0 && AirfieldRules.Refuse(frame, field.Runways, true) == null
             || (both & ~Large) != 0 && AirfieldRules.Refuse(frame, field.Runways, false) == null;
     }
@@ -103,6 +104,11 @@ internal static class Check
         That(Kept(Find("B52J"), At("North Boscali Airbase")), "and has one at North Boscali");
         That(Kept(Find("F15EX_MTD"), small), "a fighter that needs 1200 m still flies from South Boscali's 1199 m");
         That(!Kept(Find("JF17_Thunder"), At("Opal Airport")), "but not from a strip of 1056 m");
+
+        That(!Kept(Find("BS_KR37Rosomakha"), At("Sandrift Airbase")), "the KR-37 doesn't fit in an aircraft shelter");
+        That(Kept(Find("BS_KR37Rosomakha"), At("Maris Airport")), "but in a medium hangar");
+        That(!Kept(Find("MY_FR88_Peregrine"), At("Sandrift Airbase")), "nor do the Peregrine's wings");
+        That(AirfieldRules.RefuseHangar(new Airframe("long", 12, 100, true, 99), "someone_elses_hangar") == null, "a hangar that isn't known takes anything");
 
         // Under another key the game's own aircraft are judged like modded ones. That shows whether the rules are fair.
         foreach (Plane plane in MeasuredAircraft.Game)

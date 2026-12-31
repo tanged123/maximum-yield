@@ -61,6 +61,15 @@ internal static class Check
         pads.runways = null;
         That(!Plugin.HasRoom(pads, plane) && Plugin.HasRoom(pads, null), "a missing list of runways does no harm");
         That(Plugin.HasRoom(padDeck, plane), "ships are left to the game");
+        AircraftDefinition heavy = New<AircraftDefinition>();
+        heavy.jsonKey = "A10E_Thunderbolt";
+        Action<Airbase, float> Lengthen = (at, metres) => AccessTools.Property(typeof(Airbase.Runway), "Length").SetValue(at.runways[0], metres);
+        float before = airfield.runways[0].Length;
+        Lengthen(airfield, 1199f);
+        That(!Plugin.HasRoom(airfield, heavy) && Plugin.HasRoom(airfield, plane), "an A-10E isn't launched from a short runway, others are");
+        Lengthen(airfield, 2006f);
+        That(Plugin.HasRoom(airfield, heavy) && Plugin.HasRoom(deck, heavy), "it is from a long one, and ships are left to the game");
+        Lengthen(airfield, before);
         CheckLaunch(airfield, pads, plane);
         CheckBrakes(airfield, pads);
 

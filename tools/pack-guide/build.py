@@ -255,9 +255,9 @@ def collect():
             reach = None  # vehicles and a rescue hoist
         rule = None
         if known in ace_only:
-            rule = "Aces only"
+            rule = "Superplanes only"
         elif known in high_end:
-            rule = "Mostly for Elite and Ace aircraft"
+            rule = "Mostly for the strongest aircraft"
         elif known in made_for:
             rule = "Superplanes" + (f" and the {by_key[made_for[known]]['name']}" if made_for[known] in by_key else "") + " only"
         elif known in outdated:

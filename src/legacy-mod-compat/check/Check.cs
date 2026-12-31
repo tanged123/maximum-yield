@@ -126,6 +126,7 @@ internal static class Check
         Surfaces();
         WarningLights();
         MissingPaint();
+        GunPod();
         Settings();
         ConfigEntry<bool> hide = CanopyGlass.Hide;
 
@@ -222,6 +223,30 @@ internal static class Check
     }
 
     private static T New<T>() => (T)FormatterServices.GetUninitializedObject(typeof(T));
+
+    /// <summary>The Fenrir's built-in gun, and any other weapon, as the game mounts them.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void GunPod()
+    {
+        new Harmony("check").PatchAll(typeof(HiddenGunPod));
+        That(Harmony.GetPatchInfo(AccessTools.Method(typeof(Hardpoint), "SpawnMount")).Postfixes.Single().priority == Priority.First, "the gun pod is hidden before the Fenrir's own step");
+        That(HiddenAsMounted(HiddenGunPod.Gun) == 1, "the Fenrir's gun pod is never drawn");
+        That(HiddenAsMounted("gun_30mm_rotary_pod") == 0, "the Brawler's is");
+        That(HiddenAsMounted(null) == 0, "so is a mounting point without a weapon");
+    }
+
+    private static int HiddenAsMounted(string key)
+    {
+        WeaponMount weapon = null;
+        if (key != null)
+        {
+            weapon = New<WeaponMount>();
+            weapon.jsonKey = key;
+        }
+        Fakes.NeverDrawn = 0;
+        AccessTools.Method(typeof(HiddenGunPod), "Postfix").Invoke(null, new object[] { new NuclearOption.SavedMission.Loadout.Mount(weapon), Fakes.Model("pod") });
+        return Fakes.NeverDrawn;
+    }
 
     /// <summary>A hit on a ship's part that shows its damage on a model the mod doesn't have.</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -329,6 +354,7 @@ internal static class Check
             Fake(AccessTools.PropertyGetter(typeof(Encyclopedia), "i"), nameof(TheEncyclopedia));
             Fake(AccessTools.PropertyGetter(typeof(Renderer), "sharedMaterials"), nameof(SharedMaterials));
             Fake(AccessTools.PropertySetter(typeof(Renderer), "enabled"), nameof(Enable));
+            Fake(AccessTools.PropertySetter(typeof(Renderer), "forceRenderingOff"), nameof(NeverDraw));
             Fake(AccessTools.PropertyGetter(typeof(UnityEngine.Object), "name"), nameof(Name));
             Fake(AccessTools.PropertyGetter(m, "shader"), nameof(ShaderOf));
             Fake(AccessTools.Method(m, "GetColor", new[] { typeof(string) }), nameof(GetColor));
@@ -342,6 +368,8 @@ internal static class Check
         private static bool TheEncyclopedia(ref Encyclopedia __result) { __result = Encyclopedia; return false; }
         private static bool SharedMaterials(Renderer __instance, ref Material[] __result) { __result = Panes[__instance]; return false; }
         private static bool Enable(Renderer __instance, bool value) { if (value) Shown.Add(__instance); else Shown.Remove(__instance); return false; }
+        internal static int NeverDrawn;
+        private static bool NeverDraw(bool value) { if (value) NeverDrawn++; return false; }
         private static bool Name(object __instance, ref string __result) { Names.TryGetValue(__instance, out __result); return false; }
         private static bool ShaderOf(Material __instance, ref Shader __result) { __result = Of(__instance).Shader; return false; }
         private static bool GetColor(Material __instance, ref Color __result) { __result = Of(__instance).Colour; return false; }

@@ -263,7 +263,7 @@ good = [
     { line = "has no cockpit warning lights, so it flies without the terrain warning", since = "1.6.1" },
     { line = "parts of 1509_Battleship1_N no longer paint damage on models that are missing", since = "1.6.2" },
 ]
-bad = ["The camera may stay behind", "Bullets no longer ask what they hit", "Aircraft parts no longer ask what they are made of", "look like concrete when hit"]
+bad = ["The camera may stay behind", "A gun pod may hang below the Fenrir", "Bullets no longer ask what they hit", "Aircraft parts no longer ask what they are made of", "look like concrete when hit"]
 
 [[plugin]]
 name = "NOWT-Core"

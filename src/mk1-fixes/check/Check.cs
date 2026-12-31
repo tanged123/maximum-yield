@@ -178,6 +178,14 @@ internal static class Check
         That(Hover.PitchLimit(0f) == Hover.PitchRate && Hover.PitchLimit(60f) == Hover.PitchRate, "slow, it turns as fast as before");
         foreach (float speed in new[] { 150f, 300f, 800f })
             That(Near(Hover.PitchLimit(speed) * speed / 9.81f, Hover.LoadLimit), $"at {speed * 3.6f:0} km/h it pulls {Hover.LoadLimit} g");
+        That(Hover.LiftShare(0f, 1.225f) == 0f && Hover.LiftShare(30f, 1.225f) < 0.11f, "standing or crawling, it has next to no extra lift");
+        That(Hover.LiftShare(Hover.FullLiftSpeed, 1.225f) == 1f && Hover.LiftShare(400f, 1.225f) == 1f, "at flying speed it has all of it");
+        That(Hover.LiftShare(Hover.FullLiftSpeed, 0.6f) < 0.5f, "and needs more speed in thin air");
+        That(Hover.Ease(-1f, 0f, 200f) == 1f && Hover.Ease(-1f, 9f, 200f) == 1f && Hover.Ease(1f, 0f, 200f) == 1f, "the stick has its full effect at small angles");
+        That(Near(Hover.Ease(-1f, Hover.SteepestAngle, 200f), 0f) && Near(Hover.Ease(1f, -Hover.SteepestAngle, 200f), 0f), "none at the steepest one, up or down");
+        That(Hover.Ease(-1f, 60f, 200f) < 0f && Hover.Ease(1f, -60f, 200f) < 0f, "beyond it, a held stick brings the nose back");
+        That(Hover.Ease(1f, 60f, 200f) == 1f && Hover.Ease(-1f, -60f, 200f) == 1f, "and the way back is free");
+        That(Hover.Ease(-1f, 90f, 5f) == 1f, "hardly moving, the angle means nothing");
         That(Hover.Lever(0.8f, 1f, 0.1f) == 0.8f && Hover.Lever(0.2f, -1f, 0.1f) == 0.2f, "a held climb key moves the lever as before");
         That(Near(Hover.Lever(0.8f, 0f, 0.1f), 0.65f) && Hover.Lever(0.55f, 0f, 0.1f) == 0.5f && Near(Hover.Lever(0.2f, 0f, 0.1f), 0.35f), "let go, it returns to the middle and stays there");
         That(Patches(AccessTools.DeclaredMethod(typeof(PilotPlayerState), "PlayerThrottleAxis1Controls"), "check") == 1, "the player's levers are patched");

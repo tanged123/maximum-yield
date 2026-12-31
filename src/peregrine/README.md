@@ -64,7 +64,7 @@ python3 icon.py <that folder> ../data
 | File, next to `Peregrine.dll` | What it holds |
 | --- | --- |
 | `shapes.bin` | Our shapes (48,000 triangles), the flaps' movement, the doors, the missiles' places and the flame's sheets |
-| `hull.bin`, `parts.bin`, `gloss.bin` | The paint of the Huntsman's hull and of our shapes, and how smooth those are |
+| `hull.bin`, `parts.bin`, `hull_gloss.bin`, `gloss.bin` | The paint of the Huntsman's hull and of our shapes, and how smooth and metallic both are |
 | `liveries/*_hull.bin`, `liveries/*_parts.bin` | The same two pictures for each other livery. The hulls are made over the author's shading, so they aren't in this folder either |
 | `wings.bin` | The wings and how they change at 16 stages, 24 MB unpacked. Partly made from the Huntsman's wings, so like `hull.bin` it isn't in this folder |
 | `tiles.bin`, `tiles_glow.bin`, `tiles_relief.bin` | The exhaust's heat tiles |

@@ -62,6 +62,8 @@ internal sealed class Paint
         Texture2D white = Plain("white", 255, 255, 255, 255);
 
         Hull = Skin(Like(HuntsmanSkin), "hull", Read("hull"));
+        // The Huntsman's skin is bare metal around the exhausts, and any paint would look grey there.
+        Hull.SetTexture("_Metallic", Read("hull_gloss", true));
         // Our shapes have smooth surfaces, and the Huntsman's relief and shading are drawn for its own.
         Parts = Skin(Hull, "parts", Read("parts"));
         Parts.SetTexture("_Metallic", Read("gloss", true));

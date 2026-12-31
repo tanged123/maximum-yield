@@ -1,4 +1,4 @@
-"""Paints the aircraft: python3 paint.py <work> writes hull.png, parts.png and gloss.png there.
+"""Paints the aircraft: python3 paint.py <work> writes hull.png, hull_gloss.png, parts.png and gloss.png there.
 
 The design is drawn once, looking down on the whole aircraft (plan.png). The Huntsman's hull has its own picture, in which every
 piece of skin has its own place, so the design is carried over triangle by triangle. How light or dark the author's picture is at
@@ -18,6 +18,9 @@ SPAN = 24.           # metres that plan.png shows, with the aircraft's origin in
 PARTS = 2048
 BACK = .3            # metres: along the middle, the back lies above this height and the belly below it
 PARTS_DARKER = .9    # our own parts have no seams to darken them
+PAINTED = 28         # of 255: how metallic the author's painted skin is
+# Around the exhausts the author's skin is bare metal in patches of several tones, and our humps end in the middle of it.
+HOODS = 3.5, -3.4    # our paint has one tone from the middle to this x, behind this z
 
 # Places in the free corner of the parts' picture, in metres: plain patches for small things, and what the swing wing's plates wear
 # (wings.py). That is the hull's own skin where they lie, seen from above and from below, moved to this corner.
@@ -68,8 +71,25 @@ def sample(plan, x, z):
     return np.stack([ndimage.map_coordinates(plan[..., i], at, order=1, mode='nearest') for i in range(3)], -1)
 
 
-def hull(work, plan, below=None):
-    """The hull's picture. The belly takes the design from `below`, if there is one."""
+def one_tone(light, x, z, height, hits):
+    """The author's lightness without the patches of different tone around the exhausts. Seams and other fine lines stay."""
+    lines = light / np.maximum(ndimage.grey_closing(light, 11), 1e-3)
+    usual = np.interp(PARTS_DARKER, [.45, 1.4], [0, .16])
+    here = np.minimum.reduce([(HOODS[0] - abs(x)) / .2, HOODS[1] - z, (height - .1) / .1])
+    here = np.where(hits > 0, smooth(np.clip(here, 0, 1)), 0)
+    return light + (usual * lines - light) * here
+
+
+def hull_gloss(work):
+    """How metallic (red) and smooth (alpha) the hull is: the author's, but painted all over. Paint on bare metal looks grey."""
+    gloss = np.array(Image.open(f'{work}/ms.png').convert('RGBA'))
+    gloss[..., :3] = np.minimum(gloss[..., :3], PAINTED)
+    # It has only broad surfaces and seams, so half the size will do.
+    return Image.fromarray(gloss, 'RGBA').resize((SIDE // 2, SIDE // 2), Image.BOX)
+
+
+def hull(work, plan, below=None, painted=True):
+    """The hull's picture. The belly takes the design from `below`, if there is one. Not `painted` is the Huntsman, with its bare metal."""
     data = np.load(f'{work}/hull.npz')
     x, z = np.zeros((SIDE, SIDE), np.float32), np.zeros((SIDE, SIDE), np.float32)
     hits = np.zeros((SIDE, SIDE), np.int32)
@@ -80,11 +100,13 @@ def hull(work, plan, below=None):
     for left, top, right, bottom in LETTERS:
         here = light[SIDE - bottom:SIDE - top, left:right]
         here[here > np.median(here) * 1.12] = np.median(here)
+    height, ignored = np.zeros((SIDE, SIDE), np.float32), np.zeros((SIDE, SIDE), np.float32)
+    carry(np.repeat(data['places'][:, 1:2], 3, 1), data['uv'], data['triangles'][data['usual']], SIDE, height, ignored, np.zeros_like(hits))
+    if painted:
+        light = one_tone(light, x, z, height, hits)
     shade = np.interp(light, [0, .16], [.45, 1.4])
     colour = sample(plan, x, z)
     if below is not None:
-        height, ignored = np.zeros((SIDE, SIDE), np.float32), np.zeros((SIDE, SIDE), np.float32)
-        carry(np.repeat(data['places'][:, 1:2], 3, 1), data['uv'], data['triangles'][data['usual']], SIDE, height, ignored, np.zeros_like(hits))
         colour = np.where((height < BACK)[..., None], sample(below, x, z), colour)
     colour *= shade[..., None]
     # A little beyond each piece, so that no seam shows where the graphics card mixes neighbouring pixels.
@@ -161,6 +183,7 @@ if __name__ == '__main__':
     design = linear(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plan.png')))
     painted = hull(folder, design)
     painted.save(f'{folder}/hull.png', compress_level=1)
+    hull_gloss(folder).save(f'{folder}/hull_gloss.png', compress_level=1)
     colours, shine = parts(design, plates(folder, linear(painted)))
     colours.save(f'{folder}/parts.png', compress_level=1)
     shine.save(f'{folder}/gloss.png', compress_level=1)

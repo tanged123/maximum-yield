@@ -170,7 +170,7 @@ def write_model(work, folder):
 
 
 def write_pictures(work, folder):
-    for name in ('hull', 'parts', 'gloss', 'tiles', 'tiles_glow', 'flame'):
+    for name in ('hull', 'hull_gloss', 'parts', 'gloss', 'tiles', 'tiles_glow', 'flame'):
         pack.write(f'{folder}/{name}.bin', pack.picture(Image.open(f'{work}/{name}.png')))
     pack.write(f'{folder}/tiles_relief.bin', pack.relief(Image.open(f'{work}/tiles_relief.png')))
 

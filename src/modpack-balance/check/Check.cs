@@ -648,6 +648,16 @@ static class Check
         AccessTools.Method(typeof(LoadoutHooks), "NameAircraft").Invoke(null, new object[] { jet, lost });
         Same("Named by the hangar", Offered(lost), "- scythe scythe-x2 aim9x cannon");
 
+        // The overspeed call: modded aircraft go by their own top speed, unless their gauge already warns later.
+        Same("Overspeed, XF-72", OverspeedKmh("BS_Nightjar", 5000f, 1984f, 1900f), 5500);
+        Same("Overspeed, FR-88 in its burst", OverspeedKmh("MY_FR88_Peregrine", 2400f, 2016f, 1900f), 3960);
+        Same("Overspeed, slower than its gauge", OverspeedKmh("JP_KR67_B", 1500f, 1500f, 1900f), 1900);
+        Same("Overspeed, Mk.1", OverspeedKmh("PWMK1", 1500f, 0f, 1900f), 3190);
+        Same("Overspeed, faster engines than its mod lists", OverspeedKmh("X02S_StrikeWyvern", 1500f, 2800f, 1900f), 3080);
+        Same("Overspeed, the game's own", OverspeedKmh("Multirole1", 1900f, 1984f, 1900f), 1900);
+        foreach (Type gauge in new[] { typeof(SpeedGauge), typeof(NuclearOption.PhysicalHUD.PhysicalSpeedGauge) })
+            Same($"{gauge.Name} patched", Harmony.GetPatchInfo(AccessTools.DeclaredMethod(gauge, "Initialize"))?.Postfixes.Count ?? 0, 1);
+
         // Weapons of the mods added on 26 December: copies, anti-submarine weapons, Zircon and the answers to StarFront.
         WeaponMount[] late =
         {
@@ -1262,6 +1272,11 @@ static class Check
         Same("Submarine hunt", Planned(hunter, "Submarine hunt"), "Submarine hunt: LT-324 x6, SB-Hunt x25");
         var helicopter = new LoadoutPlanner.Craft { Price = 30f, Stations = new[] { Place("Cargo Bay", 1, new int[0], squad), Place("Fuselage Pylon", 2, new int[0], rockets) } };
         Same("Troops", Planned(helicopter, "Troops"), "Troops: Troops x8, AGR-24 Kingpin x12");
+        helicopter.Payload = 1000f;
+        Same("Rockets make room for troops", Planned(helicopter, "Troops"), "Troops: Troops x8, -");
+        helicopter.Payload = 700f;
+        Same("No troops too heavy to lift", Planned(helicopter, "Troops"), "");
+        helicopter.Payload = 0f;
         helicopter.Stations = helicopter.Stations.Skip(1).ToArray();
         Same("No troops without a cabin", Planned(helicopter, "Troops"), "");
 
@@ -1385,6 +1400,17 @@ static class Check
         ReadyLoadouts.SetDefaults(book);
         Same("The hangar starts with the fuel of the default", heavy.aircraftParameters.DefaultFuelLevel, light[0].FuelRatio);
         Same("Less than a full tank", light[0].FuelRatio < 1f && light[0].FuelRatio >= 0.5f, true);
+
+        // The Ibis's squad: 20 t by its rack, eight soldiers of 90 kg in flight.
+        WeaponMount soldiers = Option("Infantry Squad", missile: false);
+        soldiers.Troops = true;
+        soldiers.mass = 20000f;
+        soldiers.info.massPerRound = 90f;
+        soldiers.prefab = New<GameObject>();
+        var infantry = New<MountedTroops>();
+        AccessTools.Field(typeof(MountedTroops), "captureStrength").SetValue(infantry, 8f);
+        parts[soldiers.prefab] = new object[] { infantry };
+        Same("A squad weighs what its soldiers do", ReadyLoadouts.MassOf(soldiers), 720f);
 
         WeaponMount cargo = Option("Crates", missile: false);
         cargo.Cargo = true;
@@ -1626,6 +1652,15 @@ static class Check
     static void Near(string what, Vector3 actual, float x, float y, float z)
     {
         if (Math.Abs(actual.x - x) + Math.Abs(actual.y - y) + Math.Abs(actual.z - z) > 0.001f) failures.Add($"{what}: {actual.x}, {actual.y}, {actual.z}, expected {x}, {y}, {z}");
+    }
+
+    /// <summary>The speed in km/h at which an aircraft with this listed top speed and these engines is warned, if its gauge came with that limit.</summary>
+    static int OverspeedKmh(string key, float listed, float engines, float gauge)
+    {
+        var aircraft = New<AircraftDefinition>();
+        aircraft.jsonKey = key;
+        aircraft.aircraftInfo = new AircraftInfo { maxSpeed = listed };
+        return (int)Math.Round(Overspeed.Limit(aircraft, engines / 3.6f, gauge / 3.6f) * 3.6f);
     }
 
     static Type Loaded(string assembly, string type)

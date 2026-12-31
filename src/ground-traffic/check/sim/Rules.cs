@@ -15,6 +15,7 @@ internal static class Rules
         Runway();
         Landing();
         Parked();
+        Vehicles();
         Launches();
         return passed;
     }
@@ -116,6 +117,28 @@ internal static class Rules
         That(jet.IsHeld && !jet.ShouldLeave, "behind a parked aircraft it waits");
         Wait(field, 30f);
         That(jet.ShouldLeave, "for two minutes");
+    }
+
+    private static void Vehicles()
+    {
+        static Mover Taxiing(float speed = 10f) => Jet(1, new Point(300, 500), new Point(300, 900), speed);
+        Point east = new(1, 0), north = new(0, 1);
+        Mover With(Mover jet, Vehicle vehicle, float seconds = 0f)
+        {
+            var field = new Controller(new List<Strip> { Main });
+            field.Movers.Add(jet);
+            field.Vehicles.Add(vehicle);
+            Wait(field, 0.2f + seconds);
+            return jet;
+        }
+        That(With(Taxiing(), new Vehicle(new Point(300, 516), east, 0f, 8f, 3f)).IsHeld, "a truck on the taxiway is waited for");
+        That(With(Taxiing(), new Vehicle(new Point(275, 520), east, 10f, 8f, 3f)).SpeedLimit < 5f, "and one that is about to cross it");
+        That(With(Taxiing(), new Vehicle(new Point(308, 520), north, 0f, 8f, 3f)).SpeedLimit == Controller.TaxiSpeed, "but not one parked beside it");
+        That(With(Taxiing(), new Vehicle(new Point(300, 480), north, 0f, 8f, 3f)).SpeedLimit == Controller.TaxiSpeed, "or one behind");
+        That(With(Taxiing(0f), new Vehicle(new Point(300, 516), east, 0f, 8f, 3f), 15f).IsHeld, "after 15 seconds it is still waited for");
+        That(!With(Taxiing(0f), new Vehicle(new Point(300, 516), east, 0f, 8f, 3f), 25f).IsHeld, "and one that doesn't go away holds nobody up for more than 20 seconds");
+        Mover crossing = Jet(1, new Point(34, 0), new Point(0, 0));
+        That(!With(crossing, new Vehicle(new Point(300, 520), east, 0f, 8f, 3f)).IsHeld, "a truck elsewhere changes nothing");
     }
 
     private static void Launches()

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using MaximumYield.Shared.Deck;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -21,8 +22,11 @@ internal sealed class Airframe
     private static readonly AccessTools.FieldRef<UnitPart, DamageMaterial> Damage = AccessTools.FieldRefAccess<UnitPart, DamageMaterial>("damageMaterial");
     private static readonly AccessTools.FieldRef<UnitPart, Transform> CentreOfMass = AccessTools.FieldRefAccess<UnitPart, Transform>("centerOfMass");
 
-    /// <summary>The crew sits further back and higher than in the VT-7.</summary>
+    /// <summary>The second crew member sits further back and higher than in the VT-7. The pilot goes to where the cockpit was drawn for.</summary>
     private static readonly Vector3 CrewShift = new Vector3(0f, .36f, -1.94f);
+
+    /// <summary>On top of the panel, and how much the VT-7's warning strips shrink to fit there.</summary>
+    private static readonly Vector3 WarningsAt = new Vector3(0f, .475f, 3.07f), WarningsSize = new Vector3(.5f, .5f, 1f);
 
     /// <summary>The rotors reach this far from their hubs (m).</summary>
     internal const float RotorRadius = 3.64f;
@@ -72,7 +76,7 @@ internal sealed class Airframe
         foreach ((Model.Piece piece, Mesh[] meshes) in kit.Pieces) shown.Add((piece, meshes, Show(piece, meshes[0], layer)));
         foreach (AeroPart part in parts.Values)
             if (Damage(part) != null) Damage(part).renderers = Of(piece => piece.Sheet == Model.Sheet.Skin && Part(piece.Part) == part).ToList();
-        // From the inside the crew looks out of the VT-7's cockpit, which the closed canopy would cover.
+        // From the inside, the pilot sees through these, as if on screens.
         Outside(aircraft) = Of(piece => piece.Part is "nose" or "cockpit_F" or "cockpit_R");
         Detail detail = root.gameObject.AddComponent<Detail>();
         detail.Set(shown.Select(piece => piece.Renderer.GetComponent<MeshFilter>()).ToArray(), shown.SelectMany(piece => piece.Meshes).ToArray());
@@ -173,8 +177,12 @@ internal sealed class Airframe
     {
         Vector3 shift = root.TransformVector(CrewShift);
         Transform front = Part("cockpit_F").transform, rear = Part("cockpit_R").transform;
-        foreach (string name in new[] { "pilot", "cockpit_F_int", "canopyHinge_F1" }) Child(front, name).position += shift;
+        DeckFitter.Seat(aircraft, kit.Cockpit, new[] { "pilot", "cockpit_F_int", "canopyHinge_F1" }.Select(name => Child(front, name)));
+        DeckFitter.Fit(aircraft, front, kit.Cockpit);
+        DeckFitter.MoveWarnings(root, front, Find(root, "warningLights"), Find(root, "warningLightsTerrain"), WarningsAt, WarningsSize);
         foreach (string name in new[] { "WSO", "cockpit_R_int_simple", "canopyHinge_R" }) Child(rear, name).position += shift;
+        // The headrest would stand 3 cm out of the canopy.
+        Child(Child(rear, "WSO"), "EjectionSeat").localScale = new Vector3(1f, .95f, 1f);
         Find(root, "ladder").position += root.TransformVector(new Vector3(0f, 0f, CrewShift.z));
     }
 

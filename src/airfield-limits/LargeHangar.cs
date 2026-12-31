@@ -6,26 +6,12 @@ using HarmonyLib;
 namespace AirfieldLimits;
 
 /// <summary>
-/// Gives aircraft that their mod only puts in the medium hangar a place in the large one, the C-75's, if they fit in it.
-/// The B-52J is 56 m wide and 12 m tall, and the large hangar's door 80 x 20 m. Its mod knows only the medium hangar,
+/// Lets the B-52J spawn inside the large hangar, the C-75's, where <see cref="Guests"/> gives it a place. It is 56 m wide and 12 m tall, and the large hangar's door 80 x 20 m. Its mod knows only the medium hangar,
 /// where it is too big, so it makes the bomber appear on the ground outside.
 /// </summary>
 internal static class LargeHangar
 {
     private const string OutsideSpawn = "B52Systems.OutsideSpawn";
-
-    /// <summary>Puts them on the hangar's own list, once. Later questions find them there.</summary>
-    internal static AircraftDefinition[] WithGuests(AircraftDefinition[] roster)
-    {
-        foreach (string key in UnitTables.LargeHangarOnly)
-        {
-            if (Array.Exists(roster, aircraft => aircraft != null && aircraft.jsonKey == key)) continue;
-            if (Encyclopedia.Lookup != null && Encyclopedia.Lookup.TryGetValue(key, out UnitDefinition unit)
-                && unit is AircraftDefinition guest)
-                roster = roster.Append(guest).ToArray();
-        }
-        return roster;
-    }
 
     /// <summary>
     /// The B-52J's mod replaces the game's way of spawning it, in every hangar. This skips that in the large hangar. It

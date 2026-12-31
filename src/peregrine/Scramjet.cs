@@ -100,8 +100,7 @@ public sealed class Scramjet : MonoBehaviour
     {
         foreach (Exhaust exhaust in exhausts)
             if (exhaust != null) exhaust.Show(rules.Flaps, rules.Flame, rules.Glow);
-        // Swept wings mean locked weapons, so anyone can see when it is ready to fight again.
-        sweep.Step(Time.deltaTime, WeaponsLocked);
+        sweep.Step(Time.deltaTime, aircraft.speed, WeaponsLocked);
         foreach (SwingWing wing in wings)
             if (wing != null) wing.Show(sweep.Swept);
     }

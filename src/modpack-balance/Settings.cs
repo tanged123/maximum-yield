@@ -82,6 +82,7 @@ namespace ModpackBalance
         internal readonly bool RateBombs;
         internal readonly bool RackRadar;
         internal readonly bool SubmarinesAiOnly;
+        internal readonly bool HonestOverspeed;
 
         internal readonly bool HideDuplicates;
         internal readonly bool HideUnused;
@@ -191,6 +192,8 @@ namespace ModpackBalance
             BastionRacks = enabled & config.Bind("Bombers", "More Weapons In The Bastion", true,
                 "Offers bombs, cruise missiles and anti-ship missiles in the three bays of the BG-280 Bastion, and ready-made loadouts. Off: only the GBM-500LR and the guns of its mod.").Value;
 
+            HonestOverspeed = enabled & config.Bind("Cockpit", "Overspeed Warning Fits The Aircraft", true,
+                "Modded aircraft warn of overspeed above their own top speed. Off: at the speed of the aircraft that their gauges were copied from.").Value;
             SubmarinesAiOnly = enabled & config.Bind("Submarines", "Computer Controlled Only", true,
                 "Takes the Submarine Pack's boats out of every hangar, so that players can't buy or sail them. The computer's own boats still appear.").Value;
 

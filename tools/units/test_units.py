@@ -212,6 +212,9 @@ class Tables(unittest.TestCase):
         carrier, land = code.split("CarrierBased =")[1].split("LandBased =")
         self.assertIn('"Drone"', carrier)
         self.assertIn('"Landlubber"', land)
+        code = build.airfield_limits({"aircraft": {"Tiltrotor": plane(helipad_only=True), "Jet": plane()}})
+        self.assertIn('"Tiltrotor"', code.split("HelipadOnly =")[1])
+        self.assertNotIn('"Jet"', code)
 
     def test_units_that_share_a_symbol(self):
         code = build.vanilla_markers({"vehicles": {"A": {"symbol": "tank"}, "B": {"symbol": "tank"}}, "ships": {}})

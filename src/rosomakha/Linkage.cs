@@ -21,7 +21,7 @@ public sealed class Linkage : MonoBehaviour
     private const float BrakeOpen = 55f, SlatOut = 25f, FansOpen = 90f, LegFolded = 90f;
 
     [SerializeField] private Detail detail;
-    [SerializeField] private Transform root, thrust, brake, fanDoor, blades, canopyHinge, canopyFrame, canopy;
+    [SerializeField] private Transform root, thrust, brake, fanDoor, blades, canopyPart, canopyHinge, canopyFrame, canopy;
 
     [SerializeField] private Transform[] hinges = Array.Empty<Transform>(), surfaces = Array.Empty<Transform>(), slatHinges = Array.Empty<Transform>(), slats = Array.Empty<Transform>(),
         fanDoors = Array.Empty<Transform>(), fans = Array.Empty<Transform>(), firstJoints = Array.Empty<Transform>(), secondJoints = Array.Empty<Transform>(),
@@ -89,8 +89,9 @@ public sealed class Linkage : MonoBehaviour
         tailWheelAngle = angle;
     }
 
-    internal void SetCanopy(Transform hinge, Transform frame, Transform ours, Renderer[] gone)
+    internal void SetCanopy(Transform part, Transform hinge, Transform frame, Transform ours, Renderer[] gone)
     {
+        canopyPart = part;
         canopyHinge = hinge;
         canopyFrame = frame;
         canopy = ours;
@@ -214,7 +215,8 @@ public sealed class Linkage : MonoBehaviour
     private void Canopy()
     {
         if (ejected || canopy == null) return;
-        if (canopyFrame == null || !canopyFrame.IsChildOf(root))
+        // Near the camera the game takes the aircraft's parts apart, so the frame is compared with the part that carries it.
+        if (canopyFrame == null || !canopyFrame.IsChildOf(canopyPart))
         {
             ejected = true;
             foreach (Renderer thing in thrown)

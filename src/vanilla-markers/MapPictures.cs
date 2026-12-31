@@ -9,7 +9,8 @@ namespace VanillaMarkers;
 
 /// <summary>
 /// The pictures behind <see cref="MapSymbols"/>, and the aircraft outlines in the same form: white on a clear ground, all
-/// of one size. The game, NOWT and the RTS mode all show a unit's map picture, so one change covers every list and map.
+/// of one size. NOWT and the RTS mode show a unit's map picture in
+/// their lists, so one change covers them all. The maps show the game's own picture, see <see cref="Markers.TryMap"/>.
 /// </summary>
 internal static class MapPictures
 {
@@ -18,31 +19,11 @@ internal static class MapPictures
 
     private static readonly Dictionary<string, Sprite> symbols = new Dictionary<string, Sprite>();
     /// <summary>What each outline became. One that couldn't be read is its own result, so it isn't tried again.</summary>
-    private static readonly Dictionary<Sprite, Outline> outlines = new Dictionary<Sprite, Outline>();
+    private static readonly Dictionary<Sprite, Sprite> outlines = new Dictionary<Sprite, Sprite>();
     private static readonly HashSet<Sprite> ours = new HashSet<Sprite>();
 
-    /// <summary>What the map shows in place of each of our pictures.</summary>
-    private static readonly Dictionary<Sprite, Mark> marks = new Dictionary<Sprite, Mark>();
-
-    /// <summary>A symbol or an aircraft's outline with a dark rim.</summary>
-    internal readonly struct Mark
-    {
-        internal readonly Sprite Sprite;
-        /// <summary>A symbol stands upright at one size. An outline turns with its aircraft.</summary>
-        internal readonly bool IsSymbol;
-        internal Mark(Sprite sprite, bool isSymbol) { Sprite = sprite; IsSymbol = isSymbol; }
-    }
-
-    internal readonly struct Outline
-    {
-        internal readonly Sprite Sprite;
-        /// <summary>How much smaller the drawing now is on the map, to be made up for by the unit's size there.</summary>
-        internal readonly float Scale;
-        internal Outline(Sprite sprite, float scale) { Sprite = sprite; Scale = scale; }
-    }
-
     // Replaced by the check, which runs without Unity.
-    internal static Func<Sprite, Outline> Clean = Read;
+    internal static Func<Sprite, Sprite> Clean = Read;
 
     internal static bool Ready => symbols.Count > 0;
 
@@ -56,24 +37,13 @@ internal static class MapPictures
         ours.Add(sprite);
     }
 
-    /// <summary>Off, the maps show the same pictures as the lists.</summary>
-    internal static bool WithMarks = true;
-
-    internal static bool TryMark(Sprite sprite, out Mark mark)
+    internal static Sprite OutlineOf(Sprite sprite)
     {
-        mark = default;
-        return sprite != null && marks.TryGetValue(sprite, out mark);
-    }
-
-    internal static void AddMark(Sprite sprite, Mark mark) => marks[sprite] = mark;
-
-    internal static Outline OutlineOf(Sprite sprite)
-    {
-        if (outlines.TryGetValue(sprite, out Outline known)) return known;
-        Outline made;
+        if (outlines.TryGetValue(sprite, out Sprite known)) return known;
+        Sprite made;
         try { made = Clean(sprite); }
-        catch (Exception) { made = new Outline(sprite, 1f); }
-        ours.Add(made.Sprite);
+        catch (Exception) { made = sprite; }
+        ours.Add(made);
         return outlines[sprite] = made;
     }
 
@@ -90,11 +60,7 @@ internal static class MapPictures
             var alpha = new byte[Cell * Cell];
             Color[] cell = sheet.GetPixels(x, y, Cell, Cell);
             for (int p = 0; p < alpha.Length; p++) alpha[p] = (byte)Mathf.RoundToInt(cell[p].a * 255f);
-            Sprite symbol = ToSprite(White, alpha, "mapSymbol_" + names[i]);
-            Add(names[i], symbol);
-            if (!WithMarks) continue;
-            MapMark.Rim(alpha, Cell, thicken: false, out byte[] shade, out byte[] rimmed);
-            AddMark(symbol, new Mark(ToSprite(shade, rimmed, "mapMark_" + names[i]), isSymbol: true));
+            Add(names[i], ToSprite(White, alpha, "mapSymbol_" + names[i]));
         }
         UnityEngine.Object.Destroy(sheet);
     }
@@ -112,7 +78,7 @@ internal static class MapPictures
     }
 
     /// <summary>Copies a mod's or the game's picture back from the graphics card and puts it in the shared form.</summary>
-    private static Outline Read(Sprite sprite)
+    private static Sprite Read(Sprite sprite)
     {
         Texture2D texture = sprite.texture;
         Rect part = sprite.textureRect;
@@ -126,15 +92,9 @@ internal static class MapPictures
             RenderTexture.active = whole;
             copy = new Texture2D(width, height, TextureFormat.RGBA32, false);
             copy.ReadPixels(new Rect(part.x, part.y, width, height), 0, 0, false);
-            byte[] alpha = OutlineShape.Fit(copy.GetRawTextureData(), width, height, Cell, out float scale);
-            if (alpha == null) return new Outline(sprite, 1f);
-            Sprite clean = ToSprite(White, alpha, sprite.name);
-            if (WithMarks)
-            {
-                MapMark.Rim(alpha, Cell, thicken: true, out byte[] shade, out byte[] rimmed);
-                AddMark(clean, new Mark(ToSprite(shade, rimmed, sprite.name + "_map"), isSymbol: false));
-            }
-            return new Outline(clean, scale);
+            byte[] alpha = OutlineShape.Fit(copy.GetRawTextureData(), width, height, Cell);
+            if (alpha == null) return sprite;
+            return ToSprite(White, alpha, sprite.name);
         }
         finally
         {

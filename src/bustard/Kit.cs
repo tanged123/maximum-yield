@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using MaximumYield.Shared;
+using MaximumYield.Shared.Deck;
 using UnityEngine;
 
 namespace Bustard;
@@ -13,6 +14,9 @@ internal sealed class Kit
 
     /// <summary>For each piece of the model, its mesh in every level of detail.</summary>
     internal (Model.Piece Piece, Mesh[] Meshes)[] Pieces { get; }
+
+    /// <summary>What the crew sees from inside. The cabin sheet is what others see through the glass.</summary>
+    internal DeckKit Cockpit { get; }
 
     private readonly Material skin, metal, cabin, unlit, glass;
 
@@ -27,6 +31,7 @@ internal sealed class Kit
         skin = Paint.Make(folder, "", unlit);
         metal = Paint.Make(folder, "metal-", unlit);
         cabin = Paint.Make(folder, "cabin-", unlit);
+        Cockpit = new DeckKit(folder, "UC-48", glass);
     }
 
     /// <summary>Lamps wear the game's own skin while they are off. The game swaps in the glowing one.</summary>

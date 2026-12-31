@@ -160,16 +160,28 @@ broken.Step(step, 1f, 230f, 3000f, false);
 Check(!broken.Burning, "without engines or fuel a camera gets nothing");
 
 // ---- the sweeping wings
+float SweptAt(float kmh, bool burst = false)
+{
+    var rules = new WingRules();
+    for (float t = 0f; t < 4f; t += step) rules.Step(step, kmh / 3.6f, burst);
+    return rules.Swept;
+}
+Check(SweptAt(0f) == 0f && SweptAt(WingRules.SpreadSpeed) == 0f && SweptAt(WingRules.SweptSpeed) > .999f && SweptAt(3600f) == 1f, "the wings are spread when slow and swept when fast");
+bool further = true;
+for (float kmh = 1050f; kmh <= WingRules.SweptSpeed; kmh += 50f) further &= SweptAt(kmh) > SweptAt(kmh - 50f);
+Check(further && SweptAt(1400f) is > .4f and < .6f, "in between, more speed means more sweep");
+Check(SweptAt(800f, true) == 1f, "a burst sweeps them at any speed");
+
 var wingRules = new WingRules();
 float sweptBefore = 0f, jump = 0f, sweptAfter = 0f;
 for (float t = 0f; t < 6f; t += step)
 {
-    wingRules.Step(step, t < 3f);
+    wingRules.Step(step, 200f, t < 3f);
     if (sweptAfter == 0f && wingRules.Swept >= 1f) sweptAfter = t;
     jump = Math.Max(jump, Math.Abs(wingRules.Swept - sweptBefore));
     sweptBefore = wingRules.Swept;
 }
-Check(Math.Abs(sweptAfter - WingRules.SweepTime) < .1f && wingRules.Swept == 0f && jump < .02f, $"the wings sweep smoothly in {sweptAfter:0.0} s, and spread again");
+Check(Math.Abs(sweptAfter - WingRules.SweepTime) < .1f && wingRules.Swept == 0f && jump < .02f, $"a sudden change takes {sweptAfter:0.0} s, without a jump");
 Check(WingRules.Turn(0f) == 0f && WingRules.Turn(WingRules.FlapsUntil) == 0f && WingRules.Turn(1f) == 1f, "the wing waits for the flaps");
 Check(WingRules.Held(0f) == 0f && WingRules.Held(WingRules.FlapsUntil / 2f) is > .4f and < .6f && WingRules.Held(WingRules.FlapsUntil) == 1f && WingRules.Held(1f) == 1f,
     "flaps come to rest gently, and stay there while the wing is swept");

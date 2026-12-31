@@ -23,9 +23,6 @@ internal static class WheelBalance
     /// <summary>How the encyclopedia shows every aircraft.</summary>
     private const string EmptyTanks = "empty tanks";
 
-    private static readonly AccessTools.FieldRef<LandingGear, Transform> CastPoint = AccessTools.FieldRefAccess<LandingGear, Transform>("castPoint");
-    private static readonly AccessTools.FieldRef<LandingGear, GameObject> BumpStop = AccessTools.FieldRefAccess<LandingGear, GameObject>("bumpStop");
-    private static readonly AccessTools.FieldRef<LandingGear, float> Travel = AccessTools.FieldRefAccess<LandingGear, float>("suspensionTravel");
     private static readonly AccessTools.FieldRef<FuelTank, float> Capacity = AccessTools.FieldRefAccess<FuelTank, float>("fuelCapacity");
     private static readonly AccessTools.FieldRef<FuelTank, UnitPart> TankPart = AccessTools.FieldRefAccess<FuelTank, UnitPart>("part");
     private static readonly AccessTools.FieldRef<LandingGear, Transform> Hinge = AccessTools.FieldRefAccess<LandingGear, Transform>("gearHinge");
@@ -103,7 +100,7 @@ internal static class WheelBalance
     {
         var aircraft = definition.unitPrefab.GetComponent<Aircraft>();
         if (aircraft == null) yield break;
-        Vector3[] wheels = aircraft.GetComponentsInChildren<LandingGear>(true).Select(gear => WheelAt(aircraft, gear)).ToArray();
+        Vector3[] wheels = aircraft.GetComponentsInChildren<LandingGear>(true).Select(gear => HeldAt(aircraft, definition.jsonKey, gear)).ToArray();
         if (wheels.Length < 3) yield break;
         float main = RearEdge(wheels);
 
@@ -157,19 +154,18 @@ internal static class WheelBalance
         return 0f;
     }
 
-    /// <summary>Where a wheel touches the ground, seen from the aircraft, with its leg down and fully out.</summary>
-    private static Vector3 WheelAt(Aircraft aircraft, LandingGear gear)
+    /// <summary>
+    /// Where a leg holds the aircraft up, seen from the aircraft, with the leg down. The game does that at the top of the strut, so
+    /// a leg that leans doesn't hold it up where its wheel stands.
+    /// </summary>
+    private static Vector3 HeldAt(Aircraft aircraft, string key, LandingGear gear)
     {
-        Transform leg = CastPoint(gear) != null ? CastPoint(gear) : BumpStop(gear).transform;
-        Vector3 wheel = leg.position - leg.up * Travel(gear);
         // Some aircraft, such as the Q-4D, are stored with their gear up. Then the gear holds the angle of its hinge when down.
-        if (HingeDown(gear) != Vector3.zero)
-        {
-            Transform hinge = Hinge(gear);
-            Vector3 fromHinge = Vector3.Scale(hinge.localScale, hinge.InverseTransformPoint(wheel));
-            wheel = hinge.parent.TransformPoint(hinge.localPosition + Quaternion.Euler(HingeDown(gear)) * fromHinge);
-        }
-        return aircraft.transform.InverseTransformPoint(wheel);
+        if (HingeDown(gear) == Vector3.zero) return WheelPlace.HoldsAt(aircraft, key, gear);
+        Transform hinge = Hinge(gear);
+        Vector3 fromHinge = Vector3.Scale(hinge.localScale, hinge.InverseTransformPoint(WheelPlace.Top(gear).position));
+        Vector3 down = hinge.parent.TransformPoint(hinge.localPosition + Quaternion.Euler(HingeDown(gear)) * fromHinge);
+        return aircraft.transform.InverseTransformPoint(down);
     }
 
     /// <summary>

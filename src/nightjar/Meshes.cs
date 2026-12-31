@@ -8,7 +8,7 @@ internal static class Meshes
 {
     internal static Mesh[] Make(Model.Piece piece) => piece.Shapes.Select((shape, level) => Make(shape, $"XF-72 {piece.Part} {piece.Holder} {level}")).ToArray();
 
-    private static Mesh Make(Model.Shape shape, string name)
+    internal static Mesh Make(Model.Shape shape, string name)
     {
         int count = shape.Count;
         Vector3[] places = new Vector3[count], normals = new Vector3[count];

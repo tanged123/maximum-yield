@@ -17,10 +17,12 @@ So it is the best at getting in and out, average in weapons and the worst in a t
   and need 90 to cool. Weapons stay locked from then until it is slower than 2,900 km/h, it hardly turns, and infrared missiles see it
   from much further away. There is no key or message for it: the exhaust's tiles glow until the scramjets are ready again.
   For an intro, `Scramjet.Show(seconds)` lights them at any height and speed. They push as usual, but need no time to cool afterwards.
-- **Swing wings:** with the scramjets the wings turn back 21 degrees about the shoulder and slide into the hull, under plates that are
-  always there (span 22 m to 16 m). First the flaps and slats come to rest, then the wing turns. The wings spread again once the weapons
-  are free. That is only for the eye: parts, colliders, lift and the AI's flying stay as they are. Our own skin is drawn on the wings all
+- **Swing wings:** from 1,000 km/h on the wings turn back with the speed, up to 21 degrees at 1,800 km/h and always during a burst. They
+  turn about the shoulder and slide into the hull, under plates that are always there (span 22 m to 16 m). First the flaps and slats come
+  to rest, then the wing turns. That is only for the eye: parts, colliders, lift and the AI's flying stay as they are. Our own skin is drawn on the wings all
   the time, so nothing is swapped when they move; a wing that has lost a part shows the Huntsman's own again.
+- **Control surfaces:** the wing tips stand still, unlike the Huntsman's. The elevons steer, and two flaps on each leading edge move with
+  them. How it flies is unchanged: the lift of the tips still turns with the controls, only nothing drawn hangs on it.
 - **Closed cockpit:** the canopy is part of the hull, with a few sensors. From the seat the outside is on 42 screens around the
   Huntsman's own cockpit. Those are drawn as the seams between them, so there is no second camera to cost frame rate.
 - **Shoulder lasers:** two that fire forward and reach aircraft up to about 2 km well, and less and less up to 8 km. They take the
@@ -78,9 +80,10 @@ on as before.
 | `Plugin.cs`, `Superplane.cs` | Copies the Huntsman, gives the copy its name and numbers, and enters it in the game's list |
 | `Shapes.cs`, `Meshes.cs` | Read the unpacked files (`../shared/PackedFile.cs`) and build the shapes |
 | `Airframe.cs`, `Warp.cs`, `Paint.cs` | Enlarges inlets and exhausts, adds our shapes to the parts beneath them, and paints |
-| `Liveries.cs`, `Outfit.cs` | The liveries, and putting one on an aircraft |
+| `Liveries.cs`, `Outfit.cs` | The liveries, and putting one on an aircraft. The game takes an aircraft near the camera apart, so its surfaces are listed while it is built |
 | `Exhaust.cs`, `FlameSheets.cs` | The exhausts' flaps, tiles and flame |
 | `WingShapes.cs`, `WingRules.cs`, `SwingWing.cs` | The sweeping wings: their shapes, their timing, and what is drawn meanwhile |
+| `Steering.cs` | Which parts of the wings are seen to steer |
 | `Handling.cs`, `Scramjet.cs`, `ScramRules.cs` | Speed and G limit, and the scramjets |
 | `Stores.cs`, `Lasers.cs` | Stations, loadouts and the shoulder lasers |
 | `Micromissiles.cs`, `MicroLoad.cs`, `MicroRack.cs`, `MicroBay.cs`, `SalvoRules.cs` | The micromissile, its launchers and doors, and four at most for each target |

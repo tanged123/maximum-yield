@@ -73,6 +73,10 @@ def metres(value):
     return None if not isinstance(value, bool) and isinstance(value, (int, float)) and value >= 0 else "must be a length in metres"
 
 
+def speed(value):
+    return None if not isinstance(value, bool) and isinstance(value, (int, float)) and value > 0 else "must be a speed in km/h"
+
+
 def height(value):
     return None if not isinstance(value, bool) and isinstance(value, (int, float)) else "must be a height in metres"
 
@@ -154,10 +158,11 @@ AIRCRAFT = {
     "price": changed, "rank": rank, "radar_size": changed,
     "carries": weapons, "carries_added": weapons, "never_carries": texts, "not_on_station": table_of(texts),
     "no_nuclear": flag, "ignore_author_loadouts": flag, "own_racks": text,
-    "borrowed_skins": flag, "skin_names": texts,
+    "borrowed_skins": flag, "skin_names": texts, "fastest": speed,
     "ace_tier": ace_tier, "takeoff_music": text, "no_own_music": flag,
     "from_ships": yes_or_no, "tail_hook": yes_or_no, "hook_misleads": flag, "lands_vertically": flag,
-    "span": metres, "takeoff": metres, "hangars": some_of(HANGARS), "large_hangar_only": flag, "angel_flares": flag,
+    "span": metres, "length": metres, "takeoff": metres, "hangars": some_of(HANGARS),
+    "large_hangar_only": flag, "helipad_only": flag, "angel_flares": flag,
     "why": text, "note": text, "drones": text, "in_guide": no, "in_missions": no,
 }
 # What a record can't do without, by its kind. None is an ordinary aircraft, which players find in the hangar.

@@ -35,6 +35,7 @@ namespace FastStart
             Install("patch times", () => PatchTimes.Install(harmony));
             Install("building patched methods once", () => BuildOnce.Install(harmony));
             Install("closing the game", () => QuickExit.Install(harmony));
+            Install("search for mod files", () => ModFileSearch.Install(harmony));
             Install("type lookup", () => TypeLookup.Install(harmony));
             Install("file checks", () => NativeSha256.Install(harmony));
             Install("checking files early", () => FileHashes.Install(harmony));

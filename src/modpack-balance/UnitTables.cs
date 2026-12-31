@@ -684,14 +684,14 @@ namespace ModpackBalance
             ["qs46"] = "Close support; Strike; Air to air",
             ["ms17poacher"] = "Close support: AGM-14/AGM-13/@Antitank | @Rocket; Air to air",
             ["OH58D_Kiowa"] = "Close support: @Antitank | @Rocket; Gunship; Air to air",
-            ["AH16N_LittleOwl"] = "Close support: @Rocket | @Antitank; Gunship; Troops; Air to air",
+            ["AH16N_LittleOwl"] = "Close support: @Rocket | @Antitank; Gunship; Air to air",
             ["UtilityHelo1"] = "Troops; Supplies; Close support; Gunship; Submarine hunt",
             ["AttackHelo1"] = "Close support: @Antitank | @Rocket; Gunship; Air to air; Submarine hunt",
             ["Aryx_LightHelicopter1"] = "Stealth: @Antitank; Close support; Air to air",
             ["AH31_Kukri"] = "Close support: @Antitank | @Rocket; Gunship; Air to air",
             ["BlueThunder"] = "Gunship; Close support; Air to air",
             ["SAH24_WildVepr"] = "Close support: @Rocket | @Antitank; Gunship; Troops; Bombing; Submarine hunt",
-            ["BS_RH68Sparrowhawk"] = "Close support: @Antitank | @Rocket; Stealth: @Antitank; Air to air; Bombing",
+            ["BS_RH68Sparrowhawk"] = "Stealth: @Antitank; Close support: @Antitank | @Rocket; Air to air; Bombing",
             ["SAH10A_Adder"] = "Close support: @Antitank | @Rocket; Gunship; Air to air: @Short",
             ["SolFaith_TankHelo1"] = "Close support: @Antitank | @Rocket; Gunship; Troops; Anti-ship",
             ["Behemoth_BigVepr"] = "Close support: @Antitank | @Rocket; Vehicles; Supplies; Bombing; Anti-ship",
@@ -956,6 +956,13 @@ namespace ModpackBalance
             ["YAL1"] = "YAL-1",
             ["ADF01_FALKEN"] = "ADF-01",
             ["PWMK1"] = "PW-Mk.I",
+        };
+
+        /// <summary>The speed in km/h that an aircraft reaches, if that is more than the top speed its mod lists.</summary>
+        internal static readonly Dictionary<string, float> Fastest = new Dictionary<string, float>
+        {
+            ["MY_FR88_Peregrine"] = 3600f,
+            ["PWMK1"] = 2900f,
         };
 
         /// <summary>Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. Their tag becomes their name.</summary>

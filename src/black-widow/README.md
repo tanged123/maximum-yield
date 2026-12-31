@@ -24,7 +24,8 @@ So it is the choice for getting in and out unseen. The F-22E turns better, can c
   The skin is clean but not bare, as on a stealth aircraft: no rivets, but thin clear seams under tape, flush hatches, dark sensors
   and edges, and light wear.
 - **Moving parts:** landing gear with springs, bays, canopy, leading edges, flaps, the two all-moving tails and the nozzle flaps.
-- **First-person cockpit:** the KR-67's, with its working screens.
+- **First-person cockpit:** the YF-23's own from the same mod. Its screens show the KR-67's map, targeting camera, weapons and flight data,
+  and its attitude indicator and stick move.
 
 It needs Blueprinter. It has no hotkeys, menus or messages of its own. If QL81's mod is installed too, this one stays out and says so in the log.
 
@@ -47,6 +48,7 @@ python3 place.py
 python3 paint.py skin
 for sheet in maps widow ghost raptor heritage; do python3 paint.py $sheet; done
 python3 export.py ../data
+python3 cockpit.py ../data
 ```
 
 | File, next to `BlackWidow.dll` | What it holds |
@@ -54,6 +56,7 @@ python3 export.py ../data
 | `shapes.bin` | Every part in three levels of detail (121,000, 41,000 and 9,000 triangles), hinges, landing gear movements |
 | `widow.bin`, `ghost.bin`, `raptor.bin`, `heritage.bin` | The four paints, ready for the graphics card |
 | `relief.bin`, `gloss.bin`, `gloss_heritage.bin` | Panel lines, and how metallic and smooth the skin is |
+| `deck.bin`, `deck-*.bin` | The cockpit as its crew sees it (40,000 triangles), its instruments, and its paint |
 
 ## If something is wrong
 
@@ -71,6 +74,7 @@ it worked. Any other line says what is missing; the aircraft is then left out, a
 | `GearPose.cs`, `GearView.cs` | The landing gear, folding and on its springs |
 | `Stores.cs` | Gun, bays and what fits them |
 | `Handling.cs` | Weight, fuel, engines, drag and radar |
+| `../shared/deck/` | Builds the first-person cockpit in place of the KR-67's |
 | `Pictures.cs`, `../shared/Outlines.cs` | Map icon and damage display, drawn from the model |
 | `Hangars.cs` | Offers it wherever the KR-67 is offered. Airfield Limits then takes it off the ships |
 

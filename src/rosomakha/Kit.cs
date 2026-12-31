@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using MaximumYield.Shared;
+using MaximumYield.Shared.Deck;
 using UnityEngine;
 
 namespace Rosomakha;
@@ -13,6 +14,8 @@ internal sealed class Kit
 
     /// <summary>For each piece of the model, its mesh in every level of detail.</summary>
     internal (Model.Piece Piece, Mesh[] Meshes)[] Pieces { get; }
+
+    internal DeckKit Cockpit { get; }
 
     private readonly Material skin, metal, unlit, glass;
 
@@ -26,6 +29,7 @@ internal sealed class Kit
         Pieces = Model.Pieces.Select(piece => (piece, Meshes.Make(piece))).ToArray();
         skin = Paint.Make(folder, "", unlit);
         metal = Paint.Make(folder, "metal-", unlit);
+        Cockpit = new DeckKit(folder, "KR-37", glass);
     }
 
     /// <summary>Lamps wear the game's own skin while they are off. The game swaps in the glowing one.</summary>

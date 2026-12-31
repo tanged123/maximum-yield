@@ -9,12 +9,12 @@ its own way of waiting for the mods, loading pictures and coping with a changed 
 | --- | --- | --- |
 | [`b52j`](b52j/README.md) | B-52J: paint, shapes, weapons that fly nose first | `b52j` |
 | [`bombers`](bombers/README.md) | MRB-100 Centurion and SB-150 Praetor: paint and fittings. PB-22 Trident: paint | `centurion`, `praetor`, `trident` |
-| [`jets`](jets/README.md) | B-1B Lancer and ADA-01B Adler: paint and shapes. XFA-27 Scarface: paint | `b1b`, `adler`, `scarface` |
+| [`jets`](jets/README.md) | B-1B Lancer: paint, shapes and cockpit. ADA-01B Adler: paint and shapes. XFA-27 Scarface: paint | `b1b`, `adler`, `scarface` |
 | [`kr44`](kr44/README.md) | KR-44 Revenant: paint and shapes | `kr44` |
 | [`j36`](j36/README.md) | J-36 Yulong: paint | `j36` |
 | [`poeing`](poeing/README.md) | E-9, P-5 and YAL-1: models and paint, and an E-9 without its radome | `poeing` |
 | [`p220`](p220/README.md) | P220 Primrose: paint, engines, landing gear and wheels | `p220` |
-| [`su25`](su25/README.md) | Su-25 Frogfoot: skin, shapes and landing gear, and it breaks apart where it is hit | `su25` |
+| [`su25`](su25/README.md) | Su-25 Frogfoot: skin, shapes, landing gear and cockpit, and it breaks apart where it is hit | `su25` |
 | [`eroge-weapons`](eroge-weapons/README.md) | Fifteen weapons of Eroge Weapon Pack: models and paint | `eroge-weapons` |
 | [`models`](models/README.md) | Guns, weapons and vehicles of nine mods: models and paint | `models` |
 | [`undertow`](undertow/README.md) | Undertow's weapons, SH-52, MR-7 and four submarines, and its cockpits without a stall | `undertow` |

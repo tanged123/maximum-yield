@@ -15,6 +15,7 @@ for other in ('../../courier-fixes/model', '../../shared/model', '../../black-wi
 import pack  # noqa: E402
 from meshes import picture, shape, simpler, text, tidy  # noqa: E402
 from smooth import cut, merge  # noqa: E402
+import wells  # noqa: E402
 
 WORK = os.environ.get('SPARROWHAWK_WORK', '.')
 SHIFT = np.array([0, 1.3, -.6])
@@ -23,7 +24,7 @@ SIDES = (('L', -1), ('R', 1))
 COCKPIT_CUT, TAIL_CUT, WING_CUT, SHOULDER_CUT = 2.5, -3.4, 3.2, -.4
 
 # The author's piece, and the part and holder that carry it. {s} is the side. Pieces that aren't here stay away: the author's cockpit
-# (the pilot sits in the VT-7's), what is hidden behind closed plates, and the missile cells in the nose, which this version doesn't have.
+# (the pilot sits in the VT-7's), the main wheels' doors and wells, which wells.py makes, what is hidden behind closed plates, and the missile cells in the nose, which this version doesn't have.
 OWNERS = {
     'Radome': ('nose', ''), 'Fuselage_Nose': ('nose', ''), 'NoseVlsDoor': ('nose', ''), 'ChinGunDoor_{s}': ('nose', ''), 'DAS_Ports': ('nose', ''),
     'EoIrGimbal': ('nose', 'ball'), 'EoIrPitch': ('nose', 'ball'), 'ChinGunYoke': ('nose', 'yoke'), 'ChinGunPitch': ('nose', 'cradle'), 'ChinGunBarrels': ('nose', 'barrels'),
@@ -32,7 +33,7 @@ OWNERS = {
     'Fuselage_Center': ('$', ''), 'SatcomDome': ('$', ''), 'BayBellyTrapeze': ('$', ''),
     'BayFlankDoor_{s}': ('$', 'flank_{s}'), 'BayBellyDoor_{s}': ('$', 'belly_{s}'),
     'Fuselage_Tail': ('tail', ''), 'TailOval': ('tail', ''), 'EvShutter': ('fuselage_R', ''), 'ExhaustGlow': ('tail', ''), 'Dircm': ('fuselage_R', ''),
-    'GearWell_{s}': ('fuselage_R', ''), 'GearWell_F': ('cockpit_R', ''), 'StubWing_{s}': ('intake_{s}', ''), 'Shoulder': ('$', ''),
+    'GearWell_F': ('cockpit_R', ''), 'StubWing_{s}': ('intake_{s}', ''), 'Shoulder': ('$', ''),
     'Wing_{s}': ('wing1_{s}', ''), 'WingtipStub_{s}': ('wing2_{s}', ''), 'Flaperon_In_{s}': ('flap_{s}', 'inner_{s}'), 'Flaperon_Out_{s}': ('aileron_{s}', 'outer_{s}'),
     'Nacelle_{s}': ('wingtip_{s}', 'nacelle_{s}'), 'RotorHub_{s}': ('wingtip_{s}', 'rotor_{s}'),
     'VTail_{s}': ('elevator_{s}', ''), 'Ruddervator_{s}': ('elevator_{s}', 'fin_{s}'), 'ChineLEDs': ('nose', ''),
@@ -43,7 +44,7 @@ for i in range(3):
     OWNERS[f'Blade_{{s}}_{i}'] = 'wingtip_{s}', 'blades_{s}'
 for side, _ in SIDES:
     long = {'L': 'Left', 'R': 'Right'}[side]
-    for piece, holder in (('Strut', 'leg'), ('Brace', 'leg'), ('Piston', 'foot'), ('Wheel', 'wheel'), ('Door', 'gear')):
+    for piece, holder in (('Strut', 'leg'), ('Brace', 'leg'), ('Piston', 'foot'), ('Wheel', 'wheel')):
         OWNERS[f'LG_{long}_{piece}'] = f'wingroot_R{side}', f'{holder}_{side}'
     OWNERS[f'LG_Front_Door_{side}'] = 'cockpit_R', f'gearF_{side}'
 OWNERS = {name.replace('{s}', s): tuple(x.replace('{s}', s) for x in owner) for name, owner in OWNERS.items() for s in 'LR'}
@@ -56,6 +57,9 @@ UNSEEN = {'CanopyPlate_Crown', 'CanopyPlate_Aft', 'CanopyPlate_Mid_L', 'CanopyPl
 # they end at STUB here, and the side doors open only as far as FLANK degrees.
 HULL_SIDE, STUB, AUTHOR_STUB, FLANK = 1.03, 2.25, 3.2, 75
 
+# The main wheels' doors hang on this line (x outwards, y) and open so far that they lie above the legs.
+GEAR_DOOR, GEAR_OPEN = (.87, -1.475), 125
+
 # What turns: the holder, the part, what carries its axis, a point on it, the axis, and how far it goes.
 # Bay doors turn about z from shut to open. The model has the gear doors open, and their angle shuts them.
 X, Z = (1, 0, 0), (0, 0, 1)
@@ -66,7 +70,7 @@ for side, s in SIDES:
     MOVERS += [('nacelle_' + side, 'wingtip_' + side, '', (5.544 * s, 0, 0), X, 97), ('rotor_' + side, 'wingtip_' + side, 'nacelle_' + side, (5.544 * s, 0, 1.254), Z, 0),
                ('blades_' + side, 'wingtip_' + side, 'rotor_' + side, (5.544 * s, 0, 1.254), Z, 0),
                ('flank_' + side, '$', '', (.986 * s, -.515, .504), Z, FLANK * s), ('belly_' + side, '$', '', (.47 * s, -1.882, .504), Z, 98 * s),
-               ('gearF_' + side, 'cockpit_R', '', (.241 * s, -1.899, 2.766), Z, -86 * s), ('gear_' + side, 'wingroot_R' + side, '', (.857 * s, -1.471, -1.378), Z, -82 * s),
+               ('gearF_' + side, 'cockpit_R', '', (.241 * s, -1.899, 2.766), Z, -86 * s), ('gear_' + side, 'wingroot_R' + side, '', (GEAR_DOOR[0] * s, GEAR_DOOR[1], -1.378), Z, -GEAR_OPEN * s),
                ('leg_' + side, 'wingroot_R' + side, '', (.694 * s, -1.579, -.93), X, 122), ('wheel_' + side, 'wingroot_R' + side, '', (1.814 * s, -2.718, -.907), X, 0),
                ('foot_' + side, 'wingroot_R' + side, '', (1.546 * s, -2.404, -.795), X, 0)]
 SURFACES = {'inner': ('flap', 'Flaperon_In', (2.268, .054, -.964), 30), 'outer': ('aileron', 'Flaperon_Out', (4.161, .023, -.743), 25), 'fin': ('elevator', 'Ruddervator', (1.316, .36, -6.355), 25)}
@@ -133,6 +137,13 @@ def gathered():
             pairs = ('cockpit_R', back), ('cockpit_F', front)
         elif name == 'Fuselage_Tail':
             back, front = cut(mesh, 2, TAIL_CUT)
+            if ours:
+                for side, s in SIDES:
+                    front, door, inside, well = wells.well(front, s, dark)
+                    pivot = np.array([GEAR_DOOR[0] * s, GEAR_DOOR[1], 0])
+                    for which, piece in ('skin', door), ('metal', inside):
+                        sets['wingroot_R' + side, 'gear_' + side, which].append(wells.turned(piece, pivot, GEAR_OPEN * s))
+                    sets['fuselage_R', '', 'metal'].append(well)
             pairs = ('tail', back), ('fuselage_R', front)
         elif name == 'DAS_Ports':
             back, front = cut(mesh, 2, 0.)

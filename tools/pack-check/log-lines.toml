@@ -257,8 +257,9 @@ name = "Legacy Mod Compat"
 good = [
     { line = "Checked ", when = "mission" },
     { line = "the game's hit sound on \\d+ parts that had none", since = "1.6.0" },
+    { line = "has no cockpit warning lights, so it flies without the terrain warning", since = "1.6.1" },
 ]
-bad = ["Bullets no longer ask what they hit", "Aircraft parts no longer ask what they are made of", "look like concrete when hit"]
+bad = ["The camera may stay behind", "Bullets no longer ask what they hit", "Aircraft parts no longer ask what they are made of", "look like concrete when hit"]
 
 [[plugin]]
 name = "NOWT-Core"

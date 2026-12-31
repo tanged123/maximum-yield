@@ -7,14 +7,25 @@ namespace SmoothFrames
     {
         private const float Every = 30f;
         private const int MostLines = 60;
+        private const float Slow = 40f; // frames a second below which the sounds are counted
 
         private readonly SoundGaps gaps = new SoundGaps();
         private double lost;
-        private int times, lines, frames;
+        private int times, lines, frames, counts;
         private float since;
 
-        private void OnEnable() => AudioSettings.OnAudioConfigurationChanged += Changed;
-        private void OnDisable() => AudioSettings.OnAudioConfigurationChanged -= Changed;
+        private void OnEnable()
+        {
+            AudioSettings.OnAudioConfigurationChanged += Changed;
+            Application.logMessageReceived += SoundVoices.Listen;
+        }
+
+        private void OnDisable()
+        {
+            AudioSettings.OnAudioConfigurationChanged -= Changed;
+            Application.logMessageReceived -= SoundVoices.Listen;
+        }
+
         private void Changed(bool device) => gaps.Reset();
 
         private void Start()
@@ -43,6 +54,12 @@ namespace SmoothFrames
             {
                 lines++;
                 Plugin.Log.LogInfo($"Sound lost: {lost * 1000:F0} ms in {times} of the last {(now - since) / SoundGaps.Window:F0} two-second stretches, at {frames / (now - since):F0} fps.");
+            }
+            float rate = frames / (now - since);
+            if (rate < Slow && counts < MostLines)
+            {
+                counts++;
+                Plugin.Log.LogInfo($"At {rate:F0} fps: {SoundVoices.Count()}.");
             }
             since = now;
             lost = 0;

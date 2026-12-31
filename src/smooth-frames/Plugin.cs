@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.29.0")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.30.0")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -53,6 +53,8 @@ namespace SmoothFrames
             }
             try { PartWarnings.Install(harmony); }
             catch (Exception e) { Log.LogWarning("The game's errors about far away parts are still all written. " + e.Message); }
+            try { PartBodies.Install(harmony, gameObject); }
+            catch (Exception e) { Log.LogWarning("A part that breaks off at the wrong moment can still stop the air forces of all planes. " + e.Message); }
             try { SilentSounds.Install(harmony); }
             catch (Exception e) { Log.LogWarning("Switched-off airbrake sounds still write to the log every frame. " + e.Message); }
             gameObject.AddComponent<PointerErrors>();

@@ -5,8 +5,8 @@ namespace Peregrine;
 
 /// <summary>
 /// The look of one wing: our own skin in place of the Huntsman's. While the wing is spread, our flaps and slats hang on the Huntsman's
-/// and move with them. For a sweep they first come to rest, then the whole wing turns. Only the look changes: parts, colliders and lift
-/// stay the Huntsman's.
+/// and move with them. For a sweep they first come to rest, then the whole wing turns. The wing tips are clear of the hull, so they go on
+/// steering while it is swept. Only the look changes: parts, colliders and lift stay the Huntsman's.
 /// </summary>
 public sealed class SwingWing : MonoBehaviour
 {
@@ -22,7 +22,8 @@ public sealed class SwingWing : MonoBehaviour
     // wing's pivot. These are plain lists because Unity copies no lists of a plugin's own classes to a new aircraft.
     [SerializeField] private Transform[] riders, riderPivots;
     [SerializeField] private Vector3[] riderRest, riderOnPivot;
-    [SerializeField] private Quaternion[] riderRestTurn, riderTurnOnPivot;
+    [SerializeField] private Quaternion[] riderRestTurn, riderTurnOnPivot, riderPivotRest;
+    [SerializeField] private bool[] riderSteers;
     [SerializeField] private float side;
 
     private float shown;
@@ -32,11 +33,14 @@ public sealed class SwingWing : MonoBehaviour
     internal readonly struct Rider
     {
         internal readonly Transform What, Pivot;
+        /// <summary>It goes on moving with its own flap while the wing is swept.</summary>
+        internal readonly bool Steers;
 
-        internal Rider(Transform what, Transform pivot)
+        internal Rider(Transform what, Transform pivot, bool steers)
         {
             What = what;
             Pivot = pivot;
+            Steers = steers;
         }
     }
 
@@ -71,6 +75,8 @@ public sealed class SwingWing : MonoBehaviour
         riderRestTurn = Array.ConvertAll(riders, rider => rider.localRotation);
         riderOnPivot = Array.ConvertAll(along, rider => rider.Pivot.InverseTransformPoint(rider.What.position));
         riderTurnOnPivot = Array.ConvertAll(along, rider => Quaternion.Inverse(rider.Pivot.rotation) * rider.What.rotation);
+        riderPivotRest = Array.ConvertAll(riderPivots, pivot => pivot.localRotation);
+        riderSteers = Array.ConvertAll(along, rider => rider.Steers);
         side = left ? -1f : 1f;
         Draw();
     }
@@ -86,7 +92,7 @@ public sealed class SwingWing : MonoBehaviour
         if (lost) far = 0f;
         if (far == shown && lost == broken)
         {
-            // Steering goes on with the wings swept, so what hangs on a flap is put back in line with the wing in every frame.
+            // Steering goes on with the wings swept, so what hangs on a flap is put in its place in every frame.
             if (far > 0f) Follow(WingRules.Held(far));
             return;
         }
@@ -114,6 +120,13 @@ public sealed class SwingWing : MonoBehaviour
             Transform rider = riders[i], pivot = riderPivots[i];
             if (rider == null || pivot == null) continue;
             Transform own = rider.parent;
+            if (riderSteers[i])
+            {
+                // Where its flap has it, turned about the pivot as far as the wing has turned.
+                Quaternion sweep = pivot.rotation * Quaternion.Inverse(pivot.parent.rotation * riderPivotRest[i]);
+                rider.SetPositionAndRotation(pivot.position + sweep * (own.TransformPoint(riderRest[i]) - pivot.position), sweep * (own.rotation * riderRestTurn[i]));
+                continue;
+            }
             rider.SetPositionAndRotation(Vector3.Lerp(own.TransformPoint(riderRest[i]), pivot.TransformPoint(riderOnPivot[i]), held),
                 Quaternion.Slerp(own.rotation * riderRestTurn[i], pivot.rotation * riderTurnOnPivot[i], held));
         }

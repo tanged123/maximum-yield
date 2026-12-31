@@ -146,15 +146,6 @@ internal sealed class Paint
         return picture;
     }
 
-    /// <summary>The mark on the map: the FR-88's outline from above, as large as the one it replaces.</summary>
-    internal static Sprite Icon(string folder, Sprite like)
-    {
-        Texture2D picture = WholePicture.Read(Path.Combine(folder, "icon.bin"), "mapIcon_FR88", false);
-        Vector2 pivot = like != null ? like.pivot / like.rect.size : new Vector2(.5f, .5f);
-        float perUnit = like != null ? like.pixelsPerUnit * picture.width / like.rect.width : 100f;
-        return Sprite.Create(picture, new Rect(0f, 0f, picture.width, picture.height), pivot, perUnit);
-    }
-
     internal Coat Standard => new Coat { Hull = Hull, Parts = Parts, Far = Far };
 
     /// <summary>The same surfaces in other colours.</summary>

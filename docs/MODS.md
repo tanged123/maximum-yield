@@ -11,16 +11,16 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [BepInEx (mod loader)](https://github.com/BepInEx/BepInEx) | 5.4.23.4 | Loads every plugin. | LGPL-2.1 |
 | [Blueprinter](https://github.com/nikkorap/NOBlueprinter-Releases) | 2.2.2 | Loads modded aircraft and vehicles. | MIT |
 | [Configuration Manager](https://github.com/BepInEx/BepInEx.ConfigurationManager) | 18.4.1 | In-game settings window (F1). | LGPL-3.0 |
-| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 289 | HUD, menus, mouse flight, cameras and lock overhaul. | None published |
+| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 290 | HUD, menus, mouse flight, cameras and lock overhaul. | None published |
 | [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.7.28 | Puts modded units into factory supply and sets the AI factions' aircraft mix. | None published |
 | [Ace Combat Reloads](https://github.com/tanged123/Ace-Combat-Style-Reloads-For-Nuclear-Option) | 1.4.2 | Ace Combat style missile reloads. | None published |
-| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.6.3 | Makes mods built for game version 0.34 work on 0.35, such as ShipPack, KR-33 and Kestrel. | Ours |
+| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.6.4 | Makes mods built for game version 0.34 work on 0.35, such as ShipPack, KR-33 and Kestrel. | Ours |
 | [Huntsman Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/huntsman-fixes) | 1.3.0 | Fixes the FR-80's log flood and its dashed tow cable. | Ours |
 | [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.3.0 | Gives the B-1B, F-15EX, JF-17 and Rafale M the game's own takeoff music. | Ours |
 | [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | Corrects stats that mods copied from vanilla units. | Ours |
 | [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | Stops landing gear collapsing at the Type 004's and Charles de Gaulle's catapults, and the F-35A's hook sparking on spawn. | Ours |
 | F-15 Eagle and Strike Eagle | 2.0.2 | F-15C and F-15E. Needs the Macmillan F-15EX/MTD, Modpack Balance 1.16.0 and all five .gz files beside the DLL. | Ours, with a model by someone else |
-| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.7 | Gives harder NO Aces High squadrons better jets and weapons. | Ours |
+| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.8 | Gives harder NO Aces High squadrons better jets and weapons. | Ours |
 | [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.5.0 | Stops two false Blueprinter messages at startup. Needs Blueprinter. | Ours |
 | [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | Lets reloaded drones be launched again. | Ours |
 | [Ship Damage](https://github.com/tanged123/maximum-yield/tree/main/src/ship-damage) | 1.1.0 | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns. | Ours |

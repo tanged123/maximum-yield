@@ -23,9 +23,16 @@ internal static class LiveryList
     /// </summary>
     private static readonly HashSet<string> ownOnly = new HashSet<string> { "JP_KR67_X2", "JP_KR67_EKT" };
 
+    /// <summary>
+    /// Steam liveries that leave the aircraft in its standard paint, seen with the check in LiveryCheck.cs. Players may be subscribed
+    /// to them already: the Darkreach's Avro Vulcan, the AB-4's F-117 and the Kestrel's PALA Navy Test.
+    /// </summary>
+    private static readonly HashSet<ulong> broken = new HashSet<ulong> { 3388938600, 3706981890, 3691021551 };
+
     internal static void Tidy(List<(LiveryKey key, string label)> list, AircraftDefinition aircraft)
     {
         if (aircraft == null) return;
+        list.RemoveAll(option => option.key.Type == LiveryKey.KeyType.Workshop && broken.Contains(option.key.Id));
         if (ownOnly.Contains(aircraft.jsonKey ?? "")) list.RemoveAll(option => option.key.Type != LiveryKey.KeyType.Builtin);
         // The first one stays: every aircraft arrives in it, and a menu that opens on it has to be able to name it.
         if (plain.Contains(aircraft.jsonKey ?? "") && list.Exists(option => option.key.Type != LiveryKey.KeyType.Builtin))

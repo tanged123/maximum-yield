@@ -72,7 +72,6 @@ internal sealed class LiveryCheck : MonoBehaviour
         eye.backgroundColor = Nothing;
         eye.fieldOfView = 30f;
         eye.nearClipPlane = 0.5f;
-        eye.farClipPlane = 1000f;
         film = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         eye.targetTexture = film;
         sheet = new Texture2D(Width * 2, Height * 2, TextureFormat.RGB24, false);
@@ -196,6 +195,8 @@ internal sealed class LiveryCheck : MonoBehaviour
         Bounds all = shown[0].bounds;
         foreach (Renderer surface in shown) all.Encapsulate(surface.bounds);
         float away = all.extents.magnitude / Mathf.Sin(eye.fieldOfView * 0.5f * Mathf.Deg2Rad) * 0.85f;
+        // The Courier and the Bastion are so large that a fixed limit left their pictures empty.
+        eye.farClipPlane = away * 2f;
         int[] layers = shown.Select(surface => surface.gameObject.layer).ToArray();
         RenderTexture before = RenderTexture.active;
         try

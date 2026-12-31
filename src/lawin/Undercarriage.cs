@@ -35,6 +35,7 @@ internal sealed class Undercarriage
     private static readonly AccessTools.FieldRef<LandingGear, List<LandingGear.GearDoor>> Doors = Ref<List<LandingGear.GearDoor>>("gearDoors");
     private static readonly AccessTools.FieldRef<LandingGear, Collider> BreakShape = Ref<Collider>("gearCollider");
     private static readonly AccessTools.FieldRef<LandingGear, AeroPart> CarriedBy = Ref<AeroPart>("attachedPart");
+    private static readonly AccessTools.FieldRef<LandingGear, ParticleSystem> Dust = Ref<ParticleSystem>("dust");
     private static readonly FieldInfo Joints = AccessTools.Field(typeof(LandingGear), "joints") ?? throw new MissingFieldException("LandingGear", "joints");
 
     private readonly Transform root;
@@ -72,7 +73,10 @@ internal sealed class Undercarriage
         Transform stop = Make("stop", hinge, wheelPlace + root.up * (Travel(gear) - radius - (nose ? NoseGives : MainGives)), root.rotation);
         Transform foot = Make("foot", hinge, wheelPlace, root.rotation), axle = Make("axle", foot, wheelPlace, root.rotation);
         Transform wheel = Make("wheel", axle, Place("wheel_" + end), root.rotation);
-        // Dust, tyre sounds and the chocks hang on the old wheel.
+        // Dust, tyre sounds and the chocks hang on the old wheel. The T/A-30 leaves it to the game to look for the dust on the wheel, where
+        // the new one has none. Without it the game stops at the first touch of the ground, and the leg carries nothing.
+        if (Dust(gear) == null) Dust(gear) = oldWheel.GetComponent<ParticleSystem>();
+        if (Dust(gear) == null) throw new InvalidOperationException($"the T/A-30's wheel {oldWheel.name} has no dust");
         oldAxle.SetParent(foot, true);
         oldAxle.position += wheelPlace - oldWheel.position + root.up * (Radius(gear) - radius);
 

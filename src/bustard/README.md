@@ -21,7 +21,7 @@ armoured, and can't take a tank.
 - **Door guns:** 12.7 mm or 40 mm grenades, one at each side door. The doors slide open when guns are fitted.
 - **Pylons:** four, for gun pods, rockets, one light missile each, or a jammer.
 - **Landing gear:** fixed. The key for the gear does nothing.
-- **Small propellers:** eight along the wing turn when the flaps are down and fold away otherwise. They are only seen: `PartRules.cs`
+- **Small propellers:** eight along the wing stand out when the flaps are down, turn with the throttle, and fold away otherwise. They are only seen: `PartRules.cs`
   counts what they add as part of the flaps.
 - **First-person cockpit:** the author's, for two side by side. The yokes, pedals, throttles and dials on both sides work, and the screen
   between them shows the CI-22's map with its weapons, or its targeting camera.

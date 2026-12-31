@@ -11,15 +11,19 @@ using UnityEngine;
 namespace AceTiers
 {
     /// <summary>
-    /// Some mods build their aircraft around one of the game's and hide that one only once it flies, such as the KR-44 with a
-    /// KR-67 inside. NO Aces High measures the aircraft before that. It then paints the hidden one, and hangs the emblems in the
-    /// air where its wings and fins would be. This shows it a copy of what can really be seen on the first such jet of a flight,
-    /// and puts the paint it makes on the visible surfaces, which don't use the game's livery shader. Other aircraft are left alone.
+    /// Makes a squadron's paint reach all of a jet that can be seen. NO Aces High paints the one livery sheet that the game's own
+    /// aircraft have. Some mods hide the aircraft they were made from once it flies (KR-44, F-35A), so the paint and the emblems
+    /// go to the hidden one. Some have no livery sheet (X-02S, CFA-44, Su-35S, JF-17) and get emblems only, some have a second one
+    /// for the wings (KR-67-X2), and some lay their own paint over the material's (Su-34). For the first three this shows
+    /// NO Aces High a copy of what can be seen, with all sheets on one, and puts the paint it makes on each surface.
+    /// <see cref="LiveryOverlay"/> does the last. Other aircraft are left alone.
     /// </summary>
     internal static class VisibleSkin
     {
         /// <summary>A jet hides what is inside it in its first frames.</summary>
         private const int Settle = 3;
+        /// <summary>Seconds for a livery to load, as long as NO Aces High waits.</summary>
+        private const float Patience = 15f;
         private const int Samples = 6000;
         /// <summary>The KR-44's skin has 0.39 to 0.87 of its area in the open, the F-35A's bays have 0.07.</summary>
         private const float Openness = 0.2f;
@@ -90,20 +94,38 @@ namespace AceTiers
         private static IEnumerator Dressing(Aircraft aircraft, IEnumerator dress)
         {
             for (int frame = 0; frame < Settle; frame++) yield return null;
+            // The mods lay their own paint over a jet once its livery is there.
+            var livery = aircraft == null ? null : aircraft.GetComponentInChildren<LiveryBehaviour>(true);
+            for (float until = Time.unscaledTime + Patience; livery != null && livery.IsLoading && Time.unscaledTime < until;) yield return null;
+            yield return null;
             SkinCopy copy = null;
-            if (aircraft != null && !Try(() => copy = CopyFor(aircraft))) yield break;
+            Dictionary<Renderer, string> liveries = null;
+            if (aircraft != null && !Try(() =>
+            {
+                copy = CopyFor(aircraft);
+                if (copy != null && copy.Liveries) liveries = copy.LiveriesOn(aircraft);
+            })) yield break;
             yield return dress;
-            if (copy != null && aircraft != null) Try(() => PutOn(aircraft, copy));
+            if (aircraft != null) Try(() => PutOn(aircraft, copy, liveries));
         }
 
         private static SkinCopy CopyFor(Aircraft aircraft)
         {
             GameObject made = aircraft.definition.unitPrefab;
             if (copies.TryGetValue(made, out SkinCopy known)) return known;
-            SkinCopy copy = SkinCopy.HidesItsOwn(aircraft) ? new SkinCopy(aircraft) : null;
-            if (copy != null) log.LogInfo($"{aircraft.definition.unitName} hides the aircraft it was made from: aces' paint and emblems go on the {copy.Pieces.Count} parts that show.");
+            Trouble trouble = SkinCopy.TroubleWith(aircraft);
+            SkinCopy copy = trouble == Trouble.None ? null : new SkinCopy(aircraft, trouble);
+            if (copy != null)
+                log.LogInfo($"{aircraft.definition.unitName} {Reason(trouble)}: aces' paint and emblems go on the {copy.Pieces.Count} parts that show, from {copy.Sheets.Count} sheets.");
             return copies[made] = copy;
         }
+
+        private static string Reason(Trouble trouble) => trouble switch
+        {
+            Trouble.HidesItsOwn => "hides the aircraft it was made from",
+            Trouble.NoLiveries => "has a skin without the game's liveries",
+            _ => "has more than one livery sheet",
+        };
 
         private static void BeforeRead(ref GameObject prefab)
         {
@@ -206,7 +228,9 @@ namespace AceTiers
             foreach (object triangle in triangles)
             {
                 int sheet = sheets[(ushort)mod.Owner.GetValue(triangle)];
-                foreach (FieldInfo corner in mod.Corners) corner.SetValue(triangle, layout.Place(sheet, (Vector2)corner.GetValue(triangle)));
+                Vector2[] at = mod.Corners.Select(corner => (Vector2)corner.GetValue(triangle)).ToArray();
+                Vector2 away = SkinSheets.Away(at[0], at[1], at[2]);
+                for (int i = 0; i < at.Length; i++) mod.Corners[i].SetValue(triangle, layout.Place(sheet, at[i] - away));
                 moved.Add(triangle);
             }
             mod.Triangles.SetValue(surface, moved);
@@ -242,14 +266,24 @@ namespace AceTiers
             });
         }
 
-        private static void PutOn(Aircraft aircraft, SkinCopy copy)
+        private static void PutOn(Aircraft aircraft, SkinCopy copy, Dictionary<Renderer, string> liveries)
         {
             object made = ((IDictionary)mod.Dressed.GetValue(null))[aircraft];
             var skin = made == null ? null : (Texture2D)mod.Skin.GetValue(made);
-            if (skin == null || copy.Layout == null) return;
+            if (skin == null) return;
+            if (copy == null)
+            {
+                LiveryOverlay.Wear(aircraft, SkinCopy.All<Renderer>(aircraft).Where(surface => Shows(surface, skin)).ToDictionary(surface => surface, _ => skin), true, log);
+                return;
+            }
+            if (copy.Layout == null) return;
             object style = mod.Style.GetValue(mod.Recipe.GetValue(mod.Design.GetValue(made)));
-            SquadronCoat.Wear(aircraft, copy, skin, (Color)mod.Base.GetValue(style), (Color)mod.Belly.GetValue(style), log);
+            SquadronCoat.Wear(aircraft, copy, liveries, skin, (Color)mod.Base.GetValue(style), (Color)mod.Belly.GetValue(style), log);
         }
+
+        /// <summary>True if NO Aces High put the paint in this surface's material. A mod's own can still lie over it.</summary>
+        private static bool Shows(Renderer surface, Texture2D skin) =>
+            surface.sharedMaterials.Any(material => material != null && material.HasProperty(LiveryOverlay.Livery) && material.GetTexture(LiveryOverlay.Livery) == skin);
 
         private static bool Try(Action work)
         {

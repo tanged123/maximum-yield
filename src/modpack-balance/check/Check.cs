@@ -649,7 +649,7 @@ static class Check
         Same("Named by the hangar", Offered(lost), "- scythe scythe-x2 aim9x cannon");
 
         // The overspeed call: modded aircraft go by their own top speed, unless their gauge already warns later.
-        Same("Overspeed, XF-72", OverspeedKmh("BS_Nightjar", 5000f, 1984f, 1900f), 5500);
+        Same("Overspeed, XF-72", OverspeedKmh("BS_Nightjar", 5250f, 2520f, 1900f), 5775);
         Same("Overspeed, FR-88 in its burst", OverspeedKmh("MY_FR88_Peregrine", 2400f, 2016f, 1900f), 3960);
         Same("Overspeed, slower than its gauge", OverspeedKmh("JP_KR67_B", 1500f, 1500f, 1900f), 1900);
         Same("Overspeed, Mk.1", OverspeedKmh("PWMK1", 1500f, 0f, 1900f), 3190);
@@ -993,6 +993,17 @@ static class Check
                 }
             }
         }
+        // The XF-72's bays, seen from where their racks hang: half the width, floor and roof, back and front end.
+        var bays = new[] { new[] { 0.6f, -0.34f, 0.12f, -1.73f, 2.31f }, new[] { 0.6f, -0.35f, 0.1f, -1.93f, 2.18f } };
+        for (int bay = 0; bay < bays.Length; bay++)
+        {
+            SabreRacks.Rack rack = SabreRacks.All[bay];
+            float[] room = bays[bay];
+            Vector3 half = SabreRacks.Size * (SabreRacks.Scale / 2f);
+            Same($"{rack.Key} inside", rack.Places.All(at => Math.Abs(at.x) + half.x <= room[0] && at.y - half.y >= room[1] && at.y + half.y <= room[2] && at.z - half.z >= room[3] && at.z + half.z <= room[4]), true);
+            Same($"{rack.Key}, missiles apart", rack.Places[0].x - rack.Places[1].x >= 2f * half.x, true);
+        }
+
         Same("Missiles per rack", string.Join(" ", NemesisRacks.All.Select(rack => rack.Slots.Length)), "16 10 10 4 4 4");
 
         Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount>();
@@ -1179,6 +1190,19 @@ static class Check
         Same("Mixed load", Planned(jet, "Multirole"), "Multirole: 20mm x1, PAB-250LR x2, AAM-29 Scythe x2, MMR-S3 x1");
         Same("Same loadout once, and no weapon for the job", Planned(jet, "Air to air; Long range; Anti-ship"), "Air to air: 20mm x1, AAM-29 Scythe x2, AAM-29 Scythe x2, MMR-S3 x1");
         Same("Named weapon", Planned(jet, "Long range: AIM-120D/@Medium"), "Long range: 20mm x1, AAM-29 Scythe x2, AIM-120D x2, MMR-S3 x1");
+        LoadoutPlanner.Option sabres = Store("AAM-45 Sabre", 2, 10f, 800f), scimitars = Store("AAM-36 Scimitar", 3, 6.3f, 600f), smart = Store("PAB-250LR", 3, 0.3f, 810f);
+        var interceptor = new LoadoutPlanner.Craft
+        {
+            Price = 450f, Own = LoadoutPlanner.OwnOf(UnitTables.Own["BS_Nightjar"]),
+            Stations = new[]
+            {
+                Place("Forward Weapon Bay", 1, new int[0], sabres, scimitars, smart, Store("PAB-3000LR", 1, 0.7f, 3000f), Store("PGM-400LR", 1, 0.5f, 500f)),
+                Place("Rear Weapon Bay", 1, new int[0], sabres, scimitars, smart, Store("PGM-400LR", 1, 0.5f, 500f), Store("ASM-9A Mjolnir", 1, 18f, 2120f)),
+                Place("Side Weapon Bays", 2, new int[0], Store("IRM-S2", 1, 0.2f, 90f))
+            }
+        };
+        Same("XF-72", Planned(interceptor, UnitTables.Wanted["BS_Nightjar"]), "Long range: AAM-45 Sabre x2, AAM-45 Sabre x2, IRM-S2 x1; Strike: PAB-250LR x3, PAB-250LR x3, IRM-S2 x1; "
+            + "Bombing: PAB-3000LR x1, PGM-400LR x1, IRM-S2 x1; Anti-satellite: AAM-45 Sabre x2, ASM-9A Mjolnir x1, IRM-S2 x1; Air to air: AAM-36 Scimitar x3, AAM-36 Scimitar x3, IRM-S2 x1");
         jet.Real = true;
         Same("Real jet", Planned(jet, "Air to air"), "Air to air: 20mm x1, AAM-29 Scythe x2, AIM-120D x2, MMR-S3 x1");
         jet.Real = false;

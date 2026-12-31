@@ -7,21 +7,34 @@ using UnityEngine;
 namespace Nightjar;
 
 /// <summary>
-/// How it flies: like a heavy KR-67 down low, and faster than anything else near 20 km, where it can hold its speed for as long as the
-/// fuel lasts. It turns less tightly than any other superplane. See <see cref="SpeedRules"/> for the speed at each height.
-/// Weights, lift and fuel stay the KR-67's.
+/// How it flies: like a yacht. It is weak and slow to turn down low, needs a lot of speed to do anything at all, and is at home above
+/// 15 km, where its scramjets drive it faster than anything else for as long as the fuel lasts. See <see cref="SpeedRules"/>.
+/// Weights and fuel stay the KR-67's.
 /// </summary>
 internal static class Handling
 {
-    internal const float GLimit = 6f, StallSpeed = 230f;
+    internal const float GLimit = 5f, StallSpeed = 275f;
 
-    /// <summary>What it reaches level at 20 km with half its fuel. model/speeds.py works it out.</summary>
-    internal const float ListedSpeed = 5000f;
+    /// <summary>What it reaches level at 22 km with half its fuel. model/speeds.py works it out.</summary>
+    internal const float ListedSpeed = 5250f;
 
     private const float MoreThrust = 1.1f;
 
+    /// <summary>
+    /// How much of the KR-67's lift its small wings have. The same share for every part, so that it stays as well balanced.
+    /// </summary>
+    private const float Lift = .7f;
+
+    /// <summary>
+    /// Below this speed (m/s, at sea level; higher up it is more) the controls no longer allow a full turn. The KR-67 has 160.
+    /// </summary>
+    private const float CornerSpeed = 240f;
+
+    /// <summary>How much faster than the KR-67 the computer flies it where it needs lift: landing, taking off and turning.</summary>
+    private const float Faster = 1.2f;
+
     /// <summary>The game's word for the radar return of the whole aircraft, m² divided by 1,000.</summary>
-    internal const float RadarSize = .004f;
+    internal const float RadarSize = .0015f;
 
     private static readonly AccessTools.FieldRef<Turbojet, float> ThinnestAir = AccessTools.FieldRefAccess<Turbojet, float>("minDensity");
     private static readonly AccessTools.FieldRef<Turbojet, AnimationCurve> AltitudeThrust = AccessTools.FieldRefAccess<Turbojet, AnimationCurve>("altitudeThrust");
@@ -34,17 +47,26 @@ internal static class Handling
         {
             engine.maxThrust *= MoreThrust;
             ThinnestAir(engine) = SpeedRules.ThinnestAir;
-            AltitudeThrust(engine) = Straight(SpeedRules.Thrust);
+            // HighSpeed sets the thrust at each height.
+            AltitudeThrust(engine) = AnimationCurve.Constant(0f, 1f, 1f);
             // The KR-67's nozzles swing 15 degrees. Flat slots give way a little.
             Vectoring(engine) = new Vector3(5f, 0f, Mathf.Sign(Vectoring(engine).z) * 4f);
         }
-        aircraft.gameObject.AddComponent<HighSpeed>().Set(aircraft);
+        aircraft.GetComponent<HighSpeed>().Set(aircraft);
         aircraft.RCS = RadarSize;
 
         object controls = aircraft.GetComponentInChildren<ControlsFilter>(true).GetFlyByWire();
         Set(controls, "gLimitPositive", GLimit);
-        Set(controls, "maxPitchAngularVel", .5f);
+        Set(controls, "cornerSpeed", CornerSpeed);
+        Set(controls, "maxPitchAngularVel", .3f);
+        Set(controls, "maxRollAngularVel", 4f);
         parameters.aircraftGLimit = GLimit;
+        foreach (AeroPart part in aircraft.GetComponentsInChildren<AeroPart>(true)) part.SetWingArea(part.WingArea * Lift);
+        parameters.takeoffSpeed *= Faster;
+        parameters.landingSpeed *= Faster;
+        parameters.approachSpeed *= Faster;
+        parameters.cornerSpeed = CornerSpeed;
+        parameters.turningRadius *= 9f / GLimit;
 
         // The gauge would warn all the way up. The game makes each player's own from this one.
         GameObject gauges = UnityEngine.Object.Instantiate(parameters.HUDExtras, templates, false);
@@ -52,19 +74,6 @@ internal static class Handling
         foreach (SpeedGauge gauge in gauges.GetComponentsInChildren<SpeedGauge>(true)) TooFast(gauge) = float.MaxValue;
         parameters.HUDExtras = gauges;
     }
-
-    private static AnimationCurve Straight((float Height, float Value)[] steps)
-    {
-        var keys = new Keyframe[steps.Length];
-        for (int i = 0; i < keys.Length; i++)
-        {
-            float before = i > 0 ? Slope(steps[i - 1], steps[i]) : 0f, after = i < keys.Length - 1 ? Slope(steps[i], steps[i + 1]) : 0f;
-            keys[i] = new Keyframe(steps[i].Height, steps[i].Value, before, after);
-        }
-        return new AnimationCurve(keys);
-    }
-
-    private static float Slope((float Height, float Value) from, (float Height, float Value) to) => (to.Value - from.Value) / (to.Height - from.Height);
 
     private static void Set(object controls, string name, float value)
     {

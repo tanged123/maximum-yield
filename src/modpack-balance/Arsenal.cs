@@ -174,7 +174,7 @@ namespace ModpackBalance
             ["DCB-N15 nuclear depth bomb"] = Keys("UT_Skua, " + TorpedoBombers),
             // One to an aircraft: StarFront and our Star Front Carriers hang a single one from the middle of these. Any other
             // aircraft with a copy of the Ifrit's pylons would take one on every pylon.
-            ["ASM-9A Mjolnir"] = Keys("Multirole1, Fighter1, Aryx_Interceptor1, Aryx_F22E_StrikeRaptor, ADA01B_Adler, ADF01_FALKEN, ADFX02_Morgan, ASFX_ShindenII, CFA44_Nosferatu, X02S_StrikeWyvern, XFA27_Scarface")
+            ["ASM-9A Mjolnir"] = Keys("Multirole1, Fighter1, BS_Nightjar, Aryx_Interceptor1, Aryx_F22E_StrikeRaptor, ADA01B_Adler, ADF01_FALKEN, ADFX02_Morgan, ASFX_ShindenII, CFA44_Nosferatu, X02S_StrikeWyvern, XFA27_Scarface")
         };
 
         /// <summary>

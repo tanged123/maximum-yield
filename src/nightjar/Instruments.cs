@@ -21,6 +21,7 @@ public sealed class Instruments : MonoBehaviour
     private static readonly Vector3 RoomAt = new Vector3(0f, -.12f, .05f), Room = new Vector3(.25f, .17f, .22f);
 
     [SerializeField] private Aircraft aircraft;
+    [SerializeField] private HighSpeed speed;
     [SerializeField] private MeshRenderer left, right;
     [SerializeField] private Transform[] needles = Array.Empty<Transform>();
     [SerializeField] private Vector3[] axes = Array.Empty<Vector3>();
@@ -38,6 +39,7 @@ public sealed class Instruments : MonoBehaviour
     internal void Set(Aircraft on, MeshRenderer leftScreen, MeshRenderer rightScreen, Transform[] turning, Vector3[] about)
     {
         aircraft = on;
+        speed = on.GetComponent<HighSpeed>();
         left = leftScreen;
         right = rightScreen;
         needles = turning;
@@ -84,7 +86,7 @@ public sealed class Instruments : MonoBehaviour
         {
             Mach = aircraft.speed / LevelInfo.GetSpeedOfSound(height), Height = height, Climb = body != null ? body.linearVelocity.y : 0f, Ground = aircraft.radarAlt,
             LeftEngine = Share(engines[0]), RightEngine = Share(engines[1]), Fuel = aircraft.GetFuelLevel(),
-            Heat = (SpeedRules.Heat(aircraft.speed) - 1f) / (SpeedRules.Hotter - 1f), Locked = SpeedRules.WeaponsLocked(aircraft.speed),
+            Heat = (SpeedRules.Heat(aircraft.speed) - 1f) / (SpeedRules.Hotter - 1f), Lit = speed != null && speed.Flame > 0f,
             Feet = PlayerSettings.unitSystem != PlayerSettings.UnitSystem.Metric
         };
 

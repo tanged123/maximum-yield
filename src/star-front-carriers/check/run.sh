@@ -10,8 +10,9 @@ cp "$game"/BepInEx/core/*.dll "$work/lib"
 cp "$work/out/StarFrontCarriers.dll" "$starfront" "$work/lib"
 cd "$work"
 cp lib/Mono.Cecil.dll .
+cp "$game/NuclearOption_Data/Managed/netstandard.dll" lib
 mcs -nologo -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe
 FAKE_COMPONENTS=1 mono stub.exe "$game/NuclearOption_Data/Managed" lib
 mcs -nologo -langversion:latest -r:lib/BepInEx.dll,lib/0Harmony.dll,lib/Assembly-CSharp.dll,lib/Mirage.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/StarFrontCarriers.dll \
-  -r:/usr/lib/mono/4.5/Facades/netstandard.dll "$here/Check.cs" -out:lib/check.exe
+  -r:lib/netstandard.dll "$here/Check.cs" -out:lib/check.exe
 mono lib/check.exe lib/StarFront.dll

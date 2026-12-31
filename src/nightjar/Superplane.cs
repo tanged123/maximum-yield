@@ -23,8 +23,8 @@ internal static class Superplane
 
     private const string Description =
         "A hypersonic interceptor clad in heat tiles, at home on the edge of space. Above 11 km and 1,800 km/h, full throttle lights its "
-        + "scramjets, and they burn for as long as there is fuel. It then holds more than 5,000 km/h between 18 and 30 km, from where it "
-        + "strikes aircraft, ground targets and satellites. Its shape is hard to see on radar, but its glowing skin can be seen from far "
+        + "scramjets, and they burn for as long as there is fuel. It then holds more than 5,000 km/h between 18 and 30 km, cruises at "
+        + "Mach 4 with half throttle, and strikes aircraft, ground targets and satellites from there. Its shape is hard to see on radar, but its glowing skin can be seen from far "
         + "away by anything that looks for heat. It has no gun and turns like a ship. Down low and slow it is weak and heavy, and no match "
         + "for a fighter. Stay high and stay fast.\n\nBased on the XF-72 Nightjar of Boscali Summer by GrabowMar, with changes.";
 

@@ -25,10 +25,19 @@ internal sealed class SpeedRules
 
     /// <summary>How much of the KR-67's thrust the turbines alone have at each height, and the scramjets.</summary>
     internal static readonly (float Height, float Value)[] Turbine = { (0f, .55f), (6000f, .8f), (12000f, 1.05f), (18000f, .45f), (24000f, .08f) };
-    internal static readonly (float Height, float Value)[] Scram = { (11000f, 1.6f), (16000f, 1.5f), (20000f, .77f), (25000f, .36f), (30000f, .16f), (33000f, 0f) };
+    internal static readonly (float Height, float Value)[] Scram = { (11000f, 1.6f), (16000f, 1.5f), (20000f, .79f), (25000f, .5f), (30000f, .36f), (33000f, .1f) };
 
     /// <summary>The engines go out where the air is thinner than this (kg/m³), and light again further down.</summary>
-    internal const float ThinnestAir = .003f;
+    internal const float ThinnestAir = .0015f;
+
+    /// <summary>
+    /// Fast and high it rides on its own shock wave: at each height its wings then carry as if they were this many times as large.
+    /// Without that it would have to fly at 20 degrees nose up to stay at 30 km.
+    /// </summary>
+    internal static readonly (float Height, float Value)[] Ride = { (20000f, 1f), (25000f, 1.4f), (30000f, 3.5f), (33000f, 6f) };
+
+    /// <summary>The shock wave begins to carry it at the first speed, and carries it fully from the second on.</summary>
+    internal const float RideFrom = 2500f / 3.6f, RideFull = 3500f / 3.6f;
 
     /// <summary>The skin gets hot between these speeds. At the upper one heat seekers see it this many times as brightly.</summary>
     internal const float WarmSpeed = 2000f / 3.6f, HotSpeed = 4800f / 3.6f, Hotter = 4f;
@@ -63,6 +72,13 @@ internal sealed class SpeedRules
     {
         float t = Math.Min(1f, Math.Max(0f, (speed - LightSpeed) / (FullFlameSpeed - LightSpeed)));
         return Flame * (LeastFlame + (1f - LeastFlame) * t);
+    }
+
+    /// <summary>How many times as large its wings are for the game at this speed and height.</summary>
+    internal static float Wings(float speed, float height)
+    {
+        float t = Math.Min(1f, Math.Max(0f, (speed - RideFrom) / (RideFull - RideFrom)));
+        return 1f + (At(Ride, height) - 1f) * t;
     }
 
     internal static float Heat(float speed)

@@ -16,9 +16,9 @@ namespace AceTiers
     /// Makes the tier of a NO Aces High squadron decide what it flies and carries. By itself the mod uses the tier for
     /// skill only, and picks jet and weapons without looking at it. Also keeps attackers in the fight while they have
     /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, sews an emblem
-    /// for those that have none, lets a mission call in a squadron by name, and keeps aces from shaking a fast jet apart.
+    /// for those that have none, lets them arrive inside the map and stay there, lets a mission call in a squadron by name, and keeps aces from shaking a fast jet apart.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.10.5")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.10.7")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -61,6 +61,20 @@ namespace AceTiers
                 new Harmony(Guid).UnpatchSelf();
                 log.LogError($"This version of NO Aces High is not known, so its squadrons stay as they are: {ex}");
                 return;
+            }
+            var arrivals = new Harmony(Guid + ".arrivals");
+            try { Arrivals.Apply(arrivals, aces.Mod, log); }
+            catch (Exception ex)
+            {
+                arrivals.UnpatchSelf();
+                log.LogError($"This version of NO Aces High places its squadrons in another way, so they can appear outside the map: {ex}");
+            }
+            var border = new Harmony(Guid + ".border");
+            try { Border.Apply(border, aces, log); }
+            catch (Exception ex)
+            {
+                border.UnpatchSelf();
+                log.LogError($"This version of NO Aces High picks its targets in another way, so aces chase a player who leaves the map: {ex}");
             }
             var intros = new Harmony(Guid + ".intros");
             try { Intros.Apply(intros, aces.Mod, settings, log); }

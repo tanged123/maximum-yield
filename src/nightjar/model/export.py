@@ -5,7 +5,7 @@ parts that the author's doesn't, and moves everything DZ ahead, so that the whee
 import collections, os, pickle, struct, sys
 import numpy as np
 from PIL import Image
-from scipy.spatial import ConvexHull
+from scipy.spatial import ConvexHull, cKDTree
 from engines import WORK, engines, flat, turn
 from paint import COATED, FIN, INSIDE, OURS, on, patch
 
@@ -28,6 +28,8 @@ SURFACES = {'inner': ('flap', 'flap_upper', (2.777, .106, -7.465), (1, 0, -.11),
 EDGES, DEEP = {'wing1': ((2.78, -2.62), (4.15, -4.34)), 'wing2': ((4.15, -4.34), (5.42, -5.87))}, .55
 # Where the engine housings are cut into intake, engine and nozzle.
 CUTS = -4.45, -7.7
+# How far behind the skin its dark inside lies, and how much room there has to be behind that (m).
+LINING, ROOM = .015, .03
 # The KR-67's fins stand on a part of their own. Here only shots know it: a box at the foot of the fin (x, y, z from and to).
 FOOT = (1.86, 2.16), (.12, .42), (-7.6, -6.1)
 
@@ -112,21 +114,56 @@ def gathered():
     return sets, moving, numbers
 
 
-def lined(mesh, dark):
-    """With a dark inside, which shows when the part beside this one is shot off."""
+def spread(points, triangles, step=.03):
+    """Points all over the triangles, no further apart than a step: where they are, which way their triangle faces, and which it is."""
+    a, b, c = (points[triangles[:, i]] for i in range(3))
+    across = np.cross(b - a, c - a)
+    faces = across / (np.linalg.norm(across, axis=1, keepdims=True) + 1e-12)
+    rows = np.ceil(np.max([np.linalg.norm(b - a, axis=1), np.linalg.norm(c - a, axis=1), np.linalg.norm(c - b, axis=1)], axis=0) / step).astype(int) + 1
+    places, which = [], []
+    for count in np.unique(rows):
+        of = np.flatnonzero(rows == count)
+        i, j = np.array([(i, j) for i in range(count + 1) for j in range(count + 1 - i)]).T / count
+        places.append((a[of, None] + (b - a)[of, None] * i[:, None] + (c - a)[of, None] * j[:, None]).reshape(-1, 3))
+        which.append(np.repeat(of, len(i)))
+    which = np.concatenate(which)
+    return np.concatenate(places), faces[which], which
+
+
+def skins(meshes):
+    """The whole hull's surface, to look up what is on the far side of a skin."""
+    places, faces, _ = zip(*(spread(v, turn(v, n, t)) for v, n, _, t in meshes))
+    return cKDTree(np.concatenate(places)), np.concatenate(faces)
+
+
+def roomy(points, triangles, hull, depth):
+    """Which triangles have no skin that faces the other way within this depth behind them."""
+    tree, faces = hull
+    places, own, which = spread(points, triangles)
+    thin = np.zeros(len(triangles), bool)
+    for at, face, of, near in zip(places, own, which, tree.query_ball_point(places, depth)):
+        if not thin[of] and near:
+            thin[of] = ((faces[near] @ face < -.3) & ((tree.data[near] - at) @ face < .002)).any()
+    return ~thin
+
+
+def lined(mesh, dark, hull):
+    """With a dark inside, which shows when the part beside this one is shot off. Where the hull is thin, the inside would show on its far side."""
     v, n, _, t = simpler(*mesh, .008)
+    t = t[roomy(v, turn(v, n, t), hull, LINING + ROOM)] if len(t) else t
     if not len(t):
         return mesh
-    return merge([mesh, (v - n * .015, -n, np.tile(dark, (len(v), 1)), t[:, ::-1])])
+    return merge([mesh, (v - n * LINING, -n, np.tile(dark, (len(v), 1)), t[:, ::-1])])
 
 
 def levels(mesh, hull, dark):
+    """The mesh for three distances. A part of the hull, for which the whole hull's surface is given, gets a dark inside."""
     near = tidy(*mesh)
     mid = simpler(*near, .012)
     mid = mid if len(mid[3]) else near
     far = simpler(*mid, .05)
     far = far if len(far[3]) else mid
-    return (lined(near, dark) if hull else near), mid, far
+    return (lined(near, dark, hull) if hull else near), mid, far
 
 
 def solid(points, shrink=.985):
@@ -163,8 +200,9 @@ def model():
     ahead = np.array([0, 0, DZ])
     pieces = [(key, merge(meshes)) for key, meshes in sets.items() if any(len(m[3]) for m in meshes)]
     data, total = struct.pack('<4si', b'NJ72', len(pieces)), np.zeros(3, int)
+    hull = skins([(v + ahead, *rest) for (_, holder, _), (v, *rest) in pieces if not holder.startswith(('Bay', 'Gear'))])
     for (part, holder, sheet), (v, n, uv, t) in pieces:
-        shapes = levels((v + ahead, n, uv, turn(v, n, t)), sheet == 'skin' and not holder and part != 'cockpit', patch(numbers['dark'], 1)[0])
+        shapes = levels((v + ahead, n, uv, turn(v, n, t)), hull if sheet == 'skin' and not holder and part != 'cockpit' else None, patch(numbers['dark'], 1)[0])
         total += [len(s[3]) for s in shapes]
         data += text(part) + text(holder) + struct.pack('<B', SHEETS.index(sheet)) + b''.join(shape(*s) for s in shapes)
     data += struct.pack('<i', len(moving))

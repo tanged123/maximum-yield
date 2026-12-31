@@ -11,7 +11,8 @@ HANDLING = (HERE.parent / 'Handling.cs').read_text(encoding='utf-8')
 MORE_THRUST, LIFT, CORNER, G_LIMIT = (float(re.search(rf'\b{name} = ([\d.]+)f', HANDLING).group(1)) for name in ('MoreThrust', 'Lift', 'CornerSpeed', 'GLimit'))
 # The KR-67: weight without fuel, fuel, dry thrust and afterburner of both engines, drag area, wing area, afterburner fuel each second.
 EMPTY, FUEL, DRY, BURNER, DRAG_AREA, WING, BURN = 17300, 8200, 200000, 74000, 1.8636, 102.5 * LIFT, 13
-MILESTONES = (1000, 1500, 1800, 2500, 3500, 4500)
+MACH_4 = 4170  # km/h, as the game counts it at 30 km
+MILESTONES = (1000, 1500, 1800, 2500, 3500, MACH_4, 4500)
 # The game's air: height in km, density in kg/m³, slope.
 AIR = [(0, 1.225, -.0982), (9.983, .4031, -.0589), (14.996, .1922, -.032), (19.99, .0833, -.0153), (34.99, 0, 0)]
 
@@ -28,6 +29,7 @@ def number(name):
 
 TURBINE, SCRAM = table('Turbine'), table('Scram')
 TURBINE_SPEED, SCRAM_SPEED, THINNEST = number('TurbineSpeed'), number('ScramSpeed'), number('ThinnestAir')
+RIDE, RIDE_FROM, RIDE_FULL = table('Ride'), number('RideFrom'), number('RideFull')
 LIGHT_SPEED, LIGHT_HEIGHT = number('LightSpeed'), number('LightHeight')
 
 
@@ -47,21 +49,33 @@ def air(height):
     return 0
 
 
+def wings(speed, height):
+    """The wing area, with what the shock wave adds."""
+    return WING * (1 + (at(RIDE, height) - 1) * min(1, max(0, (speed - RIDE_FROM) / (RIDE_FULL - RIDE_FROM))))
+
+
+def nose_up(speed, height, mass):
+    """Degrees that it needs to stay level."""
+    return mass * 9.81 / (.5 * air(height) * speed * speed * wings(speed, height)) / 2.69 * 57.3
+
+
 def drag(speed, height, mass):
+    area = wings(speed, height)
     push = .5 * air(height) * speed * speed
-    angle = min(mass * 9.81 / (push * WING), .9) / 2.69
+    angle = min(mass * 9.81 / (push * area), .9) / 2.69
     wing = .01 + (.04 * (angle / .12)**2 if angle < .12 else .05 + .4 * (angle - .12))
-    return push * (.5 * DRAG_AREA + wing * WING)
+    return push * (.5 * DRAG_AREA + wing * area)
 
 
-def thrust(speed, height, lit=None):
+def thrust(speed, height, lit=None, throttle=1.):
+    """The afterburner needs more than 0.9 of the throttle."""
     if air(height) < THINNEST:
         return 0
     if lit is None:
         lit = speed >= LIGHT_SPEED and height >= LIGHT_HEIGHT
     most = SCRAM_SPEED if lit else TURBINE_SPEED
     fade = max(1 - 5 * (speed - most) / most, 0) if speed > most else 1
-    return DRY * MORE_THRUST * at(SCRAM if lit else TURBINE, height) * fade + BURNER * min(max(air(height), .4), 1)
+    return DRY * MORE_THRUST * at(SCRAM if lit else TURBINE, height) * fade * min(1, throttle + .075) + BURNER * min(max(air(height), .4), 1) * max(0, throttle * 10 - 9)
 
 
 def top(height, mass=EMPTY + FUEL / 2):
@@ -93,6 +107,16 @@ def climb(height=22000):
     return t, x, fuel, lit, passed
 
 
+def cruise(speed, height, fuel=FUEL / 2):
+    """The least throttle that holds this speed with this much fuel, how far up the nose is, and the minutes that the fuel lasts."""
+    mass = EMPTY + fuel / 2
+    for throttle in (step / 100 for step in range(50, 101)):
+        if thrust(speed, height, True, throttle) >= drag(speed, height, mass):
+            burn = 2 * (.05 + .45 * min(1, throttle + .075)) + 12 * max(0, throttle * 10 - 9)
+            return throttle, nose_up(speed, height, mass), fuel / burn / 60
+    return None, nose_up(speed, height, mass), 0
+
+
 def dash(height, start, end, mass=EMPTY + .7 * FUEL):
     """Seconds from one speed to another in level flight (km/h)."""
     v, t = start / 3.6, 0
@@ -114,15 +138,19 @@ def take_off(mass=EMPTY + FUEL + 3000, angle=12):
 
 if __name__ == '__main__':
     print('height     fastest   turbines only')
-    for height in (0, 3000, 6000, 9000, 12000, 15000, 18000, 20000, 22000, 24000, 26000, 28000, 30000, 32000):
+    for height in (0, 3000, 6000, 9000, 12000, 15000, 18000, 20000, 22000, 24000, 26000, 28000, 30000, 31000, 31500, 32000):
         turbines = next((v for v in range(2000, 100, -1) if thrust(v, height, False) > drag(v, height, EMPTY + FUEL / 2)), 0)
         print(f'{height / 1000:4.0f} km {top(height) * 3.6:6.0f} km/h {turbines * 3.6:6.0f} km/h')
-    for goal in (20000, 22000, 25000):
+    for goal in (22000, 25000, 30000):
         seconds, metres, left, lit, passed = climb(goal)
         print(f'to 97% of its best speed at {goal / 1000:.0f} km: {seconds} s, {metres / 1000:.0f} km, scramjets after {lit} s, {left} kg of {FUEL} left')
         print('   km/h after seconds:', ', '.join(f'{speed}: {after}' for speed, after in passed.items()))
     for height, start, end in ((500, 600, 1100), (3000, 900, 1500), (6000, 800, 1500), (12000, 900, 1800), (15000, 1900, 3600)):
         print(f'level at {height / 1000:g} km from {start} to {end} km/h: {dash(height, start, end)} s')
+    for height in (22000, 25000, 28000, 30000, 31000, 32000):
+        throttle, up, minutes = cruise(MACH_4 / 3.6, height)
+        print(f'Mach 4 at {height / 1000:.0f} km: ' + (f'{throttle:.0%} throttle, {minutes:.0f} minutes on half the fuel' if throttle else 'too weak') + f', nose {up:.0f} degrees up')
+    print(f'level at 30 km from 3500 to {MACH_4} km/h: {dash(30000, 3500, MACH_4)} s')
     for speed in (150, 250, 400, 800, 1400):
         g = min(G_LIMIT, G_LIMIT * max(.3, min(1, (speed / CORNER)**2)))
         print(f'{speed * 3.6:5.0f} km/h: at most {g:.1f} g, {g * 9.81 / speed * 57.3:.1f} degrees a second')

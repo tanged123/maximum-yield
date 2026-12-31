@@ -85,6 +85,8 @@ Check(Near(new SpeedRules().EngineSpeed, SpeedRules.TurbineSpeed) && Near(Flown(
 Check(Near(Flown(1f, 1900f, 12000f, 3f).Show(SpeedRules.LightSpeed), .7f) && Near(Flown(1f, 1900f, 12000f, 3f).Show(2000f), 1f) && new SpeedRules().Show(2000f) == 0f, "scramjets: the flame grows with speed, and there is none unlit");
 Check(Near(SpeedRules.Heat(0f), 1f) && Near(SpeedRules.Heat(SpeedRules.WarmSpeed), 1f) && Near(SpeedRules.Heat(SpeedRules.HotSpeed), 4f) && Near(SpeedRules.Heat(3000f), 4f), "heat: none when slow, four times as bright at most");
 
+Check(SpeedRules.Wings(400f, 30000f) == 1f && SpeedRules.Wings(1200f, 12000f) == 1f && Near(SpeedRules.Wings(1200f, 30000f), 3.5f), "lift: the shock wave carries it only high up and fast");
+
 Model.Shape fire = FireShape.Make();
 bool inside = true, backwards = true;
 for (int i = 0; i < fire.Count; i++)

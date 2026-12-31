@@ -95,6 +95,9 @@ internal sealed class LiveryCheck : MonoBehaviour
                 yield return new WaitForSecondsRealtime(Settle);
                 if (aircraft != null) yield return One(aircraft, list, still);
             }
+            // The last picture was taken at the end of a frame. Going on from there would leave the old aircraft in place for one more
+            // step of the physics, and the new one would arrive inside it, broken and on fire.
+            yield return null;
             if (browser != null && i + 1 < count) browser.NextUnit(false);
         }
         if (eye != null) Destroy(eye.gameObject);
@@ -150,6 +153,9 @@ internal sealed class LiveryCheck : MonoBehaviour
         .Concat(aircraft.partLookup.Where(part => part != null).SelectMany(part => part.GetComponentsInChildren<Renderer>())).Distinct()
         .Where(surface => (surface is MeshRenderer || surface is SkinnedMeshRenderer) && surface.enabled && !surface.forceRenderingOff && surface.sharedMaterial != null).ToArray();
 
+    /// <summary>A material still says yes to a property that it kept from an earlier shader, and reading that logs an error.</summary>
+    private static bool Has(Material material, string property) => material.shader.FindPropertyIndex(property) >= 0;
+
     /// <summary>What a surface wears, as text: for each material its pictures and colour, with what its mod laid over them.</summary>
     private string Look(Renderer surface)
     {
@@ -164,13 +170,13 @@ internal sealed class LiveryCheck : MonoBehaviour
             text.Append(material.name.Replace(" (Instance)", "")).Append(" [").Append(material.shader.name).Append(']');
             foreach (string picture in new[] { "_Livery", "_Basecolor", "_BaseMap", "_MainTex" })
             {
-                if (!material.HasProperty(picture)) continue;
+                if (!Has(material, picture)) continue;
                 Texture worn = block.GetTexture(picture);
                 if (worn == null) worn = material.GetTexture(picture);
                 text.Append(' ').Append(picture).Append('=').Append(worn == null ? "none" : worn.name + "#" + worn.GetInstanceID());
             }
             foreach (string colour in new[] { "_BaseColor", "_Color" })
-                if (material.HasProperty(colour)) text.Append(' ').Append(colour).Append('=').Append(ColorUtility.ToHtmlStringRGB(block.HasColor(colour) ? block.GetColor(colour) : material.GetColor(colour)));
+                if (Has(material, colour)) text.Append(' ').Append(colour).Append('=').Append(ColorUtility.ToHtmlStringRGB(block.HasColor(colour) ? block.GetColor(colour) : material.GetColor(colour)));
             text.Append("; ");
         }
         return text.ToString();

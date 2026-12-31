@@ -35,9 +35,11 @@ The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Leg
 ## What it kept from the rest of the pack
 
 - Its patches switched off blackouts and G damage for the pilot. They are removed.
-- Its own HUD pieces and start-up film are hidden; the game's own gauges stay. `Own Displays` brings the pieces back.
+- Its own HUD pieces and start-up film are hidden, also from the game, which switches displays back on when the HUD starts; the game's own gauges stay. `Own Displays` brings the pieces back.
 - The computer doesn't launch it, because it can't fly the hover.
 - With the skids out it holds its height when the climb key is let go. The author's lever stayed where it was left.
+- With the skids out the throttle drives it, up to 320 km/h, and pulling back above 160 km/h climbs. So it takes off like any jet: full throttle,
+  pull back, gear up. The author's hover cancels the engines' push, so the throttle did nothing there. Without throttle the pitch keys drive it as before.
 - The camera for its cockpit map only runs while the map shows.
 
 ## Its new model

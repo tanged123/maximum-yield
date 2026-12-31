@@ -28,7 +28,7 @@ internal sealed class LiveryCheck : MonoBehaviour
     private static readonly Color Nothing = new Color(1f, 0f, 1f, 1f);
     private static readonly AccessTools.FieldRef<EncyclopediaBrowser, List<UnitDefinition>> List = AccessTools.FieldRefAccess<EncyclopediaBrowser, List<UnitDefinition>>("browseList");
 
-    private readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
+    private MaterialPropertyBlock block;
     private Action started;
     private string words;
     private EncyclopediaBrowser browser;
@@ -45,6 +45,7 @@ internal sealed class LiveryCheck : MonoBehaviour
         browser = SceneSingleton<EncyclopediaBrowser>.i;
         // Off before it begins: whatever happens now, it never starts by itself again.
         started();
+        block = new MaterialPropertyBlock();
         yield return All();
         // The last words stay until the encyclopedia is left.
         while (browser != null) yield return new WaitForSecondsRealtime(1f);

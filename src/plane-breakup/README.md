@@ -14,6 +14,9 @@ mods' own files are not changed. The Su-25 has the same in [Looks](../looks/su25
   tanks had the same fault.
 - **MiG-29 and MiG-29SMT**: the mods paint bullet holes where a shot hits, but not on the tailplanes, ailerons and flaps, whose skin they
   looked for in the wrong place. Those show holes too now.
+- **All aircraft**, the game's own too: an aircraft far from the camera gets simpler physics. A part shot off in that very frame ended up
+  without a physics body, and an error in every physics step stopped lift and drag for all aircraft until the part was gone. In one
+  match that happened twice, for 7 and 10 seconds. Such a part breaks off a frame later now.
 
 Each has a switch in `BepInEx/config/tanged123.planebreakup.cfg`, which takes effect at the next start.
 
@@ -32,7 +35,10 @@ mod when a wreck is down. Which pieces there are and how they look stays the mod
 
 `Skins.cs` hands the MiG-29s' own hole painter the six skins that it misses, before it paints its first hole on an aircraft.
 
-`BepInEx/LogOutput.log` says `MiG-29s: bullet holes show on tailplanes, ailerons and flaps too`, `JF-17: wreckage falls to the real ground and sea`, `Su-35S: comes apart in 36 pieces` for the first one in the air, and how many parts throw debris for each
+`Merging.cs` holds back the game's order to break a part off while parts of that aircraft still have the bodies that Unity removes at the
+end of the frame. The order then runs as it was given, once for each part.
+
+`BepInEx/LogOutput.log` says `All aircraft: a part shot off while its aircraft's physics change waits a frame`, `MiG-29s: bullet holes show on tailplanes, ailerons and flaps too`, `JF-17: wreckage falls to the real ground and sea`, `Su-35S: comes apart in 36 pieces` for the first one in the air, and how many parts throw debris for each
 of the eleven. If a new version of the mod doesn't fit, a line says what is missing, and the mod's own breakup stays.
 
 ## Building
@@ -50,4 +56,4 @@ the Su-25 in Looks shares.
 
 `check/run.sh <game folder> [data folder]` runs the plugin outside the game. It checks that every piece comes off with a part of the
 game, meets its neighbours without a gap and is closed inside, that the patches fit
-the mods, which parts get debris, and that the JF-17's wreckage falls at any height of the camera.
+the mods, which parts get debris, that the JF-17's wreckage falls at any height of the camera, and that a part waits for the old bodies before it breaks off.

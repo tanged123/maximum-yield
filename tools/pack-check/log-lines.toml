@@ -106,6 +106,7 @@ good = [
     { line = "Su-35S: (found|comes apart in \\d+ pieces)" },
     { line = "Su-35S prepared while the mission loads", since = "1.0.2" },
     { line = "MiG-29s: bullet holes show on tailplanes", since = "1.0.4" },
+    { line = "All aircraft: a part shot off while its aircraft's physics change waits a frame", since = "1.0.5" },
 ]
 bad = ["nothing changed"]
 

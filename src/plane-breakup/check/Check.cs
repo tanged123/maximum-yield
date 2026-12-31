@@ -1,6 +1,7 @@
 // Runs what the plugin can do outside the game: reading the pieces, whether they fit together and close, whether the patch
 // still fits the mod, and which parts get debris. run.sh stubs Unity's native calls first.
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -37,6 +38,7 @@ internal static class Check
         Ahead();
         Falling(arguments[1]);
         foreach (string mod in arguments.Skip(2)) Holes(mod);
+        Waiting();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -169,6 +171,69 @@ internal static class Check
         MethodInfo start = AccessTools.DeclaredMethod(mod.GetType(plugin.Namespace + "." + Skins.Canvas), Skins.Start);
         That(Harmony.GetPatchInfo(start)?.Prefixes.Count == 1, "the patch fits, and its two lists are of the kind the mod keeps");
         That(Skins.IsHinge("MiG29_stab_R_pivot") && !Skins.IsHinge("MiG29_skin_wing1_R") && !Skins.IsHinge("wing1_R_pivot"), "a hinge is told from a skin");
+    }
+
+    /// <summary>Parts that are shot off while their aircraft's physics are simplified.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Waiting()
+    {
+        Bodies.Install();
+        That(Merging.Patch(new Harmony("check merging")) != null, "the game still has its order to break a part off");
+        Aircraft aircraft = Bodies.NewAircraft();
+        Bodies.Order(aircraft, 1);
+        That(Bodies.Broken.SequenceEqual(new[] { 1 }) && Bodies.Later == null, "a part breaks off at once when no old body is left");
+        Bodies.Broken.Clear();
+        Bodies.Old = true;
+        foreach (int part in new[] { 2, 3, 2 }) Bodies.Order(aircraft, part);
+        That(Bodies.Broken.Count == 0 && Bodies.Started == 1, "with old bodies left it waits");
+        That(Bodies.Later.MoveNext() && Bodies.Later.MoveNext() && Bodies.Broken.Count == 0, "for as long as they are there");
+        Bodies.Old = false;
+        That(!Bodies.Later.MoveNext() && Bodies.Broken.SequenceEqual(new[] { 2, 3 }), "then the parts break off in order, each once");
+        Bodies.Broken.Clear();
+        Bodies.Old = true;
+        Bodies.Order(aircraft, 4);
+        int frames = 0;
+        while (Bodies.Later.MoveNext()) frames++;
+        That(Bodies.Started == 2 && frames == Merging.MostFrames && Bodies.Broken.SequenceEqual(new[] { 4 }), $"a body that never goes holds a part back for {frames} frames at most");
+    }
+
+    /// <summary>Stands in for Unity's bodies and coroutines, and notes which parts the game breaks off.</summary>
+    private static class Bodies
+    {
+        internal static readonly List<int> Broken = new List<int>();
+        internal static bool Old;
+        internal static IEnumerator Later;
+        internal static int Started;
+
+        internal static void Install()
+        {
+            var harmony = new Harmony("check bodies");
+            harmony.Patch(Merging.Original(), prefix: new HarmonyMethod(typeof(Bodies), nameof(Note)) { priority = Priority.Last });
+            harmony.Patch(AccessTools.Method(typeof(Merging), "HasOldBodies"), prefix: new HarmonyMethod(typeof(Bodies), nameof(Left)));
+            harmony.Patch(AccessTools.PropertyGetter(typeof(Behaviour), nameof(Behaviour.isActiveAndEnabled)), prefix: new HarmonyMethod(typeof(Bodies), nameof(Yes)));
+            harmony.Patch(AccessTools.Method(typeof(MonoBehaviour), nameof(MonoBehaviour.StartCoroutine), new[] { typeof(IEnumerator) }), prefix: new HarmonyMethod(typeof(Bodies), nameof(Start)));
+        }
+
+        internal static Aircraft NewAircraft() => (Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft));
+
+        internal static void Order(Aircraft aircraft, int part) => Merging.Original().Invoke(aircraft, new object[] { new DamageableIndex(part), default(Vector3Compressed), default(Vector3Compressed) });
+
+        // Harmony runs this even when the plugin holds the order back, and then says so.
+        private static bool Note(DamageableIndex __0, bool __runOriginal)
+        {
+            if (__runOriginal) Broken.Add(__0.Index);
+            return false;
+        }
+
+        private static bool Left(ref bool __result) { __result = Old; return false; }
+        private static bool Yes(ref bool __result) { __result = true; return false; }
+
+        private static bool Start(IEnumerator routine)
+        {
+            Later = routine;
+            Started++;
+            return false;
+        }
     }
 
     /// <summary>Stands in for what Unity does: time, one object's place, and level ground.</summary>

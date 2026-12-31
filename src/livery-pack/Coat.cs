@@ -220,6 +220,7 @@ internal abstract class Coating
         ["F35A_Vector2080"] = () => new F35(), ["PALA_KR44_Revenant"] = () => new Kr44(), ["HeavyLiftTandem1"] = () => new Goliath(),
         ["F15E_StrikeEagle"] = () => new Eagle(), ["F15C_Eagle"] = () => new Eagle(),
         ["E9_Blackout"] = () => new Poeing(), ["P5_Mako"] = () => new Poeing(), ["YAL1"] = () => new Poeing(),
+        ["Su35S"] = () => new Sheet("M_Su35S_Body"),
     };
 
     /// <summary>The name that livery files use for an aircraft. The F-35A has the FS-12's, whose liveries don't fit, and the VL-85 none.</summary>
@@ -251,6 +252,22 @@ internal abstract class Coating
     internal virtual void Clean(Renderer surface) { }
 
     protected static void SetPicture(Material material, Texture picture) => material.SetTexture(material.HasProperty("_BaseMap") ? "_BaseMap" : "_MainTex", picture);
+
+    /// <summary>A skin of one material that has no place for the game's liveries, so that the game's own way does nothing.</summary>
+    private sealed class Sheet : Coating
+    {
+        private readonly string skin;
+
+        internal Sheet(string skin) => this.skin = skin;
+
+        internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
+        {
+            if (!before.name.StartsWith(skin, StringComparison.Ordinal)) return null;
+            var ours = new Material(before);
+            SetPicture(ours, livery.Texture);
+            return ours;
+        }
+    }
 
     /// <summary>All skin is on the first of three pictures. The rails and their supports keep the mod's paint.</summary>
     private sealed class F35 : Coating
@@ -486,8 +503,9 @@ internal static class Hooks
     /// open. If nothing else is left, they stay.
     /// </summary>
     [HarmonyPatch(typeof(LoadoutSelector), nameof(LoadoutSelector.GetLiveryOptions)), HarmonyPostfix]
-    private static void AfterList(List<(LiveryKey key, string label)> resultsList, string aircraftFaction)
+    private static void AfterList(List<(LiveryKey key, string label)> resultsList, AircraftDefinition aircraft, string aircraftFaction)
     {
+        Try(() => LiveryList.Tidy(resultsList, aircraft));
         bool Other((LiveryKey key, string label) option) => AiPaint.OtherSide(option.label, option.key.AppDataName, aircraftFaction);
         if (!resultsList.TrueForAll(Other)) resultsList.RemoveAll(Other);
     }
@@ -504,13 +522,18 @@ internal static class Hooks
     {
         WholeSkin.After(___aircraft, livery);
         Coat.Wear(___aircraft, livery);
+        Trim.Match(___aircraft, livery);
     });
 
     [HarmonyPatch(typeof(Aircraft), nameof(Aircraft.SetLiveryKey)), HarmonyPostfix]
     private static void AfterChoice(Aircraft __instance) => Try(() => Coat.Chosen(__instance));
 
     [HarmonyPatch(typeof(WeaponManager), nameof(WeaponManager.SpawnWeapons)), HarmonyPostfix]
-    private static void AfterRefit(Aircraft ___aircraft) => Try(() => Coat.Refitted(___aircraft));
+    private static void AfterRefit(Aircraft ___aircraft) => Try(() =>
+    {
+        Coat.Refitted(___aircraft);
+        Trim.Refitted(___aircraft);
+    });
 
     private static void Try(Action work)
     {

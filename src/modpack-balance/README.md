@@ -217,6 +217,7 @@ arms its AI aircraft with them. `BepInEx/ModpackBalance-ready.tsv` lists them al
 | Rafale M | no Meteor, no real short-range missile | Meteor and IRIS-T |
 | SB-3 Super Buccaneer | only fictional weapons | GBU-12 and GBU-54B on the outer pylons |
 | JF-17 | no real missile beyond short range | PL-15E |
+| PW-Mk.I, outer pylons | the RAM-45D, a 15 km missile | the AAM-45 Sabre of the FS-41 and XF-72, 150 km, in its place |
 | J-36 | first loadout empty | PL-15E in the main bays and PL-10 in the side bays |
 | Superplanes, Huntsman, YAL-1 | a nuclear depth bomb, even on wingtips | only on patrol planes and bombers |
 

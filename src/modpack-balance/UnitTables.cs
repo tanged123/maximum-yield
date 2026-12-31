@@ -778,7 +778,7 @@ namespace ModpackBalance
             ["XFA33B_Fenrir"] = "Long range; Air to air; Strike; Anti-ship",
             ["MY_FR88_Peregrine"] = "Air to air; Strike; Long range; Anti-ship",
             ["BS_Nightjar"] = "Long range; Strike: PAB-250LR; Bombing: PAB-3000LR/PGM-400LR; Anti-satellite; Air to air",
-            ["PWMK1"] = "Multirole: Cordium Railgun | BML-U Burst Missile Launcher | RAM-45D",
+            ["PWMK1"] = "Multirole: Cordium Railgun | BML-U Burst Missile Launcher | AAM-45 Sabre",
         };
 
         /// <summary>Aircraft that carry as much as fits. A fighter carries what it can still turn with.</summary>
@@ -852,6 +852,7 @@ namespace ModpackBalance
             ["XFA33B_Fenrir"] = "Long: Darkfire; Antiship: Starfire; Glide: LSWM",
             ["MY_FR88_Peregrine"] = "Short: AIM-Y Archangel/Micromissile; Medium: AIM-X Stratos/AIM-Y Archangel/Micromissile; Long: AIM-X Stratos; Glide: AGM-X Maul/AGM-X Maul-250; Guided: AGM-X Maul-250/AGM-X Maul; Antiship: AShM-X Sea Wraith",
             ["BS_Nightjar"] = "Long: AAM-45 Sabre",
+            ["PWMK1"] = "Long: AAM-45 Sabre",
         };
 
         /// <summary>The names of units whose mod calls them something else.</summary>

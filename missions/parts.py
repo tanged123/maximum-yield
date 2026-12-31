@@ -46,6 +46,10 @@ def modded_aircraft():
 
 MODDED_AIRCRAFT, OTHER_AIRCRAFT = modded_aircraft()
 
+# What the test range stocks: everything a player can fly, also what in_missions = false keeps out of the other missions.
+# The game skips the ones whose mod isn't installed.
+FLYABLE_AIRCRAFT = VANILLA_AIRCRAFT + MODDED_AIRCRAFT + [key for key in OTHER_AIRCRAFT if "kind" not in UNITS["aircraft"][key]]
+
 # ---------------------------------------------------------------- mods that may not be installed yet
 
 # A mission that names a unit of a missing mod is broken, so missions ask has(pack) before using these mods' units.

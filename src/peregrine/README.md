@@ -17,9 +17,9 @@ So it is the best at getting in and out, average in weapons and the worst in a t
   and need 90 to cool. Weapons stay locked from then until it is slower than 2,900 km/h, it hardly turns, and infrared missiles see it
   from much further away. There is no key or message for it: the exhaust's tiles glow until the scramjets are ready again.
   For an intro, `Scramjet.Show(seconds)` lights them at any height and speed. They push as usual, but need no time to cool afterwards.
-- **Swing wings:** with the scramjets the wings turn back 21 degrees about the shoulder and slide into the hull, under plates that are
-  always there (span 22 m to 16 m). First the flaps and slats come to rest, then the wing turns. The wings spread again once the weapons
-  are free. That is only for the eye: parts, colliders, lift and the AI's flying stay as they are. Our own skin is drawn on the wings all
+- **Swing wings:** from 1,000 km/h on the wings turn back with the speed, up to 21 degrees at 1,800 km/h and always during a burst. They
+  turn about the shoulder and slide into the hull, under plates that are always there (span 22 m to 16 m). First the flaps and slats come
+  to rest, then the wing turns. That is only for the eye: parts, colliders, lift and the AI's flying stay as they are. Our own skin is drawn on the wings all
   the time, so nothing is swapped when they move; a wing that has lost a part shows the Huntsman's own again.
 - **Control surfaces:** the wing tips stand still, unlike the Huntsman's. The elevons steer, and two flaps on each leading edge move with
   them. How it flies is unchanged: the lift of the tips still turns with the controls, only nothing drawn hangs on it.

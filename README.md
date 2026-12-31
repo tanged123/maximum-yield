@@ -10,10 +10,10 @@ the plugins that make about a hundred mods work, look and fight well together, a
 
 ## Where it stands
 
-Version 1.0.0, from December 26, 2026, is for Nuclear Option 0.35.4: 96 mods and plugins, their settings and twelve missions. The pack
+Version 1.1.0, from RELEASE_DATE, is for Nuclear Option 0.35.4: 136 mods and plugins, their settings and 29 missions. The pack
 as a whole isn't offered for download, because many authors don't allow copies of their mods.
 
-This repository and the guide are ahead of that version. Added since, still being tested and not in any version yet:
+New since version 1.0.0:
 
 - **Aircraft:** MiG-21K, F-4E Phantom II, YF-23 Black Widow II, PW-Mk.I, XF-72 Nightjar, FR-88 Peregrine, Su-25, MiG-29 and MiG-29SMT, Su-34, Su-35S, B-52J, P220 Primrose, VL-85 Goliath, MS-17 Poacher,
   RH-68 Sparrowhawk, KR-37 Rosomakha, UC-48 Bustard, FS-9B Lawin, B-75 Mercator, SAH-10A Adder, AH-90 Super Ibis, CAH-621 Behemoth
@@ -30,7 +30,7 @@ This repository and the guide are ahead of that version. Added since, still bein
 - **Radio:** spoken stories for twenty-one missions, and pilots, ships and ground units that react to the battle
 - **Computer pilots:** they take turns on runways and taxiways, so airfields no longer jam
 
-The [mod list](docs/MODS.md) says which mod is in which of the two.
+The [mod list](docs/MODS.md) has every mod with its version.
 
 ## What isn't here
 

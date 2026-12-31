@@ -30,5 +30,17 @@ internal static class Patches
     private static IEnumerable<object> Transpiler(IEnumerable<object> steps) => steps;
 }
 
+/// <summary>Harmony may patch the first with what is kept here. About the second it is only asked.</summary>
+internal static class Lookups
+{
+    internal static readonly object Kept = AccessTools.Method("Radar:Ping");
+
+    internal static object Asked()
+    {
+        object scan = AccessTools.Method("Radar:Scan");
+        return Harmony.GetPatchInfo(scan);
+    }
+}
+
 [BepInPlugin("somebody.else", "Other", "2.0.0")]
 internal sealed class OtherPlugin;

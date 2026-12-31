@@ -148,7 +148,7 @@ These are being tested and may still change or be left out of the next version.
 | [Undertow Compat](https://github.com/tanged123/maximum-yield/tree/main/src/undertow-compat) | 1.2.0 | Joins Undertow and the Submarine Pack. | Ours |
 | [Looks](https://github.com/tanged123/maximum-yield/tree/main/src/looks) | 1.5.3 | New models and paint for modded aircraft, ships and weapons, among them the B-52J, B-1B, Centurion, Praetor, PB-22, Adler, Scarface, KR-44, J-36, P220, Su-25, Poeing Pack and Undertow. One plugin in place of eleven. | Ours, but made from those mods' own models and paint, so their licences apply |
 | [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.4.9 | More liveries, and military paint for computer-flown aircraft. | Ours |
-| [Mk.1 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/mk1-fixes) | 1.3.3 | Makes the Project Wingman Mk.1 run on game version 0.35, and brings its weapons and speed in line with the other superplanes. Finishes its landing legs. Does nothing without it. | Ours |
+| [Mk.1 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/mk1-fixes) | 1.3.4 | Makes the Project Wingman Mk.1 run on game version 0.35, and brings its weapons and speed in line with the other superplanes. Finishes its landing legs. Does nothing without it. | Ours |
 | [Tank Pack](https://github.com/tanged123/maximum-yield/tree/main/src/tank-pack) | 1.1.1 | Seventeen ground vehicles, from the M1A2 Abrams and T-72B3 to command posts, drone carriers and a land cruiser. Six borrow weapons from other mods. | Ours |
 | [New Maps](https://github.com/tanged123/maximum-yield/tree/main/src/new-maps) | 1.0.1 | Three more maps: Marisol Islands, Hvitsund and Kaizen, each with a war. From [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar. | Our plugin with its code (MIT). The maps are the author's. |
 | [Tsunami](https://github.com/tanged123/maximum-yield/tree/main/src/tsunami) | 1.0.0 | A wave after a nuclear blast at sea. | Ours |
@@ -167,7 +167,7 @@ These mods are in version 1.0.0 too, and are newer now.
 | [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 169 | fork, main at PR 289 |
 | [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.6.7 | 2.7.28 |
 | [Ace Combat Reloads](https://github.com/tanged123/Ace-Combat-Style-Reloads-For-Nuclear-Option) | 1.3.1 | 1.4.2 |
-| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.1.8 | 1.6.2 |
+| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.1.8 | 1.6.3 |
 | [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.1.0 | 1.3.0 |
 | [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.25.0 | 1.80.0 |
 | [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.1.1 | 1.10.7 |

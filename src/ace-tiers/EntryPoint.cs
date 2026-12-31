@@ -33,7 +33,7 @@ namespace AceTiers
         private const int Bearings = 72;
 
         /// <summary>The map without its margin, which takes at most a quarter of a small map's half.</summary>
-        internal static Spot Inside(Spot half) => new Spot(half.X - Math.Min(Margin, half.X / 4f), half.Z - Math.Min(Margin, half.Z / 4f));
+        internal static Spot Inside(Spot half, float margin = Margin) => new Spot(half.X - Math.Min(margin, half.X / 4f), half.Z - Math.Min(margin, half.Z / 4f));
 
         internal static bool Within(Spot spot, Spot half) => Math.Abs(spot.X) <= half.X && Math.Abs(spot.Z) <= half.Z;
 
@@ -53,9 +53,7 @@ namespace AceTiers
             float least = float.MaxValue;
             foreach (Spot spot in Candidates(player, distance, inside))
             {
-                float covered = 0f;
-                foreach (KeepClear other in others) covered = Math.Max(covered, other.Radius - spot.To(other.At));
-                float cost = 5f * covered + Math.Abs(spot.To(player) - distance) + 0.3f * spot.To(planned);
+                float cost = 5f * Covered(spot, others) + Math.Abs(spot.To(player) - distance) + 0.3f * spot.To(planned);
                 if (cost >= least) continue;
                 least = cost;
                 best = spot;
@@ -63,7 +61,27 @@ namespace AceTiers
             return best;
         }
 
+        /// <summary>Metres that a place is too near to the worst of them. 0 when it is clear.</summary>
+        internal static float Covered(Spot spot, IReadOnlyList<KeepClear> others)
+        {
+            float covered = 0f;
+            foreach (KeepClear other in others) covered = Math.Max(covered, other.Radius - spot.To(other.At));
+            return covered;
+        }
+
         private static IEnumerable<Spot> Candidates(Spot player, float distance, Spot inside)
+        {
+            foreach (Spot spot in Rim(inside)) yield return spot;
+            for (int i = 0; i < Bearings; i++)
+            {
+                double bearing = 2d * Math.PI * i / Bearings;
+                var spot = new Spot(player.X + distance * (float)Math.Sin(bearing), player.Z + distance * (float)Math.Cos(bearing));
+                if (Within(spot, inside)) yield return spot;
+            }
+        }
+
+        /// <summary>Places all along the edge of this area.</summary>
+        internal static IEnumerable<Spot> Rim(Spot inside)
         {
             int across = (int)Math.Ceiling(2f * inside.X / Step), along = (int)Math.Ceiling(2f * inside.Z / Step);
             for (int i = 0; i <= across; i++)
@@ -77,12 +95,6 @@ namespace AceTiers
                 float z = -inside.Z + 2f * inside.Z * i / along;
                 yield return new Spot(inside.X, z);
                 yield return new Spot(-inside.X, z);
-            }
-            for (int i = 0; i < Bearings; i++)
-            {
-                double bearing = 2d * Math.PI * i / Bearings;
-                var spot = new Spot(player.X + distance * (float)Math.Sin(bearing), player.Z + distance * (float)Math.Cos(bearing));
-                if (Within(spot, inside)) yield return spot;
             }
         }
     }

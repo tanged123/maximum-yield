@@ -229,6 +229,20 @@ This counts for squadrons that come by themselves, that a mission, the test rang
 multiplayer only the host needs it. Launches from NO Aces High's own test menu at a fixed distance stay as they are. The log says
 "Aces arrive inside the map" with the distance when it moved one.
 
+## When the player leaves the map
+
+NO Aces High chases its target to any distance, so aces could be led away and lost. With the plugin they stay in play:
+
+- The map and 10 km past its border belong to the fight. Within 35 km of an ace, about a missile shot, somebody further out is still
+  attacked.
+- When the squadron's target is further away than that, it goes for others of that side who are in play, players first.
+- With nobody left it circles inside the border nearest to its target, clear of ships and air defences, and attacks when somebody
+  comes back. It still leaves when fuel runs low or after the mod's own 15 minutes.
+- An ace more than 10 km outside turns back until it is in the map again. With somebody closer than 10 km it fights on up to 20 km.
+
+Convoys and their escorts keep their own course. The log says "turns back at the map's border" once for each squadron, and "its target has
+left the map, so it goes for" with the new one. In multiplayer only the host needs it.
+
 ## Hard manoeuvres
 
 In NO Aces High's own manoeuvres (pulling up from the ground, breaking from a missile, the hunt) the mod moves the control surfaces

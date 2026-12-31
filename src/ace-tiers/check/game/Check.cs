@@ -168,6 +168,7 @@ static class Check
         Expect("and the two that a mission listens to", new Harmony("tanged123.acetiers.missions").GetPatchedMethods().Count() == 2);
         Expect("and the two that a hard manoeuvre goes through", new Harmony("tanged123.acetiers.flying").GetPatchedMethods().Count() == 2);
         CheckArrivals();
+        CheckBorder(pluginType.Assembly.GetType("AceTiers.Battlefield"));
         CheckMissions(pluginType.Assembly.GetType("AceTiers.MissionAces"));
         CheckIntros(pluginType.Assembly.GetType("AceTiers.IntroScript"));
         CheckEmblems(plugin);
@@ -511,6 +512,77 @@ static class Check
         Expect("test launches at a distance stay", helped[0] == null && (float)helped[1] == 3000f);
         harmony.UnpatchSelf();
         Expect("every move is in the log", lines.RemoveAll(line => line.Contains("Aces arrive inside the map")) == 3);
+    }
+
+    static readonly Dictionary<Unit, Vector2> places = new Dictionary<Unit, Vector2>();
+    static List<Aircraft> flying;
+    static float clock;
+    static ConstructorInfo spot;
+    static bool Place(Unit unit, ref object __result) { places.TryGetValue(unit, out Vector2 at); __result = spot.Invoke(new object[] { at.x * 1000f, at.y * 1000f }); return false; }
+    static bool Now(ref float __result) { __result = clock; return false; }
+    static bool Flying(ref IEnumerable<Aircraft> __result) { __result = flying.Where(jet => !jet.disabled).ToList(); return false; }
+    static bool NoPlayers(ref NuclearOption.Networking.Player[] __result) { __result = new NuclearOption.Networking.Player[0]; return false; }
+
+    // Asks the mod itself whom an ace hunts and whether it holds off, with aircraft put at places in km on a map of 82 x 82 km.
+    static void CheckBorder(Type battlefield)
+    {
+        var harmony = new Harmony("check.border");
+        Func<string, HarmonyMethod> own = name => new HarmonyMethod(typeof(Check), name);
+        Type encounters = mod.GetType("NOAcesHigh.Encounters");
+        spot = battlefield.Assembly.GetType("AceTiers.Spot").GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic)[0];
+        harmony.Patch(AccessTools.Method(encounters, "TryGetMapHalfExtents"), own("Half"));
+        harmony.Patch(AccessTools.Method(encounters, "SideAircraft"), own("Flying"));
+        harmony.Patch(AccessTools.Method(mod.GetType("NOAcesHigh.Session"), "FlyingPlayers"), own("NoPlayers"));
+        harmony.Patch(AccessTools.PropertyGetter(typeof(Time), "time"), own("Now"));
+        harmony.Patch(AccessTools.Method(battlefield, "At"), own("Place"));
+        halfMap = new Vector2(41000f, 41000f);
+        AccessTools.Field(encounters, "_active").SetValue(null, null);
+
+        object flight = Flight(out List<Aircraft> jets, 4, 4);
+        Set(flight, "Mission", Enum.Parse(mod.GetType("NOAcesHigh.AceMission"), "Hunt"));
+        object fighter = Enum.Parse(mod.GetType("NOAcesHigh.AceRole"), "Fighter");
+        foreach (Aircraft jet in jets) AccessTools.Method(mod.GetType("NOAcesHigh.Roles"), "Set").Invoke(null, new object[] { jet, fighter });
+        Set(flight, "SquadronName", "Test Squadron");
+        Set(flight, "TargetHQ", New<FactionHQ>());
+        Set(flight, "HuntAny", true);
+        Aircraft player = New<Aircraft>(), friend = New<Aircraft>();
+        ((Unit)friend).unitName = "FS-12";
+        Set(flight, "AITarget", player);
+        Set(flight, "NextRetarget", float.MaxValue);
+        flying = new List<Aircraft> { player };
+        MethodInfo target = AccessTools.Method(encounters, "TargetOf"), hold = AccessTools.Method(mod.GetType("NOAcesHigh.GroundWar"), "TryGetHold");
+        MethodInfo hunted = AccessTools.Method(encounters, "HuntedAircraft");
+        Func<Aircraft> prey = () => (Aircraft)target.Invoke(null, new object[] { jets[0] });
+        object[] asked = null;
+        Func<Aircraft, bool> holds = jet => { clock += 5f; asked = new object[] { jet, null, null }; return (bool)hold.Invoke(null, asked); };
+
+        places[jets[0]] = places[jets[1]] = new Vector2(20f, 0f);
+        places[player] = new Vector2(30f, 0f);
+        Expect("an ace attacks inside the map", !holds(jets[0]) && prey() == player);
+        places[player] = new Vector2(300f, 0f);
+        Expect("it waits for a player who has left", holds(jets[0]) && prey() == player);
+        var course = (GlobalPosition)asked[1];
+        Expect("near the border, inside, at a height", course.x > 15000f && course.x < 41000f && Math.Abs(course.z) < 41000f && course.y >= 2999f && (float)asked[2] > 0.5f);
+        Expect("it isn't dealt somebody that far away", !((IEnumerable<Aircraft>)hunted.Invoke(null, new object[] { jets[0] })).Contains(player));
+        var other = New<Aircraft>();
+        places[other] = new Vector2(400f, 0f);
+        Expect("ordinary aircraft are left alone", !holds(other));
+        flying.Add(friend);
+        places[friend] = new Vector2(-30f, 10f);
+        clock += 5f;
+        Expect("it goes for somebody else in the map", prey() == friend && !holds(jets[0]));
+        Expect("who is on its list", ((IEnumerable<Aircraft>)hunted.Invoke(null, new object[] { jets[0] })).SequenceEqual(new[] { friend }));
+        places[player] = new Vector2(48f, 0f);
+        Expect("and for the player again when they come back", prey() == player && !holds(jets[0]));
+        places[player] = new Vector2(300f, 0f);
+        friend.disabled = true;
+        Expect("a target that was shot down is dropped at once", prey() == player);
+        Set(Pilots(flight)[1], "Vital", true);
+        Expect("a convoy keeps its course", !holds(jets[0]));
+        harmony.UnpatchSelf();
+        Expect("the log says it once", lines.RemoveAll(line => line.Contains("Test Squadron turns back at the map's border, its target is 259 km outside")) == 1 &&
+            lines.RemoveAll(line => line.Contains("goes for FS-12")) == 1);
+        Expect("no trouble at the border", !lines.Any(line => line.Contains("chase somebody")));
     }
 
     static bool Readable(ref bool __result) { __result = true; return false; }

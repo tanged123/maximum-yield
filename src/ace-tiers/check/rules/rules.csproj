@@ -15,6 +15,7 @@
     <Compile Include="../../MissionAsk.cs" />
     <Compile Include="../../SteadyPull.cs" />
     <Compile Include="../../EntryPoint.cs" />
+    <Compile Include="../../BorderRule.cs" />
     <EmbeddedResource Include="../../fonts/patch-letters.bin.gz" LogicalName="patch-letters.bin.gz" />
   </ItemGroup>
 </Project>

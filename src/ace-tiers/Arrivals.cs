@@ -13,13 +13,8 @@ namespace AceTiers
     /// </summary>
     internal static class Arrivals
     {
-        private delegate bool MapSize(out Vector2 half);
-
-        private const float ShipCover = 30000f, GroundCover = 15000f, AircraftCover = 6000f;
-
         private static ManualLogSource log;
-        private static MapSize mapSize;
-        private static Func<Unit, bool> antiAir;
+        private static Battlefield field;
         private static Func<FactionHQ, GlobalPosition, Vector3> fromBase;
         private static MethodInfo sideFor;
         private static FieldInfo placement;
@@ -27,11 +22,10 @@ namespace AceTiers
         internal static void Apply(Harmony harmony, Assembly aces, ManualLogSource logger)
         {
             log = logger;
-            Type spawner = aces.GetType("NOAcesHigh.AceSpawner", true), encounters = aces.GetType("NOAcesHigh.Encounters", true);
+            Type spawner = aces.GetType("NOAcesHigh.AceSpawner", true);
             Type vector = typeof(Vector3).MakeByRefType(), number = typeof(float).MakeByRefType();
-            mapSize = Call<MapSize>(encounters, "TryGetMapHalfExtents", typeof(Vector2).MakeByRefType());
-            antiAir = Call<Func<Unit, bool>>(spawner, "HasAntiAir", typeof(Unit));
-            fromBase = Call<Func<FactionHQ, GlobalPosition, Vector3>>(spawner, "DirectionToNearestBase", typeof(FactionHQ), typeof(GlobalPosition));
+            field = new Battlefield(aces);
+            fromBase = Battlefield.Call<Func<FactionHQ, GlobalPosition, Vector3>>(spawner, "DirectionToNearestBase", typeof(FactionHQ), typeof(GlobalPosition));
             sideFor = AccessTools.DeclaredMethod(spawner, "AceSideFor") ?? throw new MissingMethodException("AceSpawner", "AceSideFor");
             placement = AccessTools.DeclaredField(spawner, "Placement") ?? throw new MissingFieldException("AceSpawner", "Placement");
             if (placement.FieldType != typeof((Vector3, bool)?)) throw new MissingFieldException("AceSpawner", "Placement (direction, away)");
@@ -47,12 +41,14 @@ namespace AceTiers
         {
             try
             {
-                if (!mapSize(out Vector2 size)) return;
-                var half = new Spot(size.x, size.y);
+                if (!field.Half(out Spot half)) return;
                 var player = new Spot(anchor.x, anchor.z);
                 var planned = new Spot(anchor.x + dir.x * distance, anchor.z + dir.z * distance);
                 if (EntryPoint.Within(planned, EntryPoint.Inside(half))) return;
-                Spot spot = EntryPoint.Choose(player, planned, half, Others(hunted, player, Math.Min(EntryPoint.Fair, distance)));
+                float fair = Math.Min(EntryPoint.Fair, distance);
+                List<KeepClear> others = field.Of(hunted, fair);
+                others.Add(new KeepClear(player, fair));
+                Spot spot = EntryPoint.Choose(player, planned, half, others);
                 float metres = player.To(spot);
                 if (metres < 1f) return;
                 dir = new Vector3((spot.X - player.X) / metres, 0f, (spot.Z - player.Z) / metres);
@@ -84,26 +80,5 @@ namespace AceTiers
 
         /// <summary>The mod forgets the direction once it has used it. A launch that fails before that would leave it for the next squadron.</summary>
         private static void Forget() => placement.SetValue(null, null);
-
-        /// <summary>What NO Aces High itself keeps clear of, with the same distances, and more room to every player.</summary>
-        private static List<KeepClear> Others(FactionHQ hunted, Spot player, float fair)
-        {
-            var others = new List<KeepClear> { new KeepClear(player, fair) };
-            foreach (Unit unit in UnitRegistry.allUnits)
-            {
-                if (unit == null || unit.disabled || unit.NetworkHQ != hunted) continue;
-                float radius;
-                if (unit is Ship) radius = ShipCover;
-                else if (unit is Aircraft aircraft) radius = aircraft.Player != null ? fair : AircraftCover;
-                else if ((unit is GroundVehicle || unit is Building) && antiAir(unit)) radius = GroundCover;
-                else continue;
-                GlobalPosition at = unit.GlobalPosition();
-                others.Add(new KeepClear(new Spot(at.x, at.z), radius));
-            }
-            return others;
-        }
-
-        private static T Call<T>(Type type, string name, params Type[] parameters) where T : Delegate =>
-            (T)Delegate.CreateDelegate(typeof(T), AccessTools.DeclaredMethod(type, name, parameters) ?? throw new MissingMethodException(type.Name, name));
     }
 }

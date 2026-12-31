@@ -174,7 +174,7 @@ internal static class Check
     private static void CheckWholeSkin()
     {
         Texture2D standard = Picture("standard"), metal = Picture("metal"), bomb = Picture("bomb");
-        foreach (string key in new[] { "Modded", "Fighter1" })
+        foreach (string key in new[] { "J20_NativeMinimum", "Modded", "Fighter1" })
         {
             Node plane = Engine.Of(new GameObject(key)), wing = Child(plane, "wing");
             var aircraft = Engine.Add<Aircraft>(plane);
@@ -199,9 +199,9 @@ internal static class Check
                 AccessTools.Method(whole, "Before").Invoke(null, new object[] { aircraft });
                 foreach (Renderer surface in listed) surface.sharedMaterial.SetTexture("_Livery", livery.Texture);
                 AccessTools.Method(whole, "After").Invoke(null, new object[] { aircraft, livery });
-                bool modded = key == "Modded";
+                bool modded = key != "Fighter1", ownNozzle = key == "J20_NativeMinimum";
                 Expect(key + ", " + name + " livery: the surfaces that the mod forgot " + (modded ? "wear it" : "stay as the game has them"), Shows(hull, modded ? livery.Texture : standard) && Shows(door, modded ? livery.Texture : standard));
-                Expect(key + ", " + name + " livery: the nozzle " + (modded ? "keeps its own picture" : "is left to the game"), Shows(nozzle, modded ? metal : livery.Texture));
+                Expect(key + ", " + name + " livery: the nozzle " + (ownNozzle ? "keeps its own picture" : "is left to the game"), Shows(nozzle, ownNozzle ? metal : livery.Texture));
                 Expect(key + ", " + name + " livery: the listed surfaces wear it and the bomb doesn't", Shows(left, livery.Texture) && Shows(right, livery.Texture) && Shows(load, bomb));
             }
 
@@ -214,7 +214,8 @@ internal static class Check
             AccessTools.Method(whole, "After").Invoke(null, new object[] { aircraft, plain });
             Expect(key + ": an ace's own paint stays", Shows(left, ace) && Shows(hull, ace) && Shows(door, ace));
         }
-        Expect("each kind of aircraft is reported once", log.Count(line => line.Contains("Modded: liveries now cover 2 surfaces that its mod left out, and spare 1 that")) == 1 && !log.Any(line => line.Contains("Fighter1: liveries")));
+        Expect("each kind of aircraft is reported once", log.Count(line => line.Contains("J20_NativeMinimum: liveries now cover 2 surfaces that its mod left out, and spare 1 that")) == 1
+            && log.Count(line => line.Contains("Modded: liveries now cover 2 surfaces that its mod left out, and spare 0 that")) == 1 && !log.Any(line => line.Contains("Fighter1: liveries")));
     }
 
     private static Texture2D Picture(string name)

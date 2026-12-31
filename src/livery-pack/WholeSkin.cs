@@ -8,13 +8,19 @@ namespace LiveryPack;
 
 /// <summary>
 /// Makes a livery cover a modded aircraft and nothing else. The game paints only the surfaces that each part lists. Some mods
-/// forgot a few, such as the whole middle of the J-36, which then keep the standard paint under every livery. Others list some
-/// that have a picture of their own, such as the J-20A's nozzles, and there the livery lands in the wrong places.
+/// forgot a few, such as the whole middle of the J-36, which then keep the standard paint under every livery. The J-20A's lists
+/// its nozzles, which have a picture of their own, and there the livery lands in the wrong places.
 /// </summary>
 internal sealed class WholeSkin : MonoBehaviour
 {
     private const string Livery = "_Livery", Colour = "_Basecolor", Gloss = "_Glossiness";
     private static readonly AccessTools.FieldRef<UnitPart, DamageMaterial> Damage = AccessTools.FieldRefAccess<UnitPart, DamageMaterial>("damageMaterial");
+
+    /// <summary>
+    /// Aircraft that list surfaces with a picture of their own. This can't be told from the pictures: a jet with a sheet for the
+    /// body and one for the wings, such as the KRB-67A, looks just the same, and its body has to wear the livery.
+    /// </summary>
+    private static readonly HashSet<string> listsTooMany = new HashSet<string> { "J20_NativeMinimum" };
 
     /// <summary>Kinds of aircraft whose lists are right, or that paint themselves.</summary>
     private static readonly HashSet<AircraftDefinition> right = new HashSet<AircraftDefinition>();
@@ -50,7 +56,7 @@ internal sealed class WholeSkin : MonoBehaviour
             .Concat(parts.SelectMany(part => part.GetComponentsInChildren<Renderer>(true))).Distinct().Except(listed)
             .Where(surface => Picture(surface, Livery) == sheet).ToArray();
         // Only one whose livery is its own basic picture was unwrapped for that. Any other may just wear another paint.
-        Renderer[] apart = listed.Where(surface => Picture(surface, Livery) is Texture own && own != null && own != sheet && own == Picture(surface, Colour)).ToArray();
+        Renderer[] apart = !listsTooMany.Contains(kind.jsonKey) ? new Renderer[0] : listed.Where(surface => Picture(surface, Livery) is Texture own && own != null && own != sheet && own == Picture(surface, Colour)).ToArray();
         if (forgotten.Length == 0 && apart.Length == 0)
         {
             right.Add(kind);

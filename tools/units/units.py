@@ -148,7 +148,7 @@ def armour(value):
 
 
 AIRCRAFT = {
-    "name": shown_name, "rename": flag, "code": text, "mod": text,
+    "name": shown_name, "rename": flag, "code": text, "mod": text, "map_from_model": flag,
     "kind": one_of({"submarine", "weapon", "hidden"}),
     "group": one_of(GROUPS), "ai": one_of(AI), "ai_jobs": some_of(AI_JOBS), "callsign": callsign, "earned": flag,
     "nation": one_of(NATIONS), "nation_guessed": flag, "arsenal": one_of(ARSENALS),
@@ -173,7 +173,7 @@ AIRCRAFT_NEEDS = {
 }
 
 
-SHIP = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "symbol": one_of(SYMBOLS),
+SHIP = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "symbol": one_of(SYMBOLS), "map_from_model": flag,
         "ai": one_of(SHIP_AI), "side": one_of(SIDES), "arsenal": one_of(ARSENALS), "hunts_submarines": flag,
         "price": changed, "armour": armour, "height": height, "why": text, "note": text}
 VEHICLE = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(VEHICLE_CLASSES), "symbol": one_of(SYMBOLS),

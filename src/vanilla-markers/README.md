@@ -23,6 +23,9 @@ A unit that already has one of the game's markers is left alone. The others get 
 | Building | By the type it shows, otherwise radar or building | None | A rectangle of its size |
 
 - Aircraft keep their outlines on the map because the game gives each of its own one too.
+- Some mods leave a unit the map picture of the one it was copied from: the Su-34 looked like a KR-67, and 27 ships like one
+  corvette. `map_from_model` in the unit's [record](../../units/README.md) has the plugin draw its picture from its own model
+  instead, seen from above. The maps then show that one.
 - Colours of the sides, the box around a target and every other sign on the HUD are not touched.
 - A unit without any picture stays without.
 - The HUD rules need no list of mods or units, so mods added later are covered.
@@ -65,7 +68,8 @@ need a restart. The symbols also need `Vanilla Markers` to be on.
 The plugin reads the game's pictures before any mod adds its units to the game's list. After the mods, and again when a scene
 loads, it writes them into the definitions of units with other pictures. It also looks at a unit when its marker is made, for
 definitions that a mod adds or changes later. The rules are in `MarkerRules.cs` and
-`MapSymbols.cs`, and `OutlineShape.cs` cleans the outlines.
+`MapSymbols.cs`, `OutlineShape.cs` cleans the outlines, and `ModelShape.cs` draws a model from above. The log's line
+"Same map picture" lists the aircraft and ships that still share one, such as variants of one airframe.
 The map takes its pictures from the same definitions, so the plugin remembers the game's one and puts it back on each map mark.
 
 ## Build and check

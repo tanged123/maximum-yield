@@ -151,6 +151,27 @@ internal static class Check
         var odd = Unit<AircraftDefinition>("Odd", plane, plane, broken);
         That(!Markers.Apply(odd) && odd.mapIcon == broken && !Markers.TryMap(odd, out _), "an outline that can't be read stays");
 
+        // Their keys are in the records as units that came with another one's picture.
+        Sprite fromModel = Picture("from the model");
+        MapPictures.OfModel = unit => unit.unitName == "No model" ? null : unit.unitName == "Bad model" ? throw new InvalidOperationException() : fromModel;
+        MapPictures.LengthOf = sprite => sprite == drawing ? 0.5f : 1f;
+        Func<string, AircraftDefinition> named = name => { var it = Unit<AircraftDefinition>(name, plane, plane, drawing); it.jsonKey = "Su34_Fullback"; it.mapIconSize = 2f; return it; };
+        var fullback = named("Su-34");
+        That(Markers.Apply(fullback) && fullback.mapIcon == fromModel && !Markers.TryMap(fullback, out _), "an aircraft with another one's outline gets one from its model, in lists and on the map");
+        That(fullback.mapIconSize == 1f, "drawn as long as the old one was");
+        That(!Markers.Apply(fullback) && fullback.mapIcon == fromModel, "and only once");
+        foreach (string name in new[] { "No model", "Bad model" })
+        {
+            var hollow = named(name);
+            That(Markers.Apply(hollow) && hollow.mapIcon == clean && Markers.TryMap(hollow, out shown) && shown == drawing, $"{name}: keeps the picture it had");
+        }
+        MapPictures.Add("frigate", tankSymbol);
+        var frigate = Unit<ShipDefinition>("Constellation", launcherMarker, launcherMarker, drawing);
+        frigate.jsonKey = "Constellation_FFG";
+        frigate.mapIconSize = 2f;
+        That(Markers.Apply(frigate) && frigate.mapIcon == tankSymbol && Markers.TryMap(frigate, out shown) && shown == fromModel && frigate.mapIconSize == 1f, "a ship shows its model on the map and its symbol in lists");
+        That(!Markers.Apply(frigate) && frigate.mapIconSize == 1f, "and only once");
+
         var radar = Unit<VehicleDefinition>("Radar", launcherMarker, launcherMarker, drawing);
         radar.code = "RDR";
         That(Markers.Apply(radar) && radar.mapIcon == square, "without its symbol a vehicle still gets the game's square");

@@ -23,6 +23,12 @@ internal static class Markers
     /// <summary>The picture that the first unit with one of our pictures had before.</summary>
     private static readonly Dictionary<Sprite, Sprite> before = new Dictionary<Sprite, Sprite>();
 
+    /// <summary>Units whose map picture has been drawn from their model, or couldn't be.</summary>
+    private static readonly HashSet<UnitDefinition> modelled = new HashSet<UnitDefinition>();
+
+    /// <summary>Takes a line for the log when a picture can't be drawn.</summary>
+    internal static Action<string> Warn = _ => { };
+
     internal static bool Ready => known.Count > 0;
 
     /// <summary>Call before mods add their units. What is known stays, so a mod's copy never takes the place of the original.</summary>
@@ -95,8 +101,10 @@ internal static class Markers
     private static bool Draw(UnitDefinition unit, UnitKind kind)
     {
         if (!MapPictures.Ready) return false;
+        bool redrawn = UnitTables.MapFromModel.Contains(unit.jsonKey ?? "") && modelled.Add(unit) && DrawModel(unit);
         if (kind == UnitKind.Aircraft)
         {
+            if (redrawn) return true; // drawn in the lists' form already
             if (unit.mapIcon == null) return false;
             Sprite outline = MapPictures.OutlineOf(unit.mapIcon);
             if (outline == unit.mapIcon) return false;
@@ -113,6 +121,34 @@ internal static class Markers
         unit.mapIcon = symbol;
         return true;
     }
+
+    /// <summary>Gives a unit that carries another one's map picture its own, drawn as long as the old one was.</summary>
+    private static bool DrawModel(UnitDefinition unit)
+    {
+        try
+        {
+            Sprite drawn = MapPictures.Model(unit);
+            if (drawn != null)
+            {
+                if (unit.mapIcon != null) unit.mapIconSize *= MapPictures.LengthOf(unit.mapIcon) / MapPictures.LengthOf(drawn);
+                unit.mapIcon = drawn;
+                return true;
+            }
+            Warn($"{unit.unitName} keeps another unit's map picture: its model has nothing to draw.");
+        }
+        catch (Exception e) { Warn($"{unit.unitName} keeps another unit's map picture: {e}"); }
+        return false;
+    }
+
+    /// <summary>
+    /// The aircraft and ships that show the same map picture, for the log. Variants of one airframe belong there; a new
+    /// mod that isn't one needs map_from_model in its record.
+    /// </summary>
+    internal static List<string> Alike(Encyclopedia book) =>
+        Units(book).Where(unit => unit is AircraftDefinition || unit is ShipDefinition)
+            .GroupBy(unit => TryMap(unit, out Sprite picture) ? picture : unit.mapIcon)
+            .Where(group => group.Key is not null && group.Count() > 1)
+            .Select(group => string.Join(" = ", group.Select(unit => unit.unitName))).ToList();
 
     private static void Remember(UnitDefinition unit, Sprite ours)
     {

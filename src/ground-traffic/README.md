@@ -34,6 +34,9 @@ AI commander on each side, four of them get in each other's way:
   still lift off from pads.
 - **Long runways for the A-10E.** Its mod promises a take-off run of 450 m. Loaded, with the game's pilot, it needs about
   1,450 m, so it ran off the end of short strips and lost its wheels there. The AI launches it only where a runway is that long.
+- **New taxiways.** When a mod joins a new hangar to an airfield's taxiways during a match, the game rebuilds all their
+  junctions. Aircraft that were taxiing there kept a way along the old ones, on which the game's pathfinder fails, and rolled
+  on without steering. An F-4E was lost like that. Now they get a new way at once.
 - **A way out.** If aircraft still block each other, one of them pushes through after five seconds. If that doesn't help,
   one leaves the way an aircraft leaves that has reached its stand: the pilot gets out and it goes back into stock. That is
   one that has landed, if there is one, after 12 seconds, and otherwise after 45. Behind a parked aircraft, such as a
@@ -70,7 +73,8 @@ In `BepInEx/config/tanged123.groundtraffic.cfg`. They apply at once.
 
 `BepInEx/LogOutput.log` has a line when an aircraft goes round because the runway is in use (`goes around`), when one is
 put away (`blocked each other`), when one is damaged on the ground (`damaged while taxiing`, `damaged while taking off`)
-and when one doesn't move although it may (`can't get going`). `may raise its nose by` gives the limit of a type that
+and when one doesn't move although it may (`can't get going`). `has a new way` means that the
+taxiways changed under it. `may raise its nose by` gives the limit of a type that
 has one. The lines about damage name the part that touched and, during take-off, how the aircraft lay. For
 the types whose nose is limited, `seconds before` follows with the last four seconds: speed, nose, height, controls and how
 far each wheel is pressed in, or `broken`. `is in the air after` says that one made it.
@@ -84,7 +88,7 @@ bool room = GroundTraffic.Plugin.HasRoom(airbase, aircraftDefinition);
 ```
 
 It is cheap, and covers ships as well, where two may be on their way at once. It is always true for aircraft that don't taxi, and false for a plane
-where there is no runway.
+where there is no runway. With `null` for the aircraft it only tells whether the line has room, whatever the type.
 
 A mod with ground control of its own can ask `Directs(airbase)`, and leave the airfields alone where that is true. And
 `WasPutAway(aircraft)` tells whether an aircraft that gives up on the ground was only in the way.
@@ -95,7 +99,7 @@ A mod with ground control of its own can ask `Directs(airbase)`, and leave the a
 | --- | --- |
 | `Controller.cs`, `Movers.cs`, `Room.cs` | The rules. They know nothing of the game, so they can be tried without it. |
 | `Tower.cs` | One per airfield. Tells the rules what each aircraft does five times a second, and passes on what they decide. |
-| `TaxiRoute.cs` | Reads the way ahead from the game's own pathfinder |
+| `TaxiRoute.cs` | Reads the way ahead from the game's own pathfinder, and renews it when the taxiways were rebuilt |
 | `HangarExit.cs` | Keeps aircraft from colliding with the hangar they leave |
 | `TakeoffPitch.cs` | Keeps the tail off the runway during take-off |
 | `TakeoffRecorder.cs` | Remembers the last seconds of such a take-off for the log |

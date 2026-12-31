@@ -28,7 +28,7 @@ public sealed class Plugin : BaseUnityPlugin
             "Subscribes your Steam account to the liveries listed in workshop.txt, about 480 MB. Each one only once: unsubscribe from any and it stays away. Steam's own page lists them under Subscribed Items.").Value;
         AiLiveries.On = Config.Bind("AI aircraft", "Military liveries that suit the map", true, "The computer's aircraft wear camouflage or grey that fits the land around their base, and no show paints. Off: any of the aircraft's own liveries, as in the game.").Value;
         ConfigEntry<bool> check = Config.Bind("Test", "Check every livery", false,
-            "For working on this pack. The next time the encyclopedia opens, it goes through every aircraft in every livery by itself, which takes about ten minutes, and saves pictures to BepInEx/LiveryCheck. Switches itself off afterwards.");
+            "For working on this pack. The next time the encyclopedia opens, it goes through every aircraft in every livery by itself, which takes about ten minutes, and saves pictures to BepInEx/LiveryCheck. Leaving the encyclopedia stops it. Switches itself off when it begins.");
         if (check.Value) LiveryCheck.Watch(gameObject, () => check.Value = false);
         if (copy) StartCoroutine(Install());
         try { new Harmony(Guid).PatchAll(typeof(Plugin).Assembly); }

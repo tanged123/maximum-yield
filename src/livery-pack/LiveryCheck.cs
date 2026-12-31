@@ -29,27 +29,35 @@ internal sealed class LiveryCheck : MonoBehaviour
     private static readonly AccessTools.FieldRef<EncyclopediaBrowser, List<UnitDefinition>> List = AccessTools.FieldRefAccess<EncyclopediaBrowser, List<UnitDefinition>>("browseList");
 
     private readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
-    private Action finished;
+    private Action started;
+    private string words;
     private EncyclopediaBrowser browser;
     private Camera eye;
     private RenderTexture film;
     private Texture2D sheet;
     private string folder;
 
-    internal static void Watch(GameObject host, Action finished) => host.AddComponent<LiveryCheck>().finished = finished;
+    internal static void Watch(GameObject host, Action started) => host.AddComponent<LiveryCheck>().started = started;
 
     private IEnumerator Start()
     {
-        while (true)
-        {
-            while (SceneSingleton<EncyclopediaBrowser>.i == null || SceneSingleton<EncyclopediaBrowser>.i.GetSpawnedUnit() == null) yield return new WaitForSecondsRealtime(1f);
-            browser = SceneSingleton<EncyclopediaBrowser>.i;
-            yield return All();
-            if (browser != null) break;
-            Plugin.Log.LogWarning("Livery check: the encyclopedia was closed before the end. It starts again the next time.");
-        }
-        finished();
+        while (SceneSingleton<EncyclopediaBrowser>.i == null || SceneSingleton<EncyclopediaBrowser>.i.GetSpawnedUnit() == null) yield return new WaitForSecondsRealtime(1f);
+        browser = SceneSingleton<EncyclopediaBrowser>.i;
+        // Off before it begins: whatever happens now, it never starts by itself again.
+        started();
+        yield return All();
+        // The last words stay until the encyclopedia is left.
+        while (browser != null) yield return new WaitForSecondsRealtime(1f);
         Destroy(this);
+    }
+
+    /// <summary>Whoever watches has to know that this is meant to happen, how to stop it and when it is over.</summary>
+    private void OnGUI()
+    {
+        if (browser == null || words == null) return;
+        var style = new GUIStyle(GUI.skin.box) { fontSize = Mathf.Max(14, Screen.height / 50), alignment = TextAnchor.MiddleCenter, wordWrap = true };
+        float wide = Screen.width * 0.4f, high = style.fontSize * 3.2f;
+        GUI.Box(new Rect((Screen.width - wide) / 2f, Screen.height * 0.02f, wide, high), words, style);
     }
 
     private IEnumerator All()
@@ -68,23 +76,36 @@ internal sealed class LiveryCheck : MonoBehaviour
         eye.targetTexture = film;
         sheet = new Texture2D(Width * 2, Height * 2, TextureFormat.RGB24, false);
         string list = Path.Combine(folder, "liveries.txt"), still = Path.Combine(folder, "unchanged.txt");
-        File.WriteAllText(list, "aircraft\tname\tnumber\tlivery\tkind\tfile\n");
-        File.WriteAllText(still, "aircraft\tshare\tsurface\tmaterials\n");
+        if (!File.Exists(list)) File.WriteAllText(list, "aircraft\tname\tnumber\tlivery\tkind\tfile\n");
+        if (!File.Exists(still)) File.WriteAllText(still, "aircraft\tshare\tsurface\tmaterials\n");
+        // An aircraft gets into the list once all its pictures are taken, so a run that was stopped goes on where it was.
+        var done = new HashSet<string>(File.ReadAllLines(list).Skip(1).Select(line => line.Split('\t')[0]));
 
         browser.SelectAircraft();
         int count = List(browser).Count;
-        Plugin.Log.LogInfo($"Livery check: {count} aircraft. Please leave the encyclopedia open until it says that it is done.");
+        Plugin.Log.LogInfo($"Livery check: {count} aircraft, {done.Count} of them done before. It stops when the encyclopedia is left.");
         for (int i = 0; i < count && browser != null; i++)
         {
-            yield return new WaitForSecondsRealtime(Settle);
+            words = $"Checking every livery: aircraft {i + 1} of {count}. Leave the encyclopedia to stop, the pictures so far are kept.";
+            yield return null;
             if (browser == null) break;
-            if (browser.GetSpawnedUnit() is Aircraft aircraft && aircraft != null) yield return One(aircraft, list, still);
+            if (browser.GetSpawnedUnit() is Aircraft aircraft && aircraft != null && !done.Contains(aircraft.definition.jsonKey))
+            {
+                yield return new WaitForSecondsRealtime(Settle);
+                if (aircraft != null) yield return One(aircraft, list, still);
+            }
             if (browser != null && i + 1 < count) browser.NextUnit(false);
         }
         if (eye != null) Destroy(eye.gameObject);
         Destroy(film);
         Destroy(sheet);
-        if (browser != null) Plugin.Log.LogInfo("Livery check: done. The pictures are in " + folder);
+        if (browser == null)
+        {
+            Plugin.Log.LogInfo("Livery check: stopped, because the encyclopedia was left. Its pictures are kept in " + folder);
+            yield break;
+        }
+        words = "Every livery is checked. You can leave the encyclopedia now.";
+        Plugin.Log.LogInfo("Livery check: done. The pictures are in " + folder);
     }
 
     private IEnumerator One(Aircraft aircraft, string list, string still)
@@ -94,6 +115,7 @@ internal sealed class LiveryCheck : MonoBehaviour
         Try(kind, () => LoadoutSelector.GetLiveryOptions(options, kind, null, true));
         var first = new Dictionary<Renderer, string>();
         var changed = new HashSet<Renderer>();
+        var lines = new StringBuilder();
         for (int n = 0; n < options.Count; n++)
         {
             Try(kind, () => aircraft.SetLiveryKey(options[n].key, true));
@@ -115,10 +137,11 @@ internal sealed class LiveryCheck : MonoBehaviour
                 }
                 Photograph(aircraft.transform, shown);
                 File.WriteAllBytes(Path.Combine(folder, file), sheet.EncodeToJPG(88));
-                File.AppendAllText(list, $"{kind.jsonKey}\t{kind.unitName}\t{n}\t{options[n].label}\t{options[n].key.Type} {options[n].key.AppDataName}\t{file}\n");
+                lines.Append($"{kind.jsonKey}\t{kind.unitName}\t{n}\t{options[n].label}\t{options[n].key.Type} {options[n].key.AppDataName}\t{file}\n");
             });
         }
         if (options.Count > 1) Try(kind, () => Unchanged(kind, first, changed, still));
+        Try(kind, () => File.AppendAllText(list, lines.ToString()));
     }
 
     /// <summary>Everything that is drawn now, without glass, whose colour a livery doesn't touch.</summary>

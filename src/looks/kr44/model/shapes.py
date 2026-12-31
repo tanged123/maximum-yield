@@ -2,6 +2,8 @@
 
 import re, pickle, sys
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from smooth import smooth, weld
 
 SKIN = lambda x: x['mats'][0][:4] in ('1001', '1002', '1003', '1004', '1005')
@@ -221,6 +223,36 @@ def shade(xs, crease=38):
     return out
 
 
+def one_probe(xs):
+    """The mod has two rods on the tip of the nose, a level one and a longer one that hangs down beside it. The longer one stays, in line
+    with the nose."""
+    cap = next(x for x in xs if x['path'] == 'Probe/Dielectric cap')
+    points = cap['v'] + cap['m'][:3, 3]
+    middle = lambda p, z: (lambda ring: (ring.min(0) + ring.max(0)) / 2)(p[np.abs(p[:, 2] - z) < 0.01])
+    back, tip = [middle(points, z) for z in sorted(set(points[:, 2].round(2)))[-2:]]
+    out = []
+    for x in xs:
+        if x['path'] == 'Probe/Titanium':
+            w = x['v'] + x['m'][:3, 3]
+            t = x['tris'][0]
+            rods = w[:, 2] > 3  # the rest of the part is further back
+            end = w[:, 2].max()
+            count, piece = connected_components(coo_matrix((np.ones(2 * len(t)), (t[:, :2].T.ravel(), t[:, 1:].T.ravel())), (len(w), len(w))))
+            reach = np.full(count, -np.inf)
+            np.maximum.at(reach, piece, w[:, 2])
+            long = np.nonzero(rods & (reach[piece] > end - 0.01))[0]
+            a, b = [middle(w[long], z) for z in (w[long, 2].min(), end)]
+            z = w[long, 2:]
+            along = lambda p, q: p + (q - p) * (z - p[2]) / (q[2] - p[2])
+            w[long] += along(back, tip) - along(a, b)
+            left = np.union1d(np.nonzero(~rods)[0], long)
+            new = np.full(len(w), -1)
+            new[left] = np.arange(len(left))
+            x = dict(x, v=(w - x['m'][:3, 3])[left].astype(x['v'].dtype), n=x['n'][left], uv=x['uv'][left], tris=[new[t[np.isin(t, left).all(1)]]])
+        out.append(x)
+    return out
+
+
 def build(xs):
     out = [x for x in xs if not SKIN(x)]
     ys = smooth(
@@ -243,7 +275,7 @@ def build(xs):
             fr.append(y)
             continue
         fr.append(bend(y, y['path'].startswith('Cannon')))
-    return fr
+    return one_probe(fr)
 
 
 if __name__ == '__main__':

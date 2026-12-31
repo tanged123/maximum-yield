@@ -4,6 +4,8 @@ A slimmer nose, a rounder hull and sharper paint for the KR-44 Revenant. The mod
 
 - **Nose**: about as wide as it is tall. In the mod it is 1.7 times as wide. It is also a little longer, and the shoulders beside
   the canopy slope into it. The canopy, the cockpit and everything in it stay where they are.
+- **Nose probe**: one, in line with the nose. The mod's model has two from the same point, a level one and a longer one that points
+  down a little, which looks like two antennas.
 - **Hull, wings and tails**: twice the triangles on the round parts, and one even shading across all of them. Thin parts keep their
   straight edges.
 - **Gun**: its open pit is closed, and only the fairing with the barrel shows. The muzzle moves inwards with it, by 16 cm.

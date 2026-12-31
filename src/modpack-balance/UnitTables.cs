@@ -595,7 +595,7 @@ namespace ModpackBalance
         {
             ["ka50_blackshark"] = "S-8KOM, S-8OFP2, S-8OM, S-8TsM, S-13B, S-13T, S-13DF, Vikhr, Kh-25ML, 9M39, FAB-250 M62, FAB-250 N1, FAB-500 N3, PTAB, AO",
             ["Su25_Frogfoot"] = "R-60M, R-73, Kh-25ML, Kh-29T, Kh-58UShK, KAB-500L, KAB-500Kr",
-            ["JF17_Thunder"] = "PL-5EII, PL-10, PL-12A, LS-6 250, LS-6 500, GB250, GB500, LD-10, CM-102",
+            ["JF17_Thunder"] = "PL-5EII, PL-10, PL-12A, PL-15E, LS-6 250, LS-6 500, GB250, GB500, LD-10, CM-102",
             ["MiG21K"] = "R-60M, R-73, PL-2, Kh-25ML, KAB-500Kr",
             ["F4E_Phantom"] = "AIM-7M, AIM-9B, AIM-9M, AGM-12C Bullpup, AGM-62A Walleye II, AGM-88C HARM, GBU-12 Paveway II, BLU-27/B Napalm, AN/ASQ-153 Pave Spike",
             ["mig29_Fulcrum"] = "R-27R, R-27T, R-60M, R-73, Kh-25ML, Kh-29T, KAB-500Kr",
@@ -603,7 +603,7 @@ namespace ModpackBalance
             ["F15C_Eagle"] = "AIM-9X, AIM-120C-5, AIM-120D, AIM-160X SACM, GBU-12 Paveway II",
             ["F15E_StrikeEagle"] = "AIM-9X, AIM-120C-5, AIM-120D, AIM-160X SACM, GBU-12 Paveway II, GBU-24 Paveway III, GBU-31V2/B, GBU-38/B, GBU-39 SDB, GBU-53/B SDB II, GBU-54B LJDAM, GBU-64 JDAM-ER, AGM-84H SLAM-ER, AGM-88G AARGM-ER, AGM-130A-12, AGM-154 JSOW, AGM-158 JASSM",
             ["F15EX_MTD"] = "AIM-9X, AIM-120C-5, AIM-120D, AIM-174B, GBU-12 Paveway II, GBU-24 Paveway III, GBU-39 SDB, GBU-53/B SDB II, GBU-54B LJDAM, GBU-64 JDAM-ER, AGM-84H SLAM-ER, AGM-88G AARGM-ER, AGM-130A-12, AGM-154 JSOW, AGM-158 JASSM",
-            ["RafaleM_AC8"] = "MICA-EM, AASM 250 HAMMER, AS-30L, GBU-12 Paveway II, GBU-24 Paveway III, Stratus RS",
+            ["RafaleM_AC8"] = "MICA-EM, IRIS-T, AASM 250 HAMMER, AS-30L, GBU-12 Paveway II, GBU-24 Paveway III, Stratus RS",
             ["Su33_FlankerD"] = "R-27R, R-27ER, R-27ET, R-60M, R-73, R-77-1, Kh-25ML, Kh-29T, Kh-31P, KAB-500Kr, P-270 Moskit",
             ["Su35S"] = "R-74M2, R-77-1, R-27ER, R-27ET, Kh-31PD, Kh-31AD, Kh-38MT, Kh-58UShK, Kh-59M, Kh-59MK, Kh-59MK2, Kh-69, Kh-69 Cluster, Grom-1, Grom-2, KAB-250LG, KAB-500Kr-M, KAB-500LG, UPAB-1500B",
             ["MiG31B"] = "R-60M, R-73, R-77-1, Kh-29T, Kh-31P, Kh-58UShK, KAB-500L, KAB-500Kr, KAB-1500L",
@@ -826,6 +826,7 @@ namespace ModpackBalance
             "Su25_Frogfoot",
             "MiG21K",
             "F16XL",
+            "AC7_YF23_BlackWidowII",
             "ASFX_ShindenII",
         };
 

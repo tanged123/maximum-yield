@@ -114,9 +114,10 @@ namespace ModpackBalance
 
             if (limited || chosen != null)
             {
+                var offered = new HashSet<string>(options.Where(mount => mount.info != null).SelectMany(Names), StringComparer.OrdinalIgnoreCase);
                 foreach (WeaponMount mount in options)
                 {
-                    string reason = Objection(mount, key, limited ? rule : (LoadoutRule?)null, chosen, own.Contains(mount));
+                    string reason = Objection(mount, key, limited ? rule : (LoadoutRule?)null, chosen, own.Contains(mount), offered);
                     if (reason != null) verdict.Hidden[mount] = reason;
                 }
                 // An empty station helps nobody, so one that would lose everything only loses its super weapons.
@@ -256,7 +257,7 @@ namespace ModpackBalance
         }
 
         /// <summary>Why this aircraft should not offer the weapon, or null if it may.</summary>
-        private string Objection(WeaponMount mount, string aircraft, LoadoutRule? limits, HashSet<string> chosen, bool own)
+        private string Objection(WeaponMount mount, string aircraft, LoadoutRule? limits, HashSet<string> chosen, bool own, HashSet<string> offered = null)
         {
             WeaponInfo info = mount.info;
             if (info == null) return null;
@@ -264,7 +265,12 @@ namespace ModpackBalance
             if (names.Any(settings.AlwaysAllow.Contains)) return null;
 
             Tier tier = limits?.Tier ?? Tier.Elite;
-            if (settings.HideDuplicates && !own && names.Append(mount.jsonKey ?? "").Any(Arsenal.SameAs.ContainsKey)) return Duplicate;
+            string copy = names.Append(mount.jsonKey ?? "").FirstOrDefault(Arsenal.SameAs.ContainsKey);
+            if (settings.HideDuplicates && !own && copy != null)
+            {
+                if (offered == null || !Arsenal.StandIns.Contains(copy) || offered.Contains(Arsenal.SameAs[copy])) return Duplicate;
+                names = names.Append(Arsenal.SameAs[copy]).ToArray(); // it stands in, so the original's rules count
+            }
             if (settings.LimitByTier && !own && names.Any(name => Arsenal.OnlyOn.TryGetValue(name, out HashSet<string> carriers) && !carriers.Contains(aircraft))) return names.Any(Arsenal.HighEnd.Contains) ? "only where a single one fits" : "only for submarine and ship hunters";
             if (settings.LimitByTier && tier != Tier.Ace && IsMadeForAnother(names, aircraft)) return "made for another aircraft";
             if (settings.LimitByTier && UnitTables.NoNuclear.Contains(aircraft) && IsNuclear(info)) return Nuclear;

@@ -191,6 +191,12 @@ namespace ModpackBalance
         };
 
         /// <summary>
+        /// The copies in <see cref="SameAs"/> that may stay where a station doesn't offer the original, which often has no rack for
+        /// a small bay or a rail. The other copies differ too much from their original.
+        /// </summary>
+        internal static readonly HashSet<string> StandIns = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "AIM-9M Sidewinder", "AIM-9X Sidewinder", "AIM-2000 IRIS-T" };
+
+        /// <summary>
         /// The answers to StarFront's rockets and satellites. They cost more than a super weapon but threaten nothing else, so
         /// every aircraft from Elite up may carry them.
         /// </summary>

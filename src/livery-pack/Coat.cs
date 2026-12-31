@@ -487,8 +487,15 @@ internal static class Hooks
     [HarmonyPrefix]
     private static void BeforeLoad(AircraftDefinition aircraft) => Coating.Tag(aircraft);
 
+    [HarmonyPatch(typeof(LiveryBehaviour), "SetLivery"), HarmonyPrefix]
+    private static void BeforePaint(Aircraft ___aircraft) => Try(() => WholeSkin.Before(___aircraft));
+
     [HarmonyPatch(typeof(LiveryBehaviour), "SetLivery"), HarmonyPostfix]
-    private static void AfterPaint(Aircraft ___aircraft, LiveryData livery) => Try(() => Coat.Wear(___aircraft, livery));
+    private static void AfterPaint(Aircraft ___aircraft, LiveryData livery) => Try(() =>
+    {
+        WholeSkin.After(___aircraft, livery);
+        Coat.Wear(___aircraft, livery);
+    });
 
     [HarmonyPatch(typeof(Aircraft), nameof(Aircraft.SetLiveryKey)), HarmonyPostfix]
     private static void AfterChoice(Aircraft __instance) => Try(() => Coat.Chosen(__instance));

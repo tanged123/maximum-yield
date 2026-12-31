@@ -16,8 +16,15 @@ internal sealed class Coat : MonoBehaviour
 {
     private const string Mark = "Livery Pack ";
 
-    /// <summary>Some mods react to a new livery a moment later and would paint over ours.</summary>
-    private const float Watch = 2f, Interval = 0.1f;
+    /// <summary>Seconds between two looks at the aircraft.</summary>
+    private const float Interval = 0.1f;
+
+    /// <summary>
+    /// Counted in looks and not in seconds, because an aircraft often arrives while the game stands still for a moment.
+    /// Some mods react to a new livery a little later and would paint over ours, or build the aircraft in steps (Watch). The KR-44
+    /// has nothing of its own yet when the game puts the livery on (Patience).
+    /// </summary>
+    private const int Watch = 20, Patience = 600;
 
     /// <summary>Aircraft whose livery is on its way.</summary>
     private static readonly HashSet<Aircraft> loading = new HashSet<Aircraft>();
@@ -30,7 +37,10 @@ internal sealed class Coat : MonoBehaviour
     private Coating coating;
     private LiveryData livery;
     private string wanted;
-    private float next, watchUntil;
+    private float next;
+    private int looks;
+    /// <summary>False while the aircraft wears one of its mod's own liveries.</summary>
+    private bool on;
 
     internal static void Wear(Aircraft aircraft, LiveryData livery)
     {
@@ -52,7 +62,7 @@ internal sealed class Coat : MonoBehaviour
         coat.TakeOff();
         coat.livery = livery;
         coat.wanted = name;
-        coat.PutOn();
+        coat.Begin();
     }
 
     /// <summary>A mod's own livery doesn't always pass through the game's loader, and the game doesn't load the same one twice.</summary>
@@ -67,7 +77,7 @@ internal sealed class Coat : MonoBehaviour
             return;
         }
         if (name == null) coat.TakeOff();
-        else if (name == coat.wanted && coat.worn.Count == 0 && coat.livery != null) coat.PutOn();
+        else if (name == coat.wanted && !coat.on && coat.livery != null) coat.Begin();
     }
 
     /// <summary>The game makes everything on the pylons anew when the loadout changes, such as the E-9's radome, and that needs paint too.</summary>
@@ -101,39 +111,70 @@ internal sealed class Coat : MonoBehaviour
     private static string Own(LiveryKey key) =>
         key.Type == LiveryKey.KeyType.AppData && key.AppDataName != null && key.AppDataName.StartsWith("MY_", StringComparison.Ordinal) ? key.AppDataName : null;
 
+    private void Begin()
+    {
+        on = true;
+        looks = Patience;
+        PutOn();
+    }
+
     /// <summary>Paints every surface that doesn't wear the livery yet.</summary>
     private void PutOn()
     {
         worn.RemoveAll(w => w.Surface == null);
+        int before = worn.Count;
         var done = new HashSet<Renderer>(worn.Select(w => w.Surface));
-        IEnumerable<Renderer> surfaces = GetComponentsInChildren<Renderer>(true)
-            .Concat(aircraft.partLookup.Where(part => part != null).SelectMany(part => part.GetComponentsInChildren<Renderer>(true))).Distinct();
-        foreach (Renderer surface in surfaces)
+        foreach (Renderer surface in Surfaces())
         {
-            Material before = surface.sharedMaterial;
-            if (before == null || done.Contains(surface)) continue;
-            if (!copies.TryGetValue(before, out Material ours))
-            {
-                ours = coating.Paint(before, livery, made);
-                if (ours != null)
-                {
-                    ours.name = Mark + before.name;
-                    made.Add(ours);
-                }
-                copies.Add(before, ours);
-            }
+            Material theirs = surface.sharedMaterial;
+            if (theirs == null || done.Contains(surface)) continue;
+            Material ours = Ours(theirs);
             if (ours == null) continue;
             surface.sharedMaterial = ours;
-            worn.Add((surface, before, ours));
+            worn.Add((surface, theirs, ours));
         }
         coating.Refresh(worn.Select(w => w.Surface), livery);
         coating.Mark(worn.Select(w => w.Surface), wanted, made);
-        watchUntil = Time.unscaledTime + Watch;
+        if (worn.Count == before) return;
+        looks = Watch;
         Plugin.Log.LogInfo($"{wanted} on {worn.Count} surfaces of the {aircraft.definition.unitName}.");
+    }
+
+    /// <summary>Of the aircraft and of its parts, which the game takes out of it when they are close to the camera.</summary>
+    private IEnumerable<Renderer> Surfaces() => GetComponentsInChildren<Renderer>(true)
+        .Concat(aircraft.partLookup.Where(part => part != null).SelectMany(part => part.GetComponentsInChildren<Renderer>(true))).Distinct();
+
+    private Material Ours(Material theirs)
+    {
+        if (copies.TryGetValue(theirs, out Material ours)) return ours;
+        ours = coating.Paint(theirs, livery, made);
+        if (ours != null)
+        {
+            ours.name = Mark + theirs.name;
+            made.Add(ours);
+        }
+        copies.Add(theirs, ours);
+        return ours;
+    }
+
+    /// <summary>Puts ours back where the mod painted since. What it painted is what it expects to find when ours comes off.</summary>
+    private void Repaint()
+    {
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Renderer surface = worn[i].Surface;
+            Material theirs = surface == null ? null : surface.sharedMaterial;
+            if (theirs == null || IsOurs(theirs)) continue;
+            Material ours = Ours(theirs);
+            if (ours == null) continue;
+            surface.sharedMaterial = ours;
+            worn[i] = (surface, theirs, ours);
+        }
     }
 
     private void TakeOff()
     {
+        on = false;
         foreach ((Renderer surface, Material before, Material _) in worn)
         {
             if (surface == null || !IsOurs(surface.sharedMaterial)) continue;
@@ -151,15 +192,18 @@ internal sealed class Coat : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (worn.Count == 0 || Time.unscaledTime < next) return;
+        if (!on || Time.unscaledTime < next) return;
         next = Time.unscaledTime + Interval;
-        if (Time.unscaledTime < watchUntil)
+        // The KR-44 builds itself anew when its cockpit goes.
+        if (looks == 0 && worn.Exists(w => w.Surface == null)) looks = Watch;
+        if (looks > 0)
         {
-            foreach ((Renderer surface, Material _, Material ours) in worn)
-                if (surface != null && !IsOurs(surface.sharedMaterial)) surface.sharedMaterial = ours;
-            coating.Mark(worn.Select(w => w.Surface), wanted, made);
+            looks--;
+            Repaint();
+            PutOn();
+            if (looks == 0 && worn.Count == 0) Plugin.Log.LogWarning($"{wanted} found nothing to paint on the {aircraft.definition.unitName}.");
         }
-        coating.Refresh(worn.Select(w => w.Surface), livery);
+        else coating.Refresh(worn.Select(w => w.Surface), livery);
     }
 
     private void OnDestroy()

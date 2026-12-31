@@ -1212,7 +1212,7 @@ takeoff = 1200
 [JP_KRB67_A]
 name = "KRB-67A Ifrit"
 rename = true
-group = "Fighters"
+group = "Bombers"
 mod = "japensou-ifrit"
 map_from_model = true
 ai = "common"
@@ -1937,7 +1937,7 @@ drones = "Launches four Q-4D and takes them back aboard, with one reload for eac
 
 [jp_bg280_bomber]
 name = "BG-280 Bastion"
-group = "Superheavies"
+group = "Bombers"
 mod = "japensou-courier"
 ai = "rare"
 ai_jobs = ["bomber"]

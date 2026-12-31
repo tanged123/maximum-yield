@@ -32,7 +32,7 @@ SWEEP, MIDDLE = .443, -1.966
 # cockpit and crew, because the pilots and their view are the FS-20's, and the radar dish behind the closed nose.
 OWNERS = {
     'MarkNose1': ('cockpit', ''), 'MarkNose2': ('cockpit', ''), 'Sensor': ('nose', ''), 'Antenna1': ('nose', ''), 'Antenna2': ('nose', ''),
-    'Lining_{s}': ('$', ''), 'Fuselage_Center': ('$', ''), 'GunPod': ('$', ''), 'GunBarrels': ('$', ''), 'DorsalBay': ('$', ''),
+    'Lining_{s}': ('$', ''), 'Fuselage_Center': ('$', ''), 'GunPod': ('$', ''), 'GunBarrels': ('$', ''), 'DorsalBay': ('$', ''), 'Floor': ('$', ''),
     'Pylon_ST5': ('$', ''), 'Pylon_ST6': ('$', ''),
     'Canopy_Frame': ('cockpit', 'canopy'), 'Canopy': ('cockpit', 'canopy'), 'Fuselage_Cockpit': ('cockpit', ''), 'Cockpit_Ext': ('cockpit', ''),
     'LiftBay': ('liftFan', ''), 'LiftDoor_{s}': ('liftFan', 'liftdoor_{s}'), 'Nacelle_{s}': ('wingRoot_{s}', ''), 'Canard_{s}': ('wingRoot_{s}', 'canard_{s}'),

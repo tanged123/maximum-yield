@@ -243,6 +243,7 @@ good = [{ line = "\\] Ready" }]
 [[plugin]]
 name = "Livery Pack"
 good = [{ line = "own liveries (?:installed|are in place)" }]
+bad = ["MY_\\w+ found nothing to paint on", "A livery could not be (?:put on|loaded)"]
 
 [[plugin]]
 name = "Mk.1 Fixes"

@@ -121,6 +121,9 @@ public static class Engine
     /// <summary>How long a frame takes in the scenes.</summary>
     public const float Seconds = .1f;
     public static float Time_get_deltaTime() { return Seconds; }
+    /// <summary>A scene that needs a clock moves it on itself.</summary>
+    public static float Now;
+    public static float Time_get_unscaledTime() { return Now; }
 
     public static bool Busy { get { return running.Any(one => Works(one) && !Destroyed.Contains(one) && !Destroyed.Contains(Of(one).Object)); } }
 
@@ -290,6 +293,7 @@ public static class Engine
         Set(t, "linear", linear);
         Set(t, "mips", mips);
     }
+    public static void Texture2D__ctor(Texture2D t, int width, int height, TextureFormat format, int levels, bool linear) { Texture2D__ctor(t, width, height, format, levels > 1, linear); }
     public static int Texture_get_width(Texture t) { return Get<int>(t, "width"); }
     public static int Texture_get_height(Texture t) { return Get<int>(t, "height"); }
     public static void Texture2D_LoadRawTextureData(Texture2D t, byte[] data) { Set(t, "bytes", Hash(data)); }

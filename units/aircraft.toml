@@ -437,6 +437,7 @@ why = "It was as visible as a bomber and needed no rank. Only players fly it: it
 name = "SH-52 Angler"
 group = "Helicopters"
 mod = "undertow"
+map_from_model = true
 ai = "rare"
 ai_jobs = ["utility helicopter", "submarine hunter"]
 callsign = "Kingfisher"

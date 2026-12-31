@@ -320,6 +320,7 @@ rename = true
 mod = "eroge-naval"
 class = "Carrier"
 symbol = "carrier"
+map_from_model = true
 ai = "common"
 side = "Boscali"
 height = 10.1
@@ -712,6 +713,7 @@ class = "Submarine"
 arsenal = "both"
 price = { ours = 3000, author = 2200 }
 symbol = "submarine"
+map_from_model = true
 ai = "common"
 
 [UT_Murmur]
@@ -721,6 +723,7 @@ class = "Submarine"
 arsenal = "both"
 price = { ours = 900, author = 650 }
 symbol = "submarine"
+map_from_model = true
 ai = "common"
 
 [UT_Scylla]
@@ -730,6 +733,7 @@ class = "Submarine"
 arsenal = "both"
 price = { ours = 800, author = 500 }
 symbol = "submarine"
+map_from_model = true
 ai = "common"
 
 [UT_Warden]
@@ -739,4 +743,5 @@ class = "Submarine"
 arsenal = "both"
 price = { ours = 2400, author = 1800 }
 symbol = "submarine"
+map_from_model = true
 ai = "common"

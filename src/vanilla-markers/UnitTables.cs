@@ -63,6 +63,7 @@ namespace VanillaMarkers
         internal static readonly HashSet<string> MapFromModel = new HashSet<string>
         {
             "SAH24_WildVepr",
+            "UT_Angler",
             "JP_KRB67_A",
             "JP_KR67_X2",
             "Su34_Fullback",
@@ -72,6 +73,7 @@ namespace VanillaMarkers
             "AdmiralGorshkov_FFG",
             "Akizuki_DD",
             "Gravely_DD",
+            "R91CharlesDeGaulle_CVN",
             "Constellation_FFG",
             "Cyclone_PB",
             "Huaqing_BB",
@@ -102,6 +104,10 @@ namespace VanillaMarkers
             "cwnp_CG52",
             "cwnp_DDG993",
             "cwnp_CG47",
+            "UT_Maelstrom",
+            "UT_Murmur",
+            "UT_Scylla",
+            "UT_Warden",
         };
     }
 }

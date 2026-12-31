@@ -12,7 +12,7 @@ namespace VanillaMarkers;
 /// Gives modded units the game's own markers on the HUD and the map. The rules are in <see cref="MarkerRules"/>. The
 /// other mods' files stay as their authors made them. Also repairs their weapon screens, see <see cref="WeaponScreen"/>.
 /// </summary>
-[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.7.0")]
+[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.7.1")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static ManualLogSource log;

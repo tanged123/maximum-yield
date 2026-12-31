@@ -650,7 +650,7 @@ static class Check
 
         // The overspeed call: modded aircraft go by their own top speed, unless their gauge already warns later.
         Same("Overspeed, XF-72", OverspeedKmh("BS_Nightjar", 5250f, 2520f, 1900f), 5775);
-        Same("Overspeed, FR-88 in its burst", OverspeedKmh("MY_FR88_Peregrine", 2400f, 2016f, 1900f), 3960);
+        Same("Overspeed, FR-88 in its burst", OverspeedKmh("MY_FR88_Peregrine", 2400f, 2016f, 1900f), 3300);
         Same("Overspeed, slower than its gauge", OverspeedKmh("JP_KR67_B", 1500f, 1500f, 1900f), 1900);
         Same("Overspeed, Mk.1", OverspeedKmh("PWMK1", 1500f, 0f, 1900f), 3190);
         Same("Overspeed, faster engines than its mod lists", OverspeedKmh("X02S_StrikeWyvern", 1500f, 2800f, 1900f), 3080);
@@ -1044,6 +1044,17 @@ static class Check
         Encyclopedia.WeaponLookup[sidewinder] = Option("AIM-9X", rack: sidewinder);
         Same("Gaps, F-16XL", WeaponGaps.AddOptions(book), 1);
         Same("Gaps filled twice", WeaponGaps.AddOptions(book), 0);
+
+        // The Mk.1 gets the Sabre, and its RAM-45D makes way for it, but only where the Sabre is there.
+        const string ram = "pwmk1_RAM45D", sabre = "Aryx_Missile_AAM45_Single";
+        var outer = new HardpointSet { name = "STDM Mount", weaponOptions = new List<WeaponMount> { Option("RAM-45D", rack: ram) } };
+        AircraftDefinition wingman = Carrier("PWMK1", outer);
+        var judges = (Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null);
+        Same("Mk.1 without the Sabre", WeaponGaps.AddOptions(book) + " " + new Loadouts(judges).Judge(outer, wingman).Hidden.Count, "0 0");
+        Encyclopedia.WeaponLookup[sabre] = Option("AAM-45 Sabre", 5f, sabre);
+        Same("Mk.1's Sabre", WeaponGaps.AddOptions(book), 1);
+        Loadouts.Verdict stores = new Loadouts(judges).Judge(outer, wingman);
+        Same("Mk.1's RAM-45D gives way", string.Join(" ", stores.Twin.Select(pair => pair.Key.jsonKey + ">" + pair.Value.jsonKey)) + " " + stores.Hidden.Count, ram + ">" + sabre + " 1");
         Same("Gaps", string.Join("|", new[] { tip, belly, centre, wing }.Select(Keys)), seat + " " + sidewinder + "|tank|tank " + exocet + "|tank");
 
         // A jet that the weapon pack doesn't know: its bays follow a twin's, its pylons follow the game's racks.
@@ -1396,10 +1407,10 @@ static class Check
             Price = 500f, Stations = new[]
             {
                 Place("HGP Mount", 1, new int[0], Store("27mm Cannon", 540, 0f, 278f, LoadoutPlanner.Sort.Gun)), Place("RG Mount", 1, new int[0], Store("Cordium Railgun", 12, 6f, 1860f)),
-                Place("BML Mount", 1, new int[0], Store("BML-U Burst Missile Launcher", 4, 10f, 1280f)), Place("STDM Mount", 2, new int[0], Store("EUFB (250kt)", 1, 28f, 400f), Store("RAM-45D", 1, 0.2f, 400f))
+                Place("BML Mount", 1, new int[0], Store("BML-U Burst Missile Launcher", 4, 10f, 1280f)), Place("STDM Mount", 2, new int[0], Store("EUFB (250kt)", 1, 28f, 400f), Store("AAM-45 Sabre", 1, 5f, 400f))
             }
         };
-        Same("Mk.1 loadout", Planned(wingman, UnitTables.Wanted["PWMK1"]), "Multirole: 27mm Cannon x540, Cordium Railgun x12, BML-U Burst Missile Launcher x4, RAM-45D x1");
+        Same("Mk.1 loadout", Planned(wingman, UnitTables.Wanted["PWMK1"]), "Multirole: 27mm Cannon x540, Cordium Railgun x12, BML-U Burst Missile Launcher x4, AAM-45 Sabre x1");
 
         // A fuel tank or tail hook is a rack without any weapon.
         var empty = New<WeaponMount>();

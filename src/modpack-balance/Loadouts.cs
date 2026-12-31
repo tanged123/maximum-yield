@@ -137,6 +137,7 @@ namespace ModpackBalance
             if (settings.NuclearDrone && key == NuclearDrone.Key)
                 foreach (WeaponMount mount in options.Where(mount => NuclearDrone.Refuses(station, mount))) verdict.Hidden[mount] = "not for this drone";
 
+            if (settings.FillWeaponGaps) HideWeaker(verdict, options);
             if (settings.HideDuplicates) HideOldRacks(verdict, options);
             if (settings.BastionRacks && key == BastionRacks.Bastion) HideReplaced(verdict, options);
             if (settings.HideDuplicates && UnitTables.OwnRacks.TryGetValue(key, out string ownRacks)) HideOtherRacks(verdict, options, ownRacks);
@@ -165,6 +166,19 @@ namespace ModpackBalance
                     verdict.Hidden[mount] = "old rack";
                     verdict.Twin[mount] = kept;
                 }
+            }
+        }
+
+        /// <summary>A weak weapon of the aircraft's own mod, where a better one has taken its place.</summary>
+        private static void HideWeaker(Verdict verdict, WeaponMount[] options)
+        {
+            foreach (WeaponMount mount in options)
+            {
+                if (!WeaponGaps.Replaced.TryGetValue(mount.jsonKey ?? "", out string better)) continue;
+                WeaponMount kept = options.FirstOrDefault(option => option.jsonKey == better && !verdict.Hidden.ContainsKey(option));
+                if (kept == null) continue;
+                verdict.Hidden[mount] = "a better one is offered";
+                verdict.Twin[mount] = kept;
             }
         }
 

@@ -8,13 +8,13 @@ using UnityEngine;
 namespace SmoothFrames
 {
     /// <summary>
-    /// The game starts the sound of an open airbrake, and of a charging power supply, again in every frame in which it isn't
+    /// The game starts the sound of an open airbrake, of a charging power supply and of a rolling wheel again in every frame in which it isn't
     /// playing. When a mod has switched off the object that holds the sound, it never plays, so Unity writes "Can not play a
     /// disabled audio source" in every frame. Such a sound is now left alone; it couldn't be heard before either.
     /// </summary>
     internal static class SilentSounds
     {
-        private static readonly (Type Type, string Method)[] Starters = { (typeof(Airbrake), "Update"), (typeof(PowerSupply), "FixedUpdate") };
+        private static readonly (Type Type, string Method)[] Starters = { (typeof(Airbrake), "Update"), (typeof(PowerSupply), "FixedUpdate"), (typeof(LandingGear), "FixedUpdate") };
         private static readonly MethodInfo Play = AccessTools.Method(typeof(AudioSource), nameof(AudioSource.Play), Type.EmptyTypes);
         private static readonly HashSet<string> Reported = new HashSet<string>();
 

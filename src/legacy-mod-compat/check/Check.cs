@@ -125,6 +125,7 @@ internal static class Check
         AccessTools.PropertySetter(typeof(BepInEx.Paths), "BepInExConfigPath").Invoke(null, new object[] { Path.GetFullPath("bepinex.cfg") });
         Surfaces();
         WarningLights();
+        MissingPaint();
         Settings();
         ConfigEntry<bool> hide = CanopyGlass.Hide;
 
@@ -221,6 +222,29 @@ internal static class Check
     }
 
     private static T New<T>() => (T)FormatterServices.GetUninitializedObject(typeof(T));
+
+    /// <summary>A hit on a ship's part that shows its damage on a model the mod doesn't have.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void MissingPaint()
+    {
+        FieldInfo paint = AccessTools.Field(typeof(UnitPart), "damageMaterial");
+        Func<Renderer[], ShipPart> Part = renderers =>
+        {
+            ShipPart part = New<ShipPart>();
+            paint.SetValue(part, new DamageMaterial { renderers = renderers.ToList(), indices = new byte[1] });
+            AccessTools.Field(typeof(UnitPart), "damageEffects").SetValue(part, new List<DamageEffect>());
+            AccessTools.Field(typeof(ShipPart), "damageControlActive").SetValue(part, true);
+            part.hitPoints = 100;
+            return part;
+        };
+        Func<ShipPart, bool> Fails = part => { try { part.ApplyDamage(0, 1, 0, 0); return false; } catch (NullReferenceException) { return true; } };
+        ShipPart turret = Part(new Renderer[] { null, null });
+        That(Fails(turret), "the game fails at a hit on a turret whose models are missing");
+        That(PrefabRepairs.ForgetMissingPaint(turret) && !Fails(turret), "now it doesn't");
+        Renderer hull = Fakes.Pane();
+        ShipPart whole = Part(new[] { hull });
+        That(!PrefabRepairs.ForgetMissingPaint(whole) && ((DamageMaterial)paint.GetValue(whole)).renderers.Single() == hull, "a part with its models keeps them");
+    }
 
     /// <summary>Keeps the values that Unity would hold natively.</summary>
     private static class Fakes

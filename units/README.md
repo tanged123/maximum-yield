@@ -76,7 +76,7 @@ weapon drones. The Nekton boat counts as crewed. An aircraft that launches drone
 | `map_from_model` | `true` if its mod left it the map picture of another airframe. Vanilla Markers then draws one from its own model. |
 | `skin_names` | Other names that player-made skins for it go by |
 | `in_guide` | `false` to leave it out of the public guide |
-| `in_missions` | `false` if no mission may give it out, for example because its mod isn't installed yet |
+| `in_missions` | `false` if no mission may give it out, for example because its mod isn't installed yet. The test range has it in stock all the same. |
 
 Where it may fly from ([Airfield Limits](../src/airfield-limits/README.md)):
 

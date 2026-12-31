@@ -114,9 +114,9 @@ internal static class Check
 
         WeaponMount railgun = Mount(gun: true), burst = Mount(gun: false), bomb = Mount(gun: false), missile = Mount(gun: false);
         Weapons.Describe(railgun, burst, bomb, missile);
-        That(railgun.info.gun && railgun.info.massPerRound == 0f && burst.info.massPerRound == 0f, "neither gets spare rounds in the air");
+        That(railgun.info.gun && railgun.info.massPerRound > 0f && burst.info.massPerRound > 0f, "both get spare rounds: the game and Ace Combat Reloads skip what weighs nothing");
         That(burst.info.fireInterval == 0f, "the game fires the launcher as one weapon");
-        That(railgun.mountName == "Cordium Railgun (24 rounds)" && burst.mountName == "BML-U (4 x 32 missiles)", "names: " + railgun.mountName + ", " + burst.mountName);
+        That(railgun.mountName == "Cordium Railgun (12 rounds)" && burst.mountName == "BML-U (4 x 32 missiles)", "names: " + railgun.mountName + ", " + burst.mountName);
         That(new[] { railgun, burst, bomb, missile }.All(mount => mount.info.description.Length > 0), "all have a description");
         Weapons.Describe(null, null, null, null);
     }
@@ -136,11 +136,19 @@ internal static class Check
         That(Patches(AccessTools.DeclaredMethod(mod.GetType("PWMk1.Weapons.RailgunWeapon"), "ApplyMovingDamage"), "check") == 1, "the shots' way is patched");
         MethodInfo step = AccessTools.Method(typeof(Railgun), "BeforeStep");
         var shot = new HashSet<IDamageable>();
-        object[] move = { Vector3.zero, new Vector3(0f, 0f, 50f), shot };
-        That((bool)step.Invoke(null, move) && ((Vector3)move[1]).z == 50f, "a shot in the open flies on");
-        Railgun.Stop(shot);
-        That(!(bool)step.Invoke(null, move), "one that has hit the ground is over");
-        That((bool)step.Invoke(null, new object[] { Vector3.zero, Vector3.forward, new HashSet<IDamageable>() }), "the next one isn't");
+        var gun = (Weapon)New(mod.GetType("PWMk1.Weapons.RailgunWeapon"));
+        object[] move = { gun, new Vector3(0f, 100f, 0f), new Vector3(0f, 100f, 50f), shot };
+        That((bool)step.Invoke(null, move) && ((Vector3)move[2]).z == 50f, "a shot in the open flies on");
+        const float none = float.MaxValue;
+        That(Railgun.Meet(none, none, none).Equals((Railgun.Surface.None, 0f, false)), "nothing in the way, no burst");
+        That(Railgun.Meet(20f, none, none).Equals((Railgun.Surface.Ground, 20f, true)), "it bursts on the ground and ends there");
+        That(Railgun.Meet(30f, none, 20f).Equals((Railgun.Surface.Sea, 20f, true)), "it bursts on the sea, not on its floor");
+        That(Railgun.Meet(none, 10f, none).Equals((Railgun.Surface.Unit, 10f, false)), "it bursts on a ship and flies on");
+        That(Railgun.Meet(20f, 10f, none).Equals((Railgun.Surface.Unit, 10f, true)), "with ground right behind a vehicle it ends there");
+        That(Railgun.Meet(20f, 20f, none).Equals((Railgun.Surface.Unit, 20f, true)), "a building is hit as a unit");
+        That(Railgun.Meet(20f, 25f, none).Equals((Railgun.Surface.Ground, 20f, true)), "what stands behind the hill isn't");
+        That(Near(Railgun.ToSea(new Vector3(0f, 10f, 0f), new Vector3(0f, -10f, 0f), 0f), 10f) && Railgun.ToSea(Vector3.up, Vector3.up * 9f, 0f) == none, "the way to the sea is measured");
+        That(Railgun.Burst < 500f / 3f, "clearly less than a large bomb");
         That(Near(Railgun.End(Vector3.zero, new Vector3(0f, 0f, 50f), 10f).z, 13f), "it reaches just into what it hit");
         That(Near(Railgun.End(Vector3.zero, new Vector3(0f, 0f, 50f), 49f).z, 50f) && Railgun.End(Vector3.one, Vector3.one, 5f) == Vector3.one, "and never further than its step");
     }
@@ -255,7 +263,7 @@ internal static class Check
             if (part.Name.StartsWith("PWMk1_") && part.Name != "PWMk1_canopyGlass") That(pieces[0].Stuff == Model.Stuff.Skin, part.Name + ": the livery goes on its skin");
             That(pieces.Select(piece => piece.Stuff).Distinct().Count() == pieces.Count, part.Name + ": one piece for each material");
         }
-        foreach (string name in new[] { "relief", "gloss", "shade", "finish_colour", "finish_gloss" }.Concat(Model.Liveries.Values)) That(File.Exists(Path.Combine(folder, name + ".bin")), name + ".bin is there");
+        foreach (string name in new[] { "relief", "gloss", "shade", "finish_colour", "finish_gloss", "rail_colour", "rail_gloss", "rail_shade", "rail_relief" }.Concat(Model.Liveries.Values)) That(File.Exists(Path.Combine(folder, name + ".bin")), name + ".bin is there");
     }
 
     /// <summary>What the faces of a part enclose. Below zero when they look inwards.</summary>

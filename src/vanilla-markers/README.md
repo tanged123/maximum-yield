@@ -27,7 +27,7 @@ A unit that already has one of the game's markers is left alone. The others get 
   corvette. `map_from_model` in the unit's [record](../../units/README.md) has the plugin draw its picture from its own model
   instead, seen from above. The maps then show that one.
 - Colours of the sides, the box around a target and every other sign on the HUD are not touched.
-- A unit without any picture stays without.
+- A missile without a picture gets them too, because the map draws it as a plain square. Any other unit without one stays without.
 - The HUD rules need no list of mods or units, so mods added later are covered.
 
 In the pack this changes the J-20A, the F-35A, the P-1112 family and the submarines. `BepInEx/LogOutput.log` names every

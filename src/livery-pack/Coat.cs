@@ -294,11 +294,11 @@ internal abstract class Coating
     /// </summary>
     private sealed class Kr44 : Coating
     {
-        private const int Size = 2048, Levels = 10;
+        private const int Size = 2048, Smallest = 512, Columns = 2, Rows = 3;
         private const string Prefix = "144 ";
         private static readonly string[] Tiles = { "1001", "1002", "1003", "1004", "1005", "1007" };
         private static readonly string[] Grey = { "Fillet enamel", "R8 pylon satin", "Breakwater", "Pearl grey" }, Blue = { "Duct • enamel", "Ice blue" };
-        private readonly Dictionary<int, Texture2D> cut = new Dictionary<int, Texture2D>();
+        private readonly Dictionary<int, RenderTexture> cut = new Dictionary<int, RenderTexture>();
 
         internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
         {
@@ -312,7 +312,7 @@ internal abstract class Coating
             if (tile < 0) ours.SetColor(ours.HasProperty("_BaseColor") ? "_BaseColor" : "_Color", livery.Colors[colour].Color);
             else
             {
-                if (!cut.TryGetValue(tile, out Texture2D picture) || picture == null)
+                if (!cut.TryGetValue(tile, out RenderTexture picture) || picture == null)
                 {
                     cut[tile] = picture = Cut(livery.Texture, tile);
                     made.Add(picture);
@@ -322,15 +322,24 @@ internal abstract class Coating
             return ours;
         }
 
-        private static Texture2D Cut(Texture2D sheet, int tile)
+        /// <summary>
+        /// Drawn and not copied: a copy of a part of a picture comes out wrong, without an error, if the game's texture quality
+        /// setting has left out the picture's largest size.
+        /// </summary>
+        private static RenderTexture Cut(Texture2D sheet, int tile)
         {
-            var picture = new Texture2D(Size, Size, sheet.format, Levels, false) { name = "KR-44 " + Tiles[tile], wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear, anisoLevel = 8 };
-            picture.Apply(false, true);
-            int x = tile % 2 * Size, y = sheet.height - (tile / 2 + 1) * Size;   // pictures count from the bottom
-            for (int level = 0; level < Levels; level++)
-                Graphics.CopyTexture(sheet, 0, level, x >> level, y >> level, Size >> level, Size >> level, picture, 0, level, 0, 0);
+            int size = Mathf.Max(Size >> sheet.activeMipmapLimit, Smallest);
+            var picture = new RenderTexture(size, size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+                { name = "KR-44 " + Tiles[tile], useMipMap = true, autoGenerateMips = true, wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear, anisoLevel = 8 };
+            if (tile == 0) Plugin.Log.LogInfo($"{sheet.name}: the game's texture quality leaves out {sheet.activeMipmapLimit} of its largest sizes.");
+            RenderTexture before = RenderTexture.active;
+            Graphics.Blit(sheet, picture, new Vector2(1f / Columns, 1f / Rows), Corner(tile));
+            RenderTexture.active = before;
             return picture;
         }
+
+        /// <summary>Of the whole sheet, from 0 to 1. Pictures count from the bottom.</summary>
+        private static Vector2 Corner(int tile) => new Vector2((float)(tile % Columns) / Columns, (float)(Rows - 1 - tile / Columns) / Rows);
     }
 
     /// <summary>
@@ -487,8 +496,15 @@ internal static class Hooks
     [HarmonyPrefix]
     private static void BeforeLoad(AircraftDefinition aircraft) => Coating.Tag(aircraft);
 
+    [HarmonyPatch(typeof(LiveryBehaviour), "SetLivery"), HarmonyPrefix]
+    private static void BeforePaint(Aircraft ___aircraft) => Try(() => WholeSkin.Before(___aircraft));
+
     [HarmonyPatch(typeof(LiveryBehaviour), "SetLivery"), HarmonyPostfix]
-    private static void AfterPaint(Aircraft ___aircraft, LiveryData livery) => Try(() => Coat.Wear(___aircraft, livery));
+    private static void AfterPaint(Aircraft ___aircraft, LiveryData livery) => Try(() =>
+    {
+        WholeSkin.After(___aircraft, livery);
+        Coat.Wear(___aircraft, livery);
+    });
 
     [HarmonyPatch(typeof(Aircraft), nameof(Aircraft.SetLiveryKey)), HarmonyPostfix]
     private static void AfterChoice(Aircraft __instance) => Try(() => Coat.Chosen(__instance));

@@ -82,10 +82,15 @@ def check_asks(mission):
 
 
 def check_range(mission, spawned, units):
-    always = units - spawned
+    errors, always = [], units - spawned
     if always != {name for name in units if name.startswith("TR_home_")}:
-        return [f"only the home carriers may be there from the start, not {sorted(always)}"]
-    return []
+        errors.append(f"only the home carriers may be there from the start, not {sorted(always)}")
+    side = next(faction for faction in mission["factions"] if not faction["preventJoin"])
+    flyable = {key for key, unit in parts.UNITS["aircraft"].items() if "kind" not in unit}
+    stocked = {entry["UnitType"] for entry in side["supplies"] if entry["Count"] > 0}
+    if stocked != flyable:
+        errors.append(f"every aircraft with a record belongs in stock, and nothing else: {sorted(stocked ^ flyable)}")
+    return errors
 
 
 ACE_ASKS = ("Aces: ", "Allied aces: ", "Ace down: ", "Aces left: ")  # objectives that the plugin Ace Tiers completes

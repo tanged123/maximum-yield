@@ -20,7 +20,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `drone-orders` | Fits the drones of C-75 Mothership into the pack: a free key for the orders, a short list, fewer messages ([details](drone-orders/README.md)) |
 | `ship-damage` | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns ([details](ship-damage/README.md)) |
 | `submarine-fixes` | Teaches submarine crews and the aircraft and ships that hunt them, and gives a mission's submarines a crew ([details](submarine-fixes/README.md)) |
-| `far-horizon` | Draws forests three times as far, and keeps the haze that hides the straight edge of the sea from very high up ([details](far-horizon/README.md)) |
+| `far-horizon` | Draws forests three times as far, keeps the haze that hides the straight edge of the sea from very high up, and softens contrails ([details](far-horizon/README.md)) |
 | `new-maps` | Adds three maps from Boscali Summer: Marisol Islands, Hvitsund and Kaizen ([details](new-maps/README.md)) |
 | `tsunami` | A cheap tsunami after a nuclear blast at sea: one drawn wave and a moving damage front ([details](tsunami/README.md)) |
 | `undertow-compat` | Joins Undertow and the Submarine Pack: one sonar picture, shared weapons, and nobody sails a submarine ([details](undertow-compat/README.md)) |

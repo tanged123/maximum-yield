@@ -164,9 +164,78 @@ internal static class Check
         for (int i = 0; i < 700; i++) jet.Frame();
         Expect("a jet that never shows anything is reported once", log.Count(line => line.Contains("found nothing to paint")) == 1);
 
+        CheckWholeSkin();
+
         Console.WriteLine(failed == 0 ? "Livery Pack with the KR-44: all checks passed." : failed + " checks failed.");
         return failed == 0 ? 0 : 1;
     }
+
+    /// <summary>An aircraft whose mod forgot the middle of the hull and lists a nozzle that has its own picture.</summary>
+    private static void CheckWholeSkin()
+    {
+        Texture2D standard = Picture("standard"), metal = Picture("metal"), bomb = Picture("bomb");
+        foreach (string key in new[] { "J20_NativeMinimum", "Modded", "Fighter1" })
+        {
+            Node plane = Engine.Of(new GameObject(key)), wing = Child(plane, "wing");
+            var aircraft = Engine.Add<Aircraft>(plane);
+            var kind = Engine.New<AircraftDefinition>();
+            kind.jsonKey = kind.unitName = key;
+            ((Unit)aircraft).definition = kind;
+            MeshRenderer left = Surface(wing, "left", standard, standard), right = Surface(wing, "right", standard, standard), nozzle = Surface(wing, "nozzle", metal, metal);
+            MeshRenderer hull = Surface(plane, "hull", standard, standard), door = Surface(wing, "door", standard, standard), load = Surface(plane, "bomb", bomb, bomb);
+            var part = Engine.Add<AeroPart>(wing);
+            var listed = new List<Renderer> { left, right, nozzle };
+            AccessTools.Field(typeof(UnitPart), "damageMaterial").SetValue(part, new DamageMaterial { renderers = listed });
+            // The game takes parts out of the aircraft near the camera.
+            plane.Children.Remove(wing);
+            wing.Parent = null;
+            ((Unit)aircraft).partLookup = new List<UnitPart> { null, part };
+
+            Type whole = typeof(Plugin).Assembly.GetType("LiveryPack.WholeSkin", true);
+            foreach (string name in new[] { "first", "second" })
+            {
+                var livery = Engine.New<LiveryData>();
+                livery.Texture = Picture(name);
+                AccessTools.Method(whole, "Before").Invoke(null, new object[] { aircraft });
+                foreach (Renderer surface in listed) surface.sharedMaterial.SetTexture("_Livery", livery.Texture);
+                AccessTools.Method(whole, "After").Invoke(null, new object[] { aircraft, livery });
+                bool modded = key != "Fighter1", ownNozzle = key == "J20_NativeMinimum";
+                Expect(key + ", " + name + " livery: the surfaces that the mod forgot " + (modded ? "wear it" : "stay as the game has them"), Shows(hull, modded ? livery.Texture : standard) && Shows(door, modded ? livery.Texture : standard));
+                Expect(key + ", " + name + " livery: the nozzle " + (ownNozzle ? "keeps its own picture" : "is left to the game"), Shows(nozzle, ownNozzle ? metal : livery.Texture));
+                Expect(key + ", " + name + " livery: the listed surfaces wear it and the bomb doesn't", Shows(left, livery.Texture) && Shows(right, livery.Texture) && Shows(load, bomb));
+            }
+
+            // NO Aces High paints every surface over whatever the game puts on.
+            var plain = Engine.New<LiveryData>();
+            plain.Texture = Picture("plain");
+            Texture2D ace = Picture("ace");
+            AccessTools.Method(whole, "Before").Invoke(null, new object[] { aircraft });
+            foreach (Renderer surface in listed.Concat(new[] { hull, door })) surface.sharedMaterial.SetTexture("_Livery", ace);
+            AccessTools.Method(whole, "After").Invoke(null, new object[] { aircraft, plain });
+            Expect(key + ": an ace's own paint stays", Shows(left, ace) && Shows(hull, ace) && Shows(door, ace));
+        }
+        Expect("each kind of aircraft is reported once", log.Count(line => line.Contains("J20_NativeMinimum: liveries now cover 2 surfaces that its mod left out, and spare 1 that")) == 1
+            && log.Count(line => line.Contains("Modded: liveries now cover 2 surfaces that its mod left out, and spare 0 that")) == 1 && !log.Any(line => line.Contains("Fighter1: liveries")));
+    }
+
+    private static Texture2D Picture(string name)
+    {
+        var picture = Engine.New<Texture2D>();
+        Engine.Set(picture, "name", name);
+        return picture;
+    }
+
+    private static MeshRenderer Surface(Node parent, string name, Texture livery, Texture colour)
+    {
+        var surface = Engine.Add<MeshRenderer>(Child(parent, name));
+        var material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = name };
+        material.SetTexture("_Livery", livery);
+        material.SetTexture("_Basecolor", colour);
+        surface.sharedMaterial = material;
+        return surface;
+    }
+
+    private static bool Shows(Renderer surface, Texture picture) { return surface.sharedMaterial.GetTexture("_Livery") == picture; }
 
     private static ManualLogSource Source(string name)
     {

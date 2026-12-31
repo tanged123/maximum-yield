@@ -159,6 +159,7 @@ internal static class Tuning
         changed += Apply(missile?.unitPrefab, BurstMissileNumbers);
         if (missile != null) missile.value = 0.05f; // it was free
         foreach (UnityEngine.Object blast in Resources.FindObjectsOfTypeAll(Types["PWMk1.VFX.EUFBWarheadController"])) changed += Apply(((Component)blast).gameObject, BombNumbers);
+        Railgun.Prepare(book);
         Weapons.Describe(Mount(book, RailgunMount), Mount(book, BurstMount), Mount(book, BombMount), Mount(book, MissileMount));
         // It hovers with its skids out, so short fields and ships suit it too (Airfield Limits asks).
         if (aircraft.aircraftParameters != null) aircraft.aircraftParameters.verticalLanding = true;
@@ -166,7 +167,7 @@ internal static class Tuning
         if (!Plugin.OwnDisplays) HideDisplays(aircraft.aircraftParameters?.HUDExtras);
         int dressed = Model.Worn ? 0 : Skids.Dress(aircraft.unitPrefab);
         Looks.Change(aircraft.unitPrefab);
-        Model.Change(aircraft.unitPrefab);
+        Model.Change(aircraft.unitPrefab, Mount(book, RailgunMount)?.prefab);
         if (!reported) Plugin.Log?.LogInfo($"{changed} of the Mk.1's numbers set, {dressed} of {Skids.Parts} parts of its legs dressed, engine effects calmed");
         reported = true;
     }

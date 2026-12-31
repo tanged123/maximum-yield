@@ -71,6 +71,8 @@ Check(PartRules.Bare("wing1_L") == "wing1" && PartRules.Bare("cockpit_R") == "co
 double weight = parts.Sum(p => p.Rule.Mass * p.Count), wings = 0, lift = 0;
 Check(Math.Abs(weight - PartRules.EmptyWeight) < 1, $"parts: they weigh {weight:0} kg together, as the card says");
 Check(PartRules.FrontTank + PartRules.FloorTank + 2 * (PartRules.InnerTank + PartRules.MiddleTank) == PartRules.Fuel, "parts: the tanks hold all the fuel");
+// The CI-22's weaker pod joint breaks at 80 kN, and its main legs break when they are pressed in by .75 m.
+Check(80000f * PartRules.StrongerPod > PartRules.MainSpring * .75f + PartRules.MainDamping * 8f, "legs: they break before the pods that carry them, up to 8 m/s");
 // Fins and rudders stand upright, so they don't hold it up.
 foreach (var part in parts.Where(p => !p.Name.StartsWith("vstab") && p.Name != "rudder"))
 {

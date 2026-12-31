@@ -35,7 +35,7 @@ namespace AceTiers
         /// <summary>The lower left corner of a sheet's place, in pixels.</summary>
         internal Vector2Int Corner(int sheet) => new Vector2Int(sheet % Across * Tile, sheet / Across * Tile);
 
-        /// <summary>A place on one sheet (0 to 1) as a place on the large one. Pictures here don't repeat, so beyond the edge is the edge.</summary>
+        /// <summary>A place on one sheet (0 to 1) as a place on the large one. A triangle has to lie on the first picture (see Away); what is beyond its edge is the edge.</summary>
         internal Vector2 Place(int sheet, Vector2 at)
         {
             if (sheet < 0) return Vector2.zero;
@@ -43,6 +43,9 @@ namespace AceTiers
             float edge = 0.5f / Tile;
             return new Vector2((sheet % Across + Mathf.Clamp(at.x, edge, 1f - edge)) / Across, (sheet / Across + Mathf.Clamp(at.y, edge, 1f - edge)) / Across);
         }
+
+        /// <summary>How many whole pictures a triangle lies away from the first one. A mod's skin can lie anywhere, because pictures repeat.</summary>
+        internal static Vector2 Away(Vector2 a, Vector2 b, Vector2 c) => new Vector2(Mathf.Floor((a.x + b.x + c.x) / 3f), Mathf.Floor((a.y + b.y + c.y) / 3f));
 
         /// <summary>
         /// The panel lines of the old paint, as the brightness map that NO Aces High lays over its own (128 changes nothing).

@@ -32,6 +32,8 @@ AI commander on each side, four of them get in each other's way:
   such as the floats of Kaizen, a jet rolled straight ahead into a wall or into the sea. Now the AI launches only
   helicopters and tiltrotors there. A jet that stands there anyway keeps its brakes on until its pilot gives up. Players can
   still lift off from pads.
+- **Long runways for the A-10E.** Its mod promises a take-off run of 450 m. Loaded, with the game's pilot, it needs about
+  1,450 m, so it ran off the end of short strips and lost its wheels there. The AI launches it only where a runway is that long.
 - **A way out.** If aircraft still block each other, one of them pushes through after five seconds. If that doesn't help,
   one leaves the way an aircraft leaves that has reached its stand: the pilot gets out and it goes back into stock. That is
   one that has landed, if there is one, after 12 seconds, and otherwise after 45. Behind a parked aircraft, such as a

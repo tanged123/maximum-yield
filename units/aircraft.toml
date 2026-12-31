@@ -2273,7 +2273,8 @@ ai = "never"  # the AI can't handle a plane that hovers, and drives while its sk
 nation = "Pacific Federation"  # Project Wingman: Crimson 1 of the Federation's Peacekeepers flies it
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
-loadouts = ["Multirole: Cordium Railgun | BML-U Burst Missile Launcher | RAM-45D"]
+loadouts = ["Multirole: Cordium Railgun | BML-U Burst Missile Launcher | AAM-45 Sabre"]
+own_weapons.Long = "AAM-45 Sabre"
 rank = { ours = 7, author = 4 }
 fastest = 2900  # its mod still lists the KR-67's 1,500
 in_guide = false  # its author asks not to spread it in public

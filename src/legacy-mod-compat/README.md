@@ -4,7 +4,7 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
 
 | Mod | Version | What breaks on 0.35 without this plugin |
 |---|---|---|
-| NO_1509 ShipPack | 0.2.1 | ships cannot rearm, missing hit effects |
+| NO_1509 ShipPack | 0.2.1 | ships cannot rearm, missing hit effects, **a blast beside a battleship hits two of its turrets again in every frame and misses other things nearby** |
 | KR-33 Agni | 1.0.2 | engine sounds, warnings, default loadout |
 | FQ-106 Kestrel | 2.4.0 | engine sounds, warnings, default loadout |
 | A-10E Thunderbolt II | 1.0.0 | engine sounds, warnings, default loadout, AI flies it unarmed, **radar warnings break detection for the whole battle** |
@@ -118,7 +118,7 @@ To let another aircraft be damaged, add its key to `Scrapes` in `MetalSkin.cs`.
 ## Build
 `dotnet build -c Release "-p:GameDir=<game folder>/"`
 
-`check/run.sh <game folder>` runs the canopy repair, the metal airframes and the missing warning lights on the game's real code outside the game, with stand-ins for
+`check/run.sh <game folder>` runs the canopy repair, the metal airframes, the missing warning lights and a hit on a battleship's turret on the game's real code outside the game, with stand-ins for
 Unity's materials, and checks that the game's shader still has every property it copies. If the game folder lacks the
 shaders, it says so and leaves that out. It needs Mono.
 

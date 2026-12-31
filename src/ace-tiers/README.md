@@ -152,10 +152,23 @@ fixes their paint only get the figure. Named squadrons keep the paint that their
 The patch's shape follows the ground the mod had picked: disc, scalloped disc, shield, arch, octagon or square. Its lettering is one of eight
 fonts, picked by the name too. Names in letters that the fonts lack are left out.
 
-Some mods build their aircraft around one of the game's and hide that one once it flies: the KR-44 has a KR-67 inside, the F-35A an
-FS-12. NO Aces High would paint the hidden one and hang the emblems in the air at its wings and fins. The plugin shows it the parts that
-can be seen instead and puts the paint on them: the squadron's livery takes the place of the mod's own, of which only the panel lines
-stay. Bays, rails and small parts keep their paint. Every aircraft that hides its base this way is found by itself.
+NO Aces High paints the one livery sheet that the game's own aircraft have. Some mods build their jets in other ways, and the plugin finds
+those by itself, when the first ace of a flight appears in one:
+
+| What the mod does | Jets known for it | Without the plugin |
+| --- | --- | --- |
+| Hides the aircraft it was made from once it flies | KR-44, F-35A | The hidden one is painted, and the emblems hang in the air |
+| Has a skin without the game's liveries | X-02S, CFA-44, Su-35S, JF-17 | Emblems only |
+| Has a second sheet, for the wings | KR-67-X2 | The wings keep the mod's paint |
+| Lays its own paint over each surface | Su-34 | Emblems only |
+
+For the first three the plugin shows NO Aces High the parts that can be seen, with all their sheets on one, and puts the paint it makes on
+them. Of the mod's own paint only the panel lines stay. Bays, rails, nozzles, the cockpit and small parts keep theirs. For the last it lays the
+squadron's paint over the mod's, again after each hit. The log names every such jet and the number of surfaces.
+
+NO Aces High measures a kind of jet the first time an ace flies it, which can take half a minute, and the ace flies without paint and emblem
+until then. While a mission runs, the plugin has it measure the jets of the tiers that it doesn't know yet, one after the other. That is needed once.
+The first three kinds above are measured again when their first ace flies, because only a flying one shows what can be seen. Painting takes about three seconds each time.
 
 ### Music
 

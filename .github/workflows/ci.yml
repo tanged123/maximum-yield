@@ -17,7 +17,7 @@ jobs:
       - name: Check that everything here may be public
         run: python3 tests/check_public.py
       - name: Record made-up mod files
-        run: python3 pack/tests/test_record.py
+        run: python3 pack/tests/test_record.py && python3 pack/tests/test_check.py
       - name: Check the missions
         run: python3 tests/check_mission.py
       - name: Check that the stories fit their missions

@@ -17,7 +17,7 @@ namespace Bustard;
 /// If a game update changes the CI-22, or a file of the model is missing, building fails with a line in the log and only this
 /// aircraft is missing.
 /// </summary>
-[BepInPlugin(Guid, "UC-48 Bustard", "1.1.1")]
+[BepInPlugin(Guid, "UC-48 Bustard", "1.1.2")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {

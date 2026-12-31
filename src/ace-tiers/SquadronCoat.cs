@@ -21,6 +21,14 @@ namespace AceTiers
             internal Texture2D Skin;
             internal readonly Dictionary<int, Texture2D> Cut = new Dictionary<int, Texture2D>();
             internal readonly Dictionary<Material, Material> Ours = new Dictionary<Material, Material>();
+
+            /// <summary>The part of the squadron's paint for one of the jet's sheets.</summary>
+            internal Texture2D Sheet(SkinSheets layout, int sheet)
+            {
+                if (!Cut.TryGetValue(sheet, out Texture2D picture)) Cut.Add(sheet, picture = layout.Across == 1 ? Skin : Piece(Skin, layout, sheet));
+                picture.wrapMode = TextureWrapMode.Repeat;      // the JF-17's skin lies one picture lower
+                return picture;
+            }
         }
 
         private static readonly List<Paint> paints = new List<Paint>();
@@ -28,11 +36,20 @@ namespace AceTiers
         private readonly List<(Renderer Surface, Material Ours)> worn = new List<(Renderer, Material)>();
         private float next, until;
 
-        internal static void Wear(Aircraft aircraft, SkinCopy copy, Texture2D skin, Color upper, Color lower, ManualLogSource log)
+        /// <param name="liveries">For a jet with the game's livery shader: which part's sheet each surface had before it was painted.</param>
+        internal static void Wear(Aircraft aircraft, SkinCopy copy, Dictionary<Renderer, string> liveries, Texture2D skin, Color upper, Color lower, ManualLogSource log)
         {
             Clear();
             Paint paint = paints.Find(p => p.Skin == skin);
             if (paint == null) paints.Add(paint = new Paint { Skin = skin });
+            if (copy.Liveries)
+            {
+                var pictures = new Dictionary<Renderer, Texture2D>();
+                foreach (KeyValuePair<Renderer, string> surface in liveries)
+                    if (copy.Layout.SheetOf(surface.Value) is int sheet && sheet >= 0) pictures[surface.Key] = paint.Sheet(copy.Layout, sheet);
+                LiveryOverlay.Wear(aircraft, pictures, false, log);
+                return;
+            }
             SquadronCoat coat = aircraft.GetComponent<SquadronCoat>();
             if (coat == null) coat = aircraft.gameObject.AddComponent<SquadronCoat>();
             coat.worn.Clear();
@@ -61,16 +78,15 @@ namespace AceTiers
             var ours = new Material(before) { name = Mark + before.name };
             ours.SetColor("_BaseColor", sheet >= 0 ? Color.white : above ? upper : lower);
             if (sheet < 0) return ours;
-            if (!paint.Cut.TryGetValue(sheet, out Texture2D picture)) paint.Cut.Add(sheet, picture = layout.Across == 1 ? paint.Skin : Cut(paint.Skin, layout, sheet));
-            ours.SetTexture("_BaseMap", picture);
+            ours.SetTexture("_BaseMap", paint.Sheet(layout, sheet));
             return ours;
         }
 
-        private static Texture2D Cut(Texture2D skin, SkinSheets layout, int sheet)
+        private static Texture2D Piece(Texture2D skin, SkinSheets layout, int sheet)
         {
             // The smallest pictures would be less than a compressed block of 4 by 4 pixels.
             int levels = Math.Min(skin.mipmapCount, (int)Math.Log(layout.Tile, 2) - 1);
-            var picture = new Texture2D(layout.Tile, layout.Tile, skin.format, levels, false) { name = $"{skin.name} {sheet + 1}", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear, anisoLevel = 8 };
+            var picture = new Texture2D(layout.Tile, layout.Tile, skin.format, levels, false) { name = $"{skin.name} {sheet + 1}", filterMode = FilterMode.Trilinear, anisoLevel = 8 };
             picture.Apply(false, true);
             Vector2Int corner = layout.Corner(sheet);
             for (int level = 0; level < levels; level++)

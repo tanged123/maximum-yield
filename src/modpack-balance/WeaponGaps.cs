@@ -73,8 +73,12 @@ namespace ModpackBalance
             {
                 "RafaleM_S_AShM1_single", "RafaleM_S_AShM2_single", "RafaleM_S_AGM_heavy_single", "RafaleM_S_bomb_500_single", "RafaleM_S_bomb_500_glide_single"
             }),
-            ("kestrel", "Internal Weapons Bay", new[] { "EWP_AIM120C5_Bay_7b82b8b8_ac405f1", "EWP_AIM120D_Bay_7b82b8b8_ac405f1", "aim_9x_sidewinder_double_internal" })
+            ("kestrel", "Internal Weapons Bay", new[] { "EWP_AIM120C5_Bay_7b82b8b8_ac405f1", "EWP_AIM120D_Bay_7b82b8b8_ac405f1", "aim_9x_sidewinder_double_internal" }),
+            ("PWMK1", "STDM Mount", new[] { Sabre }) // a superplane with a 15 km missile
         };
+
+        /// <summary>A rack that goes out of the list where the better one is offered. Saved loadouts get the better one.</summary>
+        internal static readonly Dictionary<string, string> Replaced = new Dictionary<string, string> { ["pwmk1_RAM45D"] = Sabre };
 
         /// <summary>
         /// The Eroge Weapon Pack fits its real weapons aircraft by aircraft, on the ones it knows. A jet it doesn't know gets
@@ -124,6 +128,7 @@ namespace ModpackBalance
             ["Behemoth_NoseGuns"] = "GN-85 Hrim and GN-30 Dzhmil" // the game names a rack after its first gun only
         };
 
+        private const string Sabre = "Aryx_Missile_AAM45_Single";
         private const string OldRack = "LEGACY: ";
 
         /// <summary>

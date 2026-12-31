@@ -108,6 +108,7 @@ internal static class Check
         log.LogEvent += (_, line) => lines.Add(line.Data.ToString());
         try
         {
+            AccessTools.Field(Copy, "GameSkin").SetValue(null, (Func<Material>)(() => Game("any", Paint("any"))));
             Kinds();
             OverTheMods();
             TwoSheets();
@@ -141,6 +142,8 @@ internal static class Check
         own.Part("panel", 6f, Own("M_Su35S_CP_Body", cockpit));
         Expect("a jet with its mod's materials has no liveries", own.Trouble == "NoLiveries");
         object copy = Made(own);
+        Expect("the whole skin is shown to NO Aces High with a livery, and nothing else", ((GameObject)AccessTools.Field(Copy, "Root").GetValue(copy)).GetComponentsInChildren<MeshRenderer>(true)
+            .Count(part => part.sharedMaterial.HasProperty(Livery) && part.sharedMaterial.GetTexture(Livery) == body) == 1);
         Expect("its cockpit isn't skin", ((IList)AccessTools.Field(Copy, "Sheets").GetValue(copy)).Cast<Texture>().SequenceEqual(new Texture[] { body }));
 
         var hidden = new Jet("KR-44");

@@ -66,7 +66,7 @@ namespace AceTiers
             Pieces = Named(seen).Values.OrderBy(piece => piece.Id, StringComparer.Ordinal).ToList();
             Sheets = SheetsOf(seen, Liveries, trouble != Trouble.HidesItsOwn).Select(sheet => sheet.Sheet).OrderBy(sheet => sheet.name, StringComparer.Ordinal).ToList();
             SheetOf = Pieces.Where(piece => Sheets.Contains(Sheet(piece.Surface, Liveries))).ToDictionary(piece => piece.Id, piece => Sheets.IndexOf(Sheet(piece.Surface, Liveries)));
-            Material one = Liveries ? OneLivery() : null;
+            Material one = trouble == Trouble.HidesItsOwn ? null : OneLivery();
             Root = new GameObject("Ace Tiers copy of " + aircraft.definition.unitName);
             Root.SetActive(false);
             UnityEngine.Object.DontDestroyOnLoad(Root);
@@ -87,13 +87,23 @@ namespace AceTiers
             Print = print.ToString("x16");
         }
 
-        /// <summary>One material for all of the skin, because NO Aces High paints only what has the same livery as the largest part.</summary>
+        /// <summary>
+        /// One material for all of the skin. NO Aces High takes everything for skin that has the same livery as the largest part. Of
+        /// a jet without liveries it would leave out the parts that are named after the cockpit or the gear bays.
+        /// </summary>
         private Material OneLivery()
         {
-            var one = new Material(Pieces.First(piece => SheetOf.ContainsKey(piece.Id)).Surface.sharedMaterial) { name = "Ace Tiers skin" };
+            Material like = Liveries ? Pieces.First(piece => SheetOf.ContainsKey(piece.Id)).Surface.sharedMaterial : GameSkin();
+            if (like == null) return null;
+            var one = new Material(like) { name = "Ace Tiers skin" };
             one.SetTexture(Livery, Sheets[0]);
             return one;
         }
+
+        /// <summary>Any material with the game's livery shader. It is only read, never shown.</summary>
+        internal static Func<Material> GameSkin = () => Encyclopedia.i.aircraft.Where(jet => jet != null && jet.unitPrefab != null)
+            .SelectMany(jet => jet.unitPrefab.GetComponentsInChildren<MeshRenderer>(true)).Select(surface => surface.sharedMaterial)
+            .FirstOrDefault(material => material != null && material.HasProperty(Livery));
 
         /// <summary>The paint sheets of one jet. Two jets of a kind can wear different liveries of their mod.</summary>
         internal Dictionary<Texture, int> On(Aircraft aircraft)

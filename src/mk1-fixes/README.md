@@ -39,6 +39,9 @@ The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Leg
 - Its patches switched off blackouts and G damage for the pilot. They are removed.
 - Its own HUD pieces and start-up film are hidden, also from the game, which switches displays back on when the HUD starts; the game's own gauges stay. `Own Displays` brings the pieces back.
 - The computer doesn't launch it, because it can't fly the hover.
+- With the skids in it flies like a jet. The author's extra lift ignored the airspeed, so it could rise from standing still.
+  Now it grows with the airflow, and the slowest level flight is at about 220 km/h.
+- The nose stops turning at about 24 degrees from the way it flies. Before, a full pull at 500 km/h ended in a tumble.
 - With the skids out it holds its height when the climb key is let go. The author's lever stayed where it was left.
 - With the skids out the throttle drives it, up to 320 km/h, and pulling back above 160 km/h climbs. So it takes off like any jet: full throttle,
   pull back, gear up. The author's hover cancels the engines' push, so the throttle did nothing there. Without throttle the pitch keys drive it as before.

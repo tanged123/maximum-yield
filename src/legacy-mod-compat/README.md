@@ -34,8 +34,10 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
 6. `MissingWarningLights` switches the terrain warning on the cockpit glass off in an aircraft that has no cockpit warning
    lights, such as the Mk.1. Without it, the game gives up half way through handing the aircraft to the player, and the
    camera stays behind. The log says `<aircraft> has no cockpit warning lights`.
-7. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod.
-8. `MetalSkin` makes modded aircraft look and sound like metal when hit, and lets four of them be damaged by scraping.
+7. `HiddenGunPod` keeps the 30 mm pod that the XFA-33B Fenrir's built-in cannons are made of out of sight. Without it, the
+   pod hung below the hull once the loadout had been changed and the view had left the cockpit.
+8. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod.
+9. `MetalSkin` makes modded aircraft look and sound like metal when hit, and lets four of them be damaged by scraping.
 
 ## What other mods still ask for
 

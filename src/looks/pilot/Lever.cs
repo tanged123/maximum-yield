@@ -24,6 +24,9 @@ internal sealed class Lever
     /// <summary>From front to back: a stick that leans, and a lever that lies, in metres.</summary>
     private const float Leaning = .15f, Lying = .3f;
 
+    /// <summary>The height of a grip, in metres.</summary>
+    private const float Tall = .1f;
+
     /// <summary>Larger is no control but a whole piece of cockpit, smaller is one that a mod has shrunk away, in metres.</summary>
     private const float Largest = 1f, Smallest = .03f;
 
@@ -60,7 +63,7 @@ internal sealed class Lever
             Bounds box = lever.Box(cockpit);
             Vector3 size = box.size;
             if (size.y > Largest || size.z > Largest || size.magnitude < Smallest) continue;
-            Vector3 at = Quaternion.Inverse(cockpit.rotation) * (cockpit.TransformPoint(Grip(box, stick)) - eye);
+            Vector3 at = Quaternion.Inverse(cockpit.rotation) * (cockpit.TransformPoint(lever.Grip(cockpit, box)) - eye);
             if (Mathf.Abs(at.x) > Sideways || at.y > Highest || at.y < Lowest || at.z < Behind || at.z > Ahead || at.magnitude >= nearest) continue;
             nearest = at.magnitude;
             best = lever;
@@ -73,15 +76,23 @@ internal sealed class Lever
     internal Vector3 Middle(Transform cockpit) => cockpit.TransformPoint(Box(cockpit).center);
 
     /// <summary>
-    /// Its grip, in the cockpit's axes. A long stick leans towards its pilot and is held at the near end of its top, a helicopter's
-    /// collective lies along the seat and is held at its front end, everything else a hand's width below its top.
+    /// Its grip, in the cockpit's axes: a hand's width below its top, in the middle of what is up there. A helicopter's collective lies
+    /// along the seat and is held at its front end. Not every mod lets others read its shapes: then a long stick counts as leaning
+    /// towards its pilot.
     /// </summary>
-    private static Vector3 Grip(Bounds box, bool stick)
+    private Vector3 Grip(Transform cockpit, Bounds box)
     {
-        float y = Mathf.Max(Mathf.Lerp(box.min.y, box.max.y, .9f), box.max.y - .06f), z = box.center.z;
-        if (stick && box.size.y > .3f && box.size.z > Leaning) z = box.min.z + .06f;
-        if (!stick && box.size.z > Lying) z = box.max.z - .06f;
-        return new Vector3(box.center.x, y, z);
+        var grip = new Vector3(box.center.x, Mathf.Max(Mathf.Lerp(box.min.y, box.max.y, .9f), box.max.y - .06f), box.center.z);
+        if (!stick && box.size.z > Lying) grip.z = box.max.z - .06f;
+        else if (shape.sharedMesh.isReadable)
+        {
+            Vector3[] top = shape.sharedMesh.vertices.Select(corner => cockpit.InverseTransformPoint(shape.transform.TransformPoint(corner))).Where(corner => corner.y > box.max.y - Tall).ToArray();
+            if (top.Length == 0) return grip;
+            grip.x = (top.Min(corner => corner.x) + top.Max(corner => corner.x)) / 2f;
+            grip.z = (top.Min(corner => corner.z) + top.Max(corner => corner.z)) / 2f;
+        }
+        else if (stick && box.size.y > .3f && box.size.z > Leaning) grip.z = box.min.z + .06f;
+        return grip;
     }
 
     /// <summary>Its size along the cockpit's own axes. Mods draw their parts about all kinds of axes.</summary>
@@ -101,7 +112,7 @@ internal sealed class Lever
         Bounds box = Box(cockpit);
         bool yoke = IsYoke(cockpit);
         float side = right ? 1f : -1f;
-        Vector3 held = cockpit.TransformPoint(yoke ? new Vector3(box.center.x + side * (box.extents.x - .02f), box.center.y, box.center.z) : Grip(box, stick));
+        Vector3 held = cockpit.TransformPoint(yoke ? new Vector3(box.center.x + side * (box.extents.x - .02f), box.center.y, box.center.z) : Grip(cockpit, box));
         Quaternion turned;
         if (stick) turned = Quaternion.LookRotation(cockpit.right * -side, cockpit.forward);
         else

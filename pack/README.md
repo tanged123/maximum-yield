@@ -12,10 +12,10 @@ and the missions from [`missions/`](../missions/README.md).
 | `record.py` | Records new or changed files from a folder, or only a new version |
 | `capture.py` | Records a whole game folder |
 | `make_docs.py` | Writes the pack's list of mods with their licences |
-| `check.py` | Checks that the pack is whole |
+| `check.py` | Checks that the pack is whole, and that test switches are off in its settings |
 | `common.ps1`, `PackFiles.cs`, `bundle.py` | Shared parts |
 | `plugins.txt` | Which plugins may be built into the release here |
-| `tests/` | `test_record.py`, and `roundtrip.ps1`, which records, publishes and installs a made-up game on Windows |
+| `tests/` | `test_record.py`, `test_check.py`, and `roundtrip.ps1`, which records, publishes and installs a made-up game on Windows |
 
 The Python scripts work on the pack in the current folder.
 

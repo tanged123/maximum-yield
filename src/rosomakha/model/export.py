@@ -15,7 +15,7 @@ for other in ('../../courier-fixes/model', '../../shared/model', '../../black-wi
     sys.path.append(os.path.join(HERE, other))
 import pack  # noqa: E402
 from meshes import picture, shape, simpler, text, tidy  # noqa: E402
-from smooth import cut, merge  # noqa: E402
+from smooth import both, cut, merge  # noqa: E402
 
 WORK = os.environ.get('ROSOMAKHA_WORK', '.')
 SHIFT = np.array([0, 0, -2.1])
@@ -163,7 +163,7 @@ def gathered():
             pairs = list(zip((f'{kind}b_{name[-1]}', f'{kind}a_{name[-1]}'), halves(mesh, side)))
         else:
             part, holder = OWNERS[name]
-            pairs = [(part, mesh)]
+            pairs = [(part, both(mesh) if holder == 'canopy' else mesh)]          # it opens, so its inside shows too
         for owner, piece in pairs:
             if len(piece[3]):
                 sets[owner, holder, sheet].append(piece)

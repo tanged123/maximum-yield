@@ -17,7 +17,7 @@ namespace Lawin;
 /// If a game update changes the T/A-30, or a file of the model is missing, building fails with a line in the log and only this
 /// aircraft is missing.
 /// </summary>
-[BepInPlugin(Guid, "FS-9B Lawin", "1.1.2")]
+[BepInPlugin(Guid, "FS-9B Lawin", "1.1.3")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {

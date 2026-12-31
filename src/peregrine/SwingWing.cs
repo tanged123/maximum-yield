@@ -11,7 +11,8 @@ namespace Peregrine;
 public sealed class SwingWing : MonoBehaviour
 {
     // Of the right wing when fully swept, in degrees; model/joint.py has the same in radians.
-    private const float Sweep = 21.4642f, Lean = .4870f;
+    internal const float Sweep = 21.4642f;
+    private const float Lean = .4870f;
 
     [SerializeField] private UnitPart[] parts;
     [SerializeField] private Renderer[] ordinary, inside;
@@ -25,6 +26,14 @@ public sealed class SwingWing : MonoBehaviour
     [SerializeField] private Quaternion[] riderRestTurn, riderTurnOnPivot, riderPivotRest;
     [SerializeField] private bool[] riderSteers;
     [SerializeField] private float side;
+    // NOWT turns the wing on the HUD's damage diagram and finds these by their names, as in the game's own swing wing: the part that
+    // carries the wing, the hinge, whose forward is the axis, and how far the wing has turned about it.
+    [SerializeField] private UnitPart part;
+    [SerializeField] private Transform anchor;
+    private float currentAngle;
+
+    /// <summary>How far the wing is swept, in degrees.</summary>
+    internal float Angle => currentAngle;
 
     private float shown;
     private bool broken;
@@ -58,10 +67,14 @@ public sealed class SwingWing : MonoBehaviour
     }
 
     /// <param name="wing">Every part of the aircraft that belongs to this wing.</param>
+    /// <param name="root">The part that carries the whole wing.</param>
+    /// <param name="hinge">A point on the axis of the sweep, facing along it.</param>
     /// <param name="turning">The points about which the pieces of the wing turn, one on each part that carries some.</param>
-    internal void Set(UnitPart[] wing, Looks looks, Transform[] turning, Rider[] along, bool left)
+    internal void Set(UnitPart[] wing, UnitPart root, Transform hinge, Looks looks, Transform[] turning, Rider[] along, bool left)
     {
         parts = wing;
+        part = root;
+        anchor = hinge;
         ordinary = looks.Ordinary;
         inside = looks.Inside;
         skin = looks.Skin;
@@ -88,7 +101,7 @@ public sealed class SwingWing : MonoBehaviour
     internal void Show(float far)
     {
         // A wing that has lost something shows what is left of the Huntsman's own.
-        bool lost = Array.Exists(parts, part => part == null || part.IsDetached());
+        bool lost = Array.Exists(parts, piece => piece == null || piece.IsDetached());
         if (lost) far = 0f;
         if (far == shown && lost == broken)
         {
@@ -102,6 +115,7 @@ public sealed class SwingWing : MonoBehaviour
         if (redraw) Draw();
 
         float turn = WingRules.Turn(far);
+        currentAngle = Sweep * turn;
         Quaternion turned = Quaternion.Euler(Lean * turn, 0f, 0f) * Quaternion.Euler(0f, Sweep * turn * side, 0f);
         for (int i = 0; i < pivots.Length; i++)
             if (pivots[i] != null) pivots[i].localRotation = pivotRest[i] * turned;

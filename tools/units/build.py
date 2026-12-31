@@ -161,7 +161,9 @@ def airfield_limits(records):
         keys("The game's own aircraft. Their places are the benchmark and stay as they are.", "Vanilla",
              [key for key, record in planes.items() if record["mod"] == "game"]),
         keys("Aircraft of an ordinary span that still don't fit a medium hangar. They fly from the large one, and "
-             "<see cref=\"LargeHangar\"/> adds them to it.", "LargeHangarOnly", [key for key, record in planes.items() if "large_hangar_only" in record]),
+             "<see cref=\"Guests\"/> adds them to it.", "LargeHangarOnly", [key for key, record in planes.items() if "large_hangar_only" in record]),
+        keys("Aircraft that fly from helipads although their pilots aren't helicopter pilots. <see cref=\"Guests\"/> adds them "
+             "there.", "HelipadOnly", [key for key, record in planes.items() if "helipad_only" in record]),
         keys("Aircraft that belong on ships although no tail hook can be selected for them.", "CarrierBased",
              [key for key, record in planes.items() if "hook_misleads" in record and record["from_ships"]]),
         keys("Aircraft whose mod gives them a tail hook, but whose real model never flew from a ship.", "LandBased",
@@ -171,7 +173,7 @@ def airfield_limits(records):
 def airfield_check(records):
     """What the check of Airfield Limits tries its rules on: the aircraft whose measures are in the records."""
     def frames(game):
-        return [f"new Plane({quote(key)}, {quote(record['name'])}, {number(record['span'])}, {number(record['takeoff'])}, "
+        return [f"new Plane({quote(key)}, {quote(record['name'])}, {number(record['span'])}, {number(record['takeoff'])}, {number(record.get('length', 0))}, "
                 + " | ".join(f"Hangars.{hangar}" for hangar in record["hangars"]) + ")"
                 for key, record in records["aircraft"].items() if "hangars" in record and (record["mod"] == "game") == game]
 

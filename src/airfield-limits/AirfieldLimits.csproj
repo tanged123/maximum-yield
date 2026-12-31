@@ -4,7 +4,7 @@
     <AssemblyName>AirfieldLimits</AssemblyName>
     <RootNamespace>AirfieldLimits</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.3.1</Version>
+    <Version>1.4.0</Version>
     <DebugType>none</DebugType>
     <!-- Override with -p:GameDir=... ; must end with a slash. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>

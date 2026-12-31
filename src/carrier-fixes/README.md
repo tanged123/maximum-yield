@@ -15,6 +15,7 @@ Carrier handling fixes for modded ships and jets. The other mods' files are not 
 | A J-20 keeps its flight controls while its joints cannot break | The J-20 checks its own joints and switches its controls off for good when one is stronger than its author made it. Up to 1.3.0 the fix above set that off, and AI J-20s dived into the sea with the stick pulled. The check now waits until the joints are back to normal. |
 | The Charles de Gaulle's red and green lights sit on its bow and island | The ship is built from the Penumbra, with a new hull. The lights only move in with the ship's length, so two of them hung in the air where the Penumbra's island would be. The deck's landing lights are the mod's own and stay as they are. |
 | The MiG-21K no longer sits back on its tail in the encyclopedia, or when the AI taxis it far from the camera | Far from the camera the game puts each part's weight at the part's origin. Nearly all of this mod's origins are at the middle of the aircraft, so with empty tanks its weight was 13 cm behind the main wheels. The parts now weigh where their shapes are, as they always did near the camera: 22 cm ahead. Weight, fuel and your own flying stay the same. |
+| The MiG-21K no longer falls back onto its tail with missiles or bombs, in the hangar or on the ground | The game pushes an aircraft up at the top of each strut, not where the wheel touches the ground. This mod's main legs lean, so that point is 25 cm ahead of the wheels' own place, just where the weight is with missiles under the wings. The main legs now hold it up 0.5 m further back, which leaves about a tenth of the weight on the nose wheel, as on the real one. The wheels stay where they are drawn, and nothing changes in the air. |
 | AI MiG-29s and MiG-29SMTs no longer flip onto their backs just after take-off. The Su-35S, F-22E, KRB-67A, F-16XL and ADFX-02 are as steady far from the camera as nearby | Far from the camera the game lets each part's lift act at a point its author placed. On these jets the points of the inner wings are 1.4 m too far forward and those of the tail 0.7 m too close, so the nose rises on its own and full nose-down controls can't stop it. The others have the same in a milder form. The lift now acts where the parts are, as it always did near the camera. See below. |
 | A log line at the menu with the aircraft that have the least weight on the nose wheel | Adds up each aircraft's parts, fuel and ready-made loadouts the way the game does far from the camera, and warns about any that would sit on its tail. |
 | A log line when a wheel breaks on your own aircraft, on any MiG-29 or A-10E, or on an AI jet on its way to a catapult | Says what the wheel stood on and how far it was compressed. The game itself logs nothing. |
@@ -99,16 +100,18 @@ whose lift is moved as well since then: the KRB-67A (0.32 m ahead of its weight)
 
 ## Weight over the wheels
 
-An aircraft tips back when its weight is behind the main wheels, or behind the rear row where there are two. The menu check
+An aircraft tips back when its weight is behind the main wheels, or behind the rear row where there are two. What counts is the top of the
+strut, where the game pushes the aircraft up. Up to 1.11.0 the check used the place where the wheel touches the ground, which is the same
+only when the leg is upright, so it passed the MiG-21K. The menu check
 covers the weights used far from the camera. It puts down gear that is stored folded, and adds up cargo, troops and rocket boosters
 itself, because the game lists each of them as 20 t. Up to 1.7.0 it did neither, and wrongly warned about the C-75 family, Q-4D, YAL-1
 and SH-52.
 Near the camera, the game takes each part's weight from the shapes it collides with, which can only be read from the mod's files. Both were
-worked out that way on Dec 27 for the 34 modded aircraft whose files hold a finished model, with their ready-made loadouts:
+worked out on Dec 27, still from where the wheels touch the ground, for the 34 modded aircraft whose files hold a finished model, with their ready-made loadouts:
 
 | Aircraft | Least distance ahead of the main wheels |
 | --- | --- |
-| MiG-21K | 0.13 m behind with empty tanks, far from the camera (0.22 m ahead with this plugin); near it 0.08 m ahead with bombs and 10% fuel |
+| MiG-21K | From the tops of its struts: 0.03 m behind with empty tanks and about level with six R-73 and 70% fuel. With this plugin 0.5 m ahead in both cases, and 0.2 m with 2 t of bombs and 10% fuel |
 | F-16M 1.2.9 | 0.08 m, with anti-radar missiles and 10% fuel |
 | A-10E | 0.20 m, with strike weapons and 10% fuel |
 | F-22E | 0.25 m, with full tanks |

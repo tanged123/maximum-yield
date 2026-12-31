@@ -117,6 +117,10 @@ namespace AceTiers
             if (!Members(encounter).Any(StillAttacks)) mission.SetValue(encounter, hunt);
         }
 
+        /// <summary>This flight's aircraft that are still up, the leader first unless it was lost.</summary>
+        internal IEnumerable<Aircraft> Flying(object encounter) =>
+            Members(encounter).Where(member => (bool)alive.GetValue(member)).Select(member => (Aircraft)memberAircraft.GetValue(member)).Where(jet => jet != null && !jet.disabled);
+
         private bool StillAttacks(object member) =>
             (bool)alive.GetValue(member) && memberAircraft.GetValue(member) is Aircraft aircraft && aircraft != null && !aircraft.disabled &&
             !leaving(aircraft) && (bool)isAttacker.Invoke(null, new[] { role.GetValue(member) });

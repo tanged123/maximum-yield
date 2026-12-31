@@ -129,11 +129,24 @@ internal static class Check
         That(Markers.TryMap(ship, out shown) && shown == drawing && ship.mapIconSize == 2f, "and keeps its own picture on the map, drawn smaller");
         That(!Markers.Apply(ship) && ship.mapIconSize == 2f, "and is made smaller only once");
 
+        // As Blueprinter and others make their units: a copy of one that has our picture already.
+        var tankCopy = Unit<VehicleDefinition>("Tank copy", launcherMarker, launcherMarker, tankSymbol);
+        tankCopy.code = "MBT";
+        That(Markers.Apply(tankCopy) && tankCopy.mapIcon == tankSymbol && Markers.TryMap(tankCopy, out shown) && shown == square, "a copy of a changed vehicle shows the game's square on the map too");
+        That(!Markers.Apply(tankCopy), "and is looked at only once");
+        var shipCopy = Unit<ShipDefinition>("Carrier copy", launcherMarker, launcherMarker, carrierSymbol);
+        shipCopy.mapIconSize = 4f;
+        carriers.Add(shipCopy);
+        That(Markers.Apply(shipCopy) && shipCopy.mapIcon == carrierSymbol && Markers.TryMap(shipCopy, out shown) && shown == drawing && shipCopy.mapIconSize == 2f, "a copy of a changed ship shows the first one's picture on the map, made smaller too");
+
         var jet = Unit<AircraftDefinition>("Jet", plane, plane, drawing);
         jet.mapIconSize = 2f;
         That(Markers.Apply(jet) && jet.mapIcon == clean && jet.mapIconSize == 2f, "an aircraft gets its cleaned outline in lists");
         That(Markers.TryMap(jet, out shown) && shown == drawing, "and keeps its own picture and size on the map");
         That(!Markers.Apply(jet) && Markers.TryMap(jet, out shown) && shown == drawing, "and only once");
+
+        var jetCopy = Unit<AircraftDefinition>("Jet copy", plane, plane, clean);
+        That(Markers.Apply(jetCopy) && Markers.TryMap(jetCopy, out shown) && shown == drawing, "a copy of a changed aircraft shows the first one's outline on the map");
 
         var odd = Unit<AircraftDefinition>("Odd", plane, plane, broken);
         That(!Markers.Apply(odd) && odd.mapIcon == broken && !Markers.TryMap(odd, out _), "an outline that can't be read stays");

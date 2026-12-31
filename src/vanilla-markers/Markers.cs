@@ -20,6 +20,9 @@ internal static class Markers
     /// <summary>What the map shows for a unit whose list picture is ours: the picture that it had, or the game's.</summary>
     private static readonly Dictionary<UnitDefinition, Sprite> onMap = new Dictionary<UnitDefinition, Sprite>();
 
+    /// <summary>The picture that the first unit with one of our pictures had before.</summary>
+    private static readonly Dictionary<Sprite, Sprite> before = new Dictionary<Sprite, Sprite>();
+
     internal static bool Ready => known.Count > 0;
 
     /// <summary>Call before mods add their units. What is known stays, so a mod's copy never takes the place of the original.</summary>
@@ -47,6 +50,8 @@ internal static class Markers
     internal static bool Apply(UnitDefinition unit)
     {
         if (unit == null || !Ready) return false;
+        // Many mods copy one of the game's units after it got our picture, so the copy never had another one.
+        if (MapPictures.IsOurs(unit.mapIcon) && !onMap.ContainsKey(unit) && before.TryGetValue(unit.mapIcon, out Sprite original)) unit.mapIcon = original;
         bool friendly = IsForeign(unit.friendlyIcon), hostile = IsForeign(unit.hostileIcon);
         // The game has emplaced guns without a map picture. With the symbols they get one.
         bool map = !MapPictures.IsOurs(unit.mapIcon) && (MapPictures.Ready || IsForeign(unit.mapIcon));
@@ -95,7 +100,7 @@ internal static class Markers
             if (unit.mapIcon == null) return false;
             Sprite outline = MapPictures.OutlineOf(unit.mapIcon);
             if (outline == unit.mapIcon) return false;
-            onMap[unit] = unit.mapIcon;
+            Remember(unit, outline);
             unit.mapIcon = outline;
             return true;
         }
@@ -103,10 +108,16 @@ internal static class Markers
         Sprite symbol = name == null ? null : MapPictures.Symbol(name);
         if (symbol == null) return false;
         if (IsForeign(unit.mapIcon)) ReplaceMap(unit, kind);
-        onMap[unit] = unit.mapIcon;
+        Remember(unit, symbol);
         if (unit.mapIcon != null && (kind is UnitKind.Ship or UnitKind.Carrier or UnitKind.Submarine)) Shrink(unit);
         unit.mapIcon = symbol;
         return true;
+    }
+
+    private static void Remember(UnitDefinition unit, Sprite ours)
+    {
+        onMap[unit] = unit.mapIcon;
+        if (!before.ContainsKey(ours)) before[ours] = unit.mapIcon;
     }
 
     private static void Shrink(UnitDefinition unit)

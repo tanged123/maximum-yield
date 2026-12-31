@@ -1,17 +1,20 @@
 """The SH-52's paint: sea grey with a dark belly, panel seams, screws, wear and markings."""
 import numpy as np
 
-from livery import Canvas, box, shield, stack, warning, words
+from livery import Canvas, box, emblem, roundel, shield, stack, warning, words
 from noise import blur, cloud, step
+from schemes import ANGLER, BDF, ZONES
 
-SEA, BACK, BELLY, DARK, INK = (143, 152, 160), (112, 123, 133), (70, 79, 88), (47, 52, 59), (40, 46, 54)
+BACK, SEA, BELLY = ZONES
 FRAMES = (-7.35, -6.55, -5.75, -4.95, -3.62, -2.92, -2.2, -1.55, 1.75, 2.22, 3.4, 4.98)
 STRINGERS = (.42, 1.02, 1.55, 2.08, 2.62)                            # angles from the top
 HATCHES = ((-3.27, 1.28, .34, .26), (-2.55, 2.32, .4, .3), (2.8, 2.3, .62, .3), (4.05, 2.02, .5, .34), (1.98, 1.3, .26, .4), (-6.2, 1.3, .3, .22),
            (-5.3, .72, .36, .2), (3.0, 1.82, .3, .2), (-1.0, 2.36, .55, .28), (.55, 2.36, .55, .28), (4.8, 1.75, .22, .2))    # along, angle, sizes
 
 
-def paint(pieces, bodies, painted, size, sheets):
+def paint(pieces, bodies, painted, size, sheets, scheme=ANGLER):
+    DARK = scheme.dark
+    ours = scheme.force == BDF
     c = Canvas(pieces, bodies, painted, size, sheets)
     x, y, z = c.at.T
     side = np.where(x > 0, 1., -1.)
@@ -33,10 +36,11 @@ def paint(pieces, bodies, painted, size, sheets):
     c.tint(np.where(on_hull, 1 - step(y + wave, low - .02, low + .02), 0), BELLY)
     c.tint(np.where(starts("Sponson", "GearDoor") | (~hull & (y < -1.9)), 1 - step(y + wave, -2.02, -1.98), 0), BELLY)
     c.tint(np.where(starts("Stabilator", "StubWing") & (c.face[:, 1] < 0), 1., 0), SEA)
+    scheme.lay(c)
     fin = starts("TailBoom") & ~hull
     plate = fin & ~((np.hypot(y - .5, z + 8.12) < .765))           # not the duct round the tail rotor
     c.tint(np.where(plate, step(y - .42 * (z + 8.4), 1.02, 1.03), 0), DARK)
-    c.tint(np.where(plate & (y > .3), step(y - .42 * (z + 8.4), .93, .935) * (1 - step(y - .42 * (z + 8.4), .985, .99)), 0), (38, 84, 158))
+    c.tint(np.where(plate & (y > .3), step(y - .42 * (z + 8.4), .93, .935) * (1 - step(y - .42 * (z + 8.4), .985, .99)), 0), scheme.accent)
     black = is_("Radome") | is_("Panel") & ~(hull & (z > 4.55)) & ~roof
     c.tint(black, DARK)
     shield_ = np.where(hull & (z > 4.6), 1 - step(np.nan_to_num(c.turn, nan=9) - np.interp(z, (4.6, 5.2, 5.5), (1.16, 1.06, .8)), -.012, .012), 0) * (1 - step(z, 5.44, 5.45))
@@ -132,30 +136,30 @@ def paint(pieces, bodies, painted, size, sheets):
     c.colour *= (1 + .022 * broad + .018 * fine)[:, None]
 
     # Markings. Letters read from left to right on both sides.
-    ink, pale, red = (44, 50, 58), (206, 212, 216), (168, 40, 34)
+    ink, pale, red = scheme.mark, scheme.pale, scheme.warn
     s = np.abs(c.around)
     for sign in (1, -1):
         on, ahead = hull & (side == sign), z * sign
         put = lambda what, z0, angle, h, **k: c.decal(what, on, ahead, (a - angle) * radius, (z0 * sign, 0), h, **k)
-        put(shield(), -2.62, 1.2, .62)
-        put(words("BDF", ink), -3.62, 1.22, .24)
+        put(shield() if ours else roundel(), -2.62, 1.2, .62)
+        put(words(scheme.force, ink), -3.62, 1.22, .24)
         put(words("SH-52", ink), 2.86, 1.62, .2)
-        put(warning("DANGER"), -5.72, 1.12, .15)
+        put(warning("DANGER", red) if scheme is not ANGLER else warning("DANGER"), -5.72, 1.12, .15)
         put(words("ROTOR BLAST", red, 90), -5.72, 1.42, .05)
         put(stack(words("RESCUE", (150, 104, 28), 120), words("PUSH TO OPEN  >", ink, 70)), 1.99, 1.1, .1)
         put(words("NO STEP", ink, 80), 2.0, .55, .045)
         put(stack(words("GROUND HERE", ink, 80), words("115/200V 400HZ", ink, 60)), -3.27, 1.56, .07)
         put(stack(words("HYD FLUID", ink, 80), words("MIL-H-83282", ink, 60)), -2.55, 2.02, .06)
-        put(words("152 07", ink, 150), -6.6, 1.35, .13)
+        put(words(scheme.numbers[1], ink, 150), -6.6, 1.35, .13)
         flat = fin & (side == sign) & (np.abs(c.face[:, 0]) > .6)
         c.decal(words("ASW-07", pale), flat, ahead, -y, (-9.07 * sign, -1.62), .16)
-        c.decal(warning("DANGER"), flat, ahead, -y, (-8.62 * sign, .8), .1)
+        c.decal(warning("DANGER", red) if scheme is not ANGLER else warning("DANGER"), flat, ahead, -y, (-8.62 * sign, .8), .1)
         cabin = door & (side == sign)
         c.decal(words("EXIT", (150, 104, 28), 120), cabin, ahead, -y, (.02 * sign, .62), .07)
         c.decal(stack(words("KEEP CLEAR", ink, 90), words("OF SLIDING DOOR", ink, 60)), cabin, ahead, -y, (.55 * sign, 1.2), .08)
     up = starts("StubWing") & (c.face[:, 1] > .3)
     for sign in (1, -1):
-        c.decal(shield(), up & (side == sign), x, -z, (sign * 2.36, 1.12), .42)
+        c.decal(shield() if ours else emblem(pale), up & (side == sign), x, -z, (sign * 2.36, 1.12), .42)
 
     # Surface.
     c.gloss[:] = np.where(is_("Radome"), .36, .33) + .03 * broad + .025 * fine

@@ -282,7 +282,7 @@ internal sealed class Airframe
         (string Theirs, string Ours)[] all = new[] { "L", "R" }.SelectMany(side => Surfaces.Select(surface => (surface.Theirs + side, surface.Ours + side))).ToArray();
         linkage.SetSurfaces(detail, Find(root, "airbrake"), all.Select(surface => Find(root, surface.Theirs + "_visible")).ToArray(), all.Select(surface => hinges[surface.Ours]).ToArray(),
             all.Select(surface => kit.Model.Movers[surface.Ours].Angle).ToArray());
-        linkage.SetCanopy(root, Find(root, "canopyHinge_Fb"), Find(root, "canopyframe_F"), hinges["canopy"], kit.Model.Movers["canopy"].Angle, hinges["canopy"].GetComponentsInChildren<Renderer>(true));
+        linkage.SetCanopy(Part("cockpit_F").transform, Find(root, "canopyHinge_Fb"), Find(root, "canopyframe_F"), hinges["canopy"], kit.Model.Movers["canopy"].Angle, hinges["canopy"].GetComponentsInChildren<Renderer>(true));
         // The folded legs reach through the thin skin. What is behind a shut door isn't drawn.
         linkage.SetDoors(new[] { hinges["gearF_L"], hinges["bay_L"], hinges["bay_R"] }, new[] { hinges["leg_F"], hinges["leg_L"], hinges["leg_R"] });
     }

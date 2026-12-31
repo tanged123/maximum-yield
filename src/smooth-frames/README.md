@@ -31,6 +31,12 @@ models are now redone when a strut has moved about one pixel on the screen; the 
 (`PhantomGear.cs`). Its 74 pieces of skin asked in every frame whether the part under them had come off; the ones in place
 now take turns, each in every third frame (`PhantomDamage.cs`).
 
+**The F-4E in the hangar.** Picking it stopped the game for 3 seconds the first time and 0.4 seconds each time after that,
+against 0.03 to 0.1 for most planes. It looks for hundreds of words in the names and descriptions of weapons to decide what
+it can carry: in all 2,400 of all mods the first time, in its own 570 every time. Each weapon's texts are now put in upper
+case once, which makes the search about nine times as fast (measured outside the game) and changes none of its answers
+(`PhantomWords.cs`).
+
 **The sharper Brawler, Vagrant and Chicane.** When one first appears, its mod makes an empty texture of up to 8192 x 8192 for its
 paint, which Unity fills while the game waits, and then reads the paint over it in the background. The filling is left
 out (`SharpPaints.cs`). Those frames took 82 to 150 ms in an RTS match; how much of that was the filling isn't measured yet.

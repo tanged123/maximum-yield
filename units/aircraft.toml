@@ -19,6 +19,7 @@ loadouts = ["Close support", "Bombing", "Air to air"]
 from_ships = true
 tail_hook = false
 span = 11.6
+length = 10.4
 takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -36,6 +37,7 @@ weapons_of = ["NATO"]
 loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship"]
 from_ships = true
 span = 12.1
+length = 13.2
 takeoff = 300
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -52,6 +54,7 @@ weapons_of = ["NATO"]
 loadouts = ["Close support", "Strike", "Air to air"]
 from_ships = true
 span = 9.8
+length = 13.4
 takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium", "Large"]
 
@@ -70,6 +73,7 @@ from_ships = true  # a light propeller aircraft, like the CI-22 that the game fl
 hook_misleads = true
 tail_hook = false
 span = 11.5
+length = 11.6
 takeoff = 300
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -88,6 +92,7 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Stealth", "Close support"]
 from_ships = false
 span = 6
+length = 9.0
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -125,6 +130,7 @@ ace_tier = 1
 from_ships = true
 tail_hook = true
 span = 8.4
+length = 13.5
 takeoff = 500
 hangars = ["Revetment", "Shelter", "Medium", "BunkerSmall", "BunkerMedium"]
 
@@ -143,6 +149,7 @@ from_ships = true  # a tiltrotor, made as an escort for helicopters
 hook_misleads = true
 tail_hook = false
 span = 15.1
+length = 14.2
 takeoff = 400
 hangars = ["Revetment"]
 takeoff_music = "VL-49 Tarantula"
@@ -325,8 +332,10 @@ note = "A tiltrotor: it hovers like a helicopter and reaches 600 km/h with its r
 from_ships = true
 lands_vertically = true
 span = 18.4  # from blade tip to blade tip
+length = 13.4
 takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium", "Large"]  # wherever the VT-7 is offered
+helipad_only = true
 in_missions = false  # no player has flown it yet
 
 [SAH10A_Adder]
@@ -473,6 +482,7 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Close support", "Strike: @Guided | @Glide", "Bombing", "Anti-ship"]
 from_ships = false
 span = 19
+length = 18.0
 takeoff = 500
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -492,6 +502,7 @@ rank = { ours = 2, author = 1 }
 why = "It does the same job as the game's Brawler, which needs rank 2."
 from_ships = false
 span = 17.5
+length = 16.3
 takeoff = 450
 hangars = ["Revetment", "Medium"]
 
@@ -530,6 +541,7 @@ loadouts = ["Strike", "Close support", "Bombing", "Anti-ship"]
 note = "A cheap strike jet with a crew of two. It is much faster than the other attack jets of its rank, but it has thin armour, four pylons and no radar."
 from_ships = false
 span = 8.9
+length = 15.5
 takeoff = 280
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the T/A-30 is offered
 in_missions = false  # no player has flown it yet
@@ -549,6 +561,7 @@ loadouts = ["Anti-ship", "Strike", "Bombing", "SEAD"]
 from_ships = true
 tail_hook = true
 span = 13.4
+length = 19.33
 takeoff = 1090
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -572,6 +585,7 @@ ace_tier = 1
 from_ships = false
 tail_hook = false
 span = 9.4
+length = 14.9
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
 takeoff_music = "FS-20 Vortex"  # instead of the same pop song
@@ -696,6 +710,7 @@ loadouts = ["Stealth", "Multirole", "Air to air", "Strike", "SEAD"]
 ace_tier = 1
 from_ships = false
 span = 11
+length = 15.8
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -715,6 +730,7 @@ from_ships = false  # its mod gives it a tail hook, but the real one never flew 
 hook_misleads = true
 tail_hook = true
 span = 10.6
+length = 16.2
 takeoff = 350
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -797,6 +813,7 @@ ace_tier = 2
 from_ships = false
 tail_hook = false
 span = 13.1
+length = 19.41
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 takeoff_music = "KR-67 Ifrit"  # instead of pop song with vocals
@@ -818,6 +835,7 @@ ace_tier = 1
 from_ships = false
 tail_hook = false
 span = 12.8
+length = 16.8
 takeoff = 600
 hangars = ["Shelter", "Medium"]
 
@@ -943,6 +961,7 @@ ace_tier = 2
 from_ships = false
 tail_hook = false
 span = 14.1
+length = 20.57
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -961,6 +980,7 @@ loadouts = ["Stealth", "Air to air", "Strike", "Anti-ship"]
 ace_tier = 2
 from_ships = true
 span = 9.3
+length = 14.1
 takeoff = 100
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -1039,6 +1059,7 @@ never_carries = ["FQ-102 Hydra (A2A)", "FQ-102 Hydra (A2G)"]
 ace_tier = 2
 from_ships = false
 span = 14.6
+length = 24.3
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 
@@ -1080,6 +1101,7 @@ why = "Ifrit-class stealth and 18 g for less than a Revoker."
 from_ships = true
 tail_hook = true
 span = 9.3
+length = 14.1
 takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium"]
 takeoff_music = "FS-20 Vortex"
@@ -1143,6 +1165,7 @@ ace_tier = 2
 from_ships = true
 tail_hook = true
 span = 14.3
+length = 19.0
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -1163,6 +1186,7 @@ ace_tier = 1
 from_ships = true
 lands_vertically = true
 span = 19.0
+length = 26.7
 takeoff = 180
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the KR-67 is offered
 in_missions = false  # no player has flown it yet
@@ -1251,6 +1275,7 @@ ace_tier = 2
 from_ships = false
 tail_hook = false
 span = 13.3
+length = 20.5
 takeoff = 600
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -1309,6 +1334,7 @@ ace_tier = 2
 from_ships = false
 tail_hook = false
 span = 13.3
+length = 21.7
 takeoff = 1200
 hangars = ["Revetment", "Medium"]
 
@@ -1353,6 +1379,7 @@ ace_tier = 2
 from_ships = true
 tail_hook = true
 span = 17.6
+length = 18.4
 takeoff = 500
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -1456,6 +1483,7 @@ loadouts = ["Bombing", "Cruise missiles", "Anti-ship", "Strike"]
 heavy = true
 from_ships = false
 span = 36.5
+length = 27.4
 takeoff = 1200
 hangars = ["Medium", "Large", "BunkerMedium"]
 
@@ -1477,6 +1505,7 @@ rank = { ours = 5, author = 6 }
 why = "The game's own rank 6 bomber. It is stealthier and faster than the Darkreach but carries fewer bombs, so it sits beside it at rank 5 and costs more."
 from_ships = false
 span = 31.6
+length = 24.9
 takeoff = 1200
 hangars = ["Medium", "Large", "BunkerMedium"]
 
@@ -1557,6 +1586,7 @@ ace_tier = 0  # only the named squadron Black Meridian flies it, with its own we
 from_ships = true
 tail_hook = true
 span = 19.2
+length = 18.9
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
 
@@ -1663,6 +1693,7 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Jamming", "SEAD", "AWACS", "Air to air", "Strike"]
 from_ships = true
 span = 18.1
+length = 19.2
 takeoff = 150
 hangars = ["Medium", "Large", "BunkerMedium"]
 
@@ -1685,6 +1716,7 @@ ace_tier = 0  # a jammer, which only escorts in the named squadron Leviathan
 from_ships = true
 tail_hook = true
 span = 14.1
+length = 19.54
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 
@@ -1746,6 +1778,7 @@ loadouts = ["Supplies", "Vehicles"]
 note = "A small transport for short fields: 6.5 t through its ramp, a gun at each side door and four light pylons. It is slow and hardly armoured."
 from_ships = false
 span = 17.1
+length = 14.4
 takeoff = 310
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the CI-22 is offered
 in_missions = false  # no player has flown it yet
@@ -1783,6 +1816,7 @@ heavy = true
 note = "Its cargo hold takes up to 8 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
 from_ships = false
 span = 75
+length = 51.3
 takeoff = 900
 hangars = ["Large"]
 
@@ -2192,6 +2226,7 @@ from_ships = true
 tail_hook = true
 no_nuclear = true  # it is meant to be average in weapons
 span = 22.1  # the wings fold on the ground, and hit things only as far out as the Huntsman's
+length = 18.9
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
 in_missions = false  # no player has flown it yet
@@ -2212,6 +2247,7 @@ note = "Its speed comes with height: 1,600 km/h at sea level, 5,000 km/h at 20 k
 ace_tier = 3
 from_ships = false
 span = 11.8
+length = 20.8
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the KR-67 is offered
 in_missions = false  # no player has flown it yet

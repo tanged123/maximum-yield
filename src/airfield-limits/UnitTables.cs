@@ -27,10 +27,16 @@ namespace AirfieldLimits
             "UFO",
         };
 
-        /// <summary>Aircraft of an ordinary span that still don't fit a medium hangar. They fly from the large one, and <see cref="LargeHangar"/> adds them to it.</summary>
+        /// <summary>Aircraft of an ordinary span that still don't fit a medium hangar. They fly from the large one, and <see cref="Guests"/> adds them to it.</summary>
         internal static readonly HashSet<string> LargeHangarOnly = new HashSet<string>
         {
             "B52J",
+        };
+
+        /// <summary>Aircraft that fly from helipads although their pilots aren't helicopter pilots. <see cref="Guests"/> adds them there.</summary>
+        internal static readonly HashSet<string> HelipadOnly = new HashSet<string>
+        {
+            "BS_RH68Sparrowhawk",
         };
 
         /// <summary>Aircraft that belong on ships although no tail hook can be selected for them.</summary>

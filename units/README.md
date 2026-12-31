@@ -85,8 +85,9 @@ Where it may fly from ([Airfield Limits](../src/airfield-limits/README.md)):
 | `tail_hook` | Whether a tail hook can be selected for it, for aircraft that a mod offers on some ship |
 | `hook_misleads` | `true` if `from_ships` differs from what the tail hook says. The plugin goes by the hook, so it has to be told. |
 | `lands_vertically` | `true` if it needs no hook and no runway |
-| `span`, `takeoff`, `hangars` | Its measures in metres and the hangars its mod puts it in. The plugin reads them from the game. Here they are for the check that every aircraft keeps enough airbases. |
+| `span`, `length`, `takeoff`, `hangars` | Its measures in metres and the hangars its mod puts it in. The plugin reads them from the game. Here they are for the check that every aircraft keeps enough airbases. |
 | `large_hangar_only` | `true` if it doesn't fit a medium hangar although it is less than 60 m wide |
+| `helipad_only` | `true` for a tiltrotor that belongs on helipads, not in hangars. The plugin offers it there. Helicopters go there by themselves. |
 
 Radar signatures: the distance at which a radar sees an aircraft follows the fourth root of `radar_size`. In the game itself the
 FS-20 has 0.001, the FS-12 0.08, the A-19 0.6, the C-75 20, and helicopters 0.02 to 0.03.

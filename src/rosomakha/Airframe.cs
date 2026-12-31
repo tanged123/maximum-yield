@@ -413,7 +413,7 @@ internal sealed class Airframe
             Enumerable.Range(1, 4).Select(i => hinges["fan_" + i]).ToArray());
         linkage.SetNozzles(root, Find(root, "thrustTransform"), new[] { hinges["seg1_L"], hinges["seg1_R"] }, new[] { hinges["seg2_L"], hinges["seg2_R"] }, fire);
         linkage.SetRest(Find(root, "airbrakeHinge"), new[] { hinges["leg_L"], hinges["leg_R"] }, new[] { hinges["tailgear_L"], hinges["tailgear_R"] }, kit.Model.Movers["tailgear_L"].Angle);
-        linkage.SetCanopy(Find(root, "canopyHinge"), Find(root, "canopyFrame"), hinges["canopy"], hinges["canopy"].GetComponentsInChildren<Renderer>(true).Concat(second).ToArray());
+        linkage.SetCanopy(Part("cockpit").transform, Find(root, "canopyHinge"), Find(root, "canopyFrame"), hinges["canopy"], hinges["canopy"].GetComponentsInChildren<Renderer>(true).Concat(second).ToArray());
 
         // The folded legs reach through the thin skin, and nobody sees into a closed cell. What is behind a shut door isn't drawn.
         string[] doors = { "gearF_L", "gear_L", "gear_R" };

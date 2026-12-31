@@ -89,6 +89,7 @@ internal static class Check
         That(!medium.CanSpawnAircraft(null), "no aircraft does no harm");
         Helicopters(fs12);
         Guests(c75);
+        SmallHangars(fs12);
         Ships(fighter, fs12);
     }
 
@@ -106,6 +107,18 @@ internal static class Check
         That(Offers(shelter, osprey), "but a modded tiltrotor");
         That(Offers(pad, angler) && Offers(pad, ibis), "a helipad offers helicopters");
         That(Offers(deck, angler), "so does a ship");
+
+        // The Sparrowhawk is a tiltrotor with the pilot of a plane. Its mod offers it wherever the VT-7 is.
+        AircraftDefinition hawk = Plane("BS_RH68Sparrowhawk", 18f, 100f);
+        hawk.aircraftParameters.verticalLanding = true;
+        Arm(hawk, false);
+        Hangar other = Hangar(Base(null, 2416f, 60f), fs12, hawk), frigate = Hangar(Base(Vessel("Frigate1"), 0f, 0f), ibis),
+            carrier = Hangar(Base(Vessel("AssaultCarrier1"), 0f, 0f), hawk);
+        Register(hawk);
+        That(!Offers(other, hawk), "no hangar offers the Sparrowhawk");
+        That(Offers(pad, hawk), "but every helipad");
+        That(Offers(carrier, hawk) && !Offers(frigate, hawk), "ships stay as they are");
+        Encyclopedia.Lookup.Remove(hawk.jsonKey);
         Plugin.Configure(new Plugin.Settings { AnyAirfield = Plugin.Parse("UT_Angler") });
         That(Offers(shelter, angler), "an exempt helicopter flies from anywhere");
         Plugin.Configure(new Plugin.Settings());
@@ -119,15 +132,48 @@ internal static class Check
         Hangar medium = Hangar(Base(null, 2416f, 60f), b52), large = Hangar(Base(null, 2416f, 60f), c75),
             strip = Hangar(Base(null, 1883f, 30f), c75);
         That(!Offers(large, b52), "without its mod, no hangar offers the B-52J");
-        if (Encyclopedia.Lookup == null)
-            AccessTools.Field(typeof(Encyclopedia), "Lookup").SetValue(null, new System.Collections.Generic.Dictionary<string, UnitDefinition>());
-        Encyclopedia.Lookup["B52J"] = b52;
+        Register(b52);
         That(!Offers(medium, b52), "the medium hangar doesn't take it");
         That(Offers(large, b52), "the large one does");
         That(!Offers(strip, b52), "but not at a runway that is too short");
         large.GetAvailableAircraft();
         That(((AircraftDefinition[])Roster.GetValue(large)).Count(plane => plane == b52) == 1, "it is added once");
         Encyclopedia.Lookup.Remove("B52J");
+    }
+
+    private static void Register(AircraftDefinition plane)
+    {
+        if (Encyclopedia.Lookup == null)
+            AccessTools.Field(typeof(Encyclopedia), "Lookup").SetValue(null, new System.Collections.Generic.Dictionary<string, UnitDefinition>());
+        Encyclopedia.Lookup[plane.jsonKey] = plane;
+    }
+
+    /// <summary>The KR-37 lands vertically and is longer than an aircraft shelter.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void SmallHangars(AircraftDefinition fs12)
+    {
+        AircraftDefinition jumper = Plane("BS_KR37Rosomakha", 19f, 180f);
+        jumper.length = 26.7f;
+        jumper.aircraftParameters.verticalLanding = true;
+        Hangar shelter = Hangar(Base(null, 2416f, 60f), fs12, jumper), medium = Hangar(Base(null, 2416f, 60f), fs12, jumper),
+            deck = Hangar(Base(Vessel("FleetCarrier1"), 211f, 20f), jumper);
+        Name(shelter, "shelter1");
+        Name(medium, "hangar_med");
+        That(!Offers(shelter, jumper) && Offers(shelter, fs12), "a shelter doesn't offer an aircraft that is longer than it");
+        AircraftDefinition ibis = Plane("UtilityHelo1", 14f, 0f);
+        Hangar opened = Hangar(Base(null, 0f, 0f), ibis, jumper);
+        Name(opened, "shelter1");
+        That(Offers(opened, jumper), "one that puts its aircraft on a pad does");
+        That(Offers(medium, jumper) && Offers(deck, jumper), "a medium hangar and a carrier do");
+        Plugin.Configure(new Plugin.Settings { AnyAirfield = Plugin.Parse("BS_KR37Rosomakha") });
+        That(Offers(shelter, jumper), "an exempt one spawns anywhere");
+        Plugin.Configure(new Plugin.Settings());
+    }
+
+    private static void Name(Hangar hangar, string building)
+    {
+        hangar.attachedUnit.definition = New<BuildingDefinition>();
+        hangar.attachedUnit.definition.jsonKey = building;
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

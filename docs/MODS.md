@@ -156,7 +156,7 @@ These are being tested and may still change or be left out of the next version.
 | [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.4.6 | Spoken stories for twenty-one missions, and pilots, ships and ground units that react on the radio. The recordings are not in this repository. | Ours |
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
 | [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.4 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
-| Theater Command | 0.36.34 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
+| Theater Command | 0.36.36 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
 
 ### Updated since 1.0.0
 

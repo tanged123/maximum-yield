@@ -108,7 +108,7 @@ internal static class Refit
         if (weapons.hardpointSets.Length != stores.Length - Lasers.Length) throw new InvalidOperationException($"it has {weapons.hardpointSets.Length} stations instead of {stores.Length - Lasers.Length}");
         WeaponMount[] mounts = stores.Select(key => Encyclopedia.WeaponLookup.TryGetValue(key, out WeaponMount mount) ? mount : throw new KeyNotFoundException(key)).ToArray();
         weapons.hardpointSets = weapons.hardpointSets.Concat(Lasers.Select(laser => Station(laser.Name, prefab.transform, parts[laser.Part], laser.At, laser.Yaw, weapons.hardpointSets[0]))).ToArray();
-        for (int i = 1; i < mounts.Length; i++) Seat(weapons.hardpointSets[i], mounts[i], prefab.transform, i <= podSkin.Length ? podSkin[i - 1] : Lasers[i - 1 - podSkin.Length].At.y);
+        for (int i = 1; i < mounts.Length; i++) Seat(weapons.hardpointSets[i], mounts[i], prefab.transform, i <= podSkin.Length ? podSkin[i - 1] : Lasers[i - 1 - podSkin.Length].At.y, i <= podSkin.Length ? 0.1f : 0.6f);
         for (int i = 0; i < mounts.Length; i++) weapons.hardpointSets[i].weaponOptions = new List<WeaponMount> { mounts[i] };
         var loadout = new Loadout(mounts.Select(mount => new Loadout.Mount(mount)).ToList());
         AircraftParameters its = ship.aircraftParameters;
@@ -132,10 +132,10 @@ internal static class Refit
         };
     }
 
-    /// <summary>Moves a station up or down until the top of what hangs there is a hand's breadth inside the hull.</summary>
-    private static void Seat(HardpointSet station, WeaponMount mount, Transform ship, float skin)
+    /// <summary>Moves a station up or down until the top of what hangs there is so many metres inside the hull. A round laser turret needs more than a
+    /// pylon, or it touches the hull in one point and seems to float.</summary>
+    private static void Seat(HardpointSet station, WeaponMount mount, Transform ship, float skin, float inside)
     {
-        const float Inside = 0.1f;
         Transform place = station.hardpoints[0].transform, root = mount.prefab.transform;
         float top = float.MinValue, bottom = float.MaxValue;
         foreach (MeshFilter shape in mount.prefab.GetComponentsInChildren<MeshFilter>())
@@ -157,7 +157,7 @@ internal static class Refit
             Plugin.Log.LogWarning($"AC-91 {station.name}: {mount.name} isn't seated, its shape runs from {bottom:0.0} to {top:0.0} m.");
             return;
         }
-        at.y = skin + Inside - top;
+        at.y = skin + inside - top;
         place.position = ship.TransformPoint(at);
         Plugin.Log.LogInfo($"AC-91 {station.name}: {mount.name} ({bottom:0.0} to {top:0.0} m) sits at {at.y:0.0} m instead of {before:0.0} m, the hull is at {skin:0.0} m.");
     }

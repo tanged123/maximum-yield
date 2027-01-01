@@ -10,7 +10,8 @@ namespace DroneOrders;
 
 /// <summary>
 /// Drones that a stealth fighter brings along: two light ones or a heavy one, chosen in the hangar like a weapon. They cost
-/// what they cost alone, take off from the same airbase after the fighter, and are under its pilot's orders once they fly.
+/// what they cost alone, join the fighter in the air right after its takeoff, and are then under its pilot's orders. They don't use
+/// the airbase: from a hangar they came far too late, or never where the field was full.
 /// </summary>
 internal static class Wingmen
 {
@@ -52,18 +53,18 @@ internal static class Wingmen
     /// </summary>
     internal static readonly (string Drone, string Kind, int Count, string Name, string Text)[] Choices =
     {
-        (Drones.Hammerhead, "Msp_UCAV1_Interceptor", 2, "Q-4D (Interceptor) x2", "Two light drones that take off after you, each with four AAM-32 for aircraft up to 55 km away."),
-        (Drones.Hammerhead, "Msp_UCAV1_GroundStrike", 2, "Q-4D (Strike) x2", "Two light drones that take off after you, each with two 250 kg glide bombs and two AGM-48."),
-        (Drones.Hammerhead, "Msp_UCAV1_RadarHunter", 2, "Q-4D (Radar Hunter) x2", "Two light drones that take off after you, each with two ARAD-58 for radars and two AGM-48."),
-        (Drones.Hammerhead, "Msp_UCAV1_ShipKiller", 2, "Q-4D (Ship Killer) x2", "Two light drones that take off after you, each with four AGM-59 anti-ship missiles."),
-        (Drones.Hammerhead, "Msp_UCAV1_Jammer", 2, "Q-4D (Jammer) x2", "Two light drones that take off after you, each with two radar jammers and two AGM-48."),
-        (Drones.Hammerhead, "Msp_UCAV1_Guardian", 2, "Q-4D (Guardian) x2", "Two light drones that take off after you, each with two lasers against missiles and two infrared missiles."),
-        (Drones.Hydra, "P_MiniDrone1_single_A2A", 2, "FQ-102 (A2A) x2", "Two small drones that take off after you, armed for aircraft. Cheap and short-ranged."),
-        (Drones.Hydra, "P_MiniDrone1_single_A2G", 2, "FQ-102 (A2G) x2", "Two small drones that take off after you, armed for ground targets. Cheap and short-ranged."),
-        (Drones.Vortex, Drones.VortexAir, 1, "FQ-20A (A2A) x1", "One heavy drone that takes off after you, with its own radar, armed for aircraft. It takes no orders while it is jammed."),
-        (Drones.Vortex, Drones.VortexGround, 1, "FQ-20A (A2G) x1", "One heavy drone that takes off after you, with its own radar, armed for ground targets. It takes no orders while it is jammed."),
-        (Drones.Kestrel, Drones.KestrelAir, 1, "FQ-106 (A2A) x1", "One fast stealth drone that takes off after you, armed for aircraft."),
-        (Drones.Kestrel, Drones.KestrelGround, 1, "FQ-106 (A2G) x1", "One fast stealth drone that takes off after you, armed for ground targets.")
+        (Drones.Hammerhead, "Msp_UCAV1_Interceptor", 2, "Q-4D (Interceptor) x2", "Two light drones that join you after takeoff, each with four AAM-32 for aircraft up to 55 km away."),
+        (Drones.Hammerhead, "Msp_UCAV1_GroundStrike", 2, "Q-4D (Strike) x2", "Two light drones that join you after takeoff, each with two 250 kg glide bombs and two AGM-48."),
+        (Drones.Hammerhead, "Msp_UCAV1_RadarHunter", 2, "Q-4D (Radar Hunter) x2", "Two light drones that join you after takeoff, each with two ARAD-58 for radars and two AGM-48."),
+        (Drones.Hammerhead, "Msp_UCAV1_ShipKiller", 2, "Q-4D (Ship Killer) x2", "Two light drones that join you after takeoff, each with four AGM-59 anti-ship missiles."),
+        (Drones.Hammerhead, "Msp_UCAV1_Jammer", 2, "Q-4D (Jammer) x2", "Two light drones that join you after takeoff, each with two radar jammers and two AGM-48."),
+        (Drones.Hammerhead, "Msp_UCAV1_Guardian", 2, "Q-4D (Guardian) x2", "Two light drones that join you after takeoff, each with two lasers against missiles and two infrared missiles."),
+        (Drones.Hydra, "P_MiniDrone1_single_A2A", 2, "FQ-102 (A2A) x2", "Two small drones that join you after takeoff, armed for aircraft. Cheap and short-ranged."),
+        (Drones.Hydra, "P_MiniDrone1_single_A2G", 2, "FQ-102 (A2G) x2", "Two small drones that join you after takeoff, armed for ground targets. Cheap and short-ranged."),
+        (Drones.Vortex, Drones.VortexAir, 1, "FQ-20A (A2A) x1", "One heavy drone that joins you after takeoff, with its own radar, armed for aircraft. It takes no orders while it is jammed."),
+        (Drones.Vortex, Drones.VortexGround, 1, "FQ-20A (A2G) x1", "One heavy drone that joins you after takeoff, with its own radar, armed for ground targets. It takes no orders while it is jammed."),
+        (Drones.Kestrel, Drones.KestrelAir, 1, "FQ-106 (A2A) x1", "One fast stealth drone that joins you after takeoff, armed for aircraft."),
+        (Drones.Kestrel, Drones.KestrelGround, 1, "FQ-106 (A2G) x1", "One fast stealth drone that joins you after takeoff, armed for ground targets.")
     };
 
     /// <summary>
@@ -73,15 +74,14 @@ internal static class Wingmen
     private const float ComputerShare = 1f / 4f;
     internal const int ComputerMost = 4;
 
-    /// <summary>Seconds in which each drone has to get a hangar. After that it is paid back.</summary>
-    private const float Patience = 150f;
+    /// <summary>Seconds after the start before the first drone comes, and between two of them.</summary>
+    private const float FirstAfter = 3f, Every = 1f;
 
-    /// <summary>The fighter first rolls clear of its hangar. Metres above ground from which a drone listens.</summary>
-    private const float FirstAfter = 6f, Every = 1f, Flying = 120f;
+    /// <summary>Metres above ground and m/s from which a fighter counts as flying, so that its drones join it.</summary>
+    private const float Flying = 50f, Fast = 80f;
 
-    /// <summary>Seconds without a hangar after which the pilot is told, and how often a base may refuse before it counts as a no.</summary>
-    private const float Word = 20f;
-    private const int Refusals = 5;
+    /// <summary>Metres: how far behind and beside the fighter a drone appears, where its pilot isn't looking, and how high above the ground at least.</summary>
+    private const float Behind = 1200f, Beside = 150f, Clear = 200f;
 
     /// <summary>Mods finish some aircraft shortly after the game's list, and one cuts its stations back. Seconds to look again.</summary>
     private const int Looks = 30;
@@ -95,24 +95,15 @@ internal static class Wingmen
     private static float next, nextLook;
     private static int looks;
 
-    /// <summary>The drone that is asking for a hangar just now, and the fighter it goes with.</summary>
-    private static AircraftDefinition asking, askingFor;
-
-    /// <summary>One fighter and the drones that are on their way to it.</summary>
+    /// <summary>One fighter and the drones that will join it once it flies.</summary>
     internal sealed class Party
     {
         internal Aircraft Leader;
+        internal Player Pilot;
         internal AircraftDefinition Drone;
-        internal Airbase Base;
-        internal int Choice, Wanted, Refused;
+        internal int Choice, Wanted;
         internal float Since;
         internal bool Paid, Told;
-
-        /// <summary>In a hangar whose doors have to open first.</summary>
-        internal readonly List<Hangar> Inside = new List<Hangar>();
-
-        /// <summary>On the ground or climbing.</summary>
-        internal readonly List<Aircraft> Rolling = new List<Aircraft>();
     }
 
     internal static void Install(Harmony harmony)
@@ -124,7 +115,6 @@ internal static class Wingmen
         harmony.Patch(AccessTools.DeclaredMethod(typeof(WeaponManager), nameof(WeaponManager.SelectAIAircraftWeapons)), postfix: Ours(nameof(AfterChance)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(WeaponChecker), nameof(WeaponChecker.GetAvailableWeaponsNonAlloc)), postfix: Ours(nameof(AfterOffer), Priority.Last));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(WeaponChecker), nameof(WeaponChecker.VetLoadout)), prefix: Ours(nameof(SetPrices)));
-        harmony.Patch(AccessTools.DeclaredMethod(typeof(Hangar), nameof(Hangar.CanSpawnAircraft)), postfix: Ours(nameof(AfterFits)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Spawner), nameof(Spawner.SpawnAircraft)), postfix: Ours(nameof(AfterSpawn), Priority.Low));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(SavedLoadout), nameof(SavedLoadout.CreateLoadout), new[] { typeof(WeaponManager) }), prefix: Ours(nameof(BeforeReading), Priority.First));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(PylonIndicator), "Start"), prefix: Ours(nameof(HideFromHud), Priority.First), finalizer: Ours(nameof(ShowAgain)));
@@ -133,17 +123,12 @@ internal static class Wingmen
 
     // ---------- other mods' rules about their own aircraft ----------
 
-    private const string VariantRule = "JpT.NuclearOption.VortexConventional.Fs20VariantAvailability";
-
     /// <summary>After every other mod that changes stations there.</summary>
     private const int LastOfAll = -1000;
 
     private static void OtherMods(Harmony harmony)
     {
         HarmonyMethod Ours(string name) => new HarmonyMethod(typeof(Wingmen), name) { priority = Priority.First };
-        // The pack hides the FQ-20A in the hangar, and then the Vortex mod refuses it everywhere, without a word.
-        if (AccessTools.TypeByName(VariantRule) is Type rule)
-            harmony.Patch(AccessTools.DeclaredMethod(rule, "Selectable") ?? throw new MissingMethodException(VariantRule, "Selectable"), postfix: new HarmonyMethod(typeof(Wingmen), nameof(AfterVariantRule)));
         // The J-36's stores page only works with exactly its own stations.
         if (AccessTools.TypeByName("J36MfdStores") is Type page && AccessTools.DeclaredMethod(page, "Refresh") is System.Reflection.MethodInfo refresh)
             harmony.Patch(refresh, prefix: Ours(nameof(HideFrom)), finalizer: new HarmonyMethod(typeof(Wingmen), nameof(ShowAgain)));
@@ -156,11 +141,6 @@ internal static class Wingmen
         // The Eroge Weapon Pack only gives the Su-35S its weapons while it has exactly its own stations.
         if (AccessTools.TypeByName("ErogeWeaponPack.Wt42.WtCatalog") is Type catalog && AccessTools.DeclaredMethod(catalog, "AddSu35") is System.Reflection.MethodInfo flanker)
             harmony.Patch(flanker, prefix: Ours(nameof(HideFromCatalog)), finalizer: new HarmonyMethod(typeof(Wingmen), nameof(ShowAgain)));
-    }
-
-    private static void AfterVariantRule(AircraftDefinition __0, ref bool __result)
-    {
-        if (asking != null && __0 == asking) __result = true;
     }
 
     private static void BeforeUpgrade(Loadout __0, WeaponManager ___manager)
@@ -367,38 +347,18 @@ internal static class Wingmen
             if (station != null && station.name == Station && ChoiceOf(station.mount.WeaponMount) >= 0) __result -= station.mount.WeaponMount.emptyCost;
     }
 
-    // ---------- taking off ----------
-
-    /// <summary>A drone may leave from any hangar that the fighter could leave from, also where the game doesn't offer it.</summary>
-    private static void AfterFits(Hangar __instance, AircraftDefinition definition, ref bool __result)
-    {
-        if (__result || asking == null || definition != asking || !FromShip(definition.jsonKey) && __instance.attachedUnit is Ship) return;
-        AircraftDefinition drone = asking;
-        asking = null;
-        __result = __instance.CanSpawnAircraft(askingFor);
-        asking = drone;
-    }
-
-    /// <summary>The others have no hook and need a runway.</summary>
-    internal static bool FromShip(string drone) => drone == Drones.Hydra || drone == Drones.Kestrel;
+    // ---------- joining ----------
 
     private static void AfterSpawn(Aircraft __result, Player player, Hangar spawningHangar)
     {
         if (__result == null || !Fleet.Host) return;
         try
         {
-            foreach (Party party in parties)
-            {
-                if (spawningHangar == null || party.Drone != __result.definition || !party.Inside.Remove(spawningHangar)) continue;
-                party.Rolling.Add(__result);
-                if (!party.Paid) gifts.Add(__result);
-                return;
-            }
             if (IsLeader(__result)) Bring(__result, player, spawningHangar != null ? spawningHangar.parentAirbase : null);
         }
         catch (Exception e)
         {
-            Plugin.Log.LogError($"The drones of {__result.definition.unitName} stay on the ground: {e}");
+            Plugin.Log.LogError($"The drones of {__result.definition.unitName} don't come: {e}");
         }
     }
 
@@ -409,23 +369,21 @@ internal static class Wingmen
         WeaponMount chosen = station >= 0 && leader.loadout != null && station < leader.loadout.mounts.Count ? leader.loadout.mounts[station].WeaponMount : null;
         int choice = ChoiceOf(chosen);
         bool gift = choice < 0 && player == null && from != null && !Tactics.Commanded && UnityEngine.Random.value < ComputerShare;
-        if (gift) choice = Gift(leader.NetworkHQ, from);
+        if (gift) choice = Gift(leader.NetworkHQ);
         if (choice < 0 || !(Definition(Choices[choice].Drone) is AircraftDefinition drone)) return;
-        // Placed by a mission, or in the air on the test range.
-        var party = new Party { Leader = leader, Drone = drone, Base = from, Choice = choice, Wanted = Choices[choice].Count, Since = Time.timeSinceLevelLoad, Paid = !gift };
+        var party = new Party { Leader = leader, Pilot = player, Drone = drone, Choice = choice, Wanted = Choices[choice].Count, Since = Time.timeSinceLevelLoad, Paid = !gift };
         if (player != null) player.AddAllocation(-Price(choice) * party.Wanted);
         parties.Add(party);
-        Plugin.Log.LogInfo($"{leader.definition.unitName} ({(player != null ? "player" : "computer")}) brings {Choices[choice].Name}{(from == null ? ", but not from a hangar" : "")}.");
+        Plugin.Log.LogInfo($"{leader.definition.unitName} ({(player != null ? "player" : "computer")}) brings {Choices[choice].Name}{(from == null ? ", started in the air" : "")}.");
     }
 
     /// <summary>A light pair that the side has in stock, or -1.</summary>
-    private static int Gift(FactionHQ side, Airbase from)
+    private static int Gift(FactionHQ side)
     {
         gifts.RemoveAll(drone => drone == null || drone.disabled);
-        int away = gifts.Count(drone => drone.NetworkHQ == side) + parties.Where(party => !party.Paid && party.Leader != null && party.Leader.NetworkHQ == side).Sum(party => party.Wanted + party.Inside.Count);
-        bool ship = from.TryGetAttachedUnit(out Unit unit) && unit is Ship;
+        int away = gifts.Count(drone => drone.NetworkHQ == side) + parties.Where(party => !party.Paid && party.Leader != null && party.Leader.NetworkHQ == side).Sum(party => party.Wanted);
         int[] fit = Enumerable.Range(0, Choices.Length).Where(i => Choices[i].Count > 1 && away + Choices[i].Count <= ComputerMost
-            && Available(i, side) && Stock(side, Definition(Choices[i].Drone)) >= Choices[i].Count && (!ship || FromShip(Choices[i].Drone))).ToArray();
+            && Available(i, side) && Stock(side, Definition(Choices[i].Drone)) >= Choices[i].Count).ToArray();
         return fit.Length == 0 ? -1 : fit[UnityEngine.Random.Range(0, fit.Length)];
     }
 
@@ -461,91 +419,84 @@ internal static class Wingmen
         }
     }
 
-    /// <summary>False when all its drones are with the fighter or gone.</summary>
+    /// <summary>False when all its drones are with the fighter, or none will come any more.</summary>
     private static bool Continue(Party party, float now)
     {
-        bool led = party.Leader != null && !party.Leader.disabled;
-        float waited = now - party.Since;
-        if (party.Wanted > 0 && waited > FirstAfter)
+        if (party.Leader == null || party.Leader.disabled)
         {
-            bool open = led && party.Base != null && !party.Base.disabled && party.Base.CurrentHQ == party.Leader.NetworkHQ;
-            if (party.Base == null) GiveBack(party, "only come from a hangar");
-            else if (!open) GiveBack(party, "can't start, the airbase is lost");
-            else if (!FromShip(party.Drone.jsonKey) && party.Base.TryGetAttachedUnit(out Unit unit) && unit is Ship) GiveBack(party, "need a runway and can't start from a ship");
-            else if (party.Refused >= Refusals) GiveBack(party, "can't start from this base");
-            else if (waited > Patience) GiveBack(party, "found no free hangar");
-            else if (Ask(party))
-            {
-                party.Wanted--;
-                party.Refused = 0;
-                if (party.Wanted == 0) Tell(party, $"Wingmen: {Choices[party.Choice].Name} taking off after you");
-            }
-            else if (!party.Told && waited > Word)
-            {
-                party.Told = true;
-                Tell(party, "Wingmen are waiting for a free hangar");
-            }
+            GiveBack(party);
+            return false;
         }
-        party.Inside.RemoveAll(hangar => hangar == null);
-        for (int i = party.Rolling.Count - 1; i >= 0; i--)
+        if (now - party.Since < FirstAfter) return true;
+        if (!Flies(party.Leader.radarAlt, party.Leader.speed))
         {
-            Aircraft drone = party.Rolling[i];
-            bool gone = drone == null || drone.disabled;
-            // Without its leader it is one more aircraft of its side.
-            if (!gone && led && drone.radarAlt < Flying) continue;
-            party.Rolling.RemoveAt(i);
-            if (!gone && led) Fleet.Join(drone, party.Leader, Choices[party.Choice].Kind);
+            if (!party.Told) Tell(party, $"Wingmen: {Choices[party.Choice].Name} will join you after takeoff");
+            party.Told = true;
+            return true;
         }
-        // A hangar that was destroyed with its doors closed never lets its drone out.
-        return party.Wanted > 0 || party.Rolling.Count > 0 || party.Inside.Count > 0 && now - party.Since < Patience * 2f;
+        Send(party);
+        return --party.Wanted > 0;
     }
 
-    private static bool Ask(Party party)
+    internal static bool Flies(float height, float speed) => height > Flying && speed > Fast;
+
+    private static void Send(Party party)
     {
         FactionHQ side = party.Leader.NetworkHQ;
-        StandardLoadout ready = party.Drone.aircraftParameters.GetRandomStandardLoadout(party.Drone, side);
-        Loadout arms = Drones.Arms(party.Drone, Choices[party.Choice].Kind) ?? ready?.loadout;
-        var paint = new LiveryKey(party.Drone.aircraftParameters.GetRandomLiveryForFaction(side.faction));
-        // The game takes one out of the stock of the side. A side that has none gets the one that its pilot paid for.
-        bool bought = party.Paid && Stock(side, party.Drone) <= 0;
-        bool refused = false;
-        foreach (Hangar hangar in party.Base.hangars)
+        var (_, kind, _, name, _) = Choices[party.Choice];
+        AircraftParameters can = party.Drone.aircraftParameters;
+        // Another fighter took the last one of the side meanwhile.
+        if (!party.Paid && Stock(side, party.Drone) <= 0) return;
+        StandardLoadout ready = can.GetRandomStandardLoadout(party.Drone, side);
+        Loadout arms = Drones.Arms(party.Drone, kind) ?? ready?.loadout;
+        Quaternion heading = Quaternion.Euler(0f, party.Leader.transform.eulerAngles.y, 0f);
+        Aircraft drone = NetworkSceneSingleton<Spawner>.i.SpawnAircraft(null, party.Drone.unitPrefab, arms?.Clone(), ready?.FuelRatio ?? can.DefaultFuelLevel,
+            new LiveryKey(can.GetRandomLiveryForFaction(side.faction)), Place(party, heading), heading, heading * Vector3.forward * Speed(party.Leader.speed, can.maxSpeed), null, side, null, 1f, 0.5f);
+        if (drone == null)
         {
-            if (hangar == null || hangar.Disabled) continue;
-            asking = party.Drone;
-            askingFor = (AircraftDefinition)party.Leader.definition;
-            party.Inside.Add(hangar);
-            bool allowed = false;
-            try
-            {
-                if (hangar.CanSpawnAircraft(party.Drone))
-                {
-                    if (bought) side.AddSupplyUnit(party.Drone, 1);
-                    allowed = hangar.TrySpawnAircraft(null, party.Drone, paint, arms?.Clone(), null, ready?.FuelRatio ?? party.Drone.aircraftParameters.DefaultFuelLevel).Allowed;
-                    // What was put into the stock for it must not stay there.
-                    if (bought && !allowed) side.AddSupplyUnit(party.Drone, -1);
-                    refused |= !allowed;
-                }
-            }
-            finally
-            {
-                asking = null;
-                // It has already appeared from a hangar without doors, and was then taken off this list.
-                if (!allowed) party.Inside.Remove(hangar);
-            }
-            if (allowed) return true;
+            Plugin.Log.LogWarning($"{name}: the game made none.");
+            if (party.Paid && party.Pilot != null) party.Pilot.AddAllocation(Price(party.Choice));
+            return;
         }
-        if (refused && party.Refused++ == 0) Plugin.Log.LogWarning($"A hangar was free for {party.Drone.unitName}, but the game or another mod refused it.");
-        return false;
+        if (!party.Paid)
+        {
+            side.AddSupplyUnit(party.Drone, -1);
+            gifts.Add(drone);
+        }
+        Fleet.Join(drone, party.Leader, kind);
     }
 
-    private static void GiveBack(Party party, string why)
+    /// <summary>A little faster than the fighter, so that it catches up, and never too slow to fly.</summary>
+    internal static float Speed(float leader, float most) => Mathf.Min(Mathf.Max(leader + 40f, 140f), most * 0.8f);
+
+    /// <summary>Behind the fighter, clear of the hills between the two.</summary>
+    private static GlobalPosition Place(Party party, Quaternion heading)
+    {
+        GlobalPosition leader = party.Leader.GlobalPosition();
+        float side = party.Wanted % 2 == 0 ? -Beside : Beside;
+        GlobalPosition at = leader + heading * new Vector3(side, 0f, -Behind);
+        float height = leader.y + 30f;
+        for (float back = 0f; back <= Behind; back += Behind / 4f)
+            height = Mathf.Max(height, Ground(leader + heading * new Vector3(side, 0f, -back)) + Clear);
+        at.y = height;
+        return at;
+    }
+
+    /// <summary>Metres above the sea, and 0 over it.</summary>
+    private static float Ground(GlobalPosition at)
+    {
+        at.y = 0f;
+        Vector3 sea = at.ToLocalPosition();
+        return Physics.Linecast(sea + Vector3.up * 8000f, sea, out RaycastHit hit, PhysicsLayers.StaticsMask) ? hit.point.y - sea.y : 0f;
+    }
+
+    /// <summary>The fighter was lost or left before its drones came.</summary>
+    private static void GiveBack(Party party)
     {
         float money = party.Wanted * Price(party.Choice);
-        party.Wanted = 0;
-        Player player = party.Leader != null ? party.Leader.Player : null;
-        if (party.Paid && player != null) player.AddAllocation(money);
-        Tell(party, $"Wingmen {why}{(player != null ? $", {UnitConverter.ValueReading(money)} back" : "")}");
+        bool paid = party.Paid && party.Pilot != null;
+        if (paid) party.Pilot.AddAllocation(money);
+        Plugin.Log.LogInfo($"{Choices[party.Choice].Name} didn't come, its fighter is gone{(paid ? $"; {UnitConverter.ValueReading(money)} back" : "")}.");
     }
 
     /// <summary>To the pilot, like every message about drones, and always into the log.</summary>
@@ -557,7 +508,4 @@ internal static class Wingmen
 
     /// <summary>A drone that came from the stock of its side, and so takes one of its places in the air.</summary>
     internal static bool IsGift(Aircraft aircraft) => aircraft != null && gifts.Contains(aircraft);
-
-    /// <summary>A drone that is still on its way to its fighter.</summary>
-    internal static bool IsComing(Aircraft aircraft) => aircraft != null && parties.Any(party => party.Rolling.Contains(aircraft));
 }

@@ -56,16 +56,16 @@ STRIP_TARGETS = [("VehicleDepot1", (13470.2, 144.3, -8109.4), 23), ("VehicleDepo
 STRIP_GUARD = [(pick(SAM_PACK, "cwsp_Shilka", "SPAAG1"), (13430.5, 146.8, -7739.5), 18),
                ("Truck2-MRAP", (13460.2, 147.7, -7853.6), 20),
                ("Truck2-M", (13552.2, 146.4, -7767.2), 337), ("Truck2-FT", (13543.6, 146.0, -7746.2), 337),
-               ("Linebreaker_IFV", (13755.7, 145.2, -8083.0), 313), ("Linebreaker_APC", (13797.1, 146.4, -8120.0), 313),
-               ("Emplacement1_23mm", (13098.9, 143.4, -6936.5), 7),
-               ("Emplacement1_MANPADS", (13247.3, 144.9, -7439.0), 11)]
+               ("Linebreaker_IFV", (13755.7, 145.2, -8083.0), 313), ("Linebreaker_APC", (13797.1, 146.4, -8120.0), 313)]
+STRIP_GUNS = [("Emplacement1_23mm", (13098.9, 143.4, -6936.5), 7),  # buildings to the game, like every emplacement
+              ("Emplacement1_MANPADS", (13247.3, 144.9, -7439.0), 11)]
 RIDGE_RADAR = [("RadarSAM1", (10379.8, 105.8, -18313.5), 1)]  # why you fly low
 
 # ---------------------------------------------------------------- flights: name, key, (x, height, z), heading, speed
 
 HOLD = (8600, 300, 8300)  # getting near it brings the column
-OWLS = [("Owl 2", "AH16N_LittleOwl", (8300, 330, 10600), 160, 45),
-        ("Owl 3", "AH16N_LittleOwl", (8500, 340, 10700), 160, 45)]
+OWLS = [("Owl 2", "AH16N_LittleOwl", (8900, 400, 7900), 160, 45),  # just ahead of it, towards the column
+        ("Owl 3", "AH16N_LittleOwl", (9150, 410, 8100), 160, 45)]
 HUNTERS = [("Kiowa 1", "OH58D_Kiowa", (12900, 420, -3200), 340, 50),
            ("Kiowa 2", "OH58D_Kiowa", (13100, 430, -3400), 340, 50)]
 VEPR = [("Vepr", "SAH24_WildVepr", (16500, 450, -10500), 310, 60)]
@@ -112,6 +112,7 @@ def build():
     garrison = place("Garrison", BOSCALI, GARRISON)
     column = place("Column", PRIMEVA, COLUMN, driving, to=COLUMN_GOAL)
     strip = place("Strip", PRIMEVA, STRIP_TARGETS, building, "buildings")
+    guns = place("Strip guard", PRIMEVA, STRIP_GUNS, building, "buildings")
     guard = place("Strip guard", PRIMEVA, STRIP_GUARD + RIDGE_RADAR)
 
     # Start: the briefing. The column waits until you are in the air.
@@ -150,7 +151,7 @@ def build():
     story.stop("End hunters", "Hunters", "Hunters limit")
 
     # The strip they came from, and the gunship that guards it.
-    story.appear("Spawn strip", strip + guard)
+    story.appear("Spawn strip", strip + guns + guard)
     story.say("Say strip", "Now their base, Dustbowl strip. Burn both depots and the ammunition. Stay low.")
     story.start("Fight strip", "Strip")
     story.kill("Strip", "DUSTBOWL", strip, ["Start pause 2"])

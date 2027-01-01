@@ -54,10 +54,10 @@ FLYABLE_AIRCRAFT = VANILLA_AIRCRAFT + MODDED_AIRCRAFT + [key for key in OTHER_AI
 
 # A mission that names a unit of a missing mod is broken, so missions ask has(pack) before using these mods' units.
 # Once the game has loaded a mod, list it in PACKS_IN and run every missions/*/build.py.
-SAM_PACK, NAVAL_PACK, GUNMAGEDDON, JPT_GROUND, GROUND_EX, SUBMARINES, TANK_PACK = PACKS = (
+SAM_PACK, NAVAL_PACK, GUNMAGEDDON, JPT_GROUND, GROUND_EX, SUBMARINES, TANK_PACK, BAANISH = PACKS = (
     "Cold War SAM Pack", "Cold War Naval Pack", "Gunmageddon", "Jp.T Ground Units Pack", "General's GroundEx1",
-    "Submarine Pack", "Tank Pack")
-PACKS_IN = [SAM_PACK, NAVAL_PACK, GUNMAGEDDON, JPT_GROUND, GROUND_EX, SUBMARINES, TANK_PACK]
+    "Submarine Pack", "Tank Pack", "Baanish Industries")
+PACKS_IN = [SAM_PACK, NAVAL_PACK, GUNMAGEDDON, JPT_GROUND, GROUND_EX, SUBMARINES, TANK_PACK, BAANISH]
 
 
 def has(pack):

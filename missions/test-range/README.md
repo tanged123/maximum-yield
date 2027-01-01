@@ -18,16 +18,17 @@ modded ship is somewhere on the map, and nothing shoots until you ask for it.
 | South-west of Ashwood | Soviet SAM battery (Cold War SAM Pack) |
 | North-east island, west side | Western SAM battery (Cold War SAM Pack) |
 | Small island 54 km west-north-west of Ashwood | Gun park: Stonehenge, a railgun, coastal guns, flak (Gunmageddon) |
-| Ashwood's west end, beside the bombing range | Armour park (Jp.T Ground Units Pack, General's GroundEx1, our Tank Pack) |
+| Ashwood's west end, beside the bombing range | Armour park (Jp.T Ground Units Pack, General's GroundEx1, our Tank Pack, Baanish Industries' trucks) |
 | Sea south of Ashwood, 14 km from the home base | Submarine patrol: only a marker, NOWT launches two boats there (Submarine Pack) |
-| North-east island | LIVE FIRE: the only targets that shoot back |
+| North-east island | LIVE FIRE: the only targets that shoot back, a Birdshot flak truck among them |
 
 Each area appears when you come within 14 to 18 km of its marker, which keeps the unit count down. A separate, unmarked
 objective does that, because the game draws a marker's own range as a ring on the HUD; the marker's fits its targets. Four seconds later
 its ammunition is removed. The game itself can do each of these only once per mission: bringing areas back, respawning
 targets and starting dogfights is done by NOWT's test range menu.
 
-The areas that name a pack, and the six Cold War cruisers and destroyers in the American and Russian fleets, are only in
+The areas that name a pack, and the six Cold War cruisers and destroyers in the American and Russian fleets and
+Baanish Industries' two ships in the Expansion 2082 fleet, are only in
 the mission once that pack is listed in `PACKS_IN` in `missions/parts.py`. Add it when the game has loaded the mod.
 
 ## Changing it

@@ -62,7 +62,7 @@ weapon drones. The Nekton boat counts as crewed. An aircraft that launches drone
 | `note`, `drones` | More for the guide: something to know about it, and the drones it launches |
 | `nation_guessed` | `true` if no text names its nation |
 | `carries` | The only modded weapons it may select, for real aircraft |
-| `carries_added` | More of them, added in a later version. They are listed only here, so that saved settings get them too. |
+| `carries_added` | More of them, added in a later version. They are listed only here, newest last, so that saved settings get them too. |
 | `never_carries` | Weapons of the game that it may not select |
 | `gear` | The only tanks, pods, guns and other equipment it may select, for a jet whose mod lets its pylons take every mount in the game |
 | `not_on_station` | The same for single stations, by the start of the station's name |

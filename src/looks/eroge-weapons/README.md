@@ -2,7 +2,7 @@
 
 New models and paint for the fifteen weapons of Eroge Weapon Pack that fell short of the game's own: AGM-158, RBS-15, Stratus,
 ASN4G, P-500, P-270, YJ-15, BrahMos, CM-102, CM-401, YJ-17, YJ-19, YJ-20, YJ-20A and PL-16. The pack's other weapons and its file
-stay as they are. Checked with version 0.3.6.1.
+stay as they are. Checked with version 0.3.14, which has a CM-401 of its own: ours stays.
 
 Shapes and paint are our own work. Size, pivots, moving parts and part names are the pack's, so racks, flight and weight don't
 change. One picture of 2048 x 1024 for each weapon gives 190 to 460 pixels a metre, with panel lines, fasteners and wear in relief.

@@ -729,7 +729,7 @@ internal static class Acts
             Engine.Bundle["assets/x/" + name + ".prefab"] = root.Object;
             Engine.Bundle["assets/x/" + name + " rack.prefab"] = rack.Object;
         }
-        MethodInfo repair = AccessTools.Method(Stage.Mod("ErogeWeaponPack0.3.6.1", "ErogeWeaponPack.PackShaderFix"), "FixBundleMaterials", new[] { typeof(AssetBundle) });
+        MethodInfo repair = AccessTools.Method(Stage.Mod("ErogeWeaponPack0.3.14", "ErogeWeaponPack.PackShaderFix"), "FixBundleMaterials", new[] { typeof(AssetBundle) });
         Stage.Skip(repair);
         foreach (string name in new[] { "another_bundle", "eroge_weapon_pack", "eroge_weapon_pack" })
         {
@@ -738,6 +738,11 @@ internal static class Acts
             repair.Invoke(null, new object[] { bundle });
             foreach (GameObject one in Engine.Bundle.Values) Stage.Tree(name, Engine.Of(one));
         }
+        // The pack's own new CM-401 may not go over ours. Left alone, this fails on the missing bundle.
+        bool kept = true;
+        try { AccessTools.Method(Stage.Mod("ErogeWeaponPack0.3.14", "ErogeWeaponPack.Wt42.WtCatalog"), "ReplaceCm401").Invoke(null, new object[] { null, null, null }); }
+        catch (TargetInvocationException) { kept = false; }
+        Stage.Say("CM-401: " + (kept ? "ours stays" : "the pack's new one"));
     }
 
     /// <summary>A weapon in many pieces, which one new model takes in: the others have to disappear with it.</summary>

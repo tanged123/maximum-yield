@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Looks.ErogeWeapons;
 
-/// <summary>New models and paint for fifteen weapons of Eroge Weapon Pack (checked with 0.3.6.1).</summary>
+/// <summary>New models and paint for fifteen weapons of Eroge Weapon Pack (checked with 0.3.14).</summary>
 internal sealed class ErogeWeaponsLook : Look
 {
     internal const string ModId = "com.erogeweaponpack.additional", Before = "tanged123.erogeweaponlooks";
@@ -34,7 +34,12 @@ internal sealed class ErogeWeaponsLook : Look
         look = this;
         weapons = Weapons.Open(Data);
         harmony.Patch(Find.Method(mod, "ErogeWeaponPack.PackShaderFix", "FixBundleMaterials", new[] { typeof(AssetBundle) }), postfix: Find.Own(typeof(ErogeWeaponsLook), nameof(BundleReady)));
+        // From 0.3.14 on, the pack puts a plain CM-401 of its own over the one in its bundle, and so over ours.
+        MethodInfo replace = mod.GetType("ErogeWeaponPack.Wt42.WtCatalog")?.GetMethod("ReplaceCm401", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+        if (replace != null && weapons.Has("cm401_missile")) harmony.Patch(replace, prefix: Find.Own(typeof(ErogeWeaponsLook), nameof(KeepOurs)));
     }
+
+    private static bool KeepOurs() => false;
 
     private static void BundleReady(AssetBundle __0) => look.models.Do(() => look.Dress(__0));
 

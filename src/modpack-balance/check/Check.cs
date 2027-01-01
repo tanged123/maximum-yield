@@ -335,6 +335,7 @@ static class Check
         SpeedChecks();
         ArmourChecks();
         GearChecks();
+        OpalaMissileChecks();
         Type flares = Loaded("J16_Compat035", "Patches");
         if (flares != null) Same("J-16 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(flares, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
         PylonChecks();
@@ -352,7 +353,7 @@ static class Check
         string text = File.ReadAllText(file);
         text = text.Replace("YAL-1 = 20", "YAL-1 = -1").Replace("Cyclone patrol boat = 120/168/2/4", "Cyclone patrol boat =")
             .Replace("USS Missouri = 540/530/5/30", "USS Missouri = 540/530").Replace("Warn At Any Distance = false", "Warn At Any Distance = true")
-            .Replace("Settings Version = 10", "Settings Version = 1").Replace("MiG-21K = 18", "MiG-21K = 24").Replace("E-9 Blackout = 180", "E-9 Blackout = 250").Replace("X-02S = 425", "X-02S = 350").Replace("X-02S = 7", "X-02S = 6").Replace("Add Rank 7 = true", "Add Rank 7 = false").Replace("PB-22 Trident = Bomber; Russia", "PB-22 Trident = Bomber; US, NATO")
+            .Replace("Settings Version = 11", "Settings Version = 1").Replace("MiG-21K = 18", "MiG-21K = 24").Replace("E-9 Blackout = 180", "E-9 Blackout = 250").Replace("X-02S = 425", "X-02S = 350").Replace("X-02S = 7", "X-02S = 6").Replace("Add Rank 7 = true", "Add Rank 7 = false").Replace("PB-22 Trident = Bomber; Russia", "PB-22 Trident = Bomber; US, NATO")
             .Replace("F-35A = 140", "F-35A = 170").Replace("J-20 = 4", "J-20 = 3").Replace("C-31F = Ace; Any", "C-31F = Elite; Any").Replace("CFA-44 Nosferatu = Ace; Russia", "CFA-44 Nosferatu = Ace; Japan")
             .Replace("Grom-2, K-30M", "Grom-2").Replace("P-270 Moskit, K-30M", "P-270 Moskit, R-73")
             .Replace("AAM-44 Bifrost, R-37M", "AAM-44 Bifrost").Replace("Grom-1 = 0.68", "Grom-1 = 0.8");
@@ -549,6 +550,14 @@ static class Check
         AccessTools.Method(typeof(LoadoutHooks), "UseTwin").Invoke(null, small);
         Same("Copy of a spare quantity", ((WeaponMount)small[1]).jsonKey, "irm3");
 
+        // The Huntsman's full bay stays in a long list, not a part-filled copy of it, also where the mod's own loadouts use that.
+        WeaponMount[] mauls = new[] { 1, 2 }.Select(n => Option("AGM-X Maul x" + n, rack: "HS2_HW_maul_x3_bay_qty" + n, ammo: n)).Append(Option("AGM-X Maul x3", rack: "HW_maul_x3_bay", ammo: 3)).ToArray();
+        foreach (WeaponMount maul in mauls) maul.info.weaponName = "AGM-X Maul";
+        Same("Part-filled racks", Offered(Station("NukeOps_Huntsmen", none, mauls)), "- HS2_HW_maul_x3_bay_qty1 HW_maul_x3_bay");
+        HardpointSet longBay = Station("NukeOps_Huntsmen", new[] { mauls[0] }, mauls.Concat(many).ToArray());
+        Same("Part-filled racks, long list", Offered(longBay).Replace(" " + string.Join(" ", many.Select(m => m.jsonKey)), ""), "- HW_maul_x3_bay");
+        Same("Part-filled racks alone, long list", Offered(Station("NukeOps_Huntsmen", none, mauls.Take(2).Concat(many).ToArray())).Split(' ')[1], "HS2_HW_maul_x3_bay_qty2");
+
         // Weapons made for one aircraft, a nuclear weapon that does not say so, and a rack without a weapon.
         WeaponMount[] special =
         {
@@ -694,9 +703,9 @@ static class Check
         WeaponMount[] latest =
         {
             Option("AAM-29 Scythe", rack: "scythe"), Option("MBDA METEOR", 1.2f, "METEOR_Single"), Option("MBDA Meteor", 2.5f, "meteor"), Option("AIM-260A JATM", 2.6f, "jatm"), Option("R-37M", 4.5f, "r37"), Option("MICA-IR", 0.83f, "micair"),
-            Option("YJ-21", 12f, "yj21"), Option("MPHM-60", 5f, "mphm"), Option("Kh-47M2 Kinzhal", 10.8f, "kinzhal"), Option("LD-8A", 1.35f, "ld8"), Option("JSM", 1.5f, "jsm"), Option("GBU-8", 0.2f, "gbu8")
+            Option("YJ-21", 12f, "yj21"), Option("MPHM-60", 5f, "mphm"), Option("Kh-47M2 Kinzhal", 10.8f, "kinzhal"), Option("LD-8A", 1.35f, "ld8"), Option("JSM", 1.5f, "jsm"), Option("GBU-8", 0.2f, "gbu8"), Option("MPS-90", 1.1f, "mps"), Option("YJ-9E", 0.22f, "yj9")
         };
-        foreach (var one in new[] { ("RafaleM_AC8", "meteor micair"), ("F15EX_MTD", "jatm"), ("F35C_LightningII", "jatm jsm"), ("MiG31B", "r37"), ("J16_StrikeFlanker", "ld8"), ("Mirage4000", ""), ("Su33_FlankerD", ""),
+        foreach (var one in new[] { ("RafaleM_AC8", "meteor micair"), ("F15EX_MTD", "jatm"), ("F35C_LightningII", "jatm jsm"), ("MiG31B", "r37"), ("J16_StrikeFlanker", "ld8 mps"), ("J20_NativeMinimum", "mps"), ("JF17_Thunder", "yj9"), ("Mirage4000", ""), ("Su33_FlankerD", ""),
             ("Aryx_F16M_KingViper", "jatm"), ("Multirole1", "r37"), ("PB22Trident", "r37 kinzhal"), ("trainer", "") })
             Same("Newest weapons, " + one.Item1, Offered(Station(one.Item1, none, latest)), ("- scythe " + one.Item2).TrimEnd());
 
@@ -778,9 +787,9 @@ static class Check
         AccessTools.Property(typeof(GameManager), "gameState").SetValue(null, GameState.Menu);
 
         foreach (string name in Arsenal.Origin.Keys.Concat(Arsenal.AceOnly)) Same(name + " is also in the vanilla list", Arsenal.Vanilla.Contains(name), false);
-        foreach (string name in UnitTables.Chosen.Values.Concat(UnitTables.ChosenAdded.Values).SelectMany(list => list.Split(',')).Concat(Arsenal.Outdated)
+        foreach (string name in UnitTables.Chosen.Where(list => list.Key != "JP_FS42").Select(list => list.Value).Concat(UnitTables.ChosenAdded.Values).SelectMany(list => list.Split(',')).Concat(Arsenal.Outdated)
                      .Concat(Arsenal.SameAs.Values).Select(name => name.Trim()).Except(Arsenal.HighEnd).Except(Arsenal.Vanilla)
-                     .Except(new[] { "AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR" })) // fictional, for the fictional bombers
+                     .Except(new[] { "AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR" })) // fictional, for the fictional bombers; the Opala has only such
             Same(name + " is a known real weapon", Arsenal.Origin.ContainsKey(name), true);
         foreach (string aircraft in UnitTables.Chosen.Keys.Concat(UnitTables.VanillaAircraft).Concat(Arsenal.OnlyOn.Values.SelectMany(keys => keys))) Same(aircraft + " has a rule", UnitTables.Aircraft.Any(rule => rule.Key == aircraft), true);
         foreach (AircraftRule rule in UnitTables.Aircraft) Same(rule.Name + " rule", LoadoutRule.TryParse(rule.Text, out _), true);
@@ -1774,6 +1783,70 @@ static class Check
             "YAL1_Laser: another aircraft's equipment BlueThunder_Pontoons: another aircraft's equipment");
         var wingmen = new HardpointSet { name = "Wingmen", weaponOptions = new List<WeaponMount> { Gear("Q-4D (Strike) x2", "droneorders_wingmen_Msp_UCAV1_GroundStrike", false) } };
         Same("J-16 keeps its drones", judge.Judge(wingmen, Carrier("J16_StrikeFlanker", wingmen)).Hidden.Count, 0);
+
+        // The Opala's mod shortens the names of its own racks and takes over whatever else fits from other mods.
+        WeaponMount own = Option("AGM-27 Pyre", 0.1f, "JP_FS42_BAY_AGM-27", 16), pod = Option("AGM-27 Pyre", 0.1f, "JP_FS42_SWP42_Aryx_FastAGM1_x1", 4);
+        own.mountName = "AGM-27 x16";
+        pod.mountName = "SWP-42 (4 x AGM-27)";
+        var bay = new HardpointSet { name = "Left Main Bay", weaponOptions = new List<WeaponMount> {
+            own, Option("AGM-27 Pyre", 0.1f, "Aryx_FastAGM1_x4", 4), Option("B-8V20A / S-8KOM", 0.1f, "ka50iii_B8", 20) } };
+        Same("Opala's bay", string.Join(" ", judge.Judge(bay, Carrier("JP_FS42", bay)).Hidden.Select(one => one.Key.jsonKey + ": " + one.Value)),
+            "ka50iii_B8: not chosen for this jet Aryx_FastAGM1_x4: duplicate");
+        var wing = new HardpointSet { name = "Inner Wing Pylons", weaponOptions = new List<WeaponMount> {
+            pod, Option("AGM-27 Pyre", 0.1f, "Aryx_FastAGM1_x2", 2), Gear("2000kg Drop Tank", "Aryx_DropTank2000", false), Gear("WD-2 Watch Drone x2", "BlueThunder_WatchDrone", false) } };
+        Same("Opala's pylon", string.Join(" ", judge.Judge(wing, Carrier("JP_FS42", wing)).Hidden.Select(one => one.Key.jsonKey + ": " + one.Value)),
+            "BlueThunder_WatchDrone: another aircraft's equipment");
+        WeaponMount scythes = Option("AAM-29 Scythe", 1f, "JP_FS42_SWP42_AAM2_single", 4);
+        var other = new HardpointSet { name = "Inner", weaponOptions = new List<WeaponMount> { scythes, Option("AAM-29 Scythe", 1f, "AAM2_single", 1) } };
+        foreach (string key in new[] { "ka50_blackshark", "J16_StrikeFlanker" })
+            Same("Opala's pod on " + key, string.Join(" ", judge.Judge(other, Carrier(key, other)).Hidden.Select(one => one.Key.jsonKey + ": " + one.Value)),
+                "JP_FS42_SWP42_AAM2_single: made for another aircraft");
+    }
+
+    // The Opala's missiles: who may carry them, where they fit, and which loadouts of the other jets use them.
+    static void OpalaMissileChecks()
+    {
+        var judge = new Loadouts((Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null));
+        var bay = new HardpointSet { name = "Side Weapon Bays", weaponOptions = new List<WeaponMount> {
+            Option("AAM-42", 0.75f, "mpb_test_aam42"), Option("AAM-62", 4.8f, "mpb_test_aam62", 2), Option("SRKIM-12", 0.25f, "mpb_test_srkim", 3), Option("IRM-S2", 0.2f, "AAM3_single_internal") } };
+        foreach (var jet in new[] { ("JP_FS42", 3), ("JP_KR67_X2", 2), ("Multirole1", 1), ("JP_KR67_B", 1), ("JP_KRB67_A", 0), ("Aryx_F22E_StrikeRaptor", 0), ("XFA33B_Fenrir", 3) })
+            Same("Opala's missiles on " + jet.Item1, 3 - judge.Judge(bay, Carrier(jet.Item1, bay)).Hidden.Count, jet.Item2);
+        Same("Computer pilots and the Opala's missiles", string.Join(" ", bay.weaponOptions.Select(mount => Loadouts.IsSuper(mount))), "False False True False");
+        Same("New racks stay clear of the Opala's rule", WeaponGaps.Stores.Any(store => store.Key.Contains("JP_FS42_")), false);
+
+        // Two AAM-62 on the places of two AAM-36, in metres. In the same bay the game hangs missiles from -0.56 to 0.56 across and -0.38 to 0.22 high.
+        Bounds[] places = { new Bounds(new Vector3(-0.2f, -0.1f, 0.217f), new Vector3(0.283f, 0.283f, 3.64f)), new Bounds(new Vector3(0.2f, -0.1f, 0.217f), new Vector3(0.283f, 0.283f, 3.64f)) };
+        var lance = new Bounds(Vector3.zero, new Vector3(0.486f, 0.38f, 3.66f));
+        WeaponGaps.Spread(places, lance.size.x);
+        foreach (Bounds place in places)
+        {
+            Vector3 at = WeaponGaps.Hung(lance, Vector3.zero, place, true);
+            Same("AAM-62 in the KR-67-X2's bay", Math.Abs(at.x) + 0.243f < 0.5f && Math.Abs(at.x) > 0.242f && at.y - 0.19f > -0.25f && at.y + 0.19f < 0.22f, true);
+        }
+
+        WeaponGaps.Store heavy = WeaponGaps.Stores.First(store => store.Key == "mpb_kr67x2_bay_aam62");
+        Same("AAM-62 goes where the jet has three AAM-36", heavy.With + " " + heavy.Seat, "AAM4_triple_internal AAM4_double_internal_compact");
+        var ifrit = new LoadoutPlanner.Craft
+        {
+            Price = 150f, Own = LoadoutPlanner.OwnOf(UnitTables.Own["JP_KR67_X2"]),
+            Stations = new[]
+            {
+                Place("Forward Weapon Bay", 1, new int[0], Store("AAM-36 Scimitar", 3, 5f, 600f), Store("AAM-62", 2, 9.6f, 860f)),
+                Place("Rear Weapon Bay", 1, new int[0], Store("AAM-36 Scimitar", 3, 5f, 600f), Store("AAM-62", 2, 9.6f, 860f)),
+                Place("Side Weapon Bays", 2, new int[0], Store("IRM-S2", 1, 0.2f, 90f), Store("AAM-42", 1, 0.75f, 95f)),
+                Place("Inner Wing Pylons", 2, new int[0], Store("AAM-29 Scythe", 2, 1.8f, 350f), Store("MMR-S3", 2, 0.8f, 200f))
+            }
+        };
+        Same("KR-67-X2's loadouts", Planned(ifrit, UnitTables.Wanted["JP_KR67_X2"]), "Stealth: AAM-62 x2, AAM-62 x2, AAM-42 x1, -; Long range: AAM-62 x2, AAM-62 x2, AAM-42 x1, AAM-29 Scythe x2; "
+            + "Air to air: AAM-36 Scimitar x3, AAM-36 Scimitar x3, AAM-42 x1, AAM-29 Scythe x2");
+        LoadoutPlanner.Option side = Store("IRM-S2", 2, 0.4f, 180f), sideOpala = Store("AAM-42", 2, 1.5f, 190f), dark = Store("Darkfire", 2, 12f, 800f), plain = Store("AAM-29 Scythe", 2, 1.8f, 350f);
+        var fenrir = new LoadoutPlanner.Craft
+        {
+            Price = 475f, Own = LoadoutPlanner.OwnOf(UnitTables.Own["XFA33B_Fenrir"]),
+            Stations = new[] { Place("Side L", 1, new int[0], side, sideOpala), Place("Side R", 1, new int[0], side, sideOpala), Place("Main L", 1, new int[0], dark, plain), Place("Main R", 1, new int[0], dark, plain) }
+        };
+        Same("Fenrir's loadouts", Planned(fenrir, UnitTables.Wanted["XFA33B_Fenrir"]), "Long range: AAM-42 x2, AAM-42 x2, Darkfire x2, Darkfire x2; "
+            + "Air to air: AAM-42 x2, AAM-42 x2, AAM-29 Scythe x2, AAM-29 Scythe x2");
     }
 
     static void ArmourChecks()
@@ -1860,7 +1933,12 @@ static class Check
         string classes = string.Join(" ", DroneBays.Returning());
         HardpointSet praetor = Rail(bomber), raised = Rail("bomb"), tail = Rail("bomb");
         raised.name = "Aft Left Bay";
+        foreach (string name in DroneBays.HydraPairs) Encyclopedia.WeaponLookup[name] = Option("FQ-102 Hydra (A2A) x2", 36f, name);
+        HardpointSet mercator = Rail(q4d, "Msp_UCAV1_Swarm", DroneBays.HydraPairs[0], DroneBays.HydraPairs[1]), pods = Rail("bomb");
+        Func<bool> installed = DroneBays.HydrasReturn;
+        DroneBays.HydrasReturn = () => false;
         Carrier(DroneBays.Praetor, praetor);
+        Carrier(DroneBays.Mercator, mercator, pods);
         Carrier(DroneBays.Mercator75, raised, tail);
         DroneBays.AddOptions(book);
         Same("Classes", DroneBays.Returning().Count(), 11);
@@ -1873,6 +1951,17 @@ static class Check
         Same("Praetor, left out", string.Join(" ", offered.Where(mount => DroneBays.IsLeftOut(offered, mount)).Select(mount => mount.jsonKey)), hydras.Trim() + " baanish_centurion_Aryx_UCAV1_internal_Fighter_forward");
         offered = praetor.weaponOptions.Concat(new[] { Option("Q-4D (Beacon)", 18f, "baanish_q4l_beacon_internal"), Option("Q-4D (Volley)", 18f, "baanish_q4d_volley_internal") }).ToArray();
         Same("Armory's own aircraft, left out", offered.Count(mount => mount.jsonKey.StartsWith("baanish_q4") && DroneBays.IsLeftOut(offered, mount)), 2);
+
+        // With Drone Orders 1.3.0 the Hydra comes back too, one in each place.
+        Same("C-75, no Hydra that is lost", string.Join(" ", mercator.weaponOptions.Where(mount => !DroneBays.IsLeftOut(mercator.weaponOptions.ToArray(), mount)).Select(mount => mount.jsonKey)), q4d + " Msp_UCAV1_Swarm");
+        DroneBays.HydrasReturn = () => true;
+        DroneBays.AddOptions(book);
+        Same("C-75, Hydras", string.Join(" ", mercator.weaponOptions.Where(mount => !DroneBays.IsLeftOut(mercator.weaponOptions.ToArray(), mount)).Select(mount => mount.jsonKey)), q4d + " Msp_UCAV1_Swarm" + hydras);
+        Same("C-75, pods", Keys(pods), "bomb");
+        Same("B-75, Hydras", Keys(raised).EndsWith(hydras) && Keys(tail) == "bomb", true);
+        Same("Praetor, Hydras stay", praetor.weaponOptions.Any(mount => DroneBays.IsLeftOut(praetor.weaponOptions.ToArray(), mount)), false);
+        Same("Drones added twice, with Hydras", DroneBays.AddOptions(book), 0);
+        DroneBays.HydrasReturn = installed;
         Same("Bastion drones fit side by side", BastionDrones.Side >= BastionDrones.HalfWidth && BastionDrones.Side + BastionDrones.HalfWidth <= 3.04f, true);
         Same("Bastion drones fit in height", BastionDrones.Height + BastionDrones.Bottom >= BastionRacks.Floor && BastionDrones.Height + BastionDrones.Top <= BastionRacks.Ceiling, true);
         Same("Bastion drones fit in length", BastionDrones.HalfLength <= BastionRacks.HalfLengthEnds, true);

@@ -145,8 +145,9 @@ public sealed class Captain : MonoBehaviour
         object[] bays = Ship.Bays(ship);
         if (bays.Any(bay => bay == null)) return;
         List<float> away = bays.SelectMany(Bay.Wing).Where(one => one != null && !one.disabled).Select(one => FastMath.Distance(one.GlobalPosition(), plane.GlobalPosition()) / 1000f).ToList();
+        PointDefence lasers = GetComponent<PointDefence>();
         string shots = string.Join(", ", fired.Select(one => one.Value + " " + one.Key));
-        Plugin.Log.LogInfo($"{plane.definition.unitName} at {now:0} s: {away.Count} drones out, the farthest at {(away.Count > 0 ? away.Max() : 0f):0} km, {bays.Sum(Bay.Stock)} aboard; fired {(shots == "" ? "nothing" : shots)}; {1f / frame:0} frames a second.");
+        Plugin.Log.LogInfo($"{plane.definition.unitName} at {now:0} s: {away.Count} drones out, the farthest at {(away.Count > 0 ? away.Max() : 0f):0} km, {bays.Sum(Bay.Stock)} aboard; fired {(shots == "" ? "nothing" : shots)}; lasers burned for {lasers?.Seconds ?? 0f:0} s, {lasers?.Missiles ?? 0} missiles shot down; {1f / frame:0} frames a second.");
     }
 
     // ---------- what is left of it ----------

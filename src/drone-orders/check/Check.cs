@@ -37,6 +37,7 @@ internal static class Check
         Stations();
         Joining();
         AcesDrones();
+        HydraBays();
         Paints();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
@@ -49,6 +50,8 @@ internal static class Check
         That(Paint.Choose(names, sides, "Boscali") == 0 && Paint.Choose(names, sides, "Primeva") == 2, "a drone wears its side's standard paint");
         That(Paint.Choose(names, sides, null) < 0, "no side, no choice");
         That(Paint.Choose(names, new string[4], "Primeva") == 2, "a title can say whose paint it is");
+        string[] files = { "MQ-99", "PALA Distortion (Radium)", "BDF Temperate Geometric (Faith)" };
+        That(Paint.Choose(new[] { "Matte Black" }, new string[1], "Boscali") < 0 && Paint.Choose(files, new string[3], "Boscali") == 2 && Paint.Choose(files, new string[3], "Primeva") == 1, "a Q-4D finds its side's paint among the livery files");
         That(Paint.SideOf("Night", "Primeva") == "Primeva" && Paint.SideOf("BDFN Strike", null) == "Boscali" && Paint.SideOf("PALAN Blue", "") == "Primeva", "whose livery the leader wears");
         That(Paint.SideOf("Archer", null) == null && Paint.SideOf("BDF vs PALA", null) == null && Paint.SideOf(null, null) == null, "a squadron's own livery leaves it to the side it fights for");
     }
@@ -154,6 +157,7 @@ internal static class Check
         Installs("the launches", () => Launches.Install(harmony));
         Installs("orders without bays", () => Homeless.Install(harmony));
         Installs("the larger carriers", () => Carriers.Install(harmony));
+        Installs("carriers that take Hydras back", () => Hydras.Install(harmony));
         Installs("paint", () => Paint.Install(harmony));
         Installs("other plugins' carriers", () => Hosts.Install(harmony));
         That(Hosts.Further(268f) == 108f && Hosts.Further(40f) == 0f, "escorts stay clear of a wider carrier");
@@ -301,6 +305,72 @@ internal static class Check
         That(Allowed(), "but not as a wingman");
         asking.SetValue(null, null);
         That(!Allowed(), "and refuses it again afterwards");
+    }
+
+    private static AircraftDefinition Kind(string key)
+    {
+        var type = Alive<AircraftDefinition>();
+        type.jsonKey = key;
+        return type;
+    }
+
+    /// <summary>A bay with a drone of this type in it; if one is given, a drone that its arm is out for.</summary>
+    private static object Bay(AircraftDefinition type, Aircraft expecting = null, bool attached = true)
+    {
+        Type kind = AccessTools.Inner(Mothership.Type("Deck"), "Bay");
+        object bay = Activator.CreateInstance(kind, true);
+        Action<string, object> Set = (field, value) => AccessTools.Field(kind, field).SetValue(bay, value);
+        var unit = Alive<MountedUnit>();
+        unit.definition = type;
+        unit.ammo = 1;
+        var arm = (Component)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(Mothership.Type("RecoveryArm"));
+        AccessTools.Field(typeof(UnityEngine.Object), "m_CachedPtr").SetValue(arm, new IntPtr(1));
+        PropertyInfo now = Mothership.Property("RecoveryArm", "Now");
+        now.SetValue(arm, Enum.ToObject(now.PropertyType, expecting != null ? 2 : 0));
+        var hardpoint = new Hardpoint { part = attached ? Alive<UnitPart>() : null };
+        Set("Unit", unit);
+        Set("Arm", arm);
+        Set("Hardpoint", hardpoint);
+        Set("Coming", expecting);
+        return bay;
+    }
+
+    /// <summary>Which bay takes which drone, in the mod's own objects.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void HydraBays()
+    {
+        AircraftDefinition q4d = Kind(Drones.Hammerhead), hydra = Kind(Drones.Hydra);
+        That(Hydras.GetsArm(Hydras.Mercator, hydra, 1) && !Hydras.GetsArm(Hydras.Mercator, hydra, 2) && !Hydras.GetsArm(Hydras.Mercator, q4d, 1), "on the C-75 only a Hydra that hangs alone gets an arm here");
+        That(Hydras.GetsArm(Carriers.Transport, hydra, 1) && Hydras.GetsArm("jp_bg280_bomber", q4d, 2) && !Hydras.GetsArm(Carriers.Transport, Kind(Drones.Kestrel), 1), "the other carriers' Q-4D and Hydras do, and no FQ-106");
+
+        var drone = Alive<Aircraft>();
+        ((Unit)drone).definition = hydra;
+        var other = Alive<Aircraft>();
+        ((Unit)other).definition = q4d;
+        MethodInfo room = AccessTools.DeclaredMethod(typeof(Hydras), "HasRoom");
+        Func<Aircraft, object[], bool> Room = (one, all) =>
+        {
+            object deck = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(Mothership.Type("Deck"));
+            FieldInfo field = Mothership.Field("Deck", "Bays");
+            var list = (System.Collections.IList)Activator.CreateInstance(field.FieldType);
+            foreach (object bay in all) list.Add(bay);
+            field.SetValue(deck, list);
+            // The mod's own methods, as they are patched, give the same answer.
+            if ((bool)AccessTools.DeclaredMethod(typeof(Hydras), "IsMixed").Invoke(null, new[] { deck }))
+            {
+                bool way = (bool)Mothership.Method("Deck", "Way").Invoke(deck, new object[] { one, false });
+                object place = AccessTools.DeclaredMethod(Mothership.Type("Deck"), "Place", new[] { typeof(Aircraft), typeof(bool) }).Invoke(deck, new object[] { one, false });
+                That(way && place == null, "its way in is a bay of its type, and a full one is no place for it");
+            }
+            return (bool)room.Invoke(null, new[] { deck, one });
+        };
+        That(!Room(drone, new[] { Bay(q4d), Bay(q4d) }) && !Room(other, new[] { Bay(hydra) }), "no drone goes to a bay of the other type");
+        That(Room(drone, new[] { Bay(hydra), Bay(hydra) }), "bays of one type are left to the mod, which can use the hold");
+        That(!Room(drone, new[] { Bay(hydra), Bay(q4d) }), "with both types aboard a full bay takes nobody");
+        That(Room(drone, new[] { Bay(hydra, drone), Bay(q4d) }) && !Room(other, new[] { Bay(hydra, other), Bay(q4d) }), "but the one that its arm is out for");
+        That(!Room(drone, new[] { Bay(hydra, null, false) }), "a bay that was shot off takes nobody");
+        foreach (var method in new[] { "Never", "For_", "SparePod", "Way", "Offered" })
+            That(Harmony.GetPatchInfo(Mothership.Method("Deck", method))?.Owners.Count > 0, $"Deck.{method} knows the types");
     }
 
     private static void Prefixed(string type, string method) =>

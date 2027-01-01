@@ -8,6 +8,7 @@ RTS mode. The mod's file stays as its author made it, and without it this plugin
 | Aircraft | Its drones |
 | --- | --- |
 | C-75, C-31F, Praetor, Bastion, B-75 | Launched, taken back aboard and rearmed in flight |
+| The same carriers with the FQ-102 Hydra | The same, one Hydra where a Q-4D would hang |
 | MC-260, Centurion and others with drones on a rack | Launched, then land at a base when called home, and are paid back |
 | Modern fighters | Two Q-4D or FQ-102, or one FQ-20A or FQ-106. Picked at the "Wingmen" station, they take off from the same airbase and join |
 | ADF-11F Raven | Its weapon drones follow orders for the few minutes they fly. They can't land, so "come home" brings them back beside it |
@@ -30,6 +31,20 @@ radial menu. The orders and the wheel are the mod's.
 - **Aircraft limit.** The mod takes the drones of a side's first two computer-flown carriers out of the count that
   decides whether that side may send out another aircraft. The plugin makes sure this happens before Equalizer and NOWT
   read the count.
+
+## The Hydra on carriers
+
+The mod's arms know only the Q-4D. `Hydras.cs` shows them where a Hydra hangs, where the bar on its back is, and how its wings and
+rudders fold. Folded it is a little smaller than a Q-4D, so it fits wherever one does.
+
+- **A bay keeps its type.** A Hydra only comes back to a bay that held a Hydra, and a Q-4D to one that held a Q-4D. With both types
+  aboard, the C-75's hold for spare drones stays empty, and a drone whose bay is taken lands at a base.
+- **No change of class.** A Q-4D can go out again as another class. A Hydra goes out as what it was.
+- **Speed.** A Hydra flies about 180 m/s at most. It can't catch a carrier that is faster, so slow down to get it back.
+- **Which carriers offer it** is up to Modpack Balance (`DroneBays.cs`), which also has the place where it hangs. To leave the Hydra
+  out again, go back to a Drone Orders before 1.3.0: Modpack Balance then hides it on these carriers.
+
+The FQ-106 and FQ-20A don't fold and fit no bay.
 
 ## Wingmen
 
@@ -75,9 +90,10 @@ aircraft that its settings hide, as the pack does with the FQ-20A, so that rule 
 ### Paint
 
 A drone wears the standard paint of its leader's side, Boscali (BDF) or Primeva (PALA): wingmen, aces' drones and those from a
-carrier's racks (`Paint.cs`). The leader's own livery decides, by its faction or the side named in its title. If it belongs to neither,
-the side that the leader fights for does. The C-75 Mothership mod paints the C-75's own drones like the C-75. The log says which
-livery each drone got and why.
+carrier's racks (`Paint.cs`). The leader's own livery decides, by its faction or the side named in its title. If it belongs to
+neither, the side that the leader fights for does. The C-75 Mothership mod paints the C-75's own drones like the C-75. A drone
+without a livery of that side takes one from the livery files, by the side in its title: the game's Q-4D has only a black one.
+Without such a file it stays as it is. The log says which livery each drone got and why.
 
 ### Aces
 

@@ -18,7 +18,7 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | Rank 7 | A new rank above the game's six, for the nine superplanes, the C-31F and the UFO (see [Rank 7](#rank-7)) |
 | Drones | More of them on the C-31F, MC-260, MRB-100 Centurion and SB-150 Praetor |
 | Submarines | The five boats of the Submarine Pack are for the computer only (see [Submarines](#submarines)) |
-| Price per round | 70 weapons, 16 of them from Eroge Weapon Pack 0.3.14 (see [Eroge Weapon Pack 0.3.14](#eroge-weapon-pack-0314)). Nine of the Su-35S's own had kept the price of the small weapon they were built from, and 34 are now priced like the same weapon from another mod (see [One price for one weapon](#one-price-for-one-weapon)) |
+| Price per round | 74 weapons, 20 of them from Eroge Weapon Pack 0.3.14 (see [Eroge Weapon Pack 0.3.14](#eroge-weapon-pack-0314)). Nine of the Su-35S's own had kept the price of the small weapon they were built from, and 34 are now priced like the same weapon from another mod (see [One price for one weapon](#one-price-for-one-weapon)) |
 | AGM-111 Nemesis | Also smaller on radar, stronger against armour, and more of them in bombers (see [Nemesis](#nemesis)) |
 | PL-15E, PL-16E, PL-17E | Their radar seekers are as easy to jam and notch as the AIM-174B's from the same pack. The author's held a lock through both. Range, speed and warhead stay |
 | Hypersonic missiles on ships | A third as many YJ-17, YJ-20 and Dark Eagle, 30 seconds between launches, and a Dark Eagle that hurts ships (see [Hypersonic missiles on ships](#hypersonic-missiles-on-ships)) |
@@ -85,6 +85,8 @@ F-16M. A station then leaves out:
   hold, where the same rules on nations and strength apply. The YJ-17 and YJ-20 ones are for the C-31F only.
 - **Weapons made for another aircraft**: Ace Combat weapons such as the Darkfire are for superplanes, and the Huntsman's
   and the Eclipse's own missiles stay on those two (`MadeFor` in `Arsenal.cs`). Superplanes may use all of them.
+  The FS-42 Opala shares two of its missiles: the AAM-42 with the KR-67, KR-67B and KR-67-X2, and the AAM-62 with the KR-67-X2.
+  Its SRKIM-12, which shoots down missiles, stays its own.
 - **Outdated weapons**: real ones that a newer one replaces, such as the AIM-9M, from `Workhorse` up.
 - **Copies from a second mod**: a weapon that another installed mod already has under a slightly different name (`SameAs`).
   So are the KR-33's 3S-RMM and the Ka-50's FAB-250 N1, which have the numbers of the MMR-S3 and the FAB-250 M62.
@@ -95,7 +97,8 @@ F-16M. A station then leaves out:
 - **Mjolnir**: StarFront's anti-satellite missile is one to an aircraft, so only the aircraft with a single mount for it offer
   it: the KR-67, the FS-41, the F-22E and seven superplanes (`OnlyOn`).
 - **Spare quantities**: a weapon keeps its smallest and largest quantity, or one from the middle if the list would still
-  be longer than 40. The game's own aircraft keep every quantity of the game's own weapons.
+  be longer than 40. In such a long list a full rack comes before its part-filled copies, which the Huntsman's mod adds for
+  its bays. The game's own aircraft keep every quantity of the game's own weapons.
 
 Real aircraft such as the Rafale, the F-35A, the Su-34, the Su-35S and the B-52J have a list of the modded weapons they really carry instead
 (`carries` in their records). So do the Courier and Bastion, whose mod adds single real missiles below the wings.
@@ -170,12 +173,17 @@ it where the Q-4D hangs and drops it the same way. The C-31F has its own feed fo
 to accept them. Fighters get no drones. `More Drones On Carriers` turns this off.
 
 With [C-75 Mothership](https://github.com/0reo1/Project-C-75-Mothership) installed, the C-75 takes its drones back aboard, but only
-the Q-4D with the game's two loads and that mod's eleven. The other mods' Q-4D types and the Hydra are then left out on the C-75. So are Baanish
+the Q-4D with the game's two loads and that mod's eleven. The other mods' Q-4D types are then left out on the C-75. So are Baanish
 Armory's Beacon and Volley, which are aircraft types of their own and take no orders.
+
+Drone Orders 1.3.0 and later also take the Hydra back. Then the C-75, C-31F, Praetor, Bastion and B-75 offer it, one where a
+Q-4D hangs, and `DroneBays.HydraSeat` puts it where the arm can reach it. Without that version those carriers offer no Hydra. The
+Hydra mod's own racks for the C-75, two drones one above the other, stay hidden: an arm reaches only one of them.
+
 Its ready-made "Drones" loadout may cost half the aircraft's price instead of a quarter, because the drones are used again. The
 radar stays behind.
 
-The C-31F, Praetor, Bastion and B-75 take Q-4D back aboard as well, with [Drone Orders](../drone-orders/README.md). Their "Drones" loadouts:
+The C-31F, Praetor, Bastion and B-75 take drones back aboard as well, with [Drone Orders](../drone-orders/README.md). Their "Drones" loadouts:
 
 | Aircraft | Drones | Reloads for each |
 | --- | --- | --- |
@@ -239,6 +247,9 @@ arms its AI aircraft with them. `BepInEx/ModpackBalance-ready.tsv` lists them al
 | F-35C, MiG-31B, Mirage 4000 | the weapon pack brings no rack of its new missiles for them | AIM-260A, R-37M and Matra Magic 2 |
 | SB-3 Super Buccaneer | only fictional weapons | GBU-12 and GBU-54B on the outer pylons |
 | JF-17 | no real missile beyond short range | PL-15E |
+| KR-67, KR-67B, KR-67-X2, side bays | the short IRM-S2 and R-74M2 at most | also the FS-42 Opala's AAM-42, 22 km, with radar and heat seeker |
+| KR-67-X2, main bays | nothing beyond the AAM-36, although it is the long-range Ifrit | two of the Opala's AAM-62 in each, 170 km; the Opala holds four |
+| XFA-33B Fenrir, side stations | no short or medium missile of its own | two of the Opala's AAM-42 on each |
 | PW-Mk.I, outer pylons | the RAM-45D, a 15 km missile | the AAM-45 Sabre of the FS-41 and XF-72, 150 km, in its place |
 | J-36 | first loadout empty | PL-15E in the main bays and PL-10 in the side bays |
 | Superplanes, Huntsman, YAL-1 | a nuclear depth bomb, even on wingtips | only on patrol planes and bombers |
@@ -313,7 +324,7 @@ weapons most aircraft carry.
 | R-27R and R-27T of the MiG-29s | 0.89M | 0.335M and 0.295M |
 | R-60M and R-73 of the MiG-29s | 0.36M | 0.09M and 0.195M |
 | Kh-31P of the MiG-29SMT, Kh-31PD of the Su-35S | 0.68M | 1.095M |
-| AIM-9M, AIM-9X, AIM-120D of the Multi Missile pack | 0.42M, 0.55M, 0.9M | 0.15M, 0.25M, 1.32M |
+| AIM-9M, AIM-9X, AIM-120D of the Multi Missile pack | 0.42M, 0.55M, 0.9M | 0.15M, 0.25M, 1.16M |
 
 `BalanceTable.cs` has the full list. The JDAMs also have one warhead now: 755 kg for the 2000 lb bomb, which had 400 on the
 B-52J and 925 on other jets, 385 for the 1000 lb and 200 for the 500 lb one. The B-52J's own JSOW stays cheaper than the
@@ -350,10 +361,12 @@ costs. The reasons stand beside the numbers in `BalanceTable.cs`. Weapons that a
 | YJ-21, MPHM-60 | 8.5M, 3.6M | 12M, 5M, like the YJ-17 and YJ-19 |
 | SCALP-EG, both Taurus, AKF-98A, JSM | 1.95M to 2.7M | 1.5M to 2M |
 | LD-8A, AGM Armiger | 1.75M, 2.05M | 1.35M, 1.5M |
+| AIM-9X, IRIS-T, ASRAAM, Python-5 | 0.365M to 0.395M, before 0.245M to 0.29M | 0.245M to 0.29M, as before |
 | PL-10, R-74M2, GBU-8 | 0.45M, 0.31M, 0.32M | 0.25M, 0.36M, 0.205M |
 
 The older Meteor of the Multi Missile pack is hidden where the new one fits, as a copy. Real jets get the new weapons by nation. The
-R-37M goes on the MiG-31B, the AIM-260A and JSM on the F-35A and F-35C, the Matra Magic 2 on the Rafale M and Mirage 4000. No
+R-37M goes on the MiG-31B, the AIM-260A and JSM on the F-35A and F-35C, the Matra Magic 2 on the Rafale M and Mirage 4000, the
+MPS-90 on the J-16 and J-20A, the YJ-9E on the JF-17. No
 jet's first ready-made loadout changes.
 
 When an update of ours only adds weapons to an aircraft's line under `Chosen Weapons`, a saved line that was never changed by hand

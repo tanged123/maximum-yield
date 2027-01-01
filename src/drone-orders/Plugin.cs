@@ -12,7 +12,7 @@ namespace DroneOrders;
 /// orders: a key that nothing else uses, a short list in the pack's own HUD, and only the messages a pilot needs. The mod's
 /// own file stays as its author made it.
 /// </summary>
-[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.2.7")]
+[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.3.4")]
 [BepInDependency(Mothership.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 // Loaded first, because parts of them are changed here.
 [BepInDependency("fs20vortexfamily", BepInDependency.DependencyFlags.SoftDependency)]
@@ -41,6 +41,7 @@ public sealed class Plugin : BaseUnityPlugin
         Try("the paint of the leader's side", () => Paint.Install(harmony));
         Try("orders without bays to come back to", () => Homeless.Install(harmony));
         Try("larger carriers that take drones back", () => Carriers.Install(harmony));
+        Try("carriers that take Hydras back", () => Hydras.Install(harmony));
         Try("other plugins' carriers", () => Hosts.Install(harmony));
         Try("drones that take off with a fighter", () => Wingmen.Install(harmony));
         Try("orders that a jammed FQ-20A doesn't hear", () => Jammed.Install(harmony));

@@ -11,7 +11,7 @@ plugin takes those additions away. The mods' files stay as their authors made th
 | --- | --- | --- |
 | MiG-29, MiG-29SMT | "R-77 on datalink: keep the radar on", the R-27R's "hold the lock" and "lock lost" lines, the BEAM message | Only the game's own weapon display |
 | MiG-29, MiG-29SMT | A gunsight ring, a mark where bombs and rockets land, a helmet sight (Ctrl+H) that picks targets | The game's gunsight and target selection |
-| MiG-29, MiG-29SMT | Eight pairs of chaff per press, and special sums for whether chaff works for them | The game's chaff |
+| MiG-29, MiG-29SMT | Eight pairs of chaff per press, and special sums for whether chaff works for them | The game's chaff, with the sums of [Chaff](../chaff/README.md) |
 | MiG-29, MiG-29SMT | An R-27R without a target flies straight on and arms | The game's rule for a semi-active missile without a target |
 | Eroge Weapon Pack: R-27R, R-27ER, R-24R, AIM-7M, PL-11, Sedjeel | They only launch at, and only follow, the first selected target, and only inside the radar's cone | The game's rule: the radar must reach the target, see it and not be jammed. Several targets can be shot at |
 | Su-35S | Its R-27ER turns towards whoever jams it and keeps its lock through jamming | The game's rule for semi-active missiles: jamming breaks the lock |

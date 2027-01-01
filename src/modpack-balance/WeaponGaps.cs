@@ -42,7 +42,10 @@ namespace ModpackBalance
             internal readonly Vector3 Moved;
             internal readonly float NoseDown;
 
-            internal Store(string key, string aircraft, string donor, string like, string seat, bool keepsRack = false, Vector3 moved = default, float noseDown = 0f)
+            /// <summary>The store whose stations get the new one. Another than <see cref="Seat"/> where the jet itself has no rack with the right places.</summary>
+            internal readonly string With;
+
+            internal Store(string key, string aircraft, string donor, string like, string seat, bool keepsRack = false, Vector3 moved = default, float noseDown = 0f, string with = null)
             {
                 Key = key;
                 Aircraft = aircraft;
@@ -52,10 +55,11 @@ namespace ModpackBalance
                 KeepsRack = keepsRack;
                 Moved = moved;
                 NoseDown = noseDown;
+                With = with ?? seat;
             }
         }
 
-        /// <summary>Each is offered on every station that offers its <see cref="Store.Seat"/>.</summary>
+        /// <summary>Each is offered on every station that offers its <see cref="Store.With"/>.</summary>
         internal static readonly Store[] Stores =
         {
             new Store("mpb_f16xl_aim9x", "F16XL", "EWP_AIM9X", "AAM1_single", "F16XL_S_AAM1_single"),
@@ -94,7 +98,13 @@ namespace ModpackBalance
             new Store("mpb_su47_bay_r771", "Su47_Berkut", "EWP_R771_x3_Bay_F", null, "Su47_MB_AAM2"),
             new Store("mpb_su47_bay_kab500kr", "Su47_Berkut", "EWP_KAB500KR", null, "Su47_MB_GPO500"),
             new Store("mpb_sb3_gbu12", "SuperBuccaneerS1A_Local", "EWP_GBU12_Rack_7428d4d5", "bomb_500_single", "SuperBuccaneer_bomb_500_single", true),
-            new Store("mpb_sb3_gbu54", "SuperBuccaneerS1A_Local", "EWP_GBU54BUSAF", "bomb_250_glide_single", "SuperBuccaneer_bomb_250_glide_single", true)
+            new Store("mpb_sb3_gbu54", "SuperBuccaneerS1A_Local", "EWP_GBU54BUSAF", "bomb_250_glide_single", "SuperBuccaneer_bomb_250_glide_single", true),
+            // The Opala's missiles. Its own racks only fit its own bays, so each jet gets new ones.
+            new Store("mpb_kr67_bay_aam42", "Multirole1", OpalaMedium, null, "AAM3_single_internal"),
+            new Store("mpb_kr67b_bay_aam42", "JP_KR67_B", OpalaMedium, null, "AAM3_single_internal"),
+            new Store("mpb_kr67x2_bay_aam42", "JP_KR67_X2", OpalaMedium, null, "AAM3_single_internal"),
+            new Store("mpb_kr67x2_bay_aam62", "JP_KR67_X2", "JP_FS42_BAY_AAM-62", null, "AAM4_double_internal_compact", with: "AAM4_triple_internal"),
+            new Store("mpb_xfa33b_aam42", "XFA33B_Fenrir", OpalaMedium, null, "XFA33B_S_AAM3_MAX")
         };
 
         /// <summary>
@@ -166,6 +176,7 @@ namespace ModpackBalance
         };
 
         private const string Sabre = "Aryx_Missile_AAM45_Single";
+        private const string OpalaMedium = "JP_FS42_BAY_AAM-42";
         private const string OldRack = "LEGACY: ";
 
         /// <summary>
@@ -198,7 +209,7 @@ namespace ModpackBalance
             if (Encyclopedia.WeaponLookup == null || book.IndexLookup == null) return 0;
             int added = 0;
             foreach (Store store in Stores)
-                foreach (HardpointSet station in Stations(book, store.Aircraft).Where(station => Offers(station, store.Seat) && !Offers(station, store.Key)))
+                foreach (HardpointSet station in Stations(book, store.Aircraft).Where(station => Offers(station, store.With) && !Offers(station, store.Key)))
                 {
                     WeaponMount mount = Find(book, store);
                     if (mount == null) break;

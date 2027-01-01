@@ -48,7 +48,7 @@ internal static class Check
     private static void Parts()
     {
         AccessTools.Field(typeof(PalisadeFixes.Plugin), "Log").SetValue(null, new BepInEx.Logging.ManualLogSource("check"));
-        foreach (string part in new[] { "Screens", "NotForPlayers", "Launches", "Hangars", "Wreck", "Exhaust", "Refit" })
+        foreach (string part in new[] { "Screens", "NotForPlayers", "Launches", "Hangars", "Wreck", "Exhaust", "PointDefence", "Refit" })
         {
             var harmony = new Harmony("check." + part);
             try

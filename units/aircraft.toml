@@ -589,6 +589,7 @@ span = 17.5
 length = 16.3
 takeoff = 450
 hangars = ["Revetment", "Medium"]
+chaff = 120
 
 [Su25_Frogfoot]
 name = "Su-25 Frogfoot"
@@ -609,6 +610,7 @@ from_ships = false
 span = 14.5
 takeoff = 500
 hangars = ["Revetment", "Shelter", "Medium"]
+chaff = 90
 
 [BS_FS9BLawin]
 name = "FS-9B Lawin"
@@ -688,6 +690,7 @@ weapons_of = ["China"]
 loadouts = ["Multirole", "Air to air", "Anti-ship", "SEAD"]
 radar_size = { ours = 0.1, author = 1.5 }
 carries = ["PL-5EII", "PL-10", "PL-12A", "PL-15E", "LS-6 250", "LS-6 500", "GB250", "GB500", "LD-10", "CM-102"]
+carries_added = ["YJ-9E"]
 why = "It was about 19 times as visible as the Revoker. The F-16M is 0.1."
 ace_tier = 1
 from_ships = false
@@ -723,6 +726,7 @@ carries = ["R-60M", "R-73", "PL-2", "Kh-25ML", "KAB-500Kr"]
 # Like the F-4E: a Scimitar outranges everything else at this price.
 never_carries = ["AAM-36 Scimitar", "AGM-99"]
 why = "An old, light fighter that costs less than any other jet fighter, so the Russian side has something cheap to start with."
+chaff = 60
 
 [F4E_Phantom]
 name = "F-4E Phantom II"
@@ -766,6 +770,7 @@ no_nuclear = true  # Its mod offers three kinds, two of them strategic, on a 22M
 ignore_author_loadouts = true
 own_weapons.Bomb = "BLU-27/B Napalm"
 why = "As old as the MiG-21, but it carries far more, so it costs a little more at the same rank. Its mod asked rank 3 and 68M and gave it a radar with nearly three times the Ifrit's range."
+chaff = 60
 
 [mig29_Fulcrum]
 name = "MiG-29 Fulcrum"
@@ -946,6 +951,7 @@ span = 11.93
 length = 19.64
 takeoff = 1200
 hangars = ["Medium", "Large", "BunkerSmall", "BunkerMedium"]
+chaff = 90
 
 [Su47_Berkut]
 name = "Su-47 Berkut"
@@ -1106,6 +1112,7 @@ tail_hook = true
 span = 14.7
 takeoff = 1200
 hangars = ["Medium", "BunkerMedium"]
+chaff = 90
 
 [solar_su30]
 name = "Su-30VXN Gandiva"
@@ -1499,6 +1506,8 @@ nation = "Primeva"
 tier = "Elite"
 weapons_of = ["Russia"]
 loadouts = ["Stealth: @Long", "Long range", "Air to air", "Strike", "Anti-ship"]
+own_weapons.Short = "AAM-42"
+own_weapons.Long = "AAM-62"
 ace_tier = 2
 from_ships = true
 tail_hook = true
@@ -1596,7 +1605,7 @@ rank = { ours = 4, author = 3 }
 top_speed = 2300
 engine_limit = { sea = 1540, high = 2500 }
 carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "LS-6 250", "LS-6 500", "GB500", "KD-88", "YJ-91", "LD-10", "CM-102"]
-carries_added = ["LD-8A"]
+carries_added = ["LD-8A", "MPS-90"]
 # Its mod lets every pylon take every mount in the game: 114 to choose from, with the YAL-1's laser, pontoons and canopies.
 gear = [
     "30mm GSh-30-1 (150 rds)", "Tail Hook", "20mm Autocannon (250 rounds)", "1000L Drop Tank", "KG600 ECM Pod",
@@ -1631,7 +1640,7 @@ loadouts = ["Stealth: PL-15E", "Long range: PL-17E | PL-16E | PL-15E", "Strike",
 price = { ours = 150, author = 140, earlier = 170 }
 rank = { ours = 4, author = 0, earlier = 5 }
 carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "PL-17E", "LS-6 250", "LS-6 500", "LD-10"]
-carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost"]
+carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost", "MPS-90"]
 skin_names = ["J-20B", "J-20B Weilong"]
 why = "Stealth and a 105 km radar did not need any rank. It is a match for the Ifrit and the F-35A, so it shares their rank."
 ace_tier = 2
@@ -1874,6 +1883,7 @@ carries = [
 ]
 borrowed_skins = true  # it carried the AB-4's Workshop tag
 why = "Its mod asked 900M for it and made it nearly invisible to radar. It carries as much as the B-1B but is slower and shows up from far away."
+chaff = 180
 
 [JP_FS42]
 name = "FS-42 Opala"
@@ -1882,20 +1892,26 @@ mod = "fs42"
 ai = "rare"
 ai_jobs = ["fighter"]
 callsign = "Hornet"  # the Ifrits', whose engines, radar and cockpit it has
-nation = "Primeva"
-nation_guessed = true  # no text names a side. Its systems are the KR-67's, and Boscali has the FR-80
+nation = "Primeva"  # no text names a side. It is meant as the counter to Boscali's FR-80 Huntsman
 tier = "Elite"
 weapons_of = ["Russia"]
 loadouts = ["Stealth: AAM-62 | AAM-42", "Air to air: AAM-36 Scimitar | SRKIM-12", "Long range: @Long", "Strike", "Anti-ship"]
 own_weapons.Short = "AAM-42"
 own_weapons.Medium = "AAM-42"
 own_weapons.Long = "AAM-62"
+own_racks = "JP_FS42_BAY_"
+carries = [
+    "AAM-42", "AAM-62", "SRKIM-12", "AAM-44 Bifrost", "AAM-98i CinderSpear", "IRM-S5 Gladius", "MRM-S4 Broadsword", "SAAM-18 Karambit",
+    "AGM-27 Pyre", "AGM-76 Atlatl", "APM-71", "ARAD-45", "CBO-400", "GPO-2P Auger", "PAB-350LR", "PGM-400LR",
+]
+# Its mod takes over every weapon that fits its pylons, from all other mods: 118 to choose from, with helicopter rockets, mortars and net launchers.
+gear = ["450kg Drop Tank", "1200kg Drop Tank", "2000kg Drop Tank", "Radar Jamming Pod", "AEC-124 Offensive Jammer", "Eyeball Mk.II"]
 top_speed = 2200
 engine_limit = { sea = 1540, high = 2500 }
 why = "Its engines fade out near 1450 km/h low down and 2200 high up. Before, they pushed it to about 2050 just above the sea."
 note = "A sixth-generation fighter without a tail, Primeva's answer to the Huntsman. Four inner bays keep it hard to see, and it pulls 12 g: if you black out, it flies itself until you wake up. Its own missiles reach 22 km (AAM-42), 170 km (AAM-62) and stop incoming missiles from any side (SRKIM-12)."
 drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
-in_missions = false  # until it has flown in the game once
+in_missions = false  # has flown well, goes in with the next set of missions
 ace_tier = 3
 takeoff_music = "KR-67 Ifrit"
 no_own_music = true
@@ -1974,7 +1990,7 @@ loadouts = ["Bombing", "Strike", "Anti-ship", "Drones"]
 heavy = true
 price = { ours = 500, author = 900 }
 why = "Balanced against the C-31F: one is the giant bomber, the other the giant transport. Its armour is thinner, its bomb load far larger."
-drones = "Launches eight Q-4D and takes them back aboard, with one reload for each."
+drones = "Launches eight Q-4D or FQ-102 Hydra and takes them back aboard, with one reload for each."
 from_ships = false
 angel_flares = true
 span = 77.2
@@ -2235,7 +2251,7 @@ rank = { ours = 7, author = 4, earlier = 6 }
 radar_size = { ours = 25, author = 0.01 }
 why = "Its radar signature was copied from the Darkreach, although it is a ten-engine transport. Every section has at least the Brawler's armour and it launches drones, so it needs the top rank and is one of the two most expensive planes."
 note = "Its cargo hold takes up to 16 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
-drones = "Launches eight Q-4D and takes them back aboard, with two reloads for each."
+drones = "Launches eight Q-4D or FQ-102 Hydra and takes them back aboard, with two reloads for each."
 from_ships = false
 angel_flares = true
 span = 102
@@ -2304,7 +2320,7 @@ angel_flares = true
 span = 75
 takeoff = 900
 hangars = ["Large"]
-drones = "Launches four Q-4D and takes them back aboard, with one reload for each."
+drones = "Launches four Q-4D or FQ-102 Hydra and takes them back aboard, with one reload for each."
 
 [jp_bg280_bomber]
 name = "BG-280 Bastion"
@@ -2329,7 +2345,7 @@ angel_flares = true
 carries = ["AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR", "AGM-158 JASSM"]
 borrowed_skins = true  # one test name for the Courier and the Bastion
 why = "A bomber on the Courier's airframe. Its three large bays hold about as much as the Praetor's four, so it costs almost as much."
-drones = "Launches six Q-4D and takes them back aboard, with one reload for each."
+drones = "Launches six Q-4D or FQ-102 Hydra and takes them back aboard, with one reload for each."
 
 # No drones aboard: its belly bay is 1.2 m high, and a Q-4D needs 2.2 m.
 [jp_superheavy_ground_test]
@@ -2582,6 +2598,7 @@ weapons_of = ["US", "NATO", "France", "Europe"]
 loadouts = ["Long range", "Air to air", "Strike", "Anti-ship"]
 price = { ours = 475, author = 410 }
 rank = { ours = 7, author = 6 }
+own_weapons.Short = "AAM-42"
 own_weapons.Long = "Darkfire"
 own_weapons.Antiship = "Starfire"
 own_weapons.Glide = "LSWM"

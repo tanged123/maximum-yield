@@ -259,7 +259,7 @@ def collect():
         elif known in high_end:
             rule = "Mostly for the strongest aircraft"
         elif known in made_for:
-            rule = "Superplanes" + (f" and the {by_key[made_for[known]]['name']}" if made_for[known] in by_key else "") + " only"
+            rule = "Superplanes" + "".join(f", {by_key[home]['name']}" for home in made_for[known].split(", ") if home in by_key) + " only"
         elif known in outdated:
             rule = "Outdated: mostly for the weakest aircraft"
         elif mod != "game" and w.get("nuclear"):

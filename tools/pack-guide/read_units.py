@@ -42,7 +42,9 @@ NOT_STATIONS = {"SHGT_ArmamentCatalog"}
 KEEP_STATIONS = {"JP_KRB67_A", "PALA_KR44_Revenant"}
 
 # The loadout report shortens some names, and the guide lists a weapon once.
-SAME = {"AAM-29": "AAM-29 Scythe", "AAM-36": "AAM-36 Scimitar", "AGR-18": "AGR-18 Lynchpin", "AGR-24": "AGR-24 Kingpin",
+SAME = {"AAM-98i": "AAM-98i CinderSpear", "AGM-27": "AGM-27 Pyre", "AGM-76": "AGM-76 Atlatl", "AGR-37": "AGR-37 Jester", "GPO-2P": "GPO-2P Auger",
+        "IRM-S5": "IRM-S5 Gladius", "MRM-S4": "MRM-S4 Broadsword", "SAAM-18": "SAAM-18 Karambit",
+        "AAM-29": "AAM-29 Scythe", "AAM-36": "AAM-36 Scimitar", "AGR-18": "AGR-18 Lynchpin", "AGR-24": "AGR-24 Kingpin",
         "AGM-111": "AGM-111 Nemesis", "AIR-2": "AIR-2 Genie (1.5kt)", "HSM-750": "HSM-750 Starfall", "ASHM-300": "AShM-300", "DARKFIRE": "Darkfire", "STARFIRE": "Starfire",
         "Tusko-B": "Tusko-B (HE)",
         # Two packs' copies of one missile, with the same price (StandIns in Arsenal.cs)
@@ -120,6 +122,8 @@ def weapon_and_quantity(rack):
     """"R-77-1 (Internal) x3" is three R-77-1, and "AN/SSQ-53F (x4)" is four sonobuoys."""
     if rack == "4AGM (AGM-48 x4)":
         return "AGM-48", 4
+    if pod := re.match(r"SWP-42 \((\d+) x (.+)\)$", rack):  # the Opala's closed pod
+        return SAME.get(pod[2], pod[2]), int(pod[1])
     name = re.sub(r"^LEGACY: | \(Internal\)|APU-60 ", "", rack)
     count = None if " + " in name else re.match(r"(.+?) ?(?:[x×](\d+)|\(x(\d+)\))(?: \((?:[Rr]otary|HSAB)\))?$", name)
     name, quantity = (count[1], int(count[2] or count[3])) if count else (name, 1)

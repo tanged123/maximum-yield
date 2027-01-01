@@ -54,6 +54,7 @@ internal static class LiveryList
         ["F35C_LightningII"] = new HashSet<string> { "Test Aggressor", "Crimson Wave", "Cerulean Special", "Cobalt Tiger" },
         ["Su47_Berkut"] = new HashSet<string> { "Cobalt & Ember Splinter", "Gunship Crimson Trim", "Gunship Solar-Gold Trim", "Steel-Grey Amber Trim" },
         ["Mirage4000"] = new HashSet<string> { "Espada" },
+        ["JP_FS42"] = new HashSet<string> { "BDF | Black Opal" },
         ["solar_su30"] = new HashSet<string> { "PALA Solar Squadron" },
         ["baanish_varun"] = new HashSet<string> { "Flight Test" },
         ["CI-39"] = baklan, ["CI-41"] = baklan, ["CI-42"] = baklan, ["CI-43"] = baklan,

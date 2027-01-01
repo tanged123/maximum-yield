@@ -103,9 +103,9 @@ namespace ModpackBalance
         /// there: a saved list that the new one only continues counts as untouched.
         /// </summary>
         private const int RulesChanged = 8;
-        private const int NumbersChanged = 10;
-        private const int ChosenChanged = 10;
-        private const int CurrentVersion = 10;
+        private const int NumbersChanged = 11;
+        private const int ChosenChanged = 11;
+        private const int CurrentVersion = 11;
 
         internal Settings(ConfigFile config)
         {

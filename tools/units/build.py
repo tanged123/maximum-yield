@@ -204,6 +204,12 @@ def angel_flares(records):
              [key for key, record in records["aircraft"].items() if "angel_flares" in record])])
 
 
+def chaff(records):
+    return source("Chaff", [
+        dictionary("The older jets that get chaff, and how many bundles each carries.", "Bundles", "int",
+                   [(key, record["chaff"]) for key, record in records["aircraft"].items() if "chaff" in record])])
+
+
 def aerial_fleet_fixes(records):
     return source("AerialFleetFixes", [
         keys("Aircraft that the plugin doesn't add to the Aigaion: drones, submarines, variants that the pack hides, the C-75, which the mod turns away, "
@@ -299,6 +305,7 @@ def main():
         SRC / "airfield-limits" / "UnitTables.cs": airfield_limits(records),
         SRC / "airfield-limits" / "check" / "rules" / "MeasuredAircraft.cs": airfield_check(records),
         SRC / "angel-flares" / "UnitTables.cs": angel_flares(records),
+        SRC / "chaff" / "UnitTables.cs": chaff(records),
         SRC / "aerial-fleet-fixes" / "UnitTables.cs": aerial_fleet_fixes(records),
         SRC / "ace-tiers" / "UnitTables.cs": ace_tiers(records),
         SRC / "radio-director" / "UnitTables.cs": radio_director(records),

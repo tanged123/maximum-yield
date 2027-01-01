@@ -5,6 +5,7 @@ aerial-fleet-fixes
 angel-flares
 airfield-limits
 carrier-fixes
+chaff
 drone-orders
 drone-reloads
 eroge-compat

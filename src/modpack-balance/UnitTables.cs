@@ -675,6 +675,7 @@ namespace ModpackBalance
             ["Su34_Fullback"] = "R-73, R-77-1, Kh-29T, Kh-31P, Kh-35U, Kh-38ML, Kh-38MT, Kh-59MK2, KAB-500L, KAB-500Kr, KAB-1500L, UPAB-1500B",
             ["B1B_Lancer"] = "GBU-39 SDB, GBU-53/B SDB II, GBU-54B LJDAM, GBU-64 JDAM-ER, AGM-154 JSOW, AGM-158 JASSM",
             ["B52J"] = "Mk 82, Mk 84, CBU-87 CEM, GBU-28, GBU-31 JDAM, GBU-38 JDAM, AGM-154A JSOW, AGM-158B JASSM-ER, AGM-158C LRASM, ADM-160B MALD, ADM-160C MALD-J, Mk 62 Quickstrike, Mk 65 Quickstrike, AGM-86B ALCM, B83",
+            ["JP_FS42"] = "AAM-42, AAM-62, SRKIM-12, AAM-44 Bifrost, AAM-98i CinderSpear, IRM-S5 Gladius, MRM-S4 Broadsword, SAAM-18 Karambit, AGM-27 Pyre, AGM-76 Atlatl, APM-71, ARAD-45, CBO-400, GPO-2P Auger, PAB-350LR, PGM-400LR",
             ["jp_bg280_bomber"] = "AGM-111 Nemesis, PAB-3000LR, PGM-400LR, AGM-158 JASSM",
             ["jp_superheavy_ground_test"] = "PAB-3000LR, PGM-400LR, AGM-158 JASSM",
         };
@@ -682,6 +683,7 @@ namespace ModpackBalance
         /// <summary>Weapons that a later version added to those lists. A settings file that still has the list without them gets the new one, once.</summary>
         internal static readonly Dictionary<string, string> ChosenAdded = new Dictionary<string, string>
         {
+            ["JF17_Thunder"] = "YJ-9E",
             ["F35C_LightningII"] = "AIM-260A JATM, JSM",
             ["Mirage4000"] = "Matra Magic 2",
             ["F15EX_MTD"] = "AIM-160X SACM, GBU-31V2/B, GBU-38/B, ASM-9A Mjolnir, AAM-44 Bifrost, AIM-260A JATM",
@@ -690,8 +692,8 @@ namespace ModpackBalance
             ["MiG31B"] = "ASM-9A Mjolnir, AAM-44 Bifrost, R-37M",
             ["Su57_Felon"] = "K-30M",
             ["F35A_Vector2080"] = "AIM-160X SACM, MBDA METEOR, GBU-31V2/B, GBU-32B, GBU-38/B, ASM-9A Mjolnir, AAM-44 Bifrost, AIM-260A JATM, JSM",
-            ["J16_StrikeFlanker"] = "LD-8A",
-            ["J20_NativeMinimum"] = "ASM-9A Mjolnir, AAM-44 Bifrost",
+            ["J16_StrikeFlanker"] = "LD-8A, MPS-90",
+            ["J20_NativeMinimum"] = "ASM-9A Mjolnir, AAM-44 Bifrost, MPS-90",
             ["Eroge_J36_Yulong"] = "ASM-9A Mjolnir, AAM-44 Bifrost, LD-8A",
             ["B1B_Lancer"] = "GBU-31V2/B, GBU-38/B",
         };
@@ -710,6 +712,7 @@ namespace ModpackBalance
         internal static readonly Dictionary<string, HashSet<string>> Gear = new Dictionary<string, HashSet<string>>
         {
             ["J16_StrikeFlanker"] = Arsenal.Names("30mm GSh-30-1 (150 rds)", "Tail Hook", "20mm Autocannon (250 rounds)", "1000L Drop Tank", "KG600 ECM Pod", "Radar Jamming Pod", "Eyeball Mk.II"),
+            ["JP_FS42"] = Arsenal.Names("450kg Drop Tank", "1200kg Drop Tank", "2000kg Drop Tank", "Radar Jamming Pod", "AEC-124 Offensive Jammer", "Eyeball Mk.II"),
         };
 
         /// <summary>Weapons that some stations of an aircraft may not carry, by the start of the station's name.</summary>
@@ -740,6 +743,7 @@ namespace ModpackBalance
         internal static readonly Dictionary<string, string> OwnRacks = new Dictionary<string, string>
         {
             ["Su35S"] = "Su35S_",
+            ["JP_FS42"] = "JP_FS42_BAY_",
         };
 
         /// <summary>The ready-made loadouts of each aircraft by job. The first is what the hangar starts with. <see cref="LoadoutPlanner.All"/> explains the text.</summary>
@@ -923,6 +927,7 @@ namespace ModpackBalance
             ["JP_FS20_E"] = "Medium: AAM-98i CinderSpear",
             ["JP_EF20_G"] = "Medium: AAM-98i CinderSpear",
             ["JP_FQ20_AN"] = "Medium: AAM-98i CinderSpear",
+            ["JP_KR67_X2"] = "Short: AAM-42; Long: AAM-62",
             ["Aryx_Interceptor1"] = "Long: AAM-45 Sabre",
             ["A55BEvictor_Local"] = "Guided: AGR-50 Heart Piercer",
             ["JP_FS42"] = "Short: AAM-42; Medium: AAM-42; Long: AAM-62",
@@ -934,7 +939,7 @@ namespace ModpackBalance
             ["XFA27_Scarface"] = "Short: MSTM Multi-Role; Medium: MSTM Multi-Role",
             ["ADFX02_Morgan"] = "Short: AAM-I; Medium: AAM-I; Long: Darkfire; Antiship: Starfire; Guided: UAV-45 Malgebolg; Glide: UAV-45 Malgebolg",
             ["ADF11F_Raven"] = "Long: Weapon UAV (PLSL)",
-            ["XFA33B_Fenrir"] = "Long: Darkfire; Antiship: Starfire; Glide: LSWM",
+            ["XFA33B_Fenrir"] = "Short: AAM-42; Long: Darkfire; Antiship: Starfire; Glide: LSWM",
             ["MY_FR88_Peregrine"] = "Short: AIM-Y Archangel/Micromissile; Medium: AIM-X Stratos/AIM-Y Archangel/Micromissile; Long: AIM-X Stratos; Glide: AGM-X Maul/AGM-X Maul-250; Guided: AGM-X Maul-250/AGM-X Maul; Antiship: AShM-X Sea Wraith",
             ["BS_Nightjar"] = "Long: AAM-45 Sabre",
             ["PWMK1"] = "Long: AAM-45 Sabre",

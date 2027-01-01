@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.3")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.4")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -104,10 +104,10 @@ namespace SmoothFrames
                 catch (Exception e) { Log.LogWarning("Some mods still do work in every frame that can't be seen. " + e); }
             }
             if (Config.Bind("Battle", "Shared Contact Searches", true,
-                    "Look up once a frame what every vehicle, turret and missile battery asks about each enemy its side knows of. The result is the same, and is compared with the game's.").Value)
+                    "Look up once a frame where each enemy is that the turrets of a side search through. The result is the same, and is compared with the game's.").Value)
             {
                 try { ContactSearch.Install(harmony); }
-                catch (Exception e) { Log.LogWarning("Every vehicle and turret still goes through all enemies by itself. " + e); }
+                catch (Exception e) { Log.LogWarning("Every turret still looks up all enemies by itself. " + e); }
             }
             if (Config.Bind("Flight", "Shorter Flight Sums", true,
                     "Leave the changes of plane mods out for planes that aren't theirs, and push a distant plane once instead of once for each of its parts. The result is the same, and is compared with the long way's.").Value)

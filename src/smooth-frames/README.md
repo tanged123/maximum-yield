@@ -47,14 +47,13 @@ frame in which the plane launches. The code of all mods' components is now prepa
 menu and 25 ms on loading screens, never in flight. The log says how much there was (`EarlyCompile.cs`, setting
 `Compile Mods Early`). Classes that set themselves up with code of their own are left for their first use.
 
-**Searches through all enemies.** Every few seconds each ground vehicle looks for the nearest enemy on the ground, each turret
-without a radar for everything in its cone, and each missile battery for everything in its range. Each of them goes through
-all contacts of its side and asks Unity whether the unit still exists, where it is and whose it is. In a long RTS match the
-timers that do this grew from 0.1 to 4 ms a frame while the number of units doubled. What is the same for all searches of a
-frame is now looked up once, and a turret's cone is tested with one multiplication instead of two turned vectors. The answers are
-the game's: its own search still runs for the first 40 searches of each kind and for one in 256 after that, and after three
-differences in a row it is used for good. Every ten minutes or so the log says how long both ways take (`ContactSearch.cs`,
-`ConeTest.cs`, setting `Shared Contact Searches`).
+**Searches through all enemies.** Every two seconds each turret without a radar goes through all contacts of its side for those
+in its firing cones. For each contact the game asks Unity where the unit is, and turns two vectors for each cone. The first search
+of a frame still asks for the positions, with the game's own method, and the others of that side use them again. A cone is tested with
+one multiplication. The answers are the game's: its own search still runs as well for the first 40 searches and for one in 256 after
+that, and after three differences in a row it is used for good. One in 256 is left to the game alone, to time it, and every ten minutes
+or so the log says how long both ways take (`ContactSearch.cs`, `ConeTest.cs`, setting `Shared Contact Searches`). Looking up the
+positions of all contacts for the searches for the nearest enemy and for everything in range as well, as 1.35.2 did, cost more than it saved.
 
 **Work of mods that can't be seen.** In the same match: each of about 250 infantry squads inside vehicles switched its bodies
 off again in every physics step, now in every fifth; the BT-01 worked out its rotor's blur also when no camera saw it, now

@@ -4,7 +4,7 @@ using System.Linq;
 namespace LiveryPack;
 
 /// <summary>
-/// Takes liveries off an aircraft's list that it can't show. Used by the hangar, the encyclopedia and the computer's choice alike.
+/// Takes liveries off an aircraft's list that it can't show or that don't suit this pack. Used by the hangar, the encyclopedia and the computer's choice alike.
 /// </summary>
 internal static class LiveryList
 {
@@ -29,10 +29,28 @@ internal static class LiveryList
     /// </summary>
     private static readonly HashSet<ulong> broken = new HashSet<ulong> { 3388938600, 3706981890, 3691021551 };
 
+    /// <summary>
+    /// The mods' own liveries that are too loud for this pack, by the name their mod gives them: bright orange, pink, neon green or
+    /// red and teal all over, and an anime character on the Fenrir. Display teams, tiger meets and ace paint stay.
+    /// </summary>
+    private static readonly Dictionary<string, HashSet<string>> garish = new Dictionary<string, HashSet<string>>
+    {
+        ["F4E_Phantom"] = new HashSet<string> { "Luftwaffe WTD 61 (50 Years Test 37+16)" },
+        ["XFA33B_Fenrir"] = new HashSet<string> { "11 Ruruka" },
+        ["SuperBuccaneerS1A_Local"] = new HashSet<string> { "Pink Digital" },
+        ["RafaleM_AC8"] = new HashSet<string> { "Test Aggressor", "Emerald Shadow", "Tropical Ace" },
+        ["Su33_FlankerD"] = new HashSet<string> { "Cobalt & Ember Splinter" },
+        ["MiG31B"] = new HashSet<string> { "Cobalt & Ember Splinter", "Emerald Shadow", "Tropical Ace" },
+        ["Su57_Felon"] = new HashSet<string> { "Cobalt & Ember Splinter", "Viper Emerald Tiger", "Crimson & Teal Aggressor" },
+        ["EA36_AC8"] = new HashSet<string> { "Cobalt & Ember Test", "Emerald Shadow", "Tropical Ace" },
+    };
+
     internal static void Tidy(List<(LiveryKey key, string label)> list, AircraftDefinition aircraft)
     {
         if (aircraft == null) return;
         list.RemoveAll(option => option.key.Type == LiveryKey.KeyType.Workshop && broken.Contains(option.key.Id));
+        if (garish.TryGetValue(aircraft.jsonKey ?? "", out HashSet<string> loud))
+            list.RemoveAll(option => option.key.Type == LiveryKey.KeyType.Builtin && option.key.Index != 0 && loud.Contains(option.label));
         if (ownOnly.Contains(aircraft.jsonKey ?? "")) list.RemoveAll(option => option.key.Type != LiveryKey.KeyType.Builtin);
         // The first one stays: every aircraft arrives in it, and a menu that opens on it has to be able to name it.
         if (plain.Contains(aircraft.jsonKey ?? "") && list.Exists(option => option.key.Type != LiveryKey.KeyType.Builtin))

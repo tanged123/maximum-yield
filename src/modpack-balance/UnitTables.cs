@@ -330,6 +330,7 @@ namespace ModpackBalance
             new AircraftRule("FastBomber1", "Alkyon AB-4", Tier.Bomber, "Any"),
             new AircraftRule("B1B_Lancer", "B-1B Lancer", Tier.Bomber, "US, NATO"),
             new AircraftRule("B52J", "B-52J Stratofortress", Tier.Bomber, "US, NATO"),
+            new AircraftRule("KR41A_Koshchei", "KR-41A Koshchei II", Tier.Advanced, "Russia"),
             new AircraftRule("JP_FS42", "FS-42 Opala", Tier.Elite, "Russia"),
             new AircraftRule("NukeOps_Huntsmen", "FR-80 Huntsman", Tier.Bomber, "US, NATO"),
             new AircraftRule("baanish_centurion", "MRB-100 Centurion", Tier.Bomber, "US, NATO"),
@@ -484,6 +485,7 @@ namespace ModpackBalance
             ["FastBomber1"] = "Primeva",
             ["B1B_Lancer"] = "US",
             ["B52J"] = "US",
+            ["KR41A_Koshchei"] = "Primeva",
             ["JP_FS42"] = "Primeva",
             ["NukeOps_Huntsmen"] = "Boscali",
             ["baanish_centurion"] = "Boscali",
@@ -611,6 +613,7 @@ namespace ModpackBalance
             ["FastBomber1"] = "Bombers",
             ["B1B_Lancer"] = "Bombers",
             ["B52J"] = "Bombers",
+            ["KR41A_Koshchei"] = "Fighters",
             ["JP_FS42"] = "Fighters",
             ["NukeOps_Huntsmen"] = "Fighters",
             ["baanish_centurion"] = "Superheavies",
@@ -834,6 +837,7 @@ namespace ModpackBalance
             ["FastBomber1"] = "Stealth: @Cruise; Cruise missiles; Bombing; Anti-ship; SEAD",
             ["B1B_Lancer"] = "Cruise missiles: AGM-158 JASSM; Bombing; Strike: GBU-64 JDAM-ER/@Glide; Anti-ship",
             ["B52J"] = "Bombing: Mk 82 | Mk 84; Cruise missiles: AGM-158B JASSM-ER; Anti-ship: AGM-158C LRASM; Strike: GBU-31 JDAM | GBU-38 JDAM",
+            ["KR41A_Koshchei"] = "Stealth: AAM-36 Scimitar; Air to air: AAM-36 Scimitar; SEAD; Strike",
             ["JP_FS42"] = "Stealth: AAM-62 | AAM-42; Air to air: AAM-36 Scimitar | SRKIM-12; Long range: @Long; Strike; Anti-ship",
             ["NukeOps_Huntsmen"] = "Stealth: @Glide; Strike; Anti-ship; Long range; Air to air; Cruise missiles: AGM-XH Helios",
             ["baanish_centurion"] = "Bombing; Strike; Cruise missiles; Anti-ship; AWACS",
@@ -961,6 +965,7 @@ namespace ModpackBalance
             ["JP_KRB67_A"] = "KRB-67A Ifrit",
             ["JP_KR67_X2"] = "KR-67-X2 Ifrit",
             ["F35A_Vector2080"] = "F-35A Lightning II",
+            ["KR41A_Koshchei"] = "KR-41A Koshchei II",
             ["UT_Skua"] = "MR-7 Skua",
             ["JP_KC75"] = "KC-75 Mercator",
             ["ADA01B_Adler"] = "ADA-01B Adler",
@@ -1072,6 +1077,7 @@ namespace ModpackBalance
             ["Su47_Berkut"] = 2200f,
             ["solar_su30"] = 2100f,
             ["J16_StrikeFlanker"] = 2300f,
+            ["KR41A_Koshchei"] = 1920f,
             ["JP_FS42"] = 2200f,
         };
 
@@ -1084,6 +1090,7 @@ namespace ModpackBalance
             ["Su47_Berkut"] = new UnityEngine.Vector2(1480f, 2200f),
             ["solar_su30"] = new UnityEngine.Vector2(1540f, 2300f),
             ["J16_StrikeFlanker"] = new UnityEngine.Vector2(1540f, 2500f),
+            ["KR41A_Koshchei"] = new UnityEngine.Vector2(1560f, 2400f),
             ["JP_FS42"] = new UnityEngine.Vector2(1540f, 2500f),
         };
 
@@ -1091,6 +1098,13 @@ namespace ModpackBalance
         internal static readonly Dictionary<string, UnityEngine.Vector2> PlaneArmour = new Dictionary<string, UnityEngine.Vector2>
         {
             ["Mirage4000"] = new UnityEngine.Vector2(20, 60),
+        };
+
+        /// <summary>How far an aircraft's radar sees, in metres, where its mod let it see further than its neighbours. See <see cref="global::ModpackBalance.RadarRange"/>.</summary>
+        internal static readonly Dictionary<string, float> RadarRange = new Dictionary<string, float>
+        {
+            ["J16_StrikeFlanker"] = 50000f,
+            ["KR41A_Koshchei"] = 50000f,
         };
 
         /// <summary>Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. Their tag becomes their name.</summary>

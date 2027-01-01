@@ -6,15 +6,12 @@ using UnityEngine;
 namespace ModpackBalance
 {
     /// <summary>
-    /// Two numbers of the J-16 and the Su-30VXN that are no settings of their own, and one fault of the J-16's mod: every frame
+    /// A number of the Su-30VXN that is no setting of its own, and one fault of the J-16's mod: every frame
     /// it switches the light of every flare in the game back on, also of those that have burnt out.
     /// </summary>
     internal static class Flankers
     {
-        internal const string J16 = "J16_StrikeFlanker", Su30 = "solar_su30";
-
-        /// <summary>In metres, like the F-15EX and the Su-35S. The author's 120 km is more than the J-20A's.</summary>
-        internal const float J16RadarRange = 50000f;
+        internal const string Su30 = "solar_su30";
 
         /// <summary>What the Su-30's flight computer allows. The author's 12 is shown in the hangar but never flown.</summary>
         internal const float Su30GLimit = 10.5f;
@@ -28,14 +25,6 @@ namespace ModpackBalance
         internal static int Apply(Encyclopedia book)
         {
             int changed = 0;
-            foreach (Radar radar in Find(book, J16)?.unitPrefab?.GetComponentsInChildren<Radar>(true) ?? new Radar[0])
-            {
-                RadarParams values = radar.RadarParameters;
-                if (values.maxRange == J16RadarRange) continue;
-                values.maxRange = J16RadarRange;
-                radar.RadarParameters = values;
-                changed++;
-            }
             AircraftParameters su30 = Find(book, Su30)?.aircraftParameters;
             if (su30 != null && su30.aircraftGLimit != Su30GLimit)
             {

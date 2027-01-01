@@ -1,5 +1,5 @@
 {
-"since": {"version": "1.1.0", "mods": ["mothership", "varun", "ci39", "fs42"]},
+"since": {"version": "1.1.0", "mods": ["mothership", "varun", "ci39", "fs42", "kr41"]},
 "mods": {
     "game": ["Vanilla", "Shockfront Studios", "", ["game_res"]],
     "aryx-f16m": ["F-16M King Viper", "Aryx3D", "https://github.com/Aryx3D/Aryx-F-16M", ["Aryx_F16M"]],
@@ -17,6 +17,7 @@
     "evictor-a55b": ["A-55B Evictor", "MangoHabanero99", "https://github.com/MangoHabanero99/A55B-Evictor", ["A-55B"]],
     "super-buccaneer": ["SB-3 Super Buccaneer", "MangoHabanero99", "https://github.com/MangoHabanero99/SB3-Super-Buccaneer", ["SB-3"]],
     "fs42": ["FS-42 Opala", "Jp.T", "https://github.com/jptecr2314/FS-42-Opala", ["Fs42"]],
+    "kr41": ["KR-41A Koshchei II", "GryphusOne (model), 1985keys", "", ["KR41Koshchei"]],
     "huntsman": ["FR-80 Huntsman", "oxygenwalrus", "https://github.com/oxygenwalrus/FR-80-Huntsman", ["NukeOps"]],
     "wild-vepr": ["SAH-24 Wild Vepr", "HoneyCEP", "https://github.com/HoneyCEP/sah24-wild-vepr", ["SAH-24"]],
     "adder": ["SAH-10A Adder", "HoneyCEP", "https://github.com/HoneyCEP/sah10a-adder", ["SAH-10A"]],

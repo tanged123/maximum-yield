@@ -91,6 +91,7 @@ namespace RadioDirector
             ["FastBomber1"] = "Spectre",
             ["B1B_Lancer"] = "Lancet",
             ["B52J"] = "Buffalo",
+            ["KR41A_Koshchei"] = "Needle",
             ["JP_FS42"] = "Hornet",
             ["NukeOps_Huntsmen"] = "Pointer",
             ["baanish_centurion"] = "Sequoia",

@@ -1602,6 +1602,7 @@ weapons_of = ["China"]
 loadouts = ["Multirole: PL-15E | KD-88", "Air to air: PL-15E", "Long range: PL-16E | PL-15E", "Strike", "SEAD: YJ-91 | LD-10 | CM-102"]
 price = { ours = 115, author = 114 }
 rank = { ours = 4, author = 3 }
+radar_range = 50
 top_speed = 2300
 engine_limit = { sea = 1540, high = 2500 }
 carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "LS-6 250", "LS-6 500", "GB500", "KD-88", "YJ-91", "LD-10", "CM-102"]
@@ -1884,6 +1885,35 @@ carries = [
 borrowed_skins = true  # it carried the AB-4's Workshop tag
 why = "Its mod asked 900M for it and made it nearly invisible to radar. It carries as much as the B-1B but is slower and shows up from far away."
 chaff = 180
+
+[KR41A_Koshchei]
+name = "KR-41A Koshchei II"
+rename = true  # "Koshchei-II". The MiG-21K is the first Koshchei
+group = "Fighters"
+mod = "kr41"
+ai = "common"
+ai_jobs = ["fighter"]
+callsign = "Needle"  # Koshchei's life hides in one
+nation = "Primeva"  # "Kramenka's medium-weight stealth fighter, flown by PALA"
+tier = "Advanced"
+weapons_of = ["Russia"]
+loadouts = ["Stealth: AAM-36 Scimitar", "Air to air: AAM-36 Scimitar", "SEAD", "Strike"]
+radar_range = 50
+top_speed = 1920
+engine_limit = { sea = 1560, high = 2400 }
+why = "Its radar sees 50 km, like the FS-20 Vortex's and KR-67 Ifrit's. Its author's 85 km was more than any fighter of its price has. Its engine also fades out near 1430 km/h low down; before, it would have flown about 1730 just above the sea."
+note = "A light stealth fighter with one engine, Primeva's answer to the FS-20 Vortex. Four long-range and four short-range missiles fit inside. An open bay or a pylon under the wings shows on radar."
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+in_missions = false  # until a player has flown it
+ace_tier = 2
+takeoff_music = "KR-67 Ifrit"
+no_own_music = true
+from_ships = false
+tail_hook = false
+span = 11.84
+length = 15.17
+takeoff = 500
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [JP_FS42]
 name = "FS-42 Opala"

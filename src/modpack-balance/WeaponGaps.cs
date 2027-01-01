@@ -108,7 +108,7 @@ namespace ModpackBalance
             new Store("mpb_kr67x2_bay_aam62", "JP_KR67_X2", OpalaLong, null, "AAM4_double_internal_compact", with: "AAM4_triple_internal"),
             new Store("mpb_xfa33b_aam42", "XFA33B_Fenrir", OpalaMedium, null, "XFA33B_S_AAM3_MAX"),
             // The AAM-42 is as big as an IRM-S2 and goes wherever one does.
-            new Store("mpb_bay_aam42", Vortexes + ", BS_Nightjar, NukeOps_Huntsmen", OpalaMedium, null, "AAM3_single_internal"),
+            new Store("mpb_bay_aam42", Vortexes + ", BS_Nightjar, NukeOps_Huntsmen, KR41A_Koshchei", OpalaMedium, null, "AAM3_single_internal"),
             new Store("mpb_bay_aam42_x2", "F35A_Vector2080, NukeOps_Huntsmen, MY_FR88_Peregrine", OpalaMedium, null, "AAM3_double_internal"),
             new Store("mpb_bay_aam42_x3", Vortexes, OpalaMedium, null, "AAM3_triple_internal_compact"),
             new Store("mpb_bay_aam42_x4", LargeBays, OpalaMedium, null, "AAM3_quad_internal"),
@@ -120,7 +120,7 @@ namespace ModpackBalance
             new Store("mpb_j20_left_aam42", "J20_NativeMinimum", OpalaMedium, null, "Reasonix_J20B_side_L_AAM3_single_internal"),
             new Store("mpb_j20_right_aam42", "J20_NativeMinimum", OpalaMedium, null, "Reasonix_J20B_side_R_AAM3_single_internal"),
             new Store("mpb_j36_side_aam42", "Eroge_J36_Yulong", OpalaMedium, null, "Eroge_J36_Bay_Side_AAM3_single_internal"),
-            new Store("mpb_aam42", Vortexes + ", P_Trisurface1, Aryx_Interceptor1, NukeOps_Huntsmen, JP_KR67_B", OpalaMedium, null, "AAM3_single"),
+            new Store("mpb_aam42", Vortexes + ", P_Trisurface1, Aryx_Interceptor1, NukeOps_Huntsmen, JP_KR67_B, KR41A_Koshchei", OpalaMedium, null, "AAM3_single"),
             // The AAM-62 is as long as an AAM-36 but 49 cm wide. A bay for three AAM-36 holds two, a smaller one holds one.
             new Store("mpb_bay_aam62_x2", LargeBays + ", Aryx_Interceptor1", OpalaLong, null, "AAM4_double_internal_compact", with: "AAM4_triple_internal"),
             new Store("mpb_f22_bay_aam62_x2", Raptors, OpalaLong, null, "AAM4_double_internal_compact", with: "Aryx_KingRaptor_AAM4_x3_Internal_Compact"),
@@ -132,9 +132,10 @@ namespace ModpackBalance
             new Store("mpb_j20_left_aam62_x2", "J20_NativeMinimum", OpalaLong, null, "Reasonix_J20B_main_L_AAM4_double_internal_compact"),
             new Store("mpb_j20_right_aam62_x2", "J20_NativeMinimum", OpalaLong, null, "Reasonix_J20B_main_R_AAM4_double_internal_compact"),
             new Store("mpb_j36_bay_aam62_x3", "Eroge_J36_Yulong", OpalaLong, null, "Eroge_J36_Bay_Main_AAM4_triple_internal"),
-            // Outside one hangs wherever two AAM-36 do, so not on wingtips.
+            // Outside one hangs wherever two AAM-36 do, so not on wingtips. The KR-41A has it only there: the rails of its bay lie
+            // 26 cm above each other, too close for 38 cm high missiles.
             new Store("mpb_aam62", Vortexes + ", P_Trisurface1, Aryx_F22E_StrikeRaptor, F35A_Vector2080, Aryx_Interceptor1, NukeOps_Huntsmen, Multirole1, JP_KR67_B, JP_KR67_X2, "
-                + "PALA_KR44_Revenant, J20_NativeMinimum, Eroge_J36_Yulong", OpalaLong, null, "AAM4_single", with: "AAM4_double")
+                + "PALA_KR44_Revenant, J20_NativeMinimum, Eroge_J36_Yulong, KR41A_Koshchei", OpalaLong, null, "AAM4_single", with: "AAM4_double")
         };
 
         /// <summary>

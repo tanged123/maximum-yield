@@ -149,6 +149,11 @@ good = [
 bad = ["FS-42 mod weapons skipped"]
 
 [[plugin]]
+name = "KR-41A Koshchei-II"
+good = [{ line = "KR-41A Koshchei-II is in the game" }]
+bad = ["The aircraft could not be built, so it is left out", "The game has no store", "no stock aircraft wears"]
+
+[[plugin]]
 name = "Thunderbolt Systems"
 bad = ["could not be set up, the rest goes on", "plugin and .nobp are of different versions"]
 

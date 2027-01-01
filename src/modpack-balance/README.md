@@ -26,9 +26,10 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | Ship price | Nuclear Destrier battleship, and the Sarych, Kidd and Orlan of the Cold War Naval Pack |
 | Ground unit price | 27 guns and buildings of Gunmageddon, which shipped with placeholders, and 12 vehicles of Jp.T's pack, which shipped with the price of the vehicle they are built on (as cargo too), and 7 launchers of the Cold War SAM Pack, now priced by range |
 | F-4E Phantom II | Its radar reaches 40 km, not 135, and the changes that its mod makes to other aircraft's guns and bomb racks are undone (see [F-4E](#f-4e)) |
-| J-16 and Su-30VXN | The J-16's radar reaches 50 km, not 120, like the F-15EX's and Su-35S's, and its mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G it really pulls, not 12 (`Flankers.cs`) |
+| J-16 and Koshchei II radar | 50 km, like the FS-20's, KR-67's and Su-35S's, not 120 and 85 (`RadarRange.cs`) |
+| J-16 and Su-30VXN | The J-16's mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G it really pulls, not 12 (`Flankers.cs`) |
 | J-16 pylons | Can be armed again. The Centurion's mod blocks every station that offers its jamming pods, and the J-16's mod put those on all five pylons. The rule now only holds for the station made for the pods (`OtherMods.cs`) |
-| Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN, Varun, FS-42 | Their engines fade out near 1450 km/h at sea level and 1800 to 2300 high up. By their mods' numbers they flew 1650 to 2900 just above the sea (see [Top speed](#top-speed)) |
+| Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN, Varun, FS-42, KR-41A | Their engines fade out near 1450 km/h at sea level and 1800 to 2300 high up. By their mods' numbers they flew 1650 to 2900 just above the sea (see [Top speed](#top-speed)) |
 | Overspeed warning | Modded aircraft are warned 10% above their own top speed, or above the speed at which their engines lose thrust if that is higher, because some mods list the wrong top speed. The FR-88 and the Mk.1 have their real one in their record. They had the gauge, and so the limit, of the aircraft they were made from |
 | Mirage 4000 armour | On average 20 against piercing and 60 against blast hits, not 45 and 90, which was more than the A-10E has. Its hit points stay (`PlaneArmour.cs`) |
 | F-35A | Its outside weapons count against its stealth without the mod's cap, and its inside ones stay behind the closed doors |
@@ -249,8 +250,8 @@ arms its AI aircraft with them. `BepInEx/ModpackBalance-ready.tsv` lists them al
 | F-35C, MiG-31B, Mirage 4000 | the weapon pack brings no rack of its new missiles for them | AIM-260A, R-37M and Matra Magic 2 |
 | SB-3 Super Buccaneer | only fictional weapons | GBU-12 and GBU-54B on the outer pylons |
 | JF-17 | no real missile beyond short range | PL-15E |
-| FS-3, FS-20 and its variants, EF-20, FS-41, F-22E, YF-23, F-35A, F-35C, FR-80, FR-88, XF-72, ASF-X, KR-67 and its fighter variants, KR-44, Su-57, J-20A, J-36 | the IRM-S2 as the game's best short missile | also the FS-42 Opala's AAM-42, 22 km, with radar and heat seeker, one for each IRM-S2 in a bay |
-| The same without the F-35C | the AAM-36 as the game's longest reach, 100 km | also the Opala's AAM-62, 170 km. Each main bay holds two; the FS-20's, F-35A's, Su-57's and ASF-X's one; the FR-80's, FR-88's and J-36's three. Most also take one on pylons that hold two AAM-36 |
+| FS-3, FS-20 and its variants, EF-20, FS-41, F-22E, YF-23, F-35A, F-35C, FR-80, FR-88, XF-72, ASF-X, KR-67 and its fighter variants, KR-44, KR-41A, Su-57, J-20A, J-36 | the IRM-S2 as the game's best short missile | also the FS-42 Opala's AAM-42, 22 km, with radar and heat seeker, one for each IRM-S2 in a bay |
+| The same without the F-35C | the AAM-36 as the game's longest reach, 100 km | also the Opala's AAM-62, 170 km. Each main bay holds two; the FS-20's, F-35A's, Su-57's and ASF-X's one; the FR-80's, FR-88's and J-36's three. Most also take one on pylons that hold two AAM-36. The KR-41A has it only there, its bay is too low |
 | XFA-33B Fenrir, side stations | no short or medium missile of its own | two of the Opala's AAM-42 on each |
 | PW-Mk.I, outer pylons | the RAM-45D, a 15 km missile | the AAM-45 Sabre of the FS-41 and XF-72, 150 km, in its place |
 | J-36 | first loadout empty | PL-15E in the main bays and PL-10 in the side bays |
@@ -444,9 +445,10 @@ high up (`top_speed`).
 | Su-30VXN Gandiva | 1790 | 1420 | 2100 |
 | HF-30 Varun | 1660 | 1420 | 1790 |
 | FS-42 Opala | 2050 | 1460 | 2220 |
+| KR-41A Koshchei II | 1730 | 1430 | 1920 |
 
 The same sum gives the game's own FS-12 1447 km/h and FS-20 1505 near the sea, where the hangar shows 1445 and 1495. The limits of the
-last four start a little higher, because they meet more drag. The Opala's wings are only estimated.
+last five start a little higher, because they meet more drag. The Opala's wings are only estimated.
 
 These are km/h, worked out from the numbers in the mods and the game's own formulas, not measured. `Top Speed` / `Engines Fade Out` turns it off.
 

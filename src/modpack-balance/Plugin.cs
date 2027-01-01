@@ -120,7 +120,9 @@ namespace ModpackBalance
                 int bays = settings.BastionRacks ? BastionRacks.AddOptions(book) : 0;
                 if (bays > 0) Log.LogInfo($"{bays} loads added to the Bastion's bays ({reason}).");
                 int flankers = settings.Flankers ? Flankers.Apply(book) : 0;
-                if (flankers > 0) Log.LogInfo($"J-16 and Su-30VXN: {flankers} numbers set, radar {Flankers.J16RadarRange / 1000f:0} km and {Flankers.Su30GLimit} G ({reason}).");
+                if (flankers > 0) Log.LogInfo($"Su-30VXN: shows {Flankers.Su30GLimit} G ({reason}).");
+                int radars = settings.RadarRange ? RadarRange.Apply(book) : 0;
+                if (radars > 0) Log.LogInfo($"{radars} jets have the radar range of their neighbours ({reason}).");
                 int speeds = settings.EngineLimits ? SpeedLimits.ShowSpeeds(book) : 0;
                 if (speeds > 0) Log.LogInfo($"{speeds} jets have engines that fade out near their top speed ({reason}).");
                 int lighter = settings.PlaneArmour ? PlaneArmour.Apply(book) : 0;

@@ -335,6 +335,7 @@ static class Check
         SpeedChecks();
         ArmourChecks();
         GearChecks();
+        OpalaMissileChecks();
         Type flares = Loaded("J16_Compat035", "Patches");
         if (flares != null) Same("J-16 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(flares, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
         PylonChecks();
@@ -1800,6 +1801,52 @@ static class Check
         foreach (string key in new[] { "ka50_blackshark", "J16_StrikeFlanker" })
             Same("Opala's pod on " + key, string.Join(" ", judge.Judge(other, Carrier(key, other)).Hidden.Select(one => one.Key.jsonKey + ": " + one.Value)),
                 "JP_FS42_SWP42_AAM2_single: made for another aircraft");
+    }
+
+    // The Opala's missiles: who may carry them, where they fit, and which loadouts of the other jets use them.
+    static void OpalaMissileChecks()
+    {
+        var judge = new Loadouts((Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null));
+        var bay = new HardpointSet { name = "Side Weapon Bays", weaponOptions = new List<WeaponMount> {
+            Option("AAM-42", 0.75f, "mpb_test_aam42"), Option("AAM-62", 4.8f, "mpb_test_aam62", 2), Option("SRKIM-12", 0.25f, "mpb_test_srkim", 3), Option("IRM-S2", 0.2f, "AAM3_single_internal") } };
+        foreach (var jet in new[] { ("JP_FS42", 3), ("JP_KR67_X2", 2), ("Multirole1", 1), ("JP_KR67_B", 1), ("JP_KRB67_A", 0), ("Aryx_F22E_StrikeRaptor", 0), ("XFA33B_Fenrir", 3) })
+            Same("Opala's missiles on " + jet.Item1, 3 - judge.Judge(bay, Carrier(jet.Item1, bay)).Hidden.Count, jet.Item2);
+        Same("Computer pilots and the Opala's missiles", string.Join(" ", bay.weaponOptions.Select(mount => Loadouts.IsSuper(mount))), "False False True False");
+        Same("New racks stay clear of the Opala's rule", WeaponGaps.Stores.Any(store => store.Key.Contains("JP_FS42_")), false);
+
+        // Two AAM-62 on the places of two AAM-36, in metres. In the same bay the game hangs missiles from -0.56 to 0.56 across and -0.38 to 0.22 high.
+        Bounds[] places = { new Bounds(new Vector3(-0.2f, -0.1f, 0.217f), new Vector3(0.283f, 0.283f, 3.64f)), new Bounds(new Vector3(0.2f, -0.1f, 0.217f), new Vector3(0.283f, 0.283f, 3.64f)) };
+        var lance = new Bounds(Vector3.zero, new Vector3(0.486f, 0.38f, 3.66f));
+        WeaponGaps.Spread(places, lance.size.x);
+        foreach (Bounds place in places)
+        {
+            Vector3 at = WeaponGaps.Hung(lance, Vector3.zero, place, true);
+            Same("AAM-62 in the KR-67-X2's bay", Math.Abs(at.x) + 0.243f < 0.5f && Math.Abs(at.x) > 0.242f && at.y - 0.19f > -0.25f && at.y + 0.19f < 0.22f, true);
+        }
+
+        WeaponGaps.Store heavy = WeaponGaps.Stores.First(store => store.Key == "mpb_kr67x2_bay_aam62");
+        Same("AAM-62 goes where the jet has three AAM-36", heavy.With + " " + heavy.Seat, "AAM4_triple_internal AAM4_double_internal_compact");
+        var ifrit = new LoadoutPlanner.Craft
+        {
+            Price = 150f, Own = LoadoutPlanner.OwnOf(UnitTables.Own["JP_KR67_X2"]),
+            Stations = new[]
+            {
+                Place("Forward Weapon Bay", 1, new int[0], Store("AAM-36 Scimitar", 3, 5f, 600f), Store("AAM-62", 2, 9.6f, 860f)),
+                Place("Rear Weapon Bay", 1, new int[0], Store("AAM-36 Scimitar", 3, 5f, 600f), Store("AAM-62", 2, 9.6f, 860f)),
+                Place("Side Weapon Bays", 2, new int[0], Store("IRM-S2", 1, 0.2f, 90f), Store("AAM-42", 1, 0.75f, 95f)),
+                Place("Inner Wing Pylons", 2, new int[0], Store("AAM-29 Scythe", 2, 1.8f, 350f), Store("MMR-S3", 2, 0.8f, 200f))
+            }
+        };
+        Same("KR-67-X2's loadouts", Planned(ifrit, UnitTables.Wanted["JP_KR67_X2"]), "Stealth: AAM-62 x2, AAM-62 x2, AAM-42 x1, -; Long range: AAM-62 x2, AAM-62 x2, AAM-42 x1, AAM-29 Scythe x2; "
+            + "Air to air: AAM-36 Scimitar x3, AAM-36 Scimitar x3, AAM-42 x1, AAM-29 Scythe x2");
+        LoadoutPlanner.Option side = Store("IRM-S2", 2, 0.4f, 180f), sideOpala = Store("AAM-42", 2, 1.5f, 190f), dark = Store("Darkfire", 2, 12f, 800f), plain = Store("AAM-29 Scythe", 2, 1.8f, 350f);
+        var fenrir = new LoadoutPlanner.Craft
+        {
+            Price = 475f, Own = LoadoutPlanner.OwnOf(UnitTables.Own["XFA33B_Fenrir"]),
+            Stations = new[] { Place("Side L", 1, new int[0], side, sideOpala), Place("Side R", 1, new int[0], side, sideOpala), Place("Main L", 1, new int[0], dark, plain), Place("Main R", 1, new int[0], dark, plain) }
+        };
+        Same("Fenrir's loadouts", Planned(fenrir, UnitTables.Wanted["XFA33B_Fenrir"]), "Long range: AAM-42 x2, AAM-42 x2, Darkfire x2, Darkfire x2; "
+            + "Air to air: AAM-42 x2, AAM-42 x2, AAM-29 Scythe x2, AAM-29 Scythe x2");
     }
 
     static void ArmourChecks()

@@ -85,6 +85,8 @@ F-16M. A station then leaves out:
   hold, where the same rules on nations and strength apply. The YJ-17 and YJ-20 ones are for the C-31F only.
 - **Weapons made for another aircraft**: Ace Combat weapons such as the Darkfire are for superplanes, and the Huntsman's
   and the Eclipse's own missiles stay on those two (`MadeFor` in `Arsenal.cs`). Superplanes may use all of them.
+  The FS-42 Opala shares two of its missiles: the AAM-42 with the KR-67, KR-67B and KR-67-X2, and the AAM-62 with the KR-67-X2.
+  Its SRKIM-12, which shoots down missiles, stays its own.
 - **Outdated weapons**: real ones that a newer one replaces, such as the AIM-9M, from `Workhorse` up.
 - **Copies from a second mod**: a weapon that another installed mod already has under a slightly different name (`SameAs`).
   So are the KR-33's 3S-RMM and the Ka-50's FAB-250 N1, which have the numbers of the MMR-S3 and the FAB-250 M62.
@@ -240,6 +242,9 @@ arms its AI aircraft with them. `BepInEx/ModpackBalance-ready.tsv` lists them al
 | F-35C, MiG-31B, Mirage 4000 | the weapon pack brings no rack of its new missiles for them | AIM-260A, R-37M and Matra Magic 2 |
 | SB-3 Super Buccaneer | only fictional weapons | GBU-12 and GBU-54B on the outer pylons |
 | JF-17 | no real missile beyond short range | PL-15E |
+| KR-67, KR-67B, KR-67-X2, side bays | the short IRM-S2 and R-74M2 at most | also the FS-42 Opala's AAM-42, 22 km, with radar and heat seeker |
+| KR-67-X2, main bays | nothing beyond the AAM-36, although it is the long-range Ifrit | two of the Opala's AAM-62 in each, 170 km; the Opala holds four |
+| XFA-33B Fenrir, side stations | no short or medium missile of its own | two of the Opala's AAM-42 on each |
 | PW-Mk.I, outer pylons | the RAM-45D, a 15 km missile | the AAM-45 Sabre of the FS-41 and XF-72, 150 km, in its place |
 | J-36 | first loadout empty | PL-15E in the main bays and PL-10 in the side bays |
 | Superplanes, Huntsman, YAL-1 | a nuclear depth bomb, even on wingtips | only on patrol planes and bombers |

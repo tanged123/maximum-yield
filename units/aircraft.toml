@@ -1506,6 +1506,8 @@ nation = "Primeva"
 tier = "Elite"
 weapons_of = ["Russia"]
 loadouts = ["Stealth: @Long", "Long range", "Air to air", "Strike", "Anti-ship"]
+own_weapons.Short = "AAM-42"
+own_weapons.Long = "AAM-62"
 ace_tier = 2
 from_ships = true
 tail_hook = true
@@ -2597,6 +2599,7 @@ weapons_of = ["US", "NATO", "France", "Europe"]
 loadouts = ["Long range", "Air to air", "Strike", "Anti-ship"]
 price = { ours = 475, author = 410 }
 rank = { ours = 7, author = 6 }
+own_weapons.Short = "AAM-42"
 own_weapons.Long = "Darkfire"
 own_weapons.Antiship = "Starfire"
 own_weapons.Glide = "LSWM"

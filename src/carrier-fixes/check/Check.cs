@@ -308,7 +308,7 @@ internal static class Check
             "the Su-34 shows its fault only with full tanks");
         That(PartLift.LostSteadiness(new PartLift.Share[0], new[] { new PartLift.Share(1f, 1f, -1f) }) == 1f && PartLift.LostSteadiness(new PartLift.Share[0], new PartLift.Share[0]) == 0f,
             "no wings or no weight: no division by zero");
-        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback", "F4E_Phantom", "J16_StrikeFlanker" }), "ten jets have their lift moved");
+        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback", "F4E_Phantom", "J16_StrikeFlanker", "KF21_Boramae" }), "eleven jets have their lift moved");
     }
 
     private static WheelBalance.Weight At(float mass, float at) { return new WheelBalance.Weight(mass, at); }

@@ -77,6 +77,7 @@
     "peregrine": ["FR-88 Peregrine, made for this pack from the FR-80 Huntsman", "oxygenwalrus", "", ["MY_"]],
     "solar-su30": ["Su-30VXN Gandiva", "KyleisRed", "", ["vk24m", "sr31r", "rotary_30mm_internal"]],
     "j16": ["J-16 Strike Flanker", "not known", "", ["j16_"]],
+    "kf21": ["KF-21 Boramae", "not known", "", ["kf21_"]],
     "su35": ["Su-35S Flanker-E", "M58A3-MICLIC", "https://github.com/M58A3-MICLIC/Su-35S-Flanker-E", ["Su35S_"]],
     "p220": ["P220 Primrose", "NicksSoftwareFun", "", ["P220"]],
     "goliath": ["VL-85 Goliath", "bobcards", "", []],

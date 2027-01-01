@@ -149,6 +149,11 @@ good = [
 bad = ["FS-42 mod weapons skipped"]
 
 [[plugin]]
+name = "KF-21 Boramae 0.35 Flagship Compat"
+good = [{ line = "Successfully patched KF21_Boramae Flagship prefab" }]
+bad = ["KF21Compat035Plugin.Awake failed", "EnsurePatched error", "M61A2 clone fallback", "Failed to isolate"]
+
+[[plugin]]
 name = "Thunderbolt Systems"
 bad = ["could not be set up, the rest goes on", "plugin and .nobp are of different versions"]
 

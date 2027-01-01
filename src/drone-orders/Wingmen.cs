@@ -31,7 +31,7 @@ internal static class Wingmen
         ["ADFX02_Morgan"] = true, ["XFA33B_Fenrir"] = true, ["MY_FR88_Peregrine"] = true,
         // a cheap one, and the most modern of the fourth generation
         ["Fighter1"] = false, ["F15EX_MTD"] = false, ["RafaleM_AC8"] = false, ["JAS39E_Gripen"] = false, ["Su35S"] = false,
-        ["J16_StrikeFlanker"] = false, ["Su47_Berkut"] = false
+        ["J16_StrikeFlanker"] = false, ["KF21_Boramae"] = false, ["Su47_Berkut"] = false
     };
 
     /// <summary>

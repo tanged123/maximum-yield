@@ -54,7 +54,7 @@ weapon drones. The Nekton boat counts as crewed. An aircraft that launches drone
 | `no_own_music` | `true` if its mod brings no track, so that `takeoff_music` only fills the gap |
 | `kind` | Only for what isn't an ordinary aircraft: `submarine` (computer only), `weapon` (a drone that is fired like a missile) or `hidden` (a variant that the pack hides). These need fewer fields. |
 | `rename` | `true` if the mod calls it something else, so that Modpack Balance has to rename it |
-| `arsenal` | `Boscali`, `Primeva` or `both`: who gets it in a mission with "Faction arsenals" on. Only needed if it differs from what its nation says: Western, Japanese, Osean and Usean aircraft are Boscali's, Russian, Chinese and the other Ace Combat ones Primeva's. |
+| `arsenal` | `Boscali`, `Primeva` or `both`: who gets it in a mission with "Faction arsenals" on. Only needed if it differs from what its nation says: Western, Japanese, South Korean, Osean and Usean aircraft are Boscali's, Russian, Chinese and the other Ace Combat ones Primeva's. |
 | `code` | A short code to show instead of the mod's |
 | `price`, `rank`, `radar_size` | A number we changed: `{ ours = 95, author = 60 }`. Prices are in millions. If a published version had another number, add `earlier`, so that saved settings follow. |
 | `rule_earlier` | The same for `tier` and `weapons_of` |

@@ -338,8 +338,12 @@ static class Check
         OpalaMissileChecks();
         Type flares = Loaded("J16_Compat035", "Patches");
         if (flares != null) Same("J-16 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(flares, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
+        Type boramae = Loaded("KF21_Compat035", "Patches"), setup = Loaded("KF21_Compat035", "KF21Compat035Plugin");
+        if (boramae != null) Same("KF-21 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(boramae, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
+        if (setup != null) Same("KF-21 signature patched", Harmony.GetPatchInfo(AccessTools.Method(setup, "EnsurePatched"))?.Postfixes.Count, 1);
         PylonChecks();
         Console.WriteLine(flares != null ? "J-16 mod: checked" : "J-16 mod: not found, skipped");
+        Console.WriteLine(boramae != null ? "KF-21 mod: checked" : "KF-21 mod: not found, skipped");
 
         Type driver = Loaded("F35A.Vector", "Driver");
         if (driver != null) Same("F-35A code patched", Harmony.GetPatchInfo(AccessTools.Method(driver, "Signature"))?.Transpilers.Count, 1);
@@ -1898,6 +1902,11 @@ static class Check
         Same("J-16 radar", radar.RadarParameters.maxRange + "/" + radar.RadarParameters.clutterFactor, "50000/0.2");
         Same("G limits", su30.aircraftParameters.aircraftGLimit + "/" + other.aircraftParameters.aircraftGLimit, "10.5/12");
         Same("Flankers' numbers are set once", Flankers.Apply(book), 0);
+
+        AircraftDefinition kf21 = Aircraft(Boramae.Key, 88f, 3);
+        kf21.radarSize = 0.1f;
+        Boramae.KeepSignature(book);
+        Same("KF-21 signature after its mod wrote its own", kf21.radarSize, 0.06f);
         book = old;
     }
 

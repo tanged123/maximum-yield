@@ -335,7 +335,6 @@ static class Check
         SpeedChecks();
         ArmourChecks();
         GearChecks();
-        ArsenalShipChecks();
         Type flares = Loaded("J16_Compat035", "Patches");
         if (flares != null) Same("J-16 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(flares, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
         Console.WriteLine(flares != null ? "J-16 mod: checked" : "J-16 mod: not found, skipped");
@@ -1771,42 +1770,6 @@ static class Check
         Same("Armour of the parts", $"{parts[0].pierceArmor:0.0}/{parts[0].blastArmor:0.0} {parts[1].pierceArmor:0.0}/{parts[1].blastArmor:0.0}", "26.7/80.0 13.3/40.0");
         Same("Armour is scaled once", PlaneArmour.Scale(parts, new Vector2(20f, 60f)), false);
         Same("Weaker armour stays", PlaneArmour.Scale(new[] { new ArmorProperties { pierceArmor = 15f, blastArmor = 50f } }, new Vector2(20f, 60f)), false);
-    }
-
-    // The fields of Baanish Industries' own classes, by name.
-    class CellLauncher : MissileLauncher { internal int Kind, First, Cells; }
-    class MissileCells { internal CellLauncher[] launchers; internal bool[] loaded; internal int[] spares = { 30, 40, 30, 40 }, capacity = { 30, 40, 30, 40 }; }
-
-    static CellLauncher Battery(int kind, int first, int cells)
-    {
-        var launcher = New<CellLauncher>();
-        launcher.Kind = kind;
-        launcher.First = first;
-        launcher.Cells = launcher.ammo = cells;
-        return launcher;
-    }
-
-    static void ArsenalShipChecks()
-    {
-        var ship = new MissileCells { launchers = new[] { Battery(0, 0, 40), Battery(0, 40, 40), Battery(0, 80, 40), Battery(1, 120, 160) }, loaded = Enumerable.Repeat(true, 280).ToArray() };
-        Same("Arsenal ship trimmed", ArsenalShip.Trim(ship, 64), true);
-        Same("Its launchers", string.Join(" ", ship.launchers.Select(launcher => launcher.Cells + "/" + launcher.ammo)), "22/22 21/21 21/21 160/160");
-        Same("Its loaded cells", ship.loaded.Take(120).Count(full => full) + " " + ship.loaded.Skip(120).Count(full => full), "64 160");
-        Same("Below its deck", string.Join(" ", ship.spares) + " | " + string.Join(" ", ship.capacity), "0 40 0 40 | 0 40 0 40");
-        Same("Arsenal ship is trimmed once", ArsenalShip.Trim(ship, 64), false);
-
-        Type own = AppDomain.CurrentDomain.GetAssemblies().SelectMany(Types).FirstOrDefault(type => type.Name == "MissileCells" && type.DeclaringType != typeof(Check));
-        if (own == null) { Console.WriteLine("Baanish Industries: not found, skipped"); return; }
-        foreach (string name in new[] { "launchers", "loaded", "spares", "capacity" }) Same("Arsenal ship has " + name, AccessTools.Field(own, name) != null, true);
-        Type battery = AccessTools.Field(own, "launchers").FieldType.GetElementType();
-        foreach (string name in new[] { "Kind", "First", "Cells" }) Same("Its launcher has " + name, AccessTools.Field(battery, name)?.FieldType, typeof(int));
-        Console.WriteLine("Baanish Industries: checked");
-    }
-
-    static Type[] Types(System.Reflection.Assembly assembly)
-    {
-        try { return assembly.GetTypes(); }
-        catch (System.Reflection.ReflectionTypeLoadException problem) { return problem.Types.Where(type => type != null).ToArray(); }
     }
 
     static void FlankerChecks()

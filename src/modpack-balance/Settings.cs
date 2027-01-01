@@ -66,7 +66,6 @@ namespace ModpackBalance
         internal readonly bool Phantom;
         internal readonly bool Flankers;
         internal readonly bool PlaneArmour;
-        internal readonly bool ArsenalShip;
         internal readonly bool EngineLimits;
         internal readonly bool FullMissileWarning;
         internal readonly bool FairSeekers;
@@ -165,8 +164,6 @@ namespace ModpackBalance
                 "The J-16's radar reaches 50 km instead of 120, like the F-15EX's and Su-35S's, and its mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G that it really pulls, not 12.").Value;
             PlaneArmour = enabled & config.Bind("Aircraft Armour", "In Line With Neighbours", true,
                 "The Mirage 4000 had the armour of an attack aircraft, more than any other fighter. On: about that of the FS-20. Off: the author's.").Value;
-            ArsenalShip = enabled & config.Bind("Arsenal Ship", "Fewer Anti-Ship Missiles", true,
-                "The Atlas Class Arsenal Ship carries 64 AShM-300s. Off: the author's 120 in its cells and 60 below deck.").Value;
             EngineLimits = enabled & config.Bind("Top Speed", "Engines Fade Out", true,
                 "The Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN and Varun flew 1650 to 2900 km/h just above the sea. On: their engines fade out near 1450 km/h there and 1800 to 2300 km/h high up. Off: the authors' engines.").Value;
             FullMissileWarning = enabled & config.Bind("PL Missiles", "Warn At Any Distance", false,

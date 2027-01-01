@@ -12,7 +12,7 @@ To install it by hand, copy the folder `Modpack Last Flight Out` into
 | --- | --- | --- |
 | Patrol point | Within 5 km of it | Three C-75s come in from the west, and two Rafale M join you |
 | Fighters | 15 seconds later | Two MiG-29s, after the transports |
-| Bombers | 100 seconds after the patrol point | Two B-1Bs and two Su-57s from the east, for the airport |
+| Bombers | 100 seconds after the patrol point | Two B-1Bs from the east with a Su-57 and an FS-42 Opala, Primeva's newest fighter, for the airport |
 | Attack jets | Six minutes after it | Three Brawlers from the south, low between the towers |
 | Even Odds | When both raids are over and the people are aboard | Heads and Tails, two aces |
 

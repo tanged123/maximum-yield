@@ -646,9 +646,9 @@
    "startingSpeed": 250.0
   },
   {
-   "type": "Su57_Felon",
+   "type": "JP_FS42",
    "faction": "Primeva",
-   "UniqueName": "Felon 2",
+   "UniqueName": "Opala 1",
    "globalPosition": {
     "x": 58000.0,
     "y": 5500.0,
@@ -674,19 +674,21 @@
     "Selected": [
      {
       "Type": "Weapon",
-      "Key": "Su57_GSh301_Internal"
+      "Key": "JP_FS42_BAY_AAM-62"
      },
      {
       "Type": "Weapon",
-      "Key": "Su57_MB_AAM2"
+      "Key": "JP_FS42_BAY_AAM-62"
+     },
+     {
+      "Type": "Empty"
      },
      {
       "Type": "Weapon",
-      "Key": "Su57_MB_AAM1"
+      "Key": "JP_FS42_BAY_AAM-42"
      },
      {
-      "Type": "Weapon",
-      "Key": "Su57_SB_AAM3"
+      "Type": "Empty"
      },
      {
       "Type": "Empty"
@@ -1293,6 +1295,10 @@
     {
      "UnitType": "Su47_Berkut",
      "Count": 4
+    },
+    {
+     "UnitType": "JP_FS42",
+     "Count": 4
     }
    ],
    "startingBalance": 1000.0,
@@ -1421,7 +1427,6 @@
      "LVT_Belgorod",
      "solar_su30",
      "J16_StrikeFlanker",
-     "JP_FS42",
      "AC91_Palisade"
     ],
     "weapons": []
@@ -2154,7 +2159,7 @@
     "Lancer 1",
     "Lancer 2",
     "Felon 1",
-    "Felon 2"
+    "Opala 1"
    ]
   },
   {

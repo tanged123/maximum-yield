@@ -402,7 +402,8 @@ namespace ModpackBalance
 
         /// <summary>
         /// Takes the dearest or heaviest rack down a step until the whole load fits the aircraft and its price. What the job
-        /// can't do without stays: a squad is the heaviest thing aboard a light helicopter, and rockets make room for it.
+        /// can't do without comes last, and only for a smaller one: a squad is the heaviest thing aboard a light helicopter, and
+        /// rockets make room for it.
         /// </summary>
         private static void KeepAffordable(Craft craft, List<Option>[] choices, Option[] racks, float budget, string needed)
         {
@@ -440,6 +441,9 @@ namespace ModpackBalance
             while (Sum(craft.Stations, racks, figure) > limit)
             {
                 int[] open = Enumerable.Range(0, racks.Length).Where(i => racks[i] != null && choices[i] != null && choices[i].Count > 0 && figure(racks[i]) > 0f && (needed == null || !racks[i].Is(needed))).ToArray();
+                // Fewer squads are still troops.
+                if (open.Length == 0 && needed != null)
+                    open = Enumerable.Range(0, racks.Length).Where(i => racks[i] != null && racks[i].Is(needed) && choices[i].Any(option => option.Is(needed) && figure(option) < figure(racks[i]) * 0.8f)).ToArray();
                 if (open.Length == 0) return;
                 int most = open.OrderByDescending(i => figure(racks[i]) * craft.Stations[i].Points).First();
                 // Left and right step down together. Without a smaller rack they stay empty.

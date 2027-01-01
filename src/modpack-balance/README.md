@@ -224,6 +224,8 @@ before stays as it is.
   not set up yet, the game would leave the default's bay empty, so it is filled there too.
 - [`ReadyLoadouts.cs`](ReadyLoadouts.cs) hands them to the hangar and to other mods. Loadouts with super weapons, and the
   Gunship, Drones, refuelling, troop and cargo ones, are marked `disabled`, which means for players only.
+- "Troops" fills a Custom Cargo bay with up to five of NO Infantry's squads, fewer if the aircraft can't lift them. Without that mod it uses the
+  game's own squads.
 
 Other mods can ask `ModpackBalance.ReadyLoadouts.For(definition)` for them. NOWT lists them in the hangar, and Equalizer
 arms its AI aircraft with them. `BepInEx/ModpackBalance-ready.tsv` lists them all.

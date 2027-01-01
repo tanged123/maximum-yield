@@ -20,6 +20,8 @@ namespace ModpackBalance
             ["Supplies"] = new[] { "MunitionsContainer1", "FuelContainer3", "FuelContainer1", "MunitionsPallet1" },
             ["Vehicles"] = new[] { "MBT", "AFV8_IFV", "6x6_1_IFV", "LightTruck1_AT", "UGV1_grenade" },
             ["Air defence"] = new[] { "SPAAG1", "AFV8_SAM", "6x6_1_AA", "LightTruck1_AA", "UGV1_SAM" },
+            // NO Infantry's soldiers, who get out. Without that mod there are none, and the game's own squads are used.
+            [Troops] = new[] { "LEO_INF_STANDARD_SQUAD" },
             // The Rapid Dragon plugin's boxes of nine JASSM-ER.
             ["Rapid Dragon"] = new[] { "MissilePallet_RapidDragon_JASSMER" }
         };
@@ -27,8 +29,11 @@ namespace ModpackBalance
         /// <summary>The game's own bay for any units. Other cargo racks bring a fixed vehicle.</summary>
         internal const string Mount = "UnitCargo";
 
-        /// <summary>Enough for one flight; the game itself stops at 64.</summary>
-        private const int Most = 12;
+        /// <summary>Also what the planner calls the game's own squads, which stay in their seats.</summary>
+        internal const string Troops = "Troops";
+
+        /// <summary>Enough for one flight; the game itself stops at 64. Five squads are what the game's own biggest load of troops has.</summary>
+        private const int Most = 12, MostSquads = 5;
 
         internal sealed class Load
         {
@@ -44,22 +49,23 @@ namespace ModpackBalance
             foreach (KeyValuePair<string, string[]> kind in Kinds)
                 foreach (float share in new[] { 1f, 0.6f, 0.3f })
                 {
-                    Load load = Fill(bay, kind.Key, kind.Value, bay.massLimit * share, LoadoutPlanner.Budget(price) * share);
+                    Load load = Fill(bay, kind.Value, kind.Key == Troops ? (int)Math.Round(MostSquads * share) : Most, bay.massLimit * share, LoadoutPlanner.Budget(price) * share);
+                    load.Kind = kind.Key;
                     if (load.Units.Count > 0 && !loads.Any(other => other.Units.SequenceEqual(load.Units))) loads.Add(load);
                 }
             return loads;
         }
 
-        private static Load Fill(HardpointSet bay, string kind, string[] keys, float mass, float cost)
+        private static Load Fill(HardpointSet bay, string[] keys, int most, float mass, float cost)
         {
-            var load = new Load { Kind = kind, Units = new List<string>() };
+            var load = new Load { Units = new List<string>() };
             var floor = new RectPacker(bay.dimensions.x, bay.dimensions.z);
             for (bool added = true; added;)
             {
                 added = false;
                 foreach (string key in keys)
                 {
-                    if (load.Units.Count >= Most || !Encyclopedia.Lookup.TryGetValue(key, out UnitDefinition unit) || !IsCargo(unit)) continue;
+                    if (load.Units.Count >= most || !Encyclopedia.Lookup.TryGetValue(key, out UnitDefinition unit) || !IsCargo(unit)) continue;
                     if (unit.height > bay.dimensions.y || load.Mass + unit.mass > mass || load.Cost + unit.value > cost || !floor.Insert(unit.width, unit.length).HasValue) continue;
                     load.Units.Add(key);
                     load.Mass += unit.mass;

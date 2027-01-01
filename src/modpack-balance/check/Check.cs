@@ -1557,10 +1557,75 @@ static class Check
         ReadyLoadouts.SetDefaults(book);
         Same("Transport", ReferenceEquals(ibis.aircraftParameters.DefaultPlayerLoadout, load) && ReadyLoadouts.For(ibis).Length > 0, true);
 
+        // The Goliath: real squads in the cargo bay once NO Infantry has made them, the game's own troops until then, and never too heavy.
+        Dictionary<string, UnitDefinition> units = Encyclopedia.Lookup;
+        WeaponMount unitCargo = Option("Custom Cargo", 0f, ReadyCargo.Mount, missile: false);
+        unitCargo.Cargo = true;
+        soldiers.mountName = soldiers.info.weaponName = "Infantry x40";
+        HardpointSet hold = Named("Cargo Bay", unitCargo, soldiers);
+        hold.dimensions = new Vector3(3f, 3f, 12f);
+        hold.massLimit = 20000f;
+        hold.hardpoints = new List<Hardpoint> { New<Hardpoint>() };
+        AircraftDefinition goliath = Carrier("HeavyLiftTandem1", hold);
+        goliath.aircraftInfo = new AircraftInfo { emptyWeight = 10000f, maxWeight = 20000f };
+        goliath.aircraftParameters = New<AircraftParameters>();
+        goliath.aircraftParameters.DefaultFuelLevel = 1f;
+        UnitPart frame = New<UnitPart>();
+        frame.mass = 10000f;
+        var fuelTank = New<FuelTank>();
+        AccessTools.Field(typeof(FuelTank), "fuelCapacity").SetValue(fuelTank, 4000f);
+        parts[goliath.unitPrefab] = parts[goliath.unitPrefab].Concat(new object[] { frame, fuelTank }).ToArray();
+        Encyclopedia.Lookup = new Dictionary<string, UnitDefinition>();
+        Same("Without NO Infantry", Troops(goliath), "HeavyLiftTandem1: Infantry x40");
+        var riflemen = New<VehicleDefinition>();
+        riflemen.jsonKey = "LEO_INF_STANDARD_SQUAD";
+        riflemen.width = 1.8f;
+        riflemen.length = 3.6f;
+        riflemen.height = 1.82f;
+        riflemen.mass = 761f;
+        riflemen.value = 0.5f;
+        Encyclopedia.Lookup[riflemen.jsonKey] = riflemen;
+        // As a mod that adds a weapon would, so that the loadouts are made anew.
+        hold.weaponOptions.Add(null);
+        Same("Squads in the hold", Troops(goliath), "HeavyLiftTandem1: " + string.Join(",", Enumerable.Repeat(riflemen.jsonKey, 3)));
+        hold.dimensions = new Vector3(4f, 3f, 30f);
+        hold.weaponOptions.Add(null);
+        Same("Five at most", Troops(goliath).Split(',').Length, 5);
+        StandardLoadout ride = ReadyLoadouts.For(goliath).Single(entry => entry.Name == "Troops");
+        Same("Squads count as weight", 10000f + 4000f * ride.FuelRatio + 5 * 761f <= 20000f, true);
+        Same("Squads are for players", ride.disabled, true);
+        goliath.aircraftInfo.maxWeight = 14500f;
+        hold.weaponOptions.Add(null);
+        Same("Fewer when the aircraft can't lift them", Troops(goliath).Split(',').Length < 5, true);
+        ride = ReadyLoadouts.For(goliath).Single(entry => entry.Name == "Troops");
+        Same("Under its limit", 10000f + 4000f * ride.FuelRatio + ride.loadout.mounts[0].CargoLoad.CarriedUnits.Count * 761f <= 14500f, true);
+        // The Ibis: two small bays or the whole hold, which takes more squads than it can lift.
+        HardpointSet allOfIt = Named("Cargo Bay", unitCargo), fore = Named("Cargo Bay (Front)", unitCargo, soldiers), aft = Named("Cargo Bay (Rear)", unitCargo, soldiers);
+        allOfIt.dimensions = new Vector3(2.5f, 2f, 20f);
+        fore.dimensions = aft.dimensions = new Vector3(2.5f, 2f, 4f);
+        allOfIt.massLimit = fore.massLimit = aft.massLimit = 8000f;
+        allOfIt.hardpoints = fore.hardpoints = aft.hardpoints = hold.hardpoints;
+        allOfIt.precludingHardpointSets = new List<byte> { 1, 2 };
+        fore.precludingHardpointSets = aft.precludingHardpointSets = new List<byte> { 0 };
+        AircraftDefinition small = Carrier("UtilityHelo1", allOfIt, fore, aft);
+        small.aircraftInfo = new AircraftInfo { emptyWeight = 10000f, maxWeight = 14500f };
+        parts[small.unitPrefab] = parts[small.unitPrefab].Concat(new object[] { frame, fuelTank }).ToArray();
+        string aboard = Troops(small);
+        Same("The Ibis still has troops, none of them the game's own", aboard.Contains(riflemen.jsonKey) && !aboard.Contains("x40"), true);
+        Encyclopedia.Lookup = units;
+
         foreach (AircraftDefinition plane in book.aircraft.Where(plane => plane.unitPrefab != null))
             foreach (StandardLoadout entry in ReadyLoadouts.For(plane))
                 Same(plane.jsonKey + " " + entry.Name + " has one entry for each station in the hangar", entry.loadout.mounts.Count,
                     ((Aircraft)parts[plane.unitPrefab][0]).weaponManager.hardpointSets.Count(station => station.name != "SHGT_ArmamentCatalog"));
+    }
+
+    /// <summary>What the aircraft's ready-made loadout of troops carries.</summary>
+    static string Troops(AircraftDefinition plane)
+    {
+        StandardLoadout entry = ReadyLoadouts.For(plane).SingleOrDefault(made => made.Name == "Troops");
+        if (entry == null) return "";
+        return plane.jsonKey + ": " + string.Join(";", entry.loadout.mounts.Select(mount => mount.CargoLoad != null ? string.Join(",", mount.CargoLoad.CarriedUnits) : mount.WeaponMount?.mountName));
     }
 
     static HardpointSet Named(string name, params WeaponMount[] options)

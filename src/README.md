@@ -16,7 +16,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `modpack-balance` | Corrects stats that mods copied from vanilla and limits modded weapons to aircraft they fit, with settings ([details](modpack-balance/README.md)) |
 | `ace-tiers` | Makes the tier of an enemy ace squadron decide its jets and weapons ([details](ace-tiers/README.md)) |
 | `startup-notices` | Removes the causes of two Blueprinter messages at startup ([details](startup-notices/README.md)) |
-| `angel-flares` | Gives the angel flare salvo of Better Flares to every big plane, the computer's too ([details](angel-flares/README.md)) |
+| `angel-flares` | Gives the angel flare salvo of Better Flares to every big plane, the computer's too, and simulates fewer of the flares far away ([details](angel-flares/README.md)) |
 | `drone-reloads` | Lets reloaded drones be launched again and limits the spares ([details](drone-reloads/README.md)) |
 | `ship-damage` | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns ([details](ship-damage/README.md)) |
 | `submarine-fixes` | Teaches submarine crews and the aircraft and ships that hunt them, and gives a mission's submarines a crew ([details](submarine-fixes/README.md)) |

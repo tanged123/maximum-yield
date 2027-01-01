@@ -1484,3 +1484,26 @@ ai = "rare"
 stands_in_for = ["SPAAG2"]
 height = 0.9
 note = "Six 155 mm shells that burst in front of missiles and aircraft, out to 8 km, then ten seconds to reload. It has to stop and lower its legs before it can fire."
+
+[baanish_hlt_coastal]
+name = "HLT Harpoon Launcher"
+rename = true
+mod = "baanish-industries"
+class = "Anti-ship missiles"
+symbol = "cruise_missile"
+ai = "never"
+arsenal = "Boscali"
+height = 0.9
+note = "Eight AGM-99s for ships within 100 km that your side can see. It has to stop to raise them, and a full reload takes ten minutes."
+
+[baanish_msv_drone]
+name = "MSV Locust Drone Launcher"
+rename = true
+mod = "baanish-industries"
+class = "Attack drones"
+symbol = "drone_launcher"
+ai = "never"
+arsenal = "Primeva"
+height = 1.3
+note = "Twelve small jet drones for vehicles and buildings 3 to 25 km away. It has to stop to launch them, and a full reload takes five minutes."
+

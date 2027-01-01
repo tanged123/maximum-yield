@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Cysharp.Threading.Tasks;
 using HarmonyLib;
 using NuclearOption.AddressableScripts.ModFoldersImpl;
@@ -298,19 +299,25 @@ internal abstract class Coating
     private sealed class F35 : Coating
     {
         private static readonly Type Mod = AppDomain.CurrentDomain.GetAssemblies().Select(assembly => assembly.GetType("Vector2080.AggressorLivery", false)).FirstOrDefault(type => type != null);
+        private static readonly FieldInfo Standard = Mod == null ? null : AccessTools.Field(Mod, "Originals"), Others = Mod == null ? null : AccessTools.Field(Mod, "made");
 
         internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
         {
             if (!before.HasProperty("_BaseMap")) return null;
             Texture picture = before.GetTexture("_BaseMap");
-            if (picture == null || (picture != Skin("Originals") && picture != Skin("painted"))) return null;
+            if (picture == null || !Skins().Contains(picture)) return null;
             var ours = new Material(before);
             SetPicture(ours, livery.Texture);
             return ours;
         }
 
-        /// <summary>The mod fills the second list when its other livery is first used.</summary>
-        private static Texture Skin(string list) => (Mod == null ? null : AccessTools.Field(Mod, list)?.GetValue(null) as Material[])?.FirstOrDefault()?.mainTexture;
+        /// <summary>The standard skin and those of the mod's other liveries, which it loads when one is first worn.</summary>
+        private static IEnumerable<Texture> Skins()
+        {
+            var sets = new List<Material[]> { Standard?.GetValue(null) as Material[] };
+            if (Others?.GetValue(null) is Dictionary<string, Material[]> loaded) sets.AddRange(loaded.Values);
+            return sets.Where(set => set != null && set.Length > 0 && set[0] != null).Select(set => set[0].mainTexture);
+        }
     }
 
     /// <summary>The modpack's own F-15 uses the game's aircraft shader, or a plain one if that wasn't found.</summary>

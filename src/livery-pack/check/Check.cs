@@ -38,7 +38,7 @@ static class Check
             foreach ((string name, Theme theme) in new[]
             {
                 ("BDF Navy Grey", Theme.Sea), ("PALA Matte Black", Theme.Night), ("BDF Matte Gray", Theme.Grey), ("PALA Desert Camo", Theme.Desert), ("Woodland Desert Camo", Theme.Desert),
-                ("Southeast Asia camouflage, white belly", Theme.Woodland), ("BDF Low-Level Camo", Theme.Woodland), ("BDF Low-Vis Gray", Theme.Grey), ("Arctic White", Theme.Snow), ("Midnight Blue", Theme.Night),
+                ("Southeast Asia camouflage, white belly", Theme.Woodland), ("BDF Low-Level Camo", Theme.Woodland), ("BDF Low-Vis Gray", Theme.Grey), ("USAF Have Glass", Theme.Grey), ("USAF Factory Teal", Theme.Show), ("Arctic White", Theme.Snow), ("Midnight Blue", Theme.Night),
                 ("Boscali Pride", Theme.Show), ("Pink Digital", Theme.Show), ("Archer", Theme.Show), ("Primevan Royal Family", Theme.Show), ("Standard", Theme.Plain), ("PALAN Splinter", Theme.Sea), ("Matte Tangerine", Theme.Plain),
             })
                 Expect(AiPaint.ThemeOf(name) == theme, $"\"{name}\" is {theme}");

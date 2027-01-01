@@ -149,9 +149,9 @@ namespace ModpackBalance
             }
 
             F35ExternalWeapons = enabled & config.Bind("F-35A", "External Weapons Cost Stealth", true,
-                "The F-35A mod caps its radar cross section at 0.01 however much it carries outside. On: no cap.").Value;
+                "The F-35A mod caps its radar cross section at 0.05 however much it carries outside. On: no cap.").Value;
             F35PerWeapon = config.Bind("F-35A", "Radar Cross Section Per External Rack", 0.01f,
-                new ConfigDescription("Added for each loaded outside rack when the setting above is on. The mod itself uses 0.00225.",
+                new ConfigDescription("The least that each loaded outside rack adds when the setting above is on. The mod itself adds 0.001 to 0.005, by size.",
                     new AcceptableValueRange<float>(0f, 1f))).Value;
             F35KeepInside = enabled & config.Bind("F-35A", "Keep Weapons Inside Bays", true,
                 "Places internal weapons behind the closed bay doors, also after a reload, and does not offer racks that are too big for the bay.").Value;

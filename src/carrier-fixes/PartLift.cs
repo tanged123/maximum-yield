@@ -19,10 +19,11 @@ internal static class PartLift
     private const float Worrying = 0.1f;
 
     /// <summary>The jets this is done for, by their keys in the game.</summary>
-    internal static readonly HashSet<string> Moved = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback" };
+    internal static readonly HashSet<string> Moved = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback", "F4E_Phantom" };
 
     private static readonly AccessTools.FieldRef<AeroPart, Transform> LiftNormal = AccessTools.FieldRefAccess<AeroPart, Transform>("liftNormal");
     private static readonly AccessTools.FieldRef<HighLiftDevice, AeroPart> HighLiftPart = AccessTools.FieldRefAccess<HighLiftDevice, AeroPart>("aeroPart");
+    private static readonly AccessTools.FieldRef<Turbojet, Vector3> Vectoring = AccessTools.FieldRefAccess<Turbojet, Vector3>("thrustVectoring");
     private static readonly AccessTools.FieldRef<FuelTank, UnitPart> TankPart = AccessTools.FieldRefAccess<FuelTank, UnitPart>("part");
     private static readonly AccessTools.FieldRef<HighLiftDevice, float> HighLiftArea = AccessTools.FieldRefAccess<HighLiftDevice, float>("deployedArea");
 
@@ -56,11 +57,14 @@ internal static class PartLift
         }
     }
 
-    /// <summary>One log line naming the aircraft that are steady near the camera and not far from it.</summary>
+    /// <summary>
+    /// One log line naming the aircraft that are steady near the camera and not far from it. Nozzles that turn can hold the nose
+    /// down, as they do on the game's own KR-67, so aircraft that have them are named apart.
+    /// </summary>
     internal static void Report(IEnumerable<AircraftDefinition> definitions)
     {
         int count = 0;
-        var unsteady = new List<string>();
+        List<string> unsteady = new List<string>(), held = new List<string>();
         foreach (AircraftDefinition definition in definitions)
         {
             var aircraft = definition.unitPrefab.GetComponent<Aircraft>();
@@ -70,12 +74,15 @@ internal static class PartLift
             Share[] lifts = Lifts(aircraft).ToArray(), empty = Weights(aircraft).ToArray();
             // Fuel moves the weight: the Su-34 is steady near the camera only with its tanks filled.
             float ahead = Mathf.Max(LostSteadiness(lifts, empty), LostSteadiness(lifts, empty.Concat(Fuel(aircraft)).ToArray()));
-            if (ahead > Worrying) unsteady.Add($"{definition.unitName} {ahead:0.00} m");
+            if (ahead > Worrying) (TurnsNozzles(aircraft) ? held : unsteady).Add($"{definition.unitName} {ahead:0.00} m");
         }
         if (count == 0) return;
         Plugin.Log.LogInfo($"Lift far from the camera: {count} aircraft checked, "
-            + (unsteady.Count == 0 ? "none becomes unsteady there" : "unsteady only there, with their lift ahead of their weight: " + string.Join(", ", unsteady)));
+            + (unsteady.Count == 0 ? "none becomes unsteady there" : "unsteady only there, with their lift ahead of their weight: " + string.Join(", ", unsteady))
+            + (held.Count == 0 ? "" : "; held steady by nozzles that turn: " + string.Join(", ", held)));
     }
+
+    private static bool TurnsNozzles(Aircraft aircraft) => aircraft.GetComponentsInChildren<Turbojet>(true).Any(engine => Vectoring(engine).x != 0f);
 
     /// <summary>
     /// How far the lift is ahead of the weight far from the camera, in metres. 0 if the aircraft is steady there, or if it is not

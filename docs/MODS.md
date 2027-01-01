@@ -151,13 +151,24 @@ These versions have been tested, but aren't in a finished version yet.
 | [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 290 | fork, main at PR 292 and 256 |
 | [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.31.0 | 1.32.0 |
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | 1.3.4 |
-| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | 1.81.0 |
-| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.4.6 | 1.5.0 |
+| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | 1.85.1 |
+| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.4.6 | 1.5.3 |
 | [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | 1.2.0 |
-| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.7.28 | 2.7.29 |
+| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.7.28 | 2.7.30 |
 | Theater Command | 0.36.36 | 0.36.38 |
 | [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.8 | 1.10.11 |
-| [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.4.9 | 1.4.12 |
+| [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.4.9 | 1.4.13 |
+| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | 1.12.4 |
+| [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.5.0 | 1.6.0 |
+| [Macmillan Compat](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-compat) | 1.5.0 | 1.5.1 |
+| [Baanish Armory](https://github.com/baanish/baanish-armory) | 0.8.2 | 0.9.2 |
+| [Macmillan-Albastru-Electrice (Ace Combat aircraft)](https://github.com/yamato2199/Macmillan-Albastru-Electrice) | 2.0.86 | 2.0.93 |
+| [F-16XL](https://github.com/yamato2199) | 1.0.9 | 1.0.13 |
+| [F-15EX/MTD](https://github.com/yamato2199) | 1.2.23 | 1.2.29 |
+| [Su-33M](https://github.com/yamato2199) | 1.0.26 | 1.0.31 |
+| F-35A Vector | 0.67.0 | 0.88.0 |
+| [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.7.2 | 1.7.3 |
+| [Baanish Industries](https://github.com/baanish/baanish-industries) | 0.1.0 | 0.2.0 |
 
 ## Added since 1.1.0
 

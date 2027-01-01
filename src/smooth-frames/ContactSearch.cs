@@ -20,15 +20,8 @@ namespace SmoothFrames
         private const int FirstChecks = 40, CheckEvery = 256, WrongAllowed = 3;
         private const double ReportEvery = 600;
 
-        /// <summary>A turret passes over contacts further away than this share of the distance below (Turret.AssessTargetPriority).</summary>
-        private const float ShareOfRange = 0.7f;
-
-        /// <summary>Between the turret's barrel and its base, and between where a contact is and where it is thought to be.</summary>
-        private const float Room = 100f;
-
         private static readonly AccessTools.FieldRef<FiringCone, Transform> ConeOf = AccessTools.FieldRefAccess<FiringCone, Transform>("transform");
         private static readonly AccessTools.FieldRef<FiringCone, bool> Exclusion = AccessTools.FieldRefAccess<FiringCone, bool>("exclusion");
-        private static readonly AccessTools.FieldRef<Turret, bool> OnlyDefensive = AccessTools.FieldRefAccess<Turret, bool>("onlyDefensive");
 
         /// <summary>One side's contacts as they are in this frame, in the game's order.</summary>
         private sealed class SideContacts
@@ -62,11 +55,6 @@ namespace SmoothFrames
         private static ConeTest[] cones = new ConeTest[8];
         private static double nextReport;
 
-        // The turret that is searching now, and how far its weapons matter to it.
-        private static float reach = float.PositiveInfinity;
-        private static Unit defended;
-        private static bool? reachCounts;
-
         /// <summary>What a search found, while the game's own search runs to be compared with it.</summary>
         internal struct Check
         {
@@ -80,9 +68,6 @@ namespace SmoothFrames
             Patch(typeof(FactionHQ), nameof(FactionHQ.TryGetNearestGroundEnemy), nameof(BeforeNearest), nameof(AfterNearest));
             Patch(typeof(FactionHQ), nameof(FactionHQ.GetTargetsWithinRange), nameof(BeforeRange), nameof(AfterRange));
             Patch(typeof(FactionHQ), nameof(FactionHQ.GetTargetsWithinCone), nameof(BeforeCone), nameof(AfterCone));
-            foreach (string search in new[] { "DatalinkTargetSearch", "FireSupportTargetSearch" })
-                harmony.Patch(AccessTools.Method(typeof(Turret), search),
-                    prefix: new HarmonyMethod(typeof(ContactSearch), nameof(BeforeTurret)), finalizer: new HarmonyMethod(typeof(ContactSearch), nameof(AfterTurret)));
 
             void Patch(Type type, string method, string before, string after) => harmony.Patch(AccessTools.Method(type, method),
                 prefix: new HarmonyMethod(typeof(ContactSearch), before), postfix: new HarmonyMethod(typeof(ContactSearch), after));
@@ -170,7 +155,7 @@ namespace SmoothFrames
             }
         }
 
-        private static void FindInCone(FactionHQ hq, List<Unit> found, Transform from, FiringCone[] firingCones, bool lineOfSight, float within, Unit onlyFor)
+        private static void FindInCone(FactionHQ hq, List<Unit> found, Transform from, FiringCone[] firingCones, bool lineOfSight)
         {
             found.Clear();
             SideContacts contacts = Of(hq);
@@ -184,8 +169,6 @@ namespace SmoothFrames
                 ConeTest.Answer answer = firingCones.Length == 0 ? ConeTest.Answer.Yes : ConeTest.Within(cones, firingCones.Length, to);
                 if (answer == ConeTest.Answer.No) continue;
                 Unit unit = contacts.Unit[i];
-                if (!FastMath.InRange(contacts.At[i], at, within)) continue;
-                if (onlyFor is object && !(unit is Missile missile && missile.targetID == onlyFor.persistentID)) continue;
                 if (answer == ConeTest.Answer.AskTheGame && !FiringConeChecker.VectorWithinFiringCones(firingCones, to, out _)) continue;
                 if (!hq.IsTargetPositionAccurate(unit, 10f) || lineOfSight && !unit.LineOfSight(from.position, 1000f)) continue;
                 found.Add(unit);
@@ -236,13 +219,8 @@ namespace SmoothFrames
             __state = default;
             if (InCone.Off) return true;
             long started = Stopwatch.GetTimestamp();
-            bool check = InCone.CheckNow;
-            try
-            {
-                // The game's search doesn't know the turret's reach, so a comparison is made without it.
-                if (check) FindInCone(__instance, Units, fromTransform, firingCones, requireLineOfSight, float.PositiveInfinity, null);
-                else FindInCone(__instance, targetList, fromTransform, firingCones, requireLineOfSight, reach, defended);
-            }
+            List<Unit> found = InCone.CheckNow ? Units : targetList;
+            try { FindInCone(__instance, found, fromTransform, firingCones, requireLineOfSight); }
             catch (Exception e) { return Failed(InCone, e); }
             if (LetTheGame(InCone, started, ref __state)) return true;
             __result = targetList;
@@ -253,44 +231,6 @@ namespace SmoothFrames
         {
             if (__state.On) Compare(InCone, __state, __result.SequenceEqual(Units));
             if (__state.On) Units.Clear();
-        }
-
-        // ---- a turret's reach
-
-        /// <summary>
-        /// The game looks along a line to every contact in the cone, also those far out of the weapons' range, which the
-        /// turret then passes over. Those are left out before the look.
-        /// </summary>
-        private static void BeforeTurret(Turret __instance)
-        {
-            reach = float.PositiveInfinity;
-            defended = null;
-            if (InCone.Off) return;
-            // Another mod that changes how a turret rates its contacts may want those further away.
-            reachCounts ??= Untouched("AssessTargetPriority") && Untouched("ChooseTarget");
-            if (reachCounts != true) return;
-            float furthest = 0f;
-            foreach (WeaponStation station in __instance.GetWeaponStations())
-            {
-                if (station?.WeaponInfo == null) return;
-                furthest = Mathf.Max(furthest, station.WeaponInfo.targetRequirements.maxRange);
-            }
-            reach = furthest / ShareOfRange + Room;
-            if (OnlyDefensive(__instance)) defended = __instance.GetAttachedUnit();
-        }
-
-        private static void AfterTurret()
-        {
-            reach = float.PositiveInfinity;
-            defended = null;
-        }
-
-        private static bool Untouched(string method)
-        {
-            HarmonyLib.Patches patches = Harmony.GetPatchInfo(AccessTools.Method(typeof(Turret), method));
-            if (patches == null || patches.Owners.Count == 0) return true;
-            Plugin.Log.LogInfo($"Turrets look at contacts out of their range too, because {string.Join(", ", patches.Owners)} changes Turret.{method}.");
-            return false;
         }
 
         // ---- comparing

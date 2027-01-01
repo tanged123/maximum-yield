@@ -51,9 +51,8 @@ menu and 25 ms on loading screens, never in flight. The log says how much there 
 without a radar for everything in its cone, and each missile battery for everything in its range. Each of them goes through
 all contacts of its side and asks Unity whether the unit still exists, where it is and whose it is. In a long RTS match the
 timers that do this grew from 0.1 to 4 ms a frame while the number of units doubled. What is the same for all searches of a
-frame is now looked up once, and a turret's cone is tested with one multiplication instead of two turned vectors. A turret
-also no longer looks along a line to contacts so far outside its range that it passes over them anyway. The answers are the
-game's: its own search still runs for the first 40 searches of each kind and for one in 256 after that, and after three
+frame is now looked up once, and a turret's cone is tested with one multiplication instead of two turned vectors. The answers are
+the game's: its own search still runs for the first 40 searches of each kind and for one in 256 after that, and after three
 differences in a row it is used for good. Every ten minutes or so the log says how long both ways take (`ContactSearch.cs`,
 `ConeTest.cs`, setting `Shared Contact Searches`).
 

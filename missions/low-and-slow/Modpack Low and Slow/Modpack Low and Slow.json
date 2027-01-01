@@ -1383,10 +1383,17 @@
      "LVT_Ohio",
      "LVT_Columbia",
      "LVT_Belgorod",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
+     "baanish_varun",
      "JAS39E_Gripen",
      "F35C_LightningII",
      "Mirage4000",
-     "Su47_Berkut"
+     "Su47_Berkut",
+     "solar_su30",
+     "J16_StrikeFlanker"
     ],
     "weapons": []
    },

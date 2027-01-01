@@ -41,6 +41,96 @@ length = 13.2
 takeoff = 300
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
+[CI-39]
+name = "CI-39 Baklan"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "common"
+ai_jobs = ["light"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Fodder"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Close support: @Rocket | @Antitank", "Bombing", "Air to air: @Short"]
+rank = { ours = 1, author = 0 }
+why = "A jet with radar missiles and a radar pod. The other aircraft of rank 0 are slow helicopters and propeller planes, and the game's own jet trainer is rank 1."
+in_missions = false
+from_ships = false
+tail_hook = false
+span = 9.5
+length = 12.1
+takeoff = 620
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[CI-41]
+name = "CI-41 Pelikan"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "common"
+ai_jobs = ["attack"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Workhorse"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Close support", "Strike", "Bombing", "Air to air: @Short"]
+in_missions = false
+from_ships = false
+tail_hook = false
+span = 8.9
+length = 12.3
+takeoff = 600
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[CI-42]
+name = "CI-42 Rybak"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "common"
+ai_jobs = ["light"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Workhorse"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Multirole", "Air to air", "Strike"]
+in_missions = false
+from_ships = false
+tail_hook = false
+span = 8.9
+length = 12.9
+takeoff = 560
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[CI-43]
+name = "CI-43 Potapka"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "rare"
+ai_jobs = ["light"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Workhorse"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Stealth: @Short", "Strike", "Air to air: @Short"]
+rank = { ours = 2, author = 1 }
+price = { ours = 32, author = 25 }
+why = "It cost as much as its sister without stealth. Now it sits beside the JF-17, which is faster but easy to see."
+note = "Hard to see on radar with its loads in the bay. The four wing pylons make it easier to see."
+in_missions = false
+from_ships = false
+tail_hook = false
+span = 9.0
+length = 12.3
+takeoff = 600
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
 [VTOLTrainer1]
 name = "VT-7 Vagrant"
 group = "Attack and trainers"
@@ -543,6 +633,32 @@ length = 15.5
 takeoff = 280
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the T/A-30 is offered
 
+[baanish_varun]
+name = "HF-30 Varun"
+group = "Attack and trainers"
+mod = "varun"
+ai = "common"
+ai_jobs = ["light", "attack"]
+callsign = "Dolphin"  # its name is a god of the sea
+nation = "Primeva"  # its description says so
+tier = "Workhorse"
+weapons_of = ["Russia"]
+loadouts = ["Anti-ship", "Strike", "Close support", "Air to air"]
+radar_size = { ours = 0.1, author = 0.08 }
+top_speed = 1800
+engine_limit = { sea = 1560, high = 1900 }
+why = "It kept the radar signature of the Revoker it was built from. It isn't stealthy, so it gets that of the F-99 and JF-17. Its engines also fade out near 1430 km/h low down and 1800 high up; before, it flew 1660 just above the sea."
+note = "A small naval strike jet with two engines that flies from the Hyperion. Quick and agile, but it carries little fuel and its radar only sees 26 km. A second targeting pod marks two targets at once, and a fuel tank fits on its back."
+ace_tier = 1
+in_missions = false  # until it has flown in the game
+from_ships = true
+tail_hook = true
+span = 9.0
+length = 14.3
+takeoff = 1200
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+
 [SuperBuccaneerS1A_Local]
 name = "SB-3 Super Buccaneer"
 group = "Attack and trainers"
@@ -762,8 +878,10 @@ tier = "Workhorse"
 weapons_of = ["Europe", "NATO"]
 loadouts = ["Air to air: MBDA METEOR | IRIS-T", "Strike: GBU-12 Paveway II", "Anti-ship: RBS-15"]
 price = { ours = 68, author = 74 }
+top_speed = 2100
+engine_limit = { sea = 1480, high = 2200 }
 carries = ["IRIS-T", "MBDA METEOR", "AIM-120D", "GBU-12 Paveway II", "RBS-15"]
-why = "A light single-engine fighter that needs only 520 m of runway. It cost more than the F-16XL; now it sits just above it."
+why = "A light single-engine fighter that needs only 520 m of runway. It cost more than the F-16XL; now it sits just above it. Its engine fades out near 1450 km/h low down and 2100 high up; before, it flew 2500 above the sea."
 ace_tier = 1
 from_ships = false
 tail_hook = false
@@ -787,11 +905,12 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Stealth: AIM-120D", "Air to air: AIM-120D | AIM-9X", "Strike", "Anti-ship", "SEAD"]
 price = { ours = 130, author = 90 }
 rank = { ours = 4, author = 3 }
+top_speed = 1420
 carries = [
     "AIM-9X", "AIM-120C-5", "AIM-120D", "GBU-12 Paveway II", "GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM",
     "GBU-64 JDAM-ER", "AGM-84H SLAM-ER", "AGM-88G AARGM-ER", "AGM-154 JSOW", "AGM-158 JASSM",
 ]
-why = "The carrier's F-35 costs a little less than the F-35A, because it has no anti-missile laser and no drones, but it is as hard to see on radar. Its author had it at the price of a Rafale."
+why = "The carrier's F-35 costs a little less than the F-35A, because it has no anti-missile laser, but it is as hard to see on radar. Its author had it at the price of a Rafale. It reaches about 1400 km/h, not the 1960 that its mod lists."
 ace_tier = 2
 from_ships = true
 tail_hook = true
@@ -818,8 +937,11 @@ loadouts = [
 ]
 price = { ours = 42, author = 85 }
 rank = { ours = 2, author = 3 }
+armour = "20/60"
+top_speed = 2300
+engine_limit = { sea = 1480, high = 2540 }
 carries = ["MICA-EM", "AASM 250 HAMMER", "GBU-12 Paveway II", "AS-30L", "AM39E Exocet"]
-why = "First flown in 1979, so it belongs below the MiG-29 and the F-15, not above them. It stays over the much older F-4E and MiG-21K, because it has more thrust and newer missiles."
+why = "First flown in 1979, so it belongs below the MiG-29 and the F-15, not above them. It stays over the much older F-4E and MiG-21K, because it has more thrust and newer missiles. Its engines fade out near 1450 km/h low down and 2300 high up; before, it flew 2400 above the sea. Its author gave it the armour of an attack aircraft; now it has about that of the FS-20."
 ace_tier = 1
 from_ships = false
 tail_hook = false
@@ -842,8 +964,10 @@ weapons_of = ["Russia"]
 loadouts = ["Air to air: R-77-1 | R-73", "Strike: Kh-38MT | KAB-500Kr", "Anti-ship: Kh-35U", "SEAD: Kh-31P"]
 price = { ours = 115, author = 126 }
 radar_size = { ours = 0.1, author = 0.045 }
+top_speed = 2200
+engine_limit = { sea = 1480, high = 2200 }
 carries = ["R-73", "R-77-1", "Kh-31P", "Kh-35U", "Kh-38MT", "KAB-500Kr"]
-why = "The real one was a demonstrator with little stealth, so its radar signature goes from just under the Revoker's to a little over it, and its price down to match."
+why = "The real one was a demonstrator with little stealth, so its radar signature goes from just under the Revoker's to a little over it, and its price down to match. It also flew almost 3000 km/h just above the sea; now its engines fade out near 1450 km/h there and 2200 high up."
 ace_tier = 2
 from_ships = true
 tail_hook = true
@@ -987,6 +1111,32 @@ tail_hook = true
 span = 14.7
 takeoff = 1200
 hangars = ["Medium", "BunkerMedium"]
+
+[solar_su30]
+name = "Su-30VXN Gandiva"
+group = "Fighters"
+mod = "solar-su30"
+ai = "common"
+ai_jobs = ["fighter", "attack"]
+callsign = "Trumpet"  # the other Flankers'
+nation = "Primeva"  # "developed through a full technology-transfer agreement to provide PALA with" a fighter
+tier = "Advanced"
+weapons_of = ["Russia"]
+loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship", "SEAD"]
+price = { ours = 120, author = 172 }
+rank = { ours = 4, author = 5 }
+top_speed = 2100
+engine_limit = { sea = 1540, high = 2300 }
+why = "It cost as much as a stealth fighter and needed the rank above. It fights at the level of the Su-35S, and radars see it a little later, so it costs a little more. Its engines also fade out near 1450 km/h low down and 2100 high up; before, it flew 1790 just above the sea."
+ace_tier = 2
+in_missions = false  # until a player has flown it
+from_ships = false
+tail_hook = false
+span = 14.7
+length = 21.94
+takeoff = 1200
+hangars = ["Medium"]
+takeoff_music = "KR-67 Ifrit"  # instead of a pop song with vocals
 
 [Su35S]
 name = "Su-35S Flanker-E"
@@ -1433,6 +1583,41 @@ never_carries = [
     "StratoLance R9",
 ]
 why = "Price and rank were copied from the Revoker, but it has stealth, an anti-missile laser and wingman drones. Its radar reached 237 km, nearly five times the Vortex's. It is now 75 km, still ahead of the Vortex's 50 km."
+
+[J16_StrikeFlanker]
+name = "J-16 Strike Flanker"
+group = "Fighters"
+mod = "j16"
+ai = "common"
+ai_jobs = ["fighter", "attack"]
+callsign = "Trumpet"  # the other Flankers'
+nation = "China"
+tier = "Advanced"
+weapons_of = ["China"]
+loadouts = ["Multirole: PL-15E | KD-88", "Air to air: PL-15E", "Long range: PL-16E | PL-15E", "Strike", "SEAD: YJ-91 | LD-10 | CM-102"]
+price = { ours = 115, author = 114 }
+rank = { ours = 4, author = 3 }
+top_speed = 2300
+engine_limit = { sea = 1540, high = 2500 }
+carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "LS-6 250", "LS-6 500", "GB500", "KD-88", "YJ-91", "LD-10", "CM-102"]
+# Its mod lets every pylon take every mount in the game: 114 to choose from, with the YAL-1's laser, pontoons and canopies.
+gear = [
+    "30mm GSh-30-1 (150 rds)", "Tail Hook", "20mm Autocannon (250 rounds)", "1000L Drop Tank", "KG600 ECM Pod",
+    "Radar Jamming Pod", "Eyeball Mk.II",
+]
+never_carries = ["AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "Piledriver TBM", "Piledriver TBM (20kt)"]
+why = "The Chinese counterpart of the F-15EX and the Su-35S, so it has their rank, price and radar range. Its author's radar reached 120 km, further than the J-20A's. Its engines also fade out near 1450 km/h low down and 2300 high up; before, it flew 1870 just above the sea."
+ace_tier = 2
+in_missions = false  # until a player has flown it
+from_ships = false  # its mod gives it a tail hook, but the real one only flies from land (the J-15 is the naval one)
+hook_misleads = true
+tail_hook = true
+span = 14.7
+length = 21.9
+takeoff = 620
+hangars = ["Revetment", "Medium"]
+takeoff_music = "KR-67 Ifrit"  # instead of a track of its own that nobody names
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [J20_NativeMinimum]
 name = "J-20A Weilong"

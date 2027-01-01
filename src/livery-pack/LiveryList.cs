@@ -29,6 +29,9 @@ internal static class LiveryList
     /// </summary>
     private static readonly HashSet<ulong> broken = new HashSet<ulong> { 3388938600, 3706981890, 3691021551 };
 
+    /// <summary>The CI-39 family shares its liveries.</summary>
+    private static readonly HashSet<string> baklan = new HashSet<string> { "Yellow Tips", "Two Greens", "Red Net", "Fox" };
+
     /// <summary>
     /// The mods' own liveries that are too loud for this pack, by the name their mod gives them: bright orange, pink, neon green,
     /// gold, tiger stripes and the like, and an anime character on the Fenrir. Display teams and plain ace paint stay.
@@ -51,6 +54,9 @@ internal static class LiveryList
         ["F35C_LightningII"] = new HashSet<string> { "Test Aggressor", "Crimson Wave", "Cerulean Special", "Cobalt Tiger" },
         ["Su47_Berkut"] = new HashSet<string> { "Cobalt & Ember Splinter", "Gunship Crimson Trim", "Gunship Solar-Gold Trim", "Steel-Grey Amber Trim" },
         ["Mirage4000"] = new HashSet<string> { "Espada" },
+        ["solar_su30"] = new HashSet<string> { "PALA Solar Squadron" },
+        ["baanish_varun"] = new HashSet<string> { "Flight Test" },
+        ["CI-39"] = baklan, ["CI-41"] = baklan, ["CI-42"] = baklan, ["CI-43"] = baklan,
     };
 
     /// <summary>The same for liveries in the Skins folder, by the name of their folder: an FS-12 in tiger stripes and a racing Cricket.</summary>

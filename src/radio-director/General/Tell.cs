@@ -26,6 +26,19 @@ namespace RadioDirector.Battlefield
             { "ship.lost", "pss" }, { "ship.sunk", "s" }, { "quiet", "pppgs" }, { "quiet.night", "p" }, { "win", "pgcc" }, { "lose", "pcc" }
         };
 
+        // These are said by somebody who saw it: how far a speaker may be from the unit or the place, in metres, by kind.
+        private static readonly Dictionary<string, (float pilot, float ground, float ship)> witnesses = new Dictionary<string, (float, float, float)>
+        {
+            { "ally.down", (6000f, 0f, 0f) }, { "aces.kill", (8000f, 0f, 0f) }, { "enemy.down", (6000f, 0f, 0f) },
+            { "player.down", (20000f, 10000f, 0f) }, { "enemy.playerdown", (20000f, 0f, 0f) }, { "player.ship", (30000f, 0f, 60000f) },
+            { "base.taken", (20000f, 6000f, 0f) }, { "base.lost", (20000f, 6000f, 0f) }, { "ship.lost", (20000f, 0f, 40000f) },
+            { "ship.sunk", (0f, 0f, 60000f) }, { "enemy.ship", (30000f, 0f, 0f) }, { "super.ours", (60000f, 0f, 0f) },
+            { "super.hit", (60000f, 0f, 0f) }, { "super.down", (60000f, 0f, 0f) }
+        };
+
+        /// <summary>Other people's losses farther away than this are none of the listener's business, in metres.</summary>
+        private const float Earshot = 50000f;
+
         private static bool looked;
         private static Func<uint, string> callsign;
         private static Func<Unit, string> shown;
@@ -40,9 +53,13 @@ namespace RadioDirector.Battlefield
             if (!Radio.Listens(name) || !Listener.Side(out FactionHQ listener)) return;
             Camera camera = Camera.main;
             Vector3 ears = camera != null ? camera.transform.position : Vector3.zero;
-            if (name.StartsWith("enemy.", StringComparison.Ordinal))
+            bool enemy = name.StartsWith("enemy.", StringComparison.Ordinal), seen = witnesses.TryGetValue(name, out var reach);
+            Vector3? at = place ?? (unit != null ? unit.transform.position : (Vector3?)null);
+            if (seen && at == null) return;
+            if ((name == "ally.down" || name == "enemy.down") && (at.Value - ears).sqrMagnitude > Earshot * Earshot) return;
+            if (enemy)
             {
-                Raise(name, Speakers.Near(ears, Pool.Pilot, listener, true, unit));
+                Raise(name, Speakers.Near(seen ? at.Value : ears, Pool.Pilot, listener, true, seen ? reach.pilot : Speakers.Range(Pool.Pilot), unit));
                 return;
             }
             if (!speakers.TryGetValue(name, out string who)) return;
@@ -57,9 +74,11 @@ namespace RadioDirector.Battlefield
                     return;
                 }
                 Pool pool = kind == 'g' ? Pool.Ground : kind == 's' ? Pool.Ship : Pool.Pilot;
-                Unit speaker = Speakers.Near(place ?? ears, pool, listener, false, unit);
-                if (speaker == null) continue;
-                Raise(name, speaker);
+                float range = !seen ? Speakers.Range(pool) : pool == Pool.Ground ? reach.ground : pool == Pool.Ship ? reach.ship : reach.pilot;
+                List<Unit> near = Speakers.Near(seen ? at.Value : ears, pool, listener, false, range, unit);
+                if (name.StartsWith("quiet", StringComparison.Ordinal)) near.RemoveAll(u => !Speakers.AtPeace(u));
+                if (near.Count == 0) continue;
+                Raise(name, near);
                 return;
             }
         }
@@ -80,16 +99,31 @@ namespace RadioDirector.Battlefield
         /// <summary>An event that this unit itself speaks about. The subject picks lines that name it.</summary>
         public static void From(string name, Unit speaker, string subject = null)
         {
-            if (Radio.Listens(name)) Raise(name, speaker, subject);
+            if (Radio.Listens(name) && speaker != null && !Uncrewed.Is(speaker.definition)) Raise(name, new List<Unit> { speaker }, subject);
         }
 
-        private static void Raise(string name, Unit speaker, string subject = null)
+        /// <summary>The units could all speak about it. Which of them does, and who answers, is the director's choice.</summary>
+        private static void Raise(string name, List<Unit> near, string subject = null)
         {
-            if (speaker == null || Uncrewed.Is(speaker.definition)) return;
-            Happening h = Radio.About(name, speaker);
+            if (near.Count == 0) return;
+            Happening h = Radio.About(name, near[0]);
             h.Text = subject;
-            if (h.Side == "own") h.Caller = Callsign(speaker) ?? (speaker is Ship ? speaker.unitName : null);
+            h.Near = near.ConvertAll(unit => unit.persistentID.Id).ToArray();
             Radio.Raise(h);
+        }
+
+        /// <summary>
+        /// Who a unit is at this moment, null if it is gone. Friends go by their callsign, enemies and whoever has none by
+        /// what they fly or drive. Nobody is ever just "a pilot".
+        /// </summary>
+        public static Person? Who(uint id)
+        {
+            if (!UnitRegistry.TryGetUnit(new PersistentID { Id = id }, out Unit unit) || unit == null || unit.disabled || unit.definition == null) return null;
+            string type = unit.definition.unitName;
+            if (!Listener.Side(out FactionHQ ours) || unit.NetworkHQ != ours) return new Person(type);
+            string shown = Callsign(unit), name = callsign?.Invoke(id);
+            string voice = unit is Aircraft ? PilotVoices.VoiceOf(name) : unit is GroundVehicle ? CrewVoices.VoiceOf(name) : null;
+            return new Person(shown ?? (unit is Ship ? unit.unitName : type), voice, voice == null && name != null);
         }
 
         /// <summary>
@@ -109,7 +143,8 @@ namespace RadioDirector.Battlefield
                 if (name != null && current != null) callsign = (Func<uint, string>)Delegate.CreateDelegate(typeof(Func<uint, string>), current, name);
             }
             string seen = shown?.Invoke(unit);
-            return string.IsNullOrEmpty(seen) ? callsign?.Invoke(unit.persistentID.Id) : seen;
+            if (string.IsNullOrEmpty(seen)) seen = callsign?.Invoke(unit.persistentID.Id);
+            return string.IsNullOrEmpty(seen) ? null : seen;
         }
 
         /// <summary>Runs inside the game's own calls, so a mistake here must never reach the game. The first one is logged.</summary>

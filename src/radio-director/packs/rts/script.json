@@ -5,7 +5,7 @@
     "g": {"name": "Ground crew", "voices": ["g1", "g2", "g3"]},
     "o": {"name": "Operations"},
     "s": {"name": "Ship", "voices": ["s1", "s2"]},
-    "x": {"name": "Enemy commander", "enemy": true}
+    "x": {"name": "{enemy} Command", "enemy": true}
   },
   "lines": {
     "order.drones.send-1": {"by": "a", "say": "Copy, drones are on it.", "feel": "calm"},
@@ -96,13 +96,6 @@
     "built.lost-f6456ca3": {"by": "o", "say": "They got one of our buildings. We'll have to rebuild.", "feel": "calm"},
     "built.lost-b85988f7": {"by": "o", "say": "We've lost a building.", "feel": "calm"},
     "built.lost-97e3a7e5": {"by": "o", "say": "One of our installations is gone.", "feel": "calm"},
-    "bought-53a5eea9": {"by": "o", "say": "Fresh units on the ground.", "feel": "calm"},
-    "bought-8fb88255": {"by": "o", "say": "Your order's here.", "feel": "calm"},
-    "bought-4e31a0c2": {"by": "o", "say": "More forces for you.", "feel": "calm"},
-    "bought-75cd2271": {"by": "o", "say": "Reinforcements are on the field.", "feel": "calm"},
-    "bought-f0d409af": {"by": "o", "say": "New unit reporting for duty.", "feel": "calm"},
-    "bought-a6e0d102": {"by": "o", "say": "Delivery has arrived.", "feel": "calm"},
-    "bought-7df41e27": {"by": "o", "say": "They're here. Where do you want them?", "feel": "calm"},
     "nofunds-e26af21c": {"by": "o", "say": "We don't have the funds.", "feel": "calm"},
     "nofunds-8338a861": {"by": "o", "say": "Not enough funds for that.", "feel": "calm"},
     "nofunds-818e69ae": {"by": "o", "say": "We're short of money. Try something cheaper.", "feel": "calm"},
@@ -319,23 +312,23 @@
     "taunt.start-be8da32b": {"by": "x", "say": "You have a small force. I know exactly how small.", "feel": "calm"}
   },
   "triggers": [
-    {"on": "order.drones.send", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.drones.send", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.drones.send-1"],
       ["order.drones.send-2"],
       ["order.drones.send-3"],
       ["order.drones.send-4"]
     ]},
-    {"on": "order.drones.keep", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.drones.keep", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.drones.keep-1"],
       ["order.drones.keep-2"],
       ["order.drones.keep-3"]
     ]},
-    {"on": "order.drones.recall", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.drones.recall", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.drones.recall-1"],
       ["order.drones.recall-2"],
       ["order.drones.recall-3"]
     ]},
-    {"on": "drones.away", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "drones.away", "play": [
+    {"on": "drones.away", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 120, "stale": 6, "group": "drones.away", "play": [
       ["drones.away-1"],
       ["drones.away-2"],
       ["drones.away-3"],
@@ -357,7 +350,7 @@
       ["drones.last-2"],
       ["drones.last-3"]
     ]},
-    {"on": "order.move", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-32f36ab3"],
       ["order.move-1d0ec52f"],
       ["order.move-06fc4c9d"],
@@ -367,7 +360,7 @@
       ["order.move-4cf435ce"],
       ["order.move-c653ae43"]
     ]},
-    {"on": "order.move", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-c30adef3"],
       ["order.move-0cadc5ee"],
       ["order.move-1562a765"],
@@ -377,7 +370,7 @@
       ["order.move-4cf435ce"],
       ["order.move-c653ae43"]
     ]},
-    {"on": "order.move", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-32406250"],
       ["order.move-c8ac588d"],
       ["order.move-6dd5c853"],
@@ -387,7 +380,7 @@
       ["order.move-4cf435ce"],
       ["order.move-c653ae43"]
     ]},
-    {"on": "order.move", "when": {"kind": "vehicle", "text": "truck"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "truck"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-4529a183"],
       ["order.move-7803daca"],
       ["order.move-33bb8c58"],
@@ -397,14 +390,14 @@
       ["order.move-4cf435ce"],
       ["order.move-c653ae43"]
     ]},
-    {"on": "order.move", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-11ac7081"],
       ["order.move-f012340e"],
       ["order.move-6f2f8c3c"],
       ["order.move-4cf435ce"],
       ["order.move-c653ae43"]
     ]},
-    {"on": "order.move", "when": {"kind": "aircraft", "text": "heli"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "aircraft", "text": "heli"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-5643e402"],
       ["order.move-6e8602a3"],
       ["order.move-8640e191"],
@@ -413,7 +406,7 @@
       ["order.move-46c47c93"],
       ["order.move-73870a89"]
     ]},
-    {"on": "order.move", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-880c514d"],
       ["order.move-cd3cd711"],
       ["order.move-b516cc8b"],
@@ -422,13 +415,13 @@
       ["order.move-46c47c93"],
       ["order.move-73870a89"]
     ]},
-    {"on": "order.move", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-52937b6a"],
       ["order.move-dda99311"],
       ["order.move-46c47c93"],
       ["order.move-73870a89"]
     ]},
-    {"on": "order.move", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-8b86d76f"],
       ["order.move-036873e2"],
       ["order.move-b1c9c83a"],
@@ -436,19 +429,19 @@
       ["order.move-83cb5926"],
       ["order.move-2f6b769f"]
     ]},
-    {"on": "order.move", "when": {"kind": "ship", "text": "sub"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "ship", "text": "sub"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-8e681706"],
       ["order.move-618b59a1"],
       ["order.move-10304933"],
       ["order.move-83cb5926"],
       ["order.move-2f6b769f"]
     ]},
-    {"on": "order.move", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-10304933"],
       ["order.move-83cb5926"],
       ["order.move-2f6b769f"]
     ]},
-    {"on": "order.attack", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-22c6c07a"],
       ["order.attack-0f992ed9"],
       ["order.attack-cf49892b"],
@@ -458,7 +451,7 @@
       ["order.attack-91f6efeb"],
       ["order.attack-88da24f0"]
     ]},
-    {"on": "order.attack", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-175a33d5"],
       ["order.attack-4473f35f"],
       ["order.attack-8c245487"],
@@ -466,7 +459,7 @@
       ["order.attack-91f6efeb"],
       ["order.attack-88da24f0"]
     ]},
-    {"on": "order.attack", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-d205c348"],
       ["order.attack-a14c21d3"],
       ["order.attack-558ecddb"],
@@ -476,13 +469,13 @@
       ["order.attack-91f6efeb"],
       ["order.attack-88da24f0"]
     ]},
-    {"on": "order.attack", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-8c245487"],
       ["order.attack-4e9e1574"],
       ["order.attack-91f6efeb"],
       ["order.attack-88da24f0"]
     ]},
-    {"on": "order.attack", "when": {"kind": "aircraft", "text": "heli"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "aircraft", "text": "heli"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-7e5186cc"],
       ["order.attack-44c5c614"],
       ["order.attack-0317e8d1"],
@@ -491,7 +484,7 @@
       ["order.attack-9d158faf"],
       ["order.attack-83da3947"]
     ]},
-    {"on": "order.attack", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-7cb108e4"],
       ["order.attack-6131c371"],
       ["order.attack-ccf6a89d"],
@@ -500,13 +493,13 @@
       ["order.attack-9d158faf"],
       ["order.attack-83da3947"]
     ]},
-    {"on": "order.attack", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-feb06616"],
       ["order.attack-b52ce3ac"],
       ["order.attack-9d158faf"],
       ["order.attack-83da3947"]
     ]},
-    {"on": "order.attack", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-f6105a76"],
       ["order.attack-7550d1fa"],
       ["order.attack-12416599"],
@@ -514,97 +507,97 @@
       ["order.attack-9e978e0f"],
       ["order.attack-c5e307bd"]
     ]},
-    {"on": "order.attack", "when": {"kind": "ship", "text": "sub"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "ship", "text": "sub"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-2a82f982"],
       ["order.attack-b25f3308"],
       ["order.attack-470468a2"],
       ["order.attack-9e978e0f"],
       ["order.attack-c5e307bd"]
     ]},
-    {"on": "order.attack", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-470468a2"],
       ["order.attack-9e978e0f"],
       ["order.attack-c5e307bd"]
     ]},
-    {"on": "order.hold", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-f9fd31d5"],
       ["order.hold-80b4aac9"],
       ["order.hold-188cbfc5"],
       ["order.hold-b36a8dbc"]
     ]},
-    {"on": "order.hold", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-967e7259"],
       ["order.hold-17a33614"],
       ["order.hold-80b4aac9"],
       ["order.hold-188cbfc5"],
       ["order.hold-b36a8dbc"]
     ]},
-    {"on": "order.hold", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-fb4bc394"],
       ["order.hold-cc7fce41"],
       ["order.hold-80b4aac9"],
       ["order.hold-188cbfc5"],
       ["order.hold-b36a8dbc"]
     ]},
-    {"on": "order.hold", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-80b4aac9"],
       ["order.hold-188cbfc5"],
       ["order.hold-b36a8dbc"]
     ]},
-    {"on": "order.hold", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-8564eefa"],
       ["order.hold-98f6d0b7"]
     ]},
-    {"on": "order.hold", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-b113686b"],
       ["order.hold-bc04fdfc"],
       ["order.hold-1e9efb96"],
       ["order.hold-f47071d2"]
     ]},
-    {"on": "order.hold", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-1e9efb96"],
       ["order.hold-f47071d2"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-bb01abac"],
       ["order.retreat-d82db51b"],
       ["order.retreat-9b92eff6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-edebced3"],
       ["order.retreat-d82db51b"],
       ["order.retreat-9b92eff6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-b48c4baa"],
       ["order.retreat-f34d649c"],
       ["order.retreat-d82db51b"],
       ["order.retreat-9b92eff6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-d82db51b"],
       ["order.retreat-9b92eff6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-f9640161"],
       ["order.retreat-1ff4beca"],
       ["order.retreat-7321df03"],
       ["order.retreat-cd130532"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-7321df03"],
       ["order.retreat-cd130532"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-d10df968"],
       ["order.retreat-321f9343"],
       ["order.retreat-852e63a6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-321f9343"],
       ["order.retreat-852e63a6"]
     ]},
-    {"on": "order.capture", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.capture", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.capture-bc0c6bd8"],
       ["order.capture-15d13819"],
       ["order.capture-5e4e2d18"],
@@ -613,43 +606,43 @@
       ["order.capture-842b33c3"],
       ["order.capture-86a969bb"]
     ]},
-    {"on": "order.done", "when": {"kind": "vehicle", "text": "gun"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "vehicle", "text": "gun"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-8d971417"],
       ["order.done-b70424bb"],
       ["order.done-3bfa25ab"],
       ["order.done-8c90e069"]
     ]},
-    {"on": "order.done", "when": {"kind": "vehicle", "text": "sam"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "vehicle", "text": "sam"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-bd8cf43a"],
       ["order.done-b70424bb"],
       ["order.done-3bfa25ab"],
       ["order.done-8c90e069"]
     ]},
-    {"on": "order.done", "when": {"kind": "vehicle", "text": "tank"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "vehicle", "text": "tank"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-f40a533f"],
       ["order.done-b70424bb"],
       ["order.done-3bfa25ab"],
       ["order.done-8c90e069"]
     ]},
-    {"on": "order.done", "when": {"kind": "vehicle"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "vehicle"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-b70424bb"],
       ["order.done-3bfa25ab"],
       ["order.done-8c90e069"]
     ]},
-    {"on": "order.done", "when": {"kind": "aircraft"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "aircraft"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-a10ba8d0"],
       ["order.done-369d7242"]
     ]},
-    {"on": "order.done", "when": {"kind": "ship", "text": "ship"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "ship", "text": "ship"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-636c0dec"],
       ["order.done-bc55e73d"],
       ["order.done-38f9e077"]
     ]},
-    {"on": "order.done", "when": {"kind": "ship"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "ship"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-bc55e73d"],
       ["order.done-38f9e077"]
     ]},
-    {"on": "order.fail", "when": {"kind": "command"}, "priority": "normal", "cooldown": 20, "stale": 3, "group": "order.fail", "play": [
+    {"on": "order.fail", "when": {"kind": "command"}, "priority": "normal", "cooldown": 20, "stale": 3, "group": "order.fail", "repeat": true, "play": [
       ["order.fail-e4123f0f"],
       ["order.fail-3dfd64b7"],
       ["order.fail-ff8b0979"],
@@ -659,7 +652,7 @@
       ["order.fail-0f450adc"],
       ["order.fail-8b4d9306"]
     ]},
-    {"on": "built.start", "when": {"kind": "command"}, "priority": "chatter", "cooldown": 120, "stale": 3, "group": "built.start", "play": [
+    {"on": "built.start", "when": {"kind": "command"}, "priority": "chatter", "cooldown": 300, "stale": 3, "group": "built.start", "play": [
       ["built.start-31044a77"],
       ["built.start-d49c5230"],
       ["built.start-2ce43620"],
@@ -669,7 +662,7 @@
       ["built.start-18dceaf2"],
       ["built.start-5550235e"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "defence"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "defence"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-e9055678"],
       ["built.done-47c96b39"],
       ["built.done-fa5d9abc"],
@@ -684,7 +677,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "dock"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "dock"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-674ab689"],
       ["built.done-11568348"],
       ["built.done-63986d48"],
@@ -698,7 +691,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "factory"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "factory"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-5de94ef5"],
       ["built.done-f0d233f5"],
       ["built.done-c7ad1512"],
@@ -713,7 +706,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "lab"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "lab"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-f608552d"],
       ["built.done-07ec6068"],
       ["built.done-ffe1fa3f"],
@@ -728,7 +721,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "mine"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "mine"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-b2ac7ff2"],
       ["built.done-4f7fc515"],
       ["built.done-b7972402"],
@@ -744,7 +737,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "radar"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "radar"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-4e655428"],
       ["built.done-a1a57e2b"],
       ["built.done-63986d48"],
@@ -758,7 +751,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-63986d48"],
       ["built.done-cef76bbe"],
       ["built.done-0753ad32"],
@@ -770,7 +763,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.lost", "when": {"kind": "command", "text": "defence"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+    {"on": "built.lost", "when": {"kind": "command", "text": "defence"}, "priority": "normal", "cooldown": 120, "stale": 6, "group": "built.lost", "play": [
       ["built.lost-e4b46700"],
       ["built.lost-3a2ffbf0"],
       ["built.lost-f6456ca3"],
@@ -779,7 +772,7 @@
       ["built.lost-dd2fd6b5"],
       ["built.lost-c1b809d8"]
     ]},
-    {"on": "built.lost", "when": {"kind": "command", "text": "factory"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+    {"on": "built.lost", "when": {"kind": "command", "text": "factory"}, "priority": "normal", "cooldown": 120, "stale": 6, "group": "built.lost", "play": [
       ["built.lost-c8b7402e"],
       ["built.lost-c9ddd002"],
       ["built.lost-3a2ffbf0"],
@@ -789,7 +782,7 @@
       ["built.lost-dd2fd6b5"],
       ["built.lost-c1b809d8"]
     ]},
-    {"on": "built.lost", "when": {"kind": "command", "text": "radar"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+    {"on": "built.lost", "when": {"kind": "command", "text": "radar"}, "priority": "normal", "cooldown": 120, "stale": 6, "group": "built.lost", "play": [
       ["built.lost-7b75c34e"],
       ["built.lost-3d60163b"],
       ["built.lost-3a2ffbf0"],
@@ -799,7 +792,7 @@
       ["built.lost-dd2fd6b5"],
       ["built.lost-c1b809d8"]
     ]},
-    {"on": "built.lost", "when": {"kind": "command"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+    {"on": "built.lost", "when": {"kind": "command"}, "priority": "normal", "cooldown": 120, "stale": 6, "group": "built.lost", "play": [
       ["built.lost-3a2ffbf0"],
       ["built.lost-f6456ca3"],
       ["built.lost-b85988f7"],
@@ -807,16 +800,7 @@
       ["built.lost-dd2fd6b5"],
       ["built.lost-c1b809d8"]
     ]},
-    {"on": "bought", "when": {"kind": "command"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
-      ["bought-53a5eea9"],
-      ["bought-8fb88255"],
-      ["bought-4e31a0c2"],
-      ["bought-75cd2271"],
-      ["bought-f0d409af"],
-      ["bought-a6e0d102"],
-      ["bought-7df41e27"]
-    ]},
-    {"on": "nofunds", "when": {"kind": "command"}, "priority": "normal", "cooldown": 45, "stale": 3, "group": "nofunds", "play": [
+    {"on": "nofunds", "when": {"kind": "command"}, "priority": "normal", "cooldown": 60, "stale": 3, "group": "nofunds", "play": [
       ["nofunds-e26af21c"],
       ["nofunds-8338a861"],
       ["nofunds-818e69ae"],
@@ -826,7 +810,7 @@
       ["nofunds-b637e403"],
       ["nofunds-386c9f72"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "airdef"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "airdef"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-6d8f97df"],
       ["research.ours-00089120"],
       ["research.ours-a2ac774b"],
@@ -843,7 +827,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "armour"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "armour"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-38c4387e"],
       ["research.ours-19bf7c7d"],
       ["research.ours-5cf00975"],
@@ -860,7 +844,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "builders"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "builders"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-cf3ab222"],
       ["research.ours-4b2965c2"],
       ["research.ours-2b99c712"],
@@ -876,7 +860,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "economy"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "economy"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-955e333c"],
       ["research.ours-9863b6a7"],
       ["research.ours-21226b30"],
@@ -893,7 +877,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "sensor"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "sensor"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-3d168dfb"],
       ["research.ours-3d781ccf"],
       ["research.ours-2b99c712"],
@@ -909,7 +893,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "weapon"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "weapon"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-dcda2a48"],
       ["research.ours-41aab967"],
       ["research.ours-e2a84cfa"],
@@ -926,7 +910,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-2b99c712"],
       ["research.ours-991c448f"],
       ["research.ours-eee700db"],
@@ -1014,49 +998,49 @@
       ["taunt.end-0f436acb"],
       ["taunt.end-df4982d4"]
     ]},
-    {"on": "bought", "when": {"kind": "vehicle", "text": "gun"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "vehicle", "text": "gun"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-53881e81"],
       ["bought-c4b1b3d4"],
       ["bought-c5d74099"],
       ["bought-64bf4fbb"]
     ]},
-    {"on": "bought", "when": {"kind": "vehicle", "text": "sam"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "vehicle", "text": "sam"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-196829d8"],
       ["bought-9898fb7a"],
       ["bought-c5d74099"],
       ["bought-64bf4fbb"]
     ]},
-    {"on": "bought", "when": {"kind": "vehicle", "text": "tank"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "vehicle", "text": "tank"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-1a073011"],
       ["bought-5aad5a8d"],
       ["bought-434485fc"],
       ["bought-c5d74099"],
       ["bought-64bf4fbb"]
     ]},
-    {"on": "bought", "when": {"kind": "vehicle", "text": "truck"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "vehicle", "text": "truck"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-00903a77"],
       ["bought-389a146d"],
       ["bought-c5d74099"],
       ["bought-64bf4fbb"]
     ]},
-    {"on": "bought", "when": {"kind": "vehicle"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "vehicle"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-c5d74099"],
       ["bought-64bf4fbb"]
     ]},
-    {"on": "bought", "when": {"kind": "ship"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "ship"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-801e0b9a"],
       ["bought-53428955"]
     ]},
-    {"on": "bought", "when": {"kind": "aircraft", "text": "heli"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "aircraft", "text": "heli"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-aa75da7c"],
       ["bought-cec0c29c"]
     ]},
-    {"on": "bought", "when": {"kind": "aircraft", "text": "jet"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "aircraft", "text": "jet"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-685bb1f5"],
       ["bought-2ab8143f"],
       ["bought-cec0c29c"]
     ]},
-    {"on": "bought", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-cec0c29c"]
     ]},
     {"on": "research.ours.super", "when": {"kind": "command"}, "priority": "normal", "after": 2, "stale": 20, "play": [

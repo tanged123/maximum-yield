@@ -16,6 +16,7 @@ namespace ModpackBalance
             new Change("SAH10A_Adder", "SAH-10A Adder", 0.03f, 0.017f),
             new Change("Behemoth_BigVepr", "CAH-621 Behemoth", 4f, 2f),
             new Change("ka50_blackshark", "Ka-50 Black Shark", 0.04f, 10f),
+            new Change("baanish_varun", "HF-30 Varun", 0.1f, 0.08f),
             new Change("JF17_Thunder", "JF-17 Thunder", 0.1f, 1.5f),
             new Change("Su47_Berkut", "Su-47 Berkut", 0.1f, 0.045f),
             new Change("PALA_KR44_Revenant", "KR-44 Revenant", 0.08f, 0.0015f),
@@ -35,6 +36,7 @@ namespace ModpackBalance
         /// <summary>Prices in millions.</summary>
         internal static readonly Change[] AircraftPrice =
         {
+            new Change("CI-43", "CI-43 Potapka", 32f, 25f),
             new Change("ms17poacher", "MS-17 Poacher", 24f, 14.5f),
             new Change("Aryx_LightHelicopter1", "RAH-72 Knockout", 30f, 16f),
             new Change("ka50_blackshark", "Ka-50 Black Shark", 34f, 26f),
@@ -47,6 +49,7 @@ namespace ModpackBalance
             new Change("Mirage4000", "Mirage 4000", 42f, 85f),
             new Change("Su47_Berkut", "Su-47 Berkut", 115f, 126f),
             new Change("RafaleM_AC8", "Rafale M", 75f, 95f),
+            new Change("solar_su30", "Su-30VXN Gandiva", 120f, 172f),
             new Change("Su35S", "Su-35S Flanker-E", 115f, 100f),
             new Change("MiG31B", "MiG-31B Foxhound", 95f, 72f),
             new Change("PALA_KR44_Revenant", "KR-44 Revenant", 100f, 126f),
@@ -54,6 +57,7 @@ namespace ModpackBalance
             new Change("kestrel", "FQ-106 Kestrel", 75f, 47f),
             new Change("P220Primrose", "P-220 Primrose", 120f, 95f),
             new Change("F35A_Vector2080", "F-35A Lightning II", 140f, 65f, before: 170f),
+            new Change("J16_StrikeFlanker", "J-16 Strike Flanker", 115f, 114f),
             new Change("J20_NativeMinimum", "J-20A Weilong", 150f, 140f, before: 170f),
             new Change("Eroge_J36_Yulong", "J-36 Yulong", 240f, 126f),
             new Change("Aryx_Interceptor1", "FS-41 Eclipse", 240f, 270f),
@@ -93,6 +97,8 @@ namespace ModpackBalance
         /// <summary>The rank a player needs.</summary>
         internal static readonly Change[] AircraftRank =
         {
+            new Change("CI-39", "CI-39 Baklan", 1f, 0f),
+            new Change("CI-43", "CI-43 Potapka", 2f, 1f),
             new Change("P_MiniDrone1", "FQ-102 Hydra", 1f, 0f),
             new Change("Aryx_LightHelicopter1", "RAH-72 Knockout", 1f, 0f),
             new Change("SolFaith_TankHelo1", "AH-90 Super Ibis", 2f, 3f),
@@ -104,12 +110,14 @@ namespace ModpackBalance
             new Change("F4E_Phantom", "F-4E Phantom II", 1f, 3f),
             new Change("F35C_LightningII", "F-35C Lightning II", 4f, 3f),
             new Change("Mirage4000", "Mirage 4000", 2f, 3f),
+            new Change("solar_su30", "Su-30VXN Gandiva", 4f, 5f),
             new Change("MiG31B", "MiG-31B Foxhound", 4f, 3f),
             new Change("JP_FS20_E", "FS-20E Strike Vortex", 4f, 3f),
             new Change("JP_EF20_G", "E/F-20G Vortex", 4f, 3f),
             new Change("kestrel", "FQ-106 Kestrel", 3f, 2f),
             new Change("P220Primrose", "P-220 Primrose", 3f, 2f),
             new Change("F35A_Vector2080", "F-35A Lightning II", 4f, 3f, before: 5f),
+            new Change("J16_StrikeFlanker", "J-16 Strike Flanker", 4f, 3f),
             new Change("J20_NativeMinimum", "J-20A Weilong", 4f, 0f, before: 5f),
             new Change("Eroge_J36_Yulong", "J-36 Yulong", 5f, 4f),
             new Change("Su34_Fullback", "Su-34 Fullback", 4f, 3f),
@@ -237,6 +245,10 @@ namespace ModpackBalance
         {
             new AircraftRule("COIN", "CI-22 Cricket", Tier.Fodder, "US, NATO"),
             new AircraftRule("trainer", "T/A-30 Compass", Tier.Fodder, "NATO"),
+            new AircraftRule("CI-39", "CI-39 Baklan", Tier.Fodder, "Russia"),
+            new AircraftRule("CI-41", "CI-41 Pelikan", Tier.Workhorse, "Russia"),
+            new AircraftRule("CI-42", "CI-42 Rybak", Tier.Workhorse, "Russia"),
+            new AircraftRule("CI-43", "CI-43 Potapka", Tier.Workhorse, "Russia"),
             new AircraftRule("VTOLTrainer1", "VT-7 Vagrant", Tier.Fodder, "NATO"),
             new AircraftRule("Aryx_PropAttacker1", "OA-27 Cavalier", Tier.Fodder, "US, NATO"),
             new AircraftRule("UCAV1", "Q-4D Hammerhead", Tier.Fodder, "US, NATO"),
@@ -263,6 +275,7 @@ namespace ModpackBalance
             new AircraftRule("A10E_Thunderbolt", "A-10E Thunderbolt II", Tier.Workhorse, "US, NATO"),
             new AircraftRule("Su25_Frogfoot", "Su-25 Frogfoot", Tier.Workhorse, "Russia"),
             new AircraftRule("BS_FS9BLawin", "FS-9B Lawin", Tier.Workhorse, "Russia"),
+            new AircraftRule("baanish_varun", "HF-30 Varun", Tier.Workhorse, "Russia"),
             new AircraftRule("SuperBuccaneerS1A_Local", "SB-3 Super Buccaneer", Tier.Workhorse, "Europe, NATO"),
             new AircraftRule("JF17_Thunder", "JF-17 Thunder", Tier.Fodder, "China"),
             new AircraftRule("MiG21K", "MiG-21K Koshchei", Tier.Fodder, "Russia"),
@@ -282,6 +295,7 @@ namespace ModpackBalance
             new AircraftRule("1509_palafighter1", "KR-33 Agni", Tier.Workhorse, "Russia"),
             new AircraftRule("RafaleM_AC8", "Rafale M", Tier.Workhorse, "France, Europe, NATO"),
             new AircraftRule("Su33_FlankerD", "Su-33M Flanker-D", Tier.Workhorse, "Russia"),
+            new AircraftRule("solar_su30", "Su-30VXN Gandiva", Tier.Advanced, "Russia"),
             new AircraftRule("Su35S", "Su-35S Flanker-E", Tier.Advanced, "Russia"),
             new AircraftRule("MiG31B", "MiG-31B Foxhound", Tier.Advanced, "Russia"),
             new AircraftRule("PALA_KR44_Revenant", "KR-44 Revenant", Tier.Advanced, "Russia"),
@@ -302,6 +316,7 @@ namespace ModpackBalance
             new AircraftRule("Aryx_F22E_StrikeRaptor", "F-22E Strike Raptor", Tier.Elite, "US, NATO"),
             new AircraftRule("AC7_YF23_BlackWidowII", "YF-23 Black Widow II", Tier.Elite, "US, NATO"),
             new AircraftRule("F35A_Vector2080", "F-35A Lightning II", Tier.Elite, "US, NATO, Europe, Israel"),
+            new AircraftRule("J16_StrikeFlanker", "J-16 Strike Flanker", Tier.Advanced, "China"),
             new AircraftRule("J20_NativeMinimum", "J-20A Weilong", Tier.Elite, "China"),
             new AircraftRule("Eroge_J36_Yulong", "J-36 Yulong", Tier.Elite, "China"),
             new AircraftRule("Aryx_Interceptor1", "FS-41 Eclipse", Tier.Elite, "US, NATO"),
@@ -382,6 +397,10 @@ namespace ModpackBalance
         {
             ["COIN"] = "Primeva",
             ["trainer"] = "Primeva",
+            ["CI-39"] = "Europe",
+            ["CI-41"] = "Europe",
+            ["CI-42"] = "Europe",
+            ["CI-43"] = "Europe",
             ["VTOLTrainer1"] = "Boscali",
             ["Aryx_PropAttacker1"] = "Primeva",
             ["UCAV1"] = "Boscali",
@@ -408,6 +427,7 @@ namespace ModpackBalance
             ["A10E_Thunderbolt"] = "US",
             ["Su25_Frogfoot"] = "Russia",
             ["BS_FS9BLawin"] = "Primeva",
+            ["baanish_varun"] = "Primeva",
             ["SuperBuccaneerS1A_Local"] = "Boscali",
             ["JF17_Thunder"] = "China",
             ["MiG21K"] = "Russia",
@@ -427,6 +447,7 @@ namespace ModpackBalance
             ["1509_palafighter1"] = "Primeva",
             ["RafaleM_AC8"] = "Europe",
             ["Su33_FlankerD"] = "Russia",
+            ["solar_su30"] = "Primeva",
             ["Su35S"] = "Russia",
             ["MiG31B"] = "Russia",
             ["PALA_KR44_Revenant"] = "Primeva",
@@ -447,6 +468,7 @@ namespace ModpackBalance
             ["Aryx_F22E_StrikeRaptor"] = "US",
             ["AC7_YF23_BlackWidowII"] = "US",
             ["F35A_Vector2080"] = "US",
+            ["J16_StrikeFlanker"] = "China",
             ["J20_NativeMinimum"] = "China",
             ["Eroge_J36_Yulong"] = "China",
             ["Aryx_Interceptor1"] = "Boscali",
@@ -500,6 +522,10 @@ namespace ModpackBalance
         {
             ["COIN"] = "Attack and trainers",
             ["trainer"] = "Attack and trainers",
+            ["CI-39"] = "Attack and trainers",
+            ["CI-41"] = "Attack and trainers",
+            ["CI-42"] = "Attack and trainers",
+            ["CI-43"] = "Attack and trainers",
             ["VTOLTrainer1"] = "Attack and trainers",
             ["Aryx_PropAttacker1"] = "Attack and trainers",
             ["UCAV1"] = "Drones",
@@ -526,6 +552,7 @@ namespace ModpackBalance
             ["A10E_Thunderbolt"] = "Attack and trainers",
             ["Su25_Frogfoot"] = "Attack and trainers",
             ["BS_FS9BLawin"] = "Attack and trainers",
+            ["baanish_varun"] = "Attack and trainers",
             ["SuperBuccaneerS1A_Local"] = "Attack and trainers",
             ["JF17_Thunder"] = "Fighters",
             ["MiG21K"] = "Fighters",
@@ -545,6 +572,7 @@ namespace ModpackBalance
             ["1509_palafighter1"] = "Fighters",
             ["RafaleM_AC8"] = "Fighters",
             ["Su33_FlankerD"] = "Fighters",
+            ["solar_su30"] = "Fighters",
             ["Su35S"] = "Fighters",
             ["MiG31B"] = "Fighters",
             ["PALA_KR44_Revenant"] = "Fighters",
@@ -565,6 +593,7 @@ namespace ModpackBalance
             ["Aryx_F22E_StrikeRaptor"] = "Fighters",
             ["AC7_YF23_BlackWidowII"] = "Fighters",
             ["F35A_Vector2080"] = "Fighters",
+            ["J16_StrikeFlanker"] = "Fighters",
             ["J20_NativeMinimum"] = "Fighters",
             ["Eroge_J36_Yulong"] = "Fighters",
             ["Aryx_Interceptor1"] = "Fighters",
@@ -632,6 +661,7 @@ namespace ModpackBalance
             ["MiG31B"] = "R-60M, R-73, R-77-1, Kh-29T, Kh-31P, Kh-58UShK, KAB-500L, KAB-500Kr, KAB-1500L",
             ["Su57_Felon"] = "R-73, R-77-1, Kh-31P, Kh-35U, Kh-38ML, Kh-38MT, Kh-58UShK, Kh-59MK2, KAB-500L, KAB-500Kr, Grom-2",
             ["F35A_Vector2080"] = "AIM-9X, AIM-132 ASRAAM, AIM-120C-5, AIM-120D, GBU-12 Paveway II, GBU-39 SDB, GBU-53/B SDB II, GBU-54B LJDAM, GBU-64 JDAM-ER, AGM-88G AARGM-ER, AGM-154 JSOW, AGM-158 JASSM",
+            ["J16_StrikeFlanker"] = "PL-10, PL-12A, PL-15E, PL-16E, LS-6 250, LS-6 500, GB500, KD-88, YJ-91, LD-10, CM-102",
             ["J20_NativeMinimum"] = "PL-10, PL-12A, PL-15E, PL-16E, PL-17E, LS-6 250, LS-6 500, LD-10",
             ["Eroge_J36_Yulong"] = "PL-10, PL-15E, PL-16E, PL-17E, LS-6 250, LS-6 500, GB500, LD-10, CM-102, KD-88, YJ-12, YJ-91",
             ["Su34_Fullback"] = "R-73, R-77-1, Kh-29T, Kh-31P, Kh-35U, Kh-38ML, Kh-38MT, Kh-59MK2, KAB-500L, KAB-500Kr, KAB-1500L, UPAB-1500B",
@@ -662,6 +692,13 @@ namespace ModpackBalance
             ["F4E_Phantom"] = Arsenal.Names("AAM-36 Scimitar", "AGM-99", "AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "AShM-300", "Demolition Bomb", "Piledriver TBM", "Piledriver TBM (20kt)", "Q-4D (A2A)", "Q-4D (A2G)", "SB-3 Pave Spike", "StratoLance R9", "Tusko-B (HE)"),
             ["P_Trisurface1"] = Arsenal.Names("FQ-102 Hydra (A2A)", "FQ-102 Hydra (A2G)"),
             ["F35A_Vector2080"] = Arsenal.Names("ALND-4 (20kt)", "Demolition Bomb", "Piledriver TBM", "Piledriver TBM (20kt)", "Q-4D (A2A)", "Q-4D (A2G)", "StratoLance R9"),
+            ["J16_StrikeFlanker"] = Arsenal.Names("AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "Piledriver TBM", "Piledriver TBM (20kt)"),
+        };
+
+        /// <summary>The only tanks, pods, guns and other equipment of an aircraft whose mod lets its pylons take every mount in the game.</summary>
+        internal static readonly Dictionary<string, HashSet<string>> Gear = new Dictionary<string, HashSet<string>>
+        {
+            ["J16_StrikeFlanker"] = Arsenal.Names("30mm GSh-30-1 (150 rds)", "Tail Hook", "20mm Autocannon (250 rounds)", "1000L Drop Tank", "KG600 ECM Pod", "Radar Jamming Pod", "Eyeball Mk.II"),
         };
 
         /// <summary>Weapons that some stations of an aircraft may not carry, by the start of the station's name.</summary>
@@ -699,6 +736,10 @@ namespace ModpackBalance
         {
             ["COIN"] = "Close support; Bombing; Air to air",
             ["trainer"] = "Multirole; Air to air; Strike; Anti-ship",
+            ["CI-39"] = "Close support: @Rocket | @Antitank; Bombing; Air to air: @Short",
+            ["CI-41"] = "Close support; Strike; Bombing; Air to air: @Short",
+            ["CI-42"] = "Multirole; Air to air; Strike",
+            ["CI-43"] = "Stealth: @Short; Strike; Air to air: @Short",
             ["VTOLTrainer1"] = "Close support; Strike; Air to air",
             ["Aryx_PropAttacker1"] = "Close support: @Rocket | @Antitank; Bombing; Air to air",
             ["UCAV1"] = "Stealth; Close support",
@@ -725,6 +766,7 @@ namespace ModpackBalance
             ["A10E_Thunderbolt"] = "Close support: AGM-68 | @Rocket | @Guided; Bombing; Strike",
             ["Su25_Frogfoot"] = "Close support: @Rocket | @Antitank; Bombing; Strike",
             ["BS_FS9BLawin"] = "Strike; Close support; Bombing; Anti-ship",
+            ["baanish_varun"] = "Anti-ship; Strike; Close support; Air to air",
             ["SuperBuccaneerS1A_Local"] = "Anti-ship; Strike; Bombing; SEAD",
             ["JF17_Thunder"] = "Multirole; Air to air; Anti-ship; SEAD",
             ["MiG21K"] = "Air to air: @Short; Strike; Bombing",
@@ -744,6 +786,7 @@ namespace ModpackBalance
             ["1509_palafighter1"] = "Multirole; Air to air; Strike; Anti-ship",
             ["RafaleM_AC8"] = "Multirole: AASM 250 HAMMER | MICA-EM; Air to air: MICA-EM; Strike: AASM 250 HAMMER | GBU-12 Paveway II; Anti-ship",
             ["Su33_FlankerD"] = "Air to air: R-77-1 | R-27ER; Long range: R-27ER | R-77-1; Anti-ship; Strike",
+            ["solar_su30"] = "Multirole; Air to air; Strike; Anti-ship; SEAD",
             ["Su35S"] = "Air to air: R-77-1 | R-27ER; Strike: Kh-38MT | KAB-500Kr-M; Anti-ship: Kh-31AD; SEAD: Kh-31PD; Cruise missiles: Kh-69",
             ["MiG31B"] = "Long range; Strike; SEAD",
             ["PALA_KR44_Revenant"] = "Air to air; Strike; Anti-ship; SEAD",
@@ -764,6 +807,7 @@ namespace ModpackBalance
             ["Aryx_F22E_StrikeRaptor"] = "Stealth; Air to air; Strike; SEAD",
             ["AC7_YF23_BlackWidowII"] = "Stealth; Long range; Strike; SEAD",
             ["F35A_Vector2080"] = "Stealth: GBU-53/B SDB II/@Glide; Air to air; Strike; SEAD",
+            ["J16_StrikeFlanker"] = "Multirole: PL-15E | KD-88; Air to air: PL-15E; Long range: PL-16E | PL-15E; Strike; SEAD: YJ-91 | LD-10 | CM-102",
             ["J20_NativeMinimum"] = "Stealth: PL-15E; Long range: PL-17E | PL-16E | PL-15E; Strike; SEAD",
             ["Eroge_J36_Yulong"] = "Stealth: PL-15E; Long range: PL-17E | PL-15E; Air to air: PL-15E; Anti-ship",
             ["Aryx_Interceptor1"] = "Stealth: @Long; Long range; Air to air; Strike; Anti-ship",
@@ -995,6 +1039,35 @@ namespace ModpackBalance
         {
             ["MY_FR88_Peregrine"] = 3000f,
             ["PWMK1"] = 2900f,
+        };
+
+        /// <summary>The speed in km/h that the hangar and the encyclopedia show, where the one its mod lists is wrong.</summary>
+        internal static readonly Dictionary<string, float> TopSpeed = new Dictionary<string, float>
+        {
+            ["baanish_varun"] = 1800f,
+            ["JAS39E_Gripen"] = 2100f,
+            ["F35C_LightningII"] = 1420f,
+            ["Mirage4000"] = 2300f,
+            ["Su47_Berkut"] = 2200f,
+            ["solar_su30"] = 2100f,
+            ["J16_StrikeFlanker"] = 2300f,
+        };
+
+        /// <summary>The speeds in km/h near which an aircraft's engines fade out, at sea level and from 11 km up. See <see cref="global::ModpackBalance.SpeedLimits"/>.</summary>
+        internal static readonly Dictionary<string, UnityEngine.Vector2> EngineLimit = new Dictionary<string, UnityEngine.Vector2>
+        {
+            ["baanish_varun"] = new UnityEngine.Vector2(1560f, 1900f),
+            ["JAS39E_Gripen"] = new UnityEngine.Vector2(1480f, 2200f),
+            ["Mirage4000"] = new UnityEngine.Vector2(1480f, 2540f),
+            ["Su47_Berkut"] = new UnityEngine.Vector2(1480f, 2200f),
+            ["solar_su30"] = new UnityEngine.Vector2(1540f, 2300f),
+            ["J16_StrikeFlanker"] = new UnityEngine.Vector2(1540f, 2500f),
+        };
+
+        /// <summary>The average armour of an aircraft's parts against piercing and blast hits, where its mod gave it far more. See <see cref="global::ModpackBalance.PlaneArmour"/>.</summary>
+        internal static readonly Dictionary<string, UnityEngine.Vector2> PlaneArmour = new Dictionary<string, UnityEngine.Vector2>
+        {
+            ["Mirage4000"] = new UnityEngine.Vector2(20, 60),
         };
 
         /// <summary>Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. Their tag becomes their name.</summary>

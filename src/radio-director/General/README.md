@@ -5,13 +5,31 @@ story asks for quiet. The packs' words are in `packs/general/script.json`, and i
 
 ## Who talks
 
-- **Allied pilots, ground crews and ships.** A line always comes from a living unit near the player, never from another
-  player, an ace or a drone. A unit keeps its voice, and is called what Overwatch calls it if that is installed.
-- **Enemy pilots**, overheard. They notice the player after three kills, fear them after six, and lose their nerve after ten.
+- **Allied pilots, ground crews and ships.** A line always comes from a living unit, never from another player, an ace or a
+  drone. The caption has its callsign from Overwatch, or else its type. Nobody is ever just "a pilot".
+- **Enemy pilots**, overheard, by the type they fly. They notice the player after three kills, fear them after six, and lose their
+  nerve after ten.
 - **Central Command**, about the battle as a whole.
 
 [Overwatch](https://github.com/tommad/OVERWATCH) already has the routine calls, such as launches, damage reports and requests
-for support, so none of those are here.
+for support, so none of those are here. Its ships repeat every report of damage, though. Here each kind of report rests for four
+minutes (`ShipCalls.cs`). Calls for help, warnings and a sinking ship always get through.
+
+### Who says what
+
+A line needs somebody it fits. If nobody does, it isn't said.
+
+- News of a loss comes from somebody who saw it: another pilot within 6 km, or a crew within 6 km of a base that fell. The table
+  `witnesses` in `Tell.cs` has the distances.
+- "It's behind me!" comes from a pilot whose tail the player has been on for four seconds, and "all quiet" from one without an
+  enemy near.
+- Two people who talk are two units with two voices. If one of them is lost, the talk ends there.
+- A unit has one voice for as long as it lives. If our packs give its callsign a voice on Overwatch's radio, it is the same one
+  here, as soon as the line is recorded in it: see `own` and `voices` in the [format](../README.md#packs).
+
+And it is said seldom. Small talk comes after five minutes without a loss, ten on Low. The same words rest for twenty minutes of
+real time, also between missions and sessions, and an event with nothing fresh to say stays silent. Only answers to orders
+and warnings of a heavy missile always come.
 
 ## Squadron names
 
@@ -91,8 +109,9 @@ A tower's lines are for the player's usual callsign, "Falcon one-one". Under ano
 | `base.taken`, `base.lost` | An airbase changes hands |
 | `super.ours`, `super.theirs`, `super.hit`, `super.down` | A missile of 20 kilotons or more is launched, goes off or is shot down |
 | `ship.lost`, `ship.sunk` | Somebody else's ship |
-| `quiet`, `quiet.night` | Nothing was lost for a minute, or two and a half on Low |
+| `quiet`, `quiet.night` | Nothing was lost for five minutes, or ten on Low |
 | `win`, `lose` | The end |
+| `enemy.chased` | The player has been on that pilot's tail for four seconds |
 | `enemy.*` | What the other side makes of it |
 
 An event's `kind` says who has been found to speak: `aircraft`, `vehicle`, `ship`, or `command` for a command post. The table
@@ -107,7 +126,7 @@ the voices say one line for a burst.
 ## The RTS mode
 
 With [Theater Command](https://github.com/tanged123/theater-command) 0.12.0 or later, the unit that gets an order answers it, an
-operations room reports what is built, bought, lost or can't be paid, and the enemy commander has something to say now and then.
+operations room reports what is built, lost or can't be paid, a new unit checks in by itself, and the enemy commander has something to say now and then.
 `RtsWatch.cs` listens to its `CommandFeed`, and `RtsWords.cs` turns its words into the events of `packs/rts`. A burst of orders
 gets one answer, and so does a burst of research, buildings or purchases. Routine reports, such as a finished building, are only
 spoken into silence. Every eight minutes the operations room says how the battle goes.

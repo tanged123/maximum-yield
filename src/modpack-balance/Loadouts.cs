@@ -118,6 +118,7 @@ namespace ModpackBalance
                 foreach (WeaponMount mount in options)
                 {
                     string reason = Objection(mount, key, limited ? rule : (LoadoutRule?)null, chosen, own.Contains(mount), offered);
+                    if (reason == null && settings.LimitByTier && UnitTables.Gear.TryGetValue(key, out HashSet<string> gear) && IsStrayGear(mount, gear)) reason = "another aircraft's equipment";
                     if (reason != null) verdict.Hidden[mount] = reason;
                 }
                 // An empty station helps nobody, so one that would lose everything only loses its super weapons.
@@ -340,6 +341,16 @@ namespace ModpackBalance
         {
             // Empty pylons, tanks and tail hooks have no weapon at all.
             return info != null && (info.nuclear || info.weaponPrefab != null && info.weaponPrefab.TryGetComponent(out Missile missile) && Yield(missile) >= NuclearYield);
+        }
+
+        /// <summary>
+        /// Anything but a missile or bomb that is not in the aircraft's `gear`. For a mod that lets its pylons take every mount
+        /// in the game, and so also the YAL-1's laser, a helicopter's pontoons and the canopy of another jet.
+        /// </summary>
+        private static bool IsStrayGear(WeaponMount mount, HashSet<string> gear)
+        {
+            if (mount.info != null && IsMissileOrBomb(mount.info)) return false;
+            return !gear.Contains(PlainName(mount.mountName)) && (mount.info == null || !gear.Contains(PlainName(mount.info.weaponName)));
         }
 
         private static bool IsMissileOrBomb(WeaponInfo info)

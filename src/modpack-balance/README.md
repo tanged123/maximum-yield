@@ -26,7 +26,11 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | Ship price | Nuclear Destrier battleship, and the Sarych, Kidd and Orlan of the Cold War Naval Pack |
 | Ground unit price | 27 guns and buildings of Gunmageddon, which shipped with placeholders, and 12 vehicles of Jp.T's pack, which shipped with the price of the vehicle they are built on (as cargo too), and 7 launchers of the Cold War SAM Pack, now priced by range |
 | F-4E Phantom II | Its radar reaches 40 km, not 135, and the changes that its mod makes to other aircraft's guns and bomb racks are undone (see [F-4E](#f-4e)) |
+| J-16 and Su-30VXN | The J-16's radar reaches 50 km, not 120, like the F-15EX's and Su-35S's, and its mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G it really pulls, not 12 (`Flankers.cs`) |
+| J-16 pylons | Can be armed again. The Centurion's mod blocks every station that offers its jamming pods, and the J-16's mod put those on all five pylons. The rule now only holds for the station made for the pods (`OtherMods.cs`) |
+| Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN, Varun | Their engines fade out near 1450 km/h at sea level and 1800 to 2300 high up. By their mods' numbers they flew 1650 to 2900 just above the sea (see [Top speed](#top-speed)) |
 | Overspeed warning | Modded aircraft are warned 10% above their own top speed, or above the speed at which their engines lose thrust if that is higher, because some mods list the wrong top speed. The FR-88 and the Mk.1 have their real one in their record. They had the gauge, and so the limit, of the aircraft they were made from |
+| Mirage 4000 armour | On average 20 against piercing and 60 against blast hits, not 45 and 90, which was more than the A-10E has. Its hit points stay (`PlaneArmour.cs`) |
 | F-35A | Its outside weapons count against its stealth without the mod's cap, and its inside ones stay behind the closed doors |
 
 ## Settings
@@ -243,6 +247,10 @@ arms its AI aircraft with them. `BepInEx/ModpackBalance-ready.tsv` lists them al
 | J-36 | first loadout empty | PL-15E in the main bays and PL-10 in the side bays |
 | Superplanes, Huntsman, YAL-1 | a nuclear depth bomb, even on wingtips | only on patrol planes and bombers |
 
+In a bay the real missile goes by its shape instead. Its top is where the top of the jet's own one was, or, if it is thicker, its lower
+edge, so that it stays above the closed doors. The Su-47's front bay gets shallower towards the back, where the R-73 has its widest
+fins, so there the missile lies along the door, three degrees nose down.
+
 The F-16XL and ASF-X hang their stores straight on the wing. Their mods cut the pylon off the game's racks and moved the
 missile up. The new stores move a real missile from the Eroge Weapon Pack by the same distance, so it sits as close to the wing.
 A new jet of our own needs a line in `Twins` or `Fits`: the Eroge Weapon Pack only arms the aircraft it was surveyed for.
@@ -384,6 +392,30 @@ of 8.3 and holds each weapon until they are open, one after the other. Below the
 
 The aircraft also gets five ready-made loadouts: carpet bombing, tank hunting, cruise missile strike, anti-ship, and gunship.
 Without them the AI took off with empty bays. It uses the first four. `More Weapons In The Bastion` turns all of this off.
+
+## Top speed
+
+The game lets an engine's dry thrust fade above the speed in its settings, but not its afterburner's. Jets whose mods raise the
+thrust with speed and give the body little drag therefore never stop: the Su-47 was seen at 3111 km/h, 900 m above the sea.
+
+`SpeedLimits.cs` fades out dry thrust and afterburner together, for the jets with an `engine_limit` in their record. They push fully up
+to 87% of the limit and not at all from 102% on, and the limit rises from sea level to 11 km. Up to about 1290 km/h at sea level
+nothing changes, so they take off, climb and turn as before. In a dive they can still go faster. The hangar shows the speed they reach
+high up (`top_speed`).
+
+| Level flight, full afterburner, no weapons outside | Sea level, before | Sea level, now | 12 km, now |
+| --- | --- | --- | --- |
+| Su-47 Berkut | 2830 | 1470 | 2190 |
+| JAS 39E Gripen | 2550 | 1460 | 2100 |
+| Mirage 4000 | 2360 | 1430 | 2290 |
+| J-16 Strike Flanker | 1870 | 1430 | 2310 |
+| Su-30VXN Gandiva | 1790 | 1420 | 2100 |
+| HF-30 Varun | 1660 | 1420 | 1790 |
+
+The same sum gives the game's own FS-12 1447 km/h and FS-20 1505 near the sea, where the hangar shows 1445 and 1495. The limits of the
+last three start a little higher, because they meet more drag.
+
+These are km/h, worked out from the numbers in the mods and the game's own formulas, not measured. `Top Speed` / `Engines Fade Out` turns it off.
 
 ## F-4E
 

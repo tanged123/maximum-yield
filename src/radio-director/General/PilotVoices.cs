@@ -53,6 +53,9 @@ namespace RadioDirector.Battlefield
 
         public static bool Knows(string callsign) => pack != null && pack.Knows(callsign);
 
+        /// <summary>Which of our voices speaks under this callsign, or null.</summary>
+        public static string VoiceOf(string callsign) => pack?.VoiceOf(callsign);
+
         private static bool IsHas(MethodInfo has)
         {
             ParameterInfo[] args = has?.GetParameters();

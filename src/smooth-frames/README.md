@@ -60,7 +60,8 @@ differences in a row it is used for good. Every ten minutes or so the log says h
 **Work of mods that can't be seen.** In the same match: each of about 250 infantry squads inside vehicles switched its bodies
 off again in every physics step, now in every fifth; the BT-01 worked out its rotor's blur also when no camera saw it, now
 only when one does, and in every sixth frame beyond 1.5 km; Overwatch looked at every unit twice a second, and while the
-player has no aircraft it now does so once a second, so a radio call can come half a second later (`ModRests.cs`).
+player has no aircraft it now does so once a second, so a radio call can come half a second later (`ModRests.cs`, setting
+`Less Unseen Mod Work`).
 
 **Reflections.** Once a second the game redraws the sky picture that shiny surfaces reflect, and each redraw makes a
 frame about 4 frames later and another about 40 frames later wait 20 to 40 ms. Measured by leaving it out in every second

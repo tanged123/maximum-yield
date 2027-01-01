@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.0")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.1")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -97,8 +97,12 @@ namespace SmoothFrames
             catch (Exception e) { Log.LogWarning("The sharper Brawler's, Vagrant's and Chicane's paints are still filled before they are read. " + e); }
             try { PartMarkers.Install(harmony); }
             catch (Exception e) { Log.LogWarning("Some mods still ask every part of every plane whether it is theirs. " + e); }
-            try { ModRests.Install(harmony); }
-            catch (Exception e) { Log.LogWarning("Some mods still do work in every frame that can't be seen. " + e); }
+            if (Config.Bind("Battle", "Less Unseen Mod Work", true,
+                    "Let NO Infantry's squads inside vehicles, the BT-01's rotor blur and Overwatch's looks at every unit work less often where nobody can tell. Overwatch's calls can come half a second later while you have no aircraft.").Value)
+            {
+                try { ModRests.Install(harmony); }
+                catch (Exception e) { Log.LogWarning("Some mods still do work in every frame that can't be seen. " + e); }
+            }
             if (Config.Bind("Battle", "Shared Contact Searches", true,
                     "Look up once a frame what every vehicle, turret and missile battery asks about each enemy its side knows of. The result is the same, and is compared with the game's.").Value)
             {

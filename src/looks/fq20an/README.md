@@ -16,8 +16,12 @@ How it flies, what it weighs, its radar size and what it takes to shoot it down 
 
 Every FQ-20AN is a copy of one template, which `DroneNoseLook.cs` changes while the first mission loads. The new shape takes the place of
 the canopy frame, because all of the game's lists already have it: what wears the livery, what gets scorched, what is hidden from the seat.
-Parts that should be gone keep their place on those lists and only lose their shape. Everything is looked up and counted before anything is changed, so
+Parts that should be gone keep their place on those lists and only lose their shape. Everything is looked up and measured before anything is changed, so
 another version of the mod or the game keeps its canopy, and the log says why.
+
+The shapes in the game aren't the files' own. The mod cuts every shape of the fuselage along its new bay doors (`Fs20SkinSurgery.Cut`), so the canopy
+frame has 3140 points instead of 868 and the far-away shape 296 instead of 106, in the same form. So nothing here may count points or look for
+one at a known place: the frame is known by the space it fills, and whatever stands above the nose comes down.
 
 A livery has no paint for the nose, since there is glass. When the game puts one on, `NoseSheet.cs` takes its colours at 222 places along
 the joint, sorts them into fields, and lets each field run on until it meets the next. Seams and hatches come on top. That takes about 60 ms in the
@@ -40,5 +44,5 @@ python3 model/export.py <van.pkl> <data folder>/fq20an
 - `surface.py`: the shape. The line of the back is `SPINE`.
 - `sheet.py`: seams, hatches, relief, gloss, and where the livery's colours are taken from.
 
-`nose.bin` holds the shape, the points of the far-away shape that come down, and what `NoseSheet.cs` paints with. `relief.bin` and `gloss.bin` are pictures as
+`nose.bin` holds the shape and what `NoseSheet.cs` paints with. `relief.bin` and `gloss.bin` are pictures as
 `../../shared/PackedPicture.cs` reads them.

@@ -66,7 +66,7 @@ FREE = """
 SuperBuccaneerS1A_Local RafaleM_AC8 F15EX_MTD Multirole1 P5_Mako A55BEvictor_Local PB22Trident EW1
 F35A_Vector2080 B1B_Lancer
 """.split()
-LATER = "FastBomber1".split()  # free from rank 5
+LATER = "FastBomber1 JP_B75".split()  # free from rank 5, the B-75 from rank 6
 SUPERPLANES = "ADFX02_Morgan".split()  # free from rank 7
 AIRCRAFT = dict.fromkeys(FREE + LATER, 4) | dict.fromkeys(SUPERPLANES, 1)  # how many of each, for everyone together
 
@@ -79,7 +79,7 @@ First the screen in the south: a cruiser and its small ships. Then the convoy in
 Last the heart of the fleet, the battleship Super Alsace. Two B-1Bs with anti-ship missiles will help you with her.
 
 Bring as many anti-ship missiles as your aircraft can lift, and go back for more: the base is close. Ships \
-bring rank and money: the AB-4 bomber at rank 5, and one ADFX-02 Morgan at rank 7. You can fly again after being shot down."""
+bring rank and money: the AB-4 bomber at rank 5, the B-75 Mercator at rank 6, and one ADFX-02 Morgan at rank 7. You can fly again after being shot down."""
 
 
 def build():

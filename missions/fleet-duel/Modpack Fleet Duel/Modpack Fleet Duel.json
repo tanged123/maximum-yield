@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "Two carrier groups have found each other in the south of the Ignus Archipelago. Seven ships a side, and only one group goes home.\u000b\u000bFly from the supercarrier Resolute, or from Ashwood Air Base behind it. Land-based jets such as the F-15EX and the F-35A are at Ashwood only. Your fleet fights beside you: Missouri leads the van, with Ticonderoga around the carrier.\u000b\u000bSink the Type 004 carrier Taihang and three of its six escorts. The battleship Yamato takes a lot of killing, so it can wait. If Resolute goes down, the battle is lost.\u000b\u000bBring anti-ship missiles, and keep something for the aircraft that come for Resolute. Sinking ships brings rank and money: the F-22E at rank 5, and one X-02S at rank 7. You can fly again after being shot down.",
+  "description": "Two carrier groups have found each other in the south of the Ignus Archipelago. Seven ships a side, and only one group goes home.\u000b\u000bFly from the supercarrier Resolute, or from Ashwood Air Base behind it. Land-based jets such as the F-15EX and the F-35A are at Ashwood only. Your fleet fights beside you: Missouri leads the van, with Ticonderoga around the carrier.\u000b\u000bSink the Type 004 carrier Taihang and three of its six escorts. The battleship Yamato takes a lot of killing, so it can wait. If Resolute goes down, the battle is lost.\u000b\u000bBring anti-ship missiles, and keep something for the aircraft that come for Resolute. Sinking ships brings rank and money: the F-22E at rank 5, and one X-02S and one FR-88 Peregrine at rank 7. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -1079,6 +1079,10 @@
     {
      "UnitType": "X02S_StrikeWyvern",
      "Count": 1
+    },
+    {
+     "UnitType": "MY_FR88_Peregrine",
+     "Count": 1
     }
    ],
    "startingBalance": 1000.0,
@@ -1180,7 +1184,16 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "BS_RH68Sparrowhawk",
+     "SAH10A_Adder",
+     "SolFaith_TankHelo1",
+     "Behemoth_BigVepr",
+     "BS_FS9BLawin",
      "JP_FQ20_AN",
+     "BS_KR37Rosomakha",
+     "BS_UC48Bustard",
+     "JP_B75",
+     "BS_Nightjar",
      "UFO",
      "ADF11F_WeaponUAV",
      "PWMK1",
@@ -1188,17 +1201,7 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod",
-     "BS_RH68Sparrowhawk",
-     "SAH10A_Adder",
-     "SolFaith_TankHelo1",
-     "Behemoth_BigVepr",
-     "BS_FS9BLawin",
-     "BS_KR37Rosomakha",
-     "BS_UC48Bustard",
-     "JP_B75",
-     "MY_FR88_Peregrine",
-     "BS_Nightjar"
+     "LVT_Belgorod"
     ],
     "weapons": []
    },

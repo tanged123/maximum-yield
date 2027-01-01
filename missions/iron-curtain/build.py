@@ -94,7 +94,7 @@ TIME_LIMIT, WARNING = 2100, 1500  # seconds from the assembly point
 START_RANK, RANK_SPEED, MONEY = 5, 1.0, 80  # money in millions, for weapons
 # Free at the starting rank
 FREE = """
-CAS1 VTOLTrainer1 F16XL RafaleM_AC8 F15EX_MTD Multirole1 EW1 EA36_AC8 F35A_Vector2080 Aryx_F22E_StrikeRaptor
+CAS1 VTOLTrainer1 BS_RH68Sparrowhawk F16XL RafaleM_AC8 F15EX_MTD Multirole1 EW1 EA36_AC8 F35A_Vector2080 Aryx_F22E_StrikeRaptor
 A55BEvictor_Local
 """.split()
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together

@@ -5101,18 +5101,6 @@
      "Count": 99
     },
     {
-     "UnitType": "JP_FQ20_AN",
-     "Count": 99
-    },
-    {
-     "UnitType": "UFO",
-     "Count": 99
-    },
-    {
-     "UnitType": "PWMK1",
-     "Count": 99
-    },
-    {
      "UnitType": "BS_RH68Sparrowhawk",
      "Count": 99
     },
@@ -5133,6 +5121,10 @@
      "Count": 99
     },
     {
+     "UnitType": "JP_FQ20_AN",
+     "Count": 99
+    },
+    {
      "UnitType": "BS_KR37Rosomakha",
      "Count": 99
     },
@@ -5150,6 +5142,14 @@
     },
     {
      "UnitType": "BS_Nightjar",
+     "Count": 99
+    },
+    {
+     "UnitType": "UFO",
+     "Count": 99
+    },
+    {
+     "UnitType": "PWMK1",
      "Count": 99
     }
    ],

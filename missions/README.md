@@ -10,14 +10,14 @@ The [Test Range](test-range/README.md) unlocks everything. The others start you 
 | Mission | Rank | Money | Free at the start | Free later |
 | --- | --- | --- | --- | --- |
 | [Bomber Intercept](bomber-intercept/README.md) | 4 | 40M | Eight fighters, from the FS-12 to the ASF-X Shinden II | F-22E and FS-41 Eclipse at rank 5 |
-| [Fleet Duel](fleet-duel/README.md) | 4 | 80M | Seven strike jets and fighters, the PB-22 Trident, the B-1B, the EW-25 | F-22E at rank 5, one X-02S at rank 7 |
-| [Fleet Strike](fleet-strike/README.md) | 4 | 80M | Six strike jets, the PB-22 Trident, the B-1B, the P-5 Mako, the EW-25 | AB-4 at rank 5, one ADFX-02 at rank 7 |
-| [Iron Curtain](iron-curtain/README.md) | 5 | 80M | EA-36, EW-25, A-55B, F-35A, F-22E, four fighters, A-19, VT-7 | Nothing |
-| [Low and Slow](low-and-slow/README.md) | 1 | 25M | Six helicopters, the A-10E, the VT-7, the CI-22 and the OA-27 | Wild Vepr and A-19 at rank 2, VL-49 at rank 3 |
+| [Fleet Duel](fleet-duel/README.md) | 4 | 80M | Seven strike jets and fighters, the PB-22 Trident, the B-1B, the EW-25 | F-22E at rank 5, one X-02S and one FR-88 at rank 7 |
+| [Fleet Strike](fleet-strike/README.md) | 4 | 80M | Six strike jets, the PB-22 Trident, the B-1B, the P-5 Mako, the EW-25 | AB-4 at rank 5, B-75 at rank 6, one ADFX-02 at rank 7 |
+| [Iron Curtain](iron-curtain/README.md) | 5 | 80M | EA-36, EW-25, A-55B, F-35A, F-22E, four fighters, A-19, VT-7, RH-68 | Nothing |
+| [Low and Slow](low-and-slow/README.md) | 1 | 25M | Seven helicopters, the A-10E, the VT-7, the CI-22 and the OA-27 | Wild Vepr, RH-68 and A-19 at rank 2, VL-49 at rank 3 |
 | [Sub Hunt](sub-hunt/README.md) | 3 | 60M | P-5 Mako, five helicopters, the VL-49, two strike jets | MC-260 and PB-22 Trident at rank 4 |
 | [Superweapon](superweapon/README.md) | 5 | 80M | F-22E, F-35A, EA-36 and five more jets | One X-02S and one ADFX-02 at rank 7 |
-| [Airlift](airlift/README.md) | 6 | 100M | Courier, C-75, MC-260 and VL-49 for cargo; A-10E, A-19, FS-12 and F-15EX | Nothing |
-| [Ignus War](ignus-war/README.md) | 3 | 60M | Eleven types, from helicopters to the Rafale M | Thirteen more at ranks 4 and 5, three superplanes at rank 7 |
+| [Airlift](airlift/README.md) | 6 | 100M | Courier, C-75, MC-260, VL-49 and Behemoth for cargo; A-10E, A-19, FS-12 and F-15EX | Nothing |
+| [Ignus War](ignus-war/README.md) | 3 | 60M | Twelve types, from helicopters to the Rafale M | Thirteen more at ranks 4 and 5, four superplanes at rank 7 |
 | [Countdown](countdown/README.md) | 0 | 20M | Nothing. You lead an army and can buy a seat in any aircraft | Everything, by rank |
 | [The Strait](the-strait/README.md) | 0 | 20M | As in Countdown | Everything, by rank |
 | [Before the Storm](before-the-storm/README.md) | 0 | 20M | As in Countdown | Everything, by rank |

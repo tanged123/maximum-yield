@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "Primeva's invasion fleet lies at three anchorages west of Ashwood, waiting for the tide. In forty-five minutes it sails, and nothing on the island can stop it then.\u000b\u000bSo sink it now. Take a strike jet from Ashwood Air Base and meet two Rafale Ms at the entry point.\u000b\u000bFirst the screen in the south: a cruiser and its small ships. Then the convoy in the north, with the supply ships. Last the heart of the fleet, the battleship Super Alsace. Two B-1Bs with anti-ship missiles will help you with her.\u000b\u000bBring as many anti-ship missiles as your aircraft can lift, and go back for more: the base is close. Ships bring rank and money: the AB-4 bomber at rank 5, and one ADFX-02 Morgan at rank 7. You can fly again after being shot down.",
+  "description": "Primeva's invasion fleet lies at three anchorages west of Ashwood, waiting for the tide. In forty-five minutes it sails, and nothing on the island can stop it then.\u000b\u000bSo sink it now. Take a strike jet from Ashwood Air Base and meet two Rafale Ms at the entry point.\u000b\u000bFirst the screen in the south: a cruiser and its small ships. Then the convoy in the north, with the supply ships. Last the heart of the fleet, the battleship Super Alsace. Two B-1Bs with anti-ship missiles will help you with her.\u000b\u000bBring as many anti-ship missiles as your aircraft can lift, and go back for more: the base is close. Ships bring rank and money: the AB-4 bomber at rank 5, the B-75 Mercator at rank 6, and one ADFX-02 Morgan at rank 7. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -976,6 +976,10 @@
      "Count": 4
     },
     {
+     "UnitType": "JP_B75",
+     "Count": 4
+    },
+    {
      "UnitType": "ADFX02_Morgan",
      "Count": 1
     }
@@ -1079,7 +1083,16 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "BS_RH68Sparrowhawk",
+     "SAH10A_Adder",
+     "SolFaith_TankHelo1",
+     "Behemoth_BigVepr",
+     "BS_FS9BLawin",
      "JP_FQ20_AN",
+     "BS_KR37Rosomakha",
+     "BS_UC48Bustard",
+     "MY_FR88_Peregrine",
+     "BS_Nightjar",
      "UFO",
      "ADF11F_WeaponUAV",
      "PWMK1",
@@ -1087,17 +1100,7 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod",
-     "BS_RH68Sparrowhawk",
-     "SAH10A_Adder",
-     "SolFaith_TankHelo1",
-     "Behemoth_BigVepr",
-     "BS_FS9BLawin",
-     "BS_KR37Rosomakha",
-     "BS_UC48Bustard",
-     "JP_B75",
-     "MY_FR88_Peregrine",
-     "BS_Nightjar"
+     "LVT_Belgorod"
     ],
     "weapons": []
    },

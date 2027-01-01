@@ -18,8 +18,10 @@ namespace AceTiers
     /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, sews an emblem
     /// for those that have none, lets them arrive inside the map and stay there, lets a mission call in a squadron by name, and keeps aces from shaking a fast jet apart.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.10.12")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.10.14")]
     [BepInDependency(AcesHighGuid)]
+    [BepInDependency(Motherships.CarrierMod, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(Motherships.DroneMod, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "tanged123.acetiers";
@@ -136,6 +138,13 @@ namespace AceTiers
                 flying.UnpatchSelf();
                 log.LogError($"This version of NO Aces High flies its manoeuvres in another way, which can shake a superplane apart: {ex}");
             }
+            var motherships = new Harmony(Guid + ".motherships");
+            try { Motherships.Apply(motherships, aces, settings, log); }
+            catch (Exception ex)
+            {
+                motherships.UnpatchSelf();
+                log.LogError($"This version of NO Aces High or of C-75 Mothership is not known, so squadrons with motherships bring no drones: {ex}");
+            }
         }
 
         /// <summary>
@@ -168,6 +177,7 @@ namespace AceTiers
         {
             try
             {
+                if (lineKey == "winchester" && aircraft != null && Motherships.HasDrones(aircraft)) return false;
                 if (!settings.AttackersFightOn || lineKey != "winchester" || aircraft == null || !aces.Attacks(aircraft)) return true;
                 object encounter = aces.Encounter(aircraft), member = aces.Member(encounter, aircraft);
                 if (member == null || aces.Convoy(encounter) || !aces.CanFight(aircraft.definition)) return true;

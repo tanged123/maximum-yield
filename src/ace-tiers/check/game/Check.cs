@@ -161,6 +161,7 @@ static class Check
         object plugin = New2(pluginType);
         AccessTools.Field(typeof(BaseUnityPlugin), "<Logger>k__BackingField").SetValue(plugin, BepInEx.Logging.Logger.CreateLogSource("Ace Tiers"));
         AccessTools.Field(typeof(BaseUnityPlugin), "<Config>k__BackingField").SetValue(plugin, new ConfigFile(Path.GetFullPath("tiers.cfg"), false));
+        bool carriers = Install("c75.mothership", "MercatorStealthPods", "MercatorStealthPods.Plugin") && Install("tanged123.droneorders", "DroneOrders", "DroneOrders.Plugin");
         AccessTools.Method(pluginType, "Awake").Invoke(plugin, null);
         Expect("all seven places in NO Aces High were found and patched", new Harmony("tanged123.acetiers").GetPatchedMethods().Count() == 7);
         Expect("and the nine that show an intro", new Harmony("tanged123.acetiers.intros").GetPatchedMethods().Count() == 9);
@@ -172,6 +173,8 @@ static class Check
         CheckMissions(pluginType.Assembly.GetType("AceTiers.MissionAces"));
         CheckIntros(pluginType.Assembly.GetType("AceTiers.IntroScript"));
         CheckEmblems(plugin);
+        if (carriers) CheckMotherships(pluginType.Assembly.GetType("AceTiers.Motherships"));
+        else Console.WriteLine("C-75 Mothership or Drone Orders isn't here, so motherships are not checked");
 
         string[][] tiers = { new[] { "Fighter1", "F16XL", "RafaleM_AC8", "Su33_FlankerD", "JF17_Thunder" }, new[] { "Multirole1", "Su57_Felon" }, new[] { "X02S_StrikeWyvern", "CFA44_Nosferatu" } };
         for (int tier = 1; tier <= 3; tier++)
@@ -982,7 +985,7 @@ static class Check
     static void CheckCamera(string name, Type script, object intro)
     {
         const float step = 1f / 30f, speed = 80f; // the flight in slow motion
-        float size = name.StartsWith("Leviathan") ? 78f : 18f; // its bomber; all other leaders are fighters
+        float size = name.StartsWith("Leviathan") ? 78f : name.StartsWith("Rookery") ? 100f : 18f; // a bomber and a transport; all other leaders are fighters
         Type subjectType = script.Assembly.GetType("AceTiers.IntroSubject");
         foreach (object shot in (IEnumerable)Get(intro, "Shots"))
         {
@@ -1054,6 +1057,115 @@ static class Check
             jets.Add(jet);
         }
         return flight;
+    }
+
+    static bool Install(string guid, string name, string type)
+    {
+        string file = Path.GetFullPath("lib/" + name + ".dll");
+        if (!File.Exists(file)) return false;
+        var info = new BepInEx.PluginInfo();
+        AccessTools.Property(typeof(BepInEx.PluginInfo), "Instance").SetValue(info, New2(Assembly.LoadFrom(file).GetType(type, true)));
+        Chainloader.PluginInfos[guid] = info;
+        return true;
+    }
+
+    static readonly Dictionary<Aircraft, List<object>> bays = new Dictionary<Aircraft, List<object>>();
+    static readonly Dictionary<Aircraft, List<Aircraft>> sent = new Dictionary<Aircraft, List<Aircraft>>();
+    static readonly List<string> radio = new List<string>();
+    static float fuel;
+    static bool BaysOf(Aircraft a, ref IEnumerable<object> __result) { __result = bays[a]; return false; }
+    static bool HeldOf(ref List<object> __result) { __result = new List<object>(); return false; }
+    static bool OutOf(Aircraft a, ref List<Aircraft> __result) { __result = sent[a]; return false; }
+    static bool IsLoaded(object __instance, ref bool __result) { __result = !sent.Any(ship => bays[ship.Key].Take(ship.Value.Count).Contains(__instance)); return false; }
+    static bool KindOf(ref string __result) { __result = "UCAV1_internal_A2A"; return false; }
+    static bool NoGround(ref float __result) { __result = 300f; return false; }
+    static bool FuelOf(ref float __result) { __result = fuel; return false; }
+    static bool Said(string key) { radio.Add(key); return false; }
+    static bool Hunted(ref Aircraft __result) { __result = flying[0]; return false; }
+
+    // Four motherships with the real mods around them. What is in a bay and what is out is made up, because that needs Unity.
+    static void CheckMotherships(Type motherships)
+    {
+        Expect("the eight places that motherships need were found and patched", new Harmony("tanged123.acetiers.motherships").GetPatchedMethods().Count() == 8);
+        Expect("the log says so", lines.Any(line => line.Contains("Ace squadrons can fly motherships")));
+        Assembly mothership = Assembly.LoadFrom(Path.GetFullPath("lib/MercatorStealthPods.dll"));
+        Delegate prey = (Delegate)AccessTools.Field(Assembly.LoadFrom(Path.GetFullPath("lib/DroneOrders.dll")).GetType("DroneOrders.Carried"), "Prey").GetValue(null);
+        Expect("Drone Orders asks for the swarm's target", prey != null);
+        MethodInfo cannotHunt = AccessTools.Method(mod.GetType("NOAcesHigh.Roles"), "CannotHunt");
+        Func<string, bool> hunts = key => { var made = New<AircraftDefinition>(); made.jsonKey = key; return !(bool)cannotHunt.Invoke(null, new object[] { made }); };
+        Expect("motherships hunt, other transports don't", hunts("C31F_Transport") && hunts("jp_bg280_bomber") && !hunts("C130_Courier"));
+
+        Type bay = mothership.GetType("MercatorStealthPods.Deck+Bay"), encounters = mod.GetType("NOAcesHigh.Encounters");
+        var harmony = new Harmony("check.motherships");
+        Func<string, HarmonyMethod> own = name => new HarmonyMethod(typeof(Check), name);
+        harmony.Patch(AccessTools.Method(motherships, "Bays"), own("BaysOf"));
+        harmony.Patch(AccessTools.Method(motherships, "Held"), own("HeldOf"));
+        harmony.Patch(AccessTools.Method(motherships, "Out"), own("OutOf"));
+        harmony.Patch(AccessTools.Method(motherships, "Ground"), own("NoGround"));
+        harmony.Patch(AccessTools.PropertyGetter(bay, "Loaded"), own("IsLoaded"));
+        harmony.Patch(AccessTools.PropertyGetter(bay, "Kind"), own("KindOf"));
+        harmony.Patch(AccessTools.Method(mod.GetType("NOAcesHigh.Chatter"), "Say"), own("Said"));
+        harmony.Patch(AccessTools.Method(typeof(Aircraft), "GetFuelLevel"), own("FuelOf"));
+        harmony.Patch(AccessTools.Method(encounters, "TargetOf"), own("Hunted"));
+        harmony.Patch(AccessTools.Method(encounters, "TryGetMapHalfExtents"), own("Half"));
+        harmony.Patch(AccessTools.Method(motherships.Assembly.GetType("AceTiers.Battlefield"), "At"), own("Place"));
+        harmony.Patch(AccessTools.PropertyGetter(typeof(Time), "time"), own("Now"));
+        halfMap = new Vector2(41000f, 41000f);
+        fuel = 0.8f;
+
+        Flight(out List<Aircraft> ships, 0, 0, 0, 0);
+        Aircraft player = New<Aircraft>();
+        flying = new List<Aircraft> { player };
+        int[] aboard = { 8, 8, 6, 6 };
+        for (int i = 0; i < 4; i++)
+        {
+            bays[ships[i]] = Enumerable.Range(0, aboard[i]).Select(_ => New2(bay)).ToList();
+            sent[ships[i]] = new List<Aircraft>();
+            places[ships[i]] = new Vector2(30f, i * 0.2f);
+        }
+        MethodInfo command = AccessTools.Method(motherships, "Command");
+        FieldInfo duty = AccessTools.Field(bay, "Duty");
+        object[] orders = null;
+        // What the mod then launches: one from each ship every three seconds.
+        Action look = () =>
+        {
+            foreach (Aircraft ship in ships.Where(ship => !ship.disabled))
+            {
+                orders = new object[] { ship, false, new GlobalPosition(0f, 0f, 0f), false, 0f, true };
+                command.Invoke(null, orders);
+                Expect("a mothership doesn't go home by itself", (bool)orders[1]);
+                if (bays[ship].Any(one => duty.GetValue(one) != null))
+                {
+                    var drone = New<Aircraft>();
+                    drone.weaponStations = ships.Select(_ => { var gun = New<WeaponStation>(); gun.WeaponInfo = Mount("MMR-S3", 1, 0.3f).info; gun.Ammo = 2; return gun; }).ToList();
+                    sent[ship].Add(drone);
+                }
+            }
+            clock += 3f;
+        };
+        places[player] = new Vector2(-38f, 0f);
+        look();
+        Expect("no launch from too far away", sent.Values.All(drones => drones.Count == 0) && radio.Count == 0);
+        places[player] = new Vector2(-20f, 0f);
+        for (int i = 0; i < 20; i++) look();
+        Expect("they circle in the map, short of the target", orders[2] is GlobalPosition station && station.x > 5000f && station.x <= 30000f && (bool)orders[3]);
+        Expect("24 drones are out, six from each", sent.Values.All(drones => drones.Count == 6));
+        Expect("the squadron calls the launch once", radio.SequenceEqual(new[] { "salvo" }));
+        int swarm = ships.Sum(ship => sent[ship].Count(drone => ReferenceEquals(prey.DynamicInvoke(ship, drone), player)));
+        Expect("eight of them go for the target together", swarm == 8);
+        ships[3].disabled = true;
+        for (int i = 0; i < 10; i++) look();
+        Expect("the others launch what they have left", sent[ships[0]].Count == 8 && sent[ships[1]].Count == 8);
+
+        MethodInfo fightOn = AccessTools.Method(motherships.Assembly.GetType("AceTiers.Plugin"), "FightOn");
+        Expect("without missiles of its own a mothership stays", !(bool)fightOn.Invoke(null, new object[] { ships[0], "winchester" }));
+        fuel = 0.1f;
+        command.Invoke(null, new object[] { ships[0], false, new GlobalPosition(0f, 0f, 0f), false, 0f, true });
+        Expect("it leaves when fuel is low", radio.Contains("bingo"));
+        Expect("and its drones no longer get targets", prey.DynamicInvoke(ships[0], sent[ships[0]][0]) == null);
+        Expect("no trouble with motherships", !lines.Any(line => line.Contains("may not fight as they should")));
+        AccessTools.Method(motherships, "Reset").Invoke(null, null);
+        harmony.UnpatchSelf();
     }
 
     static object New2(Type type) { return FormatterServices.GetUninitializedObject(type); }

@@ -23,7 +23,7 @@ The request around a line of `prompts.txt` (512 x 512, 4 steps):
 > no hatching, no small details. The whole subject is visible, large and centred. No text, no letters, no border, no frame.
 
 Some drawings were finished by hand before sewing: the Lamplighters' lantern, North Star's star, Winter Watch's northern lights,
-Switchboard's cables and Mister X's sabres. So a new drawing from the same line needs that work again.
+Switchboard's cables, Mister X's sabres and the Rookery's nest. So a new drawing from the same line needs that work again.
 
 `lettering.py` lists the fonts, and `"font"` in `patches.json` picks one that suits the squadron. The members of one squadron share it.
 

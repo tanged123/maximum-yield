@@ -28,7 +28,7 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | F-4E Phantom II | Its radar reaches 40 km, not 135, and the changes that its mod makes to other aircraft's guns and bomb racks are undone (see [F-4E](#f-4e)) |
 | J-16 and Su-30VXN | The J-16's radar reaches 50 km, not 120, like the F-15EX's and Su-35S's, and its mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G it really pulls, not 12 (`Flankers.cs`) |
 | J-16 pylons | Can be armed again. The Centurion's mod blocks every station that offers its jamming pods, and the J-16's mod put those on all five pylons. The rule now only holds for the station made for the pods (`OtherMods.cs`) |
-| Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN, Varun | Their engines fade out near 1450 km/h at sea level and 1800 to 2300 high up. By their mods' numbers they flew 1650 to 2900 just above the sea (see [Top speed](#top-speed)) |
+| Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN, Varun, FS-42 | Their engines fade out near 1450 km/h at sea level and 1800 to 2300 high up. By their mods' numbers they flew 1650 to 2900 just above the sea (see [Top speed](#top-speed)) |
 | Overspeed warning | Modded aircraft are warned 10% above their own top speed, or above the speed at which their engines lose thrust if that is higher, because some mods list the wrong top speed. The FR-88 and the Mk.1 have their real one in their record. They had the gauge, and so the limit, of the aircraft they were made from |
 | Mirage 4000 armour | On average 20 against piercing and 60 against blast hits, not 45 and 90, which was more than the A-10E has. Its hit points stay (`PlaneArmour.cs`) |
 | F-35A | Its outside weapons count against its stealth without the mod's cap, and its inside ones stay behind the closed doors |
@@ -411,9 +411,10 @@ high up (`top_speed`).
 | J-16 Strike Flanker | 1870 | 1430 | 2310 |
 | Su-30VXN Gandiva | 1790 | 1420 | 2100 |
 | HF-30 Varun | 1660 | 1420 | 1790 |
+| FS-42 Opala | 2050 | 1460 | 2220 |
 
 The same sum gives the game's own FS-12 1447 km/h and FS-20 1505 near the sea, where the hangar shows 1445 and 1495. The limits of the
-last three start a little higher, because they meet more drag.
+last four start a little higher, because they meet more drag. The Opala's wings are only estimated.
 
 These are km/h, worked out from the numbers in the mods and the game's own formulas, not measured. `Top Speed` / `Engines Fade Out` turns it off.
 

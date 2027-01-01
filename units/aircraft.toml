@@ -1872,6 +1872,37 @@ carries = [
 borrowed_skins = true  # it carried the AB-4's Workshop tag
 why = "Its mod asked 900M for it and made it nearly invisible to radar. It carries as much as the B-1B but is slower and shows up from far away."
 
+[JP_FS42]
+name = "FS-42 Opala"
+group = "Fighters"
+mod = "fs42"
+ai = "rare"
+ai_jobs = ["fighter"]
+callsign = "Hornet"  # the Ifrits', whose engines, radar and cockpit it has
+nation = "Primeva"
+nation_guessed = true  # no text names a side. Its systems are the KR-67's, and Boscali has the FR-80
+tier = "Elite"
+weapons_of = ["Russia"]
+loadouts = ["Stealth: AAM-62 | AAM-42", "Air to air: AAM-36 Scimitar | SRKIM-12", "Long range: @Long", "Strike", "Anti-ship"]
+own_weapons.Short = "AAM-42"
+own_weapons.Medium = "AAM-42"
+own_weapons.Long = "AAM-62"
+top_speed = 2200
+engine_limit = { sea = 1540, high = 2500 }
+why = "Its engines fade out near 1450 km/h low down and 2200 high up. Before, they pushed it to about 2050 just above the sea."
+note = "A sixth-generation fighter without a tail, Primeva's answer to the Huntsman. Four inner bays keep it hard to see, and it pulls 12 g: if you black out, it flies itself until you wake up. Its own missiles reach 22 km (AAM-42), 170 km (AAM-62) and stop incoming missiles from any side (SRKIM-12)."
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+in_missions = false  # until it has flown in the game once
+ace_tier = 3
+takeoff_music = "KR-67 Ifrit"
+no_own_music = true
+from_ships = false
+tail_hook = false
+span = 15.6
+length = 19.4
+takeoff = 1200
+hangars = ["Revetment", "Medium", "Large"]
+
 [NukeOps_Huntsmen]
 name = "FR-80 Huntsman"
 group = "Fighters"

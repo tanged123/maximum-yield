@@ -330,6 +330,7 @@ namespace ModpackBalance
             new AircraftRule("FastBomber1", "Alkyon AB-4", Tier.Bomber, "Any"),
             new AircraftRule("B1B_Lancer", "B-1B Lancer", Tier.Bomber, "US, NATO"),
             new AircraftRule("B52J", "B-52J Stratofortress", Tier.Bomber, "US, NATO"),
+            new AircraftRule("JP_FS42", "FS-42 Opala", Tier.Elite, "Russia"),
             new AircraftRule("NukeOps_Huntsmen", "FR-80 Huntsman", Tier.Bomber, "US, NATO"),
             new AircraftRule("baanish_centurion", "MRB-100 Centurion", Tier.Bomber, "US, NATO"),
             new AircraftRule("baanish_praetor", "SB-150 Praetor", Tier.Ace, "Any"),
@@ -483,6 +484,7 @@ namespace ModpackBalance
             ["FastBomber1"] = "Primeva",
             ["B1B_Lancer"] = "US",
             ["B52J"] = "US",
+            ["JP_FS42"] = "Primeva",
             ["NukeOps_Huntsmen"] = "Boscali",
             ["baanish_centurion"] = "Boscali",
             ["baanish_praetor"] = "Boscali",
@@ -609,6 +611,7 @@ namespace ModpackBalance
             ["FastBomber1"] = "Bombers",
             ["B1B_Lancer"] = "Bombers",
             ["B52J"] = "Bombers",
+            ["JP_FS42"] = "Fighters",
             ["NukeOps_Huntsmen"] = "Fighters",
             ["baanish_centurion"] = "Superheavies",
             ["baanish_praetor"] = "Superheavies",
@@ -824,6 +827,7 @@ namespace ModpackBalance
             ["FastBomber1"] = "Stealth: @Cruise; Cruise missiles; Bombing; Anti-ship; SEAD",
             ["B1B_Lancer"] = "Cruise missiles: AGM-158 JASSM; Bombing; Strike: GBU-64 JDAM-ER/@Glide; Anti-ship",
             ["B52J"] = "Bombing: Mk 82 | Mk 84; Cruise missiles: AGM-158B JASSM-ER; Anti-ship: AGM-158C LRASM; Strike: GBU-31 JDAM | GBU-38 JDAM",
+            ["JP_FS42"] = "Stealth: AAM-62 | AAM-42; Air to air: AAM-36 Scimitar | SRKIM-12; Long range: @Long; Strike; Anti-ship",
             ["NukeOps_Huntsmen"] = "Stealth: @Glide; Strike; Anti-ship; Long range; Air to air; Cruise missiles: AGM-XH Helios",
             ["baanish_centurion"] = "Bombing; Strike; Cruise missiles; Anti-ship; AWACS",
             ["baanish_praetor"] = "Bombing; Strike; Anti-ship; Drones",
@@ -918,6 +922,7 @@ namespace ModpackBalance
             ["JP_FQ20_AN"] = "Medium: AAM-98i CinderSpear",
             ["Aryx_Interceptor1"] = "Long: AAM-45 Sabre",
             ["A55BEvictor_Local"] = "Guided: AGR-50 Heart Piercer",
+            ["JP_FS42"] = "Short: AAM-42; Medium: AAM-42; Long: AAM-62",
             ["NukeOps_Huntsmen"] = "Short: AIM-Y Archangel; Medium: AIM-X Stratos/AIM-Y Archangel; Long: AIM-X Stratos; Glide: AGM-X Maul/AGM-X Maul-250; Guided: AGM-X Maul-250/AGM-X Maul; Antiship: AShM-X Sea Wraith",
             ["CFA44_Nosferatu"] = "Short: AAM-I; Medium: ADMM Pod/AAM-I; Long: Darkfire; Antiship: Starfire; Guided: UAV-45 Malgebolg; Glide: UAV-45 Malgebolg",
             ["X02S_StrikeWyvern"] = "Short: AAM-I; Medium: AAM-I; Long: Darkfire; Antiship: Starfire; Guided: UAV-45 Malgebolg; Glide: UAV-45 Malgebolg",
@@ -1059,6 +1064,7 @@ namespace ModpackBalance
             ["Su47_Berkut"] = 2200f,
             ["solar_su30"] = 2100f,
             ["J16_StrikeFlanker"] = 2300f,
+            ["JP_FS42"] = 2200f,
         };
 
         /// <summary>The speeds in km/h near which an aircraft's engines fade out, at sea level and from 11 km up. See <see cref="global::ModpackBalance.SpeedLimits"/>.</summary>
@@ -1070,6 +1076,7 @@ namespace ModpackBalance
             ["Su47_Berkut"] = new UnityEngine.Vector2(1480f, 2200f),
             ["solar_su30"] = new UnityEngine.Vector2(1540f, 2300f),
             ["J16_StrikeFlanker"] = new UnityEngine.Vector2(1540f, 2500f),
+            ["JP_FS42"] = new UnityEngine.Vector2(1540f, 2500f),
         };
 
         /// <summary>The average armour of an aircraft's parts against piercing and blast hits, where its mod gave it far more. See <see cref="global::ModpackBalance.PlaneArmour"/>.</summary>

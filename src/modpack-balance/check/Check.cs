@@ -1695,7 +1695,7 @@ static class Check
         {
             ("Su47_Berkut", 346900f, 217400f, 0.61f), ("JAS39E_Gripen", 120500f, 36100f, 0.285f), ("Mirage4000", 191500f, 60500f, 0.73f),
             ("J16_StrikeFlanker", 369800f, 235300f, 2.37f), ("solar_su30", 249800f, 109400f, 1.75f),
-            ("baanish_varun", 150100f, 87400f, 1.22f)
+            ("baanish_varun", 150100f, 87400f, 1.22f), ("JP_FS42", 360000f, 128000f, 1.8f)
         };
         Same("Jets with an engine limit", string.Join(" ", UnitTables.EngineLimit.Keys.OrderBy(key => key)), string.Join(" ", jets.Select(jet => jet.Item1).OrderBy(key => key)));
         foreach (var jet in jets)

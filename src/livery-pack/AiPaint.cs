@@ -11,11 +11,14 @@ internal enum Land { Woodland, Desert, Islands, Sea, Highlands, Snow }
 /// <summary>What a livery is made for.</summary>
 internal enum Theme
 {
-    /// <summary>Nothing in its name says. Usually a mod's own standard paint.</summary>
+    /// <summary>For one of the game's sides or a mod's standard paint, but its name doesn't say for which land.</summary>
     Plain,
     Woodland, Desert, Sea, Snow, Grey, Night,
 
-    /// <summary>Airshow, airline, rescue and joke paints.</summary>
+    /// <summary>Nothing in its name says what it is. Often an ace's or a display team's.</summary>
+    Unknown,
+
+    /// <summary>Airshow, ace, airline, rescue and joke paints.</summary>
     Show,
 }
 
@@ -25,13 +28,19 @@ internal static class AiPaint
     /// <summary>The first rule that fits counts, so "Navy Grey" is for the sea and "Black Desert Camo" for the desert.</summary>
     private static readonly (Theme Theme, Regex Name)[] Rules =
     {
-        Rule(Theme.Show, "pride|pink|rescue|patrol|royal|link service|demonstrator|prototype|victory|half new|unpainted|demon|red reaper|yellow flight|red edge|factory teal|antiflash|parade|airline|archer"),
-        Rule(Theme.Desert, "desert|sand|arid|steppe|estepe|tan|mesa|sage"),
+// Airshow teams, airlines, rescue, jokes and test aircraft.
+        Rule(Theme.Show, "thunderbirds|blue angels|demo team|display team|patrouille|pride|pink|rescue|patrol|royal|link service|demonstrator|prototype|test|victory|half new|unpainted|factory teal|antiflash|anti-flash|parade|airline|passenger|c-31un"),
+        // Ace paint: one pilot's or squadron's, and bright colours on a tail, a wing or an edge. "Charcoal Trim" is two greys.
+        Rule(Theme.Show, @"archer|demon|red reaper|yellow|squadron|emblem|chevron|tail|(?<!charcoal )trim|red edge|gold|gold-tip|solar|amber|crimson|cobalt|ember|azur|azure|emerald|flame|tropical|metallic|glowing|tiger(?! stripe)|blue shark"),
+        // These sound military, but the paint is salmon pink, bright blue or bright green.
+        Rule(Theme.Show, "desert mirage|desert foxhound|aegean sea blue|arctic sea blue|baltic maritime blue|taiga forest|swedish forest green"),
+        Rule(Theme.Desert, "desert|dust|oblako|sand|arid|steppe|estepe|tan|mesa|sage"),
         Rule(Theme.Snow, "arctic|alpine|snow|winter|glacier"),
-        Rule(Theme.Woodland, "woodland|forest|temperate|jungle|green|drab|olive|euro|southeast asia|low-level|tiger stripe"),
+        Rule(Theme.Woodland, "woodland|forest|temperate|jungle|green|drab|olive|euro|southeast asia|sea camo|lizard|m90|low-level|tiger stripe"),
         Rule(Theme.Night, "night|midnight|black|charcoal|graphite|dark|shadow|nocturne"),
         Rule(Theme.Sea, "navy|naval|marines?|maritime|coastal|ocean|sea|sky|blue|palan|bdfn|bmdf"),
         Rule(Theme.Grey, "gr[ae]y|steel|ash|urban|air superiority|low-?vis|have glass|serdyukov"),
+        Rule(Theme.Plain, "BDFN?|Boscali|PALA|Primevan?|standard|service|transport|tanker|carrier|gunship|awacs"),
     };
 
     private static readonly Regex Boscali = new Regex(@"\b(BDFN?|BMDF|Boscali)\b"), Primeva = new Regex(@"\b(PALAN?|PALAAF|Primevan?)\b");
@@ -51,14 +60,14 @@ internal static class AiPaint
 
     private static Dictionary<Theme, int> Weigh(int woodland = 0, int desert = 0, int sea = 0, int snow = 0, int grey = 0) => new Dictionary<Theme, int>
     {
-        [Theme.Woodland] = woodland, [Theme.Desert] = desert, [Theme.Sea] = sea, [Theme.Snow] = snow, [Theme.Grey] = grey, [Theme.Night] = 1, [Theme.Plain] = 1, [Theme.Show] = 0,
+        [Theme.Woodland] = woodland, [Theme.Desert] = desert, [Theme.Sea] = sea, [Theme.Snow] = snow, [Theme.Grey] = grey, [Theme.Night] = 1, [Theme.Plain] = 1, [Theme.Unknown] = 0, [Theme.Show] = 0,
     };
 
     internal static Theme ThemeOf(string name)
     {
         foreach ((Theme theme, Regex words) in Rules)
             if (words.IsMatch(name)) return theme;
-        return Theme.Plain;
+        return Theme.Unknown;
     }
 
     /// <summary>Folders of our own liveries that have Boscali's name painted on, though their title doesn't say so.</summary>
@@ -70,14 +79,15 @@ internal static class AiPaint
         (side == "Primeva" && (Boscali.IsMatch(title) || (folder != null && BoscaliFolders.Contains(folder)))) || (side == "Boscali" && Primeva.IsMatch(title));
 
     /// <summary>
-    /// Picks one of an aircraft's liveries. Without any that suits the land, a military one for elsewhere is still better than a
-    /// show paint.
+    /// Picks one of an aircraft's liveries. Without any that suits the land, a military one for elsewhere comes next, and then one
+    /// whose name says nothing. Never a show paint.
     /// </summary>
     /// <param name="roll">A random number from 0 up to 1.</param>
     /// <returns>Its place in the list, or -1 if there are only show paints.</returns>
     internal static int Pick(IReadOnlyList<Theme> themes, Land land, double roll)
     {
         int[] weights = themes.Select(theme => Weights[land][theme]).ToArray();
+        if (weights.Sum() == 0) weights = themes.Select(theme => theme == Theme.Show || theme == Theme.Unknown ? 0 : 1).ToArray();
         if (weights.Sum() == 0) weights = themes.Select(theme => theme == Theme.Show ? 0 : 1).ToArray();
         double left = roll * weights.Sum();
         for (int i = 0; i < weights.Length; i++)

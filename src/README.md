@@ -36,7 +36,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `stonehenge-duel` | Makes Gunmageddon's Stonehenge slow, announced and blind to low flyers in missions that ask for it ([details](stonehenge-duel/README.md)) |
 | `radio-director` | Speaks the stories of missions on the radio, with characters who react to the battle; the recordings are not included ([details](radio-director/README.md)) |
 | `star-front-carriers` | Lets eight superplanes carry the missile that reaches StarFront's satellites ([details](star-front-carriers/README.md)) |
-| `canopy-water` | Draws the water on the canopy with Better Weather while Dawn Visual Pack makes all other weather ([details](canopy-water/README.md)) |
+| `canopy-water` | Draws the water on canopies and aircraft with Better Weather while Dawn Visual Pack makes all other weather, and wets runways and roads ([details](canopy-water/README.md)) |
 | `mission-weather` | Keeps the weather and time of day that the mission or the Customize Mission page sets ([details](mission-weather/README.md)) |
 | `mission-wingmen` | Keeps the wingmen of the modpack's missions with the player, instead of flying home after the first fight ([details](mission-wingmen/README.md)) |
 | `mission-pictures` | Shows a briefing map for every mission in the mission lists, and keeps the missions of single mods off them ([details](mission-pictures/README.md)) |

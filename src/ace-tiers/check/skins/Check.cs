@@ -129,6 +129,19 @@ internal static class Check
         AccessTools.Field(Copy, "Wake").SetValue(null, Call(ours.GetType("AceTiers.VisibleSkin", true), "FarJets", null, new object[] { null }));
     }
 
+    /// <summary>A far jet shows a simpler shape with another name, and the emblems must still find their part.</summary>
+    private static void FarShapes()
+    {
+        var jet = new Jet("far XF-72");
+        MeshRenderer fin = jet.Part("fin", 10f, Game("skin", Paint("body")));
+        fin.GetComponent<MeshFilter>().sharedMesh.name = "fin 2";
+        Func<string, MeshRenderer[], object> now = (wanted, surfaces) => Call(ours.GetType("AceTiers.VisibleSkin", true), "ShapeNow", null, surfaces, "", wanted, Matrix4x4.identity);
+        Expect("an emblem finds its part on a far jet", (string)now("fin 0", new[] { fin }) == "fin 2");
+        Expect("a shape that is there keeps its name", (string)now("fin 2", new[] { fin }) == "fin 2");
+        Expect("a copy of a shape counts as the shape", (string)now("fin 2 Instance", new[] { fin }) == "fin 2 Instance");
+        Expect("a part that is gone changes nothing", (string)now("fin 0", new MeshRenderer[0]) == "fin 0");
+    }
+
     private static int Main()
     {
         log.LogEvent += (_, line) => lines.Add(line.Data.ToString());
@@ -137,6 +150,7 @@ internal static class Check
             AccessTools.Field(Copy, "GameSkin").SetValue(null, (Func<Material>)(() => Game("any", Paint("any"))));
             Kinds();
             FarAway();
+            FarShapes();
             OverTheMods();
             TwoSheets();
             OwnMaterials();

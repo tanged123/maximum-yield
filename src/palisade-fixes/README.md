@@ -19,9 +19,12 @@ an enemy.
 | --- | --- | --- |
 | 2 strike launchers, 8 rounds each | The engine housings | Salvos of four AShM-300 at a ship within 150 km, or of two AGM-99 at a target on land within 80 km, every 50 seconds |
 | 3 air defence launchers, 16 rounds each | The wing roots and the stern | AAM-36 Scimitar up to 60 km, AAM-29 Scythe within 18 km, at most two at one aircraft |
-| 4 lasers, the C-75's | Under the bow and the stern | The game's own turrets |
+| 6 lasers, the C-75's | Two under the bow, two under the stern, two on the back | Each burns one target at a time, missiles at the ship first. They don't need the ship's capacitor. |
 | 2 jamming pods | The wing roots | At the two nearest aircraft or radars within 45 km |
 | Radar, 2 ECM pods, flares | | The mod's own |
+
+With several turrets of one kind on an aircraft, the game turns each to its own target but never tells the lasers, so their beams go straight
+ahead and miss. `PointDefence.cs` gives each laser the target of its own turret, and keeps it dark while the hull is in the way.
 
 An air defence launcher gets a round back every minute, a strike launcher every two minutes, so a long attack wears the ship down.
 
@@ -32,7 +35,7 @@ An air defence launcher gets a round back every minute, a strike launcher every 
 | An engine | Less thrust. Five of eight, and it goes down. |
 | A hangar | No more drones from there |
 | An engine housing or wing root at zero | Its launcher and jammer are silent |
-| Bow or stern at zero | Its two lasers, and the stern's launcher, are silent. Without its bow the ship is lost. |
+| Bow or stern at zero | Its three lasers, and the stern's launcher, are silent. Without its bow the ship is lost. |
 | The radar | Missiles only within 18 km |
 | A wing or engine housing that comes off, or the keel | It goes down |
 
@@ -60,10 +63,11 @@ says so.
 | Line | Meaning |
 | --- | --- |
 | `On: ...` / `Off: ...` | A part works, or doesn't fit this version of the mod |
-| `AC-91 Palisade is a flying ship now: 9 stations, ...` | Weapons, armour and crew are aboard |
+| `AC-91 Palisade is a flying ship now: 11 stations, ...` | Weapons, armour and crew are aboard |
 | `AC-91 Port bow laser: ... sits at ... m, the hull is at ... m.` | Each laser and pod is set against the hull, by the size of its own shape |
+| `AC-91 lasers, 6 of the C-75's: ...` | What the game's laser can do |
 | `The AC-91 goes without ...` | One step of the refit failed, the others are done. This shows at the main menu, before any fight. |
-| `AC-91 Palisade at ... s: ... drones out, ... fired ...` | How a fight goes, every half minute |
+| `AC-91 Palisade at ... s: ... drones out, ... fired ...; lasers burned for ... s, ... missiles shot down` | How a fight goes, every half minute |
 | `AC-91 Palisade: Engine S.02 is destroyed.` | A part is out of action |
 | `AC-91 Palisade is lost at ... s: ...` | Why it goes down |
 | `AC-91 Palisade hits the ground at ... km/h, ... s into the mission, and breaks up.` | The crash |

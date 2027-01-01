@@ -589,6 +589,7 @@ span = 17.5
 length = 16.3
 takeoff = 450
 hangars = ["Revetment", "Medium"]
+chaff = 120
 
 [Su25_Frogfoot]
 name = "Su-25 Frogfoot"
@@ -609,6 +610,7 @@ from_ships = false
 span = 14.5
 takeoff = 500
 hangars = ["Revetment", "Shelter", "Medium"]
+chaff = 90
 
 [BS_FS9BLawin]
 name = "FS-9B Lawin"
@@ -723,6 +725,7 @@ carries = ["R-60M", "R-73", "PL-2", "Kh-25ML", "KAB-500Kr"]
 # Like the F-4E: a Scimitar outranges everything else at this price.
 never_carries = ["AAM-36 Scimitar", "AGM-99"]
 why = "An old, light fighter that costs less than any other jet fighter, so the Russian side has something cheap to start with."
+chaff = 60
 
 [F4E_Phantom]
 name = "F-4E Phantom II"
@@ -766,6 +769,7 @@ no_nuclear = true  # Its mod offers three kinds, two of them strategic, on a 22M
 ignore_author_loadouts = true
 own_weapons.Bomb = "BLU-27/B Napalm"
 why = "As old as the MiG-21, but it carries far more, so it costs a little more at the same rank. Its mod asked rank 3 and 68M and gave it a radar with nearly three times the Ifrit's range."
+chaff = 60
 
 [mig29_Fulcrum]
 name = "MiG-29 Fulcrum"
@@ -946,6 +950,7 @@ span = 11.93
 length = 19.64
 takeoff = 1200
 hangars = ["Medium", "Large", "BunkerSmall", "BunkerMedium"]
+chaff = 90
 
 [Su47_Berkut]
 name = "Su-47 Berkut"
@@ -1106,6 +1111,7 @@ tail_hook = true
 span = 14.7
 takeoff = 1200
 hangars = ["Medium", "BunkerMedium"]
+chaff = 90
 
 [solar_su30]
 name = "Su-30VXN Gandiva"
@@ -1874,6 +1880,7 @@ carries = [
 ]
 borrowed_skins = true  # it carried the AB-4's Workshop tag
 why = "Its mod asked 900M for it and made it nearly invisible to radar. It carries as much as the B-1B but is slower and shows up from far away."
+chaff = 180
 
 [JP_FS42]
 name = "FS-42 Opala"

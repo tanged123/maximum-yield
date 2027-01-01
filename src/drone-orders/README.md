@@ -90,9 +90,10 @@ aircraft that its settings hide, as the pack does with the FQ-20A, so that rule 
 ### Paint
 
 A drone wears the standard paint of its leader's side, Boscali (BDF) or Primeva (PALA): wingmen, aces' drones and those from a
-carrier's racks (`Paint.cs`). The leader's own livery decides, by its faction or the side named in its title. If it belongs to neither,
-the side that the leader fights for does. The C-75 Mothership mod paints the C-75's own drones like the C-75. The log says which
-livery each drone got and why.
+carrier's racks (`Paint.cs`). The leader's own livery decides, by its faction or the side named in its title. If it belongs to
+neither, the side that the leader fights for does. The C-75 Mothership mod paints the C-75's own drones like the C-75. A drone
+without a livery of that side takes one from the livery files, by the side in its title: the game's Q-4D has only a black one.
+Without such a file it stays as it is. The log says which livery each drone got and why.
 
 ### Aces
 

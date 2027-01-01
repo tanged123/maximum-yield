@@ -34,13 +34,35 @@ internal static class Paint
         side = side ?? hq?.faction?.factionName;
         List<AircraftParameters.Livery> all = drone.aircraftParameters.liveries;
         int choice = Choose(all.Select(livery => livery.name).ToArray(), all.Select(livery => livery.faction?.factionName).ToArray(), side);
-        if (choice < 0)
+        string name = choice < 0 ? null : all[choice].name;
+        LiveryKey key = new LiveryKey(Math.Max(choice, 0));
+        if (choice < 0 && side != null && !FromFiles(drone, side, ref key, ref name))
         {
-            Plugin.Log?.LogWarning($"{drone.unitName} has no paint for {side ?? "no side"}.");
-            return new LiveryKey(0);
+            Plugin.Log?.LogInfo($"{drone.unitName} keeps its own paint, it has none for {side}.");
+            return key;
         }
-        Plugin.Log?.LogInfo($"{drone.unitName} wears \"{all[choice].name}\" for {side}: {leader.definition.unitName} wears \"{worn}\", decided by {from}.");
-        return new LiveryKey(choice);
+        if (side == null) return key;
+        Plugin.Log?.LogInfo($"{drone.unitName} wears \"{name}\" for {side}: {leader.definition.unitName} wears \"{worn}\", decided by {from}.");
+        return key;
+    }
+
+    /// <summary>
+    /// A livery file of the side, for a drone with none of its own: the game's Q-4D has only a black one, which is nobody's.
+    /// The game's own list of liveries is asked for first, because that is what reads the files.
+    /// </summary>
+    private static bool FromFiles(AircraftDefinition drone, string side, ref LiveryKey key, ref string name)
+    {
+        var offered = new List<(LiveryKey Key, string Label)>();
+        LoadoutSelector.GetLiveryOptions(offered, drone, side, true);
+        List<LiveryMetaData> files = ModLoadCache.SkinMetaData.Where(file => file.CheckAircraft(drone)).ToList();
+        int choice = Choose(files.Select(file => file.DisplayName).ToArray(), files.Select(file => file.Faction).ToArray(), side);
+        if (choice < 0) return false;
+        LiveryKey subscribed = new LiveryKey(files[choice], true), own = new LiveryKey(files[choice], false);
+        int found = offered.FindIndex(option => option.Key.Equals(subscribed) || option.Key.Equals(own));
+        if (found < 0) return false;
+        name = files[choice].DisplayName;
+        key = offered[found].Key;
+        return true;
     }
 
     /// <summary>The first livery of the side, which is its standard paint, so that two drones of one leader match. -1 if it has none.</summary>

@@ -50,6 +50,8 @@ internal static class Check
         That(Paint.Choose(names, sides, "Boscali") == 0 && Paint.Choose(names, sides, "Primeva") == 2, "a drone wears its side's standard paint");
         That(Paint.Choose(names, sides, null) < 0, "no side, no choice");
         That(Paint.Choose(names, new string[4], "Primeva") == 2, "a title can say whose paint it is");
+        string[] files = { "MQ-99", "PALA Distortion (Radium)", "BDF Temperate Geometric (Faith)" };
+        That(Paint.Choose(new[] { "Matte Black" }, new string[1], "Boscali") < 0 && Paint.Choose(files, new string[3], "Boscali") == 2 && Paint.Choose(files, new string[3], "Primeva") == 1, "a Q-4D finds its side's paint among the livery files");
         That(Paint.SideOf("Night", "Primeva") == "Primeva" && Paint.SideOf("BDFN Strike", null) == "Boscali" && Paint.SideOf("PALAN Blue", "") == "Primeva", "whose livery the leader wears");
         That(Paint.SideOf("Archer", null) == null && Paint.SideOf("BDF vs PALA", null) == null && Paint.SideOf(null, null) == null, "a squadron's own livery leaves it to the side it fights for");
     }

@@ -27,7 +27,7 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | Ground unit price | 27 guns and buildings of Gunmageddon, which shipped with placeholders, and 12 vehicles of Jp.T's pack, which shipped with the price of the vehicle they are built on (as cargo too), and 7 launchers of the Cold War SAM Pack, now priced by range |
 | F-4E Phantom II | Its radar reaches 40 km, not 135, and the changes that its mod makes to other aircraft's guns and bomb racks are undone (see [F-4E](#f-4e)) |
 | J-16 and Su-30VXN | The J-16's radar reaches 50 km, not 120, like the F-15EX's and Su-35S's, and its mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G it really pulls, not 12 (`Flankers.cs`) |
-| Su-47, JAS 39E, Mirage 4000 | Their engines fade out near 1450 km/h at sea level and 2100 to 2300 high up. By their mods' numbers they flew 2400 to 2900 just above the sea (see [Top speed](#top-speed)) |
+| Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN, Varun | Their engines fade out near 1450 km/h at sea level and 1800 to 2300 high up. By their mods' numbers they flew 1650 to 2900 just above the sea (see [Top speed](#top-speed)) |
 | Overspeed warning | Modded aircraft are warned 10% above their own top speed, or above the speed at which their engines lose thrust if that is higher, because some mods list the wrong top speed. The FR-88 and the Mk.1 have their real one in their record. They had the gauge, and so the limit, of the aircraft they were made from |
 | F-35A | Its outside weapons count against its stealth without the mod's cap, and its inside ones stay behind the closed doors |
 
@@ -401,6 +401,12 @@ high up (`top_speed`).
 | Su-47 Berkut | 2830 | 1470 | 2190 |
 | JAS 39E Gripen | 2550 | 1460 | 2100 |
 | Mirage 4000 | 2360 | 1430 | 2290 |
+| J-16 Strike Flanker | 1870 | 1430 | 2310 |
+| Su-30VXN Gandiva | 1790 | 1420 | 2100 |
+| HF-30 Varun | 1660 | 1420 | 1790 |
+
+The same sum gives the game's own FS-12 1447 km/h and FS-20 1505 near the sea, where the hangar shows 1445 and 1495. The limits of the
+last three start a little higher, because they meet more drag.
 
 These are km/h, worked out from the numbers in the mods and the game's own formulas, not measured. `Top Speed` / `Engines Fade Out` turns it off.
 

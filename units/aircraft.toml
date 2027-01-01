@@ -645,11 +645,12 @@ tier = "Workhorse"
 weapons_of = ["Russia"]
 loadouts = ["Anti-ship", "Strike", "Close support", "Air to air"]
 radar_size = { ours = 0.1, author = 0.08 }
-why = "It kept the radar signature of the Revoker it was built from. It isn't stealthy, so it gets that of the F-99 and JF-17."
+top_speed = 1800
+engine_limit = { sea = 1560, high = 1900 }
+why = "It kept the radar signature of the Revoker it was built from. It isn't stealthy, so it gets that of the F-99 and JF-17. Its engines also fade out near 1430 km/h low down and 1800 high up; before, it flew 1660 just above the sea."
 note = "A small naval strike jet with two engines that flies from the Hyperion. Quick and agile, but it carries little fuel and its radar only sees 26 km. A second targeting pod marks two targets at once, and a fuel tank fits on its back."
 ace_tier = 1
 in_missions = false  # until it has flown in the game
-fastest = 1910
 from_ships = true
 tail_hook = true
 span = 9.0
@@ -904,11 +905,12 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Stealth: AIM-120D", "Air to air: AIM-120D | AIM-9X", "Strike", "Anti-ship", "SEAD"]
 price = { ours = 130, author = 90 }
 rank = { ours = 4, author = 3 }
+top_speed = 1420
 carries = [
     "AIM-9X", "AIM-120C-5", "AIM-120D", "GBU-12 Paveway II", "GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM",
     "GBU-64 JDAM-ER", "AGM-84H SLAM-ER", "AGM-88G AARGM-ER", "AGM-154 JSOW", "AGM-158 JASSM",
 ]
-why = "The carrier's F-35 costs a little less than the F-35A, because it has no anti-missile laser and no drones, but it is as hard to see on radar. Its author had it at the price of a Rafale."
+why = "The carrier's F-35 costs a little less than the F-35A, because it has no anti-missile laser, but it is as hard to see on radar. Its author had it at the price of a Rafale. It reaches about 1400 km/h, not the 1960 that its mod lists."
 ace_tier = 2
 from_ships = true
 tail_hook = true
@@ -1122,7 +1124,9 @@ weapons_of = ["Russia"]
 loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship", "SEAD"]
 price = { ours = 120, author = 172 }
 rank = { ours = 4, author = 5 }
-why = "It cost as much as a stealth fighter and needed the rank above. It fights at the level of the Su-35S, and radars see it a little later, so it costs a little more."
+top_speed = 2100
+engine_limit = { sea = 1540, high = 2300 }
+why = "It cost as much as a stealth fighter and needed the rank above. It fights at the level of the Su-35S, and radars see it a little later, so it costs a little more. Its engines also fade out near 1450 km/h low down and 2100 high up; before, it flew 1790 just above the sea."
 ace_tier = 2
 in_missions = false  # until a player has flown it
 from_ships = false
@@ -1592,8 +1596,10 @@ weapons_of = ["China"]
 loadouts = ["Multirole: PL-15E | KD-88", "Air to air: PL-15E", "Long range: PL-16E | PL-15E", "Strike", "SEAD: YJ-91 | LD-10 | CM-102"]
 price = { ours = 115, author = 114 }
 rank = { ours = 4, author = 3 }
+top_speed = 2300
+engine_limit = { sea = 1540, high = 2500 }
 carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "LS-6 250", "LS-6 500", "GB500", "KD-88", "YJ-91", "LD-10", "CM-102"]
-why = "The Chinese counterpart of the F-15EX and the Su-35S, so it has their rank, price and radar range. Its author's radar reached 120 km, further than the J-20A's."
+why = "The Chinese counterpart of the F-15EX and the Su-35S, so it has their rank, price and radar range. Its author's radar reached 120 km, further than the J-20A's. Its engines also fade out near 1450 km/h low down and 2300 high up; before, it flew 1870 just above the sea."
 ace_tier = 2
 in_missions = false  # until a player has flown it
 from_ships = false  # its mod gives it a tail hook, but the real one only flies from land (the J-15 is the naval one)

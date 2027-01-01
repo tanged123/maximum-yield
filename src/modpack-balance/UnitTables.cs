@@ -1030,7 +1030,6 @@ namespace ModpackBalance
         /// <summary>The speed in km/h that an aircraft reaches, if that is more than the top speed its mod lists.</summary>
         internal static readonly Dictionary<string, float> Fastest = new Dictionary<string, float>
         {
-            ["baanish_varun"] = 1910f,
             ["MY_FR88_Peregrine"] = 3000f,
             ["PWMK1"] = 2900f,
         };
@@ -1038,17 +1037,24 @@ namespace ModpackBalance
         /// <summary>The speed in km/h that the hangar and the encyclopedia show, where the one its mod lists is wrong.</summary>
         internal static readonly Dictionary<string, float> TopSpeed = new Dictionary<string, float>
         {
+            ["baanish_varun"] = 1800f,
             ["JAS39E_Gripen"] = 2100f,
+            ["F35C_LightningII"] = 1420f,
             ["Mirage4000"] = 2300f,
             ["Su47_Berkut"] = 2200f,
+            ["solar_su30"] = 2100f,
+            ["J16_StrikeFlanker"] = 2300f,
         };
 
         /// <summary>The speeds in km/h near which an aircraft's engines fade out, at sea level and from 11 km up. See <see cref="global::ModpackBalance.SpeedLimits"/>.</summary>
         internal static readonly Dictionary<string, UnityEngine.Vector2> EngineLimit = new Dictionary<string, UnityEngine.Vector2>
         {
+            ["baanish_varun"] = new UnityEngine.Vector2(1560f, 1900f),
             ["JAS39E_Gripen"] = new UnityEngine.Vector2(1480f, 2200f),
             ["Mirage4000"] = new UnityEngine.Vector2(1480f, 2540f),
             ["Su47_Berkut"] = new UnityEngine.Vector2(1480f, 2200f),
+            ["solar_su30"] = new UnityEngine.Vector2(1540f, 2300f),
+            ["J16_StrikeFlanker"] = new UnityEngine.Vector2(1540f, 2500f),
         };
 
         /// <summary>Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. Their tag becomes their name.</summary>

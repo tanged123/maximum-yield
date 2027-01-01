@@ -717,7 +717,7 @@ internal static class Hooks
     private static void BeforeList(AircraftDefinition aircraft) => Coating.Tag(aircraft);
 
     /// <summary>
-    /// Nobody flies under the other side's name. The game goes by a livery's own side, which many mods and Workshop liveries leave
+    /// Nobody flies under the other side's name, unless the player picks it in the hangar (HangarChoice.cs). The game goes by a livery's own side, which many mods and Workshop liveries leave
     /// open. If nothing else is left, they stay.
     /// </summary>
     [HarmonyPatch(typeof(LoadoutSelector), nameof(LoadoutSelector.GetLiveryOptions)), HarmonyPostfix]

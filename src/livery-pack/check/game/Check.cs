@@ -175,6 +175,7 @@ internal static class Check
 
         CheckWholeSkin();
         CheckLists();
+        CheckSides();
         CheckFlanker();
         CheckUndertow();
         CheckListed();
@@ -250,6 +251,21 @@ internal static class Check
         Expect("the FS-42 loses its brush strokes only", Listed("JP_FS42", new[] { "BDF | Low-Vis Gray/1", "PALA | Night Black/2", "BDF | Black Opal/3", "BDF | Opal Digital/4" }, "MY_FS42_PALA") == "BDF | Low-Vis Gray, PALA | Night Black, BDF | Opal Digital, MY_FS42_PALA");
         Expect("so does each of the CI-39 family", new[] { "CI-39", "CI-41", "CI-42", "CI-43" }.All(key => Listed(key, new[] { "Olive Bands/1", "Olive Bands/1", "Red Net/2", "Red Net/2", "Fox/3" }) == "Olive Bands"));
         Expect("the FS-12 loses the tiger from the Skins folder only", Listed("Fighter1", new[] { "Grey/1" }, "TAL_Revoker_TigerMeet", "TAL_Other") == "Grey, TAL_Other");
+    }
+
+    /// <summary>The hangar lists both sides, and a new aircraft arrives in the player's.</summary>
+    private static void CheckSides()
+    {
+        Type choice = typeof(Plugin).Assembly.GetType("LiveryPack.HangarChoice", true);
+        var all = Enumerable.Range(0, 6).Select(i => ValueTuple.Create(i < 4 ? new LiveryKey(i) : File("MY_" + i), "")).ToList();
+        var mine = new[] { all[1], all[3], all[5] }.ToList();
+        var places = ((IEnumerable<int>)AccessTools.Method(choice, "Places").Invoke(null, new object[] { mine, all })).ToArray();
+        Expect("the player's own liveries are found in the list of both sides", places.SequenceEqual(new[] { 1, 3, 5 }));
+        MethodInfo defaults = AccessTools.Method(typeof(LoadoutSelector), "LoadDefaults"), first = AccessTools.Method(choice, "First");
+        var code = ((IEnumerable<CodeInstruction>)AccessTools.Method(choice, "OwnSideFirst").Invoke(null, new object[] { PatchProcessor.GetOriginalInstructions(defaults) })).ToList();
+        Expect("the game's first choice of livery goes through ours", code.Count(step => Equals(step.operand, first)) == 1);
+        MethodInfo fill = AccessTools.GetDeclaredMethods(typeof(LoadoutSelector)).Single(method => method.Name == "RefreshLiveryOptions" && method.IsStatic);
+        Expect("the hangar's list is filled as we expect", fill.GetParameters().Select(parameter => parameter.Name).SequenceEqual(new[] { "liveryDropdown", "liveryOptions", "aircraft", "aircraftFaction", "allowFactionLivery", "selectRandom" }));
     }
 
     private static string Listed(string key, string[] own, params string[] files)

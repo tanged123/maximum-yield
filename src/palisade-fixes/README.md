@@ -42,6 +42,12 @@ side's engines, and about a dozen into the middle break the keel.
 Shot down, it burns, loses a fin, a wing and its stern on the way, with one blast after another, and breaks into its sections where it hits.
 The mod itself lets it hit the ground in one piece. The wreck stays two minutes instead of 30 seconds, because the fall can take longer.
 
+## Look
+
+The mod's exhaust slats shine like chrome, and behind each engine lie eight dark plates of uneven length. Here the slats are dull and dark, the
+plates are gone, and a soft stain fades backwards on the hull. The stain (`Exhaust.paint`) is made from the mod's own paint, so it isn't in this
+repository. It belongs beside `PalisadeFixes.dll`. It needs the mod's `MaximumTextureSize` at 2048 or below, which the pack uses.
+
 ## Settings
 
 `BepInEx/config/tanged123.palisadefixes.cfg`: `Own Panels` brings back the mod's panel on the End key, its map box and its exercises.
@@ -57,6 +63,7 @@ says so.
 | `AC-91 Palisade: Engine S.02 is destroyed.` | A part is out of action |
 | `AC-91 Palisade is lost: ...` | Why it goes down |
 | `AC-91 Palisade hits the ground at ... km/h and breaks up.` | The crash |
+| `AC-91 Palisade: its exhausts are heat-stained.` | The stain is on the hull |
 
 ## Build and check
 

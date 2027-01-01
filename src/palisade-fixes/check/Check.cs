@@ -30,6 +30,7 @@ internal static class Check
         Hidden();
         Weapons();
         Drones();
+        Plates();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -47,7 +48,7 @@ internal static class Check
     private static void Parts()
     {
         AccessTools.Field(typeof(PalisadeFixes.Plugin), "Log").SetValue(null, new BepInEx.Logging.ManualLogSource("check"));
-        foreach (string part in new[] { "Screens", "NotForPlayers", "Launches", "Hangars", "Wreck", "Refit" })
+        foreach (string part in new[] { "Screens", "NotForPlayers", "Launches", "Hangars", "Wreck", "Exhaust", "Refit" })
         {
             var harmony = new Harmony("check." + part);
             try
@@ -111,5 +112,22 @@ internal static class Check
         int limit = (int)AccessTools.Field(berths, "Limit").GetRawConstantValue();
         int most = kind < 0 ? 0 : Math.Min(limit, (int)(length / (float)Theirs("Berths", "Pitch", kind)) * (int)Theirs("Berths", "Lanes", kind));
         That(most == 24, $"{most} Q-4D fit into a hangar");
+    }
+
+    /// <summary>Only the pieces with 14 triangles go, also where they don't share corners in the list.</summary>
+    private static void Plates()
+    {
+        var at = new System.Collections.Generic.List<UnityEngine.Vector3>();
+        Action<int, float> strip = (triangles, x) =>
+        {
+            for (int i = 0; i < triangles; i++)
+                for (int c = 0; c < 3; c++) at.Add(new UnityEngine.Vector3(x, (i + c) % 2, i + c));
+        };
+        strip(28, 0f);
+        strip(14, 5f);
+        strip(10, 10f);
+        object[] arguments = { at.ToArray(), Enumerable.Range(0, at.Count).ToArray(), 0 };
+        var left = (int[])Ours("Exhaust").GetMethod("WithoutPlates", All).Invoke(null, arguments);
+        That((int)arguments[2] == 1 && left.Length == 38 * 3 && left.All(i => at[i].x != 5f), "the exhaust's plates go and its slats stay");
     }
 }

@@ -7,7 +7,7 @@ cp "$game"/BepInEx/core/*.dll "$here/../"*.cs "$here/../"*.csproj "$work"
 dotnet build "$work/PalisadeFixes.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"
 cp "$work/out/PalisadeFixes.dll" "$work"
 head -c 4000000 "$airframe" | grep -aoE '"[A-Z]+(\.[A-Z0-9]+)*"' | tr -d '"' | sort -u > "$work/sections.txt"
-cd "$work"
+cd "$work"; touch Exhaust.paint
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe
 mono stub.exe "$game/NuclearOption_Data/Managed" lib
 mcs -langversion:latest -out:check.exe \

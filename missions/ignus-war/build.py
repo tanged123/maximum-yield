@@ -165,7 +165,11 @@ def build():
     # Start: everything may be done in any order.
     takes = [f"Take {island}" for island in ISLANDS]
     story.begin(["Begin"])
-    story.start("Begin", "Brief 1", "Brief 2", "Sink Resolute", "Hold Opal", "Sink Taihang", "Bomb factories",
+    story.wait("Rain", 60 * 25, ["Rain comes"])
+    story.weather("Rain comes", 5, weather=0.7)
+    story.wait("Clear sky", 60 * 45, ["Clear sky comes"])
+    story.weather("Clear sky comes", 8, weather=0.25)
+    story.start("Begin", "Brief 1", "Brief 2", "Rain", "Clear sky", "Sink Resolute", "Hold Opal", "Sink Taihang", "Bomb factories",
                 "First island", "First island limit", *[f"{island} garrison" for island in ISLANDS], *takes)
     story.wait("Brief 1", 5, ["Say brief 1"])
     story.say("Say brief 1", "Resolute: three islands lie between us and Taihang. Hogshead and Feldspar are closest.")
@@ -242,7 +246,7 @@ def build():
                                 AIAircraftLimit=STEPS[0][0])],
         airbases=parts.airbases(IGNUS, bases, capturable={plan["airbase"] for plan in ISLANDS.values()}),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 7.5, "weatherIntensity": 0.3, "cloudAltitude": 2400.0, "windSpeed": 3.0,
+        environment={"timeOfDay": 6.2, "timeFactor": 1.0, "weatherIntensity": 0.3, "cloudAltitude": 2400.0, "windSpeed": 3.0,
                      "windHeading": 90.0},
         aircraft=story.aircraft, ships=ships, vehicles=vehicles, buildings=buildings, objectives=story.objectives,
         outcomes=story.outcomes)

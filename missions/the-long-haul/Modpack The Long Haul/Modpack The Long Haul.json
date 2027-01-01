@@ -116,7 +116,7 @@
  "environment": {
   "timeOfDay": 7.0,
   "timeFactor": 1.0,
-  "weatherIntensity": 0.25,
+  "weatherIntensity": 0.55,
   "cloudAltitude": 3200.0,
   "windSpeed": 4.0,
   "windTurbulence": 0.0,
@@ -2724,6 +2724,17 @@
   },
   {
    "Type": "WaitSeconds",
+   "UniqueName": "Rain",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Rain comes"
+   ],
+   "seconds": 2100.0
+  },
+  {
+   "Type": "WaitSeconds",
    "UniqueName": "Brief 1",
    "Faction": "Boscali",
    "DisplayName": "",
@@ -3131,6 +3142,38 @@
  ],
  "outcomes": [
   {
+   "Type": "ModifyEnvironment",
+   "UniqueName": "Rain comes",
+   "timeOfDay": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "weather": {
+    "IsOverride": true,
+    "Value": 0.7
+   },
+   "cloudAltitude": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windSpeed": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windTurbulence": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windHeading": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "changeDelay": {
+    "IsOverride": true,
+    "Value": 360.0
+   }
+  },
+  {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
    "Message": "Command: ten trucks for Pathara are waiting on the road. Two roadblocks are in their way. Clear them.",
@@ -3468,6 +3511,7 @@
    "objectivesToStart": [
     "Brief 1",
     "Brief 2",
+    "Rain",
     "Raid sets off",
     "Raid call",
     "Pass",

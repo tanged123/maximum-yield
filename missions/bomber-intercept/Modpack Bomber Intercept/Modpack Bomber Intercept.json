@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "Dusk over the Ignus Archipelago. Primeva is sending its bombers to burn the fuel depot on Ashwood island, and you are the interceptor.\u000b\u000bTake a fighter from Ashwood Air Base and fly west to the patrol point. Two F-15EX join you there, and the raid begins once you arrive.\u000b\u000bStop the B-1Bs before they reach the depot. If most of it burns, the mission is lost. Expect MiG-31s first, Su-57s with the bombers, and something worse at the end.\u000b\u000bBring long-range missiles. The F-22E and the FS-41 Eclipse are yours once you reach rank 5. You can fly again after being shot down.",
+  "description": "Sunset over the Ignus Archipelago. Primeva is sending its bombers to burn the fuel depot on Ashwood island, and you are the interceptor.\u000b\u000bTake a fighter from Ashwood Air Base and fly west to the patrol point. Two F-15EX join you there, and the raid begins once you arrive.\u000b\u000bStop the B-1Bs before they reach the depot. If most of it burns, the mission is lost. Expect MiG-31s first, Su-57s with the bombers, and something worse at the end.\u000b\u000bBring long-range missiles. The F-22E and the FS-41 Eclipse are yours once you reach rank 5. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -43,9 +43,9 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 18.0,
+  "timeOfDay": 17.6,
   "timeFactor": 0.0,
-  "weatherIntensity": 0.3,
+  "weatherIntensity": 0.35,
   "cloudAltitude": 3500.0,
   "windSpeed": 3.0,
   "windTurbulence": 0.0,

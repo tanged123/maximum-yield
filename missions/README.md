@@ -86,6 +86,26 @@ To draw one for a new mission, or again after moving units, see [tools/mission-m
 is broken, so add a pack only once the game has loaded it, then run every `build.py`. `tests/check_mission.py` also
 plays every mission with all packs in.
 
+## Weather and time of day
+
+Give a new mission a sky that the set doesn't have yet, one that fits its story, and say it in the briefing.
+
+| Sky | Missions |
+| --- | --- |
+| Low morning sun | Low and Slow, Landfall, The Strait, Marisol War, Cold Front; Fleet Strike starts before sunrise |
+| Low evening sun | Fleet Duel, Bomber Intercept, Head Start 1, Kaizen War |
+| Grey, without rain | Iron Curtain, Fjord Run, Head Start 2, The Long Haul at first |
+| Rain | Airlift, Sub Hunt, Feldspar Holds at first; showers pass over Ignus War and The Strait |
+| Thunderstorm | Superweapon at nightfall, Head Start 3 at night, Last Flight Out after sunset, Before the Storm at the end |
+| Clear night | Head Start 4 |
+
+- The sun rises at 6 and sets at 18. It is low and golden from about 6.2 to 6.8 and from 17.2 to 17.8.
+- `timeFactor` isn't a factor: 0 is real time, 1 is ten times as fast, 2 thirty and 3 sixty times. Wars and scenarios use 1, so that a match
+  sees day and night. Short missions use 0.
+- `weatherIntensity` from about 0.65 brings rain, from 0.8 thunder. Keep the clouds above or below the height where a
+  fight starts, and the wind low where AI transports land.
+- `Story.weather` changes the weather during a mission. Don't change the time with it: the sun would jump.
+
 ## Adding a new aircraft mod
 
 The missions know every aircraft that has a [record](../units/README.md). While its mod isn't installed yet, the record needs

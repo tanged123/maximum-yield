@@ -67,7 +67,7 @@ Aryx_F22E_StrikeRaptor Aryx_Interceptor1 AC7_YF23_BlackWidowII J20_NativeMinimum
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together
 
 DESCRIPTION = """Kaizen, a floating city on the equator with an elevator into space. Tomorrow Primeva takes it. Tonight the \
-last people leave, and Kaizen International is their only way out.
+last people leave, and Kaizen International is their only way out. A storm is on its way.
 
 Take off and fly to the patrol point beside the elevator. Then three empty C-75s come in from the west to fetch them. Two \
 MiG-29s are after the transports, B-1Bs with an escort come for the airport from the east, and something low follows from \
@@ -97,7 +97,8 @@ def build():
     # The hidden trigger is wide, but doesn't reach the runway. The marker's own ring stays small, because the HUD draws it.
     story.reach("Patrol", "PATROL POINT", PATROL, 1500, [])
     story.reach("Patrol trigger", "", PATROL, 5000,
-                ["End patrol", "Spawn Sabers", "Spawn ferries", "Say ferries", "Start evening"], hidden=True)
+                ["End patrol", "Spawn Sabers", "Spawn ferries", "Say ferries", "Start evening", "Storm comes"], hidden=True)
+    story.weather("Storm comes", 10, weather=0.8)  # no more wind than before, because three transports have to land
     story.stop("End patrol", "Patrol")
     story.fly("Spawn Sabers", BOSCALI, WINGMEN)
     ferries = story.fly("Spawn ferries", BOSCALI, FERRIES)
@@ -169,7 +170,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(KAIZEN, bases),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 17.9, "timeFactor": 1.0, "weatherIntensity": 0.15, "cloudAltitude": 3200.0,
+        environment={"timeOfDay": 17.5, "weatherIntensity": 0.3, "cloudAltitude": 3200.0,
                      "windSpeed": 2.0, "windHeading": 90.0},
         aircraft=story.aircraft, ships=ships, vehicles=vehicles, buildings=buildings, objectives=story.objectives,
         outcomes=story.outcomes)

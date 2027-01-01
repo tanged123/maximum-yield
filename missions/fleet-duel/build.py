@@ -78,7 +78,7 @@ LATER = "Aryx_F22E_StrikeRaptor".split()  # free from rank 5
 SUPERPLANES = "X02S_StrikeWyvern MY_FR88_Peregrine".split()  # free from rank 7
 AIRCRAFT = dict.fromkeys(FREE + LATER, 4) | dict.fromkeys(SUPERPLANES, 1)  # how many of each, for everyone together
 
-DESCRIPTION = """Two carrier groups have found each other in the south of the Ignus Archipelago. Seven ships a side, \
+DESCRIPTION = """Evening sun over the sea. Two carrier groups have found each other in the south of the Ignus Archipelago. Seven ships a side, \
 and only one group goes home.
 
 Fly from the supercarrier Resolute, or from Ashwood Air Base behind it. Land-based jets such as the F-15EX and the \
@@ -181,7 +181,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(IGNUS, bases),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 9.0, "weatherIntensity": 0.25, "cloudAltitude": 2800.0, "windSpeed": 3.0,
+        environment={"timeOfDay": 17.2, "weatherIntensity": 0.45, "cloudAltitude": 2400.0, "windSpeed": 3.0,
                      "windHeading": 270.0},
         aircraft=story.aircraft, ships=ships, objectives=story.objectives, outcomes=story.outcomes)
 

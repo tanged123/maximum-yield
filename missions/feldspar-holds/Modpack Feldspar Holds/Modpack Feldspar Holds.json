@@ -116,8 +116,8 @@
  "environment": {
   "timeOfDay": 5.0,
   "timeFactor": 1.0,
-  "weatherIntensity": 0.3,
-  "cloudAltitude": 1900.0,
+  "weatherIntensity": 0.7,
+  "cloudAltitude": 1700.0,
   "windSpeed": 5.0,
   "windTurbulence": 0.0,
   "windHeading": 60.0,
@@ -2614,6 +2614,17 @@
   },
   {
    "Type": "WaitSeconds",
+   "UniqueName": "Clear sky",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Clear sky comes"
+   ],
+   "seconds": 2100.0
+  },
+  {
+   "Type": "WaitSeconds",
    "UniqueName": "Brief 1",
    "Faction": "Boscali",
    "DisplayName": "",
@@ -2990,6 +3001,38 @@
   }
  ],
  "outcomes": [
+  {
+   "Type": "ModifyEnvironment",
+   "UniqueName": "Clear sky comes",
+   "timeOfDay": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "weather": {
+    "IsOverride": true,
+    "Value": 0.25
+   },
+   "cloudAltitude": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windSpeed": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windTurbulence": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windHeading": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "changeDelay": {
+    "IsOverride": true,
+    "Value": 600.0
+   }
+  },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
@@ -3393,6 +3436,7 @@
    "objectivesToStart": [
     "Brief 1",
     "Brief 2",
+    "Clear sky",
     "West sets off",
     "West call",
     "North sets off",

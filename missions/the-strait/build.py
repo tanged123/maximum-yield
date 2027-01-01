@@ -104,6 +104,10 @@ def build():
     relief = story.fleet("Column Relief", PRIMEVA, FLEET, 133, FLEET_GOAL)
 
     story.begin(["Begin"])
+    story.wait("Rain", 60 * 15, ["Rain comes"])
+    story.weather("Rain comes", 6, weather=0.7)
+    story.wait("Clear sky", 60 * 33, ["Clear sky comes"])
+    story.weather("Clear sky comes", 8, weather=0.25)
     briefs = story.brief(
         (6, "Command: the enemy is on Isla Brava, across the strait. Get control of the water first."),
         (45, "Command: funds are short. Decide what you want first, ships and aircraft or a research lab."),
@@ -146,13 +150,13 @@ def build():
     story.say("Say Main", "Command: Marisol Main has fallen. All ships, take our people off the beaches.")
     story.end("Boscali wins", 12)
     story.end("Primeva wins", 12)
-    story.start("Begin", *briefs, *landings, "Punta", "Cayo", "Brava", "Main", "Fleet sails")
+    story.start("Begin", *briefs, "Rain", "Clear sky", *landings, "Punta", "Cayo", "Brava", "Main", "Fleet sails")
 
     (x, _, z), (enemy_x, _, enemy_z) = MARISOL[HOME][0], MARISOL[ENEMY_HOME][0]
     return story.mission(
         "bs.marisol", MARISOL, RULES, DESCRIPTION, FUNDS, held={HOME: BOSCALI, ENEMY_HOME: PRIMEVA},
         views=[((x, 1000, z), 300), ((enemy_x, 1000, enemy_z), 120)],
-        environment={"timeOfDay": 6.0, "timeFactor": 1.0, "weatherIntensity": 0.1, "cloudAltitude": 2200.0,
+        environment={"timeOfDay": 6.3, "timeFactor": 1.0, "weatherIntensity": 0.2, "cloudAltitude": 2200.0,
                      "windSpeed": 4.0, "windHeading": 270.0})
 
 

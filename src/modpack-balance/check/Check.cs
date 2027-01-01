@@ -786,9 +786,9 @@ static class Check
         AccessTools.Property(typeof(GameManager), "gameState").SetValue(null, GameState.Menu);
 
         foreach (string name in Arsenal.Origin.Keys.Concat(Arsenal.AceOnly)) Same(name + " is also in the vanilla list", Arsenal.Vanilla.Contains(name), false);
-        foreach (string name in UnitTables.Chosen.Values.Concat(UnitTables.ChosenAdded.Values).SelectMany(list => list.Split(',')).Concat(Arsenal.Outdated)
+        foreach (string name in UnitTables.Chosen.Where(list => list.Key != "JP_FS42").Select(list => list.Value).Concat(UnitTables.ChosenAdded.Values).SelectMany(list => list.Split(',')).Concat(Arsenal.Outdated)
                      .Concat(Arsenal.SameAs.Values).Select(name => name.Trim()).Except(Arsenal.HighEnd).Except(Arsenal.Vanilla)
-                     .Except(new[] { "AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR" })) // fictional, for the fictional bombers
+                     .Except(new[] { "AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR" })) // fictional, for the fictional bombers; the Opala has only such
             Same(name + " is a known real weapon", Arsenal.Origin.ContainsKey(name), true);
         foreach (string aircraft in UnitTables.Chosen.Keys.Concat(UnitTables.VanillaAircraft).Concat(Arsenal.OnlyOn.Values.SelectMany(keys => keys))) Same(aircraft + " has a rule", UnitTables.Aircraft.Any(rule => rule.Key == aircraft), true);
         foreach (AircraftRule rule in UnitTables.Aircraft) Same(rule.Name + " rule", LoadoutRule.TryParse(rule.Text, out _), true);
@@ -1782,6 +1782,24 @@ static class Check
             "YAL1_Laser: another aircraft's equipment BlueThunder_Pontoons: another aircraft's equipment");
         var wingmen = new HardpointSet { name = "Wingmen", weaponOptions = new List<WeaponMount> { Gear("Q-4D (Strike) x2", "droneorders_wingmen_Msp_UCAV1_GroundStrike", false) } };
         Same("J-16 keeps its drones", judge.Judge(wingmen, Carrier("J16_StrikeFlanker", wingmen)).Hidden.Count, 0);
+
+        // The Opala's mod shortens the names of its own racks and takes over whatever else fits from other mods.
+        WeaponMount own = Option("AGM-27 Pyre", 0.1f, "JP_FS42_BAY_AGM-27", 16), pod = Option("AGM-27 Pyre", 0.1f, "JP_FS42_SWP42_Aryx_FastAGM1_x1", 4);
+        own.mountName = "AGM-27 x16";
+        pod.mountName = "SWP-42 (4 x AGM-27)";
+        var bay = new HardpointSet { name = "Left Main Bay", weaponOptions = new List<WeaponMount> {
+            own, Option("AGM-27 Pyre", 0.1f, "Aryx_FastAGM1_x4", 4), Option("B-8V20A / S-8KOM", 0.1f, "ka50iii_B8", 20) } };
+        Same("Opala's bay", string.Join(" ", judge.Judge(bay, Carrier("JP_FS42", bay)).Hidden.Select(one => one.Key.jsonKey + ": " + one.Value)),
+            "ka50iii_B8: not chosen for this jet Aryx_FastAGM1_x4: duplicate");
+        var wing = new HardpointSet { name = "Inner Wing Pylons", weaponOptions = new List<WeaponMount> {
+            pod, Option("AGM-27 Pyre", 0.1f, "Aryx_FastAGM1_x2", 2), Gear("2000kg Drop Tank", "Aryx_DropTank2000", false), Gear("WD-2 Watch Drone x2", "BlueThunder_WatchDrone", false) } };
+        Same("Opala's pylon", string.Join(" ", judge.Judge(wing, Carrier("JP_FS42", wing)).Hidden.Select(one => one.Key.jsonKey + ": " + one.Value)),
+            "BlueThunder_WatchDrone: another aircraft's equipment");
+        WeaponMount scythes = Option("AAM-29 Scythe", 1f, "JP_FS42_SWP42_AAM2_single", 4);
+        var other = new HardpointSet { name = "Inner", weaponOptions = new List<WeaponMount> { scythes, Option("AAM-29 Scythe", 1f, "AAM2_single", 1) } };
+        foreach (string key in new[] { "ka50_blackshark", "J16_StrikeFlanker" })
+            Same("Opala's pod on " + key, string.Join(" ", judge.Judge(other, Carrier(key, other)).Hidden.Select(one => one.Key.jsonKey + ": " + one.Value)),
+                "JP_FS42_SWP42_AAM2_single: made for another aircraft");
     }
 
     static void ArmourChecks()

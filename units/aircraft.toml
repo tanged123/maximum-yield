@@ -1898,6 +1898,13 @@ loadouts = ["Stealth: AAM-62 | AAM-42", "Air to air: AAM-36 Scimitar | SRKIM-12"
 own_weapons.Short = "AAM-42"
 own_weapons.Medium = "AAM-42"
 own_weapons.Long = "AAM-62"
+own_racks = "JP_FS42_BAY_"
+carries = [
+    "AAM-42", "AAM-62", "SRKIM-12", "AAM-44 Bifrost", "AAM-98i CinderSpear", "IRM-S5 Gladius", "MRM-S4 Broadsword", "SAAM-18 Karambit",
+    "AGM-27 Pyre", "AGM-76 Atlatl", "APM-71", "ARAD-45", "CBO-400", "GPO-2P Auger", "PAB-350LR", "PGM-400LR",
+]
+# Its mod takes over every weapon that fits its pylons, from all other mods: 118 to choose from, with helicopter rockets, mortars and net launchers.
+gear = ["450kg Drop Tank", "1200kg Drop Tank", "2000kg Drop Tank", "Radar Jamming Pod", "AEC-124 Offensive Jammer", "Eyeball Mk.II"]
 top_speed = 2200
 engine_limit = { sea = 1540, high = 2500 }
 why = "Its engines fade out near 1450 km/h low down and 2200 high up. Before, they pushed it to about 2050 just above the sea."

@@ -675,6 +675,7 @@ namespace ModpackBalance
             ["Su34_Fullback"] = "R-73, R-77-1, Kh-29T, Kh-31P, Kh-35U, Kh-38ML, Kh-38MT, Kh-59MK2, KAB-500L, KAB-500Kr, KAB-1500L, UPAB-1500B",
             ["B1B_Lancer"] = "GBU-39 SDB, GBU-53/B SDB II, GBU-54B LJDAM, GBU-64 JDAM-ER, AGM-154 JSOW, AGM-158 JASSM",
             ["B52J"] = "Mk 82, Mk 84, CBU-87 CEM, GBU-28, GBU-31 JDAM, GBU-38 JDAM, AGM-154A JSOW, AGM-158B JASSM-ER, AGM-158C LRASM, ADM-160B MALD, ADM-160C MALD-J, Mk 62 Quickstrike, Mk 65 Quickstrike, AGM-86B ALCM, B83",
+            ["JP_FS42"] = "AAM-42, AAM-62, SRKIM-12, AAM-44 Bifrost, AAM-98i CinderSpear, IRM-S5 Gladius, MRM-S4 Broadsword, SAAM-18 Karambit, AGM-27 Pyre, AGM-76 Atlatl, APM-71, ARAD-45, CBO-400, GPO-2P Auger, PAB-350LR, PGM-400LR",
             ["jp_bg280_bomber"] = "AGM-111 Nemesis, PAB-3000LR, PGM-400LR, AGM-158 JASSM",
             ["jp_superheavy_ground_test"] = "PAB-3000LR, PGM-400LR, AGM-158 JASSM",
         };
@@ -711,6 +712,7 @@ namespace ModpackBalance
         internal static readonly Dictionary<string, HashSet<string>> Gear = new Dictionary<string, HashSet<string>>
         {
             ["J16_StrikeFlanker"] = Arsenal.Names("30mm GSh-30-1 (150 rds)", "Tail Hook", "20mm Autocannon (250 rounds)", "1000L Drop Tank", "KG600 ECM Pod", "Radar Jamming Pod", "Eyeball Mk.II"),
+            ["JP_FS42"] = Arsenal.Names("450kg Drop Tank", "1200kg Drop Tank", "2000kg Drop Tank", "Radar Jamming Pod", "AEC-124 Offensive Jammer", "Eyeball Mk.II"),
         };
 
         /// <summary>Weapons that some stations of an aircraft may not carry, by the start of the station's name.</summary>
@@ -741,6 +743,7 @@ namespace ModpackBalance
         internal static readonly Dictionary<string, string> OwnRacks = new Dictionary<string, string>
         {
             ["Su35S"] = "Su35S_",
+            ["JP_FS42"] = "JP_FS42_BAY_",
         };
 
         /// <summary>The ready-made loadouts of each aircraft by job. The first is what the hangar starts with. <see cref="LoadoutPlanner.All"/> explains the text.</summary>

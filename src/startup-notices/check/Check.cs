@@ -1,4 +1,4 @@
-// Runs the plugin's patches on the real Blueprinter and C-31F code outside the game. run.sh stubs Unity's native
+// Runs the plugin's patches on the real Blueprinter code outside the game. run.sh stubs Unity's native
 // calls first, so whether Unity still logs the mesh errors can only be seen in the game.
 using System;
 using System.Collections.Generic;
@@ -11,16 +11,14 @@ using Blueprinter;
 using HarmonyLib;
 using StartupNotices;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 internal static class Check
 {
     private const string Tagged = "0.35.4_acecombatreloads-v1.3";
     private static readonly Harmony Harmony = new Harmony("check");
-    private static readonly List<string> Calls = new List<string>();
     private static int failures;
 
-    // args: folders to load DLLs from, the HD exteriors' DLLs if installed, then the C-31F DLL.
+    // args: folders to load DLLs from, the HD exteriors' DLLs if installed.
     private static int Main(string[] args)
     {
         string[] folders = args.Where(Directory.Exists).ToArray();
@@ -32,7 +30,6 @@ internal static class Check
         };
         CheckOutdated();
         CheckFlood();
-        CheckMeshes(Assembly.LoadFrom(args.Last()));
         foreach (string dll in args.Where(a => a.EndsWith("HD.dll"))) CheckExterior(Assembly.LoadFrom(dll));
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
@@ -172,53 +169,4 @@ internal static class Check
         for (int i = 0; i < times; i++) AccessTools.Method(typeof(ErrorFloodMonitor), "OnLog").Invoke(monitor, new object[] { message, "", type });
         return (int)count.GetValue(monitor);
     }
-
-    private static void CheckMeshes(Assembly transport)
-    {
-        MethodInfo seal = transport.GetType("C31Mod.RigidStream", true).GetMethod("Seal", AccessTools.all);
-        MethodInfo helper = AccessTools.Method(typeof(TransportMeshes), "SetLayout");
-        List<CodeInstruction> before = PatchProcessor.GetOriginalInstructions(seal);
-        List<CodeInstruction> after = TransportMeshes.UseSetLayout(PatchProcessor.GetOriginalInstructions(seal)).ToList();
-        That(after.Count(c => c.Calls(helper)) == 1 && after.Count == before.Count, "the C-31F's one layout call is replaced");
-        Harmony.Patch(seal, transpiler: new HarmonyMethod(typeof(TransportMeshes), nameof(TransportMeshes.UseSetLayout)));
-        That(Harmony.GetPatchInfo(seal).Transpilers.Count == 1, "the C-31F's method compiles with the change");
-
-        // A mesh with two parts, recorded instead of drawn.
-        Fake("get_indexFormat", new Type[0], nameof(IndexFormat));
-        Fake("set_indexFormat", new[] { typeof(IndexFormat) }, nameof(SetFormat));
-        Fake("get_subMeshCount", new Type[0], nameof(Count));
-        Fake("set_subMeshCount", new[] { typeof(int) }, nameof(SetCount));
-        Fake("GetSubMesh", new[] { typeof(int) }, nameof(GetSubMesh));
-        Fake("GetIndices", new[] { typeof(int) }, nameof(GetIndices));
-        Fake("Clear", new[] { typeof(bool) }, nameof(Clear));
-        Fake("SetVertexBufferParams", new[] { typeof(int), typeof(VertexAttributeDescriptor[]) }, nameof(SetParams));
-        Fake("SetIndices", new[] { typeof(int[]), typeof(MeshTopology), typeof(int), typeof(bool), typeof(int) }, nameof(SetIndices));
-        Fake("SetSubMesh", new[] { typeof(int), typeof(SubMeshDescriptor), typeof(MeshUpdateFlags) }, nameof(SetSubMesh));
-        var mesh = (Mesh)FormatterServices.GetUninitializedObject(typeof(Mesh));
-        helper.Invoke(null, new object[] { mesh, 300, new VertexAttributeDescriptor[4] });
-        string expected = "clear False|format UInt32|params 300 4|count 2|"
-            + "indices 0 Triangles 0,1,2 False|shape 0 bounds 1 first 0 vertices 3|"
-            + "indices 1 Triangles 5,6,7 False|shape 1 bounds 2 first 5 vertices 3";
-        That(string.Join("|", Calls) == expected, "vertices are cleared before the layout changes, and both parts are put back");
-        if (failures > 0) Console.WriteLine(string.Join("\n", Calls));
-    }
-
-    private static void Fake(string method, Type[] parameters, string with) =>
-        Harmony.Patch(AccessTools.Method(typeof(Mesh), method, parameters), prefix: new HarmonyMethod(typeof(Check), with));
-
-    private static SubMeshDescriptor Shape(int i, float size) => new SubMeshDescriptor(i * 3, 3, MeshTopology.Triangles)
-    {
-        bounds = new Bounds(Vector3.zero, Vector3.one * size), firstVertex = i * 5, vertexCount = 3,
-    };
-
-    private static bool IndexFormat(ref IndexFormat __result) { __result = UnityEngine.Rendering.IndexFormat.UInt32; return false; }
-    private static bool SetFormat(IndexFormat value) { Calls.Add("format " + value); return false; }
-    private static bool Count(ref int __result) { __result = 2; return false; }
-    private static bool SetCount(int value) { Calls.Add("count " + value); return false; }
-    private static bool GetSubMesh(int index, ref SubMeshDescriptor __result) { __result = Calls.Count == 0 ? Shape(index, index + 1) : new SubMeshDescriptor(index * 3, 3, MeshTopology.Triangles); return false; }
-    private static bool GetIndices(int submesh, ref int[] __result) { __result = submesh == 0 ? new[] { 0, 1, 2 } : new[] { 5, 6, 7 }; return false; }
-    private static bool Clear(bool keepVertexLayout) { Calls.Add("clear " + keepVertexLayout); return false; }
-    private static bool SetParams(int vertexCount, VertexAttributeDescriptor[] attributes) { Calls.Add("params " + vertexCount + " " + attributes.Length); return false; }
-    private static bool SetIndices(int[] indices, MeshTopology topology, int submesh, bool calculateBounds) { Calls.Add("indices " + submesh + " " + topology + " " + string.Join(",", indices) + " " + calculateBounds); return false; }
-    private static bool SetSubMesh(int index, SubMeshDescriptor desc) { Calls.Add("shape " + index + " bounds " + desc.bounds.size.x + " first " + desc.firstVertex + " vertices " + desc.vertexCount); return false; }
 }

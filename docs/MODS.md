@@ -17,18 +17,18 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.6.4 | Makes mods built for game version 0.34 work on 0.35, such as ShipPack, KR-33 and Kestrel. | Ours |
 | [Huntsman Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/huntsman-fixes) | 1.3.0 | Fixes the FR-80's log flood and its dashed tow cable. | Ours |
 | [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.3.0 | Gives the B-1B, F-15EX, JF-17 and Rafale M the game's own takeoff music. | Ours |
-| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.81.0 | Corrects stats that mods copied from vanilla units. | Ours |
+| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.82.0 | Corrects stats that mods copied from vanilla units. | Ours |
 | [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | Stops landing gear collapsing at the Type 004's and Charles de Gaulle's catapults, and the F-35A's hook sparking on spawn. | Ours |
 | F-15 Eagle and Strike Eagle | 2.0.2 | F-15C and F-15E. Needs the Macmillan F-15EX/MTD, Modpack Balance 1.16.0 and all five .gz files beside the DLL. | Ours, with a model by someone else |
 | [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.8 | Gives harder NO Aces High squadrons better jets and weapons. | Ours |
-| [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.5.0 | Stops two false Blueprinter messages at startup. Needs Blueprinter. | Ours |
+| [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.6.0 | Stops two false Blueprinter messages at startup. Needs Blueprinter. | Ours |
 | [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | Lets reloaded drones be launched again. | Ours |
 | [Ship Damage](https://github.com/tanged123/maximum-yield/tree/main/src/ship-damage) | 1.1.0 | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns. | Ours |
 | [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.31.0 | Skips a warning that slowed every frame, and can measure what costs frame time. | Ours |
 | Fast Start | 1.11.0 | Makes the game start faster. | Ours |
 | Lean Memory | 1.13.0 | Makes the pack take less memory. | Ours |
 | Eroge Compat | 1.0.1 | Helper that the J-36 and Type 004 ports need. | Ours |
-| [Macmillan Compat](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-compat) | 1.5.0 | Lets Praetor and the Macmillan aircraft load together, and applies the YAL-1's laser rules. | Ours |
+| [Macmillan Compat](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-compat) | 1.5.1 | Lets Praetor and the Macmillan aircraft load together, and applies the YAL-1's laser rules. | Ours |
 | Enemy ace voices | 2026-12-28, for NO Aces High 1.7.0 | Voices for NO Aces High's squadrons, played by NOWT. | Ours |
 | [WSO Yappinator (0.35 port) and Prez voice pack](https://github.com/nikkorap/NO-WSO-Yappinator) | 2.3.1 | Your back-seater's voice. | None published |
 | [NO Aces High](https://github.com/MusketGolfer/NO-Aces-High) | 1.7.0 | Enemy ace squadrons. | MIT |
@@ -56,14 +56,14 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [AH-16N Little Owl](https://github.com/Talon-One-Fighter-Squadron/AH-16N-Little-Owl) | 1.0.8.53 | Scout helicopter. | None published |
 | [MRB-100 Centurion](https://github.com/baanish/MRB-100-Centurion) | 0.5.4 | Bomber. | MIT |
 | [SB-150 Praetor](https://github.com/baanish/SB-150-Praetor) | 0.1.2 | Bomber by baanish. Needs Centurion 0.5.1 or later. | MIT |
-| [Baanish Armory](https://github.com/baanish/baanish-armory) | 0.8.2 | Weapons (SAAM-18 Karambit). | MIT |
+| [Baanish Armory](https://github.com/baanish/baanish-armory) | 0.9.2 | Weapons (SAAM-18 Karambit). | MIT |
 | [PB-22 Trident](https://github.com/NicksSoftwareFun/Nuclear-Option-PB-22-Trident-Aircraft-Mod) | 1.3.0 | Seaplane bomber. | MIT |
 | [KR-44 Revenant](https://github.com/XBarni999/KR-44-Revenant) | 1.2.1 | Aircraft. | None published |
 | [KR-33](https://github.com/phoenix15099/KR-33) | 1.0.2 | Aircraft by phoenix15099. Needs Legacy Mod Compat. | None published |
 | [NO_1509 ShipPack](https://github.com/phoenix15099/NO_1509_ShipPack) | 0.2.1 | Ships by phoenix15099. Needs Legacy Mod Compat. | None published |
 | [FQ-106 Kestrel](https://github.com/nikkorap/NOKestrel) | 2.4.0 | Aircraft by nikkorap. Needs Legacy Mod Compat. | None published |
-| [Macmillan-Albastru-Electrice (Ace Combat aircraft)](https://github.com/yamato2199/Macmillan-Albastru-Electrice) | 2.0.86 | Ace Combat superplanes. | None published |
-| [Macmillan jets: Rafale M 1.0.13, F-16XL 1.0.9, B-1B 1.1.6, Su-57 1.1.10, F-15EX/MTD 1.2.23, Su-33M 1.0.26, MiG-31B 2.0.10](https://github.com/yamato2199) | see the names | Real-world jets by the Macmillan author. | Not known |
+| [Macmillan-Albastru-Electrice (Ace Combat aircraft)](https://github.com/yamato2199/Macmillan-Albastru-Electrice) | 2.0.93 | Ace Combat superplanes. Its Harpy.LandingERS.dll is left out: it adds four hotkeys and a display of its own. | None published |
+| [Macmillan jets: Rafale M 1.0.13, F-16XL 1.0.13, B-1B 1.1.6, Su-57 1.1.10, F-15EX/MTD 1.2.29, Su-33M 1.0.31, MiG-31B 2.0.10](https://github.com/yamato2199) | see the names | Real-world jets by the Macmillan author. | Not known |
 | F-35A Vector | 0.67.0 | Aircraft. | Not known |
 | JF-17 Thunder | 1.0.0 | Aircraft, with its 0.35 fix. | Not known |
 | [OH-58G Kiowa Chief](https://github.com/KcTries/OH-58G-Kiowa-Chief) | 1.0.1 | Scout helicopter. Needs Blueprinter. | None published |
@@ -86,7 +86,7 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [Mercator Family](https://github.com/jptecr2314/Mercator-Family) | 0.1.5.3, with the B-75 bomber | Versions of the Mercator. Needs Blueprinter. | MIT for the author's own work |
 | [JFD-28 Courier and BG-280 Bastion](https://github.com/jptecr2314/NO-JFD-28-Courier) | 0.4.1 | Aircraft. Needs the Jp.T Ground Units Pack, which holds a file they share. Turns itself off after any game update, and is single player only. | None published |
 | [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.4.2 | Hides aircraft versions that the modpack leaves out. | Ours |
-| [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.7.2 | Gives modded units the game's own HUD and map markers. | Ours |
+| [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.7.3 | Gives modded units the game's own HUD and map markers. | Ours |
 | [Mission Pictures](https://github.com/tanged123/maximum-yield/tree/main/src/mission-pictures) | 1.1.0 | Shows a briefing map for every mission in the mission lists. | Ours |
 | [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.4.0 | Modded aircraft only fly from airfields that are big enough for them. | Ours |
 | Submarine Pack | 2.0.0 | Submarines, sailed by the computer. | Not known |
@@ -113,7 +113,7 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [SAH-10A Adder](https://github.com/HoneyCEP/sah10a-adder) | 0.0.20 | Light two-seat attack helicopter for rank 1. | Own terms: may be included unchanged with credit, ask before publishing a changed version |
 | [AH-90 Super Ibis](https://github.com/KyleisRed/SolFaith-AH-90-Super-Ibis) | 1.0.0 | Fast attack helicopter for rank 2, built on the Ibis. | None published |
 | [CAH-621 Behemoth](https://github.com/HoneyCEP/cah621-behemoth) | 0.1.5 | Armoured cargo gunship for rank 4. | Own terms: may be included unchanged with credit, ask before publishing a changed version |
-| [Baanish Industries](https://github.com/baanish/baanish-industries) | 0.1.0 | Birdshot, a truck with a 155 mm flak gun against missiles and aircraft. Its own extra trucks in the game's missions are switched off. | MIT |
+| [Baanish Industries](https://github.com/baanish/baanish-industries) | 0.2.0 | Birdshot, a truck with a 155 mm flak gun against missiles and aircraft, and four more units. Its own extra trucks in the game's missions are switched off. | MIT |
 | [FR-88 Peregrine](https://github.com/tanged123/maximum-yield/tree/main/src/peregrine) | 1.4.10 | Tailless superplane for rank 7 with scramjets, built from the FR-80 Huntsman, which it needs. | Ours. The Huntsman's model and paint are by Nomad, CC BY 4.0 |
 | Project Wingman Mk.1 | 0.0.4 | Superplane for rank 7 that hovers with its landing skids out. | None published. The shape comes from a commercial game, and its author asks not to post the link in public: it must come out before anything is shared |
 | [Su-25 Frogfoot](https://github.com/Braianvladzgrid/su25-frogfoot-nuclear-option) | 0.1.4 | Russian ground attack aircraft. Needs Legacy Mod Compat. | GPL-3.0 |

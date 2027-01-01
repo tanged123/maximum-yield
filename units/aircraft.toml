@@ -1884,7 +1884,10 @@ nation_guessed = true
 tier = "Ace"
 weapons_of = ["Any"]
 rule_earlier = { tier = "Elite", weapons_of = ["Any"] }
-loadouts = ["Supplies", "Vehicles", "Drones", "AWACS", "Air defence", "Cruise missiles: Rapid Dragon"]
+loadouts = [
+    "Supplies", "Vehicles", "Drones", "AWACS", "Refuelling: Transfer tank 32 t | Tanker Dual tail | Refueling pod",
+    "Cruise missiles: Rapid Dragon",
+]
 heavy = true
 price = { ours = 500, author = 305 }
 rank = { ours = 7, author = 4, earlier = 6 }

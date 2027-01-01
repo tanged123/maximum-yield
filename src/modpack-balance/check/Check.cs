@@ -1250,6 +1250,21 @@ static class Check
         };
         Same("Stealth", Planned(hidden, "Stealth"), "Stealth: 20mm x1, AAM-29 Scythe x2, MMR-S3 x1, -, -, -");
 
+        // The C-31F's tanker gear: tanks in the three holds, a boom at the tail and a pod under each wing. Its guns stay at home.
+        LoadoutPlanner.Option gun31 = Store("30mm Rotary Cannon", 1200, 1f, 2000f, LoadoutPlanner.Sort.Gun), tank31 = Store("Transfer tank 32 t", 0, 2f, 34000f), pod31 = Store("Refueling pod", 0, 2f, 1200f);
+        var tanker = new LoadoutPlanner.Craft
+        {
+            Price = 500f, Heavy = true, Payload = 200000f,
+            Stations = new[]
+            {
+                Place("Front", 1, new int[0], gun31, tank31), Place("Middle", 1, new int[0], gun31, tank31), Place("Rear", 1, new int[0], gun31, tank31),
+                Place("Tailgate", 1, new int[0], gun31, Store("Tanker Dual tail", 0, 2f, 1200f)), Place("Roof", 2, new int[0], gun31), Place("Cargo Bay", 1, new int[0]), Place("Lower Deck", 1, new int[0]),
+                Place("Wing L", 1, new int[0], pod31), Place("Wing R", 1, new int[0], pod31)
+            }
+        };
+        string refuel = UnitTables.Wanted["C31F_Transport"].Split(';').Single(job => job.Contains("Refuelling"));
+        Same("C-31F as a tanker", Planned(tanker, refuel), "Refuelling: Transfer tank 32 t x0, Transfer tank 32 t x0, Transfer tank 32 t x0, Tanker Dual tail x0, 30mm Rotary Cannon x1200, -, -, Refueling pod x0, Refueling pod x0");
+
         // The AC-75 takes the guns its line names, not the first of each bay.
         Func<string, int, float, LoadoutPlanner.Option> bayGun = (name, rounds, mass) => Store(name, rounds, 1f, mass, LoadoutPlanner.Sort.Gun);
         var gunship = new LoadoutPlanner.Craft

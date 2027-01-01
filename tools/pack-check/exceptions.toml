@@ -75,6 +75,12 @@ why = "Each of the others only acts on its own aircraft, and Tank Pack only on i
 
 [[exception]]
 rule = "Clash"
+about = "Hardpoint.SpawnMount"
+facts = "Drone Orders, Eroge J-36 Yulong, FS-20 Vortex Family (E/F-20G compatibility), JFD-28 Courier / BG-280 Bastion Flight Systems, Rockwell B-1B Lancer, Type-12 Retro Landing Kit, Undertow"
+why = "Drone Orders only adds a step after it (a postfix), on its four drone carriers, and does nothing when no weapon appeared. It can't keep a weapon away. Read in the code, not seen in the game yet."
+
+[[exception]]
+rule = "Clash"
 about = "IRSeeker.IRSeeker_OnTargetFlare"
 facts = "AH-16N Little Owl • Flight deck, Vanilla Weapons"
 why = "All of them were in the match of Dec 27, and none was seen to fail there."

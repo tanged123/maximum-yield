@@ -18,6 +18,9 @@ namespace SmoothFrames
         private static LoadingSound instance;
         private static readonly AccessTools.FieldRef<LoadingScreen> Screen = AccessTools.StaticFieldRefAccess<LoadingScreen>(AccessTools.Field(typeof(LoadingScreen), "i"));
 
+        /// <summary>Whether the sound is off because a mission loads.</summary>
+        internal static bool Quiet => instance && instance.quiet;
+
         private bool quiet, fading;
         private float hiddenFor;
         private int steady;

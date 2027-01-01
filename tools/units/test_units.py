@@ -53,6 +53,11 @@ class Records(unittest.TestCase):
         self.broken("one word", callsign="Ember One")
         self.broken("one word", callsign="ember")
 
+    def test_chaff_comes_in_pairs(self):
+        self.assertEqual(found({**GOOD, "chaff": 60}), [])
+        for wrong in (0, 7, True, "60"):
+            self.broken("even number", chaff=wrong)
+
     def test_every_problem_is_listed_at_once(self):
         self.assertEqual(len(found({"name": "F-1 Example", "mod": "example"})), len(units.AIRCRAFT_NEEDS[None]) - 2)
 

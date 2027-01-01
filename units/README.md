@@ -92,6 +92,7 @@ Where it may fly from ([Airfield Limits](../src/airfield-limits/README.md)):
 | `lands_vertically` | `true` if it needs no hook and no runway |
 | `span`, `length`, `takeoff`, `hangars` | Its measures in metres and the hangars its mod puts it in. The plugin reads them from the game. Here they are for the check that every aircraft keeps enough airbases. |
 | `angel_flares` | `true` if it pours out a salvo of [angel flares](../src/angel-flares/README.md). Every plane with a span of 35 m or more has to, except superplanes. |
+| `chaff` | How many bundles of [chaff](../src/chaff/README.md) it carries, an even number. For real, older jets that aren't stealthy. Its mod must not bring any. |
 | `large_hangar_only` | `true` if it doesn't fit a medium hangar although it is less than 60 m wide |
 | `helipad_only` | `true` for a tiltrotor that belongs on helipads, not in hangars. The plugin offers it there. Helicopters go there by themselves. |
 

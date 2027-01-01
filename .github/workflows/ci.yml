@@ -47,6 +47,8 @@ jobs:
         run: dotnet run --project src/ace-tiers/check/rules
       - name: Check which aircraft fit which airbase
         run: dotnet run --project src/airfield-limits/check/rules
+      - name: Check how much chaff helps
+        run: dotnet run --project src/chaff/check/rules
       - name: Sums behind the far forests
         run: dotnet run --project src/far-horizon/check/bands
       - name: Run traffic on simulated airfields

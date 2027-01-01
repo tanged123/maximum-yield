@@ -266,7 +266,11 @@ namespace AceTiers
         /// <summary>The mod looks for each part by its names on the jet at hand. The copy's are its own, so it gets this jet's first.</summary>
         private static void BeforeHang(Aircraft a, object s)
         {
-            if (!copies.TryGetValue(a.definition.unitPrefab, out SkinCopy copy) || copy == null) return;
+            if (!copies.TryGetValue(a.definition.unitPrefab, out SkinCopy copy) || copy == null)
+            {
+                Try(() => FollowShapes(a, (Array)mod.Renderers.GetValue(s)));
+                return;
+            }
             Try(() =>
             {
                 Dictionary<string, SkinPiece> here = SkinCopy.Named(SkinCopy.Seen(a));
@@ -281,6 +285,42 @@ namespace AceTiers
                     mod.InPart.SetValue(piece, part != null ? part.transform.worldToLocalMatrix * found.Surface.transform.localToWorldMatrix : Matrix4x4.identity);
                 }
             });
+        }
+
+        /// <summary>
+        /// Some jets show a simpler shape from afar, which has another name than the one that was read. Aces arrive far away, so the
+        /// mod would find no part for any emblem. Each part gets the name of the shape that it shows on this jet.
+        /// </summary>
+        private static void FollowShapes(Aircraft aircraft, Array pieces)
+        {
+            ILookup<string, MeshRenderer> surfaces = SkinCopy.All<MeshRenderer>(aircraft).ToLookup(surface => surface.name);
+            foreach (object piece in pieces)
+            {
+                string wanted = (string)mod.MeshName.GetValue(piece);
+                string shown = ShapeNow(surfaces[(string)mod.Name.GetValue(piece)], (string)mod.Part.GetValue(piece), wanted, (Matrix4x4)mod.InPart.GetValue(piece));
+                if (shown != wanted) mod.MeshName.SetValue(piece, shown);
+            }
+        }
+
+        /// <summary>The name of the shape that a part shows now, or the wanted one if it is there or nothing fits.</summary>
+        /// <param name="surfaces">Everything on the jet with the part's name.</param>
+        internal static string ShapeNow(IEnumerable<MeshRenderer> surfaces, string part, string wanted, Matrix4x4 inPart)
+        {
+            var found = new List<(string Shape, MeshRenderer Surface, UnitPart Part)>();
+            foreach (MeshRenderer surface in surfaces)
+            {
+                MeshFilter filter = surface.GetComponent<MeshFilter>();
+                UnitPart holder = surface.GetComponentInParent<UnitPart>(true);
+                if (filter == null || filter.sharedMesh == null || (holder != null && holder.name != part)) continue;
+                if (Plain(filter.sharedMesh.name) == Plain(wanted)) return wanted;
+                found.Add((filter.sharedMesh.name, surface, holder));
+            }
+            if (found.Count == 0) return wanted;
+            return found.Count == 1 ? found[0].Shape : found.OrderBy(one => Away(one.Surface, one.Part)).First().Shape;
+
+            float Away(MeshRenderer surface, UnitPart holder) => holder == null ? float.MaxValue
+                : ((Vector3)(holder.transform.worldToLocalMatrix * surface.transform.localToWorldMatrix).GetColumn(3) - (Vector3)inPart.GetColumn(3)).sqrMagnitude;
+            static string Plain(string name) => name.Replace(" Instance", "");
         }
 
         private static void PutOn(Aircraft aircraft, SkinCopy copy, Dictionary<Renderer, string> liveries)

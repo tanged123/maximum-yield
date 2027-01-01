@@ -188,4 +188,4 @@ if __name__ == '__main__':
     below = design.copy()
     emblem(design, badge, EMBLEM, 1.6)
     paint.to_picture(design).resize((1200, 1200)).save(f'{work}/liveries/Archer/huntsman.jpg')
-    paint.hull(work, design, below).save(f'{work}/liveries/Archer/huntsman.png', compress_level=1)
+    paint.hull(work, design, below, painted=False).save(f'{work}/liveries/Archer/huntsman.png', compress_level=1)

@@ -51,7 +51,7 @@ internal static class Superplane
             ((Unit)aircraft).definition = definition;
             definition.unitPrefab = prefab;
             definition.aircraftParameters = UnityEngine.Object.Instantiate(huntsman.aircraftParameters);
-            Describe(definition, folder);
+            Describe(definition);
             aircraft.RCS = RadarSize;
 
             var shapes = new Shapes(PackedFile.Take(System.IO.Path.Combine(folder, "shapes.bin")));
@@ -60,6 +60,7 @@ internal static class Superplane
             var wings = new WingShapes(PackedFile.Take(System.IO.Path.Combine(folder, "wings.bin")));
             var airframe = new Airframe(aircraft, shapes, wings, paint);
             airframe.Dress();
+            Draw(definition, folder, templates.transform);
             Handling.Apply(aircraft, definition.aircraftParameters);
             WeaponMount lasers = Lasers.Build(templates.transform);
             WeaponMount missiles = Micromissiles.Build(shapes, paint, templates.transform);
@@ -73,7 +74,14 @@ internal static class Superplane
         }
     }
 
-    private static void Describe(AircraftDefinition definition, string folder)
+    /// <summary>Its own picture for the map and lists, and its own damage display. Without them it flies with the Huntsman's.</summary>
+    private static void Draw(AircraftDefinition definition, string folder, Transform templates)
+    {
+        try { Outlines.Apply(definition, Regions.Read(PackedFile.Take(System.IO.Path.Combine(folder, "icon.bin"))), "FR88", templates); }
+        catch (Exception ex) { Plugin.Log.LogWarning($"The FR-88 keeps the Huntsman's map picture or damage display: {ex}"); }
+    }
+
+    private static void Describe(AircraftDefinition definition)
     {
         definition.name = Key;
         definition.jsonKey = Key;
@@ -84,7 +92,6 @@ internal static class Superplane
         definition.value = Price;
         definition.radarSize = RadarSize;
         definition.width = 22.1f;
-        definition.mapIcon = Paint.Icon(folder, definition.mapIcon);
         AircraftInfo like = definition.aircraftInfo;
         definition.aircraftInfo = new AircraftInfo
         {

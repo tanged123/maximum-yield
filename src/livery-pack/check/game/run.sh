@@ -14,5 +14,5 @@ unity=lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/UnityEngine.AssetBu
 mcs -langversion:latest -t:library -r:$unity "$src/looks/check/Engine.cs" -out:Engine.dll
 mcs -langversion:latest -r:Mono.Cecil.dll "$src/looks/check/Redirect.cs" -out:redirect.exe
 mono redirect.exe lib
-mcs -langversion:latest -r:$unity,lib/Assembly-CSharp.dll,lib/Mirage.dll,BepInEx.dll,0Harmony.dll,Engine.dll,LiveryPack.dll,Phantasm.KR44.dll "$here/Check.cs" -out:check.exe
+mcs -langversion:latest -r:$unity,lib/Assembly-CSharp.dll,lib/Mirage.dll,lib/Unity.Addressables.dll,lib/Unity.ResourceManager.dll,BepInEx.dll,0Harmony.dll,Engine.dll,LiveryPack.dll,Phantasm.KR44.dll "$here/Check.cs" -out:check.exe
 MONO_PATH=lib:. timeout 100 mono check.exe

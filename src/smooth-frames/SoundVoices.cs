@@ -26,6 +26,15 @@ namespace SmoothFrames
             return $"{playing.Count} sounds playing, {silenced.Count} of them silenced; most of all {Most(playing)}; silenced {Most(silenced)}";
         }
 
+        /// <summary>The sounds that began within the last seconds, with their length and how they are kept in memory.</summary>
+        public static string Begun(float seconds)
+        {
+            List<AudioSource> begun = UnityEngine.Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None)
+                .Where(s => s.isPlaying && s.clip && s.time <= seconds).ToList();
+            return begun.Count == 0 ? "none" : string.Join(", ", begun.GroupBy(s => s.clip).Take(8)
+                .Select(g => $"{g.Key.name} ({g.Key.length:F1} s, {g.Key.loadType}) {g.Count()}"));
+        }
+
         private static string Most(List<AudioSource> sounds) => sounds.Count == 0 ? "none" : string.Join(", ",
             sounds.GroupBy(s => s.clip ? s.clip.name : "(no recording)").OrderByDescending(g => g.Count()).Take(6).Select(g => $"{g.Key} {g.Count()}"));
 

@@ -72,7 +72,9 @@ at it in every physics step: in one long match no plane had any lift for about 7
 part now keeps the old body until the frame ends and then gets a new one (`PartBodies.cs`).
 
 **Lost sound.** When the sound can't be mixed in time, it crackles or stutters. The log now says when that happened, how
-much was lost and the frame rate at that time (`SoundWatch.cs`). Below 40 frames a second it also
+much was lost and the frame rate at that time (`SoundWatch.cs`). A standstill of a tenth of a second or more is written at
+once, with the memory Windows had to fetch back from the disk meanwhile and the sounds that had just begun (`SoundStall.cs`,
+`DiskReads.cs`): a recording that lies on the disk because memory is short would make the sound wait. Below 40 frames a second it also
 counts, twice a minute, how many sounds play and how many Unity silences because too many play at once (`SoundVoices.cs`),
 and how often the mix is too loud and gets cut off, and it names the code behind Unity's complaints about sounds. It only measures; it changes nothing.
 

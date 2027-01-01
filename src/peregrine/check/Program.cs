@@ -5,7 +5,7 @@ using System.Text;
 using MaximumYield.Shared;
 using Peregrine;
 
-// Checks the parts of the plugin that need neither Unity nor the game. With shapes.bin and wings.bin as arguments, also checks those files.
+// Checks the parts of the plugin that need neither Unity nor the game. With shapes.bin, wings.bin, the folder liveries and icon.bin as arguments, also checks those files.
 int failed = 0;
 void Check(bool ok, string what)
 {
@@ -293,6 +293,16 @@ if (args.Length > 2)
     Check(hulls.Length == 4, "there are four liveries besides the standard one");
     Check(hulls.All(file => NativeBytes.Unpack(file).Length - Blocks(4096) is >= 0 and < 64), "each has a whole picture for the hull");
     Check(hulls.All(file => NativeBytes.Unpack(file.Replace("_hull", "_parts")).Length - Blocks(2048) is >= 0 and < 64), "each has a whole picture for our shapes");
+}
+
+if (args.Length > 3)
+{
+    ILookup<string, System.Numerics.Vector2[]> regions = Regions.Read(NativeBytes.Unpack(args[3]).ToArray());
+    string[] sides = { "Elevon_Inner", "Elevon_Outer", "Engine", "Engine_Aft", "Intake", "Slat_Inner", "Slat_Mid", "Slat_Outer", "Tiperon", "Wing_LERX", "Wing_Mid", "Wing_Outer", "Wing_Root" };
+    string[] wanted = sides.SelectMany(name => new[] { $"NX_{name}_L", $"NX_{name}_R" }).Concat(new[] { "$", "NX_Fuselage_Cockpit", "NX_Fuselage_Nose", "NX_Fuselage_Tail" }).ToArray();
+    Check(regions.Select(region => region.Key).OrderBy(name => name).SequenceEqual(wanted.OrderBy(name => name)), "every region of the Huntsman's damage display has a shape");
+    Check(regions.All(region => region.All(corners => corners.All(at => Math.Abs(at.X) < 135 && Math.Abs(at.Y) < 135))), "the whole aircraft fits the damage display");
+    Check(sides.All(name => regions[$"NX_{name}_L"].All(corners => corners.All(at => at.X < 2)) && regions[$"NX_{name}_R"].All(corners => corners.All(at => at.X > -2))), "left is left and right is right");
 }
 
 Console.WriteLine(failed == 0 ? "All good." : $"{failed} failed.");

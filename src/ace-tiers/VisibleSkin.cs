@@ -47,6 +47,17 @@ namespace AceTiers
             harmony.Patch(mod.Read, prefix: Own(nameof(BeforeRead)));
             harmony.Patch(mod.Print, prefix: Own(nameof(BeforePrint)));
             harmony.Patch(mod.Hang, prefix: Own(nameof(BeforeHang)));
+            SkinCopy.Wake = FarJets(AppDomain.CurrentDomain.GetAssemblies().Select(one => one.GetType("NO_OPT.Client.ClientPresentationManager")).FirstOrDefault(type => type != null));
+        }
+
+        /// <param name="sleeper">What switches far units off in NO_Optimisation, or null without that mod.</param>
+        internal static Action<Aircraft> FarJets(Type sleeper)
+        {
+            if (sleeper == null) return _ => { };
+            MethodInfo wake = AccessTools.DeclaredMethod(sleeper, "Wake", new[] { typeof(Unit) });
+            if (wake != null) return (Action<Unit>)Delegate.CreateDelegate(typeof(Action<Unit>), wake);
+            log.LogWarning("NO_Optimisation switches far aircraft off in another way, so some aces that arrive far away get emblems only.");
+            return _ => { };
         }
 
         /// <summary>Everything used of NO Aces High here. Throws if an update renamed something, and then nothing is changed.</summary>
@@ -113,6 +124,12 @@ namespace AceTiers
         {
             GameObject made = aircraft.definition.unitPrefab;
             if (copies.TryGetValue(made, out SkinCopy known)) return known;
+            // Something hides the whole jet right now. That says nothing about its kind, so the next one is looked at again.
+            if (SkinCopy.Seen(aircraft).Count == 0)
+            {
+                log.LogWarning($"{aircraft.definition.unitName}: no part of an ace's jet is drawn, so its paint goes on as NO Aces High does it.");
+                return null;
+            }
             Trouble trouble = SkinCopy.TroubleWith(aircraft);
             SkinCopy copy = trouble == Trouble.None ? null : new SkinCopy(aircraft, trouble);
             if (copy != null)

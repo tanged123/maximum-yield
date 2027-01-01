@@ -1,6 +1,6 @@
 """Writes the plugin's files: python3 export.py <work> <folder> [model] [pictures]
 
-Needs what hull.py, paint.py, tiles.py, flame.py and icon.py leave in <work>. parts.npz holds our own shapes, right half, in the aircraft's
+Needs what hull.py, paint.py, tiles.py and flame.py leave in <work>. parts.npz holds our own shapes, right half, in the aircraft's
 axes and metres (x right, y up, z ahead). Every shape goes to the Huntsman's part beneath it, so that it moves and breaks off with it."""
 import json
 import os
@@ -170,7 +170,7 @@ def write_model(work, folder):
 
 
 def write_pictures(work, folder):
-    for name in ('hull', 'parts', 'gloss', 'tiles', 'tiles_glow', 'flame', 'icon'):
+    for name in ('hull', 'hull_gloss', 'parts', 'gloss', 'tiles', 'tiles_glow', 'flame'):
         pack.write(f'{folder}/{name}.bin', pack.picture(Image.open(f'{work}/{name}.png')))
     pack.write(f'{folder}/tiles_relief.bin', pack.relief(Image.open(f'{work}/tiles_relief.png')))
 

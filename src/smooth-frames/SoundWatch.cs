@@ -9,7 +9,13 @@ namespace SmoothFrames
         private const int MostLines = 60;
         private const float Slow = 40f; // frames a second below which the sounds are counted
 
+        private const int MostStalls = 40;
+
         private readonly SoundGaps gaps = new SoundGaps();
+        private readonly SoundStall stall = new SoundStall();
+        private int stalls;
+        private uint? pages;      // read from the disk when the sound's clock last moved
+        private float longest;    // frame since then, in seconds
         private double lost;
         private int times, lines, frames, counts;
         private readonly float[] heard = new float[256];
@@ -28,7 +34,11 @@ namespace SmoothFrames
             Application.logMessageReceived -= SoundVoices.Listen;
         }
 
-        private void Changed(bool device) => gaps.Reset();
+        private void Changed(bool device)
+        {
+            gaps.Reset();
+            stall.Reset();
+        }
 
         private void Start()
         {
@@ -41,10 +51,12 @@ namespace SmoothFrames
             if (!Application.isFocused)
             {
                 gaps.Reset();
+                stall.Reset();
                 return;
             }
             frames++;
             Listen();
+            LookForStall();
             double gap = gaps.Look(Time.realtimeSinceStartupAsDouble, AudioSettings.dspTime);
             if (gap > 0)
             {
@@ -68,6 +80,25 @@ namespace SmoothFrames
             lost = 0;
             times = frames = tooLoud = 0;
             loudest = 0;
+        }
+
+        /// <summary>Says at once when the sound stood still, how much was read from the disk meanwhile and which sounds had just begun.</summary>
+        private void LookForStall()
+        {
+            if (stalls >= MostStalls) return;
+            longest = Mathf.Max(longest, Time.unscaledDeltaTime);
+            double before = stall.Since, now = Time.realtimeSinceStartupAsDouble;
+            double lost = stall.Look(now, AudioSettings.dspTime);
+            if (stall.Since != now) return; // the clock hasn't moved yet
+            uint? read = DiskReads.Pages();
+            if (lost > 0)
+            {
+                stalls++;
+                string disk = read.HasValue && pages.HasValue ? $"{unchecked(read.Value - pages.Value) / 256f:F1} MB of memory came back from the disk" : "disk reads unknown";
+                Plugin.Log.LogInfo($"Sound stood still for {lost * 1000:F0} ms, longest frame {longest * 1000:F0} ms, {disk}; just begun: {SoundVoices.Begun((float)(now - before) + 0.3f)}.");
+            }
+            pages = read;
+            longest = 0;
         }
 
         /// <summary>What is mixed louder than 1 is cut off, which is heard as crackling. Many missiles with the same sound can add up to that.</summary>

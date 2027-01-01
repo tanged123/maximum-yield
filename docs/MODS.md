@@ -115,17 +115,17 @@ These are being tested and may still change or be left out of the next version.
 | --- | --- | --- | --- |
 | [MiG-21K Koshchei](https://github.com/kyleisred/mig-21k-koschei) | 1.0.1 | Cheap Russian fighter for rank 1. Needs Legacy Mod Compat. | None published |
 | [Molly's F-4E Phantom II](https://github.com/mon22144/f4-phantom-mod-for-nuclear-option) | 1.5.0 | Old Western fighter for rank 1, beside the MiG-21K. | CC BY-NC-SA 4.0, model by bohmerang |
-| [YF-23 Black Widow II](https://github.com/tanged123/maximum-yield/tree/main/src/black-widow) | 1.2.2 | American stealth fighter for rank 5, the alternative to the F-22E. Rebuilt from the model in QL81's mod, which is not installed itself. | None published. The shape comes from a commercial game: it must come out before anything is shared |
-| [XF-72 Nightjar](https://github.com/tanged123/maximum-yield/tree/main/src/nightjar) | 1.0.3 | Hypersonic superplane for rank 7, from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar, with new engines and other numbers. | Our plugin with ideas from its code (MIT). The model and paint are the author's: ask before anything is shared |
-| [RH-68 Sparrowhawk](https://github.com/tanged123/maximum-yield/tree/main/src/sparrowhawk) | 1.0.1 | Attack tiltrotor for rank 2, from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar, with a mended model and other numbers. | Our plugin with ideas from its code (MIT). The model and paint are the author's: ask before anything is shared |
-| [KR-37 Rosomakha](https://github.com/tanged123/maximum-yield/tree/main/src/rosomakha) | 1.1.1 | Heavy jump jet for rank 3, from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar, with a new body and other numbers. | Our plugin with ideas from its code (MIT). The model and paint are the author's: ask before anything is shared |
-| [UC-48 Bustard](https://github.com/tanged123/maximum-yield/tree/main/src/bustard) | 1.0.1 | Small transport for rank 1, from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar, with a tidied model and other numbers. | Our plugin. The model and paint are the author's: ask before anything is shared |
-| [FS-9B Lawin](https://github.com/tanged123/maximum-yield/tree/main/src/lawin) | 1.0.0 | Cheap strike jet for rank 2, after the FS-9B of [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar, with a new shape and other numbers. | Our plugin. Its cabin, landing gear and colours are the author's: ask before anything is shared |
+| [YF-23 Black Widow II](https://github.com/tanged123/maximum-yield/tree/main/src/black-widow) | 1.3.0 | American stealth fighter for rank 5, the alternative to the F-22E. Rebuilt from the model in QL81's mod, which is not installed itself. | None published. The shape comes from a commercial game: it must come out before anything is shared |
+| [XF-72 Nightjar](https://github.com/tanged123/maximum-yield/tree/main/src/nightjar) | 1.2.2 | Hypersonic superplane for rank 7, from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar, with new engines and other numbers. | Our plugin with ideas from its code (MIT). The model and paint are the author's: ask before anything is shared |
+| [RH-68 Sparrowhawk](https://github.com/tanged123/maximum-yield/tree/main/src/sparrowhawk) | 1.1.1 | Attack tiltrotor for rank 2, from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar, with a mended model and other numbers. | Our plugin with ideas from its code (MIT). The model and paint are the author's: ask before anything is shared |
+| [KR-37 Rosomakha](https://github.com/tanged123/maximum-yield/tree/main/src/rosomakha) | 1.2.5 | Heavy jump jet for rank 3, from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar, with a new body and other numbers. | Our plugin with ideas from its code (MIT). The model and paint are the author's: ask before anything is shared |
+| [UC-48 Bustard](https://github.com/tanged123/maximum-yield/tree/main/src/bustard) | 1.1.2 | Small transport for rank 1, from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar, with a tidied model and other numbers. | Our plugin. The model and paint are the author's: ask before anything is shared |
+| [FS-9B Lawin](https://github.com/tanged123/maximum-yield/tree/main/src/lawin) | 1.1.3 | Cheap strike jet for rank 2, after the FS-9B of [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar, with a new shape and other numbers. | Our plugin. Its cabin, landing gear and colours are the author's: ask before anything is shared |
 | [SAH-10A Adder](https://github.com/HoneyCEP/sah10a-adder) | 0.0.20 | Light two-seat attack helicopter for rank 1. | Own terms: may be included unchanged with credit, ask before publishing a changed version |
 | [AH-90 Super Ibis](https://github.com/KyleisRed/SolFaith-AH-90-Super-Ibis) | 1.0.0 | Fast attack helicopter for rank 2, built on the Ibis. | None published |
 | [CAH-621 Behemoth](https://github.com/HoneyCEP/cah621-behemoth) | 0.1.5 | Armoured cargo gunship for rank 4. | Own terms: may be included unchanged with credit, ask before publishing a changed version |
 | [Baanish Industries](https://github.com/baanish/baanish-industries) | 0.1.0 | Birdshot, a truck with a 155 mm flak gun against missiles and aircraft. Its own extra trucks in the game's missions are switched off. | MIT |
-| [FR-88 Peregrine](https://github.com/tanged123/maximum-yield/tree/main/src/peregrine) | 1.4.3 | Tailless superplane for rank 7 with scramjets, built from the FR-80 Huntsman, which it needs. | Ours. The Huntsman's model and paint are by Nomad, CC BY 4.0 |
+| [FR-88 Peregrine](https://github.com/tanged123/maximum-yield/tree/main/src/peregrine) | 1.4.10 | Tailless superplane for rank 7 with scramjets, built from the FR-80 Huntsman, which it needs. | Ours. The Huntsman's model and paint are by Nomad, CC BY 4.0 |
 | Project Wingman Mk.1 | 0.0.4 | Superplane for rank 7 that hovers with its landing skids out. | None published. The shape comes from a commercial game, and its author asks not to post the link in public: it must come out before anything is shared |
 | [Su-25 Frogfoot](https://github.com/Braianvladzgrid/su25-frogfoot-nuclear-option) | 0.1.4 | Russian ground attack aircraft. Needs Legacy Mod Compat. | GPL-3.0 |
 | [MiG-29 Fulcrum](https://github.com/IornMan1213/MiG29-NuclearOption) | 0.9.7 | Russian fighter. | MIT code, CC BY-NC-SA 4.0 model |
@@ -145,19 +145,19 @@ These are being tested and may still change or be left out of the next version.
 | Mod | Version | What it is for | Licence |
 | --- | --- | --- | --- |
 | [Vanilla Weapons](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-weapons) | 1.2.0 | Makes modded missiles, flares and gunsights follow the game's own rules. | Ours |
-| [Rapid Dragon](https://github.com/tanged123/maximum-yield/tree/main/src/rapid-dragon) | 1.1.1 | Boxes of cruise missiles that cargo planes drop. | Ours |
+| [Rapid Dragon](https://github.com/tanged123/maximum-yield/tree/main/src/rapid-dragon) | 1.1.2 | Boxes of cruise missiles that cargo planes drop. | Ours |
 | [Undertow Compat](https://github.com/tanged123/maximum-yield/tree/main/src/undertow-compat) | 1.2.0 | Joins Undertow and the Submarine Pack. | Ours |
-| [Looks](https://github.com/tanged123/maximum-yield/tree/main/src/looks) | 1.3.3 | New models and paint for modded aircraft, ships and weapons, among them the B-52J, B-1B, Centurion, Praetor, PB-22, Adler, Scarface, KR-44, J-36, P220, Su-25, Poeing Pack and Undertow. One plugin in place of eleven. | Ours, but made from those mods' own models and paint, so their licences apply |
-| [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.4.0 | More liveries, and military paint for computer-flown aircraft. | Ours |
-| [Mk.1 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/mk1-fixes) | 1.3.0 | Makes the Project Wingman Mk.1 run on game version 0.35, and brings its weapons and speed in line with the other superplanes. Finishes its landing legs. Does nothing without it. | Ours |
+| [Looks](https://github.com/tanged123/maximum-yield/tree/main/src/looks) | 1.5.3 | New models and paint for modded aircraft, ships and weapons, among them the B-52J, B-1B, Centurion, Praetor, PB-22, Adler, Scarface, KR-44, J-36, P220, Su-25, Poeing Pack and Undertow. One plugin in place of eleven. | Ours, but made from those mods' own models and paint, so their licences apply |
+| [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.4.9 | More liveries, and military paint for computer-flown aircraft. | Ours |
+| [Mk.1 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/mk1-fixes) | 1.3.4 | Makes the Project Wingman Mk.1 run on game version 0.35, and brings its weapons and speed in line with the other superplanes. Finishes its landing legs. Does nothing without it. | Ours |
 | [Tank Pack](https://github.com/tanged123/maximum-yield/tree/main/src/tank-pack) | 1.1.1 | Seventeen ground vehicles, from the M1A2 Abrams and T-72B3 to command posts, drone carriers and a land cruiser. Six borrow weapons from other mods. | Ours |
-| [New Maps](https://github.com/tanged123/maximum-yield/tree/main/src/new-maps) | 1.0.0 | Three more maps: Marisol Islands, Hvitsund and Kaizen, each with a war. From [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar. | Our plugin with its code (MIT). The maps are the author's. |
+| [New Maps](https://github.com/tanged123/maximum-yield/tree/main/src/new-maps) | 1.0.1 | Three more maps: Marisol Islands, Hvitsund and Kaizen, each with a war. From [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar. | Our plugin with its code (MIT). The maps are the author's. |
 | [Tsunami](https://github.com/tanged123/maximum-yield/tree/main/src/tsunami) | 1.0.0 | A wave after a nuclear blast at sea. | Ours |
-| [Far Horizon](https://github.com/tanged123/maximum-yield/tree/main/src/far-horizon) | 1.1.0 | Draws forests three times as far, and hides the straight edge of the sea from very high up. The forests are from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar (MIT). | Ours |
-| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.4.6 | Spoken stories for eighteen missions, and pilots, ships and ground units that react on the radio. The recordings are not in this repository. | Ours |
+| [Far Horizon](https://github.com/tanged123/maximum-yield/tree/main/src/far-horizon) | 1.2.0 | Draws forests three times as far, and hides the straight edge of the sea from very high up. The forests are from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar (MIT). | Ours |
+| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.4.6 | Spoken stories for twenty-one missions, and pilots, ships and ground units that react on the radio. The recordings are not in this repository. | Ours |
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
 | [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.4 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
-| Theater Command | 0.36.17 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
+| Theater Command | 0.36.36 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
 | [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.0 | One set of orders for the drones of every carrier, the F-35A's wingmen and the Raven, also in the RTS mode, with a short drone list. | Ours |
 
 ### Updated since 1.0.0
@@ -166,15 +166,15 @@ These mods are in version 1.0.0 too, and are newer now.
 
 | Mod | In 1.0.0 | Now |
 | --- | --- | --- |
-| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 169 | fork, main at PR 260 |
+| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 169 | fork, main at PR 290 |
 | [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.6.7 | 2.7.28 |
 | [Ace Combat Reloads](https://github.com/tanged123/Ace-Combat-Style-Reloads-For-Nuclear-Option) | 1.3.1 | 1.4.2 |
-| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.1.8 | 1.6.0 |
+| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.1.8 | 1.6.4 |
 | [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.1.0 | 1.3.0 |
-| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.25.0 | 1.73.0 |
-| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.1.1 | 1.10.1 |
+| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.25.0 | 1.80.0 |
+| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.1.1 | 1.10.8 |
 | [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.3.0 | 1.5.0 |
-| [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.10.0 | 1.28.1 |
+| [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.10.0 | 1.31.0 |
 | Fast Start | 1.2.0 | 1.11.0 |
 | Lean Memory | 1.4.0 | 1.13.0 |
 | [Macmillan Compat](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-compat) | 1.4.1 | 1.5.0 |
@@ -182,10 +182,10 @@ These mods are in version 1.0.0 too, and are newer now.
 | Courier Fixes | 1.0.1 | 1.6.0 |
 | [F-16M King Viper](https://github.com/Aryx3D/Aryx-F-16M) | 1.2.8 | 1.2.9 |
 | [QS-46 Vandal](https://github.com/bingusbelovd/qs46-vandal) | 1.5.0 | 1.5.1 |
-| [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | 1.5.0 |
-| [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | 1.3.1 |
+| [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.0.0 | 1.7.2 |
+| [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.1.1 | 1.4.0 |
 | [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.0.0 | 1.3.1 |
-| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.3.1 | 1.11.0 |
+| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.3.1 | 1.12.0 |
 | [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.2.0 | 1.4.2 |
 | [Ka-50 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/ka50-fixes) | 1.4.0 | 1.5.0 |
 | [Mercator Family](https://github.com/jptecr2314/Mercator-Family) | 0.1.4.5 | 0.1.5.3, with the B-75 bomber |
@@ -196,7 +196,7 @@ These mods are in version 1.0.0 too, and are newer now.
 | [J-20B Weilong](https://github.com/MarineRaider01/J-20B-Weilong-Test) | 0.1.0 | 0.1.3 |
 | Ka-50 | 0.9.2 | 0.9.2, with smaller pictures |
 | [StarFront](https://github.com/baanish/Star-Front) | 0.1.5 | 0.1.6 |
-| [Star Front Carriers](https://github.com/tanged123/maximum-yield/tree/main/src/star-front-carriers) | 1.1.0 | 1.2.0 |
+| [Star Front Carriers](https://github.com/tanged123/maximum-yield/tree/main/src/star-front-carriers) | 1.1.0 | 1.3.0 |
 | [Baanish Armory](https://github.com/baanish/baanish-armory) | 0.8.1 | 0.8.2 |
 | [SAH-24 Wild Vepr](https://github.com/HoneyCEP/sah24-wild-vepr) | 0.5.5 | 0.5.10 |
 | [AH-16N Little Owl](https://github.com/Talon-One-Fighter-Squadron/AH-16N-Little-Owl) | 1.0.8.42 | 1.0.8.53 |

@@ -103,6 +103,32 @@ internal static class Check
         return block.GetTexture(name) ?? surface.sharedMaterials[slot].GetTexture(name);
     }
 
+    /// <summary>Stands in for the part of NO_Optimisation that switches far units off.</summary>
+    private static class Sleeper
+    {
+        internal static Renderer[] Off = new Renderer[0];
+        internal static void Wake(Unit unit) { foreach (Renderer surface in Off) surface.forceRenderingOff = false; Off = new Renderer[0]; }
+    }
+
+    /// <summary>Aces arrive so far away that NO_Optimisation has switched them off.</summary>
+    private static void FarAway()
+    {
+        Texture2D theirs = Paint("theirs"), body = Paint("body");
+        var jet = new Jet("far JF-17");
+        Sleeper.Off = new Renderer[] { jet.Part("hull", 10f, Own("Mat_JF17_Exterior", theirs)) };
+        var hidden = new Jet("far KR-44");
+        MeshRenderer shown = hidden.Part("skin", 10f, Own("skin", theirs));
+        hidden.Part("donor", 10f, Game("skin", body)).forceRenderingOff = true;
+        foreach (Renderer surface in Sleeper.Off) surface.forceRenderingOff = true;
+        Expect("without the wake a far jet looks bare", jet.Trouble == "None");
+        AccessTools.Field(Copy, "Wake").SetValue(null, Call(ours.GetType("AceTiers.VisibleSkin", true), "FarJets", null, typeof(Sleeper)));
+        Expect("a far jet with its own materials is found", jet.Trouble == "NoLiveries");
+        Sleeper.Off = new Renderer[] { shown };
+        shown.forceRenderingOff = true;
+        Expect("a far jet's hidden donor is found", hidden.Trouble == "HidesItsOwn");
+        AccessTools.Field(Copy, "Wake").SetValue(null, Call(ours.GetType("AceTiers.VisibleSkin", true), "FarJets", null, new object[] { null }));
+    }
+
     private static int Main()
     {
         log.LogEvent += (_, line) => lines.Add(line.Data.ToString());
@@ -110,6 +136,7 @@ internal static class Check
         {
             AccessTools.Field(Copy, "GameSkin").SetValue(null, (Func<Material>)(() => Game("any", Paint("any"))));
             Kinds();
+            FarAway();
             OverTheMods();
             TwoSheets();
             OwnMaterials();

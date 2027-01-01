@@ -4,7 +4,7 @@
     <AssemblyName>LiveryPack</AssemblyName>
     <RootNamespace>LiveryPack</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.4.3</Version>
+    <Version>1.4.9</Version>
     <DebugType>none</DebugType>
     <!-- Override with -p:GameDir=... ; must end with a slash. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>
@@ -23,6 +23,9 @@
     <Reference Include="$(Managed)UniTask.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.TextRenderingModule.dll" Private="false" />
     <Reference Include="$(Managed)Assembly-CSharp.dll" Private="false" />
     <Reference Include="$(Managed)com.rlabrecque.steamworks.net.dll" Private="false" />
   </ItemGroup>

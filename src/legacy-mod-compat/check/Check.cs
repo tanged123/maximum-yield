@@ -126,6 +126,7 @@ internal static class Check
         Surfaces();
         WarningLights();
         MissingPaint();
+        GunPod();
         Settings();
         ConfigEntry<bool> hide = CanopyGlass.Hide;
 
@@ -222,6 +223,35 @@ internal static class Check
     }
 
     private static T New<T>() => (T)FormatterServices.GetUninitializedObject(typeof(T));
+
+    /// <summary>The Fenrir's built-in gun, and any other weapon, as the game mounts them.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void GunPod()
+    {
+        new Harmony("check").PatchAll(typeof(HiddenGunPod));
+        That(Harmony.GetPatchInfo(AccessTools.Method(typeof(Hardpoint), "SpawnMount")).Prefixes.Count == 1, "the gun pod is emptied before the game copies it");
+        GameObject pod = Fakes.Pod(out MeshFilter body, out SkinnedMeshRenderer barrels), other = Fakes.Pod(out MeshFilter otherBody, out _);
+        Mount("gun_30mm_rotary_pod", other);
+        Mount(null, null);
+        That(Fakes.Shapes.Count == 0, "the Brawler's pod keeps its shapes, and an empty mounting point is no trouble");
+        Mount(HiddenGunPod.Gun, pod);
+        That(Fakes.Shapes.Count == 2 && Fakes.Shapes[body] != null && Fakes.Shapes[body] == Fakes.Shapes[barrels], "every shape of the Fenrir's becomes the empty one");
+        Fakes.Shapes.Clear();
+        Mount(HiddenGunPod.Gun, pod);
+        That(Fakes.Shapes.Count == 0, "once is enough");
+    }
+
+    private static void Mount(string key, GameObject prefab)
+    {
+        WeaponMount weapon = null;
+        if (key != null)
+        {
+            weapon = New<WeaponMount>();
+            weapon.jsonKey = key;
+            weapon.prefab = prefab;
+        }
+        AccessTools.Method(typeof(HiddenGunPod), "Prefix").Invoke(null, new object[] { new NuclearOption.SavedMission.Loadout.Mount(weapon) });
+    }
 
     /// <summary>A hit on a ship's part that shows its damage on a model the mod doesn't have.</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -322,6 +352,7 @@ internal static class Check
         internal static void Install()
         {
             typeof(GameObject).GetField("Fake").SetValue(null, (Func<object, Type, object>)((model, wanted) =>
+                Pods.TryGetValue(model, out Array[] shapes) ? shapes.FirstOrDefault(s => s.GetType() == wanted) :
                 wanted == typeof(Renderer[]) ? Models.TryGetValue(model, out Renderer[] renderers) ? renderers : new Renderer[0] : null));
             var harmony = new Harmony("fakes");
             Action<MethodInfo, string> Fake = (method, with) => harmony.Patch(method, new HarmonyMethod(typeof(Fakes), with));
@@ -329,6 +360,8 @@ internal static class Check
             Fake(AccessTools.PropertyGetter(typeof(Encyclopedia), "i"), nameof(TheEncyclopedia));
             Fake(AccessTools.PropertyGetter(typeof(Renderer), "sharedMaterials"), nameof(SharedMaterials));
             Fake(AccessTools.PropertySetter(typeof(Renderer), "enabled"), nameof(Enable));
+            foreach (Type shape in new[] { typeof(MeshFilter), typeof(SkinnedMeshRenderer) })
+                Fake(AccessTools.PropertySetter(shape, "sharedMesh"), nameof(SetShape));
             Fake(AccessTools.PropertyGetter(typeof(UnityEngine.Object), "name"), nameof(Name));
             Fake(AccessTools.PropertyGetter(m, "shader"), nameof(ShaderOf));
             Fake(AccessTools.Method(m, "GetColor", new[] { typeof(string) }), nameof(GetColor));
@@ -342,6 +375,17 @@ internal static class Check
         private static bool TheEncyclopedia(ref Encyclopedia __result) { __result = Encyclopedia; return false; }
         private static bool SharedMaterials(Renderer __instance, ref Material[] __result) { __result = Panes[__instance]; return false; }
         private static bool Enable(Renderer __instance, bool value) { if (value) Shown.Add(__instance); else Shown.Remove(__instance); return false; }
+        internal static readonly Dictionary<object, Mesh> Shapes = new Dictionary<object, Mesh>(new ByReference());
+        private static readonly Dictionary<object, Array[]> Pods = new Dictionary<object, Array[]>(new ByReference());
+        private static bool SetShape(object __instance, Mesh value) { Shapes[__instance] = value; return false; }
+
+        internal static GameObject Pod(out MeshFilter body, out SkinnedMeshRenderer barrels)
+        {
+            GameObject pod = New<GameObject>();
+            Pods[pod] = new Array[] { new[] { body = New<MeshFilter>() }, new[] { barrels = New<SkinnedMeshRenderer>() } };
+            return pod;
+        }
+
         private static bool Name(object __instance, ref string __result) { Names.TryGetValue(__instance, out __result); return false; }
         private static bool ShaderOf(Material __instance, ref Shader __result) { __result = Of(__instance).Shader; return false; }
         private static bool GetColor(Material __instance, ref Color __result) { __result = Of(__instance).Colour; return false; }

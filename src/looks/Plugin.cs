@@ -23,7 +23,7 @@ using MaximumYield.Shared;
 namespace Looks;
 
 /// <summary>New shapes and paint for the pack's modded aircraft, weapons and vehicles. The mods' own files are not touched.</summary>
-[BepInPlugin(Guid, "Looks", "1.5.4")]
+[BepInPlugin(Guid, "Looks", "1.5.7")]
 [BepInDependency("com.nikkorap.blueprinter")]
 // Looks load after the mods they change, and after the earlier plugins that they replace, to notice them.
 [BepInDependency(StratofortressLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]

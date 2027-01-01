@@ -79,6 +79,7 @@ internal static class Dresser
         var material = new Material(old) { name = old.name + " (Looks)", hideFlags = HideFlags.DontUnloadUnusedAsset };
         // In every kind of paint the mask holds metal in red and gloss in alpha.
         if (material.HasProperty(ShipDamage)) PaintAsShip(material, Picture(wanted.Colour), Picture(wanted.Mask), Picture(wanted.Relief));
+        else if (wanted.Tinted >= 0 && material.HasProperty("_Paint")) PaintAsAttachment(material, Picture(wanted.Colour), Picture(wanted.Mask), Picture(wanted.Relief), Picture(wanted.Tinted));
         else if (material.HasProperty("_Basecolor")) PaintAsAircraft(material, Picture(wanted.Colour), Picture(wanted.Mask), Picture(wanted.Relief));
         else PaintPlain(material, Picture(wanted.Colour), Picture(wanted.Mask), Picture(wanted.Relief));
         return material;
@@ -109,6 +110,18 @@ internal static class Dresser
         foreach (string slot in new[] { "_Basecolor", "_BasecolorDmg", "_Livery" }) material.SetTexture(slot, colour);
         foreach (string slot in new[] { "_Normal", "_NormalDmg" }) material.SetTexture(slot, relief);
         material.SetTexture("_Metallic", mask);
+    }
+
+    /// <summary>
+    /// The game's paint for guns and racks, parts of which take the colour of the aircraft they hang on. Our shade is in the colour.
+    /// </summary>
+    private static void PaintAsAttachment(Material material, Texture2D colour, Texture2D mask, Texture2D relief, Texture2D tinted)
+    {
+        material.SetTexture("_BaseColor", colour);
+        material.SetTexture("_Paint", tinted);
+        material.SetTexture("_Metallic", mask);
+        material.SetTexture("_Normal", relief);
+        material.SetTexture("_AO", Texture2D.whiteTexture);
     }
 
     /// <summary>The game's ship plating. Its pictures of damage stay.</summary>

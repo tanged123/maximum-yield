@@ -251,11 +251,11 @@ internal static class Acts
         Stage.Answer = pixels;
         Stage.Give<Color32[]>(AccessTools.Method(typeof(Looks.Fq20an.DroneNoseLook), "Read"));
         Reader file = Read("fq20an/nose.bin");
-        file.Kind("FQN1");
-        Shape.Read(file, file.Int());
-        file.Corners();
-        Vector3[] high = file.Many<Vector3>(2 * file.Int()).Where((_, i) => i % 2 == 0).ToArray();
-        int framePoints = 868;
+        file.Kind("FQN2");
+        Vector3[] shape = Shape.Read(file, file.Int()).Points;
+        // In the game both shapes are cut up, so neither how many points they have nor where the cuts are may matter.
+        Vector3 low = new Vector3(-.8325f, .0584f, -1.4592f), high = new Vector3(.8325f, .9620f, 1.7195f);
+        int framePoints = 3140;
         Func<string, Aircraft> make = name =>
         {
             Node root = Stage.Node(name + "(Clone)"), cockpit = Stage.Path(root, "liftFan/cockpit"), hinge = Stage.Path(cockpit, "canopyHinge");
@@ -263,13 +263,17 @@ internal static class Acts
             Func<string, Node, int, string, Renderer> show = (part, under, points, paint) =>
                 Stage.Show(Stage.Node(part, under), Stage.Shape(part, points), Stage.Paint(paint, Skin, "_Livery", "_Basecolor", "_Normal", "_Metallic", "_AO")).Transform.GetComponent<Renderer>();
             Renderer frame = show("canopyFrame", hinge, framePoints, "FS20 CTOL paint SmallFighter1_skin");
+            Mesh frameShape = frame.transform.GetComponent<MeshFilter>().sharedMesh;
+            Engine.Data(frameShape).Box = new Bounds((low + high) / 2f, high - low);
             Node on = Engine.Of(frame);
             var inside = new[] { null, show("canopy_int", on, 9, "glass"), show("canopyFrame_int", on, 9, "interior"), show("cockpit_int", cockpit, 9, "interior") };
             var outside = new[] { frame, null, show("canopy", on, 9, "glass"), show("cockpit_int_simple", cockpit, 9, "black") };
             show("FQ-20A seat camera", Engine.Of(show("EjectionSeat", Stage.Path(cockpit, "pilot"), 9, "seat")), 9, "camera");
-            Node far = Engine.Of(show("cockpit_LOD1", cockpit, 106, "LOD"));
+            Node far = Engine.Of(show("cockpit_LOD1", cockpit, 296, "LOD"));
             Mesh distant = far.Transform.GetComponent<MeshFilter>().sharedMesh;
-            high.CopyTo(Engine.Data(distant).Vertices, 0);
+            // The canopy's top, a cut beside it, a place on the nose itself and one beside the nose.
+            Vector3[] tops = { new Vector3(0f, 1.05f, .12f), new Vector3(-.101f, .981f, .096f), shape[shape.Length / 2], new Vector3(1.2f, .9f, .1f) };
+            tops.CopyTo(Engine.Data(distant).Vertices, 0);
             Type paints = Stage.Mod("VortexConventional", "JpT.NuclearOption.VortexConventional.Fs20LodPaintBinding");
             AccessTools.Field(paints, "Original").SetValue(Engine.Add(far, paints), distant);
             var canopy = Engine.Add<Canopy>(on);
@@ -287,7 +291,11 @@ internal static class Acts
             Stage.Say(title + ": hinges " + ((Array)Get(canopy, "canopyHinges")).Length);
             foreach (string list in new[] { "cockpitRenderers", "exteriorRenderers" })
                 Stage.Say(title + ": " + list + " " + string.Join(" ", ((Renderer[])AccessTools.Field(typeof(Aircraft), list).GetValue(plane)).Select(r => r == null ? "-" : r.name + (r.enabled ? "" : " (off)"))));
-            foreach (Component far in Engine.Below(Engine.Of(plane)).SelectMany(n => n.Components).Where(c => c.GetType().Name == "Fs20LodPaintBinding")) Stage.Say(title + ": far away " + Stage.Of((Mesh)Get(far, "Original")));
+            foreach (Component far in Engine.Below(Engine.Of(plane)).SelectMany(n => n.Components).Where(c => c.GetType().Name == "Fs20LodPaintBinding"))
+            {
+                var mesh = (Mesh)Get(far, "Original");
+                Stage.Say(title + ": far away " + Stage.Of(mesh) + ", heights " + string.Join(" ", mesh.vertices.Take(4).Select(p => p.y.ToString("F3"))));
+            }
         };
         Stage.ModsAreIn();
         // The stand-in engine doesn't copy aircraft, so the template itself puts on the liveries.
@@ -313,10 +321,14 @@ internal static class Acts
             }
         }
         // Another version of the mod.
-        framePoints = 867;
+        Action<Aircraft> fits = plane => Looks.Fq20an.DroneNoseLook.Fits(plane.transform.Find("liftFan/cockpit/canopyHinge/canopyFrame").GetComponent<MeshFilter>().sharedMesh);
+        fits(other);
+        high.y += .1f;
         Aircraft strange = make("JP_FQ20_AN");
-        Known(strange);
-        whole("another version", strange);
+        bool refused = false;
+        try { fits(strange); }
+        catch (InvalidOperationException) { refused = true; }
+        if (!refused) throw new Exception("the nose goes onto a canopy frame of another size");
     }
 
     /// <summary>The game's parts of the Su-25 0.1.0, and what the mod wears on its outside. A star stands for Left and Right.</summary>
@@ -724,18 +736,19 @@ internal static class Acts
     private static void models()
     {
         var all = new List<Node>();
-        foreach (string file in new[] { "gunmageddon", "sl300", "mig29", "mig29smt", "b52j", "ships1509", "aryx", "multimissile", "naval", "macmillan" })
+        foreach (string file in new[] { "gunmageddon", "sl300", "mig29", "mig29smt", "b52j", "ships1509", "aryx", "ibis", "multimissile", "naval", "macmillan" })
         {
             Looks.Models.LooksFile looks = Looks.Models.LooksFile.Read(Read("models/" + file + ".looks"));
             int n = 0;
             if (looks.Models.Any(m => m.Hidden)) all.Add(Together(file, looks));
             foreach (var model in looks.Models)
-                foreach (string kind in new[] { "ship", "aircraft", "plain", "grey", "unpainted", "no shader", "other size" })
+                foreach (string kind in new[] { "ship", "aircraft", "attachment", "plain", "grey", "unpainted", "no shader", "other size" })
                 {
                     // Every model in every kind of paint would be a lot.
-                    if (kind != "plain" && n++ % 5 != 0) continue;
+                    if (kind != "plain" && !(kind == "attachment" && file == "ibis") && n++ % 5 != 0) continue;
                     Material paint = kind == "ship" ? Stage.Paint("ship paint", "ShipHull", "_BaseColorDamage", "_BaseColor", "_Normal", "_MetallicRoughness", "_PaintMask")
-                        : kind == "aircraft" ? Stage.Paint("aircraft paint", Skin, "_Basecolor", "_Livery", "_Normal", "_Metallic") : kind == "no shader" ? Stage.Paint("lost paint", "Hidden/InternalErrorShader") : Stage.Paint("paint", Lit, "_BaseMap");
+                        : kind == "aircraft" ? Stage.Paint("aircraft paint", Skin, "_Basecolor", "_Livery", "_Normal", "_Metallic")
+                        : kind == "attachment" ? Stage.Paint("gun paint", "Shader Graphs/ColorableAttachment", "_BaseColor", "_Paint", "_Normal", "_Metallic", "_AO") : kind == "no shader" ? Stage.Paint("lost paint", "Hidden/InternalErrorShader") : Stage.Paint("paint", Lit, "_BaseMap");
                     if (kind == "grey") { paint.SetTexture("_BaseMap", null); paint.SetColor("_BaseColor", new Color(.5f, .5f, .5f)); }
                     Node node = Stage.Node(file + " " + kind);
                     Mesh mesh = Stage.Shape(model.Name, model.OldPoints, 1, new Bounds(Vector3.zero, kind == "other size" ? model.OldSize * 1.2f : model.OldSize));

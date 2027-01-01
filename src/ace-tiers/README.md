@@ -66,16 +66,32 @@ A squadron wins by better jets or by more of them. In flights of six and more th
 | Harbour Watch | CFA-44 Nosferatu | Three F-22E, four Su-33M | A wall of eight, all from carriers |
 | Even Odds | ADF-01 Falken | XFA-27 Scarface | Two bosses, both with super weapons |
 | Switchboard | EA-36 with its jamming field | Three FS-41 | High and fast, with long shots |
+| Rookery | C-31F mothership | One more C-31F, two Bastions | Four motherships with 28 drones. See [Motherships](#motherships). |
 
 Switchboard's leader isn't an E-9, which carries no weapons: NO Aces High sends an ace home that has none left.
 
-Each has its own radio lines, conversations and emblem. In the nine that aren't from NO Aces High (Archer, Black Meridian, Even Odds,
-Harbour Watch, Jade Court, Lamplighters, Pale Riders, Saint Elmo and Switchboard) every pilot has their own lines, and the mod's general ones are switched off (`radio`). So a line that is added or
+Each has its own radio lines, conversations and emblem. In the ten that aren't from NO Aces High (Archer, Black Meridian, Even Odds,
+Harbour Watch, Jade Court, Lamplighters, Pale Riders, Rookery, Saint Elmo and Switchboard) every pilot has their own lines, and the mod's general ones are switched off (`radio`). So a line that is added or
 changed there stays text only until it is recorded.
 
 Six of them are copies of NO Aces High's own squadrons. The originals stay switched off in its settings
 (`ExcludedSquadrons`). After an update of the mod, compare the copies with its new files. Pilots with weapons written
 in the file keep those; the others get theirs by the rules above.
+
+### Motherships
+
+An ace's C-31F or Bastion with drones in its bays is flown by the pilot that the C-75 Mothership mod has for computer-flown carriers.
+That one works for the front line, so the plugin adds what a squadron needs:
+
+- They circle 32 km short of the squadron's target, inside the map and 400 m above each other, and launch once it is within 65 km.
+- At most 24 drones are out at once ("Most Drones At Once" in the settings, 4 to 32), shared between the motherships that are left. Below
+  30 frames per second it is 12. The rest of the drones follow as places get free.
+- Up to eight drones go for the squadron's target together. The others stay with their mothership or pick their own.
+- A mothership fights on when it is damaged. It leaves the map when its drones are used up or its fuel is low.
+- When a mothership is shot down, its drones break off and land where they can.
+
+This needs C-75 Mothership and [Drone Orders](../drone-orders) 1.2.1 or newer. Without them a squadron with motherships brings no drones, and the log
+says so. In multiplayer only the host decides.
 
 ### Intros
 
@@ -220,6 +236,7 @@ of the theme's name; a theme without files is left out. Music in the mod's own `
 | Leviathan | [Juggernaut](https://www.scottbuckley.com.au/library/juggernaut/) |
 | MISTER X | [Omega](https://www.scottbuckley.com.au/library/omega/) |
 | Pale Riders | [Terminus](https://www.scottbuckley.com.au/library/terminus/) |
+| Rookery | [Goliath](https://www.scottbuckley.com.au/library/goliath/) |
 | Saint Elmo | [Ignis](https://www.scottbuckley.com.au/library/ignis/) |
 | Switchboard | [Hour of the Witch](https://www.scottbuckley.com.au/library/hour-of-the-witch/) |
 | Umbra Solis | [Signal to Noise](https://www.scottbuckley.com.au/library/signal-to-noise/) |
@@ -302,4 +319,5 @@ dotnet run --project src/ace-tiers/check/rules
 aircraft, stations and weapons too.
 
 `check/game/run.sh <game folder>` runs the built plugin against the installed NO Aces High, with Unity replaced by
-stand-ins, lets the mod itself decide whether an attacker leaves, has it read our squadron files and all intros, and has it make emblems for squadrons without one (left in the work folder's `emblems`). Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.
+stand-ins, lets the mod itself decide whether an attacker leaves, has it read our squadron files and all intros, and has it make emblems for squadrons without one (left in the work folder's `emblems`). With C-75 Mothership and Drone Orders in the game folder it also flies a squadron of
+four motherships through launch, swarm and withdrawal. Run it after every update of that mod. It cannot show how well the AI flies a jet or uses a super weapon.

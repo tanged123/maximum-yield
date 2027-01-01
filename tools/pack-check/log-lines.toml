@@ -395,8 +395,11 @@ good = [
 
 [[plugin]]
 name = "Angel Flares"
-good = [{ line = "On: the angel flare salvo for [1-9]\\d* big planes" }]
-bad = ["Better Flares isn't installed"]
+good = [
+  { line = "On: the angel flare salvo for [1-9]\\d* big planes" },
+  { line = "On: all flare smoke within \\d+ km of the camera", since = "1.1.0" },
+]
+bad = ["Better Flares isn't installed", "because Better Flares or the game is different"]
 
 [[plugin]]
 name = "Carrier Fixes"

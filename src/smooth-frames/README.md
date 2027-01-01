@@ -128,7 +128,9 @@ twenty changes by plane mods run for each of those parts too, although each only
 none of these mods own now take a short way (`FlightSums.cs`): the game's own code without the changes, and in simplified
 flight, where all parts push the same body, one push per plane with the sum of the forces (`ForceSum.cs`). A plane belongs
 to such a mod if its key is in the list there, or if it carries one of the mod's components. Each change was read before it
-went on the list. If a mod makes one that isn't there, all planes keep the long way and the log names it: read it, then add it.
+went on the list. If a mod makes one that isn't there, all planes keep the long way and the log names it: read it, then add it
+to `KnownChanges.cs`. `dotnet run --project src/smooth-frames/check/plugins -- <folder of plugins>` finds such changes before an
+install.
 A plane's first 60 steps on the short way, and one in 64 after that, are worked out both ways; a plane for which they differ
 keeps the long way, and the log says so. `check/rotor` also compares the sums of forces. Setting: `Shorter Flight Sums`.
 

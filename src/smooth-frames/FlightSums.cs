@@ -19,35 +19,6 @@ namespace SmoothFrames
     /// </summary>
     internal static class FlightSums
     {
-        /// <summary>Changes that were read: each does nothing for the planes of others. Any other change turns the short way off.</summary>
-        private static readonly HashSet<string> Known = new HashSet<string>
-        {
-            "JpT.NuclearOption.VortexConventional.Fs20VaporDriver+ReadLoads.Postfix",
-            "JpT.NuclearOption.VortexConventional.Fs20FlightController+ElevonJob.Postfix",
-            "JpT.NuclearOption.VortexConventional.Fs20TPartPhysics+PointVelocity.Postfix",
-            "JpT.NuclearOption.VortexConventional.Fs20TPartPhysics+ApplyMoment.Prefix",
-            "JpT.NuclearOption.VortexConventional.Fs20NetworkSurfaces+CompletedLoads.Postfix",
-            "Fs20ExSplitControl.MixInputs", "Fs20ENativeCanard.MixInputs",
-            "JpT.NuclearOption.Kr67Family.Kr67X2.Area", "JpT.NuclearOption.Kr67Family.Kr67X2.Mix",
-            "JpT.NuclearOption.Kr67Family.Kr67Ekt.WingJob", "JpT.NuclearOption.Kr67Family.Kr67Ekt.Mix",
-            "JpT.NuclearOption.Kr67Family.NgadWingSpoiler.UpdateAerodynamics",
-            "JpT.NuclearOption.Kr67Family.Krb67aWingActuator.UpdateElevon",
-            "JpT.NuclearOption.Kr67Family.Kr67Vapor.ReadLoad",
-            "Japensou.NuclearOption.Superheavy.SuperheavyFlightDynamics+ReplaceDonorAero.Prefix",
-            "Japensou.NuclearOption.Superheavy.SuperheavyFlightDynamics+ReplaceDonorAero.Finalizer",
-            "Japensou.NuclearOption.CurrentDamage.NativePartitionIntegration+OwnedJobBounds.Postfix",
-            "Japensou.NuclearOption.CurrentDamage.NativePartitionIntegration+OwnedJobDiagnostics.Prefix",
-            "Japensou.NuclearOption.CurrentDamage.CourierWaterline.AfterUpdateJobFields",
-            "Japensou.NuclearOption.Fs42.Fs42Vapor.Read",
-            "NukeOps.NX.SplitFlapPatch.BeforeUpdate", "EA36.EA36HighSpeedStability.AfterUpdateJobFields",
-            "Centurion.SurfaceRules.AfterUpdateJobFields",
-            "Centurion.LiftDistanceLimit.AllowExtendedSpan", // only decides when the game writes an error
-            "B52Systems.FlappedAirfoil.Postfix", "B52Systems.AeroCentresPatch.Postfix",
-            "JAS39E.JAS39EPressurePoint.Refresh", "Mirage4000.Mirage4000PressurePoint.UpdatePoint", "Su47.Su47PressurePoint.Refresh",
-            "Eroge.J36.J36Aerodynamics.UpdatePart", "Eroge.J36.J36Aerodynamics.UpdateLeadingFlap",
-            "Reasonix.J20.AeroControl.Plugin.AfterNativePartUpdate",
-        };
-
         /// <summary>The planes of those mods, by the start of their key. They are also known by the mods' components on them.</summary>
         private static readonly string[] Owned =
         {
@@ -198,6 +169,7 @@ namespace SmoothFrames
             if (ours.controlInputs.Equals(theirs.controlInputs) && ours.pitchRange == theirs.pitchRange && ours.rollRange == theirs.rollRange && ours.yawRange == theirs.yawRange
                 && ours.brakeRange == theirs.brakeRange && ours.currentPitch == theirs.currentPitch && ours.currentRoll == theirs.currentRoll && ours.currentYaw == theirs.currentYaw
                 && ours.maxSplit == theirs.maxSplit && ours.splitDrag == theirs.splitDrag && ours.yawSplitFactor == theirs.yawSplitFactor && ours.servoSpeed == theirs.servoSpeed
+                && ours.restingRotation.Equals(theirs.restingRotation) && ours.restingSplitRotation.Equals(theirs.restingSplitRotation)
                 && ours.flap == theirs.flap && ours.gearState == theirs.gearState && ours.IsDetached == theirs.IsDetached) return;
             Keep(plane, Craft(surface));
         }
@@ -296,7 +268,7 @@ namespace SmoothFrames
                     if (change?.DeclaringType == null || change.DeclaringType.Assembly == typeof(FlightSums).Assembly) continue;
                     string name = $"{change.DeclaringType.FullName}.{change.Name}";
                     Changers.Add(change.DeclaringType.Assembly);
-                    if (Known.Contains(name)) continue;
+                    if (KnownChanges.Names.Contains(name)) continue;
                     ok = false;
                     Say($"All planes keep the long way through the flight sums: {name} of {patch.owner} changes {method.DeclaringType.Name}.{method.Name} and hasn't been read yet.");
                 }

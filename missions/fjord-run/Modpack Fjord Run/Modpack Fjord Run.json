@@ -1246,6 +1246,10 @@
     {
      "UnitType": "Aryx_Interceptor1",
      "Count": 4
+    },
+    {
+     "UnitType": "F35C_LightningII",
+     "Count": 4
     }
    ],
    "startingBalance": 1000.0,
@@ -1347,11 +1351,19 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
      "BS_RH68Sparrowhawk",
      "SAH10A_Adder",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "JAS39E_Gripen",
+     "Mirage4000",
+     "Su47_Berkut",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -1366,15 +1378,6 @@
      "LVT_Ohio",
      "LVT_Columbia",
      "LVT_Belgorod",
-     "CI-39",
-     "CI-41",
-     "CI-42",
-     "CI-43",
-     "baanish_varun",
-     "JAS39E_Gripen",
-     "F35C_LightningII",
-     "Mirage4000",
-     "Su47_Berkut",
      "solar_su30",
      "J16_StrikeFlanker",
      "AC91_Palisade"

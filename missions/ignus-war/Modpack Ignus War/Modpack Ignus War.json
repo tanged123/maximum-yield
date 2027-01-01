@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "Two carrier groups, three islands between them, and nobody is going home early.\u000b\u000bTake Hogshead, Feldspar and Bifurca, and sink Primeva's carrier Taihang off Harmony Sands. The order is up to you. Destroy most of an island's garrison and our marines land and take the airbase, which you can then fly from.\u000b\u000bBoth sides launch aircraft all the time: a few light ones at first, more and heavier ones with every island. Bomb the factories at Harmony Sands and fewer of theirs come back.\u000b\u000bIf our carrier Resolute sinks, the war is lost. Land-based jets such as the F-16M can't use it, so find those at our airfields. You start with twelve types of aircraft and earn better ones, up to four superplanes. You can fly again after being shot down.",
+  "description": "Two carrier groups, three islands between them, and nobody is going home early.\u000b\u000bTake Hogshead, Feldspar and Bifurca, and sink Primeva's carrier Taihang off Harmony Sands. The order is up to you. Destroy most of an island's garrison and our marines land and take the airbase, which you can then fly from.\u000b\u000bBoth sides launch aircraft all the time: a few light ones at first, more and heavier ones with every island. Bomb the factories at Harmony Sands and fewer of theirs come back.\u000b\u000bIf our carrier Resolute sinks, the war is lost. Land-based jets such as the F-16M can't use it, so find those at our airfields. You start with thirteen types of aircraft and earn better ones, up to four superplanes. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -1495,6 +1495,10 @@
      "Count": 6
     },
     {
+     "UnitType": "JAS39E_Gripen",
+     "Count": 6
+    },
+    {
      "UnitType": "Multirole1",
      "Count": 6
     },
@@ -1647,10 +1651,18 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
      "SAH10A_Adder",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "F35C_LightningII",
+     "Mirage4000",
+     "Su47_Berkut",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -1664,15 +1676,6 @@
      "LVT_Ohio",
      "LVT_Columbia",
      "LVT_Belgorod",
-     "CI-39",
-     "CI-41",
-     "CI-42",
-     "CI-43",
-     "baanish_varun",
-     "JAS39E_Gripen",
-     "F35C_LightningII",
-     "Mirage4000",
-     "Su47_Berkut",
      "solar_su30",
      "J16_StrikeFlanker",
      "AC91_Palisade"

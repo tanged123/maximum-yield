@@ -39,6 +39,7 @@ internal static class Core
             Stages();
             FilesAndNumbers();
             Pictures();
+            NosePaint();
             List();
             Superplanes();
         }
@@ -198,6 +199,47 @@ internal static class Core
         try { work(); }
         catch (T) { return true; }
         return false;
+    }
+
+    /// <summary>A nose of 2 x 2 metres whose joint runs along the left and right edge of the sheet.</summary>
+    private static void NosePaint()
+    {
+        const int size = Looks.Fq20an.NoseSheet.Size, grid = 128;
+        Looks.Fq20an.NoseSheet sheet;
+        using (var memory = new MemoryStream())
+        using (var w = new BinaryWriter(memory))
+        {
+            w.Write(2f); w.Write(2f);
+            w.Write(40);
+            for (int i = 0; i < 40; i++)
+            {
+                // Up the left edge and down the right one. On the livery both are somewhere else.
+                float x = i < 20 ? 0f : 1f, y = (i < 20 ? i : 39 - i) / 19f;
+                w.Write(x); w.Write(y); w.Write(x * .5f + .25f); w.Write(y * .5f + .25f);
+            }
+            for (int i = 0; i < grid * grid; i++) { w.Write((i % grid + .5f) / grid * 2f); w.Write((i / grid + .5f) / grid * 2f); }
+            for (int i = 0; i < size * size; i++) w.Write((byte)(i < size * size / 2 ? 128 : 64));
+            var file = new Reader(NativeBytes.Of(memory.ToArray()), "nose");
+            sheet = new Looks.Fq20an.NoseSheet(file);
+            file.End();
+        }
+        Color32 sand = new Color32(200, 180, 150, 255), brown = new Color32(90, 80, 60, 255);
+        Func<Func<int, int, Color32>, Color32[]> paint = livery => sheet.Paint(Enumerable.Range(0, size * size).Select(i => livery(i % size, i / size)).ToArray());
+        Func<Color32, Color32, bool> same = (a, b) => Math.Abs(a.r - b.r) < 3 && Math.Abs(a.g - b.g) < 3 && Math.Abs(a.b - b.b) < 3 && a.a == 255;
+        Func<int, int, int> at = (x, y) => y * size + x;
+
+        Color32[] plain = paint((x, y) => sand);
+        That(Enumerable.Range(0, size * size / 2).All(i => same(plain[i], sand)), "a livery of one colour gives a nose of that colour");
+        That(same(plain[at(500, 900)], new Color32(100, 90, 75, 255)), "the seams' tone comes on top");
+        Color32[] two = paint((x, y) => x < size / 2 ? sand : brown);
+        That(same(two[at(5, 200)], sand) && same(two[at(450, 200)], sand) && same(two[at(570, 200)], brown) && same(two[at(1018, 200)], brown), "each side's colour runs on to the middle and ends there");
+        // A number or a seam right at the joint.
+        Color32[] marked = paint((x, y) => y == 300 || y > 500 && y < 512 ? new Color32(255, 0, 0, 255) : sand);
+        That(marked.Take(size * size / 2).All(c => same(c, sand)), "marks at the joint don't spread");
+        // Every place along the joint in another colour: nothing to call a field.
+        var random = new System.Random(4);
+        Color32[] wild = Enumerable.Range(0, size * size).Select(_ => new Color32((byte)random.Next(256), (byte)random.Next(256), (byte)random.Next(256), 255)).ToArray();
+        That(sheet.Paint(wild).All(c => c.a == 255), "even noise gives a picture");
     }
 
     private static void FilesAndNumbers()

@@ -158,6 +158,15 @@ public static class Engine
         Node n = Of(o);
         if (n != null && ReferenceEquals(n.Object, o) && n.Parent != null) n.Parent.Children.Remove(n);
     }
+    /// <summary>Only for shapes: no look copies anything else.</summary>
+    public static T Object_Instantiate<T>(T o) where T : UObject
+    {
+        if (!(o is Mesh)) throw new NotSupportedException("a copy of " + o.GetType());
+        MeshData old = Ready((Mesh)(UObject)o);
+        var copy = (T)New(typeof(T));
+        Set(copy, "data", new MeshData { Vertices = (Vector3[])old.Vertices.Clone(), Normals = (Vector3[])old.Normals.Clone(), Uv = (Vector2[])old.Uv.Clone(), Tangents = (Vector4[])old.Tangents.Clone(), Triangles = old.Triangles.Select(t => (int[])t.Clone()).ToList() });
+        return copy;
+    }
     public static void Object_DontDestroyOnLoad(UObject o) { }
     public static void GameObject__ctor(GameObject g) { GameObject__ctor(g, "New Game Object"); }
     public static void GameObject__ctor(GameObject g, string name)
@@ -303,7 +312,7 @@ public static class Engine
         System.Runtime.InteropServices.Marshal.Copy(data, bytes, 0, size);
         Set(t, "bytes", Hash(bytes));
     }
-    public static void Texture2D_SetPixels32(Texture2D t, Color32[] pixels) { Set(t, "bytes", string.Join(" ", pixels.Select(p => p.ToString()))); }
+    public static void Texture2D_SetPixels32(Texture2D t, Color32[] pixels) { Set(t, "bytes", Hash(pixels.SelectMany(p => new[] { p.r, p.g, p.b, p.a }).ToArray())); }
     public static void Texture2D_Apply(Texture2D t, bool mips, bool close) { Set(t, "apply", mips + " " + close); }
     public static void Texture_set_anisoLevel(Texture t, int value) { Set(t, "aniso", value); }
     public static void Texture_set_filterMode(Texture t, FilterMode value) { Set(t, "filter", value); }
@@ -311,9 +320,10 @@ public static class Engine
     public static void Texture_set_wrapMode(Texture t, TextureWrapMode value) { if (value != TextureWrapMode.Repeat || Get<TextureWrapMode>(t, "wrap") != value) Set(t, "wrap", value); }
     public static bool ImageConversion_LoadImage(Texture2D t, byte[] data, bool close) { Set(t, "bytes", Hash(data)); Set(t, "width", 64); Set(t, "height", 64); return true; }
     public static bool ImageConversion_LoadImage(Texture2D t, byte[] data) { return ImageConversion_LoadImage(t, data, false); }
-    private static readonly Texture2D black = Named("game's black");
+    private static readonly Texture2D black = Named("game's black"), white = Named("game's white");
     private static Texture2D Named(string name) { var t = New<Texture2D>(); Set(t, "name", name); return t; }
     public static Texture2D Texture2D_get_blackTexture() { return black; }
+    public static Texture2D Texture2D_get_whiteTexture() { return white; }
 
     public static string Hash(byte[] data)
     {

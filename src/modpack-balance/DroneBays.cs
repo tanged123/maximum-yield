@@ -174,10 +174,14 @@ namespace ModpackBalance
             RailDelay(to) = RailDelay(from);
         }
 
-        private static void HideWingPylon(Transform drone)
+        /// <summary>
+        /// The pylon would hang in the air below the drone. Taken out of the scene rather than not drawn: the F-4E mod switches
+        /// the drawing of every mount's parts back on, on all aircraft.
+        /// </summary>
+        internal static void HideWingPylon(Transform drone)
         {
             foreach (MeshRenderer part in drone.parent.GetComponentsInChildren<MeshRenderer>(true))
-                if (!part.transform.IsChildOf(drone)) part.enabled = false;
+                if (!part.transform.IsChildOf(drone) && !drone.IsChildOf(part.transform)) part.gameObject.SetActive(false);
         }
 
         // Patches to the C-31F's own code, which has its own feed for the drop bays.

@@ -19,7 +19,7 @@ internal static class PartLift
     private const float Worrying = 0.1f;
 
     /// <summary>The jets this is done for, by their keys in the game.</summary>
-    internal static readonly HashSet<string> Moved = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback", "F4E_Phantom" };
+    internal static readonly HashSet<string> Moved = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback", "F4E_Phantom", "J16_StrikeFlanker" };
 
     private static readonly AccessTools.FieldRef<AeroPart, Transform> LiftNormal = AccessTools.FieldRefAccess<AeroPart, Transform>("liftNormal");
     private static readonly AccessTools.FieldRef<HighLiftDevice, AeroPart> HighLiftPart = AccessTools.FieldRefAccess<HighLiftDevice, AeroPart>("aeroPart");

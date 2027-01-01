@@ -352,9 +352,10 @@ static class Check
         string text = File.ReadAllText(file);
         text = text.Replace("YAL-1 = 20", "YAL-1 = -1").Replace("Cyclone patrol boat = 120/168/2/4", "Cyclone patrol boat =")
             .Replace("USS Missouri = 540/530/5/30", "USS Missouri = 540/530").Replace("Warn At Any Distance = false", "Warn At Any Distance = true")
-            .Replace("Settings Version = 9", "Settings Version = 1").Replace("MiG-21K = 18", "MiG-21K = 24").Replace("E-9 Blackout = 180", "E-9 Blackout = 250").Replace("X-02S = 425", "X-02S = 350").Replace("X-02S = 7", "X-02S = 6").Replace("Add Rank 7 = true", "Add Rank 7 = false").Replace("PB-22 Trident = Bomber; Russia", "PB-22 Trident = Bomber; US, NATO")
+            .Replace("Settings Version = 10", "Settings Version = 1").Replace("MiG-21K = 18", "MiG-21K = 24").Replace("E-9 Blackout = 180", "E-9 Blackout = 250").Replace("X-02S = 425", "X-02S = 350").Replace("X-02S = 7", "X-02S = 6").Replace("Add Rank 7 = true", "Add Rank 7 = false").Replace("PB-22 Trident = Bomber; Russia", "PB-22 Trident = Bomber; US, NATO")
             .Replace("F-35A = 140", "F-35A = 170").Replace("J-20 = 4", "J-20 = 3").Replace("C-31F = Ace; Any", "C-31F = Elite; Any").Replace("CFA-44 Nosferatu = Ace; Russia", "CFA-44 Nosferatu = Ace; Japan")
-            .Replace("Grom-2, K-30M", "Grom-2").Replace("P-270 Moskit, K-30M", "P-270 Moskit, R-73");
+            .Replace("Grom-2, K-30M", "Grom-2").Replace("P-270 Moskit, K-30M", "P-270 Moskit, R-73")
+            .Replace("AAM-44 Bifrost, R-37M", "AAM-44 Bifrost").Replace("Grom-1 = 0.68", "Grom-1 = 0.8");
         File.WriteAllText(file, text);
         Get("YAL1").radarSize = 0.0025f;
         foreach (string key in new[] { "Cyclone_PB", "Missouri_BB" })
@@ -377,6 +378,8 @@ static class Check
         Same("Old C-31F tier replaced", settings.LoadoutRules["C31F_Transport"].Tier, Tier.Ace);
         Same("Changed CFA-44 rule kept", settings.LoadoutRules["CFA44_Nosferatu"].Nations, Nation.Japan);
         Same("Old Su-57 list replaced", settings.Chosen["Su57_Felon"].Contains("K-30M"), true);
+        Same("Earlier MiG-31B list with additions replaced", settings.Chosen["MiG31B"].Contains("R-37M"), true);
+        Same("Old Grom-1 price replaced", settings.WeaponPrice["Su35S_Grom1"], 0.68f);
         Same("Changed Su-33 list kept", settings.Chosen["Su33_FlankerD"].Contains("K-30M"), false);
         foreach (string key in new[] { "Cyclone_PB", "Missouri_BB" })
             Same(key + " left alone", ((ShipPart)parts[book.ships.First(x => x.jsonKey == key).unitPrefab][0]).GetArmorProperties().pierceArmor, 300f);
@@ -686,6 +689,16 @@ static class Check
         Same("New weapons, Ifrit", Offered(Station("Multirole1", none, late)), "- mjolnir bifrost");
         Same("New weapons, PB-22", Offered(Station("PB22Trident", none, late)), "- bifrost");
         Same("New weapons, superplane", Offered(Station("CFA44_Nosferatu", none, late)), "- zircon mjolnir bifrost");
+
+        // Eroge Weapon Pack 0.3.14: by nation and strength. Of the two Meteors only its own stays.
+        WeaponMount[] latest =
+        {
+            Option("AAM-29 Scythe", rack: "scythe"), Option("MBDA METEOR", 1.2f, "METEOR_Single"), Option("MBDA Meteor", 2.5f, "meteor"), Option("AIM-260A JATM", 2.6f, "jatm"), Option("R-37M", 4.5f, "r37"), Option("MICA-IR", 0.83f, "micair"),
+            Option("YJ-21", 12f, "yj21"), Option("MPHM-60", 5f, "mphm"), Option("Kh-47M2 Kinzhal", 10.8f, "kinzhal"), Option("LD-8A", 1.35f, "ld8"), Option("JSM", 1.5f, "jsm"), Option("GBU-8", 0.2f, "gbu8")
+        };
+        foreach (var one in new[] { ("RafaleM_AC8", "meteor micair"), ("F15EX_MTD", "jatm"), ("F35C_LightningII", "jatm jsm"), ("MiG31B", "r37"), ("J16_StrikeFlanker", "ld8"), ("Mirage4000", ""), ("Su33_FlankerD", ""),
+            ("Aryx_F16M_KingViper", "jatm"), ("Multirole1", "r37"), ("PB22Trident", "r37 kinzhal"), ("trainer", "") })
+            Same("Newest weapons, " + one.Item1, Offered(Station(one.Item1, none, latest)), ("- scythe " + one.Item2).TrimEnd());
 
         // A copy may stand in where the original has no rack, by the original's rules.
         WeaponMount[] copies = { Option("AIM-9X Sidewinder", rack: "copy9x"), Option("AIM-9M Sidewinder", rack: "copy9m"), Option("AIM-120D AMRAAM", rack: "copy120") };

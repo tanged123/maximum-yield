@@ -75,7 +75,7 @@ namespace ModpackBalance
             new Change("PL17_Missile", "PL-17E", 8f, 2.5f),
             new Change("PL16_Missile", "PL-16E", 4.5f, 1.35f),
             new Change("PL15_Missile", "PL-15E", 2.5f, 1.1f),
-            // Eroge Weapon Pack 0.3.6.1 raised its range from 130 to 200 km, as far as the PL-16E.
+            // Eroge Weapon Pack 0.3.6.1 and later raised its range from 130 to 200 km, as far as the PL-16E.
             new Change("AIM174B_Missile", "AIM-174B", 4.5f, 2.8f),
             // They home on moving ships at over 2,000 m/s. The game's Piledriver costs 8.35M and can't hit a moving ship.
             new Change("YJ17", "YJ-17", 12f, 7.5f),
@@ -90,7 +90,7 @@ namespace ModpackBalance
             // More than an iron bomb of its weight for the fire it leaves, less than a guided one.
             new Change("F4E_BLU27B_Napalm_Bomb", "BLU-27/B Napalm", 0.08f, 0.25f),
             new Change("Su35S_Kh38MT", "Kh-38MT", 0.535f, 0.12f),
-            new Change("Su35S_Grom1", "Grom-1", 0.8f, 0.12f),
+            new Change("Su35S_Grom1", "Grom-1", 0.68f, 0.12f, before: 0.8f),
             new Change("Su35S_Grom2", "Grom-2", 0.425f, 0.06f),
             new Change("Su35S_KAB250LG", "KAB-250LG", 0.08f, 0.015f),
             new Change("Su35S_KAB500KrM", "KAB-500Kr-M", 0.12f, 0.02f),
@@ -149,6 +149,31 @@ namespace ModpackBalance
             new Change("sr31r", "SR-31R Halberd", 0.3f, 0.2f),
             // It turns less sharply than the R-74M2 and falls for flares more often, but flies further.
             new Change("vk24m", "VK-24M Striga", 0.45f, 0.654f),
+
+            // Eroge Weapon Pack 0.3.14 and its 27 new weapons, each next to the nearest one in the pack.
+            // As before: it is a little better than the other modern dogfight missiles, not twice as good.
+            new Change("PL10_Missile", "PL-10", 0.25f, 0.45f),
+            new Change("EWP_R74M2_Missile", "R-74M2 (Eroge Weapon Pack)", 0.36f, 0.31f), // the Su-35S's own
+            // The PL-15E costs 2.5M and reaches 145 km. These two reach 150 and 155.
+            new Change("EWP_METEOR_Missile", "MBDA Meteor", 2.5f, 2.35f),
+            new Change("EWP_AIM260A_Missile", "AIM-260A JATM", 2.6f, 1.65f),
+            // As far as the PL-16E and AIM-174B, which cost 4.5M, or further.
+            new Change("EWP_R37M_Missile", "R-37M", 4.5f, 2.95f),
+            new Change("EWP_AIM424_Missile", "AIM-424 Malice", 4.7f, 2.45f),
+            // It hunts moving ships at Mach 6 with the YJ-17's blast and range.
+            new Change("EWP_YJ21_Missile", "YJ-21", 12f, 8.5f),
+            // Mach 5, like the YJ-19, with a smaller warhead. From 5M on, ordinary fighters can't take it.
+            new Change("EWP_MPHM60_Missile", "MPHM-60", 5f, 3.6f),
+            // Cruise missiles below the speed of sound: the AGM-158 costs 1.5M, the KD-88 1.55M, the LRASM 2M.
+            new Change("EWP_SCALPEG_Missile", "SCALP-EG", 2f, 2.4f),
+            new Change("EWP_KEPD350_Missile", "Taurus KEPD-350", 2f, 2.7f),
+            new Change("EWP_KEPD350K2_Missile", "Taurus KEPD-350K-2", 1.7f, 2.05f),
+            new Change("EWP_AKF98A_Missile", "AKF-98A", 1.7f, 2.3f),
+            new Change("EWP_JSM_Missile", "JSM", 1.5f, 1.95f),
+            // Between the Kh-58UShK (1.2M, 140 km) and the AARGM-ER (1.955M, 210 km). The Armiger is the faster and nimbler one.
+            new Change("EWP_LD8A_Missile", "LD-8A", 1.35f, 1.75f),
+            new Change("EWP_ARMIGER_Missile", "AGM Armiger", 1.5f, 2.05f),
+            new Change("EWP_GBU8_Missile", "GBU-8", 0.205f, 0.32f), // an old bomb can't cost more than the GBU-24
         };
 
         /// <summary>
@@ -179,6 +204,7 @@ namespace ModpackBalance
             new Change("YJ20A_Missile", "YJ-20A TNBM", 230f, 600f),
             new Change("CFA44_AAMI", "AAM-I", 18.3f, 0f),
             new Change("CFA44_ADMM", "ADMM Pod", 66.4f, 0f),
+            new Change("Su35S_Grom1", "Grom-1 (Su-35S)", 95f, 120f),
             new Change("Su35S_Grom2", "Grom-2 (Su-35S)", 55f, 65f),
             new Change("EWP_KH38MT_Missile", "Kh-38MT (Eroge Weapon Pack)", 40f, 50f),
             new Change("EWP_KH58USHK_Missile", "Kh-58UShK (Eroge Weapon Pack)", 140f, 190f),

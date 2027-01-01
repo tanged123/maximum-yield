@@ -20,6 +20,8 @@ internal sealed class Weapons
 
     internal int Count => files.Count;
 
+    internal bool Has(string weapon) => files.ContainsKey(weapon);
+
     /// <summary>Starts reading every file in the background. A file's name is the name of the weapon's prefab in the pack.</summary>
     internal static Weapons Open(string folder)
     {

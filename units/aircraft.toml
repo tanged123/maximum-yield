@@ -905,6 +905,7 @@ carries = [
     "AIM-9X", "AIM-120C-5", "AIM-120D", "GBU-12 Paveway II", "GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM",
     "GBU-64 JDAM-ER", "AGM-84H SLAM-ER", "AGM-88G AARGM-ER", "AGM-154 JSOW", "AGM-158 JASSM",
 ]
+carries_added = ["AIM-260A JATM", "JSM"]
 why = "The carrier's F-35 costs a little less than the F-35A, because it has no anti-missile laser, but it is as hard to see on radar. Its author had it at the price of a Rafale. It reaches about 1400 km/h, not the 1960 that its mod lists."
 ace_tier = 2
 from_ships = true
@@ -936,6 +937,7 @@ armour = "20/60"
 top_speed = 2300
 engine_limit = { sea = 1480, high = 2540 }
 carries = ["MICA-EM", "AASM 250 HAMMER", "GBU-12 Paveway II", "AS-30L", "AM39E Exocet"]
+carries_added = ["Matra Magic 2"]
 why = "First flown in 1979, so it belongs below the MiG-29 and the F-15, not above them. It stays over the much older F-4E and MiG-21K, because it has more thrust and newer missiles. Its engines fade out near 1450 km/h low down and 2300 high up; before, it flew 2400 above the sea. Its author gave it the armour of an attack aircraft; now it has about that of the FS-20."
 ace_tier = 1
 from_ships = false
@@ -1027,7 +1029,7 @@ carries = [
     "GBU-53/B SDB II", "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-84H SLAM-ER", "AGM-88G AARGM-ER", "AGM-130A-12",
     "AGM-154 JSOW", "AGM-158 JASSM",
 ]
-carries_added = ["AIM-160X SACM", "GBU-31V2/B", "GBU-38/B", "ASM-9A Mjolnir", "AAM-44 Bifrost"]
+carries_added = ["AIM-160X SACM", "GBU-31V2/B", "GBU-38/B", "ASM-9A Mjolnir", "AAM-44 Bifrost", "AIM-260A JATM"]
 ace_tier = 2
 from_ships = false
 tail_hook = false
@@ -1076,7 +1078,7 @@ loadouts = [
 ]
 price = { ours = 75, author = 95 }
 carries = ["MICA-EM", "IRIS-T", "AASM 250 HAMMER", "AS-30L", "GBU-12 Paveway II", "GBU-24 Paveway III", "Stratus RS"]
-carries_added = ["MBDA METEOR", "AM39E Exocet", "StormX Shadow"]
+carries_added = ["MBDA METEOR", "AM39E Exocet", "StormX Shadow", "MICA-IR", "Matra Magic 2"]
 why = "It cost more than the stealthy Vortex. Now it sits between the F-16XL and the Su-33M."
 ace_tier = 1
 from_ships = true
@@ -1180,11 +1182,11 @@ callsign = "Sprinter"
 nation = "Russia"
 tier = "Advanced"
 weapons_of = ["Russia"]
-loadouts = ["Long range", "Strike", "SEAD"]
+loadouts = ["Long range: R-37M | R-77-1", "Strike", "SEAD"]
 price = { ours = 95, author = 72 }
 rank = { ours = 4, author = 3 }
 carries = ["R-60M", "R-73", "R-77-1", "Kh-29T", "Kh-31P", "Kh-58UShK", "KAB-500L", "KAB-500Kr", "KAB-1500L"]
-carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost"]
+carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost", "R-37M"]
 why = "3,000 km/h and an 85 km radar are far above its old rank."
 ace_tier = 2
 from_ships = false
@@ -1563,7 +1565,7 @@ carries = [
     "AIM-9X", "AIM-132 ASRAAM", "AIM-120C-5", "AIM-120D", "GBU-12 Paveway II", "GBU-39 SDB", "GBU-53/B SDB II",
     "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-88G AARGM-ER", "AGM-154 JSOW", "AGM-158 JASSM",
 ]
-carries_added = ["AIM-160X SACM", "MBDA METEOR", "GBU-31V2/B", "GBU-32B", "GBU-38/B", "ASM-9A Mjolnir", "AAM-44 Bifrost"]
+carries_added = ["AIM-160X SACM", "MBDA METEOR", "GBU-31V2/B", "GBU-32B", "GBU-38/B", "ASM-9A Mjolnir", "AAM-44 Bifrost", "AIM-260A JATM", "JSM"]
 ace_tier = 2
 from_ships = false
 tail_hook = false
@@ -1594,6 +1596,7 @@ rank = { ours = 4, author = 3 }
 top_speed = 2300
 engine_limit = { sea = 1540, high = 2500 }
 carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "LS-6 250", "LS-6 500", "GB500", "KD-88", "YJ-91", "LD-10", "CM-102"]
+carries_added = ["LD-8A"]
 # Its mod lets every pylon take every mount in the game: 114 to choose from, with the YAL-1's laser, pontoons and canopies.
 gear = [
     "30mm GSh-30-1 (150 rds)", "Tail Hook", "20mm Autocannon (250 rounds)", "1000L Drop Tank", "KG600 ECM Pod",
@@ -1654,7 +1657,7 @@ loadouts = ["Stealth: PL-15E", "Long range: PL-17E | PL-15E", "Air to air: PL-15
 price = { ours = 240, author = 126 }
 rank = { ours = 5, author = 4 }
 carries = ["PL-10", "PL-15E", "PL-16E", "PL-17E", "LS-6 250", "LS-6 500", "GB500", "LD-10", "CM-102", "KD-88", "YJ-12", "YJ-91"]
-carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost"]
+carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost", "LD-8A"]
 why = "Price and rank were copied from the Ifrit. Its 120 km radar is the longest of any fighter here."
 ace_tier = 2
 from_ships = false

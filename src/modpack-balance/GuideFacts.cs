@@ -765,7 +765,7 @@ namespace ModpackBalance
             ["PAB-80LR"] = new[] { "Vanilla", "Shockfront Studios", "", "" },
             ["PGM-400LR"] = new[] { "Aryx Weapons Pack", "Aryx3D", "", "" },
             ["PJ-10 BrahMos"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "", "" },
-            ["PL-10"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "", "" },
+            ["PL-10"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "", "0.45" },
             ["PL-12A"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "", "" },
             ["PL-15E"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "It is listed at 135 km. The Scythe reaches 35 km for 0.89M. Its seeker can now be jammed and notched like the AIM-174B's.", "1.1" },
             ["PL-16E"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "It is listed at 251 km. It stays under 5M, where ordinary AI pilots stop carrying a weapon. Its seeker can now be jammed and notched like the AIM-174B's.", "1.35" },

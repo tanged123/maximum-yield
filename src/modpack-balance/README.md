@@ -18,7 +18,7 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | Rank 7 | A new rank above the game's six, for the nine superplanes, the C-31F and the UFO (see [Rank 7](#rank-7)) |
 | Drones | More of them on the C-31F, MC-260, MRB-100 Centurion and SB-150 Praetor |
 | Submarines | The five boats of the Submarine Pack are for the computer only (see [Submarines](#submarines)) |
-| Price per round | 54 weapons. Nine of the Su-35S's own had kept the price of the small weapon they were built from, and 34 are now priced like the same weapon from another mod (see [One price for one weapon](#one-price-for-one-weapon)) |
+| Price per round | 70 weapons, 16 of them from Eroge Weapon Pack 0.3.14 (see [Eroge Weapon Pack 0.3.14](#eroge-weapon-pack-0314)). Nine of the Su-35S's own had kept the price of the small weapon they were built from, and 34 are now priced like the same weapon from another mod (see [One price for one weapon](#one-price-for-one-weapon)) |
 | AGM-111 Nemesis | Also smaller on radar, stronger against armour, and more of them in bombers (see [Nemesis](#nemesis)) |
 | PL-15E, PL-16E, PL-17E | Their radar seekers are as easy to jam and notch as the AIM-174B's from the same pack. The author's held a lock through both. Range, speed and warhead stay |
 | Hypersonic missiles on ships | A third as many YJ-17, YJ-20 and Dark Eagle, 30 seconds between launches, and a Dark Eagle that hurts ships (see [Hypersonic missiles on ships](#hypersonic-missiles-on-ships)) |
@@ -241,6 +241,7 @@ arms its AI aircraft with them. `BepInEx/ModpackBalance-ready.tsv` lists them al
 | A-10E, UC-48, MS-17, RAH-72, VL-85 | no real short-range missile | AIM-9X on rails that hold the IRM-S2 |
 | FQ-106 Kestrel, bay | no real air-to-air missile | AIM-120C-5, AIM-120D and AIM-9X |
 | Rafale M | no Meteor, no real short-range missile | Meteor and IRIS-T |
+| F-35C, MiG-31B, Mirage 4000 | the weapon pack brings no rack of its new missiles for them | AIM-260A, R-37M and Matra Magic 2 |
 | SB-3 Super Buccaneer | only fictional weapons | GBU-12 and GBU-54B on the outer pylons |
 | JF-17 | no real missile beyond short range | PL-15E |
 | PW-Mk.I, outer pylons | the RAM-45D, a 15 km missile | the AAM-45 Sabre of the FS-41 and XF-72, 150 km, in its place |
@@ -341,6 +342,27 @@ Where mods disagree, the shortest range wins, so that nobody fires a weapon that
 is the exception: its motor is as strong as the others', so it reaches as far.
 
 After a change, look for `One name, different numbers` in the log. It lists the weapons that still have copies with other numbers.
+
+## Eroge Weapon Pack 0.3.14
+
+It adds 27 weapons. Each is priced next to the nearest one the pack had, for what it does in the game and not for what the real one
+costs. The reasons stand beside the numbers in `BalanceTable.cs`. Weapons that aren't listed there keep the author's price.
+
+| Weapon | By the author | Now |
+| --- | --- | --- |
+| AIM-260A JATM, MBDA Meteor | 1.65M, 2.35M | 2.6M, 2.5M, like the PL-15E |
+| R-37M, AIM-424 Malice | 2.95M, 2.45M | 4.5M, 4.7M, like the PL-16E |
+| YJ-21, MPHM-60 | 8.5M, 3.6M | 12M, 5M, like the YJ-17 and YJ-19 |
+| SCALP-EG, both Taurus, AKF-98A, JSM | 1.95M to 2.7M | 1.5M to 2M |
+| LD-8A, AGM Armiger | 1.75M, 2.05M | 1.35M, 1.5M |
+| PL-10, R-74M2, GBU-8 | 0.45M, 0.31M, 0.32M | 0.25M, 0.36M, 0.205M |
+
+The older Meteor of the Multi Missile pack is hidden where the new one fits, as a copy. Real jets get the new weapons by nation. The
+R-37M goes on the MiG-31B, the AIM-260A and JSM on the F-35A and F-35C, the Matra Magic 2 on the Rafale M and Mirage 4000. No
+jet's first ready-made loadout changes.
+
+When an update of ours only adds weapons to an aircraft's line under `Chosen Weapons`, a saved line that was never changed by hand
+follows it.
 
 ## Nuclear drone
 

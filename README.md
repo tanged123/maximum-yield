@@ -10,7 +10,7 @@ the plugins that make about a hundred mods work, look and fight well together, a
 
 ## Where it stands
 
-Version 1.1.0, from RELEASE_DATE, is for Nuclear Option 0.35.4: 136 mods and plugins, their settings and 29 missions. The pack
+Version 1.1.0, from January 1, 2027, is for Nuclear Option 0.35.4: 136 mods and plugins, their settings and 29 missions. The pack
 as a whole isn't offered for download, because many authors don't allow copies of their mods.
 
 New since version 1.0.0:

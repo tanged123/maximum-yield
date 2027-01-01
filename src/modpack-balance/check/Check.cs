@@ -549,6 +549,14 @@ static class Check
         AccessTools.Method(typeof(LoadoutHooks), "UseTwin").Invoke(null, small);
         Same("Copy of a spare quantity", ((WeaponMount)small[1]).jsonKey, "irm3");
 
+        // The Huntsman's full bay stays in a long list, not a part-filled copy of it, also where the mod's own loadouts use that.
+        WeaponMount[] mauls = new[] { 1, 2 }.Select(n => Option("AGM-X Maul x" + n, rack: "HS2_HW_maul_x3_bay_qty" + n, ammo: n)).Append(Option("AGM-X Maul x3", rack: "HW_maul_x3_bay", ammo: 3)).ToArray();
+        foreach (WeaponMount maul in mauls) maul.info.weaponName = "AGM-X Maul";
+        Same("Part-filled racks", Offered(Station("NukeOps_Huntsmen", none, mauls)), "- HS2_HW_maul_x3_bay_qty1 HW_maul_x3_bay");
+        HardpointSet longBay = Station("NukeOps_Huntsmen", new[] { mauls[0] }, mauls.Concat(many).ToArray());
+        Same("Part-filled racks, long list", Offered(longBay).Replace(" " + string.Join(" ", many.Select(m => m.jsonKey)), ""), "- HW_maul_x3_bay");
+        Same("Part-filled racks alone, long list", Offered(Station("NukeOps_Huntsmen", none, mauls.Take(2).Concat(many).ToArray())).Split(' ')[1], "HS2_HW_maul_x3_bay_qty2");
+
         // Weapons made for one aircraft, a nuclear weapon that does not say so, and a rack without a weapon.
         WeaponMount[] special =
         {

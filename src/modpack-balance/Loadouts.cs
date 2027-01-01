@@ -58,6 +58,9 @@ namespace ModpackBalance
         /// <summary>A list longer than this gets one quantity per weapon instead of two.</summary>
         internal const int LongList = 40;
 
+        /// <summary>A copy of a rack with some of its weapons taken off, as the Huntsman's mod makes them: "HS2_HW_maul_x3_bay_qty1".</summary>
+        private static readonly Regex PartFilled = new Regex(@"^HS\d+_.+_qty\d+$");
+
         /// <summary>Called with the text of the report for a station whose options changed after the last report.</summary>
         internal Action<string> Changed;
 
@@ -231,7 +234,8 @@ namespace ModpackBalance
 
         /// <summary>
         /// Keeps the smallest and the largest quantity of each missile and bomb. In a long list only one stays, from the
-        /// middle, first for modded weapons and then for the game's own.
+        /// middle, first for modded weapons and then for the game's own. There a part-filled copy of a rack doesn't count as
+        /// long as a rack of its own kind is offered, or full bays would be left out for half-empty ones.
         /// </summary>
         private static void HideSpareQuantities(Verdict verdict, WeaponMount[] options, HashSet<WeaponMount> own, string aircraft, bool nuclearCarrier)
         {
@@ -245,19 +249,23 @@ namespace ModpackBalance
             {
                 WeaponMount first = weapon.racks[0], last = weapon.racks[weapon.racks.Length - 1];
                 bool one = IsNuclear(first.info) && !nuclearCarrier;
-                Keep(weapon.racks, one ? new[] { first } : new[] { first, last });
+                Keep(weapon.racks, weapon.racks, one ? new[] { first } : new[] { first, last });
             }
             foreach (bool vanilla in new[] { false, true })
             {
                 if (options.Length - verdict.Hidden.Count <= LongList) return;
                 foreach (var weapon in weapons.Where(weapon => weapon.vanilla == vanilla && !IsNuclear(weapon.racks[0].info)))
-                    Keep(weapon.racks, new[] { weapon.racks[weapon.racks.Length / 2] });
+                {
+                    WeaponMount[] whole = weapon.racks.Where(mount => !PartFilled.IsMatch(mount.jsonKey ?? "")).ToArray();
+                    if (whole.Length == 0) whole = weapon.racks;
+                    Keep(weapon.racks, whole, new[] { whole[whole.Length / 2] });
+                }
             }
 
             // The quantities in the aircraft's own loadouts come before the ones picked here.
-            void Keep(WeaponMount[] racks, WeaponMount[] picked)
+            void Keep(WeaponMount[] racks, WeaponMount[] candidates, WeaponMount[] picked)
             {
-                WeaponMount[] kept = racks.Where(own.Contains).ToArray();
+                WeaponMount[] kept = candidates.Where(own.Contains).ToArray();
                 if (kept.Length < picked.Length) kept = kept.Union(picked).Take(picked.Length).ToArray();
                 foreach (WeaponMount mount in racks)
                 {

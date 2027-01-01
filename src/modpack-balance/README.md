@@ -95,7 +95,8 @@ F-16M. A station then leaves out:
 - **Mjolnir**: StarFront's anti-satellite missile is one to an aircraft, so only the aircraft with a single mount for it offer
   it: the KR-67, the FS-41, the F-22E and seven superplanes (`OnlyOn`).
 - **Spare quantities**: a weapon keeps its smallest and largest quantity, or one from the middle if the list would still
-  be longer than 40. The game's own aircraft keep every quantity of the game's own weapons.
+  be longer than 40. In such a long list a full rack comes before its part-filled copies, which the Huntsman's mod adds for
+  its bays. The game's own aircraft keep every quantity of the game's own weapons.
 
 Real aircraft such as the Rafale, the F-35A, the Su-34, the Su-35S and the B-52J have a list of the modded weapons they really carry instead
 (`carries` in their records). So do the Courier and Bastion, whose mod adds single real missiles below the wings.

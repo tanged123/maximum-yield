@@ -7,8 +7,8 @@ using UnityEngine;
 namespace LegacyModCompat
 {
     /// <summary>
-    /// Makes the vapour over the JF-17's wings in hard turns one soft cloud. The mod draws two domed sheets above each wing, which look
-    /// like stacked plates from the side. They are hidden, and <see cref="WingCloud"/> fills the same space with many faint puffs.
+    /// Makes the vapour over the JF-17's wings in hard turns fast streaks. The mod draws two domed sheets above each wing, which look
+    /// like stacked plates from the side. They are hidden, and <see cref="WingCloud"/> fills the same space with them.
     /// </summary>
     internal static class WingVapour
     {
@@ -56,7 +56,7 @@ namespace LegacyModCompat
                 // The mod goes on switching its sheets on and off by G load and damage, which the cloud follows. They just aren't drawn.
                 foreach (MeshRenderer sheet in left(__instance)) sheet.forceRenderingOff = true;
                 foreach (MeshRenderer sheet in right(__instance)) sheet.forceRenderingOff = true;
-                Plugin.Log.LogInfo("The JF-17's wing vapour is one soft cloud");
+                Plugin.Log.LogInfo("The JF-17's wing vapour streams backwards");
             }
             catch (Exception e)
             {

@@ -38,8 +38,20 @@ internal static class Check
         Joining();
         AcesDrones();
         HydraBays();
+        Paints();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
+    }
+
+    private static void Paints()
+    {
+        string[] names = { "BDF Air Superiority Grey - A", "BDF Low Visibility Grey - A", "PALA Desert Tactical - A", "PALA Night Interceptor - A" };
+        string[] sides = { "Boscali", "Boscali", "Primeva", "Primeva" };
+        That(Paint.Choose(names, sides, "Boscali") == 0 && Paint.Choose(names, sides, "Primeva") == 2, "a drone wears its side's standard paint");
+        That(Paint.Choose(names, sides, null) < 0, "no side, no choice");
+        That(Paint.Choose(names, new string[4], "Primeva") == 2, "a title can say whose paint it is");
+        That(Paint.SideOf("Night", "Primeva") == "Primeva" && Paint.SideOf("BDFN Strike", null) == "Boscali" && Paint.SideOf("PALAN Blue", "") == "Primeva", "whose livery the leader wears");
+        That(Paint.SideOf("Archer", null) == null && Paint.SideOf("BDF vs PALA", null) == null && Paint.SideOf(null, null) == null, "a squadron's own livery leaves it to the side it fights for");
     }
 
     private static void That(bool ok, string what)
@@ -144,6 +156,7 @@ internal static class Check
         Installs("orders without bays", () => Homeless.Install(harmony));
         Installs("the larger carriers", () => Carriers.Install(harmony));
         Installs("carriers that take Hydras back", () => Hydras.Install(harmony));
+        Installs("paint", () => Paint.Install(harmony));
         Installs("wingmen", () => Wingmen.Install(harmony));
         Installs("a jammed drone", () => Jammed.Install(harmony));
         Installs("tactics", () => Tactics.Install(harmony));

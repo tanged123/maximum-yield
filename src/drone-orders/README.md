@@ -83,6 +83,13 @@ hides it from them for a moment, and adds it again if one takes it off. Before a
 search its plugins for an exact number of `hardpointSets`, also in DLLs that are packed into another DLL. The Vortex mod refuses an
 aircraft that its settings hide, as the pack does with the FQ-20A, so that rule is lifted while a wingman asks for a hangar.
 
+### Paint
+
+A drone wears the standard paint of its leader's side, Boscali (BDF) or Primeva (PALA): wingmen, aces' drones and those from a
+carrier's racks (`Paint.cs`). The leader's own livery decides, by its faction or the side named in its title. If it belongs to neither,
+the side that the leader fights for does. The C-75 Mothership mod paints the C-75's own drones like the C-75. The log says which
+livery each drone got and why.
+
 ### Aces
 
 The squadrons of NO Aces High appear in the air, so their drones do too: behind the ace, after the squadron's intro. Any ace in a

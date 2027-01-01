@@ -20,6 +20,9 @@ internal static class Tuning
     /// <summary>Launch cells used at once in each of the four banks, and salvos carried.</summary>
     internal const int CellsPerBank = 8, Salvos = 4;
 
+    /// <summary>In km/h, in level flight with afterburners at 12 km. Just above the sea it is about 1800.</summary>
+    private const float TopSpeed = 2800f;
+
     /// <summary>Shots the railgun has. Each bursts like a small nuclear bomb.</summary>
     internal const int Shots = 6;
 
@@ -36,7 +39,7 @@ internal static class Tuning
     {
         // 440 kN for 17 to 25 t, and 660 with the afterburners of Jets. The author's push of 40 m/s2 on top had no top speed.
         new("PWMk1.PWTurbojet", "maxThrust", 220000f), // 1000000
-        new("PWMk1.PWTurbojet", "maxSpeed", Jets.FullUpTo), // 10000; thrust fades out above it, so level flight ends near 2900 km/h
+        new("PWMk1.PWTurbojet", "maxSpeed", Jets.FullUpTo), // 10000; thrust fades out above it, and Jets lowers it near the sea
         new("PWMk1.PWTurbojet", "fuelConsumptionMin", 0.05f), // 0.0001 kg/s, which never ran out
         new("PWMk1.PWTurbojet", "fuelConsumptionMax", 0.3f), // 0.0005; 1200 kg last 33 minutes without the afterburners and 12 with them
         new("PWMk1.PWOmniThrustModule", "throttleForwardAcceleration", 0f), // 40
@@ -167,6 +170,11 @@ internal static class Tuning
         Weapons.Describe(Mount(book, RailgunMount), Mount(book, BurstMount), Mount(book, BombMount), Mount(book, MissileMount));
         // It hovers with its skids out, so short fields and ships suit it too (Airfield Limits asks).
         if (aircraft.aircraftParameters != null) aircraft.aircraftParameters.verticalLanding = true;
+        if (aircraft.aircraftInfo != null) // what the hangar and the encyclopedia show
+        {
+            aircraft.aircraftInfo.maxSpeed = TopSpeed; // 1500, left over from the KR-67
+            aircraft.aircraftInfo.maneuverability = Hover.LoadLimit; // 9
+        }
         GiveTurbineSound(aircraft.unitPrefab, book);
         if (!Plugin.OwnDisplays) HideDisplays(aircraft.aircraftParameters?.HUDExtras);
         int dressed = Model.Worn ? 0 : Skids.Dress(aircraft.unitPrefab);

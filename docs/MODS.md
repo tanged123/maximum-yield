@@ -2,7 +2,7 @@
 
 Every mod belongs to its author. None of them is hosted here: the links go to the authors' own pages.
 
-This is version 1.1.0, the newest finished version. Mods added or updated later will be listed under it.
+This is version 1.1.0, the newest finished version. Mods updated since then are listed under it.
 
 ## In version 1.1.0
 
@@ -141,3 +141,14 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
 | [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.4 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
 | Theater Command | 0.36.36 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
+
+## Updated since 1.1.0
+
+These versions have been tested, but aren't in a finished version yet.
+
+| Mod | In 1.1.0 | Now |
+| --- | --- | --- |
+| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 290 | fork, main at PR 291 |
+| [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.31.0 | 1.32.0 |
+| [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | 1.3.4 |
+| Theater Command | 0.36.36 | 0.36.37 |

@@ -151,7 +151,8 @@ These versions have been tested, but aren't in a finished version yet.
 | [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 290 | fork, main at PR 291 |
 | [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.31.0 | 1.32.0 |
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | 1.3.4 |
-| Theater Command | 0.36.36 | 0.36.37 |
+| Theater Command | 0.36.36 | 0.36.40 |
+| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.7.28 | 2.7.30 |
 | [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | 1.2.0 |
 | [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | 1.82.0 |
 | [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | 1.12.3 |

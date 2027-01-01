@@ -579,7 +579,7 @@ internal static class Wingmen
                 party.Rolling.Add(start);
                 // The game takes one out of the stock of the side, but the pilot has paid for this one.
                 if (party.Paid) side.AddSupplyUnit(party.Drone, 1);
-                allowed = hangar.TrySpawnAircraft(null, party.Drone, Paint(party, side), arms?.Clone(), null, ready?.FuelRatio ?? party.Drone.aircraftParameters.DefaultFuelLevel).Allowed;
+                allowed = hangar.TrySpawnAircraft(null, party.Drone, Paint.For(party.Drone, party.Leader, side), arms?.Clone(), null, ready?.FuelRatio ?? party.Drone.aircraftParameters.DefaultFuelLevel).Allowed;
                 if (party.Paid && !allowed) side.AddSupplyUnit(party.Drone, -1);
                 refused |= !allowed;
             }
@@ -602,8 +602,6 @@ internal static class Wingmen
         arms = Drones.Arms(party.Drone, Choices[party.Choice].Kind) ?? ready?.loadout;
         return ready;
     }
-
-    private static LiveryKey Paint(Party party, FactionHQ side) => new LiveryKey(party.Drone.aircraftParameters.GetRandomLiveryForFaction(side.faction));
 
     /// <summary>False when a drone is in the air, or won't get there.</summary>
     private static bool Roll(Party party, Start start, float now)
@@ -679,7 +677,7 @@ internal static class Wingmen
         StandardLoadout ready = Ready(party, out Loadout arms);
         Quaternion heading = Quaternion.Euler(0f, party.Leader.transform.eulerAngles.y, 0f);
         Aircraft drone = NetworkSceneSingleton<Spawner>.i.SpawnAircraft(null, party.Drone.unitPrefab, arms?.Clone(), ready?.FuelRatio ?? can.DefaultFuelLevel,
-            Paint(party, side), Place(party, heading), heading, heading * Vector3.forward * Speed(party.Leader.speed, can.maxSpeed), null, side, null, 1f, 0.5f);
+            Paint.For(party.Drone, party.Leader, side), Place(party, heading), heading, heading * Vector3.forward * Speed(party.Leader.speed, can.maxSpeed), null, side, null, 1f, 0.5f);
         if (drone == null)
         {
             Plugin.Log.LogWarning($"{name}: the game made none.");

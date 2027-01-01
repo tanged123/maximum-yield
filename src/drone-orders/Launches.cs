@@ -20,6 +20,9 @@ internal static class Launches
     private static Type way;
     private static IDictionary ways;
 
+    /// <summary>The rack that lets a drone go at this moment, or null.</summary>
+    internal static MountedUnit Leaving => leaving != null && leavingFrame == Time.frameCount && leaving.GetType() == typeof(MountedUnit) ? leaving : null;
+
     internal static void Install(Harmony harmony)
     {
         way = AccessTools.Inner(Mothership.Type("Departure"), "Way") ?? throw new MissingMemberException("Departure", "Way");
@@ -48,7 +51,8 @@ internal static class Launches
         if (Fleet.DroneOf(__result, out _) != null) return;
         try
         {
-            if (__result.definition.jsonKey == Drones.Hammerhead && Fleet.Deck(carrier) != null) Fleet.LaunchedFromDeck(__result, carrier);
+            Component deck = Fleet.Deck(carrier);
+            if (deck != null && (__result.definition.jsonKey == Drones.Hammerhead || Hydras.IsAboard(deck, from))) Fleet.LaunchedFromDeck(__result, carrier);
             else Fleet.Launched(__result, carrier, from);
             KeepClear(__result, carrier);
         }

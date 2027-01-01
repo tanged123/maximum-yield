@@ -171,7 +171,7 @@ internal static class Aces
         Quaternion heading = Quaternion.LookRotation(ahead, Vector3.up);
         GlobalPosition at = Free(one.Ace.GlobalPosition(), heading);
         Aircraft made = NetworkSceneSingleton<Spawner>.i.SpawnAircraft(null, drone.unitPrefab, arms?.Clone(), ready?.FuelRatio ?? drone.aircraftParameters.DefaultFuelLevel,
-            new LiveryKey(drone.aircraftParameters.GetRandomLiveryForFaction(side.faction)), at, heading, speed, null, side, null, Skill(one.Tier), 1f);
+            Paint.For(drone, one.Ace, side), at, heading, speed, null, side, null, Skill(one.Tier), 1f);
         if (made == null) { Plugin.Log.LogWarning($"{name} for an ace: the game made none."); return; }
         with.Add((made, one.Ace));
         Fleet.Join(made, one.Ace, kind);

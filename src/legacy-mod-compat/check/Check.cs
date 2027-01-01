@@ -31,8 +31,44 @@ internal static class Check
             return File.Exists(file) ? Assembly.LoadFrom(file) : null;
         };
         Run(args[0]);
+        WingVapour();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
+    }
+
+    /// <summary>The JF-17's vapour: the hook on the real mod, and where the puffs go. How they look only shows in the game.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void WingVapour()
+    {
+        Type effects = Assembly.LoadFrom(Path.GetFullPath("JF17_Compat035.dll")).GetType("JF17Compat035.JF17AceCombatAirflowFX", true);
+        bool refused = false;
+        try { LegacyModCompat.WingVapour.Hook(new Harmony("vapour.other"), typeof(Aircraft)); }
+        catch (MissingMemberException) { refused = true; }
+        That(refused, "a JF-17 whose vapour is built differently keeps it");
+        LegacyModCompat.WingVapour.Hook(new Harmony("vapour"), effects);
+        That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(effects, "BuildEffects")).Postfixes.Count == 1, "the JF-17's vapour is hooked where the mod builds it");
+
+        var random = new System.Random(1);
+        bool over = true;
+        for (int i = 0; i < 2000; i++)
+        {
+            float side = i % 2 == 0 ? 1f : -1f;
+            WingCloud.Start puff = WingCloud.Next(side, i % 3 / 2f, () => (float)random.NextDouble(), out _);
+            Vector3 end = puff.Place + puff.Speed * puff.Life;
+            // The mod's sheets reach from 1.45 to 4.5 m sideways and from 1.65 m before to 2.25 m behind the middle of the aircraft.
+            over &= puff.Place.x * side > 1.4f && puff.Place.x * side < 4.6f && puff.Place.z < 1.7f && end.z > -2.3f && end.z < puff.Place.z
+                && puff.Place.y > -.4f && end.y < .2f && puff.Life > 0f && puff.Life <= WingCloud.Longest && puff.Size > .5f && puff.Size < 2.6f;
+        }
+        That(over, "every puff starts and ends over the wing that the mod's sheets covered");
+        That(WingCloud.Light(new Color(.7f, .8f, .9f)) == 1f && WingCloud.Light(Color.black) < .2f, "the cloud is white by day and dim at night");
+
+        string broken = "";
+        foreach (Type type in new[] { typeof(LegacyModCompat.WingVapour), typeof(WingCloud) })
+            foreach (MethodInfo method in type.GetMethods(BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+                if (!method.IsGenericMethodDefinition)
+                    try { RuntimeHelpers.PrepareMethod(method.MethodHandle); }
+                    catch (Exception e) { broken += " " + method.Name + ": " + e.Message; }
+        That(broken == "", "the cloud fits this game" + broken);
     }
 
     private static void That(bool ok, string what)

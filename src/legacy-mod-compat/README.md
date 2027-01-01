@@ -42,6 +42,10 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
 9. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod. It
    also takes the dark disc out of cockpits whose glass was drawn twice.
 10. `MetalSkin` makes modded aircraft look and sound like metal when hit, and lets four of them be damaged by scraping.
+11. `WingVapour` makes the vapour over the JF-17's wings one soft cloud. Its mod (0.35 Compat 1.21.6) draws two domed sheets above each wing,
+   which look like stacked plates from the side. They are no longer drawn, and `WingCloud` fills the same space with about 70 faint puffs over
+   each wing. Strength, fading and lost wings still come from the mod, so the cloud builds from about 3 g and is full at 7. At night it is
+   dim. The thin streaks from the wing roots and the wingtip trails stay the mod's. The log says `The JF-17's wing vapour is one soft cloud`.
 
 ## What other mods still ask for
 

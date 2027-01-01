@@ -16,13 +16,13 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [Ace Combat Reloads](https://github.com/tanged123/Ace-Combat-Style-Reloads-For-Nuclear-Option) | 1.4.2 | Ace Combat style missile reloads. | None published |
 | [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.6.4 | Makes mods built for game version 0.34 work on 0.35, such as ShipPack, KR-33 and Kestrel. | Ours |
 | [Huntsman Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/huntsman-fixes) | 1.3.0 | Fixes the FR-80's log flood and its dashed tow cable. | Ours |
-| [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.3.1 | Gives the B-1B, F-15EX, JF-17 and Rafale M the game's own takeoff music. | Ours |
-| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.83.0 | Corrects stats that mods copied from vanilla units. | Ours |
+| [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.3.2 | Gives the B-1B, F-15EX, JF-17 and Rafale M the game's own takeoff music. | Ours |
+| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.84.0 | Corrects stats that mods copied from vanilla units. | Ours |
 | [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.1 | Stops landing gear collapsing at the Type 004's and Charles de Gaulle's catapults. | Ours |
 | F-15 Eagle and Strike Eagle | 2.0.2 | F-15C and F-15E. Needs the Macmillan F-15EX/MTD, Modpack Balance 1.16.0 and all five .gz files beside the DLL. | Ours, with a model by someone else |
-| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.10 | Gives harder NO Aces High squadrons better jets and weapons. | Ours |
+| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.11 | Gives harder NO Aces High squadrons better jets and weapons. | Ours |
 | [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.6.0 | Stops two false Blueprinter messages at startup. Needs Blueprinter. | Ours |
-| [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | Lets reloaded drones be launched again. | Ours |
+| [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.2.0 | Lets reloaded drones be launched again. | Ours |
 | [Ship Damage](https://github.com/tanged123/maximum-yield/tree/main/src/ship-damage) | 1.1.0 | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns. | Ours |
 | [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.31.0 | Skips a warning that slowed every frame, and can measure what costs frame time. | Ours |
 | Fast Start | 1.11.0 | Makes the game start faster. | Ours |
@@ -88,7 +88,7 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [Hidden Aircraft](https://github.com/tanged123/maximum-yield/tree/main/src/hidden-aircraft) | 1.4.2 | Hides aircraft versions that the modpack leaves out. | Ours |
 | [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.7.3 | Gives modded units the game's own HUD and map markers. | Ours |
 | [Mission Pictures](https://github.com/tanged123/maximum-yield/tree/main/src/mission-pictures) | 1.1.0 | Shows a briefing map for every mission in the mission lists. | Ours |
-| [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.4.0 | Modded aircraft only fly from airfields that are big enough for them. | Ours |
+| [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.4.1 | Modded aircraft only fly from airfields that are big enough for them. | Ours |
 | Submarine Pack | 2.0.0 | Submarines, sailed by the computer. | Not known |
 | [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.3.1 | Gives a mission's submarines their crews, and later aircraft the sonobuoys and torpedoes. Needs the Submarine Pack. | Ours |
 | [StarFront](https://github.com/baanish/Star-Front) | 0.1.8 | Radar satellites, orbital strikes and a missile that reaches them. | MIT |
@@ -140,10 +140,10 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [New Maps](https://github.com/tanged123/maximum-yield/tree/main/src/new-maps) | 1.0.1 | Three more maps: Marisol Islands, Hvitsund and Kaizen, each with a war. From [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar. | Our plugin with its code (MIT). The maps are the author's. |
 | [Tsunami](https://github.com/tanged123/maximum-yield/tree/main/src/tsunami) | 1.0.0 | A wave after a nuclear blast at sea. | Ours |
 | [Far Horizon](https://github.com/tanged123/maximum-yield/tree/main/src/far-horizon) | 1.2.0 | Draws forests three times as far, and hides the straight edge of the sea from very high up. The forests are from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar (MIT). | Ours |
-| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.5.1 | Spoken stories for twenty-one missions, and pilots, ships and ground units that react on the radio. The recordings are not in this repository. | Ours |
+| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.5.2 | Spoken stories for twenty-one missions, and pilots, ships and ground units that react on the radio. The recordings are not in this repository. | Ours |
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
 | [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.4 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
 | Theater Command | 0.36.36 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
 | [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.0 | One set of orders for the drones of every carrier, the F-35A's wingmen and the Raven, also in the RTS mode, with a short drone list. | Ours |
-| [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | 1.2.0 |
+| [HF-30 Varun](https://github.com/baanish/NO-HF-30-Varun) | 0.1.2 | A light strike fighter for both sides. Not installed yet. | MIT |
 | CI-39 Baklan family by Napalmigel | 0.2.1 | Four light jets: CI-39, CI-41, CI-42 and the stealthy CI-43. Not installed yet. Needs Blueprinter. | Own terms: may be included unchanged with credit and a link, ask before publishing a changed version |

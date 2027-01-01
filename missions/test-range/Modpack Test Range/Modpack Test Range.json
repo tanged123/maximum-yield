@@ -5153,6 +5153,26 @@
      "Count": 99
     },
     {
+     "UnitType": "CI-39",
+     "Count": 99
+    },
+    {
+     "UnitType": "CI-41",
+     "Count": 99
+    },
+    {
+     "UnitType": "CI-42",
+     "Count": 99
+    },
+    {
+     "UnitType": "CI-43",
+     "Count": 99
+    },
+    {
+     "UnitType": "baanish_varun",
+     "Count": 99
+    },
+    {
      "UnitType": "JAS39E_Gripen",
      "Count": 99
     },
@@ -5166,6 +5186,14 @@
     },
     {
      "UnitType": "Su47_Berkut",
+     "Count": 99
+    },
+    {
+     "UnitType": "solar_su30",
+     "Count": 99
+    },
+    {
+     "UnitType": "J16_StrikeFlanker",
      "Count": 99
     }
    ],

@@ -83,7 +83,8 @@ internal static class Explosions
     private static void UseGameExplosions(Rigidbody rb, bool armed, float blastYield, ref GameObject ___airEffect,
         ref GameObject ___armorEffect, ref GameObject ___terrainEffect, ref GameObject ___waterSurfaceEffect, ref GameObject ___underwaterEffect)
     {
-        if (!armed || blastYield < Smallest) return;
+        // Without a missile it is a copy of one of the game's own warheads, as the Mk.1 Fixes uses. It fits already.
+        if (!armed || blastYield < Smallest || !rb) return;
         try
         {
             if (IsSpecial(new[] { ___airEffect, ___armorEffect, ___terrainEffect, ___waterSurfaceEffect, ___underwaterEffect }.Select(NameOf))) return;

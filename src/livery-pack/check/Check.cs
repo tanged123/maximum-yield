@@ -39,7 +39,10 @@ static class Check
             {
                 ("BDF Navy Grey", Theme.Sea), ("PALA Matte Black", Theme.Night), ("BDF Matte Gray", Theme.Grey), ("PALA Desert Camo", Theme.Desert), ("Woodland Desert Camo", Theme.Desert),
                 ("Southeast Asia camouflage, white belly", Theme.Woodland), ("BDF Low-Level Camo", Theme.Woodland), ("BDF Low-Vis Gray", Theme.Grey), ("USAF Have Glass", Theme.Grey), ("USAF Factory Teal", Theme.Show), ("Arctic White", Theme.Snow), ("Midnight Blue", Theme.Night),
-                ("Boscali Pride", Theme.Show), ("Pink Digital", Theme.Show), ("Archer", Theme.Show), ("Primevan Royal Family", Theme.Show), ("Standard", Theme.Plain), ("PALAN Splinter", Theme.Sea), ("Matte Tangerine", Theme.Plain),
+                ("Boscali Pride", Theme.Show), ("Pink Digital", Theme.Show), ("Archer", Theme.Show), ("Primevan Royal Family", Theme.Show), ("Standard", Theme.Plain), ("PALAN Splinter", Theme.Sea), ("Matte Tangerine", Theme.Unknown),
+                ("USAF Thunderbirds (Demo Team #1)", Theme.Show), ("Steel-Grey Amber Trim", Theme.Show), ("Gunship Charcoal Trim", Theme.Night), ("Obsidian Gold Ace", Theme.Show), ("Squadron Mono Emblem", Theme.Show),
+                ("Monochrome Tail Naval", Theme.Show), ("Desert Mirage", Theme.Show), ("Desert Sand Tiger", Theme.Show), ("Tiger Stripe", Theme.Woodland), ("Desert Camo (Export Demo)", Theme.Desert),
+                ("PALA • Red Mesa", Theme.Desert), ("Mobius 1", Theme.Unknown), ("USAF SEA Camo (Seymour Johnson SJ 813)", Theme.Woodland), ("Solar Amber", Theme.Show), ("PALA Distortion", Theme.Plain), ("JF-17 Standard (PALA)", Theme.Plain), ("C-31F Transport", Theme.Plain),
             })
                 Expect(AiPaint.ThemeOf(name) == theme, $"\"{name}\" is {theme}");
             foreach ((string title, string folder, string whose) in new[]
@@ -55,9 +58,10 @@ static class Check
             {
                 var share = Enumerable.Range(0, 1000).Select(i => all[AiPaint.Pick(all, land, i / 1000.0)]).GroupBy(t => t).ToDictionary(g => g.Key, g => g.Count());
                 Theme best = share.OrderByDescending(p => p.Value).First().Key;
-                Expect(!share.ContainsKey(Theme.Show) && best == land switch { Land.Woodland => Theme.Woodland, Land.Snow => Theme.Snow, Land.Desert or Land.Highlands => Theme.Desert, _ => Theme.Sea }, $"{land}: mostly {best}, never a show paint");
+                Expect(!share.ContainsKey(Theme.Show) && !share.ContainsKey(Theme.Unknown) && best == land switch { Land.Woodland => Theme.Woodland, Land.Snow => Theme.Snow, Land.Desert or Land.Highlands => Theme.Desert, _ => Theme.Sea }, $"{land}: mostly {best}, never a show paint");
             }
             Expect(AiPaint.Pick(new[] { Theme.Show, Theme.Desert }, Land.Snow, 0.99) == 1 && AiPaint.Pick(new[] { Theme.Show }, Land.Snow, 0.5) == -1, "a military paint for elsewhere beats a show paint, and show paint alone is left to the game");
+            Expect(AiPaint.Pick(new[] { Theme.Show, Theme.Unknown, Theme.Desert }, Land.Snow, 0) == 2 && AiPaint.Pick(new[] { Theme.Show, Theme.Unknown }, Land.Snow, 0) == 1, "a name that says nothing comes after every military paint, but before a show paint");
 
             // The average colours around Heartland's airfields.
             foreach ((string field, int r, int g, int b, Land land) in new[]
@@ -70,7 +74,7 @@ static class Check
             var files = AiPaint.Read(File.ReadAllText(args[2]));
             var shipped = Picks.Read(File.ReadLines(args[0]));
             Expect(files.Count > 50 && files.Keys.All(k => k.StartsWith("MY_") || k.StartsWith("TAL_") || shipped.Contains(ulong.Parse(k))), $"all {files.Count} liveries for the computer's aircraft are in the pack");
-            Expect(!files.ContainsValue(Theme.Show) && !files.ContainsValue(Theme.Plain), "each of them suits some land");
+            Expect(!files.ContainsValue(Theme.Show) && !files.ContainsValue(Theme.Plain) && !files.ContainsValue(Theme.Unknown), "each of them suits some land");
             Console.WriteLine("All checks passed.");
             return 0;
         }

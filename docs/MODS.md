@@ -164,4 +164,4 @@ These versions have been tested, but aren't in a finished version yet.
 | Mod | Version | What it does | Licence |
 | --- | --- | --- | --- |
 | [C-75 Mothership](https://github.com/0reo1/Project-C-75-Mothership) | 1.2.0 | The C-75 launches drones, gives them orders and takes them back aboard in flight. | MIT |
-| [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.1 | One set of orders for the drones of every carrier, the F-35A's wingmen and the Raven, also in the RTS mode, with a short drone list. | Ours |
+| [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.0 | One set of orders for the drones of every carrier, the F-35A's wingmen and the Raven, also in the RTS mode, with a short drone list. | Ours |

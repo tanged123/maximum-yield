@@ -170,7 +170,11 @@ Aces arrive farther away than 15 km, where NO_Optimisation switches off every pa
 the moment in which it looks at the skin.
 
 Some jets, our own among them, show a simpler shape from afar. NO Aces High looks for the parts of an emblem by the name of the close-up
-shape, so a squadron that arrives far away would get no emblems. The plugin tells it each part's shape of the moment.
+shape, and paints by those names too. So a jet that arrives far away would get no emblems, and on the F-15s, where every shape changes, no
+paint either. The plugin tells it each part's shape of the moment, for each jet of a flight by itself.
+
+An intro waits until the jets are painted, but by itself no longer than five seconds. Painting can take seven in a large battle, and the jets
+then changed colour in front of the camera. The plugin lets it wait for 15.
 
 NO Aces High measures a kind of jet the first time an ace flies it, which can take half a minute, and the ace flies without paint and emblem
 until then. While a mission runs, the plugin has it measure the jets of the tiers that it doesn't know yet, one after the other. That is needed once.

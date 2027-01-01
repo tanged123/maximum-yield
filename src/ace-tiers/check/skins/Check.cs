@@ -140,6 +140,15 @@ internal static class Check
         Expect("a shape that is there keeps its name", (string)now("fin 2", new[] { fin }) == "fin 2");
         Expect("a copy of a shape counts as the shape", (string)now("fin 2 Instance", new[] { fin }) == "fin 2 Instance");
         Expect("a part that is gone changes nothing", (string)now("fin 0", new MeshRenderer[0]) == "fin 0");
+
+        // Two F-15Es of one flight: the list was made from the near shapes, and the second jet still shows the far ones.
+        var known = new List<(string, string, string, Matrix4x4)> { ("fin", "", "fin 0", Matrix4x4.identity), ("wing", "", "wing 0", Matrix4x4.identity) };
+        Func<Renderer[], HashSet<string>> names = surfaces => (HashSet<string>)Call(ours.GetType("AceTiers.VisibleSkin", true), "NamesOn", null, surfaces, known);
+        Expect("a far jet of the flight gets its paint", names(new Renderer[] { fin }).Contains("fin/fin 2"));
+        Expect("the shapes that were read stay known", names(new Renderer[] { fin }).IsSupersetOf(new[] { "fin/fin 0", "wing/wing 0" }));
+        Expect("nothing else counts as skin", names(new Renderer[] { fin }).Count == 3);
+        fin.GetComponent<MeshFilter>().sharedMesh.name = "fin 0 Instance";
+        Expect("a near jet's list is the mod's own", names(new Renderer[] { fin }).SetEquals(new[] { "fin/fin 0", "wing/wing 0" }));
     }
 
     private static int Main()

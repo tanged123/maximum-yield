@@ -18,7 +18,7 @@ internal static class Fleet
 
     private static Type deck, flight;
     private static MethodInfo make, launched, launchedAboard, adopt, grab, act, find, report, shortName;
-    private static FieldInfo ships, craft, mother, kind, name, number, allKnown, bays;
+    private static FieldInfo ships, craft, mother, kind, name, number, joined, allKnown, bays;
     private static PropertyInfo host, full;
     private static Type order;
 
@@ -41,6 +41,7 @@ internal static class Fleet
         kind = Mothership.Field("Drone", "Kind");
         name = Mothership.Field("Drone", "Name");
         number = Mothership.Field("Drone", "Number");
+        joined = Mothership.Field("Drone", "Joined");
         allKnown = Mothership.Field("Flight", "Known");
         report = Mothership.Method("Flight", "Report");
         shortName = Mothership.Method("Hammerheads", "ShortName");
@@ -95,17 +96,21 @@ internal static class Fleet
         launched.Invoke(Make(carrier), new object[] { drone, from });
     }
 
-    /// <summary>A drone that took off by itself goes with this aircraft from now on, first as its escort.</summary>
-    internal static void Join(Aircraft drone, Aircraft leader, string kind)
+    /// <summary>A drone that took off by itself goes with this aircraft from now on, first as its escort. Its number, or 0.</summary>
+    internal static int Join(Aircraft drone, Aircraft leader, string kind, bool arrived = true)
     {
         Launched(drone, leader, null);
         Component flight = Flight(leader);
         object its = DroneOf(drone, out _);
-        if (its == null) return;
+        if (its == null) return 0;
         Name(flight, its, kind);
         Give(flight, its, Order.Escort, null, leader.GlobalPosition());
-        Report(flight, $"Hammerhead {number.GetValue(its)} has joined you");
+        Report(flight, $"Hammerhead {number.GetValue(its)} {(arrived ? "has joined you" : "airborne, on its way to you")}");
+        return (int)number.GetValue(its);
     }
+
+    /// <summary>Whether the mod takes a drone for being in its place: beside its aircraft, or circling over it while that is on the ground.</summary>
+    internal static bool Joined(Aircraft drone) => DroneOf(drone, out _) is object its && (bool)joined.GetValue(its);
 
     /// <summary>What kind of drone it is. The mod knows that only from the rack that a drone came from.</summary>
     internal static void Name(Component flight, object drone, string key)

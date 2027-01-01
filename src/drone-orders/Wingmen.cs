@@ -25,7 +25,7 @@ internal static class Wingmen
         ["SmallFighter1"] = true, ["JP_FS20_CTOL"] = true, ["JP_FS20_E"] = true, ["JP_EF20_G"] = true,
         ["Multirole1"] = true, ["JP_KR67_B"] = true, ["JP_KRB67_A"] = true, ["JP_KR67_X2"] = true, ["PALA_KR44_Revenant"] = true,
         ["P_Trisurface1"] = true, ["Su57_Felon"] = true, ["J20_NativeMinimum"] = true, ["Eroge_J36_Yulong"] = true, ["Aryx_Interceptor1"] = true,
-        ["ASFX_ShindenII"] = true, ["EA36_AC8"] = true, ["NukeOps_Huntsmen"] = true,
+        ["ASFX_ShindenII"] = true, ["EA36_AC8"] = true, ["NukeOps_Huntsmen"] = true, ["JP_FS42"] = true,
         // superplanes
         ["CFA44_Nosferatu"] = true, ["X02S_StrikeWyvern"] = true, ["ADA01B_Adler"] = true, ["ADF01_FALKEN"] = true, ["XFA27_Scarface"] = true,
         ["ADFX02_Morgan"] = true, ["XFA33B_Fenrir"] = true, ["MY_FR88_Peregrine"] = true,

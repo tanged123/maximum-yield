@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx.Bootstrap;
@@ -54,37 +56,30 @@ internal static class Ship
 /// <summary>One of its two hangars.</summary>
 internal static class Bay
 {
-    private static readonly FieldInfo ship = Mod.Field("Bay", "ship"), wing = Mod.Field("Bay", "wing"), guest = Mod.Field("Bay", "guest"), type = Mod.Field("Bay", "type");
-    private static readonly MethodInfo stock = Mod.Getter("Bay", "stock"), busy = Mod.Getter("Bay", "Busy"),
-        loadPlan = Mod.Method("Bay", "LoadPlan"), openBerth = Mod.Method("Bay", "OpenBerth"), full = Mod.Method("Berths", "Full"),
-        deployAll = Mod.Method("Bay", "DeployAll", typeof(Player)), recover = Mod.Method("Bay", "Recover");
+    private static readonly FieldInfo ship = Mod.Field("Bay", "ship"), wing = Mod.Field("Bay", "wing");
+    private static readonly MethodInfo stock = Mod.Getter("Bay", "stock"), busy = Mod.Getter("Bay", "Busy"), next = Mod.Method("Bay", "Next"),
+        loadPlan = Mod.Method("Bay", "LoadPlan"), full = Mod.Method("Berths", "Full"),
+        reserve = Mod.Method("Bay", "Reserve"), recover = Mod.Method("Bay", "Recover");
 
     internal static object ShipOf(object bay) => ship.GetValue(bay);
 
     /// <summary>The aircraft that it has launched, also those with a player.</summary>
-    internal static IList Wing(object bay) => (IList)wing.GetValue(bay);
+    internal static IEnumerable<Aircraft> Wing(object bay) => ((IList)wing.GetValue(bay)).Cast<Aircraft>().Where(one => one != null && !one.disabled);
 
-    /// <summary>The aircraft that it is taking aboard or has on its lift.</summary>
-    internal static Aircraft Guest(object bay) => (Aircraft)guest.GetValue(bay);
-    internal static AircraftDefinition Kind(object bay) => (AircraftDefinition)type.GetValue(bay);
     internal static int Stock(object bay) => (int)stock.Invoke(bay, null);
     internal static bool Busy(object bay) => (bool)busy.Invoke(bay, null);
 
-    /// <summary>Fills it with one kind of aircraft, and leaves the places free that aren't wanted. They take back others of the same kind.</summary>
-    internal static void Fill(object bay, int kind, int kit, int count)
+    /// <summary>Fills it with one kind of aircraft, by its place in the mod's list, all with one of the mod's loadouts.</summary>
+    internal static void Fill(object bay, int kind, int kit)
     {
         var places = (Array)full.Invoke(null, new object[] { kind });
-        if (kit > 0)
-        {
-            FieldInfo its = Mod.Field("BerthSpec", "kit");
-            foreach (object place in places) its.SetValue(place, kit);
-        }
+        FieldInfo its = Mod.Field("BerthSpec", "kit");
+        foreach (object place in places) its.SetValue(place, kit);
         loadPlan.Invoke(bay, new object[] { places });
-        for (int spare = places.Length - count; spare > 0; spare--) openBerth.Invoke(bay, null);
     }
 
-    /// <summary>Starts to launch everything in it. Null, or why it can't.</summary>
-    internal static string LaunchAll(object bay, Player captain) => (string)deployAll.Invoke(bay, new object[] { captain });
+    /// <summary>Starts to launch one aircraft without a player. Null, or why it can't.</summary>
+    internal static string Launch(object bay) => (string)reserve.Invoke(bay, new object[] { null, -1, null, next.Invoke(bay, new object[] { -1 }) });
 
     /// <summary>Starts to take an aircraft aboard for good. Null, or why it can't.</summary>
     internal static string TakeBack(object bay, Aircraft aircraft) => (string)recover.Invoke(bay, new object[] { aircraft, true, true });

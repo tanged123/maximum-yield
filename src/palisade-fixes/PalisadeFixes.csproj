@@ -4,7 +4,7 @@
     <AssemblyName>PalisadeFixes</AssemblyName>
     <RootNamespace>PalisadeFixes</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <DebugType>none</DebugType>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <NoWarn>$(NoWarn);MSB3277</NoWarn>
@@ -21,5 +21,7 @@
     <Reference Include="$(Managed)Mirage.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.ParticleSystemModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.PhysicsModule.dll" Private="false" />
   </ItemGroup>
 </Project>

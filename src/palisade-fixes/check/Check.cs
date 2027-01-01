@@ -27,8 +27,9 @@ internal static class Check
         foreach (string other in Directory.GetFiles("others", "*.dll")) Assembly.LoadFrom(Path.GetFullPath(other));
         Parts();
         Names();
-        Stations();
-        Fits();
+        Hidden();
+        Weapons();
+        Drones();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -40,13 +41,13 @@ internal static class Check
     }
 
     private static Type Ours(string name) => typeof(PalisadeFixes.Plugin).Assembly.GetType("PalisadeFixes." + name, true);
-    private static object Call(string type, string method, params object[] arguments) => Ours(type).GetMethod(method, All).Invoke(null, arguments);
+    private static object Call(string type, string method, params object[] arguments) => Ours(type).GetMethod(method, All, null, arguments.Select(a => a.GetType()).ToArray(), null).Invoke(null, arguments);
 
     /// <summary>Every name in the mod that a part needs is there, and every patch fits its method.</summary>
     private static void Parts()
     {
         AccessTools.Field(typeof(PalisadeFixes.Plugin), "Log").SetValue(null, new BepInEx.Logging.ManualLogSource("check"));
-        foreach (string part in new[] { "Screens", "Launches", "Hangars", "Orders", "AirStart" })
+        foreach (string part in new[] { "Screens", "NotForPlayers", "Launches", "Hangars", "Wreck", "Refit" })
         {
             var harmony = new Harmony("check." + part);
             try
@@ -71,31 +72,44 @@ internal static class Check
         That(Theirs("MapLaunch", "Selected") == null, "no airbase offers to call a computer-flown one");
     }
 
+    /// <summary>No airbase lists it, and no list of planes that asks the game.</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void Stations()
+    private static void Hidden()
     {
-        var loadout = new Loadout(new List<Loadout.Mount> { Loadout.Mount.Empty, Loadout.Mount.Empty, Loadout.Mount.Empty, Loadout.Mount.Empty, Loadout.Mount.Empty });
-        Call("Hangars", "Pad", loadout, 7);
-        That(loadout.mounts.Count == 7, "a loadout from before the two stations gets two empty ones");
-        Call("Hangars", "Pad", loadout, 7);
-        That(loadout.mounts.Count == 7, "once");
+        That(!(bool)Theirs("Runways", "Operational", new object[] { null }), "no airbase offers it");
+        var ship = (AircraftDefinition)FormatterServices.GetUninitializedObject(typeof(AircraftDefinition));
+        ship.jsonKey = "AC91_Palisade";
+        That(ship.NotAllowed(false) && ship.IsAllowed(false), "hangars and menus leave it out, missions may place it");
+        ship.jsonKey = "CargoJet1";
+        That(!ship.NotAllowed(false), "other aircraft stay");
     }
 
-    /// <summary>Each choice fits into the mod's own hangar, and its loadout has the name that we ask for.</summary>
-    private static void Fits()
+    /// <summary>The names of its parts, as the mod's own file has them.</summary>
+    private static void Weapons()
     {
-        var choices = ((IEnumerable)Ours("Hangars").GetField("Choices", All).GetValue(null)).Cast<ITuple>().ToArray();
+        string[] sections = File.ReadAllLines("sections.txt");
+        string source = string.Concat(Directory.GetFiles(".", "*.cs").Where(f => !f.EndsWith("Check.cs")).Select(File.ReadAllText));
+        var named = System.Text.RegularExpressions.Regex.Matches(source, "\"((?:PLENUM|ROOT|MID|BAY)\\.[PS]|BOW|STERN)\"").Cast<System.Text.RegularExpressions.Match>().Select(m => m.Groups[1].Value).Distinct().ToArray();
+        That(named.Length >= 10 && named.All(sections.Contains), "the ship has every part that the plugin names: " + string.Join(" ", named));
+        That(new[] { "OUT.P", "OUT.S", "FIN.P", "FIN.S" }.All(sections.Contains), "and those that come off on the way down");
+        That(sections.Count(name => name.StartsWith("ENGINE.")) == 8, "and eight engines");
+        var lasers = ((IEnumerable)Ours("Refit").GetField("Lasers", All).GetValue(null)).Cast<object>().Count();
+        var stores = (string[])Ours("Refit").GetField("stores", All).GetValue(null);
+        That(stores.Length == 5 + lasers, "one weapon for each station");
+        foreach (string effect in new[] { "airEffect", "terrainEffect", "waterSurfaceEffect" })
+            That(AccessTools.Field(typeof(Missile.Warhead), effect) != null, "a warhead has its " + effect);
+        That(AccessTools.Field(typeof(Missile), "warhead") != null, "and a missile its warhead");
+    }
+
+    /// <summary>24 of them fit into the mod's own hangar.</summary>
+    private static void Drones()
+    {
         string[] types = (string[])AccessTools.Field(AccessTools.TypeByName("AirborneCarrier.Wing"), "Types").GetValue(null);
         Type berths = AccessTools.TypeByName("AirborneCarrier.Berths");
+        int kind = Array.IndexOf(types, "UCAV1");
         float length = (float)AccessTools.Field(berths, "Length").GetRawConstantValue();
         int limit = (int)AccessTools.Field(berths, "Limit").GetRawConstantValue();
-        foreach (ITuple choice in choices)
-        {
-            int kind = Array.IndexOf(types, (string)choice[1]);
-            int most = kind < 0 ? 0 : Math.Min(limit, (int)(length / (float)Theirs("Berths", "Pitch", kind)) * (int)Theirs("Berths", "Lanes", kind));
-            That((int)choice[3] <= most && ((string)choice[4]).EndsWith(" x" + choice[3]), $"{choice[4]}: {most} fit into a hangar");
-        }
-        That(choices.Select(choice => choice[0]).Distinct().Count() == choices.Length, "no two choices share a key");
-        That((string)choices[2][1] == "UCAV1" && (string)choices[0][1] == "COIN", "a new pilot finds drones to port and Crickets to starboard");
+        int most = kind < 0 ? 0 : Math.Min(limit, (int)(length / (float)Theirs("Berths", "Pitch", kind)) * (int)Theirs("Berths", "Lanes", kind));
+        That(most == 24, $"{most} Q-4D fit into a hangar");
     }
 }

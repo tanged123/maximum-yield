@@ -173,12 +173,17 @@ it where the Q-4D hangs and drops it the same way. The C-31F has its own feed fo
 to accept them. Fighters get no drones. `More Drones On Carriers` turns this off.
 
 With [C-75 Mothership](https://github.com/0reo1/Project-C-75-Mothership) installed, the C-75 takes its drones back aboard, but only
-the Q-4D with the game's two loads and that mod's eleven. The other mods' Q-4D types and the Hydra are then left out on the C-75. So are Baanish
+the Q-4D with the game's two loads and that mod's eleven. The other mods' Q-4D types are then left out on the C-75. So are Baanish
 Armory's Beacon and Volley, which are aircraft types of their own and take no orders.
+
+Drone Orders 1.3.0 and later also take the Hydra back. Then the C-75, C-31F, Praetor, Bastion and B-75 offer it, one where a
+Q-4D hangs, and `DroneBays.HydraSeat` puts it where the arm can reach it. Without that version those carriers offer no Hydra. The
+Hydra mod's own racks for the C-75, two drones one above the other, stay hidden: an arm reaches only one of them.
+
 Its ready-made "Drones" loadout may cost half the aircraft's price instead of a quarter, because the drones are used again. The
 radar stays behind.
 
-The C-31F, Praetor, Bastion and B-75 take Q-4D back aboard as well, with [Drone Orders](../drone-orders/README.md). Their "Drones" loadouts:
+The C-31F, Praetor, Bastion and B-75 take drones back aboard as well, with [Drone Orders](../drone-orders/README.md). Their "Drones" loadouts:
 
 | Aircraft | Drones | Reloads for each |
 | --- | --- | --- |

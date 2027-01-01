@@ -1933,7 +1933,12 @@ static class Check
         string classes = string.Join(" ", DroneBays.Returning());
         HardpointSet praetor = Rail(bomber), raised = Rail("bomb"), tail = Rail("bomb");
         raised.name = "Aft Left Bay";
+        foreach (string name in DroneBays.HydraPairs) Encyclopedia.WeaponLookup[name] = Option("FQ-102 Hydra (A2A) x2", 36f, name);
+        HardpointSet mercator = Rail(q4d, "Msp_UCAV1_Swarm", DroneBays.HydraPairs[0], DroneBays.HydraPairs[1]), pods = Rail("bomb");
+        Func<bool> installed = DroneBays.HydrasReturn;
+        DroneBays.HydrasReturn = () => false;
         Carrier(DroneBays.Praetor, praetor);
+        Carrier(DroneBays.Mercator, mercator, pods);
         Carrier(DroneBays.Mercator75, raised, tail);
         DroneBays.AddOptions(book);
         Same("Classes", DroneBays.Returning().Count(), 11);
@@ -1946,6 +1951,17 @@ static class Check
         Same("Praetor, left out", string.Join(" ", offered.Where(mount => DroneBays.IsLeftOut(offered, mount)).Select(mount => mount.jsonKey)), hydras.Trim() + " baanish_centurion_Aryx_UCAV1_internal_Fighter_forward");
         offered = praetor.weaponOptions.Concat(new[] { Option("Q-4D (Beacon)", 18f, "baanish_q4l_beacon_internal"), Option("Q-4D (Volley)", 18f, "baanish_q4d_volley_internal") }).ToArray();
         Same("Armory's own aircraft, left out", offered.Count(mount => mount.jsonKey.StartsWith("baanish_q4") && DroneBays.IsLeftOut(offered, mount)), 2);
+
+        // With Drone Orders 1.3.0 the Hydra comes back too, one in each place.
+        Same("C-75, no Hydra that is lost", string.Join(" ", mercator.weaponOptions.Where(mount => !DroneBays.IsLeftOut(mercator.weaponOptions.ToArray(), mount)).Select(mount => mount.jsonKey)), q4d + " Msp_UCAV1_Swarm");
+        DroneBays.HydrasReturn = () => true;
+        DroneBays.AddOptions(book);
+        Same("C-75, Hydras", string.Join(" ", mercator.weaponOptions.Where(mount => !DroneBays.IsLeftOut(mercator.weaponOptions.ToArray(), mount)).Select(mount => mount.jsonKey)), q4d + " Msp_UCAV1_Swarm" + hydras);
+        Same("C-75, pods", Keys(pods), "bomb");
+        Same("B-75, Hydras", Keys(raised).EndsWith(hydras) && Keys(tail) == "bomb", true);
+        Same("Praetor, Hydras stay", praetor.weaponOptions.Any(mount => DroneBays.IsLeftOut(praetor.weaponOptions.ToArray(), mount)), false);
+        Same("Drones added twice, with Hydras", DroneBays.AddOptions(book), 0);
+        DroneBays.HydrasReturn = installed;
         Same("Bastion drones fit side by side", BastionDrones.Side >= BastionDrones.HalfWidth && BastionDrones.Side + BastionDrones.HalfWidth <= 3.04f, true);
         Same("Bastion drones fit in height", BastionDrones.Height + BastionDrones.Bottom >= BastionRacks.Floor && BastionDrones.Height + BastionDrones.Top <= BastionRacks.Ceiling, true);
         Same("Bastion drones fit in length", BastionDrones.HalfLength <= BastionRacks.HalfLengthEnds, true);

@@ -8,14 +8,17 @@ using Object = UnityEngine.Object;
 namespace ModpackBalance
 {
     /// <summary>
-    /// Two Q-4D side by side in each bay of the BG-280 Bastion, of every class that Drone Orders can take back aboard. The
+    /// Two drones side by side in each bay of the BG-280 Bastion, of every class that Drone Orders can take back aboard. The
     /// doors slide out of the way, so each drone drops straight down.
     /// </summary>
     internal static class BastionDrones
     {
         private const string Prefix = "mpb_bastion_drones_";
 
-        /// <summary>The folded drone from its own origin, in metres. Measured on its model.</summary>
+        /// <summary>
+        /// The folded Q-4D from the place of its mount, in metres, measured on its model. The game draws and releases a drone some
+        /// way above its mount (the definition's spawnOffset), which is part of these numbers.
+        /// </summary>
         internal const float HalfWidth = 1.47f, Bottom = 0.61f, Top = 2.83f, HalfLength = 4.5f;
 
         /// <summary>From the middle of the bay to the middle of each drone.</summary>
@@ -48,7 +51,7 @@ namespace ModpackBalance
         internal static IEnumerable<WeaponMount> Racks(Encyclopedia book)
         {
             if (!DroneBays.Returning().Any()) return Enumerable.Empty<WeaponMount>();
-            return DroneBays.Stock.Concat(DroneBays.Returning()).Select(key => Find(book, key)).Where(mount => mount != null);
+            return DroneBays.Stock.Concat(DroneBays.Returning()).Concat(DroneBays.HydrasReturn() ? DroneBays.Hydras : new string[0]).Select(key => Find(book, key)).Where(mount => mount != null);
         }
 
         private static WeaponMount Find(Encyclopedia book, string single)
@@ -75,8 +78,7 @@ namespace ModpackBalance
                 MountedUnit copy = Object.Instantiate(drone.gameObject, body.transform, false).GetComponent<MountedUnit>();
                 copy.name = key + (side < 0 ? "_left" : "_right");
                 copy.transform.localRotation = Quaternion.identity;
-                // The game shows and releases a drone this much above its mount.
-                copy.transform.localPosition = new Vector3(side * Side, Height - drone.definition.spawnOffset.y, 0f);
+                copy.transform.localPosition = new Vector3(side * Side, Height, 0f) + (DroneBays.Hydras.Contains(one.jsonKey) ? DroneBays.HydraSeat : Vector3.zero);
                 copy.info = one.info;
                 copy.priority = side < 0 ? 0 : 1;
                 RailDirection(copy) = MountedUnit.RailDirection.Down;

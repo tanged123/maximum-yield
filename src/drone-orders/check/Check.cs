@@ -157,6 +157,9 @@ internal static class Check
         Installs("the larger carriers", () => Carriers.Install(harmony));
         Installs("carriers that take Hydras back", () => Hydras.Install(harmony));
         Installs("paint", () => Paint.Install(harmony));
+        Installs("other plugins' carriers", () => Hosts.Install(harmony));
+        That(Hosts.Further(268f) == 108f && Hosts.Further(40f) == 0f, "escorts stay clear of a wider carrier");
+        That(!Hosts.Add(null, null, null, null) && !Hosts.Is(null), "no carrier, no orders");
         Installs("wingmen", () => Wingmen.Install(harmony));
         Installs("a jammed drone", () => Jammed.Install(harmony));
         Installs("tactics", () => Tactics.Install(harmony));

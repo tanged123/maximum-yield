@@ -124,6 +124,9 @@ Carriers that the computer flies say `(computer)`.
 
 ## For other plugins
 
+- `DroneOrders.Hosts`: gives a carrier of another mod the same orders. `Add` names the carrier and how its plugin launches drones and
+  takes them back, `Join` puts a drone in the air under its orders, `Leave` ends them, and `Livery`
+  is the paint of the carrier's side. Its plugin must not steer a drone in between.
 - `DroneOrders.Command`: the RTS mode's side. `Running` and `TaskOf` are set by the command view, and `Send`, `Keep`, `Recall`
   and `Release` give a carrier's drones an order or end it. Only on the host. Theater Command uses it.
 - `DroneOrders.Calls.HeardFrom`: like `Heard` below, for a carrier that no player flies, on either side. Only on the host.

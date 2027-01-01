@@ -17,8 +17,14 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
     /// <summary>Seconds the doors take. The hover's lift comes and goes in the same time.</summary>
     internal const float DoorTime = 1.2f;
 
-    /// <summary>In m/s. Above it the thrust fades, with and without the afterburners.</summary>
-    internal const float FullUpTo = 700f;
+    /// <summary>
+    /// In m/s, from <see cref="Top"/> up and at sea level. Above it the thrust fades, with and without the afterburners, so that level
+    /// flight ends near 2800 km/h high up and near 1800 just above the sea. The author's engines push as hard at any height.
+    /// </summary>
+    internal const float FullUpTo = 700f, FullAtSea = 475f;
+
+    /// <summary>In metres. From here up the limit rises no further.</summary>
+    private const float Top = 11000f;
 
     /// <summary>Of one afterburner, in newtons and kg/s.</summary>
     internal const float BurnerThrust = 110000f, BurnerFuel = 0.5f;
@@ -44,6 +50,7 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
     private static readonly Type Burner = AccessTools.Inner(typeof(JetNozzle), "Afterburner");
     private static readonly FieldInfo Burners = AccessTools.Field(typeof(JetNozzle), "afterburners"), Part = AccessTools.Field(typeof(JetNozzle), "part");
     private static Type engineType;
+    private static FieldInfo engineLimit;
     private static MethodInfo interior;
     private static object donor;
     private static bool failed;
@@ -54,6 +61,7 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
     private readonly List<(JetNozzle Nozzle, object Burner, UnitPart Part, Flame Flame)> engines = new();
     private readonly List<(UnitPart Part, Flame Flame, bool Front)> lifts = new();
     private readonly List<Light> glows = new();
+    private readonly List<Component> turbines = new();
     private AudioSource sound;
     private Aircraft aircraft;
     private float open, shownOpen = -1f, lift;
@@ -63,6 +71,8 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
         engineType = mod.GetType("PWMk1.PWTurbojet");
         interior = engineType == null ? null : AccessTools.DeclaredMethod(engineType, "SetInteriorSounds");
         if (interior == null) return "no PWTurbojet.SetInteriorSounds";
+        engineLimit = AccessTools.DeclaredField(engineType, "maxSpeed");
+        if (engineLimit?.FieldType != typeof(float)) return "no PWTurbojet.maxSpeed";
         foreach (string field in new[] { "flameRenderer", "nozzleGlowRenderer", "source", "distantSource", "interiorSound", "exteriorSound", "afterburnerVolume", "smoothing", "throttleStart", "throttleEnd", "thrust", "fuelConsumption", "IRIntensity", "afterburnerAmount" })
             if (Burner == null || AccessTools.Field(Burner, field) == null) return "no JetNozzle.Afterburner." + field;
         return Burners == null || Part == null ? "no JetNozzle.afterburners" : null;
@@ -116,7 +126,11 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
 
     private void Make()
     {
-        foreach (Component engine in aircraft.GetComponentsInChildren(engineType, true)) ByEngine[engine] = this;
+        foreach (Component engine in aircraft.GetComponentsInChildren(engineType, true))
+        {
+            ByEngine[engine] = this;
+            turbines.Add(engine);
+        }
         Transform root = aircraft.transform;
         bool flames = Flame.Data != null && Flame.Light != null;
         foreach (JetNozzle nozzle in aircraft.GetComponentsInChildren<JetNozzle>(true))
@@ -244,18 +258,24 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
     {
         if (aircraft == null) return;
         bool hovering = Hovering;
+        float limit = Limit(aircraft.transform.position.y - Datum.LocalSeaY);
+        foreach (Component turbine in turbines)
+            if (turbine != null) engineLimit.SetValue(turbine, limit);
         foreach ((_, object burner, _, _) in engines)
         {
             if (burner == null) continue;
             // With the gear out the mod cancels the engines' push, so the afterburners stay off.
             Set(burner, "throttleStart", hovering ? 2f : BurnerFrom);
             Set(burner, "throttleEnd", hovering ? 3f : 1f);
-            Set(burner, "thrust", BurnerThrust * Fade(aircraft.speed));
+            Set(burner, "thrust", BurnerThrust * Fade(aircraft.speed, limit));
         }
     }
 
     /// <summary>The same as the author's engines do above their top speed.</summary>
-    internal static float Fade(float speed) => Mathf.Clamp01(1f - 5f * (speed - FullUpTo) / FullUpTo);
+    internal static float Fade(float speed, float limit) => Mathf.Clamp01(1f - 5f * (speed - limit) / limit);
+
+    /// <summary>The speed up to which the engines push fully at this altitude, both as in <see cref="FullUpTo"/>.</summary>
+    internal static float Limit(float altitude) => Mathf.Lerp(FullAtSea, FullUpTo, altitude / Top);
 
     /// <summary>How hard the lift jets burn, 0 to 1. The lever is the climb lever: 0.5 holds the height.</summary>
     internal static float Lift(bool standing, float throttle, float lever)

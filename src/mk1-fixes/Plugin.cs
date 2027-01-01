@@ -16,7 +16,7 @@ namespace Mk1Fixes;
 /// for the case that the new model can't be used. The mod was built for game version 0.34: <c>patcher/</c> makes its engines load, and Legacy Mod Compat fills in what
 /// its prefabs lack.
 /// </summary>
-[BepInPlugin(Guid, "Mk.1 Fixes", "1.3.5")]
+[BepInPlugin(Guid, "Mk.1 Fixes", "1.3.6")]
 [BepInDependency(ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

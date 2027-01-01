@@ -40,7 +40,7 @@ internal static class Check
 
     private static T New<T>() => (T)New(typeof(T));
 
-    private static bool Near(float a, float b) => Math.Abs(a - b) < 1e-3f;
+    private static bool Near(float a, float b, float within = 1e-3f) => Math.Abs(a - b) < within;
 
     private static int Patches(MethodBase method, string owner)
     {
@@ -225,9 +225,23 @@ internal static class Check
         That(Jets.Lift(true, 0f, 0.5f) < 0.2f && Jets.Lift(false, 0f, 0.5f) > 0.5f, "the lift jets idle on the ground and carry it in the air");
         That(Jets.Lift(false, 0f, 1f) == 1f && Jets.Lift(false, 0f, 0f) < Jets.Lift(false, 0f, 0.5f), "they burn hardest in a climb and less as it sinks");
         That(Jets.Main(0f, 0f).Light < Jets.Main(1f, 0f).Light && Jets.Main(1f, 1f).Equals((1f, 1f)), "the main flames grow with the throttle and most with the afterburner");
-        That(Jets.Fade(600f) == 1f && Near(Jets.Fade(770f), 0.5f) && Jets.Fade(900f) == 0f, "the afterburner fades above the engines' top speed");
+        That(Jets.Fade(600f, 700f) == 1f && Near(Jets.Fade(770f, 700f), 0.5f) && Jets.Fade(900f, 700f) == 0f, "the afterburner fades above the engines' top speed");
+        That(Jets.Limit(0f) == Jets.FullAtSea && Jets.Limit(12000f) == Jets.FullUpTo && Jets.Limit(-50f) == Jets.FullAtSea, "the limit is lower near the sea");
+        That(Near(LevelSpeed(0f, 1.225f), 1800f, 40f) && Near(LevelSpeed(12000f, 0.31f), 2800f, 40f), "about 1800 km/h above the sea and 2800 at 12 km");
         That(Undercarriage.KindOf("Mk1 door_K_OutL") == Undercarriage.Kind.LiftDoor && Undercarriage.KindOf("Mk1 door_J_InR") == Undercarriage.Kind.LiftDoor
              && Undercarriage.KindOf("Mk1 door_R_OutL") == Undercarriage.Kind.Door && Undercarriage.KindOf("Mk1 wheel_F") == Undercarriage.Kind.Wheel, "each piece is moved by the right one");
+    }
+
+    /// <summary>
+    /// The fastest level flight in km/h with the afterburners on, from the game's drag: a part's drag area counts half, its wing area
+    /// with the airfoil's drag (0.02, an estimate). Areas as in the author's prefab, without loads.
+    /// </summary>
+    private static float LevelSpeed(float altitude, float air)
+    {
+        const float DragArea = 5.36f, WingArea = 35f;
+        float speed = 300f;
+        while (660000f * Jets.Fade(speed, Jets.Limit(altitude)) > 0.5f * air * speed * speed * (0.5f * DragArea + 0.02f * WingArea)) speed += 0.5f;
+        return speed * 3.6f;
     }
 
     private static void CheckFlight(Assembly mod)

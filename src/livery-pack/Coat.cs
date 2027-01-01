@@ -188,6 +188,7 @@ internal sealed class Coat : MonoBehaviour
             Put(surface, slot, before);
             coating.Clean(surface);
         }
+        if (worn.Count > 0) coating.Restore(aircraft);
         worn.Clear();
         copies.Clear();
         LetGo();
@@ -254,6 +255,7 @@ internal abstract class Coating
         ["Su33_FlankerD"] = () => new Listed("Su33Liveries"), ["Su57_Felon"] = () => new Listed("Su57Liveries"), ["MiG31B"] = () => new Listed("MiG31BLiveries"),
         ["EA36_AC8"] = () => new Listed("EA36Liveries"), ["ASFX_ShindenII"] = () => new Listed("ASFXLiveries"), ["X02S_StrikeWyvern"] = () => new Listed("X02SLiveries"),
         ["ADA01B_Adler"] = () => new Listed("ADA01BLiveries"), ["ADF01_FALKEN"] = () => new Listed("ADF01Liveries"), ["XFA27_Scarface"] = () => new Listed("XFA27Liveries"),
+        ["B1B_Lancer"] = () => new Listed("B1BLiveries"), ["C31F_Transport"] = () => new Transport(), ["ka50_blackshark"] = () => new BlackShark(),
         ["ADFX02_Morgan"] = () => new Listed("ADFX02Liveries"), ["ADF11F_Raven"] = () => new Listed("ADF11FLiveries"),
     };
 
@@ -290,6 +292,9 @@ internal abstract class Coating
     internal virtual void Mark(IEnumerable<Renderer> surfaces, string folder, List<UnityEngine.Object> made) { }
 
     internal virtual void Clean(Renderer surface) { }
+
+    /// <summary>Once the mod's materials are back on, for a mod that couldn't put its own livery on while they were gone.</summary>
+    internal virtual void Restore(Aircraft aircraft) { }
 
     protected static void SetPicture(Material material, Texture picture) => material.SetTexture(material.HasProperty("_BaseMap") ? "_BaseMap" : "_MainTex", picture);
 
@@ -392,7 +397,10 @@ internal abstract class Coating
         /// <summary>Tanks and pods with a picture of their own, which the F-15EX paints along.</summary>
         private static readonly string[] Attached = { " CFT", " Pods" };
         private readonly string component, field;
+        /// <summary>Relief and gloss. This pack's Looks exchanges them a moment after the mod has made its material, when ours is already a copy.</summary>
+        private static readonly string[] Later = { "_Normal", "_BumpMap", "_Metallic", "_MetallicGlossMap" };
         private readonly HashSet<Material> skin = new HashSet<Material>();
+        private readonly List<(Material Theirs, Material Ours)> pairs = new List<(Material, Material)>();
         private bool missed;
 
         internal Listed(string component, string field = "paintedSurfaces")
@@ -422,7 +430,18 @@ internal abstract class Coating
             if (!skin.Contains(before) || Attached.Any(name => before.name.Contains(name))) return null;
             var ours = new Material(before);
             SetSkin(ours, livery.Texture);
+            pairs.Add((before, ours));
             return ours;
+        }
+
+        internal override void Refresh(IEnumerable<Renderer> surfaces, LiveryData livery)
+        {
+            foreach ((Material theirs, Material ours) in pairs)
+            {
+                if (theirs == null || ours == null) continue;
+                foreach (string name in Later)
+                    if (theirs.HasTexture(name) && theirs.GetTexture(name) != ours.GetTexture(name)) ours.SetTexture(name, theirs.GetTexture(name));
+            }
         }
     }
 
@@ -485,6 +504,76 @@ internal abstract class Coating
                 block.SetTexture(Picture, wing);
                 surface.SetPropertyBlock(block, 0);
             }
+        }
+    }
+
+    /// <summary>The C-31F's body and wings: the left and the right half of our sheets. Its mod paints them by their place on the aircraft.</summary>
+    private sealed class Transport : Coating
+    {
+        private static readonly string[] Skins = { "C31F_Body_skin", "C31F_Wing_skin" };
+        private static readonly Tiles Sheet = new Tiles(2, 1, 2048);
+
+        internal override bool SkipsLoader => true;
+        internal override bool EverySlot => true;
+
+        internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
+        {
+            int tile = Array.FindIndex(Skins, name => before.name.StartsWith(name, StringComparison.Ordinal));
+            if (tile < 0) return null;
+            var ours = new Material(before);
+            SetPicture(ours, Sheet.Cut(livery.Texture, tile, made));
+            return ours;
+        }
+    }
+
+    /// <summary>
+    /// The Ka-50's nose, middle, tail and wings: four squares in our sheets, row by row from the top left. None of them has a relief or
+    /// repeats its picture, so each material looks at its square of the whole sheet, and nothing has to be cut. The mod's pictures are
+    /// upside down. It sets them on each surface, and finds the surfaces by the names of their materials.
+    /// </summary>
+    private sealed class BlackShark : Coating
+    {
+        private static readonly string[] Skins = { "ka_50_nos_d", "ka_50_puzo_d", "ka_50_hvost_d", "ka_50_krilo_d" };
+        private static readonly int Picture = Shader.PropertyToID("_BaseMap"), OldPicture = Shader.PropertyToID("_MainTex");
+        private static readonly MethodInfo Apply = AppDomain.CurrentDomain.GetAssemblies().Where(assembly => assembly.GetName().Name.StartsWith("Ka50", StringComparison.OrdinalIgnoreCase))
+            .SelectMany(AccessTools.GetTypesFromAssembly).Where(type => type.Name == "Schemes").Select(type => AccessTools.Method(type, "Apply", new[] { typeof(Aircraft), typeof(int) })).FirstOrDefault(method => method != null);
+        private readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
+
+        internal override bool SkipsLoader => true;
+
+        internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
+        {
+            int square = Array.FindIndex(Skins, name => before.name.StartsWith(name, StringComparison.OrdinalIgnoreCase));
+            if (square < 0) return null;
+            var ours = new Material(before);
+            foreach (string picture in new[] { "_BaseMap", "_MainTex" })
+            {
+                if (!ours.HasProperty(picture)) continue;
+                ours.SetTexture(picture, livery.Texture);
+                ours.SetTextureScale(picture, new Vector2(0.5f, -0.5f));
+                ours.SetTextureOffset(picture, new Vector2(square % 2 * 0.5f, 1f - square / 2 * 0.5f));
+            }
+            return ours;
+        }
+
+        internal override void Refresh(IEnumerable<Renderer> surfaces, LiveryData livery)
+        {
+            foreach (Renderer surface in surfaces)
+            {
+                if (surface == null || !surface.HasPropertyBlock()) continue;
+                surface.GetPropertyBlock(block);
+                Texture now = block.GetTexture(Picture);
+                if (now == null || now == livery.Texture) continue;
+                block.SetTexture(Picture, livery.Texture);
+                block.SetTexture(OldPicture, livery.Texture);
+                surface.SetPropertyBlock(block);
+            }
+        }
+
+        internal override void Restore(Aircraft aircraft)
+        {
+            LiveryKey key = aircraft.NetworkLiveryKey;
+            Apply?.Invoke(null, new object[] { aircraft, key.Type == LiveryKey.KeyType.Builtin ? key.Index : 0 });
         }
     }
 

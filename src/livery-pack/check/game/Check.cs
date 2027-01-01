@@ -179,6 +179,7 @@ internal static class Check
         CheckUndertow();
         CheckListed();
         CheckIfrit();
+        CheckOwnPaint();
         CheckKeys();
 
         Console.WriteLine(failed == 0 ? "Livery Pack with the KR-44: all checks passed." : failed + " checks failed.");
@@ -313,6 +314,7 @@ internal static class Check
     /// <summary>As the mods have them: on the aircraft, with the surfaces that they paint.</summary>
     private sealed class Su47Liveries : MonoBehaviour { private Renderer[] paintedSurfaces; internal void Take(params Renderer[] all) { paintedSurfaces = all; } }
     private sealed class F15Liveries : MonoBehaviour { private Renderer[] paintedSurfaces; internal void Take(params Renderer[] all) { paintedSurfaces = all; } }
+    private sealed class B1BLiveries : MonoBehaviour { private Renderer[] paintedSurfaces; internal void Take(params Renderer[] all) { paintedSurfaces = all; } }
     private sealed class F35CLiveries : MonoBehaviour
     {
         private Renderer[] paintedSurfaces;
@@ -399,6 +401,39 @@ internal static class Check
         Expect("the KR-67-X2's hull and wings each get their half", left is RenderTexture && right is RenderTexture && left != right && Shows(cockpit, seat));
         TakeOff(ifrit);
         Expect("and their own paint back", Shows(hull, standard) && Shows(wing, standard));
+    }
+
+    /// <summary>The C-31F and the Ka-50 wear our pictures on materials their mods know by name, and the B-1B gets a new relief while it flies.</summary>
+    private static void CheckOwnPaint()
+    {
+        Texture2D standard = Picture("standard"), seat = Picture("seat");
+        Aircraft transport = Plane("C31F_Transport", out Node node);
+        MeshRenderer body = Lit(node, "C31F_Body_skin", standard), wing = Lit(node, "C31F_Wing_skin", standard), turret = Lit(node, "NL · Airframe", seat);
+        Wear(transport, "MY_C31_BDF");
+        Texture left = body.sharedMaterial.GetTexture("_BaseMap"), right = wing.sharedMaterial.GetTexture("_BaseMap");
+        Expect("the C-31F's body and wings each get their half", left is RenderTexture && right is RenderTexture && left != right && turret.sharedMaterial.GetTexture("_BaseMap") == seat);
+        TakeOff(transport);
+        Expect("and their own paint back", body.sharedMaterial.GetTexture("_BaseMap") == standard && wing.sharedMaterial.GetTexture("_BaseMap") == standard);
+
+        Aircraft shark = Plane("ka50_blackshark", out node);
+        MeshRenderer nose = Lit(node, "ka_50_nos_d", standard), wings = Lit(node, "ka_50_krilo_d", standard), glass = Lit(node, "ka_50_glass_d", seat);
+        LiveryData livery = Wear(shark, "MY_Ka50_BDF");
+        Expect("the Ka-50 wears the whole sheet, and its glass stays", nose.sharedMaterial.GetTexture("_BaseMap") == livery.Texture && wings.sharedMaterial.GetTexture("_BaseMap") == livery.Texture && glass.sharedMaterial.GetTexture("_BaseMap") == seat);
+        Expect("each part looks at its own square, upside down", nose.sharedMaterial.GetTextureScale("_BaseMap") == new Vector2(0.5f, -0.5f) && nose.sharedMaterial.GetTextureOffset("_BaseMap") == new Vector2(0f, 1f)
+            && wings.sharedMaterial.GetTextureOffset("_BaseMap") == new Vector2(0.5f, 0.5f));
+        TakeOff(shark);
+        Expect("and gets its own paint back", nose.sharedMaterial.GetTexture("_BaseMap") == standard);
+
+        Aircraft lancer = Plane("B1B_Lancer", out node);
+        MeshRenderer hull = Surface(node, "B1B Airframe", standard, standard);
+        Material theirs = hull.sharedMaterial;
+        Engine.Add<B1BLiveries>(node).Take(hull);
+        livery = Wear(lancer, "MY_B1B_BDF");
+        Texture2D relief = Picture("relief");
+        theirs.SetTexture("_BumpMap", relief);
+        Component coat = lancer.GetComponent(Coat);
+        AccessTools.Method(Coat, "PutOn").Invoke(coat, null);
+        Expect("the B-1B's livery takes over a relief that arrives later", Shows(hull, livery.Texture) && hull.sharedMaterial != theirs && hull.sharedMaterial.GetTexture("_BumpMap") == relief);
     }
 
     /// <summary>Our livery files name aircraft by key.</summary>

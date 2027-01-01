@@ -280,6 +280,10 @@ public static class Engine
     public static bool Material_HasTexture(Material m, string name) { return Has(m, name); }
     public static Texture Material_GetTexture(Material m, string name) { return Get<Texture>(m, name); }
     public static void Material_SetTexture(Material m, string name, Texture value) { Set(m, name, value); }
+    public static Vector2 Material_GetTextureScale(Material m, string name) { return Has(m, name + " scale") ? Get<Vector2>(m, name + " scale") : Vector2.one; }
+    public static void Material_SetTextureScale(Material m, string name, Vector2 value) { Set(m, name + " scale", value); }
+    public static Vector2 Material_GetTextureOffset(Material m, string name) { return Has(m, name + " offset") ? Get<Vector2>(m, name + " offset") : Vector2.zero; }
+    public static void Material_SetTextureOffset(Material m, string name, Vector2 value) { Set(m, name + " offset", value); }
     public static void Material_set_mainTexture(Material m, Texture value) { Set(m, "_MainTex", value); }
     public static Texture Material_get_mainTexture(Material m) { return Get<Texture>(m, "_MainTex"); }
     public static string[] Material_GetTexturePropertyNames(Material m) { return All(m).Where(kv => kv.Key[0] == '_' && (kv.Value == null || kv.Value is Texture)).Select(kv => kv.Key).ToArray(); }

@@ -195,3 +195,11 @@ MY_Adler_PALA  night  PALA Night Camo
 MY_Su57_PALA  night  PALA Night Camo
 MY_XF72_PALA  night  PALA Night Camo
 MY_YF23_PALA  night  PALA Night Camo
+
+# Ka-50, C-31F and B-1B, for several kinds of land
+MY_Ka50_BDF  woodland  BDF Temperate Camo
+MY_Ka50_PALA  desert  PALA Steppe Camo
+MY_C31_BDF  grey  BDF Grey
+MY_C31_PALA  desert  PALA Desert Camo
+MY_B1B_BDF  grey  BDF Dark Grey
+MY_B1B_PALA  sea  PALA Navy Splinter

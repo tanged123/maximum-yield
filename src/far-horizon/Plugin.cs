@@ -13,7 +13,7 @@ namespace FarHorizon;
 /// forests three times as far as the game does, softens the condensation trails of Client Effects &amp; Weather, and makes nights
 /// glow less and hide less.
 /// </summary>
-[BepInPlugin("tanged123.farhorizon", "Far Horizon", "1.4.0")]
+[BepInPlugin("tanged123.farhorizon", "Far Horizon", "1.4.1")]
 [BepInDependency("aaron.boscali.weather-unified")]
 [BepInDependency(Dawn, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin

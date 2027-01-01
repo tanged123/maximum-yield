@@ -7,8 +7,7 @@
     "e2": {"name": "Enemy pilot", "enemy": true, "voices": ["e1", "e2", "e3", "e4"]},
     "g": {"name": "Ground crew", "voices": ["g1", "g2", "g3"]},
     "g2": {"name": "Ground crew", "voices": ["g1", "g2", "g3"]},
-    "s": {"name": "Ship", "voices": ["s1", "s2"]},
-    "s2": {"name": "Ship", "voices": ["s1", "s2"]}
+    "s": {"name": "Ship", "voices": ["s1", "s2"]}
   },
   "lines": {
     "aces.arrive-b69fe699": {"by": "a", "say": "Check the markings on those. That's no line squadron.", "feel": "combat"},
@@ -241,9 +240,6 @@
     "quiet-e88529af": {"by": "g", "say": "Try them again.", "feel": "calm"},
     "quiet-36678c86": {"by": "s", "say": "Sea state is moderate. No contacts.", "feel": "calm"},
     "quiet-22009996": {"by": "s", "say": "Nothing on the scope. Keep looking.", "feel": "calm"},
-    "quiet-80c1ea5f": {"by": "s", "say": "Anything out there?", "feel": "calm"},
-    "quiet-dbe8b3e5": {"by": "s2", "say": "Fishing boats. Two of them.", "feel": "calm"},
-    "quiet-c70896e6": {"by": "s", "say": "Keep an eye on them.", "feel": "calm"},
     "enemy.streak3-cf4013d5": {"by": "e", "say": "Who is that? Who is flying that one?", "feel": "calm"},
     "enemy.streak3-07b75ee2": {"by": "e", "say": "We have lost three to the same aircraft.", "feel": "calm"},
     "enemy.streak3-eeab9543": {"by": "e", "say": "Watch that aircraft. That one knows what they're doing.", "feel": "calm"},
@@ -339,7 +335,7 @@
       ["aces.arrive-5292d1ea"],
       ["aces.arrive-d738261f"]
     ]},
-    {"on": "aces.kill", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 25, "group": "aces.kill", "play": [
+    {"on": "aces.kill", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 45, "group": "aces.kill", "play": [
       ["aces.kill-923bc892"],
       ["aces.kill-bdbdc7c9"],
       ["aces.kill-db5068a6"],
@@ -375,7 +371,7 @@
       ["aces.left-068777e4"],
       ["aces.left-9aec5680"]
     ]},
-    {"on": "player.streak3", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 20, "group": "praise", "play": [
+    {"on": "player.streak3", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 60, "group": "praise", "play": [
       ["player.streak3-09f274bd"],
       ["player.streak3-33afc116"],
       ["player.streak3-6d543797"],
@@ -470,7 +466,7 @@
       ["player.fuel-c37ba7d1"],
       ["player.fuel-b05dc8f4"]
     ]},
-    {"on": "ally.down", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 70, "chance": 0.6, "group": "ally.down", "play": [
+    {"on": "ally.down", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 150, "chance": 0.6, "group": "ally.down", "play": [
       ["ally.down-b3bc1823"],
       ["ally.down-21970e3b"],
       ["ally.down-46bdd233"],
@@ -528,72 +524,72 @@
       ["turn.back-e67c620d"],
       ["turn.back-80c022fa"]
     ]},
-    {"on": "base.taken", "when": {"kind": "vehicle"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.taken", "play": [
+    {"on": "base.taken", "when": {"kind": "vehicle"}, "priority": "normal", "after": 2, "cooldown": 60, "stale": 15, "group": "base.taken", "play": [
       ["base.taken-938c8aad"],
       ["base.taken-a5c31eaa"],
       ["base.taken-d3638f0e"],
       ["base.taken-00b93e69"],
       ["base.taken-f62a32d1"]
     ]},
-    {"on": "base.taken", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.taken", "play": [
+    {"on": "base.taken", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "cooldown": 60, "stale": 15, "group": "base.taken", "play": [
       ["base.taken-6f9ccc08"],
       ["base.taken-8f95b596"],
       ["base.taken-d96fb371"],
       ["base.taken-d392a8e3"]
     ]},
-    {"on": "base.lost", "when": {"kind": "vehicle"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.lost", "play": [
+    {"on": "base.lost", "when": {"kind": "vehicle"}, "priority": "normal", "after": 2, "cooldown": 60, "stale": 15, "group": "base.lost", "play": [
       ["base.lost-13ac0636"],
       ["base.lost-4987db0c"],
       ["base.lost-7226370e"],
       ["base.lost-4320b1be"]
     ]},
-    {"on": "base.lost", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "cooldown": 30, "stale": 15, "group": "base.lost", "play": [
+    {"on": "base.lost", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "cooldown": 60, "stale": 15, "group": "base.lost", "play": [
       ["base.lost-fee00924"],
       ["base.lost-63ebeff4"],
       ["base.lost-aeed2004"],
       ["base.lost-a841f7fc"]
     ]},
-    {"on": "super.theirs", "when": {"kind": "command"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "play": [
+    {"on": "super.theirs", "when": {"kind": "command"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "repeat": true, "play": [
       ["super.theirs-5d605a3f"],
       ["super.theirs-2871c19e"]
     ]},
-    {"on": "super.theirs", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "play": [
+    {"on": "super.theirs", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "repeat": true, "play": [
       ["super.theirs-3a2d4aa7"],
       ["super.theirs-f0d46063"]
     ]},
-    {"on": "super.theirs", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "play": [
+    {"on": "super.theirs", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "repeat": true, "play": [
       ["super.theirs-68fab5b6"],
       ["super.theirs-36396d92"]
     ]},
-    {"on": "super.theirs", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "play": [
+    {"on": "super.theirs", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.theirs", "repeat": true, "play": [
       ["super.theirs-fa3b7fa2"]
     ]},
-    {"on": "super.ours", "when": {"kind": "command"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.ours", "play": [
+    {"on": "super.ours", "when": {"kind": "command"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.ours", "repeat": true, "play": [
       ["super.ours-4e7b0574"],
       ["super.ours-e1e92dcb"]
     ]},
-    {"on": "super.ours", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.ours", "play": [
+    {"on": "super.ours", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 45, "stale": 15, "group": "super.ours", "repeat": true, "play": [
       ["super.ours-b28d4fbd"],
       ["super.ours-32c69f92"]
     ]},
-    {"on": "super.hit", "when": {"kind": "aircraft"}, "priority": "normal", "after": 3, "cooldown": 45, "stale": 15, "group": "super.hit", "play": [
+    {"on": "super.hit", "when": {"kind": "aircraft"}, "priority": "normal", "after": 3, "cooldown": 45, "stale": 15, "group": "super.hit", "repeat": true, "play": [
       ["super.hit-792de64e"],
       ["super.hit-cf7ca473"],
       ["super.hit-d3e091ac", "super.hit-7f45981f"]
     ]},
-    {"on": "super.down", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 20, "stale": 10, "group": "super.down", "play": [
+    {"on": "super.down", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "cooldown": 20, "stale": 10, "group": "super.down", "repeat": true, "play": [
       ["super.down-c6046c27"],
       ["super.down-010df04a"]
     ]},
-    {"on": "ship.lost", "when": {"kind": "ship"}, "priority": "normal", "after": 2, "cooldown": 40, "stale": 12, "group": "ship.lost", "play": [
+    {"on": "ship.lost", "when": {"kind": "ship"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 12, "group": "ship.lost", "play": [
       ["ship.lost-2585c40e"],
       ["ship.lost-414c4456"],
       ["ship.lost-53af9574"]
     ]},
-    {"on": "ship.lost", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "cooldown": 40, "stale": 12, "group": "ship.lost", "play": [
+    {"on": "ship.lost", "when": {"kind": "aircraft"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 12, "group": "ship.lost", "play": [
       ["ship.lost-530b5a96"]
     ]},
-    {"on": "ship.sunk", "when": {"kind": "ship"}, "priority": "normal", "after": 2, "cooldown": 40, "stale": 12, "group": "ship.sunk", "play": [
+    {"on": "ship.sunk", "when": {"kind": "ship"}, "priority": "normal", "after": 2, "cooldown": 240, "stale": 12, "group": "ship.sunk", "play": [
       ["ship.sunk-93fd1e69"],
       ["ship.sunk-ba1f3195"]
     ]},
@@ -630,8 +626,7 @@
     ]},
     {"on": "quiet", "when": {"kind": "ship"}, "priority": "chatter", "group": "talk", "stale": 6, "play": [
       ["quiet-36678c86"],
-      ["quiet-22009996"],
-      ["quiet-80c1ea5f", "quiet-dbe8b3e5", "quiet-c70896e6"]
+      ["quiet-22009996"]
     ]},
     {"on": "enemy.streak3", "when": {"kind": "aircraft"}, "priority": "normal", "after": 6, "stale": 12, "play": [
       ["enemy.streak3-cf4013d5"],
@@ -643,9 +638,7 @@
     ]},
     {"on": "enemy.streak6", "when": {"kind": "aircraft"}, "priority": "normal", "after": 6, "stale": 12, "play": [
       ["enemy.streak6-cd56da5d"],
-      ["enemy.streak6-43bb169e"],
       ["enemy.streak6-da0a51c6"],
-      ["enemy.streak6-6ded9efe"],
       ["enemy.streak6-452859e9"],
       ["enemy.streak6-63afc983"],
       ["enemy.streak6-b909d004"],
@@ -666,7 +659,7 @@
       ["enemy.playerdown-67a95921"],
       ["enemy.playerdown-178a9415", "enemy.playerdown-53db39a0"]
     ]},
-    {"on": "enemy.down", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 70, "chance": 0.5, "group": "enemy.down", "play": [
+    {"on": "enemy.down", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 150, "chance": 0.5, "group": "enemy.down", "play": [
       ["enemy.down-99da3311"],
       ["enemy.down-9eac6702"],
       ["enemy.down-c5753144"],
@@ -686,7 +679,7 @@
       ["enemy.aces-492ed48c"],
       ["enemy.aces-953dacba"]
     ]},
-    {"on": "enemy.acesdown", "when": {"kind": "aircraft"}, "priority": "normal", "after": 5, "cooldown": 40, "chance": 0.7, "stale": 12, "group": "enemy.acesdown", "play": [
+    {"on": "enemy.acesdown", "when": {"kind": "aircraft"}, "priority": "normal", "after": 5, "cooldown": 60, "chance": 0.7, "stale": 12, "group": "enemy.acesdown", "play": [
       ["enemy.acesdown-e762e149"],
       ["enemy.acesdown-b198d7df"],
       ["enemy.acesdown-8ad07a07"],
@@ -732,6 +725,10 @@
     {"on": "lose", "when": {"kind": "aircraft"}, "priority": "normal", "after": 1, "stale": 30, "play": [
       ["lose-fd57e841"],
       ["lose-7fe7f751", "lose-e684542f"]
+    ]},
+    {"on": "enemy.chased", "when": {"kind": "aircraft"}, "priority": "normal", "stale": 3, "cooldown": 240, "group": "enemy.chased", "play": [
+      ["enemy.streak6-43bb169e"],
+      ["enemy.streak6-6ded9efe"]
     ]}
   ]
 }

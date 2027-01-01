@@ -79,6 +79,8 @@ internal static class Speech
         List<Script> now = packs.FindAll(p => p.Mission == mission || p.Mission == null && Plugin.Reactions.Value != Amount.Off);
         if (now.Count == 0 || !Plugin.Enabled.Value) return;
         Director.ChatterGap = Plugin.Reactions.Value == Amount.Low ? 45f : 12f;
+        Director.Who = Battlefield.Tell.Who;
+        Director.Wall = () => (DateTime.UtcNow - new DateTime(2020, 1, 1)).TotalSeconds;
         Director.Start(now);
         On = true;
         host.StartCoroutine(Load(now.OrderBy(p => p.Mission == null).ToList(), loading));
@@ -107,7 +109,7 @@ internal static class Speech
     {
         foreach (Script.Line line in script.Lines.Values)
         {
-            string[] voices = script.Cast[line.By].Voices;
+            string[] voices = line.Voices ?? script.Cast[line.By].Voices;
             if (voices == null || voices.Length == 0) yield return Path.Combine(script.Folder, script.Recording(line, null));
             else
                 foreach (string voice in voices) yield return Path.Combine(script.Folder, script.Recording(line, voice));
@@ -167,8 +169,9 @@ internal static class Speech
         source.Stop();
         string file = Path.Combine(cue.Script.Folder, cue.Script.Recording(cue.Line, cue.Voice));
         float seconds = ReadingTime(cue.Line.Say);
+        string caller = cue.Caller.Replace("{enemy}", Listener.Enemy);
         bool heard = clips.TryGetValue(file, out AudioClip clip) && clip;
-        Plugin.Log.LogInfo($"{cue.Caller ?? cue.Speaker.Name}: {cue.Line.Say}{(heard ? "" : " (text only)")}");
+        Plugin.Log.LogInfo($"{caller}: {cue.Line.Say}{(heard ? "" : " (text only)")}");
         if (heard)
         {
             seconds = clip.length;
@@ -178,7 +181,7 @@ internal static class Speech
         }
         until = Clock + seconds;
         if (Clock - saved > 30f) SaveHeard(); // the game may be closed without the mission ending
-        if (Radio.Caption != null) Radio.Caption(cue.Caller, cue.Line.Say, cue.Speaker.Enemy, seconds);
-        else SceneSingleton<GameplayUI>.i.GameMessage(cue.Caller + ": " + cue.Line.Say);
+        if (Radio.Caption != null) Radio.Caption(caller, cue.Line.Say, cue.Speaker.Enemy, seconds);
+        else SceneSingleton<GameplayUI>.i.GameMessage(caller + ": " + cue.Line.Say);
     }
 }

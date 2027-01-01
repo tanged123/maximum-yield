@@ -17,4 +17,16 @@ internal static class Listener
         side = watched;
         return side != null;
     }
+
+    /// <summary>What the other side is called, for the names of its command posts.</summary>
+    public static string Enemy
+    {
+        get
+        {
+            if (Side(out FactionHQ ours))
+                foreach (FactionHQ hq in FactionRegistry.GetAllHQs())
+                    if (hq != null && hq != ours && hq.faction != null) return hq.faction.factionName;
+            return "Enemy";
+        }
+    }
 }

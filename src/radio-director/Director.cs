@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace RadioDirector;
@@ -42,8 +43,8 @@ public sealed class Director
         internal Script Script;
         internal Script.Trigger Trigger;
         internal Script.Line[] Lines;
-        internal uint Voice;
-        internal string Caller;
+        internal uint[] Near;
+        internal Dictionary<string, (uint unit, string voice)> Roles; // who speaks for each role that many units share
         internal float From, Until;
         internal int Next;
     }
@@ -57,18 +58,38 @@ public sealed class Director
     private readonly HashSet<Script.Trigger> played = new HashSet<Script.Trigger>();
     private readonly Dictionary<object, float> rests = new Dictionary<object, float>(); // by trigger, or by group name
     private readonly HashSet<string> heard = new HashSet<string>(); // exchanges, by their lines
+    private readonly Dictionary<string, double> spoken = new Dictionary<string, double>(); // when they were heard last
     private readonly Dictionary<Script.Trigger, Queue<string>> lately = new Dictionary<Script.Trigger, Queue<string>>();
     private readonly List<Exchange> queue = new List<Exchange>();
     private Exchange current;
     private float quietSince = float.NegativeInfinity;
+    private uint lastSpeaker;
+
+    /// <summary>Who a unit is, by its number; null if nobody there can speak any more.</summary>
+    public Func<uint, Person?> Who = unit => new Person(null);
+
+    /// <summary>Seconds that also pass between sessions.</summary>
+    public Func<double> Wall = () => 0;
+
+    /// <summary>Seconds before the packs for every mission say the same words again. An event with nothing fresh to say stays silent.</summary>
+    public const double Rest = 1200;
 
     public Director(int seed) => random = new Random(seed);
 
-    /// <summary>The exchanges that wait until the others of their trigger were heard: to keep from one session to the next.</summary>
-    public IReadOnlyCollection<string> Heard => heard;
+    /// <summary>The exchanges that wait until the others of their trigger were heard, and when they were: to keep for the next session.</summary>
+    public IEnumerable<string> Heard =>
+        heard.Union(spoken.Where(s => Wall() - s.Value < Rest).Select(s => s.Key)).Select(key => spoken.TryGetValue(key, out double when)
+            ? key + "\t" + when.ToString("0", CultureInfo.InvariantCulture) + (heard.Contains(key) ? "" : "\tagain") : key);
 
     /// <summary>What an earlier session kept of <see cref="Heard"/>.</summary>
-    public void Remember(IEnumerable<string> exchanges) => heard.UnionWith(exchanges);
+    public void Remember(IEnumerable<string> exchanges)
+    {
+        foreach (string[] kept in exchanges.Select(e => e.Split('\t')))
+        {
+            if (kept.Length < 3) heard.Add(kept[0]);
+            if (kept.Length > 1 && double.TryParse(kept[1], NumberStyles.Float, CultureInfo.InvariantCulture, out double when)) spoken[kept[0]] = when;
+        }
+    }
 
     /// <summary>While a mission has this flag up, packs for every mission keep quiet.</summary>
     public const string Quiet = "quiet";
@@ -109,7 +130,8 @@ public sealed class Director
     public bool Raise(in Happening happening, float now)
     {
         if (!listeners.TryGetValue(happening.Name, out var list)) return false;
-        bool spoken = false;
+        bool takesOver = false;
+        uint[] near = happening.Near ?? new[] { happening.Voice };
         List<Script.Trigger> hit = null;
         foreach ((Script script, Script.Trigger trigger) in list)
         {
@@ -120,25 +142,21 @@ public sealed class Director
             object rest = trigger.Group ?? (object)trigger;
             if (rests.TryGetValue(rest, out float until) && now < until) continue;
             if (trigger.Chance < 1f && random.NextDouble() >= trigger.Chance) continue;
+            if (trigger.Play.Length > 0 && !trigger.Play.Any(p => Fresh(script, trigger, p) && Roles(script, p, near) != null)) continue;
             (hit ??= new List<Script.Trigger>()).Add(trigger);
             played.Add(trigger);
             if (trigger.Cooldown > 0f) rests[rest] = now + trigger.Cooldown;
             if (trigger.Play.Length == 0) continue;
-            string[] lines = Pick(trigger);
-            spoken |= !trigger.Show;
+            takesOver |= !trigger.Show;
             float from = now + trigger.After;
-            queue.Add(new Exchange
-            {
-                Script = script, Trigger = trigger, Voice = happening.Voice, Caller = happening.Caller, From = from, Until = from + Patience(trigger),
-                Lines = lines.Select(id => script.Lines[id]).ToArray()
-            });
+            queue.Add(new Exchange { Script = script, Trigger = trigger, Near = near, From = from, Until = from + Patience(trigger) });
         }
         // After all triggers were tested, so that their order in the script doesn't decide what one event does.
         if (hit != null)
             foreach (string flag in hit.SelectMany(t => t.Set))
                 if (flag[0] == '!') flags.Remove(flag.Substring(1));
                 else flags.Add(flag);
-        return spoken;
+        return takesOver;
     }
 
     /// <summary>
@@ -152,59 +170,119 @@ public sealed class Director
         {
             bool cut = queue.Exists(e => e.Trigger.Priority == Priority.Urgent) && current.Trigger.Priority < Priority.Urgent;
             if (!cut && current.Next < current.Lines.Length)
-                return blocked && current.Trigger.Priority < Priority.Urgent ? (Cue?)null : Speak(current);
+            {
+                if (blocked && current.Trigger.Priority < Priority.Urgent) return null;
+                if (Speak(current) is Cue next) return next;
+            }
             current = null;
             quietSince = now;
         }
         queue.RemoveAll(e => now > e.Until || (now >= e.From && (!Holds(e.Trigger.If) || Hushed(e.Script))));
-        Exchange best = null;
-        foreach (Exchange e in queue)
+        while (true)
         {
-            if (now < e.From) continue;
-            if (best == null || e.Trigger.Priority > best.Trigger.Priority) best = e; // the same priority: first come, first served
-        }
-        if (best == null) return null;
-        if (best.Trigger.Priority < Priority.Urgent)
-        {
-            float silence = now - quietSince;
-            if (best.Trigger.Priority == Priority.Chatter && (blocked || silence < ChatterGap))
+            Exchange best = null;
+            foreach (Exchange e in queue)
             {
-                queue.Remove(best);
-                return null;
+                if (now < e.From) continue;
+                if (best == null || e.Trigger.Priority > best.Trigger.Priority) best = e; // the same priority: first come, first served
             }
-            if (blocked || silence < Breath) return null;
+            if (best == null) return null;
+            if (best.Trigger.Priority < Priority.Urgent)
+            {
+                float silence = now - quietSince;
+                if (best.Trigger.Priority == Priority.Chatter && (blocked || silence < ChatterGap))
+                {
+                    queue.Remove(best);
+                    return null;
+                }
+                if (blocked || silence < Breath) return null;
+            }
+            queue.Remove(best);
+            if (!Pick(best) || !(Speak(best) is Cue first)) continue; // whoever could have said it is gone
+            current = best;
+            return first;
         }
-        queue.Remove(best);
-        current = best;
-        return Speak(best);
     }
 
-    private static Cue Speak(Exchange e)
+    /// <summary>The exchange's next line, or null if its speaker is gone.</summary>
+    private Cue? Speak(Exchange e)
     {
-        Script.Line line = e.Lines[e.Next++];
-        string[] voices = e.Script.Cast[line.By].Voices;
-        // A unit keeps its voice. A second role in the same exchange takes the next one, so that two people never sound alike.
-        int role = e.Lines.Select(l => l.By).Distinct().ToList().IndexOf(line.By);
-        string voice = voices == null || voices.Length == 0 ? null : voices[(e.Voice + (uint)role) % (uint)voices.Length];
-        return new Cue(e.Script, line, voice, role == 0 && voice != null ? e.Caller : null, e.Trigger.Priority);
+        Script.Line line = e.Lines[e.Next];
+        string voice = null, name = null;
+        if (e.Roles.TryGetValue(line.By, out var role))
+        {
+            if (!(Who(role.unit) is Person speaker)) return null;
+            name = speaker.Name;
+            voice = role.voice;
+            lastSpeaker = role.unit;
+        }
+        e.Next++;
+        return new Cue(e.Script, line, voice, name, e.Trigger.Priority);
     }
 
     /// <summary>
-    /// One of a trigger's exchanges, like a card from a shuffled deck: none comes back before all the others were heard, and
-    /// the second half of a round isn't in the first draws of the next.
+    /// Finds somebody for each role that many units share: each a unit of its own, with a voice of its own that the role's lines
+    /// were recorded in. Null if there is nobody. Only now and then does the last speaker speak again.
     /// </summary>
-    private string[] Pick(Script.Trigger trigger)
+    private Dictionary<string, (uint unit, string voice)> Roles(Script script, string[] exchange, uint[] near)
     {
-        if (trigger.Play.Length == 1) return trigger.Play[0];
+        var roles = new Dictionary<string, (uint unit, string voice)>();
+        Script.Line[][] parts = exchange.Select(id => script.Lines[id]).Distinct().GroupBy(l => l.By).Select(g => g.ToArray())
+            .Where(g => script.Cast[g[0].By].Voices?.Length > 0).ToArray();
+        if (parts.Length == 0) return roles;
+        uint[] units = near.OrderBy(unit => unit == lastSpeaker ? 1 : 0).ToArray();
+        bool Fill(int part)
+        {
+            if (part == parts.Length) return true;
+            string by = parts[part][0].By;
+            foreach (uint unit in units)
+            {
+                if (roles.Values.Any(r => r.unit == unit) || !(Who(unit) is Person person)) continue;
+                string voice = VoiceOf(script.Cast[by], person, unit);
+                if (voice == null || roles.Values.Any(r => r.voice == voice) || parts[part].Any(l => l.Voices != null && Array.IndexOf(l.Voices, voice) < 0)) continue;
+                roles[by] = (unit, voice);
+                if (Fill(part + 1)) return true;
+                roles.Remove(by);
+            }
+            return false;
+        }
+        return Fill(0) ? roles : null;
+    }
+
+    /// <summary>A unit keeps its voice: the one it has elsewhere on the radio, or else one that its number decides.</summary>
+    private static string VoiceOf(Script.Speaker role, Person person, uint unit)
+    {
+        if (person.Voice != null && Array.IndexOf(role.Voices, person.Voice) >= 0) return person.Voice;
+        return role.Own && (person.Voice != null || person.Taken) ? null : role.Voices[unit % (uint)role.Voices.Length];
+    }
+
+    /// <summary>Whether these words have rested. A mission's story says what it has to say.</summary>
+    private bool Fresh(Script script, Script.Trigger trigger, string[] exchange) =>
+        script.Mission != null || trigger.Repeat || !spoken.TryGetValue(Key(exchange), out double when) || Math.Abs(Wall() - when) >= Rest;
+
+    /// <summary>
+    /// One of a trigger's exchanges, like a card from a shuffled deck: none comes back before all the others were heard that
+    /// somebody here could say, and the second half of a round isn't in the first draws of the next.
+    /// </summary>
+    private bool Pick(Exchange e)
+    {
+        Script.Trigger trigger = e.Trigger;
+        var ready = trigger.Play.Where(p => Fresh(e.Script, trigger, p)).Select(p => (play: p, roles: Roles(e.Script, p, e.Near))).Where(p => p.roles != null).ToList();
+        if (ready.Count == 0) return false;
         if (!lately.TryGetValue(trigger, out Queue<string> recent)) lately[trigger] = recent = new Queue<string>();
-        if (trigger.Play.All(p => heard.Contains(Key(p)))) heard.ExceptWith(trigger.Play.Select(Key));
-        string[][] fresh = trigger.Play.Where(p => !heard.Contains(Key(p))).ToArray(), rested = fresh.Where(p => !recent.Contains(Key(p))).ToArray();
-        if (rested.Length > 0) fresh = rested; // an exchange of two triggers can be heard in one and recent in the other
-        string[] choice = fresh[random.Next(fresh.Length)];
-        heard.Add(Key(choice));
-        recent.Enqueue(Key(choice));
+        if (ready.All(p => heard.Contains(Key(p.play)))) heard.ExceptWith(trigger.Play.Select(Key));
+        ready.RemoveAll(p => heard.Contains(Key(p.play)));
+        var rested = ready.FindAll(p => !recent.Contains(Key(p.play)));
+        if (rested.Count > 0) ready = rested; // an exchange of two triggers can be heard in one and recent in the other
+        var choice = ready[random.Next(ready.Count)];
+        string key = Key(choice.play);
+        if (trigger.Play.Length > 1) heard.Add(key);
+        spoken[key] = Wall();
+        recent.Enqueue(key);
         if (recent.Count > trigger.Play.Length / 2) recent.Dequeue();
-        return choice;
+        e.Lines = choice.play.Select(id => e.Script.Lines[id]).ToArray();
+        e.Roles = choice.roles;
+        return true;
     }
 
     private static string Key(string[] exchange) => string.Join("|", exchange);

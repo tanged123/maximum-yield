@@ -52,9 +52,12 @@ namespace RadioDirector.Battlefield
             bool speaks = unit != null && !unit.disabled && Speakers.PoolOf(unit) != null && !Uncrewed.Is(unit.definition) && !AceWatch.IsAce(unit);
             if (answer != null && speaks) Tell.From(answer, unit, Called(unit));
             else if (report == null) return;
-            else if (what == "unit.ready" && speaks && UnityEngine.Random.Range(0, 3) > 0) Tell.From(report, unit, Called(unit));
-            else if (what == "base.attacked" && UnityEngine.Random.Range(0, 2) == 0 && Speakers.Near(position, Pool.Ground, ours, false) is Unit crew)
-                Tell.From(report, crew);
+            else if (what == "unit.ready")
+            {
+                if (speaks) Tell.From(report, unit, Called(unit)); // a newcomer checks in, or nobody does
+            }
+            else if (what == "base.attacked" && UnityEngine.Random.Range(0, 2) == 0 && Speakers.Near(position, Pool.Ground, ours, false, 6000f) is var crews && crews.Count > 0)
+                Tell.From(report, crews[0]);
             else
             {
                 var building = unit == null ? null : unit.definition as BuildingDefinition;

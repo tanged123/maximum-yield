@@ -48,8 +48,9 @@ internal static class Check
         That(!Submarines.StartsSubmerged(-5.5f, 7f, 0f), "one with its deck above water doesn't");
         That(Submarines.StartsSubmerged(-1057f, 7f, -1000f), "also after the game has shifted its world");
 
-        That(!Submarines.HasSubmarines(null) && !Submarines.HasSubmarines(MissionWith("COIN")), "the pack launches its own boats in other missions");
-        That(Submarines.HasSubmarines(MissionWith("COIN", "LVT_Borei")), "but none in a mission that brings some");
+        That(!Submarines.PackMayLaunch(false, MissionWith("COIN")) && !Submarines.PackMayLaunch(false, null), "the pack launches no boats of its own");
+        That(Submarines.PackMayLaunch(true, MissionWith("COIN")), "unless the setting asks for them");
+        That(!Submarines.PackMayLaunch(true, MissionWith("COIN", "LVT_Borei")), "and even then not in a mission that brings some");
 
         Mission undertow = MissionWith("COIN");
         undertow.ships = new List<SavedShip> { Ship("UT_Fathom") };

@@ -184,7 +184,7 @@ namespace ModpackBalance
                     Name = station?.name ?? "",
                     Points = Math.Max(station?.hardpoints?.Count ?? 1, 1),
                     Blocks = station?.precludingHardpointSets?.Select(other => (int)other).ToArray() ?? Array.Empty<int>(),
-                    Options = offered[i].Values.Where(mount => !mount.Cargo).Select(Option).Concat(cargo[i].Select(load => new LoadoutPlanner.Option
+                    Options = offered[i].Values.Where(mount => !mount.Cargo && !(mount.Troops && cargo[i].Values.Any(load => load.Load.Kind == ReadyCargo.Troops))).Select(Option).Concat(cargo[i].Select(load => new LoadoutPlanner.Option
                     {
                         Key = load.Key, Weapon = load.Value.Load.Kind, Rack = load.Value.Load.Kind, Rounds = load.Value.Load.Units.Count,
                         Cost = load.Value.Load.Cost, Mass = load.Value.Load.Mass, Sort = LoadoutPlanner.Sort.Cargo
@@ -199,7 +199,7 @@ namespace ModpackBalance
             {
                 Name = plan.Job,
                 loadout = new Loadout(plan.Racks.Select((rack, i) => rack == null ? Loadout.Mount.Empty : MountOf(i, rack.Key)).ToList()),
-                disabled = !plan.ForAi || plan.Racks.Any(rack => rack != null && rack.Sort == LoadoutPlanner.Sort.Cargo && rack.Weapon != "Troops") || plan.Racks.Select((rack, i) => rack == null ? null : MountOf(i, rack.Key).WeaponMount).Any(mount => mount != null && TooMuchForAi(mount)),
+                disabled = !plan.ForAi || plan.Racks.Any(rack => rack != null && rack.Sort == LoadoutPlanner.Sort.Cargo && rack.Weapon != ReadyCargo.Troops) || plan.Racks.Select((rack, i) => rack == null ? null : MountOf(i, rack.Key).WeaponMount).Any(mount => mount != null && TooMuchForAi(mount)),
                 FuelRatio = limited && fuel > 0f ? Mathf.Clamp((room - plan.Mass) / fuel, LeastFuel, Math.Max(usual, LeastFuel)) : usual
             }).ToArray();
         }
@@ -231,7 +231,7 @@ namespace ModpackBalance
 
         private static LoadoutPlanner.Option Option(WeaponMount mount)
         {
-            string weapon = mount.Troops ? "Troops" : mount.info != null ? Loadouts.BaseName(mount.info.weaponName) : "", rack = Loadouts.BaseName(mount.mountName);
+            string weapon = mount.Troops ? ReadyCargo.Troops : mount.info != null ? Loadouts.BaseName(mount.info.weaponName) : "", rack = Loadouts.BaseName(mount.mountName);
             return new LoadoutPlanner.Option
             {
                 Key = mount.jsonKey, Weapon = weapon, Rack = rack, Rounds = mount.ammo,

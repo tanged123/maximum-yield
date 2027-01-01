@@ -302,7 +302,7 @@ namespace ModpackBalance
             if (settings.LimitByTier && !own && UnitTables.Unfit.TryGetValue(aircraft, out HashSet<string> unfit) && names.Any(unfit.Contains)) return "not for this jet";
             if (!IsMissileOrBomb(info)) return null;
             if (settings.LimitByTier && tier != Tier.Ace && names.Any(Arsenal.AceOnly.Contains)) return "for aces only";
-            if (IsVanilla(mount)) return null;
+            if (IsVanilla(mount) || names.Any(Arsenal.LikeVanilla.Contains)) return null;
             if (settings.LimitByTier && tier < Tier.Bomber && IsNuclear(info)) return Nuclear;
             if (own) return null;
             if (chosen != null) return names.Any(chosen.Contains) ? null : "not chosen for this jet";
@@ -337,7 +337,7 @@ namespace ModpackBalance
         internal static bool IsSuper(WeaponMount mount)
         {
             return mount.info != null && !IsVanilla(mount)
-                && (IsNuclear(mount.info) || Names(mount).Any(name => Arsenal.AceOnly.Contains(name) || Arsenal.MadeFor.ContainsKey(name) && !Arsenal.Everyday.Contains(name)));
+                && (IsNuclear(mount.info) || Names(mount).Any(name => Arsenal.AceOnly.Contains(name) || Arsenal.MadeFor.ContainsKey(name)));
         }
 
         private static bool IsMadeForAnother(string[] names, string aircraft)

@@ -78,6 +78,10 @@ about each drone on the ground. A jammed FQ-20A keeps its last order until the l
 One computer-flown fighter in four brings a light pair, from its side's own stock and at most four such drones for each side.
 They count as aircraft of that side.
 
+Many missions leave only a few aircraft on the hangar list. That list decides what a player can fly, so a player's fighter still
+brings drones that aren't on it. The computer and aces keep to the list, and where Equalizer gives each side its own arsenal, nobody
+gets the other side's drones.
+
 The station is always the last one and nothing hangs there. Some mods count the stations of their own aircraft, so `Wingmen.OtherMods`
 hides it from them for a moment, and adds it again if one takes it off. Before a fighter is added to the list,
 search its plugins for an exact number of `hardpointSets`, also in DLLs that are packed into another DLL. The Vortex mod refuses an

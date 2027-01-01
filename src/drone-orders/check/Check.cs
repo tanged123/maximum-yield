@@ -242,6 +242,12 @@ internal static class Check
         if (AccessTools.TypeByName("ErogeWeaponPack.Wt42.WtCatalog") is Type catalog)
             That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(catalog, "AddSu35"))?.Prefixes.Count == 1, "the weapon pack doesn't see the Su-35S's station for drones");
         else Console.WriteLine("      without the Eroge Weapon Pack its Su-35S rule isn't checked");
+        That(Wingmen.MayHave(true, true, true) && Wingmen.MayHave(true, false, true), "a player's fighter brings drones that the mission keeps off the hangar list");
+        That(!Wingmen.MayHave(false, true, true) && Wingmen.MayHave(false, false, true), "the computer keeps to the mission's list");
+        That(!Wingmen.MayHave(true, false, false) && !Wingmen.MayHave(false, false, false), "nobody gets the other side's drones where each side keeps to its own");
+        if (AccessTools.TypeByName("EqualizerMod.FactionArsenals") != null)
+            That(AccessTools.Field(typeof(Wingmen), "ofThisSide").GetValue(null) != null, "Equalizer is asked about the sides");
+        else Console.WriteLine("      without Equalizer the sides' own arsenals aren't checked");
         string[] unknown = Wingmen.Leaders.Keys.Except(known).ToArray();
         Console.WriteLine($"      {Wingmen.Leaders.Count} fighters bring wingmen; not in units/aircraft.toml: {(unknown.Length == 0 ? "none" : string.Join(", ", unknown))}");
     }

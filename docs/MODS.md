@@ -18,7 +18,7 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [Huntsman Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/huntsman-fixes) | 1.3.0 | Fixes the FR-80's log flood and its dashed tow cable. | Ours |
 | [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.3.0 | Gives the B-1B, F-15EX, JF-17 and Rafale M the game's own takeoff music. | Ours |
 | [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | Corrects stats that mods copied from vanilla units. | Ours |
-| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | Stops landing gear collapsing at the Type 004's and Charles de Gaulle's catapults, and the F-35A's hook sparking on spawn. | Ours |
+| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.1 | Stops landing gear collapsing at the Type 004's and Charles de Gaulle's catapults. | Ours |
 | F-15 Eagle and Strike Eagle | 2.0.2 | F-15C and F-15E. Needs the Macmillan F-15EX/MTD, Modpack Balance 1.16.0 and all five .gz files beside the DLL. | Ours, with a model by someone else |
 | [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.8 | Gives harder NO Aces High squadrons better jets and weapons. | Ours |
 | [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.5.0 | Stops two false Blueprinter messages at startup. Needs Blueprinter. | Ours |
@@ -64,7 +64,7 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [FQ-106 Kestrel](https://github.com/nikkorap/NOKestrel) | 2.4.0 | Aircraft by nikkorap. Needs Legacy Mod Compat. | None published |
 | [Macmillan-Albastru-Electrice (Ace Combat aircraft)](https://github.com/yamato2199/Macmillan-Albastru-Electrice) | 2.0.86 | Ace Combat superplanes. | None published |
 | [Macmillan jets: Rafale M 1.0.13, F-16XL 1.0.9, B-1B 1.1.6, Su-57 1.1.10, F-15EX/MTD 1.2.23, Su-33M 1.0.26, MiG-31B 2.0.10](https://github.com/yamato2199) | see the names | Real-world jets by the Macmillan author. | Not known |
-| F-35A Vector | 0.67.0 | Aircraft. | Not known |
+| F-35A Vector | 0.88.0 | Aircraft, with nine liveries from its author. | Not known |
 | JF-17 Thunder | 1.0.0 | Aircraft, with its 0.35 fix. | Not known |
 | [OH-58G Kiowa Chief](https://github.com/KcTries/OH-58G-Kiowa-Chief) | 1.0.1 | Scout helicopter. Needs Blueprinter. | None published |
 | BT-01 Thunderbolt | 2.32.0 | Two-seat attack helicopter. Needs Blueprinter. | Not known |

@@ -8,7 +8,7 @@ using HarmonyLib;
 namespace CarrierFixes;
 
 /// <summary>Carrier handling fixes for modded ships and jets that leave their authors' files untouched.</summary>
-[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.12.0")]
+[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.12.1")]
 [BepInDependency("Aryx_NavalInterceptor1", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("vector2080.fs12", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("reasonix.j20.single-dll", BepInDependency.DependencyFlags.SoftDependency)]
@@ -17,7 +17,6 @@ public sealed class Plugin : BaseUnityPlugin
     internal static ManualLogSource Log;
     internal static ConfigEntry<bool> SolidCatapultBoxes;
     internal static ConfigEntry<bool> CalmCatapultPilots;
-    internal static ConfigEntry<bool> HookUpOnDeck;
     internal static ConfigEntry<bool> WholeF35Outside;
     internal static ConfigEntry<bool> StrongerJ36Gear;
     internal static ConfigEntry<bool> SturdyGear;
@@ -36,8 +35,6 @@ public sealed class Plugin : BaseUnityPlugin
             "Switches off the invisible box around each catapult's start on the Type 004 and Charles de Gaulle, which wheels hit as if it were a half-metre step. Applies to carriers that appear after the change.");
         CalmCatapultPilots = Config.Bind("Catapults", "AI pilots launch despite scratches", true,
             "On carriers with the FS-41 mod's catapults, AI pilots no longer eject on deck because of light damage or a small lost part. Badly damaged jets and broken landing gear are still given up.");
-        HookUpOnDeck = Config.Bind("F-35A", "Start with the hook up", true,
-            "Keeps the F-35A's arrestor hook up when it spawns on a deck or runway, so it does not drag and spark. It still comes down for landing.");
         WholeF35Outside = Config.Bind("F-35A", "Show nose gear and canopy from outside", true,
             "Shows the nose gear and canopy glass of an F-35A that nobody has sat in, such as in the encyclopedia or flown by the AI. Applies to aircraft that appear after the change.");
         StrongerJ36Gear = Config.Bind("J-36", "Stronger landing gear", true,
@@ -87,8 +84,6 @@ public sealed class Plugin : BaseUnityPlugin
         Patch(onCatapult, "Aryx pilots on the catapult", "Takeoff_OnTakeDamage", typeof(CatapultPilot), prefix: nameof(CatapultPilot.BeforeDamage));
         Patch(onCatapult, "Aryx pilots on the catapult", "FixedUpdateState", typeof(CatapultPilot), transpiler: nameof(CatapultPilot.AskOnlyWhatMatters));
         Patch(onCatapult, "Aryx pilots on the catapult", "Disembark", typeof(CatapultPilot), prefix: nameof(CatapultPilot.BeforeLeavingOnCatapult));
-        Patch(AccessTools.TypeByName("Vector2080.Driver"), "F-35A", "MoveHook",
-            typeof(DeckHook), prefix: nameof(DeckHook.BeforeMoveHook));
         Patch(AccessTools.TypeByName("Vector2080.Driver"), "F-35A", "Start",
             typeof(CockpitView), postfix: nameof(CockpitView.AfterStart));
         Patch(AccessTools.TypeByName("Reasonix.J20.AeroControl.NativeAssemblyContacts025"), "J-20", "Refresh",

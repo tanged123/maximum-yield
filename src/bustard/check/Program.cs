@@ -71,6 +71,8 @@ Check(PartRules.Bare("wing1_L") == "wing1" && PartRules.Bare("cockpit_R") == "co
 double weight = parts.Sum(p => p.Rule.Mass * p.Count), wings = 0, lift = 0;
 Check(Math.Abs(weight - PartRules.EmptyWeight) < 1, $"parts: they weigh {weight:0} kg together, as the card says");
 Check(PartRules.FrontTank + PartRules.FloorTank + 2 * (PartRules.InnerTank + PartRules.MiddleTank) == PartRules.Fuel, "parts: the tanks hold all the fuel");
+// The CI-22's weaker pod joint breaks at 80 kN, and its main legs break when they are pressed in by .75 m.
+Check(80000f * PartRules.StrongerPod > PartRules.MainSpring * .75f + PartRules.MainDamping * 8f, "legs: they break before the pods that carry them, up to 8 m/s");
 // Fins and rudders stand upright, so they don't hold it up.
 foreach (var part in parts.Where(p => !p.Name.StartsWith("vstab") && p.Name != "rudder"))
 {
@@ -94,6 +96,10 @@ Check(SurfaceRules.Flap(1f, 25f, 20f) == (-25f, -20f), "surfaces: flaps go down"
 Check(SurfaceRules.Outer(0f, 0f, 25f, 20f) == (0f, 0f) && SurfaceRules.Outer(0f, 1f, 25f, 20f).Fore == -12.5f, "surfaces: the outer flaps droop with the flaps");
 Check(SurfaceRules.Outer(20f, 0f, 25f, 20f).Fore == 20f && SurfaceRules.Outer(-20f, 1f, 25f, 20f).Fore == -25f, "surfaces: they steer too, and never go too far");
 Check(SurfaceRules.Spoiler(0f, 45f) == 0f && SurfaceRules.Spoiler(-20f, 45f) == 0f && SurfaceRules.Spoiler(20f, 45f) == 45f, "surfaces: the spoiler rises only where the wing should drop");
+Check(SurfaceRules.Blowers(0f, false, 0f, 0f, 9f) == 0f && SurfaceRules.Blowers(0f, true, 0f, 0f, 9f) == 0f, "small propellers: they stand still in the hangar and without throttle");
+Check(SurfaceRules.Blowers(0f, true, .1f, 0f, 9f) is > .3f and < .5f && SurfaceRules.Blowers(0f, true, 1f, 0f, 9f) == 1f, "small propellers: they turn with the throttle");
+Check(SurfaceRules.Blowers(0f, true, 1f, 0f, .1f) is > 0f and < .1f && SurfaceRules.Blowers(1f, true, 0f, 0f, 9f) == 0f, "small propellers: they spin up and run down");
+Check(SurfaceRules.Blowers(1f, true, 0f, 50f, 9f) == .3f, "small propellers: the air turns them in flight");
 
 if (args.Length > 0)
 {

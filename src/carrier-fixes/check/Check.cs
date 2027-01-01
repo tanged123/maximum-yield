@@ -77,6 +77,7 @@ internal static class Check
         Plugin.LightsOnHull = config.Bind("a", "h", true);
         Plugin.LogGearBreaks = config.Bind("a", "c", true);
         Plugin.WeighPartsInPlace = config.Bind("a", "i", true);
+        Plugin.HoldFurtherBack = config.Bind("a", "w", true);
         Plugin.LogBalance = config.Bind("a", "j", true);
         Plugin.LiftPartsInPlace = config.Bind("a", "m", true);
         FakeUnity();
@@ -255,9 +256,9 @@ internal static class Check
     {
         Vector3 nose = new Vector3(0f, 0f, 4.4f), left = new Vector3(-2f, 0f, -0.7f), right = new Vector3(2f, 0f, -0.8f);
         That(Math.Abs(WheelBalance.RearEdge(new[] { nose, left, right }) + 0.75f) < 1e-4f, "main wheels: halfway between the pair, without the nose wheel");
-        var front = new[] { new Vector3(-5f, 0f, 3f), new Vector3(5f, 0f, 3f) };
-        That(Math.Abs(WheelBalance.RearEdge(front.Concat(new[] { nose, left, right }).ToArray()) + 0.75f) < 1e-4f, "two rows of main wheels: only the rear row counts");
-        That(WheelBalance.RearEdge(front.Concat(new[] { new Vector3(0.02f, 0f, -6f) }).ToArray()) == -6f, "a tail wheel: the aircraft can't tip back over the main wheels");
+        var row = new[] { new Vector3(-5f, 0f, 3f), new Vector3(5f, 0f, 3f) };
+        That(Math.Abs(WheelBalance.RearEdge(row.Concat(new[] { nose, left, right }).ToArray()) + 0.75f) < 1e-4f, "two rows of main wheels: only the rear row counts");
+        That(WheelBalance.RearEdge(row.Concat(new[] { new Vector3(0.02f, 0f, -6f) }).ToArray()) == -6f, "a tail wheel: the aircraft can't tip back over the main wheels");
         That(Math.Abs(WheelBalance.Centre(new[] { At(1f, 0f), At(3f, 4f) }) - 3f) < 1e-4f, "centre of weight: heavier parts count for more");
 
         // The MiG-21K's parts with their weights and full tanks in kg, from the mod's own file. The other parts have
@@ -272,11 +273,26 @@ internal static class Check
         };
         var others = new[] { At(200f, -2.57f), At(200f, -2.62f), At(150f, -2.88f), At(150f, -2.92f), At(25f, -5.51f), At(120f, -7.08f), At(75f, -7.43f), At(75f, -7.47f) };
         That(parts.Keys.OrderBy(k => k).SequenceEqual(PartWeights.Mig21Centres.Keys.OrderBy(k => k)), "MiG-21K: every misplaced part has a centre");
-        float main = WheelBalance.RearEdge(new[] { new Vector3(0.03f, 0f, 4.37f), new Vector3(1.37f, 0f, -0.70f), new Vector3(-1.41f, 0f, -0.80f) });
-        Func<bool, float, float> ahead = (moved, fuel) => WheelBalance.Centre(others.Concat(
-            parts.Select(p => At(p.Value[0] + p.Value[1] * fuel, moved ? PartWeights.Mig21Centres[p.Key].z : 0f)))) - main;
-        That(ahead(false, 0f) < -0.1f, "MiG-21K as its author made it: empty, it sits on its tail");
-        That(ahead(true, 0f) > 0.15f && ahead(true, 1f) > 0.4f, "MiG-21K with its weights in place: the nose wheel stays down, empty or full");
+        // Where the legs reach at full length, and the tops of the struts, where the game pushes. Also from the mod's own file.
+        Vector3 leftReach = new Vector3(-1.41f, -1.65f, -0.80f), rightReach = new Vector3(1.37f, -1.69f, -0.70f), front = new Vector3(0.03f, -0.73f, 4.37f);
+        float tops = WheelBalance.RearEdge(new[] { front, new Vector3(-1.41f, -1.13f, -0.50f), new Vector3(1.37f, -1.13f, -0.48f) });
+        float main = WheelBalance.RearEdge(new[] { front, WheelPlace.Moved(leftReach, 0.6f), WheelPlace.Moved(rightReach, 0.6f) });
+        // Weapons weigh on the part that holds them: the outer wing for all four pylons, the tail for the hook.
+        Func<bool, float, float, float> at = (moved, fuel, underWings) => WheelBalance.Centre(others.Concat(new[] { At(underWings, -1.6f) }).Concat(
+            parts.Select(p => At(p.Value[0] + p.Value[1] * fuel, moved ? PartWeights.Mig21Centres[p.Key].z : 0f))));
+        // The game's own 0.7 degrees nose up at rest, and the springs, move the weight back by a few centimetres.
+        const float sway = 0.05f;
+        That(at(false, 0f, 0f) - tops < 0f, "MiG-21K as its author made it: empty, it sits on its tail");
+        That(at(true, 0f, 0f) - tops < 0f && at(true, 0.7f, 960f) - tops < sway, "MiG-21K with only its weights in place: it still falls back, empty or with the 0.96 t of missiles from the hangar");
+        That(at(true, 0f, 0f) - main > 0.4f && at(true, 1f, 0f) - main > 0.6f, "MiG-21K held up further back: the nose wheel stays down, empty or full");
+        That(at(true, 0.7f, 960f) - main > 0.4f && at(true, 0.1f, 2000f) - main > 2f * sway, "the same with missiles, and with 2 t of bombs and 10% fuel");
+        That(at(true, 1f, 0f) - main < 0.2f * (front.z - main), "at most a fifth of the weight is on the nose wheel, so it can still lift its nose");
+        That(WheelPlace.Moved(leftReach, 0.6f) == new Vector3(-1.41f, -1.05f, WheelPlace.Mig21Main), "the leg reaches as far down as before");
+        That(WheelPlace.Moves(PartWeights.Mig21, false) && !WheelPlace.Moves(PartWeights.Mig21, true) && !WheelPlace.Moves("Fighter1", false),
+            "only the MiG-21K's main legs are moved, not its nose leg or other aircraft");
+        Plugin.HoldFurtherBack.Value = false;
+        That(!WheelPlace.Moves(PartWeights.Mig21, false), "setting off: they stay where they are");
+        Plugin.HoldFurtherBack.Value = true;
     }
 
     private static void CheckLift()
@@ -295,7 +311,7 @@ internal static class Check
         That(PartLift.LostSteadiness(forward, weight) == 0f, "an aircraft that is unsteady near the camera too is left to its controls");
         That(PartLift.LostSteadiness(new PartLift.Share[0], new[] { new PartLift.Share(1f, 1f, -1f) }) == 1f && PartLift.LostSteadiness(new PartLift.Share[0], new PartLift.Share[0]) == 0f,
             "no wings or no weight: no division by zero");
-        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor" }), "four jets have their lift moved");
+        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan" }), "seven jets have their lift moved");
     }
 
     private static WheelBalance.Weight At(float mass, float at) { return new WheelBalance.Weight(mass, at); }

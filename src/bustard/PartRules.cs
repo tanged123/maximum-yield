@@ -66,6 +66,15 @@ internal static class PartRules
     /// <summary>What each tank holds (kg): two under the floor of the hold, and one in the inner and middle part of each wing.</summary>
     internal const float FrontTank = 300f, FloorTank = 300f, InnerTank = 300f, MiddleTank = 150f;
 
+    /// <summary>The main legs' springs and dampers: newtons for each metre, and for each metre a second.</summary>
+    internal const float MainSpring = 360000f, MainDamping = 40000f;
+
+    /// <summary>
+    /// How much stronger than the CI-22's the joints of the side pods are, which carry the main legs. Three times, as for the other
+    /// parts, was less than a leg can push at a bump, and it tore the pod off. Now the leg gives way first.
+    /// </summary>
+    internal const float StrongerPod = 8f;
+
     /// <summary>What each flap adds to the wing when it is down, with the blowers that keep the air on it (m²).</summary>
     internal const float FlapArea = 7f;
 

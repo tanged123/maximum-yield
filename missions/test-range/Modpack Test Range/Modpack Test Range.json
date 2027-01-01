@@ -5103,6 +5103,54 @@
     {
      "UnitType": "JP_FQ20_AN",
      "Count": 99
+    },
+    {
+     "UnitType": "UFO",
+     "Count": 99
+    },
+    {
+     "UnitType": "PWMK1",
+     "Count": 99
+    },
+    {
+     "UnitType": "BS_RH68Sparrowhawk",
+     "Count": 99
+    },
+    {
+     "UnitType": "SAH10A_Adder",
+     "Count": 99
+    },
+    {
+     "UnitType": "SolFaith_TankHelo1",
+     "Count": 99
+    },
+    {
+     "UnitType": "Behemoth_BigVepr",
+     "Count": 99
+    },
+    {
+     "UnitType": "BS_FS9BLawin",
+     "Count": 99
+    },
+    {
+     "UnitType": "BS_KR37Rosomakha",
+     "Count": 99
+    },
+    {
+     "UnitType": "BS_UC48Bustard",
+     "Count": 99
+    },
+    {
+     "UnitType": "JP_B75",
+     "Count": 99
+    },
+    {
+     "UnitType": "MY_FR88_Peregrine",
+     "Count": 99
+    },
+    {
+     "UnitType": "BS_Nightjar",
+     "Count": 99
     }
    ],
    "startingBalance": 999999.0,

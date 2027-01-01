@@ -17,39 +17,65 @@ them.
 | Any | A take-off runway as long as its own take-off distance, less 1% |
 | Wider than 41 m | Also at least 1850 x 30 m. The C-75's shortest runway is 1883 x 30 m. |
 | Wider than 60 m, and the B-52J | Also a hangar that takes the C-75 |
-| Helicopters | A helipad. The game offers its own nowhere else on land. |
+| Helicopters, and the RH-68 Sparrowhawk | A helipad. The game offers its own helicopters nowhere else on land. |
+| Too long or too wide for a small hangar | A [hangar it fits in](#small-hangars) |
 
 A helicopter pilot of the AI climbs straight up from where the helicopter appears. Undertow also offers its SH-52 Angler in
 aircraft shelters, and there the AI's stood under the roof until their pilots gave up. So a modded helicopter now needs a
 hangar that offers one of the game's helicopters, which on land are the helipads.
 
+The RH-68 is a tiltrotor whose mod offers it in the VT-7's hangars. This plugin moves it to the helipads (`Guests.cs`). Its AI
+pilot is a plane's, so it still rolls from the pad to the runway.
+
 The B-52J is 56 m wide. Its mod lists it only for the medium hangar and makes it appear on the ground outside. The large
 hangar's door is 80 x 20 m, so this plugin adds the B-52J there and lets it spawn inside (`LargeHangar.cs`).
 
-Not affected: the game's own aircraft, vertical landers and planes that take off within 100 m. Ships have
-[their own rules](#ships).
+The runway rules don't affect vertical landers and planes that take off within 100 m. No rule affects the game's own aircraft.
+Ships have [their own rules](#ships).
 
 The rules use the size and runway numbers in the game, so new aircraft, maps and mission airbases need no change here.
+
+### Small hangars
+
+An aircraft appears in the middle of its hangar while the doors are still shut. The KR-37 is 26.7 m long, so in an aircraft
+shelter it stood in both doors at once and broke up. Now a modded aircraft that is longer or wider than the room inside isn't
+offered there, whether it needs a runway or not.
+
+| Hangar | Room, length x width | Too big for it |
+| --- | --- | --- |
+| Hardened Aircraft Shelter | 19.6 x 20.2 m | KR-37, XF-72 Nightjar, KR-44, YF-23, FR-88 Peregrine (22 m wide) |
+| Small Underground Hangar | 20 x 20 m | KR-37, FS-3 Ternion, XF-72 Nightjar, KR-44, YF-23 |
+| Aircraft Revetment | 24.4 x 21.2 m | FR-88 Peregrine |
+
+The sizes come from the hangars' collision shapes. The game itself puts nothing longer or wider than 19 m in them. The medium and
+large hangars have no such limit: the MRB-100 Centurion is 45 m long and the medium one about 44.5 m, and none of the logs checked shows it damaged
+there. The B-1B's mod lets it pass through the walls.
 
 ### What changes
 
 | Aircraft | Take-off | Span | No longer flies from |
 | --- | --- | --- | --- |
-| C-31F | 1200 m | 102 m | Maris Airport, Vigil Cay Naval Airbase, South Boscali General Aviation, Kuria Airbase |
-| SB-150 Praetor | 1907 m | 77 m | Pathara Airport |
-| MRB-100 Centurion | 1907 m | 44 m | South Boscali General Aviation, Pathara Airport |
-| B-52J Stratofortress | 2200 m | 56 m | Every airbase without a large hangar, and Cliffline Airbase, Broken Atoll Airbase, Pathara Airport |
-| P-220 Primrose | 1800 m | 35 m | South Boscali General Aviation |
-| B-1B Lancer | 1200 m | 42 m | South Boscali General Aviation |
-| PB-22 Trident | 1800 m | 27 m | South Boscali General Aviation |
-| F-35A | 1200 m | 11 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
-| J-20A Weilong | 1200 m | 13 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
-| MiG-21K Koshchei | 1200 m | 7 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
-| JF-17 Thunder | 1200 m | 9 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
-| FR-80 Huntsman | 1200 m | 19 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
 | SB-3 Super Buccaneer | 1090 m | 13 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
+| JF-17 Thunder | 1200 m | 9 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
+| MiG-21K Koshchei | 1200 m | 7 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
+| Su-35S Flanker-E | 1200 m | 15 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
+| KR-44 Revenant | 1200 m | 14 m | Sandrift Airbase, Ashwood Auxiliary Airstrip, Hogshead Airbase, Baftan Airbase |
+| P-220 Primrose | 1800 m | 35 m | South Boscali General Aviation |
+| KR-37 Rosomakha | 180 m | 19 m | Sandrift Airbase, Ashwood Auxiliary Airstrip, Hogshead Airbase, Baftan Airbase |
+| YF-23 Black Widow II | 600 m | 13 m | Sandrift Airbase, Ashwood Auxiliary Airstrip, Hogshead Airbase, Baftan Airbase |
+| F-35A Lightning II | 1200 m | 11 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
+| J-20A Weilong | 1200 m | 13 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
+| PB-22 Trident | 1800 m | 27 m | South Boscali General Aviation |
+| B-1B Lancer | 1200 m | 42 m | South Boscali General Aviation |
+| B-52J Stratofortress | 2200 m | 56 m | Maris Airport, Vigil Cay Naval Airbase, South Boscali General Aviation, Cliffline Airbase, Broken Atoll Airbase, Kuria Airbase, Pathara Airport |
+| FR-80 Huntsman | 1200 m | 19 m | Dustbowl Highway Strip, K92 Highway Strip, Opal Airport, Bifurca Airport, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
+| MRB-100 Centurion | 1907 m | 44 m | South Boscali General Aviation, Pathara Airport |
+| SB-150 Praetor | 1907 m | 77 m | Pathara Airport |
+| C-31F Heavy Transport | 1200 m | 102 m | Maris Airport, Vigil Cay Naval Airbase, South Boscali General Aviation, Kuria Airbase |
+| FR-88 Peregrine | 1200 m | 22 m | Sandrift Airbase, Dustbowl Highway Strip, K92 Highway Strip, Ashwood Auxiliary Airstrip, Hogshead Airbase, Opal Airport, Bifurca Airport, Karst Airbase, Baftan Airbase, Murani Airbase, Bayer Airbase, Badlands Airbase, Tyrzo Airbase, Olis Airbase, Red Belt Airstrip |
+| XF-72 Nightjar | 1200 m | 12 m | Sandrift Airbase, Ashwood Auxiliary Airstrip, Hogshead Airbase, Baftan Airbase |
 
-Unchanged: YAL-1, E-9 Blackout, P-5 Mako, MiG-29, Su-25, MC-260 Chimera, ADA-01B Adler, A-55B Evictor, J-36 Yulong, FS-3 Ternion, F-16XL, KR-44 Revenant, Su-57 Felon, F-15EX, EA-36, Su-33M, MiG-31B, ADFX-02 Morgan, CFA-44 Nosferatu, XFA-27 Scarface, ADF-11F Raven, F-16M King Viper, F-22E, YF-23, PW-Mk.I, FS-41 Eclipse, F-99 Shrike, OA-27 Cavalier, KR-33 Agni, A-10E, QS-46 Vandal, FQ-106 Kestrel.
+Unchanged: OA-27 Cavalier, F-99 Shrike, QS-46 Vandal, RH-68 Sparrowhawk, A-10E Thunderbolt II, Su-25 Frogfoot, FS-9B Lawin, F-4E Phantom II, MiG-29 Fulcrum, F-16M King Viper, F-16XL Strike Viper, F-15EX Eagle II, KR-33 Agni, Su-33M Flanker-D, MiG-31B Foxhound, FS-3 Ternion, FQ-106 Kestrel, Su-57 Felon, F-22E Strike Raptor, J-36 Yulong, FS-41 Eclipse, A-55B Evictor, P-5 Mako, EA-36, E-9 Blackout, YAL-1 Airborne Laser, UC-48 Bustard, MC-260 Chimera, B-75 Mercator, CFA-44 Nosferatu, ADA-01B Adler, XFA-27 Scarface, ADFX-02 Morgan, ADF-11F Raven, PW-Mk.I
 
 - This is the audit of the game's 33 airbases, for aircraft whose hangars and numbers could be read from the mod's files.
   The Rafale M, ADF-01 and XFA-33B could not. The rules still apply to them.

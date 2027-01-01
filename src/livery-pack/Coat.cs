@@ -16,13 +16,20 @@ internal sealed class Coat : MonoBehaviour
 {
     private const string Mark = "Livery Pack ";
 
-    /// <summary>Some mods react to a new livery a moment later and would paint over ours.</summary>
-    private const float Watch = 2f, Interval = 0.1f;
+    /// <summary>Seconds between two looks at the aircraft.</summary>
+    private const float Interval = 0.1f;
+
+    /// <summary>
+    /// Counted in looks and not in seconds, because an aircraft often arrives while the game stands still for a moment.
+    /// Some mods react to a new livery a little later and would paint over ours, or build the aircraft in steps (Watch). The KR-44
+    /// has nothing of its own yet when the game puts the livery on (Patience).
+    /// </summary>
+    private const int Watch = 20, Patience = 600;
 
     /// <summary>Aircraft whose livery is on its way.</summary>
     private static readonly HashSet<Aircraft> loading = new HashSet<Aircraft>();
 
-    private readonly List<(Renderer Surface, Material Before, Material Ours)> worn = new List<(Renderer, Material, Material)>();
+    private readonly List<(Renderer Surface, int Slot, Material Before, Material Ours)> worn = new List<(Renderer, int, Material, Material)>();
     private readonly List<UnityEngine.Object> made = new List<UnityEngine.Object>();
     /// <summary>Our copy of each of the mod's materials, or null for those that aren't paint.</summary>
     private readonly Dictionary<Material, Material> copies = new Dictionary<Material, Material>();
@@ -30,7 +37,10 @@ internal sealed class Coat : MonoBehaviour
     private Coating coating;
     private LiveryData livery;
     private string wanted;
-    private float next, watchUntil;
+    private float next;
+    private int looks;
+    /// <summary>False while the aircraft wears one of its mod's own liveries.</summary>
+    private bool on;
 
     internal static void Wear(Aircraft aircraft, LiveryData livery)
     {
@@ -52,7 +62,7 @@ internal sealed class Coat : MonoBehaviour
         coat.TakeOff();
         coat.livery = livery;
         coat.wanted = name;
-        coat.PutOn();
+        coat.Begin();
     }
 
     /// <summary>A mod's own livery doesn't always pass through the game's loader, and the game doesn't load the same one twice.</summary>
@@ -67,7 +77,7 @@ internal sealed class Coat : MonoBehaviour
             return;
         }
         if (name == null) coat.TakeOff();
-        else if (name == coat.wanted && coat.worn.Count == 0 && coat.livery != null) coat.PutOn();
+        else if (name == coat.wanted && !coat.on && coat.livery != null) coat.Begin();
     }
 
     /// <summary>The game makes everything on the pylons anew when the loadout changes, such as the E-9's radome, and that needs paint too.</summary>
@@ -101,49 +111,99 @@ internal sealed class Coat : MonoBehaviour
     private static string Own(LiveryKey key) =>
         key.Type == LiveryKey.KeyType.AppData && key.AppDataName != null && key.AppDataName.StartsWith("MY_", StringComparison.Ordinal) ? key.AppDataName : null;
 
+    private void Begin()
+    {
+        on = true;
+        looks = Patience;
+        PutOn();
+    }
+
     /// <summary>Paints every surface that doesn't wear the livery yet.</summary>
     private void PutOn()
     {
         worn.RemoveAll(w => w.Surface == null);
-        var done = new HashSet<Renderer>(worn.Select(w => w.Surface));
-        IEnumerable<Renderer> surfaces = GetComponentsInChildren<Renderer>(true)
-            .Concat(aircraft.partLookup.Where(part => part != null).SelectMany(part => part.GetComponentsInChildren<Renderer>(true))).Distinct();
-        foreach (Renderer surface in surfaces)
+        int before = worn.Count;
+        var done = new HashSet<(Renderer, int)>(worn.Select(w => (w.Surface, w.Slot)));
+        foreach (Renderer surface in Surfaces())
         {
-            Material before = surface.sharedMaterial;
-            if (before == null || done.Contains(surface)) continue;
-            if (!copies.TryGetValue(before, out Material ours))
+            Material[] slots = surface.sharedMaterials;
+            for (int slot = 0; slot < (coating.EverySlot ? slots.Length : Math.Min(slots.Length, 1)); slot++)
             {
-                ours = coating.Paint(before, livery, made);
-                if (ours != null)
-                {
-                    ours.name = Mark + before.name;
-                    made.Add(ours);
-                }
-                copies.Add(before, ours);
+                Material theirs = slots[slot];
+                if (theirs == null || done.Contains((surface, slot))) continue;
+                Material ours = Ours(theirs);
+                if (ours == null) continue;
+                Put(surface, slot, ours);
+                worn.Add((surface, slot, theirs, ours));
             }
-            if (ours == null) continue;
-            surface.sharedMaterial = ours;
-            worn.Add((surface, before, ours));
         }
-        coating.Refresh(worn.Select(w => w.Surface), livery);
-        coating.Mark(worn.Select(w => w.Surface), wanted, made);
-        watchUntil = Time.unscaledTime + Watch;
-        Plugin.Log.LogInfo($"{wanted} on {worn.Count} surfaces of the {aircraft.definition.unitName}.");
+        coating.Refresh(Painted(), livery);
+        coating.Mark(Painted(), wanted, made);
+        if (worn.Count == before) return;
+        looks = Watch;
+        Plugin.Log.LogInfo($"{wanted} on {Painted().Count()} surfaces of the {aircraft.definition.unitName}.");
+    }
+
+    /// <summary>Of the aircraft and of its parts, which the game takes out of it when they are close to the camera.</summary>
+    private IEnumerable<Renderer> Surfaces() => GetComponentsInChildren<Renderer>(true)
+        .Concat(aircraft.partLookup.Where(part => part != null).SelectMany(part => part.GetComponentsInChildren<Renderer>(true))).Distinct();
+
+    private Material Ours(Material theirs)
+    {
+        if (copies.TryGetValue(theirs, out Material ours)) return ours;
+        ours = coating.Paint(theirs, livery, made);
+        if (ours != null)
+        {
+            ours.name = Mark + theirs.name;
+            made.Add(ours);
+        }
+        copies.Add(theirs, ours);
+        return ours;
+    }
+
+    /// <summary>Puts ours back where the mod painted since. What it painted is what it expects to find when ours comes off.</summary>
+    private void Repaint()
+    {
+        for (int i = 0; i < worn.Count; i++)
+        {
+            (Renderer surface, int slot, _, _) = worn[i];
+            Material theirs = In(surface, slot);
+            if (theirs == null || IsOurs(theirs)) continue;
+            Material ours = Ours(theirs);
+            if (ours == null) continue;
+            Put(surface, slot, ours);
+            worn[i] = (surface, slot, theirs, ours);
+        }
     }
 
     private void TakeOff()
     {
-        foreach ((Renderer surface, Material before, Material _) in worn)
+        on = false;
+        foreach ((Renderer surface, int slot, Material before, Material _) in worn)
         {
-            if (surface == null || !IsOurs(surface.sharedMaterial)) continue;
-            surface.sharedMaterial = before;
+            if (!IsOurs(In(surface, slot))) continue;
+            Put(surface, slot, before);
             coating.Clean(surface);
         }
         worn.Clear();
         copies.Clear();
         foreach (UnityEngine.Object thing in made) Destroy(thing);
         made.Clear();
+        // Unity only destroys at the end of the frame. Until then the old pictures still look alive, and the next livery, which
+        // often follows at once, would take them for its own and end up on memory that is gone.
+        coating = Coating.For(aircraft.definition.jsonKey);
+    }
+
+    private IEnumerable<Renderer> Painted() => worn.Select(w => w.Surface).Distinct();
+
+    /// <returns>Null if the surface is gone, or has lost that slot to a rebuild.</returns>
+    private static Material In(Renderer surface, int slot) => surface == null ? null : surface.sharedMaterials.ElementAtOrDefault(slot);
+
+    private static void Put(Renderer surface, int slot, Material material)
+    {
+        Material[] slots = surface.sharedMaterials;
+        slots[slot] = material;
+        surface.sharedMaterials = slots;
     }
 
     /// <summary>A damaged part gets its own copy of the material from the game, which keeps the name.</summary>
@@ -151,15 +211,18 @@ internal sealed class Coat : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (worn.Count == 0 || Time.unscaledTime < next) return;
+        if (!on || Time.unscaledTime < next) return;
         next = Time.unscaledTime + Interval;
-        if (Time.unscaledTime < watchUntil)
+        // The KR-44 builds itself anew when its cockpit goes.
+        if (looks == 0 && worn.Exists(w => w.Surface == null)) looks = Watch;
+        if (looks > 0)
         {
-            foreach ((Renderer surface, Material _, Material ours) in worn)
-                if (surface != null && !IsOurs(surface.sharedMaterial)) surface.sharedMaterial = ours;
-            coating.Mark(worn.Select(w => w.Surface), wanted, made);
+            looks--;
+            Repaint();
+            PutOn();
+            if (looks == 0 && worn.Count == 0) Plugin.Log.LogWarning($"{wanted} found nothing to paint on the {aircraft.definition.unitName}.");
         }
-        coating.Refresh(worn.Select(w => w.Surface), livery);
+        else coating.Refresh(Painted(), livery);
     }
 
     private void OnDestroy()
@@ -176,13 +239,15 @@ internal abstract class Coating
         ["F35A_Vector2080"] = () => new F35(), ["PALA_KR44_Revenant"] = () => new Kr44(), ["HeavyLiftTandem1"] = () => new Goliath(),
         ["F15E_StrikeEagle"] = () => new Eagle(), ["F15C_Eagle"] = () => new Eagle(),
         ["E9_Blackout"] = () => new Poeing(), ["P5_Mako"] = () => new Poeing(), ["YAL1"] = () => new Poeing(),
+        ["Su35S"] = () => new Sheet("M_Su35S_Body"),
+        ["UT_Angler"] = () => new Sheet("UT_LiveryAtlas_UT_Angler"), ["UT_Skua"] = () => new Sheet("UT_LiveryAtlas_UT_Skua"),
     };
 
-    /// <summary>The name that livery files use for an aircraft. The F-35A has the FS-12's, whose liveries don't fit, and the VL-85 none.</summary>
+    /// <summary>The name that livery files use for an aircraft. The F-35A has the FS-12's, whose liveries don't fit, and the VL-85 none. Undertow's two may have that of the aircraft they were made from.</summary>
     private static readonly Dictionary<string, string> Tags = new Dictionary<string, string>
     {
         ["F35A_Vector2080"] = "F-35A", ["HeavyLiftTandem1"] = "VL-85 Goliath", ["F15E_StrikeEagle"] = "F-15 Eagle", ["F15C_Eagle"] = "F-15 Eagle",
-        ["PALA_KR44_Revenant"] = "KR-44 Revenant",
+        ["PALA_KR44_Revenant"] = "KR-44 Revenant", ["UT_Angler"] = "SH-52 Angler", ["UT_Skua"] = "MR-7 Skua",
     };
 
     internal static Coating For(string key) => key != null && Known.TryGetValue(key, out Func<Coating> make) ? make() : null;
@@ -194,6 +259,9 @@ internal abstract class Coating
 
     /// <returns>A painted copy, or null if this material isn't paint. Anything else it makes goes into <paramref name="made"/>.</returns>
     internal abstract Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made);
+
+    /// <summary>For a mod whose surfaces are of several materials, with the skin in any of them. Elsewhere it is always the first.</summary>
+    internal virtual bool EverySlot => false;
 
     /// <summary>For a mod that doesn't let the game load liveries for its aircraft.</summary>
     internal virtual bool SkipsLoader => false;
@@ -207,6 +275,24 @@ internal abstract class Coating
     internal virtual void Clean(Renderer surface) { }
 
     protected static void SetPicture(Material material, Texture picture) => material.SetTexture(material.HasProperty("_BaseMap") ? "_BaseMap" : "_MainTex", picture);
+
+    /// <summary>A skin of one material that has no place for the game's liveries, so that the game's own way does nothing.</summary>
+    private sealed class Sheet : Coating
+    {
+        private readonly string skin;
+
+        internal Sheet(string skin) => this.skin = skin;
+
+        internal override bool EverySlot => true;
+
+        internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
+        {
+            if (!before.name.StartsWith(skin, StringComparison.Ordinal)) return null;
+            var ours = new Material(before);
+            SetPicture(ours, livery.Texture);
+            return ours;
+        }
+    }
 
     /// <summary>All skin is on the first of three pictures. The rails and their supports keep the mod's paint.</summary>
     private sealed class F35 : Coating
@@ -250,11 +336,11 @@ internal abstract class Coating
     /// </summary>
     private sealed class Kr44 : Coating
     {
-        private const int Size = 2048, Levels = 10;
+        private const int Size = 2048, Smallest = 512, Columns = 2, Rows = 3;
         private const string Prefix = "144 ";
         private static readonly string[] Tiles = { "1001", "1002", "1003", "1004", "1005", "1007" };
         private static readonly string[] Grey = { "Fillet enamel", "R8 pylon satin", "Breakwater", "Pearl grey" }, Blue = { "Duct • enamel", "Ice blue" };
-        private readonly Dictionary<int, Texture2D> cut = new Dictionary<int, Texture2D>();
+        private readonly Dictionary<int, RenderTexture> cut = new Dictionary<int, RenderTexture>();
 
         internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
         {
@@ -268,7 +354,7 @@ internal abstract class Coating
             if (tile < 0) ours.SetColor(ours.HasProperty("_BaseColor") ? "_BaseColor" : "_Color", livery.Colors[colour].Color);
             else
             {
-                if (!cut.TryGetValue(tile, out Texture2D picture) || picture == null)
+                if (!cut.TryGetValue(tile, out RenderTexture picture) || picture == null)
                 {
                     cut[tile] = picture = Cut(livery.Texture, tile);
                     made.Add(picture);
@@ -278,15 +364,24 @@ internal abstract class Coating
             return ours;
         }
 
-        private static Texture2D Cut(Texture2D sheet, int tile)
+        /// <summary>
+        /// Drawn and not copied: a copy of a part of a picture comes out wrong, without an error, if the game's texture quality
+        /// setting has left out the picture's largest size.
+        /// </summary>
+        private static RenderTexture Cut(Texture2D sheet, int tile)
         {
-            var picture = new Texture2D(Size, Size, sheet.format, Levels, false) { name = "KR-44 " + Tiles[tile], wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear, anisoLevel = 8 };
-            picture.Apply(false, true);
-            int x = tile % 2 * Size, y = sheet.height - (tile / 2 + 1) * Size;   // pictures count from the bottom
-            for (int level = 0; level < Levels; level++)
-                Graphics.CopyTexture(sheet, 0, level, x >> level, y >> level, Size >> level, Size >> level, picture, 0, level, 0, 0);
+            int size = Mathf.Max(Size >> sheet.activeMipmapLimit, Smallest);
+            var picture = new RenderTexture(size, size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+                { name = "KR-44 " + Tiles[tile], useMipMap = true, autoGenerateMips = true, wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear, anisoLevel = 8 };
+            if (tile == 0) Plugin.Log.LogInfo($"{sheet.name}: the game's texture quality leaves out {sheet.activeMipmapLimit} of its largest sizes.");
+            RenderTexture before = RenderTexture.active;
+            Graphics.Blit(sheet, picture, new Vector2(1f / Columns, 1f / Rows), Corner(tile));
+            RenderTexture.active = before;
             return picture;
         }
+
+        /// <summary>Of the whole sheet, from 0 to 1. Pictures count from the bottom.</summary>
+        private static Vector2 Corner(int tile) => new Vector2((float)(tile % Columns) / Columns, (float)(Rows - 1 - tile / Columns) / Rows);
     }
 
     /// <summary>
@@ -433,8 +528,9 @@ internal static class Hooks
     /// open. If nothing else is left, they stay.
     /// </summary>
     [HarmonyPatch(typeof(LoadoutSelector), nameof(LoadoutSelector.GetLiveryOptions)), HarmonyPostfix]
-    private static void AfterList(List<(LiveryKey key, string label)> resultsList, string aircraftFaction)
+    private static void AfterList(List<(LiveryKey key, string label)> resultsList, AircraftDefinition aircraft, string aircraftFaction)
     {
+        Try(() => LiveryList.Tidy(resultsList, aircraft));
         bool Other((LiveryKey key, string label) option) => AiPaint.OtherSide(option.label, option.key.AppDataName, aircraftFaction);
         if (!resultsList.TrueForAll(Other)) resultsList.RemoveAll(Other);
     }
@@ -443,14 +539,26 @@ internal static class Hooks
     [HarmonyPrefix]
     private static void BeforeLoad(AircraftDefinition aircraft) => Coating.Tag(aircraft);
 
+    [HarmonyPatch(typeof(LiveryBehaviour), "SetLivery"), HarmonyPrefix]
+    private static void BeforePaint(Aircraft ___aircraft) => Try(() => WholeSkin.Before(___aircraft));
+
     [HarmonyPatch(typeof(LiveryBehaviour), "SetLivery"), HarmonyPostfix]
-    private static void AfterPaint(Aircraft ___aircraft, LiveryData livery) => Try(() => Coat.Wear(___aircraft, livery));
+    private static void AfterPaint(Aircraft ___aircraft, LiveryData livery) => Try(() =>
+    {
+        WholeSkin.After(___aircraft, livery);
+        Coat.Wear(___aircraft, livery);
+        Trim.Match(___aircraft, livery);
+    });
 
     [HarmonyPatch(typeof(Aircraft), nameof(Aircraft.SetLiveryKey)), HarmonyPostfix]
     private static void AfterChoice(Aircraft __instance) => Try(() => Coat.Chosen(__instance));
 
     [HarmonyPatch(typeof(WeaponManager), nameof(WeaponManager.SpawnWeapons)), HarmonyPostfix]
-    private static void AfterRefit(Aircraft ___aircraft) => Try(() => Coat.Refitted(___aircraft));
+    private static void AfterRefit(Aircraft ___aircraft) => Try(() =>
+    {
+        Coat.Refitted(___aircraft);
+        Trim.Refitted(___aircraft);
+    });
 
     private static void Try(Action work)
     {

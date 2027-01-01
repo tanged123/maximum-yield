@@ -13,5 +13,5 @@ cd "$work"
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe
 mono stub.exe "$game/NuclearOption_Data/Managed" lib
 cp "$game/NuclearOption_Data/Managed/netstandard.dll" lib
-mcs -langversion:latest -out:check.exe -r:FarHorizon.dll,0Harmony.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/Assembly-CSharp.dll,lib/netstandard.dll "$here/Check.cs"
+mcs -langversion:latest -out:check.exe -r:FarHorizon.dll,0Harmony.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/UnityEngine.ParticleSystemModule.dll,lib/Assembly-CSharp.dll,lib/netstandard.dll "$here/Check.cs"
 MONO_PATH=lib mono check.exe mod lib .

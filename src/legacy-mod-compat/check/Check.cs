@@ -124,6 +124,9 @@ internal static class Check
         AccessTools.Field(typeof(Plugin), "Log").SetValue(null, new ManualLogSource("check"));
         AccessTools.PropertySetter(typeof(BepInEx.Paths), "BepInExConfigPath").Invoke(null, new object[] { Path.GetFullPath("bepinex.cfg") });
         Surfaces();
+        WarningLights();
+        MissingPaint();
+        GunPod();
         Settings();
         ConfigEntry<bool> hide = CanopyGlass.Hide;
 
@@ -167,6 +170,28 @@ internal static class Check
         That(Fakes.Of(orphan).Colour == White && Fakes.Shown.Contains(orphanPane), "without the Chicane the cockpit still opens, unrepaired");
     }
 
+    /// <summary>The game's own terrain warning, for an aircraft with cockpit warning lights and one without.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void WarningLights()
+    {
+        Fakes.InstallWarning();
+        Aircraft bare = New<Aircraft>(), complete = New<Aircraft>();
+        complete.cockpitWarningLights = New<CockpitWarningLights>();
+        Func<Action, bool> Fails = action => { try { action(); return false; } catch (NullReferenceException) { return true; } };
+        That(Fails(() => New<PhysicalTerrainWarning>().Initialize(bare)), "the game's terrain warning fails in an aircraft without warning lights");
+
+        new Harmony("check").PatchAll(typeof(MissingWarningLights));
+        PhysicalTerrainWarning skipped = New<PhysicalTerrainWarning>(), kept = New<PhysicalTerrainWarning>();
+        That(!Fails(() => skipped.Initialize(bare)), "now it doesn't");
+        That(Fakes.SwitchedOff == 1, "and is switched off there");
+        var destroy = (Action)Delegate.CreateDelegate(typeof(Action), skipped, AccessTools.Method(typeof(PhysicalTerrainWarning), "Unsubscribe"));
+        That(!Fails(destroy), "and can be destroyed again");
+        kept.Initialize(complete);
+        That(Fakes.SwitchedOff == 1 && AccessTools.Field(typeof(CockpitWarningLights), "OnTerrainWarningOn").GetValue(complete.cockpitWarningLights) != null,
+            "an aircraft with warning lights keeps its terrain warning");
+        That(!Fails(() => New<PhysicalTerrainWarning>().Initialize(null)), "no aircraft at all is left to the game");
+    }
+
     /// <summary>Installs the repair, with and without settings of the plugin that did it before.</summary>
     private static void Settings()
     {
@@ -199,6 +224,58 @@ internal static class Check
 
     private static T New<T>() => (T)FormatterServices.GetUninitializedObject(typeof(T));
 
+    /// <summary>The Fenrir's built-in gun, and any other weapon, as the game mounts them.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void GunPod()
+    {
+        new Harmony("check").PatchAll(typeof(HiddenGunPod));
+        That(Harmony.GetPatchInfo(AccessTools.Method(typeof(Hardpoint), "SpawnMount")).Prefixes.Count == 1, "the gun pod is emptied before the game copies it");
+        GameObject pod = Fakes.Pod(out MeshFilter body, out SkinnedMeshRenderer barrels), other = Fakes.Pod(out MeshFilter otherBody, out _);
+        Mount("gun_30mm_rotary_pod", other);
+        Mount(null, null);
+        That(Fakes.Shapes.Count == 0, "the Brawler's pod keeps its shapes, and an empty mounting point is no trouble");
+        Mount(HiddenGunPod.Gun, pod);
+        That(Fakes.Shapes.Count == 2 && Fakes.Shapes[body] != null && Fakes.Shapes[body] == Fakes.Shapes[barrels], "every shape of the Fenrir's becomes the empty one");
+        Fakes.Shapes.Clear();
+        Mount(HiddenGunPod.Gun, pod);
+        That(Fakes.Shapes.Count == 0, "once is enough");
+    }
+
+    private static void Mount(string key, GameObject prefab)
+    {
+        WeaponMount weapon = null;
+        if (key != null)
+        {
+            weapon = New<WeaponMount>();
+            weapon.jsonKey = key;
+            weapon.prefab = prefab;
+        }
+        AccessTools.Method(typeof(HiddenGunPod), "Prefix").Invoke(null, new object[] { new NuclearOption.SavedMission.Loadout.Mount(weapon) });
+    }
+
+    /// <summary>A hit on a ship's part that shows its damage on a model the mod doesn't have.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void MissingPaint()
+    {
+        FieldInfo paint = AccessTools.Field(typeof(UnitPart), "damageMaterial");
+        Func<Renderer[], ShipPart> Part = renderers =>
+        {
+            ShipPart part = New<ShipPart>();
+            paint.SetValue(part, new DamageMaterial { renderers = renderers.ToList(), indices = new byte[1] });
+            AccessTools.Field(typeof(UnitPart), "damageEffects").SetValue(part, new List<DamageEffect>());
+            AccessTools.Field(typeof(ShipPart), "damageControlActive").SetValue(part, true);
+            part.hitPoints = 100;
+            return part;
+        };
+        Func<ShipPart, bool> Fails = part => { try { part.ApplyDamage(0, 1, 0, 0); return false; } catch (NullReferenceException) { return true; } };
+        ShipPart turret = Part(new Renderer[] { null, null });
+        That(Fails(turret), "the game fails at a hit on a turret whose models are missing");
+        That(PrefabRepairs.ForgetMissingPaint(turret) && !Fails(turret), "now it doesn't");
+        Renderer hull = Fakes.Pane();
+        ShipPart whole = Part(new[] { hull });
+        That(!PrefabRepairs.ForgetMissingPaint(whole) && ((DamageMaterial)paint.GetValue(whole)).renderers.Single() == hull, "a part with its models keeps them");
+    }
+
     /// <summary>Keeps the values that Unity would hold natively.</summary>
     private static class Fakes
     {
@@ -227,6 +304,22 @@ internal static class Check
         }
 
         private static bool SurfaceOf(Collider __instance, ref PhysicsMaterial __result) { Surface.TryGetValue(__instance, out __result); return false; }
+
+        /// <summary>The warning's looks need Unity, its subscriptions don't.</summary>
+        internal static void InstallWarning()
+        {
+            var harmony = new Harmony("fakes");
+            foreach (string looks in new[] { "WarningOff", "RefreshSettings" })
+                harmony.Patch(AccessTools.DeclaredMethod(typeof(PhysicalTerrainWarning), looks), new HarmonyMethod(typeof(Fakes), nameof(Nothing)));
+            harmony.Patch(AccessTools.PropertyGetter(typeof(Component), "gameObject"), new HarmonyMethod(typeof(Fakes), nameof(AnyObject)));
+            harmony.Patch(AccessTools.Method(typeof(GameObject), "SetActive"), new HarmonyMethod(typeof(Fakes), nameof(SetActive)));
+        }
+
+        internal static int SwitchedOff;
+
+        private static bool Nothing() => false;
+        private static bool AnyObject(ref GameObject __result) { __result = New<GameObject>(); return false; }
+        private static bool SetActive(bool value) { if (!value) SwitchedOff++; return false; }
 
         internal static Values Of(Material material) => Materials[material];
 
@@ -259,6 +352,7 @@ internal static class Check
         internal static void Install()
         {
             typeof(GameObject).GetField("Fake").SetValue(null, (Func<object, Type, object>)((model, wanted) =>
+                Pods.TryGetValue(model, out Array[] shapes) ? shapes.FirstOrDefault(s => s.GetType() == wanted) :
                 wanted == typeof(Renderer[]) ? Models.TryGetValue(model, out Renderer[] renderers) ? renderers : new Renderer[0] : null));
             var harmony = new Harmony("fakes");
             Action<MethodInfo, string> Fake = (method, with) => harmony.Patch(method, new HarmonyMethod(typeof(Fakes), with));
@@ -266,6 +360,8 @@ internal static class Check
             Fake(AccessTools.PropertyGetter(typeof(Encyclopedia), "i"), nameof(TheEncyclopedia));
             Fake(AccessTools.PropertyGetter(typeof(Renderer), "sharedMaterials"), nameof(SharedMaterials));
             Fake(AccessTools.PropertySetter(typeof(Renderer), "enabled"), nameof(Enable));
+            foreach (Type shape in new[] { typeof(MeshFilter), typeof(SkinnedMeshRenderer) })
+                Fake(AccessTools.PropertySetter(shape, "sharedMesh"), nameof(SetShape));
             Fake(AccessTools.PropertyGetter(typeof(UnityEngine.Object), "name"), nameof(Name));
             Fake(AccessTools.PropertyGetter(m, "shader"), nameof(ShaderOf));
             Fake(AccessTools.Method(m, "GetColor", new[] { typeof(string) }), nameof(GetColor));
@@ -279,6 +375,17 @@ internal static class Check
         private static bool TheEncyclopedia(ref Encyclopedia __result) { __result = Encyclopedia; return false; }
         private static bool SharedMaterials(Renderer __instance, ref Material[] __result) { __result = Panes[__instance]; return false; }
         private static bool Enable(Renderer __instance, bool value) { if (value) Shown.Add(__instance); else Shown.Remove(__instance); return false; }
+        internal static readonly Dictionary<object, Mesh> Shapes = new Dictionary<object, Mesh>(new ByReference());
+        private static readonly Dictionary<object, Array[]> Pods = new Dictionary<object, Array[]>(new ByReference());
+        private static bool SetShape(object __instance, Mesh value) { Shapes[__instance] = value; return false; }
+
+        internal static GameObject Pod(out MeshFilter body, out SkinnedMeshRenderer barrels)
+        {
+            GameObject pod = New<GameObject>();
+            Pods[pod] = new Array[] { new[] { body = New<MeshFilter>() }, new[] { barrels = New<SkinnedMeshRenderer>() } };
+            return pod;
+        }
+
         private static bool Name(object __instance, ref string __result) { Names.TryGetValue(__instance, out __result); return false; }
         private static bool ShaderOf(Material __instance, ref Shader __result) { __result = Of(__instance).Shader; return false; }
         private static bool GetColor(Material __instance, ref Color __result) { __result = Of(__instance).Colour; return false; }

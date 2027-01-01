@@ -6,11 +6,12 @@ namespace AirfieldLimits;
 internal readonly struct Airframe
 {
     internal readonly string Key;
-    internal readonly float Span, TakeoffDistance;
+    internal readonly float Span, TakeoffDistance, Length;
     internal readonly bool VerticalLanding;
 
-    internal Airframe(string key, float span, float takeoffDistance, bool verticalLanding)
+    internal Airframe(string key, float span, float takeoffDistance, bool verticalLanding, float length = 0f)
     {
+        Length = length;
         Key = key;
         Span = span;
         TakeoffDistance = takeoffDistance;
@@ -23,6 +24,18 @@ internal readonly struct Strip
     internal readonly float Length, Width;
 
     internal Strip(float length, float width)
+    {
+        Length = length;
+        Width = width;
+    }
+}
+
+/// <summary>The room for an aircraft in a hangar, in metres.</summary>
+internal readonly struct Bay
+{
+    internal readonly float Length, Width;
+
+    internal Bay(float length, float width)
     {
         Length = length;
         Width = width;
@@ -60,6 +73,27 @@ internal static class AirfieldRules
 
     /// <summary>From this span on, an aircraft fits only a hangar that takes the C-75, which has 75 m.</summary>
     internal const float GiantSpan = 60f;
+
+    /// <summary>
+    /// The game's small hangars, by the key of the building, measured from its collision shapes. An aircraft appears in the
+    /// middle of its hangar while the doors are still shut, so one that is too big breaks up at once. The shelter has doors
+    /// at both ends. The other two are open in front, so only the wall behind the aircraft counts, twice. The longest
+    /// aircraft that the game puts in them has 19 m, and the widest one 19 m too.
+    /// </summary>
+    private static readonly Dictionary<string, Bay> SmallHangars = new Dictionary<string, Bay>
+    {
+        ["shelter1"] = new Bay(19.6f, 20.2f),
+        ["hangar_underground_small"] = new Bay(20f, 20f),
+        ["revetment1"] = new Bay(24.4f, 21.2f),
+    };
+
+    /// <summary>Returns why the aircraft doesn't fit in this hangar, or null when it does. Hangars that aren't known take anything.</summary>
+    internal static string RefuseHangar(Airframe aircraft, string hangar)
+    {
+        if (hangar == null || !IsModded(aircraft) || !SmallHangars.TryGetValue(hangar, out Bay bay)) return null;
+        if (aircraft.Length > bay.Length) return $"is {aircraft.Length:0.0} m long and needs a larger hangar";
+        return aircraft.Span > bay.Width ? $"is {aircraft.Span:0.0} m wide and needs a larger hangar" : null;
+    }
 
     internal static bool IsModded(Airframe aircraft) => aircraft.Key != null && !UnitTables.Vanilla.Contains(aircraft.Key);
 

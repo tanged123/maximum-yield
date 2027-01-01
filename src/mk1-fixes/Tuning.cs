@@ -159,6 +159,7 @@ internal static class Tuning
         changed += Apply(missile?.unitPrefab, BurstMissileNumbers);
         if (missile != null) missile.value = 0.05f; // it was free
         foreach (UnityEngine.Object blast in Resources.FindObjectsOfTypeAll(Types["PWMk1.VFX.EUFBWarheadController"])) changed += Apply(((Component)blast).gameObject, BombNumbers);
+        Railgun.Prepare(book);
         Weapons.Describe(Mount(book, RailgunMount), Mount(book, BurstMount), Mount(book, BombMount), Mount(book, MissileMount));
         // It hovers with its skids out, so short fields and ships suit it too (Airfield Limits asks).
         if (aircraft.aircraftParameters != null) aircraft.aircraftParameters.verticalLanding = true;
@@ -166,7 +167,7 @@ internal static class Tuning
         if (!Plugin.OwnDisplays) HideDisplays(aircraft.aircraftParameters?.HUDExtras);
         int dressed = Model.Worn ? 0 : Skids.Dress(aircraft.unitPrefab);
         Looks.Change(aircraft.unitPrefab);
-        Model.Change(aircraft.unitPrefab);
+        Model.Change(aircraft.unitPrefab, Mount(book, RailgunMount)?.prefab);
         if (!reported) Plugin.Log?.LogInfo($"{changed} of the Mk.1's numbers set, {dressed} of {Skids.Parts} parts of its legs dressed, engine effects calmed");
         reported = true;
     }
@@ -204,15 +205,18 @@ internal static class Tuning
     }
 
     /// <summary>
-    /// The mod's displays repeat what the HUD already shows. Two of them sit on the root, beside the game's own gauges,
-    /// so only the component is switched off there.
+    /// The mod's displays repeat what the HUD already shows. Switching their objects off isn't enough: when the HUD starts, the
+    /// game switches every display on again that its 3D HUD has no match for. So the components are off, which stops them from
+    /// being updated, and the objects are shrunk to nothing. Two sit on the root, beside the game's own gauges, which must stay.
     /// </summary>
     private static void HideDisplays(GameObject extras)
     {
         if (extras == null) return;
         foreach (string name in OwnDisplays)
             foreach (Component display in extras.GetComponentsInChildren(Types[name], true))
-                if (display.gameObject == extras) ((Behaviour)display).enabled = false;
-                else display.gameObject.SetActive(false);
+            {
+                ((Behaviour)display).enabled = false;
+                if (display.gameObject != extras) display.transform.localScale = Vector3.zero;
+            }
     }
 }

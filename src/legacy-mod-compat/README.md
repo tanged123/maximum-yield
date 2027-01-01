@@ -4,14 +4,14 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
 
 | Mod | Version | What breaks on 0.35 without this plugin |
 |---|---|---|
-| NO_1509 ShipPack | 0.2.1 | ships cannot rearm, missing hit effects |
+| NO_1509 ShipPack | 0.2.1 | ships cannot rearm, missing hit effects, **a blast beside a battleship hits two of its turrets again in every frame and misses other things nearby** |
 | KR-33 Agni | 1.0.2 | engine sounds, warnings, default loadout |
 | FQ-106 Kestrel | 2.4.0 | engine sounds, warnings, default loadout |
 | A-10E Thunderbolt II | 1.0.0 | engine sounds, warnings, default loadout, AI flies it unarmed, **radar warnings break detection for the whole battle** |
 | AH-31 Kukri | 1.1.1 | **no engine power**, tail rotor, bays and shoulders on soft hinges, sounds, warnings, canopy glass, no AI loadout |
 | MiG-21K Koshchei | 1.0.1 | **rear fuselage and fin bend and shake in flight**, engine sounds, warnings, default loadout, AI flies it unarmed, missing hit effects |
 | Su-25 Frogfoot | 0.1.4 (its file says 0.1.0) | engine sounds, warnings, default loadout, AI flies it unarmed, missing hit effects |
-| Project Wingman Mk.1 | 0.0.4 | rudders on soft hinges, flight sounds, warnings, default loadout, missing hit effects. Its engines need [Mk.1 Fixes](../mk1-fixes) |
+| Project Wingman Mk.1 | 0.0.4 | **the camera stays behind when a player spawns in it**, rudders on soft hinges, flight sounds, warnings, default loadout, missing hit effects. Its engines need [Mk.1 Fixes](../mk1-fixes) |
 | JF-17 Thunder | 1.0.0 with its own Compat 1.21.6 | hits on it make no sound, look like hits on concrete, and scraping along concrete or a building does no damage. Its own 0.35 plugin fixes the rest |
 | Multi-Missile | 1.5.0 | heat seekers lose all flare resistance, missing water effects |
 | General's GroundEx1 | 1.0.1 | Antlion railgun has no hit effects on ground or concrete, wrong tyre and hull grip, its wreck stops network setup at mission start, floats 0.8 m above the ground while standing still |
@@ -31,8 +31,13 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
    leaving a ship's encyclopedia page.
 5. `DestroyedTurrets` stops a turret that was destroyed from choosing a new target when its old one is lost. Without it,
    the Cold War Naval Pack's ships throw errors there, which cut short the loss of that target.
-6. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod.
-7. `MetalSkin` makes modded aircraft look and sound like metal when hit, and lets four of them be damaged by scraping.
+6. `MissingWarningLights` switches the terrain warning on the cockpit glass off in an aircraft that has no cockpit warning
+   lights, such as the Mk.1. Without it, the game gives up half way through handing the aircraft to the player, and the
+   camera stays behind. The log says `<aircraft> has no cockpit warning lights`.
+7. `HiddenGunPod` keeps the 30 mm pod that the XFA-33B Fenrir's built-in cannons are made of out of sight. Without it, the
+   pod hung below the hull once the loadout had been changed and the view had left the cockpit.
+8. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod.
+9. `MetalSkin` makes modded aircraft look and sound like metal when hit, and lets four of them be damaged by scraping.
 
 ## What other mods still ask for
 
@@ -115,7 +120,7 @@ To let another aircraft be damaged, add its key to `Scrapes` in `MetalSkin.cs`.
 ## Build
 `dotnet build -c Release "-p:GameDir=<game folder>/"`
 
-`check/run.sh <game folder>` runs the canopy repair and the metal airframes on the game's real code outside the game, with stand-ins for
+`check/run.sh <game folder>` runs the canopy repair, the metal airframes, the missing warning lights and a hit on a battleship's turret on the game's real code outside the game, with stand-ins for
 Unity's materials, and checks that the game's shader still has every property it copies. If the game folder lacks the
 shaders, it says so and leaves that out. It needs Mono.
 

@@ -159,7 +159,7 @@ namespace RapidDragon
             unit.spawnOffset = new Vector3(0f, size.y * .5f, 0f);
             unit.ShowInEncyclopedia = false;
             unit.dontAutomaticallyAddToEncyclopedia = true;
-            // The game copies what it finds there into the hold. It finds nothing on a template, and Drop hangs the pallet in instead.
+            // The game copies the meshes that it finds there into the hold. Drop puts the whole pallet in their place.
             unit.unitPrefab = template.gameObject;
             return unit;
         }

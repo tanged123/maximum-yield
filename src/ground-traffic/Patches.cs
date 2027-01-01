@@ -43,7 +43,7 @@ internal static class Patches
 
     internal static void Install(Harmony harmony)
     {
-        Patch(typeof(AIPilotTaxiState), "FixedUpdateState", null, nameof(AfterTaxi));
+        Patch(typeof(AIPilotTaxiState), "FixedUpdateState", nameof(BeforeTaxi), nameof(AfterTaxi));
         Patch(typeof(AIPilotTaxiState), "CheckObstacles", nameof(BeforeCheckObstacles), null);
         Patch(typeof(AIPilotTaxiState), "Taxi_OnTakeDamage", nameof(BeforeTaxiDamage), null);
         Patch(typeof(AIPilotTakeoffState), "FixedUpdateState", nameof(BeforeTakeoff), nameof(AfterTakeoff));
@@ -73,10 +73,24 @@ internal static class Patches
         return aircraft.pilots[0].currentState is AIPilotTaxiState taxi ? Tower.For(TaxiAirbase(taxi))?.Direct(aircraft) : null;
     }
 
+    /// <summary>The game asks its pathfinder for the way in this step, so an outdated one must be gone before.</summary>
+    private static void BeforeTaxi(AIPilotTaxiState __instance, Pilot pilot, bool ___disembarking)
+    {
+        Airbase airbase = TaxiAirbase(__instance);
+        if (Plugin.IsOn && !___disembarking && airbase != null) Tower.RenewRoute(pilot.aircraft, __instance, airbase);
+    }
+
     /// <summary>Lowers the speed the game chose to what the tower allows. Steering stays the game's.</summary>
     private static void AfterTaxi(AIPilotTaxiState __instance, Pilot pilot, bool ___disembarking, ref float ___stuckTimerSpeed, ref float ___stuckTimerYaw)
     {
         if (___disembarking) return;
+        if (HasNowhereToGo(__instance, pilot))
+        {
+            ControlInputs still = pilot.aircraft.GetInputs();
+            still.throttle = 0f;
+            still.brake = 1f;
+            return;
+        }
         Mover mover = Direct(pilot.aircraft);
         if (mover == null || !mover.IsTaxiing) return;
         ControlInputs inputs = pilot.aircraft.GetInputs();
@@ -99,6 +113,16 @@ internal static class Patches
             inputs.brake = 0f;
         }
         if (___stuckTimerSpeed > ReportStuckAfter && ___stuckTimerSpeed - Time.deltaTime <= ReportStuckAfter) ReportStuck(pilot.aircraft, inputs);
+    }
+
+    /// <summary>
+    /// Whether an aircraft that wants to take off has no runway to go to. The game rolls it straight ahead then, without
+    /// steering, into a wall or off the edge. With the brakes on, its pilot gives up after the game's 30 seconds.
+    /// </summary>
+    private static bool HasNowhereToGo(AIPilotTaxiState taxi, Pilot pilot)
+    {
+        Airbase airbase = TaxiAirbase(taxi);
+        return Plugin.IsOn && airbase != null && !pilot.flightInfo.HasTakenOff && !Plugin.HasWayOut(airbase);
     }
 
     private static void ReportStuck(Aircraft aircraft, ControlInputs inputs)
@@ -150,7 +174,8 @@ internal static class Patches
         bool carriesOn = !__0.detached && __0.hitPoints >= SoundHull;
         Report(__0, ___aircraft, "taking off", carriesOn);
         TakeoffRecorder.Report(___aircraft);
-        if (__0.impactDamage > 0f && ___aircraft.pilots?.Length > 0 && ___aircraft.pilots[0].currentState is AIPilotTakeoffState) TakeoffPitch.AfterBump(___aircraft);
+        if (__0.impactDamage > 0f && ___aircraft.pilots?.Length > 0 && ___aircraft.pilots[0].currentState is AIPilotTakeoffState)
+            TakeoffPitch.AfterBump(___aircraft, lastBumped == ___aircraft && lastTouched != null ? lastTouched.name : null);
         return !carriesOn;
     }
 
@@ -237,10 +262,11 @@ internal static class Patches
 
     private static void AfterDeploy() => isDeploying = false;
 
-    /// <summary>Lets the AI launch from the next airbase, or a little later, while this one is full.</summary>
+    /// <summary>Lets the AI launch from the next airbase, or a little later, while this one is full or has no runway for it.</summary>
     private static bool BeforeCanSpawn(Airbase __instance, AircraftDefinition definition, ref bool __result)
     {
-        if (!isDeploying || !Plugin.HoldsLaunches || Plugin.HasRoom(__instance, definition)) return true;
+        if (!isDeploying || !Plugin.IsOn) return true;
+        if (Plugin.HoldsLaunches ? Plugin.HasRoom(__instance, definition) : Plugin.CanTakeOff(__instance, definition)) return true;
         __result = false;
         return false;
     }

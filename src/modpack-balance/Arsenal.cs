@@ -174,7 +174,7 @@ namespace ModpackBalance
             ["DCB-N15 nuclear depth bomb"] = Keys("UT_Skua, " + TorpedoBombers),
             // One to an aircraft: StarFront and our Star Front Carriers hang a single one from the middle of these. Any other
             // aircraft with a copy of the Ifrit's pylons would take one on every pylon.
-            ["ASM-9A Mjolnir"] = Keys("Multirole1, Fighter1, Aryx_Interceptor1, Aryx_F22E_StrikeRaptor, ADA01B_Adler, ADF01_FALKEN, ADFX02_Morgan, ASFX_ShindenII, CFA44_Nosferatu, X02S_StrikeWyvern, XFA27_Scarface")
+            ["ASM-9A Mjolnir"] = Keys("Multirole1, Fighter1, BS_Nightjar, Aryx_Interceptor1, Aryx_F22E_StrikeRaptor, ADA01B_Adler, ADF01_FALKEN, ADFX02_Morgan, ASFX_ShindenII, CFA44_Nosferatu, X02S_StrikeWyvern, XFA27_Scarface")
         };
 
         /// <summary>
@@ -189,6 +189,12 @@ namespace ModpackBalance
             // The same numbers under another name, on one aircraft beside the original.
             ["3S-RMM"] = "MMR-S3", ["FAB-250 N1"] = "FAB-250 M62"
         };
+
+        /// <summary>
+        /// The copies in <see cref="SameAs"/> that may stay where a station doesn't offer the original, which often has no rack for
+        /// a small bay or a rail. The other copies differ too much from their original.
+        /// </summary>
+        internal static readonly HashSet<string> StandIns = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "AIM-9M Sidewinder", "AIM-9X Sidewinder", "AIM-2000 IRIS-T" };
 
         /// <summary>
         /// The answers to StarFront's rockets and satellites. They cost more than a super weapon but threaten nothing else, so

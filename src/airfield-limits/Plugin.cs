@@ -13,7 +13,7 @@ namespace AirfieldLimits;
 /// Keeps modded aircraft out of airfields that are too small for them, and land-based ones off ships, for players and the
 /// AI alike. The rules are in <see cref="AirfieldRules"/> and <see cref="CarrierRules"/>.
 /// </summary>
-[BepInPlugin("tanged123.airfieldlimits", "Airfield Limits", "1.3.1")]
+[BepInPlugin("tanged123.airfieldlimits", "Airfield Limits", "1.4.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private const string C75 = "CargoJet1";
@@ -46,7 +46,7 @@ public sealed class Plugin : BaseUnityPlugin
     {
         log = Logger;
         ConfigEntry<bool> on = Config.Bind("Airfield Limits", "Enabled", true,
-            "Modded aircraft can only fly from airfields whose runway and hangar are big enough, and helicopters only from helipads. The game's own aircraft, vertical landers and ships are not affected.");
+            "Modded aircraft can only fly from airfields whose runway and hangar are big enough, and helicopters only from helipads. The game's own aircraft and ships are not affected.");
         ConfigEntry<string> free = Config.Bind("Airfield Limits", "Exempt", "",
             "Aircraft that may fly from anywhere their mod allows, by key, separated by commas. Example: C31F_Transport");
         ConfigEntry<bool> carriers = Config.Bind("Carriers", "Enabled", true,
@@ -98,8 +98,11 @@ public sealed class Plugin : BaseUnityPlugin
 
     private static void AddGuests(Hangar __instance)
     {
-        if (!TakesC75(__instance)) return;
-        AircraftDefinition[] roster = Roster(__instance), complete = LargeHangar.WithGuests(roster);
+        AircraftDefinition[] roster = Roster(__instance);
+        if (roster == null) return;
+        AircraftDefinition[] complete = TakesC75(__instance) ? Guests.Add(roster, UnitTables.LargeHangarOnly)
+            : IsHelipad(roster) && __instance.parentAirbase != null && !__instance.parentAirbase.TryGetAttachedUnit(out _)
+                ? Guests.Add(roster, UnitTables.HelipadOnly) : roster;
         if (!ReferenceEquals(roster, complete)) Roster(__instance) = complete;
     }
 
@@ -137,28 +140,30 @@ public sealed class Plugin : BaseUnityPlugin
     {
         if (hangar == null || hangar.parentAirbase == null || aircraft == null || aircraft.aircraftParameters == null) return true;
         var airframe = new Airframe(aircraft.jsonKey, aircraft.width, aircraft.aircraftParameters.takeoffDistance,
-            aircraft.aircraftParameters.verticalLanding);
-        bool isHelicopter = AirfieldRules.IsModded(airframe) && IsHelicopter(aircraft);
-        if (!isHelicopter && !AirfieldRules.IsJudged(airframe)) return true;
+            aircraft.aircraftParameters.verticalLanding, aircraft.length);
+        if (!AirfieldRules.IsModded(airframe)) return true;
+        bool needsHelipad = UnitTables.HelipadOnly.Contains(airframe.Key) || IsHelicopter(aircraft);
         bool isShip = hangar.parentAirbase.TryGetAttachedUnit(out Unit ship);
-        string reason = isHelicopter ? (isShip ? null : RefuseHelicopter(hangar, airframe))
-            : isShip ? RefuseShip(ship, aircraft, airframe) : RefuseAirfield(hangar, airframe);
+        bool isHelipad = IsHelipad(Roster(hangar));
+        string reason = isShip ? (needsHelipad || !AirfieldRules.IsJudged(airframe) ? null : RefuseShip(ship, aircraft, airframe))
+            : !settings.Airfields || settings.AnyAirfield.Contains(airframe.Key) ? null
+            : needsHelipad ? (isHelipad ? null : "needs a helipad")
+            : (isHelipad ? null : AirfieldRules.RefuseHangar(airframe, HangarKey(hangar)))
+                ?? AirfieldRules.Refuse(airframe, Runways(hangar.parentAirbase), TakesC75(hangar));
         if (reason == null) return true;
         Report(hangar.parentAirbase, aircraft, reason);
         return false;
     }
 
-    private static string RefuseAirfield(Hangar hangar, Airframe airframe) =>
-        !settings.Airfields || settings.AnyAirfield.Contains(airframe.Key)
-            ? null : AirfieldRules.Refuse(airframe, Runways(hangar.parentAirbase), TakesC75(hangar));
+    private static bool IsHelipad(AircraftDefinition[] roster) =>
+        roster != null && Array.Exists(roster, aircraft => aircraft != null && AirfieldRules.IsVanillaHelicopter(aircraft.jsonKey));
 
-    private static string RefuseHelicopter(Hangar hangar, Airframe airframe)
-    {
-        if (!settings.Airfields || settings.AnyAirfield.Contains(airframe.Key)) return null;
-        AircraftDefinition[] roster = Roster(hangar);
-        bool isHelipad = roster != null && Array.Exists(roster, aircraft => aircraft != null && AirfieldRules.IsVanillaHelicopter(aircraft.jsonKey));
-        return isHelipad ? null : "is a helicopter and needs a helipad";
-    }
+    /// <summary>
+    /// The key of the building that the hangar is, such as "shelter1". On the Kaizen map such a building puts its aircraft on a pad
+    /// and offers helicopters too, so it counts as a helipad and its size doesn't matter.
+    /// </summary>
+    private static string HangarKey(Hangar hangar) =>
+        hangar.attachedUnit != null && hangar.attachedUnit.definition != null ? hangar.attachedUnit.definition.jsonKey : null;
 
     /// <summary>Whether its pilot lifts off on the spot. Tiltrotors and jets that land vertically can also taxi out.</summary>
     private static bool IsHelicopter(AircraftDefinition definition) => (bool)helicopters.GetValue(definition, d =>

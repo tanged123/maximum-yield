@@ -132,7 +132,8 @@ that comes too close to another one, or below 500 m, goes back to the mod's own 
 The camera keeps itself level. Seen from almost straight above or below there is no horizon, so the jet's nose is at the top there. When the jets
 turn or close up, the camera follows with a delay instead of swinging with them.
 
-The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), under the SIL Open Font License (`fonts/OFL-ArchivoBlack.txt`).
+The card's letters are [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), under the SIL Open Font License (`fonts/OFL-ArchivoBlack.txt`). They are drawn with TextMeshPro on a canvas
+of the plugin's own, because Unity's older `GUI` text can't use a font that comes with a plugin. A soft dark edge keeps them readable over clouds.
 
 ### Emblems
 
@@ -150,6 +151,27 @@ fixes their paint only get the figure. Named squadrons keep the paint that their
 
 The patch's shape follows the ground the mod had picked: disc, scalloped disc, shield, arch, octagon or square. Its lettering is one of eight
 fonts, picked by the name too. Names in letters that the fonts lack are left out.
+
+NO Aces High paints the one livery sheet that the game's own aircraft have. Some mods build their jets in other ways, and the plugin finds
+those by itself, when the first ace of a flight appears in one:
+
+| What the mod does | Jets known for it | Without the plugin |
+| --- | --- | --- |
+| Hides the aircraft it was made from once it flies | KR-44, F-35A | The hidden one is painted, and the emblems hang in the air |
+| Has a skin without the game's liveries | X-02S, CFA-44, Su-35S, JF-17 | Emblems only |
+| Has a second sheet, for the wings | KR-67-X2 | The wings keep the mod's paint |
+| Lays its own paint over each surface | Su-34 | Emblems only |
+
+For the first three the plugin shows NO Aces High the parts that can be seen, with all their sheets on one, and puts the paint it makes on
+them. Of the mod's own paint only the panel lines stay. Bays, rails, nozzles, the cockpit and small parts keep theirs. For the last it lays the
+squadron's paint over the mod's, again after each hit. The log names every such jet and the number of surfaces.
+
+Aces arrive farther away than 15 km, where NO_Optimisation switches off every part of an aircraft. The plugin has it switch the jet on for
+the moment in which it looks at the skin.
+
+NO Aces High measures a kind of jet the first time an ace flies it, which can take half a minute, and the ace flies without paint and emblem
+until then. While a mission runs, the plugin has it measure the jets of the tiers that it doesn't know yet, one after the other. That is needed once.
+The first three kinds above are measured again when their first ace flies, because only a flying one shows what can be seen. Painting takes about three seconds each time.
 
 ### Music
 
@@ -196,6 +218,48 @@ of the theme's name; a theme without files is left out. Music in the mod's own `
 | Umbra Solis | [Signal to Noise](https://www.scottbuckley.com.au/library/signal-to-noise/) |
 | Vermilion Team | [Legionnaire (2022 Remaster)](https://www.scottbuckley.com.au/library/legionnaire-2022/) |
 
+## Where squadrons appear
+
+NO Aces High puts a squadron 60 km from the player it hunts, towards its own nearest airbase. On a map 82 km across that is mostly
+outside the map, and for a player who has left the map it is far outside. The plugin leaves a place inside the map alone and moves
+any other to the inner edge, 5 km from the border:
+
+- at least 35 km from every player of the hunted side, and out of reach of its ships and air defences, as far as the map has room,
+- at about the distance and from the side that the mod had chosen,
+- for a player outside the map, at the edge facing them.
+
+This counts for squadrons that come by themselves, that a mission, the test range or a commander calls, and for friendly aces. In
+multiplayer only the host needs it. Launches from NO Aces High's own test menu at a fixed distance stay as they are. The log says
+"Aces arrive inside the map" with the distance when it moved one.
+
+## When the player leaves the map
+
+NO Aces High chases its target to any distance, so aces could be led away and lost. With the plugin they stay in play:
+
+- The map and 10 km past its border belong to the fight. Within 35 km of an ace, about a missile shot, somebody further out is still
+  attacked.
+- When the squadron's target is further away than that, it goes for others of that side who are in play, players first.
+- With nobody left it circles inside the border nearest to its target, clear of ships and air defences, and attacks when somebody
+  comes back. It still leaves when fuel runs low or after the mod's own 15 minutes.
+- An ace more than 10 km outside turns back until it is in the map again. With somebody closer than 10 km it fights on up to 20 km.
+
+Convoys and their escorts keep their own course. The log says "turns back at the map's border" once for each squadron, and "its target has
+left the map, so it goes for" with the new one. In multiplayer only the host needs it.
+
+## Hard manoeuvres
+
+In NO Aces High's own manoeuvres (pulling up from the ground, breaking from a missile, the hunt) the mod moves the control surfaces
+itself. From about 1,030 km/h on it stops easing off with speed. Strong controls then answer more than was asked for and are steered
+back too hard. The XFA-33B Fenrir swung to 28 and 40 g that way with 5 g asked for, and lost its wings.
+
+From 720 km/h on, and fully from 860, the plugin steers instead. It asks for the same turn with the same g limit:
+
+- Macmillan jets have a flight computer that knows their controls. It gets the turn and flies it.
+- All others are steered directly, but easing off at every speed, with a trim that holds the pull.
+
+Formations, intros, the game's own AI and the player's aircraft are not touched. The log names each type once: "its own flight
+computer flies an ace's hard manoeuvres" or "an ace's hard manoeuvres are steered gently at speed".
+
 ## For missions
 
 A mission can call a named squadron when its story needs it. It asks through the unique names of its objectives:
@@ -221,7 +285,7 @@ With `Aircraft` set as well, that jet is used and only the weapons follow the ti
 
 ## Check
 
-`check/rules` tests the rules and the sewing of emblems without the game and runs in CI:
+`check/rules` tests the rules, the places where squadrons appear, the sewing of emblems and the pull of a model jet without the game and runs in CI:
 
 ```
 dotnet run --project src/ace-tiers/check/rules

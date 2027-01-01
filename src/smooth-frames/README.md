@@ -31,6 +31,12 @@ models are now redone when a strut has moved about one pixel on the screen; the 
 (`PhantomGear.cs`). Its 74 pieces of skin asked in every frame whether the part under them had come off; the ones in place
 now take turns, each in every third frame (`PhantomDamage.cs`).
 
+**The F-4E in the hangar.** Picking it stopped the game for 3 seconds the first time and 0.4 seconds each time after that,
+against 0.03 to 0.1 for most planes. It looks for hundreds of words in the names and descriptions of weapons to decide what
+it can carry: in all 2,400 of all mods the first time, in its own 570 every time. Each weapon's texts are now put in upper
+case once, which makes the search about nine times as fast (measured outside the game) and changes none of its answers
+(`PhantomWords.cs`).
+
 **The sharper Brawler, Vagrant and Chicane.** When one first appears, its mod makes an empty texture of up to 8192 x 8192 for its
 paint, which Unity fills while the game waits, and then reads the paint over it in the background. The filling is left
 out (`SharpPaints.cs`). Those frames took 82 to 150 ms in an RTS match; how much of that was the filling isn't measured yet.
@@ -58,10 +64,19 @@ in one flight. The lift is applied either way, so only the first ten are written
 
 **Switched-off sounds.** The game starts the sound of an open airbrake again in every frame in which it isn't playing. On a
 plane whose mod has switched that sound off, as the F-4E's seems to, that wrote 71,938 lines to the log in one match. Such
-a sound is now left alone (`SilentSounds.cs`).
+a sound is now left alone (`SilentSounds.cs`), and so is the rolling sound of a wheel (118,362 lines in another match).
+
+**Planes without lift.** When a plane changes to simplified flight, its parts give up their physics bodies at the end of
+the frame. A part that broke off in that same frame ended up without one, and the game's sum of the air forces then stopped
+at it in every physics step: in one long match no plane had any lift for about 7 seconds, and again for about 10. Such a
+part now keeps the old body until the frame ends and then gets a new one (`PartBodies.cs`).
 
 **Lost sound.** When the sound can't be mixed in time, it crackles or stutters. The log now says when that happened, how
-much was lost and the frame rate at that time (`SoundWatch.cs`). It only measures; it changes nothing.
+much was lost and the frame rate at that time (`SoundWatch.cs`). A standstill of a tenth of a second or more is written at
+once, with the memory Windows had to fetch back from the disk meanwhile and the sounds that had just begun (`SoundStall.cs`,
+`DiskReads.cs`): a recording that lies on the disk because memory is short would make the sound wait. Below 40 frames a second it also
+counts, twice a minute, how many sounds play and how many Unity silences because too many play at once (`SoundVoices.cs`),
+and how often the mix is too loud and gets cut off, and it names the code behind Unity's complaints about sounds. It only measures; it changes nothing.
 
 **Quiet while loading.** Loading a mission stops the game for up to about a second at a time, and the sound system then
 repeats its last moment, like in a crash. All sound is off while the loading screen shows and fades back in once the game

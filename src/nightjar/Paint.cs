@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using MaximumYield.Shared;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Nightjar;
 
@@ -36,6 +37,25 @@ internal static class Paint
         skin.SetFloat("_Glossiness", 0f);       // ours is in the gloss picture
         skin.SetFloat("_HitPoints", 100f);
         return skin;
+    }
+
+    /// <summary>Light that is only added to what is behind it.</summary>
+    internal static Material MakeFlame(string folder)
+    {
+        Shader shader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? throw new InvalidOperationException("the game has no shader for the flame");
+        var flame = new Material(shader) { name = "XF-72 scramjet flame" };
+        flame.SetTexture("_BaseMap", WholePicture.Read(Path.Combine(folder, "flame.bin"), "XF-72 flame", false));
+        // The transparent version that ships with the game.
+        flame.SetFloat("_Surface", 1f);
+        flame.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+        flame.SetFloat("_DstBlend", (float)BlendMode.One);
+        flame.SetFloat("_ZWrite", 0f);
+        flame.SetFloat("_Cull", (float)CullMode.Off);
+        flame.SetOverrideTag("RenderType", "Transparent");
+        flame.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        foreach (string pass in new[] { "DepthOnly", "DepthNormals", "ShadowCaster" }) flame.SetShaderPassEnabled(pass, false);
+        flame.renderQueue = (int)RenderQueue.Transparent;
+        return flame;
     }
 
     /// <summary>There is one paint, and it is on already. The game would look for it in its own files, where it isn't.</summary>

@@ -26,6 +26,7 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | Ship price | Nuclear Destrier battleship, and the Sarych, Kidd and Orlan of the Cold War Naval Pack |
 | Ground unit price | 27 guns and buildings of Gunmageddon, which shipped with placeholders, and 12 vehicles of Jp.T's pack, which shipped with the price of the vehicle they are built on (as cargo too), and 7 launchers of the Cold War SAM Pack, now priced by range |
 | F-4E Phantom II | Its radar reaches 40 km, not 135, and the changes that its mod makes to other aircraft's guns and bomb racks are undone (see [F-4E](#f-4e)) |
+| Overspeed warning | Modded aircraft are warned 10% above their own top speed, or above the speed at which their engines lose thrust if that is higher, because some mods list the wrong top speed. The FR-88 and the Mk.1 have their real one in their record. They had the gauge, and so the limit, of the aircraft they were made from |
 | F-35A | Its outside weapons count against its stealth without the mod's cap, and its inside ones stay behind the closed doors |
 
 ## Settings
@@ -209,11 +210,23 @@ arms its AI aircraft with them. `BepInEx/ModpackBalance-ready.tsv` lists them al
 | ASF-X Shinden II, wing pylons | only fictional weapons | AAM-3, AAM-4, ASM-2 and GBU-54B |
 | Rafale M, centreline | two fuel tanks and two ballistic missiles | also AShM-300, AGM-99, AGM-68, GPO-500 and GBM-500LR |
 | MRB-100 Centurion | five racks in each bay named "LEGACY: ...", some with 50 or 60 nuclear bombs | plain names, and the old nuclear racks hidden, because newer ones hold 12 and 16 |
+| YF-23, FS-20 variants, EF-20 | the weapon pack didn't know these jets, so their bays had almost nothing real | AIM-120, AIM-9X, GBU-12, GBU-39, GBU-53 and GBU-54, as in the F-22E's and FS-20's bays |
+| KR-67B, KR-67-X2, KR-44, KR-33, KR-37 | the same for Russian weapons | R-77-1, Kh-31P and Kh-58UShK on pylons that hold the game's rack of that size; the KR-67s also get what the plain KR-67 has in its bays |
+| A-10E, UC-48, MS-17, RAH-72, VL-85 | no real short-range missile | AIM-9X on rails that hold the IRM-S2 |
+| FQ-106 Kestrel, bay | no real air-to-air missile | AIM-120C-5, AIM-120D and AIM-9X |
+| Rafale M | no Meteor, no real short-range missile | Meteor and IRIS-T |
+| SB-3 Super Buccaneer | only fictional weapons | GBU-12 and GBU-54B on the outer pylons |
+| JF-17 | no real missile beyond short range | PL-15E |
+| PW-Mk.I, outer pylons | the RAM-45D, a 15 km missile | the AAM-45 Sabre of the FS-41 and XF-72, 150 km, in its place |
 | J-36 | first loadout empty | PL-15E in the main bays and PL-10 in the side bays |
 | Superplanes, Huntsman, YAL-1 | a nuclear depth bomb, even on wingtips | only on patrol planes and bombers |
 
 The F-16XL and ASF-X hang their stores straight on the wing. Their mods cut the pylon off the game's racks and moved the
 missile up. The new stores move a real missile from the Eroge Weapon Pack by the same distance, so it sits as close to the wing.
+A new jet of our own needs a line in `Twins` or `Fits`: the Eroge Weapon Pack only arms the aircraft it was surveyed for.
+
+A second mod's AIM-9M, AIM-9X or IRIS-T was hidden everywhere as a copy. It now stays on a station where the original has no rack.
+
 The Type 956E and 956EM destroyers had each other's name, and the Ka-50 was called Ka50III.
 
 `Fill Weapon Gaps` and `Clear Names` turn this off. `ModpackBalance-loadouts.txt` now also lists each aircraft's first loadout
@@ -253,6 +266,11 @@ The AGM-111 Nemesis cost as much as four AShM-300 for about twice the damage of 
 `NemesisRacks.cs` builds the racks from the weapon's own and places them in room that other racks of the same bay already
 use. The smaller racks stay selectable. Fighters keep theirs, because more would stick out. The price stays at 5M because
 ordinary AI and aircraft below `Bomber` may not carry anything from there up. `More Nemesis Missiles` turns the racks off.
+
+## Sabres for the XF-72
+
+The FS-41's AAM-45 Sabre is 4.3 m long and the XF-72's two large bays are 4.0 and 4.1 m. `SabreRacks.cs` hangs two in each, 7 percent
+smaller than they are; what flies off is the full missile. This goes with `Fill Weapon Gaps`. The missile and its price stay as they are.
 
 ## One price for one weapon
 

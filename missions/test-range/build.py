@@ -247,7 +247,7 @@ def build():
     objectives.insert(0, objective("None", "Mission Start", outcomes=["StartRange"]))
     outcomes.insert(0, outcome("StartObjective", "StartRange", objectivesToStart=first))
 
-    aircraft = {key: 99 for key in parts.VANILLA_AIRCRAFT + parts.MODDED_AIRCRAFT}
+    aircraft = {key: 99 for key in parts.FLYABLE_AIRCRAFT}
     view = {"Position": vec(76800, 420, -31800), "Rotation": parts.heading(-33)}
     return parts.mission(
         "Terrain_naval", DESCRIPTION, view,

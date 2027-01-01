@@ -137,6 +137,38 @@ def stack(*pictures, gap=20):
     return im
 
 
+def emblem(colour, height=512):
+    """The three strokes that Undertow puts on the Primeva Alliance's aircraft."""
+    big = height * 3
+    im = Image.new("RGBA", (big, big), colour + (0,))
+    d = ImageDraw.Draw(im)
+    at = lambda *p: [(x * big, y * big) for x, y in p]
+    for s in (1, -1):
+        side = lambda x: .5 + s * x
+        d.polygon(at((side(.46), .06), (side(.35), .06), (side(.015), .84), (side(.015), .97), (side(.07), .97)), fill=colour + (255,))
+    d.polygon(at((.455, .06), (.545, .06), (.545, .70), (.5, .82), (.455, .70)), fill=colour + (255,))
+    return im.resize((height, height), Image.LANCZOS)
+
+
+def roundel(height=768, red=(176, 44, 36), pale=(188, 194, 198), dark=(30, 33, 37)):
+    """The badge of the Primeva Alliance."""
+    big = height * 2
+    im = Image.new("RGBA", (big, big), red + (0,))
+    d = ImageDraw.Draw(im)
+    ring = lambda r, c: d.ellipse([big * (.5 - r), big * (.5 - r), big * (.5 + r), big * (.5 + r)], fill=c + (255,))
+    ring(.43, red)
+    ring(.365, pale)
+    ring(.345, dark)
+    for x, y in ((.5, .07), (.5, .93), (.07, .5), (.93, .5)):
+        w, h = (.03, .07) if x == .5 else (.07, .03)
+        d.rectangle([big * (x - w), big * (y - h), big * (x + w), big * (y + h)], fill=red + (255,))
+        w, h = (.011, .055) if x == .5 else (.055, .011)
+        d.rectangle([big * (x - w), big * (y - h), big * (x + w), big * (y + h)], fill=pale + (255,))
+    mark = emblem(pale, int(big * .5))
+    im.alpha_composite(mark, ((big - mark.width) // 2, int(big * .27)))
+    return im.resize((height, height), Image.LANCZOS)
+
+
 def shield(height=512):
     """The badge of the Boscali Defence Force as Undertow shows it: a blue shield with white and green bands, and side bars."""
     s, big = 4, height * 4

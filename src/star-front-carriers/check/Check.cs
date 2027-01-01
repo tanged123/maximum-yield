@@ -82,6 +82,7 @@ static class Check
         HardpointSet[] falcon = Aircraft("ADF01_FALKEN", "Side Missile Bays", "Inner Wing Pylons", "Outer Wing Pylons");
         HardpointSet[] scarface = Aircraft("XFA27_Scarface", "Under-Nacelle Pylons", "Centerline Belly Station");
         HardpointSet[] morgan = Aircraft("ADFX02_Morgan", "Renamed");
+        HardpointSet[] nightjar = Aircraft("BS_Nightjar", "Forward Weapon Bay", "Rear Weapon Bay");
         HardpointSet[] cricket = Aircraft("COIN", "Inner Wing Pylons");
 
         var lookup = new Dictionary<string, WeaponMount>();
@@ -99,12 +100,14 @@ static class Check
             Same("XFA-27", Offering(scarface, missile), "Centerline Belly Station x1");
             Same("ADFX-02 without its station", Offering(morgan, missile), "");
             Same("Other aircraft untouched", Offering(cricket, missile), "Inner Wing Pylons x1");
-            Same("Places added, by prefab name", string.Join(", ", list.Keys.Cast<string>().Skip(own)), "XFA27_Scarface_prefab, ADF01_FALKEN_prefab");
+            Same("Places added, by prefab name", string.Join(", ", list.Keys.Cast<string>().Skip(own)), "XFA27_Scarface_prefab, ADF01_FALKEN_prefab, BS_Nightjar_prefab");
+            Same("XF-72", Offering(nightjar, missile), "Rear Weapon Bay x1");
             falcon[0].weaponOptions.Add(missile);
             Same("Second time is quiet", places.Apply(book).Count(), 0);
         }
         Same("ADF-01 hangs", Direction(list, "ADF01_FALKEN_prefab"), "Down");
         Same("XFA-27 throws up", Direction(list, "XFA27_Scarface_prefab"), "Up");
+        Same("XF-72 throws up", Direction(list, "BS_Nightjar_prefab"), "Up");
         Same("Adapter, XFA-27", Adapter("SF_AsatCarrier_XFA27_Scarface_prefab"), "SF_AsatCarrier_Fighter1 turned over");
         Same("Adapter, ADF-01", Adapter("SF_AsatCarrier_ADF01_FALKEN_prefab"), "SF_AsatCarrier_Fighter1");
         Same("Adapter, F-22E keeps its own", Adapter("SF_AsatCarrier_Aryx_KingRaptor"), "SF_AsatCarrier_Aryx_KingRaptor");

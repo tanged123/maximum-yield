@@ -20,7 +20,7 @@ public sealed class Linkage : MonoBehaviour
     private const float BrakeOpen = 55f, CanopyOpen = 70f;
 
     [SerializeField] private Detail detail;
-    [SerializeField] private Transform root, brake, canopyHinge, canopyFrame, canopy;
+    [SerializeField] private Transform brake, canopyPart, canopyHinge, canopyFrame, canopy;
     [SerializeField] private Transform[] hinges = Array.Empty<Transform>(), surfaces = Array.Empty<Transform>(), doors = Array.Empty<Transform>(), loads = Array.Empty<Transform>();
     [SerializeField] private Quaternion[] rest = Array.Empty<Quaternion>();
     [SerializeField] private Quaternion brakeRest = Quaternion.identity;
@@ -46,9 +46,9 @@ public sealed class Linkage : MonoBehaviour
         most = limits;
     }
 
-    internal void SetCanopy(Transform aircraft, Transform hinge, Transform frame, Transform ours, float angle, Renderer[] gone)
+    internal void SetCanopy(Transform part, Transform hinge, Transform frame, Transform ours, float angle, Renderer[] gone)
     {
-        root = aircraft;
+        canopyPart = part;
         canopyHinge = hinge;
         canopyFrame = frame;
         canopy = ours;
@@ -108,7 +108,8 @@ public sealed class Linkage : MonoBehaviour
     private void Canopy()
     {
         if (ejected || canopy == null) return;
-        if (canopyFrame == null || !canopyFrame.IsChildOf(root))
+        // Near the camera the game takes the aircraft's parts apart, so the frame is compared with the part that carries it.
+        if (canopyFrame == null || !canopyFrame.IsChildOf(canopyPart))
         {
             ejected = true;
             foreach (Renderer thing in thrown)

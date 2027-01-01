@@ -76,9 +76,13 @@ internal sealed class Airframe
         AddSurfaces();
         CloseCockpit();
         AddBays();
-        root.gameObject.AddComponent<Scramjet>().Set(aircraft, AddExhausts(), new[] { AddWing("R"), AddWing("L") });
+        SwingWing[] sweeping = { AddWing("R"), AddWing("L") };
+        root.gameObject.AddComponent<Scramjet>().Set(aircraft, AddExhausts(), sweeping);
+        root.gameObject.AddComponent<SweepGauge>().Set(sweeping);
         ShowFromAfar();
-        root.gameObject.AddComponent<Outfit>().enabled = false;
+        var outfit = root.gameObject.AddComponent<Outfit>();
+        outfit.Set(paint.Standard);
+        outfit.enabled = false;
     }
 
     private Transform Part(string name) =>
@@ -185,7 +189,7 @@ internal sealed class Airframe
             var made = new GameObject("swing " + name) { layer = holder.gameObject.layer };
             made.transform.SetParent(flap ? Part(name) : holder, false);
             made.transform.SetPositionAndRotation(root.position, root.rotation);
-            if (flap) riders.Add(new SwingWing.Rider(made.transform, holder));
+            if (flap) riders.Add(new SwingWing.Rider(made.transform, holder, OnTip(made.transform)));
             Mesh mesh = Meshes.Bending(piece, wings.Stages, left && piece.Side == 0);
             (piece.Lining ? lining : skin).Add(Bending(made, mesh, piece, part));
             if (!piece.Lining) skinAfar.Add(Bending(Under(made.transform), mesh, piece, part));
@@ -195,14 +199,20 @@ internal sealed class Airframe
         afar.AddRange(skinAfar);
 
         riders.AddRange(Riders.Select(name => Part(name.Contains("*") ? name.Replace("*", side) : name + side))
-            .Select(rider => new SwingWing.Rider(rider, PivotOn(rider.GetComponentInParent<UnitPart>(true).transform))));
+            .Select(rider => new SwingWing.Rider(rider, PivotOn(rider.GetComponentInParent<UnitPart>(true).transform), OnTip(rider))));
         SwingWing wing = root.gameObject.AddComponent<SwingWing>();
-        wing.Set(belongs.ToArray(), new SwingWing.Looks
+        var hinge = new GameObject("FR88 sweep " + side).transform;
+        hinge.SetParent(root, false);
+        hinge.localPosition = new Vector3(left ? -WingPivot.x : WingPivot.x, WingPivot.y, WingPivot.z);
+        hinge.localRotation = Quaternion.LookRotation(left ? Vector3.down : Vector3.up, Vector3.forward);
+        wing.Set(belongs.ToArray(), Part("NX_Wing_Root_" + side).GetComponent<UnitPart>(), hinge, new SwingWing.Looks
         {
             Ordinary = ordinary, Inside = before.Where(renderer => InsideWing.IsMatch(renderer.name)).Concat(longerAfar).ToArray(),
             Skin = skin.ToArray(), Lining = lining.ToArray(), Afar = skinAfar.ToArray(),
         }, pivots.Values.ToArray(), riders.ToArray(), left);
         return wing;
+
+        static bool OnTip(Transform rider) => rider.GetComponentInParent<UnitPart>(true).name.StartsWith("NX_Tiperon_", StringComparison.Ordinal);
 
         Transform PivotOn(Transform holder)
         {

@@ -12,8 +12,8 @@ namespace Peregrine;
 /// </summary>
 public sealed class Scramjet : MonoBehaviour
 {
-    /// <summary>Kilograms a second, about four times what the afterburners take.</summary>
-    private const float Fuel = 30f, FuelStep = .5f;
+    /// <summary>Kilograms a second, about one and a half times what the afterburners take.</summary>
+    private const float Fuel = 12f, FuelStep = .5f;
     /// <summary>How much hotter it looks to heat seekers.</summary>
     private const float Hotter = 3f;
     /// <summary>How fast the push follows, and the most it may be (m/s²).</summary>
@@ -45,8 +45,6 @@ public sealed class Scramjet : MonoBehaviour
         if (engines.Length != 2 || nozzles.Length != 2) throw new InvalidOperationException("the Huntsman no longer has two engines");
     }
 
-    internal bool WeaponsLocked => rules.WeaponsLocked(aircraft.speed);
-
     /// <summary>Lights the scramjets for a camera, wherever the aircraft is. Ace Tiers calls this by its name for an ace squadron's intro.</summary>
     public void Show(float seconds) => rules.Show(seconds);
 
@@ -63,7 +61,7 @@ public sealed class Scramjet : MonoBehaviour
     }
 
     /// <summary>
-    /// Speeds the aircraft up as the rules ask, or slows it down after a burst. Drag and the engines do their part as well, so this
+    /// Speeds the aircraft up as the rules ask, or slows it down afterwards. Drag and the engines do their part as well, so this
     /// measures how the speed changes and adds what is missing. Every piece of the aircraft gets the same, so nothing pulls at its joints.
     /// </summary>
     private void Push(float time)
@@ -98,10 +96,10 @@ public sealed class Scramjet : MonoBehaviour
 
     private void LateUpdate()
     {
+        float blaze = rules.Blaze(aircraft.speed);
         foreach (Exhaust exhaust in exhausts)
-            if (exhaust != null) exhaust.Show(rules.Flaps, rules.Flame, rules.Glow);
-        // Swept wings mean locked weapons, so anyone can see when it is ready to fight again.
-        sweep.Step(Time.deltaTime, WeaponsLocked);
+            if (exhaust != null) exhaust.Show(rules.Flaps, blaze, rules.Glow);
+        sweep.Step(Time.deltaTime, aircraft.speed, rules.Burning);
         foreach (SwingWing wing in wings)
             if (wing != null) wing.Show(sweep.Swept);
     }

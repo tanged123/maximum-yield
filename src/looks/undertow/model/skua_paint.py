@@ -1,47 +1,16 @@
 """The MR-7's paint: charcoal over slate, with panel seams, screws, wear and pale markings."""
 import numpy as np
-from PIL import Image, ImageDraw
 
-from livery import Canvas, box, stack, warning, words
+from livery import Canvas, box, emblem, roundel, shield, stack, warning, words
 from noise import blur, cloud, step
+from schemes import BDF, SKUA, ZONES
 
-TOP, SIDE, BELLY, DARK, PALE, RED = (58, 64, 71), (72, 79, 87), (88, 96, 104), (30, 33, 37), (188, 194, 198), (176, 44, 36)
+TOP, SIDE, BELLY = ZONES
 FRAMES = (-10.4, -9.6, -8.8, -7.9, -7.0, -6.1, -5.95, -4.2, -3.3, -2.35, -1.4, -.45, .5, 1.45, 2.4, 3.2, 4.45, 6.05, 7.3, 8.5, 9.5)
 STRINGERS = (.38, .95, 1.42, 1.95, 2.55)                             # angles from the top
 HATCHES = ((-8.4, 1.6, .5, .3), (-7.4, 1.1, .36, .22), (-6.6, 2.2, .6, .34), (-3.8, 1.75, .5, .4), (-1.9, 1.15, .45, .3), (-.95, 1.2, .3, .3), (1.0, 1.72, .6, .34),
            (2.8, 1.25, .4, .3), (2.75, 2.1, .55, .34), (4.8, 1.55, .62, .5), (6.7, 2.05, .5, .3), (8.95, 1.5, .4, .26), (-9.2, 1.3, .36, .24))
 NOSE = 9.55                                                          # from here on the nose is a radar dome
-
-
-def emblem(colour, height=512):
-    """The three strokes that Undertow puts on this aircraft."""
-    big = height * 3
-    im = Image.new("RGBA", (big, big), colour + (0,))
-    d = ImageDraw.Draw(im)
-    at = lambda *p: [(x * big, y * big) for x, y in p]
-    for s in (1, -1):
-        side = lambda x: .5 + s * x
-        d.polygon(at((side(.46), .06), (side(.35), .06), (side(.015), .84), (side(.015), .97), (side(.07), .97)), fill=colour + (255,))
-    d.polygon(at((.455, .06), (.545, .06), (.545, .70), (.5, .82), (.455, .70)), fill=colour + (255,))
-    return im.resize((height, height), Image.LANCZOS)
-
-
-def roundel(height=768):
-    big = height * 2
-    im = Image.new("RGBA", (big, big), RED + (0,))
-    d = ImageDraw.Draw(im)
-    ring = lambda r, c: d.ellipse([big * (.5 - r), big * (.5 - r), big * (.5 + r), big * (.5 + r)], fill=c + (255,))
-    ring(.43, RED)
-    ring(.365, PALE)
-    ring(.345, DARK)
-    for x, y in ((.5, .07), (.5, .93), (.07, .5), (.93, .5)):
-        w, h = (.03, .07) if x == .5 else (.07, .03)
-        d.rectangle([big * (x - w), big * (y - h), big * (x + w), big * (y + h)], fill=RED + (255,))
-        w, h = (.011, .055) if x == .5 else (.055, .011)
-        d.rectangle([big * (x - w), big * (y - h), big * (x + w), big * (y + h)], fill=PALE + (255,))
-    mark = emblem(PALE, int(big * .5))
-    im.alpha_composite(mark, ((big - mark.width) // 2, int(big * .27)))
-    return im.resize((height, height), Image.LANCZOS)
 
 
 def wing_seams(c, on, plane, chords, ribs, span):
@@ -61,7 +30,11 @@ def wing_seams(c, on, plane, chords, ribs, span):
     return share, s, chord
 
 
-def paint(pieces, bodies, painted, size, sheets):
+def paint(pieces, bodies, painted, size, sheets, scheme=SKUA):
+    DARK, PALE, RED = scheme.dark, scheme.mark, scheme.warn
+    badge = shield() if scheme.force == BDF else emblem(PALE)
+    disc = shield() if scheme.force == BDF else roundel()
+    number = words(scheme.numbers[0], PALE)
     c = Canvas(pieces, bodies, painted, size, sheets)
     x, y, z = c.at.T
     side = np.where(x > 0, 1., -1.)
@@ -93,8 +66,9 @@ def paint(pieces, bodies, painted, size, sheets):
     c.tint(np.where(c.of(c.body, "engine") | engine, 1 - step(y + wave, .1, .18), 0), BELLY)
     c.tint(np.where(fin, 1., 0), TOP)
     c.tint(np.where(starts("MadBoom"), 1., 0), SIDE)
+    scheme.lay(c)
     c.tint(np.where(starts("Fin") & (y > 4.55), 1., 0), DARK)
-    c.tint(np.where(fin & (np.abs(y - 4.5) < .035), 1., 0), RED)
+    c.tint(np.where(fin & (np.abs(y - 4.5) < .035), 1., 0), scheme.accent)
     c.tint((is_("Radome", "Boot") | is_("Panel") & ~hull) & ~(hull & (z < 8)), DARK)
     dome = np.where(hull | starts("Fuselage") & (z > 10.3), step(z, NOSE - .004, NOSE + .004), 0)
     c.tint(dome, (36, 39, 43))
@@ -183,8 +157,8 @@ def paint(pieces, bodies, painted, size, sheets):
         on, ahead = hull & (side == sign), z * sign
         put = lambda what, z0, y0, h, **k: c.decal(what, on, ahead, height, (z0 * sign, -y0), h, **k)
         put(words("MR-7", PALE), 7.05, .12, .27)
-        put(emblem(PALE), 7.72, .12, .34)
-        put(words("0424", PALE), -6.55, .5, .34)
+        put(badge, 7.72, .12, .34)
+        put(number, -6.55, .5, .34)
         put(warning("DANGER", RED), 3.84, .2, .2)
         put(words("ENGINE INTAKE", RED, 90), 3.84, .02, .1)
         put(words("NO STEP", PALE, 80), -9.0, 1.05, .05)
@@ -192,16 +166,16 @@ def paint(pieces, bodies, painted, size, sheets):
         put(stack(words("HYD FLUID", PALE, 80), words("MIL-H-83282", PALE, 60)), -3.8, .22, .07)
         put(stack(words("RESCUE", (190, 140, 40), 110), words("PUSH TO OPEN", PALE, 60)), 4.8, .62, .1)
         blade = fin & (side == sign) & (np.abs(c.face[:, 0]) > .6)
-        c.decal(emblem(PALE), blade, ahead, height, (-9.75 * sign, -4.08), .74)
-        c.decal(words("0424", PALE), blade, ahead, height, (-8.75 * sign, -2.45), .32)
+        c.decal(badge, blade, ahead, height, (-9.75 * sign, -4.08), .74)
+        c.decal(number, blade, ahead, height, (-8.75 * sign, -2.45), .32)
         door = starts("CrewDoor") & (side == sign) & (np.abs(c.face[:, 0]) > .5)
         c.decal(stack(words("CREW", PALE, 90), words("ENTRY", PALE, 90)), door, ahead, height, (5.5 * sign, .3), .12)
         cowl = engine & (side == sign)
         c.decal(warning("", RED), cowl & (out > 3.5), ahead, height, (3.3 * sign, -.7), .26)
-        c.decal(emblem(PALE), cowl & (out > 3.5), ahead, height, (1.72 * sign, -.62), .5)
-        c.decal(roundel(), wing & (side == sign) & (c.face[:, 1] > .3), x, -z, (sign * 10.0, 2.62), 1.25)
-        c.decal(roundel(), wing & (side == sign) & (c.face[:, 1] < -.3), x, -z, (sign * 10.0, 2.62), 1.1)
-    c.tint(np.where(engine, np.exp(-((z - 3.55) / .02) ** 2) * .85, 0), RED)
+        c.decal(badge, cowl & (out > 3.5), ahead, height, (1.72 * sign, -.62), .5)
+        c.decal(disc, wing & (side == sign) & (c.face[:, 1] > .3), x, -z, (sign * 10.0, 2.62), 1.25)
+        c.decal(disc, wing & (side == sign) & (c.face[:, 1] < -.3), x, -z, (sign * 10.0, 2.62), 1.1)
+    c.tint(np.where(engine, np.exp(-((z - 3.55) / .02) ** 2) * .85, 0), scheme.accent)
 
     # Surface.
     c.gloss[:] = np.where(is_("Radome", "Boot"), .34, .37) + .03 * broad + .025 * fine

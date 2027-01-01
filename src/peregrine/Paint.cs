@@ -62,6 +62,8 @@ internal sealed class Paint
         Texture2D white = Plain("white", 255, 255, 255, 255);
 
         Hull = Skin(Like(HuntsmanSkin), "hull", Read("hull"));
+        // The Huntsman's skin is bare metal around the exhausts, and any paint would look grey there.
+        Hull.SetTexture("_Metallic", Read("hull_gloss", true));
         // Our shapes have smooth surfaces, and the Huntsman's relief and shading are drawn for its own.
         Parts = Skin(Hull, "parts", Read("parts"));
         Parts.SetTexture("_Metallic", Read("gloss", true));
@@ -144,15 +146,6 @@ internal sealed class Paint
         picture.SetPixels32(new[] { new Color32(red, green, blue, alpha) });
         picture.Apply(false, true);
         return picture;
-    }
-
-    /// <summary>The mark on the map: the FR-88's outline from above, as large as the one it replaces.</summary>
-    internal static Sprite Icon(string folder, Sprite like)
-    {
-        Texture2D picture = WholePicture.Read(Path.Combine(folder, "icon.bin"), "mapIcon_FR88", false);
-        Vector2 pivot = like != null ? like.pivot / like.rect.size : new Vector2(.5f, .5f);
-        float perUnit = like != null ? like.pixelsPerUnit * picture.width / like.rect.width : 100f;
-        return Sprite.Create(picture, new Rect(0f, 0f, picture.width, picture.height), pivot, perUnit);
     }
 
     internal Coat Standard => new Coat { Hull = Hull, Parts = Parts, Far = Far };

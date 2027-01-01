@@ -26,7 +26,9 @@ The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Leg
 | Pull | over 100 g | 13 g; the others have 8 to 19.5 |
 | Railgun | 30 bursts of 5, aims itself within 15 degrees to 80 km, hits all within 100 m, and its trail hurts for 6 s | 12 bursts of 2, within 5 degrees to 30 km, hits what it touches, no harm from the trail |
 | Railgun hit | 50,000 | 2,500: any aircraft, but not a whole ship |
+| Railgun blast | none around the hit | each shot bursts once like 100 kg of explosive, on ships, vehicles, buildings, ground and sea, not on aircraft; a large bomb has 500 |
 | Railgun and hills | shot through them | stopped by them |
+| Spare rounds in the air | none | both weapons weigh something now, so Ace Combat Reloads counts them; the pack sets two full loads: 24 firings, one every 20 s, and 8 salvos, 60 s each |
 | Missile launcher | 30 salvos of 82, each with 500 kg | 4 salvos of 32, each with 40 kg, 20 seconds apart |
 | Those missiles | came without a warning, up to 2160 km/h targets | warn, and fall short of anything above 1400 km/h |
 | Bomb | hit twice, with the game's blast and the mod's | once |
@@ -35,9 +37,14 @@ The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Leg
 ## What it kept from the rest of the pack
 
 - Its patches switched off blackouts and G damage for the pilot. They are removed.
-- Its own HUD pieces and start-up film are hidden; the game's own gauges stay. `Own Displays` brings the pieces back.
+- Its own HUD pieces and start-up film are hidden, also from the game, which switches displays back on when the HUD starts; the game's own gauges stay. `Own Displays` brings the pieces back.
 - The computer doesn't launch it, because it can't fly the hover.
+- With the skids in it flies like a jet. The author's extra lift ignored the airspeed, so it could rise from standing still.
+  Now it grows with the airflow, and the slowest level flight is at about 220 km/h.
+- The nose stops turning at about 24 degrees from the way it flies. Before, a full pull at 500 km/h ended in a tumble.
 - With the skids out it holds its height when the climb key is let go. The author's lever stayed where it was left.
+- With the skids out the throttle drives it, up to 320 km/h, and pulling back above 160 km/h climbs. So it takes off like any jet: full throttle,
+  pull back, gear up. The author's hover cancels the engines' push, so the throttle did nothing there. Without throttle the pitch keys drive it as before.
 - The camera for its cockpit map only runs while the map shows.
 
 ## Its new model
@@ -47,11 +54,18 @@ with bays and doors, and five liveries in place of the author's five. `Model.cs`
 damage, weapons and the folding of the legs stay as they are. `Undercarriage.cs` opens the doors and turns the wheels.
 
 The scripts in `model/` make all of it from numbers: `hull.py`, `wings.py` and `mechanics.py` the shapes, `assemble.py` one model of
-about 90,000 triangles, `shade.py` and `paint.py` the paint, `export.py` the files for the plugin. The files hold a few faces of the author's
+about 90,000 triangles, `shade.py`, `paint.py` and `railgun.py` the paint, `export.py` the files for the plugin. The files hold a few faces of the author's
 cockpit, so they aren't in this repository. Without them, or with another version of the mod, the aircraft keeps the author's look as below.
 
-`Joints.cs` holds the hull together. The front is a 4 t body of its own and sagged on its joint, which left a gap behind the cockpit.
-The physics now works that joint out more exactly, and a dark collar inside the seam hides what is left. How it breaks apart doesn't change.
+`Joints.cs` keeps the hull in one piece. Near the camera the game takes every part out of its parent and gives it a body of its own. On its
+own planes the middle part is the aircraft itself. On the Mk.1 it is a part below, which got no body, so it hung in the air where
+the aircraft had appeared while the nose, wings and tail dropped 10 cm onto the wheels. That was the cut behind the cockpit. The middle
+now stays with the aircraft. The heavy front's joints are also worked out more exactly, and a dark collar inside the seam hides what
+is left. How it breaks apart doesn't change. The log says how well the first Mk.1's hull fits, five seconds after it appears.
+
+The author's picture for the railgun is almost black, on a surface as smooth as a mirror, so only the blue of the sky showed on it.
+`model/railgun.py` paints it in the grey of the hull with bare metal and a thin orange line, and leaves out the lettering. The outer
+stores hung in the air 70 cm below the wing; now they hang from it, clear of the wheel doors. Modpack Balance offers the AAM-45 Sabre there.
 
 The pilot's visor threw the sun back as a white star; it is dull now.
 

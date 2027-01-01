@@ -72,6 +72,10 @@ def metres(value):
     return None if not isinstance(value, bool) and isinstance(value, (int, float)) and value >= 0 else "must be a length in metres"
 
 
+def speed(value):
+    return None if not isinstance(value, bool) and isinstance(value, (int, float)) and value > 0 else "must be a speed in km/h"
+
+
 def height(value):
     return None if not isinstance(value, bool) and isinstance(value, (int, float)) else "must be a height in metres"
 
@@ -144,7 +148,7 @@ def armour(value):
 
 
 AIRCRAFT = {
-    "name": shown_name, "rename": flag, "code": text, "mod": text,
+    "name": shown_name, "rename": flag, "code": text, "mod": text, "map_from_model": flag,
     "kind": one_of({"submarine", "weapon", "hidden"}),
     "group": one_of(GROUPS), "ai": one_of(AI), "ai_jobs": some_of(AI_JOBS), "callsign": callsign, "earned": flag,
     "nation": one_of(NATIONS), "nation_guessed": flag, "arsenal": one_of(ARSENALS),
@@ -153,10 +157,11 @@ AIRCRAFT = {
     "price": changed, "rank": rank, "radar_size": changed,
     "carries": weapons, "carries_added": weapons, "never_carries": texts, "not_on_station": table_of(texts),
     "no_nuclear": flag, "ignore_author_loadouts": flag, "own_racks": text,
-    "borrowed_skins": flag, "skin_names": texts,
+    "borrowed_skins": flag, "skin_names": texts, "fastest": speed,
     "ace_tier": ace_tier, "takeoff_music": text, "no_own_music": flag,
     "from_ships": yes_or_no, "tail_hook": yes_or_no, "hook_misleads": flag, "lands_vertically": flag,
-    "span": metres, "takeoff": metres, "hangars": some_of(HANGARS), "large_hangar_only": flag,
+    "span": metres, "length": metres, "takeoff": metres, "hangars": some_of(HANGARS),
+    "large_hangar_only": flag, "helipad_only": flag,
     "why": text, "note": text, "drones": text, "in_guide": no, "in_missions": no,
 }
 # What a record can't do without, by its kind. None is an ordinary aircraft, which players find in the hangar.
@@ -168,7 +173,7 @@ AIRCRAFT_NEEDS = {
 }
 
 
-SHIP = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "symbol": one_of(SYMBOLS),
+SHIP = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "symbol": one_of(SYMBOLS), "map_from_model": flag,
         "ai": one_of(SHIP_AI), "side": one_of(SIDES), "arsenal": one_of(ARSENALS), "hunts_submarines": flag,
         "price": changed, "armour": armour, "height": height, "why": text, "note": text}
 VEHICLE = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(VEHICLE_CLASSES), "symbol": one_of(SYMBOLS),

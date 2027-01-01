@@ -23,7 +23,7 @@ namespace ModpackBalance
             internal readonly string Key;
             internal readonly string Aircraft;
 
-            /// <summary>The Eroge Weapon Pack's rack that holds the real missile.</summary>
+            /// <summary>The weapon pack's rack that holds the real missile.</summary>
             internal readonly string Donor;
 
             /// <summary>The game's rack that the pack made it from. Both missiles touch the same pylon.</summary>
@@ -32,13 +32,17 @@ namespace ModpackBalance
             /// <summary>The jet's own store that its mod made from the game's rack.</summary>
             internal readonly string Seat;
 
-            internal Store(string key, string aircraft, string donor, string like, string seat)
+            /// <summary>Whether the jet's own store has a small rack above the missile, which the new one needs too.</summary>
+            internal readonly bool KeepsRack;
+
+            internal Store(string key, string aircraft, string donor, string like, string seat, bool keepsRack = false)
             {
                 Key = key;
                 Aircraft = aircraft;
                 Donor = donor;
                 Like = like;
                 Seat = seat;
+                KeepsRack = keepsRack;
             }
         }
 
@@ -53,7 +57,10 @@ namespace ModpackBalance
             new Store("mpb_asfx_aam3", "ASFX_ShindenII", "EWP_AAM3", "AAM1_single", "ASFX_W_MMR_S3"),
             new Store("mpb_asfx_aam4", "ASFX_ShindenII", "EWP_AAM4", "AAM2_single", "ASFX_W_AAM29"),
             new Store("mpb_asfx_asm2", "ASFX_ShindenII", "EWP_ASM2", "AShM1_single", "ASFX_W_AShM300"),
-            new Store("mpb_asfx_gbu54", "ASFX_ShindenII", "EWP_GBU54BUSAF", "bomb_250_glide_single", "ASFX_W_PAB250LR")
+            new Store("mpb_asfx_gbu54", "ASFX_ShindenII", "EWP_GBU54BUSAF", "bomb_250_glide_single", "ASFX_W_PAB250LR"),
+            new Store("mpb_rafale_meteor", "RafaleM_AC8", "METEOR_Single", "AAM2_single", "RafaleM_S_AAM2_single"),
+            new Store("mpb_sb3_gbu12", "SuperBuccaneerS1A_Local", "EWP_GBU12_Rack_7428d4d5", "bomb_500_single", "SuperBuccaneer_bomb_500_single", true),
+            new Store("mpb_sb3_gbu54", "SuperBuccaneerS1A_Local", "EWP_GBU54BUSAF", "bomb_250_glide_single", "SuperBuccaneer_bomb_250_glide_single", true)
         };
 
         /// <summary>
@@ -65,7 +72,50 @@ namespace ModpackBalance
             ("RafaleM_AC8", "Centerline", new[]
             {
                 "RafaleM_S_AShM1_single", "RafaleM_S_AShM2_single", "RafaleM_S_AGM_heavy_single", "RafaleM_S_bomb_500_single", "RafaleM_S_bomb_500_glide_single"
-            })
+            }),
+            ("kestrel", "Internal Weapons Bay", new[] { "EWP_AIM120C5_Bay_7b82b8b8_ac405f1", "EWP_AIM120D_Bay_7b82b8b8_ac405f1", "aim_9x_sidewinder_double_internal" }),
+            ("PWMK1", "STDM Mount", new[] { Sabre }) // a superplane with a 15 km missile
+        };
+
+        /// <summary>A rack that goes out of the list where the better one is offered. Saved loadouts get the better one.</summary>
+        internal static readonly Dictionary<string, string> Replaced = new Dictionary<string, string> { ["pwmk1_RAM45D"] = Sabre };
+
+        /// <summary>
+        /// The Eroge Weapon Pack fits its real weapons aircraft by aircraft, on the ones it knows. A jet it doesn't know gets
+        /// them here from a station of another jet that holds the same racks. Only real weapons of the jet's own nations.
+        /// </summary>
+        internal static readonly (string Aircraft, string Station, string From, string FromStation)[] Twins =
+        {
+            ("AC7_YF23_BlackWidowII", "Left Bay", "Aryx_F22E_StrikeRaptor", "Left Bay"),
+            ("AC7_YF23_BlackWidowII", "Right Bay", "Aryx_F22E_StrikeRaptor", "Right Bay"),
+            ("AC7_YF23_BlackWidowII", "Bay Doors", "Aryx_F22E_StrikeRaptor", "Heater Bays"),
+            ("JP_FS20_CTOL", "Weapon Bays (inner)", "SmallFighter1", "Weapon Bays (inner)"),
+            ("JP_FS20_CTOL", "Weapon Bays (outer)", "SmallFighter1", "Weapon Bays (outer)"),
+            ("JP_FS20_E", "Weapon Bays (inner)", "SmallFighter1", "Weapon Bays (inner)"),
+            ("JP_FS20_E", "Weapon Bays (outer)", "SmallFighter1", "Weapon Bays (outer)"),
+            ("JP_EF20_G", "Weapon Bays (inner)", "SmallFighter1", "Weapon Bays (inner)"),
+            ("JP_EF20_G", "Weapon Bays (outer)", "SmallFighter1", "Weapon Bays (outer)"),
+            ("JP_KR67_B", "Forward Weapon Bay", "Multirole1", "Forward Weapon Bay"),
+            ("JP_KR67_B", "Rear Weapon Bay", "Multirole1", "Rear Weapon Bay"),
+            ("JP_KR67_X2", "Forward Weapon Bay", "Multirole1", "Forward Weapon Bay"),
+            ("JP_KR67_X2", "Rear Weapon Bay", "Multirole1", "Rear Weapon Bay")
+        };
+
+        private static readonly string[] RussianJets = { "PALA_KR44_Revenant", "JP_KR67_B", "JP_KR67_X2", "1509_palafighter1", "BS_KR37Rosomakha" };
+        private static readonly string[] WesternRails = { "A10E_Thunderbolt", "BS_UC48Bustard", "ms17poacher", "Aryx_LightHelicopter1", "HeavyLiftTandem1" };
+
+        /// <summary>
+        /// The same for pylons: each of these jets is offered the real rack wherever it is offered the game's rack that the
+        /// pack made it from. Not for every aircraft, because the pack found some where the two don't fit alike.
+        /// </summary>
+        internal static readonly (string Rack, string Real, string[] Aircraft)[] Fits =
+        {
+            ("AAM2_single", "EWP_R771", RussianJets),
+            ("AAM2_double", "EWP_R771_x2_Rack_d7a7a9e8_652d46a", RussianJets),
+            ("ARM1_single", "EWP_KH31P", RussianJets),
+            ("ARM1_single", "EWP_KH58USHK", RussianJets),
+            ("AAM3_single", "EWP_AIM9X_Rack_45_c4c57f4c", WesternRails),
+            ("AAM3_double", "EWP_AIM9X_x2_Rack_45_444d1add", WesternRails)
         };
 
         /// <summary>Rack names that say little or differ from the same weapon elsewhere. The key is the rack's.</summary>
@@ -74,9 +124,11 @@ namespace ModpackBalance
             ["Su33_nuclearBomb1_external"] = "GPO-N (1.5kt)",
             ["MiG31B_S_nuclearBomb1_external"] = "GPO-N (1.5kt)",
             ["XFA33B_M_AIR2"] = "AIR-2 Genie",
-            ["jf17_yan1_quad"] = "yan-1 Escort Missile x4"
+            ["jf17_yan1_quad"] = "yan-1 Escort Missile x4",
+            ["Behemoth_NoseGuns"] = "GN-85 Hrim and GN-30 Dzhmil" // the game names a rack after its first gun only
         };
 
+        private const string Sabre = "Aryx_Missile_AAM45_Single";
         private const string OldRack = "LEGACY: ";
 
         /// <summary>
@@ -124,7 +176,40 @@ namespace ModpackBalance
                         station.weaponOptions.Add(mount);
                         added++;
                     }
+            return added + AddTwins(book) + AddFits(book);
+        }
+
+        private static int AddTwins(Encyclopedia book)
+        {
+            int added = 0;
+            foreach (var twin in Twins)
+            {
+                LoadoutRule.TryParse(UnitTables.Aircraft.First(rule => rule.Key == twin.Aircraft).Text, out LoadoutRule limits);
+                WeaponMount[] real = Stations(book, twin.From).Where(station => station.name == twin.FromStation && station.weaponOptions != null).SelectMany(station => station.weaponOptions)
+                    .Where(mount => mount != null && mount.info != null && (Arsenal.OriginOf(Loadouts.BaseName(mount.info.weaponName)) & limits.Nations) != 0).ToArray();
+                foreach (HardpointSet station in Stations(book, twin.Aircraft).Where(station => station.name == twin.Station))
+                    added += Add(station, real);
+            }
             return added;
+        }
+
+        private static int AddFits(Encyclopedia book)
+        {
+            int added = 0;
+            foreach (var fit in Fits)
+            {
+                if (!Encyclopedia.WeaponLookup.TryGetValue(fit.Real, out WeaponMount real) || real == null) continue;
+                foreach (HardpointSet station in fit.Aircraft.SelectMany(aircraft => Stations(book, aircraft)).Where(station => Offers(station, fit.Rack)))
+                    added += Add(station, real);
+            }
+            return added;
+        }
+
+        private static int Add(HardpointSet station, params WeaponMount[] mounts)
+        {
+            WeaponMount[] missing = mounts.Where(mount => !Offers(station, mount.jsonKey)).ToArray();
+            station.weaponOptions.AddRange(missing);
+            return missing.Length;
         }
 
         /// <summary>Gives racks clear names and returns how many changed.</summary>
@@ -222,7 +307,7 @@ namespace ModpackBalance
             if (Encyclopedia.WeaponLookup.TryGetValue(store.Key, out WeaponMount known) && known != null) return known;
             WeaponMount donor = Rack(store.Donor), like = Rack(store.Like), seat = Rack(store.Seat);
             if (donor == null || like == null || seat == null) return null;
-            WeaponMount mount = Build(store.Key, donor, like, seat);
+            WeaponMount mount = Build(store.Key, donor, like, seat, store.KeepsRack);
             if (mount == null) return null;
             book.weaponMounts.Add(mount);
             Encyclopedia.WeaponLookup.Add(store.Key, mount);
@@ -237,7 +322,7 @@ namespace ModpackBalance
             return Encyclopedia.WeaponLookup.TryGetValue(key, out WeaponMount mount) && mount != null && mount.prefab != null ? mount : null;
         }
 
-        private static WeaponMount Build(string key, WeaponMount donor, WeaponMount like, WeaponMount seat)
+        private static WeaponMount Build(string key, WeaponMount donor, WeaponMount like, WeaponMount seat, bool keepsRack)
         {
             MountedMissile real = Missile(donor), stock = Missile(like), own = Missile(seat);
             if (real == null || real.info == null || stock == null || own == null) return null;
@@ -250,6 +335,9 @@ namespace ModpackBalance
             }
             var body = new GameObject(key);
             body.transform.SetParent(holder.transform, false);
+            if (keepsRack)
+                foreach (Transform part in seat.prefab.transform)
+                    if (part.GetComponentInChildren<MountedMissile>(true) == null) Object.Instantiate(part.gameObject, body.transform, false);
             GameObject copy = Object.Instantiate(real.gameObject, body.transform, false);
             copy.name = key + "_store";
             copy.transform.localRotation = Turn(donor, real);

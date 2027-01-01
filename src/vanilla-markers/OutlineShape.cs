@@ -16,25 +16,14 @@ internal static class OutlineShape
 
     /// <summary>
     /// Takes RGBA bytes and returns how solid each point of the new square picture is, or null if nothing is drawn.
-    /// <paramref name="scale"/> is the drawing's old share of its picture divided by the new one.
     /// </summary>
-    internal static byte[] Fit(byte[] rgba, int width, int height, int size, out float scale)
+    internal static byte[] Fit(byte[] rgba, int width, int height, int size)
     {
-        scale = 1f;
         float[] solid = Solid(rgba, width, height);
-        int left = width, right = -1, bottom = height, top = -1;
-        for (int y = 0; y < height; y++)
-            for (int x = 0; x < width; x++)
-                if (solid[y * width + x] > 0.5f)
-                {
-                    left = Math.Min(left, x); right = Math.Max(right, x);
-                    bottom = Math.Min(bottom, y); top = Math.Max(top, y);
-                }
-        if (right < 0) return null;
+        if (!Edges(solid, width, height, out int left, out int right, out int bottom, out int top)) return null;
 
         int wide = right - left + 1, high = top - bottom + 1;
         float longest = Math.Max(wide, high), step = longest / (size * Fill);
-        scale = Math.Max(wide / (float)width, high / (float)height) / Fill;
         float middleX = (left + right + 1) / 2f, middleY = (bottom + top + 1) / 2f;
         var made = new byte[size * size];
         for (int y = 0; y < size; y++)
@@ -44,6 +33,24 @@ internal static class OutlineShape
                 made[y * size + x] = (byte)Math.Round(share * 255f);
             }
         return made;
+    }
+
+    /// <summary>The drawing's longest side as a share of the picture's longest side, or 0 if nothing is drawn.</summary>
+    internal static float Length(byte[] rgba, int width, int height) =>
+        Edges(Solid(rgba, width, height), width, height, out int left, out int right, out int bottom, out int top)
+            ? Math.Max(right - left + 1, top - bottom + 1) / (float)Math.Max(width, height) : 0f;
+
+    private static bool Edges(float[] solid, int width, int height, out int left, out int right, out int bottom, out int top)
+    {
+        left = width; right = -1; bottom = height; top = -1;
+        for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+                if (solid[y * width + x] > 0.5f)
+                {
+                    left = Math.Min(left, x); right = Math.Max(right, x);
+                    bottom = Math.Min(bottom, y); top = Math.Max(top, y);
+                }
+        return right >= 0;
     }
 
     private static float[] Solid(byte[] rgba, int width, int height)

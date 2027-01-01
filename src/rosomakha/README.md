@@ -2,7 +2,7 @@
 
 A heavy jump jet with a crew of two for rank 3, with the model from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by
 GrabowMar. Once Blueprinter has loaded all its packs, the plugin copies the game's own FS-20 Vortex in memory and dresses the copy:
-hull, paint, nozzles, fans, landing gear and doors are the Rosomakha's; controls, hovering and first-person cockpit stay the FS-20's.
+hull, paint, nozzles, fans, landing gear and doors are the Rosomakha's; controls and hovering stay the FS-20's.
 Weights, wings and engines grow to its size. The FS-20 stays as it was, and Boscali Summer isn't needed.
 
 | | KR-37 | FS-20 Vortex | KR-67 Ifrit |
@@ -18,7 +18,9 @@ Weights, wings and engines grow to its size. The FS-20 stays as it was, and Bosc
 So it can fight from a small deck or a clearing, and a short run gets it off the ground with a full load. It pays for that by being slower
 than the other jets of its rank, with wide turns, no stealth and one drive for all its fans.
 
-- **Nozzles:** three slanted joints turn each engine's end down, as on the Yak-141. They follow the FS-20's nozzle.
+- **Nozzles:** three slanted joints turn each engine's end down, as on the Yak-141. They follow the FS-20's nozzle. The hull
+  ends in an arch over each of them and a narrow tail in between, so that they stand free in every position.
+- **First-person cockpit:** the author's flight deck for two, with the FS-20's pages on its screens and four round instruments that work.
 - **Lift fans:** four behind the cockpit, under louvres that open in the hover. When the part with the fans is lost, it can't hover.
 - **Cells:** twelve small missiles stand in its back, each under a hatch that opens for the shot. The author's drones are left out.
 - **Size:** `SizeRules.cs` holds how the FS-20 grows. `model/speeds.py` works out from it how fast it flies and what it lifts.
@@ -46,17 +48,22 @@ drawn again in the author's scheme, and other numbers and weapons.
 ```
 export ROSOMAKHA_WORK=<a folder with flat.pkl and paint/>
 python3 model/export.py ../data
+python3 model/cockpit.py <the mod's KR37Rosomakha.kr37-rosomakha bundle> ../data
 ```
 
 `flat.pkl` holds two lists of meshes, those with our paint and the rest, each as (name, material, corners, normals, places on the paint,
 triangles), in metres on the aircraft, with its doors shut and its legs down. `paint/` holds `colour.png`, `relief.png` and `gloss.png`
 for the first list and the author's `KR37_GearMech` pictures for the second.
 
+`model/cockpit.py` reads the first-person cockpit from the author's own Unity bundle, which is packed into the end of
+`BoscaliSummer.dll`, and draws new dials that work. It also needs UnityPy. [shared/deck](../shared/deck) puts it into the copy.
+
 | File, next to `Rosomakha.dll` | What it holds |
 | --- | --- |
-| `shapes.bin` | Every part in three levels of detail (75,000, 32,000 and 14,000 triangles), hinges, and the closed shapes that shots hit |
+| `shapes.bin` | Every part in three levels of detail (75,000, 33,000 and 15,000 triangles), hinges, and the closed shapes that shots hit |
 | `colour.bin`, `relief.bin`, `gloss.bin` | The paint, its seams, and how metallic and smooth it is |
 | `metal-colour.bin`, `metal-relief.bin`, `metal-gloss.bin` | The same for the landing gear, nozzles, wells and fans |
+| `deck.bin`, `deck-*.bin` | The cockpit as its crew sees it (21,000 triangles), its instruments, and its paint |
 
 ## If something is wrong
 
@@ -76,7 +83,7 @@ The log (`BepInEx/LogOutput.log`) has lines from `KR-37 Rosomakha` at start-up. 
 | `Stores.cs` | Gun, cells, pylons and what fits them |
 | `Pictures.cs` | Map icon and damage display, drawn from the model |
 | `Hangars.cs` | Offers it wherever the KR-67 is offered |
-| `../shared/` | Unpacking files and drawing outlines, shared with the YF-23, the Nightjar and the Sparrowhawk |
+| `../shared/` | Unpacking files and drawing outlines, shared with the YF-23, the Nightjar and the Sparrowhawk. `deck/` holds the first-person cockpits |
 
 ## Build and check
 

@@ -123,12 +123,16 @@ internal static class Micromissiles
         return made;
     }
 
-    /// <summary>Hides the IRM-S2's own shape. Its smoke and light stay.</summary>
+    /// <summary>
+    /// Takes the IRM-S2's own shape away for good. Merely switched off, it was drawn again in the game, on top of the closed doors.
+    /// Its smoke and light stay.
+    /// </summary>
     private static void Undress(GameObject missile)
     {
-        foreach (LODGroup levels in missile.GetComponentsInChildren<LODGroup>(true)) levels.enabled = false;
-        foreach (MeshRenderer renderer in missile.GetComponentsInChildren<MeshRenderer>(true)) renderer.enabled = false;
-        foreach (SkinnedMeshRenderer renderer in missile.GetComponentsInChildren<SkinnedMeshRenderer>(true)) renderer.enabled = false;
+        foreach (LODGroup levels in missile.GetComponentsInChildren<LODGroup>(true)) UnityEngine.Object.DestroyImmediate(levels);
+        foreach (Renderer renderer in missile.GetComponentsInChildren<Renderer>(true))
+            if (renderer is MeshRenderer || renderer is SkinnedMeshRenderer) UnityEngine.Object.DestroyImmediate(renderer);
+        foreach (MeshFilter filter in missile.GetComponentsInChildren<MeshFilter>(true)) UnityEngine.Object.DestroyImmediate(filter);
     }
 
     private static void Set(object on, string field, object value) => AccessTools.Field(on.GetType(), field).SetValue(on, value);

@@ -59,6 +59,7 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 | `carries_added` | More of them, added in a later version. They are listed only here, so that saved settings get them too. |
 | `never_carries` | Weapons of the game that it may not select |
 | `not_on_station` | The same for single stations, by the start of the station's name |
+| `fastest` | Speed in km/h that it reaches, if that is more than the top speed its mod lists, for example in a short burst. The overspeed warning waits for it. |
 | `no_nuclear` | `true` for no nuclear weapons at all |
 | `ignore_author_loadouts` | `true` if its author's loadouts shouldn't widen what it may select |
 | `own_weapons` | The weapons its own mod brings, by kind, the best first. Its loadouts take these first. |
@@ -66,9 +67,10 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 | `heavy` | `true` if its loadouts should carry as much as fits |
 | `prefers_real_weapons` | `true` for a real aircraft without `carries` |
 | `borrowed_skins` | `true` if it still has the Workshop tag of the aircraft it was made from |
+| `map_from_model` | `true` if its mod left it the map picture of another airframe. Vanilla Markers then draws one from its own model. |
 | `skin_names` | Other names that player-made skins for it go by |
 | `in_guide` | `false` to leave it out of the public guide |
-| `in_missions` | `false` if no mission may give it out, for example because its mod isn't installed yet |
+| `in_missions` | `false` if no mission may give it out, for example because its mod isn't installed yet. The test range has it in stock all the same. |
 
 Where it may fly from ([Airfield Limits](../src/airfield-limits/README.md)):
 
@@ -78,8 +80,9 @@ Where it may fly from ([Airfield Limits](../src/airfield-limits/README.md)):
 | `tail_hook` | Whether a tail hook can be selected for it, for aircraft that a mod offers on some ship |
 | `hook_misleads` | `true` if `from_ships` differs from what the tail hook says. The plugin goes by the hook, so it has to be told. |
 | `lands_vertically` | `true` if it needs no hook and no runway |
-| `span`, `takeoff`, `hangars` | Its measures in metres and the hangars its mod puts it in. The plugin reads them from the game. Here they are for the check that every aircraft keeps enough airbases. |
+| `span`, `length`, `takeoff`, `hangars` | Its measures in metres and the hangars its mod puts it in. The plugin reads them from the game. Here they are for the check that every aircraft keeps enough airbases. |
 | `large_hangar_only` | `true` if it doesn't fit a medium hangar although it is less than 60 m wide |
+| `helipad_only` | `true` for a tiltrotor that belongs on helipads, not in hangars. The plugin offers it there. Helicopters go there by themselves. |
 
 Radar signatures: the distance at which a radar sees an aircraft follows the fourth root of `radar_size`. In the game itself the
 FS-20 has 0.001, the FS-12 0.08, the A-19 0.6, the C-75 20, and helicopters 0.02 to 0.03.
@@ -91,6 +94,7 @@ FS-20 has 0.001, the FS-12 0.08, the A-19 0.6, the C-75 20, and helicopters 0.02
 | `name`, `mod` | Needed, as for aircraft |
 | `class` | Needed: its kind in the guide, such as `Frigate` or `Radar SAM`. `tools/units/units.py` lists them. |
 | `symbol` | Needed: its map symbol, one of [`symbols.txt`](../src/vanilla-markers/symbols/symbols.txt) |
+| `map_from_model` | Ships only: `true` if its mod left it another ship's map picture, as for aircraft |
 | `ai` | Needed for modded ones: how often a side fields it, see below |
 | `side` | `Boscali` or `Primeva`, if only that side gets it: Western and Japanese ships sail for Boscali, Russian and Chinese ones for Primeva. A vehicle needs it only if both sides have the one it stands in for. |
 | `stands_in_for` | Vehicles only: the game's vehicles that do the same work. A depot may send it out instead of one of them. |

@@ -1,6 +1,8 @@
 """Rounds a coarse mesh: every triangle becomes a curved patch that follows the corners' normals (PN triangles), so that
 silhouettes lose their corners while flat panels and sharp edges stay as they are."""
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 
 
 def unit(a):
@@ -120,3 +122,21 @@ def merge(meshes):
         return np.zeros((0, 3)), np.zeros((0, 3)), np.zeros((0, 2)), np.zeros((0, 3), int)
     start = np.cumsum([0] + [len(m[0]) for m in meshes])
     return (*(np.concatenate([m[k] for m in meshes]) for k in range(3)), np.concatenate([m[3] + s for m, s in zip(meshes, start)]))
+
+
+def both(mesh):
+    """With a back on every loose piece over 20 cm that isn't closed. The game draws only the side of a triangle that faces the camera, so
+    thin walls would vanish from behind. The smaller ones are knobs and the like, whose backs lie on something."""
+    v, n, uv, t = mesh
+    _, weld = np.unique(v.round(4), axis=0, return_inverse=True)
+    weld = weld.reshape(-1)[t]
+    edges, at, uses = np.unique(np.sort(np.concatenate([weld[:, :2], weld[:, 1:], weld[:, ::2]]), 1), axis=0, return_inverse=True, return_counts=True)
+    count, piece = connected_components(coo_matrix((np.ones(len(edges)), edges.T), (weld.max() + 1,) * 2), directed=False)
+    piece = piece[weld[:, 0]]
+    rim = (uses == 1)[at.reshape(-1)].reshape(3, -1).any(0)
+    low, high = np.full((count, 3), np.inf), np.full((count, 3), -np.inf)
+    np.minimum.at(low, piece, v[t].min(1))
+    np.maximum.at(high, piece, v[t].max(1))
+    thin = ((np.bincount(piece, rim, count) > 0) & (np.linalg.norm(high - low, axis=1) > .2))[piece]
+    used, back = np.unique(t[thin], return_inverse=True)
+    return merge([mesh, (v[used] - n[used] * .003, -n[used], uv[used], back.reshape(-1, 3)[:, ::-1])]) if len(used) else mesh

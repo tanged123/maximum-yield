@@ -13,7 +13,7 @@ internal sealed class Undercarriage
 {
     private const float NoseRadius = .29f, MainRadius = .405f;
     /// <summary>Newtons for each metre, and for each metre a second.</summary>
-    private const float NoseSpring = 130000f, MainSpring = 360000f, NoseDamping = 20000f, MainDamping = 40000f;
+    private const float NoseSpring = 130000f, NoseDamping = 20000f;
     /// <summary>How far the springs give under the parked aircraft with a full tank, which the model shows.</summary>
     private const float NoseGives = .05f, MainGives = .1f;
 
@@ -75,8 +75,8 @@ internal sealed class Undercarriage
         Axle(gear) = axle;
         Wheels(gear) = new[] { wheel };
         Radius(gear) = radius;
-        Spring(gear) = nose ? NoseSpring : MainSpring;
-        Damping(gear) = nose ? NoseDamping : MainDamping;
+        Spring(gear) = nose ? NoseSpring : PartRules.MainSpring;
+        Damping(gear) = nose ? NoseDamping : PartRules.MainDamping;
         Contact(gear) *= 3f;
         // The drag of the part already counts the legs.
         Slows(gear) = PartRules.Parts[PartRules.Bare(part.name)].Drag;

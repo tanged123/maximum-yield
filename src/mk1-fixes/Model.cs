@@ -45,11 +45,13 @@ internal static class Model
 
     internal const string Ours = "Mk1 ";
     private const string Skin = "Aircraft_PwMk1", Hull = "PWMk1_fuselage_center", Front = "PWMk1_fuselage_forward", Canopy = "PWMk1_canopyGlass", Covers = "VTOL_Skin";
-    private static readonly string[] Plain = { "relief", "gloss", "shade", "finish_colour", "finish_gloss" };
+    private static readonly string[] Plain = { "relief", "gloss", "shade", "finish_colour", "finish_gloss", "rail_colour", "rail_gloss", "rail_shade", "rail_relief" };
+    private static readonly string[] Coloured = { "finish_colour", "rail_colour" };
+    private const string RailMesh = "Gunpod_RAIL";
 
     private static Dictionary<string, PackedPicture> pictures;
     private static Task<List<Part>> parts;
-    private static GameObject wanted;
+    private static GameObject wanted, wantedRailgun;
 
     /// <summary>Whether aircraft wear the new model. Until then they keep the author's liveries too, which fit only his.</summary>
     internal static bool Worn { get; private set; }
@@ -70,7 +72,7 @@ internal static class Model
             return Read(unpacked.ToArray());
         });
         pictures = Plain.Concat(Liveries.Values).ToDictionary(name => name, name =>
-            new PackedPicture(Path.Combine(folder, name + ".bin"), Ours + name, linear: Plain.Contains(name) && name != "finish_colour"));
+            new PackedPicture(Path.Combine(folder, name + ".bin"), Ours + name, linear: Plain.Contains(name) && !Coloured.Contains(name)));
         var carrier = new GameObject("Mk.1 model") { hideFlags = HideFlags.HideAndDontSave };
         UnityEngine.Object.DontDestroyOnLoad(carrier);
         carrier.AddComponent<Loader>();
@@ -117,9 +119,9 @@ internal static class Model
     }
 
     /// <summary>Changes the aircraft's prefab as soon as everything has been read. Safe to do again.</summary>
-    internal static void Change(GameObject aircraft)
+    internal static void Change(GameObject aircraft, GameObject railgun)
     {
-        if (!Worn && parts != null) wanted = aircraft;
+        if (!Worn && parts != null) (wanted, wantedRailgun) = (aircraft, railgun);
     }
 
     private static void TryChange()
@@ -127,14 +129,14 @@ internal static class Model
         if (wanted == null || !parts.IsCompleted || pictures.Values.Any(picture => picture.Texture == null)) return;
         GameObject aircraft = wanted;
         wanted = null;
-        Dress(aircraft, parts.GetAwaiter().GetResult());
+        Dress(aircraft, wantedRailgun, parts.GetAwaiter().GetResult());
         Worn = true;
         parts = null;
         Plugin.Log?.LogInfo("The Mk.1 wears its new model and paint");
     }
 
     /// <summary>All parts or none: new and old ones next to each other would leave holes.</summary>
-    private static void Dress(GameObject aircraft, List<Part> all)
+    private static void Dress(GameObject aircraft, GameObject railgun, List<Part> all)
     {
         Dictionary<string, MeshFilter> found = Find(aircraft, all);
         Material[] hull = found[Hull].GetComponent<MeshRenderer>().sharedMaterials;
@@ -173,6 +175,34 @@ internal static class Model
         // The covers that closed over the author's skids.
         foreach (MeshRenderer renderer in legs.GetComponentsInChildren<MeshRenderer>(true))
             if (renderer.name.StartsWith(Covers)) renderer.enabled = false;
+        MovePylons(aircraft);
+        PaintRailgun(railgun, author);
+    }
+
+    /// <summary>
+    /// The outer stores hung in the air beside the engines, 70 cm below the wing. Now they hang from the wing itself, clear of the doors
+    /// of the wheels. The place was measured on the new shape.
+    /// </summary>
+    internal static readonly Vector3 Pylon = new(3f, 0.02f, -2.3f);
+
+    private static void MovePylons(GameObject aircraft)
+    {
+        int moved = 0;
+        foreach (Transform place in aircraft.GetComponentsInChildren<Transform>(true))
+        {
+            if (place.name != "STDM_Mount_L" && place.name != "STDM_Mount_R") continue;
+            place.localPosition = new Vector3(place.name.EndsWith("L") ? -Pylon.x : Pylon.x, Pylon.y, Pylon.z);
+            moved++;
+        }
+        if (moved != 2) Plugin.Log?.LogWarning($"{moved} of the Mk.1's 2 outer pylons found");
+    }
+
+    /// <summary>The author's railgun is almost black and as smooth as a mirror. It gets the grey of the hull, bare metal and a thin line of colour.</summary>
+    private static void PaintRailgun(GameObject railgun, Material author)
+    {
+        MeshFilter gun = railgun == null ? null : railgun.GetComponentsInChildren<MeshFilter>(true).FirstOrDefault(filter => filter.sharedMesh != null && filter.sharedMesh.name == RailMesh);
+        if (gun == null) Plugin.Log?.LogWarning("The Mk.1's railgun is not the author's, so it keeps its look");
+        else gun.GetComponent<MeshRenderer>().sharedMaterial = Painted(author, "railgun", "rail_colour", "rail_gloss", pictures["rail_relief"].Texture, pictures["rail_shade"].Texture);
     }
 
     /// <summary>The mod's object for each part. Throws when it isn't the mod that the model was made for.</summary>

@@ -15,14 +15,13 @@ for other in ('../../courier-fixes/model', '../../shared/model', '../../black-wi
     sys.path.append(os.path.join(HERE, other))
 import pack  # noqa: E402
 from meshes import picture, shape, simpler, text, tidy  # noqa: E402
-from smooth import cut, merge  # noqa: E402
+from smooth import both, cut, merge  # noqa: E402
 
 WORK = os.environ.get('ROSOMAKHA_WORK', '.')
 SHIFT = np.array([0, 0, -2.1])
 SHEETS = ('skin', 'metal', 'light', 'glass')
 SIDES = (('L', -1), ('R', 1))
 WIDE = 99.
-DECK = .33
 
 # Where the hull is cut, from the back to the front, and the part that carries each piece.
 HULL = ((-1.25, 'engine'), (3.45, '$'), (6.45, 'liftFan'), (9.4, 'cockpit'), (WIDE, 'nose'))
@@ -33,7 +32,7 @@ SWEEP, MIDDLE = .443, -1.966
 # cockpit and crew, because the pilots and their view are the FS-20's, and the radar dish behind the closed nose.
 OWNERS = {
     'MarkNose1': ('cockpit', ''), 'MarkNose2': ('cockpit', ''), 'Sensor': ('nose', ''), 'Antenna1': ('nose', ''), 'Antenna2': ('nose', ''),
-    'Lining_{s}': ('$', ''), 'Fuselage_Center': ('$', ''), 'GunPod': ('$', ''), 'GunBarrels': ('$', ''), 'DorsalBay': ('$', ''),
+    'Lining_{s}': ('$', ''), 'Fuselage_Center': ('$', ''), 'GunPod': ('$', ''), 'GunBarrels': ('$', ''), 'DorsalBay': ('$', ''), 'Floor': ('$', ''),
     'Pylon_ST5': ('$', ''), 'Pylon_ST6': ('$', ''),
     'Canopy_Frame': ('cockpit', 'canopy'), 'Canopy': ('cockpit', 'canopy'), 'Fuselage_Cockpit': ('cockpit', ''), 'Cockpit_Ext': ('cockpit', ''),
     'LiftBay': ('liftFan', ''), 'LiftDoor_{s}': ('liftFan', 'liftdoor_{s}'), 'Nacelle_{s}': ('wingRoot_{s}', ''), 'Canard_{s}': ('wingRoot_{s}', 'canard_{s}'),
@@ -61,7 +60,7 @@ METAL, DARK, GLASS, LAMPS = 'KR37_GearMech', ('KR37_Deck', 'KR37_DeckPanels', 'K
 # The model has every door shut and the legs down.
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 FAN = (0, .996, .087)                                  # the four fans lean back a little
-MOVERS = [('canopy', 'cockpit', '', (0, 1.08, 6.66), X, 0), ('inside', 'cockpit', '', (0, DECK, 8.2), Z, 0),
+MOVERS = [('canopy', 'cockpit', '', (0, 1.08, 6.66), X, 0), 
           ('leg_F', 'intake', '', (0, -.92, 9.06), X, 90), ('foot_F', 'intake', '', (0, -1.97, 8.94), X, 0), ('wheel_F', 'intake', '', (0, -1.97, 8.94), X, 0)]
 MOVERS += [(f'fan_{i + 1}', 'liftFan', '', (.33 * x, .42, z), FAN, 0) for i, (z, x) in enumerate(((5.69, -1), (5.69, 1), (4.39, -1), (4.39, 1)))]
 MOVERS += [(f'vane_{i + 1}', 'liftFan', '', (0, -1.07, z), X, 18) for i, z in enumerate((5.87, 5.29, 4.71, 4.13))]
@@ -164,14 +163,10 @@ def gathered():
             pairs = list(zip((f'{kind}b_{name[-1]}', f'{kind}a_{name[-1]}'), halves(mesh, side)))
         else:
             part, holder = OWNERS[name]
-            pairs = [(part, mesh)]
+            pairs = [(part, both(mesh) if holder == 'canopy' else mesh)]          # it opens, so its inside shows too
         for owner, piece in pairs:
             if len(piece[3]):
                 sets[owner, holder, sheet].append(piece)
-    # From the inside, a dark deck closes the half of the cockpit that the FS-20's leaves open.
-    x, z = (.06, .84), (6.8, 9.6)
-    deck = np.array([(x[0], DECK, z[0]), (x[1], DECK, z[0]), (x[1], DECK, z[1]), (x[0], DECK, z[1])])
-    sets['cockpit', 'inside', 'metal'].append((deck, np.tile((0., 1., 0.), (4, 1)), np.tile(dark, (4, 1)), np.array([(0, 1, 2), (0, 2, 3)])))
     missing = set(OWNERS) - seen
     if missing:
         raise SystemExit(f'the model has no {sorted(missing)}')

@@ -45,7 +45,7 @@ UnityPy.
 `model/shape.py` measures the outline of each tube of the old model at every place along it and makes a smooth outline that still
 encloses the cabin. All parts on that tube move outwards by the difference, so they stay flush. `model/angler.py` (SH-52) and
 `model/skua.py` (MR-7) say which part belongs to which tube or wing, `model/airframe.py` does what both need. `model/atlas.py`
-unwraps the result, `model/angler_paint.py` and `model/skua_paint.py` paint it by position on the aircraft, and `model/aircraft.py`
+unwraps the result, `model/angler_paint.py` and `model/skua_paint.py` paint it by position on the aircraft in a scheme from `model/schemes.py` (the others are liveries of the Livery Pack), and `model/aircraft.py`
 writes it in Undertow's own file form with the mod's part names, pivots and materials. The plugin hands Undertow that file in place
 of its own.
 

@@ -11,13 +11,13 @@ namespace Bustard;
 
 /// <summary>
 /// Adds the UC-48 Bustard, a small transport with two propellers and a ramp. It copies the game's CI-22 Cricket in memory each time the
-/// game starts, for its controls, first-person cockpit, propeller and engine, gives the copy its own size and weight, and dresses it in
+/// game starts, for its controls, propeller and engine, gives the copy its own size and weight, and dresses it in
 /// the model from Boscali Summer. No file of the game or of another mod is changed.
 ///
 /// If a game update changes the CI-22, or a file of the model is missing, building fails with a line in the log and only this
 /// aircraft is missing.
 /// </summary>
-[BepInPlugin(Guid, "UC-48 Bustard", "1.0.1")]
+[BepInPlugin(Guid, "UC-48 Bustard", "1.1.2")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {

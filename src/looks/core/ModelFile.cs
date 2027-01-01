@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace Looks.Su25;
+namespace Looks;
 
 /// <summary>One shape: which part it belongs to, and whether it wears the skin or a paint of its own.</summary>
 internal sealed class Model
@@ -16,9 +16,15 @@ internal sealed class Model
 internal sealed class ModelFile
 {
     private readonly List<Model> made = new List<Model>();
+    private readonly string aircraft;
     private readonly Task<Queue<(Model model, Shape shape)>> reading;
 
-    internal ModelFile(string path) => reading = Task.Run(() => Read(Reader.Open(path)));
+    /// <param name="aircraft">For the meshes' names.</param>
+    internal ModelFile(string path, string aircraft)
+    {
+        this.aircraft = aircraft;
+        reading = Task.Run(() => Read(Reader.Open(path)));
+    }
 
     internal List<Model> All
     {
@@ -42,7 +48,7 @@ internal sealed class ModelFile
         Queue<(Model model, Shape shape)> left = reading.GetAwaiter().GetResult();
         if (left.Count == 0) return false;
         (Model model, Shape shape) = left.Dequeue();
-        model.Mesh = shape.Fill(new Mesh { name = "Looks Su-25 " + model.Name });
+        model.Mesh = shape.Fill(new Mesh { name = $"Looks {aircraft} {model.Name}" });
         model.Mesh.UploadMeshData(true);
         made.Add(model);
         return true;

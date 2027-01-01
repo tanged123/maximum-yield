@@ -11,7 +11,7 @@ namespace StarFrontCarriers
     /// Lets the Macmillan superplanes carry Star Front's ASM-9A Mjolnir, the only weapon that reaches a satellite,
     /// on the back or under the belly. Star Front's own file is not changed.
     /// </summary>
-    [BepInPlugin(Guid, "Star Front Carriers", "1.2.0")]
+    [BepInPlugin(Guid, "Star Front Carriers", "1.3.0")]
     [BepInDependency(StarFront, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {

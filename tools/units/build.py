@@ -135,6 +135,8 @@ def modpack_balance(records):
         dictionary("Short codes of aircraft that differ from the designation in the name. The hangar and the encyclopedia show the two side by side "
                    "and leave out what the name repeats, which fails for \"E9\" next to \"E-9 Blackout\".", "Codes", "string",
                    [(key, quote(value)) for key, value in having("code")]),
+        dictionary("The speed in km/h that an aircraft reaches, if that is more than the top speed its mod lists.", "Fastest", "float",
+                   [(key, number(value)) for key, value in having("fastest")]),
         keys("Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. "
              "Their tag becomes their name.", "BorrowedTags", flagged("borrowed_skins")),
         dictionary("Further names that player-made skins for an aircraft go by.", "SkinNames", "string[]",
@@ -150,7 +152,9 @@ def vanilla_markers(records):
             drawn.setdefault(record["symbol"], []).append(key)
     return source("VanillaMarkers", [
         dictionary("The units that get each map symbol, with a space between them.", "BySymbol", "string",
-                   [(symbol, quote(" ".join(keys))) for symbol, keys in drawn.items()])])
+                   [(symbol, quote(" ".join(users))) for symbol, users in drawn.items()]),
+        keys("Units whose mod left them another unit's map picture. Theirs is drawn from their model.", "MapFromModel",
+             [key for file in ("aircraft", "ships") for key, record in records[file].items() if "map_from_model" in record])])
 
 
 def airfield_limits(records):
@@ -159,7 +163,9 @@ def airfield_limits(records):
         keys("The game's own aircraft. Their places are the benchmark and stay as they are.", "Vanilla",
              [key for key, record in planes.items() if record["mod"] == "game"]),
         keys("Aircraft of an ordinary span that still don't fit a medium hangar. They fly from the large one, and "
-             "<see cref=\"LargeHangar\"/> adds them to it.", "LargeHangarOnly", [key for key, record in planes.items() if "large_hangar_only" in record]),
+             "<see cref=\"Guests\"/> adds them to it.", "LargeHangarOnly", [key for key, record in planes.items() if "large_hangar_only" in record]),
+        keys("Aircraft that fly from helipads although their pilots aren't helicopter pilots. <see cref=\"Guests\"/> adds them "
+             "there.", "HelipadOnly", [key for key, record in planes.items() if "helipad_only" in record]),
         keys("Aircraft that belong on ships although no tail hook can be selected for them.", "CarrierBased",
              [key for key, record in planes.items() if "hook_misleads" in record and record["from_ships"]]),
         keys("Aircraft whose mod gives them a tail hook, but whose real model never flew from a ship.", "LandBased",
@@ -169,7 +175,7 @@ def airfield_limits(records):
 def airfield_check(records):
     """What the check of Airfield Limits tries its rules on: the aircraft whose measures are in the records."""
     def frames(game):
-        return [f"new Plane({quote(key)}, {quote(record['name'])}, {number(record['span'])}, {number(record['takeoff'])}, "
+        return [f"new Plane({quote(key)}, {quote(record['name'])}, {number(record['span'])}, {number(record['takeoff'])}, {number(record.get('length', 0))}, "
                 + " | ".join(f"Hangars.{hangar}" for hangar in record["hangars"]) + ")"
                 for key, record in records["aircraft"].items() if "hangars" in record and (record["mod"] == "game") == game]
 
@@ -250,6 +256,12 @@ def equalizer(records):
              having(planes, "kind", "submarine") + having(ships, "class", "Submarine"), IGNORE_CASE)], home=" of tanged123/maximum-yield")
 
 
+def livery_pack(records):
+    return source("LiveryPack", [
+        keys("The game's own aircraft. The game paints them as it means to.", "VanillaAircraft",
+             [key for key, record in records["aircraft"].items() if record["mod"] == "game"])])
+
+
 def main():
     checking = "--check" in sys.argv
     records = units.load()
@@ -261,6 +273,7 @@ def main():
         SRC / "ace-tiers" / "UnitTables.cs": ace_tiers(records),
         SRC / "radio-director" / "UnitTables.cs": radio_director(records),
         SRC / "takeoff-music" / "UnitTables.cs": takeoff_music(records),
+        SRC / "livery-pack" / "UnitTables.cs": livery_pack(records),
     }
     if EQUALIZER.is_dir():
         outputs[EQUALIZER / "UnitTables.cs"] = equalizer(records)

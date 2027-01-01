@@ -71,6 +71,25 @@ namespace SmoothFrames
             return lost;
         }
 
+        /// <summary>A minute in which the sound stands still for a while at 30 s, and the game itself for a while at 40 s. Returns every standstill noticed.</summary>
+        private static double[] Stalls(double sound, double game, double fps)
+        {
+            var stall = new SoundStall();
+            var found = new System.Collections.Generic.List<double>();
+            bool froze = false;
+            for (double real = 0; real < 60; real += 1 / fps)
+            {
+                if (!froze && real >= 40)
+                {
+                    real += game;
+                    froze = true;
+                }
+                double lost = stall.Look(100 + real, Math.Floor((real - Math.Max(0, Math.Min(real - 30, sound))) / Buffer) * Buffer);
+                if (lost > 0) found.Add(lost);
+            }
+            return found.ToArray();
+        }
+
         private static int Main()
         {
             MethodInfo[] methods = new[] { "Outer", "Inner", "Returns", "Throws", "Catches", "Many", "Small" }.Select(n => AccessTools.Method(typeof(Work), n)).ToArray();
@@ -132,6 +151,9 @@ namespace SmoothFrames
             Expect(Lost(0, 6) == 0, "nor when there are too few frames to tell");
             double lost = Lost(3, 30);
             Expect(Math.Abs(lost - 3 * Buffer) < 0.01, $"three missing buffers: {lost * 1000:F0} ms, expected {3 * Buffer * 1000:F0}");
+            double[] stood = Stalls(0.6, 1.5, 120);
+            Expect(stood.Length == 1 && Math.Abs(stood[0] - 0.6) < 0.05, "a standstill of the sound is noticed once, a freeze of the game isn't: " + string.Join(", ", stood.Select(l => $"{l * 1000:F0} ms")));
+            Expect(Stalls(0, 0, 15).Length == 0 && Stalls(0, 2, 90).Length == 0, "no standstill where the sound goes on");
             Console.WriteLine(failures == 0 ? "All right." : $"{failures} wrong.");
             return failures == 0 ? 0 : 1;
         }

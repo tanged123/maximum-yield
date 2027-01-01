@@ -19,6 +19,7 @@ loadouts = ["Close support", "Bombing", "Air to air"]
 from_ships = true
 tail_hook = false
 span = 11.6
+length = 10.4
 takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -36,6 +37,7 @@ weapons_of = ["NATO"]
 loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship"]
 from_ships = true
 span = 12.1
+length = 13.2
 takeoff = 300
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -52,6 +54,7 @@ weapons_of = ["NATO"]
 loadouts = ["Close support", "Strike", "Air to air"]
 from_ships = true
 span = 9.8
+length = 13.4
 takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium", "Large"]
 
@@ -70,6 +73,7 @@ from_ships = true  # a light propeller aircraft, like the CI-22 that the game fl
 hook_misleads = true
 tail_hook = false
 span = 11.5
+length = 11.6
 takeoff = 300
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -88,6 +92,7 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Stealth", "Close support"]
 from_ships = false
 span = 6
+length = 9.0
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -125,6 +130,7 @@ ace_tier = 1
 from_ships = true
 tail_hook = true
 span = 8.4
+length = 13.5
 takeoff = 500
 hangars = ["Revetment", "Shelter", "Medium", "BunkerSmall", "BunkerMedium"]
 
@@ -143,6 +149,7 @@ from_ships = true  # a tiltrotor, made as an escort for helicopters
 hook_misleads = true
 tail_hook = false
 span = 15.1
+length = 14.2
 takeoff = 400
 hangars = ["Revetment"]
 takeoff_music = "VL-49 Tarantula"
@@ -200,7 +207,7 @@ nation = "US"  # the real AH-6 Little Bird, renamed
 nation_guessed = true
 tier = "Fodder"
 weapons_of = ["US", "NATO", "Israel"]
-loadouts = ["Close support: @Rocket | @Antitank", "Gunship", "Troops", "Air to air"]
+loadouts = ["Close support: @Rocket | @Antitank", "Gunship", "Air to air"]  # a squad and a little fuel are over its takeoff weight
 heavy = true
 from_ships = true
 tail_hook = false
@@ -298,6 +305,7 @@ from_ships = true
 name = "SAH-24 Wild Vepr"
 group = "Helicopters"
 mod = "wild-vepr"
+map_from_model = true
 ai = "common"
 ai_jobs = ["attack helicopter", "utility helicopter"]
 callsign = "Tusker"
@@ -320,14 +328,16 @@ nation = "Boscali"  # its base, the VT-7, flies for that side
 nation_guessed = true
 tier = "Workhorse"
 weapons_of = ["US", "NATO"]
-loadouts = ["Close support: @Antitank | @Rocket", "Stealth: @Antitank", "Air to air", "Bombing"]
+loadouts = ["Stealth: @Antitank", "Close support: @Antitank | @Rocket", "Air to air", "Bombing"]
 note = "A tiltrotor: it hovers like a helicopter and reaches 600 km/h with its rotors tilted forward. The gun under the nose turns by itself."
 from_ships = true
 lands_vertically = true
 span = 18.4  # from blade tip to blade tip
+length = 13.4
 takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium", "Large"]  # wherever the VT-7 is offered
-in_missions = false  # not installed yet
+helipad_only = true
+in_missions = false  # no player has flown it yet
 
 [SAH10A_Adder]
 name = "SAH-10A Adder"
@@ -350,7 +360,7 @@ from_ships = true
 tail_hook = false
 lands_vertically = true
 takeoff = 0
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [SolFaith_TankHelo1]
 name = "AH-90 Super Ibis"
@@ -371,7 +381,7 @@ from_ships = true
 tail_hook = false
 lands_vertically = true
 takeoff = 0
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [Behemoth_BigVepr]
 name = "CAH-621 Behemoth"
@@ -395,7 +405,7 @@ from_ships = true
 tail_hook = false
 lands_vertically = true
 takeoff = 0
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [ka50_blackshark]
 name = "Ka-50 Black Shark"
@@ -427,6 +437,7 @@ why = "It was as visible as a bomber and needed no rank. Only players fly it: it
 name = "SH-52 Angler"
 group = "Helicopters"
 mod = "undertow"
+map_from_model = true
 ai = "rare"
 ai_jobs = ["utility helicopter", "submarine hunter"]
 callsign = "Kingfisher"
@@ -473,6 +484,7 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Close support", "Strike: @Guided | @Glide", "Bombing", "Anti-ship"]
 from_ships = false
 span = 19
+length = 18.0
 takeoff = 500
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -492,6 +504,7 @@ rank = { ours = 2, author = 1 }
 why = "It does the same job as the game's Brawler, which needs rank 2."
 from_ships = false
 span = 17.5
+length = 16.3
 takeoff = 450
 hangars = ["Revetment", "Medium"]
 
@@ -530,9 +543,10 @@ loadouts = ["Strike", "Close support", "Bombing", "Anti-ship"]
 note = "A cheap strike jet with a crew of two. It is much faster than the other attack jets of its rank, but it has thin armour, four pylons and no radar."
 from_ships = false
 span = 8.9
+length = 15.5
 takeoff = 280
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the T/A-30 is offered
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [SuperBuccaneerS1A_Local]
 name = "SB-3 Super Buccaneer"
@@ -549,6 +563,7 @@ loadouts = ["Anti-ship", "Strike", "Bombing", "SEAD"]
 from_ships = true
 tail_hook = true
 span = 13.4
+length = 19.33
 takeoff = 1090
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -566,12 +581,13 @@ tier = "Fodder"
 weapons_of = ["China"]
 loadouts = ["Multirole", "Air to air", "Anti-ship", "SEAD"]
 radar_size = { ours = 0.1, author = 1.5 }
-carries = ["PL-5EII", "PL-10", "PL-12A", "LS-6 250", "LS-6 500", "GB250", "GB500", "LD-10", "CM-102"]
+carries = ["PL-5EII", "PL-10", "PL-12A", "PL-15E", "LS-6 250", "LS-6 500", "GB250", "GB500", "LD-10", "CM-102"]
 why = "It was about 19 times as visible as the Revoker. The F-16M is 0.1."
 ace_tier = 1
 from_ships = false
 tail_hook = false
 span = 9.4
+length = 14.9
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
 takeoff_music = "FS-20 Vortex"  # instead of the same pop song
@@ -696,6 +712,7 @@ loadouts = ["Stealth", "Multirole", "Air to air", "Strike", "SEAD"]
 ace_tier = 1
 from_ships = false
 span = 11
+length = 15.8
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -715,6 +732,7 @@ from_ships = false  # its mod gives it a tail hook, but the real one never flew 
 hook_misleads = true
 tail_hook = true
 span = 10.6
+length = 16.2
 takeoff = 350
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -797,6 +815,7 @@ ace_tier = 2
 from_ships = false
 tail_hook = false
 span = 13.1
+length = 19.41
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 takeoff_music = "KR-67 Ifrit"  # instead of pop song with vocals
@@ -818,6 +837,7 @@ ace_tier = 1
 from_ships = false
 tail_hook = false
 span = 12.8
+length = 16.8
 takeoff = 600
 hangars = ["Shelter", "Medium"]
 
@@ -837,7 +857,7 @@ loadouts = [
     "Anti-ship",
 ]
 price = { ours = 75, author = 95 }
-carries = ["MICA-EM", "AASM 250 HAMMER", "AS-30L", "GBU-12 Paveway II", "GBU-24 Paveway III", "Stratus RS"]
+carries = ["MICA-EM", "IRIS-T", "AASM 250 HAMMER", "AS-30L", "GBU-12 Paveway II", "GBU-24 Paveway III", "Stratus RS"]
 carries_added = ["MBDA METEOR", "AM39E Exocet", "StormX Shadow"]
 why = "It cost more than the stealthy Vortex. Now it sits between the F-16XL and the Su-33M."
 ace_tier = 1
@@ -943,6 +963,7 @@ ace_tier = 2
 from_ships = false
 tail_hook = false
 span = 14.1
+length = 20.57
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -961,6 +982,7 @@ loadouts = ["Stealth", "Air to air", "Strike", "Anti-ship"]
 ace_tier = 2
 from_ships = true
 span = 9.3
+length = 14.1
 takeoff = 100
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -1039,6 +1061,7 @@ never_carries = ["FQ-102 Hydra (A2A)", "FQ-102 Hydra (A2G)"]
 ace_tier = 2
 from_ships = false
 span = 14.6
+length = 24.3
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 
@@ -1080,6 +1103,7 @@ why = "Ifrit-class stealth and 18 g for less than a Revoker."
 from_ships = true
 tail_hook = true
 span = 9.3
+length = 14.1
 takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium"]
 takeoff_music = "FS-20 Vortex"
@@ -1143,6 +1167,7 @@ ace_tier = 2
 from_ships = true
 tail_hook = true
 span = 14.3
+length = 19.0
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -1163,9 +1188,10 @@ ace_tier = 1
 from_ships = true
 lands_vertically = true
 span = 19.0
+length = 26.7
 takeoff = 180
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the KR-67 is offered
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [JP_KR67_B]
 name = "KR-67B Ifrit"
@@ -1186,8 +1212,9 @@ takeoff = 1200
 [JP_KRB67_A]
 name = "KRB-67A Ifrit"
 rename = true
-group = "Fighters"
+group = "Bombers"
 mod = "japensou-ifrit"
+map_from_model = true
 ai = "common"
 ai_jobs = ["fighter", "attack"]
 callsign = "Hornet"
@@ -1205,6 +1232,7 @@ name = "KR-67-X2 Ifrit"
 rename = true
 group = "Fighters"
 mod = "japensou-ifrit"
+map_from_model = true
 ai = "rare"
 ai_jobs = ["fighter"]
 callsign = "Hornet"
@@ -1246,11 +1274,13 @@ nation = "US"
 tier = "Elite"
 weapons_of = ["US", "NATO"]
 loadouts = ["Stealth", "Long range", "Strike", "SEAD"]
+prefers_real_weapons = true
 why = "The other American stealth fighter, so it has the F-22E's rank and price. It is faster and harder to see, but turns less and carries weapons only inside."
 ace_tier = 2
 from_ships = false
 tail_hook = false
 span = 13.3
+length = 20.5
 takeoff = 600
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -1308,6 +1338,7 @@ ace_tier = 2
 from_ships = false
 tail_hook = false
 span = 13.3
+length = 21.7
 takeoff = 1200
 hangars = ["Revetment", "Medium"]
 
@@ -1352,6 +1383,7 @@ ace_tier = 2
 from_ships = true
 tail_hook = true
 span = 17.6
+length = 18.4
 takeoff = 500
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
@@ -1380,6 +1412,7 @@ takeoff = 100
 name = "Su-34 Fullback"
 group = "Attack and trainers"
 mod = "su34"
+map_from_model = true
 ai = "common"
 ai_jobs = ["fighter", "attack"]
 callsign = "Boxer"
@@ -1455,6 +1488,7 @@ loadouts = ["Bombing", "Cruise missiles", "Anti-ship", "Strike"]
 heavy = true
 from_ships = false
 span = 36.5
+length = 27.4
 takeoff = 1200
 hangars = ["Medium", "Large", "BunkerMedium"]
 
@@ -1476,6 +1510,7 @@ rank = { ours = 5, author = 6 }
 why = "The game's own rank 6 bomber. It is stealthier and faster than the Darkreach but carries fewer bombs, so it sits beside it at rank 5 and costs more."
 from_ships = false
 span = 31.6
+length = 24.9
 takeoff = 1200
 hangars = ["Medium", "Large", "BunkerMedium"]
 
@@ -1556,6 +1591,7 @@ ace_tier = 0  # only the named squadron Black Meridian flies it, with its own we
 from_ships = true
 tail_hook = true
 span = 19.2
+length = 18.9
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
 
@@ -1585,6 +1621,7 @@ no_own_music = true
 name = "SB-150 Praetor"
 group = "Superheavies"
 mod = "praetor"
+map_from_model = true
 ai = "ace"
 ai_jobs = ["bomber"]
 callsign = "Olympus"
@@ -1662,6 +1699,7 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Jamming", "SEAD", "AWACS", "Air to air", "Strike"]
 from_ships = true
 span = 18.1
+length = 19.2
 takeoff = 150
 hangars = ["Medium", "Large", "BunkerMedium"]
 
@@ -1684,6 +1722,7 @@ ace_tier = 0  # a jammer, which only escorts in the named squadron Leviathan
 from_ships = true
 tail_hook = true
 span = 14.1
+length = 19.54
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 
@@ -1745,9 +1784,10 @@ loadouts = ["Supplies", "Vehicles"]
 note = "A small transport for short fields: 6.5 t through its ramp, a gun at each side door and four light pylons. It is slow and hardly armoured."
 from_ships = false
 span = 17.1
+length = 14.4
 takeoff = 310
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the CI-22 is offered
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [JP_KC75]
 name = "KC-75 Mercator"
@@ -1782,6 +1822,7 @@ heavy = true
 note = "Its cargo hold takes up to 8 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
 from_ships = false
 span = 75
+length = 51.3
 takeoff = 900
 hangars = ["Large"]
 
@@ -1827,6 +1868,7 @@ from_ships = false
 name = "C-31F Heavy Transport"
 group = "Superheavies"
 mod = "macmillan"
+map_from_model = true
 ai = "ace"
 ai_jobs = ["transport"]
 callsign = "Samson"
@@ -1869,7 +1911,7 @@ from_ships = false
 
 [JP_B75]
 name = "B-75 Mercator"
-group = "Superheavies"
+group = "Bombers"
 mod = "japensou-mercator"
 ai = "rare"
 ai_jobs = ["bomber"]
@@ -1889,11 +1931,11 @@ from_ships = false
 span = 75
 takeoff = 900
 hangars = ["Large"]
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [jp_bg280_bomber]
 name = "BG-280 Bastion"
-group = "Superheavies"
+group = "Bombers"
 mod = "japensou-courier"
 ai = "rare"
 ai_jobs = ["bomber"]
@@ -2174,21 +2216,23 @@ nation_guessed = true
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
 loadouts = ["Air to air", "Strike", "Long range", "Anti-ship"]
+fastest = 3000  # with its scramjets
 own_weapons.Short = "AIM-Y Archangel/Micromissile"
 own_weapons.Medium = "AIM-X Stratos/AIM-Y Archangel/Micromissile"
 own_weapons.Long = "AIM-X Stratos"
 own_weapons.Glide = "AGM-X Maul/AGM-X Maul-250"
 own_weapons.Guided = "AGM-X Maul-250/AGM-X Maul"
 own_weapons.Antiship = "AShM-X Sea Wraith"
-note = "High up, fast and at full throttle its scramjets light: 3,600 km/h for about 20 seconds, then 90 seconds to cool. Its weapons stay locked until it has slowed down, and infrared missiles see it from much further away."
+note = "High up, fast and at full throttle its scramjets light and take it to 3,000 km/h for as long as the fuel lasts. Infrared missiles then see it from much further away."
 ace_tier = 3
 from_ships = true
 tail_hook = true
 no_nuclear = true  # it is meant to be average in weapons
 span = 22.1  # the wings fold on the ground, and hit things only as far out as the Huntsman's
+length = 18.9
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 [BS_Nightjar]
 name = "XF-72 Nightjar"
@@ -2201,14 +2245,16 @@ nation = "Boscali"  # Boscali Summer gives it to that side
 nation_guessed = true
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
-loadouts = ["Long range", "Air to air", "Strike"]
-note = "Its speed comes with height: 1,600 km/h at sea level, 5,000 km/h at 20 km, for as long as the fuel lasts. Its weapons stay locked above 2,900 km/h, and the hotter its skin gets, the further away infrared missiles see it."
+loadouts = ["Long range", "Strike: PAB-250LR", "Bombing: PAB-3000LR/PGM-400LR", "Anti-satellite", "Air to air"]
+own_weapons.Long = "AAM-45 Sabre"
+note = "At home above 15 km: full throttle above 11 km and 1,800 km/h lights its scramjets, which burn for as long as there is fuel and hold more than 5,000 km/h up to 31 km. It cruises at Mach 4 at 30 km with half throttle. It carries Sabres, bombs, or one Mjolnir against satellites on its back. It has no gun, turns wide and is weak below 9 km. The hotter its skin gets, the further away infrared missiles see it."
 ace_tier = 3
 from_ships = false
 span = 11.8
+length = 20.8
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the KR-67 is offered
-in_missions = false  # not installed yet
+in_missions = false  # no player has flown it yet
 
 # ---- One weapon for each station, apart from the nuclear bomb. The names are from Mk.1 Fixes.
 
@@ -2222,8 +2268,10 @@ ai = "never"  # the AI can't handle a plane that hovers, and drives while its sk
 nation = "Pacific Federation"  # Project Wingman: Crimson 1 of the Federation's Peacekeepers flies it
 tier = "Ace"
 weapons_of = ["US", "NATO", "France", "Europe"]
-loadouts = ["Multirole: Cordium Railgun | BML-U Burst Missile Launcher | RAM-45D"]
+loadouts = ["Multirole: Cordium Railgun | BML-U Burst Missile Launcher | AAM-45 Sabre"]
+own_weapons.Long = "AAM-45 Sabre"
 rank = { ours = 7, author = 4 }
+fastest = 2900  # its mod still lists the KR-67's 1,500
 in_guide = false  # its author asks not to spread it in public
 ace_tier = 0
 from_ships = false

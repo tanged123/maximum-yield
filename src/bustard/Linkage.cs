@@ -12,7 +12,7 @@ public sealed class Linkage : MonoBehaviour
 {
     /// <summary>The order of the surfaces of one side.</summary>
     private const int FlapFore = 0, FlapAft = 1, OuterFore = 2, OuterAft = 3, Spoiler = 4, RudderFore = 5, RudderAft = 6, OfSide = 7;
-    /// <summary>The blowers stand up once the flaps are this far out, and turn this fast (degrees a second).</summary>
+    /// <summary>The blowers stand up once the flaps are this far out, and turn this fast with full throttle (degrees a second).</summary>
     private const float BlowersFrom = .15f, BlowerSpeed = 2900f;
     /// <summary>How far a side door slides back for a gun (m).</summary>
     private const float DoorSlides = 1.05f, DoorStandsOff = .09f;
@@ -33,7 +33,7 @@ public sealed class Linkage : MonoBehaviour
     private readonly Quaternion[] aileronRest = new Quaternion[2], flapRest = new Quaternion[2], rudderRest = new Quaternion[2];
     private Quaternion elevatorRest;
     private bool? blowing;
-    private float turned;
+    private float turned, blowerSpeed;
 
     internal void SetTheirs(Aircraft on, Detail level, Transform[] aileronHinges, Transform[] flapHinges, Transform[] rudderHinges, Transform elevatorHinge, float[] sense)
     {
@@ -126,7 +126,7 @@ public sealed class Linkage : MonoBehaviour
         doors[side].localPosition = guns[side].childCount > 0 ? new Vector3(side == 0 ? -DoorStandsOff : DoorStandsOff, 0f, -DoorSlides) : Vector3.zero;
     }
 
-    /// <summary>Folded, the blowers' blades lie along the wing. For slow flight they stand out and turn, those of one wing against each other.</summary>
+    /// <summary>Folded, the blowers' blades lie along the wing. For slow flight they stand out and turn with the throttle, those of one wing against each other.</summary>
     private void Blow(bool on)
     {
         if (blowing != on)
@@ -137,8 +137,13 @@ public sealed class Linkage : MonoBehaviour
             foreach (Renderer blade in folded)
                 if (blade != null) blade.forceRenderingOff = on;
         }
-        if (!on) return;
-        turned = Mathf.Repeat(turned + BlowerSpeed * Time.deltaTime, 360f);
+        if (!on)
+        {
+            blowerSpeed = 0f;
+            return;
+        }
+        blowerSpeed = SurfaceRules.Blowers(blowerSpeed, aircraft.Ignition, aircraft.GetInputs().throttle, aircraft.speed, Time.deltaTime);
+        turned = Mathf.Repeat(turned + blowerSpeed * BlowerSpeed * Time.deltaTime, 360f);
         // The hub and the blades of each blower follow each other in the list.
         for (int i = 0; i < blowers.Length; i++)
             if (blowers[i] != null) blowers[i].localRotation = Quaternion.AngleAxis((i / 2 & 1) == 0 ? turned : -turned, Vector3.forward);

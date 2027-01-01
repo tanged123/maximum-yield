@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using MaximumYield.Shared.Deck;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -31,8 +32,13 @@ internal sealed class Airframe
     /// <summary>How large the wheels are: the nose wheel and the two main wheels.</summary>
     private static readonly float[] Radii = { 0.25f, 0.35f, 0.35f };
 
-    /// <summary>The YF-23's cockpit sits a little lower and further back than the KR-67's.</summary>
-    private static readonly Vector3 CockpitShift = new Vector3(0f, -0.12f, -0.08f);
+    /// <summary>The author made no throttle, so the KR-67's stands on the left console, this far from its place there.</summary>
+    private static readonly Vector3 ThrottleShift = new Vector3(-0.045f, -0.245f, 0.04f);
+
+    private static readonly Vector3 WarningsAt = new Vector3(0f, 0.943f, 6.885f), WarningsSize = new Vector3(0.24f, 0.6f, 1f);
+
+    /// <summary>How far the KR-67's front gear door, which carries the landing light, turns when it opens, in degrees.</summary>
+    private const float LampDoorOpen = -86.57f;
 
     private readonly Aircraft aircraft;
     private readonly Transform root;
@@ -52,7 +58,7 @@ internal sealed class Airframe
     {
         int layer = Part("fuselage_F").GetComponentInChildren<MeshRenderer>(true).gameObject.layer;
         Renderer[] kept = Strip();
-        MoveCockpit();
+        Renderer[] inside = MoveCockpit();
         TurnHinges();
         MoveGear();
         foreach ((Model.Piece piece, Mesh[] meshes) in kit.Pieces) shown.Add((piece, meshes, Show(piece, meshes[0], Holder(piece), layer)));
@@ -62,7 +68,7 @@ internal sealed class Airframe
             if (Damage(part) != null) Damage(part).renderers = skins.Where(skin => skin.GetComponentInParent<AeroPart>(true) == part).ToList();
         root.gameObject.AddComponent<Livery>().Set(skins);
         Outside(aircraft) = Of(piece => piece.Holder is "inside" or "windscreen" or "canopy");
-        foreach (Canopy canopy in aircraft.GetComponentsInChildren<Canopy>(true)) Glass(canopy) = Glass(canopy).Concat(Of(piece => piece.Sheet == "canopy")).ToArray();
+        foreach (Canopy canopy in aircraft.GetComponentsInChildren<Canopy>(true)) Glass(canopy) = Glass(canopy).Concat(Of(piece => piece.Sheet == "canopy")).Concat(inside.Where(renderer => renderer.sharedMaterial.name.StartsWith("Multirole1_glass_int", StringComparison.Ordinal))).ToArray();
         root.gameObject.AddComponent<GearView>().Set(aircraft, Legs.Select(name => Find(root, name).GetComponent<LandingGear>()).ToArray(),
             shown.Where(piece => piece.Piece.Holder.StartsWith("gear:", StringComparison.Ordinal)).Select(piece => (piece.Piece.Holder.Substring(5), LegOf(piece.Piece), piece.Renderer.transform)).ToArray());
         root.gameObject.AddComponent<Detail>().Set(shown.Select(piece => piece.Renderer.GetComponent<MeshFilter>()).ToArray(), shown.SelectMany(piece => piece.Meshes).ToArray());
@@ -115,10 +121,16 @@ internal sealed class Airframe
         return kept.Where(renderer => renderer != null && !GroundEquipment(aircraft).Any(thing => renderer.transform.IsChildOf(thing.transform))).ToArray();
     }
 
-    private void MoveCockpit()
+    /// <summary>Seats the pilot in the YF-23's own cockpit, and returns what they see of it.</summary>
+    private Renderer[] MoveCockpit()
     {
         Transform cockpit = Part("cockpit").transform, frame = Find(cockpit, "canopyFrame_R"), hinge = Find(cockpit, "canopyHinge");
-        foreach (string name in new[] { "pilot", "canopyFrame_F", "cockpit_int", "tacScreen", "canopyHinge" }) Child(cockpit, name).position += root.TransformVector(CockpitShift);
+        DeckFitter.Seat(aircraft, kit.Cockpit, new[] { "pilot", "canopyFrame_F", "cockpit_int", "tacScreen", "canopyHinge" }.Select(name => Child(cockpit, name)));
+        Transform throttle = Find(cockpit, "throttle");
+        throttle.position = root.TransformPoint(root.InverseTransformPoint(throttle.position) + ThrottleShift);
+        Renderer[] inside = DeckFitter.Fit(aircraft, cockpit, kit.Cockpit, throttle.GetComponent<Renderer>());
+        // On top of the radio panel.
+        DeckFitter.MoveWarnings(root, cockpit, Find(cockpit, "warningLights"), Find(cockpit, "warningLights_terrain"), WarningsAt, WarningsSize);
         // The canopy opens about its back edge. The KR-67's slides instead, about a point far below.
         Vector3 place = frame.position;
         hinge.position = root.TransformPoint(0f, 0.80f, 4.95f);
@@ -130,6 +142,7 @@ internal sealed class Airframe
             Field(first.GetType(), "hingeAngle").SetValue(first, -32f);
             hinges.SetValue(first, 0);
         }
+        return inside;
     }
 
     private static Transform Child(Transform parent, string name)
@@ -295,6 +308,12 @@ internal sealed class Airframe
         Transform lamp = Find(root, "gearLight_F");
         lamp.SetParent(Find(root, "gear_F_sprung"), true);
         lamp.position += root.TransformVector(new Vector3(0.1f, -0.75f, 0.42f));
+        // The KR-67's lamp hangs on a door and looks down until that door opens. On the leg it would shine onto the leg, so it is turned
+        // as the open door turns it, about the light itself, which stays where it is.
+        Transform beam = Find(lamp, "gearLight_F_effects");
+        Vector3 at = beam.position;
+        lamp.localRotation = Quaternion.Euler(LampDoorOpen, 0f, 0f);
+        lamp.position += at - beam.position;
 
         FieldInfo list = Field(typeof(NavLights), "navLights");
         Type kind = list.FieldType.GetElementType();

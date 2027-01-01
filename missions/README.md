@@ -89,7 +89,7 @@ plays every mission with all packs in.
 ## Adding a new aircraft mod
 
 The missions know every aircraft that has a [record](../units/README.md). While its mod isn't installed yet, the record needs
-`in_missions = false`. After adding one, run every `build.py`. Until that is done, the new aircraft can show up in every mission, because the Equalizer mod gives out
+`in_missions = false`, which keeps it out of every mission but the test range: that one stocks everything with a record. After adding one, run every `build.py`. Until that is done, the new aircraft can show up in every mission, because the Equalizer mod gives out
 modded aircraft by itself and a mission can only ban the keys it knows. To offer it in a mission, add it to that
 mission's `FREE` or `LATER` list. Check that one of the player's airbases has a hangar the aircraft's mod uses: the B-1B,
 for example, needs a medium hangar, and the mountain bases in Iron Curtain have none.

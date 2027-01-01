@@ -12,7 +12,7 @@ namespace GroundTraffic;
 /// </summary>
 internal sealed class Tower
 {
-    private const float Interval = 0.2f, AirborneHeight = 1.5f;
+    private const float Interval = 0.2f, AirborneHeight = 1.5f, VehicleSearchInterval = 1f, VehicleRange = 150f;
 
     /// <summary>A wreck is taken away after 30 seconds. One that isn't doesn't hold up the airfield for good.</summary>
     private const float IgnoreWreckAfter = 60f;
@@ -37,7 +37,9 @@ internal sealed class Tower
     private readonly Controller controller;
     private readonly List<Aircraft> present = new List<Aircraft>();
     private readonly List<Aircraft> scratch = new List<Aircraft>();
-    private float lastStep = float.NegativeInfinity;
+    private readonly List<GroundVehicle> vehicles = new List<GroundVehicle>();
+    private readonly List<Unit> near = new List<Unit>();
+    private float lastStep = float.NegativeInfinity, lastVehicleSearch = float.NegativeInfinity;
 
     private Tower(Airbase airbase)
     {
@@ -80,6 +82,7 @@ internal sealed class Tower
         float seconds = Mathf.Clamp(now - lastStep, 0f, 1f);
         lastStep = now;
         Look(seconds);
+        LookForVehicles(now);
         controller.Step(seconds);
         for (int i = 0; i < present.Count; i++) PassOn(present[i], controller.Movers[i]);
     }
@@ -97,6 +100,35 @@ internal sealed class Tower
             foreach (Aircraft lander in airbase.runways[i].GetLandingList()) Add(lander, i, seconds);
         }
         foreach (Aircraft aircraft in airbase.ControlledAircraft) Add(aircraft, -1, seconds);
+    }
+
+    /// <summary>Tells the controller where the ground vehicles near taxiing aircraft are. The search itself is done once a second.</summary>
+    private void LookForVehicles(float now)
+    {
+        if (now < lastVehicleSearch || now - lastVehicleSearch >= VehicleSearchInterval)
+        {
+            lastVehicleSearch = now;
+            vehicles.Clear();
+            for (int i = 0; i < present.Count; i++)
+            {
+                if (!controller.Movers[i].IsTaxiing) continue;
+                BattlefieldGrid.GetUnitsInRangeNonAlloc(present[i].GlobalPosition(), VehicleRange, near);
+                foreach (Unit unit in near)
+                {
+                    if (!(unit is GroundVehicle vehicle) || !FastMath.InRange(vehicle.transform.position, present[i].transform.position, VehicleRange)) continue;
+                    if (!vehicles.Contains(vehicle)) vehicles.Add(vehicle);
+                    VehiclePass.Look(present[i], vehicle);
+                }
+            }
+        }
+        controller.Vehicles.Clear();
+        foreach (GroundVehicle vehicle in vehicles)
+        {
+            // One on a helicopter's sling is a unit as well.
+            if (vehicle == null || vehicle.disabled || vehicle.radarAlt > AirborneHeight * 2f) continue;
+            Vector3 forward = vehicle.transform.forward;
+            controller.Vehicles.Add(new Vehicle(ToPoint(vehicle.GlobalPosition()), new Point(forward.x, forward.z).Unit, vehicle.speed, vehicle.definition.length, vehicle.definition.width));
+        }
     }
 
     private void Add(Aircraft aircraft, int landingOn, float seconds)
@@ -131,6 +163,7 @@ internal sealed class Tower
                 if (aircraft.pilots[0].flightInfo.HasTakenOff) mover.Phase = Phase.Inbound;
                 else if (TaxiRunway(taxi) is Airbase.Runway.RunwayUsage goal && Use(mover, goal)) mover.Phase = Phase.Outbound;
                 else return;
+                RenewRoute(aircraft, taxi, airbase);
                 TaxiRoute.Read(Pathfinder(taxi), mover);
                 return;
             }
@@ -145,6 +178,13 @@ internal sealed class Tower
         mover.Phase = Phase.Landing;
         mover.Runway = strips[landingOn];
         mover.Reverse = Point.Dot(mover.Heading, mover.Runway.End - mover.Runway.Start) < 0f;
+    }
+
+    /// <summary>Gives a taxiing aircraft a new way if the taxiways it was following were rebuilt.</summary>
+    internal static void RenewRoute(Aircraft aircraft, AIPilotTaxiState taxi, Airbase airbase)
+    {
+        if (TaxiRoute.Renew(Pathfinder(taxi), airbase.GetTaxiNetwork()))
+            Plugin.Log.LogInfo($"{airbase.name}: the taxiways changed, {aircraft.unitName} has a new way");
     }
 
     private bool Use(Mover mover, Airbase.Runway.RunwayUsage usage)

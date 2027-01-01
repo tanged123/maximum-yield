@@ -76,9 +76,8 @@ internal static class MapAirfields
         airbase.runwayLights = RunwayLights(root.transform, strip, donor);
         airbase.center = Point(root.transform, "Centre", Vector3.zero);
         airbase.aircraftSelectionTransform = Point(root.transform, "Selection", Vector3.zero);
-        Transform camera = Point(root.transform, "Field camera", new Vector3(-120f, 85f, -160f));
-        camera.localRotation = Quaternion.LookRotation(-camera.localPosition);
-        airbase.fixedCameraTransform = camera;
+        if (CentreBuilt(map, index)) airbase.aircraftSelectionTransform.position = ReadPoint(strip.pads, 0);
+        airbase.fixedCameraTransform = null; // so the hangar view circles the aircraft close by, as at the game's own airbases
         airbase.runways = Array.Empty<Airbase.Runway>();
         if (!strip.Based) BuildRunway(airbase, saved, strip);
         var protectedNodes = new List<Vector3>();
@@ -131,6 +130,14 @@ internal static class MapAirfields
         }
         MapCatalog.Log?.LogInfo($"{saved.DisplayName}: {strip.length:F0} × {strip.width:F0} m runway, " +
             $"{airbase.taxiNetwork.roads.Count} taxi legs, {airbase.runways[0].exitPoints.Length} exits, {pens} aircraft buildings.");
+    }
+
+    /// <summary>Whether a base has an aircraft building right in its middle, as in the tower's core: an aircraft on show would stand inside it.</summary>
+    private static bool CentreBuilt(MapManifest map, int index)
+    {
+        MapManifest.Strip strip = map.strips[index];
+        return strip.Based && Facilities(map, index).Any(facility =>
+            !facility.structure.scenery && new Vector2(facility.structure.x - strip.x, facility.structure.z - strip.z).sqrMagnitude < 20f * 20f);
     }
 
     private static void BuildPads(Airbase airbase, SavedAirbase saved, MapManifest.Strip strip)

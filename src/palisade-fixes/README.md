@@ -23,7 +23,7 @@ an enemy.
 | 2 jamming pods | The wing roots | At the two nearest aircraft or radars within 45 km |
 | Radar, 2 ECM pods, flares | | The mod's own |
 
-A launcher gets a round back every 20 (strike: 40) seconds.
+An air defence launcher gets a round back every minute, a strike launcher every two minutes, so a long attack wears the ship down.
 
 ## How it is beaten
 

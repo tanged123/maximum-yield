@@ -45,15 +45,15 @@ public sealed class Captain : MonoBehaviour
 
     private readonly Launcher[] strike =
     {
-        new Launcher { Name = "Port strike launcher", Part = "PLENUM.P", At = new Vector3(-42f, 10f, 20f), Full = 8, Interval = 1.5f, Reload = 40f },
-        new Launcher { Name = "Starboard strike launcher", Part = "PLENUM.S", At = new Vector3(42f, 10f, 20f), Full = 8, Interval = 1.5f, Reload = 40f }
+        new Launcher { Name = "Port strike launcher", Part = "PLENUM.P", At = new Vector3(-42f, 10f, 20f), Full = 8, Interval = 1.5f, Reload = 120f },
+        new Launcher { Name = "Starboard strike launcher", Part = "PLENUM.S", At = new Vector3(42f, 10f, 20f), Full = 8, Interval = 1.5f, Reload = 120f }
     };
 
     private readonly Launcher[] defence =
     {
-        new Launcher { Name = "Port air defence launcher", Part = "ROOT.P", At = new Vector3(-70f, 6f, -2f), Full = 16, Interval = 7f, Reload = 20f },
-        new Launcher { Name = "Starboard air defence launcher", Part = "ROOT.S", At = new Vector3(70f, 6f, -2f), Full = 16, Interval = 7f, Reload = 20f },
-        new Launcher { Name = "Stern air defence launcher", Part = "STERN", At = new Vector3(0f, 8f, -36f), Full = 16, Interval = 7f, Reload = 20f }
+        new Launcher { Name = "Port air defence launcher", Part = "ROOT.P", At = new Vector3(-70f, 6f, -2f), Full = 16, Interval = 7f, Reload = 60f },
+        new Launcher { Name = "Starboard air defence launcher", Part = "ROOT.S", At = new Vector3(70f, 6f, -2f), Full = 16, Interval = 7f, Reload = 60f },
+        new Launcher { Name = "Stern air defence launcher", Part = "STERN", At = new Vector3(0f, 8f, -36f), Full = 16, Interval = 7f, Reload = 60f }
     };
 
     private static readonly string[] bayParts = { "BAY.P", "BAY.S" };
@@ -190,7 +190,7 @@ public sealed class Captain : MonoBehaviour
 
     // ---------- missiles ----------
 
-    /// <summary>A round comes back every so often, so a long fight never ends for lack of missiles.</summary>
+    /// <summary>A round comes back slowly: a long attack wears the ship down, but never leaves it without missiles for good.</summary>
     private static Launcher Ready(IEnumerable<Launcher> launchers, float now)
     {
         Launcher ready = null;

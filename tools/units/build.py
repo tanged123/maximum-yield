@@ -204,6 +204,13 @@ def angel_flares(records):
              [key for key, record in records["aircraft"].items() if "angel_flares" in record])])
 
 
+def aerial_fleet_fixes(records):
+    return source("AerialFleetFixes", [
+        keys("Aircraft that the plugin doesn't add to the Aigaion: drones, submarines, variants that the pack hides, the C-75, which the mod turns away, "
+             "and the VL-49 Tarantula, which it gives a helipad of its own.", "NotFromDeck",
+             [key for key, record in records["aircraft"].items() if "kind" in record or record.get("group") == "Drones" or key in ("CargoJet1", "QuadVTOL1")])])
+
+
 def ace_tiers(records):
     planes = records["aircraft"]
     return source("AceTiers", [
@@ -292,6 +299,7 @@ def main():
         SRC / "airfield-limits" / "UnitTables.cs": airfield_limits(records),
         SRC / "airfield-limits" / "check" / "rules" / "MeasuredAircraft.cs": airfield_check(records),
         SRC / "angel-flares" / "UnitTables.cs": angel_flares(records),
+        SRC / "aerial-fleet-fixes" / "UnitTables.cs": aerial_fleet_fixes(records),
         SRC / "ace-tiers" / "UnitTables.cs": ace_tiers(records),
         SRC / "radio-director" / "UnitTables.cs": radio_director(records),
         SRC / "takeoff-music" / "UnitTables.cs": takeoff_music(records),

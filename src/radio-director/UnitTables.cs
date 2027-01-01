@@ -39,6 +39,7 @@ namespace RadioDirector
             ["A10E_Thunderbolt"] = "Hawg",
             ["Su25_Frogfoot"] = "Shovel",
             ["BS_FS9BLawin"] = "Falconer",
+            ["baanish_varun"] = "Dolphin",
             ["SuperBuccaneerS1A_Local"] = "Fiddler",
             ["JF17_Thunder"] = "Banjo",
             ["MiG21K"] = "Hobnail",

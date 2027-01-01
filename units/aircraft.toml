@@ -633,6 +633,31 @@ length = 15.5
 takeoff = 280
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the T/A-30 is offered
 
+[baanish_varun]
+name = "HF-30 Varun"
+group = "Attack and trainers"
+mod = "varun"
+ai = "common"
+ai_jobs = ["light", "attack"]
+callsign = "Dolphin"  # its name is a god of the sea
+nation = "Primeva"  # its description says so
+tier = "Workhorse"
+weapons_of = ["Russia"]
+loadouts = ["Anti-ship", "Strike", "Close support", "Air to air"]
+radar_size = { ours = 0.1, author = 0.08 }
+why = "It kept the radar signature of the Revoker it was built from. It isn't stealthy, so it gets that of the F-99 and JF-17."
+note = "A small naval strike jet with two engines that flies from the Hyperion. Quick and agile, but it carries little fuel and its radar only sees 26 km. A second targeting pod marks two targets at once, and a fuel tank fits on its back."
+ace_tier = 1
+in_missions = false  # until it has flown in the game
+fastest = 1910
+from_ships = true
+tail_hook = true
+span = 9.0
+length = 14.3
+takeoff = 1200
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+
 [SuperBuccaneerS1A_Local]
 name = "SB-3 Super Buccaneer"
 group = "Attack and trainers"

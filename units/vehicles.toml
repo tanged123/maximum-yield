@@ -1491,8 +1491,9 @@ rename = true
 mod = "baanish-industries"
 class = "Anti-ship missiles"
 symbol = "cruise_missile"
-ai = "never"
-arsenal = "Boscali"
+ai = "rare"
+stands_in_for = ["HLT-MART"]
+needs_enemy_ships = true
 height = 0.9
 note = "Eight AGM-99s for ships within 100 km that your side can see. It has to stop to raise them, and a full reload takes ten minutes."
 
@@ -1502,8 +1503,8 @@ rename = true
 mod = "baanish-industries"
 class = "Attack drones"
 symbol = "drone_launcher"
-ai = "never"
-arsenal = "Primeva"
+ai = "rare"
+stands_in_for = ["Truck2-MLRS"]
 height = 1.3
 note = "Twelve small jet drones for vehicles and buildings 3 to 25 km away. It has to stop to launch them, and a full reload takes five minutes."
 

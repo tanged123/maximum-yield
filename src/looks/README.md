@@ -13,6 +13,7 @@ its own way of waiting for the mods, loading pictures and coping with a changed 
 | [`kr44`](kr44/README.md) | KR-44 Revenant: paint and shapes | `kr44` |
 | [`j36`](j36/README.md) | J-36 Yulong: paint | `j36` |
 | [`fq20an`](fq20an/README.md) | FQ-20AN: a smooth closed nose instead of a canopy, in the colours of every livery | `fq20an` |
+| [`f4e`](f4e/README.md) | F-4E Phantom II: soft waves in the hot air behind its engines | none |
 | [`poeing`](poeing/README.md) | E-9, P-5 and YAL-1: models and paint, and an E-9 without its radome | `poeing` |
 | [`p220`](p220/README.md) | P220 Primrose: paint, engines, landing gear and wheels | `p220` |
 | [`su25`](su25/README.md) | Su-25 Frogfoot: skin, shapes, landing gear and cockpit, and it breaks apart where it is hit | `su25` |

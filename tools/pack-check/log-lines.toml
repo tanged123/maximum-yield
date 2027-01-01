@@ -15,7 +15,7 @@ loaded = "\\] Loading: [\\d.]+ s without sound"
 [[plugin]]
 name = "Looks"
 good = [
-    { line = "New looks for: B-52J, Centurion, Praetor, PB-22, B-1B, ADA-01B Adler, XFA-27 Scarface, KR-44, J-36, (FQ-20AN, )?Poeing Pack, P220, Su-25, (Varun, )?Eroge Weapon Pack, Models, Undertow, First-person pilot" },
+    { line = "New looks for: B-52J, Centurion, Praetor, PB-22, B-1B, ADA-01B Adler, XFA-27 Scarface, KR-44, J-36, (FQ-20AN, )?Poeing Pack, P220, Su-25, (Varun, )?Eroge Weapon Pack, Models, Undertow, First-person pilot(, F-4E hot air)?" },
     { line = "First-person pilot sits below the eye, hands on the controls" },
     { line = "Looks prepared while the mission loads" },
     { line = "Models of Gunmageddon: (\\d+) of \\1 new models" },
@@ -41,7 +41,7 @@ good = [
     { line = "Varun paint: on \\d+ surfaces", after = "AI livery: \\w+ HF-30", since = "1.5.8" },
     { line = "Su-25 breakup: \\d+ pieces", after = "AI livery: \\w+ Su-25" },
 ]
-bad = ["B-52J weapons are not turned", "J-36 isn't installed", "FQ-20AN isn't installed", "Su-25 breakup: nothing changed"]
+bad = ["F-4E hot air (keeps|waves stopped)", "B-52J weapons are not turned", "J-36 isn't installed", "FQ-20AN isn't installed", "Su-25 breakup: nothing changed"]
 
 [[plugin]]
 name = "J-36 Looks"

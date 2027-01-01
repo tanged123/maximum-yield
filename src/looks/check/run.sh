@@ -9,7 +9,7 @@
 set -euo pipefail
 game=$(realpath "$1"); mods=$(realpath "$2"); data=$(realpath "$3"); other=${4:+$(realpath "$4")}; here=$(cd "$(dirname "$0")" && pwd)
 if [ -n "${WORK:-}" ]; then mkdir -p "$WORK"; work=$(realpath "$WORK"); else work=$(mktemp -d); trap 'rm -rf "$work"' EXIT; fi
-all="b52 centurion praetor trident yulong lancer adler scarface revenant poeing eroge models undertow primrose frogfoot drone varun"
+all="b52 centurion praetor trident yulong lancer adler scarface revenant poeing eroge models undertow primrose frogfoot drone varun phantom"
 scenes=${SCENES:-$all}
 failed=0
 
@@ -75,7 +75,7 @@ for scene in $scenes; do
   fi
   case $scene in
     yulong|adler|revenant) lines=$(apart <(seen $scene.none) <(seen $scene.damaged)); that $(( lines == 0 )) "$scene: with a damaged file the mod's own look stays ($lines lines differ)";;
-    praetor|trident|scarface|undertow|poeing) lines=$(apart <(seen $scene.ours) <(seen $scene.damaged)); that $(( lines == 0 )) "$scene: damaged files of other looks don't matter ($lines lines differ)";;
+    praetor|trident|scarface|undertow|poeing|phantom) lines=$(apart <(seen $scene.ours) <(seen $scene.damaged)); that $(( lines == 0 )) "$scene: damaged files of other looks don't matter ($lines lines differ)";;
     *) warned=$(grep -cE '^LOG Warning .*(is damaged|is cut off)' "out/$scene.damaged" || true); that $(( warned > 0 )) "$scene: a damaged file is reported";;
   esac
   wrong=$(grep -cE '^(THROWN|BLUEPRINTER|STILL)' "out/$scene.damaged" || true)

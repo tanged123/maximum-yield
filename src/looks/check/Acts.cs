@@ -177,6 +177,38 @@ internal static class Acts
         Stage.Tree(folder + " of another version", Engine.Of(strange));
     }
 
+    private static void phantom()
+    {
+        Type rig = Stage.Mod("F4PhantomMod", "F4PhantomMod.F4EngineHeatHazeRig");
+        object air = Activator.CreateInstance(rig, true);
+        foreach (string field in new[] { "coreMatInst", "plumeMatInst" })
+        {
+            Material paint = Stage.Paint(field, Lit);
+            paint.SetTexture("_BumpMap", Stage.Picture("narrow waves"));
+            paint.SetFloat("_DistortionStrengthScaled", 1f);
+            AccessTools.Field(rig, field).SetValue(air, paint);
+        }
+        // Without an aircraft the mod's own part returns at once.
+        Stage.Call(air, rig, "Resolve", null, null);
+        foreach (string field in new[] { "coreMatInst", "plumeMatInst" })
+        {
+            var paint = (Material)AccessTools.Field(rig, field).GetValue(air);
+            Stage.Call(null, rig, "ApplyMaterialDistortion", paint, .05f);
+            Stage.Say(field + ": " + Stage.Of(paint.GetTexture("_BumpMap")) + ", strength " + paint.GetFloat("_DistortionStrengthScaled"));
+        }
+        // Two places a tenth of a particle apart must be fetched from almost the same place, or the picture falls apart into dots.
+        float worst = 0f, rim = 0f;
+        for (float y = -1f; y <= 1f; y += .05f)
+            for (float x = -1f; x <= 1f; x += .05f)
+            {
+                var here = Looks.F4e.HotAirLook.Slope(x, y);
+                var beside = Looks.F4e.HotAirLook.Slope(x + .2f, y);
+                worst = Math.Max(worst, Math.Max(Math.Abs(here.Item1 - beside.Item1), Math.Abs(here.Item2 - beside.Item2)));
+                if (x * x + y * y >= 1f) rim = Math.Max(rim, Math.Abs(here.Item1) + Math.Abs(here.Item2));
+            }
+        if (worst > .6f || rim > 0f) Console.WriteLine("THROWN the waves are too steep: " + worst + ", at the rim " + rim);
+    }
+
     private static void yulong()
     {
         string[] pictures = { "J36_Skin_BaseNormal_2K", "J36_Skin_AO_2K", "J36_Skin_MetallicSmoothness_2K", "J36_Skin_BaseColor_2K", "J36_Skin_Mix2_BaseColor_2K", "J36_Glass" };

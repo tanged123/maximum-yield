@@ -1,6 +1,7 @@
 # Far Horizon
 
-Three things about the view into the distance, each with its own setting in `BepInEx/config/tanged123.farhorizon.cfg`. The first two apply at once, the third to new trails.
+The view into the distance: forests, the sea and condensation trails. Each part has its own setting in
+`BepInEx/config/tanged123.farhorizon.cfg`. They apply at once, soft contrails to new trails only.
 
 ## Far forests
 
@@ -16,17 +17,21 @@ This part is from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) 
 
 ## The edge of the sea
 
-The game's camera draws nothing beyond 80 km. From very high up, for example when following a ballistic missile, the sea is cut
-off there in a straight line, far below the curved horizon that the sky draws. In the plain game the haze hides this: only about
-9 % of the sea's colour is left at that distance.
+The game's camera draws nothing beyond 80 km. From high up the sea is cut off there in a straight line, below the curved horizon that the
+sky draws, and only the haze hides it. The plain game leaves about 9 % of the sea's colour at that distance. Two weather mods leave more:
 
-Client Effects & Weather (`UnifiedEffects.dll`) thins the haze above 12 km, for a picture of the Earth that this version of the mod
-doesn't draw. From 60 km up about 80 % of the sea's colour is left at the edge, so the edge shows.
+- Dawn thins the haze by about 30 % from a few kilometres up. At 10 km about 19 % of the sea's colour is left, and the edge shows.
+- Client Effects & Weather (`UnifiedEffects.dll`) and Dawn both thin it above 12 km, for a picture of the Earth that neither draws here. From
+  60 km up about 80 % is left.
 
-This plugin keeps the game's own haze above 12 km. Nothing is drawn in addition, and nothing changes below 12 km. From above, the
-ground looks paler again, as in the plain game.
+This plugin does two things about it, each with its own setting:
 
-If a later version of the mod is built differently, the plugin leaves the haze alone and says so in `BepInEx/LogOutput.log`.
+- **Draw the sea to the horizon.** The game's sea is a sheet that reaches 181 km to each side of the camera. The camera now sees it to 180 km,
+  where Dawn's haze leaves about 2 %. Everything else still ends at 80 km, so nothing more is drawn than the rest of that sheet. If the
+  game or another mod has given the camera another distance, that stays.
+- **Keep the haze at great height.** Above 12 km the haze stays as it is at 12 km. From above, the ground looks paler again, as in the plain game.
+
+If a later version of one of the mods is built differently, the plugin leaves its haze alone and says so in `BepInEx/LogOutput.log`.
 
 ## Soft contrails
 

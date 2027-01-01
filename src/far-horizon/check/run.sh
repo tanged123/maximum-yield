@@ -9,6 +9,7 @@ cp -r "$here/../forests" "$work"
 dotnet build "$work/FarHorizon.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"
 cp "$work/out/FarHorizon.dll" "$work"
 ln -s "$game/BepInEx/plugins/UnifiedEffects.dll" "$work/mod/UnifiedEffects.dll"
+cp "$(find -L "$game/BepInEx/plugins" -name DawnVisualPack.dll | head -1)" "$work/mod"
 cd "$work"
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe
 mono stub.exe "$game/NuclearOption_Data/Managed" lib

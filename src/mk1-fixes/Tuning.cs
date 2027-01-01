@@ -21,7 +21,7 @@ internal static class Tuning
     internal const int CellsPerBank = 8, Salvos = 4;
 
     /// <summary>In km/h, in level flight with afterburners at 12 km. Just above the sea it is about 1800.</summary>
-    private const float TopSpeed = 2800f;
+    private const float TopSpeed = 2750f;
 
     /// <summary>Shots the railgun has. Each bursts like a small nuclear bomb.</summary>
     internal const int Shots = 6;

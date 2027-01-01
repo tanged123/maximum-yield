@@ -19,7 +19,7 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
 
     /// <summary>
     /// In m/s, from <see cref="Top"/> up and at sea level. Above it the thrust fades, with and without the afterburners, so that level
-    /// flight ends near 2800 km/h high up and near 1800 just above the sea. The author's engines push as hard at any height.
+    /// flight ends near 2750 km/h high up and near 1800 just above the sea. The author's engines push as hard at any height.
     /// </summary>
     internal const float FullUpTo = 700f, FullAtSea = 475f;
 
@@ -48,12 +48,13 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
     private static readonly string[] Donors = { "Multirole1", "Fighter1", "SmallFighter1" };
 
     private static readonly Type Burner = AccessTools.Inner(typeof(JetNozzle), "Afterburner");
-    private static readonly FieldInfo Burners = AccessTools.Field(typeof(JetNozzle), "afterburners"), Part = AccessTools.Field(typeof(JetNozzle), "part");
+    private static readonly FieldInfo Burners = AccessTools.Field(typeof(JetNozzle), "afterburners"), Part = AccessTools.Field(typeof(JetNozzle), "part"),
+        Outlet = AccessTools.Field(typeof(JetNozzle), "thrustTransform");
     private static Type engineType;
     private static FieldInfo engineLimit;
     private static MethodInfo interior;
     private static object donor;
-    private static bool failed;
+    private static bool failed, told;
 
     /// <summary>The doors over the lift jets and the side each reaches to from its hinge. <see cref="Undercarriage"/> makes them.</summary>
     internal readonly List<(Transform Door, float Side)> Doors = new();
@@ -75,7 +76,7 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
         if (engineLimit?.FieldType != typeof(float)) return "no PWTurbojet.maxSpeed";
         foreach (string field in new[] { "flameRenderer", "nozzleGlowRenderer", "source", "distantSource", "interiorSound", "exteriorSound", "afterburnerVolume", "smoothing", "throttleStart", "throttleEnd", "thrust", "fuelConsumption", "IRIntensity", "afterburnerAmount" })
             if (Burner == null || AccessTools.Field(Burner, field) == null) return "no JetNozzle.Afterburner." + field;
-        return Burners == null || Part == null ? "no JetNozzle.afterburners" : null;
+        return Burners == null || Part == null || Outlet == null ? "no JetNozzle.afterburners" : null;
     }
 
     /// <summary>The author's engines ignore whether the pilot listens from the cockpit, so their afterburners wouldn't be told.</summary>
@@ -133,13 +134,24 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
         }
         Transform root = aircraft.transform;
         bool flames = Flame.Data != null && Flame.Light != null;
+        float sides = 0f;
         foreach (JetNozzle nozzle in aircraft.GetComponentsInChildren<JetNozzle>(true))
         {
-            var part = (UnitPart)Part.GetValue(nozzle);
-            float side = Mathf.Sign(root.InverseTransformPoint(nozzle.transform.position).x);
+            // The author's nozzle objects are both in the middle of the aircraft. Only the points they push from are at the sides.
+            var outlet = (Transform)Outlet.GetValue(nozzle);
+            float side = Side(root.InverseTransformPoint(outlet.position).x);
+            // The engine itself, which can come off. The author names the whole tail.
+            UnitPart part = nozzle.GetComponentInParent<UnitPart>(true) ?? (UnitPart)Part.GetValue(nozzle);
+            sides += side;
             Flame flame = flames ? new Flame(part.transform, root.TransformPoint(new Vector3(side * Mouth.x, Mouth.y, Mouth.z)), root.rotation, MainSize) : null;
-            object burner = donor == null ? null : MakeBurner(nozzle);
+            object burner = donor == null ? null : MakeBurner(nozzle, outlet);
             engines.Add((nozzle, burner, part, flame));
+        }
+        if (!told && flames)
+        {
+            if (engines.Count == 2 && sides == 0f) Plugin.Log?.LogInfo("The Mk.1 burns from both nozzles");
+            else Plugin.Log?.LogWarning($"The Mk.1's {engines.Count} flames are not one at each nozzle");
+            told = true;
         }
         if (flames)
         {
@@ -161,7 +173,7 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
         RaiseDust();
     }
 
-    private object MakeBurner(JetNozzle nozzle)
+    private object MakeBurner(JetNozzle nozzle, Transform outlet)
     {
         object made = Activator.CreateInstance(Burner, true);
         foreach (string same in new[] { "interiorSound", "exteriorSound", "afterburnerVolume", "smoothing", "IRIntensity" }) Set(made, same, Get(donor, same));
@@ -175,8 +187,8 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
             renderer.enabled = false;
             Set(made, field, renderer);
         }
-        Set(made, "source", Copy((AudioSource)Get(donor, "source"), (AudioClip)Get(donor, "exteriorSound"), "afterburner", nozzle.transform));
-        Set(made, "distantSource", Copy((AudioSource)Get(donor, "distantSource"), null, "afterburner far", nozzle.transform));
+        Set(made, "source", Copy((AudioSource)Get(donor, "source"), (AudioClip)Get(donor, "exteriorSound"), "afterburner", outlet));
+        Set(made, "distantSource", Copy((AudioSource)Get(donor, "distantSource"), null, "afterburner far", outlet));
         Set(made, "throttleEnd", 1f);
         Set(made, "thrust", BurnerThrust);
         Set(made, "throttleStart", BurnerFrom);
@@ -276,6 +288,9 @@ internal sealed class Jets : MonoBehaviour, IThrustSource
 
     /// <summary>The speed up to which the engines push fully at this altitude, both as in <see cref="FullUpTo"/>.</summary>
     internal static float Limit(float altitude) => Mathf.Lerp(FullAtSea, FullUpTo, altitude / Top);
+
+    /// <summary>1 for the right engine, -1 for the left. Something in the middle belongs to neither.</summary>
+    internal static float Side(float right) => Mathf.Abs(right) < 0.1f ? throw new InvalidOperationException("an engine's outlet is in the middle") : Mathf.Sign(right);
 
     /// <summary>How hard the lift jets burn, 0 to 1. The lever is the climb lever: 0.5 holds the height.</summary>
     internal static float Lift(bool standing, float throttle, float lever)

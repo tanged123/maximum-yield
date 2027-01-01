@@ -64,13 +64,13 @@ why = "All of them were in the match of Dec 27, and none was seen to fail there.
 [[exception]]
 rule = "Clash"
 about = "GLOC.SimulateGLOC"
-facts = "ADA-01B ADLER, ADF-01 FALKEN, ADFX-02 Morgan, ASF-X Shinden II, C-31F Heavy Transport, CFA-44 Nosferatu, Dassault Rafale M, EA-36, F-15EX/MTD, FS-20 Vortex Family (E/F-20G compatibility), KR-67U Ifrit, MS-17 Poacher, MiG-31B Foxhound, Mk.1 Fixes, PW-Mk1, QS-46 Vandal, Rockwell B-1B Lancer, Su-33M Flanker-D, Sukhoi Su-57 Felon, X-02S Strike Wyvern, XFA-27 Scarface, XFA-33B Fenrir"
-why = "All of them were in the match of Dec 27, and none was seen to fail there."
+facts = "ADA-01B ADLER, ADF-01 FALKEN, ADFX-02 Morgan, ASF-X Shinden II, C-31F Heavy Transport, CFA-44 Nosferatu, Dassault Rafale M, EA-36, F-15EX/MTD, F-35C Lightning II, FS-20 Vortex Family (E/F-20G compatibility), KR-67U Ifrit, MS-17 Poacher, MiG-31B Foxhound, Mk.1 Fixes, PW-Mk1, QS-46 Vandal, Rockwell B-1B Lancer, Su-33M Flanker-D, Sukhoi Su-57 Felon, X-02S Strike Wyvern, XFA-27 Scarface, XFA-33B Fenrir"
+why = "All but the F-35C were in the match of Dec 27, and none was seen to fail there. The F-35C brings the code that its maker's other jets share, which only the first of them to load puts in, and which only acts on that maker's superplanes. Read in the code, not seen in the game yet."
 
 [[exception]]
 rule = "Clash"
 about = "Hangar.SpawnAircraft"
-facts = "ADFX-02 Morgan, ASF-X Shinden II, B-52J Systems, CFA-44 Nosferatu, Dassault Rafale M, EA-36, Su-33M Flanker-D, Submarine Pack, Sukhoi Su-57 Felon, Tank Pack, X-02S Strike Wyvern, XFA-27 Scarface"
+facts = "ADFX-02 Morgan, ASF-X Shinden II, B-52J Systems, CFA-44 Nosferatu, Dassault Rafale M, EA-36, F-35C Lightning II, Su-33M Flanker-D, Su-47 Berkut, Submarine Pack, Sukhoi Su-57 Felon, Tank Pack, X-02S Strike Wyvern, XFA-27 Scarface"
 why = "Each of the others only acts on its own aircraft, and Tank Pack only on its drone truck, which launches none of those. Read in the code, not seen in the game yet."
 
 [[exception]]

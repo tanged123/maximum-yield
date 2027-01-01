@@ -5151,6 +5151,22 @@
     {
      "UnitType": "PWMK1",
      "Count": 99
+    },
+    {
+     "UnitType": "JAS39E_Gripen",
+     "Count": 99
+    },
+    {
+     "UnitType": "F35C_LightningII",
+     "Count": 99
+    },
+    {
+     "UnitType": "Mirage4000",
+     "Count": 99
+    },
+    {
+     "UnitType": "Su47_Berkut",
+     "Count": 99
     }
    ],
    "startingBalance": 999999.0,

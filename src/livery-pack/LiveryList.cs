@@ -47,6 +47,10 @@ internal static class LiveryList
         ["ADFX02_Morgan"] = new HashSet<string> { "Metallic Gold", "Metallic Bronze", "Crimson Noir" },
         ["ms17poacher"] = new HashSet<string> { "BDF Victory", "PALA Victory" },
         ["NukeOps_Huntsmen"] = new HashSet<string> { "PALA Red Reaper" },
+        ["JAS39E_Gripen"] = new HashSet<string> { "Test Aggressor Orange", "Arctic Red & Cyan", "Obsidian Coral Wing", "Obsidian Crimson Aggressor", "Obsidian Solar Amber" },
+        ["F35C_LightningII"] = new HashSet<string> { "Test Aggressor", "Crimson Wave", "Cerulean Special", "Cobalt Tiger" },
+        ["Su47_Berkut"] = new HashSet<string> { "Cobalt & Ember Splinter", "Gunship Crimson Trim", "Gunship Solar-Gold Trim", "Steel-Grey Amber Trim" },
+        ["Mirage4000"] = new HashSet<string> { "Espada" },
     };
 
     /// <summary>The same for liveries in the Skins folder, by the name of their folder: an FS-12 in tiger stripes and a racing Cricket.</summary>

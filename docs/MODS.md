@@ -145,5 +145,5 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.4 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
 | Theater Command | 0.36.36 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
 | [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.0 | One set of orders for the drones of every carrier, the F-35A's wingmen and the Raven, also in the RTS mode, with a short drone list. | Ours |
-| [HF-30 Varun](https://github.com/baanish/NO-HF-30-Varun) | 0.1.2 | A light strike fighter for both sides. Not installed yet. | MIT |
+| [HF-30 Varun](https://github.com/baanish/NO-HF-30-Varun) | 0.1.2 | Primeva's light strike aircraft. Not installed yet. | MIT |
 | CI-39 Baklan family by Napalmigel | 0.2.1 | Four light jets: CI-39, CI-41, CI-42 and the stealthy CI-43. Not installed yet. Needs Blueprinter. | Own terms: may be included unchanged with credit and a link, ask before publishing a changed version |

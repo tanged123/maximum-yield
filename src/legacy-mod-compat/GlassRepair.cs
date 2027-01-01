@@ -39,6 +39,12 @@ namespace LegacyModCompat
             "_SampleTexture2D_51ab9e981153496b807052eb4be84d33_Texture_1_Texture2D",
         };
 
+        /// <summary>The game's layer "Cockpit": only the cockpit camera draws it. All glass of the game's own cockpits is on it.</summary>
+        internal const int CockpitOnly = 3;
+
+        /// <summary>The game's layer "CockpitAndExternal": the cockpit camera draws it, and the main camera too.</summary>
+        internal const int CockpitAndOutside = 14;
+
         internal static bool IsFoggy(float alpha) => alpha > HighestClearAlpha;
 
         /// <summary>The glass cleared so far, so that it can still be told apart from glass that was fine.</summary>
@@ -69,6 +75,24 @@ namespace LegacyModCompat
             if (hide)
                 foreach (Renderer pane in panes.Where(p => InsideGlass(p).Any(Cleared.Contains)))
                     pane.enabled = false;
+        }
+
+        /// <summary>
+        /// Takes the inside of a canopy away from the main camera. That camera draws nothing nearer than 0.2 m, so in a narrow
+        /// cockpit it cuts the glass off in a straight-edged outline. Together with the cockpit camera's whole pane, the part
+        /// beyond 0.2 m was tinted twice: a large dark disc in the middle of the view. Nothing is lost outside, because the
+        /// game switches these renderers off in every other view.
+        /// </summary>
+        internal static void DrawOnce(string aircraft, Renderer[] cockpit)
+        {
+            int moved = 0;
+            foreach (Renderer pane in cockpit)
+            {
+                if (!pane || pane.gameObject.layer != CockpitAndOutside || !InsideGlass(pane).Any()) continue;
+                pane.gameObject.layer = CockpitOnly;
+                moved++;
+            }
+            if (moved > 0) Plugin.Log.LogInfo($"The canopy of {aircraft} was drawn twice, now once: {moved} panes");
         }
 
         private static void Copy(Material donor, Material glass)

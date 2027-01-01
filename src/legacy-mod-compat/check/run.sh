@@ -10,6 +10,7 @@ dotnet build "$work/LegacyModCompat.csproj" -c Release -v q --nologo -clp:Errors
 cp "$work/out/LegacyModCompat.dll" "$work"
 cp "$game"/BepInEx/plugins/com.nikkorap.blueprinter/Blueprinter_2.2.2.dll "$work/com.nikkorap.blueprinter.dll"
 cp "$game"/BepInEx/plugins/ColdWarNavalPack/ColdWarNavalPack.dll "$work"
+cp "$game"/BepInEx/plugins/JF17/JF17_Compat035.dll "$work"
 cd "$work"
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe
 FAKE_COMPONENTS=1 mono stub.exe "$managed" lib

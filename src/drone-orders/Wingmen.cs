@@ -307,7 +307,7 @@ internal static class Wingmen
 
     private static bool IsLeader(Aircraft aircraft) => aircraft.definition != null && Leaders.ContainsKey(aircraft.definition.jsonKey ?? "");
 
-    private static AircraftDefinition Definition(string key) =>
+    internal static AircraftDefinition Definition(string key) =>
         Encyclopedia.Lookup.TryGetValue(key, out UnitDefinition found) ? found as AircraftDefinition : null;
 
     /// <summary>Which choice this is, or -1.</summary>
@@ -328,7 +328,7 @@ internal static class Wingmen
     }
 
     /// <summary>Whether its drone and its weapons are installed, and the mission allows it.</summary>
-    private static bool Available(int choice, FactionHQ side) =>
+    internal static bool Available(int choice, FactionHQ side) =>
         Definition(Choices[choice].Drone) != null && (Drones.IsHeavy(Choices[choice].Kind) || Encyclopedia.WeaponLookup.ContainsKey(Choices[choice].Kind))
         && (side == null || !side.restrictedAircraft.Contains(Choices[choice].Drone));
 

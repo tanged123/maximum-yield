@@ -50,11 +50,26 @@ launch them, or a start without a hangar. Then they are paid back, and so is a d
 order until the link is back.
 
 One computer-flown fighter in four brings a light pair, from its side's own stock and at most four such drones for each side.
-They count as aircraft of that side. Aces bring none.
+They count as aircraft of that side.
 
 The station is always the last one and nothing hangs there. Some mods count the stations of their own aircraft, so `Wingmen.OtherMods`
 hides it from them for a moment, and adds it again if one takes it off. The Vortex mod refuses an aircraft that its settings hide, as
 the pack does with the FQ-20A, so that rule is lifted while a wingman asks for a hangar.
+
+### Aces
+
+The squadrons of NO Aces High appear in the air, so their drones do too: behind the ace, after the squadron's intro. Any ace in a
+fighter of the list above may bring them, also in the RTS mode and on the test range.
+
+| Tier of the squadron | Who brings drones | Which |
+| --- | --- | --- |
+| 1 | One pilot, one time in four | A light pair for air combat |
+| 2 | One pilot, every other time | The same, or a Guardian or Jammer pair, or a heavy one |
+| 3 | The leader always, a second pilot every other time | As in tier 2 |
+
+There are at most four in a squadron and eight at once, and a squadron of six or more has one pilot with drones. They guard their ace until
+it attacks, then go for its target. They count as aircraft of that side. When the ace leaves the map they leave too; when it is shot down
+they fight on. Aces in carriers with bays use those instead. Numbers: `Aces.Brings` and `Aces.Suits`.
 
 ## The computer's aircraft
 
@@ -64,6 +79,9 @@ target, and hunt when it has none.
 In the RTS mode the drones work for the task of their carrier: they hunt in its patrol area, fight aircraft, go for ground
 targets or stay aboard, while the carrier stays 15 to 26 km short of the area. The commander can also send them somewhere,
 keep them close or recall them.
+
+For other plugins: `DroneOrders.Carried.LeaveOut(carrier)` keeps all drones of one carrier out of its side's aircraft limit. Whoever calls
+it has to limit them.
 
 ## In the log
 

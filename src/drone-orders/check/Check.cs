@@ -36,6 +36,7 @@ internal static class Check
         Plans();
         Stations();
         HiddenDrone();
+        AcesDrones();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -227,6 +228,21 @@ internal static class Check
         var made = (T)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(T));
         AccessTools.Field(typeof(UnityEngine.Object), "m_CachedPtr").SetValue(made, new IntPtr(1));
         return made;
+    }
+
+    /// <summary>Which aces bring drones, and whether the parts of NO Aces High that this needs are there.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void AcesDrones()
+    {
+        That(Aces.Brings(1, 2, 0, 0.2f) && !Aces.Brings(1, 2, 0, 0.3f) && !Aces.Brings(1, 2, 1, 0f), "tier 1: one pilot, seldom");
+        That(Aces.Brings(2, 4, 0, 0.4f) && !Aces.Brings(2, 4, 0, 0.6f) && !Aces.Brings(2, 4, 1, 0f), "tier 2: one pilot, every other time");
+        That(Aces.Brings(3, 4, 0, 0.99f) && Aces.Brings(3, 4, 1, 0.4f) && !Aces.Brings(3, 4, 2, 0f), "tier 3: the first always, a second one often, no third");
+        That(!Aces.Brings(3, Aces.LargeSquadron, 1, 0f), "one pilot of a large squadron");
+        Func<int, bool, int> Fitting = (tier, heavy) => Enumerable.Range(0, Wingmen.Choices.Length).Count(choice => Aces.Suits(choice, tier, heavy));
+        That(Fitting(1, true) == 2 && Fitting(2, false) == 4 && Fitting(3, true) == 6, $"{Fitting(1, true)}, {Fitting(2, false)} and {Fitting(3, true)} classes to choose from");
+        That(Enumerable.Range(0, Wingmen.Choices.Length).All(i => !Aces.Suits(i, 3, true) || Tactics.SkillOf(Wingmen.Choices[i].Kind) != Tactics.Skill.Ground), "none of them for ground targets");
+        if (AccessTools.TypeByName("NOAcesHigh.Encounters") == null) { Console.WriteLine("      without NO Aces High its parts aren't checked"); return; }
+        Installs("drones with aces", () => Aces.Install(new Harmony("check.aces")));
     }
 
     /// <summary>The Vortex mod refuses an aircraft that is hidden in its settings, except while a wingman asks.</summary>

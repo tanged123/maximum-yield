@@ -170,7 +170,7 @@ internal static class Tactics
             if (role == Role.Own)
             {
                 there = false;
-                role = !aboard ? prey != null && Can(drones[i], prey) ? Role.Attack : Raven.Is(drones[i]) ? Role.Guard : Role.Hunt
+                role = !aboard ? prey != null && Can(drones[i], prey) ? Role.Attack : Raven.Is(drones[i]) || Aces.Is(Fleet.Craft(drones[i])) ? Role.Guard : Role.Hunt
                     : i == guard ? Role.Guard : skills[i] == Skill.Shield ? Role.Guard : Role.Hunt;
             }
             else if (role == Role.Hunt && at != null && !at.disabled && Can(drones[i], at)) (role, prey) = (Role.Attack, at);

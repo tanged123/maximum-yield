@@ -10,7 +10,7 @@ namespace CarrierFixes;
 /// Near the camera each part of an aircraft is a body of its own, and its lift acts at the centre of its shape. Far from it the
 /// game joins the parts and lets the same lift act at the part's "lift normal", a transform its author placed. On a few jets those
 /// points are so far forward that a jet that is steady near the camera is not steady far from it: its nose rises on its own. The
-/// MiG-29s flipped onto their backs at take-off speed with their controls fully against it. This moves the points to the centres
+/// MiG-29s and the Su-34 flipped onto their backs at take-off speed with their controls fully against it. This moves the points to the centres
 /// of the shapes. How much lift there is, and all flying near the camera, stay the same.
 /// </summary>
 internal static class PartLift
@@ -19,10 +19,11 @@ internal static class PartLift
     private const float Worrying = 0.1f;
 
     /// <summary>The jets this is done for, by their keys in the game.</summary>
-    internal static readonly HashSet<string> Moved = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan" };
+    internal static readonly HashSet<string> Moved = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback" };
 
     private static readonly AccessTools.FieldRef<AeroPart, Transform> LiftNormal = AccessTools.FieldRefAccess<AeroPart, Transform>("liftNormal");
     private static readonly AccessTools.FieldRef<HighLiftDevice, AeroPart> HighLiftPart = AccessTools.FieldRefAccess<HighLiftDevice, AeroPart>("aeroPart");
+    private static readonly AccessTools.FieldRef<FuelTank, UnitPart> TankPart = AccessTools.FieldRefAccess<FuelTank, UnitPart>("part");
     private static readonly AccessTools.FieldRef<HighLiftDevice, float> HighLiftArea = AccessTools.FieldRefAccess<HighLiftDevice, float>("deployedArea");
 
     /// <summary>A share of an aircraft's weight or lift, and how far forward it acts near the camera and far from it, in metres.</summary>
@@ -66,7 +67,9 @@ internal static class PartLift
             if (aircraft == null) continue;
             count++;
             if (Plugin.LiftPartsInPlace.Value && Moved.Contains(definition.jsonKey)) continue;
-            float ahead = LostSteadiness(Lifts(aircraft).ToArray(), Weights(aircraft).ToArray());
+            Share[] lifts = Lifts(aircraft).ToArray(), empty = Weights(aircraft).ToArray();
+            // Fuel moves the weight: the Su-34 is steady near the camera only with its tanks filled.
+            float ahead = Mathf.Max(LostSteadiness(lifts, empty), LostSteadiness(lifts, empty.Concat(Fuel(aircraft)).ToArray()));
             if (ahead > Worrying) unsteady.Add($"{definition.unitName} {ahead:0.00} m");
         }
         if (count == 0) return;
@@ -109,12 +112,26 @@ internal static class PartLift
     private static IEnumerable<Share> Weights(Aircraft aircraft)
     {
         foreach (AeroPart part in aircraft.GetComponentsInChildren<AeroPart>(true))
-            yield return new Share(part.mass, Near(aircraft, part), Forward(aircraft, (part.CenterOfMass != null ? part.CenterOfMass : part.transform).position));
+            yield return Weight(aircraft, part, part.mass);
     }
+
+    /// <summary>Full tanks. Their fuel weighs on the part that holds them.</summary>
+    private static IEnumerable<Share> Fuel(Aircraft aircraft)
+    {
+        foreach (FuelTank tank in aircraft.GetComponentsInChildren<FuelTank>(true))
+        {
+            // The game looks for a missing part in the same place.
+            UnitPart holder = TankPart(tank) != null ? TankPart(tank) : tank.GetComponent<UnitPart>();
+            if (holder is AeroPart part) yield return Weight(aircraft, part, tank.FuelCapacity);
+        }
+    }
+
+    private static Share Weight(Aircraft aircraft, AeroPart part, float mass) =>
+        new Share(mass, Near(aircraft, part), Forward(aircraft, (part.CenterOfMass != null ? part.CenterOfMass : part.transform).position));
 
     private static float Near(Aircraft aircraft, AeroPart part) => Forward(aircraft, TryCentre(part, out Vector3 centre) ? centre : part.transform.position);
 
-    private static float Forward(Aircraft aircraft, Vector3 place) => aircraft.transform.InverseTransformPoint(place).z;
+    private static float Forward(Aircraft aircraft, Vector3 place) => Vector3.Dot(place - aircraft.transform.position, aircraft.transform.forward);
 
     private static Transform FarPoint(AeroPart part) => LiftNormal(part) != null ? LiftNormal(part) : part.transform;
 

@@ -34,9 +34,9 @@ namespace ModpackBalance
             return changed;
         }
 
-        private static bool Skip() => false;
+        internal static bool Skip() => false;
 
-        private static AircraftDefinition Find(Encyclopedia book, string key)
+        internal static AircraftDefinition Find(Encyclopedia book, string key)
         {
             return book.aircraft.FirstOrDefault(aircraft => aircraft != null && string.Equals(aircraft.jsonKey, key, StringComparison.Ordinal));
         }

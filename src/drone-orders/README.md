@@ -53,7 +53,7 @@ The FQ-106 and FQ-20A don't fold and fit no bay.
 - **Two light drones or a heavy one:** the fifth and sixth generation and the superplanes. F-35A, F-35C, F-22E, YF-23, FS-20, FS-20C,
   FS-20E, E/F-20G, KR-67, KR-67B, KRB-67A, KR-67-X2, KR-44, FS-3, Su-57, J-36, FS-41, ASF-X, EA-36, FR-80, CFA-44, X-02S,
   ADA-01B, ADF-01, XFA-27, ADFX-02, XFA-33B, FR-88.
-- **Two light drones:** FS-12, F-15EX, Rafale M, JAS 39E, Su-35S, J-16, Su-47.
+- **Two light drones:** FS-12, F-15EX, Rafale M, JAS 39E, Su-35S, J-16, KF-21, Su-47.
 - **Only as an ace's aircraft:** the J-20A. Its own plugins want exactly its six stations and refuse to start with a seventh, so it
   gets no choice in the hangar (`Wingmen.WithoutStation`).
 - **None:** the ADF-11F has drones of its own, nothing keeps up with the XF-72, and the PW-Mk.I isn't tested with them.

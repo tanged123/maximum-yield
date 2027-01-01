@@ -80,6 +80,7 @@ namespace RadioDirector
             ["AC7_YF23_BlackWidowII"] = "Recluse",
             ["F35A_Vector2080"] = "Sundance",
             ["J16_StrikeFlanker"] = "Trumpet",
+            ["KF21_Boramae"] = "Gallant",
             ["J20_NativeMinimum"] = "Lotus",
             ["Eroge_J36_Yulong"] = "Jasper",
             ["Aryx_Interceptor1"] = "Maverick",

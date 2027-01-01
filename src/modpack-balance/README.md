@@ -26,8 +26,9 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | Ship price | Nuclear Destrier battleship, and the Sarych, Kidd and Orlan of the Cold War Naval Pack |
 | Ground unit price | 27 guns and buildings of Gunmageddon, which shipped with placeholders, and 12 vehicles of Jp.T's pack, which shipped with the price of the vehicle they are built on (as cargo too), and 7 launchers of the Cold War SAM Pack, now priced by range |
 | F-4E Phantom II | Its radar reaches 40 km, not 135, and the changes that its mod makes to other aircraft's guns and bomb racks are undone (see [F-4E](#f-4e)) |
-| J-16 and Koshchei II radar | 50 km, like the FS-20's, KR-67's and Su-35S's, not 120 and 85 (`RadarRange.cs`) |
+| J-16, KF-21 and Koshchei II radar | 50 km, like the FS-20's, KR-67's and Su-35S's, not 120, 90 and 85 (`RadarRange.cs`) |
 | J-16 and Su-30VXN | The J-16's mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G it really pulls, not 12 (`Flankers.cs`) |
+| KF-21 Boramae | Its mod writes its own radar signature back whenever one appears, so ours is set again after it. It no longer relights burnt-out flares (`Boramae.cs`). The Meteor fits its belly and wings and the Taurus K-2 its inner pylons, which its mod forgot (`WeaponGaps.cs`) |
 | J-16 pylons | Can be armed again. The Centurion's mod blocks every station that offers its jamming pods, and the J-16's mod put those on all five pylons. The rule now only holds for the station made for the pods (`OtherMods.cs`) |
 | Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN, Varun, FS-42, KR-41A | Their engines fade out near 1450 km/h at sea level and 1800 to 2300 high up. By their mods' numbers they flew 1650 to 2900 just above the sea (see [Top speed](#top-speed)) |
 | Overspeed warning | Modded aircraft are warned 10% above their own top speed, or above the speed at which their engines lose thrust if that is higher, because some mods list the wrong top speed. The FR-88 and the Mk.1 have their real one in their record. They had the gauge, and so the limit, of the aircraft they were made from |

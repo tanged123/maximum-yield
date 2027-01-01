@@ -16,6 +16,7 @@ namespace TakeoffMusic
             ["RafaleM_AC8"] = "FS-12 Revoker",
             ["solar_su30"] = "KR-67 Ifrit",
             ["J16_StrikeFlanker"] = "KR-67 Ifrit",
+            ["KF21_Boramae"] = "KR-67 Ifrit",
             ["B1B_Lancer"] = "Alkyon AB-4",
         };
 

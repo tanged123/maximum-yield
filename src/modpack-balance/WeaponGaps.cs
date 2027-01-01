@@ -149,7 +149,12 @@ namespace ModpackBalance
                 "RafaleM_S_AShM1_single", "RafaleM_S_AShM2_single", "RafaleM_S_AGM_heavy_single", "RafaleM_S_bomb_500_single", "RafaleM_S_bomb_500_glide_single"
             }),
             ("kestrel", "Internal Weapons Bay", new[] { "EWP_AIM120C5_Bay_7b82b8b8_ac405f1", "EWP_AIM120D_Bay_7b82b8b8_ac405f1", "aim_9x_sidewinder_double_internal" }),
-            ("PWMK1", "STDM Mount", new[] { Sabre }) // a superplane with a 15 km missile
+            ("PWMK1", "STDM Mount", new[] { Sabre }), // a superplane with a 15 km missile
+            // Its mod fits the weapon pack's racks by itself, but forgot the two that the real one is built around.
+            (Boramae.Key, "Conformal Belly Bay (x4)", new[] { Meteor }),
+            (Boramae.Key, "Wing Root Pylons", new[] { Meteor, "EWP_KEPD350K2" }),
+            (Boramae.Key, "Mid-Inner Wing Pylons", new[] { Meteor, "EWP_KEPD350K2" }),
+            (Boramae.Key, "Mid-Outer Wing Pylons", new[] { Meteor })
         };
 
         /// <summary>A rack that goes out of the list where the better one is offered. Saved loadouts get the better one.</summary>
@@ -207,6 +212,7 @@ namespace ModpackBalance
         };
 
         private const string Sabre = "Aryx_Missile_AAM45_Single";
+        private const string Meteor = "EWP_METEOR";
         private const string OpalaMedium = "JP_FS42_BAY_AAM-42", OpalaLong = "JP_FS42_BAY_AAM-62";
         private const string Vortexes = "SmallFighter1, JP_FS20_CTOL, JP_FS20_E, JP_EF20_G";
         private const string Raptors = "Aryx_F22E_StrikeRaptor, AC7_YF23_BlackWidowII";

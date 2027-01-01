@@ -53,6 +53,7 @@ namespace AirfieldLimits
         {
             "Aryx_F16M_KingViper",
             "J16_StrikeFlanker",
+            "KF21_Boramae",
         };
     }
 }

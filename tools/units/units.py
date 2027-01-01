@@ -17,7 +17,7 @@ GUIDE = ROOT / "tools" / "pack-guide"
 SYMBOLS = set((ROOT / "src" / "vanilla-markers" / "symbols" / "symbols.txt").read_text(encoding="utf-8").split())
 HANGARS = ("Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium")
 
-NATIONS = {"US", "Europe", "Russia", "China", "Japan",  # real ones
+NATIONS = {"US", "Europe", "Russia", "China", "Japan", "South Korea",  # real ones
            "Boscali", "Primeva",  # the game's
            "Belka", "Osea", "Erusea", "Estovakia", "Leasath", "Usea",  # Ace Combat's
            "Pacific Federation",  # Project Wingman's
@@ -41,7 +41,7 @@ ARSENALS = SIDES | {"both"}
 BIG_SPAN = 35  # metres, from here on a plane pours out angel flares
 
 # Whose arsenal an aircraft is in when a mission's "Faction arsenals" switch is on, unless its record says otherwise.
-ARSENAL_OF = {"Boscali": "Boscali", "US": "Boscali", "Europe": "Boscali", "Japan": "Boscali", "Osea": "Boscali", "Usea": "Boscali",
+ARSENAL_OF = {"Boscali": "Boscali", "US": "Boscali", "Europe": "Boscali", "Japan": "Boscali", "South Korea": "Boscali", "Osea": "Boscali", "Usea": "Boscali",
               "Primeva": "Primeva", "Russia": "Primeva", "China": "Primeva", "Belka": "Primeva", "Erusea": "Primeva", "Estovakia": "Primeva",
               "Leasath": "Primeva", "Pacific Federation": "both", "none": "both"}
 

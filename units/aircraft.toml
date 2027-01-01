@@ -1627,6 +1627,39 @@ hangars = ["Revetment", "Medium"]
 takeoff_music = "KR-67 Ifrit"  # instead of a track of its own that nobody names
 drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
+[KF21_Boramae]
+name = "KF-21 Boramae"
+group = "Fighters"
+mod = "kf21"
+ai = "common"
+ai_jobs = ["fighter", "attack"]
+callsign = "Gallant"
+nation = "South Korea"
+tier = "Workhorse"
+weapons_of = ["Europe", "NATO", "US"]
+loadouts = ["Air to air: MBDA METEOR | IRIS-T", "Strike: GBU-54B LJDAM | GBU-12 Paveway II", "Cruise missiles: Taurus KEPD-350K-2", "Anti-ship", "SEAD"]
+price = { ours = 80, author = 88 }
+radar_size = { ours = 0.06, author = 0.1 }  # its plugin writes its own back each time one appears; Modpack Balance's Boramae.cs undoes that
+radar_range = 50  # km. Its author gave it 90
+top_speed = 2200
+# What the real one carries, and the American weapons of the same kind that South Korea flies.
+carries = ["IRIS-T", "MBDA METEOR", "AIM-9X", "AIM-120C-5", "AIM-120D", "GBU-12 Paveway II", "GBU-39 SDB", "GBU-54B LJDAM", "Taurus KEPD-350K-2"]
+never_carries = ["AIR-2 Genie"]
+why = "Newer and harder to see than the Rafale M and the F-16XL, but without the weapon bays of a stealth fighter, so it has their rank, costs a little more and has the smallest radar signature of them. Its radar reaches 50 km, like the F-15EX's. Its author gave it 90 km and more signature than the FS-12."
+note = "A South Korean fighter with stealthy lines, flown with two engines and one seat. Four missiles lie half sunk in its belly and barely slow it down. Everything else hangs in the open on its wings."
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+ace_tier = 1
+in_guide = false  # nobody has said who made it and on what terms
+in_missions = false  # until a player has flown it
+from_ships = false  # its mod gives it a tail hook and the KR-67's ships, but the real one only flies from land
+hook_misleads = true
+tail_hook = true
+span = 11.2
+length = 16.9
+takeoff = 750
+hangars = ["Revetment", "Shelter", "Medium"]
+takeoff_music = "KR-67 Ifrit"  # instead of a track of its own that nobody names
+
 [J20_NativeMinimum]
 name = "J-20A Weilong"
 group = "Fighters"

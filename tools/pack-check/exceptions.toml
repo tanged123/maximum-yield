@@ -258,5 +258,10 @@ open = true
 
 [[exception]]
 rule = "W1"
+about = "KF-21 Boramae"
+why = "Its mod puts a nuclear air-to-air rocket on its wings, the AIR-2 Genie. The real one has nothing like it, and a fighter of rank 3 that is common in AI hands shouldn't either."
+
+[[exception]]
+rule = "W1"
 about = "J-16 Strike Flanker"
 why = "Its mod lets every pylon take every mount in the game, also ballistic missiles and the decoys and bombs of bombers."

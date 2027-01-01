@@ -99,12 +99,13 @@ namespace ModpackBalance
         /// <summary>
         /// The settings version that last changed a default rule (<see cref="AircraftRule.Before"/>) and a default
         /// number (<see cref="Change.Before"/>). To change one, set its Before and the version here to CurrentVersion + 1.
-        /// ChosenChanged is the version that last added to the chosen weapons (<see cref="UnitTables.ChosenAdded"/>).
+        /// ChosenChanged is the version that last added to the chosen weapons (<see cref="UnitTables.ChosenAdded"/>). Add at the end
+        /// there: a saved list that the new one only continues counts as untouched.
         /// </summary>
         private const int RulesChanged = 8;
-        private const int NumbersChanged = 9;
-        private const int ChosenChanged = 4;
-        private const int CurrentVersion = 9;
+        private const int NumbersChanged = 10;
+        private const int ChosenChanged = 10;
+        private const int CurrentVersion = 10;
 
         internal Settings(ConfigFile config)
         {
@@ -233,7 +234,7 @@ namespace ModpackBalance
                     if (UnitTables.ChosenAdded.TryGetValue(aircraft.Key, out string more)) weapons += ", " + more;
                     ConfigEntry<string> list = config.Bind("Chosen Weapons", setting, weapons,
                         "The modded missiles and bombs this jet can select, by their name in the hangar. Empty: the limits by tier and nation apply.");
-                    if (oldChosen && list.Value == before) list.Value = weapons;
+                    if (oldChosen && (list.Value + ", ").StartsWith(before + ", ", StringComparison.Ordinal) && weapons.StartsWith(list.Value + ", ", StringComparison.Ordinal)) list.Value = weapons;
                     HashSet<string> names = Names(list.Value);
                     if (chosen && names.Count > 0) Chosen[aircraft.Key] = names;
                 }

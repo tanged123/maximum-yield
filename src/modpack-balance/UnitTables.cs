@@ -682,14 +682,17 @@ namespace ModpackBalance
         /// <summary>Weapons that a later version added to those lists. A settings file that still has the list without them gets the new one, once.</summary>
         internal static readonly Dictionary<string, string> ChosenAdded = new Dictionary<string, string>
         {
-            ["F15EX_MTD"] = "AIM-160X SACM, GBU-31V2/B, GBU-38/B, ASM-9A Mjolnir, AAM-44 Bifrost",
-            ["RafaleM_AC8"] = "MBDA METEOR, AM39E Exocet, StormX Shadow",
+            ["F35C_LightningII"] = "AIM-260A JATM, JSM",
+            ["Mirage4000"] = "Matra Magic 2",
+            ["F15EX_MTD"] = "AIM-160X SACM, GBU-31V2/B, GBU-38/B, ASM-9A Mjolnir, AAM-44 Bifrost, AIM-260A JATM",
+            ["RafaleM_AC8"] = "MBDA METEOR, AM39E Exocet, StormX Shadow, MICA-IR, Matra Magic 2",
             ["Su33_FlankerD"] = "K-30M",
-            ["MiG31B"] = "ASM-9A Mjolnir, AAM-44 Bifrost",
+            ["MiG31B"] = "ASM-9A Mjolnir, AAM-44 Bifrost, R-37M",
             ["Su57_Felon"] = "K-30M",
-            ["F35A_Vector2080"] = "AIM-160X SACM, MBDA METEOR, GBU-31V2/B, GBU-32B, GBU-38/B, ASM-9A Mjolnir, AAM-44 Bifrost",
+            ["F35A_Vector2080"] = "AIM-160X SACM, MBDA METEOR, GBU-31V2/B, GBU-32B, GBU-38/B, ASM-9A Mjolnir, AAM-44 Bifrost, AIM-260A JATM, JSM",
+            ["J16_StrikeFlanker"] = "LD-8A",
             ["J20_NativeMinimum"] = "ASM-9A Mjolnir, AAM-44 Bifrost",
-            ["Eroge_J36_Yulong"] = "ASM-9A Mjolnir, AAM-44 Bifrost",
+            ["Eroge_J36_Yulong"] = "ASM-9A Mjolnir, AAM-44 Bifrost, LD-8A",
             ["B1B_Lancer"] = "GBU-31V2/B, GBU-38/B",
         };
 
@@ -796,7 +799,7 @@ namespace ModpackBalance
             ["Su33_FlankerD"] = "Air to air: R-77-1 | R-27ER; Long range: R-27ER | R-77-1; Anti-ship; Strike",
             ["solar_su30"] = "Multirole; Air to air; Strike; Anti-ship; SEAD",
             ["Su35S"] = "Air to air: R-77-1 | R-27ER; Strike: Kh-38MT | KAB-500Kr-M; Anti-ship: Kh-31AD; SEAD: Kh-31PD; Cruise missiles: Kh-69",
-            ["MiG31B"] = "Long range; Strike; SEAD",
+            ["MiG31B"] = "Long range: R-37M | R-77-1; Strike; SEAD",
             ["PALA_KR44_Revenant"] = "Air to air; Strike; Anti-ship; SEAD",
             ["SmallFighter1"] = "Stealth; Air to air; Strike; Anti-ship",
             ["JP_FS20_CTOL"] = "Stealth; Air to air; Multirole; Strike; Anti-ship",

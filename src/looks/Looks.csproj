@@ -4,7 +4,7 @@
     <AssemblyName>Looks</AssemblyName>
     <RootNamespace>Looks</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.5.8</Version>
+    <Version>1.5.9</Version>
     <DebugType>none</DebugType>
     <!-- For reading files that are outside the runtime's own memory (core/Files.cs). -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

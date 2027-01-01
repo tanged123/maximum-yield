@@ -710,6 +710,7 @@ span = 11
 length = 15.8
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Aryx_F16M_KingViper]
 name = "F-16M King Viper"
@@ -814,6 +815,7 @@ length = 19.41
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 takeoff_music = "KR-67 Ifrit"  # instead of pop song with vocals
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [1509_palafighter1]
 name = "KR-33 Agni"
@@ -860,6 +862,7 @@ from_ships = true
 tail_hook = true
 takeoff = 1200
 takeoff_music = "FS-12 Revoker"  # instead of "Rockstar", with vocals
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Su33_FlankerD]
 name = "Su-33M Flanker-D"
@@ -917,6 +920,7 @@ own_weapons.Antiship = "Kh-31AD"
 own_weapons.Antiradar = "Kh-31PD"
 own_racks = "Su35S_"
 why = "The Russian counterpart of the F-15EX, so it has the same rank and price."
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [MiG31B]
 name = "MiG-31B Foxhound"
@@ -961,6 +965,7 @@ span = 14.1
 length = 20.57
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [SmallFighter1]
 name = "FS-20 Vortex"
@@ -980,6 +985,7 @@ span = 9.3
 length = 14.1
 takeoff = 100
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_FS20_CTOL]
 name = "FS-20C Vortex"
@@ -998,6 +1004,7 @@ ace_tier = 2
 from_ships = true
 tail_hook = true
 takeoff = 800
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_FS20_E]
 name = "FS-20E Strike Vortex"
@@ -1018,6 +1025,7 @@ ace_tier = 0  # a strike aircraft
 from_ships = false
 tail_hook = false
 takeoff = 800
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_EF20_G]
 name = "E/F-20G Vortex"
@@ -1039,6 +1047,7 @@ ace_tier = 0  # a jammer
 from_ships = false
 tail_hook = false
 takeoff = 800
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [P_Trisurface1]
 name = "FS-3 Ternion"
@@ -1059,6 +1068,7 @@ span = 14.6
 length = 24.3
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_FQ20_AN]
 name = "FQ-20AN Vortex"
@@ -1147,6 +1157,7 @@ from_ships = false
 span = 14
 takeoff = 1100
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Multirole1]
 name = "KR-67 Ifrit"
@@ -1166,6 +1177,7 @@ span = 14.3
 length = 19.0
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [BS_KR37Rosomakha]
 name = "KR-37 Rosomakha"
@@ -1203,6 +1215,7 @@ ace_tier = 2
 from_ships = true
 tail_hook = true
 takeoff = 1200
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_KRB67_A]
 name = "KRB-67A Ifrit"
@@ -1221,6 +1234,7 @@ ace_tier = 0  # built to bomb
 from_ships = true
 tail_hook = true
 takeoff = 1200
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_KR67_X2]
 name = "KR-67-X2 Ifrit"
@@ -1239,6 +1253,7 @@ ace_tier = 2
 from_ships = true
 tail_hook = true
 takeoff = 1200
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Aryx_F22E_StrikeRaptor]
 name = "F-22E Strike Raptor"
@@ -1257,6 +1272,7 @@ tail_hook = true
 span = 13.6
 takeoff = 350
 hangars = ["Medium", "Large", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [AC7_YF23_BlackWidowII]
 name = "YF-23 Black Widow II"
@@ -1278,6 +1294,7 @@ span = 13.3
 length = 20.5
 takeoff = 600
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [F35A_Vector2080]
 name = "F-35A Lightning II"
@@ -1291,7 +1308,7 @@ nation = "US"
 tier = "Elite"
 weapons_of = ["US", "NATO", "Europe", "Israel"]
 loadouts = ["Stealth: GBU-53/B SDB II/@Glide", "Air to air", "Strike", "SEAD"]
-drones = "Its Wingmen station brings two Q-4D or FQ-102, or one FQ-20A or FQ-106. They take off from the same airbase, follow your orders and land at a base."
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 price = { ours = 140, author = 65, earlier = 170 }
 rank = { ours = 4, author = 3, earlier = 5 }
 carries = [
@@ -1337,6 +1354,7 @@ span = 13.3
 length = 21.7
 takeoff = 1200
 hangars = ["Revetment", "Medium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Eroge_J36_Yulong]
 name = "J-36 Yulong"
@@ -1359,6 +1377,7 @@ from_ships = false
 span = 23
 takeoff = 1200
 hangars = ["Medium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Aryx_Interceptor1]
 name = "FS-41 Eclipse"
@@ -1382,6 +1401,7 @@ span = 17.6
 length = 18.4
 takeoff = 500
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [ASFX_ShindenII]
 name = "ASF-X Shinden II"
@@ -1403,6 +1423,7 @@ lands_vertically = true
 takeoff = 100
 
 # ---- Strike aircraft and bombers
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Su34_Fullback]
 name = "Su-34 Fullback"
@@ -1593,6 +1614,7 @@ span = 19.2
 length = 18.9
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [baanish_centurion]
 name = "MRB-100 Centurion"
@@ -1727,6 +1749,7 @@ span = 14.1
 length = 19.54
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [E9_Blackout]
 name = "E-9 Blackout"
@@ -2042,6 +2065,7 @@ tail_hook = true
 span = 14.6
 takeoff = 1200
 hangars = ["Medium", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [X02S_StrikeWyvern]
 name = "X-02S Strike Wyvern"
@@ -2068,6 +2092,7 @@ ace_tier = 3
 from_ships = false
 tail_hook = false
 takeoff = 1200
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [ADA01B_Adler]
 name = "ADA-01B Adler"
@@ -2097,6 +2122,7 @@ from_ships = false
 span = 32
 takeoff = 1200
 hangars = ["Medium", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [ADF01_FALKEN]
 name = "ADF-01 Falken"
@@ -2123,6 +2149,7 @@ own_weapons.Glide = "FAEB Fuel-Air Bomb/UAV-45 Malgebolg"
 why = "It cost little more than an F-22E, although it is a superplane. Rank 7 and the higher price make superplanes the last thing you earn."
 ace_tier = 3
 from_ships = false
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [XFA27_Scarface]
 name = "XFA-27 Scarface"
@@ -2148,6 +2175,7 @@ tail_hook = false
 span = 14
 takeoff = 950
 hangars = ["Medium", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [ADFX02_Morgan]
 name = "ADFX-02 Morgan"
@@ -2177,6 +2205,7 @@ tail_hook = false
 span = 15.8
 takeoff = 1200
 hangars = ["Medium", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [ADF11F_Raven]
 name = "ADF-11F Raven"
@@ -2220,6 +2249,7 @@ own_weapons.Antiship = "Starfire"
 own_weapons.Glide = "LSWM"
 why = "A superplane. Rank 7 and the higher price make superplanes the last thing you earn."
 ace_tier = 3
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [MY_FR88_Peregrine]
 name = "FR-88 Peregrine"
@@ -2249,6 +2279,7 @@ span = 22.1  # the wings fold on the ground, and hit things only as far out as t
 length = 18.9
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [BS_Nightjar]
 name = "XF-72 Nightjar"

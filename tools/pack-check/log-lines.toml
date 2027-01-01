@@ -90,6 +90,10 @@ name = "P220 Fixes"
 good = [{ line = "P220 shapes: \\d+ parts changed", after = "AI livery: \\w+ P-220" }]
 
 [[plugin]]
+name = "Mission Pictures"
+good = [{ line = "Missions: [1-9]\\d* missions of single mods left out", after = "Missions screen built", since = "1.2.0" }]
+
+[[plugin]]
 name = "Undertow Models"
 good = [{ line = "Undertow's cockpits prepared while the mission loads", since = "1.4.0" }]
 

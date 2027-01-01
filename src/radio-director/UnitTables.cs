@@ -130,5 +130,20 @@ namespace RadioDirector
             "Hopper",
             "Dart",
         };
+
+        /// <summary>Everything that has nobody aboard, in the air and on the ground.</summary>
+        internal static readonly HashSet<string> Drones = new HashSet<string>
+        {
+            "UCAV1",
+            "P_MiniDrone1",
+            "qs46",
+            "ms17poacher",
+            "JP_FQ20_AN",
+            "kestrel",
+            "ADF11F_WeaponUAV",
+            "UGV1_grenade",
+            "UGV1_SAM",
+            "TankPack_Gremlin",
+        };
     }
 }

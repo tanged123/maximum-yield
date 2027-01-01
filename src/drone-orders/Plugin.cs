@@ -12,7 +12,7 @@ namespace DroneOrders;
 /// orders: a key that nothing else uses, a short list in the pack's own HUD, and only the messages a pilot needs. The mod's
 /// own file stays as its author made it.
 /// </summary>
-[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.0.0")]
+[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.0.1")]
 [BepInDependency(Mothership.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

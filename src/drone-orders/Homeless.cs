@@ -69,6 +69,7 @@ internal static class Homeless
 
     private static void Show(Aircraft carrier, string text)
     {
+        Messages.Note(carrier, text);
         if (!Calls.OfPlayer(carrier, text)) return;
         text = Messages.For(text.Replace(NoRoom, ""));
         if (text == "") return;

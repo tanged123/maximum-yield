@@ -20,8 +20,14 @@ internal sealed class DroneNoseLook : Look
     private const string Key = "JP_FQ20_AN", Relief = "relief.bin", Gloss = "gloss.bin", Shapes = "nose.bin";
     private const string Cockpit = "liftFan/cockpit/", Frame = Cockpit + "canopyHinge/canopyFrame";
 
-    /// <summary>How many points the game's shapes have. With others the aircraft isn't the one that the nose was made for.</summary>
-    private const int FramePoints = 868, FarPoints = 106;
+    /// <summary>
+    /// The corners of the space that the canopy's frame fills. In another one the nose wouldn't fit. Its points aren't counted, because
+    /// the mod cuts every shape of the fuselage along its new bay doors, which leaves the form alone and makes 3140 points out of 868.
+    /// </summary>
+    private static readonly Vector3 FrameLow = new Vector3(-.8325f, .0584f, -1.4592f), FrameHigh = new Vector3(.8325f, .9620f, 1.7195f);
+
+    /// <summary>A point of the far-away shape comes down if it stands higher than this above the nose, in metres.</summary>
+    private const float Above = .005f;
 
     /// <summary>What nobody should see any more, with all that hangs on it: glass, the black tub that is only for outside, and the seat with the mod's camera.</summary>
     private static readonly string[] Gone = { Frame + "/canopy", Frame + "/canopy_int", Cockpit + "cockpit_int_simple", Cockpit + "pilot/EjectionSeat" };
@@ -73,10 +79,9 @@ internal sealed class DroneNoseLook : Look
         global::Looks.Files.Ahead(At(Shapes));
         yield return true;
         Reader file = Reader.Open(At(Shapes));
-        file.Kind("FQN1");
+        file.Kind("FQN2");
         Shape shape = Shape.Read(file, file.Int());
         shape.Corners = new[] { file.Corners() };
-        Vector3[] far = file.Many<Vector3>(2 * file.Int());
         sheet = new NoseSheet(file);
         file.End();
         yield return true;
@@ -92,20 +97,21 @@ internal sealed class DroneNoseLook : Look
         yield return true;
         Pictures.Want(this, new[] { new Pictures.Source(At(Relief), linear: true), new Pictures.Source(At(Gloss), linear: true) }, () =>
         {
-            Close(model, shape, far, skin, standard);
+            Close(model, shape, skin, standard);
             Standard = standard;
         }, part.Stop);
     }
 
     /// <summary>Finds everything first, so that an aircraft of another version stays whole.</summary>
-    private void Close(GameObject model, Shape shape, Vector3[] far, Material skin, Texture2D paint)
+    private void Close(GameObject model, Shape shape, Material skin, Texture2D paint)
     {
         Aircraft aircraft = model.GetComponent<Aircraft>();
         Renderer wearer = Wearer(model);
-        MeshFilter frame = ShapeAt(model, Frame, FramePoints), distant = ShapeAt(model, Cockpit + "cockpit_LOD1", FarPoints);
+        MeshFilter frame = At(model, Frame).GetComponent<MeshFilter>(), distant = At(model, Cockpit + "cockpit_LOD1").GetComponent<MeshFilter>();
+        Fits(frame.sharedMesh);
         Canopy[] canopies = model.GetComponentsInChildren<Canopy>(true);
         MeshFilter[] gone = Gone.SelectMany(path => At(model, path).GetComponentsInChildren<MeshFilter>(true)).ToArray();
-        Mesh lowered = Lower(distant, far);
+        Mesh lowered = Lower(distant, shape, frame.transform);
 
         frame.sharedMesh = shape.Fill(new Mesh { name = "Looks FQ-20AN nose" });
         // The mod cleans stencils out of whatever is named after the game's skin. This has none, and its own pictures.
@@ -136,8 +142,16 @@ internal sealed class DroneNoseLook : Look
         Say($"nose: closed, {gone.Length} pieces of canopy and seat gone");
     }
 
-    /// <summary>The shape for far away includes the canopy. Its points above the nose come down onto it.</summary>
-    private Mesh Lower(MeshFilter distant, Vector3[] far)
+    /// <summary>Complains if the canopy's frame isn't the one that the nose was made for.</summary>
+    internal static void Fits(Mesh frame)
+    {
+        Bounds box = frame.bounds;
+        if ((box.min - FrameLow).magnitude > .01f || (box.max - FrameHigh).magnitude > .01f)
+            throw new InvalidOperationException($"the canopy's frame is another one: {frame.name}, {frame.vertexCount} points, from {box.min:F3} to {box.max:F3}");
+    }
+
+    /// <summary>The shape for far away includes the canopy. Whatever stands above the nose comes down onto it.</summary>
+    private Mesh Lower(MeshFilter distant, Shape nose, Transform place)
     {
         Component painted = distant.GetComponent(farPaint);
         var theirs = painted == null ? null : (Mesh)farOriginal.GetValue(painted);
@@ -146,29 +160,40 @@ internal sealed class DroneNoseLook : Look
         Vector3[] points = lowered.vertices;
         int moved = 0;
         for (int i = 0; i < points.Length; i++)
-            for (int k = 0; k < far.Length; k += 2)
-                if ((points[i] - far[k]).sqrMagnitude < 1e-4f)
-                {
-                    points[i] = far[k + 1];
-                    moved++;
-                    break;
-                }
-        if (moved == 0) throw new InvalidOperationException("its shape for far away is another one");
+        {
+            Vector3 point = place.InverseTransformPoint(distant.transform.TransformPoint(points[i]));
+            float height = HeightAt(nose, point.x, point.z);
+            if (point.y <= height + Above) continue;
+            points[i] = distant.transform.InverseTransformPoint(place.TransformPoint(new Vector3(point.x, height, point.z)));
+            moved++;
+        }
+        if (moved == 0) throw new InvalidOperationException("its shape for far away has no canopy");
         lowered.vertices = points;
         lowered.RecalculateBounds();
         return lowered;
     }
 
+    /// <summary>How high the nose is at a place seen from above, or no limit beside it.</summary>
+    private static float HeightAt(Shape nose, float x, float z)
+    {
+        const float edge = -1e-4f;
+        float highest = float.NegativeInfinity;
+        ushort[] corners = nose.Corners[0];
+        for (int i = 0; i < corners.Length; i += 3)
+        {
+            Vector3 a = nose.Points[corners[i]], b = nose.Points[corners[i + 1]], c = nose.Points[corners[i + 2]];
+            float area = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z);
+            if (Mathf.Abs(area) < 1e-9f) continue;
+            float ofA = ((b.z - c.z) * (x - c.x) + (c.x - b.x) * (z - c.z)) / area, ofB = ((c.z - a.z) * (x - c.x) + (a.x - c.x) * (z - c.z)) / area;
+            float ofC = 1f - ofA - ofB;
+            if (ofA >= edge && ofB >= edge && ofC >= edge) highest = Mathf.Max(highest, ofA * a.y + ofB * b.y + ofC * c.y);
+        }
+        return float.IsNegativeInfinity(highest) ? float.PositiveInfinity : highest;
+    }
+
     private static Transform At(GameObject model, string path) => model.transform.Find(path) ?? throw new InvalidOperationException("no " + path);
 
     private static Renderer Wearer(GameObject model) => At(model, Frame).GetComponent<Renderer>();
-
-    private static MeshFilter ShapeAt(GameObject model, string path, int points)
-    {
-        MeshFilter found = At(model, path).GetComponent<MeshFilter>();
-        if (found.sharedMesh.vertexCount != points) throw new InvalidOperationException($"{path} has {found.sharedMesh.vertexCount} points instead of {points}");
-        return found;
-    }
 
     private static void AfterSetLivery(Aircraft ___aircraft, LiveryData livery)
     {

@@ -719,7 +719,9 @@
 {"key": "UT_Maelstrom", "name": "Maelstrom Class Submarine", "src": "", "price": 2200, "armour": "131/100", "launchers": 0, "missiles": 0, "guns": 0, "lasers": 0, "radar": 25},
 {"key": "UT_Murmur", "name": "Murmur Class Submarine", "src": "", "price": 650, "armour": "131/100", "launchers": 0, "missiles": 0, "guns": 0, "lasers": 0, "radar": 25},
 {"key": "UT_Scylla", "name": "Scylla Class Submarine", "src": "", "price": 500, "armour": "131/100", "launchers": 0, "missiles": 0, "guns": 0, "lasers": 0, "radar": 25},
-{"key": "UT_Warden", "name": "Warden Class Submarine", "src": "", "price": 1800, "armour": "131/100", "launchers": 0, "missiles": 0, "guns": 0, "lasers": 0, "radar": 25}
+{"key": "UT_Warden", "name": "Warden Class Submarine", "src": "", "price": 1800, "armour": "131/100", "launchers": 0, "missiles": 0, "guns": 0, "lasers": 0, "radar": 25},
+{"key": "baanish_arsenal_188", "name": "Atlas Class Arsenal Ship", "src": "", "price": 1050, "armour": "0/0", "launchers": 6, "missiles": 468, "guns": 2, "lasers": 0, "radar": 0},
+{"key": "baanish_missile_boat", "name": "Typhoon Class Missile Boat", "src": "", "price": 60, "armour": "120/168", "launchers": 1, "missiles": 6, "guns": 1, "lasers": 0, "radar": 0}
 ],
 "vehicles": [
 {"key": "Aryx_HLT_HSM_Nuke", "name": "HLT Hypersonic Nuclear Missile Launcher", "code": "TBM", "price": 15.7, "tier": 1, "tough": 0.5, "src": "AryxWeaponsPack_1."},
@@ -880,6 +882,8 @@
 {"key": "TankPack_MSV_CP", "name": "MSV Command Post", "src": "", "code": "CP", "price": 14, "tier": 1, "tough": 0.5},
 {"key": "TankPack_DroneTruck", "name": "DLV-2 Drone Launcher", "src": "", "code": "UAV", "price": 18, "tier": 2, "tough": 1},
 {"key": "TankPack_Kolos", "name": "Kolos Land Cruiser", "src": "", "code": "LC", "price": 120, "tier": 6, "tough": 20},
-{"key": "baanish_hlt_flak155", "name": "HLT Birdshot Flak Gun", "src": "", "code": "FLAK", "price": 14, "tier": 1, "tough": 0.5}
+{"key": "baanish_hlt_flak155", "name": "HLT Birdshot Flak Gun", "src": "", "code": "FLAK", "price": 14, "tier": 1, "tough": 0.5},
+{"key": "baanish_msv_drone", "name": "MSV Locust Drone Launcher", "src": "", "code": "UAV", "price": 15, "tier": 1, "tough": 0.5},
+{"key": "baanish_hlt_coastal", "name": "HLT Harpoon Launcher", "src": "", "code": "ASHM", "price": 16, "tier": 1, "tough": 0.5}
 ]
 }

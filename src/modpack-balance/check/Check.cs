@@ -1460,11 +1460,11 @@ static class Check
         {
             Price = 500f, Stations = new[]
             {
-                Place("HGP Mount", 1, new int[0], Store("27mm Cannon", 540, 0f, 278f, LoadoutPlanner.Sort.Gun)), Place("RG Mount", 1, new int[0], Store("Cordium Railgun", 12, 6f, 1860f)),
+                Place("HGP Mount", 1, new int[0], Store("27mm Cannon", 540, 0f, 278f, LoadoutPlanner.Sort.Gun)), Place("RG Mount", 1, new int[0], Store("Cordium Railgun", 6, 36f, 1860f)),
                 Place("BML Mount", 1, new int[0], Store("BML-U Burst Missile Launcher", 4, 10f, 1280f)), Place("STDM Mount", 2, new int[0], Store("EUFB (250kt)", 1, 28f, 400f), Store("AAM-45 Sabre", 1, 5f, 400f))
             }
         };
-        Same("Mk.1 loadout", Planned(wingman, UnitTables.Wanted["PWMK1"]), "Multirole: 27mm Cannon x540, Cordium Railgun x12, BML-U Burst Missile Launcher x4, AAM-45 Sabre x1");
+        Same("Mk.1 loadout", Planned(wingman, UnitTables.Wanted["PWMK1"]), "Multirole: 27mm Cannon x540, Cordium Railgun x6, BML-U Burst Missile Launcher x4, AAM-45 Sabre x1");
 
         // A fuel tank or tail hook is a rack without any weapon.
         var empty = New<WeaponMount>();

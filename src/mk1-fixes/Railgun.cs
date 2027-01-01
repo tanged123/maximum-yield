@@ -8,34 +8,45 @@ using UnityEngine;
 namespace Mk1Fixes;
 
 /// <summary>
-/// The author's shots go through hills, so there was no cover from them, and only what they touched took harm. Here they end at
-/// the ground, a building or the sea, and each bursts once: at the first ship, vehicle or building in its way, or where it ends.
-/// Shots at aircraft don't burst.
+/// The author's shots went through hills and only hurt what they touched. Here each goes off once like the game's 1.5 kiloton bomb,
+/// with its picture, sound and shock wave: on the first thing in its way that isn't a friend, on the ground or the sea, or in the
+/// air where it passes closest to an enemy aircraft or a selected target. That ends the shot.
 /// </summary>
 internal static class Railgun
 {
-    /// <summary>The burst in kg of explosive. A large bomb has 500. It does most harm within 5 m and hurts soft targets up to about 30 m.</summary>
-    internal const float Burst = 100f;
+    /// <summary>In kg of explosive, as the game counts: 1.5 kilotons.</summary>
+    internal const float Yield = 1.5e6f;
 
-    /// <summary>The game's missile with a warhead of that size, which lends its explosions.</summary>
-    internal const string Donor = "AGM_heavy";
+    /// <summary>The mount of the game's bomb with that yield, which lends its warhead.</summary>
+    internal const string Donor = "nuclearBomb1_internal";
 
-    /// <summary>How far a shot goes into what stopped it, so that the building it hit is inside its reach.</summary>
+    /// <summary>Without that bomb it bursts like a large ordinary one.</summary>
+    private const float Fallback = 500f;
+
+    /// <summary>In metres. It goes off in the air when it passes an enemy within this.</summary>
+    internal const float Proximity = 80f;
+
+    /// <summary>In metres. Nearer to the aircraft that fired it, only a hit sets it off. The blast reaches about 1.5 km.</summary>
+    internal const float ArmedFrom = 1500f;
+
+    /// <summary>How far a shot goes into what stopped it, so that its own damage still counts there.</summary>
     private const float Depth = 3f;
 
     /// <summary>How far before the surface it bursts. A blast that starts inside a wall reaches nothing.</summary>
     private const float Before = 0.3f;
 
-    internal enum Surface { None, Unit, Ground, Sea }
+    internal enum Surface { None, Unit, Ground, Sea, Air }
 
-    private sealed class Shot { internal bool HasBurst, Over; }
+    private sealed class Shot { internal bool Over; internal float Flown; }
 
     /// <summary>The mod keeps one set of hit parts for each shot, which stands for it here.</summary>
     private static readonly ConditionalWeakTable<object, Shot> Shots = new();
 
     private static readonly RaycastHit[] Hits = new RaycastHit[64];
-    private static readonly Dictionary<Surface, GameObject> Effects = new();
     private static readonly int Solid = ~(PhysicsLayers.ExclusionZonesMask | PhysicsLayers.IgnoreCollisionsMask | PhysicsLayers.MusicAreaMask);
+    private static readonly FieldInfo Warhead = AccessTools.Field(typeof(Missile), "warhead"), Used = AccessTools.Field(typeof(Missile.Warhead), "detonated");
+    private static readonly MethodInfo Clone = AccessTools.Method(typeof(object), "MemberwiseClone");
+    private static Missile.Warhead warhead;
     private static MethodInfo step;
     private static bool failed;
 
@@ -43,24 +54,23 @@ internal static class Railgun
     {
         step = AccessTools.DeclaredMethod(mod.GetType("PWMk1.Weapons.RailgunWeapon"), "ApplyMovingDamage",
             new[] { typeof(Vector3), typeof(Vector3), typeof(HashSet<IDamageable>) });
+        if (Warhead == null || Used == null) return "no Missile.warhead";
         return step == null ? "no RailgunWeapon.ApplyMovingDamage" : null;
     }
 
     internal static void Install(Harmony harmony) => harmony.Patch(step, prefix: new HarmonyMethod(typeof(Railgun), nameof(BeforeStep)));
 
-    /// <summary>Takes the explosions from the game's own missile.</summary>
+    /// <summary>Takes the warhead from the game's own bomb.</summary>
     internal static void Prepare(Encyclopedia book)
     {
-        Missile missile = book.missiles.Find(unit => unit != null && unit.jsonKey == Donor)?.unitPrefab?.GetComponent<Missile>();
-        object warhead = missile == null ? null : AccessTools.Field(typeof(Missile), "warhead").GetValue(missile);
-        Effects.Clear();
-        if (warhead != null)
-            foreach ((Surface surface, string field) in new[] { (Surface.Unit, "armorEffect"), (Surface.Ground, "terrainEffect"), (Surface.Sea, "underwaterEffect") })
-                if (AccessTools.Field(warhead.GetType(), field)?.GetValue(warhead) is GameObject effect && effect != null) Effects[surface] = effect;
-        if (Effects.Count < 3) Plugin.Log?.LogWarning($"The Mk.1's railgun bursts without a picture: {Donor} has {Effects.Count} of 3 explosions");
+        GameObject bomb = book.weaponMounts.Find(mount => mount != null && mount.jsonKey == Donor)?.info?.weaponPrefab;
+        Missile missile = bomb == null ? null : bomb.GetComponent<Missile>();
+        warhead = missile == null || Mathf.Abs(missile.GetYield() / Yield - 1f) > 0.1f ? null : Warhead.GetValue(missile) as Missile.Warhead;
+        if (warhead == null) Plugin.Log?.LogWarning($"The Mk.1's railgun bursts like {Fallback:0} kg only: {Donor} is not the game's 1.5 kt bomb");
+        else Plugin.Log?.LogInfo("The Mk.1's railgun has the blast of the game's 1.5 kt bomb");
     }
 
-    // The mod calls this in every frame of a shot's flight, on every player's computer. Only the server's call does harm.
+    // The mod calls this in every frame of a shot's flight, on every player's computer. Only the server's blast does harm.
     private static bool BeforeStep(Weapon __instance, Vector3 __0, ref Vector3 __1, object __2)
     {
         Shot shot = Shots.GetOrCreateValue(__2);
@@ -68,19 +78,17 @@ internal static class Railgun
         try
         {
             Vector3 way = __1 - __0;
+            Unit own = __instance.attachedUnit;
             float ground = Physics.Linecast(__0, __1, out RaycastHit hit, PhysicsLayers.StaticsMask) ? hit.distance : float.MaxValue;
-            RaycastHit struck = default;
-            float unit = shot.HasBurst ? float.MaxValue : NearestUnit(__instance.attachedUnit, __0, way, out struck);
-            (Surface surface, float distance, bool ends) = Meet(ground, unit, ToSea(__0, __1, Datum.LocalSeaY));
-            if (surface != Surface.None && !shot.HasBurst)
-            {
-                shot.HasBurst = true;
-                Vector3 normal = surface == Surface.Unit ? struck.normal : surface == Surface.Ground ? hit.normal : Vector3.up;
-                Explode(surface, __0 + way.normalized * Mathf.Max(0f, distance - Before), normal, __instance.attachedUnit);
-            }
-            if (!ends) return true;
+            float unit = NearestUnit(own, __0, way, out RaycastHit struck);
+            float air = NearestPass(own, __0, __1, shot.Flown);
+            shot.Flown += way.magnitude;
+            (Surface surface, float distance) = Meet(ground, unit, ToSea(__0, __1, Datum.LocalSeaY), air);
+            if (surface == Surface.None) return true;
             shot.Over = true;
-            __1 = End(__0, __1, Mathf.Min(ground, distance));
+            Vector3 normal = surface == Surface.Unit ? struck.normal : surface == Surface.Ground ? hit.normal : Vector3.up;
+            Explode(surface, __0 + way.normalized * Mathf.Max(0f, distance - Before), normal == Vector3.zero ? Vector3.up : normal, own);
+            __1 = End(__0, __1, distance);
         }
         catch (Exception problem)
         {
@@ -90,17 +98,15 @@ internal static class Railgun
         return true;
     }
 
-    /// <summary>
-    /// What a shot meets first in one step, how far away, and whether its way ends in this step. It goes on through a unit, but if
-    /// the ground is right behind, it ends there all the same.
-    /// </summary>
-    internal static (Surface Surface, float Distance, bool Ends) Meet(float ground, float unit, float sea)
+    /// <summary>What sets a shot off first in one step, and how far along the step.</summary>
+    internal static (Surface Surface, float Distance) Meet(float ground, float unit, float sea, float air)
     {
-        float end = Mathf.Min(ground, sea);
-        bool ends = end < float.MaxValue;
+        float end = Mathf.Min(ground, sea), first = Mathf.Min(end, unit);
+        // Passing something is only a reason to go off when nothing is hit before.
+        if (air < first) return (Surface.Air, air);
         // The parts of a building are units and ground at once.
-        if (unit < float.MaxValue && unit <= end + Before) return (Surface.Unit, unit, ends);
-        return ends ? (ground <= sea ? Surface.Ground : Surface.Sea, end, true) : (Surface.None, 0f, false);
+        if (unit < float.MaxValue && unit <= end + Before) return (Surface.Unit, unit);
+        return end < float.MaxValue ? (ground <= sea ? Surface.Ground : Surface.Sea, end) : (Surface.None, 0f);
     }
 
     /// <summary>How far it is along the way to the surface of the sea, if the way goes down through it.</summary>
@@ -121,18 +127,47 @@ internal static class Railgun
     }
 
     /// <summary>Whether a shot bursts on it.</summary>
-    internal static bool IsTarget(Unit unit, Unit own) => unit != null && unit != own && !(unit is Aircraft) && !(unit is Missile);
+    internal static bool IsTarget(Unit unit, Unit own) => unit != null && unit != own && !(unit is Missile) && !IsFriend(unit, own);
+
+    private static bool IsFriend(Unit unit, Unit own) => own != null && own.NetworkHQ != null && unit.NetworkHQ == own.NetworkHQ;
+
+    /// <summary>How far along the step the shot passes an enemy closest. Other units than aircraft count only if they are selected.</summary>
+    private static float NearestPass(Unit own, Vector3 from, Vector3 to, float flown)
+    {
+        float nearest = float.MaxValue;
+        if (own == null || flown + (to - from).magnitude < ArmedFrom) return nearest;
+        List<Unit> selected = own is Aircraft aircraft && aircraft.weaponManager != null ? aircraft.weaponManager.GetTargetList() : null;
+        foreach (Unit unit in UnitRegistry.allUnits)
+        {
+            if (unit == null || unit.disabled || !IsTarget(unit, own) || unit.NetworkHQ == null) continue;
+            if (!(unit is Aircraft) && (selected == null || !selected.Contains(unit))) continue;
+            float along = Pass(from, to, unit.transform.position);
+            if (along < nearest && flown + along >= ArmedFrom) nearest = along;
+        }
+        return nearest;
+    }
+
+    /// <summary>How far along the step it is nearest to a place, if that is within <see cref="Proximity"/> and it doesn't come nearer after the step.</summary>
+    internal static float Pass(Vector3 from, Vector3 to, Vector3 place)
+    {
+        Vector3 way = to - from;
+        float length = way.magnitude, along = length < 0.01f ? 0f : Vector3.Dot(place - from, way) / length;
+        if (along < 0f || along >= length) return float.MaxValue;
+        return (from + way * (along / length) - place).sqrMagnitude <= Proximity * Proximity ? along : float.MaxValue;
+    }
 
     private static void Explode(Surface surface, Vector3 place, Vector3 normal, Unit owner)
     {
-        if (Effects.TryGetValue(surface, out GameObject effect) && effect != null)
+        PersistentID by = owner == null ? PersistentID.None : owner.persistentID;
+        if (warhead == null)
         {
-            GameObject shown = UnityEngine.Object.Instantiate(effect, Datum.origin);
-            // As the game places them: the one on water stands upright, the others look away from the surface.
-            shown.transform.SetPositionAndRotation(place, surface == Surface.Sea || normal == Vector3.zero ? Quaternion.identity : Quaternion.LookRotation(normal));
-            UnityEngine.Object.Destroy(shown, 30f);
+            DamageEffects.BlastFrag(Fallback, place, by, PersistentID.None);
+            return;
         }
-        DamageEffects.BlastFrag(Burst, place, owner == null ? PersistentID.None : owner.persistentID, PersistentID.None);
+        // A warhead goes off only once, so each shot has its own.
+        var own = (Missile.Warhead)Clone.Invoke(warhead, null);
+        Used.SetValue(own, false);
+        own.Detonate(null, by, place, normal, true, Yield, surface == Surface.Unit, surface == Surface.Ground);
     }
 
     internal static Vector3 End(Vector3 from, Vector3 to, float distance)

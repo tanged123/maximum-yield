@@ -7,7 +7,7 @@ using HarmonyLib;
 namespace MissionWeather;
 
 /// <summary>Weather and time of day come from the mission, and are changed on the Customize Mission page, not during a flight.</summary>
-[BepInPlugin("tanged123.missionweather", "Mission Weather", "1.1.0")]
+[BepInPlugin("tanged123.missionweather", "Mission Weather", "1.1.1")]
 [BepInDependency(ClientEffects.Id, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Dawn.Id, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin

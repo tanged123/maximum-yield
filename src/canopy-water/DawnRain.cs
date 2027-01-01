@@ -24,13 +24,13 @@ internal sealed class DawnRain
         rain = Number(manager, "viewPrecipitation");
         cloud = Number(manager, "viewCondensation");
         snow = Number(manager, "viewSnow");
-        water = GlassOnly.Method(glass, "UpdateSim");
-        draw = GlassOnly.Method(glass, "Draw");
-        wetness = GlassOnly.Method(core.GetType(weather + "Domain.CanopyShaderParams", true), "Wetness");
+        water = RainOnly.Method(glass, "UpdateSim");
+        draw = RainOnly.Method(glass, "Draw");
+        wetness = RainOnly.Method(core.GetType(weather + "Domain.CanopyShaderParams", true), "Wetness");
         if (draw.ReturnType != typeof(bool) || wetness.ReturnType != typeof(float)) throw new MissingMethodException("Dawn draws its canopy rain in another way");
     }
 
-    private static AccessTools.FieldRef<object, float> Number(Type type, string name) => AccessTools.FieldRefAccess<object, float>(GlassOnly.Field(type, name));
+    private static AccessTools.FieldRef<object, float> Number(Type type, string name) => AccessTools.FieldRefAccess<object, float>(RainOnly.Field(type, name));
 
     /// <summary>
     /// Dawn has already taken roofs and the height of the clouds into account. Its snow melts into no drops here. Outside a

@@ -1,6 +1,6 @@
 # Far Horizon
 
-The view into the distance: forests, the sea and condensation trails. Each part has its own setting in
+The view into the distance: forests, the sea, condensation trails and lights at night. Each part has its own setting in
 `BepInEx/config/tanged123.farhorizon.cfg`. They apply at once, soft contrails to new trails only.
 
 ## Far forests
@@ -46,6 +46,17 @@ looked like hard white lines, for three reasons:
 
 There are no more points than before, so it costs nothing on the processor. The mod's own settings for trails still count. If a later
 version of the mod is built differently, its trails stay as they are and `BepInEx/LogOutput.log` says so.
+
+## Nights
+
+Days stay as they are. Everything here comes in while the sun goes down.
+
+- **Night glow.** At night the game makes its bloom six times as strong as by day, and lets everything that is a little bright glow: HUD
+  markers, text and cockpit screens as well as flames. `Night glow` sets how much of that is left. 1 is the game's own, 0 is as by day. At the
+  default of 0.4, markers and text stay crisp, and flames and lamps, which are many times brighter, keep about half of their glow.
+- **Clearer storm nights.** In the heaviest storm the game's haze leaves about 5 % of a light 6 km away, and Dawn's rain haze takes most of
+  that, so a burning aircraft can't be seen. At night the game's storm haze is now 40 % as thick, Dawn's rain and overcast count half, and the
+  storm no longer darkens the haze. About 11 % of that light is left.
 
 ## Build and check
 

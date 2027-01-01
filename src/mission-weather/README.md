@@ -10,7 +10,8 @@ no longer counts, and a storm that a mission builds up never comes:
 - [Client Effects & Weather](https://github.com/Kelly-D-Ripper/Kellys-Client-Effects) has a new random sky at every start and moves
   other weather across the map. It also puts an "FX" button on the map, with a panel that changes the weather and the clock in the
   middle of a flight.
-- Dawn Visual Pack changes the weather every two to five minutes, from a random list, and has a "weather action" in its settings.
+- Dawn Visual Pack 0.3.0 rounds the mission's weather to one of five kinds. With "Random conditions" it then goes on with a random list of
+  its own, and it never notices when a mission changes the weather. It also has a "weather action" in its settings.
 
 ## What it does
 
@@ -20,7 +21,7 @@ no longer counts, and a storm that a mission builds up never comes:
 - The FX button and the weather window are gone, and so are Dawn's weather action and the settings (F1) that decided its weather.
   Everything about how the two mods look and sound keeps its switches there.
 
-With Dawn, conditions of about 0.65 and more bring rain, 0.8 and more thunderstorms. Places on the map differ a little, as in Dawn.
+Dawn has to be 0.3.0 or newer; for 0.2.0 use Mission Weather 1.1.0. With Dawn, conditions of about 0.65 and more bring rain, 0.8 and more thunderstorms. Places on the map differ a little, as in Dawn.
 
 The clock runs as before, at the mission's "Time speed". Two things don't follow the mission: turbulence that it changes on the way
 (none of our missions does), and turbulence in clouds and rain, which the weather mods add to the mission's. In someone else's game

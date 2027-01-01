@@ -31,6 +31,9 @@ internal static class Markers
 
     internal static bool Ready => known.Count > 0;
 
+    /// <summary>The game's own HUD markers, as found so far.</summary>
+    internal static IEnumerable<Sprite> OnHud => known.Where(entry => MarkerRules.IsHudMarker(entry.Key)).Select(entry => entry.Value).ToList();
+
     /// <summary>Call before mods add their units. What is known stays, so a mod's copy never takes the place of the original.</summary>
     internal static void Learn(Encyclopedia book)
     {

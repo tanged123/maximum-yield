@@ -945,6 +945,8 @@ namespace ModpackBalance
             ["Gunmaggedon_Searchlight"] = "SL-1 Searchlight",
             ["Gunmaggedon_Stonehenge_JammingFacility"] = "Stonehenge Fire Control",
             ["baanish_hlt_flak155"] = "HLT Birdshot Flak Gun",
+            ["baanish_hlt_coastal"] = "HLT Harpoon Launcher",
+            ["baanish_msv_drone"] = "MSV Locust Drone Launcher",
         };
 
         /// <summary>Short codes of aircraft that differ from the designation in the name. The hangar and the encyclopedia show the two side by side and leave out what the name repeats, which fails for "E9" next to "E-9 Blackout".</summary>

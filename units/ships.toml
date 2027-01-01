@@ -745,3 +745,25 @@ price = { ours = 2400, author = 1800 }
 symbol = "submarine"
 map_from_model = true
 ai = "common"
+
+# ---- Baanish Industries
+
+[baanish_arsenal_188]
+name = "Atlas Class Arsenal Ship"  # the Aryx pack has an Atlas Class Supply Ship, but ATLAS is painted on this one's stern
+mod = "baanish-industries"
+class = "Cruiser"
+symbol = "cruiser"
+ai = "never"
+arsenal = "Boscali"
+height = 4
+note = "120 AShM-300s and 160 RAM-45s in one unarmoured hull, fired in waves of 16. It has no radar of its own: its air defence needs a friendly ship's within 50 km, and a hit can set off the magazines."
+
+[baanish_missile_boat]
+name = "Typhoon Class Missile Boat"
+mod = "baanish-industries"
+class = "Patrol boat"
+symbol = "missile_boat"
+ai = "never"
+side = "Primeva"
+height = 2.5
+note = "A fast catamaran with six AShM-300s, a 30 mm gun and three Sobek drone boats, which hides near the coast."

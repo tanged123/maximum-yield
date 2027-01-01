@@ -8,7 +8,8 @@ namespace FarHorizon;
 /// <summary>
 /// Makes the condensation trails of Client Effects &amp; Weather soft. The game itself has none. The mod draws each as a ribbon that keeps
 /// its width and full opacity for minutes, with a picture that has no smaller copies for the distance, so from afar it is a hard white
-/// line. A ribbon also holds at most 1,000 points: a fast jet runs out, and what it flew meanwhile becomes one straight line.
+/// line, and with a shader that no cloud covers. A ribbon also holds at most 1,000 points: a fast jet runs out, and what it flew
+/// meanwhile becomes one straight line.
 /// </summary>
 internal static class Contrails
 {
@@ -24,13 +25,18 @@ internal static class Contrails
     /// <summary>How much wider than the mod's final width a trail is when it disappears.</summary>
     internal const float SpreadsTo = 3f;
 
+    /// <summary>What the game draws its own smoke with. It thins whatever lies in or behind a cloud; the mod's shader knows no clouds.</summary>
+    private const string SmokeShader = "CloudAware/Particles/Lit";
+
+    private static readonly string[] SmokeKeywords = { "_NORMALMAP", "_RECEIVE_SHADOWS_OFF", "_SOFTPARTICLES_ON", "_SURFACE_TYPE_TRANSPARENT" };
+
     private const string Trails = "KropClientEffects.Patches.ContrailEffectPatch", Pictures = "KropClientEffects.EffectTextures";
 
     private static Func<bool> on;
     private static Func<float> spacing, lifetime, widenTime, firstWidth, finalWidth;
     private static AccessTools.FieldRef<object, float> untilNextPoint;
-    private static Texture hard, soft;
-    private static bool pictureFailed;
+    private static Material soft;
+    private static bool materialFailed;
 
     internal static void Install(Harmony harmony, Func<bool> setting)
     {
@@ -117,25 +123,46 @@ internal static class Contrails
         return step * speed * (1f / mods - 1f / Spacing(speed, normal, life));
     }
 
-    // Asked for once per new trail; all trails share the one material.
-    private static void AfterMaterial(Material __result)
+    // Asked for once per new trail. All trails share one material: the mod's own, or ours made from it.
+    private static void AfterMaterial(ref Material __result)
     {
-        if (__result == null || pictureFailed) return;
+        if (__result == null || materialFailed || !on()) return;
         try
         {
-            if (soft == null)
-            {
-                hard = __result.mainTexture;
-                soft = WithSmallerCopies((Texture2D)hard);
-                Plugin.Log.LogInfo($"Contrails: soft trails are on, their picture has {soft.mipmapCount} sizes");
-            }
-            __result.mainTexture = on() ? soft : hard;
+            if (soft == null) soft = Soft(__result);
+            __result = soft;
         }
         catch (Exception e)
         {
-            pictureFailed = true;
-            Plugin.Log.LogWarning("Contrails: distant trails keep a rough edge. " + e.Message);
+            materialFailed = true;
+            Plugin.Log.LogWarning("Contrails: distant trails keep a rough edge, and clouds don't cover them. " + e.Message);
         }
+    }
+
+    private static Material Soft(Material mods)
+    {
+        Texture2D picture = WithSmallerCopies((Texture2D)mods.mainTexture);
+        var material = new Material(mods) { name = "Soft contrail", mainTexture = picture, hideFlags = HideFlags.DontUnloadUnusedAsset };
+        Shader smoke = Shader.Find(SmokeShader);
+        if (smoke != null) LikeSmoke(material, smoke);
+        else Plugin.Log.LogWarning($"Contrails: clouds don't cover trails, the game has no \"{SmokeShader}\"");
+        Plugin.Log.LogInfo($"Contrails: soft trails are on, their picture has {picture.mipmapCount} sizes" + (smoke != null ? ", clouds cover them" : ""));
+        return material;
+    }
+
+    // The game ships each shader only with the combinations of keywords its own materials use. SmokeKeywords is one of them. With any other
+    // set Unity silently takes a near one, which may not be see-through. None of the near ones of the mod's shader is.
+    private static void LikeSmoke(Material material, Shader smoke)
+    {
+        material.shader = smoke;
+        material.shaderKeywords = SmokeKeywords;
+        // Values of the game's material "smokeRibbon": a trail fades over its last 5 m in front of something solid.
+        material.SetFloat("_SoftParticlesEnabled", 1f);
+        material.SetVector("_SoftParticleFadeParams", new Vector4(0f, .2f, 0f, 0f));
+        material.SetFloat("_SrcBlendAlpha", 1f);
+        material.SetFloat("_DstBlendAlpha", 10f);
+        // A new shader brings its own place in the drawing order. The game's smoke ribbons have this one.
+        material.renderQueue = 2999;
     }
 
     private static Texture2D WithSmallerCopies(Texture2D picture)

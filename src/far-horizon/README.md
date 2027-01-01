@@ -35,14 +35,16 @@ If a later version of one of the mods is built differently, the plugin leaves it
 
 ## Soft contrails
 
-The game has no condensation trails. Client Effects & Weather draws them between 5 and 12 km up, as ribbons that last three minutes. They
-looked like hard white lines, for three reasons:
+The game has no condensation trails. Client Effects & Weather draws them between 5 and 12 km up, behind aircraft and
+burning missiles, as ribbons that last three minutes. They
+looked like hard white lines, for four reasons:
 
 - After ten seconds a trail stopped spreading, and it kept its full opacity almost to the end. Now it spreads on to three times the mod's
   final width and thins out with age.
 - Its picture had no smaller copies for the distance, so far trails had rough, bright edges. Now it has.
 - A trail holds at most 1,000 points, 50 m apart. A jet above about 1,000 km/h used them up, and the rest of its way became one straight line with a
   sharp corner at each end: 19 km long at 400 m/s. Now the points of fast aircraft lie farther apart, 76 m at that speed, so they last.
+- They were drawn in full in front of clouds, even from behind or inside them. Now they use the shader of the game's own smoke, which clouds cover.
 
 There are no more points than before, so it costs nothing on the processor. The mod's own settings for trails still count. If a later
 version of the mod is built differently, its trails stay as they are and `BepInEx/LogOutput.log` says so.

@@ -51,7 +51,7 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [Expansion 2082](https://github.com/Primeva2082/Expansion2082) | 1.0.3 | Weapons and units. | None published |
 | [A-55B Evictor](https://github.com/MangoHabanero99/A55B-Evictor) | 1.0.6 | Aircraft. | All rights reserved |
 | [SB-3 Super Buccaneer](https://github.com/MangoHabanero99/SB3-Super-Buccaneer) | 1.4.1 | Aircraft. | All rights reserved |
-| [FR-80 Huntsman](https://github.com/oxygenwalrus/FR-80-Huntsman) | 0.5.35 | Aircraft. | MIT for the code |
+| [FR-80 Huntsman](https://github.com/oxygenwalrus/FR-80-Huntsman) | 0.5.42 | Aircraft. | MIT for the code |
 | [SAH-24 Wild Vepr](https://github.com/HoneyCEP/sah24-wild-vepr) | 0.5.10 | Helicopter. | Own terms, see its page |
 | [AH-16N Little Owl](https://github.com/Talon-One-Fighter-Squadron/AH-16N-Little-Owl) | 1.0.8.53 | Scout helicopter. | None published |
 | [MRB-100 Centurion](https://github.com/baanish/MRB-100-Centurion) | 0.5.4 | Bomber. | MIT |
@@ -67,7 +67,7 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | F-35A Vector | 0.67.0 | Aircraft. | Not known |
 | JF-17 Thunder | 1.0.0 | Aircraft, with its 0.35 fix. | Not known |
 | [OH-58G Kiowa Chief](https://github.com/KcTries/OH-58G-Kiowa-Chief) | 1.0.1 | Scout helicopter. Needs Blueprinter. | None published |
-| BT-01 Thunderbolt | 2.32.0 | Two-seat attack helicopter. Needs Blueprinter. | Not known |
+| BT-01 Thunderbolt by zander | 3.1.2 | Two-seat attack helicopter. Needs Blueprinter. | Not known |
 | Ka-50 | 0.9.2, with smaller pictures | Attack helicopter with its own flight physics. Needs Blueprinter and Ka-50 Fixes. | Not known |
 | Courier Fixes | 1.6.0 | Stronger landing gear, normal cargo loading and engine sounds for the JFD-28 Courier and BG-280 Bastion. | Ours |
 | [Ka-50 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/ka50-fixes) | 1.5.0 | Makes the Ka-50 follow the same rules as the pack's other helicopters. Does nothing without it. | Ours |
@@ -91,8 +91,8 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.4.0 | Modded aircraft only fly from airfields that are big enough for them. | Ours |
 | Submarine Pack | 2.0.0 | Submarines, sailed by the computer. | Not known |
 | [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.3.1 | Gives a mission's submarines their crews, and later aircraft the sonobuoys and torpedoes. Needs the Submarine Pack. | Ours |
-| [StarFront](https://github.com/baanish/Star-Front) | 0.1.6 | Radar satellites, orbital strikes and a missile that reaches them. | MIT |
-| [Star Front Carriers](https://github.com/tanged123/maximum-yield/tree/main/src/star-front-carriers) | 1.3.0 | Lets seven superplanes carry the missile that reaches satellites. Needs StarFront. | Ours |
+| [StarFront](https://github.com/baanish/Star-Front) | 0.1.8 | Radar satellites, orbital strikes and a missile that reaches them. | MIT |
+| [Star Front Carriers](https://github.com/tanged123/maximum-yield/tree/main/src/star-front-carriers) | 1.4.0 | Lets eight superplanes carry the missile that reaches satellites. Needs StarFront. | Ours |
 | Gunmageddon | 0.0.44 | Giant guns for missions. Needs Macmillan Compat 1.4.1 or later; older versions break mouse aim. | Not known |
 | Gunmageddon Expansion | 1.3.0, for game version 0.35 | More guns for Gunmageddon, and the parts that make it work on 0.35. Needs exactly one original Gunmageddon file. | Not known |
 | [Stonehenge Duel](https://github.com/tanged123/maximum-yield/tree/main/src/stonehenge-duel) | 1.0.0 | Makes Gunmageddon's Stonehenge gun beatable in missions that ask for it. Needs Gunmageddon. | Ours |
@@ -114,7 +114,7 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [AH-90 Super Ibis](https://github.com/KyleisRed/SolFaith-AH-90-Super-Ibis) | 1.0.0 | Fast attack helicopter for rank 2, built on the Ibis. | None published |
 | [CAH-621 Behemoth](https://github.com/HoneyCEP/cah621-behemoth) | 0.1.5 | Armoured cargo gunship for rank 4. | Own terms: may be included unchanged with credit, ask before publishing a changed version |
 | [Baanish Industries](https://github.com/baanish/baanish-industries) | 0.1.0 | Birdshot, a truck with a 155 mm flak gun against missiles and aircraft. Its own extra trucks in the game's missions are switched off. | MIT |
-| [FR-88 Peregrine](https://github.com/tanged123/maximum-yield/tree/main/src/peregrine) | 1.4.10 | Tailless superplane for rank 7 with scramjets, built from the FR-80 Huntsman, which it needs. | Ours. The Huntsman's model and paint are by Nomad, CC BY 4.0 |
+| [FR-88 Peregrine](https://github.com/tanged123/maximum-yield/tree/main/src/peregrine) | 1.4.11 | Tailless superplane for rank 7 with scramjets, built from the FR-80 Huntsman, which it needs. | Ours. The Huntsman's model and paint are by Nomad, CC BY 4.0 |
 | Project Wingman Mk.1 | 0.0.4 | Superplane for rank 7 that hovers with its landing skids out. | None published. The shape comes from a commercial game, and its author asks not to post the link in public: it must come out before anything is shared |
 | [Su-25 Frogfoot](https://github.com/Braianvladzgrid/su25-frogfoot-nuclear-option) | 0.1.4 | Russian ground attack aircraft. Needs Legacy Mod Compat. | GPL-3.0 |
 | [MiG-29 Fulcrum](https://github.com/IornMan1213/MiG29-NuclearOption) | 0.9.7 | Russian fighter. | MIT code, CC BY-NC-SA 4.0 model |

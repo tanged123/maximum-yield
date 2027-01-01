@@ -1,7 +1,7 @@
 # Star Front Carriers
 
-Star Front (baanish, 0.1.6 or newer) lets each side launch a radar satellite and an orbital strike. Only its ASM-9A
-Mjolnir reaches a satellite, and out of the box only the KR-67 Ifrit and FS-12 Revoker carry it, plus Aryx's FS-41 Eclipse
+Star Front (baanish, 0.1.6 or newer, checked with 0.1.8) lets each side launch a radar satellite and an orbital strike. Only its ASM-9A
+Mjolnir reaches a satellite, and out of the box only the KR-67 Ifrit, from 0.1.8 on with its variants, and FS-12 Revoker carry it, plus Aryx's FS-41 Eclipse
 and F-22E Strike Raptor and the FS-3 Ternion. This plugin adds eight superplanes, without changing Star Front's file.
 
 | Aircraft | Station in the hangar | Where the missile sits |

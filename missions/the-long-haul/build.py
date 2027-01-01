@@ -120,6 +120,8 @@ def build():
     ambush = story.column("Column Ambush", PRIMEVA, AMBUSH, AMBUSH_ROAD, INVERNO[TOWN][0])
 
     story.begin(["Begin"])
+    story.wait("Rain", 60 * 35, ["Rain comes"])
+    story.weather("Rain comes", 6, weather=0.7)
     briefs = story.brief(
         (6, "Command: ten trucks for Pathara are waiting on the road. Two roadblocks are in their way. Clear them."),
         (45, "Command: you have forty minutes to clear the road. Then the convoy leaves anyway."))
@@ -175,7 +177,7 @@ def build():
     story.stop("End hope", "Pathara", "Kuria", "Badlands", "Trucks lost")
     story.end("Boscali wins", 12)
     story.end("Primeva wins", 12)
-    story.start("Begin", *briefs, *raids, "Pass", "Bridge", "Road open", "At the latest", "Some trucks lost", "Trucks lost",
+    story.start("Begin", *briefs, "Rain", *raids, "Pass", "Bridge", "Road open", "At the latest", "Some trucks lost", "Trucks lost",
                 "Kuria", "Badlands")
 
     (x, _, z), (enemy_x, _, enemy_z) = INVERNO[HOME][0], INVERNO[ENEMY_HOME][0]
@@ -183,7 +185,7 @@ def build():
         "Inland", INVERNO, RULES, DESCRIPTION, FUNDS, held={HOME: BOSCALI, ENEMY_HOME: PRIMEVA},
         views=[((x, 1900, z), 150), ((enemy_x, 1600, enemy_z), 210)],
         capturable=[name for name in INVERNO if name != TOWN],  # the convoy opens it
-        environment={"timeOfDay": 7.0, "timeFactor": 1.0, "weatherIntensity": 0.25, "cloudAltitude": 3200.0,
+        environment={"timeOfDay": 7.0, "timeFactor": 1.0, "weatherIntensity": 0.55, "cloudAltitude": 3200.0,
                      "windSpeed": 4.0, "windHeading": 310.0})
 
 

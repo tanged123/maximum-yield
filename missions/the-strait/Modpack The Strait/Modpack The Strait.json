@@ -114,9 +114,9 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 6.0,
+  "timeOfDay": 6.3,
   "timeFactor": 1.0,
-  "weatherIntensity": 0.1,
+  "weatherIntensity": 0.2,
   "cloudAltitude": 2200.0,
   "windSpeed": 4.0,
   "windTurbulence": 0.0,
@@ -2131,6 +2131,28 @@
   },
   {
    "Type": "WaitSeconds",
+   "UniqueName": "Rain",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Rain comes"
+   ],
+   "seconds": 900.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Clear sky",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Clear sky comes"
+   ],
+   "seconds": 1980.0
+  },
+  {
+   "Type": "WaitSeconds",
    "UniqueName": "Brief 1",
    "Faction": "Boscali",
    "DisplayName": "",
@@ -2491,6 +2513,70 @@
  ],
  "outcomes": [
   {
+   "Type": "ModifyEnvironment",
+   "UniqueName": "Rain comes",
+   "timeOfDay": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "weather": {
+    "IsOverride": true,
+    "Value": 0.7
+   },
+   "cloudAltitude": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windSpeed": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windTurbulence": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windHeading": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "changeDelay": {
+    "IsOverride": true,
+    "Value": 360.0
+   }
+  },
+  {
+   "Type": "ModifyEnvironment",
+   "UniqueName": "Clear sky comes",
+   "timeOfDay": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "weather": {
+    "IsOverride": true,
+    "Value": 0.25
+   },
+   "cloudAltitude": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windSpeed": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windTurbulence": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windHeading": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "changeDelay": {
+    "IsOverride": true,
+    "Value": 480.0
+   }
+  },
+  {
    "Type": "ShowMessage",
    "UniqueName": "Say brief 1",
    "Message": "Command: the enemy is on Isla Brava, across the strait. Get control of the water first.",
@@ -2848,6 +2934,8 @@
     "Brief 1",
     "Brief 2",
     "Brief 3",
+    "Rain",
+    "Clear sky",
     "North sets off",
     "North call",
     "West sets off",

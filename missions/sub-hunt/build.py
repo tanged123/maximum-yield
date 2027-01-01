@@ -63,7 +63,7 @@ P5_Mako UtilityHelo1 AttackHelo1 QuadVTOL1 OH58D_Kiowa AH16N_LittleOwl SAH24_Wil
 LATER = "Aryx_CargoPlane1 PB22Trident".split()  # free from rank 4
 AIRCRAFT = dict.fromkeys(FREE + LATER, 4)  # how many of each, for everyone together
 
-DESCRIPTION = """Three supply ships are on their way to Ashwood, and Primeva's submarines are waiting for them. \
+DESCRIPTION = """Rain over the Ignus Archipelago. Three supply ships are on their way to Ashwood, and Primeva's submarines are waiting for them. \
 Find the submarines and sink them before they sink two of your ships.
 
 Your radar can't see a submarine that is submerged. This is how to find one:
@@ -155,7 +155,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(IGNUS, bases),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 16.5, "weatherIntensity": 0.3, "cloudAltitude": 2200.0, "windSpeed": 4.0,
+        environment={"timeOfDay": 15.0, "weatherIntensity": 0.7, "cloudAltitude": 1200.0, "windSpeed": 7.0,
                      "windHeading": 90.0},
         aircraft=story.aircraft, ships=ships, objectives=story.objectives, outcomes=story.outcomes)
 

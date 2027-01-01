@@ -112,6 +112,8 @@ def build():
     relief = story.fleet("Relief", BOSCALI, RELIEF, 234, RELIEF_GOAL)
 
     story.begin(["Begin"])
+    story.wait("Clear sky", 60 * 35, ["Clear sky comes"])
+    story.weather("Clear sky comes", 10, weather=0.25)
     briefs = story.brief(
         (6, "Command: relief is an hour out, Feldspar. Hold the city until then."),
         (30, "Command: depots and guns first. Research if you can spare the money."))
@@ -150,7 +152,7 @@ def build():
     story.say("Say City", "Command: the airport has fallen. Get the people out of the city, any way you can.")
     story.end("Boscali wins", 12)
     story.end("Primeva wins", 12)
-    story.start("Begin", *briefs, *landings, "Relief in sight", "Help", f"Within {HELP}", "Atoll", "City")
+    story.start("Begin", *briefs, "Clear sky", *landings, "Relief in sight", "Help", f"Within {HELP}", "Atoll", "City")
 
     (x, _, z), (enemy_x, _, enemy_z) = city, IGNUS[ENEMY_HOME][0]
     return story.mission(
@@ -158,7 +160,7 @@ def build():
         held={HOME: BOSCALI, ENEMY_HOME: PRIMEVA, BIFURCA: PRIMEVA, HARMONY: PRIMEVA},
         views=[((x, 1000, z), 290), ((enemy_x, 1000, enemy_z), 70)],
         # An hour takes the clock from the first light to the afternoon.
-        environment={"timeOfDay": 5.0, "timeFactor": 1.0, "weatherIntensity": 0.3, "cloudAltitude": 1900.0,
+        environment={"timeOfDay": 5.0, "timeFactor": 1.0, "weatherIntensity": 0.7, "cloudAltitude": 1700.0,
                      "windSpeed": 5.0, "windHeading": 60.0})
 
 

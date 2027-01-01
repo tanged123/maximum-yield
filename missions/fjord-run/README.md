@@ -1,6 +1,6 @@
 # Modpack Fjord Run
 
-Morning on Hvitsund, for one player or co-op. Fly up a fjord below the enemy's radar, climb out at its head and strike the
+A grey morning on Hvitsund, for one player or co-op. Fly up a fjord below the enemy's radar, climb out at its head and strike the
 airfield on the ice above it, before its anti-ship missiles are ready.
 
 To install it by hand, copy the folder `Modpack Fjord Run` into

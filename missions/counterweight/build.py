@@ -155,7 +155,7 @@ def build():
         views=[((x, 1000, z), 50), ((enemy_x, 1000, enemy_z), 310)],
         # The tower's top is for looking at: nobody can drive there.
         capturable=[AIRPORT, HOME, ENEMY_HOME],
-        environment={"timeOfDay": 16.0, "timeFactor": 1.0, "weatherIntensity": 0.15, "cloudAltitude": 2400.0,
+        environment={"timeOfDay": 15.5, "timeFactor": 1.0, "weatherIntensity": 0.3, "cloudAltitude": 2400.0,
                      "windSpeed": 4.0, "windHeading": 270.0})
 
 

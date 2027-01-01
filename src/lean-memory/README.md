@@ -56,6 +56,11 @@ Of 91 pictures from eleven mods, nearly all paint and metal maps come out at 44 
 Normal maps come out at 34 to 52. The lowest are the damage maps, where the edges of bullet holes look slightly
 rougher up close. One picture (21 dB) is refused and stays as it is.
 
+Since 1.14.1 opaque black stays black. Before, it came out as 1 of 255, which nobody sees in paint. But a mask for glowing lights is
+black nearly everywhere, and a mod multiplies it by the strength of its lamps: the whole hull of the flying carrier Aigaion glowed green.
+Files that an older version kept are mended when they are next read, so the first start with 1.14.1 writes some of them again. Going back
+to an older version compresses the pictures anew.
+
 Since 1.13.0 a picture that is seen for the first time ever during a mission, such as another paint scheme, no longer stops the
 game while it is compressed (`InFlight.cs`). It is shown unpacked, compressed beside the game on two processors, and swapped.
 The F-16XL also no longer reads its relief and damage pictures again for each paint scheme (`SharedPaint.cs`): its first Strike

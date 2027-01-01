@@ -5,7 +5,7 @@
   "Path": "Terrain1"
  },
  "missionSettings": {
-  "description": "Primeva has cut the roads through the Heartland, and two of our airstrips are out of everything. Nothing gets there except by air.\u000b\u000bTake a JFD-28 Courier, or another cargo plane, from North Boscali. Choose Custom Cargo in the hangar and load vehicles marked ^: only those have a parachute. An AFV6 APC secures a strip fast, the AFV6 AT and AA keep it. Drop them inside South Boscali first, then Dustbowl. Anything else, such as a tank, has to be landed: stop, be level and unload over the ramp.\u000b\u000bOne plane can carry both deliveries. Two F-15EX fly with you. Primeva sends light fighters first and better ones later.\u000b\u000bOnce Dustbowl is supplied, an armoured column comes for it. Hold the strip with what you brought, fly in more, or switch to an A-10E. You have fifty minutes for both deliveries, and you can fly again after being shot down.",
+  "description": "A wet morning over the Heartland. Primeva has cut the roads through the Heartland, and two of our airstrips are out of everything. Nothing gets there except by air.\u000b\u000bTake a JFD-28 Courier, or another cargo plane, from North Boscali. Choose Custom Cargo in the hangar and load vehicles marked ^: only those have a parachute. An AFV6 APC secures a strip fast, the AFV6 AT and AA keep it. Drop them inside South Boscali first, then Dustbowl. Anything else, such as a tank, has to be landed: stop, be level and unload over the ramp.\u000b\u000bOne plane can carry both deliveries. Two F-15EX fly with you. Primeva sends light fighters first and better ones later.\u000b\u000bOnce Dustbowl is supplied, an armoured column comes for it. Hold the strip with what you brought, fly in more, or switch to an A-10E. You have fifty minutes for both deliveries, and you can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -43,11 +43,11 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 16.5,
+  "timeOfDay": 8.0,
   "timeFactor": 0.0,
-  "weatherIntensity": 0.25,
-  "cloudAltitude": 2600.0,
-  "windSpeed": 3.0,
+  "weatherIntensity": 0.68,
+  "cloudAltitude": 1700.0,
+  "windSpeed": 5.0,
   "windTurbulence": 0.0,
   "windHeading": 200.0,
   "windRandom": 0.0,

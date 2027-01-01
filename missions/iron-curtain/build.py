@@ -99,7 +99,7 @@ A55BEvictor_Local
 """.split()
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together
 
-DESCRIPTION = """A cold morning over the Inverno Highlands. Primeva is enriching warhead material in the mountains \
+DESCRIPTION = """A cold, grey morning over the Inverno Highlands. Primeva is enriching warhead material in the mountains \
 south of the border, behind four radar sites, and it will be moved out in thirty-five minutes.
 
 Take a jet from Karst Air Base, or something small from Tyrzo or Murani, and meet an EA-36 jammer and an F-35A at \
@@ -194,7 +194,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(INVERNO, bases),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 7.5, "weatherIntensity": 0.4, "cloudAltitude": 2400.0, "windSpeed": 4.0,
+        environment={"timeOfDay": 7.5, "weatherIntensity": 0.6, "cloudAltitude": 2400.0, "windSpeed": 4.0,
                      "windHeading": 100.0},
         aircraft=story.aircraft, objectives=story.objectives, outcomes=story.outcomes, **units)
 

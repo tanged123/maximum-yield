@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "Head Start, part 2 of 4. Morning over the Ignus Archipelago. The supercarrier Resolute is sailing west, and Harbour Watch is known to be in the area.\u000b\u000bFly from Resolute, or from Ashwood Air Base behind it. Land-based jets such as the YF-23 and the F-15EX are at Ashwood only. Two Rafales meet you at the patrol point, and four more cover the carrier.\u000b\u000bHarbour Watch is eight aces from one ship: a CFA-44, three F-22E and four Su-33M. Beat them or drive them off, and stop the J-36s that go for Resolute. If Resolute sinks, the mission is lost.\u000b\u000bEight are too many for one pilot. Fight near your own ships and let their missiles help. You can fly again after being shot down.",
+  "description": "Head Start, part 2 of 4. A grey morning over the Ignus Archipelago. The supercarrier Resolute is sailing west, and Harbour Watch is known to be in the area.\u000b\u000bFly from Resolute, or from Ashwood Air Base behind it. Land-based jets such as the YF-23 and the F-15EX are at Ashwood only. Two Rafales meet you at the patrol point, and four more cover the carrier.\u000b\u000bHarbour Watch is eight aces from one ship: a CFA-44, three F-22E and four Su-33M. Beat them or drive them off, and stop the J-36s that go for Resolute. If Resolute sinks, the mission is lost.\u000b\u000bEight are too many for one pilot. Fight near your own ships and let their missiles help. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -45,8 +45,8 @@
  "environment": {
   "timeOfDay": 7.3,
   "timeFactor": 0.0,
-  "weatherIntensity": 0.2,
-  "cloudAltitude": 3000.0,
+  "weatherIntensity": 0.6,
+  "cloudAltitude": 5000.0,
   "windSpeed": 3.0,
   "windTurbulence": 0.0,
   "windHeading": 270.0,

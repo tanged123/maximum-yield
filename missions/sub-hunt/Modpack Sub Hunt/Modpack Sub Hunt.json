@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "Three supply ships are on their way to Ashwood, and Primeva's submarines are waiting for them. Find the submarines and sink them before they sink two of your ships.\u000b\u000bYour radar can't see a submarine that is submerged. This is how to find one:\u000b1. Load AN/SSQ-53F sonobuoys and MK 54 torpedoes. The P-5 Mako is the plane for this. The UH-90 Ibis, the SAH-46 Chicane and other helicopters carry them too.\u000b2. Fly to the search area and drop a buoy. It listens for four minutes. Drop the next one a few kilometres on.\u000b3. A buoy that hears a submarine puts it on your map. Select it, fly close and drop a torpedo ahead of it.\u000b\u000bSubmarines give themselves away when they fire. Headquarters will help if you can't find one.\u000b\u000bThe first submarine is alone. After it there are two, and one of them has anti-ship missiles. The last one is the Belgorod, with a corvette and two fighters. You can fly again after being shot down.",
+  "description": "Rain over the Ignus Archipelago. Three supply ships are on their way to Ashwood, and Primeva's submarines are waiting for them. Find the submarines and sink them before they sink two of your ships.\u000b\u000bYour radar can't see a submarine that is submerged. This is how to find one:\u000b1. Load AN/SSQ-53F sonobuoys and MK 54 torpedoes. The P-5 Mako is the plane for this. The UH-90 Ibis, the SAH-46 Chicane and other helicopters carry them too.\u000b2. Fly to the search area and drop a buoy. It listens for four minutes. Drop the next one a few kilometres on.\u000b3. A buoy that hears a submarine puts it on your map. Select it, fly close and drop a torpedo ahead of it.\u000b\u000bSubmarines give themselves away when they fire. Headquarters will help if you can't find one.\u000b\u000bThe first submarine is alone. After it there are two, and one of them has anti-ship missiles. The last one is the Belgorod, with a corvette and two fighters. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -43,11 +43,11 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 16.5,
+  "timeOfDay": 15.0,
   "timeFactor": 0.0,
-  "weatherIntensity": 0.3,
-  "cloudAltitude": 2200.0,
-  "windSpeed": 4.0,
+  "weatherIntensity": 0.7,
+  "cloudAltitude": 1200.0,
+  "windSpeed": 7.0,
   "windTurbulence": 0.0,
   "windHeading": 90.0,
   "windRandom": 0.0,

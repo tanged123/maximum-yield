@@ -25,7 +25,7 @@ UNKNOWN = {"SolarPanels1"}  # scenery that none of the game's own missions use, 
 
 WARS = {
     "Modpack Marisol War": {
-        "map": "marisol", "mode": "WarBox", "aircraft": {BOSCALI: 4, PRIMEVA: 4}, "hour": 8.0,
+        "map": "marisol", "mode": "WarBox", "aircraft": {BOSCALI: 4, PRIMEVA: 4}, "hour": 6.5,
         "text": """Two tropical islands 70 kilometres apart, and a carrier group beside each.
 
 Take both enemy airfields to win. Each side has a main airbase, a short gravel strip nearer the front, and landing craft \

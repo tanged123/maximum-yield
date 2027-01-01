@@ -1,6 +1,6 @@
 # Modpack Head Start 3 - Listening Posts
 
-Night and low cloud over the Inverno Highlands, for one player or co-op. Three listening stations in the mountains record
+A thunderstorm at night over the Inverno Highlands, for one player or co-op. Three listening stations in the mountains record
 how you fly, and Switchboard defends them.
 
 Part 3 of the four [Head Start](../README.md#head-start) missions. They share people and a story, but nothing is saved

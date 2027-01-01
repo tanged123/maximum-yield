@@ -1,6 +1,6 @@
 # Modpack Last Flight Out
 
-Dusk over Kaizen, for one player or co-op. Three transports come to take the last people out of a floating city. Keep them and the
+Sunset over Kaizen, with a storm on the way, for one player or co-op. Three transports come to take the last people out of a floating city. Keep them and the
 airport alive, then meet Even Odds, a married pair of aces, beside the space elevator.
 
 To install it by hand, copy the folder `Modpack Last Flight Out` into

@@ -9,14 +9,13 @@ using UnityEngine;
 namespace HuntsmanFixes;
 
 /// <summary>Small fixes for the FR-80 Huntsman (nukeops.huntsmen) that leave its author's file untouched.</summary>
-[BepInPlugin("compat.huntsmanfixes", "Huntsman Fixes", "1.3.0")]
+[BepInPlugin("compat.huntsmanfixes", "Huntsman Fixes", "1.4.0")]
 [BepInDependency("nukeops.huntsmen", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static ConfigEntry<bool> WriteTelemetry;
     internal static ConfigEntry<float> MinCablePixels;
     internal static ConfigEntry<bool> FancyDecoy;
-    internal static ConfigEntry<bool> PressAgainCuts;
     private static ManualLogSource log;
 
     private void Awake()
@@ -29,9 +28,6 @@ public sealed class Plugin : BaseUnityPlugin
         FancyDecoy = Config.Bind("ECHO Towed Decoy", "Cooler decoy look", true,
             "Swaying steel cable and a flashing red light on the towed decoy. Looks only; the decoy works the same. Turn off for the mod's own look. Applies at once.");
 
-        PressAgainCuts = Config.Bind("ECHO Towed Decoy", "Press again to cut", true,
-            "With TOW selected, pressing the countermeasures key while the decoy is out cuts the line. Off: only Shift + the mod's own deploy key (Insert) cuts it. Applies at once.");
-
         log = Logger;
         Apply(new Harmony("compat.huntsmanfixes"), Logger);
     }
@@ -42,9 +38,8 @@ public sealed class Plugin : BaseUnityPlugin
         Patch("NukeOps.NX.Systems056", "Flight", prefix: nameof(ShouldWriteTelemetry));
         Patch("NukeOps.NX.Systems056", "Event", prefix: nameof(ShouldWriteTelemetry));
         Patch("NukeOps.NX.EchoDecoyDriver", "DrawLine", postfix: nameof(AfterDrawLine));
-        Patch("NukeOps.NX.EchoStation", "Fire", prefix: nameof(TowCut.BeforeFire), owner: typeof(TowCut), prepare: TowCut.Prepare);
 
-        void Patch(string typeName, string method, string prefix = null, string postfix = null, Type owner = null, Action prepare = null)
+        void Patch(string typeName, string method, string prefix = null, string postfix = null)
         {
             try
             {
@@ -55,11 +50,9 @@ public sealed class Plugin : BaseUnityPlugin
                     log.LogWarning($"{typeName}.{method} not found in this Huntsman version; that fix is off.");
                     return;
                 }
-                prepare?.Invoke();
-                owner ??= typeof(Plugin);
                 harmony.Patch(target,
-                    prefix == null ? null : new HarmonyMethod(owner, prefix),
-                    postfix == null ? null : new HarmonyMethod(owner, postfix));
+                    prefix == null ? null : new HarmonyMethod(typeof(Plugin), prefix),
+                    postfix == null ? null : new HarmonyMethod(typeof(Plugin), postfix));
                 log.LogInfo($"Patched {method}");
             }
             catch (Exception e)

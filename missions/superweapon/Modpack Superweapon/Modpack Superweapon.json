@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "A storm over the Ignus Archipelago. Primeva has taken Ashwood island and has brought the great gun Stonehenge back to life. In thirty minutes our landing fleet has to go through the strait, right under it.\u000b\u000bTake a jet from the northern air base and fly to the entry point, where two Rafale Ms join you. Three warships hold the strait. You can fight them, or pass them low, under the cloud.\u000b\u000bStonehenge fires nuclear airbursts at any pilot it can see. It is blind below 600 metres. Above that you get two radio warnings: ten seconds before the shot it starts to aim, so dive. Five seconds before the shot its aim is fixed, so turn hard and leave that spot. Without its fire-control bunker it shoots half as often.\u000b\u000bDestroy Stonehenge, its fire-control bunker and the heavy battery next to it. Then stay alive: Primeva keeps its best pilots for whoever manages that.\u000b\u000bBring heavy or long-range weapons for the guns, and missiles for the pilots. At rank 7 there is an X-02S and an ADFX-02 to meet them with. You can fly again after being shot down.",
+  "description": "A storm over the Ignus Archipelago, and the light is going. Primeva has taken Ashwood island and has brought the great gun Stonehenge back to life. In thirty minutes our landing fleet has to go through the strait, right under it.\u000b\u000bTake a jet from the northern air base and fly to the entry point, where two Rafale Ms join you. Three warships hold the strait. You can fight them, or pass them low, under the cloud.\u000b\u000bStonehenge fires nuclear airbursts at any pilot it can see. It is blind below 600 metres. Above that you get two radio warnings: ten seconds before the shot it starts to aim, so dive. Five seconds before the shot its aim is fixed, so turn hard and leave that spot. Without its fire-control bunker it shoots half as often.\u000b\u000bDestroy Stonehenge, its fire-control bunker and the heavy battery next to it. Then stay alive: Primeva keeps its best pilots for whoever manages that.\u000b\u000bBring heavy or long-range weapons for the guns, and missiles for the pilots. At rank 7 there is an X-02S and an ADFX-02 to meet them with. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -43,7 +43,7 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 16.5,
+  "timeOfDay": 17.4,
   "timeFactor": 0.0,
   "weatherIntensity": 0.8,
   "cloudAltitude": 1300.0,

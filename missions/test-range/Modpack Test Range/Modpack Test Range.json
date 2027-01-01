@@ -5263,6 +5263,22 @@
      "Count": 99
     },
     {
+     "UnitType": "CI-39",
+     "Count": 99
+    },
+    {
+     "UnitType": "CI-41",
+     "Count": 99
+    },
+    {
+     "UnitType": "CI-42",
+     "Count": 99
+    },
+    {
+     "UnitType": "CI-43",
+     "Count": 99
+    },
+    {
      "UnitType": "BS_RH68Sparrowhawk",
      "Count": 99
     },
@@ -5280,6 +5296,26 @@
     },
     {
      "UnitType": "BS_FS9BLawin",
+     "Count": 99
+    },
+    {
+     "UnitType": "baanish_varun",
+     "Count": 99
+    },
+    {
+     "UnitType": "JAS39E_Gripen",
+     "Count": 99
+    },
+    {
+     "UnitType": "F35C_LightningII",
+     "Count": 99
+    },
+    {
+     "UnitType": "Mirage4000",
+     "Count": 99
+    },
+    {
+     "UnitType": "Su47_Berkut",
      "Count": 99
     },
     {
@@ -5312,42 +5348,6 @@
     },
     {
      "UnitType": "PWMK1",
-     "Count": 99
-    },
-    {
-     "UnitType": "CI-39",
-     "Count": 99
-    },
-    {
-     "UnitType": "CI-41",
-     "Count": 99
-    },
-    {
-     "UnitType": "CI-42",
-     "Count": 99
-    },
-    {
-     "UnitType": "CI-43",
-     "Count": 99
-    },
-    {
-     "UnitType": "baanish_varun",
-     "Count": 99
-    },
-    {
-     "UnitType": "JAS39E_Gripen",
-     "Count": 99
-    },
-    {
-     "UnitType": "F35C_LightningII",
-     "Count": 99
-    },
-    {
-     "UnitType": "Mirage4000",
-     "Count": 99
-    },
-    {
-     "UnitType": "Su47_Berkut",
      "Count": 99
     },
     {

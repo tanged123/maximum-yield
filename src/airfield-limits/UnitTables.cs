@@ -52,6 +52,7 @@ namespace AirfieldLimits
         internal static readonly HashSet<string> LandBased = new HashSet<string>
         {
             "Aryx_F16M_KingViper",
+            "J16_StrikeFlanker",
         };
     }
 }

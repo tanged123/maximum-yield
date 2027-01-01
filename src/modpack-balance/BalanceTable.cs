@@ -145,6 +145,10 @@ namespace ModpackBalance
             new Change("EWP_KH59MK2_Missile", "Kh-59MK2 (Eroge Weapon Pack)", 1.5f, 1.76f),
             // The Chinese Kh-31P, so it costs the same. Two of its racks disagreed.
             new Change("YJ91_Missile", "YJ-91", 1.095f, 1.025f),
+            // Nearly the R-27R's range with the same kind of seeker, for two thirds of its price.
+            new Change("sr31r", "SR-31R Halberd", 0.3f, 0.2f),
+            // It turns less sharply than the R-74M2 and falls for flares more often, but flies further.
+            new Change("vk24m", "VK-24M Striga", 0.45f, 0.654f),
         };
 
         /// <summary>

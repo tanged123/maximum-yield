@@ -979,6 +979,30 @@ span = 14.7
 takeoff = 1200
 hangars = ["Medium", "BunkerMedium"]
 
+[solar_su30]
+name = "Su-30VXN Gandiva"
+group = "Fighters"
+mod = "solar-su30"
+ai = "common"
+ai_jobs = ["fighter", "attack"]
+callsign = "Trumpet"  # the other Flankers'
+nation = "Primeva"  # "developed through a full technology-transfer agreement to provide PALA with" a fighter
+tier = "Advanced"
+weapons_of = ["Russia"]
+loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship", "SEAD"]
+price = { ours = 120, author = 172 }
+rank = { ours = 4, author = 5 }
+why = "It cost as much as a stealth fighter and needed the rank above. It fights at the level of the Su-35S, and radars see it a little later, so it costs a little more."
+ace_tier = 2
+in_missions = false  # until a player has flown it
+from_ships = false
+tail_hook = false
+span = 14.7
+length = 21.94
+takeoff = 1200
+hangars = ["Medium"]
+takeoff_music = "KR-67 Ifrit"  # instead of a pop song with vocals
+
 [Su35S]
 name = "Su-35S Flanker-E"
 group = "Fighters"
@@ -1410,6 +1434,32 @@ never_carries = [
     "StratoLance R9",
 ]
 why = "Price and rank were copied from the Revoker, but it has stealth, an anti-missile laser and wingman drones. Its radar reached 237 km, nearly five times the Vortex's. It is now 75 km, still ahead of the Vortex's 50 km."
+
+[J16_StrikeFlanker]
+name = "J-16 Strike Flanker"
+group = "Fighters"
+mod = "j16"
+ai = "common"
+ai_jobs = ["fighter", "attack"]
+callsign = "Trumpet"  # the other Flankers'
+nation = "China"
+tier = "Advanced"
+weapons_of = ["China"]
+loadouts = ["Multirole: PL-15E | KD-88", "Air to air: PL-15E", "Long range: PL-16E | PL-15E", "Strike", "SEAD: YJ-91 | LD-10 | CM-102"]
+price = { ours = 115, author = 114 }
+rank = { ours = 4, author = 3 }
+carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "LS-6 250", "LS-6 500", "GB500", "KD-88", "YJ-91", "LD-10", "CM-102"]
+why = "The Chinese counterpart of the F-15EX and the Su-35S, so it has their rank, price and radar range. Its author's radar reached 120 km, further than the J-20A's."
+ace_tier = 2
+in_missions = false  # until a player has flown it
+from_ships = false  # its mod gives it a tail hook, but the real one only flies from land (the J-15 is the naval one)
+hook_misleads = true
+tail_hook = true
+span = 14.7
+length = 21.9
+takeoff = 620
+hangars = ["Revetment", "Medium"]
+takeoff_music = "KR-67 Ifrit"  # instead of a track of its own that nobody names
 
 [J20_NativeMinimum]
 name = "J-20A Weilong"

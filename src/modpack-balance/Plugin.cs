@@ -117,6 +117,8 @@ namespace ModpackBalance
                 if (texts > 0) Log.LogInfo($"{texts} empty descriptions filled ({reason}).");
                 int bays = settings.BastionRacks ? BastionRacks.AddOptions(book) : 0;
                 if (bays > 0) Log.LogInfo($"{bays} loads added to the Bastion's bays ({reason}).");
+                int flankers = settings.Flankers ? Flankers.Apply(book) : 0;
+                if (flankers > 0) Log.LogInfo($"J-16 and Su-30VXN: {flankers} numbers set, radar {Flankers.J16RadarRange / 1000f:0} km and {Flankers.Su30GLimit} G ({reason}).");
                 int changed = balance.Apply(book);
                 foreach (string armed in settings.FillWeaponGaps ? WeaponGaps.FillLoadouts(book) : new List<string>()) Log.LogInfo($"{armed} gets a first loadout ({reason}).");
                 if (changed == 0) return;

@@ -14,6 +14,8 @@ namespace TakeoffMusic
             ["F35C_LightningII"] = "FS-20 Vortex",
             ["F15EX_MTD"] = "KR-67 Ifrit",
             ["RafaleM_AC8"] = "FS-12 Revoker",
+            ["solar_su30"] = "KR-67 Ifrit",
+            ["J16_StrikeFlanker"] = "KR-67 Ifrit",
             ["B1B_Lancer"] = "Alkyon AB-4",
         };
 

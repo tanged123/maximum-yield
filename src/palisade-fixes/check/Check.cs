@@ -30,7 +30,7 @@ internal static class Check
         Hidden();
         Weapons();
         Drones();
-        Plates();
+        Exhausts();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -114,20 +114,17 @@ internal static class Check
         That(most == 24, $"{most} Q-4D fit into a hangar");
     }
 
-    /// <summary>Only the pieces with 14 triangles go, also where they don't share corners in the list.</summary>
-    private static void Plates()
+    /// <summary>The new exhausts have the names that the mod's own file uses, and fit together.</summary>
+    private static void Exhausts()
     {
-        var at = new System.Collections.Generic.List<UnityEngine.Vector3>();
-        Action<int, float> strip = (triangles, x) =>
+        var shapes = (IDictionary)Ours("Exhaust").GetField("shapes", All).GetValue(null);
+        string theirs = File.ReadAllText("names.txt");
+        That(shapes.Count == 10 && shapes.Keys.Cast<string>().All(theirs.Contains), "the new exhausts replace ten of the mod's shapes");
+        Type shape = Ours("Exhaust+Shape");
+        That(shapes.Values.Cast<object>().All(s =>
         {
-            for (int i = 0; i < triangles; i++)
-                for (int c = 0; c < 3; c++) at.Add(new UnityEngine.Vector3(x, (i + c) % 2, i + c));
-        };
-        strip(28, 0f);
-        strip(14, 5f);
-        strip(10, 10f);
-        object[] arguments = { at.ToArray(), Enumerable.Range(0, at.Count).ToArray(), 0 };
-        var left = (int[])Ours("Exhaust").GetMethod("WithoutPlates", All).Invoke(null, arguments);
-        That((int)arguments[2] == 1 && left.Length == 38 * 3 && left.All(i => at[i].x != 5f), "the exhaust's plates go and its slats stay");
+            int corners = ((Array)AccessTools.Field(shape, "at").GetValue(s)).Length;
+            return ((int[][])AccessTools.Field(shape, "triangles").GetValue(s)).All(list => list.Length % 3 == 0 && list.All(i => i >= 0 && i < corners));
+        }), "and every triangle has its corners");
     }
 }

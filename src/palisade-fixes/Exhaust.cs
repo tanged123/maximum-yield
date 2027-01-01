@@ -11,39 +11,80 @@ using UnityEngine;
 namespace PalisadeFixes;
 
 /// <summary>
-/// Exhausts of dull, heat-stained metal. The mod has chrome-like slats, and behind each engine eight dark plates of uneven length. The plates go,
-/// and a stain that fades backwards is painted over the tiles below them.
+/// Plain exhausts. The mod has rows of chrome-like slats, with dark plates of uneven length behind them. Here each engine has one wide, flat mouth
+/// of dull metal under a pointed lip, and a stain that fades backwards is painted over the tiles behind it.
 /// </summary>
 internal static class Exhaust
 {
-    private const int PlatesPerNozzle = 8, PlateTriangles = 14;
+    private const int Shapes = 10; // eight engines and the splitters of both sides
+    private static readonly string[] metals = { "Titanium", "Cermet", "Ducts" }; // the mod's materials, in the order of our file
     private const int Map = 2048, Wide = 768, High = 512, FromBottom = 1280, Mips = 7; // the painted area; smaller mips don't divide into whole blocks
     private static readonly FieldInfo name = Mod.Field("Assets+Shape", "name"), materials = Mod.Field("Assets+Shape", "materials"),
-        regular = Mod.Field("Assets+Shape", "regular"), torn = Mod.Field("Assets+Shape", "torn"), paint = Mod.Field("Assets", "Paint");
+        regular = Mod.Field("Assets+Shape", "regular"), center = Mod.Field("Assets+Shape", "center"), paint = Mod.Field("Assets", "Paint");
     private static readonly Dictionary<Material, Material> dull = new();
+    private static Dictionary<string, Shape> shapes;
 
-    /// <summary>The stain is made from the mod's own paint, so it isn't in this repository.</summary>
-    private static string PaintFile => Path.Combine(Path.GetDirectoryName(typeof(Exhaust).Assembly.Location), "Exhaust.paint");
+    private sealed class Shape
+    {
+        internal Vector3[] at, normals;
+        internal Vector2[] map;
+        internal int[][] triangles; // one list for each of the metals
+    }
+
+    /// <summary>Both files are fitted to the mod's hull and paint, so they aren't in this repository.</summary>
+    private static BinaryReader Open(string file) =>
+        new(new DeflateStream(File.OpenRead(Path.Combine(Path.GetDirectoryName(typeof(Exhaust).Assembly.Location), file)), CompressionMode.Decompress));
 
     internal static void Install(Harmony harmony)
     {
-        if (!File.Exists(PaintFile)) throw new FileNotFoundException("Exhaust.paint belongs beside the plugin.");
+        using (Open("Exhaust.paint")) { }
+        shapes = ReadShapes();
         harmony.Patch(Mod.Method("Assets", "ReadShape"), postfix: new HarmonyMethod(typeof(Exhaust), nameof(AfterShape)));
         harmony.Patch(Mod.Method("Assets", "Load"), postfix: new HarmonyMethod(typeof(Exhaust), nameof(AfterLoad)));
     }
 
     // ---------- the metal ----------
 
+    private static Dictionary<string, Shape> ReadShapes()
+    {
+        var read = new Dictionary<string, Shape>();
+        using BinaryReader file = Open("Exhaust.shapes");
+        for (int left = file.ReadInt32(); left > 0; left--)
+        {
+            string called = System.Text.Encoding.UTF8.GetString(file.ReadBytes(file.ReadInt32()));
+            int corners = file.ReadInt32();
+            var shape = new Shape { at = new Vector3[corners], normals = new Vector3[corners], map = new Vector2[corners] };
+            for (int i = 0; i < corners; i++)
+            {
+                shape.at[i] = new Vector3(file.ReadSingle(), file.ReadSingle(), file.ReadSingle());
+                shape.normals[i] = new Vector3(file.ReadSingle(), file.ReadSingle(), file.ReadSingle());
+                shape.map[i] = new Vector2(file.ReadSingle(), file.ReadSingle());
+            }
+            shape.triangles = metals.Select(_ => Enumerable.Range(0, file.ReadInt32()).Select(__ => file.ReadInt32()).ToArray()).ToArray();
+            read[called] = shape;
+        }
+        if (read.Count != Shapes) throw new InvalidDataException($"Exhaust.shapes has {read.Count} shapes instead of {Shapes}");
+        return read;
+    }
+
     private static void AfterShape(object __result)
     {
         var called = (string)name.GetValue(__result);
-        bool nozzle = called.EndsWith("nozzle");
-        if (!nozzle && !called.EndsWith("Exhaust ducts")) return;
+        if (!shapes.TryGetValue(called, out Shape ours)) return;
         try
         {
-            var all = (Material[])materials.GetValue(__result);
-            if (nozzle) RemovePlates(called, (Mesh)regular.GetValue(__result), (Mesh)torn.GetValue(__result), all);
-            for (int i = 0; i < all.Length; i++) all[i] = Dull(all[i]);
+            Material[] theirs = (Material[])materials.GetValue(__result), made = metals.Select(m => Dull(theirs.First(t => t.name.EndsWith(m)))).ToArray();
+            var mesh = (Mesh)regular.GetValue(__result);
+            var middle = (Vector3)center.GetValue(__result); // the mod's corners count from there
+            mesh.Clear();
+            mesh.vertices = ours.at.Select(v => v - middle).ToArray();
+            mesh.normals = ours.normals;
+            mesh.uv = ours.map;
+            mesh.subMeshCount = metals.Length;
+            for (int i = 0; i < metals.Length; i++) mesh.SetTriangles(ours.triangles[i], i, calculateBounds: false);
+            mesh.RecalculateBounds();
+            mesh.RecalculateTangents();
+            materials.SetValue(__result, made);
         }
         catch (Exception e)
         {
@@ -64,51 +105,6 @@ internal static class Exhaust
         return dull[shiny] = made;
     }
 
-    private static void RemovePlates(string called, Mesh whole, Mesh broken, Material[] all)
-    {
-        Vector3[] at = whole.vertices;
-        var kept = new Dictionary<int, int[]>();
-        int plates = 0;
-        for (int i = 0; i < whole.subMeshCount; i++)
-        {
-            if (!(all[i].name.EndsWith("Seals") || all[i].name.EndsWith("Cermet"))) continue;
-            kept[i] = WithoutPlates(at, whole.GetTriangles(i), ref plates);
-        }
-        if (plates != PlatesPerNozzle) throw new InvalidDataException($"{plates} plates instead of {PlatesPerNozzle}");
-        foreach (KeyValuePair<int, int[]> one in kept)
-        {
-            whole.SetTriangles(one.Value, one.Key, calculateBounds: false);
-            if (broken != null) broken.SetTriangles(one.Value, one.Key, calculateBounds: false);
-        }
-    }
-
-    /// <summary>A plate is a piece of its own with 14 triangles. Corners at the same place belong together.</summary>
-    internal static int[] WithoutPlates(Vector3[] at, int[] triangles, ref int plates)
-    {
-        var first = new Dictionary<(int, int, int), int>();
-        var parent = new Dictionary<int, int>();
-        int Corner(int i)
-        {
-            var place = ((int)Math.Round(at[i].x * 1000f), (int)Math.Round(at[i].y * 1000f), (int)Math.Round(at[i].z * 1000f));
-            if (!first.TryGetValue(place, out int same)) { first[place] = same = i; parent[i] = i; }
-            return same;
-        }
-        int Root(int i)
-        {
-            while (parent[i] != i) i = parent[i] = parent[parent[i]];
-            return i;
-        }
-        for (int i = 0; i < triangles.Length; i += 3)
-        {
-            int a = Root(Corner(triangles[i]));
-            parent[Root(Corner(triangles[i + 1]))] = a;
-            parent[Root(Corner(triangles[i + 2]))] = a;
-        }
-        var pieces = Enumerable.Range(0, triangles.Length / 3).GroupBy(t => Root(Corner(triangles[t * 3]))).ToList();
-        plates += pieces.Count(p => p.Count() == PlateTriangles);
-        return pieces.Where(p => p.Count() != PlateTriangles).SelectMany(p => p).SelectMany(t => new[] { triangles[t * 3], triangles[t * 3 + 1], triangles[t * 3 + 2] }).ToArray();
-    }
-
     // ---------- the stain ----------
 
     private static void AfterLoad()
@@ -116,11 +112,11 @@ internal static class Exhaust
         try
         {
             var maps = (IDictionary)paint.GetValue(null);
-            using var file = new BinaryReader(new DeflateStream(File.OpenRead(PaintFile), CompressionMode.Decompress));
+            using var file = Open("Exhaust.paint");
             foreach (string side in new[] { "S", "P" })
                 foreach (string kind in new[] { "b", "m" })
                     Stain(maps[$"Shoulder_{side}_{kind}"] as Texture2D, file.ReadBytes(Size), linear: kind == "m");
-            Plugin.Log.LogInfo("AC-91 Palisade: its exhausts are heat-stained.");
+            Plugin.Log.LogInfo("AC-91 Palisade: new exhausts and their heat stain are on.");
         }
         catch (Exception e)
         {

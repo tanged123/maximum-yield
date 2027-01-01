@@ -44,9 +44,10 @@ The mod itself lets it hit the ground in one piece. The wreck stays two minutes 
 
 ## Look
 
-The mod's exhaust slats shine like chrome, and behind each engine lie eight dark plates of uneven length. Here the slats are dull and dark, the
-plates are gone, and a soft stain fades backwards on the hull. The stain (`Exhaust.paint`) is made from the mod's own paint, so it isn't in this
-repository. It belongs beside `PalisadeFixes.dll`. It needs the mod's `MaximumTextureSize` at 2048 or below, which the pack uses.
+The mod's exhausts are rows of chrome-like slats, with dark plates of uneven length behind them. Here each engine has one wide, flat mouth of dull
+metal under a pointed lip, and a soft stain fades backwards on the hull. `Exhaust.shapes` and `Exhaust.paint` are fitted to the mod's own hull and
+paint, so they aren't in this repository. Both belong beside `PalisadeFixes.dll`. The stain needs the mod's `MaximumTextureSize` at 2048 or below,
+which the pack uses.
 
 ## Settings
 
@@ -63,13 +64,13 @@ says so.
 | `AC-91 Palisade: Engine S.02 is destroyed.` | A part is out of action |
 | `AC-91 Palisade is lost: ...` | Why it goes down |
 | `AC-91 Palisade hits the ground at ... km/h and breaks up.` | The crash |
-| `AC-91 Palisade: its exhausts are heat-stained.` | The stain is on the hull |
+| `AC-91 Palisade: new exhausts and their heat stain are on.` | Both files fit |
 
 ## Build and check
 
 ```
 dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
-src/palisade-fixes/check/run.sh <game folder> <NOAirborneCarrier.dll>
+DATA=<folder of both Exhaust files> src/palisade-fixes/check/run.sh <game folder> <NOAirborneCarrier.dll>
 ```
 
 The check runs every patch on the real code of the game and the mod, outside the game, and looks up every part that is named here in the mod's

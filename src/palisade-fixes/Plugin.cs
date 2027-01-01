@@ -34,7 +34,7 @@ public sealed class Plugin : BaseUnityPlugin
         Try("at most so many aircraft of one AC-91 are out at once", true, () => Launches.Install(harmony));
         Try("both hangars are full of drones", true, () => Hangars.Install(harmony));
         Try("it stays until its wreck is down", true, () => Wreck.Install(harmony));
-        Try("its exhausts are dull and heat-stained", true, () => Exhaust.Install(harmony));
+        Try("it has plain exhausts without slats", true, () => Exhaust.Install(harmony));
         Try("it has its own weapons and crew", true, () => { Refit.Install(harmony); ready = true; });
     }
 

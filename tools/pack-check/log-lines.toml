@@ -438,7 +438,7 @@ good = [
   { line = "On: both hangars are full of drones" },
   { line = "On: it has its own weapons and crew" },
   { line = "AC-91 Palisade is a flying ship now: 9 stations" },
-  { line = "AC-91 Palisade: its exhausts are heat-stained" },
+  { line = "AC-91 Palisade: new exhausts and their heat stain are on" },
 ]
 bad = [
   "Off: ",

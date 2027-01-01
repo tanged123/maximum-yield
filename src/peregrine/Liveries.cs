@@ -32,6 +32,8 @@ internal static class Liveries
         new Livery { Name = "Black Arrow", File = "black_arrow", Far = new Color32(43, 45, 49, 255) },
         new Livery { Name = "Winter Splinter", File = "winter_splinter", Far = new Color32(163, 173, 182, 255) },
         new Livery { Name = "Midnight Gold", File = "midnight_gold", Far = new Color32(27, 43, 75, 255) },
+        new Livery { Name = "BDF Grey", File = "bdf_grey", Far = new Color32(92, 101, 109, 255) },
+        new Livery { Name = "PALA Navy Splinter", File = "pala_navy_splinter", Far = new Color32(79, 94, 106, 255) },
     };
 
     private static Paint paint;

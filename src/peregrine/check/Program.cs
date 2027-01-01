@@ -290,7 +290,7 @@ if (args.Length > 2)
     // A picture with all its smaller copies, in blocks of 16 bytes for 4 by 4 pixels, behind its own few bytes of size.
     static int Blocks(int size) => size == 0 ? 0 : Math.Max(1, size / 4) * Math.Max(1, size / 4) * 16 + Blocks(size / 2);
     string[] hulls = Directory.GetFiles(args[2], "*_hull.bin");
-    Check(hulls.Length == 4, "there are four liveries besides the standard one");
+    Check(hulls.Length == 6, "there are six liveries besides the standard one");
     Check(hulls.All(file => NativeBytes.Unpack(file).Length - Blocks(4096) is >= 0 and < 64), "each has a whole picture for the hull");
     Check(hulls.All(file => NativeBytes.Unpack(file.Replace("_hull", "_parts")).Length - Blocks(2048) is >= 0 and < 64), "each has a whole picture for our shapes");
 }

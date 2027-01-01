@@ -32,8 +32,8 @@ So it is the best at getting in and out, average in weapons and the worst in a t
 - **Micromissiles:** 32 heat seekers under doors on the engines, for up to 5 km. At most four fly at the same target at a time.
 - **Bays:** the Huntsman's, with the game's own weapons and its ordinary ones. Pylons, all nuclear weapons, the Huntsman's
   Maul-P and Helios and the towed decoy are left out.
-- **Liveries:** Prototype White, Archer (night green, for the ace squadron of that name), Black Arrow, Winter Splinter and Midnight
-  Gold. A paint's pictures (28 MB of graphics memory) load when an aircraft first wears it.
+- **Liveries:** Prototype White, Archer (night green, for the ace squadron of that name), Black Arrow, Winter Splinter, Midnight
+  Gold, and one with the badge of each side: BDF Grey and PALA Navy Splinter. A paint's pictures (28 MB of graphics memory) load when an aircraft first wears it.
 - **Shape:** larger outer wings (22 m, folding like the Huntsman's), wider inlets and exhausts, our own heat tiles, new paint.
 
 It has no hotkeys, menus or messages of its own.
@@ -55,7 +55,7 @@ for `wings.py`, bpy:
 cd model
 python3 hull.py <Nuclear Option>/<...>/NukeOps_Huntsmen.nobp <an empty folder>
 for step in paint tiles flame; do python3 $step.py <that folder>; done
-python3 liveries.py <that folder> <Archer's emblem, a PNG>
+python3 liveries.py <that folder> <Archer's emblem, a PNG> <a folder with the game's two grey badges>
 python3 export.py <that folder> ../data
 python3 wings.py <that folder> ../data
 python3 icon.py <that folder> ../data

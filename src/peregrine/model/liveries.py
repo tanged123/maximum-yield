@@ -1,7 +1,12 @@
-"""Draws the FR-88's other liveries: python3 liveries.py <work> <emblem.png> writes <work>/liveries/<name>/hull.png and parts.png.
+"""Draws the FR-88's other liveries: python3 liveries.py <work> <emblem.png> <badges> [names] writes <work>/liveries/<name>/hull.png and
+parts.png. Without names it draws all.
 
 Each livery is a design seen from above, like plan.png, which also says where the edges, the wingtips and the exhausts are.
-Both wings wear the same picture, so every design is symmetrical. The belly goes without the emblem.
+Both wings wear the same picture, so every design is symmetrical. The belly goes without the emblem, but the wings wear their badge
+above and below.
+
+BDF Grey and PALA Navy Splinter wear the grey badge of their side on both wings. The badges are the game's own, which are not in this
+repository: <badges> is a folder with BDF_roundel_gray.png and PALA_roundel_gray.png.
 
 Archer also has a paint for the Huntsmen that fly with the FR-88: liveries/Archer/huntsman.png, for the author's own aircraft."""
 import os
@@ -17,6 +22,7 @@ import paint
 SIDE = 4800
 HERE = os.path.dirname(os.path.abspath(__file__))
 EMBLEM = -3.4        # z of the emblem on the back
+BADGE = 6.9, -5.25, 1.4       # x and z of the side's badge on the wings, and its width: clear of the plates that the wings slide under
 # What the colours of plan.png stand for.
 REGIONS = {'edge': (36, 38, 42), 'skin': (161, 164, 172), 'tip': (170, 34, 36), 'exhaust': (91, 90, 87)}
 
@@ -127,12 +133,16 @@ def huntsman_regions(work):
     return {'skin': skin, 'edge': 1 - skin, 'tip': 0 * skin, 'spine': 0 * skin, 'exhaust': 0 * skin}
 
 
-def emblem(design, picture, z, height):
-    pixels = int(height / paint.SPAN * SIDE)
-    small = np.asarray(Image.open(picture).convert('RGBA').resize((pixels, pixels), Image.LANCZOS), np.float32) / 255
-    top, left = int((.5 - z / paint.SPAN) * SIDE) - pixels // 2, (SIDE - pixels) // 2
-    here = design[top:top + pixels, left:left + pixels]
-    here += (small[..., :3] ** 2.2 - here) * small[..., 3:]
+def emblem(design, picture, z, width, x=0, strength=1):
+    """A badge with its middle at x and z, in metres."""
+    badge = Image.open(picture).convert('RGBA')
+    badge = badge.crop(badge.getbbox())
+    wide = int(width / paint.SPAN * SIDE)
+    tall = wide * badge.height // badge.width
+    small = np.asarray(badge.resize((wide, tall), Image.LANCZOS), np.float32) / 255
+    top, left = int((.5 - z / paint.SPAN) * SIDE) - tall // 2, int((.5 + x / paint.SPAN) * SIDE) - wide // 2
+    here = design[top:top + tall, left:left + wide]
+    here += (small[..., :3] ** 2.2 - here) * small[..., 3:] * strength
 
 
 def black_arrow(masks, x, z):
@@ -167,11 +177,32 @@ def midnight_gold(masks, x, z):
     return design
 
 
+def boscali(masks, x, z):
+    """Two greys: the nose and the leading edges lighter than the back."""
+    design = ground(masks, '7A858C', '33393E')
+    skin = 1 - masks['edge'] - masks['exhaust']
+    put(design, rgb('626D75'), skin * soft(-(z - .6 + .55 * x)))
+    return design
+
+
+def primeva(masks, x, z):
+    """Three blue greys with straight edges."""
+    design = ground(masks, '5D7180', '252C33')
+    skin = 1 - masks['edge'] - masks['exhaust']
+    fields = shards(x, z, ('43535F', '788C99', '5D7180', '43535F', '5D7180'), 71, 2.4)
+    design += (fields - design) * skin[..., None]
+    return design
+
+
 if __name__ == '__main__':
-    work, badge = sys.argv[1:]
-    wanted = {'Archer': archer, 'Black Arrow': black_arrow, 'Winter Splinter': winter_splinter, 'Midnight Gold': midnight_gold}
+    work, badge, badges = sys.argv[1:4]
+    wanted = {'Archer': archer, 'Black Arrow': black_arrow, 'Winter Splinter': winter_splinter, 'Midnight Gold': midnight_gold,
+              'BDF Grey': boscali, 'PALA Navy Splinter': primeva}
+    sides = {'BDF Grey': 'BDF_roundel_gray.png', 'PALA Navy Splinter': 'PALA_roundel_gray.png'}
+    only = sys.argv[4:] or list(wanted)
     masks, (x, z) = regions(), places()
-    for name, draw in wanted.items():
+    for name in only:
+        draw = wanted[name]
         folder = f'{work}/liveries/{name}'
         os.makedirs(folder, exist_ok=True)
         design = draw(masks, x, z)
@@ -179,11 +210,18 @@ if __name__ == '__main__':
         if name == 'Archer':
             design = design.copy()
             emblem(design, badge, EMBLEM, 1.6)
+        if name in sides:
+            design = design.copy()
+            for side in (-1, 1):
+                emblem(design, os.path.join(badges, sides[name]), BADGE[1], BADGE[2], side * BADGE[0], .9)
         paint.to_picture(design).resize((1200, 1200)).save(f'{folder}/plan.jpg')
-        painted = paint.hull(work, design, below)
+        # The wings are lower than the middle of the back, so only one of the two designs can have something on them.
+        painted = paint.hull(work, design, None if name in sides else below)
         painted.save(f'{folder}/hull.png', compress_level=1)
-        paint.parts(below, paint.plates(work, paint.linear(painted)))[0].save(f'{folder}/parts.png', compress_level=1)
+        paint.parts(design if name in sides else below, paint.plates(work, paint.linear(painted)))[0].save(f'{folder}/parts.png', compress_level=1)
 
+    if 'Archer' not in only:
+        sys.exit()
     design = archer(huntsman_regions(work), x, z, (HUNTSMAN_ROOT, HUNTSMAN_TIP), '4C6357')
     below = design.copy()
     emblem(design, badge, EMBLEM, 1.6)

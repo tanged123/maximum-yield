@@ -13,8 +13,7 @@ namespace ModpackBalance
     /// </summary>
     internal static class OtherMods
     {
-        private const float F35Cap = 0.01f;
-        private const float F35PerRack = 0.00225f;
+        private const float F35Cap = 0.05f;
 
         private static float perRack;
         private static bool baysFilled;
@@ -130,17 +129,22 @@ namespace ModpackBalance
                 .FirstOrDefault(found => found != null);
         }
 
-        /// <summary>The mod computes min(cap, 0.001 + perRack * racks). This lifts the cap and raises perRack.</summary>
+        /// <summary>
+        /// The mod computes min(cap, 0.001 + racks + damage), and MountRcs gives a rack's share from the size of what hangs on
+        /// it: 0.001 to 0.005. This lifts the cap and gives every rack at least our own share.
+        /// </summary>
         private static IEnumerable<CodeInstruction> UncapSignature(IEnumerable<CodeInstruction> instructions)
         {
             List<CodeInstruction> code = instructions.ToList();
             List<CodeInstruction> cap = code.Where(line => Loads(line, F35Cap)).ToList();
-            List<CodeInstruction> rack = code.Where(line => Loads(line, F35PerRack)).ToList();
+            List<int> rack = Enumerable.Range(0, code.Count).Where(i => code[i].operand is MethodInfo called && called.Name == "MountRcs" && called.ReturnType == typeof(float)).ToList();
             if (cap.Count != 1 || rack.Count != 1) throw new InvalidOperationException("Its formula has changed.");
             cap[0].operand = float.MaxValue;
-            rack[0].operand = perRack;
+            code.Insert(rack[0] + 1, CodeInstruction.Call(typeof(OtherMods), nameof(AtLeastOurs)));
             return code;
         }
+
+        private static float AtLeastOurs(float rack) => Math.Max(rack, perRack);
 
         private static bool Loads(CodeInstruction line, float number)
         {

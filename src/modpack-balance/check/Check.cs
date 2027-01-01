@@ -1735,7 +1735,10 @@ static class Check
         AccessTools.Method(driver, "Signature").Invoke(null, new object[] { plane });
         Same("F-35A clean RCS", plane.RCS, 0.001f);
         List<CodeInstruction> code = PatchProcessor.GetCurrentInstructions(AccessTools.Method(driver, "Signature"));
-        Same("F-35A per rack", code.Count(line => line.operand is float f && f == 0.01f), 1);
+        Same("F-35A per rack", code.Count(line => line.operand is MethodInfo called && called.Name == "AtLeastOurs"), 1);
+        MethodInfo share = AccessTools.Method(typeof(OtherMods), "AtLeastOurs");
+        Same("F-35A, small store", share.Invoke(null, new object[] { 0.0015f }), 0.01f);
+        Same("F-35A, big store", share.Invoke(null, new object[] { 0.02f }), 0.02f);
         Same("F-35A cap lifted", code.Count(line => line.operand is float f && f == float.MaxValue), 1);
     }
 

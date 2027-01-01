@@ -35,7 +35,7 @@ namespace LeanMemory
                 prefix: new HarmonyMethod(typeof(ImageLoads), nameof(BeforeApply)));
         }
 
-        public static string Summary => count + " large pictures kept compressed, " + (savedBytes >> 20) + " MB less";
+        public static string Summary => count + " large pictures kept compressed, " + (savedBytes >> 20) + " MB less" + TextureCache.Mended;
 
         private static bool Before(Texture2D tex, byte[] data, ref bool markNonReadable, ref bool __result, out string __state)
         {

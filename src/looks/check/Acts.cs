@@ -243,6 +243,26 @@ internal static class Acts
         }
     }
 
+    private static void varun()
+    {
+        // The skin is one of several materials, and the wing is a part of its own in flight.
+        Func<Aircraft> make = () =>
+        {
+            Node root = Stage.Node("baanish_varun(Clone)");
+            Aircraft plane = Stage.Plane(root, "baanish_varun");
+            Func<string, Material> paint = name => Stage.Paint(name, Skin, "_Livery", "_Basecolor", "_Normal", "_Metallic");
+            Stage.Show(Stage.Node("fuselage", root), Stage.Shape("fuselage", 9, 2), paint("varun_Skin (Instance)"), paint("varun_Well (Instance)"));
+            Node wing = Stage.Show(Stage.Node("wing1_L"), Stage.Shape("wing1_L", 9), paint("varun_Skin (Instance)"));
+            AccessTools.Field(typeof(Unit), "partLookup").SetValue(plane, new List<UnitPart> { null, Stage.Part(wing) });
+            Stage.Wake(plane);
+            return plane;
+        };
+        Stage.ModsAreIn();
+        Known(make());
+        Stage.Mission();
+        Liveries("Varun", make, Looks.Varun.VarunLook.Liveries.Select(name => "varun_livery_" + name + "_data").Append("somebody_elses").ToArray());
+    }
+
     private static void drone()
     {
         // The livery's picture is fetched from the graphics card. Here every livery is half one colour and half another.
@@ -736,16 +756,17 @@ internal static class Acts
     private static void models()
     {
         var all = new List<Node>();
-        foreach (string file in new[] { "gunmageddon", "sl300", "mig29", "mig29smt", "b52j", "ships1509", "aryx", "ibis", "multimissile", "naval", "macmillan" })
+        foreach (string file in new[] { "gunmageddon", "sl300", "mig29", "mig29smt", "b52j", "ships1509", "aryx", "ibis", "varun/shapes", "multimissile", "naval", "macmillan" })
         {
-            Looks.Models.LooksFile looks = Looks.Models.LooksFile.Read(Read("models/" + file + ".looks"));
+            Looks.Models.LooksFile looks = Looks.Models.LooksFile.Read(Read((file.Contains("/") ? "" : "models/") + file + ".looks"));
             int n = 0;
             if (looks.Models.Any(m => m.Hidden)) all.Add(Together(file, looks));
             foreach (var model in looks.Models)
                 foreach (string kind in new[] { "ship", "aircraft", "attachment", "plain", "grey", "unpainted", "no shader", "other size" })
                 {
                     // Every model in every kind of paint would be a lot.
-                    if (kind != "plain" && !(kind == "attachment" && file == "ibis") && n++ % 5 != 0) continue;
+                    if (kind == "attachment" && file != "ibis") continue;     // only guns and racks wear that paint
+                    if (kind != "plain" && kind != "attachment" && n++ % 5 != 0) continue;
                     Material paint = kind == "ship" ? Stage.Paint("ship paint", "ShipHull", "_BaseColorDamage", "_BaseColor", "_Normal", "_MetallicRoughness", "_PaintMask")
                         : kind == "aircraft" ? Stage.Paint("aircraft paint", Skin, "_Basecolor", "_Livery", "_Normal", "_Metallic")
                         : kind == "attachment" ? Stage.Paint("gun paint", "Shader Graphs/ColorableAttachment", "_BaseColor", "_Paint", "_Normal", "_Metallic", "_AO") : kind == "no shader" ? Stage.Paint("lost paint", "Hidden/InternalErrorShader") : Stage.Paint("paint", Lit, "_BaseMap");

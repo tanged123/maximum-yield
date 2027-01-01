@@ -16,6 +16,7 @@ namespace ModpackBalance
             new Change("SAH10A_Adder", "SAH-10A Adder", 0.03f, 0.017f),
             new Change("Behemoth_BigVepr", "CAH-621 Behemoth", 4f, 2f),
             new Change("ka50_blackshark", "Ka-50 Black Shark", 0.04f, 10f),
+            new Change("baanish_varun", "HF-30 Varun", 0.1f, 0.08f),
             new Change("JF17_Thunder", "JF-17 Thunder", 0.1f, 1.5f),
             new Change("PALA_KR44_Revenant", "KR-44 Revenant", 0.08f, 0.0015f),
             new Change("JP_FQ20_AN", "FQ-20AN Vortex", 0.12f, 0.001f),
@@ -256,6 +257,7 @@ namespace ModpackBalance
             new AircraftRule("A10E_Thunderbolt", "A-10E Thunderbolt II", Tier.Workhorse, "US, NATO"),
             new AircraftRule("Su25_Frogfoot", "Su-25 Frogfoot", Tier.Workhorse, "Russia"),
             new AircraftRule("BS_FS9BLawin", "FS-9B Lawin", Tier.Workhorse, "Russia"),
+            new AircraftRule("baanish_varun", "HF-30 Varun", Tier.Workhorse, "Russia"),
             new AircraftRule("SuperBuccaneerS1A_Local", "SB-3 Super Buccaneer", Tier.Workhorse, "Europe, NATO"),
             new AircraftRule("JF17_Thunder", "JF-17 Thunder", Tier.Fodder, "China"),
             new AircraftRule("MiG21K", "MiG-21K Koshchei", Tier.Fodder, "Russia"),
@@ -397,6 +399,7 @@ namespace ModpackBalance
             ["A10E_Thunderbolt"] = "US",
             ["Su25_Frogfoot"] = "Russia",
             ["BS_FS9BLawin"] = "Primeva",
+            ["baanish_varun"] = "Primeva",
             ["SuperBuccaneerS1A_Local"] = "Boscali",
             ["JF17_Thunder"] = "China",
             ["MiG21K"] = "Russia",
@@ -511,6 +514,7 @@ namespace ModpackBalance
             ["A10E_Thunderbolt"] = "Attack and trainers",
             ["Su25_Frogfoot"] = "Attack and trainers",
             ["BS_FS9BLawin"] = "Attack and trainers",
+            ["baanish_varun"] = "Attack and trainers",
             ["SuperBuccaneerS1A_Local"] = "Attack and trainers",
             ["JF17_Thunder"] = "Fighters",
             ["MiG21K"] = "Fighters",
@@ -702,6 +706,7 @@ namespace ModpackBalance
             ["A10E_Thunderbolt"] = "Close support: AGM-68 | @Rocket | @Guided; Bombing; Strike",
             ["Su25_Frogfoot"] = "Close support: @Rocket | @Antitank; Bombing; Strike",
             ["BS_FS9BLawin"] = "Strike; Close support; Bombing; Anti-ship",
+            ["baanish_varun"] = "Anti-ship; Strike; Close support; Air to air",
             ["SuperBuccaneerS1A_Local"] = "Anti-ship; Strike; Bombing; SEAD",
             ["JF17_Thunder"] = "Multirole; Air to air; Anti-ship; SEAD",
             ["MiG21K"] = "Air to air: @Short; Strike; Bombing",
@@ -966,6 +971,7 @@ namespace ModpackBalance
         /// <summary>The speed in km/h that an aircraft reaches, if that is more than the top speed its mod lists.</summary>
         internal static readonly Dictionary<string, float> Fastest = new Dictionary<string, float>
         {
+            ["baanish_varun"] = 1910f,
             ["MY_FR88_Peregrine"] = 3000f,
             ["PWMK1"] = 2900f,
         };

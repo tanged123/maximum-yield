@@ -25,6 +25,7 @@
     "centurion": ["MRB-100 Centurion", "baanish", "https://github.com/baanish/MRB-100-Centurion", ["centurion"]],
     "praetor": ["SB-150 Praetor", "baanish", "https://github.com/baanish/SB-150-Praetor", ["Praetor"]],
     "baanish-armory": ["Baanish Armory", "baanish", "https://github.com/baanish/baanish-armory", ["Baanish"]],
+    "varun": ["HF-30 Varun", "baanish", "https://github.com/baanish/NO-HF-30-Varun", ["varun"]],
     "baanish-industries": ["Baanish Industries", "baanish", "https://github.com/baanish/baanish-industries", ["baanish_hlt"]],
     "pb22-trident": ["PB-22 Trident", "NicksSoftwareFun", "https://github.com/NicksSoftwareFun/Nuclear-Option-PB-22-Trident-Aircraft-Mod", ["PB22"]],
     "kr44-revenant": ["KR-44 Revenant", "XBarni999", "https://github.com/XBarni999/KR-44-Revenant", ["Phantasm"]],

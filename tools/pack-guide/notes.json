@@ -1,5 +1,5 @@
 {
-"since": {"version": "1.1.0", "mods": ["mothership", "varun", "ci39", "fs42"]},
+"since": {"version": "1.1.0", "mods": ["mothership", "varun", "ci39", "fs42", "ky-a6", "ky-ea6b"]},
 "mods": {
     "game": ["Vanilla", "Shockfront Studios", "", ["game_res"]],
     "aryx-f16m": ["F-16M King Viper", "Aryx3D", "https://github.com/Aryx3D/Aryx-F-16M", ["Aryx_F16M"]],
@@ -21,6 +21,8 @@
     "wild-vepr": ["SAH-24 Wild Vepr", "HoneyCEP", "https://github.com/HoneyCEP/sah24-wild-vepr", ["SAH-24"]],
     "adder": ["SAH-10A Adder", "HoneyCEP", "https://github.com/HoneyCEP/sah10a-adder", ["SAH-10A"]],
     "palisade": ["AC-91 Palisade", "Leopodeo", "https://github.com/Leopodeo/NOAirborneCarrier", ["AC91_"]],
+    "ky-a6": ["A-6 Intruder", "Napalmigel", "", ["KY_A-6", "A6Rules"]],
+    "ky-ea6b": ["EA-6B Prowler", "Napalmigel", "", ["KY_EA-6B"]],
     "ci39": ["CI-39 Baklan family", "Napalmigel", "", ["CI-39"]],
     "behemoth": ["CAH-621 Behemoth", "HoneyCEP", "https://github.com/HoneyCEP/cah621-behemoth", ["CAH-621"]],
     "super-ibis": ["AH-90 Super Ibis", "Solar and Faith", "https://github.com/KyleisRed/SolFaith-AH-90-Super-Ibis", ["SolFaith_Super_Ibis"]],
@@ -124,6 +126,7 @@
     "AESA Radar Pod": "ci39",
     "Tip tanks": "ci39",
     "AIM-Y Archangel": "huntsman",
+    "80kW Laser Pod": "ky-ea6b",
     "AAM-42": "fs42",
     "AAM-62": "fs42",
     "SRKIM-12": "fs42",

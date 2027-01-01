@@ -113,6 +113,16 @@ static class Check
         Same("Adapter, F-22E keeps its own", Adapter("SF_AsatCarrier_Aryx_KingRaptor"), "SF_AsatCarrier_Aryx_KingRaptor");
         Same("Other models untouched", Adapter("SF_AsatMissile"), "SF_AsatMissile");
         Same("Star Front still has the model method", AccessTools.DeclaredMethod(starFront.GetType("StarFront.RaceUnits"), "Model", new[] { typeof(GameObject), typeof(string), typeof(Quaternion) }) != null, true);
+        MethodInfo takes = CentrePlaces.Takes();
+        if (takes == null) Console.WriteLine("     This Star Front doesn't ask the stations.");
+        else
+        {
+            new Harmony("check").Patch(takes, postfix: new HarmonyMethod(typeof(StarFrontCarriers.Plugin), "Taken"));
+            foreach (HardpointSet set in falcon.Concat(cricket)) set.hardpoints = new List<Hardpoint>();
+            Same("ADF-01's station without its aircraft takes it", takes.Invoke(null, new object[] { falcon[1] }), true);
+            Same("Its other stations don't", takes.Invoke(null, new object[] { falcon[2] }), false);
+            Same("Other aircraft don't", takes.Invoke(null, new object[] { cricket[0] }), false);
+        }
         Console.WriteLine(failed == 0 ? "All fine." : failed + " failed.");
         return failed == 0 ? 0 : 1;
     }

@@ -207,7 +207,7 @@ internal sealed class Airframe
         hinge.localRotation = Quaternion.LookRotation(left ? Vector3.down : Vector3.up, Vector3.forward);
         wing.Set(belongs.ToArray(), Part("NX_Wing_Root_" + side).GetComponent<UnitPart>(), hinge, new SwingWing.Looks
         {
-            Ordinary = ordinary, Inside = before.Where(renderer => InsideWing.IsMatch(renderer.name)).Concat(longerAfar).ToArray(),
+            Ordinary = ordinary, Inside = before.Where(renderer => renderer.enabled && InsideWing.IsMatch(renderer.name)).Concat(longerAfar).ToArray(),
             Skin = skin.ToArray(), Lining = lining.ToArray(), Afar = skinAfar.ToArray(),
         }, pivots.Values.ToArray(), riders.ToArray(), left);
         return wing;

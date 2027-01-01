@@ -515,6 +515,10 @@ static class Check
 
         Same("Drone on a transport", Offered(Station("CargoJet1", none, Option("Q-4D (EWAR)", 18f, "drone"), Option("AGM-111 Nemesis", 5f, "nemesis"))), "- drone");
 
+        WeaponMount[] bay = new[] { "UCAV1_internal_A2A", "Aryx_UCAV1_internal_Strike", "P_MiniDrone1_single_A2A" }.Select(key => Option("Q-4D " + key, 18f, key, missile: false)).ToArray();
+        Same("Drones without the Mothership", Offered(Station("CargoJet1", none, bay)), "- " + string.Join(" ", bay.Select(mount => mount.jsonKey)));
+        Same("Drones the Mothership can't take back", Offered(Station("CargoJet1", none, bay.Append(Option("Q-4D (Strike)", 20f, "Msp_UCAV1_GroundStrike", missile: false)).ToArray())), "- UCAV1_internal_A2A Msp_UCAV1_GroundStrike");
+
         // Quantities: the smallest and the largest, all of them for vanilla on vanilla, one from the middle in a long list.
         WeaponMount[] racks = new[] { 1, 2, 3, 4, 6 }.Select(n => Option("IRM-S2 x" + n, rack: "irm" + n, ammo: n)).ToArray();
         WeaponMount[] nukes = new[] { 1, 2, 4 }.Select(n => Option("GPO-N (250kt) x" + n, 28f, "nuke" + n, n, true)).ToArray();
@@ -1323,6 +1327,23 @@ static class Check
         };
         Same("AWACS", Planned(giant, "AWACS"), "AWACS: AWACS Radar x1, -, -, -");
         Same("Drones without the dear laser", Planned(giant, "Drones"), "Drones: AWACS Radar x1, -, Q-4D (Strike) x1, -");
+        // The C-75 with the Mothership mod: its drones come back, so six of them may cost more than bombs would, but the dear radar goes.
+        Func<string, float, LoadoutPlanner.Option> hammerhead = (name, cost) => Store("Q-4D (" + name + ")", 1, cost, 5000f);
+        LoadoutPlanner.Option[] classes = { hammerhead("Strike", 20f), hammerhead("Guardian", 20f), hammerhead("Interceptor", 23f) };
+        var mothership = new LoadoutPlanner.Craft
+        {
+            Price = 280f, Heavy = true, TakesDronesBack = true,
+            Stations = new[]
+            {
+                Place("Cargo Bay", 1, new int[0], full), Place("Forward Drop Bays", 2, new int[0], classes.Append(Store("GX-5 Power Module", 1, 1f, 1000f)).ToArray()), Place("Rear Drop Bays", 2, new int[0], classes),
+                Place("Nose Mount", 1, new int[0], Store("laser_CargoJet1", 1, 2.5f, 1300f, LoadoutPlanner.Sort.Laser)), Place("Dorsal Mount", 1, new int[0], Store("Radar_CJ1", 1, 45f, 18600f, LoadoutPlanner.Sort.Radar)),
+                Place("Left Wingtip Stealth Pod", 1, new int[0], classes), Place("Right Wingtip Stealth Pod", 1, new int[0], classes), Place("Left Inner Stealth Pod", 1, new int[0], classes), Place("Right Inner Stealth Pod", 1, new int[0], classes)
+            }
+        };
+        string drones = UnitTables.Wanted["CargoJet1"].Split(';').Single(job => job.Trim().StartsWith("Drones"));
+        Same("Mothership", Planned(mothership, drones), "Drones: -, GX-5 Power Module x1, Q-4D (Strike) x1, laser_CargoJet1 x1, -, Q-4D (Interceptor) x1, Q-4D (Interceptor) x1, Q-4D (Guardian) x1, Q-4D (Guardian) x1");
+        mothership.TakesDronesBack = false;
+        Same("Fewer drones that are lost", LoadoutPlanner.All(mothership, drones).Single().Cost <= LoadoutPlanner.Budget(280f, true), true);
         Same("Cargo that the aircraft can lift", Planned(giant, "Supplies"), "Supplies: AWACS Radar x1, -, -, Supplies x2");
         var hunter = new LoadoutPlanner.Craft { Price = 170f, Stations = new[] { Place("Weapon Bay", 1, new int[0], torpedo, scythe), Place("Sonobuoy chutes", 1, new int[0], buoys) } };
         Same("Submarine hunt", Planned(hunter, "Submarine hunt"), "Submarine hunt: LT-324 x6, SB-Hunt x25");
@@ -1641,6 +1662,28 @@ static class Check
         Same("MC-260", chimera.weaponOptions.Count, 7);
         Same("Centurion", Keys(centurion), bomber + hydras);
         Same("Fighter", Keys(fighter), q4d);
+
+        // With the C-75 Mothership mod, its classes go where they can come back aboard, and what can't is hidden there.
+        foreach (string name in DroneBays.Stock.Concat(DroneBays.Classes.Select(name => "Msp_UCAV1_" + name))) Encyclopedia.WeaponLookup[name] = Option("Q-4D (Strike)", 18f, name);
+        string classes = string.Join(" ", DroneBays.Returning());
+        HardpointSet praetor = Rail(bomber), raised = Rail("bomb"), tail = Rail("bomb");
+        raised.name = "Aft Left Bay";
+        Carrier(DroneBays.Praetor, praetor);
+        Carrier(DroneBays.Mercator75, raised, tail);
+        DroneBays.AddOptions(book);
+        Same("Classes", DroneBays.Returning().Count(), 11);
+        Same("Praetor, classes", Keys(praetor), bomber + " " + classes + hydras);
+        Same("C-31F, classes", Keys(front), q4d + all + " " + classes);
+        Same("MC-260, no classes", chimera.weaponOptions.Count, 7);
+        Same("B-75", Keys(raised) + "|" + Keys(tail), "bomb " + string.Join(" ", DroneBays.Stock) + " " + classes + "|bomb");
+        Same("Drones added twice, with classes", DroneBays.AddOptions(book), 0);
+        WeaponMount[] offered = praetor.weaponOptions.Append(Option("Q-4D (Fighter)", 18f, "baanish_centurion_Aryx_UCAV1_internal_Fighter_forward")).ToArray();
+        Same("Praetor, left out", string.Join(" ", offered.Where(mount => DroneBays.IsLeftOut(offered, mount)).Select(mount => mount.jsonKey)), hydras.Trim() + " baanish_centurion_Aryx_UCAV1_internal_Fighter_forward");
+        offered = praetor.weaponOptions.Concat(new[] { Option("Q-4D (Beacon)", 18f, "baanish_q4l_beacon_internal"), Option("Q-4D (Volley)", 18f, "baanish_q4d_volley_internal") }).ToArray();
+        Same("Armory's own aircraft, left out", offered.Count(mount => mount.jsonKey.StartsWith("baanish_q4") && DroneBays.IsLeftOut(offered, mount)), 2);
+        Same("Bastion drones fit side by side", BastionDrones.Side >= BastionDrones.HalfWidth && BastionDrones.Side + BastionDrones.HalfWidth <= 3.04f, true);
+        Same("Bastion drones fit in height", BastionDrones.Height + BastionDrones.Bottom >= BastionRacks.Floor && BastionDrones.Height + BastionDrones.Top <= BastionRacks.Ceiling, true);
+        Same("Bastion drones fit in length", BastionDrones.HalfLength <= BastionRacks.HalfLengthEnds, true);
 
         // StarFront's answers go where one AShM-300 fits, on strong aircraft only, and nowhere without StarFront.
         var settings = (Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null);

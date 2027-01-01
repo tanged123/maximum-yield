@@ -75,7 +75,7 @@ SmallFighter1 SuperBuccaneerS1A_Local RafaleM_AC8 F15EX_MTD Multirole1 A55BEvict
 F35A_Vector2080 B1B_Lancer
 """.split()
 LATER = "Aryx_F22E_StrikeRaptor".split()  # free from rank 5
-SUPERPLANES = "X02S_StrikeWyvern".split()  # free from rank 7
+SUPERPLANES = "X02S_StrikeWyvern MY_FR88_Peregrine".split()  # free from rank 7
 AIRCRAFT = dict.fromkeys(FREE + LATER, 4) | dict.fromkeys(SUPERPLANES, 1)  # how many of each, for everyone together
 
 DESCRIPTION = """Two carrier groups have found each other in the south of the Ignus Archipelago. Seven ships a side, \
@@ -89,7 +89,7 @@ Sink the Type 004 carrier Taihang and three of its six escorts. The battleship Y
 can wait. If Resolute goes down, the battle is lost.
 
 Bring anti-ship missiles, and keep something for the aircraft that come for Resolute. Sinking \
-ships brings rank and money: the F-22E at rank 5, and one X-02S at rank 7. You can fly again after \
+ships brings rank and money: the F-22E at rank 5, and one X-02S and one FR-88 Peregrine at rank 7. You can fly again after \
 being shot down."""
 
 

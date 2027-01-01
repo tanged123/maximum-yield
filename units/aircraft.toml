@@ -337,7 +337,6 @@ length = 13.4
 takeoff = 100
 hangars = ["Revetment", "Shelter", "Medium", "Large"]  # wherever the VT-7 is offered
 helipad_only = true
-in_missions = false  # no player has flown it yet
 
 [SAH10A_Adder]
 name = "SAH-10A Adder"
@@ -360,7 +359,6 @@ from_ships = true
 tail_hook = false
 lands_vertically = true
 takeoff = 0
-in_missions = false  # no player has flown it yet
 
 [SolFaith_TankHelo1]
 name = "AH-90 Super Ibis"
@@ -381,7 +379,6 @@ from_ships = true
 tail_hook = false
 lands_vertically = true
 takeoff = 0
-in_missions = false  # no player has flown it yet
 
 [Behemoth_BigVepr]
 name = "CAH-621 Behemoth"
@@ -405,7 +402,6 @@ from_ships = true
 tail_hook = false
 lands_vertically = true
 takeoff = 0
-in_missions = false  # no player has flown it yet
 
 [ka50_blackshark]
 name = "Ka-50 Black Shark"
@@ -546,7 +542,6 @@ span = 8.9
 length = 15.5
 takeoff = 280
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the T/A-30 is offered
-in_missions = false  # no player has flown it yet
 
 [SuperBuccaneerS1A_Local]
 name = "SB-3 Super Buccaneer"
@@ -1127,6 +1122,7 @@ price = { ours = 120, author = 95 }
 rank = { ours = 3, author = 2 }
 why = "A radar plane in the class of the P-5 Mako, so it costs the same."
 from_ships = false
+angel_flares = true
 span = 35.1
 takeoff = 1800
 hangars = ["Medium"]
@@ -1191,7 +1187,6 @@ span = 19.0
 length = 26.7
 takeoff = 180
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the KR-67 is offered
-in_missions = false  # no player has flown it yet
 
 [JP_KR67_B]
 name = "KR-67B Ifrit"
@@ -1296,6 +1291,7 @@ nation = "US"
 tier = "Elite"
 weapons_of = ["US", "NATO", "Europe", "Israel"]
 loadouts = ["Stealth: GBU-53/B SDB II/@Glide", "Air to air", "Strike", "SEAD"]
+drones = "Its Wingmen station brings two Q-4D or FQ-102, or one FQ-20A or FQ-106. They take off from the same airbase, follow your orders and land at a base."
 price = { ours = 140, author = 65, earlier = 170 }
 rank = { ours = 4, author = 3, earlier = 5 }
 carries = [
@@ -1487,6 +1483,7 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Bombing", "Cruise missiles", "Anti-ship", "Strike"]
 heavy = true
 from_ships = false
+angel_flares = true
 span = 36.5
 length = 27.4
 takeoff = 1200
@@ -1533,6 +1530,7 @@ carries = ["GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM", "GBU-64 JDAM-ER", "
 carries_added = ["GBU-31V2/B", "GBU-38/B"]
 why = "Real B-1Bs are reduced-signature, not stealth. It carries about two thirds of the Darkreach's bombs and is easier to see, so it belongs beside the PB-22, not above the Darkreach."
 from_ships = false
+angel_flares = true
 span = 41.8
 takeoff = 1200
 hangars = ["Medium"]
@@ -1556,6 +1554,7 @@ heavy = true
 price = { ours = 170, author = 900 }
 radar_size = { ours = 20, author = 0.1 }
 from_ships = false
+angel_flares = true
 span = 56.4
 takeoff = 2200
 hangars = ["Medium", "Large"]
@@ -1609,8 +1608,9 @@ loadouts = ["Bombing", "Strike", "Cruise missiles", "Anti-ship", "AWACS"]
 heavy = true
 price = { ours = 400, author = 450 }
 why = "It is much easier to see than the Alkyon, which costs 390M."
-drones = "Also launches the FQ-102 Hydra."
+drones = "Also launches the FQ-102 Hydra. They follow your orders and land at a base."
 from_ships = false
+angel_flares = true
 span = 43.6
 takeoff = 1907
 hangars = ["Medium"]
@@ -1634,8 +1634,9 @@ loadouts = ["Bombing", "Strike", "Anti-ship", "Drones"]
 heavy = true
 price = { ours = 500, author = 900 }
 why = "Balanced against the C-31F: one is the giant bomber, the other the giant transport. Its armour is thinner, its bomb load far larger."
-drones = "Also launches the FQ-102 Hydra."
+drones = "Launches eight Q-4D and takes them back aboard, with one reload for each."
 from_ships = false
+angel_flares = true
 span = 77.2
 takeoff = 1907
 hangars = ["Large"]
@@ -1678,6 +1679,7 @@ rank = { ours = 3, author = 0 }
 radar_size = { ours = 12, author = 0.01 }
 why = "Its radar signature and price were copied from the Darkreach. It is a slow patrol plane."
 from_ships = false
+angel_flares = true
 span = 36.95
 takeoff = 1200
 hangars = ["Large"]
@@ -1744,6 +1746,7 @@ rank = { ours = 4, author = 0 }
 radar_size = { ours = 20, author = 0.0025 }
 why = "Its radar signature and price were copied from the Alkyon. It has a 400 km air radar but no defence of its own, so it costs a little more than the Medusa."
 from_ships = false
+angel_flares = true
 span = 44.2
 takeoff = 1200
 hangars = ["Large"]
@@ -1765,6 +1768,7 @@ rank = { ours = 6, author = 0 }
 radar_size = { ours = 20, author = 0.0025 }
 why = "Its radar signature and price were copied from the Alkyon. It is a 747 with a 3 MW laser that reaches 46 km."
 from_ships = false
+angel_flares = true
 span = 64.4
 takeoff = 900
 hangars = ["Large"]
@@ -1787,7 +1791,6 @@ span = 17.1
 length = 14.4
 takeoff = 310
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the CI-22 is offered
-in_missions = false  # no player has flown it yet
 
 [JP_KC75]
 name = "KC-75 Mercator"
@@ -1804,6 +1807,7 @@ weapons_of = ["Any"]
 loadouts = ["Refuelling", "AWACS"]
 heavy = true
 from_ships = false
+angel_flares = true
 
 [CargoJet1]
 name = "C-75 Mercator"
@@ -1817,10 +1821,11 @@ nation_guessed = true
 arsenal = "both"  # Primeva has no cargo jet of its own
 tier = "Elite"
 weapons_of = ["Any"]
-loadouts = ["Supplies", "Vehicles", "AWACS", "Air defence", "Cruise missiles: Rapid Dragon", "Bombing: PAB-3000LR/@Bomb"]
+loadouts = ["Supplies", "Vehicles", "AWACS", "Air defence", "Cruise missiles: Rapid Dragon", "Drones: GX-5 Power Module|Q-4D (Strike)|Q-4D (Guardian)"]
 heavy = true
 note = "Its cargo hold takes up to 8 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
 from_ships = false
+angel_flares = true
 span = 75
 length = 51.3
 takeoff = 900
@@ -1840,8 +1845,9 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Supplies", "Vehicles", "Gunship", "AWACS", "Submarine hunt", "Cruise missiles: Rapid Dragon"]
 heavy = true
 note = "Its cargo hold takes up to 3 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets. Only with missiles of NATO countries and fictional ones."
-drones = "Also launches every installed Q-4D type and the FQ-102 Hydra."
+drones = "Also launches every installed Q-4D type and the FQ-102 Hydra. They follow your orders and land at a base."
 from_ships = false
+angel_flares = true
 span = 40.2
 takeoff = 800
 hangars = ["Medium", "Large", "BunkerMedium"]
@@ -1863,6 +1869,7 @@ rank = { ours = 5, author = 4 }
 no_nuclear = true  # Its mod adds a nuclear 155 mm gun.
 why = "Its guns outrange most air defence guns, so it needs a rank more than the transport it is built on."
 from_ships = false
+angel_flares = true
 
 [C31F_Transport]
 name = "C-31F Heavy Transport"
@@ -1884,8 +1891,9 @@ rank = { ours = 7, author = 4, earlier = 6 }
 radar_size = { ours = 25, author = 0.01 }
 why = "Its radar signature was copied from the Darkreach, although it is a ten-engine transport. Every section has at least the Brawler's armour and it launches drones, so it needs the top rank and is one of the two most expensive planes."
 note = "Its cargo hold takes up to 16 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
-drones = "Also launches every installed Q-4D type and the FQ-102 Hydra."
+drones = "Launches eight Q-4D and takes them back aboard, with two reloads for each."
 from_ships = false
+angel_flares = true
 span = 102
 takeoff = 1200
 hangars = ["Medium", "Large"]
@@ -1921,17 +1929,18 @@ nation_guessed = true
 tier = "Bomber"
 weapons_of = ["Any"]
 # Named, because the 1,656 PAB-125 or 1,368 PAB-80LR that also fit are more bombs than a battle needs from one AI pilot.
-loadouts = ["Bombing: GPO-500", "Cruise missiles", "Strike: PAB-250LR | AGM-68"]
+loadouts = ["Bombing: GPO-500", "Cruise missiles", "Strike: PAB-250LR | AGM-68", "Drones"]
 heavy = true
 price = { ours = 420, author = 342 }
 rank = { ours = 6, author = 4 }
 no_nuclear = true  # Its mod fills the bays with up to 18 nuclear weapons each.
 why = "A bomber on the C-75's airframe. Its four bays hold more bombs than the Praetor's, so it has the big bombers' rank. It costs less than the Bastion because it has only a third of its armour."
 from_ships = false
+angel_flares = true
 span = 75
 takeoff = 900
 hangars = ["Large"]
-in_missions = false  # no player has flown it yet
+drones = "Launches four Q-4D and takes them back aboard, with one reload for each."
 
 [jp_bg280_bomber]
 name = "BG-280 Bastion"
@@ -1945,17 +1954,20 @@ nation_guessed = true
 arsenal = "both"  # Primeva has no superheavy of its own
 tier = "Bomber"
 weapons_of = ["Any"]
-loadouts = ["Bombing", "Cruise missiles", "Anti-ship", "Strike"]
+loadouts = ["Bombing", "Cruise missiles", "Anti-ship", "Strike", "Drones"]
 heavy = true
 price = { ours = 450, author = 320 }
 rank = { ours = 6, author = 5 }
 radar_size = { ours = 22, author = 18.7 }
 from_ships = false
+angel_flares = true
 # Fictional, but its mod adds single real missiles below the wings that its bays do better.
 carries = ["AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR", "AGM-158 JASSM"]
 borrowed_skins = true  # one test name for the Courier and the Bastion
 why = "A bomber on the Courier's airframe. Its three large bays hold about as much as the Praetor's four, so it costs almost as much."
+drones = "Launches six Q-4D and takes them back aboard, with one reload for each."
 
+# No drones aboard: its belly bay is 1.2 m high, and a Q-4D needs 2.2 m.
 [jp_superheavy_ground_test]
 name = "JFD-28 Courier"
 group = "Superheavies"
@@ -1979,6 +1991,7 @@ borrowed_skins = true  # one test name for the Courier and the Bastion
 why = "It carries a superheavy's load and has its own guns against missiles, so it costs almost as much as the Centurion."
 note = "Its cargo hold takes up to 14 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
 from_ships = false
+angel_flares = true
 
 # ---- Superplanes. The dearest missiles are for players only, so each also has a loadout that aces can use.
 
@@ -1996,7 +2009,7 @@ rank = { ours = 7, author = 6 }
 why = "The game's joke aircraft sits above everything, so it needs the top rank. It keeps the game's own price."
 ace_tier = 0  # it only flies away
 from_ships = false
-in_missions = false
+in_missions = false  # the game's joke, for the test range only
 
 [CFA44_Nosferatu]
 name = "CFA-44 Nosferatu"
@@ -2178,6 +2191,7 @@ price = { ours = 435, author = 360 }
 rank = { ours = 7, author = 6 }
 own_weapons.Long = "Weapon UAV (PLSL)"
 why = "A superplane. Rank 7 and the higher price make superplanes the last thing you earn."
+drones = "Its weapon drones follow your orders too. They fly for under four minutes and can't land."
 ace_tier = 3
 from_ships = false
 span = 18.7
@@ -2232,7 +2246,6 @@ span = 22.1  # the wings fold on the ground, and hit things only as far out as t
 length = 18.9
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
-in_missions = false  # no player has flown it yet
 
 [BS_Nightjar]
 name = "XF-72 Nightjar"
@@ -2254,7 +2267,6 @@ span = 11.8
 length = 20.8
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the KR-67 is offered
-in_missions = false  # no player has flown it yet
 
 # ---- One weapon for each station, apart from the nuclear bomb. The names are from Mk.1 Fixes.
 
@@ -2278,7 +2290,7 @@ from_ships = false
 span = 14.3
 takeoff = 0
 hangars = ["Medium"]
-in_missions = false
+in_missions = false  # its author asks not to spread it in public
 
 # ---- Not in any hangar
 
@@ -2371,6 +2383,7 @@ name = "FS-20EX Vortex"  # more thrust, two seats
 kind = "hidden"
 mod = "japensou-vortex"
 
+# Not in the hangar, but the F-35A brings it as a wingman. It keeps the author's price of 80M, less than the crewed Vortex.
 [JP_FQ20_A]
 name = "FQ-20A Vortex"  # unmanned
 kind = "hidden"

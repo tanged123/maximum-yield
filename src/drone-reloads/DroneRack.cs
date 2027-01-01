@@ -16,9 +16,11 @@ internal static class DroneRack
     private static AccessTools.FieldRef<MountedUnit, bool> destroyed;
     private static AccessTools.FieldRef<MountedUnit, float> hitPoints;
     private static Action<MountedUnit> removeLoad;
+    private static Type deck;
 
     internal static void FindMembers()
     {
+        deck = AccessTools.TypeByName("MercatorStealthPods.Deck");
         nextRack = AccessTools.FieldRefAccess<WeaponStation, int>("weaponIndex");
         destroyed = AccessTools.FieldRefAccess<MountedUnit, bool>("detached");
         hitPoints = AccessTools.FieldRefAccess<MountedUnit, float>("hitPoints");
@@ -29,7 +31,7 @@ internal static class DroneRack
     /// <summary>Replaces the game's rearm for stations that hold drones.</summary>
     internal static bool BeforeRearm(WeaponStation __instance, int ammoToRearm)
     {
-        if (!HoldsDrones(__instance)) return true;
+        if (!HoldsDrones(__instance) || HasOwnReloads(__instance)) return true;
 
         int added = 0;
         foreach (Weapon weapon in __instance.Weapons)
@@ -58,11 +60,22 @@ internal static class DroneRack
     [HarmonyPriority(Priority.First)]
     internal static void BeforeLaunch(WeaponStation __instance)
     {
-        if (HoldsDrones(__instance)) PointAtNextLoaded(__instance);
+        if (HoldsDrones(__instance) && !HasOwnReloads(__instance)) PointAtNextLoaded(__instance);
     }
 
     internal static bool HoldsDrones(WeaponStation station) =>
         station.Weapons != null && station.Weapons.Count > 0 && station.Weapons[0] is MountedUnit;
+
+    /// <summary>
+    /// The C-75 Mothership takes its drones back aboard and rearms them itself, so it gets no spares from nowhere. The mod
+    /// marks such an aircraft with its component Deck.
+    /// </summary>
+    internal static bool HasOwnReloads(WeaponStation station)
+    {
+        if (deck == null) return false;
+        Unit carrier = station.Weapons[0].attachedUnit;
+        return carrier != null && carrier.GetComponent(deck) != null;
+    }
 
     private static void PointAtNextLoaded(WeaponStation station)
     {

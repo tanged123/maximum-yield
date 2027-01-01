@@ -76,7 +76,11 @@ much was lost and the frame rate at that time (`SoundWatch.cs`). A standstill of
 once, with the memory Windows had to fetch back from the disk meanwhile and the sounds that had just begun (`SoundStall.cs`,
 `DiskReads.cs`): a recording that lies on the disk because memory is short would make the sound wait. Below 40 frames a second it also
 counts, twice a minute, how many sounds play and how many Unity silences because too many play at once (`SoundVoices.cs`),
-and how often the mix is too loud and gets cut off, and it names the code behind Unity's complaints about sounds. It only measures; it changes nothing.
+and how often the mix is too loud and gets cut off, and it names the code behind Unity's complaints about sounds. Time in the pause menu and on loading screens doesn't count. It only measures; it changes nothing.
+
+**Missiles that borrow their flames.** The Eroge weapon pack's PL-10, PL-15, PL-16 and PL-17 take their flames and sounds from
+one of the game's missiles, and went through all objects in memory up to three times per launch to find it. The answer is
+always the same, so it is now kept (`MissileDonors.cs`).
 
 **Quiet while loading.** Loading a mission stops the game for up to about a second at a time, and the sound system then
 repeats its last moment, like in a crash. All sound is off while the loading screen shows and fades back in once the game

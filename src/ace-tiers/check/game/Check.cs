@@ -660,8 +660,11 @@ static class Check
     static void CheckSkins(Assembly plugin)
     {
         Type forge = mod.GetType("NOAcesHigh.LiveryForge"), surface = mod.GetType("NOAcesHigh.LiverySurface");
-        foreach (MethodInfo hooked in new[] { "Dress", "GetAirframe", "Hang" }.Select(name => AccessTools.Method(forge, name)).Concat(new[] { "Read", "Print" }.Select(name => AccessTools.Method(surface, name))))
+        foreach (MethodInfo hooked in new[] { "Dress", "GetAirframe", "Hang", "Cover" }.Select(name => AccessTools.Method(forge, name)).Concat(new[] { "Read", "Print" }.Select(name => AccessTools.Method(surface, name))))
             Expect("the plugin takes part in " + hooked.Name, Harmony.GetPatchInfo(hooked)?.Owners.Any(owner => owner.EndsWith(".skins")) == true);
+        List<CodeInstruction> tick = PatchProcessor.GetCurrentInstructions(AccessTools.Method(mod.GetType("NOAcesHigh.IntroDirector"), "Tick"));
+        int asked = tick.FindIndex(step => step.Calls(AccessTools.Method(forge, "Painting")));
+        Expect("an intro waits longer for the paint", (float)tick[tick.FindLastIndex(asked, step => step.opcode == System.Reflection.Emit.OpCodes.Ldc_R4)].operand == 15f);
         Type iterator = forge.GetNestedTypes(BindingFlags.NonPublic).First(type => type.Name.StartsWith("<GetAirframe>"));
         Expect("the shape of a jet can be caught on its way", AccessTools.Field(iterator, "done") != null);
 

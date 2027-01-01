@@ -240,6 +240,10 @@ internal static class Check
         Expect("and its own colours if there is nothing else", Listed("HeavyLiftTandem1", donor) == "Grey, Desert, Navy");
         Expect("the SH-52 lists its own liveries and calls its standard paint what it is", Listed("UT_Angler", donor, "MY_SH52_Navy") == "BDF Sea Gray, MY_SH52_Navy");
         Expect("a KR-67 with wings of its own lists no liveries for the plain one", Listed("JP_KR67_X2", donor, "Steam") == "Grey, Desert, Navy" && Listed("JP_KR67_B", donor, "Steam") == "Grey, Desert, Navy, Steam");
+        var loud = new[] { "Grey/1", "Test Aggressor/2", "Sea Blue/3", "Tropical Ace/4" };
+        Expect("the Rafale loses its garish liveries only", Listed("RafaleM_AC8", loud, "Tropical Ace") == "Grey, Sea Blue, Tropical Ace");
+        Expect("and another aircraft keeps liveries of the same name", Listed("Fighter1", loud) == "Grey, Test Aggressor, Sea Blue, Tropical Ace");
+        Expect("the FS-12 loses the tiger from the Skins folder only", Listed("Fighter1", new[] { "Grey/1" }, "TAL_Revoker_TigerMeet", "TAL_Other") == "Grey, TAL_Other");
     }
 
     private static string Listed(string key, string[] own, params string[] files)

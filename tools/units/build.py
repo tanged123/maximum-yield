@@ -188,6 +188,12 @@ def airfield_check(records):
                for key, record in records["aircraft"].items() if "tail_hook" in record])], "MeasuredAircraft")
 
 
+def angel_flares(records):
+    return source("AngelFlares", [
+        keys("The big transports and bombers that pour out a salvo of angel flares.", "BigPlanes",
+             [key for key, record in records["aircraft"].items() if "angel_flares" in record])])
+
+
 def ace_tiers(records):
     planes = records["aircraft"]
     return source("AceTiers", [
@@ -198,7 +204,9 @@ def ace_tiers(records):
 def radio_director(records):
     return source("RadioDirector", [
         dictionary("The name of each aircraft's squadron on the radio. Close variants share one.", "Callsign", "string",
-                   [(key, quote(record["callsign"])) for key, record in records["aircraft"].items() if "callsign" in record])])
+                   [(key, quote(record["callsign"])) for key, record in records["aircraft"].items() if "callsign" in record]),
+        keys("The squadrons of drones, which have nobody aboard to speak.", "Uncrewed",
+             [record["callsign"] for record in records["aircraft"].values() if record.get("group") == "Drones" and "callsign" in record])])
 
 
 def takeoff_music(records):
@@ -270,6 +278,7 @@ def main():
         SRC / "vanilla-markers" / "UnitTables.cs": vanilla_markers(records),
         SRC / "airfield-limits" / "UnitTables.cs": airfield_limits(records),
         SRC / "airfield-limits" / "check" / "rules" / "MeasuredAircraft.cs": airfield_check(records),
+        SRC / "angel-flares" / "UnitTables.cs": angel_flares(records),
         SRC / "ace-tiers" / "UnitTables.cs": ace_tiers(records),
         SRC / "radio-director" / "UnitTables.cs": radio_director(records),
         SRC / "takeoff-music" / "UnitTables.cs": takeoff_music(records),

@@ -309,9 +309,14 @@ internal static class Check
         That(PartLift.LostSteadiness(wing.Select(l => new PartLift.Share(l.Amount, l.Near, l.Near)).ToArray(), weight) == 0f, "lift in place: steady everywhere");
         var forward = new[] { new PartLift.Share(10f, 1f, 1.5f) };
         That(PartLift.LostSteadiness(forward, weight) == 0f, "an aircraft that is unsteady near the camera too is left to its controls");
+        // The Su-34: lift, empty weight and full tanks, worked out from the KR-67 and the mod's own changes to it.
+        var su34 = new[] { new PartLift.Share(10f, -0.79f, -0.42f) };
+        var empty = new[] { new PartLift.Share(23258f, -0.88f, -0.90f) };
+        That(PartLift.LostSteadiness(su34, empty) == 0f && PartLift.LostSteadiness(su34, empty.Concat(new[] { new PartLift.Share(12100f, -0.31f, -0.47f) }).ToArray()) > 0.3f,
+            "the Su-34 shows its fault only with full tanks");
         That(PartLift.LostSteadiness(new PartLift.Share[0], new[] { new PartLift.Share(1f, 1f, -1f) }) == 1f && PartLift.LostSteadiness(new PartLift.Share[0], new PartLift.Share[0]) == 0f,
             "no wings or no weight: no division by zero");
-        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan" }), "seven jets have their lift moved");
+        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback" }), "eight jets have their lift moved");
     }
 
     private static WheelBalance.Weight At(float mass, float at) { return new WheelBalance.Weight(mass, at); }

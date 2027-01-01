@@ -21,13 +21,6 @@ keys = [
     "Controls / Open effects panel = F8 + LeftControl",
 ]
 
-[mods."aaron.boscali.weather-unified.cfg"]
-when = "flight"
-why = "The weather console works for the host only and opens with Ctrl."
-keys = [
-    "Weather / ConsoleKey = O",
-]
-
 [mods."br.japensou.nuclearoption.currentdamage.cfg"]
 when = "Courier"
 why = "The menu of the Courier's camera and loading range, which the game has no key for."
@@ -41,6 +34,13 @@ why = "Its loading camera and inner doors."
 keys = [
     "Cockpit / Taxi/Cargo Camera = F7 + LeftAlt",
     "Crew / Toggle interior doors = F7 + LeftControl",
+]
+
+[mods."c75.mothership.cfg"]
+when = "C-75"
+why = "Orders to the drones that belong to your aircraft. The game has a radial menu for such things, but no key for it. The mod's own C is Free Look."
+keys = [
+    "Orders / WheelKey = O",
 ]
 
 [mods."com.bepis.bepinex.configurationmanager.cfg"]

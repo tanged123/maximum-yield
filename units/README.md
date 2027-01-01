@@ -36,6 +36,12 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 | `weapons_of` | The nations whose real weapons it may carry. Fictional weapons fit everyone. |
 | `loadouts` | Its ready-made loadouts by job, the first one being the default. `"Close support: AGM-68 \| @Rocket"` names what it prefers. |
 
+## What counts as a drone
+
+Nobody is aboard, and it is meant to come back. Aircraft like that are in the group `Drones`, vehicles in the class `Ground drone`.
+Something that is used up in one attack is a weapon, however long it flies: Shahed-type drones, interceptor drones and the ADF-11F's
+weapon drones. The Nekton boat counts as crewed. An aircraft that launches drones isn't one itself, even without a pilot.
+
 ## Where it applies
 
 | Field | Meaning |
@@ -81,6 +87,7 @@ Where it may fly from ([Airfield Limits](../src/airfield-limits/README.md)):
 | `hook_misleads` | `true` if `from_ships` differs from what the tail hook says. The plugin goes by the hook, so it has to be told. |
 | `lands_vertically` | `true` if it needs no hook and no runway |
 | `span`, `length`, `takeoff`, `hangars` | Its measures in metres and the hangars its mod puts it in. The plugin reads them from the game. Here they are for the check that every aircraft keeps enough airbases. |
+| `angel_flares` | `true` if it pours out a salvo of [angel flares](../src/angel-flares/README.md). Every plane with a span of 35 m or more has to, except superplanes. |
 | `large_hangar_only` | `true` if it doesn't fit a medium hangar although it is less than 60 m wide |
 | `helipad_only` | `true` for a tiltrotor that belongs on helipads, not in hangars. The plugin offers it there. Helicopters go there by themselves. |
 

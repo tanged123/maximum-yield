@@ -179,6 +179,28 @@ foreach (string broken in new[] { "{}", Pilots.Replace("\"b\": {", "\"c\": {") }
     }
     catch (InvalidDataException) { }
 
+// Drones that do the same thing within a moment make one call.
+var drones = new DroneCalls();
+string Calls(float now)
+{
+    var said = new List<string>();
+    while (drones.Next(now, out string what, out int number)) said.Add(what + number);
+    return string.Join(" ", said);
+}
+drones.Add("lost", 2, 0f);
+drones.Add("attack", 1, 0.1f);
+drones.Add("attack", 3, 0.3f);
+Is("a moment is waited", Calls(0.5f), "");
+Is("two drones, one call", Calls(1f), "lost2 attack0");
+drones.Add("attack", 1, 2f);
+drones.Add("attack", 1, 2.1f);
+Is("one drone twice is still that drone", Calls(3f), "attack1");
+Is("said once", Calls(4f), "");
+Script dronePack = args.Length > 1 ? Script.Parse(File.ReadAllText(args[1])) : null;
+foreach (string what in new[] { "away", "attack", "escort", "hold", "hunt", "unable", "missile", "empty", "empty.target", "fuel", "lost", "returning", "aboard", "ready", "last" })
+    foreach (string who in dronePack == null ? Array.Empty<string>() : new[] { "1", "8", "several" })
+        Is($"drone.{what} of {who}", Run(new[] { dronePack }, new[] { (20f, E("drone." + what, who)) }), what + "-" + who);
+
 // The stories themselves must at least read.
 foreach (string file in args.Length > 0 ? Directory.GetFiles(args[0], "story.json", SearchOption.AllDirectories) : Array.Empty<string>())
     try

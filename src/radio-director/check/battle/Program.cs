@@ -74,17 +74,18 @@ foreach (string name in raised.Where(r => r.StartsWith("enemy.") && r != "enemy.
 expected.UnionWith(new[] { "enemy.streak3 aircraft", "enemy.streak6 aircraft", "enemy.streak10 aircraft" }); // made from the player's
 foreach (string kind in kinds.Values.Where(k => k != "command")) expected.Add("player.saved " + kind);
 Is("events without lines", expected.Except(spoken).OrderBy(x => x));
+Is("drone reports the commander needn't hear", new[] { "ready", "attack", "fuel" }.Where(w => RtsWords.Drones(w) != null));
 Is("lines without an event", spoken.Except(expected).OrderBy(x => x));
 Is("events nobody raises", general.Triggers.Select(t => t.On).Distinct().Except(raised).Where(n => !n.StartsWith("enemy.streak")));
 
 // The RTS pack: everything Theater Command reports leads to lines, and no line waits for something nobody reports.
 Script rts = Script.Parse(File.ReadAllText(Path.Combine(folder, "packs", "rts", "script.json")));
 string[] words = { "order.move", "order.attack", "order.capture", "order.hold", "order.retreat", "order.guard", "order.patrol", "order.shell",
-    "order.done", "order.failed", "build.started", "build.finished", "build.lost", "unit.ready", "money.short", "research.done", "base.attacked" };
+    "order.done", "order.drones.send", "order.drones.keep", "order.drones.recall", "order.failed", "build.started", "build.finished", "build.lost", "unit.ready", "money.short", "research.done", "base.attacked" };
 Is("orders nobody hears", words.Where(w => RtsWords.Answer(w) == null && RtsWords.Report(w, true) == null));
 Is("reports about the enemy", words.Where(w => RtsWords.Report(w, false) != null), "research.done");
 var told = words.SelectMany(w => new[] { RtsWords.Answer(w), RtsWords.Report(w, true), RtsWords.Report(w, false) })
-    .Concat(raised.Concat(expected.Select(e => e.Split(' ')[0])).Select(RtsWords.Taunt)).Append(RtsWords.Start)
+    .Concat(raised.Concat(expected.Select(e => e.Split(' ')[0])).Select(RtsWords.Taunt)).Append(RtsWords.Start).Concat(new[] { "away", "lost", "aboard", "last" }.Select(RtsWords.Drones))
     .Concat(new[] { 1, 0, -1 }.Select(RtsWords.Standing)).Concat(new[] { true, false }.Select(ours => RtsWords.Report("research.done", ours, "SuperweaponProgramme"))).Where(e => e != null).ToHashSet();
 var answered = rts.Triggers.Select(t => t.On).ToHashSet();
 Is("RTS events without lines", told.Except(answered));

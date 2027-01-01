@@ -48,7 +48,7 @@ namespace SmoothFrames
 
         private void Update()
         {
-            if (!Application.isFocused)
+            if (!Application.isFocused || AudioListener.pause || LoadingSound.Quiet) // the sound stands still on purpose, or is off
             {
                 gaps.Reset();
                 stall.Reset();

@@ -38,6 +38,7 @@ AI_JOBS = {"prop", "light", "fighter", "attack", "bomber", "attack helicopter", 
            "submarine hunter"}
 SIDES = {"Boscali", "Primeva"}
 ARSENALS = SIDES | {"both"}
+BIG_SPAN = 35  # metres, from here on a plane pours out angel flares
 
 # Whose arsenal an aircraft is in when a mission's "Faction arsenals" switch is on, unless its record says otherwise.
 ARSENAL_OF = {"Boscali": "Boscali", "US": "Boscali", "Europe": "Boscali", "Japan": "Boscali", "Osea": "Boscali", "Usea": "Boscali",
@@ -161,7 +162,7 @@ AIRCRAFT = {
     "ace_tier": ace_tier, "takeoff_music": text, "no_own_music": flag,
     "from_ships": yes_or_no, "tail_hook": yes_or_no, "hook_misleads": flag, "lands_vertically": flag,
     "span": metres, "length": metres, "takeoff": metres, "hangars": some_of(HANGARS),
-    "large_hangar_only": flag, "helipad_only": flag,
+    "large_hangar_only": flag, "helipad_only": flag, "angel_flares": flag,
     "why": text, "note": text, "drones": text, "in_guide": no, "in_missions": no,
 }
 # What a record can't do without, by its kind. None is an ordinary aircraft, which players find in the hangar.
@@ -235,6 +236,8 @@ def problems_of(record, fields, needs):
         yield "no_own_music needs takeoff_music"
     if "hook_misleads" in record and "from_ships" not in record:
         yield "hook_misleads needs from_ships"
+    if "group" in record and not metres(record.get("span")) and record["span"] >= BIG_SPAN and record.get("group") != "Superplanes" and "angel_flares" not in record:
+        yield f"angel_flares is missing, which every plane with a span of {BIG_SPAN} m or more has"
     if "earned" in record and record.get("ai") != "ace":
         yield "earned needs ai = \"ace\": the ordinary AI gets the others anyway"
     if "code" in record and "rename" in record and not str(record["name"]).startswith(str(record["code"])):

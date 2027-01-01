@@ -47,6 +47,7 @@ namespace AceTiers
             harmony.Patch(mod.Read, prefix: Own(nameof(BeforeRead)));
             harmony.Patch(mod.Print, prefix: Own(nameof(BeforePrint)));
             harmony.Patch(mod.Hang, prefix: Own(nameof(BeforeHang)));
+            harmony.Patch(mod.Cover, prefix: Own(nameof(BeforeCover)));
             SkinCopy.Wake = FarJets(AppDomain.CurrentDomain.GetAssemblies().Select(one => one.GetType("NO_OPT.Client.ClientPresentationManager")).FirstOrDefault(type => type != null));
         }
 
@@ -63,8 +64,8 @@ namespace AceTiers
         /// <summary>Everything used of NO Aces High here. Throws if an update renamed something, and then nothing is changed.</summary>
         internal sealed class Members
         {
-            internal readonly MethodInfo Dress, GetAirframe, Read, Print, Hang, ReadBack;
-            internal readonly FieldInfo Dressed, Skin, Design, Recipe, Style, Base, Belly;
+            internal readonly MethodInfo Dress, GetAirframe, Read, Print, Hang, Cover, ReadBack;
+            internal readonly FieldInfo Dressed, Skin, SkinNames, Design, DesignSurface, Recipe, Style, Base, Belly;
             internal readonly FieldInfo Surface, DetailMap, DetailSize, Triangles, Renderers, FixedPaint;
             internal readonly FieldInfo Name, Part, MeshName, InPart, Owner;
             internal readonly FieldInfo[] Corners, Points;
@@ -77,10 +78,10 @@ namespace AceTiers
                 Type Find(string name) => aces.GetType("NOAcesHigh." + name, true);
                 Type forge = Find("LiveryForge"), surface = Find("LiverySurface"), airframe = Find("LiveryAirframe"), design = Find("LiveryDesign");
                 Type made = Nested(forge, "Made"), piece = Nested(surface, "Rend"), triangle = Nested(Find("LiveryMap"), "Tri"), style = Find("LiveryStyle");
-                Dress = Method(forge, "Dress"); GetAirframe = Method(forge, "GetAirframe"); Hang = Method(forge, "Hang"); ReadBack = Method(forge, "ReadBack");
+                Dress = Method(forge, "Dress"); GetAirframe = Method(forge, "GetAirframe"); Hang = Method(forge, "Hang"); Cover = Method(forge, "Cover"); ReadBack = Method(forge, "ReadBack");
                 Read = Method(surface, "Read"); Print = Method(surface, "Print");
-                Dressed = Field(forge, "Dressed"); Skin = Field(made, "Skin"); Design = Field(made, "Design");
-                Recipe = Field(design, "Recipe"); Style = Field(Find("LiveryRecipe"), "Style"); Base = Field(style, "Base"); Belly = Field(style, "Belly");
+                Dressed = Field(forge, "Dressed"); Skin = Field(made, "Skin"); SkinNames = Field(made, "SkinNames"); Design = Field(made, "Design");
+                Recipe = Field(design, "Recipe"); DesignSurface = Field(design, "Surface"); Style = Field(Find("LiveryRecipe"), "Style"); Base = Field(style, "Base"); Belly = Field(style, "Belly");
                 Surface = Field(airframe, "Surface"); DetailMap = Field(airframe, "Detail"); DetailSize = Field(airframe, "DetailSize");
                 Triangles = Field(surface, "Skin"); Renderers = Field(surface, "Renderers"); FixedPaint = Field(surface, "FixedPaint");
                 Name = Field(piece, "Name"); Part = Field(piece, "Part"); MeshName = Field(piece, "MeshName"); InPart = Field(piece, "InPart");
@@ -266,7 +267,11 @@ namespace AceTiers
         /// <summary>The mod looks for each part by its names on the jet at hand. The copy's are its own, so it gets this jet's first.</summary>
         private static void BeforeHang(Aircraft a, object s)
         {
-            if (!copies.TryGetValue(a.definition.unitPrefab, out SkinCopy copy) || copy == null) return;
+            if (!copies.TryGetValue(a.definition.unitPrefab, out SkinCopy copy) || copy == null)
+            {
+                Try(() => FollowShapes(a, (Array)mod.Renderers.GetValue(s)));
+                return;
+            }
             Try(() =>
             {
                 Dictionary<string, SkinPiece> here = SkinCopy.Named(SkinCopy.Seen(a));
@@ -281,6 +286,71 @@ namespace AceTiers
                     mod.InPart.SetValue(piece, part != null ? part.transform.worldToLocalMatrix * found.Surface.transform.localToWorldMatrix : Matrix4x4.identity);
                 }
             });
+        }
+
+        /// <summary>
+        /// Some jets show a simpler shape from afar, which has another name than the one that was read. Aces arrive far away, so the
+        /// mod would find no part for any emblem. Each part gets the name of the shape that it shows on this jet.
+        /// </summary>
+        private static void FollowShapes(Aircraft aircraft, Array pieces)
+        {
+            ILookup<string, MeshRenderer> surfaces = ByName(SkinCopy.All<MeshRenderer>(aircraft));
+            foreach (object piece in pieces)
+            {
+                var known = Known(piece);
+                string shown = ShapeNow(surfaces[known.Name], known.Part, known.Shape, known.InPart);
+                if (shown != known.Shape) mod.MeshName.SetValue(piece, shown);
+            }
+        }
+
+        /// <summary>
+        /// The mod paints the surfaces whose shape it knows by name, from a list made for the first jet of a flight. Jets of one flight
+        /// can show different shapes, and one with none of the known ones kept its own paint. So each jet gets its own list.
+        /// </summary>
+        private static void BeforeCover(ref IEnumerable<Renderer> renderers, object made)
+        {
+            List<Renderer> all = renderers.ToList();
+            renderers = all;
+            Try(() =>
+            {
+                var pieces = (Array)mod.Renderers.GetValue(mod.DesignSurface.GetValue(mod.Design.GetValue(made)));
+                mod.SkinNames.SetValue(made, NamesOn(all, pieces.Cast<object>().Select(Known)));
+            });
+        }
+
+        /// <summary>The mod's names for the skin of a jet: each part with the shape that was read and the one that it shows now.</summary>
+        internal static HashSet<string> NamesOn(IEnumerable<Renderer> jet, IEnumerable<(string Name, string Part, string Shape, Matrix4x4 InPart)> pieces)
+        {
+            ILookup<string, MeshRenderer> surfaces = ByName(jet.OfType<MeshRenderer>());
+            return new HashSet<string>(pieces.SelectMany(piece => new[] { piece.Shape, ShapeNow(surfaces[piece.Name], piece.Part, piece.Shape, piece.InPart) }
+                .Select(shape => piece.Name + "/" + Plain(shape))));
+        }
+
+        private static (string Name, string Part, string Shape, Matrix4x4 InPart) Known(object piece) =>
+            ((string)mod.Name.GetValue(piece), (string)mod.Part.GetValue(piece), (string)mod.MeshName.GetValue(piece), (Matrix4x4)mod.InPart.GetValue(piece));
+
+        private static ILookup<string, MeshRenderer> ByName(IEnumerable<MeshRenderer> surfaces) => surfaces.Where(surface => surface != null).ToLookup(surface => surface.name);
+
+        private static string Plain(string shape) => shape.Replace(" Instance", "");
+
+        /// <summary>The name of the shape that a part shows now, or the wanted one if it is there or nothing fits.</summary>
+        /// <param name="surfaces">Everything on the jet with the part's name.</param>
+        internal static string ShapeNow(IEnumerable<MeshRenderer> surfaces, string part, string wanted, Matrix4x4 inPart)
+        {
+            var found = new List<(string Shape, MeshRenderer Surface, UnitPart Part)>();
+            foreach (MeshRenderer surface in surfaces)
+            {
+                MeshFilter filter = surface.GetComponent<MeshFilter>();
+                UnitPart holder = surface.GetComponentInParent<UnitPart>(true);
+                if (filter == null || filter.sharedMesh == null || (holder != null && holder.name != part)) continue;
+                if (Plain(filter.sharedMesh.name) == Plain(wanted)) return wanted;
+                found.Add((filter.sharedMesh.name, surface, holder));
+            }
+            if (found.Count == 0) return wanted;
+            return found.Count == 1 ? found[0].Shape : found.OrderBy(one => Away(one.Surface, one.Part)).First().Shape;
+
+            float Away(MeshRenderer surface, UnitPart holder) => holder == null ? float.MaxValue
+                : ((Vector3)(holder.transform.worldToLocalMatrix * surface.transform.localToWorldMatrix).GetColumn(3) - (Vector3)inPart.GetColumn(3)).sqrMagnitude;
         }
 
         private static void PutOn(Aircraft aircraft, SkinCopy copy, Dictionary<Renderer, string> liveries)

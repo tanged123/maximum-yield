@@ -8,18 +8,24 @@ using UnityEngine;
 namespace ModpackBalance
 {
     /// <summary>
-    /// Offers more of the installed drones on aircraft that already launch the Q-4D from a bay or pylon. The FQ-102 Hydra
+    /// Offers more of the installed drones on aircraft that already launch the Q-4D from a bay or pylon, and on the B-75. The FQ-102 Hydra
     /// was made to hang below a wing, so on these aircraft it takes the place and the release of the Q-4D instead.
     /// </summary>
     internal static class DroneBays
     {
-        internal const string Transport = "C31F_Transport";
+        internal const string Transport = "C31F_Transport", Praetor = "baanish_praetor", Mercator75 = "JP_B75";
 
         /// <summary>The other Q-4D types. They have the same shape and rail as the game's own two.</summary>
         internal static readonly string[] Hammerheads =
         {
             "Aryx_UCAV1_internal_Fighter", "Aryx_UCAV1_internal_Strike", "Aryx_UCAV1_internal_EWAR", "baanish_ucav1_karambit6"
         };
+
+        /// <summary>
+        /// Baanish Armory's two new ones. They are aircraft types of their own, which fly by their own rules: no carrier can
+        /// take them back and they follow no orders.
+        /// </summary>
+        internal static readonly string[] Independent = { "baanish_q4l_beacon", "baanish_q4d_volley" };
 
         /// <summary>One Hydra on a wing pylon.</summary>
         internal static readonly string[] Hydras = { "P_MiniDrone1_single_A2A", "P_MiniDrone1_single_A2G" };
@@ -33,7 +39,28 @@ namespace ModpackBalance
             [Transport] = new[] { "UCAV1_internal_A2A" },
             ["Aryx_CargoPlane1"] = new[] { "UCAV1_internal_A2A" },
             ["baanish_centurion"] = new[] { "baanish_centurion_q4d_a2a_forward", "baanish_centurion_q4d_a2a_aft" },
-            ["baanish_praetor"] = new[] { "baanish_centurion_q4d_a2a_forward" }
+            [Praetor] = new[] { "baanish_centurion_q4d_a2a_forward" }
+        };
+
+        /// <summary>In the keys of the Q-4D classes that the C-75 Mothership mod adds, and of every rack made of them.</summary>
+        private const string MothershipClass = "Msp_UCAV1_";
+
+        /// <summary>Those classes. It adds them to the C-75 itself.</summary>
+        internal static readonly string[] Classes =
+        {
+            "GroundStrike", "RadarHunter", "ShipKiller", "Swarm", "Hive", "Interceptor", "Gunfighter", "Jammer", "Guardian", "Scout", "Decoy"
+        };
+
+        /// <summary>The game's own two, which come back aboard as well.</summary>
+        internal static readonly string[] Stock = { "UCAV1_internal_A2A", "UCAV1_internal_A2G" };
+
+        /// <summary>
+        /// The B-75's bays, and how far its mod raised their hardpoints above the C-75's, in metres. A drone hangs that much
+        /// lower, where it does in the C-75.
+        /// </summary>
+        internal static readonly Dictionary<string, float> RaisedBays = new Dictionary<string, float>
+        {
+            ["Fwd Left Bay"] = 3.15f, ["Fwd Right Bay"] = 3.15f, ["Aft Left Bay"] = 3.89f, ["Aft Right Bay"] = 3.89f
         };
 
         /// <summary>
@@ -60,15 +87,33 @@ namespace ModpackBalance
             int added = 0;
             foreach (AircraftDefinition definition in book.aircraft.Where(a => a != null && a.jsonKey != null && a.unitPrefab != null))
             {
+                if (definition.jsonKey == Mercator75) added += AddToRaisedBays(definition);
                 if (!Carriers.TryGetValue(definition.jsonKey, out string[] racks)) continue;
                 if (definition.jsonKey == Transport && !TransportReady) continue;
                 if (!definition.unitPrefab.TryGetComponent(out Aircraft aircraft) || aircraft.weaponManager == null) continue;
                 bool ownCopies = racks[0] != "UCAV1_internal_A2A";
                 foreach (HardpointSet station in aircraft.weaponManager.hardpointSets)
                     if (station?.weaponOptions != null && station.weaponOptions.Any(mount => mount != null && racks.Contains(mount.jsonKey)))
-                        added += AddOptions(station.weaponOptions, ownCopies ? Hydras : Hammerheads.Concat(Hydras));
+                        added += AddOptions(station.weaponOptions, Wanted(definition.jsonKey, ownCopies));
             }
             return added;
+        }
+
+        /// <summary>The Mothership's classes only go where Drone Orders has given the bays an arm to take them back.</summary>
+        private static IEnumerable<string> Wanted(string carrier, bool ownCopies)
+        {
+            IEnumerable<string> keys = ownCopies ? Hydras : Hammerheads.Concat(Hydras);
+            return carrier == Transport || carrier == Praetor ? Returning().Concat(keys) : keys;
+        }
+
+        /// <summary>The keys of the Mothership's classes; none without that mod.</summary>
+        internal static IEnumerable<string> Returning() => Classes.Select(name => MothershipClass + name).Where(Encyclopedia.WeaponLookup.ContainsKey);
+
+        private static int AddToRaisedBays(AircraftDefinition definition)
+        {
+            if (!Returning().Any() || !definition.unitPrefab.TryGetComponent(out Aircraft aircraft) || aircraft.weaponManager == null) return 0;
+            return aircraft.weaponManager.hardpointSets.Where(station => station?.weaponOptions != null && station.name != null && RaisedBays.ContainsKey(station.name))
+                .Sum(station => AddOptions(station.weaponOptions, Stock.Concat(Returning())));
         }
 
         private static int AddOptions(List<WeaponMount> options, IEnumerable<string> keys)
@@ -84,18 +129,41 @@ namespace ModpackBalance
             return added;
         }
 
-        /// <summary>Runs before MountedUnit.AttachToHardpoint, which notes the position that a reload returns to.</summary>
-        internal static void BeforeAttach(MountedUnit __instance, Aircraft aircraft, WeaponMount mount)
+        /// <summary>Whether this drone comes back aboard the aircraft that launched it, which only the C-75 Mothership mod makes possible.</summary>
+        internal static bool ComesBack(string key) => key != null && key.Contains(MothershipClass);
+
+        /// <summary>
+        /// Whether a station has drones that come back aboard, and this is one of another mod that would be lost. The
+        /// Mothership only takes the game's own Q-4D back, and it has a class for each of the others' jobs.
+        /// </summary>
+        internal static bool IsLeftOut(WeaponMount[] options, WeaponMount mount)
         {
-            if (aircraft == null || mount == null || !Hydras.Contains(mount.jsonKey)) return;
-            string key = aircraft.definition != null ? aircraft.definition.jsonKey : null;
-            if (key == null || !Carriers.TryGetValue(key, out string[] racks)) return;
+            // The bomber mods' own copies have the other mods' keys inside theirs.
+            string key = mount.jsonKey ?? "";
+            return (Hydras.Contains(key) || Hammerheads.Concat(Independent).Any(other => key.Contains(other))) && options.Any(other => ComesBack(other.jsonKey));
+        }
+
+        /// <summary>Runs before MountedUnit.AttachToHardpoint, which notes the position that a reload returns to.</summary>
+        internal static void BeforeAttach(MountedUnit __instance, Aircraft aircraft, Hardpoint hardpoint, WeaponMount mount)
+        {
+            string key = aircraft != null && aircraft.definition != null ? aircraft.definition.jsonKey : null;
+            if (key == null || mount == null) return;
+            if (key == Mercator75 && (ComesBack(mount.jsonKey) || Stock.Contains(mount.jsonKey)))
+            {
+                HardpointSet bay = aircraft.weaponManager.hardpointSets.FirstOrDefault(station => station != null && station.hardpoints.Contains(hardpoint));
+                if (bay?.name != null && RaisedBays.TryGetValue(bay.name, out float raised)) __instance.transform.localPosition += Vector3.down * raised;
+                return;
+            }
+            bool hydra = Hydras.Contains(mount.jsonKey);
+            // Every other Q-4D hangs in the C-75's bays as in the C-31F's. The Praetor has places of its own for them.
+            if (!hydra && !(key == Praetor && ComesBack(mount.jsonKey))) return;
+            if (!Carriers.TryGetValue(key, out string[] racks)) return;
             if (!Encyclopedia.WeaponLookup.TryGetValue(racks[0], out WeaponMount rack) || rack == null || rack.prefab == null) return;
             MountedUnit model = rack.prefab.GetComponentInChildren<MountedUnit>(true);
             if (model == null) return;
 
-            HideWingPylon(__instance.transform);
-            __instance.transform.localPosition = model.transform.localPosition + HydraOffset;
+            if (hydra) HideWingPylon(__instance.transform);
+            __instance.transform.localPosition = model.transform.localPosition + (hydra ? HydraOffset : Vector3.zero);
             CopyRelease(model, __instance);
         }
 
@@ -116,13 +184,13 @@ namespace ModpackBalance
 
         internal static void AcceptDrone(string key, ref bool __result)
         {
-            __result = __result || IsNewOnTransport(key);
+            __result = __result || IsAdded(key);
         }
 
         /// <summary>The C-31F stores four drones per bay.</summary>
         internal static void NameDrone(WeaponMount item, ref string __result)
         {
-            if (item != null && IsNewOnTransport(item.jsonKey)) __result = item.mountName + " x4";
+            if (item != null && IsAdded(item.jsonKey)) __result = item.mountName + " x4";
         }
 
         internal static void NoteRow(Aircraft carrier, int row)
@@ -142,7 +210,7 @@ namespace ModpackBalance
 
         private static string Label(string otherwise)
         {
-            return shown != null && IsNewOnTransport(shown.jsonKey) ? ShortName(shown.mountName) : otherwise;
+            return shown != null && IsAdded(shown.jsonKey) ? ShortName(shown.mountName) : otherwise;
         }
 
         /// <summary>"FQ-102 Hydra (A2A)" is "HYDRA A2A" and "Q-4D (Strike)" is "Q-4D STRIKE".</summary>
@@ -151,9 +219,9 @@ namespace ModpackBalance
             return name.Replace("FQ-102 ", "").Replace("(", "").Replace(")", "").ToUpperInvariant();
         }
 
-        private static bool IsNewOnTransport(string key)
+        private static bool IsAdded(string key)
         {
-            return Hammerheads.Contains(key) || Hydras.Contains(key);
+            return Hammerheads.Contains(key) || Hydras.Contains(key) || ComesBack(key);
         }
     }
 }

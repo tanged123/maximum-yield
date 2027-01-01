@@ -29,7 +29,8 @@ You lose when 50 minutes pass before both deliveries are in, or when the column 
 - These have a parachute and can capture: the four AFV6 (APC, IFV, AT, AA), the LCV45, both LCV25 and the MSV MRAP. For
   holding Dustbowl, take several AFV6 AT against the tanks and AFV6 AA against the raid. Tanks, AFV8, Linebreakers and
   trucks have no parachute.
-- The C-75, the MC-260 and the VL-49 can do the same job with less.
+- The C-75, the MC-260 and the VL-49 can do the same job with less. So can the CAH-621 Behemoth, a helicopter that can
+  also land on the strip: its hold takes an LCV25 but no AFV6.
 - The Courier only works in single player. In co-op, take the others.
 - What you deliver stays where it lands and fights by itself.
 

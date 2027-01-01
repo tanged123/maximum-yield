@@ -106,14 +106,14 @@ START_RANK, RANK_SPEED, MONEY = 3, 1.5, 60  # money in millions, for weapons
 # Free at the starting rank
 FREE = """
 Fighter1 SmallFighter1 CAS1 AttackHelo1 UtilityHelo1 QuadVTOL1 SuperBuccaneerS1A_Local Aryx_F16M_KingViper F16XL
-RafaleM_AC8 P5_Mako
+RafaleM_AC8 P5_Mako BS_RH68Sparrowhawk
 """.split()
 # Free from rank 4 or 5
 LATER = """
 Multirole1 F15EX_MTD EW1 PB22Trident A55BEvictor_Local ASFX_ShindenII Aryx_CargoPlane1 F35A_Vector2080
 Aryx_F22E_StrikeRaptor Aryx_Interceptor1 B1B_Lancer FastBomber1 EA36_AC8
 """.split()
-SUPERPLANES = "X02S_StrikeWyvern ADFX02_Morgan ADA01B_Adler".split()  # free from rank 7
+SUPERPLANES = "X02S_StrikeWyvern ADFX02_Morgan ADA01B_Adler BS_Nightjar".split()  # free from rank 7
 AIRCRAFT = dict.fromkeys(FREE + LATER, PLAYER_STOCK) | dict.fromkeys(SUPERPLANES, 1)
 
 DESCRIPTION = """Two carrier groups, three islands between them, and nobody is going home early.
@@ -125,8 +125,8 @@ Both sides launch aircraft all the time: a few light ones at first, more and hea
 factories at Harmony Sands and fewer of theirs come back.
 
 If our carrier Resolute sinks, the war is lost. Land-based jets such as the F-16M can't use it, so find those at \
-our airfields. You start with eleven types of aircraft and earn better \
-ones, up to three superplanes. You can fly again after being shot down."""
+our airfields. You start with twelve types of aircraft and earn better \
+ones, up to four superplanes. You can fly again after being shot down."""
 
 
 def build():

@@ -17,7 +17,7 @@ namespace Peregrine;
 /// If the Huntsman is missing or an update changes what this relies on, building fails with a line in the log, only this aircraft is
 /// missing, and the Huntsman flies as before.
 /// </summary>
-[BepInPlugin(Guid, "FR-88 Peregrine", "1.4.10")]
+[BepInPlugin(Guid, "FR-88 Peregrine", "1.4.11")]
 [BepInDependency("com.nikkorap.blueprinter")]
 [BepInDependency("nukeops.huntsmen", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin

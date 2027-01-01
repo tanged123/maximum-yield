@@ -1,8 +1,10 @@
 # Our own plugins whose builds may be on this repo's release "plugins". Everything inside such a build must be in this repo.
 # Left out: plugins that carry shapes, paint or code made from another mod, such as courier-fixes, fast-start and mission-pictures.
 ace-tiers
+angel-flares
 airfield-limits
 carrier-fixes
+drone-orders
 drone-reloads
 eroge-compat
 far-horizon

@@ -2213,6 +2213,26 @@ span = 102
 takeoff = 1200
 hangars = ["Medium", "Large"]
 
+[AC91_Palisade]
+name = "AC-91 Palisade"
+group = "Superheavies"
+mod = "palisade"
+ai = "never"  # A computer pilot can't launch it: its mod puts it on a runway for a player only.
+nation = "Boscali"  # its mod names no maker; it grew out of the C-75
+nation_guessed = true
+arsenal = "both"
+tier = "Elite"
+weapons_of = ["Any"]
+loadouts = ["AWACS", "Jamming"]
+price = { ours = 650, author = 475 }
+rank = { ours = 7, author = 0 }
+why = "It is larger than the C-31F and carries up to 48 drones, so it has the top rank and costs the most of all planes. Its author's rank 0 would give it to everybody from the start. The aircraft in its hangars cost extra."
+note = "It needs a runway of 1,850 m that is 50 m wide, because its wheels stand 51 m apart. On the test range it starts in the air."
+drones = "Two hangars, each for up to 24 Q-4D, eight FS-20, five CI-22 or four T/A-30. They come back aboard. The Q-4D follow the drone orders, the others guard the carrier. At most 24 are out at once."
+from_ships = false
+angel_flares = true
+in_missions = false  # not installed yet, and its own plugin has to be there
+
 [HeavyLiftTandem1]
 name = "VL-85 Goliath"
 group = "Helicopters"

@@ -428,3 +428,21 @@ good = [
     { line = "On: drones that take off with a stealth fighter" },
     { line = "On: orders for the Raven's drones" },
 ]
+
+[[plugin]]
+name = "Palisade Fixes"
+good = [
+  { line = "On: the mod's own panels are off" },
+  { line = "On: its hangars are filled like any other station" },
+  { line = "On: its Q-4D follow the drone orders" },
+  { line = "AC-91 Palisade: two hangars to fill, 8 choices each" },
+]
+bad = [
+  "Off: ",
+  "can't be filled as a loadout",
+  "don't get what was chosen",
+  "has no loadout",
+  "gives the AC-91 no orders",
+  "got no orders and stays an escort",
+  "get no more orders",
+]

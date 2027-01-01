@@ -11,6 +11,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `legacy-mod-compat` | Makes ShipPack, KR-33, Kestrel and other mods built for 0.34 work on 0.35, and fogged canopies see-through ([details](legacy-mod-compat/README.md)) |
 | `macmillan-compat` | Lets Praetor, the Macmillan aircraft, the Poeing Pack's YAL-1 and the Jp.T Ground Units Pack load together |
 | `huntsman-fixes` | Fixes for the FR-80, with a note for its author |
+| `palisade-fixes` | Fits the AC-91 Palisade flying carrier into the pack: no own panels, hangars that are filled and paid for as a loadout, the drone orders, and an air start on the test range ([details](palisade-fixes/README.md)) |
 | `ka50-fixes` | Gives the Ka-50 the same stock and hangars as other helicopters, keeps the computer from launching it, stands it on its wheels in the hangar view, gives it a helicopter's sounds, and makes its textures smaller ([details](ka50-fixes/README.md)) |
 | `carrier-fixes` | Stops landing gear collapsing on modded carriers, and tail hooks sparking ([details](carrier-fixes/README.md)) |
 | `modpack-balance` | Corrects stats that mods copied from vanilla and limits modded weapons to aircraft they fit, with settings ([details](modpack-balance/README.md)) |

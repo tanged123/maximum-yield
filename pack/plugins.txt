@@ -16,6 +16,7 @@ legacy-mod-compat
 macmillan-compat
 mission-wingmen
 modpack-balance
+palisade-fixes
 rapid-dragon
 ship-damage
 star-front-carriers

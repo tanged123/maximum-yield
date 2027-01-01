@@ -19,6 +19,7 @@
     "huntsman": ["FR-80 Huntsman", "oxygenwalrus", "https://github.com/oxygenwalrus/FR-80-Huntsman", ["NukeOps"]],
     "wild-vepr": ["SAH-24 Wild Vepr", "HoneyCEP", "https://github.com/HoneyCEP/sah24-wild-vepr", ["SAH-24"]],
     "adder": ["SAH-10A Adder", "HoneyCEP", "https://github.com/HoneyCEP/sah10a-adder", ["SAH-10A"]],
+    "palisade": ["AC-91 Palisade", "Leopodeo", "https://github.com/Leopodeo/NOAirborneCarrier", ["AC91_"]],
     "ci39": ["CI-39 Baklan family", "Napalmigel", "", ["CI-39"]],
     "behemoth": ["CAH-621 Behemoth", "HoneyCEP", "https://github.com/HoneyCEP/cah621-behemoth", ["CAH-621"]],
     "super-ibis": ["AH-90 Super Ibis", "Solar and Faith", "https://github.com/KyleisRed/SolFaith-AH-90-Super-Ibis", ["SolFaith_Super_Ibis"]],

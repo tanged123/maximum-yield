@@ -6,6 +6,8 @@ triangle from which its corners run clockwise, so all faces have to look outward
 import numpy as np
 
 ENGINE_X, ENGINE_Y = 1.78, .105
+# The jets for the hover, in bays of their own: middle, top, radius of the mouth and depth.
+LIFT_JETS = (.44, .10, 2.97, .268, .54), (1.78, -.30, -6.40, .33, .36)
 NOSE_LEG, MAIN_LEG = np.array([0, -.374, 4.6]), np.array([1.85, -.706, -4.25])
 
 
@@ -100,6 +102,27 @@ def nozzle(petals=12):
                 faces += [[a, b, b + n], [a, b + n, a + n]]
             k.add(p, faces, finish)
     k.turned((ENGINE_X, ENGINE_Y, -9.95), (0, 0, -1), 48, 'dark', (0, .50), (.35, .53), (.8, .462), inside=True)
+    return k.done()
+
+
+def lift_jet(x, top, z, size, deep):
+    """A short round nozzle in a bay, pointing straight down, with guide vanes and a glowing throat. Its mouth is `deep` below `top`."""
+    k, down = Kit(), (0, -1, 0)
+    at = lambda share: (x, top - deep * share, z)
+    ring = lambda *pairs: [(deep * a, size * b) for a, b in pairs]
+    k.turned(at(0), down, 40, 'steel', *ring((0, .74), (.55, .80), (.82, .97), (1, 1)))
+    k.turned(at(1), down, 40, 'blue', *ring((0, 1), (0, .94), (-.16, .77), (-.60, .69), (-.94, .71)))
+    k.turned(at(.16), down, 40, 'glow', (0, 0), (-.01, size * .3), (0, size * .71), inside=True)
+    k.turned(at(.62), down, 32, 'metal', (0, size * 1.06), (0, size * 1.16), (.05, size * 1.16), (.05, size * .95))
+    for i in range(9):
+        a = 2 * np.pi * i / 9
+        d, side = np.array([np.cos(a), 0, np.sin(a)]), np.array([-np.sin(a), 0, np.cos(a)])
+        k.box(np.array(at(.46)) + d * size * .45, (.012, deep * .28, size * .60), 'dark', np.stack([side, [0, 1, 0], d], 1))
+    k.turned(at(.30), down, 16, 'dark', (0, size * .19), (deep * .28, size * .17), (deep * .44, 0))
+    # The two struts that hold it.
+    for side in (-1, 1):
+        k.rod((x - size * 1.12, top - deep * .25, z + side * size * 1.25), (x + size * 1.12, top - deep * .25, z + side * size * 1.25), .022, 'white', 10)
+        k.rod((x, top - deep * .25, z + side * size * 1.25), (x, top - deep * .40, z + side * size * .76), .03, 'metal', 10)
     return k.done()
 
 

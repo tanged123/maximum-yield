@@ -219,7 +219,7 @@ def shapes(source, geo, bones):
             hinge = np.array([x, v[np.abs(v[:, 0] - x) < .01, 1].max(), 0])
             shift = np.eye(4)
             shift[:3, 3] = -hinge
-            owner = 'PWMk1_fuselage_' + ('forward' if '_F_' in name else 'center')
+            owner = 'PWMk1_fuselage_' + {'F': 'forward', 'K': 'tail'}.get(name[5], 'center')
             records.append(record('Mk1 ' + name, owner, 0, hinge, still[1], [(m, moved(v, shift), t) for m, v, t in meshes]))
         elif name.startswith('VTOL_PadCarrier_'):
             # The wheel is an object of its own on the leg's last bone, so that it can turn.

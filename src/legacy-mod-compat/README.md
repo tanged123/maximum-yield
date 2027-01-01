@@ -39,7 +39,8 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
 8. `OrlanHull` keeps the Cold War Naval Pack's ships on the game's destroyer. The pack takes the hull whose length fits best,
    which for the Orlan became the Atlas Class Arsenal Ship of Baanish Industries 0.2.0, magazines that blow up included.
    The log says `A Cold War Naval Pack ship keeps the game's hull instead of ...`.
-9. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod.
+9. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod. It
+   also takes the dark disc out of cockpits whose glass was drawn twice.
 10. `MetalSkin` makes modded aircraft look and sound like metal when hit, and lets four of them be damaged by scraping.
 
 ## What other mods still ask for
@@ -74,6 +75,12 @@ where it has none. The mod's own picture stays. Canopies that are already clear 
 
 The log has one line for each canopy it repaired, `Cleared the canopy of ...`, and one for each other aircraft whose cockpit
 was entered, `Nothing to clear in ...`.
+
+The MiG-21K had another fault: a large dark disc with straight edges in the middle of the view. Two cameras draw the view from
+the seat. The cockpit camera draws the layers `Cockpit` and `CockpitAndExternal`, the main camera everything but `Cockpit`, and
+nothing nearer than 0.2 m. The game's planes have the inside of their glass on `Cockpit`, the MiG-21K has it on
+`CockpitAndExternal`. So its glass was drawn twice, and the main camera's copy was cut off at 0.2 m, which is the disc's edge.
+Any canopy like that is moved to `Cockpit`, and the log says `The canopy of ... was drawn twice, now once`.
 
 In `BepInEx/config/tanged123.legacymodcompat.cfg`, `Hide Repaired Glass` draws no glass at all from the pilot's seat in the
 aircraft that needed a repair. It is off.

@@ -25,7 +25,7 @@ namespace LegacyModCompat
     /// Repairs only touch fields that are still empty, and joints 0.35 reads differently, so an official 0.35 release of a
     /// mod is left alone.
     /// </summary>
-    [BepInPlugin(Guid, "Legacy Mod Compat", "1.6.5")]
+    [BepInPlugin(Guid, "Legacy Mod Compat", "1.6.6")]
     [BepInDependency("com.nikkorap.blueprinter")]
     // Only for the order: these have to be there already when this one looks for them.
     [BepInDependency(CanopyGlass.Before, BepInDependency.DependencyFlags.SoftDependency)]

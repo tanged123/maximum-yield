@@ -143,6 +143,16 @@ internal static class Check
         // As in flight: the cockpit has been detached, so only the game's own list still leads to its renderers.
         Renderer foggyPane = Fakes.Pane(foggy, null), clearPane = Fakes.Pane(clear), otherPane = Fakes.Pane(outside, dirty);
         Aircraft aircraft = InCockpit(foggyPane, null, clearPane, otherPane);
+        Renderer outsidePane = Fakes.Pane(outside), gamePane = Fakes.Pane(clear);
+        Aircraft twice = InCockpit(clearPane, null, outsidePane, gamePane);
+        foreach (Renderer pane in new[] { clearPane, outsidePane }) pane.gameObject.layer = GlassRepair.CockpitAndOutside;
+        gamePane.gameObject.layer = GlassRepair.CockpitOnly;
+        twice.SetCockpitRenderers(false);
+        That(clearPane.gameObject.layer == GlassRepair.CockpitAndOutside, "leaving a cockpit moves no glass");
+        twice.SetCockpitRenderers(true);
+        That(clearPane.gameObject.layer == GlassRepair.CockpitOnly, "glass that both cameras draw goes to the cockpit camera alone");
+        That(gamePane.gameObject.layer == GlassRepair.CockpitOnly, "glass that is there already stays");
+        That(outsidePane.gameObject.layer == GlassRepair.CockpitAndOutside, "and so does everything that isn't the inside of a canopy");
 
         aircraft.SetCockpitRenderers(false);
         That(Fakes.Of(foggy).Colour == White, "nothing changes when the camera leaves a cockpit");
@@ -361,7 +371,16 @@ internal static class Check
         internal static int SwitchedOff;
 
         private static bool Nothing() => false;
-        private static bool AnyObject(ref GameObject __result) { __result = New<GameObject>(); return false; }
+        private static bool AnyObject(Component __instance, ref GameObject __result)
+        {
+            if (!Objects.TryGetValue(__instance, out __result)) Objects[__instance] = __result = New<GameObject>();
+            return false;
+        }
+
+        private static readonly Dictionary<object, GameObject> Objects = new Dictionary<object, GameObject>(new ByReference());
+        private static readonly Dictionary<object, int> Layers = new Dictionary<object, int>(new ByReference());
+        private static bool GetLayer(GameObject __instance, ref int __result) { Layers.TryGetValue(__instance, out __result); return false; }
+        private static bool SetLayer(GameObject __instance, int value) { Layers[__instance] = value; return false; }
         private static bool SetActive(bool value) { if (!value) SwitchedOff++; return false; }
 
         internal static Values Of(Material material) => Materials[material];
@@ -403,6 +422,8 @@ internal static class Check
             Fake(AccessTools.PropertyGetter(typeof(Encyclopedia), "i"), nameof(TheEncyclopedia));
             Fake(AccessTools.PropertyGetter(typeof(Renderer), "sharedMaterials"), nameof(SharedMaterials));
             Fake(AccessTools.PropertySetter(typeof(Renderer), "enabled"), nameof(Enable));
+            Fake(AccessTools.PropertyGetter(typeof(GameObject), "layer"), nameof(GetLayer));
+            Fake(AccessTools.PropertySetter(typeof(GameObject), "layer"), nameof(SetLayer));
             foreach (Type shape in new[] { typeof(MeshFilter), typeof(SkinnedMeshRenderer) })
                 Fake(AccessTools.PropertySetter(shape, "sharedMesh"), nameof(SetShape));
             Fake(AccessTools.PropertyGetter(typeof(UnityEngine.Object), "name"), nameof(Name));

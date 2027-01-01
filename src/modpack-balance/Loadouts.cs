@@ -337,12 +337,12 @@ namespace ModpackBalance
         internal static bool IsSuper(WeaponMount mount)
         {
             return mount.info != null && !IsVanilla(mount)
-                && (IsNuclear(mount.info) || Names(mount).Any(name => Arsenal.AceOnly.Contains(name) || Arsenal.MadeFor.ContainsKey(name)));
+                && (IsNuclear(mount.info) || Names(mount).Any(name => Arsenal.AceOnly.Contains(name) || Arsenal.MadeFor.ContainsKey(name) && !Arsenal.Everyday.Contains(name)));
         }
 
         private static bool IsMadeForAnother(string[] names, string aircraft)
         {
-            return names.Any(name => Arsenal.MadeFor.TryGetValue(name, out string home) && home != aircraft);
+            return names.Any(name => Arsenal.MadeFor.TryGetValue(name, out string homes) && !homes.Split(new[] { ", " }, StringSplitOptions.None).Contains(aircraft));
         }
 
         /// <summary>Some mods hang every rack that fits on their own aircraft, and so also the closed pod that only belongs on a stealthy one.</summary>

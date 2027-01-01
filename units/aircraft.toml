@@ -2208,6 +2208,26 @@ span = 102
 takeoff = 1200
 hangars = ["Medium", "Large"]
 
+[AC91_Palisade]
+name = "AC-91 Palisade"
+group = "Superheavies"
+mod = "palisade"
+ai = "never"  # A flying ship: missions, the test range and scenarios place it. Nobody takes off in it.
+nation = "Boscali"  # its mod names no maker; it grew out of the C-75
+nation_guessed = true
+arsenal = "both"
+tier = "Elite"
+weapons_of = ["Any"]
+loadouts = ["AWACS", "Jamming"]
+price = { ours = 650, author = 475 }
+rank = { ours = 7, author = 0 }
+why = "It is the strongest thing in the air: a flying ship with 48 drones, heavy missiles and lasers. Nobody can buy it. Its price counts for whoever shoots it down."
+note = "The computer flies it in a wide circle, and it starts in the air. Shoot out five of its eight engines, or a wing, to bring it down."
+drones = "Carries 48 Q-4D. They guard it and come back aboard. At most 24 are out at once."
+from_ships = false
+angel_flares = true
+in_missions = false  # not installed yet, and its own plugin has to be there
+
 [HeavyLiftTandem1]
 name = "VL-85 Goliath"
 group = "Helicopters"

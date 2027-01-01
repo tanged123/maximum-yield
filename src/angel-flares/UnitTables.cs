@@ -23,6 +23,7 @@ namespace AngelFlares
             "Aryx_CargoPlane1",
             "JP_AC75",
             "C31F_Transport",
+            "AC91_Palisade",
             "JP_B75",
             "jp_bg280_bomber",
             "jp_superheavy_ground_test",

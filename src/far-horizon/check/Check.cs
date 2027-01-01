@@ -1,4 +1,4 @@
-// Runs the plugin on the real Client Effects & Weather outside the game. run.sh stubs Unity's native calls first, so this
+// Runs the plugin on the real Client Effects & Weather and Dawn outside the game. run.sh stubs Unity's native calls first, so this
 // covers the numbers and the hook. How the horizon looks can only be seen in the game.
 using System;
 using System.IO;
@@ -46,23 +46,57 @@ internal static class Check
     private static void Run(string mods)
     {
         bool refused = false;
-        try { Haze.Install(new Harmony("check.other"), () => on); }
+        try { Haze.Install(new Harmony("check.other"), Haze.ClientEffects, () => on); }
         catch (MissingMemberException) { refused = true; }
-        That(refused, "without Client Effects & Weather it stops, with a reason");
+        That(refused, "without the weather mod it stops, with a reason");
 
-        Assembly weather = Assembly.LoadFrom(Path.GetFullPath(Path.Combine(mods, "UnifiedEffects.dll")));
-        MethodInfo scale = AccessTools.Method(weather.GetType("BoscaliSummer.Modules.Weather.Domain.HighAir"), "FogScale");
+        Assembly effects = Assembly.LoadFrom(Path.GetFullPath(Path.Combine(mods, "UnifiedEffects.dll")));
+        Thins(effects, "BoscaliSummer.Modules.Weather.Domain.HighAir", Haze.ClientEffects, "Client Effects & Weather");
+
+        // Dawn carries its weather inside its own file.
+        Assembly dawn = Assembly.LoadFrom(Path.GetFullPath(Path.Combine(mods, "DawnVisualPack.dll")));
+        AccessTools.Method(dawn.GetType("DawnVisualPack.EmbeddedCore", true), "Initialize").Invoke(null, null);
+        Assembly core = Assembly.Load("DawnVisualPack.Core");
+        Thins(core, "BoscaliSummer.Features.Weather.Domain.HighAir", Haze.Dawn, "Dawn");
+        Edge(dawn);
+    }
+
+    // Dawn's own haze at the edge of the sea, with the pack's settings: a clear day, and the thinnest haze of the game.
+    private static void Edge(Assembly dawn)
+    {
+        Type air = dawn.GetType("DawnVisualPack.AirScattering", true);
+        ConstructorInfo make = air.GetConstructors(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).Single();
+        Func<float, float, double> shows = (height, distance) =>
+        {
+            object sample = make.Invoke(new object[] { height, .5f, .3f, 0f, 0f, 44f, .7f, .6f });
+            return Math.Exp(-3e-5 * distance * (float)AccessTools.Field(air, "FogGain").GetValue(sample));
+        };
+        Console.WriteLine($"      sea showing at its edge with Dawn, from 10 km up: {shows(10000f, Sea.GameSees):P0} at 80 km, {shows(10000f, Sea.SeaSeen):P1} at 180 km");
+        That(new[] { 5000f, 10000f, 20000f, 60000f }.All(h => shows(h, Sea.SeaSeen) < .03), "with Dawn less than 3 % of the sea shows at its new edge, from any height");
+
+        float[] distances = Sea.Distances(19);
+        That(distances.Length == 32 && distances[19] == 0f && distances.Where((_, layer) => layer != 19).All(d => d == Sea.GameSees),
+            "only the sea is drawn farther than before");
+        var harmony = new Harmony("check.sea");
+        Sea.Install(harmony, () => true);
+        That(harmony.GetPatchedMethods().Single().Name == "OnEnable", "the camera is set when the game's camera starts");
+        Fits("FarHorizon", "Sea", 3, "the sea");
+    }
+
+    private static void Thins(Assembly weather, string air, string where, string mod)
+    {
+        MethodInfo scale = AccessTools.Method(weather.GetType(air, true), "FogScale");
         Func<float, float> haze = h => (float)scale.Invoke(null, new object[] { h });
-        That(haze(Haze.ThinsFrom) == 1f && haze(Haze.ThinsFrom + 1000f) < 1f, "the mod thins the haze above 12 km, and not below");
+        That(haze(Haze.ThinsFrom) == 1f && haze(Haze.ThinsFrom + 1000f) < 1f, mod + " thins the haze above 12 km, and not below");
 
         // The game's thinnest haze at the 80 km where the picture ends: how much of the sea still shows through.
         Func<float, double> shows = h => Math.Exp(-3e-5 * 80000 * haze(h));
-        Console.WriteLine($"      sea showing at the edge from 60 km up: {shows(60000f):P0} with the mod, {shows(0f):P0} with the game's haze");
+        Console.WriteLine($"      sea showing at 80 km from 60 km up: {shows(60000f):P0} with {mod}, {shows(0f):P0} with the game's haze");
 
-        Type atmosphere = weather.GetType("BoscaliSummer.Modules.Weather.Visuals.RainAtmosphere");
+        Type atmosphere = weather.GetType(where, true);
         MethodInfo apply = AccessTools.DeclaredMethod(atmosphere, "Apply");
-        var harmony = new Harmony("check");
-        Haze.Install(harmony, () => on);
+        var harmony = new Harmony("check." + mod);
+        Haze.Install(harmony, where, () => on);
         harmony.Patch(apply, prefix: new HarmonyMethod(typeof(Check), nameof(Look)) { priority = Priority.Last });
         object it = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(atmosphere);
         Func<float, float> told = h =>
@@ -73,10 +107,10 @@ internal static class Check
             return seen;
         };
         on = true;
-        That(told(3000f) == 3000f && told(11999f) == 11999f, "below 12 km nothing changes");
-        That(told(60000f) == Haze.ThinsFrom && haze(told(60000f)) == 1f, "from 60 km up the haze is the game's own");
+        That(told(3000f) == 3000f && told(11999f) == 11999f, mod + ": below 12 km nothing changes");
+        That(told(60000f) == Haze.ThinsFrom && haze(told(60000f)) == 1f, mod + ": from 60 km up the haze is the game's own");
         on = false;
-        That(told(60000f) == 60000f, "off gives back the mod's thin haze");
+        That(told(60000f) == 60000f, mod + ": off gives back the thin haze");
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

@@ -14,8 +14,10 @@ huntsman-fixes
 ka50-fixes
 legacy-mod-compat
 macmillan-compat
+mission-weather
 mission-wingmen
 modpack-balance
+palisade-fixes
 rapid-dragon
 ship-damage
 star-front-carriers

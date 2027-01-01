@@ -11,6 +11,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `legacy-mod-compat` | Makes ShipPack, KR-33, Kestrel and other mods built for 0.34 work on 0.35, and fogged canopies see-through ([details](legacy-mod-compat/README.md)) |
 | `macmillan-compat` | Lets Praetor, the Macmillan aircraft, the Poeing Pack's YAL-1 and the Jp.T Ground Units Pack load together |
 | `huntsman-fixes` | Fixes for the FR-80, with a note for its author |
+| `palisade-fixes` | Makes the AC-91 Palisade flying carrier into a flying ship that the computer fights with: 48 drones, missiles, lasers and jammers, parts that can be destroyed one by one, and a wreck that breaks apart ([details](palisade-fixes/README.md)) |
 | `ka50-fixes` | Gives the Ka-50 the same stock and hangars as other helicopters, keeps the computer from launching it, stands it on its wheels in the hangar view, gives it a helicopter's sounds, and makes its textures smaller ([details](ka50-fixes/README.md)) |
 | `carrier-fixes` | Stops landing gear collapsing on modded carriers, and tail hooks sparking ([details](carrier-fixes/README.md)) |
 | `modpack-balance` | Corrects stats that mods copied from vanilla and limits modded weapons to aircraft they fit, with settings ([details](modpack-balance/README.md)) |
@@ -21,7 +22,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `drone-orders` | Fits the drones of C-75 Mothership into the pack: a free key for the orders, a short list, fewer messages ([details](drone-orders/README.md)) |
 | `ship-damage` | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns ([details](ship-damage/README.md)) |
 | `submarine-fixes` | Teaches submarine crews and the aircraft and ships that hunt them, and gives a mission's submarines a crew ([details](submarine-fixes/README.md)) |
-| `far-horizon` | Draws forests three times as far, keeps the haze that hides the straight edge of the sea from very high up, and softens contrails ([details](far-horizon/README.md)) |
+| `far-horizon` | Draws forests three times as far, draws the sea on to the horizon so that no straight edge shows from high up, and softens contrails ([details](far-horizon/README.md)) |
 | `new-maps` | Adds three maps from Boscali Summer: Marisol Islands, Hvitsund and Kaizen ([details](new-maps/README.md)) |
 | `tsunami` | A cheap tsunami after a nuclear blast at sea: one drawn wave and a moving damage front ([details](tsunami/README.md)) |
 | `undertow-compat` | Joins Undertow and the Submarine Pack: one sonar picture, shared weapons, and nobody sails a submarine ([details](undertow-compat/README.md)) |
@@ -35,6 +36,8 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `stonehenge-duel` | Makes Gunmageddon's Stonehenge slow, announced and blind to low flyers in missions that ask for it ([details](stonehenge-duel/README.md)) |
 | `radio-director` | Speaks the stories of missions on the radio, with characters who react to the battle; the recordings are not included ([details](radio-director/README.md)) |
 | `star-front-carriers` | Lets eight superplanes carry the missile that reaches StarFront's satellites ([details](star-front-carriers/README.md)) |
+| `canopy-water` | Draws the water on the canopy with Better Weather while Dawn Visual Pack makes all other weather ([details](canopy-water/README.md)) |
+| `mission-weather` | Keeps the weather and time of day that the mission or the Customize Mission page sets ([details](mission-weather/README.md)) |
 | `mission-wingmen` | Keeps the wingmen of the modpack's missions with the player, instead of flying home after the first fight ([details](mission-wingmen/README.md)) |
 | `mission-pictures` | Shows a briefing map for every mission in the mission lists, and keeps the missions of single mods off them ([details](mission-pictures/README.md)) |
 | `eroge-compat` | Makes the Eroge J-36 and Type 004 carrier, made for 0.34, run on 0.35 ([details](eroge-compat/README.md)) |

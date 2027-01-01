@@ -430,3 +430,25 @@ good = [
     { line = "On: drones that take off with a stealth fighter" },
     { line = "On: orders for the Raven's drones" },
 ]
+
+[[plugin]]
+name = "Palisade Fixes"
+good = [
+  { line = "On: only the computer flies it" },
+  { line = "On: both hangars are full of drones" },
+  { line = "On: it has its own weapons and crew" },
+  { line = "AC-91 Palisade is a flying ship now: 9 stations" },
+  { line = "AC-91 Palisade: new exhausts and their heat stain are on" },
+]
+bad = [
+  "Off: ",
+  "stays as its author made it",
+  "The AC-91 goes without",
+  "isn't seated",
+  "The AC-91's crew gives up",
+  "don't get our drones",
+  "has no fires to borrow",
+  "goes without that blast",
+  "exhausts get no stain",
+  "keeps its author's look",
+]

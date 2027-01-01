@@ -5357,6 +5357,10 @@
     {
      "UnitType": "J16_StrikeFlanker",
      "Count": 99
+    },
+    {
+     "UnitType": "AC91_Palisade",
+     "Count": 99
     }
    ],
    "startingBalance": 999999.0,

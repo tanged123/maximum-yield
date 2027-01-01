@@ -23,6 +23,8 @@ this pack. The mod's own file stays as its author made it.
 | The AI takes these weapons for ordinary bombs and drops them on tanks, sonobuoys included. | It keeps them for submarines. |
 | AI aircraft forget a submarine as soon as it has moved 1 km from where it was heard. | They fly to that place for ten minutes and drop sonobuoys there until one hears it. |
 | AI helicopters fly too low for the game's bombing run, so they never release a torpedo. | AI aircraft release one when it would enter the water within 2 km of a submarine they can hear. A HAAWC glides up to 9 km. One torpedo per submarine every 25 seconds. |
+| Ships' anti-submarine rockets blow up half a second after launch, just above the ship that fired them. | They fly to the submarine and drop their torpedo beside it. |
+| Ships fire them at any submarine or torpedo that was ever seen within reach, even when a mission has taken their ammunition away. | A ship needs ammunition in at least one weapon, a submarine that is heard right now, and 500 m of distance. One rocket per submarine every 25 seconds, from all ships together. Against torpedoes they don't wait. |
 
 Not covered: ordinary ships and aircraft still can't fight Undertow's submarines, which only Undertow's own hunters find.
 
@@ -40,8 +42,8 @@ nuke=info_nuclearBomb1_strategic`.
 - A height of -57 puts its deck about 50 m down, which is where crews patrol. Open sea without a floor is fine.
 - Write a loadout with one weapon per station. The standard one can hold nuclear missiles.
 - Stay further than 28 km from bases that should survive, or give it torpedoes only: crews fire missiles at that range.
-- The log says `<name> has a crew and starts submerged` for each boat. It also names every shot of a crew and every buoy or
-  torpedo that a hunting aircraft drops, and every five minutes what each crew is doing and how far the nearest enemy
+- The log says `<name> has a crew and starts submerged` for each boat. It also names every shot of a crew, every rocket of a
+  ship and every buoy or torpedo that a hunting aircraft drops, and every five minutes what each crew is doing and how far the nearest enemy
   ship is.
 
 [Sub Hunt](../../missions/sub-hunt/README.md) is an example.

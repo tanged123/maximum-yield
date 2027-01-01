@@ -15,9 +15,10 @@ namespace SubmarineFixes;
 /// places, and <see cref="Crews"/> makes all crews
 /// decide better. <see cref="HunterWeapons"/> gives the pack's anti-submarine weapons to aircraft and ships that other mods
 /// add after it, and <see cref="Hunters"/> teaches computer-flown aircraft to use them.
+/// <see cref="ShipRockets"/> lets ships' rockets get away from the ship.
 /// <see cref="Donors"/> has the pack copy the game's own weapons and not those of other mods.
 /// </summary>
-[BepInPlugin("tanged123.submarinefixes", "Submarine Fixes", "1.4.0")]
+[BepInPlugin("tanged123.submarinefixes", "Submarine Fixes", "1.4.1")]
 [BepInDependency(ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -53,6 +54,9 @@ public sealed class Plugin : BaseUnityPlugin
         string problem = HunterWeapons.Install(harmony, code);
         Report("later aircraft and ships get no anti-submarine weapons", problem);
         if (problem == null) SceneManager.sceneLoaded += (_, _) => HunterWeapons.AddToNewUnits();
+        problem = ShipRockets.Install(harmony, code);
+        Report("ships' anti-submarine rockets go off above their own deck", problem);
+        if (problem == null) SceneManager.sceneLoaded += (_, _) => ShipRockets.Forget();
         problem = Hunters.Install(harmony, code);
         Report("aircraft don't hunt submarines", problem);
         hunting = problem == null;

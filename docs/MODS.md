@@ -152,6 +152,7 @@ These versions have been tested, but aren't in a finished version yet.
 | [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.31.0 | 1.32.0 |
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | 1.3.4 |
 | Theater Command | 0.36.36 | 0.36.37 |
+| [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | 1.2.0 |
 | [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | 1.82.0 |
 | [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | 1.12.1 |
 | [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.5.0 | 1.6.0 |

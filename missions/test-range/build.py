@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import parts
-from parts import BOSCALI as FRIEND, GROUND_EX, GUNMAGEDDON, JPT_GROUND, LAND, NAVAL_PACK, PRIMEVA as ENEMY
+from parts import BAANISH, BOSCALI as FRIEND, GROUND_EX, GUNMAGEDDON, JPT_GROUND, LAND, NAVAL_PACK, PRIMEVA as ENEMY
 from parts import SAM_PACK, SHIPS, SUBMARINES, TANK_PACK
 from parts import building, mobile, objective, outcome, override, vec
 
@@ -65,6 +65,7 @@ MORE_SHIPS = {
         "us": [("cwnp_CG47", 1100, -300), ("cwnp_DDG993", 1100, -1000), ("cwnp_CG52", -900, 450)],
         "ru": [("cwnp_Orlan1144", 1100, 450), ("cwnp_Atlant1164", 1100, -450), ("cwnp_Sarych956", -900, 0)],
     },
+    BAANISH: {"2082": [("baanish_arsenal_188", 1100, -900), ("baanish_missile_boat", -700, -500)]},
 }
 
 # Carriers that are there from the start, a short flight east of the home base.
@@ -143,6 +144,10 @@ RANGES = [
 # Groups that join a range above once their pack is in: pack -> range -> groups.
 MORE_TARGETS = {
     GROUND_EX: {"armour": [((0, 0), [("Gen_Antlion", 0, 0)])]},  # a heavy railgun carrier, alone in the middle
+    BAANISH: {
+        "armour": [((80, 0), [("baanish_hlt_flak155", -30, 0), ("baanish_hlt_coastal", 0, 0), ("baanish_msv_drone", 30, 0)])],
+        "live": [((0, 0), [("baanish_hlt_flak155", -60, 70)])],  # the only place to see its flak burst
+    },
     TANK_PACK: {"armour": [
         ((0, 220), [("TankPack_M1A2", -120, 0), ("TankPack_Leopard1A5", -80, 0), ("TankPack_Pereh", -40, 0),
                     ("TankPack_VanguardLaser", 0, 0), ("TankPack_VanguardDrones", 40, 0), ("TankPack_Gremlin", 80, 0)]),

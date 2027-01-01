@@ -130,6 +130,10 @@ def engine_limit(value):
     return None if 1300 <= value["sea"] <= value["high"] else "must be 1300 or more, and not lower high up"
 
 
+def plane_armour(value):
+    return None if isinstance(value, str) and re.fullmatch(r"\d+/\d+", value) else 'must be "pierce/blast", two whole numbers'
+
+
 def changed(value):
     """A number we changed: ours, the author's and, if a published version had another one, that."""
     if not isinstance(value, dict) or not {"ours", "author"} <= set(value) <= {"ours", "author", "earlier"}:
@@ -162,8 +166,8 @@ AIRCRAFT = {
     "nation": one_of(NATIONS), "nation_guessed": flag, "arsenal": one_of(ARSENALS),
     "tier": one_of(TIERS), "weapons_of": some_of(WEAPON_NATIONS), "rule_earlier": rule_earlier,
     "loadouts": jobs, "heavy": flag, "prefers_real_weapons": flag, "own_weapons": table_of(text),
-    "price": changed, "rank": rank, "radar_size": changed, "top_speed": speed, "engine_limit": engine_limit,
-    "carries": weapons, "carries_added": weapons, "never_carries": texts, "not_on_station": table_of(texts),
+    "price": changed, "rank": rank, "radar_size": changed, "top_speed": speed, "engine_limit": engine_limit, "armour": plane_armour,
+    "carries": weapons, "carries_added": weapons, "never_carries": texts, "gear": texts, "not_on_station": table_of(texts),
     "no_nuclear": flag, "ignore_author_loadouts": flag, "own_racks": text,
     "borrowed_skins": flag, "skin_names": texts, "fastest": speed,
     "ace_tier": ace_tier, "takeoff_music": text, "no_own_music": flag,

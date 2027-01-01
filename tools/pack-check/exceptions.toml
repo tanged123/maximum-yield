@@ -243,3 +243,8 @@ rule = "P2"
 about = "Eroge_J20B_Weilong"
 why = "In the pack since before the limit. It takes about 2.5 s to start."
 open = true
+
+[[exception]]
+rule = "W1"
+about = "J-16 Strike Flanker"
+why = "Its mod lets every pylon take every mount in the game, also ballistic missiles and the decoys and bombs of bombers."

@@ -756,7 +756,7 @@ symbol = "cruiser"
 ai = "rare"
 arsenal = "Boscali"
 height = 4
-note = "120 AShM-300s and 160 RAM-45s in one unarmoured hull, fired in waves of 16. Its own radar only gives it away: its air defence needs a friendly ship's within 50 km, and a hit can set off the magazines."
+note = "64 AShM-300s and 160 RAM-45s in one unarmoured hull, fired in waves of 16. Its own radar only gives it away: its air defence needs a friendly ship's within 50 km, and a hit can set off the magazines."
 
 [baanish_missile_boat]
 name = "Typhoon Class Missile Boat"

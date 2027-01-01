@@ -692,6 +692,13 @@ namespace ModpackBalance
             ["F4E_Phantom"] = Arsenal.Names("AAM-36 Scimitar", "AGM-99", "AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "AShM-300", "Demolition Bomb", "Piledriver TBM", "Piledriver TBM (20kt)", "Q-4D (A2A)", "Q-4D (A2G)", "SB-3 Pave Spike", "StratoLance R9", "Tusko-B (HE)"),
             ["P_Trisurface1"] = Arsenal.Names("FQ-102 Hydra (A2A)", "FQ-102 Hydra (A2G)"),
             ["F35A_Vector2080"] = Arsenal.Names("ALND-4 (20kt)", "Demolition Bomb", "Piledriver TBM", "Piledriver TBM (20kt)", "Q-4D (A2A)", "Q-4D (A2G)", "StratoLance R9"),
+            ["J16_StrikeFlanker"] = Arsenal.Names("AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "Piledriver TBM", "Piledriver TBM (20kt)"),
+        };
+
+        /// <summary>The only tanks, pods, guns and other equipment of an aircraft whose mod lets its pylons take every mount in the game.</summary>
+        internal static readonly Dictionary<string, HashSet<string>> Gear = new Dictionary<string, HashSet<string>>
+        {
+            ["J16_StrikeFlanker"] = Arsenal.Names("30mm GSh-30-1 (150 rds)", "Tail Hook", "20mm Autocannon (250 rounds)", "1000L Drop Tank", "KG600 ECM Pod", "Radar Jamming Pod", "Eyeball Mk.II"),
         };
 
         /// <summary>Weapons that some stations of an aircraft may not carry, by the start of the station's name.</summary>
@@ -1055,6 +1062,12 @@ namespace ModpackBalance
             ["Su47_Berkut"] = new UnityEngine.Vector2(1480f, 2200f),
             ["solar_su30"] = new UnityEngine.Vector2(1540f, 2300f),
             ["J16_StrikeFlanker"] = new UnityEngine.Vector2(1540f, 2500f),
+        };
+
+        /// <summary>The average armour of an aircraft's parts against piercing and blast hits, where its mod gave it far more. See <see cref="global::ModpackBalance.PlaneArmour"/>.</summary>
+        internal static readonly Dictionary<string, UnityEngine.Vector2> PlaneArmour = new Dictionary<string, UnityEngine.Vector2>
+        {
+            ["Mirage4000"] = new UnityEngine.Vector2(20, 60),
         };
 
         /// <summary>Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. Their tag becomes their name.</summary>

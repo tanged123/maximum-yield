@@ -113,6 +113,8 @@ def modpack_balance(records):
                    "ChosenAdded", "string", [(key, quote(", ".join(value))) for key, value in having("carries_added")]),
         dictionary("Exceptions to \"the game's own weapons always stay\".", "Unfit", "HashSet<string>",
                    [(key, names(value)) for key, value in having("never_carries")]),
+        dictionary("The only tanks, pods, guns and other equipment of an aircraft whose mod lets its pylons take every mount in the game.",
+                   "Gear", "HashSet<string>", [(key, names(value)) for key, value in having("gear")]),
         dictionary("Weapons that some stations of an aircraft may not carry, by the start of the station's name.", "Overloaded",
                    "(string Station, HashSet<string> Weapons)[]",
                    [(key, "new[] { " + ", ".join(f"({quote(station)}, {names(value)})" for station, value in stations.items()) + " }")
@@ -142,6 +144,9 @@ def modpack_balance(records):
         dictionary("The speeds in km/h near which an aircraft's engines fade out, at sea level and from 11 km up. See <see cref=\"global::ModpackBalance.SpeedLimits\"/>.",
                    "EngineLimit", "UnityEngine.Vector2",
                    [(key, f"new UnityEngine.Vector2({number(value['sea'])}, {number(value['high'])})") for key, value in having("engine_limit")]),
+        dictionary("The average armour of an aircraft's parts against piercing and blast hits, where its mod gave it far more. "
+                   "See <see cref=\"global::ModpackBalance.PlaneArmour\"/>.", "PlaneArmour", "UnityEngine.Vector2",
+                   [(key, "new UnityEngine.Vector2({}, {})".format(*value.split("/"))) for key, value in having("armour")]),
         keys("Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. "
              "Their tag becomes their name.", "BorrowedTags", flagged("borrowed_skins")),
         dictionary("Further names that player-made skins for an aircraft go by.", "SkinNames", "string[]",

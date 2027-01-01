@@ -937,10 +937,11 @@ loadouts = [
 ]
 price = { ours = 42, author = 85 }
 rank = { ours = 2, author = 3 }
+armour = "20/60"
 top_speed = 2300
 engine_limit = { sea = 1480, high = 2540 }
 carries = ["MICA-EM", "AASM 250 HAMMER", "GBU-12 Paveway II", "AS-30L", "AM39E Exocet"]
-why = "First flown in 1979, so it belongs below the MiG-29 and the F-15, not above them. It stays over the much older F-4E and MiG-21K, because it has more thrust and newer missiles. Its engines fade out near 1450 km/h low down and 2300 high up; before, it flew 2400 above the sea."
+why = "First flown in 1979, so it belongs below the MiG-29 and the F-15, not above them. It stays over the much older F-4E and MiG-21K, because it has more thrust and newer missiles. Its engines fade out near 1450 km/h low down and 2300 high up; before, it flew 2400 above the sea. Its author gave it the armour of an attack aircraft; now it has about that of the FS-20."
 ace_tier = 1
 from_ships = false
 tail_hook = false
@@ -1599,6 +1600,12 @@ rank = { ours = 4, author = 3 }
 top_speed = 2300
 engine_limit = { sea = 1540, high = 2500 }
 carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "LS-6 250", "LS-6 500", "GB500", "KD-88", "YJ-91", "LD-10", "CM-102"]
+# Its mod lets every pylon take every mount in the game: 114 to choose from, with the YAL-1's laser, pontoons and canopies.
+gear = [
+    "30mm GSh-30-1 (150 rds)", "Tail Hook", "20mm Autocannon (250 rounds)", "1000L Drop Tank", "KG600 ECM Pod",
+    "Radar Jamming Pod", "Eyeball Mk.II",
+]
+never_carries = ["AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "Piledriver TBM", "Piledriver TBM (20kt)"]
 why = "The Chinese counterpart of the F-15EX and the Su-35S, so it has their rank, price and radar range. Its author's radar reached 120 km, further than the J-20A's. Its engines also fade out near 1450 km/h low down and 2300 high up; before, it flew 1870 just above the sea."
 ace_tier = 2
 in_missions = false  # until a player has flown it

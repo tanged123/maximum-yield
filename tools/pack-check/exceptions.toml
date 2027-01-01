@@ -31,6 +31,18 @@ why = "It does the same job as the A-19 and is about as large, slow and armoured
 
 [[exception]]
 rule = "B2"
+about = "JAS 39E Gripen"
+facts = "rcs, g, radar, hp, armour, flares"
+why = "A small fighter with one engine, like the FS-12. It differs in its top speed, price, rank and weapons, and needs less runway."
+
+[[exception]]
+rule = "B2"
+about = "F-35C Lightning II"
+facts = "rcs, g, radar, hp, armour, flares"
+why = "A stealth fighter of the FS-20's size that flies from carriers, too. It differs in its top speed, price, rank and weapons."
+
+[[exception]]
+rule = "B2"
 about = "SH-52 Angler"
 facts = "rcs, speed, g, hp, armour, flares"
 why = "It is the naval version of the UH-90."

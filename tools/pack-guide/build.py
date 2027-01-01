@@ -80,9 +80,9 @@ def kind_of(weapon):
     n = weapon["name"]
     if weapon.get("nuclear"):
         return "Nuclear"
-    if re.search(r"tank|jammer|ecm|iews|radome|awacs|flare|smoke|cargo|battery|module|magazine|tail hook|ew aura|dispenser \(|ecs-|radar pod|targeting pod|refueling|ssq-|mjp-|yan-1|\[RK\]|package$|extended cabin|jet boosters|pontoons|rescue|searchlight", n, re.I) and "Pod AAM" not in n:
+    if re.search(r"tank|jammer|ecm|iews|radome|awacs|flare|smoke|cargo|battery|module|magazine|tail hook|ew aura|dispenser \(|ecs-|radar pod|targeting pod|refueling|ssq-|mjp-|yan-1|\[RK\]|package$|extended cabin|jet boosters|pontoons|rescue|searchlight|canopy|clean tips|^two hoods|laser designator", n, re.I) and "Pod AAM" not in n:
         return "Equipment"
-    if re.search(r"q-4d|shrike \(|hydra|uav|drone|quadcopter|qs-46", n, re.I):
+    if re.search(r"q-4d|^fq-|shrike \(|hydra|uav|drone|quadcopter|qs-46", n, re.I):
         return "Drone"
     if re.search(r"mjolnir", n, re.I):
         return "Anti-satellite"
@@ -264,7 +264,7 @@ def collect():
             rule = "Outdated: mostly for the weakest aircraft"
         elif mod != "game" and w.get("nuclear"):
             rule = "Bombers and superplanes only"
-        elif mod != "game" and (price or 0) >= 5:
+        elif mod != "game" and (price or 0) >= 5 and not any("Wingmen" in stations for stations in on.values()):
             rule = "Super weapon: bombers and superplanes only"
         weapons.append({"name": name, "kind": kind_of(w), "mod": mod, "price": price, "range": reach, "mass": w.get("mass"),
                         "nation": origin.get(plain), "rule": rule, "changed": {"price": price_change} if price_change else {},

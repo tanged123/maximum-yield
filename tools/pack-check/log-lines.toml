@@ -434,17 +434,16 @@ good = [
 [[plugin]]
 name = "Palisade Fixes"
 good = [
-  { line = "On: the mod's own panels are off" },
-  { line = "On: its hangars are filled like any other station" },
-  { line = "On: its Q-4D follow the drone orders" },
-  { line = "AC-91 Palisade: two hangars to fill, 8 choices each" },
+  { line = "On: only the computer flies it" },
+  { line = "On: both hangars are full of drones" },
+  { line = "On: it has its own weapons and crew" },
+  { line = "AC-91 Palisade is a flying ship now: 9 stations" },
 ]
 bad = [
   "Off: ",
-  "can't be filled as a loadout",
-  "don't get what was chosen",
-  "has no loadout",
-  "gives the AC-91 no orders",
-  "got no orders and stays an escort",
-  "get no more orders",
+  "stays as its author made it",
+  "The AC-91's crew gives up",
+  "don't get our drones",
+  "has no fires to borrow",
+  "goes without that blast",
 ]

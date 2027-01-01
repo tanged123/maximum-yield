@@ -11,7 +11,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `legacy-mod-compat` | Makes ShipPack, KR-33, Kestrel and other mods built for 0.34 work on 0.35, and fogged canopies see-through ([details](legacy-mod-compat/README.md)) |
 | `macmillan-compat` | Lets Praetor, the Macmillan aircraft, the Poeing Pack's YAL-1 and the Jp.T Ground Units Pack load together |
 | `huntsman-fixes` | Fixes for the FR-80, with a note for its author |
-| `palisade-fixes` | Fits the AC-91 Palisade flying carrier into the pack: no own panels, hangars that are filled and paid for as a loadout, the drone orders, and an air start on the test range ([details](palisade-fixes/README.md)) |
+| `palisade-fixes` | Makes the AC-91 Palisade flying carrier into a flying ship that the computer fights with: 48 drones, missiles, lasers and jammers, parts that can be destroyed one by one, and a wreck that breaks apart ([details](palisade-fixes/README.md)) |
 | `ka50-fixes` | Gives the Ka-50 the same stock and hangars as other helicopters, keeps the computer from launching it, stands it on its wheels in the hangar view, gives it a helicopter's sounds, and makes its textures smaller ([details](ka50-fixes/README.md)) |
 | `carrier-fixes` | Stops landing gear collapsing on modded carriers, and tail hooks sparking ([details](carrier-fixes/README.md)) |
 | `modpack-balance` | Corrects stats that mods copied from vanilla and limits modded weapons to aircraft they fit, with settings ([details](modpack-balance/README.md)) |
@@ -36,6 +36,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `stonehenge-duel` | Makes Gunmageddon's Stonehenge slow, announced and blind to low flyers in missions that ask for it ([details](stonehenge-duel/README.md)) |
 | `radio-director` | Speaks the stories of missions on the radio, with characters who react to the battle; the recordings are not included ([details](radio-director/README.md)) |
 | `star-front-carriers` | Lets eight superplanes carry the missile that reaches StarFront's satellites ([details](star-front-carriers/README.md)) |
+| `mission-weather` | Keeps the weather and time of day that the mission or the Customize Mission page sets ([details](mission-weather/README.md)) |
 | `mission-wingmen` | Keeps the wingmen of the modpack's missions with the player, instead of flying home after the first fight ([details](mission-wingmen/README.md)) |
 | `mission-pictures` | Shows a briefing map for every mission in the mission lists, and keeps the missions of single mods off them ([details](mission-pictures/README.md)) |
 | `eroge-compat` | Makes the Eroge J-36 and Type 004 carrier, made for 0.34, run on 0.35 ([details](eroge-compat/README.md)) |

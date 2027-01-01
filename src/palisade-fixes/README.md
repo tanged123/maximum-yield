@@ -1,58 +1,69 @@
 # Palisade Fixes
 
-Fits the [AC-91 Palisade](https://github.com/Leopodeo/NOAirborneCarrier), a flying carrier by Leopodeo, into the pack. Written for its version
-1.3.0. The author's files stay as they are, and none of them are here. Without the AC-91 this plugin does nothing.
+Makes the [AC-91 Palisade](https://github.com/Leopodeo/NOAirborneCarrier), a flying carrier by Leopodeo, into a flying ship that the computer
+fights with. Written for its version 1.3.0. The author's files stay as they are, and none of them are here. Without the AC-91 this plugin does
+nothing.
 
-## What it changes
+No player flies it: no hangar, shop or list of planes offers it. Missions place it in the air, and NOWT's test range calls it as a friend or
+an enemy.
 
-| Part | Setting |
+## What it does
+
+- **Flies** a circle of 10 km at the height where it started, with the mod's own pilot. It keeps at least
+  540 m above the ground, uses flares against missiles, and doesn't run out of fuel.
+- **Drones**: both hangars are full of Q-4D armed for aircraft, 48 in all. Eight patrol beside it. When an enemy aircraft comes within 70 km it
+  launches until 24 are out, and replaces those that are lost. They come back when they run low on fuel or after two quiet minutes. Below 30
+  frames a second it stops at 12.
+
+| Weapon | Where | Use |
+| --- | --- | --- |
+| 2 strike launchers, 8 rounds each | The engine housings | Salvos of four AShM-300 at a ship within 150 km, or of two AGM-99 at a target on land within 80 km, every 50 seconds |
+| 3 air defence launchers, 16 rounds each | The wing roots and the stern | AAM-36 Scimitar up to 60 km, AAM-29 Scythe within 18 km, at most two at one aircraft |
+| 4 lasers, the C-75's | Under the bow and the stern | The game's own turrets |
+| 2 jamming pods | The wing roots | At the two nearest aircraft or radars within 45 km |
+| Radar, 2 ECM pods, flares | | The mod's own |
+
+A launcher gets a round back every 20 (strike: 40) seconds.
+
+## How it is beaten
+
+| Destroyed | Effect |
 | --- | --- |
-| **No own screens.** The mod's panel on the End key, its button in the hangar, its map box that calls a computer-flown AC-91 and its two exercises are off. The switches in its cockpit stay, and so do the map's buttons to take off from a carrier in the air. | `Own Panels` |
-| **Hangars as stations.** What flies in the port and starboard hangars is chosen in the hangar like a weapon. | `Choose As Loadout` |
-| **The drone orders.** Its Q-4D follow the same wheel as the drones of the other carriers ([Drone Orders](../drone-orders/README.md) 1.2.5 or newer) and wear the paint of their side. | `Same Orders` |
-| **At most 24 out.** That many aircraft without a player may be in the air from one AC-91, of 48 aboard. | `Most Out At Once` |
-| **Air start.** On the test range the AC-91 can be flown with NOWT's "Air start". That map has no runway wide enough for it. | none |
+| An engine | Less thrust. Five of eight, and it goes down. |
+| A hangar | No more drones from there |
+| An engine housing or wing root at zero | Its launcher and jammer are silent |
+| Bow or stern at zero | Its two lasers, and the stern's launcher, are silent. Without its bow the ship is lost. |
+| The radar | Missiles only within 18 km |
+| A wing or engine housing that comes off, or the keel | It goes down |
 
-The settings are in `BepInEx/config/tanged123.palisadefixes.cfg`. Each part is on its own: if one doesn't fit the installed version of the mod,
-it stays off and the log says so.
+In a simulation with the real hull shapes and the game's blast rules, about ten AAM-29 Scythe into one engine housing cost it most of that
+side's engines, and about a dozen into the middle break the keel.
 
-## The hangars
+Shot down, it burns, loses a fin, a wing and its stern on the way, with one blast after another, and breaks into its sections where it hits.
+The mod itself lets it hit the ground in one piece. The wreck stays two minutes instead of 30 seconds, because the fall can take longer.
 
-Each takes one of these: five CI-22, four T/A-30, eight or 24 Q-4D for aircraft or for ground targets, four or eight FS-20. A new pilot
-finds eight Q-4D (A2A) to port and five CI-22 to starboard.
+## Settings
 
-- **Price:** what the aircraft cost alone, paid with the plane. Without this, sixteen FS-20s came for free.
-- **Worth in flight:** what is still aboard. So rearming doesn't charge for the hangars again, and whoever lands the carrier gets back what is
-  left. Aircraft that were lost are gone, and aircraft of others that land aboard pay nothing.
-- **Not refilled:** rearming at a base loads weapons, not aircraft.
-- **A player who takes a seat** in one of the aircraft pays for it, as at any airbase.
-- **Missions:** an aircraft that the mission forbids isn't offered. Old loadouts and missions without these stations get empty hangars.
-
-## Who flies what
-
-| Aircraft | Flown by |
-| --- | --- |
-| Q-4D of a carrier with a player | The mod for the first 12 seconds and 300 m, then Drone Orders, then the mod again on the way in |
-| Aircraft with pilots | The mod's escort: beside the carrier, and at enemies within 18 km of it |
-| Everything of a computer-flown AC-91 | The mod's escort |
-
-If an approach is broken off, the drone waits beside the carrier and tries again.
+`BepInEx/config/tanged123.palisadefixes.cfg`: `Own Panels` brings back the mod's panel on the End key, its map box and its exercises.
+`Most Out At Once` is the limit of 24. Each part is on its own: if one doesn't fit the installed version of the mod, it stays off and the log
+says so.
 
 ## In the log
 
 | Line | Meaning |
 | --- | --- |
 | `On: ...` / `Off: ...` | A part works, or doesn't fit this version of the mod |
-| `AC-91 Palisade: two hangars to fill, 8 choices each.` | The stations are there |
-| `AC-91 Palisade has aboard: ...` | What this carrier took along |
-| `AC-91 Palisade has the drone orders.` | Its pilot can use the wheel |
-| `Drone 1 of the AC-91 follows its orders.` | A launched drone is clear of the carrier |
+| `AC-91 Palisade is a flying ship now: 9 stations, ...` | Weapons, armour and crew are aboard |
+| `AC-91 Palisade: Engine S.02 is destroyed.` | A part is out of action |
+| `AC-91 Palisade is lost: ...` | Why it goes down |
+| `AC-91 Palisade hits the ground at ... km/h and breaks up.` | The crash |
 
 ## Build and check
 
 ```
 dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
-src/palisade-fixes/check/run.sh <game folder> <NOAirborneCarrier.dll> <DroneOrders.dll> <NOWT.Core.dll> <NOWT.UI.dll>
+src/palisade-fixes/check/run.sh <game folder> <NOAirborneCarrier.dll>
 ```
 
-The check runs every patch on the real code of the game and the mods, outside the game. It needs `mono` and `mcs`. It can't fly.
+The check runs every patch on the real code of the game and the mod, outside the game, and looks up every part that is named here in the mod's
+own model file. It needs `mono` and `mcs`. It can't fly.

@@ -9,8 +9,9 @@ using UnityEngine;
 namespace SubmarineFixes;
 
 /// <summary>
-/// Submarines that a mission places. The pack only sends out boats of its own, near airbases. One from a mission file would
-/// come up to the surface and lie there, because nobody steers it.
+/// Which submarines a mission has, and who sails them. The pack sends out two a side near airbases in every mission, which
+/// stay away here unless a setting asks for them. One from a mission file would come up to the surface and lie there,
+/// because nobody steers it, so it gets a crew.
 /// </summary>
 internal static class Submarines
 {
@@ -72,8 +73,18 @@ internal static class Submarines
 
     internal static bool StartsSubmerged(float height, float deck, float sea) => height + deck < sea - SubmergedDepth;
 
-    /// <summary>A mission with submarines of its own decides how many there are, so the pack adds none.</summary>
-    private static bool BeforeLaunchPair() => !HasSubmarines(MissionManager.CurrentMission);
+    private static bool BeforeLaunchPair()
+    {
+        if (PackMayLaunch(Plugin.PackBoats?.Value ?? false, MissionManager.CurrentMission)) return true;
+        Plugin.Log?.LogInfo("The Submarine Pack's own boats stay out of this mission");
+        return false;
+    }
+
+    /// <summary>
+    /// Whether the pack sends out boats of its own. Even with the setting on, a mission with submarines decides how many
+    /// there are.
+    /// </summary>
+    internal static bool PackMayLaunch(bool wanted, Mission mission) => wanted && !HasSubmarines(mission);
 
     internal static bool HasSubmarines(Mission mission) =>
         mission?.aircraft != null && mission.aircraft.Any(IsSubmarine) || mission?.ships != null && mission.ships.Any(IsUndertowSubmarine);

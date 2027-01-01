@@ -83,7 +83,7 @@ internal static class Fleet
     /// <summary>A drone has left an aircraft that can't take it back. A Hammerhead may still go to another carrier of its side.</summary>
     internal static void Launched(Aircraft drone, Aircraft carrier, MountedUnit from)
     {
-        if (drone.definition.jsonKey == Drones.Hammerhead)
+        if (drone.definition.jsonKey == Drones.Hammerhead && !Hosts.Is(carrier))
         {
             adopt.Invoke(null, new object[] { drone, carrier });
             // Its other parameters are optional ones.
@@ -97,7 +97,7 @@ internal static class Fleet
     }
 
     /// <summary>A drone that took off by itself goes with this aircraft from now on, first as its escort. Its number, or 0.</summary>
-    internal static int Join(Aircraft drone, Aircraft leader, string kind, bool arrived = true)
+    internal static int Join(Aircraft drone, Aircraft leader, string kind, bool arrived = true, bool quiet = false)
     {
         Launched(drone, leader, null);
         Component flight = Flight(leader);
@@ -105,7 +105,7 @@ internal static class Fleet
         if (its == null) return 0;
         Name(flight, its, kind);
         Give(flight, its, Order.Escort, null, leader.GlobalPosition());
-        Report(flight, $"Hammerhead {number.GetValue(its)} {(arrived ? "has joined you" : "airborne, on its way to you")}");
+        if (!quiet) Report(flight, $"Hammerhead {number.GetValue(its)} {(arrived ? "has joined you" : "airborne, on its way to you")}");
         return (int)number.GetValue(its);
     }
 

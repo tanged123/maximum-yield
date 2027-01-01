@@ -156,7 +156,7 @@ internal static class Tactics
 
     private static void Lead(Component flight, Aircraft leader, object[] drones)
     {
-        bool aboard = Fleet.Deck(leader) != null;
+        bool aboard = Fleet.Deck(leader) != null || Hosts.Is(leader);
         bool commanded = Command.Read(leader, out Command.Say? order, out Task task, out GlobalPosition place, out Unit at);
         Skill[] skills = drones.Select(drone => SkillOf(Fleet.Kind(drone))).ToArray();
         int guard = aboard ? Guard(skills) : -1;

@@ -12,7 +12,7 @@ this pack. The mod's own file stays as its author made it.
 | A crew surfaces to fire missiles at anything, even a truck, and with aircraft overhead. | On land it only fires at things worth 15 million or more. Ships come first, unless nobody has seen them for a minute. It stays down while an enemy attack aircraft is seen within 9 km. |
 | With a leak, a crew only runs away, and it stays deep, where any leak sinks the boat. | It runs for 22 seconds, then goes back to work. If the pumps can win on the surface but not below, it comes up. |
 | Crews only look out for torpedoes. | For depth bombs too. |
-| Sends out submarines of its own in every mission. | Not in a mission that places some, so the mission decides how many there are. Submarines of the mod Undertow count too. |
+| Sends two submarines a side into every mission with deep water near an airbase, also in the RTS mode. | It sends none: only missions that place submarines have them. `Submarines In Every Mission` in `BepInEx/config/tanged123.submarinefixes.cfg` brings them back, except in a mission that places some of its own (Undertow's count too). |
 | Makes its missiles, torpedoes and depth bombs from copies of the first fitting weapon it finds, with that weapon's explosion, flame, smoke and sound. With other mods installed that is one of theirs: Kalibr, Tomahawk and Burevestnik hits looked like the CFA-44's 5 kg micro-missile, a big orange dome, and did no blast damage. | It copies the game's own weapons, the same ones it finds without other mods. |
 
 **Those who hunt them**
@@ -28,6 +28,8 @@ Not covered: ordinary ships and aircraft still can't fight Undertow's submarines
 
 If a later version of the mod is built differently, the plugin leaves that part alone and says so in
 `BepInEx/LogOutput.log`.
+
+The log says `The Submarine Pack's own boats stay out of this mission` for each side that would have got some.
 
 The mod's own log line says what it copied: `Game flight profiles: ballisticMissile1_info, AShM2_info, info_AShM1,
 nuke=info_nuclearBomb1_strategic`.

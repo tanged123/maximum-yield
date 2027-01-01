@@ -2,7 +2,7 @@
 
 One set of orders for every drone that belongs to an aircraft. The orders, the wheel and the arms that catch a drone in
 flight come from [C-75 Mothership](https://github.com/0reo1/Project-C-75-Mothership), which has them for the C-75 Mercator. This
-plugin brings them to the pack's other carriers, to drones that take off with a fighter, to the computer's aircraft and to the
+plugin brings them to the pack's other carriers, to drones that join a fighter after takeoff, to the computer's aircraft and to the
 RTS mode. The mod's file stays as its author made it, and without it this plugin does nothing.
 
 | Aircraft | Its drones |
@@ -10,7 +10,7 @@ RTS mode. The mod's file stays as its author made it, and without it this plugin
 | C-75, C-31F, Praetor, Bastion, B-75 | Launched, taken back aboard and rearmed in flight |
 | The same carriers with the FQ-102 Hydra | The same, one Hydra where a Q-4D would hang |
 | MC-260, Centurion and others with drones on a rack | Launched, then land at a base when called home, and are paid back |
-| Modern fighters | Two Q-4D or FQ-102, or one FQ-20A or FQ-106. Picked at the "Wingmen" station, they take off from the same airbase and join |
+| Modern fighters | Two Q-4D or FQ-102, or one FQ-20A or FQ-106. Picked at the "Wingmen" station, they join it in the air after takeoff |
 | ADF-11F Raven | Its weapon drones follow orders for the few minutes they fly. They can't land, so "come home" brings them back beside it |
 
 ## Giving orders
@@ -61,18 +61,18 @@ The FQ-106 and FQ-20A don't fold and fit no bay.
 The choice names the job, as in the bays of the big carriers: a Q-4D (Strike) has the same weapons and costs the same in both
 places. The heavy ones take the pack's ready-made loadout for air combat or for strikes.
 
-They are paid for when the fighter leaves the hangar, take off after it, and follow orders from 120 m above the ground. The pilot is
-told when they take off and when one has joined, or why none come: no free hangar within 150 seconds, a base or ship that can't
-launch them, or a start without a hangar. Then they are paid back, and so is a drone that lands. A jammed FQ-20A keeps its last
-order until the link is back.
+They are paid for when the fighter starts, and appear 1.2 km behind it as soon as it flies: 50 m above the ground and 80 m/s fast. That
+works from every hangar, ship and runway, and for a start in the air. Until Drone Orders 1.2.1 they took off from the same airbase, which
+took them far longer than the fighter, so on a test flight none was ever seen. The pilot is told that they will join after takeoff, and
+when one has. If the fighter is lost first, they are paid back, and so is a drone that lands. A jammed FQ-20A keeps its last order until
+the link is back.
 
 One computer-flown fighter in four brings a light pair, from its side's own stock and at most four such drones for each side.
 They count as aircraft of that side.
 
 The station is always the last one and nothing hangs there. Some mods count the stations of their own aircraft, so `Wingmen.OtherMods`
 hides it from them for a moment, and adds it again if one takes it off. Before a fighter is added to the list,
-search its plugins for an exact number of `hardpointSets`, also in DLLs that are packed into another DLL. The Vortex mod refuses an aircraft that its settings hide, as
-the pack does with the FQ-20A, so that rule is lifted while a wingman asks for a hangar.
+search its plugins for an exact number of `hardpointSets`, also in DLLs that are packed into another DLL.
 
 ### Aces
 

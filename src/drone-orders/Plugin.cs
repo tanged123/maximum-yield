@@ -38,7 +38,7 @@ public sealed class Plugin : BaseUnityPlugin
         Try("orders without bays to come back to", () => Homeless.Install(harmony));
         Try("larger carriers that take drones back", () => Carriers.Install(harmony));
         Try("carriers that take Hydras back", () => Hydras.Install(harmony));
-        Try("drones that take off with a stealth fighter", () => Wingmen.Install(harmony));
+        Try("drones that join a fighter after takeoff", () => Wingmen.Install(harmony));
         Try("orders that a jammed FQ-20A doesn't hear", () => Jammed.Install(harmony));
         Try("tactics for the computer's drones", () => Tactics.Install(harmony));
         if (Raven.Installed) Try("orders for the Raven's drones", () => Raven.Install(harmony));

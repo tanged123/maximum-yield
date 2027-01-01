@@ -18,6 +18,7 @@
     <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.PhysicsModule.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.InputLegacyModule.dll" Private="false" />
     <Reference Include="$(Managed)Mirage.dll" Private="false" />
     <Reference Include="$(Managed)Assembly-CSharp.dll" Private="false" />

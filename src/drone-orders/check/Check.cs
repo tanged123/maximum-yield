@@ -35,7 +35,7 @@ internal static class Check
         Kinds();
         Plans();
         Stations();
-        HiddenDrone();
+        Joining();
         AcesDrones();
         HydraBays();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
@@ -253,23 +253,13 @@ internal static class Check
         Installs("drones with aces", () => Aces.Install(new Harmony("check.aces")));
     }
 
-    /// <summary>The Vortex mod refuses an aircraft that is hidden in its settings, except while a wingman asks.</summary>
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void HiddenDrone()
+    /// <summary>When a fighter's drones join it, and how fast. Nothing may stand between them and the air: no hangar, no rule about hangars.</summary>
+    private static void Joining()
     {
-        Type rule = AccessTools.TypeByName("JpT.NuclearOption.VortexConventional.Fs20VariantAvailability");
-        if (rule == null) { Console.WriteLine("      without the Vortex mod its rule isn't checked"); return; }
-        var drone = Alive<AircraftDefinition>();
-        drone.jsonKey = Drones.Vortex;
-        AccessTools.Field(rule, "localMask").SetValue(null, (ushort)(4095 & ~(1 << 8)));
-        MethodInfo request = AccessTools.DeclaredMethod(AccessTools.Inner(rule, "TrySpawn"), "Prefix");
-        Func<bool> Allowed = () => (bool)request.Invoke(null, new object[] { null, drone, null });
-        FieldInfo asking = AccessTools.Field(typeof(Wingmen), "asking");
-        That(!Allowed(), "the Vortex mod refuses the hidden FQ-20A");
-        asking.SetValue(null, drone);
-        That(Allowed(), "but not as a wingman");
-        asking.SetValue(null, null);
-        That(!Allowed(), "and refuses it again afterwards");
+        That(!Wingmen.Flies(0f, 90f) && !Wingmen.Flies(200f, 20f) && Wingmen.Flies(60f, 100f), "drones wait until the fighter flies");
+        That(Wingmen.Speed(0f, 300f) == 140f && Wingmen.Speed(200f, 600f) == 240f && Wingmen.Speed(500f, 300f) == 240f, "a little faster than the fighter, and not faster than they can");
+        foreach (string method in new[] { "CanSpawnAircraft", "TrySpawnAircraft" })
+            That(!(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(Hangar), method))?.Owners.Contains("check") ?? false), $"Hangar.{method} is left alone");
     }
 
     private static AircraftDefinition Kind(string key)

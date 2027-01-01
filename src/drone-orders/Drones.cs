@@ -55,19 +55,31 @@ internal static class Drones
     {
         Loadout arms = null;
         if (Heavy.TryGetValue(kind, out var heavy))
-            arms = (drone.aircraftParameters.StandardLoadouts ?? new StandardLoadout[0]).FirstOrDefault(ready => ready != null && ready.Name == heavy.Ready)?.loadout;
+            arms = Ready(drone, heavy.Ready, kind == VortexAir || kind == KestrelAir);
         else if (Encyclopedia.WeaponLookup.TryGetValue(kind, out WeaponMount rack) && rack != null && rack.prefab != null)
             arms = rack.prefab.GetComponentInChildren<MountedUnit>(true) is MountedUnit aboard && aboard != null ? (Loadout)carried.GetValue(aboard) : null;
         int stations = drone.unitPrefab.GetComponent<Aircraft>().weaponManager.hardpointSets.Length;
         if (arms?.mounts == null || arms.mounts.Count == 0 || arms.mounts.Count > stations)
         {
-            Plugin.Log.LogWarning($"No weapons of its own for {kind}, so {drone.unitName} takes a ready-made loadout.");
+            string has = string.Join(", ", (drone.aircraftParameters.StandardLoadouts ?? new StandardLoadout[0]).Select(ready => $"{ready?.Name} ({ready?.loadout?.mounts?.Count ?? 0})"));
+            Plugin.Log.LogWarning($"No weapons of its own for {kind}, so {drone.unitName} takes a ready-made loadout at random. Found {arms?.mounts?.Count ?? 0} for {stations} stations; it has: {has}.");
             return null;
         }
         Loadout own = arms.Clone();
         while (own.mounts.Count < stations) own.mounts.Add(Loadout.Mount.Empty);
         return own;
     }
+
+    /// <summary>The ready-made loadout of this name, or else the best one for the job: other plugins may name them differently.</summary>
+    private static Loadout Ready(AircraftDefinition drone, string name, bool air)
+    {
+        StandardLoadout[] all = (drone.aircraftParameters.StandardLoadouts ?? new StandardLoadout[0]).Where(ready => ready?.loadout?.mounts != null).ToArray();
+        StandardLoadout named = all.FirstOrDefault(ready => ready.Name == name);
+        return (named ?? all.OrderByDescending(ready => ready.loadout.mounts.Sum(mount => Worth(mount.WeaponMount, air))).FirstOrDefault())?.loadout;
+    }
+
+    private static float Worth(WeaponMount mount, bool air) =>
+        mount == null || mount.info == null || mount.info.gun ? 0f : mount.ammo * (air ? mount.info.effectiveness.antiAir : mount.info.effectiveness.antiSurface);
 
     private static MethodInfo price;
     private static FieldInfo carried;

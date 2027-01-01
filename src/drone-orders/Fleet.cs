@@ -96,14 +96,15 @@ internal static class Fleet
     }
 
     /// <summary>A drone that took off by itself goes with this aircraft from now on, first as its escort.</summary>
-    internal static void Join(Aircraft drone, Aircraft leader)
+    internal static void Join(Aircraft drone, Aircraft leader, string kind)
     {
         Launched(drone, leader, null);
         Component flight = Flight(leader);
         object its = DroneOf(drone, out _);
         if (its == null) return;
-        Name(flight, its, drone.definition.jsonKey);
+        Name(flight, its, kind);
         Give(flight, its, Order.Escort, null, leader.GlobalPosition());
+        Report(flight, $"Hammerhead {number.GetValue(its)} has joined you");
     }
 
     /// <summary>What kind of drone it is. The mod knows that only from the rack that a drone came from.</summary>

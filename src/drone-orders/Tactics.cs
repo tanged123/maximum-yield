@@ -35,11 +35,16 @@ internal static class Tactics
     {
         ["UCAV1_internal_A2A"] = Skill.Air, ["Msp_UCAV1_Gunfighter"] = Skill.Air, ["Aryx_UCAV1_internal_Fighter"] = Skill.Air, ["P_MiniDrone1_single_A2A"] = Skill.Air,
         ["UCAV1_internal_A2G"] = Skill.Ground, ["Aryx_UCAV1_internal_Strike"] = Skill.Ground, ["P_MiniDrone1_single_A2G"] = Skill.Ground,
+        [Drones.VortexAir] = Skill.Air, [Drones.KestrelAir] = Skill.Air, [Drones.VortexGround] = Skill.Ground, [Drones.KestrelGround] = Skill.Ground,
         ["Aryx_UCAV1_internal_EWAR"] = Skill.Radar, ["baanish_ucav1_karambit6"] = Skill.Radar
     };
 
     private static readonly Dictionary<object, string> given = new Dictionary<object, string>();
     private static IList flights;
+
+    /// <summary>All aircraft with drones, as the mod's own objects, the oldest first.</summary>
+    internal static IEnumerable<Component> Flights => flights.Cast<Component>();
+
     private static MethodInfo canHurt, preyOf;
     private static FieldInfo homeward, station, placed, home, bays, hold, bayDuty, holdDuty, holdKind, standing, dutyPoint, dutyArea;
     private static PropertyInfo bayKind;

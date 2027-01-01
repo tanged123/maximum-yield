@@ -130,7 +130,7 @@ This is version 1.1.0, the newest finished version. Mods updated since then are 
 | [Vanilla Weapons](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-weapons) | 1.2.0 | Makes modded missiles, flares and gunsights follow the game's own rules. | Ours |
 | [Rapid Dragon](https://github.com/tanged123/maximum-yield/tree/main/src/rapid-dragon) | 1.1.2 | Boxes of cruise missiles that cargo planes drop. | Ours |
 | [Undertow Compat](https://github.com/tanged123/maximum-yield/tree/main/src/undertow-compat) | 1.2.0 | Joins Undertow and the Submarine Pack. | Ours |
-| [Looks](https://github.com/tanged123/maximum-yield/tree/main/src/looks) | 1.5.3 | New models and paint for modded aircraft, ships and weapons, among them the B-52J, B-1B, Centurion, Praetor, PB-22, Adler, Scarface, KR-44, J-36, P220, Su-25, Poeing Pack and Undertow. One plugin in place of eleven. | Ours, but made from those mods' own models and paint, so their licences apply |
+| [Looks](https://github.com/tanged123/maximum-yield/tree/main/src/looks) | 1.5.4 | New models and paint for modded aircraft, ships and weapons, among them the B-52J, B-1B, Centurion, Praetor, PB-22, Adler, Scarface, KR-44, J-36, FQ-20AN, P220, Su-25, Poeing Pack and Undertow. One plugin in place of eleven. | Ours, but made from those mods' own models and paint, so their licences apply |
 | [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.4.9 | More liveries, and military paint for computer-flown aircraft. | Ours |
 | [Mk.1 Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/mk1-fixes) | 1.3.4 | Makes the Project Wingman Mk.1 run on game version 0.35, and brings its weapons and speed in line with the other superplanes. Finishes its landing legs. Does nothing without it. | Ours |
 | [Tank Pack](https://github.com/tanged123/maximum-yield/tree/main/src/tank-pack) | 1.1.1 | Seventeen ground vehicles, from the M1A2 Abrams and T-72B3 to command posts, drone carriers and a land cruiser. Six borrow weapons from other mods. | Ours |
@@ -177,7 +177,7 @@ These versions have been tested, but aren't in a finished version yet.
 | Mod | Version | What it does | Licence |
 | --- | --- | --- | --- |
 | [C-75 Mothership](https://github.com/0reo1/Project-C-75-Mothership) | 1.2.0 | The C-75 launches drones, gives them orders and takes them back aboard in flight. | MIT |
-| [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.0 | One set of orders for the drones of every carrier, the F-35A's wingmen and the Raven, also in the RTS mode, with a short drone list. | Ours |
+| [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.1.0 | One set of orders for the drones of every carrier, the wingmen of modern fighters and the Raven, also in the RTS mode, with a short drone list. | Ours |
 | [JAS 39E Gripen by the Macmillan author](https://github.com/yamato2199) | 1.0.5 | Aircraft. | Not known |
 | [F-35C by the Macmillan author](https://github.com/yamato2199) | 2.0.12 | Aircraft. | Not known |
 | [Mirage 4000 by the Macmillan author](https://github.com/yamato2199) | 1.1.8 | Aircraft. | Not known |

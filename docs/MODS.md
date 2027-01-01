@@ -152,13 +152,13 @@ These versions have been tested, but aren't in a finished version yet.
 | [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.31.0 | 1.33.0 |
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | 1.3.4 |
 | [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | 1.88.0 |
-| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.4.6 | 1.5.5 |
+| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.4.6 | 1.5.6 |
 | [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | 1.2.0 |
 | [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.7.28 | 2.7.32 |
-| Theater Command | 0.36.36 | 0.36.41 |
+| Theater Command | 0.36.36 | 0.36.42 |
 | [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.8 | 1.10.14 |
 | [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.4.9 | 1.4.15 |
-| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | 1.12.4 |
+| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | 1.12.5 |
 | [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.5.0 | 1.6.0 |
 | [Baanish Armory](https://github.com/baanish/baanish-armory) | 0.8.2 | 0.9.2 |
 | [Macmillan-Albastru-Electrice (Ace Combat aircraft)](https://github.com/yamato2199/Macmillan-Albastru-Electrice) | 2.0.86 | 2.0.93 |
@@ -178,8 +178,11 @@ These versions have been tested, but aren't in a finished version yet.
 | [Mission Pictures](https://github.com/tanged123/maximum-yield/tree/main/src/mission-pictures) | 1.1.0 | 1.2.0 |
 | [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.4.0 | 1.4.1 |
 | Lean Memory | 1.13.0 | 1.14.0 |
-| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.6.4 | 1.6.5 |
-| [Looks](https://github.com/tanged123/maximum-yield/tree/main/src/looks) | 1.5.3 | 1.5.7 |
+| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.6.4 | 1.6.6 |
+| [Looks](https://github.com/tanged123/maximum-yield/tree/main/src/looks) | 1.5.3 | 1.5.8 |
+| [Vanilla Weapons](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-weapons) | 1.2.0 | 1.2.1 |
+| [Submarine Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/submarine-fixes) | 1.3.1 | 1.4.1 |
+| Enemy ace voices | 2026-12-28, for NO Aces High 1.7.0 | 2027-01-01, for NO Aces High 1.7.0 |
 
 ## Added since 1.1.0
 
@@ -194,3 +197,4 @@ These versions have been tested, but aren't in a finished version yet.
 | [HF-30 Varun](https://github.com/baanish/NO-HF-30-Varun) | 0.1.2 | Small twin-engine strike fighter that also flies from carriers. | MIT |
 | CI-39 Baklan family by Napalmigel | 0.2.1 | Four light jets: CI-39 Baklan, CI-41 Pelikan, CI-42 Rybak and CI-43 Potapka. | Free to share unchanged, with credit |
 | [Mission Wingmen](https://github.com/tanged123/maximum-yield/tree/main/src/mission-wingmen) | 1.0.0 | Keeps the wingmen in the modpack's missions with you and in the fight. | Ours |
+| Dawn Visual Pack | 0.2.0 early access | Clouds, sky, rain, lightning and vapour, in place of the weather of Client Effects & Weather. Only its picture part, without the DLSS and frame generation files. | Built on Boscali Summer (MIT); none given for its own part |

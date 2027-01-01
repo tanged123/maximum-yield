@@ -13,7 +13,7 @@ namespace VanillaMarkers;
 /// Gives modded units the game's own markers on the HUD and the map. The rules are in <see cref="MarkerRules"/>. The
 /// other mods' files stay as their authors made them. Also repairs their weapon screens, see <see cref="WeaponScreen"/>.
 /// </summary>
-[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.7.4")]
+[BepInPlugin("tanged123.vanillamarkers", "Vanilla Markers", "1.7.5")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static ManualLogSource log;
@@ -66,7 +66,9 @@ public sealed class Plugin : BaseUnityPlugin
         Guard(ReportAlike);
         Guard(() =>
         {
-            int cleaned = DarkGround.Clean(Markers.OnHud.Concat(new[] { GameAssets.i.aircraftSprite, GameAssets.i.closestAircraftSprite }), Markers.Warn);
+            GameAssets game = GameAssets.i; // still missing when the game has just started
+            if (game == null) return;
+            int cleaned = DarkGround.Clean(Markers.OnHud.Concat(new[] { game.aircraftSprite, game.closestAircraftSprite }), Markers.Warn);
             if (cleaned > 0) log?.LogInfo($"HUD markers whose ground is now truly black: {cleaned}");
         });
     }

@@ -25,6 +25,7 @@ good = [
     { line = "Models of B-52J: (\\d+) of \\1 new models" },
     { line = "Models of 1509 Ship Pack: (\\d+) of \\1 new models" },
     { line = "Models of MC-260 ground vehicles: (\\d+) of \\1 new models" },
+    { line = "Models of Super Ibis: (\\d+) of \\1 new models", since = "1.5.7" },
     { line = "Models of Superplanes: (\\d+) of \\1 new models" },
     { line = "Models of Eroge ships' missiles: (\\d+) of \\1 new models" },
     { line = "Models The Adler carries the Morgan's MPBM" },

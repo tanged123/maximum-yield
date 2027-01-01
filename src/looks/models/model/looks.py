@@ -53,6 +53,8 @@ def model(name, old_points, old_size, corners, submeshes, sheet=-1):
 
 
 def write(path, name, pictures, sheets, models):
-    """sheets: for each the numbers of its colour, mask and relief among the pictures."""
-    data = [b"LOOK1", text(name), bytes([len(pictures)]), *pictures, bytes([len(sheets)]), *map(bytes, sheets), struct.pack("<H", len(models)), *models]
+    """sheets: for each the numbers of its colour, mask and relief among the pictures, and for paint that takes the aircraft's colour a fourth."""
+    tinted = {len(sheet) for sheet in sheets} == {4}
+    assert tinted or all(len(sheet) == 3 for sheet in sheets), "either all sheets have a fourth picture or none"
+    data = [b"LOOK2" if tinted else b"LOOK1", text(name), bytes([len(pictures)]), *pictures, bytes([len(sheets)]), *map(bytes, sheets), struct.pack("<H", len(models)), *models]
     with open(path, "wb") as file, gzip.GzipFile("", "wb", 6, file, 0) as packed: packed.write(b"".join(data))

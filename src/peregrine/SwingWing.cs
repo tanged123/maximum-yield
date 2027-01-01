@@ -171,7 +171,12 @@ public sealed class SwingWing : MonoBehaviour
             piece.forceRenderingOff = !broken;
         }
         foreach (Renderer piece in inside)
-            if (piece != null) piece.forceRenderingOff = shown > 0f;
+        {
+            if (piece == null) continue;
+            // Both, because the Huntsman's plugin sets forceRenderingOff on some of these too, whenever its bays open or close.
+            piece.enabled = shown <= 0f;
+            piece.forceRenderingOff = shown > 0f;
+        }
         foreach (SkinnedMeshRenderer piece in skin)
             if (piece != null) piece.enabled = !broken;
         foreach (SkinnedMeshRenderer[] pieces in new[] { lining, afar })

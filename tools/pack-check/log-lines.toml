@@ -123,6 +123,18 @@ good = [{ line = "FR-88 Peregrine built in \\d+ ms" }]
 bad = ["The FR-88 keeps the Huntsman's map picture or damage display"]
 
 [[plugin]]
+name = "Star Front Carriers"
+bad = ["stores its carriers differently", "Star Front alone decides which superplanes"]
+
+[[plugin]]
+name = "Nuke Ops Huntsmen"
+bad = ["patch step failed", "Exhaust mix unavailable"]
+
+[[plugin]]
+name = "Thunderbolt Systems"
+bad = ["could not be set up, the rest goes on", "plugin and .nobp are of different versions"]
+
+[[plugin]]
 name = "XF-72 Nightjar"
 good = [{ line = "XF-72 Nightjar built in \\d+ ms" }]
 

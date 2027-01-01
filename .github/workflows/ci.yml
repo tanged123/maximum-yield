@@ -51,6 +51,8 @@ jobs:
         run: dotnet run --project src/far-horizon/check/bands
       - name: Run traffic on simulated airfields
         run: dotnet run --project src/ground-traffic/check/sim
+      - name: Fly simulated wingmen round their player
+        run: dotnet run --project src/mission-wingmen/check/rules
       - name: Check the rules for unit markers
         run: dotnet run --project src/vanilla-markers/check/rules
       - name: Check the model reader and sums of the F-15s

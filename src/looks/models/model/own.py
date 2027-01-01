@@ -21,14 +21,17 @@ def shade(model):
     return np.maximum(np.array(bake.ao(apart, w=model.W)), .22)
 
 
-def make(name, model, painter, old, width, height, margin=.02, shadow=0, tint=1):
+def make(name, model, painter, old, width, height, margin=.02, shadow=0, tint=1, tinted=None):
     """old: for each part of the model the bundle.Part it stands for, in the same axes.
     shadow: how much of the baked shade goes into the colour as well, for materials that have no place for it.
     tint: how much the mod's material darkens its picture, which is made lighter by as much.
 
-    Returns the three pictures, and for each part (part, corners, submeshes)."""
+    tinted: a second painter, for the game's paint that takes the colour of the aircraft: the same picture, but white where it does.
+
+    Returns the three or four pictures, and for each part (part, corners, submeshes)."""
     model.pack(width, height)
-    colour, normal, gloss = forge.sheet(model, painter, seed=sum(map(ord, name)) % 97)
+    seed = sum(map(ord, name)) % 97
+    colour, normal, gloss = forge.sheet(model, painter, seed=seed)
     entries = []
     for part, was in old.items():
         mesh = model.mesh(part)
@@ -39,10 +42,12 @@ def make(name, model, painter, old, width, height, margin=.02, shadow=0, tint=1)
         entries.append((was, corners, mesh["t"]))
     up = lambda a: a[::-1]      # the painter's sheets start at the top
     dark = shade(model)
-    colour = (colour * (1 - shadow * (1 - dark))[..., None] / tint).clip(0, 1)
+    shaded = lambda rgb: (rgb * (1 - shadow * (1 - dark))[..., None] / tint).clip(0, 1)
+    colour = shaded(colour)
     pictures = [looks.colour(up(colour)),
                 looks.mask(up(np.dstack([gloss[..., 0], dark, 0 * gloss[..., 0], gloss[..., 1]]))),
                 looks.relief(up(normal / 2 + .5))]
+    if tinted: pictures.append(looks.colour(up(shaded(forge.sheet(model, tinted, seed=seed)[0]))))
     print(f"{name}: {round(model.ppm)} pixels a metre,", ", ".join(f"{was.name} {len(t[0])} triangles" for was, _, t in entries), flush=True)
     return pictures, entries
 
@@ -56,7 +61,7 @@ class Book:
     def add(self, pictures, entries):
         first = len(self.pictures)
         self.pictures += pictures
-        self.sheets.append((first, first + 1, first + 2))
+        self.sheets.append(tuple(range(first, first + len(pictures))))
         self.models += [looks.model(was.name, len(was.points), was.size, corners, submeshes, len(self.sheets) - 1) for was, corners, submeshes in entries]
 
     def write(self, path, name): looks.write(path, name, self.pictures, self.sheets, self.models)

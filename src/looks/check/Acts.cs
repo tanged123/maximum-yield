@@ -736,18 +736,19 @@ internal static class Acts
     private static void models()
     {
         var all = new List<Node>();
-        foreach (string file in new[] { "gunmageddon", "sl300", "mig29", "mig29smt", "b52j", "ships1509", "aryx", "multimissile", "naval", "macmillan" })
+        foreach (string file in new[] { "gunmageddon", "sl300", "mig29", "mig29smt", "b52j", "ships1509", "aryx", "ibis", "multimissile", "naval", "macmillan" })
         {
             Looks.Models.LooksFile looks = Looks.Models.LooksFile.Read(Read("models/" + file + ".looks"));
             int n = 0;
             if (looks.Models.Any(m => m.Hidden)) all.Add(Together(file, looks));
             foreach (var model in looks.Models)
-                foreach (string kind in new[] { "ship", "aircraft", "plain", "grey", "unpainted", "no shader", "other size" })
+                foreach (string kind in new[] { "ship", "aircraft", "attachment", "plain", "grey", "unpainted", "no shader", "other size" })
                 {
                     // Every model in every kind of paint would be a lot.
-                    if (kind != "plain" && n++ % 5 != 0) continue;
+                    if (kind != "plain" && !(kind == "attachment" && file == "ibis") && n++ % 5 != 0) continue;
                     Material paint = kind == "ship" ? Stage.Paint("ship paint", "ShipHull", "_BaseColorDamage", "_BaseColor", "_Normal", "_MetallicRoughness", "_PaintMask")
-                        : kind == "aircraft" ? Stage.Paint("aircraft paint", Skin, "_Basecolor", "_Livery", "_Normal", "_Metallic") : kind == "no shader" ? Stage.Paint("lost paint", "Hidden/InternalErrorShader") : Stage.Paint("paint", Lit, "_BaseMap");
+                        : kind == "aircraft" ? Stage.Paint("aircraft paint", Skin, "_Basecolor", "_Livery", "_Normal", "_Metallic")
+                        : kind == "attachment" ? Stage.Paint("gun paint", "Shader Graphs/ColorableAttachment", "_BaseColor", "_Paint", "_Normal", "_Metallic", "_AO") : kind == "no shader" ? Stage.Paint("lost paint", "Hidden/InternalErrorShader") : Stage.Paint("paint", Lit, "_BaseMap");
                     if (kind == "grey") { paint.SetTexture("_BaseMap", null); paint.SetColor("_BaseColor", new Color(.5f, .5f, .5f)); }
                     Node node = Stage.Node(file + " " + kind);
                     Mesh mesh = Stage.Shape(model.Name, model.OldPoints, 1, new Bounds(Vector3.zero, kind == "other size" ? model.OldSize * 1.2f : model.OldSize));

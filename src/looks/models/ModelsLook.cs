@@ -29,6 +29,7 @@ internal sealed class ModelsLook : Look
         ("b52j", Wanted(Switch.Weapons, "B-52J weapons", "New bombs and missiles for the B-52J.")),
         ("ships1509", Wanted(Switch.Vehicles, "Destrier turrets", "New gun turrets for the Destrier battleship and the coastal batteries with the same guns.")),
         ("aryx", Wanted(Switch.Vehicles, "MC-260 ground vehicles", "Round wheels, barrels and posts for the Serval and the other ground vehicles that come with the MC-260 Chimera.")),
+        ("ibis", Wanted(Switch.Weapons, "Super Ibis guns", "A new nose turret and side gun for the AH-90 Super Ibis.")),
         ("multimissile", Wanted(Switch.Weapons, "Multi-Missile weapons", "A round R-27ER, and light models of the Brimstone, the CUDA and the BRU-57 rack for Multi-Missile.")),
     };
 

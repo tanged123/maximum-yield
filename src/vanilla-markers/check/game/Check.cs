@@ -112,6 +112,17 @@ internal static class Check
 
         CheckSymbols(truck, own, plane, samEnemy);
         CheckWeaponScreen();
+        CheckDarkGround();
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void CheckDarkGround()
+    {
+        That(Markers.OnHud.Any() && Markers.OnHud.All(sprite => names[sprite].StartsWith("hudIcon_")), "only the game's HUD markers get a black ground");
+        // The ground, its brightest spots, and a line of a marker with its soft edge.
+        var pixels = new[] { new Color32(0, 0, 0, 255), new Color32(1, 1, 1, 255), new Color32(8, 4, 8, 255), new Color32(24, 28, 24, 255), new Color32(255, 255, 255, 255) };
+        That(DarkGround.Blacken(pixels) == 2 && pixels.Take(3).All(p => p.r + p.g + p.b == 0) && pixels[3].g == 28 && pixels[4].r == 255, "the ground turns black and the lines stay");
+        That(DarkGround.Blacken(pixels) == 0, "and is black after that");
     }
 
     /// <summary>The same units with the map symbols on. Pictures stand in for the ones that Unity would make.</summary>

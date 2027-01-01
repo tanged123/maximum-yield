@@ -78,6 +78,9 @@ static class Check
         // Its own types, filled in by hand: the controller needs the running game to set itself up.
         object air = FormatterServices.GetUninitializedObject(AccessTools.Field(controller, "world").FieldType);
         object shafts = FormatterServices.GetUninitializedObject(AccessTools.Field(controller, "shafts").FieldType);
+        object glow = FormatterServices.GetUninitializedObject(AccessTools.Field(controller, "glow").FieldType);
+        AccessTools.Field(glow.GetType(), "Haze").SetValue(glow, 1f);
+        AccessTools.Field(controller, "glow").SetValue(rain, glow);
         var streaks = new[] { Vector4.one, Vector4.one, Vector4.one };
         AccessTools.Field(air.GetType(), "Streaks").SetValue(air, streaks);
         AccessTools.Field(air.GetType(), "Any").SetValue(air, true);
@@ -89,6 +92,7 @@ static class Check
         That((bool)AccessTools.Field(air.GetType(), "Any").GetValue(air), "but still the water that runs off");
         After("UpdateWetWorld", rain);
         That(!(bool)AccessTools.Field(shafts.GetType(), "Any").GetValue(shafts), "no curtains of rain under clouds that aren't there");
+        That((float)AccessTools.Field(glow.GetType(), "Haze").GetValue(glow) == RainOnly.GlowLeft, "lights in the rain have smaller halos");
         That(Harmony.GetPatchInfo(AccessTools.Method(controller, "SkinOf")).Postfixes.Count == 1, "parts that our models hide don't drip");
 
         Assembly core = AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == "DawnVisualPack.Core");

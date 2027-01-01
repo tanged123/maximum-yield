@@ -11,7 +11,7 @@ It does nothing unless both mods are installed. There is nothing to set, no key 
 
 | Mod | Keeps | Loses |
 | --- | --- | --- |
-| Better Weather 1.0.1 | water, mist and ice on the canopy; wet aircraft; water running off; glow of lamps in the rain | moving storms, clouds, fog, lightning, falling drops, curtains of rain, its sounds |
+| Better Weather 1.0.1 | water, mist and ice on the canopy; wet aircraft; water running off; glow of lamps in the rain, at a third of its strength | moving storms, clouds, fog, lightning, falling drops, curtains of rain, its sounds |
 | Dawn Visual Pack 0.2.0 | everything else | its own drops on the canopy |
 
 - Better Weather starts first, because its id comes earlier in the alphabet. Then this plugin removes the patches that Better Weather put

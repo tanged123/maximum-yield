@@ -21,6 +21,9 @@ internal sealed class RainOnly
     /// <summary>How hard it rains and how dense the cloud is, both from 0 to 1.</summary>
     internal static RainSource Rain = None;
 
+    /// <summary>How much of Better Weather's halo around lights in the rain is left. In full, an afterburner at night fills the view.</summary>
+    internal const float GlowLeft = .35f;
+
     private readonly BaseUnityPlugin mod;
     private readonly Harmony patches;
     private readonly FieldInfo sky;
@@ -29,6 +32,8 @@ internal sealed class RainOnly
 
     // Parts of Better Weather's controller. Their types are private to it.
     private static AccessTools.FieldRef<object, object> drops, shafts;
+    private static AccessTools.FieldRef<object, object> glow;
+    private static AccessTools.FieldRef<object, float> glowing;
     private static AccessTools.FieldRef<object, bool> plainStreaks, shaftsShown;
     private static AccessTools.FieldRef<object, Vector4[]> streaks;
 
@@ -50,6 +55,8 @@ internal sealed class RainOnly
             throw new MissingMethodException("Better Weather lists the parts of an aircraft in another way");
         drops = Part<object>(controller, "world");
         shafts = Part<object>(controller, "shafts");
+        glow = Part<object>(controller, "glow");
+        glowing = Part<float>(Field(controller, "glow").FieldType, "Haze");
         plainStreaks = Part<bool>(Field(controller, "world").FieldType, "Flat");
         streaks = Part<Vector4[]>(Field(controller, "world").FieldType, "Streaks");
         shaftsShown = Part<bool>(Field(controller, "shafts").FieldType, "Any");
@@ -73,7 +80,7 @@ internal sealed class RainOnly
         foreach (MethodInfo job in skipped) harmony.Patch(job, skip);
         harmony.Patch(weather, new HarmonyMethod(typeof(RainOnly), nameof(Answer)));
         harmony.Patch(falling, postfix: new HarmonyMethod(typeof(RainOnly), nameof(NoDropsInTheAir)));
-        harmony.Patch(wetWorld, postfix: new HarmonyMethod(typeof(RainOnly), nameof(NoShafts)));
+        harmony.Patch(wetWorld, postfix: new HarmonyMethod(typeof(RainOnly), nameof(NoShaftsLessGlow)));
         harmony.Patch(hull, postfix: new HarmonyMethod(typeof(RainOnly), nameof(OnlyWhatIsSeen)));
     }
 
@@ -100,8 +107,15 @@ internal sealed class RainOnly
         Array.Clear(streaks(falling), 0, streaks(falling).Length);
     }
 
-    /// <summary>Curtains of rain below the clouds follow the game's own clouds, which Dawn replaces.</summary>
-    private static void NoShafts(object __instance) => shaftsShown(shafts(__instance)) = false;
+    /// <summary>
+    /// Curtains of rain below the clouds follow the game's own clouds, which Dawn replaces. The halos are worked out anew every time,
+    /// so they can be made smaller here.
+    /// </summary>
+    private static void NoShaftsLessGlow(object __instance)
+    {
+        shaftsShown(shafts(__instance)) = false;
+        glowing(glow(__instance)) *= GlowLeft;
+    }
 
     /// <summary>
     /// Better Weather traces the outline of an aircraft to find the edges that drip. Our own new models hide the old ones with

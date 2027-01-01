@@ -23,7 +23,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `drone-orders` | Fits the drones of C-75 Mothership into the pack: a free key for the orders, a short list, fewer messages ([details](drone-orders/README.md)) |
 | `ship-damage` | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns ([details](ship-damage/README.md)) |
 | `submarine-fixes` | Teaches submarine crews and the aircraft and ships that hunt them, and gives a mission's submarines a crew ([details](submarine-fixes/README.md)) |
-| `far-horizon` | Draws forests three times as far, draws the sea on to the horizon so that no straight edge shows from high up, and softens contrails ([details](far-horizon/README.md)) |
+| `far-horizon` | Draws forests three times as far, draws the sea on to the horizon so that no straight edge shows from high up, softens contrails, and makes nights glow less and hide less ([details](far-horizon/README.md)) |
 | `new-maps` | Adds three maps from Boscali Summer: Marisol Islands, Hvitsund and Kaizen ([details](new-maps/README.md)) |
 | `tsunami` | A cheap tsunami after a nuclear blast at sea: one drawn wave and a moving damage front ([details](tsunami/README.md)) |
 | `undertow-compat` | Joins Undertow and the Submarine Pack: one sonar picture, shared weapons, and nobody sails a submarine ([details](undertow-compat/README.md)) |
@@ -32,7 +32,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `ground-traffic` | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam ([details](ground-traffic/README.md)) |
 | `livery-pack` | More liveries: installs the ones made or picked for the pack, and can subscribe to 83 from the Workshop ([details](livery-pack/README.md)) |
 | `takeoff-music` | Chooses the takeoff music per aircraft ([details](takeoff-music/README.md)) |
-| `vanilla-markers` | Gives modded units the game's own markers on the HUD and the map ([details](vanilla-markers/README.md)) |
+| `vanilla-markers` | Gives modded units the game's own markers on the HUD and the map, without a faint square around them at night ([details](vanilla-markers/README.md)) |
 | `vanilla-weapons` | Takes away the messages and launch rules that some mods add to ordinary missiles ([details](vanilla-weapons/README.md)) |
 | `stonehenge-duel` | Makes Gunmageddon's Stonehenge slow, announced and blind to low flyers in missions that ask for it ([details](stonehenge-duel/README.md)) |
 | `radio-director` | Speaks the stories of missions on the radio, with characters who react to the battle; the recordings are not included ([details](radio-director/README.md)) |

@@ -25,6 +25,7 @@ internal static class Check
         Run(folders[0]);
         Trails(folders[0]);
         Trees();
+        Night();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -167,6 +168,37 @@ internal static class Check
         That(Contrails.Opacity.Length <= 8 && Contrails.Opacity.Last().opacity == 0f && Contrails.Opacity.Zip(Contrails.Opacity.Skip(1), (a, b) => a.time < b.time).All(x => x),
             "the opacity has no more steps than Unity takes, in order, and ends at nothing");
         Fits("FarHorizon", "Contrails", 5, "the contrails");
+    }
+
+    // After Run, which loads Dawn.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Night()
+    {
+        var harmony = new Harmony("check.nights");
+        Nights.InstallGlow(harmony, () => .4f);
+        Nights.InstallHaze(harmony, () => true);
+        Nights.InstallDawn(harmony, () => true);
+        That(harmony.GetPatchedMethods().Count() == 4, "the nights are hooked in four places, one of them in Dawn");
+        That(Nights.Darkness(.3f) == 0f && Nights.Darkness(0f) == 0f && Nights.Darkness(-.12f) == 1f && Nights.Darkness(-.06f) == .5f, "it is day until the sun is down, and night soon after");
+        That(Nights.Bloom(1f) == 3f && Nights.Bloom(0f) == .5f && Math.Abs(Nights.Threshold(1f) - .3f) < 1e-6f, "a night glow of 1 is the game's own, 0 is the day's");
+        // What URP's bloom takes from a colour of this brightness, with its soft edge of half the threshold.
+        Func<float, float, double> glows = (light, share) =>
+        {
+            double from = Math.Pow(Nights.Threshold(share), 2.2), edge = from / 2, soft = Math.Min(Math.Max(light - from + edge, 0), 2 * edge);
+            return Math.Max(light - from, soft * soft / (4 * edge)) * Nights.Bloom(share);
+        };
+        That(glows(1f, .4f) < .05 * glows(1f, 1f), $"a marker or text on the HUD glows {glows(1f, .4f) / glows(1f, 1f):P1} as strongly as in the game");
+        That(glows(10f, .4f) > .3 * glows(10f, 1f), $"a flame ten times as bright still glows {glows(10f, .4f) / glows(10f, 1f):P0} as strongly");
+        That(Nights.Thinned(.7f, Nights.HazeLeft, 0f) == .7f && Nights.Undarken(.45f, 0f) == 1f && Nights.Undarken(0f, 1f) == 1f, "by day nothing changes, nor does the colour without a storm");
+        That(Math.Abs(.55f * Nights.Undarken(.45f, 1f) - 1f) < 1e-5f, "at night a storm doesn't darken the haze");
+
+        // A flame 6 km away in the heaviest storm: the game's cloud haze, then Dawn's rain haze over the game's thin one.
+        Type sky = AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == "DawnVisualPack.Core").GetType("BoscaliSummer.Features.Weather.Domain.RainSkyMath", true);
+        Func<string, float, float> dawn = (name, x) => (float)AccessTools.Method(sky, name).Invoke(null, new object[] { x });
+        Func<float, double> haze = x => Math.Max(5e-5 * dawn("FogMultiplier", x) * dawn("ShadeFog", x), (float)AccessTools.Method(sky, "HazeFloor").Invoke(null, new object[] { x, x }));
+        double before = Math.Exp(-6000 * (.0005 + haze(1f))), after = Math.Exp(-6000 * (Nights.Thinned(.0005f, Nights.HazeLeft, 1f) + haze(Nights.Thinned(1f, Nights.StormLeft, 1f))));
+        That(before < .01 && after > .08, $"of a flame 6 km away in a storm at night {after:P0} shows instead of {before:P1}");
+        Fits("FarHorizon", "Nights", 8, "the nights");
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

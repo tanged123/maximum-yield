@@ -10,9 +10,10 @@ namespace FarHorizon;
 /// <summary>
 /// What the player sees in the distance. The game draws nothing beyond 80 km, and from high up only its haze hides where the sea is cut
 /// off. This draws the sea on to 180 km and keeps the haze, which Client Effects &amp; Weather and Dawn thin above 12 km. It also draws
-/// forests three times as far as the game does, and softens the condensation trails of Client Effects &amp; Weather.
+/// forests three times as far as the game does, softens the condensation trails of Client Effects &amp; Weather, and makes nights
+/// glow less and hide less.
 /// </summary>
-[BepInPlugin("tanged123.farhorizon", "Far Horizon", "1.3.0")]
+[BepInPlugin("tanged123.farhorizon", "Far Horizon", "1.4.0")]
 [BepInDependency("aaron.boscali.weather-unified")]
 [BepInDependency(Dawn, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
@@ -32,6 +33,11 @@ public sealed class Plugin : BaseUnityPlugin
             "Draws trees three times as far as the game does, the distant ones as small pictures. Applies at once.");
         ConfigEntry<bool> contrails = Config.Bind("Contrails", "Soft contrails", true,
             "Condensation trails spread and fade with age instead of staying hard white lines. Applies to new trails.");
+        ConfigEntry<float> glow = Config.Bind("Nights", "Night glow", .4f, new ConfigDescription(
+            "How strongly lights, flames and screens glow at night. 1 is the game's own, which is six times the day's. 0 is as by day. Applies at once.",
+            new AcceptableValueRange<float>(0f, 1f)));
+        ConfigEntry<bool> nights = Config.Bind("Nights", "Clearer storm nights", true,
+            "Thinner and less black haze in storms at night, so that fires and flames show from farther away. Days stay as they are. Applies at once.");
         var harmony = new Harmony("tanged123.farhorizon");
         Install("The edge of the sea stays visible from very high up. ", () => Haze.Install(harmony, Haze.ClientEffects, () => haze.Value));
         if (Chainloader.PluginInfos.ContainsKey(Dawn))
@@ -43,6 +49,14 @@ public sealed class Plugin : BaseUnityPlugin
             Logger.LogInfo("Sea: drawn to 180 km");
         });
         Install("Trees end where the game ends them. ", () => Forests.Patches.Install(harmony, () => forests.Value));
+        Install("Lights glow at night as the game has them. ", () => Nights.InstallGlow(harmony, () => glow.Value));
+        Install("Storm nights keep the game's haze. ", () =>
+        {
+            Nights.InstallHaze(harmony, () => nights.Value);
+            Logger.LogInfo("Nights: less glow, thinner storm haze");
+        });
+        if (Chainloader.PluginInfos.ContainsKey(Dawn))
+            Install("Storm nights keep Dawn's haze. ", () => Nights.InstallDawn(harmony, () => nights.Value));
         Install("Contrails keep their hard edges. ", () => Contrails.Install(harmony, () => contrails.Value));
     }
 

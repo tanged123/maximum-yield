@@ -10,7 +10,7 @@ namespace CanopyWater;
 /// Puts Better Weather's water on canopies and aircraft on top of the weather of Dawn Visual Pack. Alone, either mod works as its
 /// author made it; together they would both drive the sky, so Better Weather keeps nothing but that water.
 /// </summary>
-[BepInPlugin("tanged123.canopywater", "Canopy Water", "1.1.0")]
+[BepInPlugin("tanged123.canopywater", "Canopy Water", "1.1.1")]
 [BepInDependency(BetterWeatherId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(DawnId, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin

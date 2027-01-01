@@ -26,6 +26,10 @@ namespace AirfieldLimits
         /// <summary>Modded ones, with the hangars their mods put them in.</summary>
         internal static readonly Plane[] Modded =
         {
+            new Plane("CI-39", "CI-39 Baklan", 9.5f, 620f, 12.1f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
+            new Plane("CI-41", "CI-41 Pelikan", 8.9f, 600f, 12.3f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
+            new Plane("CI-42", "CI-42 Rybak", 8.9f, 560f, 12.9f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
+            new Plane("CI-43", "CI-43 Potapka", 9.0f, 600f, 12.3f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
             new Plane("Aryx_PropAttacker1", "OA-27 Cavalier", 11.5f, 300f, 11.6f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
             new Plane("Aryx_LightFighter1", "F-99 Shrike", 8.4f, 500f, 13.5f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.BunkerSmall | Hangars.BunkerMedium),
             new Plane("qs46", "QS-46 Vandal", 15.1f, 400f, 14.2f, Hangars.Revetment),
@@ -91,6 +95,10 @@ namespace AirfieldLimits
         internal static readonly (string Key, float Takeoff, bool Vertical, bool Hook, bool FromShips)[] Offered =
         {
             ("COIN", 100f, false, false, true),
+            ("CI-39", 620f, false, false, false),
+            ("CI-41", 600f, false, false, false),
+            ("CI-42", 560f, false, false, false),
+            ("CI-43", 600f, false, false, false),
             ("Aryx_PropAttacker1", 300f, false, false, true),
             ("P_MiniDrone1", 40f, false, true, true),
             ("Aryx_LightFighter1", 500f, false, true, true),

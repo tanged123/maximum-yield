@@ -35,6 +35,7 @@ namespace ModpackBalance
         /// <summary>Prices in millions.</summary>
         internal static readonly Change[] AircraftPrice =
         {
+            new Change("CI-43", "CI-43 Potapka", 32f, 25f),
             new Change("ms17poacher", "MS-17 Poacher", 24f, 14.5f),
             new Change("Aryx_LightHelicopter1", "RAH-72 Knockout", 30f, 16f),
             new Change("ka50_blackshark", "Ka-50 Black Shark", 34f, 26f),
@@ -92,6 +93,8 @@ namespace ModpackBalance
         /// <summary>The rank a player needs.</summary>
         internal static readonly Change[] AircraftRank =
         {
+            new Change("CI-39", "CI-39 Baklan", 1f, 0f),
+            new Change("CI-43", "CI-43 Potapka", 2f, 1f),
             new Change("P_MiniDrone1", "FQ-102 Hydra", 1f, 0f),
             new Change("Aryx_LightHelicopter1", "RAH-72 Knockout", 1f, 0f),
             new Change("SolFaith_TankHelo1", "AH-90 Super Ibis", 2f, 3f),
@@ -235,6 +238,10 @@ namespace ModpackBalance
         {
             new AircraftRule("COIN", "CI-22 Cricket", Tier.Fodder, "US, NATO"),
             new AircraftRule("trainer", "T/A-30 Compass", Tier.Fodder, "NATO"),
+            new AircraftRule("CI-39", "CI-39 Baklan", Tier.Fodder, "Russia"),
+            new AircraftRule("CI-41", "CI-41 Pelikan", Tier.Workhorse, "Russia"),
+            new AircraftRule("CI-42", "CI-42 Rybak", Tier.Workhorse, "Russia"),
+            new AircraftRule("CI-43", "CI-43 Potapka", Tier.Workhorse, "Russia"),
             new AircraftRule("VTOLTrainer1", "VT-7 Vagrant", Tier.Fodder, "NATO"),
             new AircraftRule("Aryx_PropAttacker1", "OA-27 Cavalier", Tier.Fodder, "US, NATO"),
             new AircraftRule("UCAV1", "Q-4D Hammerhead", Tier.Fodder, "US, NATO"),
@@ -380,6 +387,10 @@ namespace ModpackBalance
         {
             ["COIN"] = "Primeva",
             ["trainer"] = "Primeva",
+            ["CI-39"] = "Europe",
+            ["CI-41"] = "Europe",
+            ["CI-42"] = "Europe",
+            ["CI-43"] = "Europe",
             ["VTOLTrainer1"] = "Boscali",
             ["Aryx_PropAttacker1"] = "Primeva",
             ["UCAV1"] = "Boscali",
@@ -498,6 +509,10 @@ namespace ModpackBalance
         {
             ["COIN"] = "Attack and trainers",
             ["trainer"] = "Attack and trainers",
+            ["CI-39"] = "Attack and trainers",
+            ["CI-41"] = "Attack and trainers",
+            ["CI-42"] = "Attack and trainers",
+            ["CI-43"] = "Attack and trainers",
             ["VTOLTrainer1"] = "Attack and trainers",
             ["Aryx_PropAttacker1"] = "Attack and trainers",
             ["UCAV1"] = "Drones",
@@ -697,6 +712,10 @@ namespace ModpackBalance
         {
             ["COIN"] = "Close support; Bombing; Air to air",
             ["trainer"] = "Multirole; Air to air; Strike; Anti-ship",
+            ["CI-39"] = "Close support: @Rocket | @Antitank; Bombing; Air to air: @Short",
+            ["CI-41"] = "Close support; Strike; Bombing; Air to air: @Short",
+            ["CI-42"] = "Multirole; Air to air; Strike",
+            ["CI-43"] = "Stealth: @Short; Strike; Air to air: @Short",
             ["VTOLTrainer1"] = "Close support; Strike; Air to air",
             ["Aryx_PropAttacker1"] = "Close support: @Rocket | @Antitank; Bombing; Air to air",
             ["UCAV1"] = "Stealth; Close support",

@@ -12,11 +12,12 @@ namespace DroneOrders;
 /// orders: a key that nothing else uses, a short list in the pack's own HUD, and only the messages a pilot needs. The mod's
 /// own file stays as its author made it.
 /// </summary>
-[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.2.3")]
+[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.2.4")]
 [BepInDependency(Mothership.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 // Loaded first, because parts of them are changed here.
 [BepInDependency("fs20vortexfamily", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("NOAcesHigh", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("tanged123.modpackbalance", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("tanged123.groundtraffic", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -36,6 +37,7 @@ public sealed class Plugin : BaseUnityPlugin
         Try("the parts of the mod that other carriers need", Fleet.Find);
         Try("names and prices for other mods' drones", () => Drones.Install(harmony));
         Try("orders for the drones of every aircraft", () => Launches.Install(harmony));
+        Try("the paint of the leader's side", () => Paint.Install(harmony));
         Try("orders without bays to come back to", () => Homeless.Install(harmony));
         Try("larger carriers that take drones back", () => Carriers.Install(harmony));
         Try("drones that take off with a fighter", () => Wingmen.Install(harmony));

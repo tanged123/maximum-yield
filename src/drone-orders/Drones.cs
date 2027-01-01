@@ -73,7 +73,9 @@ internal static class Drones
     /// <summary>The ready-made loadout of this name, or else the best one for the job: other plugins may name them differently.</summary>
     private static Loadout Ready(AircraftDefinition drone, string name, bool air)
     {
-        StandardLoadout[] all = (drone.aircraftParameters.StandardLoadouts ?? new StandardLoadout[0]).Where(ready => ready?.loadout?.mounts != null).ToArray();
+        // Some mods' aircraft, such as the FQ-20A, have none of their own.
+        StandardLoadout[] all = (packs?.Invoke(drone) ?? new StandardLoadout[0]).Where(ready => !ready.disabled)
+            .Concat(drone.aircraftParameters.StandardLoadouts ?? new StandardLoadout[0]).Where(ready => ready?.loadout?.mounts != null).ToArray();
         StandardLoadout named = all.FirstOrDefault(ready => ready.Name == name);
         return (named ?? all.OrderByDescending(ready => ready.loadout.mounts.Sum(mount => Worth(mount.WeaponMount, air))).FirstOrDefault())?.loadout;
     }
@@ -82,12 +84,18 @@ internal static class Drones
         mount == null || mount.info == null || mount.info.gun ? 0f : mount.ammo * (air ? mount.info.effectiveness.antiAir : mount.info.effectiveness.antiSurface);
 
     private static MethodInfo price;
+
+    /// <summary>Modpack Balance's ready-made loadouts. Null without that plugin.</summary>
+    private static Func<AircraftDefinition, StandardLoadout[]> packs;
     private static FieldInfo carried;
 
     internal static void Install(Harmony harmony)
     {
         price = Mothership.Method("Hammerheads", "Price");
         carried = AccessTools.DeclaredField(typeof(MountedUnit), "loadout") ?? throw new MissingFieldException("MountedUnit", "loadout");
+        MethodInfo made = AccessTools.TypeByName("ModpackBalance.ReadyLoadouts")?.GetMethod("For", new[] { typeof(AircraftDefinition) });
+        if (made != null && made.IsStatic && made.ReturnType == typeof(StandardLoadout[]))
+            packs = (Func<AircraftDefinition, StandardLoadout[]>)made.CreateDelegate(typeof(Func<AircraftDefinition, StandardLoadout[]>));
         After(harmony, "KeyOf", nameof(AfterKeyOf));
         After(harmony, "IndexOf", nameof(AfterIndexOf));
         After(harmony, "KeyAt", nameof(AfterKeyAt));

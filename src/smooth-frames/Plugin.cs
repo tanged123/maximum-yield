@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.34.0")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.0")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -104,6 +104,12 @@ namespace SmoothFrames
             {
                 try { ContactSearch.Install(harmony); }
                 catch (Exception e) { Log.LogWarning("Every vehicle and turret still goes through all enemies by itself. " + e); }
+            }
+            if (Config.Bind("Flight", "Shorter Flight Sums", true,
+                    "Leave the changes of plane mods out for planes that aren't theirs, and push a distant plane once instead of once for each of its parts. The result is the same, and is compared with the long way's.").Value)
+            {
+                try { FlightSums.Install(harmony); }
+                catch (Exception e) { Log.LogWarning("Every part of every plane still takes the long way through the flight sums. " + e); }
             }
             if (Config.Bind("Flight", "Shorter Rotor Sums", true,
                     "Work out the forces on helicopter rotors with plain numbers instead of moving the blades dozens of times a step. The result is the same, and is compared with the game's.").Value)

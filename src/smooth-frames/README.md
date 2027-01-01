@@ -123,6 +123,15 @@ like the CAH-621 Behemoth's, is listed in `Rotors.cs`: that aircraft keeps the g
 shorter sums. `check/rotor` compares them outside the
 game: `dotnet run -c Release --project src/smooth-frames/check/rotor`. Setting: `Shorter Rotor Sums`.
 
+**Flight sums.** In every physics step the game hands each part of each plane to its flight sums and takes a force back. About
+twenty changes by plane mods run for each of those parts too, although each only concerns the mod's own plane. Planes that
+none of these mods own now take a short way (`FlightSums.cs`): the game's own code without the changes, and in simplified
+flight, where all parts push the same body, one push per plane with the sum of the forces (`ForceSum.cs`). A plane belongs
+to such a mod if its key is in the list there, or if it carries one of the mod's components. Each change was read before it
+went on the list. If a mod makes one that isn't there, all planes keep the long way and the log names it: read it, then add it.
+A plane's first 60 steps on the short way, and one in 64 after that, are worked out both ways; a plane for which they differ
+keeps the long way, and the log says so. `check/rotor` also compares the sums of forces. Setting: `Shorter Flight Sums`.
+
 **Measuring.** Set `Measure Next Flight` to true in `BepInEx/config/tanged123.smoothframes.cfg`, start the game and fly.
 About a minute after the menu appears, every method that mods and the game run each frame gets a timer: Unity messages
 such as `Update`, coroutines, drawing steps, and the mods' changes to the game's methods. That takes about a minute and a half, in which the menu runs at about half its frame rate. `BepInEx/frame-cost.log` then

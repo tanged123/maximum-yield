@@ -120,6 +120,9 @@ internal static class Wingmen
     /// <summary>Ground Traffic's answer whether an airbase has a runway for an aircraft and room in the line to it. Null without that plugin.</summary>
     private static Func<Airbase, AircraftDefinition, bool> hasRoom;
 
+    /// <summary>Equalizer's answer whether a side may have a unit, in missions where each side keeps to its own. Null without that mod.</summary>
+    private static Func<UnitDefinition, FactionHQ, bool> ofThisSide;
+
     /// <summary>A drone between its hangar and its fighter. Without a craft it is still behind the doors of a ship's hangar.</summary>
     internal sealed class Start
     {
@@ -186,6 +189,9 @@ internal static class Wingmen
         if (AccessTools.TypeByName("GroundTraffic.Plugin") is Type traffic && AccessTools.DeclaredMethod(traffic, "HasRoom") is System.Reflection.MethodInfo room)
             hasRoom = AccessTools.MethodDelegate<Func<Airbase, AircraftDefinition, bool>>(room);
         Plugin.Log?.LogInfo(hasRoom != null ? "Ground Traffic says when an airbase has room for a drone." : "Without Ground Traffic, drones start whenever a hangar is free.");
+        if (AccessTools.TypeByName("EqualizerMod.FactionArsenals") is Type arsenals && AccessTools.DeclaredMethod(arsenals, "Allows") is System.Reflection.MethodInfo allows)
+            ofThisSide = AccessTools.MethodDelegate<Func<UnitDefinition, FactionHQ, bool>>(allows);
+        Plugin.Log?.LogInfo(ofThisSide != null ? "Equalizer says which drones a side may have." : "Without Equalizer, both sides may have every drone.");
         // The pack hides the FQ-20A in the hangar, and then the Vortex mod refuses it everywhere, without a word.
         if (AccessTools.TypeByName(VariantRule) is Type rule)
             harmony.Patch(AccessTools.DeclaredMethod(rule, "Selectable") ?? throw new MissingMethodException(VariantRule, "Selectable"), postfix: new HarmonyMethod(typeof(Wingmen), nameof(AfterVariantRule)));
@@ -382,16 +388,22 @@ internal static class Wingmen
         return price > 0f ? price : Definition(Choices[choice].Drone) is AircraftDefinition drone ? drone.value : 0f;
     }
 
-    /// <summary>Whether its drone and its weapons are installed, and the mission allows it.</summary>
-    internal static bool Available(int choice, FactionHQ side) =>
-        Definition(Choices[choice].Drone) != null && (Drones.IsHeavy(Choices[choice].Kind) || Encyclopedia.WeaponLookup.ContainsKey(Choices[choice].Kind))
-        && (side == null || !side.restrictedAircraft.Contains(Choices[choice].Drone));
+    /// <summary>
+    /// Whether its drone and its weapons are installed, and whether this side may have it. A mission that keeps a drone off the
+    /// hangar list only decides what a player can fly, and most missions leave out everything but a few aircraft. So a player's
+    /// fighter still brings it, like the carriers do from their bays. The computer keeps to the mission's list.
+    /// </summary>
+    internal static bool Available(int choice, FactionHQ side, bool forPlayer = false) =>
+        Definition(Choices[choice].Drone) is AircraftDefinition drone && (Drones.IsHeavy(Choices[choice].Kind) || Encyclopedia.WeaponLookup.ContainsKey(Choices[choice].Kind))
+        && (side == null || MayHave(forPlayer, side.restrictedAircraft.Contains(drone.jsonKey), ofThisSide == null || ofThisSide(drone, side)));
+
+    internal static bool MayHave(bool forPlayer, bool offTheList, bool ofThisSide) => ofThisSide && (forPlayer || !offTheList);
 
     private static void AfterOffer(FactionHQ hq, List<WeaponMount> outAvailable)
     {
         if (!outAvailable.Any(mount => ChoiceOf(mount) >= 0)) return;
         SetPrices();
-        outAvailable.RemoveAll(mount => ChoiceOf(mount) is int choice && choice >= 0 && !Available(choice, hq));
+        outAvailable.RemoveAll(mount => ChoiceOf(mount) is int choice && choice >= 0 && !Available(choice, hq, forPlayer: true));
     }
 
     /// <summary>The computer doesn't pick a loadout at random with drones that nobody paid for.</summary>

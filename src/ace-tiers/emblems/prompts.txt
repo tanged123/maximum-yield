@@ -15,3 +15,4 @@ north-star|a snarling grey wolf running at full stride, side view facing left, l
 three-voices|three wolf heads howling upwards side by side, in front of one large red disc, facing right|cream, ice blue, grey, dark red|near-black
 winter-watch|a black wolf standing guard on a snow-covered rock, facing left, one bold green ribbon of northern light behind it|black, white, bright green|dark blue
 courier|a fierce grey wolf head with a red flying scarf and one steel feathered wing sweeping back, facing left|light grey, slate grey, red|dark slate grey
+rookery|one black rook bird landing on its big round nest of sticks, both wings raised high and spread, pale grey beak open, facing left|black, pale grey, brown|light green

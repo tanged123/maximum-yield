@@ -16,7 +16,7 @@ namespace ModpackBalance
     /// Hardly anything runs during flight, only <see cref="SpeedLimits"/>. The numbers are written when the game loads its unit list, each time a mod sorts
     /// that list, and when a scene loads, which catches units that a mod adds late.
     /// </summary>
-    [BepInPlugin(Guid, "Modpack Balance", "1.88.17")]
+    [BepInPlugin(Guid, "Modpack Balance", "1.88.19")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "tanged123.modpackbalance";

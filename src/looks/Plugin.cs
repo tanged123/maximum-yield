@@ -8,6 +8,7 @@ using HarmonyLib;
 using Looks.B52j;
 using Looks.Bombers;
 using Looks.ErogeWeapons;
+using Looks.Fq20an;
 using Looks.J36;
 using Looks.Jets;
 using Looks.Kr44;
@@ -22,7 +23,7 @@ using MaximumYield.Shared;
 namespace Looks;
 
 /// <summary>New shapes and paint for the pack's modded aircraft, weapons and vehicles. The mods' own files are not touched.</summary>
-[BepInPlugin(Guid, "Looks", "1.3.3")]
+[BepInPlugin(Guid, "Looks", "1.5.4")]
 [BepInDependency("com.nikkorap.blueprinter")]
 // Looks load after the mods they change, and after the earlier plugins that they replace, to notice them.
 [BepInDependency(StratofortressLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
@@ -34,6 +35,7 @@ namespace Looks;
 [BepInDependency(ErogeWeaponsLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(UndertowLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(FrogfootLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(DroneNoseLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Superplanes.WyvernId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Superplanes.NosferatuId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Superplanes.MorganId, BepInDependency.DependencyFlags.SoftDependency)]
@@ -65,6 +67,7 @@ public sealed class Plugin : BaseUnityPlugin
         JetLook.Lancer(), JetLook.Adler(), JetLook.Scarface(),
         new RevenantLook(),
         new YulongLook(),
+        new DroneNoseLook(),
         new PoeingLook(),
         new PrimroseLook(),
         new FrogfootLook(),

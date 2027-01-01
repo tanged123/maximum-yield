@@ -1,0 +1,363 @@
+{
+  "cast": {
+    "o": {"name": "Operations"},
+    "q": {"name": "Infantry", "voices": ["q1", "q2", "q3", "q4"]}
+  },
+  "lines": {
+    "squad.move-ab648c17": {"by": "q", "say": "Copy, moving.", "feel": "calm"},
+    "squad.move-61b7ba53": {"by": "q", "say": "Wilco. On foot, give us some time.", "feel": "calm"},
+    "squad.move-c5e9fad1": {"by": "q", "say": "Moving out. We'll call when we're there.", "feel": "calm"},
+    "squad.move-fac70537": {"by": "q", "say": "Got it. Everybody up, we're walking.", "feel": "calm"},
+    "squad.move-e8862aa1": {"by": "q", "say": "Copy the new position. Moving now.", "feel": "calm"},
+    "squad.move-4999676e": {"by": "q", "say": "Understood. Taking the squad over there.", "feel": "calm"},
+    "squad.move-ce8ed2b2": {"by": "q", "say": "On our way.", "feel": "calm"},
+    "squad.move-f6f0f1e7": {"by": "q", "say": "Copy. It's a bit of a walk.", "feel": "calm"},
+    "squad.move-bba41923": {"by": "q", "say": "Copy, packing up the tube.", "feel": "calm"},
+    "squad.move-adf231c9": {"by": "q", "say": "Moving the mortar. Can't fire until we're set up again.", "feel": "calm"},
+    "squad.move-59c6e478": {"by": "q", "say": "Wilco. Breaking down the mortar now.", "feel": "calm"},
+    "squad.move-76a0a4f3": {"by": "q", "say": "Copy, moving the launchers.", "feel": "calm"},
+    "squad.move-369dda72": {"by": "q", "say": "Wilco. No air cover from us until we're in position.", "feel": "calm"},
+    "squad.attack-e0477651": {"by": "q", "say": "Copy, going in.", "feel": "combat"},
+    "squad.attack-10f32ffc": {"by": "q", "say": "Target seen. Moving up.", "feel": "combat"},
+    "squad.attack-e668b142": {"by": "q", "say": "Wilco, engaging.", "feel": "combat"},
+    "squad.attack-c9f9f13d": {"by": "q", "say": "On it. Watch your fire on our side.", "feel": "combat"},
+    "squad.attack-c91332b3": {"by": "q", "say": "Copy the target. First team, with me.", "feel": "combat"},
+    "squad.attack-a682f9e0": {"by": "q", "say": "Understood, attacking now.", "feel": "combat"},
+    "squad.attack-2adc0e6d": {"by": "q", "say": "Copy, mortar's laid on. Firing.", "feel": "combat"},
+    "squad.attack-7b208bc6": {"by": "q", "say": "Fire mission, wilco. First round on the way.", "feel": "combat"},
+    "squad.attack-a0888377": {"by": "q", "say": "Target copied. Stand by for mortar fire.", "feel": "combat"},
+    "squad.attack-13679a78": {"by": "q", "say": "Copy the armour. We need to get closer.", "feel": "combat"},
+    "squad.attack-fd7ad7f0": {"by": "q", "say": "Wilco. Launcher team moving up.", "feel": "combat"},
+    "squad.attack-9adc9142": {"by": "q", "say": "Got it. Going for the side armour.", "feel": "combat"},
+    "squad.capture-1291bb3e": {"by": "q", "say": "Copy, we'll take the base.", "feel": "calm"},
+    "squad.capture-2026bab3": {"by": "q", "say": "Wilco. Moving in on the airfield.", "feel": "calm"},
+    "squad.capture-a062bd6d": {"by": "q", "say": "Understood. Going in on foot.", "feel": "calm"},
+    "squad.capture-7a3c07e1": {"by": "q", "say": "Copy. Is anyone clearing the hangars, or is that us?", "feel": "calm"},
+    "squad.capture-c3c20241": {"by": "q", "say": "Moving on the base. Keep the armour off us.", "feel": "calm"},
+    "squad.hold-8564eefa": {"by": "q", "say": "Copy, holding here.", "feel": "calm"},
+    "squad.hold-e9e59ff5": {"by": "q", "say": "Holding. Digging in.", "feel": "calm"},
+    "squad.hold-d40cd902": {"by": "q", "say": "Wilco, we stay put.", "feel": "calm"},
+    "squad.hold-46800a16": {"by": "q", "say": "Set. We have the approach covered.", "feel": "calm"},
+    "squad.hold-85cb7c75": {"by": "q", "say": "Copy. Finding some cover first.", "feel": "calm"},
+    "squad.retreat-d82db51b": {"by": "q", "say": "Copy, pulling back.", "feel": "combat"},
+    "squad.retreat-284243ae": {"by": "q", "say": "Falling back now.", "feel": "combat"},
+    "squad.retreat-05c01c71": {"by": "q", "say": "Wilco, we're coming out. Cover us if you can.", "feel": "combat"},
+    "squad.retreat-51570f1c": {"by": "q", "say": "Everybody back! Go, go!", "feel": "combat"},
+    "squad.done-beac297b": {"by": "q", "say": "In position.", "feel": "calm"},
+    "squad.done-9f8ccf39": {"by": "q", "say": "We're here. No contact so far.", "feel": "calm"},
+    "squad.done-afb09788": {"by": "q", "say": "Squad's in place.", "feel": "calm"},
+    "squad.done-c328ad64": {"by": "q", "say": "At the position. What's next?", "feel": "calm"},
+    "squad.done-e761b91d": {"by": "q", "say": "We made it. Everyone's here.", "feel": "calm"},
+    "squad.done-0382fb5d": {"by": "q", "say": "Mortar's set up. Ready to fire.", "feel": "calm"},
+    "squad.done-d446142d": {"by": "q", "say": "Tube's up. Send us a target.", "feel": "calm"},
+    "squad.done-8e03e0cf": {"by": "q", "say": "Launchers up. Watching the sky.", "feel": "calm"},
+    "squad.done-4b90e05b": {"by": "q", "say": "In position. Launchers are ready.", "feel": "calm"},
+    "squad.done-5e93d1e3": {"by": "q", "say": "In position. We can see the road from here.", "feel": "calm"},
+    "squad.done-62495249": {"by": "q", "say": "Set up and watching. Nobody's seen us yet.", "feel": "calm"},
+    "squad.ready-36b25768": {"by": "q", "say": "Fresh squad at the depot. Where do you want us?", "feel": "calm"},
+    "squad.ready-b5b2b0e0": {"by": "q", "say": "Infantry ready, standing by.", "feel": "calm"},
+    "squad.ready-8dc14226": {"by": "q", "say": "Squad's formed up. Waiting for orders.", "feel": "calm"},
+    "squad.ready-d0161b97": {"by": "q", "say": "All here, all loaded. Go ahead.", "feel": "calm"},
+    "squad.ready-2ea2030a": {"by": "q", "say": "Mortar team ready. Full load of rounds.", "feel": "calm"},
+    "squad.ready-7168c4c9": {"by": "q", "say": "Air defence team ready. Missiles are checked.", "feel": "calm"},
+    "squad.ready-d575a8b2": {"by": "q", "say": "Anti-tank team ready. Where's the armour?", "feel": "calm"},
+    "squad.ready-3edb4b78": {"by": "q", "say": "Recon team ready.", "feel": "calm"},
+    "squad.landed-0bc81ec1": {"by": "q", "say": "We're down. Everyone's accounted for.", "feel": "calm"},
+    "squad.landed-73ef85ca": {"by": "q", "say": "On the ground. Moving off the landing zone.", "feel": "calm"},
+    "squad.landed-0e4d7e01": {"by": "q", "say": "Boots down. Thanks for the lift.", "feel": "calm"},
+    "squad.landed-64d1c705": {"by": "q", "say": "All out. You're clear to go.", "feel": "calm"},
+    "squad.landed-10770e36": {"by": "q", "say": "We're out. Getting to cover.", "feel": "calm"},
+    "squad.landed-4f177399": {"by": "q", "say": "Down safe. One twisted ankle, he can walk.", "feel": "calm"},
+    "squad.contact-8358a12c": {"by": "q", "say": "Contact! Taking fire!", "feel": "combat"},
+    "squad.contact-b082a825": {"by": "q", "say": "We're under fire! Getting down!", "feel": "combat"},
+    "squad.contact-9cdd767e": {"by": "q", "say": "Contact, contact! Can't see where it's from!", "feel": "combat"},
+    "squad.contact-bda79364": {"by": "q", "say": "Taking fire here! Request support!", "feel": "combat"},
+    "squad.contact-3327fc6f": {"by": "q", "say": "They've seen us! Get into cover!", "feel": "combat"},
+    "squad.contact-d6a41ae4": {"by": "q", "say": "Shots, close! Everybody down!", "feel": "combat"},
+    "squad.contact-93bbab93": {"by": "q", "say": "Contact, enemy infantry!", "feel": "combat"},
+    "squad.contact-1c3dee7a": {"by": "q", "say": "Enemy soldiers, close! Returning fire!", "feel": "combat"},
+    "squad.contact-83c1a9e6": {"by": "q", "say": "Infantry in front of us! Engaging!", "feel": "combat"},
+    "squad.contact-f451348f": {"by": "q", "say": "We've got a squad shooting at us. Returning fire!", "feel": "combat"},
+    "squad.contact-9ed267f1": {"by": "q", "say": "Armour! They have armour here!", "feel": "combat"},
+    "squad.contact-3389f55d": {"by": "q", "say": "Tank! Tank! Get off the road!", "feel": "combat"},
+    "squad.contact-36c273a7": {"by": "q", "say": "Enemy armour, and it's seen us. Need help here!", "feel": "combat"},
+    "squad.contact-b4db55d3": {"by": "q", "say": "Taking tank fire! Can anyone hit that thing?", "feel": "combat"},
+    "squad.contact-1c55642c": {"by": "q", "say": "Enemy vehicle! It's got a gun on it!", "feel": "combat"},
+    "squad.contact-66586516": {"by": "q", "say": "Light vehicle, shooting at us! Engaging!", "feel": "combat"},
+    "squad.contact-e3378583": {"by": "q", "say": "Incoming! Artillery!", "feel": "combat"},
+    "squad.contact-3895d395": {"by": "q", "say": "Shells coming in! Stay down!", "feel": "combat"},
+    "squad.contact-350408cf": {"by": "q", "say": "We're being shelled! Get in the ditch!", "feel": "combat"},
+    "squad.contact-7b7bcd93": {"by": "q", "say": "Helicopter! It's on us!", "feel": "combat"},
+    "squad.contact-477e3bc7": {"by": "q", "say": "Enemy helicopter, gun run! Get down!", "feel": "combat"},
+    "squad.contact-f8332e85": {"by": "q", "say": "Helicopter overhead! Need somebody up here, fast!", "feel": "combat"},
+    "squad.contact-8a4364fc": {"by": "q", "say": "Enemy air! Get down!", "feel": "combat"},
+    "squad.contact-554fcb27": {"by": "q", "say": "Jet, coming in low! Cover!", "feel": "combat"},
+    "squad.contact-70f9f38d": {"by": "q", "say": "Somebody get that jet off us!", "feel": "combat"},
+    "squad.contact-c50f44ed": {"by": "q", "say": "Naval fire! They're shooting from the water!", "feel": "combat"},
+    "squad.hurt-45b003e5": {"by": "q", "say": "Man down! Medic!", "feel": "combat"},
+    "squad.hurt-8b08f139": {"by": "q", "say": "We've got wounded here!", "feel": "combat"},
+    "squad.hurt-fcc694e3": {"by": "q", "say": "Man down, man down! Pull him back!", "feel": "combat"},
+    "squad.hurt-d923a4e0": {"by": "q", "say": "I'm hit... no, I'm okay. Keep going.", "feel": "combat"},
+    "squad.hurt-2541f448": {"by": "q", "say": "We've lost one. Still in the fight.", "feel": "combat"},
+    "squad.hurt-36a299fd": {"by": "q", "say": "Casualty here! Get a bandage on that!", "feel": "combat"},
+    "squad.few-856455c4": {"by": "q", "say": "We can't hold this. There's hardly anyone left!", "feel": "combat"},
+    "squad.few-ae482b5d": {"by": "q", "say": "Most of the squad's down. Request pickup!", "feel": "combat"},
+    "squad.few-52e70de8": {"by": "q", "say": "We're down to a few men. Need help, now!", "feel": "combat"},
+    "squad.few-37ad3d51": {"by": "q", "say": "We're nearly finished here. Is anybody coming?", "feel": "combat"},
+    "squad.clear-bcc09d50": {"by": "q", "say": "It's gone quiet. Checking the squad.", "feel": "calm"},
+    "squad.clear-83eca7d8": {"by": "q", "say": "They've stopped shooting. We're still here.", "feel": "calm"},
+    "squad.clear-4cd58bbb": {"by": "q", "say": "Contact's over. Holding.", "feel": "calm"},
+    "squad.clear-f081de4f": {"by": "q", "say": "Okay. Okay, I think they're gone.", "feel": "calm"},
+    "squad.clear-41aec5ac": {"by": "q", "say": "Clear here. Counting heads.", "feel": "calm"},
+    "squad.clear-d3558737": {"by": "q", "say": "Firing's stopped. Anyone hurt?", "feel": "calm"},
+    "squad.taken-6e176486": {"by": "q", "say": "Base is ours.", "feel": "calm"},
+    "squad.taken-35f08457": {"by": "q", "say": "We have the airfield. You can send people in.", "feel": "calm"},
+    "squad.taken-0dcb28b8": {"by": "q", "say": "We're on the runway. It's clear.", "feel": "calm"},
+    "squad.taken-214920b2": {"by": "q", "say": "Base secured. Tower's empty, they left the lights on.", "feel": "calm"},
+    "squad.taken-8d6b75f7": {"by": "q", "say": "Flag's down. The base is ours.", "feel": "calm"},
+    "squad.lost-a6264688": {"by": "o", "say": "We've lost contact with one of the squads.", "feel": "calm"},
+    "squad.lost-9acd6ff9": {"by": "o", "say": "Infantry squad isn't answering. I think they're gone.", "feel": "calm"},
+    "squad.lost-a9dd71ef": {"by": "o", "say": "Squad lost, Commander.", "feel": "calm"},
+    "squad.lost-aab23fd5": {"by": "o", "say": "One of our squads is gone. Marking the position.", "feel": "calm"}
+  },
+  "triggers": [
+    {"on": "squad.move", "when": {"text": "aa"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["squad.move-76a0a4f3"],
+      ["squad.move-369dda72"],
+      ["squad.move-ab648c17"],
+      ["squad.move-61b7ba53"],
+      ["squad.move-c5e9fad1"],
+      ["squad.move-fac70537"],
+      ["squad.move-e8862aa1"],
+      ["squad.move-4999676e"],
+      ["squad.move-ce8ed2b2"],
+      ["squad.move-f6f0f1e7"]
+    ]},
+    {"on": "squad.move", "when": {"text": "mortar"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["squad.move-bba41923"],
+      ["squad.move-adf231c9"],
+      ["squad.move-59c6e478"],
+      ["squad.move-ab648c17"],
+      ["squad.move-61b7ba53"],
+      ["squad.move-c5e9fad1"],
+      ["squad.move-fac70537"],
+      ["squad.move-e8862aa1"],
+      ["squad.move-4999676e"],
+      ["squad.move-ce8ed2b2"],
+      ["squad.move-f6f0f1e7"]
+    ]},
+    {"on": "squad.move", "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["squad.move-ab648c17"],
+      ["squad.move-61b7ba53"],
+      ["squad.move-c5e9fad1"],
+      ["squad.move-fac70537"],
+      ["squad.move-e8862aa1"],
+      ["squad.move-4999676e"],
+      ["squad.move-ce8ed2b2"],
+      ["squad.move-f6f0f1e7"]
+    ]},
+    {"on": "squad.attack", "when": {"text": "at"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["squad.attack-13679a78"],
+      ["squad.attack-fd7ad7f0"],
+      ["squad.attack-9adc9142"],
+      ["squad.attack-e0477651"],
+      ["squad.attack-10f32ffc"],
+      ["squad.attack-e668b142"],
+      ["squad.attack-c9f9f13d"],
+      ["squad.attack-c91332b3"],
+      ["squad.attack-a682f9e0"]
+    ]},
+    {"on": "squad.attack", "when": {"text": "mortar"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["squad.attack-2adc0e6d"],
+      ["squad.attack-7b208bc6"],
+      ["squad.attack-a0888377"],
+      ["squad.attack-e0477651"],
+      ["squad.attack-10f32ffc"],
+      ["squad.attack-e668b142"],
+      ["squad.attack-c9f9f13d"],
+      ["squad.attack-c91332b3"],
+      ["squad.attack-a682f9e0"]
+    ]},
+    {"on": "squad.attack", "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["squad.attack-e0477651"],
+      ["squad.attack-10f32ffc"],
+      ["squad.attack-e668b142"],
+      ["squad.attack-c9f9f13d"],
+      ["squad.attack-c91332b3"],
+      ["squad.attack-a682f9e0"]
+    ]},
+    {"on": "squad.capture", "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["squad.capture-1291bb3e"],
+      ["squad.capture-2026bab3"],
+      ["squad.capture-a062bd6d"],
+      ["squad.capture-7a3c07e1"],
+      ["squad.capture-c3c20241"]
+    ]},
+    {"on": "squad.hold", "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["squad.hold-8564eefa"],
+      ["squad.hold-e9e59ff5"],
+      ["squad.hold-d40cd902"],
+      ["squad.hold-46800a16"],
+      ["squad.hold-85cb7c75"]
+    ]},
+    {"on": "squad.retreat", "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+      ["squad.retreat-d82db51b"],
+      ["squad.retreat-284243ae"],
+      ["squad.retreat-05c01c71"],
+      ["squad.retreat-51570f1c"]
+    ]},
+    {"on": "squad.done", "when": {"text": "aa"}, "priority": "chatter", "cooldown": 30, "group": "squad.done", "stale": 3, "play": [
+      ["squad.done-8e03e0cf"],
+      ["squad.done-4b90e05b"],
+      ["squad.done-beac297b"],
+      ["squad.done-9f8ccf39"],
+      ["squad.done-afb09788"],
+      ["squad.done-c328ad64"],
+      ["squad.done-e761b91d"]
+    ]},
+    {"on": "squad.done", "when": {"text": "mortar"}, "priority": "chatter", "cooldown": 30, "group": "squad.done", "stale": 3, "play": [
+      ["squad.done-0382fb5d"],
+      ["squad.done-d446142d"],
+      ["squad.done-beac297b"],
+      ["squad.done-9f8ccf39"],
+      ["squad.done-afb09788"],
+      ["squad.done-c328ad64"],
+      ["squad.done-e761b91d"]
+    ]},
+    {"on": "squad.done", "when": {"text": "recon"}, "priority": "chatter", "cooldown": 30, "group": "squad.done", "stale": 3, "play": [
+      ["squad.done-5e93d1e3"],
+      ["squad.done-62495249"],
+      ["squad.done-beac297b"],
+      ["squad.done-9f8ccf39"],
+      ["squad.done-afb09788"],
+      ["squad.done-c328ad64"],
+      ["squad.done-e761b91d"]
+    ]},
+    {"on": "squad.done", "priority": "chatter", "cooldown": 30, "group": "squad.done", "stale": 3, "play": [
+      ["squad.done-beac297b"],
+      ["squad.done-9f8ccf39"],
+      ["squad.done-afb09788"],
+      ["squad.done-c328ad64"],
+      ["squad.done-e761b91d"]
+    ]},
+    {"on": "squad.ready", "when": {"text": "aa"}, "priority": "chatter", "after": 1, "cooldown": 60, "group": "squad.ready", "stale": 6, "play": [
+      ["squad.ready-7168c4c9"],
+      ["squad.ready-36b25768"],
+      ["squad.ready-b5b2b0e0"],
+      ["squad.ready-8dc14226"],
+      ["squad.ready-d0161b97"]
+    ]},
+    {"on": "squad.ready", "when": {"text": "at"}, "priority": "chatter", "after": 1, "cooldown": 60, "group": "squad.ready", "stale": 6, "play": [
+      ["squad.ready-d575a8b2"],
+      ["squad.ready-36b25768"],
+      ["squad.ready-b5b2b0e0"],
+      ["squad.ready-8dc14226"],
+      ["squad.ready-d0161b97"]
+    ]},
+    {"on": "squad.ready", "when": {"text": "mortar"}, "priority": "chatter", "after": 1, "cooldown": 60, "group": "squad.ready", "stale": 6, "play": [
+      ["squad.ready-2ea2030a"],
+      ["squad.ready-36b25768"],
+      ["squad.ready-b5b2b0e0"],
+      ["squad.ready-8dc14226"],
+      ["squad.ready-d0161b97"]
+    ]},
+    {"on": "squad.ready", "when": {"text": "recon"}, "priority": "chatter", "after": 1, "cooldown": 60, "group": "squad.ready", "stale": 6, "play": [
+      ["squad.ready-3edb4b78"],
+      ["squad.ready-36b25768"],
+      ["squad.ready-b5b2b0e0"],
+      ["squad.ready-8dc14226"],
+      ["squad.ready-d0161b97"]
+    ]},
+    {"on": "squad.ready", "priority": "chatter", "after": 1, "cooldown": 60, "group": "squad.ready", "stale": 6, "play": [
+      ["squad.ready-36b25768"],
+      ["squad.ready-b5b2b0e0"],
+      ["squad.ready-8dc14226"],
+      ["squad.ready-d0161b97"]
+    ]},
+    {"on": "squad.landed", "priority": "normal", "cooldown": 20, "group": "squad.landed", "stale": 8, "play": [
+      ["squad.landed-0bc81ec1"],
+      ["squad.landed-73ef85ca"],
+      ["squad.landed-0e4d7e01"],
+      ["squad.landed-64d1c705"],
+      ["squad.landed-10770e36"],
+      ["squad.landed-4f177399"]
+    ]},
+    {"on": "squad.contact", "when": {"text": "gun"}, "priority": "normal", "cooldown": 40, "group": "fight", "stale": 4, "play": [
+      ["squad.contact-e3378583"],
+      ["squad.contact-3895d395"],
+      ["squad.contact-350408cf"]
+    ]},
+    {"on": "squad.contact", "when": {"text": "heli"}, "priority": "normal", "cooldown": 40, "group": "fight", "stale": 4, "play": [
+      ["squad.contact-7b7bcd93"],
+      ["squad.contact-477e3bc7"],
+      ["squad.contact-f8332e85"]
+    ]},
+    {"on": "squad.contact", "when": {"text": "infantry"}, "priority": "normal", "cooldown": 40, "group": "fight", "stale": 4, "play": [
+      ["squad.contact-93bbab93"],
+      ["squad.contact-1c3dee7a"],
+      ["squad.contact-83c1a9e6"],
+      ["squad.contact-f451348f"]
+    ]},
+    {"on": "squad.contact", "when": {"text": "jet"}, "priority": "normal", "cooldown": 40, "group": "fight", "stale": 4, "play": [
+      ["squad.contact-8a4364fc"],
+      ["squad.contact-554fcb27"],
+      ["squad.contact-70f9f38d"]
+    ]},
+    {"on": "squad.contact", "when": {"text": "ship"}, "priority": "normal", "cooldown": 40, "group": "fight", "stale": 4, "play": [
+      ["squad.contact-c50f44ed"]
+    ]},
+    {"on": "squad.contact", "when": {"text": "tank"}, "priority": "normal", "cooldown": 40, "group": "fight", "stale": 4, "play": [
+      ["squad.contact-9ed267f1"],
+      ["squad.contact-3389f55d"],
+      ["squad.contact-36c273a7"],
+      ["squad.contact-b4db55d3"]
+    ]},
+    {"on": "squad.contact", "when": {"text": "truck"}, "priority": "normal", "cooldown": 40, "group": "fight", "stale": 4, "play": [
+      ["squad.contact-1c55642c"],
+      ["squad.contact-66586516"]
+    ]},
+    {"on": "squad.contact", "priority": "normal", "cooldown": 40, "group": "fight", "stale": 4, "play": [
+      ["squad.contact-8358a12c"],
+      ["squad.contact-b082a825"],
+      ["squad.contact-9cdd767e"],
+      ["squad.contact-bda79364"],
+      ["squad.contact-3327fc6f"],
+      ["squad.contact-d6a41ae4"]
+    ]},
+    {"on": "squad.hurt", "priority": "normal", "after": 1, "cooldown": 40, "group": "fight", "stale": 4, "play": [
+      ["squad.hurt-45b003e5"],
+      ["squad.hurt-8b08f139"],
+      ["squad.hurt-fcc694e3"],
+      ["squad.hurt-d923a4e0"],
+      ["squad.hurt-2541f448"],
+      ["squad.hurt-36a299fd"]
+    ]},
+    {"on": "squad.few", "priority": "normal", "after": 1, "cooldown": 30, "group": "squad.few", "stale": 6, "play": [
+      ["squad.few-856455c4"],
+      ["squad.few-ae482b5d"],
+      ["squad.few-52e70de8"],
+      ["squad.few-37ad3d51"]
+    ]},
+    {"on": "squad.clear", "priority": "chatter", "cooldown": 60, "group": "squad.clear", "stale": 6, "play": [
+      ["squad.clear-bcc09d50"],
+      ["squad.clear-83eca7d8"],
+      ["squad.clear-4cd58bbb"],
+      ["squad.clear-f081de4f"],
+      ["squad.clear-41aec5ac"],
+      ["squad.clear-d3558737"]
+    ]},
+    {"on": "squad.taken", "priority": "normal", "after": 2, "cooldown": 30, "group": "base.taken", "stale": 15, "play": [
+      ["squad.taken-6e176486"],
+      ["squad.taken-35f08457"],
+      ["squad.taken-0dcb28b8"],
+      ["squad.taken-214920b2"],
+      ["squad.taken-8d6b75f7"]
+    ]},
+    {"on": "squad.lost", "priority": "normal", "after": 3, "cooldown": 60, "group": "squad.lost", "stale": 10, "play": [
+      ["squad.lost-a6264688"],
+      ["squad.lost-9acd6ff9"],
+      ["squad.lost-a9dd71ef"],
+      ["squad.lost-aab23fd5"]
+    ]}
+  ]
+}

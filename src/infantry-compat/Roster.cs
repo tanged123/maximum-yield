@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using HarmonyLib;
+
+namespace InfantryCompat;
+
+/// <summary>
+/// Which of NO Infantry's units the pack offers, and how much room a squad takes. The mod makes 26 kinds of squad and some
+/// field guns and boxes that only its own menus can use. Eight kinds stay; the game hides the rest from its lists itself.
+/// </summary>
+internal static class Roster
+{
+    private const string SquadKey = "LEO_INF_", OwnKey = "LEO_";
+
+    /// <summary>Standing in two files. The mod gives every squad 4.2 m, the room it takes in the field.</summary>
+    private const float PackedWidth = 1.8f, PackedLengthEach = 0.45f;
+
+    private static readonly HashSet<string> Offered = new(new[]
+    {
+        "STANDARD_SQUAD", "ASSAULT_SQUAD", "AT_SQUAD", "MANPADS", "MG_TEAM", "GROUND_MORTAR", "RECON", "PARATROOPER",
+    }.Select(key => SquadKey + key));
+
+    private static readonly AccessTools.FieldRef<UnitDefinition, bool> Disabled =
+        AccessTools.FieldRefAccess<UnitDefinition, bool>("disabled");
+
+    private static bool packed;
+
+    internal static bool IsSquad(UnitDefinition unit) =>
+        unit is VehicleDefinition && unit.jsonKey != null && unit.jsonKey.StartsWith(SquadKey, StringComparison.Ordinal);
+
+    internal static void Choose(Harmony harmony, Assembly infantry, bool forAircraft)
+    {
+        packed = forAircraft;
+        harmony.Patch(Patching.Method(Patching.Type(infantry, "Catalog"), "Build"), postfix: Patching.Own(typeof(Roster), nameof(Sort)));
+    }
+
+    /// <summary>Also runs on later calls, which only put the units back into the game's lists.</summary>
+    private static void Sort(Encyclopedia __0)
+    {
+        foreach (VehicleDefinition unit in __0.vehicles)
+        {
+            if (unit?.jsonKey == null || !unit.jsonKey.StartsWith(OwnKey, StringComparison.Ordinal)) continue;
+            Disabled(unit) = !Offered.Contains(unit.jsonKey);
+            if (!packed || Disabled(unit)) continue;
+            unit.width = PackedWidth;
+            unit.length = PackedLengthEach * unit.manpower;
+        }
+        foreach (BuildingDefinition building in __0.buildings)
+            if (building?.jsonKey != null && building.jsonKey.StartsWith(OwnKey, StringComparison.Ordinal)) Disabled(building) = true;
+        int found = __0.vehicles.Count(unit => IsSquad(unit) && !Disabled(unit));
+        if (found == Offered.Count) Plugin.Log.LogInfo($"{found} kinds of squad on offer");
+        else Plugin.Log.LogWarning($"Only {found} of {Offered.Count} kinds of squad are there");
+    }
+}

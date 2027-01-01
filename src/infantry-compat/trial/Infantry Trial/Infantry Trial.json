@@ -1,0 +1,2802 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Terrain_naval"
+ },
+ "missionSettings": {
+  "description": "Measures what infantry costs. Not a mission to win: watch the squads from the camera or from the air.\u000b\u000bEvery 3 minutes something changes: no squads at first, then 20, then 50, then 30 of them march to the airstrip, and at last 20 enemy squads appear in front of the others.",
+  "allowEventContent": true,
+  "Tags": [],
+  "playerMode": "Singleplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 6,
+  "rankMultiplier": 1.0,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 0.0,
+  "strategicEscalationThreshold": 0.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": 53720.0,
+     "y": 70.09,
+     "z": -31160.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0,
+     "w": 1.0
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 10.0,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.0,
+  "cloudAltitude": 2500.0,
+  "windSpeed": 0.0,
+  "windTurbulence": 0.0,
+  "windHeading": 0.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [],
+ "vehicles": [
+  {
+   "type": "LEO_INF_STANDARD_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 1",
+   "globalPosition": {
+    "x": 53558.0,
+    "y": 10.09,
+    "z": -30962.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_AT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 2",
+   "globalPosition": {
+    "x": 53594.0,
+    "y": 10.09,
+    "z": -30962.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MANPADS",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 3",
+   "globalPosition": {
+    "x": 53630.0,
+    "y": 10.09,
+    "z": -30962.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MG_TEAM",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 4",
+   "globalPosition": {
+    "x": 53666.0,
+    "y": 10.09,
+    "z": -30962.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_GROUND_MORTAR",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 5",
+   "globalPosition": {
+    "x": 53702.0,
+    "y": 10.09,
+    "z": -30962.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_RECON",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 6",
+   "globalPosition": {
+    "x": 53738.0,
+    "y": 10.09,
+    "z": -30962.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_PARATROOPER",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 7",
+   "globalPosition": {
+    "x": 53774.0,
+    "y": 10.09,
+    "z": -30962.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_ASSAULT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 8",
+   "globalPosition": {
+    "x": 53810.0,
+    "y": 10.09,
+    "z": -30962.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_STANDARD_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 9",
+   "globalPosition": {
+    "x": 53846.0,
+    "y": 10.09,
+    "z": -30962.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_AT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 10",
+   "globalPosition": {
+    "x": 53882.0,
+    "y": 10.09,
+    "z": -30962.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MANPADS",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 11",
+   "globalPosition": {
+    "x": 53558.0,
+    "y": 10.09,
+    "z": -30926.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MG_TEAM",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 12",
+   "globalPosition": {
+    "x": 53594.0,
+    "y": 10.09,
+    "z": -30926.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_GROUND_MORTAR",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 13",
+   "globalPosition": {
+    "x": 53630.0,
+    "y": 10.09,
+    "z": -30926.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_RECON",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 14",
+   "globalPosition": {
+    "x": 53666.0,
+    "y": 10.09,
+    "z": -30926.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_PARATROOPER",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 15",
+   "globalPosition": {
+    "x": 53702.0,
+    "y": 10.09,
+    "z": -30926.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_ASSAULT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 16",
+   "globalPosition": {
+    "x": 53738.0,
+    "y": 10.09,
+    "z": -30926.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_STANDARD_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 17",
+   "globalPosition": {
+    "x": 53774.0,
+    "y": 10.09,
+    "z": -30926.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_AT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 18",
+   "globalPosition": {
+    "x": 53810.0,
+    "y": 10.09,
+    "z": -30926.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MANPADS",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 19",
+   "globalPosition": {
+    "x": 53846.0,
+    "y": 10.09,
+    "z": -30926.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MG_TEAM",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 20",
+   "globalPosition": {
+    "x": 53882.0,
+    "y": 10.09,
+    "z": -30926.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_GROUND_MORTAR",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 21",
+   "globalPosition": {
+    "x": 53558.0,
+    "y": 10.09,
+    "z": -30890.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_RECON",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 22",
+   "globalPosition": {
+    "x": 53594.0,
+    "y": 10.09,
+    "z": -30890.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_PARATROOPER",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 23",
+   "globalPosition": {
+    "x": 53630.0,
+    "y": 10.09,
+    "z": -30890.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_ASSAULT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 24",
+   "globalPosition": {
+    "x": 53666.0,
+    "y": 10.09,
+    "z": -30890.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_STANDARD_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 25",
+   "globalPosition": {
+    "x": 53702.0,
+    "y": 10.09,
+    "z": -30890.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_AT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 26",
+   "globalPosition": {
+    "x": 53738.0,
+    "y": 10.09,
+    "z": -30890.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_MANPADS",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 27",
+   "globalPosition": {
+    "x": 53774.0,
+    "y": 10.09,
+    "z": -30890.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_MG_TEAM",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 28",
+   "globalPosition": {
+    "x": 53810.0,
+    "y": 10.09,
+    "z": -30890.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_GROUND_MORTAR",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 29",
+   "globalPosition": {
+    "x": 53846.0,
+    "y": 10.09,
+    "z": -30890.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_RECON",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 30",
+   "globalPosition": {
+    "x": 53882.0,
+    "y": 10.09,
+    "z": -30890.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_PARATROOPER",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 31",
+   "globalPosition": {
+    "x": 53558.0,
+    "y": 10.09,
+    "z": -30854.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_ASSAULT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 32",
+   "globalPosition": {
+    "x": 53594.0,
+    "y": 10.09,
+    "z": -30854.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_STANDARD_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 33",
+   "globalPosition": {
+    "x": 53630.0,
+    "y": 10.09,
+    "z": -30854.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_AT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 34",
+   "globalPosition": {
+    "x": 53666.0,
+    "y": 10.09,
+    "z": -30854.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_MANPADS",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 35",
+   "globalPosition": {
+    "x": 53702.0,
+    "y": 10.09,
+    "z": -30854.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_MG_TEAM",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 36",
+   "globalPosition": {
+    "x": 53738.0,
+    "y": 10.09,
+    "z": -30854.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_GROUND_MORTAR",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 37",
+   "globalPosition": {
+    "x": 53774.0,
+    "y": 10.09,
+    "z": -30854.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_RECON",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 38",
+   "globalPosition": {
+    "x": 53810.0,
+    "y": 10.09,
+    "z": -30854.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_PARATROOPER",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 39",
+   "globalPosition": {
+    "x": 53846.0,
+    "y": 10.09,
+    "z": -30854.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_ASSAULT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 40",
+   "globalPosition": {
+    "x": 53882.0,
+    "y": 10.09,
+    "z": -30854.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_STANDARD_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 41",
+   "globalPosition": {
+    "x": 53558.0,
+    "y": 10.09,
+    "z": -30818.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_AT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 42",
+   "globalPosition": {
+    "x": 53594.0,
+    "y": 10.09,
+    "z": -30818.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_MANPADS",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 43",
+   "globalPosition": {
+    "x": 53630.0,
+    "y": 10.09,
+    "z": -30818.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_MG_TEAM",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 44",
+   "globalPosition": {
+    "x": 53666.0,
+    "y": 10.09,
+    "z": -30818.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_GROUND_MORTAR",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 45",
+   "globalPosition": {
+    "x": 53702.0,
+    "y": 10.09,
+    "z": -30818.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_RECON",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 46",
+   "globalPosition": {
+    "x": 53738.0,
+    "y": 10.09,
+    "z": -30818.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_PARATROOPER",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 47",
+   "globalPosition": {
+    "x": 53774.0,
+    "y": 10.09,
+    "z": -30818.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_ASSAULT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 48",
+   "globalPosition": {
+    "x": 53810.0,
+    "y": 10.09,
+    "z": -30818.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_STANDARD_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 49",
+   "globalPosition": {
+    "x": 53846.0,
+    "y": 10.09,
+    "z": -30818.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_AT_SQUAD",
+   "faction": "Boscali",
+   "UniqueName": "Boscali squad 50",
+   "globalPosition": {
+    "x": 53882.0,
+    "y": 10.09,
+    "z": -30818.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 1.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": false,
+   "skill": 0.5,
+   "waypoints": [
+    {
+     "position": {
+      "x": 55365.0,
+      "y": 10.0,
+      "z": -27038.0
+     },
+     "objective": "March"
+    }
+   ]
+  },
+  {
+   "type": "LEO_INF_STANDARD_SQUAD",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 1",
+   "globalPosition": {
+    "x": 53558.0,
+    "y": 10.09,
+    "z": -30612.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_AT_SQUAD",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 2",
+   "globalPosition": {
+    "x": 53594.0,
+    "y": 10.09,
+    "z": -30612.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MANPADS",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 3",
+   "globalPosition": {
+    "x": 53630.0,
+    "y": 10.09,
+    "z": -30612.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MG_TEAM",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 4",
+   "globalPosition": {
+    "x": 53666.0,
+    "y": 10.09,
+    "z": -30612.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_GROUND_MORTAR",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 5",
+   "globalPosition": {
+    "x": 53702.0,
+    "y": 10.09,
+    "z": -30612.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_RECON",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 6",
+   "globalPosition": {
+    "x": 53738.0,
+    "y": 10.09,
+    "z": -30612.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_PARATROOPER",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 7",
+   "globalPosition": {
+    "x": 53774.0,
+    "y": 10.09,
+    "z": -30612.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_ASSAULT_SQUAD",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 8",
+   "globalPosition": {
+    "x": 53810.0,
+    "y": 10.09,
+    "z": -30612.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_STANDARD_SQUAD",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 9",
+   "globalPosition": {
+    "x": 53846.0,
+    "y": 10.09,
+    "z": -30612.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_AT_SQUAD",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 10",
+   "globalPosition": {
+    "x": 53882.0,
+    "y": 10.09,
+    "z": -30612.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MANPADS",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 11",
+   "globalPosition": {
+    "x": 53558.0,
+    "y": 10.09,
+    "z": -30576.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MG_TEAM",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 12",
+   "globalPosition": {
+    "x": 53594.0,
+    "y": 10.09,
+    "z": -30576.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_GROUND_MORTAR",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 13",
+   "globalPosition": {
+    "x": 53630.0,
+    "y": 10.09,
+    "z": -30576.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_RECON",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 14",
+   "globalPosition": {
+    "x": 53666.0,
+    "y": 10.09,
+    "z": -30576.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_PARATROOPER",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 15",
+   "globalPosition": {
+    "x": 53702.0,
+    "y": 10.09,
+    "z": -30576.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_ASSAULT_SQUAD",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 16",
+   "globalPosition": {
+    "x": 53738.0,
+    "y": 10.09,
+    "z": -30576.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_STANDARD_SQUAD",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 17",
+   "globalPosition": {
+    "x": 53774.0,
+    "y": 10.09,
+    "z": -30576.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_AT_SQUAD",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 18",
+   "globalPosition": {
+    "x": 53810.0,
+    "y": 10.09,
+    "z": -30576.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MANPADS",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 19",
+   "globalPosition": {
+    "x": 53846.0,
+    "y": 10.09,
+    "z": -30576.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "LEO_INF_MG_TEAM",
+   "faction": "Primeva",
+   "UniqueName": "Primeva squad 20",
+   "globalPosition": {
+    "x": 53882.0,
+    "y": 10.09,
+    "z": -30576.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 1.0,
+    "z": 0.0,
+    "w": 0.0
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  }
+ ],
+ "ships": [],
+ "buildings": [],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": true,
+   "supplies": [
+    {
+     "UnitType": "UtilityHelo1",
+     "Count": 9
+    },
+    {
+     "UnitType": "AttackHelo1",
+     "Count": 9
+    }
+   ],
+   "startingBalance": 999999.0,
+   "playerJoinAllowance": 99999.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 53720.0,
+      "y": 70.09,
+      "z": -31160.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "w": 1.0
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": true,
+   "supplies": [],
+   "startingBalance": 999999.0,
+   "playerJoinAllowance": 99999.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 53720.0,
+      "y": 70.09,
+      "z": -31160.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "w": 1.0
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "City Airport",
+   "DisplayName": "City Airport",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2100.0,
+   "Center": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "SelectionPosition": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "SE Airbase",
+   "DisplayName": "SE Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2600.0,
+   "Center": {
+    "x": 74648.0,
+    "y": 0.0,
+    "z": -28520.0
+   },
+   "SelectionPosition": {
+    "x": 73798.7,
+    "y": 13.29,
+    "z": -30105.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NW Airbase",
+   "DisplayName": "NW Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2283.0,
+   "Center": {
+    "x": -75861.84,
+    "y": 13.6,
+    "z": 33605.49
+   },
+   "SelectionPosition": {
+    "x": -76375.84,
+    "y": 10.97,
+    "z": 33652.69
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island7 Airstrip",
+   "DisplayName": "Island7 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 713.0,
+   "Center": {
+    "x": -37929.88,
+    "y": 14.6,
+    "z": 11240.94
+   },
+   "SelectionPosition": {
+    "x": -38201.08,
+    "y": 14.6,
+    "z": 11257.04
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island9 Airstrip",
+   "DisplayName": "Island9 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1100.0,
+   "Center": {
+    "x": -13454.6,
+    "y": 11.0,
+    "z": 30503.2
+   },
+   "SelectionPosition": {
+    "x": -13327.36,
+    "y": 11.04,
+    "z": 31289.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "Island14 Airstrip",
+   "DisplayName": "Island14 Airstrip",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1032.0,
+   "Center": {
+    "x": 55365.0,
+    "y": 10.0,
+    "z": -27038.0
+   },
+   "SelectionPosition": {
+    "x": 55121.8,
+    "y": 9.84,
+    "z": -27373.5
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "SW Airbase",
+   "DisplayName": "SW Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1394.0,
+   "Center": {
+    "x": -74591.8,
+    "y": 12.5,
+    "z": -28639.36
+   },
+   "SelectionPosition": {
+    "x": -75528.51,
+    "y": 9.38,
+    "z": -28557.09
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NE Airbase",
+   "DisplayName": "NE Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1592.0,
+   "Center": {
+    "x": 69687.6,
+    "y": 11.58,
+    "z": 26056.8
+   },
+   "SelectionPosition": {
+    "x": 70792.99,
+    "y": 7.73,
+    "z": 26749.83
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island5 Airstrip",
+   "DisplayName": "Island5 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 879.0,
+   "Center": {
+    "x": 42140.1,
+    "y": 9.64,
+    "z": -213.2
+   },
+   "SelectionPosition": {
+    "x": 42324.8,
+    "y": 6.65,
+    "z": 95.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Empty",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Bring the first",
+    "Say first",
+    "Start standing"
+   ],
+   "seconds": 180.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Standing",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Bring the rest",
+    "Say rest",
+    "Start all"
+   ],
+   "seconds": 180.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "All standing",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say march",
+    "Start march"
+   ],
+   "seconds": 180.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "March",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Bring the enemy",
+    "Say enemy",
+    "Start fight"
+   ],
+   "seconds": 180.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Fight",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say done"
+   ],
+   "seconds": 180.0
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Empty"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Bring the first",
+   "UnitsToSpawn": [
+    "Boscali squad 1",
+    "Boscali squad 2",
+    "Boscali squad 3",
+    "Boscali squad 4",
+    "Boscali squad 5",
+    "Boscali squad 6",
+    "Boscali squad 7",
+    "Boscali squad 8",
+    "Boscali squad 9",
+    "Boscali squad 10",
+    "Boscali squad 11",
+    "Boscali squad 12",
+    "Boscali squad 13",
+    "Boscali squad 14",
+    "Boscali squad 15",
+    "Boscali squad 16",
+    "Boscali squad 17",
+    "Boscali squad 18",
+    "Boscali squad 19",
+    "Boscali squad 20"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say first",
+   "Message": "20 squads.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start standing",
+   "objectivesToStart": [
+    "Standing"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Bring the rest",
+   "UnitsToSpawn": [
+    "Boscali squad 21",
+    "Boscali squad 22",
+    "Boscali squad 23",
+    "Boscali squad 24",
+    "Boscali squad 25",
+    "Boscali squad 26",
+    "Boscali squad 27",
+    "Boscali squad 28",
+    "Boscali squad 29",
+    "Boscali squad 30",
+    "Boscali squad 31",
+    "Boscali squad 32",
+    "Boscali squad 33",
+    "Boscali squad 34",
+    "Boscali squad 35",
+    "Boscali squad 36",
+    "Boscali squad 37",
+    "Boscali squad 38",
+    "Boscali squad 39",
+    "Boscali squad 40",
+    "Boscali squad 41",
+    "Boscali squad 42",
+    "Boscali squad 43",
+    "Boscali squad 44",
+    "Boscali squad 45",
+    "Boscali squad 46",
+    "Boscali squad 47",
+    "Boscali squad 48",
+    "Boscali squad 49",
+    "Boscali squad 50"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say rest",
+   "Message": "50 squads.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start all",
+   "objectivesToStart": [
+    "All standing"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say march",
+   "Message": "30 squads march.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start march",
+   "objectivesToStart": [
+    "March"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Bring the enemy",
+   "UnitsToSpawn": [
+    "Primeva squad 1",
+    "Primeva squad 2",
+    "Primeva squad 3",
+    "Primeva squad 4",
+    "Primeva squad 5",
+    "Primeva squad 6",
+    "Primeva squad 7",
+    "Primeva squad 8",
+    "Primeva squad 9",
+    "Primeva squad 10",
+    "Primeva squad 11",
+    "Primeva squad 12",
+    "Primeva squad 13",
+    "Primeva squad 14",
+    "Primeva squad 15",
+    "Primeva squad 16",
+    "Primeva squad 17",
+    "Primeva squad 18",
+    "Primeva squad 19",
+    "Primeva squad 20"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say enemy",
+   "Message": "20 enemy squads.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start fight",
+   "objectivesToStart": [
+    "Fight"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say done",
+   "Message": "That was all. You can quit.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  }
+ ]
+}

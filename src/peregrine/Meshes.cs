@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Peregrine;
@@ -58,12 +59,15 @@ internal static class Meshes
         return mesh;
     }
 
-    /// <summary>The canopy's glass as a painted cover, all in the hull's white, and closed from inside as well.</summary>
+    /// <summary>
+    /// The canopy's glass as a painted cover, all in the hull's white, and closed from inside as well. Only the triangles that face
+    /// outwards are used, because the glass also has every one of them turned inwards, in the same place.
+    /// </summary>
     internal static Mesh Cover(Mesh glass)
     {
         Vector3[] places = glass.vertices, normals = glass.normals;
         int count = places.Length;
-        int[] triangles = glass.triangles;
+        int[] triangles = Outwards(places, glass.triangles, glass.bounds.center);
         var numbers = new float[count * 2 * Shapes.Numbers];
         for (int i = 0; i < count * 2; i++)
         {
@@ -82,6 +86,18 @@ internal static class Meshes
         cover.RecalculateBounds();
         cover.UploadMeshData(true);
         return cover;
+    }
+
+    /// <summary>The triangles of a bulging surface that face away from its middle.</summary>
+    private static int[] Outwards(Vector3[] places, int[] triangles, Vector3 middle)
+    {
+        var kept = new List<int>(triangles.Length);
+        for (int i = 0; i < triangles.Length; i += 3)
+        {
+            Vector3 a = places[triangles[i]], b = places[triangles[i + 1]], c = places[triangles[i + 2]];
+            if (Vector3.Dot(Vector3.Cross(b - a, c - a), (a + b + c) / 3f - middle) > 0f) kept.AddRange(new[] { triangles[i], triangles[i + 1], triangles[i + 2] });
+        }
+        return kept.ToArray();
     }
 
     private static Mesh Empty(string name, float[] numbers, Vector3 origin, bool mirrored)

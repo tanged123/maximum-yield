@@ -9,7 +9,7 @@ an enemy.
 
 ## What it does
 
-- **Flies** a circle of 10 km at the height where it started, with the mod's own pilot. It keeps at least
+- **Flies** a circle about 20 km across at the height where it started, with the mod's own pilot. It keeps at least
   540 m above the ground, uses flares against missiles, and doesn't run out of fuel.
 - **Drones**: both hangars are full of Q-4D armed for aircraft, 48 in all. Eight patrol beside it. When an enemy aircraft comes within 70 km it
   launches until 24 are out, and replaces those that are lost. They come back when they run low on fuel or after two quiet minutes. Below 30
@@ -61,9 +61,10 @@ says so.
 | --- | --- |
 | `On: ...` / `Off: ...` | A part works, or doesn't fit this version of the mod |
 | `AC-91 Palisade is a flying ship now: 9 stations, ...` | Weapons, armour and crew are aboard |
+| `AC-91 Palisade at ... s: ... drones out, ... fired ...` | How a fight goes, every half minute |
 | `AC-91 Palisade: Engine S.02 is destroyed.` | A part is out of action |
-| `AC-91 Palisade is lost: ...` | Why it goes down |
-| `AC-91 Palisade hits the ground at ... km/h and breaks up.` | The crash |
+| `AC-91 Palisade is lost at ... s: ...` | Why it goes down |
+| `AC-91 Palisade hits the ground at ... km/h, ... s into the mission, and breaks up.` | The crash |
 | `AC-91 Palisade: new exhausts and their heat stain are on.` | Both files fit |
 
 ## Build and check

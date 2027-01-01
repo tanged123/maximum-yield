@@ -66,7 +66,8 @@ public sealed class Captain : MonoBehaviour
     private Dictionary<string, AeroPart> parts;
     private readonly HashSet<string> lost = new HashSet<string>();
     private readonly List<Unit> jammed = new List<Unit>();
-    private float next, lastEnemy, frame = 1f / 60f, nextSalvo, nextDrone;
+    private float next, lastEnemy, frame = 1f / 60f, nextSalvo, nextDrone, nextReport;
+    private readonly Dictionary<string, int> fired = new Dictionary<string, int>();
     private int salvoLeft;
     private Unit salvoAt;
     private bool on = true;
@@ -117,12 +118,25 @@ public sealed class Captain : MonoBehaviour
         }
         air.Sort((a, b) => a.Distance.CompareTo(b.Distance));
         if (air.Count > 0 && air[0].Distance < DronesFrom) lastEnemy = now;
+        Report(now);
         Drones(now);
         Defend(now, air);
         Strike(now, ground);
         jammed.AddRange(air.Where(one => one.Distance < JamWithin).Select(one => (Unit)one.Unit)
             .Concat(ground.Where(one => one.Distance < JamWithin && one.Unit.radar != null).OrderBy(one => one.Distance).Select(one => one.Unit)).Take(2));
         if (plane.GetFuelLevel() < 0.35f) foreach (FuelTank tank in plane.GetFuelTanks()) tank.Refuel(0.6f); // it stays up as long as the battle does
+    }
+
+    /// <summary>How the fight goes, every half minute while an enemy aircraft is near. Its numbers are set by what these lines say.</summary>
+    private void Report(float now)
+    {
+        if (now < nextReport || lastEnemy <= 0f || now - lastEnemy > Calm) return;
+        nextReport = now + 30f;
+        object[] bays = Ship.Bays(ship);
+        if (bays.Any(bay => bay == null)) return;
+        List<float> away = bays.SelectMany(Bay.Wing).Where(one => one != null && !one.disabled).Select(one => FastMath.Distance(one.GlobalPosition(), plane.GlobalPosition()) / 1000f).ToList();
+        string shots = string.Join(", ", fired.Select(one => one.Value + " " + one.Key));
+        Plugin.Log.LogInfo($"{plane.definition.unitName} at {now:0} s: {away.Count} drones out, the farthest at {(away.Count > 0 ? away.Max() : 0f):0} km, {bays.Sum(Bay.Stock)} aboard; fired {(shots == "" ? "nothing" : shots)}; {1f / frame:0} frames a second.");
     }
 
     // ---------- what is left of it ----------
@@ -140,7 +154,7 @@ public sealed class Captain : MonoBehaviour
         int engines = parts.Keys.Where(name => Refit.Kind(name) == "ENGINE").Count(name => News(name, "Engine " + name.Substring(7)));
         string torn = vital.FirstOrDefault(Off);
         if (engines < EnginesToLose && torn == null) return false;
-        Plugin.Log.LogInfo($"{plane.definition.unitName} is lost: {(torn != null ? torn + " broke off" : engines + " engines are out")}.");
+        Plugin.Log.LogInfo($"{plane.definition.unitName} is lost at {Time.timeSinceLevelLoad:0} s: {(torn != null ? torn + " broke off" : engines + " engines are out")}.");
         plane.DisableUnit();
         return true;
     }
@@ -253,6 +267,7 @@ public sealed class Captain : MonoBehaviour
         Vector3 from = plane.transform.TransformPoint(launcher.At + Vector3.right * Random.Range(-4f, 4f));
         Vector3 up = plane.transform.up, ahead = plane.transform.forward;
         NetworkSceneSingleton<Spawner>.i.SpawnMissile(kind, from, Quaternion.LookRotation(ahead + up * 0.6f, up), plane.rb.GetPointVelocity(from) + up * 30f, target, plane);
+        fired[kind.unitName] = (fired.TryGetValue(kind.unitName, out int before) ? before : 0) + 1;
         launcher.Left--;
         launcher.Next = now + launcher.Interval;
     }

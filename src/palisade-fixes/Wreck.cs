@@ -99,7 +99,7 @@ public sealed class Wreck : MonoBehaviour
     {
         down = true;
         if (plane.IsServer && !plane.disabled) plane.DisableUnit();
-        Plugin.Log.LogInfo($"{plane.definition.unitName} hits the {(water ? "sea" : "ground")} at {plane.rb.linearVelocity.magnitude * 3.6f:0} km/h and breaks up.");
+        Plugin.Log.LogInfo($"{plane.definition.unitName} hits the {(water ? "sea" : "ground")} at {plane.rb.linearVelocity.magnitude * 3.6f:0} km/h, {Time.timeSinceLevelLoad:0} s into the mission, and breaks up.");
         Blasts.Huge(at, water);
         StartCoroutine(BreakUp(water));
     }

@@ -107,7 +107,54 @@ for (int seed = 1; seed <= 20; seed++)
         before = now;
     }
 }
-One("a unit keeps its voice, a second role gets another", "{\"on\": \"x\", \"play\": [[\"p\", \"t\", \"p\"]]}", "pv1 tv2 pv1", (1, E("x", voice: 4)));
+One("a unit keeps its voice, a second role gets another", "{\"on\": \"x\", \"play\": [[\"p\", \"t\", \"p\"]]}", "pv1 tv0 pv1", (1, Near("x", 4, 3)));
+
+// Units 1 and 4 would sound alike, 7 is gone, 100 to 102 have a voice elsewhere on the radio, and 200's isn't one of ours.
+Happening Near(string name, params uint[] units) => new Happening(name) { Near = units };
+Person? Known(uint unit) => unit == 7 ? null : unit == 200 ? new Person("U200", null, true) : new Person("U" + unit, unit >= 100 ? "v" + (unit - 100) : null);
+string Cues(Script script, Happening what)
+{
+    var director = new Director(1) { Who = Known };
+    director.Start(new[] { script });
+    director.Raise(what, 1f);
+    var said = new List<string>();
+    while (director.Next(2f, false) is Cue cue) said.Add(cue.Caller + ":" + cue.Line.Id + cue.Voice);
+    return string.Join(" ", said);
+}
+const string Talk = "{\"on\": \"x\", \"play\": [[\"p\", \"t\", \"p\"]]}";
+Is("everybody goes by their own name", Cues(Make(Talk), Near("x", 4, 3)), "U4:pv1 U3:tv0 U4:pv1");
+Is("nobody talks to himself", Cues(Make(Talk), Near("x", 4)), "");
+Is("nor to somebody who sounds the same", Cues(Make(Talk), Near("x", 4, 1)), "");
+Is("the dead are silent", Cues(Make("{\"on\": \"x\", \"play\": [[\"p\"]]}"), Near("x", 7)), "");
+Is("another takes over", Cues(Make("{\"on\": \"x\", \"play\": [[\"p\"]]}"), Near("x", 7, 3)), "U3:pv0");
+var fading = new Director(1) { Who = Known };
+fading.Start(new[] { Make(Talk) });
+fading.Raise(Near("x", 4, 3), 1f);
+string last = fading.Next(2f, false)?.Caller;
+fading.Who = unit => null;
+Is("who dies in the middle of a talk ends it", last + " " + (fading.Next(4f, false)?.Caller ?? "nobody"), "U4 nobody");
+Is("a voice from elsewhere on the radio", Cues(Make("{\"on\": \"x\", \"play\": [[\"p\"]]}"), Near("x", 102)), "U102:pv2");
+Script Own(string more) => Script.Parse("{" + Cast.Replace("\"PILOT\",", "\"PILOT\", \"own\": true,").Replace("\"say\": \"p\"", more + "\"say\": \"p\"").TrimEnd(',') + "}, \"triggers\": [{\"on\": \"x\", \"play\": [[\"p\"]]}]}");
+Is("a role for our own voices", Cues(Own(""), Near("x", 200)) + "," + Cues(Own(""), Near("x", 200, 101)), ",U101:pv1");
+Is("a line that only some have recorded", Cues(Own("\"voices\": [\"v2\"], "), Near("x", 101)) + "," + Cues(Own("\"voices\": [\"v2\"], "), Near("x", 101, 102)), ",U102:pv2");
+
+// Outside of the stories the same words rest for twenty minutes of real time, also between sessions. Answers don't.
+foreach (bool repeat in new[] { false, true })
+{
+    Script rested = Make("{\"on\": \"x\", " + (repeat ? "\"repeat\": true, " : "") + "\"play\": [[\"a\"], [\"b\"]]}", null);
+    string[] keep = Array.Empty<string>();
+    string heardWords = "";
+    foreach (double minute in new double[] { 0, 1, 2, 19, 20.5, 22, 30 })
+    {
+        var director = new Director(1) { Wall = () => minute * 60 };
+        director.Remember(keep);
+        director.Start(new[] { rested });
+        director.Raise(E("x"), 1f);
+        heardWords += director.Next(2f, false) is Cue ? "+" : "-";
+        keep = director.Heard.ToArray();
+    }
+    Is(repeat ? "answers always come" : "words rest", heardWords, repeat ? "+++++++" : "++--++-");
+}
 
 string calls = Run(new[] { Make("{\"on\": \"x\", \"play\": [[\"a\"], [\"b\"], [\"c\"], [\"d\"]]}") }, Enumerable.Range(0, 10).Select(i => (i * 5f, E("x"))).ToArray());
 string[] order = calls.Split(' ');

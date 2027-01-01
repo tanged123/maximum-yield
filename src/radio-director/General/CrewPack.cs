@@ -76,6 +76,9 @@ namespace RadioDirector.Battlefield
 
         public bool Knows(string callsign) => callsign != null && callsigns.ContainsKey(callsign);
 
+        /// <summary>Who speaks under this callsign, or null.</summary>
+        public string VoiceOf(string callsign) => Knows(callsign) ? callsigns[callsign].Voice : null;
+
         /// <summary>The recording of a crew's callsign for this occasion.</summary>
         public Clip Name(string callsign, string occasion)
         {

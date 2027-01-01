@@ -45,7 +45,9 @@ such a script.
 ```
 
 Without `mission` the pack works in every mission. A line's recording is `<line>.ogg`. A speaker that many units share has
-`voices`, a list of names: a unit keeps the voice it is given, and the recordings are `<line>@<voice>.ogg`. `speak` and `feel`
+`voices`, a list of names: a unit keeps the voice it is given, and the recordings are `<line>@<voice>.ogg`.
+A line can have `voices` too, if only some of them say it. With `own`, units that already have another voice on the radio don't take
+the role. `{enemy}` in a speaker's name is the other side's. `speak` and `feel`
 of a line are only for the recording: the words as they are pronounced, and the mood.
 
 ### Events
@@ -78,6 +80,7 @@ largest distance in metres.
 | `after` | Seconds to wait first |
 | `stale` | Seconds it may wait for its turn. By default 3, 8, 45 and 2, in the order of the priorities above |
 | `cooldown`, `group` | Seconds of rest afterwards, shared by the triggers of a group |
+| `repeat` | In a pack for every mission: the same words may come back within twenty minutes |
 | `show` | Leave the mission's message on the screen as well |
 
 The flag `quiet` silences the packs for every mission.

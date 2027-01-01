@@ -7,8 +7,8 @@ namespace InfantryCompat;
 
 /// <summary>
 /// Squads ride in the game's own cargo bays, chosen in the ordinary cargo panel like a vehicle. NO Infantry gives soldiers a
-/// parachute each when they come into the world in the air. What is missing is that the game believes it, that soldiers walk
-/// off a ramp instead of rolling, and that nobody sees them slide out of the bay as a block.
+/// parachute each when they come into the world in the air. What is missing is that the game believes it, and that soldiers walk
+/// off a ramp instead of rolling. <see cref="Riders"/> shows them while they wait.
 /// </summary>
 internal static class Cargo
 {
@@ -41,8 +41,6 @@ internal static class Cargo
             postfix: Patching.Own(typeof(Cargo), nameof(HasParachutes)));
         harmony.Patch(Patching.Method(typeof(GroundVehicle), nameof(GroundVehicle.DeployFromRamp)),
             Patching.Own(typeof(Cargo), nameof(WalkOff)));
-        harmony.Patch(Patching.Method(typeof(CarriedUnit), nameof(CarriedUnit.Initialize)),
-            postfix: Patching.Own(typeof(Cargo), nameof(StayInside)));
     }
 
     private static void HasParachutes(UnitDefinition __instance, ref bool __result) => __result = __result || Roster.IsSquad(__instance);
@@ -53,15 +51,16 @@ internal static class Cargo
         Component squad = __instance.GetComponent(squadType);
         if (squad == null) return true;
         if (ownerUnit == null) return false;
-        protect.Invoke(squad, new object[] { ownerUnit });
+        KeepApart(__instance, ownerUnit);
         if (__instance.IsServer)
             walk(squad, (__instance.transform.position - ownerUnit.transform.forward * ClearMeters).ToGlobalPosition());
         return false;
     }
 
-    private static void StayInside(CarriedUnit __instance, UnitDefinition definition)
+    /// <summary>Lets the soldiers pass through the aircraft for some seconds.</summary>
+    internal static void KeepApart(GroundVehicle unit, Unit aircraft)
     {
-        if (!Roster.IsSquad(definition)) return;
-        foreach (MeshRenderer renderer in __instance.GetComponentsInChildren<MeshRenderer>(true)) renderer.enabled = false;
+        Component squad = unit.GetComponent(squadType);
+        if (squad != null) protect.Invoke(squad, new object[] { aircraft });
     }
 }

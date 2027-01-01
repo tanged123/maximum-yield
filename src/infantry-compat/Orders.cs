@@ -38,6 +38,14 @@ internal static class Orders
         Component squad = __instance.GetComponent(squadType);
         if (squad == null || !__instance.IsServer) return;
         __instance.transform.position += __instance.transform.forward * DoorMeters;
+        PutOnGround(__instance);
+    }
+
+    /// <summary>Stands a squad on the ground below it, with every soldier at his place.</summary>
+    internal static void PutOnGround(GroundVehicle unit)
+    {
+        Component squad = unit.GetComponent(squadType);
+        if (squad == null) return;
         snap.Invoke(null, new object[] { squad });
         reset.Invoke(null, new object[] { squad });
     }

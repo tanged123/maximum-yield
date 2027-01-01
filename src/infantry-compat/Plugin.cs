@@ -11,7 +11,7 @@ namespace InfantryCompat;
 /// Makes the mod NO Infantry fit beside the rest of the pack, without touching its files.
 /// <see cref="NearMisses"/> keeps it from stopping two other mods at the start, <see cref="OwnScreens"/> leaves out its own
 /// menus and messages, <see cref="Roster"/> offers eight kinds of squad, <see cref="Cargo"/> lets them ride in the game's cargo
-/// bays, <see cref="Aircraft"/> leaves out the mod's own way of doing that, and <see cref="Orders"/> makes every squad follow
+/// bays and <see cref="Riders"/> shows them there, <see cref="Crashes"/> makes a crash hurt soldiers, <see cref="TroopLoad"/> lets the game's own troops get out, <see cref="Aircraft"/> leaves out the mod's own way of doing that, and <see cref="Orders"/> makes every squad follow
 /// the computer's orders. The crews that the mod puts on ships' decks and at airfields (<see cref="AirfieldCrews"/>) are left out too.
 /// </summary>
 /// <remarks>
@@ -19,7 +19,7 @@ namespace InfantryCompat;
 /// this one runs right after NO Infantry and before the mods that <see cref="NearMisses"/> is about, whose GUIDs start with
 /// "local.". A GUID like those of our other plugins would run too late.
 /// </remarks>
-[BepInPlugin("compat.infantry", "Infantry Compat", "0.3.1")]
+[BepInPlugin("compat.infantry", "Infantry Compat", "0.3.2")]
 [BepInDependency(InfantryGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -49,7 +49,13 @@ public sealed class Plugin : BaseUnityPlugin
             "Transports can carry squads in their cargo bays, land them and drop them. Takes effect at the next start.").Value;
         Try("all of its units are on offer", () => Roster.Choose(harmony, infantry, cargo));
         if (cargo) Try("squads can't leave aircraft", () => Cargo.Allow(harmony, infantry));
-        Try("some squads ignore the computer's orders", () => Orders.Follow(harmony, infantry));
+        if (cargo) Try("nobody is seen in the cargo bays", () => Riders.Show(harmony, infantry));
+        Try("crashes don't hurt soldiers", () => Crashes.Hurt(harmony));
+        Try("some squads ignore the computer's orders", () =>
+        {
+            Orders.Follow(harmony, infantry);
+            if (cargo) Try("the game's own troops stay in their seats", () => TroopLoad.LetOut(harmony));
+        });
     }
 
     /// <summary>Every plugin has started by now.</summary>

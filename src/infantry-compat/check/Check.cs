@@ -121,9 +121,20 @@ internal static class Check
         Expect(squad.width < 2f && Math.Abs(squad.length - 3.6f) < 0.01f && shown.First(unit => unit.jsonKey == "MBT1").width > 4f,
             "a squad packs small, a tank doesn't");
 
-        string[] owners = new[] { "get_IsAirdroppable", "DeployFromRamp", "MoveFromDepot", "Initialize", "InitiallyAutonomous" }.Where(name =>
+        Expect(book.vehicles.Any(unit => unit.jsonKey == (string)AccessTools.Field(own.GetType("InfantryCompat.TroopLoad"), "SquadKey").GetRawConstantValue()
+            && unit.IsAllowed(false)), "the squad that gets out of the game's own load is on offer");
+
+        string[] owners = new[] { "get_IsAirdroppable", "DeployFromRamp", "MoveFromDepot", "Initialize", "InitiallyAutonomous", "Fire", "Deploy", "OnCollisionEnter", "Fireball" }.Where(name =>
             !Harmony.GetAllPatchedMethods().Any(method => method.Name == name && Harmony.GetPatchInfo(method).Owners.Contains("compat.infantry"))).ToArray();
-        Expect(owners.Length == 0, "ramp, parachute, depot door and orders are taken care of", owners);
+        Expect(owners.Length == 0, "ramp, parachute, depot door, orders, the game's own troops, the bay and crashes are taken care of", owners);
+
+        MethodInfo place = AccessTools.Method(own.GetType("InfantryCompat.Riders"), "Place");
+        UnityEngine.Vector3[] men = Enumerable.Range(0, 8).Select(i => (UnityEngine.Vector3)place.Invoke(null, new object[] { i, 8, squad.length })).ToArray();
+        Expect(men.All(man => Math.Abs(man.x) < squad.width / 2f && Math.Abs(man.z) < squad.length / 2f) && men.Distinct().Count() == 8,
+            "eight waiting soldiers fit in their room in the bay");
+        Func<float, float, float> Strike = (mass, speed) => (float)AccessTools.Method(own.GetType("InfantryCompat.Crashes"), "StrikeRadius").Invoke(null, new object[] { mass, speed });
+        Expect(Strike(8000f, 5f) == 0f && Strike(1000f, 50f) > 4f && Strike(1000f, 50f) < 7f && Strike(50000f, 200f) == 10f,
+            "a landing hurts nobody, a crash does");
     }
 
     private static T Blank<T>() => (T)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(T));

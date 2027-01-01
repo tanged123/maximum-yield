@@ -10,6 +10,9 @@ rate, memory and loading time ([issue 244](https://github.com/tanged123/maximum-
 | `OwnScreens.cs` | Leaves out the mod's page on the map, its cargo page in the hangar, its landing mark on the HUD and its message bar. On the map, squads take the game's own orders. |
 | `Roster.cs` | Offers eight kinds of squad and nothing else of the mod: riflemen, assault, anti-tank, anti-air, machine gun, mortar, recon and paratroopers. A squad takes up a cargo bay by its number of soldiers. |
 | `Cargo.cs` | Squads ride in the game's own cargo bays, chosen in the ordinary cargo panel. They walk off the ramp of a landed aircraft, and get a parachute each from one in flight. |
+| `Riders.cs` | Shows the soldiers of a waiting squad in the cargo bay, in two files facing the ramp, while the door is open and somebody is near. |
+| `Crashes.cs` | In the game only weapons have a blast, so soldiers survived a crash in their midst. Every part of an aircraft that strikes something at 8 m/s or more now hurts the soldiers around it, up to 10 m away for a heavy, fast one, and so does a fuel tank that goes up, up to 15 m away. |
+| `TroopLoad.cs` | The game's own load of troops ("Infantry Squad", "Infantry x40") never leaves the aircraft. Fire now also sends out one real squad for each press: off the ramp below 3 m and 5 m/s, by parachute above 11 m, and not in between. Only for players; the computer's aircraft keep the game's way. |
 | `Orders.cs` | Lets the computer give orders to squads of every kind, and puts a squad bought at a depot outside its door. |
 | `Aircraft.cs` | Leaves out the mod's own seats and racks in aircraft, with their boats, drones and supply gliders, and the seats that newer versions add to the Goliath, the Super Ibis and the Behemoth. |
 | `AirfieldCrews.cs` | Leaves out the service crews that newer versions put at airfields and beside parked aircraft. |

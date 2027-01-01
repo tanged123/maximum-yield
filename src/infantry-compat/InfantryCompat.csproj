@@ -4,7 +4,7 @@
     <AssemblyName>InfantryCompat</AssemblyName>
     <RootNamespace>InfantryCompat</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>0.2.0</Version>
+    <Version>0.3.2</Version>
     <DebugType>none</DebugType>
     <!-- The game was built against another version of a system library that this plugin doesn't use. -->
     <NoWarn>$(NoWarn);MSB3277</NoWarn>
@@ -20,6 +20,7 @@
     <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.AnimationModule.dll" Private="false" />
     <Reference Include="$(Managed)UnityEngine.PhysicsModule.dll" Private="false" />
     <Reference Include="$(Managed)Assembly-CSharp.dll" Private="false" />
     <Reference Include="$(Managed)Mirage.dll" Private="false" />

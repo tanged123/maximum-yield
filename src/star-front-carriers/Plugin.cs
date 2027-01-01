@@ -11,7 +11,7 @@ namespace StarFrontCarriers
     /// Lets the Macmillan superplanes carry Star Front's ASM-9A Mjolnir, the only weapon that reaches a satellite,
     /// on the back or under the belly. Star Front's own file is not changed.
     /// </summary>
-    [BepInPlugin(Guid, "Star Front Carriers", "1.3.0")]
+    [BepInPlugin(Guid, "Star Front Carriers", "1.4.0")]
     [BepInDependency(StarFront, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
@@ -35,6 +35,30 @@ namespace StarFrontCarriers
             harmony.Patch(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), postfix: hook);
             harmony.Patch(AccessTools.DeclaredMethod(typeof(Encyclopedia), nameof(Encyclopedia.SortByValue)), postfix: hook);
             FitModels(harmony);
+            KeepOffer(harmony);
+        }
+
+        /// <summary>
+        /// Star Front 0.1.8 asks the aircraft around a station whether it takes the missile. A station of an aircraft that a
+        /// plugin built may not know its aircraft, and would lose the missile. Older versions don't ask.
+        /// </summary>
+        private static void KeepOffer(Harmony harmony)
+        {
+            System.Reflection.MethodInfo takes = CentrePlaces.Takes();
+            if (takes == null) return;
+            try
+            {
+                harmony.Patch(takes, postfix: new HarmonyMethod(typeof(Plugin), nameof(Taken)));
+            }
+            catch (Exception ex)
+            {
+                Log.LogWarning($"Star Front alone decides which superplanes carry the Mjolnir: {ex.Message}");
+            }
+        }
+
+        private static void Taken(HardpointSet __0, ref bool __result)
+        {
+            if (!__result) __result = CentrePlaces.IsFitted(__0);
         }
 
         /// <summary>Only the looks depend on this, so the missile still works if a later Star Front changes it.</summary>

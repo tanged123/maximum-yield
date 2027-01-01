@@ -59,6 +59,9 @@ namespace StarFrontCarriers
         /// <summary>The aircraft fitted so far, by the name of their prefab, which is what Star Front goes by.</summary>
         private static readonly Dictionary<string, Fitting> Fitted = new Dictionary<string, Fitting>();
 
+        /// <summary>The stations on the aircraft in the game's list that got the missile.</summary>
+        private static readonly HashSet<HardpointSet> FittedStations = new HashSet<HardpointSet>();
+
         private readonly Dictionary<string, Place> places;
         private readonly HashSet<string> done = new HashSet<string>();
 
@@ -81,6 +84,12 @@ namespace StarFrontCarriers
             Plugin.Log.LogWarning("This version of Star Front stores its carriers differently, so the superplanes can't carry the Mjolnir.");
             return null;
         }
+
+        /// <summary>Star Front's question whether a station takes the missile, or null before 0.1.8, which had none.</summary>
+        internal static System.Reflection.MethodInfo Takes() =>
+            AccessTools.DeclaredMethod(AccessTools.TypeByName("StarFront.CentreCarrier"), "Takes", new[] { typeof(HardpointSet) });
+
+        internal static bool IsFitted(HardpointSet station) => station != null && FittedStations.Contains(station);
 
         /// <summary>Fits the missile to every listed aircraft that exists by now. Returns a line for each one.</summary>
         internal IEnumerable<string> Apply(Encyclopedia book)
@@ -107,6 +116,7 @@ namespace StarFrontCarriers
                     onBack ? MountedMissile.RailDirection.Up : MountedMissile.RailDirection.Down, onBack ? ThrowSpeed : DropSpeed,
                     CarrierWeight);
                 Fitted[definition.unitPrefab.name] = fitting;
+                FittedStations.Add(station);
 
                 // There is room for one, so no second station may offer it.
                 foreach (HardpointSet other in stations)

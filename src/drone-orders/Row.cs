@@ -15,39 +15,45 @@ internal readonly struct Row
     /// <summary>Below this much fuel a drone is short of it.</summary>
     private const float LowFuel = 0.25f;
 
-    /// <summary>"2 STRIKE  ATTACK T9K41  2+0  64%". Arms: rounds left per weapon, joined with "+", as the mod counts them.</summary>
+    /// <summary>"2 Strike, attacking T9K41, 2+0, fuel 64%". Arms: rounds left per weapon, joined with "+", as the mod counts them.</summary>
     internal static Row Flying(int number, string kind, string doing, string target, string arms, float fuel)
     {
         bool empty = arms.Length > 0 && arms.Trim('0', '+').Length == 0;
-        string rounds = arms.Length == 0 ? "" : empty ? "  EMPTY" : "  " + arms;
-        return new Row($"{number} {kind}  {Doing(doing, target)}{rounds}  {fuel * 100f:0}%", empty || fuel < LowFuel);
+        string rounds = arms.Length == 0 ? "" : empty ? ", empty" : ", " + arms;
+        return new Row($"{number} {Named(kind)}, {Doing(doing, target)}{rounds}, fuel {fuel * 100f:0}%", empty || fuel < LowFuel);
     }
 
     internal static Row Rearming(int number, string kind, float seconds) =>
-        new Row($"{number} {kind}  " + (seconds > 0f && !float.IsInfinity(seconds) ? $"REARMING {System.Math.Ceiling(seconds):0}S" : "ABOARD"));
+        new Row($"{number} {Named(kind)}, " + (seconds > 0f && !float.IsInfinity(seconds) ? $"rearming, {System.Math.Ceiling(seconds):0} s" : "aboard"));
 
-    internal static Row Lost(int number, string kind) => new Row($"{number} {kind}  LOST", true);
+    internal static Row Lost(int number, string kind) => new Row($"{number} {Named(kind)}, lost", true);
 
-    internal static Row Reloads(int left) => new Row($"RELOADS {left}", left == 0);
+    internal static Row Reloads(int left) => new Row($"Reloads: {left}", left == 0);
 
     /// <summary>What a drone does, in the words of the orders. The names are the mod's own (Flight.cs, enum Doing).</summary>
     internal static string Doing(string name, string target)
     {
         switch (name)
         {
-            case "Attacking": return target.Length > 0 ? "ATTACK " + Cut(target.ToUpperInvariant()) : "ATTACK";
+            case "Attacking": return target.Length > 0 ? "attacking " + Cut(target) : "attacking";
             case "Hunting":
-            case "Patrolling": return "HUNT";
-            case "Escorting": return "ESCORT";
-            case "Holding": return "HOLD";
-            case "Returning": return "RETURNING";
-            case "Approach": return "ON APPROACH";
-            case "Waiting": return "WAITING TO LAND";
-            case "StandingBy": return "READY";
-            case "Landing": return "LANDING AT BASE";
-            default: return name.ToUpperInvariant();
+            case "Patrolling": return "hunting";
+            case "Escorting": return "escorting";
+            case "Holding": return "holding";
+            case "Returning": return "returning";
+            case "Approach": return "on approach";
+            case "Waiting": return "waiting to land";
+            case "StandingBy": return "ready";
+            case "Landing": return "landing at base";
+            default: return name.ToLowerInvariant();
         }
     }
+
+    /// <summary>The mod writes its short names in capitals: "STRIKE" becomes "Strike". Designations such as "FQ-102" stay.</summary>
+    private static string Named(string kind) =>
+        kind.Length < 2 || kind == "EWAR" || kind.IndexOfAny("0123456789".ToCharArray()) >= 0
+            ? kind
+            : kind.Substring(0, 1) + kind.Substring(1).ToLowerInvariant();
 
     private const int LongestTarget = 16;
 

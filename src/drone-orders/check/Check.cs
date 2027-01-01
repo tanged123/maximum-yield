@@ -115,11 +115,12 @@ internal static class Check
     private static void Rows()
     {
         Row row = Row.Flying(2, "STRIKE", "Attacking", "T9K41 Boltstrike Launcher", "2+1", 0.64f);
-        That(row.Text == "2 STRIKE  ATTACK T9K41 BOLTSTRIKE  2+1  64%" && !row.Warn, row.Text);
+        That(row.Text == "2 Strike, attacking T9K41 Boltstrike, 2+1, fuel 64%" && !row.Warn, row.Text);
         row = Row.Flying(1, "SWARM", "Returning", "", "0+0", 0.5f);
-        That(row.Text == "1 SWARM  RETURNING  EMPTY  50%" && row.Warn, row.Text + " is a warning");
+        That(row.Text == "1 Swarm, returning, empty, fuel 50%" && row.Warn, row.Text + " is a warning");
         That(Row.Flying(1, "SCOUT", "Holding", "", "4+2", 0.2f).Warn, "little fuel is a warning");
-        That(Row.Rearming(4, "HIVE", 44.2f).Text == "4 HIVE  REARMING 45S", "a drone being rearmed counts down");
+        That(Row.Rearming(4, "HIVE", 44.2f).Text == "4 Hive, rearming, 45 s", "a drone being rearmed counts down");
+        That(Row.Lost(3, "FQ-102").Text == "3 FQ-102, lost", "a designation keeps its capitals");
         That(Row.Reloads(0).Warn && !Row.Reloads(1).Warn, "no reloads left is a warning");
         foreach (string name in Enum.GetNames(AccessTools.TypeByName("MercatorStealthPods.Doing")))
             That(Row.Doing(name, "") != "", $"{name} reads \"{Row.Doing(name, "")}\"");

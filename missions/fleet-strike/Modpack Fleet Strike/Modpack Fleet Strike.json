@@ -1100,7 +1100,11 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod"
+     "LVT_Belgorod",
+     "JAS39E_Gripen",
+     "F35C_LightningII",
+     "Mirage4000",
+     "Su47_Berkut"
     ],
     "weapons": []
    },

@@ -43,6 +43,9 @@ internal static class LiveryList
         ["MiG31B"] = new HashSet<string> { "Cobalt & Ember Splinter", "Emerald Shadow", "Tropical Ace" },
         ["Su57_Felon"] = new HashSet<string> { "Cobalt & Ember Splinter", "Viper Emerald Tiger", "Crimson & Teal Aggressor" },
         ["EA36_AC8"] = new HashSet<string> { "Cobalt & Ember Test", "Emerald Shadow", "Tropical Ace" },
+        ["JAS39E_Gripen"] = new HashSet<string> { "Test Aggressor Orange", "Arctic Red & Cyan", "Obsidian Coral Wing" },
+        ["F35C_LightningII"] = new HashSet<string> { "Test Aggressor", "Crimson Wave", "Cerulean Special" },
+        ["Su47_Berkut"] = new HashSet<string> { "Cobalt & Ember Splinter", "Gunship Crimson Trim" },
     };
 
     internal static void Tidy(List<(LiveryKey key, string label)> list, AircraftDefinition aircraft)

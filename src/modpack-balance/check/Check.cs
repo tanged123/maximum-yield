@@ -1031,6 +1031,10 @@ static class Check
     {
         Vector3 seated = WeaponGaps.Seated(new Vector3(0f, -0.52f, 0.1f), new Vector3(0f, -0.5f, 0f), new Vector3(0.01f, -0.12f, 0f));
         Same("Real missile on a bare wing", $"{seated.x:0.00} {seated.y:0.00} {seated.z:0.00}", "0.01 -0.14 0.10");
+        // A longer, thicker missile in a bay: its top stays below the roof, and it sits about the middle of the jet's own one.
+        Vector3 hung = WeaponGaps.Hung(new Bounds(new Vector3(0f, -0.5f, 0.3f), new Vector3(0.4f, 0.4f, 4f)), new Vector3(0f, -0.5f, 0f),
+            new Bounds(new Vector3(0.2f, -0.1f, 1f), new Vector3(0.2f, 0.2f, 3f)));
+        Same("Real missile in a bay", $"{hung.x:0.00} {hung.y:0.00} {hung.z:0.00}", "0.20 -0.20 0.70");
         Same("New keys", WeaponGaps.Stores.Select(store => store.Key).Distinct().Count(), WeaponGaps.Stores.Length);
         foreach (string aircraft in WeaponGaps.Stores.Select(store => store.Aircraft).Concat(WeaponGaps.Shared.Select(gap => gap.Item1))
                      .Concat(WeaponGaps.Twins.SelectMany(twin => new[] { twin.Item1, twin.Item3 })).Concat(WeaponGaps.Fits.SelectMany(fit => fit.Item3)).Distinct().Concat(WeaponGaps.FirstLoadout.Keys))

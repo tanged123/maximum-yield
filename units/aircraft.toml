@@ -749,6 +749,104 @@ span = 11
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
+[JAS39E_Gripen]
+name = "JAS 39E Gripen"
+group = "Fighters"
+mod = "macmillan-jets"
+ai = "common"
+ai_jobs = ["fighter"]
+callsign = "Viking"
+nation = "Europe"
+tier = "Workhorse"
+weapons_of = ["Europe", "NATO"]
+loadouts = ["Air to air: MBDA METEOR | IRIS-T", "Strike: GBU-12 Paveway II", "Anti-ship: RBS-15"]
+price = { ours = 68, author = 74 }
+carries = ["IRIS-T", "MBDA METEOR", "AIM-120D", "GBU-12 Paveway II", "RBS-15"]
+why = "A light single-engine fighter that needs only 520 m of runway. It cost more than the F-16XL; now it sits just above it."
+ace_tier = 1
+from_ships = false
+tail_hook = false
+in_missions = false  # until it has flown with the pack
+span = 8.64
+length = 15.25
+takeoff = 520
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[F35C_LightningII]
+name = "F-35C Lightning II"
+group = "Fighters"
+mod = "macmillan-jets"
+ai = "rare"
+ai_jobs = ["fighter"]
+callsign = "Harbor"
+nation = "US"
+tier = "Elite"
+weapons_of = ["US", "NATO"]
+loadouts = ["Stealth: AIM-120D", "Air to air: AIM-120D | AIM-9X", "Strike", "Anti-ship", "SEAD"]
+price = { ours = 130, author = 90 }
+rank = { ours = 4, author = 3 }
+carries = [
+    "AIM-9X", "AIM-120C-5", "AIM-120D", "GBU-12 Paveway II", "GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM",
+    "GBU-64 JDAM-ER", "AGM-84H SLAM-ER", "AGM-88G AARGM-ER", "AGM-154 JSOW", "AGM-158 JASSM",
+]
+why = "The carrier's F-35 costs a little less than the F-35A, because it has no anti-missile laser and no drones, but it is as hard to see on radar. Its author had it at the price of a Rafale."
+ace_tier = 2
+from_ships = true
+tail_hook = true
+in_missions = false  # until it has flown with the pack
+span = 13.16
+length = 15.73
+takeoff = 1200
+takeoff_music = "FS-20 Vortex"  # instead of a song with coarse vocals
+
+[Mirage4000]
+name = "Mirage 4000"
+group = "Fighters"
+mod = "macmillan-jets"
+ai = "common"
+ai_jobs = ["fighter"]
+callsign = "Marquis"
+nation = "Europe"
+tier = "Workhorse"
+weapons_of = ["France", "Europe", "NATO"]
+loadouts = [
+    "Air to air: MICA-EM", "Strike: AASM 250 HAMMER | GBU-12 Paveway II", "Close support: AS-30L",
+    "Anti-ship: AM39E Exocet",
+]
+carries = ["MICA-EM", "AASM 250 HAMMER", "GBU-12 Paveway II", "AS-30L", "AM39E Exocet"]
+ace_tier = 1
+from_ships = false
+tail_hook = false
+in_missions = false  # until it has flown with the pack
+span = 11.93
+length = 19.64
+takeoff = 1200
+hangars = ["Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[Su47_Berkut]
+name = "Su-47 Berkut"
+group = "Fighters"
+mod = "macmillan-jets"
+ai = "rare"
+ai_jobs = ["fighter"]
+callsign = "Taiga"
+nation = "Russia"
+tier = "Advanced"
+weapons_of = ["Russia"]
+loadouts = ["Air to air: R-77-1 | R-73", "Strike: Kh-38MT | KAB-500Kr", "Anti-ship: Kh-35U", "SEAD: Kh-31P"]
+price = { ours = 115, author = 126 }
+radar_size = { ours = 0.1, author = 0.045 }
+carries = ["R-73", "R-77-1", "Kh-31P", "Kh-35U", "Kh-38MT", "KAB-500Kr"]
+why = "The real one was a demonstrator with little stealth, so its radar signature goes from just under the Revoker's to a little over it, and its price down to match."
+ace_tier = 2
+from_ships = true
+tail_hook = true
+in_missions = false  # until it has flown with the pack
+span = 16.69
+length = 24.58
+takeoff = 1050
+hangars = ["Medium", "BunkerMedium"]
+
 [F15C_Eagle]
 name = "F-15D Eagle"
 group = "Fighters"

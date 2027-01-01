@@ -87,6 +87,9 @@ internal static class DawnCheck
             object point = At(3000f, false);
             Console.WriteLine($"      conditions {conditions:0.00}: cover {Cover(point):0.00}, rain {Rain(point):0.00}, lightning {Get(point, "LightningRate"):0.00}");
         }
+        float[] covers = new[] { 0.3f, 0.35f, 0.4f, 0.45f, 0.5f }.Select(c => { mission(c, 1500f); return Cover(At(0f, false)); }).ToArray();
+        Check.That(Enumerable.Range(1, 4).All(i => covers[i] > covers[i - 1] + 0.01f), "more clouds with each step of conditions, not five kinds of weather");
+        mission(0.95f, 1500f);
         Check.That(Rain(At(0f, false)) > 10f && Get(At(0f, false), "LightningRate") > 0f, "a mission with a storm starts in one");
 
         // "Before the Storm" in short: fair weather that the mission turns into a storm.
@@ -96,6 +99,8 @@ internal static class DawnCheck
         for (int i = 0; i < 1500; i++) Dawn.Follow(level, 1f, ref wind);
         Check.That(Rain(At(1500f, false)) > 10f && Mathf.Abs(Get(At(1500f, false), "NativeDeck") - 1500f) < 1f, "a storm that the mission brings arrives");
         Check.That(Mathf.Abs(wind.x - 18f) < 0.01f, "and so does its wind");
+        object told = AccessTools.Field(pack.GetType("DawnVisualPack.WeatherRounds"), "Settings").GetValue(null);
+        Check.That(Get(told, "Speed") == 18f && (int)AccessTools.Field(told.GetType(), "BaseSeconds").GetValue(told) == 0, "and Dawn's wind blows as strongly, in a sky that stays");
         Check.That(Mathf.Abs(Wind(wind, (float)value("WindVariability")) - 18f) < 0.01f, "at the mission's strength");
 
         var all = new ConfigFile(file + ".all", false);

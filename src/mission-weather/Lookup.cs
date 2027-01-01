@@ -12,6 +12,12 @@ internal static class Lookup
     internal static MethodInfo Method(Type type, string name, params Type[] parameters) =>
         AccessTools.DeclaredMethod(type, name, parameters.Length == 0 ? null : parameters) ?? throw new MissingMethodException(type.Name, name);
 
+    internal static FieldInfo Field(Type type, string name, Type expected)
+    {
+        FieldInfo field = AccessTools.DeclaredField(type, name);
+        return field != null && field.FieldType == expected ? field : throw new MissingFieldException(type.Name, name);
+    }
+
     internal static MethodInfo Getter(Type type, string name, Type expected)
     {
         MethodInfo get = AccessTools.PropertyGetter(type, name);

@@ -23,6 +23,7 @@ LOADOUTS = {
                       "TailHook_Multirole1"],
     "B1B_Lancer": ["B1B_PAB250_Rotary10", "B1B_PAB250_Rotary10", None, "B1B_PAB250_Rotary10"],
     "Su57_Felon": ["Su57_GSh301_Internal", "Su57_MB_AAM2", "Su57_MB_AAM1", "Su57_SB_AAM3", None, None],
+    "JP_FS42": ["JP_FS42_BAY_AAM-62", "JP_FS42_BAY_AAM-62", None, "JP_FS42_BAY_AAM-42", None, None, None],  # bays only, hard to see
     "CAS1": ["gun_ammo_35mm_720", None, None, None, "AGM_heavyx2", "AGM1_triple", "AAM3_double", "AAM3_double"],
 }
 
@@ -45,9 +46,11 @@ FERRIES = [("Ferry 1", "CargoJet1", (-62000, 1800, 10600), 90, 200), ("Ferry 2",
            ("Ferry 3", "CargoJet1", (-67000, 2400, 10000), 90, 200)]
 FULCRUMS = [("Fulcrum 1", "mig29_Fulcrum", (-34000, 4500, 48000), 185, 250), ("Fulcrum 2", "mig29_Fulcrum", (-32000, 4500, 48000), 185, 250)]
 RAID_1 = [("Lancer 1", "B1B_Lancer", (64000, 4000, 13000), 268, 240), ("Lancer 2", "B1B_Lancer", (66000, 4300, 11000), 268, 240),
-          ("Felon 1", "Su57_Felon", (58000, 5500, 15000), 266, 250), ("Felon 2", "Su57_Felon", (58000, 5500, 9000), 270, 250)]
+          ("Felon 1", "Su57_Felon", (58000, 5500, 15000), 266, 250), ("Opala 1", "JP_FS42", (58000, 5500, 9000), 270, 250)]
 RAID_2 = [("Brawler 1", "CAS1", (4000, 250, -46000), 355, 200), ("Brawler 2", "CAS1", (6000, 250, -46500), 355, 200),
           ("Brawler 3", "CAS1", (2000, 250, -46500), 0, 200)]
+
+ESCORTS = ("Felon 1", "Opala 1")  # a raid counts as beaten without them
 
 FULCRUMS_DELAY, RAID_1_DELAY, RAID_2_DELAY, RAID_LIMIT = 15, 100, 360, 600  # seconds from the patrol point
 # Seconds in which the transports are at risk. The game counts an aircraft that has landed as gone, so this has to end before
@@ -62,7 +65,7 @@ START_RANK, RANK_SPEED, MONEY = 5, 1.5, 80  # money in millions, for weapons
 # Free at the starting rank
 FREE = """
 SmallFighter1 RafaleM_AC8 Su33_FlankerD F15EX_MTD Su35S PALA_KR44_Revenant Multirole1 ASFX_ShindenII Su57_Felon MiG31B
-Aryx_F22E_StrikeRaptor Aryx_Interceptor1 AC7_YF23_BlackWidowII J20_NativeMinimum Su47_Berkut
+Aryx_F22E_StrikeRaptor Aryx_Interceptor1 AC7_YF23_BlackWidowII J20_NativeMinimum Su47_Berkut JP_FS42
 """.split()
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together
 
@@ -138,7 +141,7 @@ def build():
         names = story.fly(f"Spawn {raid}", PRIMEVA, flights)
         story.say(f"Say {raid}", message)
         story.start(f"Fight {raid}", f"{raid} down", f"{raid} limit")
-        story.kill(f"{raid} down", title, [name for name in names if not name.startswith("Felon")],
+        story.kill(f"{raid} down", title, [name for name in names if name not in ESCORTS],
                    [f"End {raid}", f"Say {raid} down", f"Count {raid}"])
         story.wait(f"{raid} limit", RAID_LIMIT, [f"End {raid}", f"Count {raid}"])
         story.stop(f"End {raid}", f"{raid} down", f"{raid} limit")

@@ -1911,7 +1911,6 @@ engine_limit = { sea = 1540, high = 2500 }
 why = "Its engines fade out near 1450 km/h low down and 2200 high up. Before, they pushed it to about 2050 just above the sea."
 note = "A sixth-generation fighter without a tail, Primeva's answer to the Huntsman. Four inner bays keep it hard to see, and it pulls 12 g: if you black out, it flies itself until you wake up. Its own missiles reach 22 km (AAM-42), 170 km (AAM-62) and stop incoming missiles from any side (SRKIM-12)."
 drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
-in_missions = false  # has flown well, goes in with the next set of missions
 ace_tier = 3
 takeoff_music = "KR-67 Ifrit"
 no_own_music = true

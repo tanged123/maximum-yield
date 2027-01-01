@@ -5327,6 +5327,10 @@
      "Count": 99
     },
     {
+     "UnitType": "JP_FS42",
+     "Count": 99
+    },
+    {
      "UnitType": "BS_UC48Bustard",
      "Count": 99
     },
@@ -5356,10 +5360,6 @@
     },
     {
      "UnitType": "J16_StrikeFlanker",
-     "Count": 99
-    },
-    {
-     "UnitType": "JP_FS42",
      "Count": 99
     },
     {

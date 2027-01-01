@@ -382,6 +382,11 @@ good = [
 ]
 
 [[plugin]]
+name = "Angel Flares"
+good = [{ line = "On: the angel flare salvo for [1-9]\\d* big planes" }]
+bad = ["Better Flares isn't installed"]
+
+[[plugin]]
 name = "Carrier Fixes"
 good = [
   { line = "Balance over the wheels: \\d+ aircraft checked", since = "1.6.0" },

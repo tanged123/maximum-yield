@@ -1127,6 +1127,7 @@ price = { ours = 120, author = 95 }
 rank = { ours = 3, author = 2 }
 why = "A radar plane in the class of the P-5 Mako, so it costs the same."
 from_ships = false
+angel_flares = true
 span = 35.1
 takeoff = 1800
 hangars = ["Medium"]
@@ -1487,6 +1488,7 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Bombing", "Cruise missiles", "Anti-ship", "Strike"]
 heavy = true
 from_ships = false
+angel_flares = true
 span = 36.5
 length = 27.4
 takeoff = 1200
@@ -1533,6 +1535,7 @@ carries = ["GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM", "GBU-64 JDAM-ER", "
 carries_added = ["GBU-31V2/B", "GBU-38/B"]
 why = "Real B-1Bs are reduced-signature, not stealth. It carries about two thirds of the Darkreach's bombs and is easier to see, so it belongs beside the PB-22, not above the Darkreach."
 from_ships = false
+angel_flares = true
 span = 41.8
 takeoff = 1200
 hangars = ["Medium"]
@@ -1556,6 +1559,7 @@ heavy = true
 price = { ours = 170, author = 900 }
 radar_size = { ours = 20, author = 0.1 }
 from_ships = false
+angel_flares = true
 span = 56.4
 takeoff = 2200
 hangars = ["Medium", "Large"]
@@ -1611,6 +1615,7 @@ price = { ours = 400, author = 450 }
 why = "It is much easier to see than the Alkyon, which costs 390M."
 drones = "Also launches the FQ-102 Hydra."
 from_ships = false
+angel_flares = true
 span = 43.6
 takeoff = 1907
 hangars = ["Medium"]
@@ -1636,6 +1641,7 @@ price = { ours = 500, author = 900 }
 why = "Balanced against the C-31F: one is the giant bomber, the other the giant transport. Its armour is thinner, its bomb load far larger."
 drones = "Also launches the FQ-102 Hydra."
 from_ships = false
+angel_flares = true
 span = 77.2
 takeoff = 1907
 hangars = ["Large"]
@@ -1678,6 +1684,7 @@ rank = { ours = 3, author = 0 }
 radar_size = { ours = 12, author = 0.01 }
 why = "Its radar signature and price were copied from the Darkreach. It is a slow patrol plane."
 from_ships = false
+angel_flares = true
 span = 36.95
 takeoff = 1200
 hangars = ["Large"]
@@ -1744,6 +1751,7 @@ rank = { ours = 4, author = 0 }
 radar_size = { ours = 20, author = 0.0025 }
 why = "Its radar signature and price were copied from the Alkyon. It has a 400 km air radar but no defence of its own, so it costs a little more than the Medusa."
 from_ships = false
+angel_flares = true
 span = 44.2
 takeoff = 1200
 hangars = ["Large"]
@@ -1765,6 +1773,7 @@ rank = { ours = 6, author = 0 }
 radar_size = { ours = 20, author = 0.0025 }
 why = "Its radar signature and price were copied from the Alkyon. It is a 747 with a 3 MW laser that reaches 46 km."
 from_ships = false
+angel_flares = true
 span = 64.4
 takeoff = 900
 hangars = ["Large"]
@@ -1804,6 +1813,7 @@ weapons_of = ["Any"]
 loadouts = ["Refuelling", "AWACS"]
 heavy = true
 from_ships = false
+angel_flares = true
 
 [CargoJet1]
 name = "C-75 Mercator"
@@ -1821,6 +1831,7 @@ loadouts = ["Supplies", "Vehicles", "AWACS", "Air defence", "Cruise missiles: Ra
 heavy = true
 note = "Its cargo hold takes up to 8 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
 from_ships = false
+angel_flares = true
 span = 75
 length = 51.3
 takeoff = 900
@@ -1842,6 +1853,7 @@ heavy = true
 note = "Its cargo hold takes up to 3 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets. Only with missiles of NATO countries and fictional ones."
 drones = "Also launches every installed Q-4D type and the FQ-102 Hydra."
 from_ships = false
+angel_flares = true
 span = 40.2
 takeoff = 800
 hangars = ["Medium", "Large", "BunkerMedium"]
@@ -1863,6 +1875,7 @@ rank = { ours = 5, author = 4 }
 no_nuclear = true  # Its mod adds a nuclear 155 mm gun.
 why = "Its guns outrange most air defence guns, so it needs a rank more than the transport it is built on."
 from_ships = false
+angel_flares = true
 
 [C31F_Transport]
 name = "C-31F Heavy Transport"
@@ -1886,6 +1899,7 @@ why = "Its radar signature was copied from the Darkreach, although it is a ten-e
 note = "Its cargo hold takes up to 16 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
 drones = "Also launches every installed Q-4D type and the FQ-102 Hydra."
 from_ships = false
+angel_flares = true
 span = 102
 takeoff = 1200
 hangars = ["Medium", "Large"]
@@ -1928,6 +1942,7 @@ rank = { ours = 6, author = 4 }
 no_nuclear = true  # Its mod fills the bays with up to 18 nuclear weapons each.
 why = "A bomber on the C-75's airframe. Its four bays hold more bombs than the Praetor's, so it has the big bombers' rank. It costs less than the Bastion because it has only a third of its armour."
 from_ships = false
+angel_flares = true
 span = 75
 takeoff = 900
 hangars = ["Large"]
@@ -1951,6 +1966,7 @@ price = { ours = 450, author = 320 }
 rank = { ours = 6, author = 5 }
 radar_size = { ours = 22, author = 18.7 }
 from_ships = false
+angel_flares = true
 # Fictional, but its mod adds single real missiles below the wings that its bays do better.
 carries = ["AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR", "AGM-158 JASSM"]
 borrowed_skins = true  # one test name for the Courier and the Bastion
@@ -1979,6 +1995,7 @@ borrowed_skins = true  # one test name for the Courier and the Bastion
 why = "It carries a superheavy's load and has its own guns against missiles, so it costs almost as much as the Centurion."
 note = "Its cargo hold takes up to 14 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
 from_ships = false
+angel_flares = true
 
 # ---- Superplanes. The dearest missiles are for players only, so each also has a loadout that aces can use.
 

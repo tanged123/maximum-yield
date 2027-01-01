@@ -26,6 +26,7 @@ namespace TakeoffMusic
             ["ms17poacher"] = "Q-4D Hammerhead",
             ["ka50_blackshark"] = "SAH-46 Chicane",
             ["kestrel"] = "FS-20 Vortex",
+            ["JP_FS42"] = "KR-67 Ifrit",
             ["baanish_centurion"] = "SFB-81 Darkreach",
             ["baanish_praetor"] = "Alkyon AB-4",
         };

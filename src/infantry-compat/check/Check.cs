@@ -132,6 +132,14 @@ internal static class Check
         Expect(Left(own, seats, crates, missiles) == "Custom Cargo, AGM-48" && Left(own, seats, missiles) == "Infantry x40, AGM-48" && Left(own, new WeaponMount[] { null }) == "none",
             "the game's own troops leave the list only where cargo is on it", new[] { Left(own, seats, crates, missiles), Left(own, seats, missiles) });
 
+        // The same through the game's own method, which every weapon list asks.
+        var bay = Blank<HardpointSet>();
+        bay.weaponOptions = new List<WeaponMount> { seats, crates, missiles };
+        var listed = new List<WeaponMount>();
+        WeaponChecker.GetAvailableWeaponsNonAlloc(null, bay, null, null, false, listed);
+        Expect(listed.SequenceEqual(new[] { crates, missiles }), "the game's list of a bay with cargo leaves its own troops out",
+            listed.Select(mount => mount.mountName));
+
         var side = Blank<FactionHQ>();
         AccessTools.Field(typeof(FactionHQ), "VehicleSupply").SetValue(side, Activator.CreateInstance(AccessTools.Field(typeof(FactionHQ), "VehicleSupply").FieldType));
         VehicleDefinition tank = shown.First(unit => unit.jsonKey == "MBT1"), gunners = shown.First(unit => unit.jsonKey == "LEO_INF_MG_TEAM");

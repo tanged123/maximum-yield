@@ -667,7 +667,7 @@ def check_limits(mission):
         errors.append("the UFO belongs in the test range only")
     if len(stocked) > 30:
         errors.append(f"{len(stocked)} types of aircraft are too many to be a choice")
-    short = len(stocked) <= 8  # then a higher rank only makes one special aircraft free
+    short = len(stocked) <= 9  # then a higher rank only makes one special aircraft free
     if (settings["playerStartingRank"] > (6 if short else 5) or side["playerJoinAllowance"] > 100
             or side["startingBalance"] > 1500):
         errors.append("the start leaves nothing to earn: rank up to 5 (6 with a short list), money up to 100, "

@@ -69,7 +69,7 @@ TIME_LIMIT, WARNING = 3000, 2400  # seconds for both deliveries
 # Rank 6 makes the Courier free. The list is short, so nothing else comes with it.
 START_RANK, RANK_SPEED, MONEY = 6, 1.0, 100  # money in millions, for cargo and weapons
 FREE = """
-jp_superheavy_ground_test CargoJet1 Aryx_CargoPlane1 QuadVTOL1 A10E_Thunderbolt CAS1 Fighter1 F15EX_MTD
+jp_superheavy_ground_test CargoJet1 Aryx_CargoPlane1 QuadVTOL1 Behemoth_BigVepr A10E_Thunderbolt CAS1 Fighter1 F15EX_MTD
 """.split()
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together
 

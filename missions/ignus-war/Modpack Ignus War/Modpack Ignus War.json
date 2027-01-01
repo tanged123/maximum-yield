@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "Two carrier groups, three islands between them, and nobody is going home early.\u000b\u000bTake Hogshead, Feldspar and Bifurca, and sink Primeva's carrier Taihang off Harmony Sands. The order is up to you. Destroy most of an island's garrison and our marines land and take the airbase, which you can then fly from.\u000b\u000bBoth sides launch aircraft all the time: a few light ones at first, more and heavier ones with every island. Bomb the factories at Harmony Sands and fewer of theirs come back.\u000b\u000bIf our carrier Resolute sinks, the war is lost. Land-based jets such as the F-16M can't use it, so find those at our airfields. You start with eleven types of aircraft and earn better ones, up to three superplanes. You can fly again after being shot down.",
+  "description": "Two carrier groups, three islands between them, and nobody is going home early.\u000b\u000bTake Hogshead, Feldspar and Bifurca, and sink Primeva's carrier Taihang off Harmony Sands. The order is up to you. Destroy most of an island's garrison and our marines land and take the airbase, which you can then fly from.\u000b\u000bBoth sides launch aircraft all the time: a few light ones at first, more and heavier ones with every island. Bomb the factories at Harmony Sands and fewer of theirs come back.\u000b\u000bIf our carrier Resolute sinks, the war is lost. Land-based jets such as the F-16M can't use it, so find those at our airfields. You start with twelve types of aircraft and earn better ones, up to four superplanes. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -1491,6 +1491,10 @@
      "Count": 6
     },
     {
+     "UnitType": "BS_RH68Sparrowhawk",
+     "Count": 6
+    },
+    {
      "UnitType": "Multirole1",
      "Count": 6
     },
@@ -1552,6 +1556,10 @@
     },
     {
      "UnitType": "ADA01B_Adler",
+     "Count": 1
+    },
+    {
+     "UnitType": "BS_Nightjar",
      "Count": 1
     }
    ],
@@ -1639,7 +1647,15 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "SAH10A_Adder",
+     "SolFaith_TankHelo1",
+     "Behemoth_BigVepr",
+     "BS_FS9BLawin",
      "JP_FQ20_AN",
+     "BS_KR37Rosomakha",
+     "BS_UC48Bustard",
+     "JP_B75",
+     "MY_FR88_Peregrine",
      "UFO",
      "ADF11F_WeaponUAV",
      "PWMK1",
@@ -1647,17 +1663,7 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod",
-     "BS_RH68Sparrowhawk",
-     "SAH10A_Adder",
-     "SolFaith_TankHelo1",
-     "Behemoth_BigVepr",
-     "BS_FS9BLawin",
-     "BS_KR37Rosomakha",
-     "BS_UC48Bustard",
-     "JP_B75",
-     "MY_FR88_Peregrine",
-     "BS_Nightjar"
+     "LVT_Belgorod"
     ],
     "weapons": []
    },

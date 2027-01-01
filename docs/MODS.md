@@ -18,7 +18,7 @@ This is version 1.1.0, the newest finished version. Mods updated since then are 
 | [Huntsman Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/huntsman-fixes) | 1.3.0 | Fixes the FR-80's log flood and its dashed tow cable. | Ours |
 | [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.3.0 | Gives the B-1B, F-15EX, JF-17 and Rafale M the game's own takeoff music. | Ours |
 | [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | Corrects stats that mods copied from vanilla units. | Ours |
-| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | Stops landing gear collapsing at the Type 004's and Charles de Gaulle's catapults, and the F-35A's hook sparking on spawn. | Ours |
+| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.2 | Stops landing gear collapsing at the Type 004's and Charles de Gaulle's catapults, and the F-35A's hook sparking on spawn. | Ours |
 | F-15 Eagle and Strike Eagle | 2.0.2 | F-15C and F-15E. Needs the Macmillan F-15EX/MTD, Modpack Balance 1.16.0 and all five .gz files beside the DLL. | Ours, with a model by someone else |
 | [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.8 | Gives harder NO Aces High squadrons better jets and weapons. | Ours |
 | [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.5.0 | Stops two false Blueprinter messages at startup. Needs Blueprinter. | Ours |

@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 using BepInEx.Configuration;
 using DroneOrders;
 using HarmonyLib;
+using NuclearOption.SavedMission;
 using UnityEngine;
 
 internal static class Check
@@ -23,6 +24,8 @@ internal static class Check
                 ?? folders.Select(f => Path.GetFullPath(Path.Combine(f, name + ".dll"))).Where(File.Exists).Select(Assembly.LoadFrom).FirstOrDefault();
         };
         Assembly.LoadFrom(Path.GetFullPath("MercatorStealthPods.dll"));
+        // The mods whose own rules the wingmen have to get past, where they were handed over.
+        foreach (string other in Directory.GetFiles("others", "*.dll")) Assembly.LoadFrom(Path.GetFullPath(other));
         Key();
         Words();
         Radio();
@@ -31,8 +34,23 @@ internal static class Check
         Patches();
         Kinds();
         Plans();
+        Stations();
+        Joining();
+        AcesDrones();
+        Paints();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
+    }
+
+    private static void Paints()
+    {
+        string[] names = { "BDF Air Superiority Grey - A", "BDF Low Visibility Grey - A", "PALA Desert Tactical - A", "PALA Night Interceptor - A" };
+        string[] sides = { "Boscali", "Boscali", "Primeva", "Primeva" };
+        That(Paint.Choose(names, sides, "Boscali") == 0 && Paint.Choose(names, sides, "Primeva") == 2, "a drone wears its side's standard paint");
+        That(Paint.Choose(names, sides, null) < 0, "no side, no choice");
+        That(Paint.Choose(names, new string[4], "Primeva") == 2, "a title can say whose paint it is");
+        That(Paint.SideOf("Night", "Primeva") == "Primeva" && Paint.SideOf("BDFN Strike", null) == "Boscali" && Paint.SideOf("PALAN Blue", "") == "Primeva", "whose livery the leader wears");
+        That(Paint.SideOf("Archer", null) == null && Paint.SideOf("BDF vs PALA", null) == null && Paint.SideOf(null, null) == null, "a squadron's own livery leaves it to the side it fights for");
     }
 
     private static void That(bool ok, string what)
@@ -136,6 +154,10 @@ internal static class Check
         Installs("the launches", () => Launches.Install(harmony));
         Installs("orders without bays", () => Homeless.Install(harmony));
         Installs("the larger carriers", () => Carriers.Install(harmony));
+        Installs("paint", () => Paint.Install(harmony));
+        Installs("other plugins' carriers", () => Hosts.Install(harmony));
+        That(Hosts.Further(268f) == 108f && Hosts.Further(40f) == 0f, "escorts stay clear of a wider carrier");
+        That(!Hosts.Add(null, null, null, null) && !Hosts.Is(null), "no carrier, no orders");
         Installs("wingmen", () => Wingmen.Install(harmony));
         Installs("a jammed drone", () => Jammed.Install(harmony));
         Installs("tactics", () => Tactics.Install(harmony));
@@ -144,6 +166,7 @@ internal static class Check
         Installs("the aircraft limit", () => SideLimit.Install(harmony));
         Installs("the drones of a carrier", Carried.Find);
         That(!Carried.Is(null), "no aircraft is no drone");
+        That(Carried.PreyFor(null, null) == null, "without another plugin the drones choose for themselves");
         Prefixed("StatusPanel", "Show");
         Prefixed("Deck", "Report");
         List<Patch> before = Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(FactionHQ), "DeployAIAircraft")).Prefixes.ToList();
@@ -198,6 +221,86 @@ internal static class Check
         var a = Tactics.Skill.Air; var g = Tactics.Skill.Ground;
         That(Tactics.Guard(new[] { g, a }) == -1 && Tactics.Guard(new[] { g, a, a }) == 1 && Tactics.Guard(new[] { g, g, g }) == -1 && Tactics.Guard(new[] { a, a, Tactics.Skill.Shield }) == -1, "one guard");
         That(Wingmen.Choices.All(choice => Drones.Others.Any(kind => kind.Key == choice.Drone)), "every wingman has a name in the list");
+        That(Wingmen.Choices.All(choice => choice.Drone == Drones.Hammerhead || choice.Drone == Drones.Hydra || Drones.IsHeavy(choice.Kind)), "every heavy wingman has a job");
+        That(Wingmen.Choices.Select(choice => choice.Kind).Distinct().Count() == Wingmen.Choices.Length, "no job twice");
+        var classes = ((IEnumerable<FieldInfo>)AccessTools.TypeByName("MercatorStealthPods.Hammerheads").GetFields(AccessTools.all)).Where(field => field.IsLiteral && field.FieldType == typeof(string)).Select(field => (string)field.GetRawConstantValue()).ToList();
+        foreach (var choice in Wingmen.Choices.Where(choice => choice.Drone == Drones.Hammerhead))
+            That(classes.Contains(choice.Kind) && Tactics.SkillOf(choice.Kind) != Tactics.Skill.Any, $"{choice.Name} is a class of the carriers' drones");
+    }
+
+    private static Loadout Of(int stations) => new Loadout(Enumerable.Repeat(Loadout.Mount.Empty, stations).ToList());
+
+    private static void Stations()
+    {
+        Func<int, int, int> Padded = (had, wanted) => { Loadout loadout = Of(had); Wingmen.Pad(loadout, wanted); return loadout.mounts.Count; };
+        That(Padded(7, 8) == 8 && Padded(8, 8) == 8 && Padded(7, 13) == 7 && Padded(0, 1) == 0, "a loadout gets one entry for the station, and only if that is what it lacks");
+        string[] known = File.ReadAllLines("aircraft.toml").Where(line => line.StartsWith("[")).Select(line => line.Trim('[', ']', ' ')).ToArray();
+        That(Wingmen.WithoutStation.Contains("J20_NativeMinimum"), "the J-20A keeps exactly its own stations");
+        That(Wingmen.WithoutStation.All(Wingmen.Leaders.ContainsKey), "aces can still bring drones with those fighters");
+        if (AccessTools.TypeByName("ErogeWeaponPack.Wt42.WtCatalog") is Type catalog)
+            That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(catalog, "AddSu35"))?.Prefixes.Count == 1, "the weapon pack doesn't see the Su-35S's station for drones");
+        else Console.WriteLine("      without the Eroge Weapon Pack its Su-35S rule isn't checked");
+        That(Wingmen.MayHave(true, true, true) && Wingmen.MayHave(true, false, true), "a player's fighter brings drones that the mission keeps off the hangar list");
+        That(!Wingmen.MayHave(false, true, true) && Wingmen.MayHave(false, false, true), "the computer keeps to the mission's list");
+        That(!Wingmen.MayHave(true, false, false) && !Wingmen.MayHave(false, false, false), "nobody gets the other side's drones where each side keeps to its own");
+        if (AccessTools.TypeByName("EqualizerMod.FactionArsenals") != null)
+            That(AccessTools.Field(typeof(Wingmen), "ofThisSide").GetValue(null) != null, "Equalizer is asked about the sides");
+        else Console.WriteLine("      without Equalizer the sides' own arsenals aren't checked");
+        string[] unknown = Wingmen.Leaders.Keys.Except(known).ToArray();
+        Console.WriteLine($"      {Wingmen.Leaders.Count} fighters bring wingmen; not in units/aircraft.toml: {(unknown.Length == 0 ? "none" : string.Join(", ", unknown))}");
+    }
+
+    /// <summary>A Unity object that the game's code takes for a living one.</summary>
+    private static T Alive<T>() where T : UnityEngine.Object
+    {
+        var made = (T)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(T));
+        AccessTools.Field(typeof(UnityEngine.Object), "m_CachedPtr").SetValue(made, new IntPtr(1));
+        return made;
+    }
+
+    /// <summary>Which aces bring drones, and whether the parts of NO Aces High that this needs are there.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void AcesDrones()
+    {
+        That(Aces.Brings(1, 2, 0, 0.2f) && !Aces.Brings(1, 2, 0, 0.3f) && !Aces.Brings(1, 2, 1, 0f), "tier 1: one pilot, seldom");
+        That(Aces.Brings(2, 4, 0, 0.4f) && !Aces.Brings(2, 4, 0, 0.6f) && !Aces.Brings(2, 4, 1, 0f), "tier 2: one pilot, every other time");
+        That(Aces.Brings(3, 4, 0, 0.99f) && Aces.Brings(3, 4, 1, 0.4f) && !Aces.Brings(3, 4, 2, 0f), "tier 3: the first always, a second one often, no third");
+        That(!Aces.Brings(3, Aces.LargeSquadron, 1, 0f), "one pilot of a large squadron");
+        Func<int, bool, int> Fitting = (tier, heavy) => Enumerable.Range(0, Wingmen.Choices.Length).Count(choice => Aces.Suits(choice, tier, heavy));
+        That(Fitting(1, true) == 2 && Fitting(2, false) == 4 && Fitting(3, true) == 6, $"{Fitting(1, true)}, {Fitting(2, false)} and {Fitting(3, true)} classes to choose from");
+        That(Enumerable.Range(0, Wingmen.Choices.Length).All(i => !Aces.Suits(i, 3, true) || Tactics.SkillOf(Wingmen.Choices[i].Kind) != Tactics.Skill.Ground), "none of them for ground targets");
+        if (AccessTools.TypeByName("NOAcesHigh.Encounters") == null) { Console.WriteLine("      without NO Aces High its parts aren't checked"); return; }
+        Installs("drones with aces", () => Aces.Install(new Harmony("check.aces")));
+    }
+
+    /// <summary>How a fighter's drones get off the ground, and when they join in the air instead.</summary>
+    private static void Joining()
+    {
+        That(!Wingmen.Flies(0f, 90f) && !Wingmen.Flies(200f, 20f) && Wingmen.Flies(60f, 100f), "drones that join in the air wait until the fighter flies");
+        That(Wingmen.Speed(0f, 300f) == 140f && Wingmen.Speed(200f, 600f) == 240f && Wingmen.Speed(500f, 300f) == 240f, "a little faster than the fighter, and not faster than they can");
+        That(!Wingmen.TooSlow(145f, false) && Wingmen.TooSlow(200f, false) && !Wingmen.TooSlow(200f, true) && Wingmen.TooSlow(300f, true), "a drone has time to taxi, and more on the runway");
+        That(Wingmen.FromShip(Drones.Hydra) && Wingmen.FromShip(Drones.Kestrel) && !Wingmen.FromShip(Drones.Vortex) && !Wingmen.FromShip(Drones.Hammerhead), "two kinds start from ships");
+        That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(Hangar), "CanSpawnAircraft"))?.Postfixes.Count == 1, "a hangar that fits the fighter fits its drones");
+        HiddenDrone();
+    }
+
+    /// <summary>The Vortex mod refuses an aircraft that is hidden in its settings, except while a wingman asks.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void HiddenDrone()
+    {
+        Type rule = AccessTools.TypeByName("JpT.NuclearOption.VortexConventional.Fs20VariantAvailability");
+        if (rule == null) { Console.WriteLine("      without the Vortex mod its rule isn't checked"); return; }
+        var drone = Alive<AircraftDefinition>();
+        drone.jsonKey = Drones.Vortex;
+        AccessTools.Field(rule, "localMask").SetValue(null, (ushort)(4095 & ~(1 << 8)));
+        MethodInfo request = AccessTools.DeclaredMethod(AccessTools.Inner(rule, "TrySpawn"), "Prefix");
+        Func<bool> Allowed = () => (bool)request.Invoke(null, new object[] { null, drone, null });
+        FieldInfo asking = AccessTools.Field(typeof(Wingmen), "asking");
+        That(!Allowed(), "the Vortex mod refuses the hidden FQ-20A");
+        asking.SetValue(null, drone);
+        That(Allowed(), "but not as a wingman");
+        asking.SetValue(null, null);
+        That(!Allowed(), "and refuses it again afterwards");
     }
 
     private static void Prefixed(string type, string method) =>

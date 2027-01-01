@@ -66,19 +66,22 @@ namespace ModpackBalance
                 "AGM-122 Sidearm", "AGM-130A-12", "AGM-154 JSOW", "AGM-154A JSOW", "AGM-158 JASSM", "AIM-160X SACM", "AIM-9Z Sidewinder II",
                 "HAAWC MK 54",
                 "Mk 82", "Mk 84", "CBU-87 CEM", "GBU-28", "GBU-31 JDAM", "GBU-38 JDAM", "AGM-158B JASSM-ER", "AGM-158C LRASM",
-                "ADM-160B MALD", "ADM-160C MALD-J", "Mk 62 Quickstrike", "Mk 65 Quickstrike", "AGM-86B ALCM", "B83", "AN/ASQ-153 Pave Spike", "BLU-27/B Napalm"
+                "ADM-160B MALD", "ADM-160C MALD-J", "Mk 62 Quickstrike", "Mk 65 Quickstrike", "AGM-86B ALCM", "B83", "AN/ASQ-153 Pave Spike", "BLU-27/B Napalm",
+                "AIM-260A JATM", "AIM-424 Malice", "GBU-8", "AGM-131 SRAM"
             },
             [Nation.France] = new[]
             {
-                "MICA-EM", "AS-30L", "AS-37 ARMAT", "AASM 250 HAMMER", "ASN4G", "AM39E Exocet"
+                "MICA-EM", "AS-30L", "AS-37 ARMAT", "AASM 250 HAMMER", "ASN4G", "AM39E Exocet",
+                "MICA-IR", "Matra Magic 2", "SCALP-EG", "ASMP"
             },
             [Nation.Europe] = new[]
             {
-                "AIM-132 ASRAAM", "IRIS-T", "Brimstone", "PGM 500", "PGM 2000", "RBS-15", "Stratus RS", "MBDA METEOR", "StormX Shadow"
+                "AIM-132 ASRAAM", "IRIS-T", "Brimstone", "PGM 500", "PGM 2000", "RBS-15", "Stratus RS", "MBDA METEOR", "StormX Shadow",
+                "Taurus KEPD-350", "Taurus KEPD-350K-2", "CVS401 Perseus", "AGM Armiger", "JSM"
             },
             [Nation.Israel] = new[]
             {
-                "Python-5", "Derby", "Delilah", "SPICE 250", "SPICE 1000", "SPICE 2000", "Spike-ER", "Spike NLOS"
+                "Python-5", "Derby", "Delilah", "SPICE 250", "SPICE 1000", "SPICE 2000", "Spike-ER", "Spike NLOS", "SEA BREAKER"
             },
             [Nation.Japan] = new[]
             {
@@ -92,14 +95,16 @@ namespace ModpackBalance
                 "3M22 Zircon", "3N22 Zircon 250kt", "APR-3M ORLAN", "PLAB-250",
                 "S-8KOM", "S-8OFP2", "S-8OM", "S-8TsM", "S-13B", "S-13T", "S-13DF", "Vikhr", "9M39", "FAB-250 M62",
                 "FAB-250 N1", "FAB-500 N3", "PTAB", "AO",
-                "R-74M2", "Kh-31PD", "Kh-31AD", "Kh-59M", "Kh-59MK", "Kh-69", "Kh-69 Cluster", "Grom-1", "KAB-250LG", "KAB-500Kr-M", "KAB-500LG", "KAB-500L-K"
+                "R-74M2", "Kh-31PD", "Kh-31AD", "Kh-59M", "Kh-59MK", "Kh-69", "Kh-69 Cluster", "Grom-1", "KAB-250LG", "KAB-500Kr-M", "KAB-500LG", "KAB-500L-K", "R-37M", "Kh-47M2 Kinzhal",
+                "VK-24M Striga", "SR-31R Halberd" // Primeva's own, which arms itself with Russian weapons
             },
             [Nation.China] = new[]
             {
                 "PL-2", "PL-5EII", "PL-8B", "PL-10", "PL-11", "PL-12A", "PL-15E", "PL-16E", "PL-17E", "TY-90",
                 "KD-88", "LS-6 250", "LS-6 500", "GB250", "GB500", "GB6A Cluster", "GB6B Penetrating Warhead",
                 "LD-10", "CM-102", "CM-401", "YJ-12", "YJ-15E", "YJ-17", "YJ-18E", "YJ-19", "YJ-20 ASBM",
-                "YJ-20A TNBM", "YJ-91"
+                "YJ-20A TNBM", "YJ-91", "YJ-9E", "YJ-21", "LD-8A", "AKF-98A", "TY-95 XDS", "KB-1 Jia",
+                "MPHM-60", "MPS-90" // our guess: no text names their maker, and they came with the pack's other new Chinese missiles
             },
             [Nation.Iran] = new[]
             {
@@ -113,7 +118,7 @@ namespace ModpackBalance
             "AIM-7M", "AIM-9B", "AIM-9M", "AIM-54C", "AIM-120B", "AGM-12C Bullpup", "AGM-62A Walleye II", "AGM-88C HARM",
             "AGM-122 Sidearm", "AGM-130A-12", "GBU-24 Paveway III", "GBU-62 LJDAM-ER", "AS-30L", "AS-37 ARMAT", "PGM 500",
             "PGM 2000", "R-24R", "R-24T", "R-27R", "R-27ER", "R-27ET", "R-60M", "Kh-25ML", "Kh-29T", "Kh-59", "PL-2",
-            "PL-5EII", "PL-8B", "PL-11", "PL-12A", "GB250", "GB500"
+            "PL-5EII", "PL-8B", "PL-11", "PL-12A", "GB250", "GB500", "Matra Magic 2", "GBU-8"
         };
 
         /// <summary>Weapons that the audit keeps for aces and special missions.</summary>
@@ -142,7 +147,9 @@ namespace ModpackBalance
             // FR-88 Peregrine
             ["Micromissile"] = "", ["Shoulder Lasers"] = "",
             // FS-41 Eclipse
-            ["AAM-45 Sabre"] = "Aryx_Interceptor1"
+            ["AAM-45 Sabre"] = "Aryx_Interceptor1",
+            // FS-42 Opala. Its own pods have the rack name "SWP-42 (...)" and never leave it
+            ["AAM-42"] = "JP_FS42", ["AAM-62"] = "JP_FS42", ["SRKIM-12"] = "JP_FS42"
         };
 
         private const string TorpedoBombers =
@@ -174,18 +181,21 @@ namespace ModpackBalance
             ["DCB-N15 nuclear depth bomb"] = Keys("UT_Skua, " + TorpedoBombers),
             // One to an aircraft: StarFront and our Star Front Carriers hang a single one from the middle of these. Any other
             // aircraft with a copy of the Ifrit's pylons would take one on every pylon.
-            ["ASM-9A Mjolnir"] = Keys("Multirole1, Fighter1, BS_Nightjar, Aryx_Interceptor1, Aryx_F22E_StrikeRaptor, ADA01B_Adler, ADF01_FALKEN, ADFX02_Morgan, ASFX_ShindenII, CFA44_Nosferatu, X02S_StrikeWyvern, XFA27_Scarface")
+            ["ASM-9A Mjolnir"] = Keys("Multirole1, JP_KR67_B, JP_KR67_X2, JP_KRB67_A, Fighter1, BS_Nightjar, Aryx_Interceptor1, Aryx_F22E_StrikeRaptor, ADA01B_Adler, ADF01_FALKEN, ADFX02_Morgan, ASFX_ShindenII, CFA44_Nosferatu, X02S_StrikeWyvern, XFA27_Scarface")
         };
+
+        private const string Meteor = "MBDA METEOR";
 
         /// <summary>
         /// Weapons that a second mod adds under another name, and the one that stays. The R-27ER has the same name in both
-        /// mods, so it goes by the key of its rack.
+        /// mods, so it goes by the key of its rack. So does the Meteor: the Multi Missile pack's flies 45 km, the Eroge Weapon Pack's 150.
         /// </summary>
         internal static readonly Dictionary<string, string> SameAs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
             ["AIM-9M Sidewinder"] = "AIM-9M", ["AIM-9X Sidewinder"] = "AIM-9X", ["AIM-120D AMRAAM"] = "AIM-120D", ["AIM-2000 IRIS-T"] = "IRIS-T",
             ["MBDA Brimstone"] = "Brimstone", ["GBU-39"] = "GBU-39 SDB", ["GBU-53 StormBreaker"] = "GBU-53/B SDB II",
             ["AGM-84K SLAM-ER"] = "AGM-84H SLAM-ER", ["r_27er"] = "R-27ER",
+            ["METEOR_Single"] = Meteor, ["METEOR_Double"] = Meteor, ["METEOR_Single_f22"] = Meteor, ["METEOR_Triple_f22"] = Meteor,
             // The same numbers under another name, on one aircraft beside the original.
             ["3S-RMM"] = "MMR-S3", ["FAB-250 N1"] = "FAB-250 M62"
         };

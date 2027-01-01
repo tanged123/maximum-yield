@@ -26,7 +26,10 @@ namespace ModpackBalance
             /// <summary>The weapon pack's rack that holds the real missile.</summary>
             internal readonly string Donor;
 
-            /// <summary>The game's rack that the pack made it from. Both missiles touch the same pylon.</summary>
+            /// <summary>
+            /// The game's rack that the pack made it from. Both missiles touch the same pylon. Null if it has no such rack or the
+            /// jet carries it in a bay: then the real missile goes by its shape, its top where the top of the jet's own one is.
+            /// </summary>
             internal readonly string Like;
 
             /// <summary>The jet's own store that its mod made from the game's rack.</summary>
@@ -35,7 +38,11 @@ namespace ModpackBalance
             /// <summary>Whether the jet's own store has a small rack above the missile, which the new one needs too.</summary>
             internal readonly bool KeepsRack;
 
-            internal Store(string key, string aircraft, string donor, string like, string seat, bool keepsRack = false)
+            /// <summary>For a bay that the real missile only just fits: how much further up, back and nose down it lies than the jet's own one. Metres and degrees.</summary>
+            internal readonly Vector3 Moved;
+            internal readonly float NoseDown;
+
+            internal Store(string key, string aircraft, string donor, string like, string seat, bool keepsRack = false, Vector3 moved = default, float noseDown = 0f)
             {
                 Key = key;
                 Aircraft = aircraft;
@@ -43,6 +50,8 @@ namespace ModpackBalance
                 Like = like;
                 Seat = seat;
                 KeepsRack = keepsRack;
+                Moved = moved;
+                NoseDown = noseDown;
             }
         }
 
@@ -58,7 +67,32 @@ namespace ModpackBalance
             new Store("mpb_asfx_aam4", "ASFX_ShindenII", "EWP_AAM4", "AAM2_single", "ASFX_W_AAM29"),
             new Store("mpb_asfx_asm2", "ASFX_ShindenII", "EWP_ASM2", "AShM1_single", "ASFX_W_AShM300"),
             new Store("mpb_asfx_gbu54", "ASFX_ShindenII", "EWP_GBU54BUSAF", "bomb_250_glide_single", "ASFX_W_PAB250LR"),
-            new Store("mpb_rafale_meteor", "RafaleM_AC8", "METEOR_Single", "AAM2_single", "RafaleM_S_AAM2_single"),
+            new Store("mpb_rafale_meteor", "RafaleM_AC8", "EWP_METEOR", "AAM4_single", "RafaleM_S_AAM4_single"),
+            // The pack doesn't know the three jets below. The Mirage's Exocet has a rack of its own mod's making.
+            new Store("mpb_jas39_irist", "JAS39E_Gripen", "EWP_IRIST", "AAM1_single", "JAS39E_S_AAM1_single"),
+            new Store("mpb_jas39_meteor", "JAS39E_Gripen", "EWP_METEOR", "AAM4_single", "JAS39E_S_AAM4_single"),
+            new Store("mpb_jas39_aim120d", "JAS39E_Gripen", "EWP_AIM120D", "AAM2_single", "JAS39E_S_AAM2_single"),
+            new Store("mpb_jas39_gbu12", "JAS39E_Gripen", "EWP_GBU12", "bomb_250_single", "JAS39E_S_bomb_250_single"),
+            new Store("mpb_jas39_rbs15", "JAS39E_Gripen", "RBS15_single", "AShM2_single", "JAS39E_S_AShM2_single"),
+            new Store("mpb_m4000_mica", "Mirage4000", "EWP_MICAEM", "AAM2_single", "Mirage4000_S_AAM2_single"),
+            new Store("mpb_m4000_magic2", "Mirage4000", "EWP_MAGIC2", "AAM1_single", "Mirage4000_S_AAM1_single"),
+            new Store("mpb_m4000_aasm", "Mirage4000", "EWP_AASM250SBU38", "bomb_250_glide_single", "Mirage4000_S_bomb_250_glide_single"),
+            new Store("mpb_m4000_gbu12", "Mirage4000", "EWP_GBU12", "bomb_250_single", "Mirage4000_S_bomb_250_single"),
+            new Store("mpb_m4000_as30l", "Mirage4000", "EWP_AS30L", "AShM2_single", "Mirage4000_S_AShM2_single"),
+            new Store("mpb_m4000_exocet", "Mirage4000", "exocet_am39_block3c_single", null, "Mirage4000_S_AShM1_single"),
+            new Store("mpb_f35c_aim260a", "F35C_LightningII", "EWP_AIM260A", "AAM2_single", "F35C_MSL_AAM2_single"),
+            new Store("mpb_f35c_bay_aim260a", "F35C_LightningII", "EWP_AIM260A", null, "F35C_BM_AAM2"),
+            new Store("mpb_mig31_r37m", "MiG31B", "EWP_R37M", "AShM1_single", "MiG31B_S_AShM1_single"),
+            new Store("mpb_su47_r73", "Su47_Berkut", "EWP_R73", "AAM1_single", "Su47_W_MMR_S3"),
+            new Store("mpb_su47_r771", "Su47_Berkut", "EWP_R771", "AAM2_single", "Su47_W_AAM29"),
+            new Store("mpb_su47_kh31p", "Su47_Berkut", "EWP_KH31P", "ARM1_single", "Su47_W_ARAD116"),
+            new Store("mpb_su47_kh35u", "Su47_Berkut", "EWP_KH35U", "AShM1_single", "Su47_W_AShM300"),
+            new Store("mpb_su47_kh38mt", "Su47_Berkut", "EWP_KH38MT", "bomb_500_glide_single", "Su47_W_GBM500LR"),
+            new Store("mpb_su47_kab500kr", "Su47_Berkut", "EWP_KAB500KR", "bomb_500_glide_single", "Su47_W_GBM500LR"),
+            // The front bay gets shallower towards the back, where the R-73 has its widest fins. So it lies along the door.
+            new Store("mpb_su47_bay_r73", "Su47_Berkut", "EWP_R73", null, "Su47_FB_AAM1", moved: new Vector3(0f, 0.03f, -0.05f), noseDown: 3f),
+            new Store("mpb_su47_bay_r771", "Su47_Berkut", "EWP_R771_x3_Bay_F", null, "Su47_MB_AAM2"),
+            new Store("mpb_su47_bay_kab500kr", "Su47_Berkut", "EWP_KAB500KR", null, "Su47_MB_GPO500"),
             new Store("mpb_sb3_gbu12", "SuperBuccaneerS1A_Local", "EWP_GBU12_Rack_7428d4d5", "bomb_500_single", "SuperBuccaneer_bomb_500_single", true),
             new Store("mpb_sb3_gbu54", "SuperBuccaneerS1A_Local", "EWP_GBU54BUSAF", "bomb_250_glide_single", "SuperBuccaneer_bomb_250_glide_single", true)
         };
@@ -124,6 +158,9 @@ namespace ModpackBalance
             ["Su33_nuclearBomb1_external"] = "GPO-N (1.5kt)",
             ["MiG31B_S_nuclearBomb1_external"] = "GPO-N (1.5kt)",
             ["XFA33B_M_AIR2"] = "AIR-2 Genie",
+            ["C31_Boom"] = "Refueling Boom",
+            ["C31_WingPod"] = "Refueling Pod",
+            ["C31_Aux32"] = "Transfer Tank (32 t)",
             ["jf17_yan1_quad"] = "yan-1 Escort Missile x4",
             ["Behemoth_NoseGuns"] = "GN-85 Hrim and GN-30 Dzhmil" // the game names a rack after its first gun only
         };
@@ -305,9 +342,9 @@ namespace ModpackBalance
         private static WeaponMount Find(Encyclopedia book, Store store)
         {
             if (Encyclopedia.WeaponLookup.TryGetValue(store.Key, out WeaponMount known) && known != null) return known;
-            WeaponMount donor = Rack(store.Donor), like = Rack(store.Like), seat = Rack(store.Seat);
-            if (donor == null || like == null || seat == null) return null;
-            WeaponMount mount = Build(store.Key, donor, like, seat, store.KeepsRack);
+            WeaponMount donor = Rack(store.Donor), like = store.Like == null ? null : Rack(store.Like), seat = Rack(store.Seat);
+            if (donor == null || like == null && store.Like != null || seat == null) return null;
+            WeaponMount mount = Build(store, donor, like, seat);
             if (mount == null) return null;
             book.weaponMounts.Add(mount);
             Encyclopedia.WeaponLookup.Add(store.Key, mount);
@@ -322,10 +359,12 @@ namespace ModpackBalance
             return Encyclopedia.WeaponLookup.TryGetValue(key, out WeaponMount mount) && mount != null && mount.prefab != null ? mount : null;
         }
 
-        private static WeaponMount Build(string key, WeaponMount donor, WeaponMount like, WeaponMount seat, bool keepsRack)
+        private static WeaponMount Build(Store store, WeaponMount donor, WeaponMount like, WeaponMount seat)
         {
-            MountedMissile real = Missile(donor), stock = Missile(like), own = Missile(seat);
-            if (real == null || real.info == null || stock == null || own == null) return null;
+            string key = store.Key;
+            MountedMissile real = Missile(donor), stock = like == null ? null : Missile(like);
+            MountedMissile[] own = seat.prefab.GetComponentsInChildren<MountedMissile>(true);
+            if (real == null || real.info == null || like != null && stock == null || own.Length == 0) return null;
             if (holder == null)
             {
                 // Switched off, so that the stores in it stay parts to copy and never act as weapons themselves.
@@ -335,27 +374,37 @@ namespace ModpackBalance
             }
             var body = new GameObject(key);
             body.transform.SetParent(holder.transform, false);
-            if (keepsRack)
+            if (store.KeepsRack)
                 foreach (Transform part in seat.prefab.transform)
                     if (part.GetComponentInChildren<MountedMissile>(true) == null) Object.Instantiate(part.gameObject, body.transform, false);
-            GameObject copy = Object.Instantiate(real.gameObject, body.transform, false);
-            copy.name = key + "_store";
-            copy.transform.localRotation = Turn(donor, real);
-            copy.transform.localPosition = Seated(Place(donor, real), Place(like, stock), Place(seat, own));
-            MountedMissile mounted = copy.GetComponent<MountedMissile>();
-            mounted.info = real.info;
-            mounted.ammo = 1;
-            RailDirection(mounted) = RailDirection(own);
-            RailLength(mounted) = RailLength(own);
-            RailSpeed(mounted) = RailSpeed(own);
-            RailDelay(mounted) = RailDelay(own);
+            Bounds shape = Shape(donor, real);
+            Bounds[] seats = stock != null ? null : own.Select(missile => Shape(seat, missile)).ToArray();
+            if (seats != null && seat.missileBay) Spread(seats, shape.size.x);
+            for (int i = 0; i < own.Length; i++)
+            {
+                GameObject copy = Object.Instantiate(real.gameObject, body.transform, false);
+                copy.name = key + "_store" + (i == 0 ? "" : (i + 1).ToString());
+                copy.SetActive(true);
+                Quaternion tilt = Tilt(store.NoseDown);
+                copy.transform.localRotation = tilt * Turn(donor, real);
+                copy.transform.localPosition = stock != null ? Seated(Place(donor, real), Place(like, stock), Place(seat, own[i]))
+                    : store.NoseDown != 0f ? Tucked(shape, Place(donor, real), seats[i], tilt, store.Moved)
+                    : Hung(shape, Place(donor, real), seats[i], seat.missileBay);
+                MountedMissile mounted = copy.GetComponent<MountedMissile>();
+                mounted.info = real.info;
+                mounted.ammo = 1;
+                RailDirection(mounted) = RailDirection(own[i]);
+                RailLength(mounted) = RailLength(own[i]);
+                RailSpeed(mounted) = RailSpeed(own[i]);
+                RailDelay(mounted) = RailDelay(own[i]);
+            }
 
             // The jet's own store brings the flags, and the drag and weight of a store without a pylon.
             WeaponMount mount = Object.Instantiate(seat);
             mount.name = mount.jsonKey = key;
             mount.prefab = body;
             mount.info = real.info;
-            mount.ammo = 1;
+            mount.ammo = own.Length;
             mount.Initialize(); // names it and works out its weight
             return mount;
         }
@@ -364,6 +413,68 @@ namespace ModpackBalance
         internal static Vector3 Seated(Vector3 real, Vector3 stock, Vector3 own)
         {
             return own + (real - stock);
+        }
+
+        /// <summary>
+        /// Where the real missile goes by its shape: its top as high as the jet's own missile's, and one middle above the other.
+        /// A thicker one in a bay goes by the lower edge instead, or it would stick out through the closed doors.
+        /// </summary>
+        internal static Vector3 Hung(Bounds real, Vector3 place, Bounds own, bool bay)
+        {
+            float up = bay && real.size.y > own.size.y ? own.min.y - real.min.y : own.max.y - real.max.y;
+            return place + new Vector3(own.center.x - real.center.x, up, own.center.z - real.center.z);
+        }
+
+        /// <summary>Where a tilted missile goes: its middle at that of the jet's own one, moved by so much.</summary>
+        internal static Vector3 Tucked(Bounds real, Vector3 place, Bounds own, Quaternion tilt, Vector3 moved)
+        {
+            return own.center + moved - tilt * (real.center - place);
+        }
+
+        internal static Quaternion Tilt(float noseDown)
+        {
+            double half = noseDown * Math.PI / 360.0;
+            return new Quaternion((float)Math.Sin(half), 0f, 0f, (float)Math.Cos(half));
+        }
+
+        /// <summary>Moves missiles that lie side by side apart, if the real one is wider than the gap between their middles.</summary>
+        internal static void Spread(Bounds[] seats, float width)
+        {
+            float[] columns = seats.Select(seat => seat.center.x).OrderBy(x => x).ToArray();
+            float middle = (columns[0] + columns[columns.Length - 1]) / 2f;
+            float gap = columns.Zip(columns.Skip(1), (left, right) => right - left).Where(step => step > 0.05f).DefaultIfEmpty(width).Min();
+            if (gap >= width) return;
+            for (int i = 0; i < seats.Length; i++)
+            {
+                Vector3 center = seats[i].center;
+                center.x = middle + (center.x - middle) * width / gap;
+                seats[i].center = center;
+            }
+        }
+
+        /// <summary>The box around a missile on its rack. Taken from the meshes, because a store that is switched off has no box of its own.</summary>
+        private static Bounds Shape(WeaponMount mount, MountedMissile missile)
+        {
+            Matrix4x4 rack = mount.prefab.transform.worldToLocalMatrix;
+            Bounds? box = null;
+            foreach (MeshFilter part in missile.GetComponentsInChildren<MeshFilter>(true).Where(part => part.sharedMesh != null))
+            {
+                // A weapon pack leaves the game's missile inside its own, switched off.
+                if (part.TryGetComponent(out MeshRenderer look) && !look.enabled) continue;
+                Bounds mesh = part.sharedMesh.bounds;
+                for (int corner = 0; corner < 8; corner++)
+                {
+                    var side = new Vector3((corner & 1) == 0 ? -1f : 1f, (corner & 2) == 0 ? -1f : 1f, (corner & 4) == 0 ? -1f : 1f);
+                    Vector3 point = (rack * part.transform.localToWorldMatrix).MultiplyPoint3x4(mesh.center + Vector3.Scale(mesh.extents, side));
+                    if (box is Bounds known)
+                    {
+                        known.Encapsulate(point);
+                        box = known;
+                    }
+                    else box = new Bounds(point, Vector3.zero);
+                }
+            }
+            return box ?? new Bounds(Place(mount, missile), Vector3.zero);
         }
 
         private static MountedMissile Missile(WeaponMount mount)

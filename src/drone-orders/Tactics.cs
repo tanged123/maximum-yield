@@ -35,11 +35,16 @@ internal static class Tactics
     {
         ["UCAV1_internal_A2A"] = Skill.Air, ["Msp_UCAV1_Gunfighter"] = Skill.Air, ["Aryx_UCAV1_internal_Fighter"] = Skill.Air, ["P_MiniDrone1_single_A2A"] = Skill.Air,
         ["UCAV1_internal_A2G"] = Skill.Ground, ["Aryx_UCAV1_internal_Strike"] = Skill.Ground, ["P_MiniDrone1_single_A2G"] = Skill.Ground,
+        [Drones.VortexAir] = Skill.Air, [Drones.KestrelAir] = Skill.Air, [Drones.VortexGround] = Skill.Ground, [Drones.KestrelGround] = Skill.Ground,
         ["Aryx_UCAV1_internal_EWAR"] = Skill.Radar, ["baanish_ucav1_karambit6"] = Skill.Radar
     };
 
     private static readonly Dictionary<object, string> given = new Dictionary<object, string>();
     private static IList flights;
+
+    /// <summary>All aircraft with drones, as the mod's own objects, the oldest first.</summary>
+    internal static IEnumerable<Component> Flights => flights.Cast<Component>();
+
     private static MethodInfo canHurt, preyOf;
     private static FieldInfo homeward, station, placed, home, bays, hold, bayDuty, holdDuty, holdKind, standing, dutyPoint, dutyArea;
     private static PropertyInfo bayKind;
@@ -151,7 +156,7 @@ internal static class Tactics
 
     private static void Lead(Component flight, Aircraft leader, object[] drones)
     {
-        bool aboard = Fleet.Deck(leader) != null;
+        bool aboard = Fleet.Deck(leader) != null || Hosts.Is(leader);
         bool commanded = Command.Read(leader, out Command.Say? order, out Task task, out GlobalPosition place, out Unit at);
         Skill[] skills = drones.Select(drone => SkillOf(Fleet.Kind(drone))).ToArray();
         int guard = aboard ? Guard(skills) : -1;
@@ -165,8 +170,9 @@ internal static class Tactics
             if (role == Role.Own)
             {
                 there = false;
-                role = !aboard ? prey != null && Can(drones[i], prey) ? Role.Attack : Raven.Is(drones[i]) ? Role.Guard : Role.Hunt
+                role = !aboard ? prey != null && Can(drones[i], prey) ? Role.Attack : Raven.Is(drones[i]) || Aces.Is(Fleet.Craft(drones[i])) ? Role.Guard : Role.Hunt
                     : i == guard ? Role.Guard : skills[i] == Skill.Shield ? Role.Guard : Role.Hunt;
+                if (aboard && role == Role.Hunt && Carried.PreyFor(leader, Fleet.Craft(drones[i])) is Unit wanted && Can(drones[i], wanted)) (role, prey) = (Role.Attack, wanted);
             }
             else if (role == Role.Hunt && at != null && !at.disabled && Can(drones[i], at)) (role, prey) = (Role.Attack, at);
             Give(flight, leader, drones[i], role, prey, place, there, again: aboard && role != Role.Aboard);

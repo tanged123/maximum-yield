@@ -245,7 +245,7 @@ def build():
     war.phase(*trigger, done)
 
     # From eight in the morning. The clock runs ten times as fast, so the rockets go up in the evening.
-    return war.finished(DESCRIPTION, {"allowEventContent": False}, {"timeOfDay": 8.0, "timeFactor": 1.0}, BANNED)
+    return war.finished(DESCRIPTION, {"allowEventContent": False}, {"timeOfDay": 6.2, "timeFactor": 1.0}, BANNED)
 
 
 if __name__ == "__main__":

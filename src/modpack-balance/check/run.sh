@@ -16,5 +16,5 @@ cp plugin/ModpackBalance.dll lib/
 mcs -nologo -langversion:latest -r:lib/BepInEx.dll,lib/0Harmony.dll,lib/Assembly-CSharp.dll,lib/Mirage.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/ModpackBalance.dll \
   -r:lib/netstandard.dll "$here/Check.cs" -out:lib/check.exe
 mods=()
-while IFS= read -r -d '' dll; do mods+=("$dll"); done < <(find -L "$game/BepInEx/plugins" \( -name 'F35A.Vector.dll' -o -name 'ErogeWeaponPack*.dll' -o -name 'C31.HeavyTransport.dll' -o -name 'F4PhantomMod.dll' -o -name 'VortexConventional.dll' \) -print0)
+while IFS= read -r -d '' dll; do mods+=("$dll"); done < <(find -L "$game/BepInEx/plugins" \( -name 'F35A.Vector.dll' -o -name 'ErogeWeaponPack*.dll' -o -name 'C31.HeavyTransport.dll' -o -name 'F4PhantomMod.dll' -o -name 'VortexConventional.dll' -o -name 'J16_Compat035.dll' -o -name 'Centurion.dll' \) -print0)
 mono lib/check.exe "${RACKS:-1500}" "${mods[@]}"

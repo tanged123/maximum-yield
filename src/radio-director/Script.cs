@@ -33,6 +33,9 @@ public sealed class Script
         /// speaker is one person, and their id is the voice.
         /// </summary>
         public string[] Voices;
+
+        /// <summary>Only units whose voice on the radio is one of these, or who have none yet, take the role.</summary>
+        public bool Own;
     }
 
     public sealed class Line
@@ -41,6 +44,9 @@ public sealed class Script
 
         /// <summary>Id of the speaker in the cast.</summary>
         public string By;
+
+        /// <summary>The voices that say it, if not all of the role's.</summary>
+        public string[] Voices;
 
         /// <summary>The words, as the caption shows them.</summary>
         public string Say;
@@ -91,6 +97,9 @@ public sealed class Script
         /// <summary>Triggers with the same group share their cooldowns.</summary>
         public string Group;
 
+        /// <summary>The same words may come back soon: for answers to the player, which must never fail to come.</summary>
+        public bool Repeat;
+
         /// <summary>For a mission's message: leave it on the screen as well, for a warning that must also be read.</summary>
         public bool Show;
     }
@@ -126,6 +135,9 @@ public sealed class Script
             if (string.IsNullOrWhiteSpace(entry.Value.Say)) throw new InvalidDataException($"line {entry.Key} has no words");
             if (entry.Value.By == null || !script.Cast.ContainsKey(entry.Value.By))
                 throw new InvalidDataException($"line {entry.Key} has no speaker from the cast");
+            if (entry.Value.Voices != null && (script.Cast[entry.Value.By].Voices == null || entry.Value.Voices.Length == 0
+                                               || Array.Exists(entry.Value.Voices, v => Array.IndexOf(script.Cast[entry.Value.By].Voices, v) < 0)))
+                throw new InvalidDataException($"line {entry.Key} has a voice that isn't its speaker's");
         }
         foreach (KeyValuePair<string, Speaker> entry in script.Cast)
             if (string.IsNullOrWhiteSpace(entry.Value.Name)) throw new InvalidDataException($"speaker {entry.Key} has no name");

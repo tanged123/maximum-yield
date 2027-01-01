@@ -243,6 +243,7 @@ internal static class Check
         var loud = new[] { "Grey/1", "Test Aggressor/2", "Sea Blue/3", "Tropical Ace/4" };
         Expect("the Rafale loses its garish liveries only", Listed("RafaleM_AC8", loud, "Tropical Ace") == "Grey, Sea Blue, Tropical Ace");
         Expect("and another aircraft keeps liveries of the same name", Listed("Fighter1", loud) == "Grey, Test Aggressor, Sea Blue, Tropical Ace");
+        Expect("so does each of the CI-39 family", new[] { "CI-39", "CI-41", "CI-42", "CI-43" }.All(key => Listed(key, new[] { "Olive Bands/1", "Olive Bands/1", "Red Net/2", "Red Net/2", "Fox/3" }) == "Olive Bands"));
         Expect("the FS-12 loses the tiger from the Skins folder only", Listed("Fighter1", new[] { "Grey/1" }, "TAL_Revoker_TigerMeet", "TAL_Other") == "Grey, TAL_Other");
     }
 

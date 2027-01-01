@@ -78,7 +78,7 @@ Stonehenge fires nuclear airbursts at any pilot it can see. It is blind below 60
 warnings: ten seconds before the shot it starts to aim, so dive. Five seconds before the shot its aim is fixed, so turn \
 hard and leave that spot. Without its fire-control bunker it shoots half as often.""", "")
 
-DESCRIPTION = f"""A storm over the Ignus Archipelago. Primeva has taken Ashwood island and {THREAT}
+DESCRIPTION = f"""A storm over the Ignus Archipelago, and the light is going. Primeva has taken Ashwood island and {THREAT}
 
 Take a jet from the northern air base and fly to the entry point, where two Rafale Ms join you. Three warships \
 hold the strait. You can fight them, or pass them low, under the cloud.{SURVIVE}
@@ -170,7 +170,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(IGNUS, bases),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 16.5, "weatherIntensity": 0.8, "cloudAltitude": 1300.0, "windSpeed": 9.0,
+        environment={"timeOfDay": 17.4, "weatherIntensity": 0.8, "cloudAltitude": 1300.0, "windSpeed": 9.0,
                      "windTurbulence": 0.3, "windHeading": 240.0},
         aircraft=story.aircraft, objectives=story.objectives, outcomes=story.outcomes, **units)
 

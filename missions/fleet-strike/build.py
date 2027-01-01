@@ -64,13 +64,13 @@ START_RANK, RANK_SPEED, MONEY = 4, 1.5, 80  # money in millions, for weapons
 # Free at the starting rank
 FREE = """
 SuperBuccaneerS1A_Local RafaleM_AC8 F15EX_MTD Multirole1 P5_Mako A55BEvictor_Local PB22Trident EW1
-F35A_Vector2080 B1B_Lancer
+F35A_Vector2080 B1B_Lancer JAS39E_Gripen
 """.split()
 LATER = "FastBomber1 JP_B75".split()  # free from rank 5, the B-75 from rank 6
 SUPERPLANES = "ADFX02_Morgan".split()  # free from rank 7
 AIRCRAFT = dict.fromkeys(FREE + LATER, 4) | dict.fromkeys(SUPERPLANES, 1)  # how many of each, for everyone together
 
-DESCRIPTION = """Primeva's invasion fleet lies at three anchorages west of Ashwood, waiting for the tide. In \
+DESCRIPTION = """Just before sunrise. Primeva's invasion fleet lies at three anchorages west of Ashwood, waiting for the tide. In \
 forty-five minutes it sails, and nothing on the island can stop it then.
 
 So sink it now. Take a strike jet from Ashwood Air Base and meet two Rafale Ms at the entry point.
@@ -147,7 +147,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(IGNUS, bases),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 6.8, "weatherIntensity": 0.2, "cloudAltitude": 2600.0, "windSpeed": 2.0,
+        environment={"timeOfDay": 5.7, "weatherIntensity": 0.3, "cloudAltitude": 2600.0, "windSpeed": 2.0,
                      "windHeading": 180.0},
         aircraft=story.aircraft, ships=ships, objectives=story.objectives, outcomes=story.outcomes)
 

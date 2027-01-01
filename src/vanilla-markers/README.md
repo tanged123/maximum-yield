@@ -51,6 +51,12 @@ vehicle, and mods add ship and aircraft pictures of different sizes, some on a b
 The symbols are drawn in `symbols/icons.py`. After a change, `python3 symbols/build.py` makes `symbols.png` and
 `symbols.txt`, which are built into the plugin. It needs Node with Playwright.
 
+## The ground of the HUD markers
+
+The HUD adds a marker's picture to the view, so black parts of it stay invisible. The ground of the game's pictures is not quite black
+after their compression, which shows as a faint square around a marker on a dark night. `DarkGround.cs` makes it black once after
+the game has loaded, in the pictures themselves. The lines stay as they are.
+
 ## The weapon screen
 
 Many modded aircraft keep the cockpit of the game's aircraft that they were made from. If they have more pylons than

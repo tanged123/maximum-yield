@@ -48,8 +48,9 @@ internal static class Check
         That(!Submarines.StartsSubmerged(-5.5f, 7f, 0f), "one with its deck above water doesn't");
         That(Submarines.StartsSubmerged(-1057f, 7f, -1000f), "also after the game has shifted its world");
 
-        That(!Submarines.HasSubmarines(null) && !Submarines.HasSubmarines(MissionWith("COIN")), "the pack launches its own boats in other missions");
-        That(Submarines.HasSubmarines(MissionWith("COIN", "LVT_Borei")), "but none in a mission that brings some");
+        That(!Submarines.PackMayLaunch(false, MissionWith("COIN")) && !Submarines.PackMayLaunch(false, null), "the pack launches no boats of its own");
+        That(Submarines.PackMayLaunch(true, MissionWith("COIN")), "unless the setting asks for them");
+        That(!Submarines.PackMayLaunch(true, MissionWith("COIN", "LVT_Borei")), "and even then not in a mission that brings some");
 
         Mission undertow = MissionWith("COIN");
         undertow.ships = new List<SavedShip> { Ship("UT_Fathom") };
@@ -85,6 +86,7 @@ internal static class Check
 
         RunCrews(mod);
         RunHunters(mod);
+        RunShipRockets(mod);
 
         problem = Donors.Install(new Harmony("check.donors"), mod);
         That(problem == null, "the plugin knows how this version chooses what it copies" + (problem == null ? "" : ": " + problem));
@@ -107,6 +109,7 @@ internal static class Check
             && HunterWeapons.Install(new Harmony("check.other"), typeof(string).Assembly) != null
             && Donors.Install(new Harmony("check.other"), typeof(string).Assembly) != null
             && Crews.Install(new Harmony("check.other"), typeof(string).Assembly) != null
+            && ShipRockets.Install(new Harmony("check.other"), typeof(string).Assembly) != null
             && Hunters.Install(new Harmony("check.other"), typeof(string).Assembly) != null, "a pack that has changed is left alone");
     }
 
@@ -148,6 +151,20 @@ internal static class Check
         That(Math.Abs(torpedo.x - 1000f) < 1f && Math.Abs(torpedo.y) < 0.01f, "a torpedo drifts 1 km from 240 m up at 100 m/s");
         Vector3 buoy = Hunters.Entry(new Vector3(0f, 100f, 0f), new Vector3(60f, 0f, 0f), 100f, true);
         That(buoy.x > 260f && buoy.x < 280f, "a buoy falls 270 m ahead of a helicopter");
+    }
+
+    private static void RunShipRockets(Assembly mod)
+    {
+        string problem = ShipRockets.Install(new Harmony("check.rockets"), mod);
+        That(problem == null, "the plugin knows this version's ship rockets" + (problem == null ? "" : ": " + problem));
+        MethodInfo fire = AccessTools.Method(mod.GetType("Akula941.ShipAswController"), "FixedUpdate"), start = AccessTools.DeclaredMethod(typeof(IRSeeker), "Initialize");
+        That(Patched(start) && Patched(fire) && Patched(AccessTools.Method(mod.GetType("Akula941.AswRound"), "SetTarget")), "it changes how they start and who fires them");
+        var called = PatchProcessor.GetCurrentInstructions(fire).Select(code => code.operand as MethodInfo).Where(m => m != null).ToList();
+        That(called.Count(m => m.Name == "TryGetTarget") == 1 && !called.Any(m => m.DeclaringType == typeof(TrackingInfo) && m.Name == "TryGetUnit"), "ships ask the plugin about each contact");
+        That(ShipRockets.HasAmmunition(new[] { 0, 0, 8 }) && ShipRockets.HasAmmunition(new int[0]) && !ShipRockets.HasAmmunition(new[] { 0, 0 }), "a ship that a mission emptied doesn't fire");
+        That(ShipRockets.MayFire(true, 12000f, true, 60f) && !ShipRockets.MayFire(true, 12000f, false, 60f), "a submarine has to be heard right now");
+        That(!ShipRockets.MayFire(true, 12000f, true, 5f) && ShipRockets.MayFire(false, 3000f, false, 5f), "one rocket at a time per submarine, but not per torpedo");
+        That(!ShipRockets.MayFire(true, 300f, true, 60f) && !ShipRockets.MayFire(false, 300f, true, 60f), "nothing goes off beside the ship");
     }
 
     private static bool Patched(MethodBase method)

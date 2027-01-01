@@ -1,7 +1,8 @@
 # Mission Pictures
 
 Shows a briefing map for every mission in the mission lists, the game's own and NOWT's: the terrain, the bases and units
-of both sides, and where they are going. It has no effect on how a mission plays, and changes none of the game's files.
+of both sides, and where they are going. It also [keeps the missions of single mods off the lists](#missions-of-single-mods).
+It has no effect on how a mission plays, and changes none of the game's files.
 
 | Mission | Picture |
 | --- | --- |
@@ -19,6 +20,16 @@ the start of the game.
 
 [tools/mission-maps](../../tools/mission-maps/README.md) draws the maps. The game's own pictures are 600x335; ours are
 1200x670, which stays sharp on a large screen.
+
+## Missions of single mods
+
+Many mods bring practice or demo missions of their own and put them among the game's. With a large pack they bury the
+rest, so the lists leave them out: under Free Flight, Tutorials and Missions, and under Recent. What the game itself ships
+decides, not a list of names, so this also covers mods added later. Your missions folder and the Workshop stay as they are.
+
+Nothing is deleted or switched off. A mission that is left out still loads when something asks for it by name. To get them
+back, set `Leave Out Missions Of Single Mods` to `false` in `BepInEx/config/tanged123.missionpictures.cfg`. The names are in
+`BepInEx/LogOutput.log` after a mission list has been open: look for `missions of single mods left out`.
 
 ## Photos while you play
 

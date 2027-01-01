@@ -9,28 +9,28 @@ The [Test Range](test-range/README.md) unlocks everything. The others start you 
 
 | Mission | Rank | Money | Free at the start | Free later |
 | --- | --- | --- | --- | --- |
-| [Bomber Intercept](bomber-intercept/README.md) | 4 | 40M | Eight fighters, from the FS-12 to the ASF-X Shinden II | F-22E and FS-41 Eclipse at rank 5 |
-| [Fleet Duel](fleet-duel/README.md) | 4 | 80M | Seven strike jets and fighters, the PB-22 Trident, the B-1B, the EW-25 | F-22E at rank 5, one X-02S and one FR-88 at rank 7 |
-| [Fleet Strike](fleet-strike/README.md) | 4 | 80M | Six strike jets, the PB-22 Trident, the B-1B, the P-5 Mako, the EW-25 | AB-4 at rank 5, B-75 at rank 6, one ADFX-02 at rank 7 |
+| [Bomber Intercept](bomber-intercept/README.md) | 4 | 40M | Ten fighters, from the FS-12 to the ASF-X Shinden II | F-22E and FS-41 Eclipse at rank 5 |
+| [Fleet Duel](fleet-duel/README.md) | 4 | 80M | Eight strike jets and fighters, the PB-22 Trident, the B-1B, the EW-25 | F-22E at rank 5, one X-02S and one FR-88 at rank 7 |
+| [Fleet Strike](fleet-strike/README.md) | 4 | 80M | Seven strike jets, the PB-22 Trident, the B-1B, the P-5 Mako, the EW-25 | AB-4 at rank 5, B-75 at rank 6, one ADFX-02 at rank 7 |
 | [Iron Curtain](iron-curtain/README.md) | 5 | 80M | EA-36, EW-25, A-55B, F-35A, F-22E, four fighters, A-19, VT-7, RH-68 | Nothing |
-| [Low and Slow](low-and-slow/README.md) | 1 | 25M | Seven helicopters, the A-10E, the VT-7, the CI-22 and the OA-27 | Wild Vepr, RH-68 and A-19 at rank 2, VL-49 at rank 3 |
+| [Low and Slow](low-and-slow/README.md) | 1 | 25M | Seven helicopters, the A-10E, the CI-41, the VT-7, the CI-22 and the OA-27 | Wild Vepr, RH-68 and A-19 at rank 2, VL-49 at rank 3 |
 | [Sub Hunt](sub-hunt/README.md) | 3 | 60M | P-5 Mako, five helicopters, the VL-49, two strike jets | MC-260 and PB-22 Trident at rank 4 |
 | [Superweapon](superweapon/README.md) | 5 | 80M | F-22E, F-35A, EA-36 and five more jets | One X-02S and one ADFX-02 at rank 7 |
 | [Airlift](airlift/README.md) | 6 | 100M | Courier, C-75, MC-260, VL-49 and Behemoth for cargo; A-10E, A-19, FS-12 and F-15EX | Nothing |
-| [Ignus War](ignus-war/README.md) | 3 | 60M | Twelve types, from helicopters to the Rafale M | Thirteen more at ranks 4 and 5, four superplanes at rank 7 |
+| [Ignus War](ignus-war/README.md) | 3 | 60M | Thirteen types, from helicopters to the Rafale M | Thirteen more at ranks 4 and 5, four superplanes at rank 7 |
 | [Countdown](countdown/README.md) | 0 | 20M | Nothing. You lead an army and can buy a seat in any aircraft | Everything, by rank |
 | [The Strait](the-strait/README.md) | 0 | 20M | As in Countdown | Everything, by rank |
 | [Before the Storm](before-the-storm/README.md) | 0 | 20M | As in Countdown | Everything, by rank |
 | [Counterweight](counterweight/README.md) | 0 | 20M | As in Countdown | Everything, by rank |
 | [Feldspar Holds](feldspar-holds/README.md) | 0 | 20M | As in Countdown | Everything, by rank |
 | [The Long Haul](the-long-haul/README.md) | 0 | 20M | As in Countdown | Everything, by rank |
-| [Head Start 1](head-start-1/README.md) | 4 | 60M | Ten fighters, from the FS-12 to the ASF-X Shinden II | F-22E, YF-23 and FS-41 at rank 5 |
-| [Head Start 2](head-start-2/README.md) | 5 | 80M | Twelve fighters, the F-22E, YF-23 and FS-41 among them | Nothing |
+| [Head Start 1](head-start-1/README.md) | 4 | 60M | Eleven fighters, from the FS-12 to the ASF-X Shinden II | F-22E, YF-23 and FS-41 at rank 5 |
+| [Head Start 2](head-start-2/README.md) | 5 | 80M | Thirteen fighters, the F-22E, YF-23 and FS-41 among them | Nothing |
 | [Head Start 3](head-start-3/README.md) | 5 | 90M | Twelve jets, the F-35A, EA-36 and A-55B among them | Nothing |
 | [Head Start 4](head-start-4/README.md) | 5 | 100M | Nine fighters, the F-22E, YF-23 and FS-41 among them | One ADF-01 at rank 7 |
-| [Fjord Run](fjord-run/README.md) | 5 | 80M | Twelve carrier jets, from the FS-12 to the F-22E | Nothing |
-| [Landfall](landfall/README.md) | 4 | 70M | Seventeen types: carrier jets, two light attackers, a gunship, the VL-49 and four land-based strike jets | EA-36 and FS-41 Eclipse at rank 5 |
-| [Last Flight Out](last-flight-out/README.md) | 5 | 80M | Fourteen fighters, the F-22E, YF-23 and Su-57 among them | Nothing |
+| [Fjord Run](fjord-run/README.md) | 5 | 80M | Thirteen carrier jets, from the FS-12 to the F-22E | Nothing |
+| [Landfall](landfall/README.md) | 4 | 70M | Eighteen types: carrier jets, two light attackers, a gunship, the VL-49 and four land-based strike jets | EA-36 and FS-41 Eclipse at rank 5 |
+| [Last Flight Out](last-flight-out/README.md) | 5 | 80M | Fifteen fighters, the F-22E, YF-23 and Su-57 among them | Nothing |
 
 - There are four of each aircraft for everyone together, six in Ignus War, and one of each superplane.
 - An aircraft is free once you have its rank. You can also buy one earlier, at its full price.
@@ -85,6 +85,26 @@ To draw one for a new mission, or again after moving units, see [tools/mission-m
 `PACKS_IN` in `parts.py` lists the packs whose units the missions may use. A mission that names a unit of a missing mod
 is broken, so add a pack only once the game has loaded it, then run every `build.py`. `tests/check_mission.py` also
 plays every mission with all packs in.
+
+## Weather and time of day
+
+Give a new mission a sky that the set doesn't have yet, one that fits its story, and say it in the briefing.
+
+| Sky | Missions |
+| --- | --- |
+| Low morning sun | Low and Slow, Landfall, The Strait, Marisol War, Cold Front; Fleet Strike starts before sunrise |
+| Low evening sun | Fleet Duel, Bomber Intercept, Head Start 1, Kaizen War |
+| Grey, without rain | Iron Curtain, Fjord Run, Head Start 2, The Long Haul at first |
+| Rain | Airlift, Sub Hunt, Feldspar Holds at first; showers pass over Ignus War and The Strait |
+| Thunderstorm | Superweapon at nightfall, Head Start 3 at night, Last Flight Out after sunset, Before the Storm at the end |
+| Clear night | Head Start 4 |
+
+- The sun rises at 6 and sets at 18. It is low and golden from about 6.2 to 6.8 and from 17.2 to 17.8.
+- `timeFactor` isn't a factor: 0 is real time, 1 is ten times as fast, 2 thirty and 3 sixty times. Wars and scenarios use 1, so that a match
+  sees day and night. Short missions use 0.
+- `weatherIntensity` from about 0.65 brings rain, from 0.8 thunder. Keep the clouds above or below the height where a
+  fight starts, and the wind low where AI transports land.
+- `Story.weather` changes the weather during a mission. Don't change the time with it: the sun would jump.
 
 ## Adding a new aircraft mod
 

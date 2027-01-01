@@ -31,8 +31,44 @@ internal static class Check
             return File.Exists(file) ? Assembly.LoadFrom(file) : null;
         };
         Run(args[0]);
+        WingVapour();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
+    }
+
+    /// <summary>The JF-17's vapour: the hook on the real mod, and where the puffs go. How they look only shows in the game.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void WingVapour()
+    {
+        Type effects = Assembly.LoadFrom(Path.GetFullPath("JF17_Compat035.dll")).GetType("JF17Compat035.JF17AceCombatAirflowFX", true);
+        bool refused = false;
+        try { LegacyModCompat.WingVapour.Hook(new Harmony("vapour.other"), typeof(Aircraft)); }
+        catch (MissingMemberException) { refused = true; }
+        That(refused, "a JF-17 whose vapour is built differently keeps it");
+        LegacyModCompat.WingVapour.Hook(new Harmony("vapour"), effects);
+        That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(effects, "BuildEffects")).Postfixes.Count == 1, "the JF-17's vapour is hooked where the mod builds it");
+
+        var random = new System.Random(1);
+        bool over = true;
+        for (int i = 0; i < 2000; i++)
+        {
+            float side = i % 2 == 0 ? 1f : -1f;
+            WingCloud.Start puff = WingCloud.Next(side, i % 3 / 2f, () => (float)random.NextDouble(), out _);
+            Vector3 end = puff.Place + puff.Speed * puff.Life;
+            // The mod's sheets reach from 1.45 to 4.5 m sideways and from 1.65 m before to 2.25 m behind the middle of the aircraft.
+            over &= puff.Place.x * side > 1.4f && puff.Place.x * side < 4.6f && puff.Place.z < 1.7f && end.z > -2.3f && end.z < puff.Place.z
+                && puff.Place.y > -.4f && end.y < .2f && puff.Life > 0f && puff.Life <= WingCloud.Longest && puff.Size > .5f && puff.Size < 2.6f;
+        }
+        That(over, "every puff starts and ends over the wing that the mod's sheets covered");
+        That(WingCloud.Light(new Color(.7f, .8f, .9f)) == 1f && WingCloud.Light(Color.black) < .2f, "the cloud is white by day and dim at night");
+
+        string broken = "";
+        foreach (Type type in new[] { typeof(LegacyModCompat.WingVapour), typeof(WingCloud) })
+            foreach (MethodInfo method in type.GetMethods(BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+                if (!method.IsGenericMethodDefinition)
+                    try { RuntimeHelpers.PrepareMethod(method.MethodHandle); }
+                    catch (Exception e) { broken += " " + method.Name + ": " + e.Message; }
+        That(broken == "", "the cloud fits this game" + broken);
     }
 
     private static void That(bool ok, string what)
@@ -127,6 +163,7 @@ internal static class Check
         WarningLights();
         MissingPaint();
         GunPod();
+        Hulls();
         Settings();
         ConfigEntry<bool> hide = CanopyGlass.Hide;
 
@@ -142,6 +179,16 @@ internal static class Check
         // As in flight: the cockpit has been detached, so only the game's own list still leads to its renderers.
         Renderer foggyPane = Fakes.Pane(foggy, null), clearPane = Fakes.Pane(clear), otherPane = Fakes.Pane(outside, dirty);
         Aircraft aircraft = InCockpit(foggyPane, null, clearPane, otherPane);
+        Renderer outsidePane = Fakes.Pane(outside), gamePane = Fakes.Pane(clear);
+        Aircraft twice = InCockpit(clearPane, null, outsidePane, gamePane);
+        foreach (Renderer pane in new[] { clearPane, outsidePane }) pane.gameObject.layer = GlassRepair.CockpitAndOutside;
+        gamePane.gameObject.layer = GlassRepair.CockpitOnly;
+        twice.SetCockpitRenderers(false);
+        That(clearPane.gameObject.layer == GlassRepair.CockpitAndOutside, "leaving a cockpit moves no glass");
+        twice.SetCockpitRenderers(true);
+        That(clearPane.gameObject.layer == GlassRepair.CockpitOnly, "glass that both cameras draw goes to the cockpit camera alone");
+        That(gamePane.gameObject.layer == GlassRepair.CockpitOnly, "glass that is there already stays");
+        That(outsidePane.gameObject.layer == GlassRepair.CockpitAndOutside, "and so does everything that isn't the inside of a canopy");
 
         aircraft.SetCockpitRenderers(false);
         That(Fakes.Of(foggy).Colour == White, "nothing changes when the camera leaves a cockpit");
@@ -168,6 +215,48 @@ internal static class Check
         Renderer orphanPane = Fakes.Pane(orphan);
         InCockpit(orphanPane).SetCockpitRenderers(true);
         That(Fakes.Of(orphan).Colour == White && Fakes.Shown.Contains(orphanPane), "without the Chicane the cockpit still opens, unrepaired");
+    }
+
+    /// <summary>The Cold War Naval Pack's own choice of a hull, with and without the Atlas Class Arsenal Ship in the game's list.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Hulls()
+    {
+        Assembly pack = Assembly.LoadFrom(Path.GetFullPath("ColdWarNavalPack.dll"));
+        MethodInfo choose = AccessTools.Method(pack.GetType("ColdWarNaval.Catalog"), "StockShip");
+        Harmony parts = new Harmony("parts");
+        parts.Patch(AccessTools.Method(typeof(GameObject), "GetComponentInChildren", new[] { typeof(Type), typeof(bool) }),
+            new HarmonyMethod(typeof(Check), nameof(AnyShipPart)));
+
+        ShipDefinition dynamo = Hull("Destroyer1", 150f), atlas = Hull("baanish_arsenal_188", 247f);
+        Encyclopedia list = New<Encyclopedia>();
+        list.ships = new List<ShipDefinition> { dynamo, atlas };
+        Func<float, string> Chosen = length => ((ShipDefinition)choose.Invoke(null, new object[] { list, length }))?.jsonKey;
+        That(Chosen(251f) == atlas.jsonKey, "by itself the Naval Pack builds the 251 m Orlan on the Atlas");
+        OrlanHull.Install(new Harmony("hulls"), pack);
+        That(Chosen(251f) == dynamo.jsonKey, "now it gets the game's destroyer");
+        That(Chosen(186.4f) == dynamo.jsonKey, "like the pack's other ships");
+        list.ships.Remove(dynamo);
+        That(Chosen(251f) == atlas.jsonKey, "without that destroyer the pack's own choice stands");
+        list.ships.Clear();
+        That(Chosen(251f) == null, "and no ship stays no ship");
+        parts.UnpatchSelf();
+    }
+
+    // Every ship here has the radar and the hull part that the pack looks for.
+    private static bool AnyShipPart(Type __0, ref Component __result)
+    {
+        __result = (Component)FormatterServices.GetUninitializedObject(__0);
+        return false;
+    }
+
+    private static ShipDefinition Hull(string key, float length)
+    {
+        ShipDefinition ship = New<ShipDefinition>();
+        ship.jsonKey = key;
+        ship.length = length;
+        ship.shipType = (ShipType)3; // what the pack looks for first
+        ship.unitPrefab = New<GameObject>();
+        return ship;
     }
 
     /// <summary>The game's own terrain warning, for an aircraft with cockpit warning lights and one without.</summary>
@@ -318,7 +407,16 @@ internal static class Check
         internal static int SwitchedOff;
 
         private static bool Nothing() => false;
-        private static bool AnyObject(ref GameObject __result) { __result = New<GameObject>(); return false; }
+        private static bool AnyObject(Component __instance, ref GameObject __result)
+        {
+            if (!Objects.TryGetValue(__instance, out __result)) Objects[__instance] = __result = New<GameObject>();
+            return false;
+        }
+
+        private static readonly Dictionary<object, GameObject> Objects = new Dictionary<object, GameObject>(new ByReference());
+        private static readonly Dictionary<object, int> Layers = new Dictionary<object, int>(new ByReference());
+        private static bool GetLayer(GameObject __instance, ref int __result) { Layers.TryGetValue(__instance, out __result); return false; }
+        private static bool SetLayer(GameObject __instance, int value) { Layers[__instance] = value; return false; }
         private static bool SetActive(bool value) { if (!value) SwitchedOff++; return false; }
 
         internal static Values Of(Material material) => Materials[material];
@@ -360,6 +458,8 @@ internal static class Check
             Fake(AccessTools.PropertyGetter(typeof(Encyclopedia), "i"), nameof(TheEncyclopedia));
             Fake(AccessTools.PropertyGetter(typeof(Renderer), "sharedMaterials"), nameof(SharedMaterials));
             Fake(AccessTools.PropertySetter(typeof(Renderer), "enabled"), nameof(Enable));
+            Fake(AccessTools.PropertyGetter(typeof(GameObject), "layer"), nameof(GetLayer));
+            Fake(AccessTools.PropertySetter(typeof(GameObject), "layer"), nameof(SetLayer));
             foreach (Type shape in new[] { typeof(MeshFilter), typeof(SkinnedMeshRenderer) })
                 Fake(AccessTools.PropertySetter(shape, "sharedMesh"), nameof(SetShape));
             Fake(AccessTools.PropertyGetter(typeof(UnityEngine.Object), "name"), nameof(Name));

@@ -108,17 +108,17 @@ namespace ModpackBalance
         /// <summary>Weapons by what they are for, the best first: real ones, and the game's own and other fictional ones.</summary>
         internal static readonly Dictionary<string, (string[] Real, string[] Own)> Kinds = new Dictionary<string, (string[], string[])>
         {
-            ["Short"] = (Names("AIM-9X|PL-10|R-73|IRIS-T|AIM-132 ASRAAM|AAM-3|Python-5|PL-5EII|9M39|R-60M|PL-2|AIM-9M|yan-1 Escort Missile"), Names("MMR-S3|IRM-S2|IRM-S1|IRM-S5 Gladius")),
-            ["Medium"] = (Names("AIM-120D|AIM-120C-5|PL-15E|R-77-1|R-77|MICA-EM|PL-12A|AAM-4|MBDA METEOR|R-27R|AIM-120B|AIM-7M"), Names("AAM-29 Scythe|AAM-29|MRM-S4 Broadsword|AAM-36 Scimitar|AAM-36")),
-            ["Long"] = (Names("PL-17E|AIM-174B|PL-16E|PL-15E|AIM-120D|R-27ER|R-77-1|R-77|MBDA METEOR"), Names("AAM-36 Scimitar|AAM-36|AAM-29 Scythe|AAM-29")),
+            ["Short"] = (Names("AIM-9X|PL-10|R-73|IRIS-T|AIM-132 ASRAAM|AAM-3|Python-5|PL-5EII|9M39|R-60M|PL-2|AIM-9M|yan-1 Escort Missile|R-74M2|Matra Magic 2"), Names("MMR-S3|IRM-S2|IRM-S1|IRM-S5 Gladius")),
+            ["Medium"] = (Names("AIM-120D|AIM-120C-5|PL-15E|R-77-1|R-77|MICA-EM|PL-12A|AAM-4|MBDA METEOR|R-27R|AIM-120B|AIM-7M|MICA-IR|MPS-90"), Names("AAM-29 Scythe|AAM-29|MRM-S4 Broadsword|AAM-36 Scimitar|AAM-36")),
+            ["Long"] = (Names("PL-17E|AIM-174B|PL-16E|PL-15E|AIM-120D|R-27ER|R-77-1|R-77|MBDA METEOR|AIM-260A JATM|R-37M|AIM-424 Malice"), Names("AAM-36 Scimitar|AAM-36|AAM-29 Scythe|AAM-29")),
             ["Antitank"] = (Names("Vikhr|Kh-38ML|Kh-29T|Kh-25ML|AGM-65"), Names("AGM-68|AT-145|AGM-48|ATP-1")),
             ["Rocket"] = (Names("S-8KOM|S-13T"), Names("AGR-24 Kingpin|AGR-24|AGR-18 Lynchpin|AGR-18")),
             ["Guided"] = (Names("GBU-54B LJDAM|AASM 250 HAMMER|KAB-500Kr|KAB-500L|LS-6 500|GBU-31 JDAM|GBU-31V2/B|GBU-12 Paveway II|GBU-38 JDAM|GBU-38/B"), Names("PAB-250LR|PAB-80LR|AGM-68|GPO-500")),
             ["Glide"] = (Names("GBU-64 JDAM-ER|AGM-154 JSOW|GBU-53/B SDB II|LS-6 500|Grom-2|GBU-39 SDB|LS-6 250"), Names("PAB-250LR|PAB-80LR|PAB-3000LR")),
             ["Bomb"] = (Names("Mk 82|Mk 84|FAB-500 N3|GB500|GBU-31 JDAM|GBU-31V2/B|KAB-500Kr|GBU-54B LJDAM"), Names("GPO-500|PAB-250|PAB-125|PAB-250LR")),
-            ["Cruise"] = (Names("AGM-158 JASSM|AGM-158B JASSM-ER|KD-88|Kh-59MK2|StormX Shadow|AGM-86B ALCM"), Names("ALM-C450|AGM-99")),
-            ["Antiship"] = (Names("AGM-158C LRASM|YJ-12|Kh-35U|ASM-2|AM39E Exocet|AGM-84H SLAM-ER"), Names("AShM-300|AGM-99|Tusko-B (HE)|Tusko-B")),
-            ["Antiradar"] = (Names("AGM-88G AARGM-ER|Kh-31P|LD-10|Kh-58UShK|CM-102|YJ-91"), Names("ARAD-116|ARAD-45")),
+            ["Cruise"] = (Names("AGM-158 JASSM|AGM-158B JASSM-ER|KD-88|Kh-59MK2|StormX Shadow|AGM-86B ALCM|SCALP-EG|Taurus KEPD-350|AKF-98A"), Names("ALM-C450|AGM-99")),
+            ["Antiship"] = (Names("AGM-158C LRASM|YJ-12|Kh-35U|ASM-2|AM39E Exocet|AGM-84H SLAM-ER|JSM|SEA BREAKER"), Names("AShM-300|AGM-99|Tusko-B (HE)|Tusko-B")),
+            ["Antiradar"] = (Names("AGM-88G AARGM-ER|Kh-31P|LD-10|Kh-58UShK|CM-102|YJ-91|LD-8A|AGM Armiger"), Names("ARAD-116|ARAD-45")),
             ["Jammer"] = (Names("KG600 ECM Pod"), Names("AEC-124 Offensive Jammer|Radar Jamming Pod|ECM Pod|MJP-67")),
             ["Torpedo"] = (Names("HAAWC MK 54|MK 54 MAKO|APR-3M ORLAN"), Names("LT-324 ASW torpedo|LT-324|LT-324G glide ASW torpedo|LT-324G|Type-88 'Lemon'|SCT-350 'Mako'")),
             ["Sonobuoy"] = (Names("AN/SSQ-53F"), Names("SB-Hunt|SB-Mix|AN/SSQ-53F")),

@@ -67,7 +67,7 @@ Aryx_F22E_StrikeRaptor AC7_YF23_BlackWidowII Aryx_Interceptor1
 """.split()
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together
 
-DESCRIPTION = """Head Start, part 3 of 4. Night and low cloud over the Inverno Highlands. An enemy \
+DESCRIPTION = """Head Start, part 3 of 4. A thunderstorm at night over the Inverno Highlands. An enemy \
 intelligence unit has been recording how you fly, from three listening stations in these mountains.
 
 Take off from Lahar and meet two Rafales at the entry point. Then find three listening stations, on the peaks at the \
@@ -151,7 +151,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(INVERNO, bases),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 1.0, "weatherIntensity": 0.5, "cloudAltitude": 2300.0, "windSpeed": 5.0,
+        environment={"timeOfDay": 1.0, "weatherIntensity": 0.8, "cloudAltitude": 2300.0, "windSpeed": 5.0,
                      "windHeading": 40.0, "moonPhase": 10.0},
         aircraft=story.aircraft, vehicles=vehicles, buildings=buildings, objectives=story.objectives,
         outcomes=story.outcomes)

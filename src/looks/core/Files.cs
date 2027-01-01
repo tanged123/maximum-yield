@@ -113,9 +113,13 @@ internal sealed class Reader
     internal ushort[] Corners() => Many<ushort>(Int());
 
     /// <summary>The letters that a file begins with, which say how to read the rest.</summary>
-    internal void Kind(string expected)
+    internal void Kind(string expected) => Kind(new[] { expected });
+
+    /// <summary>The same for a look whose files come in several kinds, with names of one length. Returns the number of the kind it is.</summary>
+    internal int Kind(params string[] expected)
     {
-        if (Encoding.ASCII.GetString(Many<byte>(expected.Length)) != expected) throw new InvalidDataException(name + " is of another kind");
+        int found = Array.IndexOf(expected, Encoding.ASCII.GetString(Many<byte>(expected[0].Length)));
+        return found >= 0 ? found : throw new InvalidDataException(name + " is of another kind");
     }
 
     internal void End()

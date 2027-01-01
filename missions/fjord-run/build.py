@@ -82,11 +82,11 @@ START_RANK, RANK_SPEED, MONEY = 5, 1.5, 80  # money in millions, for weapons
 # Free at the starting rank. All of them fly from a carrier; there is no other base.
 FREE = """
 SuperBuccaneerS1A_Local Aryx_LightFighter1 RafaleM_AC8 Su33_FlankerD JP_FS20_CTOL SmallFighter1 Multirole1 ASFX_ShindenII
-EW1 EA36_AC8 Aryx_F22E_StrikeRaptor Aryx_Interceptor1
+EW1 EA36_AC8 Aryx_F22E_StrikeRaptor Aryx_Interceptor1 F35C_LightningII
 """.split()
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together
 
-DESCRIPTION = """Hvitsund, on the coast of the Antarctic. Up on the ice at Storvidda, Primeva is unpacking anti-ship \
+DESCRIPTION = """A grey morning at Hvitsund, on the coast of the Antarctic. Up on the ice at Storvidda, Primeva is unpacking anti-ship \
 missiles. In thirty-five minutes they're ready, and the carrier Resolute is in their range.
 
 Three missile sites watch the plateau. They can't see down into the fjord. So take off from Resolute, enter the fjord and \
@@ -181,7 +181,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(HVITSUND, bases),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 9.5, "weatherIntensity": 0.25, "cloudAltitude": 2600.0, "windSpeed": 4.0,
+        environment={"timeOfDay": 9.5, "weatherIntensity": 0.6, "cloudAltitude": 2200.0, "windSpeed": 4.0,
                      "windHeading": 200.0},
         aircraft=story.aircraft, ships=ships, vehicles=vehicles, buildings=buildings, objectives=story.objectives,
         outcomes=story.outcomes)

@@ -6,7 +6,8 @@ namespace Mk1Fixes;
 
 /// <summary>
 /// What the mod's leg animation doesn't know: the doors of the wheel bays open before the legs come out and stay open, and the
-/// wheels turn while the aircraft rolls. The mod drives itself on the ground, so the wheels only follow.
+/// wheels turn while the aircraft rolls. The mod drives itself on the ground, so the wheels only follow. It also makes the doors that
+/// <see cref="Jets"/> moves.
 /// </summary>
 internal sealed class Undercarriage : MonoBehaviour
 {
@@ -18,6 +19,8 @@ internal sealed class Undercarriage : MonoBehaviour
 
     private static AccessTools.FieldRef<object, float> progress;
 
+    internal enum Kind { Door, Wheel, LiftDoor }
+
     /// <summary>A door or a wheel. The mod has no object for them, so every aircraft makes its own.</summary>
     internal sealed class Piece
     {
@@ -26,10 +29,14 @@ internal sealed class Undercarriage : MonoBehaviour
         internal Vector3 Place;
         internal Quaternion Turn;
 
-        internal bool IsWheel => Mesh.name.StartsWith(Model.Ours + "wheel");
+        internal Kind Kind => KindOf(Mesh.name);
     }
 
     internal static readonly List<Piece> Pieces = new();
+
+    /// <summary>What a piece is, by its name in our files.</summary>
+    internal static Kind KindOf(string name) =>
+        name.StartsWith(Model.Ours + "wheel") ? Kind.Wheel : name.StartsWith(Model.Ours + "door_J") || name.StartsWith(Model.Ours + "door_K") ? Kind.LiftDoor : Kind.Door;
 
     // Unity copies these two from the prefab to each aircraft. There is one parent for each piece.
     [SerializeField] internal Component Legs;
@@ -57,19 +64,29 @@ internal sealed class Undercarriage : MonoBehaviour
     {
         if (Legs == null) return; // the prefab itself, which is only being made
         aircraft = GetComponentInParent<Aircraft>();
+        var jets = GetComponent<Jets>();
         for (int i = 0; i < Pieces.Count; i++)
         {
             Piece piece = Pieces[i];
-            var made = new GameObject(piece.Mesh.name) { layer = Parents[i].gameObject.layer };
-            made.transform.SetParent(Parents[i], false);
-            made.transform.localPosition = piece.Place;
-            made.transform.localRotation = piece.Turn;
-            made.AddComponent<MeshFilter>().sharedMesh = piece.Mesh;
-            made.AddComponent<MeshRenderer>().sharedMaterials = piece.Materials;
             Bounds size = piece.Mesh.bounds;
-            if (piece.IsWheel) wheels.Add((made.transform, size.extents.y));
-            else doors.Add((made.transform, Mathf.Sign(size.center.x)));
+            switch (piece.Kind)
+            {
+                case Kind.Wheel: wheels.Add((Make(piece, Parents[i]), size.extents.y)); break;
+                case Kind.Door: doors.Add((Make(piece, Parents[i]), Mathf.Sign(size.center.x))); break;
+                case Kind.LiftDoor: jets.Doors.Add((Make(piece, Parents[i]), Mathf.Sign(size.center.x))); break;
+            }
         }
+    }
+
+    private static Transform Make(Piece piece, Transform parent)
+    {
+        var made = new GameObject(piece.Mesh.name) { layer = parent.gameObject.layer };
+        made.transform.SetParent(parent, false);
+        made.transform.localPosition = piece.Place;
+        made.transform.localRotation = piece.Turn;
+        made.AddComponent<MeshFilter>().sharedMesh = piece.Mesh;
+        made.AddComponent<MeshRenderer>().sharedMaterials = piece.Materials;
+        return made.transform;
     }
 
     private void LateUpdate()

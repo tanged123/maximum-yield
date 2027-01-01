@@ -22,7 +22,6 @@ internal static class Check
     private static readonly Dictionary<object, Vector3> Positions = new Dictionary<object, Vector3>();
     private static readonly Vector3 HullAt = new Vector3(1f, 2f, 3f);
     private static readonly List<string> Warnings = new List<string>();
-    private static float speed;
     private static int failures;
 
     // args: folders to load DLLs from, then the FS-41, F-35A, J-20 and Eroge Naval Collection DLLs.
@@ -68,7 +67,6 @@ internal static class Check
         var config = new ConfigFile(Path.GetFullPath("check.cfg"), false);
         Plugin.SolidCatapultBoxes = config.Bind("a", "a", true);
         Plugin.CalmCatapultPilots = config.Bind("a", "l", true);
-        Plugin.HookUpOnDeck = config.Bind("a", "b", true);
         Plugin.WholeF35Outside = config.Bind("a", "f", true);
         Plugin.StrongerJ36Gear = config.Bind("a", "d", true);
         Plugin.SturdyGear = config.Bind("a", "k", true);
@@ -83,12 +81,6 @@ internal static class Check
         FakeUnity();
         Plugin.Apply(new Harmony("check.fixes"), log);
         That(Warnings.Count == 0, "every patch finds its method and fields");
-
-        That(HookAfter(1, 0f, 0f) == 0f, "F-35A on deck: hook stays up at spawn");
-        Plugin.HookUpOnDeck.Value = false;
-        That(HookAfter(1, 0f, 0f) > 0.9f, "setting off: hook starts down, as the mod's author made it");
-        Plugin.HookUpOnDeck.Value = true;
-        That(HookAfter(200, 100f, 70f) == 1f, "F-35A flying with gear down: hook comes down");
 
         That(!RestsAfter(false, 0.3f) && !RestsAfter(true, 0f), "a tail hook on its way up or down keeps moving");
         That(RestsAfter(false, -0.08f), "one that the ground pushed past its raised position rests");
@@ -316,7 +308,7 @@ internal static class Check
             "the Su-34 shows its fault only with full tanks");
         That(PartLift.LostSteadiness(new PartLift.Share[0], new[] { new PartLift.Share(1f, 1f, -1f) }) == 1f && PartLift.LostSteadiness(new PartLift.Share[0], new PartLift.Share[0]) == 0f,
             "no wings or no weight: no division by zero");
-        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback" }), "eight jets have their lift moved");
+        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback", "F4E_Phantom", "J16_StrikeFlanker" }), "ten jets have their lift moved");
     }
 
     private static WheelBalance.Weight At(float mass, float at) { return new WheelBalance.Weight(mass, at); }
@@ -336,21 +328,6 @@ internal static class Check
     }
 
     /// <summary>Hook position (0 up, 1 down) after some 0.02 s steps, for a jet with its gear down.</summary>
-    private static float HookAfter(int steps, float height, float jetSpeed)
-    {
-        Type type = AccessTools.TypeByName("Vector2080.Driver");
-        object driver = FormatterServices.GetUninitializedObject(type);
-        var jet = (Aircraft)FormatterServices.GetUninitializedObject(typeof(Aircraft));
-        jet.gearDeployed = true;
-        jet.radarAlt = height;
-        jet.speed = speed = jetSpeed;
-        AccessTools.Field(type, "ac").SetValue(driver, jet);
-        MethodInfo move = AccessTools.Method(type, "MoveHook");
-        for (int i = 0; i < steps; i++)
-            move.Invoke(driver, new object[] { 0.02f });
-        return (float)AccessTools.Field(type, "hookDown").GetValue(driver);
-    }
-
     /// <summary>Whether a tail hook is all the way up and no longer looks for the ground.</summary>
     private static bool RestsAfter(bool deployed, float amount)
     {
@@ -427,13 +404,13 @@ internal static class Check
     private static bool GetName(object __instance, ref string __result) { __result = Names.TryGetValue(__instance, out string name) ? name : "fake"; return false; }
     private static bool GetPoint(Vector3 position, ref Vector3 __result) { __result = position + HullAt; return false; }
     private static bool SetPosition(object __instance, Vector3 value) { Positions[__instance] = value; return false; }
-    private static bool GetVelocity(ref Vector3 __result) { __result = new Vector3(0f, 0f, speed); return false; }
+    private static bool GetVelocity(ref Vector3 __result) { __result = Vector3.zero; return false; }
     private static bool GetForce(object __instance, ref float __result) { __result = Limits[__instance][0]; return false; }
     private static bool SetForce(object __instance, float value) { Limits[__instance][0] = value; return false; }
     private static bool GetTorque(object __instance, ref float __result) { __result = Limits[__instance][1]; return false; }
     private static bool SetTorque(object __instance, float value) { Limits[__instance][1] = value; return false; }
     private static bool SameObject(object x, object y, ref bool __result) { __result = ReferenceEquals(x, y); return false; }
-    private static bool GetLanded(ref bool __result) { __result = speed < 1f; return false; }
+    private static bool GetLanded(ref bool __result) { __result = true; return false; }
 
     private static void That(bool ok, string what)
     {

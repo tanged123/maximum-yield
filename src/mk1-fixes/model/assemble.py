@@ -141,7 +141,7 @@ def pieces():
         (c, n), closed = pool.map(shell, (True, False))
     # The insides of the intakes and bays are plain dark, and need no room on the paint sheet.
     inside = hollow(c.mean(1)) | (np.stack([hull.in_duct(c[:, k], n.mean(1)) for k in range(3)]).min(0) > .10)
-    for part, some in (('fuselage_center', inside & (c[..., 2].max(1) < 3)), ('fuselage_forward', inside & (c[..., 2].max(1) >= 3))):
+    for part, some in (('fuselage_tail', inside & (c[..., 2].max(1) < -5)), ('fuselage_center', inside & (c[..., 2].max(1) >= -5) & (c[..., 2].max(1) < 3.55)), ('fuselage_forward', inside & (c[..., 2].max(1) >= 3.55))):
         add(part, c[some], n[some], 'metal', FINISHES.index('white' if part.endswith('forward') else 'black'))
     c, n = c[~inside], n[~inside]
     (glass, glass_n), (c, n) = split(c, n, above_sill)
@@ -164,7 +164,7 @@ def pieces():
     c, n = closed
     low = (c[..., 1].max(1) < .0) & (n[..., 1].mean(1) < .1)
     c, n = c[low], n[low]
-    for name, (x0, wide, z0, z1, _) in zip(('door_F', 'door_R'), hull.BAYS):
+    for name, (x0, wide, z0, z1, _) in zip(('door_F', 'door_R', 'door_J', 'door_K'), hull.BAYS):
         d, m = c, n
         for cut in (lambda q: z1 - .008 - q[:, 2], lambda q: q[:, 2] - z0 - .008, lambda q: x0 + wide - .008 - q[:, 0], lambda q: q[:, 0] - x0 - (.005 if x0 == 0 else -wide + .008)):
             (d, m), _ = split(d, m, cut)
@@ -178,9 +178,10 @@ def pieces():
     for part, (p, t) in wings.right_side().items():
         q = p[t]
         add('fuselage_tail' if part == 'ventral' else part, q, creased(p, t))
-    machines = {'engine': mechanics.engine(), 'nozzle': mechanics.nozzle(), 'fuselage_center': mechanics.intake_face()}
-    machines.update(mechanics.main_gear())
-    for part, (p, t, finish) in machines.items():
+    machines = [('engine', mechanics.engine()), ('nozzle', mechanics.nozzle()),
+                ('fuselage_center', mechanics.intake_face()), *((f'fuselage_{part}', mechanics.lift_jet(*jet)) for part, jet in zip(('center', 'tail'), mechanics.LIFT_JETS)),
+                *mechanics.main_gear().items()]
+    for part, (p, t, finish) in machines:
         add(part, p[t], creased(p, t), 'metal', np.array([FINISHES.index(f) for f in finish]))
     return out
 

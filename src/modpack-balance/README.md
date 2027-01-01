@@ -18,7 +18,7 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | Rank 7 | A new rank above the game's six, for the nine superplanes, the C-31F and the UFO (see [Rank 7](#rank-7)) |
 | Drones | More of them on the C-31F, MC-260, MRB-100 Centurion and SB-150 Praetor |
 | Submarines | The five boats of the Submarine Pack are for the computer only (see [Submarines](#submarines)) |
-| Price per round | 54 weapons. Nine of the Su-35S's own had kept the price of the small weapon they were built from, and 34 are now priced like the same weapon from another mod (see [One price for one weapon](#one-price-for-one-weapon)) |
+| Price per round | 70 weapons, 16 of them from Eroge Weapon Pack 0.3.14 (see [Eroge Weapon Pack 0.3.14](#eroge-weapon-pack-0314)). Nine of the Su-35S's own had kept the price of the small weapon they were built from, and 34 are now priced like the same weapon from another mod (see [One price for one weapon](#one-price-for-one-weapon)) |
 | AGM-111 Nemesis | Also smaller on radar, stronger against armour, and more of them in bombers (see [Nemesis](#nemesis)) |
 | PL-15E, PL-16E, PL-17E | Their radar seekers are as easy to jam and notch as the AIM-174B's from the same pack. The author's held a lock through both. Range, speed and warhead stay |
 | Hypersonic missiles on ships | A third as many YJ-17, YJ-20 and Dark Eagle, 30 seconds between launches, and a Dark Eagle that hurts ships (see [Hypersonic missiles on ships](#hypersonic-missiles-on-ships)) |
@@ -26,7 +26,11 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | Ship price | Nuclear Destrier battleship, and the Sarych, Kidd and Orlan of the Cold War Naval Pack |
 | Ground unit price | 27 guns and buildings of Gunmageddon, which shipped with placeholders, and 12 vehicles of Jp.T's pack, which shipped with the price of the vehicle they are built on (as cargo too), and 7 launchers of the Cold War SAM Pack, now priced by range |
 | F-4E Phantom II | Its radar reaches 40 km, not 135, and the changes that its mod makes to other aircraft's guns and bomb racks are undone (see [F-4E](#f-4e)) |
+| J-16 and Su-30VXN | The J-16's radar reaches 50 km, not 120, like the F-15EX's and Su-35S's, and its mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G it really pulls, not 12 (`Flankers.cs`) |
+| J-16 pylons | Can be armed again. The Centurion's mod blocks every station that offers its jamming pods, and the J-16's mod put those on all five pylons. The rule now only holds for the station made for the pods (`OtherMods.cs`) |
+| Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN, Varun, FS-42 | Their engines fade out near 1450 km/h at sea level and 1800 to 2300 high up. By their mods' numbers they flew 1650 to 2900 just above the sea (see [Top speed](#top-speed)) |
 | Overspeed warning | Modded aircraft are warned 10% above their own top speed, or above the speed at which their engines lose thrust if that is higher, because some mods list the wrong top speed. The FR-88 and the Mk.1 have their real one in their record. They had the gauge, and so the limit, of the aircraft they were made from |
+| Mirage 4000 armour | On average 20 against piercing and 60 against blast hits, not 45 and 90, which was more than the A-10E has. Its hit points stay (`PlaneArmour.cs`) |
 | F-35A | Its outside weapons count against its stealth without the mod's cap, and its inside ones stay behind the closed doors |
 
 ## Settings
@@ -232,11 +236,16 @@ arms its AI aircraft with them. `BepInEx/ModpackBalance-ready.tsv` lists them al
 | A-10E, UC-48, MS-17, RAH-72, VL-85 | no real short-range missile | AIM-9X on rails that hold the IRM-S2 |
 | FQ-106 Kestrel, bay | no real air-to-air missile | AIM-120C-5, AIM-120D and AIM-9X |
 | Rafale M | no Meteor, no real short-range missile | Meteor and IRIS-T |
+| F-35C, MiG-31B, Mirage 4000 | the weapon pack brings no rack of its new missiles for them | AIM-260A, R-37M and Matra Magic 2 |
 | SB-3 Super Buccaneer | only fictional weapons | GBU-12 and GBU-54B on the outer pylons |
 | JF-17 | no real missile beyond short range | PL-15E |
 | PW-Mk.I, outer pylons | the RAM-45D, a 15 km missile | the AAM-45 Sabre of the FS-41 and XF-72, 150 km, in its place |
 | J-36 | first loadout empty | PL-15E in the main bays and PL-10 in the side bays |
 | Superplanes, Huntsman, YAL-1 | a nuclear depth bomb, even on wingtips | only on patrol planes and bombers |
+
+In a bay the real missile goes by its shape instead. Its top is where the top of the jet's own one was, or, if it is thicker, its lower
+edge, so that it stays above the closed doors. The Su-47's front bay gets shallower towards the back, where the R-73 has its widest
+fins, so there the missile lies along the door, three degrees nose down.
 
 The F-16XL and ASF-X hang their stores straight on the wing. Their mods cut the pylon off the game's racks and moved the
 missile up. The new stores move a real missile from the Eroge Weapon Pack by the same distance, so it sits as close to the wing.
@@ -329,6 +338,27 @@ is the exception: its motor is as strong as the others', so it reaches as far.
 
 After a change, look for `One name, different numbers` in the log. It lists the weapons that still have copies with other numbers.
 
+## Eroge Weapon Pack 0.3.14
+
+It adds 27 weapons. Each is priced next to the nearest one the pack had, for what it does in the game and not for what the real one
+costs. The reasons stand beside the numbers in `BalanceTable.cs`. Weapons that aren't listed there keep the author's price.
+
+| Weapon | By the author | Now |
+| --- | --- | --- |
+| AIM-260A JATM, MBDA Meteor | 1.65M, 2.35M | 2.6M, 2.5M, like the PL-15E |
+| R-37M, AIM-424 Malice | 2.95M, 2.45M | 4.5M, 4.7M, like the PL-16E |
+| YJ-21, MPHM-60 | 8.5M, 3.6M | 12M, 5M, like the YJ-17 and YJ-19 |
+| SCALP-EG, both Taurus, AKF-98A, JSM | 1.95M to 2.7M | 1.5M to 2M |
+| LD-8A, AGM Armiger | 1.75M, 2.05M | 1.35M, 1.5M |
+| PL-10, R-74M2, GBU-8 | 0.45M, 0.31M, 0.32M | 0.25M, 0.36M, 0.205M |
+
+The older Meteor of the Multi Missile pack is hidden where the new one fits, as a copy. Real jets get the new weapons by nation. The
+R-37M goes on the MiG-31B, the AIM-260A and JSM on the F-35A and F-35C, the Matra Magic 2 on the Rafale M and Mirage 4000. No
+jet's first ready-made loadout changes.
+
+When an update of ours only adds weapons to an aircraft's line under `Chosen Weapons`, a saved line that was never changed by hand
+follows it.
+
 ## Nuclear drone
 
 The Vortex mod's FQ-20AN is an uncrewed Vortex that is itself the bomb: firing starts a five-second countdown for 10 or 500 kt, a
@@ -379,6 +409,31 @@ of 8.3 and holds each weapon until they are open, one after the other. Below the
 
 The aircraft also gets five ready-made loadouts: carpet bombing, tank hunting, cruise missile strike, anti-ship, and gunship.
 Without them the AI took off with empty bays. It uses the first four. `More Weapons In The Bastion` turns all of this off.
+
+## Top speed
+
+The game lets an engine's dry thrust fade above the speed in its settings, but not its afterburner's. Jets whose mods raise the
+thrust with speed and give the body little drag therefore never stop: the Su-47 was seen at 3111 km/h, 900 m above the sea.
+
+`SpeedLimits.cs` fades out dry thrust and afterburner together, for the jets with an `engine_limit` in their record. They push fully up
+to 87% of the limit and not at all from 102% on, and the limit rises from sea level to 11 km. Up to about 1290 km/h at sea level
+nothing changes, so they take off, climb and turn as before. In a dive they can still go faster. The hangar shows the speed they reach
+high up (`top_speed`).
+
+| Level flight, full afterburner, no weapons outside | Sea level, before | Sea level, now | 12 km, now |
+| --- | --- | --- | --- |
+| Su-47 Berkut | 2830 | 1470 | 2190 |
+| JAS 39E Gripen | 2550 | 1460 | 2100 |
+| Mirage 4000 | 2360 | 1430 | 2290 |
+| J-16 Strike Flanker | 1870 | 1430 | 2310 |
+| Su-30VXN Gandiva | 1790 | 1420 | 2100 |
+| HF-30 Varun | 1660 | 1420 | 1790 |
+| FS-42 Opala | 2050 | 1460 | 2220 |
+
+The same sum gives the game's own FS-12 1447 km/h and FS-20 1505 near the sea, where the hangar shows 1445 and 1495. The limits of the
+last four start a little higher, because they meet more drag. The Opala's wings are only estimated.
+
+These are km/h, worked out from the numbers in the mods and the game's own formulas, not measured. `Top Speed` / `Engines Fade Out` turns it off.
 
 ## F-4E
 

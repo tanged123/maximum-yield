@@ -106,7 +106,7 @@ START_RANK, RANK_SPEED, MONEY = 3, 1.5, 60  # money in millions, for weapons
 # Free at the starting rank
 FREE = """
 Fighter1 SmallFighter1 CAS1 AttackHelo1 UtilityHelo1 QuadVTOL1 SuperBuccaneerS1A_Local Aryx_F16M_KingViper F16XL
-RafaleM_AC8 P5_Mako BS_RH68Sparrowhawk
+RafaleM_AC8 P5_Mako BS_RH68Sparrowhawk JAS39E_Gripen
 """.split()
 # Free from rank 4 or 5
 LATER = """
@@ -125,7 +125,7 @@ Both sides launch aircraft all the time: a few light ones at first, more and hea
 factories at Harmony Sands and fewer of theirs come back.
 
 If our carrier Resolute sinks, the war is lost. Land-based jets such as the F-16M can't use it, so find those at \
-our airfields. You start with twelve types of aircraft and earn better \
+our airfields. You start with thirteen types of aircraft and earn better \
 ones, up to four superplanes. You can fly again after being shot down."""
 
 
@@ -165,7 +165,11 @@ def build():
     # Start: everything may be done in any order.
     takes = [f"Take {island}" for island in ISLANDS]
     story.begin(["Begin"])
-    story.start("Begin", "Brief 1", "Brief 2", "Sink Resolute", "Hold Opal", "Sink Taihang", "Bomb factories",
+    story.wait("Rain", 60 * 25, ["Rain comes"])
+    story.weather("Rain comes", 5, weather=0.7)
+    story.wait("Clear sky", 60 * 45, ["Clear sky comes"])
+    story.weather("Clear sky comes", 8, weather=0.25)
+    story.start("Begin", "Brief 1", "Brief 2", "Rain", "Clear sky", "Sink Resolute", "Hold Opal", "Sink Taihang", "Bomb factories",
                 "First island", "First island limit", *[f"{island} garrison" for island in ISLANDS], *takes)
     story.wait("Brief 1", 5, ["Say brief 1"])
     story.say("Say brief 1", "Resolute: three islands lie between us and Taihang. Hogshead and Feldspar are closest.")
@@ -242,7 +246,7 @@ def build():
                                 AIAircraftLimit=STEPS[0][0])],
         airbases=parts.airbases(IGNUS, bases, capturable={plan["airbase"] for plan in ISLANDS.values()}),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 7.5, "weatherIntensity": 0.3, "cloudAltitude": 2400.0, "windSpeed": 3.0,
+        environment={"timeOfDay": 6.2, "timeFactor": 1.0, "weatherIntensity": 0.3, "cloudAltitude": 2400.0, "windSpeed": 3.0,
                      "windHeading": 90.0},
         aircraft=story.aircraft, ships=ships, vehicles=vehicles, buildings=buildings, objectives=story.objectives,
         outcomes=story.outcomes)

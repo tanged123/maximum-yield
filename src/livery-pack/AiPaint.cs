@@ -25,13 +25,13 @@ internal static class AiPaint
     /// <summary>The first rule that fits counts, so "Navy Grey" is for the sea and "Black Desert Camo" for the desert.</summary>
     private static readonly (Theme Theme, Regex Name)[] Rules =
     {
-        Rule(Theme.Show, "pride|pink|rescue|patrol|royal|link service|demonstrator|prototype|victory|half new|unpainted|demon|red reaper|yellow flight|red edge|antiflash|parade|airline|archer"),
+        Rule(Theme.Show, "pride|pink|rescue|patrol|royal|link service|demonstrator|prototype|victory|half new|unpainted|demon|red reaper|yellow flight|red edge|factory teal|antiflash|parade|airline|archer"),
         Rule(Theme.Desert, "desert|sand|arid|steppe|estepe|tan|mesa|sage"),
         Rule(Theme.Snow, "arctic|alpine|snow|winter|glacier"),
         Rule(Theme.Woodland, "woodland|forest|temperate|jungle|green|drab|olive|euro|southeast asia|low-level|tiger stripe"),
         Rule(Theme.Night, "night|midnight|black|charcoal|graphite|dark|shadow|nocturne"),
         Rule(Theme.Sea, "navy|naval|marines?|maritime|coastal|ocean|sea|sky|blue|palan|bdfn|bmdf"),
-        Rule(Theme.Grey, "gr[ae]y|steel|ash|urban|air superiority|low-?vis|serdyukov"),
+        Rule(Theme.Grey, "gr[ae]y|steel|ash|urban|air superiority|low-?vis|have glass|serdyukov"),
     };
 
     private static readonly Regex Boscali = new Regex(@"\b(BDFN?|BMDF|Boscali)\b"), Primeva = new Regex(@"\b(PALAN?|PALAAF|Primevan?)\b");

@@ -13,8 +13,7 @@ namespace ModpackBalance
     /// </summary>
     internal static class OtherMods
     {
-        private const float F35Cap = 0.01f;
-        private const float F35PerRack = 0.00225f;
+        private const float F35Cap = 0.05f;
 
         private static float perRack;
         private static bool baysFilled;
@@ -36,6 +35,8 @@ namespace ModpackBalance
             if (settings.ClearNames)
                 Try(harmony, "Undertow's railgun shell in the encyclopedia", "Undertow", "EncyclopediaShowcase", "Start",
                     prefix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.BeforeShowcase)), postfix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.AfterShowcase)));
+            if (settings.Flankers) Flankers.PatchFlares(harmony);
+            Try(harmony, "Centurion's rule for its jamming pods", "Centurion", "BayLoadoutRule", "OffersWingPods", postfix: AccessTools.Method(typeof(OtherMods), nameof(OnlyWingPods)));
             if (settings.NuclearDrone) PatchNuclearDrone(harmony);
             if (settings.FullMissileWarning)
                 Try(harmony, "PL missile warning", "ErogeWeaponPack", "PackTerminalWarning", "RadarWarningRange", prefix: AccessTools.Method(typeof(OtherMods), nameof(NoHiddenRange)));
@@ -96,7 +97,7 @@ namespace ModpackBalance
         }
 
         /// <summary>Patches one method and says whether that worked.</summary>
-        private static bool Try(Harmony harmony, string what, string assembly, string type, string method,
+        internal static bool Try(Harmony harmony, string what, string assembly, string type, string method,
             MethodInfo prefix = null, MethodInfo postfix = null, MethodInfo transpiler = null)
         {
             try
@@ -130,21 +131,36 @@ namespace ModpackBalance
                 .FirstOrDefault(found => found != null);
         }
 
-        /// <summary>The mod computes min(cap, 0.001 + perRack * racks). This lifts the cap and raises perRack.</summary>
+        /// <summary>
+        /// The mod computes min(cap, 0.001 + racks + damage), and MountRcs gives a rack's share from the size of what hangs on
+        /// it: 0.001 to 0.005. This lifts the cap and gives every rack at least our own share.
+        /// </summary>
         private static IEnumerable<CodeInstruction> UncapSignature(IEnumerable<CodeInstruction> instructions)
         {
             List<CodeInstruction> code = instructions.ToList();
             List<CodeInstruction> cap = code.Where(line => Loads(line, F35Cap)).ToList();
-            List<CodeInstruction> rack = code.Where(line => Loads(line, F35PerRack)).ToList();
+            List<int> rack = Enumerable.Range(0, code.Count).Where(i => code[i].operand is MethodInfo called && called.Name == "MountRcs" && called.ReturnType == typeof(float)).ToList();
             if (cap.Count != 1 || rack.Count != 1) throw new InvalidOperationException("Its formula has changed.");
             cap[0].operand = float.MaxValue;
-            rack[0].operand = perRack;
+            code.Insert(rack[0] + 1, CodeInstruction.Call(typeof(OtherMods), nameof(AtLeastOurs)));
             return code;
         }
+
+        private static float AtLeastOurs(float rack) => Math.Max(rack, perRack);
 
         private static bool Loads(CodeInstruction line, float number)
         {
             return line.opcode == OpCodes.Ldc_R4 && line.operand is float value && value == number;
+        }
+
+        /// <summary>
+        /// The Centurion's mod blocks every station that offers its jamming pods until the Centurion's radar dome is aboard. The
+        /// J-16's mod hangs every mount in the game on its pylons, those pods too, so all five were blocked for good, for AI
+        /// pilots as well. The Centurion's own station offers nothing but the pods.
+        /// </summary>
+        internal static void OnlyWingPods(HardpointSet set, ref bool __result)
+        {
+            if (__result) __result = set.weaponOptions.Count(mount => mount != null) == 1;
         }
 
         /// <summary>Null means "not a missile with a hidden warning" to the weapon pack.</summary>

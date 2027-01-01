@@ -6,7 +6,6 @@ Carrier handling fixes for modded ships and jets. The other mods' files are not 
 | --- | --- |
 | Landing gear no longer collapses at the catapults of the Type 004 and Charles de Gaulle | Both ships switch on an invisible trigger box around each catapult's start. Landing gear counts triggers as ground, so a wheel rolling in is pushed up by about half a metre, more than most gear can take. The FS-41 mod's own carriers keep that box off, and its catapults work without it. |
 | AI pilots on the FS-41 mod's catapults no longer eject on deck over a scratch | Those pilots leave at the first damage of any kind to the cockpit and at the first lost part, however small. On the Type 004 that cost every XFA-27 and most KR-67s seen in the logs. Now a bump that leaves half of the cockpit's hit points doesn't count, nor do lost parts with less than 3% of the weight and wing area. Broken landing gear, hits by weapons and a jet that can't get going still do. |
-| The F-35A spawns with its arrestor hook up | The mod lowers the hook whenever the jet appears with its gear down, and raises it after five seconds on the ground. Until then it drags and sparks. It still comes down for landing. |
 | A tail hook that is up no longer throws sparks while its aircraft taxis | Ground that a raised hook touches pushes it up further, past the position in which the game lets it rest. It then never rested, and sparked for good. This concerns the game's own hook, so any aircraft that has one. |
 | An F-35A nobody has sat in shows its nose gear and canopy glass | The mod thinks it is seen from the cockpit while any of the FS-12's interior parts is on, and leaves those pieces to the cockpit camera. One such part is on from the start, so they were missing in the encyclopedia and on AI aircraft. |
 | The J-36's landing gear breaks as late as the game's own | Its struts may compress only 0.2 m. That holds its weight, but the main gear breaks at a touchdown of about 4 m/s. The limit is now 0.4 m, which gives 8 to 9 m/s, like the FS-12. |
@@ -16,7 +15,7 @@ Carrier handling fixes for modded ships and jets. The other mods' files are not 
 | The Charles de Gaulle's red and green lights sit on its bow and island | The ship is built from the Penumbra, with a new hull. The lights only move in with the ship's length, so two of them hung in the air where the Penumbra's island would be. The deck's landing lights are the mod's own and stay as they are. |
 | The MiG-21K no longer sits back on its tail in the encyclopedia, or when the AI taxis it far from the camera | Far from the camera the game puts each part's weight at the part's origin. Nearly all of this mod's origins are at the middle of the aircraft, so with empty tanks its weight was 13 cm behind the main wheels. The parts now weigh where their shapes are, as they always did near the camera: 22 cm ahead. Weight, fuel and your own flying stay the same. |
 | The MiG-21K no longer falls back onto its tail with missiles or bombs, in the hangar or on the ground | The game pushes an aircraft up at the top of each strut, not where the wheel touches the ground. This mod's main legs lean, so that point is 25 cm ahead of the wheels' own place, just where the weight is with missiles under the wings. The main legs now hold it up 0.5 m further back, which leaves about a tenth of the weight on the nose wheel, as on the real one. The wheels stay where they are drawn, and nothing changes in the air. |
-| AI MiG-29s, MiG-29SMTs and Su-34s no longer flip onto their backs just after take-off. The Su-35S, F-22E, KRB-67A, F-16XL and ADFX-02 are as steady far from the camera as nearby | Far from the camera the game lets each part's lift act at a point its author placed. On these jets the points of the inner wings are 1.4 m too far forward and those of the tail 0.7 m too close, so the nose rises on its own and full nose-down controls can't stop it. The others have the same in a milder form. The lift now acts where the parts are, as it always did near the camera. See below. |
+| AI MiG-29s, MiG-29SMTs, Su-34s and F-4Es no longer flip onto their backs just after take-off. The Su-35S, F-22E, KRB-67A, F-16XL, ADFX-02 and J-16 are as steady far from the camera as nearby | Far from the camera the game lets each part's lift act at a point its author placed. On these jets the points of the inner wings are 1.4 m too far forward and those of the tail 0.7 m too close, so the nose rises on its own and full nose-down controls can't stop it. The others have the same in a milder form. The lift now acts where the parts are, as it always did near the camera. See below. |
 | A log line at the menu with the aircraft that have the least weight on the nose wheel | Adds up each aircraft's parts, fuel and ready-made loadouts the way the game does far from the camera, and warns about any that would sit on its tail. |
 | A log line when a wheel breaks on your own aircraft, on any MiG-29 or A-10E, or on an AI jet on its way to a catapult | Says what the wheel stood on and how far it was compressed. The game itself logs nothing. |
 | A log line when an AI pilot gives up a jet before a catapult launch | Names the damage, the lost parts and how long the jet stood. What damaged the jets on the Type 004 is not known yet. If it is their landing gear, they are still lost, and this line and the one above say so. |
@@ -109,7 +108,20 @@ after take-off, with the controls fully nose down, and another falling at 37 m/s
 | Far from the camera, with this plugin | drops, 0.33 | drops, 0.24 | drops, 0.30 |
 | Near the camera | drops, 0.34 | drops, 0.28 | drops, 0.33 |
 
-The check now looks at each aircraft with empty and with full tanks. 1.12.2 hasn't flown yet.
+The check now looks at each aircraft with empty and with full tanks. That named six more, all of them the KR-67 or built from it:
+
+- The F-4E (0.19 m ahead of its weight) has nozzles that don't turn. At 90 m/s with its tanks 40% full and its controls fully
+  nose down, its nose rises by 0.16 rad/s² at 15 degrees to the airflow; with its lift moved it drops by 0.56. One log has an
+  undamaged F-4E falling at 60 m/s from 6 km, though that this was the cause isn't shown. Its lift is moved since 1.12.4.
+- The KR-67, KR-67B, KR-44, YF-23 and XF-72 (0.22 to 0.25 m) turn their nozzles, which holds the nose down with plenty to spare
+  up to 250 m/s. Above that the nozzles stand still, and with little fuel more than about 15 degrees to the airflow would be too
+  much. The game's own KR-67 flies that way too, so they are left alone. The check names such aircraft apart.
+
+The J-16 came into the pack later. The check named it on Jan 1: with its lift 0.23 m ahead of its weight and nozzles that don't turn, it is
+the Su-34's case again. Its lift is moved since 1.12.5. No log shows one lost this way.
+
+In a match that day with 1.12.4 no F-4E was lost at take-off: those the log explains were shot down in the air. The Su-34 and the J-16
+haven't been seen in a match with this yet.
 
 ## Weight over the wheels
 

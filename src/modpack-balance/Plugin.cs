@@ -13,10 +13,10 @@ namespace ModpackBalance
     /// Corrects stats that modded aircraft, weapons and ships copied from the vanilla unit they were made from.
     /// It only changes numbers in memory. The other mods' files stay as their authors made them.
     ///
-    /// Nothing runs during flight. The numbers are written when the game loads its unit list, each time a mod sorts
+    /// Hardly anything runs during flight, only <see cref="SpeedLimits"/>. The numbers are written when the game loads its unit list, each time a mod sorts
     /// that list, and when a scene loads, which catches units that a mod adds late.
     /// </summary>
-    [BepInPlugin(Guid, "Modpack Balance", "1.85.0")]
+    [BepInPlugin(Guid, "Modpack Balance", "1.88.15")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "tanged123.modpackbalance";
@@ -47,6 +47,7 @@ namespace ModpackBalance
             if (settings.HideUnused) UnusedWeapons.Install(harmony);
             if (settings.ClearNames) UnitNames.Install(harmony);
             if (settings.HonestOverspeed) Overspeed.Install(harmony);
+            if (settings.EngineLimits) SpeedLimits.Install(harmony);
             if (settings.SubmarinesAiOnly) AiOnly.Install(harmony);
             if (settings.RankSeven) Ranks.Install(harmony, settings.RankSevenScore);
             if (settings.FewerShipHypersonics) ShipMissiles.Install(harmony, settings.ShipHypersonicShare, settings.ShipHypersonicSeconds);
@@ -82,6 +83,7 @@ namespace ModpackBalance
 
         private static void SceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            SpeedLimits.Forget();
             // Asking the game for the list before it is ready would load it too early, so wait until it was seen.
             if (book == null) return;
             OtherMods.FillBays(book);
@@ -117,6 +119,12 @@ namespace ModpackBalance
                 if (texts > 0) Log.LogInfo($"{texts} empty descriptions filled ({reason}).");
                 int bays = settings.BastionRacks ? BastionRacks.AddOptions(book) : 0;
                 if (bays > 0) Log.LogInfo($"{bays} loads added to the Bastion's bays ({reason}).");
+                int flankers = settings.Flankers ? Flankers.Apply(book) : 0;
+                if (flankers > 0) Log.LogInfo($"J-16 and Su-30VXN: {flankers} numbers set, radar {Flankers.J16RadarRange / 1000f:0} km and {Flankers.Su30GLimit} G ({reason}).");
+                int speeds = settings.EngineLimits ? SpeedLimits.ShowSpeeds(book) : 0;
+                if (speeds > 0) Log.LogInfo($"{speeds} jets have engines that fade out near their top speed ({reason}).");
+                int lighter = settings.PlaneArmour ? PlaneArmour.Apply(book) : 0;
+                if (lighter > 0) Log.LogInfo($"{lighter} jets have the armour of their neighbours ({reason}).");
                 int changed = balance.Apply(book);
                 foreach (string armed in settings.FillWeaponGaps ? WeaponGaps.FillLoadouts(book) : new List<string>()) Log.LogInfo($"{armed} gets a first loadout ({reason}).");
                 if (changed == 0) return;

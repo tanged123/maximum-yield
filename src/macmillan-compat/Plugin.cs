@@ -19,8 +19,9 @@ namespace MacmillanCompat;
 /// <see cref="BulletPath"/> does the same for Gunmageddon's and the Macmillan aircraft's bullets.
 /// It also applies the Poeing Pack's YAL-1 laser rules, which that pack skips when it finds the
 /// damage call already replaced. See <see cref="YalRules"/>.
+/// <see cref="ReceiverKey"/> takes a hotkey off the Su-47.
 /// </summary>
-[BepInPlugin(Guid, "Macmillan Compat", "1.5.1")]
+[BepInPlugin(Guid, "Macmillan Compat", "1.6.0")]
 [BepInDependency(PraetorGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -56,6 +57,7 @@ public sealed class Plugin : BaseUnityPlugin
     // Unity calls this once every plugin has loaded.
     private void Start()
     {
+        ReceiverKey.Remove(new Harmony(Guid));
         if (!ready) return;
         try
         {

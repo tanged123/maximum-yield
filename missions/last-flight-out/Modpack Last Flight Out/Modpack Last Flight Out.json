@@ -5,7 +5,7 @@
   "Path": "bs.kaizen"
  },
  "missionSettings": {
-  "description": "Kaizen, a floating city on the equator with an elevator into space. Tomorrow Primeva takes it. Tonight the last people leave, and Kaizen International is their only way out.\u000b\u000bTake off and fly to the patrol point beside the elevator. Then three empty C-75s come in from the west to fetch them. Two MiG-29s are after the transports, B-1Bs with an escort come for the airport from the east, and something low follows from the south, between the towers.\u000b\u000bIf two transports are shot down, or four of the airport's six buildings are destroyed, nobody gets out.\u000b\u000bTwo mercenary aces, Even Odds, are in the area as well. Shoot them down or drive them off. The elevator is 2,400 metres high, so mind your wingtips. You can fly again after being shot down.",
+  "description": "Kaizen, a floating city on the equator with an elevator into space. Tomorrow Primeva takes it. Tonight the last people leave, and Kaizen International is their only way out. A storm is on its way.\u000b\u000bTake off and fly to the patrol point beside the elevator. Then three empty C-75s come in from the west to fetch them. Two MiG-29s are after the transports, B-1Bs with an escort come for the airport from the east, and something low follows from the south, between the towers.\u000b\u000bIf two transports are shot down, or four of the airport's six buildings are destroyed, nobody gets out.\u000b\u000bTwo mercenary aces, Even Odds, are in the area as well. Shoot them down or drive them off. The elevator is 2,400 metres high, so mind your wingtips. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -43,9 +43,9 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 17.9,
-  "timeFactor": 1.0,
-  "weatherIntensity": 0.15,
+  "timeOfDay": 17.5,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.3,
   "cloudAltitude": 3200.0,
   "windSpeed": 2.0,
   "windTurbulence": 0.0,
@@ -1289,6 +1289,10 @@
     {
      "UnitType": "J20_NativeMinimum",
      "Count": 4
+    },
+    {
+     "UnitType": "Su47_Berkut",
+     "Count": 4
     }
    ],
    "startingBalance": 1000.0,
@@ -1388,11 +1392,19 @@
      "UT_Angler",
      "UT_Skua",
      "F4E_Phantom",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
      "BS_RH68Sparrowhawk",
      "SAH10A_Adder",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "JAS39E_Gripen",
+     "F35C_LightningII",
+     "Mirage4000",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -1406,7 +1418,11 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod"
+     "LVT_Belgorod",
+     "solar_su30",
+     "J16_StrikeFlanker",
+     "JP_FS42",
+     "AC91_Palisade"
     ],
     "weapons": []
    },
@@ -1647,7 +1663,8 @@
     "Spawn Sabers",
     "Spawn ferries",
     "Say ferries",
-    "Start evening"
+    "Start evening",
+    "Storm comes"
    ],
    "completeOrder": "CompleteAll",
    "completeSomePercent": 0.5,
@@ -1979,6 +1996,38 @@
    "Message": "Kaizen Tower: please hold at the patrol point near the elevator. Runway zero nine is clear.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ModifyEnvironment",
+   "UniqueName": "Storm comes",
+   "timeOfDay": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "weather": {
+    "IsOverride": true,
+    "Value": 0.8
+   },
+   "cloudAltitude": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windSpeed": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windTurbulence": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windHeading": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "changeDelay": {
+    "IsOverride": true,
+    "Value": 600.0
+   }
   },
   {
    "Type": "StopOrCompleteObjective",

@@ -5,7 +5,7 @@
   "Path": "Inland"
  },
  "missionSettings": {
-  "description": "A cold morning over the Inverno Highlands. Primeva is enriching warhead material in the mountains south of the border, behind four radar sites, and it will be moved out in thirty-five minutes.\u000b\u000bTake a jet from Karst Air Base, or something small from Tyrzo or Murani, and meet an EA-36 jammer and an F-35A at the assembly point. Then choose: slip through the valleys and hit the plant yourself, or blind Baftan and Achernar and call in two B-1Bs.\u000b\u000bThe enrichment plant and the warhead store beside it must go. Then get back over the border. Something fast will come looking for you on the way out.\u000b\u000bBring anti-radiation missiles, and something heavy for the plant. You can fly again after being shot down.",
+  "description": "A cold, grey morning over the Inverno Highlands. Primeva is enriching warhead material in the mountains south of the border, behind four radar sites, and it will be moved out in thirty-five minutes.\u000b\u000bTake a jet from Karst Air Base, or something small from Tyrzo or Murani, and meet an EA-36 jammer and an F-35A at the assembly point. Then choose: slip through the valleys and hit the plant yourself, or blind Baftan and Achernar and call in two B-1Bs.\u000b\u000bThe enrichment plant and the warhead store beside it must go. Then get back over the border. Something fast will come looking for you on the way out.\u000b\u000bBring anti-radiation missiles, and something heavy for the plant. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -45,7 +45,7 @@
  "environment": {
   "timeOfDay": 7.5,
   "timeFactor": 0.0,
-  "weatherIntensity": 0.4,
+  "weatherIntensity": 0.6,
   "cloudAltitude": 2400.0,
   "windSpeed": 4.0,
   "windTurbulence": 0.0,
@@ -1489,10 +1489,19 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
      "SAH10A_Adder",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "JAS39E_Gripen",
+     "F35C_LightningII",
+     "Mirage4000",
+     "Su47_Berkut",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -1506,7 +1515,11 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod"
+     "LVT_Belgorod",
+     "solar_su30",
+     "J16_StrikeFlanker",
+     "JP_FS42",
+     "AC91_Palisade"
     ],
     "weapons": []
    },

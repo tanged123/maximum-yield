@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds the plugin and runs Check.cs against an installed game: check/run.sh <game folder> <MercatorStealthPods.dll>
+# Builds the plugin and runs Check.cs against an installed game: check/run.sh <game folder> <MercatorStealthPods.dll> [DLLs of other mods, such as the Vortex]
 set -euo pipefail
-game=$(realpath "$1"); mod=$(realpath "$2"); here=$(cd "$(dirname "$0")" && pwd); work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+game=$(realpath "$1"); mod=$(realpath "$2"); here=$(cd "$(dirname "$0")" && pwd); work=$(mktemp -d); shift 2; mkdir "$work/others"; for other in "$@"; do cp "$other" "$work/others"; done; cp "$here/../../../units/aircraft.toml" "$work"; trap 'rm -rf "$work"' EXIT
 mkdir "$work/lib"
 cp "$game"/BepInEx/core/*.dll "$work"
 cp "$mod" "$work/MercatorStealthPods.dll"

@@ -5,7 +5,7 @@
   "Path": "Terrain1"
  },
  "missionSettings": {
-  "description": "Head Start, part 1 of 4. Dusk over the Heartland. The south is lost, and the last three C-75s are bringing people out.\u000b\u000bTake a fighter from North Boscali and fly south to the meeting point. Two Rafales join you there, and the transports are on their way. Cover them until they are under our own missiles. If all three are shot down, the mission is lost.\u000b\u000bAn ordinary patrol comes first. The Lamplighters may be in the area too: four veterans, all past sixty, in very new jets.\u000b\u000bBring missiles for long and short range. The F-22E, the YF-23 and the FS-41 are yours once you reach rank 5. You can fly again after being shot down.",
+  "description": "Head Start, part 1 of 4. Sunset over the Heartland. The south is lost, and the last three C-75s are bringing people out.\u000b\u000bTake a fighter from North Boscali and fly south to the meeting point. Two Rafales join you there, and the transports are on their way. Cover them until they are under our own missiles. If all three are shot down, the mission is lost.\u000b\u000bAn ordinary patrol comes first. The Lamplighters may be in the area too: four veterans, all past sixty, in very new jets.\u000b\u000bBring missiles for long and short range. The F-22E, the YF-23 and the FS-41 are yours once you reach rank 5. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -43,7 +43,7 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 18.2,
+  "timeOfDay": 17.6,
   "timeFactor": 0.0,
   "weatherIntensity": 0.3,
   "cloudAltitude": 3200.0,
@@ -592,6 +592,10 @@
      "Count": 4
     },
     {
+     "UnitType": "JAS39E_Gripen",
+     "Count": 4
+    },
+    {
      "UnitType": "Aryx_F22E_StrikeRaptor",
      "Count": 4
     },
@@ -702,11 +706,19 @@
      "UT_Angler",
      "UT_Skua",
      "F4E_Phantom",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
      "BS_RH68Sparrowhawk",
      "SAH10A_Adder",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "F35C_LightningII",
+     "Mirage4000",
+     "Su47_Berkut",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -720,7 +732,11 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod"
+     "LVT_Belgorod",
+     "solar_su30",
+     "J16_StrikeFlanker",
+     "JP_FS42",
+     "AC91_Palisade"
     ],
     "weapons": []
    },

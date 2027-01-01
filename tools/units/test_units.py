@@ -77,6 +77,11 @@ class Records(unittest.TestCase):
         self.assertEqual(set(units.ARSENAL_OF), units.NATIONS)
         self.broken("must be one of", arsenal="Atlantis")
 
+    def test_the_armour_of_a_plane_has_two_numbers(self):
+        self.assertIsNone(units.plane_armour("20/60"))
+        for wrong in ("20", "20/60/1/1", 20):
+            self.assertIn("pierce/blast", units.plane_armour(wrong))
+
     def test_a_vehicle_goes_to_the_side_that_has_what_it_stands_in_for(self):
         game = {"A": {"arsenal": "Boscali"}, "B": {"arsenal": "Primeva"}, "C": {}}
         self.assertEqual(units.arsenal({"stands_in_for": ["A"]}, game), "Boscali")

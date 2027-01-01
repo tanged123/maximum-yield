@@ -50,6 +50,7 @@ namespace LegacyModCompat
             if (!enabled) return;
             try
             {
+                GlassRepair.DrawOnce(__instance.name, ___cockpitRenderers);
                 GlassRepair.Run(__instance.name, ___cockpitRenderers, Hide.Value);
             }
             catch (Exception e)

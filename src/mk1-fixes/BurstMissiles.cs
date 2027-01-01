@@ -13,8 +13,8 @@ internal static class BurstMissiles
 {
     internal const float Pause = 20f;
 
-    private static readonly AccessTools.FieldRef<Weapon, float> LastFired = AccessTools.FieldRefAccess<Weapon, float>("lastFired");
-    private static readonly AccessTools.FieldRef<Weapon, WeaponStation> Station = AccessTools.FieldRefAccess<Weapon, WeaponStation>("weaponStation");
+    internal static readonly AccessTools.FieldRef<Weapon, float> LastFired = AccessTools.FieldRefAccess<Weapon, float>("lastFired");
+    internal static readonly AccessTools.FieldRef<Weapon, WeaponStation> Station = AccessTools.FieldRefAccess<Weapon, WeaponStation>("weaponStation");
     private static Type launcher;
     private static MethodInfo fire;
 

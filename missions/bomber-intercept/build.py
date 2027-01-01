@@ -66,11 +66,12 @@ START_RANK, RANK_SPEED, MONEY = 4, 1.5, 40  # money in millions, for weapons
 # Free at the starting rank
 FREE = """
 Fighter1 SmallFighter1 Aryx_F16M_KingViper F16XL RafaleM_AC8 F15EX_MTD Multirole1 ASFX_ShindenII
+Mirage4000 JAS39E_Gripen
 """.split()
 LATER = "Aryx_F22E_StrikeRaptor Aryx_Interceptor1".split()  # free from rank 5
 AIRCRAFT = dict.fromkeys(FREE + LATER, 4)  # how many of each, for everyone together
 
-DESCRIPTION = """Dusk over the Ignus Archipelago. Primeva is sending its bombers to burn the fuel depot on Ashwood \
+DESCRIPTION = """Sunset over the Ignus Archipelago. Primeva is sending its bombers to burn the fuel depot on Ashwood \
 island, and you are the interceptor.
 
 Take a fighter from Ashwood Air Base and fly west to the patrol point. Two F-15EX join you there, and the raid \
@@ -163,7 +164,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(IGNUS, bases),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 18.0, "weatherIntensity": 0.3, "cloudAltitude": 3500.0, "windSpeed": 3.0,
+        environment={"timeOfDay": 17.6, "weatherIntensity": 0.35, "cloudAltitude": 3500.0, "windSpeed": 3.0,
                      "windHeading": 90.0},
         aircraft=story.aircraft, objectives=story.objectives, outcomes=story.outcomes, **depot)
 

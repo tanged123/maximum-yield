@@ -20,8 +20,11 @@ internal static class Tuning
     /// <summary>Launch cells used at once in each of the four banks, and salvos carried.</summary>
     internal const int CellsPerBank = 8, Salvos = 4;
 
-    /// <summary>Bursts of two shots the railgun has.</summary>
-    internal const int Bursts = 12;
+    /// <summary>In km/h, in level flight with afterburners at 12 km. Just above the sea it is about 1800.</summary>
+    private const float TopSpeed = 2750f;
+
+    /// <summary>Shots the railgun has. Each bursts like a small nuclear bomb.</summary>
+    internal const int Shots = 6;
 
     /// <summary>One value of a component of the mod or the game. The author's value is in the comment beside it.</summary>
     internal readonly struct Number
@@ -34,13 +37,14 @@ internal static class Tuning
 
     internal static readonly Number[] Aircraft =
     {
-        // 600 kN for 17 to 25 t, like the other superplanes. The author's push of 40 m/s2 on top had no top speed.
-        new("PWMk1.PWTurbojet", "maxThrust", 300000f), // 1000000
-        new("PWMk1.PWTurbojet", "maxSpeed", 700f), // 10000; thrust fades out above it, so level flight ends near 2900 km/h
+        // 440 kN for 17 to 25 t, and 660 with the afterburners of Jets. The author's push of 40 m/s2 on top had no top speed.
+        new("PWMk1.PWTurbojet", "maxThrust", 220000f), // 1000000
+        new("PWMk1.PWTurbojet", "maxSpeed", Jets.FullUpTo), // 10000; thrust fades out above it, and Jets lowers it near the sea
         new("PWMk1.PWTurbojet", "fuelConsumptionMin", 0.05f), // 0.0001 kg/s, which never ran out
-        new("PWMk1.PWTurbojet", "fuelConsumptionMax", 0.4f), // 0.0005; 1200 kg last 25 minutes at full throttle
+        new("PWMk1.PWTurbojet", "fuelConsumptionMax", 0.3f), // 0.0005; 1200 kg last 33 minutes without the afterburners and 12 with them
         new("PWMk1.PWOmniThrustModule", "throttleForwardAcceleration", 0f), // 40
         new("PWMk1.PWOmniThrustModule", "aoaLiftAcceleration", 15f), // 40
+        new("PWMk1.PWOmniThrustModule", "vtolEngageTime", Jets.DoorTime), // 0.4 s: the lift comes as the doors of the lift jets open
         // A start-up film over the HUD at every spawn. In 0.35.4 it also stops with an error half way.
         new("PWMk1.HUD.PWHmdBootAnimation", "playOnStart", false), // true
     };
@@ -51,12 +55,13 @@ internal static class Tuning
         new("PWMk1.Weapons.RailgunWeapon", "beamRadius", 4f), // 100: a miss is a miss
         new("PWMk1.Weapons.RailgunWeapon", "projectileSpeed", 3000f), // 4000: 10 s to 30 km, time to turn away
         new("PWMk1.Weapons.RailgunWeapon", "maxRange", 30000f), // 80000
-        new("PWMk1.Weapons.RailgunWeapon", "shotsPerGroup", 2), // 5
+        new("PWMk1.Weapons.RailgunWeapon", "shotsPerGroup", 1), // 5
+        new("PWMk1.Weapons.RailgunWeapon", "fireCooldown", 20f), // 10
         new("PWMk1.Weapons.RailgunWeapon", "directPierceDamage", 2500f), // 50000: enough for any aircraft, not for a whole ship
         new("PWMk1.Weapons.RailgunWeapon", "directBlastDamage", 100f), // 50000
         new("PWMk1.Weapons.RailgunWeapon", "trailPierceDamagePerSecond", 0f), // 1200: hurt everything along 80 km for 6 s, and cost frames
-        new("PWMk1.Weapons.RailgunWeapon", "fullAmmo", Bursts), // 30
-        new("Weapon", "ammo", Bursts), // 30
+        new("PWMk1.Weapons.RailgunWeapon", "fullAmmo", Shots), // 30
+        new("Weapon", "ammo", Shots), // 30
     };
 
     internal static readonly Number[] BurstNumbers =
@@ -160,9 +165,16 @@ internal static class Tuning
         if (missile != null) missile.value = 0.05f; // it was free
         foreach (UnityEngine.Object blast in Resources.FindObjectsOfTypeAll(Types["PWMk1.VFX.EUFBWarheadController"])) changed += Apply(((Component)blast).gameObject, BombNumbers);
         Railgun.Prepare(book);
+        Defence.Prepare(Mount(book, BurstMount)?.prefab);
+        Jets.Prepare(book);
         Weapons.Describe(Mount(book, RailgunMount), Mount(book, BurstMount), Mount(book, BombMount), Mount(book, MissileMount));
         // It hovers with its skids out, so short fields and ships suit it too (Airfield Limits asks).
         if (aircraft.aircraftParameters != null) aircraft.aircraftParameters.verticalLanding = true;
+        if (aircraft.aircraftInfo != null) // what the hangar and the encyclopedia show
+        {
+            aircraft.aircraftInfo.maxSpeed = TopSpeed; // 1500, left over from the KR-67
+            aircraft.aircraftInfo.maneuverability = Hover.LoadLimit; // 9
+        }
         GiveTurbineSound(aircraft.unitPrefab, book);
         if (!Plugin.OwnDisplays) HideDisplays(aircraft.aircraftParameters?.HUDExtras);
         int dressed = Model.Worn ? 0 : Skids.Dress(aircraft.unitPrefab);

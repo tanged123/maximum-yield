@@ -58,11 +58,12 @@ START_RANK, RANK_SPEED, MONEY = 5, 1.5, 80  # money in millions, for weapons
 # Free at the starting rank. The last line flies from Ashwood only.
 FREE = """
 SmallFighter1 RafaleM_AC8 Su33_FlankerD Multirole1 ASFX_ShindenII Aryx_F22E_StrikeRaptor Aryx_Interceptor1
+F35C_LightningII
 F15EX_MTD Su35S Su57_Felon J20_NativeMinimum AC7_YF23_BlackWidowII
 """.split()
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together
 
-DESCRIPTION = """Head Start, part 2 of 4. Morning over the Ignus Archipelago. The supercarrier Resolute is sailing \
+DESCRIPTION = """Head Start, part 2 of 4. A grey morning over the Ignus Archipelago. The supercarrier Resolute is sailing \
 west, and Harbour Watch is known to be in the area.
 
 Fly from Resolute, or from Ashwood Air Base behind it. Land-based jets such as the YF-23 and the F-15EX are at Ashwood \
@@ -148,7 +149,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(IGNUS, bases),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 7.3, "weatherIntensity": 0.2, "cloudAltitude": 3000.0, "windSpeed": 3.0,
+        environment={"timeOfDay": 7.3, "weatherIntensity": 0.6, "cloudAltitude": 5000.0, "windSpeed": 3.0,
                      "windHeading": 270.0},
         aircraft=story.aircraft, ships=ships, objectives=story.objectives, outcomes=story.outcomes)
 

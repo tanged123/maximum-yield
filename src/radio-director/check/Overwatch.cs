@@ -66,3 +66,18 @@ namespace Overwatch.Game
         }
     }
 }
+
+namespace Overwatch.Comms
+{
+    internal interface INavalCalloutSink
+    {
+        bool NavalSend(object ship, string key, int type, int priority, Func<bool> valid, Action finished, bool controller);
+    }
+
+    internal sealed class CommsDirector : INavalCalloutSink
+    {
+        bool INavalCalloutSink.NavalSend(object ship, string key, int type, int priority, Func<bool> valid, Action finished, bool controller) { return true; }
+
+        public bool Send(string key, bool controller) { return ((INavalCalloutSink)this).NavalSend(null, key, 0, 0, null, null, controller); }
+    }
+}

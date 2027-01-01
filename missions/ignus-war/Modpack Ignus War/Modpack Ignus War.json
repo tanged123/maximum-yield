@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "Two carrier groups, three islands between them, and nobody is going home early.\u000b\u000bTake Hogshead, Feldspar and Bifurca, and sink Primeva's carrier Taihang off Harmony Sands. The order is up to you. Destroy most of an island's garrison and our marines land and take the airbase, which you can then fly from.\u000b\u000bBoth sides launch aircraft all the time: a few light ones at first, more and heavier ones with every island. Bomb the factories at Harmony Sands and fewer of theirs come back.\u000b\u000bIf our carrier Resolute sinks, the war is lost. Land-based jets such as the F-16M can't use it, so find those at our airfields. You start with twelve types of aircraft and earn better ones, up to four superplanes. You can fly again after being shot down.",
+  "description": "Two carrier groups, three islands between them, and nobody is going home early.\u000b\u000bTake Hogshead, Feldspar and Bifurca, and sink Primeva's carrier Taihang off Harmony Sands. The order is up to you. Destroy most of an island's garrison and our marines land and take the airbase, which you can then fly from.\u000b\u000bBoth sides launch aircraft all the time: a few light ones at first, more and heavier ones with every island. Bomb the factories at Harmony Sands and fewer of theirs come back.\u000b\u000bIf our carrier Resolute sinks, the war is lost. Land-based jets such as the F-16M can't use it, so find those at our airfields. You start with thirteen types of aircraft and earn better ones, up to four superplanes. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -43,8 +43,8 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 7.5,
-  "timeFactor": 0.0,
+  "timeOfDay": 6.2,
+  "timeFactor": 1.0,
   "weatherIntensity": 0.3,
   "cloudAltitude": 2400.0,
   "windSpeed": 3.0,
@@ -1495,6 +1495,10 @@
      "Count": 6
     },
     {
+     "UnitType": "JAS39E_Gripen",
+     "Count": 6
+    },
+    {
      "UnitType": "Multirole1",
      "Count": 6
     },
@@ -1647,10 +1651,18 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
      "SAH10A_Adder",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "F35C_LightningII",
+     "Mirage4000",
+     "Su47_Berkut",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -1663,7 +1675,11 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod"
+     "LVT_Belgorod",
+     "solar_su30",
+     "J16_StrikeFlanker",
+     "JP_FS42",
+     "AC91_Palisade"
     ],
     "weapons": []
    },
@@ -2005,6 +2021,28 @@
    "Outcomes": [
     "Begin"
    ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Rain",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Rain comes"
+   ],
+   "seconds": 1500.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Clear sky",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Clear sky comes"
+   ],
+   "seconds": 2700.0
   },
   {
    "Type": "WaitSeconds",
@@ -2366,11 +2404,77 @@
  ],
  "outcomes": [
   {
+   "Type": "ModifyEnvironment",
+   "UniqueName": "Rain comes",
+   "timeOfDay": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "weather": {
+    "IsOverride": true,
+    "Value": 0.7
+   },
+   "cloudAltitude": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windSpeed": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windTurbulence": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windHeading": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "changeDelay": {
+    "IsOverride": true,
+    "Value": 300.0
+   }
+  },
+  {
+   "Type": "ModifyEnvironment",
+   "UniqueName": "Clear sky comes",
+   "timeOfDay": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "weather": {
+    "IsOverride": true,
+    "Value": 0.25
+   },
+   "cloudAltitude": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windSpeed": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windTurbulence": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windHeading": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "changeDelay": {
+    "IsOverride": true,
+    "Value": 480.0
+   }
+  },
+  {
    "Type": "StartObjective",
    "UniqueName": "Begin",
    "objectivesToStart": [
     "Brief 1",
     "Brief 2",
+    "Rain",
+    "Clear sky",
     "Sink Resolute",
     "Hold Opal",
     "Sink Taihang",

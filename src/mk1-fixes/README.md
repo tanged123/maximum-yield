@@ -21,18 +21,18 @@ The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Leg
 
 | | Author | Now |
 | --- | --- | --- |
-| Thrust | 2 x 1000 kN, and 4 g of push on top with no top speed | 2 x 300 kN, level flight ends near 2900 km/h |
-| Fuel | never runs out | 25 minutes at full throttle |
+| Thrust | 2 x 1000 kN, and 4 g of push on top with no top speed | 2 x 220 kN, and 2 x 110 kN more from the afterburners in the last tenth of the throttle; level flight ends near 2750 km/h at 12 km and 1800 above the sea, by calculation. The hangar shows 2750 km/h and 13 g instead of 1500 and 9 |
+| Fuel | never runs out | 33 minutes without the afterburners, 12 with them |
 | Pull | over 100 g | 13 g; the others have 8 to 19.5 |
-| Railgun | 30 bursts of 5, aims itself within 15 degrees to 80 km, hits all within 100 m, and its trail hurts for 6 s | 12 bursts of 2, within 5 degrees to 30 km, hits what it touches, no harm from the trail |
+| Railgun | 30 bursts of 5, aims itself within 15 degrees to 80 km, hits all within 100 m, and its trail hurts for 6 s | 6 single shots, 20 s apart, within 5 degrees to 30 km, hits what it touches, no harm from the trail |
 | Railgun hit | 50,000 | 2,500: any aircraft, but not a whole ship |
-| Railgun blast | none around the hit | each shot bursts once like 100 kg of explosive, on ships, vehicles, buildings, ground and sea, not on aircraft; a large bomb has 500 |
+| Railgun blast | none around the hit | each shot goes off once like the game's 1.5 kt bomb, shock wave included: on what it hits, or in the air within 80 m of an enemy aircraft or a selected target. Nearer than 1.5 km only a hit sets it off. Friends inside the blast are hurt |
 | Railgun and hills | shot through them | stopped by them |
-| Spare rounds in the air | none | both weapons weigh something now, so Ace Combat Reloads counts them; the pack sets two full loads: 24 firings, one every 20 s, and 8 salvos, 60 s each |
+| Spare rounds in the air | none | both weapons weigh something now, so Ace Combat Reloads counts them; the pack sets one full load: 6 shots and 4 salvos, 60 s each |
 | Missile launcher | 30 salvos of 82, each with 500 kg | 4 salvos of 32, each with 40 kg, 20 seconds apart |
-| Those missiles | came without a warning, up to 2160 km/h targets | warn, and fall short of anything above 1400 km/h |
+| Those missiles | came without a warning, up to 2160 km/h targets | warn, and fall short of any aircraft above 1400 km/h; missiles they can catch, see below |
 | Bomb | hit twice, with the game's blast and the mod's | once |
-| Prices | launcher and its missiles free | launcher 10M a load, railgun 6M |
+| Prices | launcher and its missiles free | launcher 10M a salvo, railgun 6M a shot |
 
 ## What it kept from the rest of the pack
 
@@ -47,6 +47,22 @@ The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Leg
   pull back, gear up. The author's hover cancels the engines' push, so the throttle did nothing there. Without throttle the pitch keys drive it as before.
 - The camera for its cockpit map only runs while the map shows.
 
+## The BML-U as a shield
+
+`Defence.cs` lets the launcher fire by itself at missiles that home in on the aircraft: four small missiles at each one that would arrive
+within 7 seconds, from the bank that faces it. The first ones open one of the pilot's salvos of 32, and the next salvo waits for the usual 20 seconds.
+Small missiles that are after a missile, also those the pilot fired at a selected one, get a steering of their own, as the game's turns them
+by about 6 degrees a second. They go off within 12 m of it. There is no key and no message for it.
+
+## Cordium engines and lift jets
+
+`Jets.cs` gives each engine a flame with shock diamonds and an afterburner, with the sound of the game's own fighters. `Flame.cs` draws the flames the way
+the [FR-88](../peregrine)'s is drawn, from a picture that `model/flame.py` works out.
+
+The author's hover lifted the aircraft with nothing to see. Now four lift jets sit in the belly, two behind the nose wheels and two in front
+of the nozzles. Their doors open when the gear is out and the engines run, and the lift comes and goes with them. The jets burn harder as it climbs and blow up
+dust. With the gear in, the doors lie flush in the hull.
+
 ## Its new model
 
 The aircraft gets a model and paint of our own: a hull with flat sides and clean edges, a slim pointed nose, round nozzles, real wheels
@@ -54,7 +70,7 @@ with bays and doors, and five liveries in place of the author's five. `Model.cs`
 damage, weapons and the folding of the legs stay as they are. `Undercarriage.cs` opens the doors and turns the wheels.
 
 The scripts in `model/` make all of it from numbers: `hull.py`, `wings.py` and `mechanics.py` the shapes, `assemble.py` one model of
-about 90,000 triangles, `shade.py`, `paint.py` and `railgun.py` the paint, `export.py` the files for the plugin. The files hold a few faces of the author's
+about 90,000 triangles, `shade.py`, `paint.py` and `railgun.py` the paint, `flame.py` the flames, `export.py` the files for the plugin. The files hold a few faces of the author's
 cockpit, so they aren't in this repository. Without them, or with another version of the mod, the aircraft keeps the author's look as below.
 
 `Joints.cs` keeps the hull in one piece. Near the camera the game takes every part out of its parent and gives it a body of its own. On its
@@ -84,7 +100,7 @@ ground are the author's.
 
 ## Setting
 
-`BepInEx/config/tanged123.mk1fixes.cfg`: `Own Displays`, off by default.
+`BepInEx/config/tanged123.mk1fixes.cfg`: `Own Displays`, off by default, and `BML-U Defends By Itself`, on.
 
 ## Build
 

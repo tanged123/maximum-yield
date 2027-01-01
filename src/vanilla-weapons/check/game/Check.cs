@@ -141,6 +141,8 @@ internal static class Check
 
         Explosions.Install(ours);
         That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(Missile.Warhead), "Detonate"))?.Prefixes.Count == 1, "it is asked when a warhead goes off");
+        AccessTools.Method(typeof(Explosions), "UseGameExplosions").Invoke(null, new object[] { null, true, 1.5e6f, null, null, null, null, null });
+        That(((HashSet<string>)AccessTools.Field(typeof(Explosions), "reported").GetValue(null)).Count == 0, "a warhead that goes off without a missile is left alone");
         string[] fields = { "airEffect", "armorEffect", "terrainEffect", "waterSurfaceEffect", "underwaterEffect" };
         That(AccessTools.Field(typeof(Missile), "warhead")?.FieldType == typeof(Missile.Warhead) && fields.All(f => AccessTools.Field(typeof(Missile.Warhead), f)?.FieldType == typeof(GameObject)),
             "the game's warheads still have these explosions");

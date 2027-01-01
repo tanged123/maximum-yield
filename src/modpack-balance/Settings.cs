@@ -64,6 +64,9 @@ namespace ModpackBalance
         internal readonly float F35PerWeapon;
         internal readonly bool F35KeepInside;
         internal readonly bool Phantom;
+        internal readonly bool Flankers;
+        internal readonly bool PlaneArmour;
+        internal readonly bool EngineLimits;
         internal readonly bool FullMissileWarning;
         internal readonly bool FairSeekers;
         internal readonly bool FewerShipHypersonics;
@@ -96,12 +99,13 @@ namespace ModpackBalance
         /// <summary>
         /// The settings version that last changed a default rule (<see cref="AircraftRule.Before"/>) and a default
         /// number (<see cref="Change.Before"/>). To change one, set its Before and the version here to CurrentVersion + 1.
-        /// ChosenChanged is the version that last added to the chosen weapons (<see cref="UnitTables.ChosenAdded"/>).
+        /// ChosenChanged is the version that last added to the chosen weapons (<see cref="UnitTables.ChosenAdded"/>). Add at the end
+        /// there: a saved list that the new one only continues counts as untouched.
         /// </summary>
         private const int RulesChanged = 8;
-        private const int NumbersChanged = 9;
-        private const int ChosenChanged = 4;
-        private const int CurrentVersion = 9;
+        private const int NumbersChanged = 10;
+        private const int ChosenChanged = 10;
+        private const int CurrentVersion = 10;
 
         internal Settings(ConfigFile config)
         {
@@ -149,14 +153,20 @@ namespace ModpackBalance
             }
 
             F35ExternalWeapons = enabled & config.Bind("F-35A", "External Weapons Cost Stealth", true,
-                "The F-35A mod caps its radar cross section at 0.01 however much it carries outside. On: no cap.").Value;
+                "The F-35A mod caps its radar cross section at 0.05 however much it carries outside. On: no cap.").Value;
             F35PerWeapon = config.Bind("F-35A", "Radar Cross Section Per External Rack", 0.01f,
-                new ConfigDescription("Added for each loaded outside rack when the setting above is on. The mod itself uses 0.00225.",
+                new ConfigDescription("The least that each loaded outside rack adds when the setting above is on. The mod itself adds 0.001 to 0.005, by size.",
                     new AcceptableValueRange<float>(0f, 1f))).Value;
             F35KeepInside = enabled & config.Bind("F-35A", "Keep Weapons Inside Bays", true,
                 "Places internal weapons behind the closed bay doors, also after a reload, and does not offer racks that are too big for the bay.").Value;
             Phantom = enabled & config.Bind("F-4E", "Keep To Its Own Aircraft", true,
                 "The F-4E's mod turns the game's 20 mm gun into a tail hook and makes other aircraft's bomb racks cost millions. On: those stay as they were, the F-4E's radar reaches 40 km instead of 135, and AI pilots fly our loadouts.").Value;
+            Flankers = enabled & config.Bind("J-16 and Su-30", "In Line With Other Flankers", true,
+                "The J-16's radar reaches 50 km instead of 120, like the F-15EX's and Su-35S's, and its mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G that it really pulls, not 12.").Value;
+            PlaneArmour = enabled & config.Bind("Aircraft Armour", "In Line With Neighbours", true,
+                "The Mirage 4000 had the armour of an attack aircraft, more than any other fighter. On: about that of the FS-20. Off: the author's.").Value;
+            EngineLimits = enabled & config.Bind("Top Speed", "Engines Fade Out", true,
+                "The Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN and Varun flew 1650 to 2900 km/h just above the sea. On: their engines fade out near 1450 km/h there and 1800 to 2300 km/h high up. Off: the authors' engines.").Value;
             FullMissileWarning = enabled & config.Bind("PL Missiles", "Warn At Any Distance", false,
                 "PL-15E, PL-16E and PL-17E hide their radar warning until they are 8 to 10 km away. On: they warn like the game's own missiles.").Value;
             FairSeekers = enabled & config.Bind("PL Missiles", "Ordinary Radar Seekers", true,
@@ -224,7 +234,7 @@ namespace ModpackBalance
                     if (UnitTables.ChosenAdded.TryGetValue(aircraft.Key, out string more)) weapons += ", " + more;
                     ConfigEntry<string> list = config.Bind("Chosen Weapons", setting, weapons,
                         "The modded missiles and bombs this jet can select, by their name in the hangar. Empty: the limits by tier and nation apply.");
-                    if (oldChosen && list.Value == before) list.Value = weapons;
+                    if (oldChosen && (list.Value + ", ").StartsWith(before + ", ", StringComparison.Ordinal) && weapons.StartsWith(list.Value + ", ", StringComparison.Ordinal)) list.Value = weapons;
                     HashSet<string> names = Names(list.Value);
                     if (chosen && names.Count > 0) Chosen[aircraft.Key] = names;
                 }

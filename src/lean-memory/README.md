@@ -12,6 +12,7 @@ without removing anything. Each part has a switch in `BepInEx/config/tanged123.l
 | Lighter F-4E | The F-4E Phantom II unpacks its text models, pictures and voice clips from its DLL on every start. See below. | about 1 GB |
 | Keep Su-34 Pictures | The Su-34 unpacks and compresses its paint on every start, and each further paint scheme in flight. See below. | none; it saves time |
 | Smaller HD Relief Maps | The four HD aircraft of Cosmetic Enhancement load a relief map of 8192 x 8192 each. This loads them at half that width and height. See below. | 0.25 GB, calculated, mostly graphics memory |
+| Smaller Ship Relief | The arsenal ship and the missile boat of Baanish Industries carry relief maps of up to 8192 x 6144. This loads their relief and gloss at half that width and height. See below. | 80 MB, calculated, mostly graphics memory |
 
 The first start compresses the pictures and keeps them in `BepInEx/cache/LeanMemory`, so it takes longer. Later
 starts read those files. The folder can be deleted at any time; a changed picture gets a new file by itself.
@@ -55,6 +56,11 @@ Of 91 pictures from eleven mods, nearly all paint and metal maps come out at 44 
 Normal maps come out at 34 to 52. The lowest are the damage maps, where the edges of bullet holes look slightly
 rougher up close. One picture (21 dB) is refused and stays as it is.
 
+Since 1.14.1 opaque black stays black. Before, it came out as 1 of 255, which nobody sees in paint. But a mask for glowing lights is
+black nearly everywhere, and a mod multiplies it by the strength of its lamps: the whole hull of the flying carrier Aigaion glowed green.
+Files that an older version kept are mended when they are next read, so the first start with 1.14.1 writes some of them again. Going back
+to an older version compresses the pictures anew.
+
 Since 1.13.0 a picture that is seen for the first time ever during a mission, such as another paint scheme, no longer stops the
 game while it is compressed (`InFlight.cs`). It is shown unpacked, compressed beside the game on two processors, and swapped.
 The F-16XL also no longer reads its relief and damage pictures again for each paint scheme (`SharedPaint.cs`): its first Strike
@@ -91,3 +97,10 @@ VortexHD, ChicaneHD, BrawlerHD and VagrantHD skip the largest level of their 819
 `ReliefMaps.cs` makes them do that for relief maps on every card: 21 MB instead of 85 each. Paint and metal maps are loaded as
 before. Drawn outside the game as if from one to two metres away, the Brawler's nose and hull hardly differ: 99% of the pixels
 by less than 7 of 255 steps. Rivets and panel lines stay. The setting undoes it at the next start.
+
+## Baanish Industries' ships
+
+The arsenal ship and the missile boat carry finished DXT pictures with all their smaller levels. `ShipPaint.cs` starts reading
+their relief and gloss at the second level, and leaves the paint as it is: 72 MB instead of 152. It also reads all of them in
+small pieces, where the mod unpacks each into one array of up to 64 MB; the runtime keeps the space of such arrays until the game
+closes. If a file ever looks different, the log says so and the mod loads it its own way.

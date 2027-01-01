@@ -85,6 +85,10 @@ Is("drone reports the commander needn't hear", new[] { "ready", "attack", "fuel"
 Is("lines without an event", spoken.Except(expected).OrderBy(x => x));
 Is("events nobody raises", general.Triggers.Select(t => t.On).Distinct().Except(raised).Where(n => !n.StartsWith("enemy.streak")));
 
+// Nobody is just "a pilot": whoever shares a role goes by their own name, so two of them never talk without being two units.
+Is("small talk needs two roles", general.Triggers.Where(t => t.On.StartsWith("quiet")).SelectMany(t => t.Play)
+    .Where(e => e.Length > 1 && e.Select(id => general.Lines[id].By).Distinct().Count() < 2).Select(e => e[0]));
+
 // The RTS pack: everything Theater Command reports leads to lines, and no line waits for something nobody reports.
 Script rts = Script.Parse(File.ReadAllText(Path.Combine(folder, "packs", "rts", "script.json")));
 string[] words = { "order.move", "order.attack", "order.capture", "order.hold", "order.retreat", "order.guard", "order.patrol", "order.shell",

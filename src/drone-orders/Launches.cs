@@ -20,6 +20,9 @@ internal static class Launches
     private static Type way;
     private static IDictionary ways;
 
+    /// <summary>The rack that lets a drone go at this moment, or null.</summary>
+    internal static MountedUnit Leaving => leaving != null && leavingFrame == Time.frameCount && leaving.GetType() == typeof(MountedUnit) ? leaving : null;
+
     internal static void Install(Harmony harmony)
     {
         way = AccessTools.Inner(Mothership.Type("Departure"), "Way") ?? throw new MissingMemberException("Departure", "Way");

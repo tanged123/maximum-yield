@@ -59,9 +59,9 @@
    "faction": "Boscali",
    "UniqueName": "Owl 2",
    "globalPosition": {
-    "x": 8300.0,
-    "y": 330.0,
-    "z": 10600.0
+    "x": 8900.0,
+    "y": 400.0,
+    "z": 7900.0
    },
    "rotation": {
     "x": 0.0,
@@ -123,9 +123,9 @@
    "faction": "Boscali",
    "UniqueName": "Owl 3",
    "globalPosition": {
-    "x": 8500.0,
-    "y": 340.0,
-    "z": 10700.0
+    "x": 9150.0,
+    "y": 410.0,
+    "z": 8100.0
    },
    "rotation": {
     "x": 0.0,
@@ -897,63 +897,9 @@
    "waypoints": []
   },
   {
-   "type": "Emplacement1_23mm",
-   "faction": "Primeva",
-   "UniqueName": "Strip guard 18 Emplacement1_23mm",
-   "globalPosition": {
-    "x": 13098.9,
-    "y": 143.4,
-    "z": -6936.5
-   },
-   "rotation": {
-    "x": 0.0,
-    "y": 0.061049,
-    "z": 0.0,
-    "w": 0.998135
-   },
-   "CaptureStrength": {
-    "IsOverride": false,
-    "Value": 0.0
-   },
-   "CaptureDefense": {
-    "IsOverride": false,
-    "Value": 0.0
-   },
-   "holdPosition": true,
-   "skill": 0.5,
-   "waypoints": []
-  },
-  {
-   "type": "Emplacement1_MANPADS",
-   "faction": "Primeva",
-   "UniqueName": "Strip guard 19 Emplacement1_MANPADS",
-   "globalPosition": {
-    "x": 13247.3,
-    "y": 144.9,
-    "z": -7439.0
-   },
-   "rotation": {
-    "x": 0.0,
-    "y": 0.095846,
-    "z": 0.0,
-    "w": 0.995396
-   },
-   "CaptureStrength": {
-    "IsOverride": false,
-    "Value": 0.0
-   },
-   "CaptureDefense": {
-    "IsOverride": false,
-    "Value": 0.0
-   },
-   "holdPosition": true,
-   "skill": 0.5,
-   "waypoints": []
-  },
-  {
    "type": "RadarSAM1",
    "faction": "Primeva",
-   "UniqueName": "Strip guard 20 RadarSAM1",
+   "UniqueName": "Strip guard 18 RadarSAM1",
    "globalPosition": {
     "x": 10379.8,
     "y": 105.8,
@@ -1189,6 +1135,66 @@
     "productionType": "",
     "productionTime": 900.0
    }
+  },
+  {
+   "type": "Emplacement1_23mm",
+   "faction": "Primeva",
+   "UniqueName": "Strip guard 8 Emplacement1_23mm",
+   "globalPosition": {
+    "x": 13098.9,
+    "y": 143.4,
+    "z": -6936.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.061049,
+    "z": 0.0,
+    "w": 0.998135
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "Emplacement1_MANPADS",
+   "faction": "Primeva",
+   "UniqueName": "Strip guard 9 Emplacement1_MANPADS",
+   "globalPosition": {
+    "x": 13247.3,
+    "y": 144.9,
+    "z": -7439.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.095846,
+    "z": 0.0,
+    "w": 0.995396
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
   }
  ],
  "scenery": [],
@@ -1235,6 +1241,10 @@
     },
     {
      "UnitType": "Aryx_PropAttacker1",
+     "Count": 4
+    },
+    {
+     "UnitType": "CI-41",
      "Count": 4
     },
     {
@@ -1360,9 +1370,17 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "CI-39",
+     "CI-42",
+     "CI-43",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "JAS39E_Gripen",
+     "F35C_LightningII",
+     "Mirage4000",
+     "Su47_Berkut",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -1376,7 +1394,11 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod"
+     "LVT_Belgorod",
+     "solar_su30",
+     "J16_StrikeFlanker",
+     "JP_FS42",
+     "AC91_Palisade"
     ],
     "weapons": []
    },
@@ -2072,15 +2094,15 @@
     "Strip 5 VehicleDepot1",
     "Strip 6 VehicleDepot1",
     "Strip 7 ammoDump",
+    "Strip guard 8 Emplacement1_23mm",
+    "Strip guard 9 Emplacement1_MANPADS",
     "Strip guard 12 cwsp_Shilka",
     "Strip guard 13 Truck2-MRAP",
     "Strip guard 14 Truck2-M",
     "Strip guard 15 Truck2-FT",
     "Strip guard 16 Linebreaker_IFV",
     "Strip guard 17 Linebreaker_APC",
-    "Strip guard 18 Emplacement1_23mm",
-    "Strip guard 19 Emplacement1_MANPADS",
-    "Strip guard 20 RadarSAM1"
+    "Strip guard 18 RadarSAM1"
    ]
   },
   {

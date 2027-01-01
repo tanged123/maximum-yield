@@ -5,7 +5,7 @@
   "Path": "bs.marisol"
  },
  "missionSettings": {
-  "description": "The Marisol Islands. Four landing craft wait behind the horizon, and two coastal guns on Cayo Largo keep them there.\u000b\u000bFirst: silence both guns within thirty minutes, and as much of the garrison as you can. Two Rafales meet you on the way.\u000b\u000bThen the landing craft go in. Keep the missile boats off them: if three of the four sink, the landing has failed. The marines take the gravel strip in the middle of the island, and you can land there for weapons and fuel.\u000b\u000bHold it for seven minutes against gunships and attack jets. Then strike Isla Brava, eighteen kilometres to the north-west: five of the six targets beside its runway, under fresh air defences and two Su-33s.\u000b\u000bFly from the carrier Resolute. The F-15E, F-35A, A-55B and PB-22 need a long runway and are at Marisol Main, far to the east. Helicopters, jump jets and light aircraft can use Cayo Largo. You can fly again after being shot down.",
+  "description": "Sunrise over the Marisol Islands. Four landing craft wait behind the horizon, and two coastal guns on Cayo Largo keep them there.\u000b\u000bFirst: silence both guns within thirty minutes, and as much of the garrison as you can. Two Rafales meet you on the way.\u000b\u000bThen the landing craft go in. Keep the missile boats off them: if three of the four sink, the landing has failed. The marines take the gravel strip in the middle of the island, and you can land there for weapons and fuel.\u000b\u000bHold it for seven minutes against gunships and attack jets. Then strike Isla Brava, eighteen kilometres to the north-west: five of the six targets beside its runway, under fresh air defences and two Su-33s.\u000b\u000bFly from the carrier Resolute. The F-15E, F-35A, A-55B and PB-22 need a long runway and are at Marisol Main, far to the east. Helicopters, jump jets and light aircraft can use Cayo Largo. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -43,9 +43,9 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 6.8,
+  "timeOfDay": 6.5,
   "timeFactor": 0.0,
-  "weatherIntensity": 0.2,
+  "weatherIntensity": 0.35,
   "cloudAltitude": 2200.0,
   "windSpeed": 3.0,
   "windTurbulence": 0.0,
@@ -1595,6 +1595,10 @@
      "Count": 4
     },
     {
+     "UnitType": "F35C_LightningII",
+     "Count": 4
+    },
+    {
      "UnitType": "F15E_StrikeEagle",
      "Count": 4
     },
@@ -1711,11 +1715,19 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
      "BS_RH68Sparrowhawk",
      "SAH10A_Adder",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "JAS39E_Gripen",
+     "Mirage4000",
+     "Su47_Berkut",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -1729,7 +1741,11 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod"
+     "LVT_Belgorod",
+     "solar_su30",
+     "J16_StrikeFlanker",
+     "JP_FS42",
+     "AC91_Palisade"
     ],
     "weapons": []
    },

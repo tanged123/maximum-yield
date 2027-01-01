@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "Primeva's invasion fleet lies at three anchorages west of Ashwood, waiting for the tide. In forty-five minutes it sails, and nothing on the island can stop it then.\u000b\u000bSo sink it now. Take a strike jet from Ashwood Air Base and meet two Rafale Ms at the entry point.\u000b\u000bFirst the screen in the south: a cruiser and its small ships. Then the convoy in the north, with the supply ships. Last the heart of the fleet, the battleship Super Alsace. Two B-1Bs with anti-ship missiles will help you with her.\u000b\u000bBring as many anti-ship missiles as your aircraft can lift, and go back for more: the base is close. Ships bring rank and money: the AB-4 bomber at rank 5, the B-75 Mercator at rank 6, and one ADFX-02 Morgan at rank 7. You can fly again after being shot down.",
+  "description": "Just before sunrise. Primeva's invasion fleet lies at three anchorages west of Ashwood, waiting for the tide. In forty-five minutes it sails, and nothing on the island can stop it then.\u000b\u000bSo sink it now. Take a strike jet from Ashwood Air Base and meet two Rafale Ms at the entry point.\u000b\u000bFirst the screen in the south: a cruiser and its small ships. Then the convoy in the north, with the supply ships. Last the heart of the fleet, the battleship Super Alsace. Two B-1Bs with anti-ship missiles will help you with her.\u000b\u000bBring as many anti-ship missiles as your aircraft can lift, and go back for more: the base is close. Ships bring rank and money: the AB-4 bomber at rank 5, the B-75 Mercator at rank 6, and one ADFX-02 Morgan at rank 7. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -43,9 +43,9 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 6.8,
+  "timeOfDay": 5.7,
   "timeFactor": 0.0,
-  "weatherIntensity": 0.2,
+  "weatherIntensity": 0.3,
   "cloudAltitude": 2600.0,
   "windSpeed": 2.0,
   "windTurbulence": 0.0,
@@ -972,6 +972,10 @@
      "Count": 4
     },
     {
+     "UnitType": "JAS39E_Gripen",
+     "Count": 4
+    },
+    {
      "UnitType": "FastBomber1",
      "Count": 4
     },
@@ -1083,11 +1087,19 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
      "BS_RH68Sparrowhawk",
      "SAH10A_Adder",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "F35C_LightningII",
+     "Mirage4000",
+     "Su47_Berkut",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -1100,7 +1112,11 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod"
+     "LVT_Belgorod",
+     "solar_su30",
+     "J16_StrikeFlanker",
+     "JP_FS42",
+     "AC91_Palisade"
     ],
     "weapons": []
    },

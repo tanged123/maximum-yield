@@ -40,7 +40,7 @@ internal static class Check
 
     private static T New<T>() => (T)New(typeof(T));
 
-    private static bool Near(float a, float b) => Math.Abs(a - b) < 1e-3f;
+    private static bool Near(float a, float b, float within = 1e-3f) => Math.Abs(a - b) < within;
 
     private static int Patches(MethodBase method, string owner)
     {
@@ -89,6 +89,8 @@ internal static class Check
         CheckNumbers(mod);
         CheckRailgun(mod);
         CheckBurst(mod);
+        CheckDefence();
+        CheckJets(mod);
         CheckFlight(mod);
         CheckLaunch();
         CheckSkids();
@@ -116,7 +118,7 @@ internal static class Check
         Weapons.Describe(railgun, burst, bomb, missile);
         That(railgun.info.gun && railgun.info.massPerRound > 0f && burst.info.massPerRound > 0f, "both get spare rounds: the game and Ace Combat Reloads skip what weighs nothing");
         That(burst.info.fireInterval == 0f, "the game fires the launcher as one weapon");
-        That(railgun.mountName == "Cordium Railgun (12 rounds)" && burst.mountName == "BML-U (4 x 32 missiles)", "names: " + railgun.mountName + ", " + burst.mountName);
+        That(railgun.mountName == "Cordium Railgun (1.5kt), 6 rounds" && burst.mountName == "BML-U (4 x 32 missiles)", "names: " + railgun.mountName + ", " + burst.mountName);
         That(new[] { railgun, burst, bomb, missile }.All(mount => mount.info.description.Length > 0), "all have a description");
         Weapons.Describe(null, null, null, null);
     }
@@ -140,15 +142,18 @@ internal static class Check
         object[] move = { gun, new Vector3(0f, 100f, 0f), new Vector3(0f, 100f, 50f), shot };
         That((bool)step.Invoke(null, move) && ((Vector3)move[2]).z == 50f, "a shot in the open flies on");
         const float none = float.MaxValue;
-        That(Railgun.Meet(none, none, none).Equals((Railgun.Surface.None, 0f, false)), "nothing in the way, no burst");
-        That(Railgun.Meet(20f, none, none).Equals((Railgun.Surface.Ground, 20f, true)), "it bursts on the ground and ends there");
-        That(Railgun.Meet(30f, none, 20f).Equals((Railgun.Surface.Sea, 20f, true)), "it bursts on the sea, not on its floor");
-        That(Railgun.Meet(none, 10f, none).Equals((Railgun.Surface.Unit, 10f, false)), "it bursts on a ship and flies on");
-        That(Railgun.Meet(20f, 10f, none).Equals((Railgun.Surface.Unit, 10f, true)), "with ground right behind a vehicle it ends there");
-        That(Railgun.Meet(20f, 20f, none).Equals((Railgun.Surface.Unit, 20f, true)), "a building is hit as a unit");
-        That(Railgun.Meet(20f, 25f, none).Equals((Railgun.Surface.Ground, 20f, true)), "what stands behind the hill isn't");
+        That(Railgun.Meet(none, none, none, none).Equals((Railgun.Surface.None, 0f)), "nothing in the way, no burst");
+        That(Railgun.Meet(20f, none, none, none).Equals((Railgun.Surface.Ground, 20f)), "it bursts on the ground");
+        That(Railgun.Meet(30f, none, 20f, none).Equals((Railgun.Surface.Sea, 20f)), "on the sea, not on its floor");
+        That(Railgun.Meet(none, 10f, none, none).Equals((Railgun.Surface.Unit, 10f)), "on a ship");
+        That(Railgun.Meet(20f, 20f, none, none).Equals((Railgun.Surface.Unit, 20f)), "a building is hit as a unit");
+        That(Railgun.Meet(20f, 25f, none, none).Equals((Railgun.Surface.Ground, 20f)), "what stands behind the hill isn't");
+        That(Railgun.Meet(20f, none, none, 10f).Equals((Railgun.Surface.Air, 10f)) && Railgun.Meet(20f, none, none, 30f).Equals((Railgun.Surface.Ground, 20f)), "it bursts in the air where it passes a target, unless it hits something before");
+        Vector3 far = new Vector3(0f, 0f, 50f);
+        That(Near(Railgun.Pass(Vector3.zero, far, new Vector3(60f, 0f, 20f)), 20f), "it passes a target 60 m beside its way");
+        That(Railgun.Pass(Vector3.zero, far, new Vector3(90f, 0f, 20f)) == none && Railgun.Pass(Vector3.zero, far, new Vector3(0f, 0f, 70f)) == none && Railgun.Pass(Vector3.zero, far, new Vector3(0f, 0f, -1f)) == none, "not one too far off, still ahead or behind it");
+        That(Railgun.ArmedFrom >= 1480f, "the fuse is off within the reach of its own blast");
         That(Near(Railgun.ToSea(new Vector3(0f, 10f, 0f), new Vector3(0f, -10f, 0f), 0f), 10f) && Railgun.ToSea(Vector3.up, Vector3.up * 9f, 0f) == none, "the way to the sea is measured");
-        That(Railgun.Burst < 500f / 3f, "clearly less than a large bomb");
         That(Near(Railgun.End(Vector3.zero, new Vector3(0f, 0f, 50f), 10f).z, 13f), "it reaches just into what it hit");
         That(Near(Railgun.End(Vector3.zero, new Vector3(0f, 0f, 50f), 49f).z, 50f) && Railgun.End(Vector3.one, Vector3.one, 5f) == Vector3.one, "and never further than its step");
     }
@@ -170,6 +175,80 @@ internal static class Check
         That(!station.Reloading, "a refused shot starts no reload");
         AccessTools.Method(typeof(BurstMissiles), "AfterFire").Invoke(null, new object[] { launcher, station, 4 });
         That(station.Reloading, "a salvo does");
+    }
+
+    private static void CheckDefence()
+    {
+        That(Defence.Arrives(new Vector3(0f, 0f, 3000f), new Vector3(0f, 0f, -1000f)) == 3f, "a missile 3 km off at 1000 m/s arrives in 3 seconds");
+        That(Defence.Arrives(new Vector3(0f, 0f, 3000f), new Vector3(0f, 0f, 1000f)) == float.MaxValue && Defence.Arrives(new Vector3(0f, 0f, 9000f), new Vector3(0f, 0f, -2000f)) == float.MaxValue, "one that flies away or is too far off doesn't");
+        That(Near(Defence.Passing(new Vector3(5f, 0f, 20f), new Vector3(0f, 0f, -2000f), 0.02f), 5f), "a pass between two steps is noticed");
+        That(Near(Vector3.Angle(Vector3.forward * 100f, Defence.Turn(Vector3.forward * 100f, Vector3.right, 0.02f)), 4f), "they turn 4 degrees in a fiftieth of a second");
+        int met = 0, tried = 0;
+        foreach (float seconds in new[] { 4f, 6f })
+            foreach (float speed in new[] { 700f, 1000f, 1400f })
+                foreach (float side in new[] { 0f, 45f, 90f, 135f, 180f })
+                    foreach (float up in new[] { -25f, 0f, 25f })
+                    {
+                        tried++;
+                        if (Meets(seconds, speed, side * Mathf.Deg2Rad, up * Mathf.Deg2Rad)) met++;
+                    }
+        That(met > tried * 0.6f, $"in a plain simulation one small missile meets {met} of {tried} that come straight in");
+    }
+
+    /// <summary>One interceptor fired upwards against a missile that aims at the aircraft, which flies straight on.</summary>
+    private static bool Meets(float seconds, float speed, float side, float up)
+    {
+        const float step = 0.02f;
+        Vector3 own = Vector3.zero, flying = Vector3.forward * 250f, self = Vector3.up * 2f, moving = flying + Vector3.up * 12f;
+        Vector3 threat = new Vector3(Mathf.Cos(up) * Mathf.Sin(side), Mathf.Sin(up), Mathf.Cos(up) * Mathf.Cos(side)) * (speed * seconds);
+        for (float time = 0f; time < 12f; time += step)
+        {
+            own += flying * step;
+            Vector3 coming = (own + flying * ((own - threat).magnitude / speed) - threat).normalized * speed;
+            if (time > 0.3f)
+            {
+                if (Defence.Passing(threat - self, coming - moving, step) < Defence.Fuse) return true;
+                moving = Defence.Turn(moving, Defence.Meeting(threat - self, coming, moving.magnitude + 40f), step);
+            }
+            // 129 m/s2 of thrust against the drag.
+            moving += moving.normalized * ((129f - 0.0000337f * moving.sqrMagnitude) * step);
+            self += moving * step;
+            threat += coming * step;
+            if ((threat - own).magnitude < 15f) return false;
+        }
+        return false;
+    }
+
+    private static void CheckJets(Assembly mod)
+    {
+        That(Patches(AccessTools.DeclaredMethod(mod.GetType("PWMk1.PWTurbojet"), "SetInteriorSounds"), "check") == 1, "the engines hear of the cockpit");
+        That(Jets.Lift(true, 0f, 0.5f) < 0.2f && Jets.Lift(false, 0f, 0.5f) > 0.5f, "the lift jets idle on the ground and carry it in the air");
+        That(Jets.Lift(false, 0f, 1f) == 1f && Jets.Lift(false, 0f, 0f) < Jets.Lift(false, 0f, 0.5f), "they burn hardest in a climb and less as it sinks");
+        That(Jets.Main(0f, 0f).Light < Jets.Main(1f, 0f).Light && Jets.Main(1f, 1f).Equals((1f, 1f)), "the main flames grow with the throttle and most with the afterburner");
+        That(Jets.Fade(600f, 700f) == 1f && Near(Jets.Fade(770f, 700f), 0.5f) && Jets.Fade(900f, 700f) == 0f, "the afterburner fades above the engines' top speed");
+        That(Jets.Limit(0f) == Jets.FullAtSea && Jets.Limit(12000f) == Jets.FullUpTo && Jets.Limit(-50f) == Jets.FullAtSea, "the limit is lower near the sea");
+        That(Near(LevelSpeed(0f, 1.225f), 1800f, 40f) && Near(LevelSpeed(12000f, 0.31f), 2750f, 40f), "about 1800 km/h above the sea and 2750 at 12 km");
+        That(Jets.Side(1.78f) == 1f && Jets.Side(-1.78f) == -1f, "each engine has its own side");
+        bool refused = false;
+        try { Jets.Side(0f); }
+        catch (InvalidOperationException) { refused = true; }
+        That(refused, "a flame in the middle is an error");
+        That(Undercarriage.KindOf("Mk1 door_K_OutL") == Undercarriage.Kind.LiftDoor && Undercarriage.KindOf("Mk1 door_J_InR") == Undercarriage.Kind.LiftDoor
+             && Undercarriage.KindOf("Mk1 door_R_OutL") == Undercarriage.Kind.Door && Undercarriage.KindOf("Mk1 wheel_F") == Undercarriage.Kind.Wheel, "each piece is moved by the right one");
+    }
+
+    /// <summary>
+    /// The fastest level flight in km/h with the afterburners on, from the game's drag: a part's drag area counts half, its wing area
+    /// with the airfoil's drag (0.02, an estimate). Areas as in the author's prefab, without loads.
+    /// </summary>
+    private static float LevelSpeed(float altitude, float air)
+    {
+        const float DragArea = 5.36f, WingArea = 35f;
+        float speed = 300f;
+        // The game weakens afterburners in thin air, down to 40 %. The author's engines push the same everywhere.
+        float thrust = 440000f + 220000f * Mathf.Clamp(air, 0.4f, 1f);
+        while (thrust * Jets.Fade(speed, Jets.Limit(altitude)) > 0.5f * air * speed * speed * (0.5f * DragArea + 0.02f * WingArea)) speed += 0.5f;
+        return speed * 3.6f;
     }
 
     private static void CheckFlight(Assembly mod)
@@ -248,7 +327,7 @@ internal static class Check
             file.CopyTo(unpacked);
             parts = Model.Read(unpacked.ToArray());
         }
-        That(parts.Count(part => part.Parent == "") == 35 && parts.Count(part => part.Name.Contains("door")) == 6 && parts.Count(part => part.Name.Contains("wheel")) == 3, "35 parts of the mod, 6 doors, 3 wheels");
+        That(parts.Count(part => part.Parent == "") == 35 && parts.Count(part => part.Name.Contains("door")) == 14 && parts.Count(part => part.Name.Contains("wheel")) == 3, "35 parts of the mod, 14 doors, 3 wheels");
         That(parts.Select(part => part.Name).Distinct().Count() == parts.Count, "no name twice");
         foreach (Model.Part part in parts)
         {
@@ -271,7 +350,7 @@ internal static class Check
             if (part.Name.StartsWith("PWMk1_") && part.Name != "PWMk1_canopyGlass") That(pieces[0].Stuff == Model.Stuff.Skin, part.Name + ": the livery goes on its skin");
             That(pieces.Select(piece => piece.Stuff).Distinct().Count() == pieces.Count, part.Name + ": one piece for each material");
         }
-        foreach (string name in new[] { "relief", "gloss", "shade", "finish_colour", "finish_gloss", "rail_colour", "rail_gloss", "rail_shade", "rail_relief" }.Concat(Model.Liveries.Values)) That(File.Exists(Path.Combine(folder, name + ".bin")), name + ".bin is there");
+        foreach (string name in new[] { "relief", "gloss", "shade", "finish_colour", "finish_gloss", "rail_colour", "rail_gloss", "rail_shade", "rail_relief", "flame", "flame-sheets" }.Concat(Model.Liveries.Values)) That(File.Exists(Path.Combine(folder, name + ".bin")), name + ".bin is there");
     }
 
     /// <summary>What the faces of a part enclose. Below zero when they look inwards.</summary>

@@ -1,81 +1,81 @@
 {
   "cast": {
-    "a": {"name": "Allied pilot", "voices": ["a1", "a2", "a3", "a4"]},
+    "a": {"name": "Allied pilot", "voices": ["gus", "reece", "pieter", "alistair", "omar", "luc", "viktor", "samuel", "grace", "mei", "tasha", "bea", "sofia", "anya", "jo", "wren", "dale", "priya", "tobias", "ingrid", "marcus", "kiera", "hiro", "rosa"]},
     "cc": {"name": "Central Command"},
-    "g": {"name": "Ground crew", "voices": ["g1", "g2", "g3"]},
+    "g": {"name": "Ground crew", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
     "o": {"name": "Operations"},
     "s": {"name": "Ship", "voices": ["s1", "s2"]},
-    "x": {"name": "Enemy commander", "enemy": true}
+    "x": {"name": "{enemy} Command", "enemy": true}
   },
   "lines": {
-    "order.drones.send-1": {"by": "a", "say": "Copy, drones are on it.", "feel": "calm"},
-    "order.drones.send-2": {"by": "a", "say": "Sending them over now.", "feel": "calm"},
-    "order.drones.send-3": {"by": "a", "say": "Drones on the way. We'll hold here.", "feel": "calm"},
-    "order.drones.send-4": {"by": "a", "say": "Copy. New job for the drones.", "feel": "calm"},
-    "order.drones.keep-1": {"by": "a", "say": "Copy, keeping them close.", "feel": "calm"},
-    "order.drones.keep-2": {"by": "a", "say": "Drones stay with us.", "feel": "calm"},
-    "order.drones.keep-3": {"by": "a", "say": "Pulling them in. They'll cover us.", "feel": "calm"},
-    "order.drones.recall-1": {"by": "a", "say": "Copy, calling them back.", "feel": "calm"},
-    "order.drones.recall-2": {"by": "a", "say": "Recalling the drones.", "feel": "calm"},
-    "order.drones.recall-3": {"by": "a", "say": "Bringing them home. Give us a few minutes.", "feel": "calm"},
-    "drones.away-1": {"by": "a", "say": "Drones away.", "feel": "calm"},
-    "drones.away-2": {"by": "a", "say": "Launching drones.", "feel": "calm"},
-    "drones.away-3": {"by": "a", "say": "Drones are out.", "feel": "calm"},
-    "drones.away-4": {"by": "a", "say": "Putting drones up now.", "feel": "calm"},
-    "drones.lost-1": {"by": "a", "say": "We lost a drone.", "feel": "calm"},
-    "drones.lost-2": {"by": "a", "say": "One of our drones is down.", "feel": "calm"},
-    "drones.lost-3": {"by": "a", "say": "Drone's gone. Didn't see what got it.", "feel": "calm"},
-    "drones.lost-4": {"by": "a", "say": "That's a drone down.", "feel": "calm"},
-    "drones.aboard-1": {"by": "a", "say": "Taking a drone back aboard.", "feel": "calm"},
-    "drones.aboard-2": {"by": "a", "say": "Drone coming in. Holding steady for it.", "feel": "calm"},
-    "drones.aboard-3": {"by": "a", "say": "Picking up a drone. Can't turn right now.", "feel": "calm"},
-    "drones.last-1": {"by": "a", "say": "That was our last reload for the drones.", "feel": "calm"},
-    "drones.last-2": {"by": "a", "say": "No more drone reloads aboard.", "feel": "calm"},
-    "drones.last-3": {"by": "a", "say": "Out of drone reloads. We need a base for more.", "feel": "calm"},
-    "order.move-11ac7081": {"by": "g", "say": "Copy, we're moving.", "feel": "calm"},
-    "order.move-f012340e": {"by": "g", "say": "On our way. Mounting up now.", "feel": "calm"},
-    "order.move-6f2f8c3c": {"by": "g", "say": "Understood. Rolling out.", "feel": "calm"},
-    "order.move-4cf435ce": {"by": "g", "say": "New position, got it. Let's go, people.", "feel": "calm"},
-    "order.move-c653ae43": {"by": "g", "say": "Moving. Keep the sky clear for us.", "feel": "calm"},
-    "order.move-52937b6a": {"by": "a", "say": "Copy, changing course.", "feel": "calm"},
-    "order.move-dda99311": {"by": "a", "say": "On my way there.", "feel": "calm"},
-    "order.move-46c47c93": {"by": "a", "say": "New heading, got it.", "feel": "calm"},
-    "order.move-73870a89": {"by": "a", "say": "Roger that. Turning now.", "feel": "calm"},
+    "order.drones.send-1": {"by": "a", "say": "Copy, drones are on it.", "feel": "calm", "voices": ["anya", "bea", "gus", "ingrid", "jo", "kiera", "luc", "marcus", "omar", "pieter", "samuel", "tobias"]},
+    "order.drones.send-2": {"by": "a", "say": "Sending them over now.", "feel": "calm", "voices": ["anya", "bea", "gus", "ingrid", "jo", "kiera", "luc", "marcus", "omar", "pieter", "samuel", "tobias"]},
+    "order.drones.send-3": {"by": "a", "say": "Drones on the way. We'll hold here.", "feel": "calm", "voices": ["alistair", "dale", "grace", "hiro", "mei", "priya", "reece", "rosa", "sofia", "tasha", "viktor", "wren"]},
+    "order.drones.send-4": {"by": "a", "say": "Copy. New job for the drones.", "feel": "calm", "voices": ["alistair", "dale", "grace", "hiro", "mei", "priya", "reece", "rosa", "sofia", "tasha", "viktor", "wren"]},
+    "order.drones.keep-1": {"by": "a", "say": "Copy, keeping them close.", "feel": "calm", "voices": ["alistair", "bea", "dale", "gus", "ingrid", "luc", "marcus", "mei", "omar", "pieter", "priya", "rosa", "samuel", "sofia", "viktor", "wren"]},
+    "order.drones.keep-2": {"by": "a", "say": "Drones stay with us.", "feel": "calm", "voices": ["alistair", "anya", "bea", "dale", "grace", "hiro", "jo", "kiera", "omar", "pieter", "reece", "rosa", "samuel", "tasha", "tobias", "wren"]},
+    "order.drones.keep-3": {"by": "a", "say": "Pulling them in. They'll cover us.", "feel": "calm", "voices": ["anya", "grace", "gus", "hiro", "ingrid", "jo", "kiera", "luc", "marcus", "mei", "priya", "reece", "sofia", "tasha", "tobias", "viktor"]},
+    "order.drones.recall-1": {"by": "a", "say": "Copy, calling them back.", "feel": "calm", "voices": ["alistair", "bea", "dale", "gus", "ingrid", "luc", "marcus", "mei", "omar", "pieter", "priya", "rosa", "samuel", "sofia", "viktor", "wren"]},
+    "order.drones.recall-2": {"by": "a", "say": "Recalling the drones.", "feel": "calm", "voices": ["alistair", "anya", "bea", "dale", "grace", "hiro", "jo", "kiera", "omar", "pieter", "reece", "rosa", "samuel", "tasha", "tobias", "wren"]},
+    "order.drones.recall-3": {"by": "a", "say": "Bringing them home. Give us a few minutes.", "feel": "calm", "voices": ["anya", "grace", "gus", "hiro", "ingrid", "jo", "kiera", "luc", "marcus", "mei", "priya", "reece", "sofia", "tasha", "tobias", "viktor"]},
+    "drones.away-1": {"by": "a", "say": "Drones away.", "feel": "calm", "voices": ["anya", "ingrid", "luc", "omar", "samuel", "tobias"]},
+    "drones.away-2": {"by": "a", "say": "Launching drones.", "feel": "calm", "voices": ["hiro", "priya", "rosa", "tasha", "viktor", "wren"]},
+    "drones.away-3": {"by": "a", "say": "Drones are out.", "feel": "calm", "voices": ["bea", "gus", "jo", "kiera", "marcus", "pieter"]},
+    "drones.away-4": {"by": "a", "say": "Putting drones up now.", "feel": "calm", "voices": ["alistair", "dale", "grace", "mei", "reece", "sofia"]},
+    "drones.lost-1": {"by": "a", "say": "We lost a drone.", "feel": "calm", "voices": ["anya", "ingrid", "luc", "omar", "samuel", "tobias"]},
+    "drones.lost-2": {"by": "a", "say": "One of our drones is down.", "feel": "calm", "voices": ["hiro", "priya", "rosa", "tasha", "viktor", "wren"]},
+    "drones.lost-3": {"by": "a", "say": "Drone's gone. Didn't see what got it.", "feel": "calm", "voices": ["bea", "gus", "jo", "kiera", "marcus", "pieter"]},
+    "drones.lost-4": {"by": "a", "say": "That's a drone down.", "feel": "calm", "voices": ["alistair", "dale", "grace", "mei", "reece", "sofia"]},
+    "drones.aboard-1": {"by": "a", "say": "Taking a drone back aboard.", "feel": "calm", "voices": ["alistair", "bea", "dale", "omar", "pieter", "rosa", "samuel", "wren"]},
+    "drones.aboard-2": {"by": "a", "say": "Drone coming in. Holding steady for it.", "feel": "calm", "voices": ["gus", "ingrid", "luc", "marcus", "mei", "priya", "sofia", "viktor"]},
+    "drones.aboard-3": {"by": "a", "say": "Picking up a drone. Can't turn right now.", "feel": "calm", "voices": ["anya", "grace", "hiro", "jo", "kiera", "reece", "tasha", "tobias"]},
+    "drones.last-1": {"by": "a", "say": "That was our last reload for the drones.", "feel": "calm", "voices": ["alistair", "bea", "dale", "omar", "pieter", "rosa", "samuel", "wren"]},
+    "drones.last-2": {"by": "a", "say": "No more drone reloads aboard.", "feel": "calm", "voices": ["gus", "ingrid", "luc", "marcus", "mei", "priya", "sofia", "viktor"]},
+    "drones.last-3": {"by": "a", "say": "Out of drone reloads. We need a base for more.", "feel": "calm", "voices": ["anya", "grace", "hiro", "jo", "kiera", "reece", "tasha", "tobias"]},
+    "order.move-11ac7081": {"by": "g", "say": "Copy, we're moving.", "feel": "calm", "voices": ["boone", "delgado", "mcallister", "pike", "sefa"]},
+    "order.move-f012340e": {"by": "g", "say": "On our way. Mounting up now.", "feel": "calm", "voices": ["katya", "mcallister", "pike", "yuna"]},
+    "order.move-6f2f8c3c": {"by": "g", "say": "Understood. Rolling out.", "feel": "calm", "voices": ["delgado", "katya", "oduya", "sefa", "yuna"]},
+    "order.move-4cf435ce": {"by": "g", "say": "New position, got it. Let's go, people.", "feel": "calm", "voices": ["boone", "delgado", "oduya", "pike", "sefa"]},
+    "order.move-c653ae43": {"by": "g", "say": "Moving. Keep the sky clear for us.", "feel": "calm", "voices": ["boone", "katya", "mcallister", "oduya", "yuna"]},
+    "order.move-52937b6a": {"by": "a", "say": "Copy, changing course.", "feel": "calm", "voices": ["bea", "gus", "ingrid", "jo", "kiera", "marcus", "mei", "omar", "reece", "samuel", "sofia", "tobias"]},
+    "order.move-dda99311": {"by": "a", "say": "On my way there.", "feel": "calm", "voices": ["alistair", "anya", "dale", "grace", "hiro", "luc", "marcus", "priya", "rosa", "tasha", "viktor", "wren"]},
+    "order.move-46c47c93": {"by": "a", "say": "New heading, got it.", "feel": "calm", "voices": ["alistair", "bea", "gus", "jo", "kiera", "pieter", "priya", "reece", "samuel", "tasha", "viktor", "wren"]},
+    "order.move-73870a89": {"by": "a", "say": "Roger that. Turning now.", "feel": "calm", "voices": ["anya", "dale", "grace", "hiro", "ingrid", "luc", "mei", "omar", "pieter", "rosa", "sofia", "tobias"]},
     "order.move-10304933": {"by": "s", "say": "Aye. Coming to new heading.", "feel": "calm"},
     "order.move-83cb5926": {"by": "s", "say": "Course laid in. Ahead full.", "feel": "calm"},
     "order.move-2f6b769f": {"by": "s", "say": "Understood. We are under way.", "feel": "calm"},
-    "order.attack-8c245487": {"by": "g", "say": "Attack order received! Let's go get them!", "feel": "combat"},
-    "order.attack-4e9e1574": {"by": "g", "say": "Engaging! Guns up!", "feel": "combat"},
-    "order.attack-91f6efeb": {"by": "g", "say": "You heard the order! Forward!", "feel": "combat"},
-    "order.attack-88da24f0": {"by": "g", "say": "Target marked! We're on it!", "feel": "combat"},
-    "order.attack-feb06616": {"by": "a", "say": "Target received. Going in.", "feel": "combat"},
-    "order.attack-b52ce3ac": {"by": "a", "say": "Copy, attacking.", "feel": "combat"},
-    "order.attack-9d158faf": {"by": "a", "say": "I see it. Going in.", "feel": "combat"},
-    "order.attack-83da3947": {"by": "a", "say": "Roger, weapons are hot.", "feel": "combat"},
+    "order.attack-8c245487": {"by": "g", "say": "Attack order received! Let's go get them!", "feel": "combat", "voices": ["boone", "katya", "oduya", "pike", "sefa", "yuna"]},
+    "order.attack-4e9e1574": {"by": "g", "say": "Engaging! Guns up!", "feel": "combat", "voices": ["delgado", "katya", "mcallister", "oduya", "sefa", "yuna"]},
+    "order.attack-91f6efeb": {"by": "g", "say": "You heard the order! Forward!", "feel": "combat", "voices": ["boone", "delgado", "katya", "mcallister", "pike", "sefa"]},
+    "order.attack-88da24f0": {"by": "g", "say": "Target marked! We're on it!", "feel": "combat", "voices": ["boone", "delgado", "mcallister", "oduya", "pike", "yuna"]},
+    "order.attack-feb06616": {"by": "a", "say": "Target received. Going in.", "feel": "combat", "voices": ["alistair", "dale", "grace", "ingrid", "jo", "kiera", "marcus", "mei", "reece", "sofia", "tasha", "viktor"]},
+    "order.attack-b52ce3ac": {"by": "a", "say": "Copy, attacking.", "feel": "combat", "voices": ["anya", "grace", "gus", "hiro", "kiera", "luc", "pieter", "reece", "samuel", "sofia", "tobias", "viktor"]},
+    "order.attack-9d158faf": {"by": "a", "say": "I see it. Going in.", "feel": "combat", "voices": ["anya", "bea", "gus", "hiro", "luc", "omar", "pieter", "priya", "rosa", "samuel", "tobias", "wren"]},
+    "order.attack-83da3947": {"by": "a", "say": "Roger, weapons are hot.", "feel": "combat", "voices": ["alistair", "bea", "dale", "ingrid", "jo", "marcus", "mei", "omar", "priya", "rosa", "tasha", "wren"]},
     "order.attack-470468a2": {"by": "s", "say": "Target designated. Launchers ready.", "feel": "calm"},
     "order.attack-9e978e0f": {"by": "s", "say": "Aye. Bringing weapons to bear.", "feel": "calm"},
     "order.attack-c5e307bd": {"by": "s", "say": "Understood. Engaging the target.", "feel": "calm"},
-    "order.hold-80b4aac9": {"by": "g", "say": "Holding here. Digging in.", "feel": "calm"},
-    "order.hold-188cbfc5": {"by": "g", "say": "Copy. Holding this position.", "feel": "calm"},
-    "order.hold-b36a8dbc": {"by": "g", "say": "We'll stay put.", "feel": "calm"},
-    "order.hold-8564eefa": {"by": "a", "say": "Copy, holding here.", "feel": "calm"},
-    "order.hold-98f6d0b7": {"by": "a", "say": "Roger. I'll circle until you need me.", "feel": "calm"},
+    "order.hold-80b4aac9": {"by": "g", "say": "Holding here. Digging in.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "order.hold-188cbfc5": {"by": "g", "say": "Copy. Holding this position.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "order.hold-b36a8dbc": {"by": "g", "say": "We'll stay put.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "order.hold-8564eefa": {"by": "a", "say": "Copy, holding here.", "feel": "calm", "voices": ["alistair", "anya", "bea", "dale", "grace", "gus", "hiro", "ingrid", "jo", "kiera", "luc", "marcus", "mei", "omar", "pieter", "priya", "reece", "rosa", "samuel", "sofia", "tasha", "tobias", "viktor", "wren"]},
+    "order.hold-98f6d0b7": {"by": "a", "say": "Roger. I'll circle until you need me.", "feel": "calm", "voices": ["alistair", "anya", "bea", "dale", "grace", "gus", "hiro", "ingrid", "jo", "kiera", "luc", "marcus", "mei", "omar", "pieter", "priya", "reece", "rosa", "samuel", "sofia", "tasha", "tobias", "viktor", "wren"]},
     "order.hold-1e9efb96": {"by": "s", "say": "Holding station.", "feel": "calm"},
     "order.hold-f47071d2": {"by": "s", "say": "Aye. All stop.", "feel": "calm"},
-    "order.retreat-d82db51b": {"by": "g", "say": "Copy, pulling back.", "feel": "calm"},
-    "order.retreat-9b92eff6": {"by": "g", "say": "Falling back. We're bringing everyone with us.", "feel": "calm"},
-    "order.retreat-7321df03": {"by": "a", "say": "Breaking off. Heading home.", "feel": "calm"},
-    "order.retreat-cd130532": {"by": "a", "say": "Copy, coming back.", "feel": "calm"},
+    "order.retreat-d82db51b": {"by": "g", "say": "Copy, pulling back.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "order.retreat-9b92eff6": {"by": "g", "say": "Falling back. We're bringing everyone with us.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "order.retreat-7321df03": {"by": "a", "say": "Breaking off. Heading home.", "feel": "calm", "voices": ["alistair", "anya", "bea", "dale", "grace", "gus", "hiro", "ingrid", "jo", "kiera", "luc", "marcus", "mei", "omar", "pieter", "priya", "reece", "rosa", "samuel", "sofia", "tasha", "tobias", "viktor", "wren"]},
+    "order.retreat-cd130532": {"by": "a", "say": "Copy, coming back.", "feel": "calm", "voices": ["alistair", "anya", "bea", "dale", "grace", "gus", "hiro", "ingrid", "jo", "kiera", "luc", "marcus", "mei", "omar", "pieter", "priya", "reece", "rosa", "samuel", "sofia", "tasha", "tobias", "viktor", "wren"]},
     "order.retreat-321f9343": {"by": "s", "say": "Withdrawing. Lay smoke if we have it.", "feel": "calm"},
     "order.retreat-852e63a6": {"by": "s", "say": "Aye. Turning away.", "feel": "calm"},
-    "order.capture-bc0c6bd8": {"by": "g", "say": "We'll take it for you.", "feel": "calm"},
-    "order.capture-15d13819": {"by": "g", "say": "Copy, going for the base.", "feel": "calm"},
-    "order.capture-5e4e2d18": {"by": "g", "say": "Understood. Moving on the base.", "feel": "calm"},
-    "order.done-b70424bb": {"by": "g", "say": "We're in position.", "feel": "calm"},
-    "order.done-3bfa25ab": {"by": "g", "say": "That's us. We've arrived.", "feel": "calm"},
-    "order.done-8c90e069": {"by": "g", "say": "Objective reached. What's next?", "feel": "calm"},
-    "order.done-a10ba8d0": {"by": "a", "say": "On station. Ready when you are.", "feel": "calm"},
-    "order.done-369d7242": {"by": "a", "say": "Done here. Where next?", "feel": "calm"},
+    "order.capture-bc0c6bd8": {"by": "g", "say": "We'll take it for you.", "feel": "calm", "voices": ["katya", "pike", "sefa"]},
+    "order.capture-15d13819": {"by": "g", "say": "Copy, going for the base.", "feel": "calm", "voices": ["boone", "katya", "pike", "yuna"]},
+    "order.capture-5e4e2d18": {"by": "g", "say": "Understood. Moving on the base.", "feel": "calm", "voices": ["boone", "delgado", "mcallister", "yuna"]},
+    "order.done-b70424bb": {"by": "g", "say": "We're in position.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "order.done-3bfa25ab": {"by": "g", "say": "That's us. We've arrived.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "order.done-8c90e069": {"by": "g", "say": "Objective reached. What's next?", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "order.done-a10ba8d0": {"by": "a", "say": "On station. Ready when you are.", "feel": "calm", "voices": ["alistair", "anya", "bea", "dale", "grace", "gus", "hiro", "ingrid", "jo", "kiera", "luc", "marcus", "mei", "omar", "pieter", "priya", "reece", "rosa", "samuel", "sofia", "tasha", "tobias", "viktor", "wren"]},
+    "order.done-369d7242": {"by": "a", "say": "Done here. Where next?", "feel": "calm", "voices": ["alistair", "anya", "bea", "dale", "grace", "gus", "hiro", "ingrid", "jo", "kiera", "luc", "marcus", "mei", "omar", "pieter", "priya", "reece", "rosa", "samuel", "sofia", "tasha", "tobias", "viktor", "wren"]},
     "order.done-bc55e73d": {"by": "s", "say": "We are in position.", "feel": "calm"},
     "order.done-38f9e077": {"by": "s", "say": "Orders carried out. Standing by.", "feel": "calm"},
     "order.fail-e4123f0f": {"by": "o", "say": "That order can't be carried out.", "feel": "calm"},
@@ -96,13 +96,6 @@
     "built.lost-f6456ca3": {"by": "o", "say": "They got one of our buildings. We'll have to rebuild.", "feel": "calm"},
     "built.lost-b85988f7": {"by": "o", "say": "We've lost a building.", "feel": "calm"},
     "built.lost-97e3a7e5": {"by": "o", "say": "One of our installations is gone.", "feel": "calm"},
-    "bought-53a5eea9": {"by": "o", "say": "Fresh units on the ground.", "feel": "calm"},
-    "bought-8fb88255": {"by": "o", "say": "Your order's here.", "feel": "calm"},
-    "bought-4e31a0c2": {"by": "o", "say": "More forces for you.", "feel": "calm"},
-    "bought-75cd2271": {"by": "o", "say": "Reinforcements are on the field.", "feel": "calm"},
-    "bought-f0d409af": {"by": "o", "say": "New unit reporting for duty.", "feel": "calm"},
-    "bought-a6e0d102": {"by": "o", "say": "Delivery has arrived.", "feel": "calm"},
-    "bought-7df41e27": {"by": "o", "say": "They're here. Where do you want them?", "feel": "calm"},
     "nofunds-e26af21c": {"by": "o", "say": "We don't have the funds.", "feel": "calm"},
     "nofunds-8338a861": {"by": "o", "say": "Not enough funds for that.", "feel": "calm"},
     "nofunds-818e69ae": {"by": "o", "say": "We're short of money. Try something cheaper.", "feel": "calm"},
@@ -140,93 +133,93 @@
     "taunt.super-483d45fa": {"by": "x", "say": "I asked you to surrender. I'm launching now.", "feel": "calm"},
     "taunt.end-0f436acb": {"by": "x", "say": "It's your field, commander. Look after my wounded.", "feel": "calm"},
     "taunt.end-df4982d4": {"by": "x", "say": "We'll meet again, commander.", "feel": "calm"},
-    "order.move-32406250": {"by": "g", "say": "Armour's rolling.", "feel": "calm"},
-    "order.move-c8ac588d": {"by": "g", "say": "Tanks moving now.", "feel": "calm"},
-    "order.move-6dd5c853": {"by": "g", "say": "Armour's on the move.", "feel": "calm"},
-    "order.move-c30adef3": {"by": "g", "say": "Packing up the launchers. Radar's off until we get there.", "feel": "calm"},
-    "order.move-0cadc5ee": {"by": "g", "say": "Radar's folded. Moving the battery now.", "feel": "calm"},
-    "order.move-1562a765": {"by": "g", "say": "Relocating the air defence. You won't have cover for a while.", "feel": "calm"},
-    "order.move-32f36ab3": {"by": "g", "say": "Hitching up the guns. New firing position, understood.", "feel": "calm"},
-    "order.move-1d0ec52f": {"by": "g", "say": "Moving the battery. No shooting until we're settled.", "feel": "calm"},
-    "order.move-06fc4c9d": {"by": "g", "say": "Limber up! We're moving the guns.", "feel": "calm"},
-    "order.move-4529a183": {"by": "g", "say": "Trucks are rolling. Keep the road clear.", "feel": "calm"},
-    "order.move-7803daca": {"by": "g", "say": "Convoy's on its way.", "feel": "calm"},
-    "order.move-33bb8c58": {"by": "g", "say": "Driving now. Is the road secure?", "feel": "calm"},
-    "order.move-5643e402": {"by": "a", "say": "Copy. Staying low and heading over.", "feel": "calm"},
-    "order.move-6e8602a3": {"by": "a", "say": "Heading that way.", "feel": "calm"},
-    "order.move-8640e191": {"by": "a", "say": "Moving. We'll keep to the treetops.", "feel": "calm"},
-    "order.move-880c514d": {"by": "a", "say": "New waypoint set. On my way.", "feel": "calm"},
-    "order.move-cd3cd711": {"by": "a", "say": "Copy the move.", "feel": "calm"},
-    "order.move-b516cc8b": {"by": "a", "say": "Coming around. Be there in a minute.", "feel": "calm"},
+    "order.move-32406250": {"by": "g", "say": "Armour's rolling.", "feel": "calm", "voices": ["boone", "delgado", "mcallister"]},
+    "order.move-c8ac588d": {"by": "g", "say": "Tanks moving now.", "feel": "calm", "voices": ["mcallister", "pike", "sefa"]},
+    "order.move-6dd5c853": {"by": "g", "say": "Armour's on the move.", "feel": "calm", "voices": ["boone", "katya", "sefa"]},
+    "order.move-c30adef3": {"by": "g", "say": "Packing up the launchers. Radar's off until we get there.", "feel": "calm", "voices": ["delgado", "mcallister", "sefa"]},
+    "order.move-0cadc5ee": {"by": "g", "say": "Radar's folded. Moving the battery now.", "feel": "calm", "voices": ["boone", "katya", "pike"]},
+    "order.move-1562a765": {"by": "g", "say": "Relocating the air defence. You won't have cover for a while.", "feel": "calm", "voices": ["boone", "mcallister", "sefa"]},
+    "order.move-32f36ab3": {"by": "g", "say": "Hitching up the guns. New firing position, understood.", "feel": "calm", "voices": ["delgado", "mcallister", "sefa"]},
+    "order.move-1d0ec52f": {"by": "g", "say": "Moving the battery. No shooting until we're settled.", "feel": "calm", "voices": ["boone", "mcallister", "sefa"]},
+    "order.move-06fc4c9d": {"by": "g", "say": "Limber up! We're moving the guns.", "feel": "calm", "voices": ["boone", "katya", "pike"]},
+    "order.move-4529a183": {"by": "g", "say": "Trucks are rolling. Keep the road clear.", "feel": "calm", "voices": ["boone", "katya", "sefa"]},
+    "order.move-7803daca": {"by": "g", "say": "Convoy's on its way.", "feel": "calm", "voices": ["mcallister", "pike", "sefa"]},
+    "order.move-33bb8c58": {"by": "g", "say": "Driving now. Is the road secure?", "feel": "calm", "voices": ["boone", "delgado", "mcallister"]},
+    "order.move-5643e402": {"by": "a", "say": "Copy. Staying low and heading over.", "feel": "calm", "voices": ["bea", "grace", "hiro", "omar", "reece", "tobias", "wren"]},
+    "order.move-6e8602a3": {"by": "a", "say": "Heading that way.", "feel": "calm", "voices": ["grace", "hiro", "ingrid", "luc", "reece", "sofia", "wren"]},
+    "order.move-8640e191": {"by": "a", "say": "Moving. We'll keep to the treetops.", "feel": "calm", "voices": ["anya", "dale", "marcus", "mei", "pieter", "rosa", "viktor"]},
+    "order.move-880c514d": {"by": "a", "say": "New waypoint set. On my way.", "feel": "calm", "voices": ["bea", "grace", "hiro", "omar", "reece", "tobias", "wren"]},
+    "order.move-cd3cd711": {"by": "a", "say": "Copy the move.", "feel": "calm", "voices": ["anya", "dale", "marcus", "mei", "pieter", "rosa", "viktor"]},
+    "order.move-b516cc8b": {"by": "a", "say": "Coming around. Be there in a minute.", "feel": "calm", "voices": ["grace", "hiro", "ingrid", "luc", "reece", "sofia", "wren"]},
     "order.move-8b86d76f": {"by": "s", "say": "Helm answers. New course set.", "feel": "calm"},
     "order.move-036873e2": {"by": "s", "say": "Turning to new course now.", "feel": "calm"},
     "order.move-b1c9c83a": {"by": "s", "say": "All ahead full.", "feel": "calm"},
     "order.move-8e681706": {"by": "s", "say": "Changing course. Staying deep.", "feel": "calm"},
     "order.move-618b59a1": {"by": "s", "say": "Aye. Running deep and quiet.", "feel": "calm"},
-    "order.attack-d205c348": {"by": "g", "say": "Gunner, load! We're going in!", "feel": "combat"},
-    "order.attack-a14c21d3": {"by": "g", "say": "Tanks forward! Push through them!", "feel": "combat"},
-    "order.attack-558ecddb": {"by": "g", "say": "Buttoned up and attacking!", "feel": "combat"},
-    "order.attack-2bfdc6a0": {"by": "g", "say": "Main gun's ready! Here we go!", "feel": "combat"},
-    "order.attack-175a33d5": {"by": "g", "say": "Weapons free! Radar's on!", "feel": "combat"},
-    "order.attack-4473f35f": {"by": "g", "say": "Radar's up! Engaging!", "feel": "combat"},
-    "order.attack-22c6c07a": {"by": "g", "say": "Fire mission received! Stand clear!", "feel": "combat"},
-    "order.attack-0f992ed9": {"by": "g", "say": "Guns are laid on! Firing!", "feel": "combat"},
-    "order.attack-cf49892b": {"by": "g", "say": "Rounds going out!", "feel": "combat"},
-    "order.attack-5263fa94": {"by": "g", "say": "We have the range! Firing!", "feel": "combat"},
-    "order.attack-7e5186cc": {"by": "a", "say": "Popping up to attack. Rockets ready.", "feel": "combat"},
-    "order.attack-44c5c614": {"by": "a", "say": "We see them. Rolling in on the target.", "feel": "combat"},
-    "order.attack-0317e8d1": {"by": "a", "say": "Gunship's going in!", "feel": "combat"},
-    "order.attack-7cb108e4": {"by": "a", "say": "Target's on my screen. Committing.", "feel": "combat"},
-    "order.attack-6131c371": {"by": "a", "say": "Master arm on. Attacking.", "feel": "combat"},
-    "order.attack-ccf6a89d": {"by": "a", "say": "Going after it.", "feel": "combat"},
+    "order.attack-d205c348": {"by": "g", "say": "Gunner, load! We're going in!", "feel": "combat", "voices": ["boone", "delgado", "sefa"]},
+    "order.attack-a14c21d3": {"by": "g", "say": "Tanks forward! Push through them!", "feel": "combat", "voices": ["katya", "mcallister", "yuna"]},
+    "order.attack-558ecddb": {"by": "g", "say": "Buttoned up and attacking!", "feel": "combat", "voices": ["boone", "katya", "oduya"]},
+    "order.attack-2bfdc6a0": {"by": "g", "say": "Main gun's ready! Here we go!", "feel": "combat", "voices": ["boone", "delgado", "oduya"]},
+    "order.attack-175a33d5": {"by": "g", "say": "Weapons free! Radar's on!", "feel": "combat", "voices": ["delgado", "katya", "oduya", "yuna"]},
+    "order.attack-4473f35f": {"by": "g", "say": "Radar's up! Engaging!", "feel": "combat", "voices": ["delgado", "katya", "mcallister", "oduya"]},
+    "order.attack-22c6c07a": {"by": "g", "say": "Fire mission received! Stand clear!", "feel": "combat", "voices": ["boone", "katya", "oduya"]},
+    "order.attack-0f992ed9": {"by": "g", "say": "Guns are laid on! Firing!", "feel": "combat", "voices": ["boone", "delgado", "oduya"]},
+    "order.attack-cf49892b": {"by": "g", "say": "Rounds going out!", "feel": "combat", "voices": ["boone", "delgado", "sefa"]},
+    "order.attack-5263fa94": {"by": "g", "say": "We have the range! Firing!", "feel": "combat", "voices": ["katya", "mcallister", "yuna"]},
+    "order.attack-7e5186cc": {"by": "a", "say": "Popping up to attack. Rockets ready.", "feel": "combat", "voices": ["alistair", "dale", "jo", "marcus", "mei", "omar", "wren"]},
+    "order.attack-44c5c614": {"by": "a", "say": "We see them. Rolling in on the target.", "feel": "combat", "voices": ["anya", "grace", "gus", "jo", "marcus", "mei", "pieter"]},
+    "order.attack-0317e8d1": {"by": "a", "say": "Gunship's going in!", "feel": "combat", "voices": ["anya", "grace", "gus", "ingrid", "pieter", "tasha", "viktor"]},
+    "order.attack-7cb108e4": {"by": "a", "say": "Target's on my screen. Committing.", "feel": "combat", "voices": ["anya", "grace", "gus", "jo", "marcus", "mei", "pieter"]},
+    "order.attack-6131c371": {"by": "a", "say": "Master arm on. Attacking.", "feel": "combat", "voices": ["anya", "grace", "gus", "ingrid", "pieter", "tasha", "viktor"]},
+    "order.attack-ccf6a89d": {"by": "a", "say": "Going after it.", "feel": "combat", "voices": ["alistair", "dale", "jo", "marcus", "mei", "omar", "wren"]},
     "order.attack-f6105a76": {"by": "s", "say": "All batteries, engage!", "feel": "combat"},
     "order.attack-7550d1fa": {"by": "s", "say": "Main battery, open fire!", "feel": "combat"},
     "order.attack-12416599": {"by": "s", "say": "Missiles away on your target!", "feel": "combat"},
     "order.attack-2a82f982": {"by": "s", "say": "Flooding tubes. Target bearing set.", "feel": "calm"},
     "order.attack-b25f3308": {"by": "s", "say": "Firing solution set. Torpedoes ready.", "feel": "calm"},
-    "order.hold-fb4bc394": {"by": "g", "say": "Hull down. We're covering the road.", "feel": "calm"},
-    "order.hold-cc7fce41": {"by": "g", "say": "Engines off. Holding here.", "feel": "calm"},
-    "order.hold-967e7259": {"by": "g", "say": "Battery's staying. Radar's up.", "feel": "calm"},
-    "order.hold-17a33614": {"by": "g", "say": "Launchers up. We'll cover you from here.", "feel": "calm"},
-    "order.hold-f9fd31d5": {"by": "g", "say": "Guns are staying put. Ready for a fire mission.", "feel": "calm"},
+    "order.hold-fb4bc394": {"by": "g", "say": "Hull down. We're covering the road.", "feel": "calm", "voices": ["katya", "oduya", "pike", "sefa"]},
+    "order.hold-cc7fce41": {"by": "g", "say": "Engines off. Holding here.", "feel": "calm", "voices": ["delgado", "mcallister", "oduya", "sefa", "yuna"]},
+    "order.hold-967e7259": {"by": "g", "say": "Battery's staying. Radar's up.", "feel": "calm", "voices": ["boone", "katya", "oduya", "pike", "sefa"]},
+    "order.hold-17a33614": {"by": "g", "say": "Launchers up. We'll cover you from here.", "feel": "calm", "voices": ["delgado", "mcallister", "oduya", "sefa", "yuna"]},
+    "order.hold-f9fd31d5": {"by": "g", "say": "Guns are staying put. Ready for a fire mission.", "feel": "calm", "voices": ["delgado", "katya", "oduya", "pike", "sefa", "yuna"]},
     "order.hold-b113686b": {"by": "s", "say": "Dropping to station speed.", "feel": "calm"},
     "order.hold-bc04fdfc": {"by": "s", "say": "Holding position here.", "feel": "calm"},
-    "order.retreat-b48c4baa": {"by": "g", "say": "Reversing out. Guns stay on them.", "feel": "calm"},
-    "order.retreat-f34d649c": {"by": "g", "say": "Pulling the armour back.", "feel": "calm"},
-    "order.retreat-edebced3": {"by": "g", "say": "Battery's leaving. You won't have cover up there.", "feel": "calm"},
-    "order.retreat-bb01abac": {"by": "g", "say": "Guns are pulling out. Last rounds are gone.", "feel": "calm"},
-    "order.retreat-f9640161": {"by": "a", "say": "Disengaging.", "feel": "calm"},
-    "order.retreat-1ff4beca": {"by": "a", "say": "Turning back.", "feel": "calm"},
+    "order.retreat-b48c4baa": {"by": "g", "say": "Reversing out. Guns stay on them.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "pike", "yuna"]},
+    "order.retreat-f34d649c": {"by": "g", "say": "Pulling the armour back.", "feel": "calm", "voices": ["boone", "delgado", "mcallister", "oduya", "pike", "sefa"]},
+    "order.retreat-edebced3": {"by": "g", "say": "Battery's leaving. You won't have cover up there.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "order.retreat-bb01abac": {"by": "g", "say": "Guns are pulling out. Last rounds are gone.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "order.retreat-f9640161": {"by": "a", "say": "Disengaging.", "feel": "calm", "voices": ["alistair", "dale", "grace", "hiro", "mei", "priya", "reece", "rosa", "sofia", "tasha", "viktor", "wren"]},
+    "order.retreat-1ff4beca": {"by": "a", "say": "Turning back.", "feel": "calm", "voices": ["anya", "bea", "gus", "ingrid", "jo", "kiera", "luc", "marcus", "omar", "pieter", "samuel", "tobias"]},
     "order.retreat-d10df968": {"by": "s", "say": "Hard to port. We're leaving.", "feel": "calm"},
-    "order.capture-5a9a6025": {"by": "g", "say": "Going for the tower first.", "feel": "calm"},
-    "order.capture-8da5ff86": {"by": "g", "say": "Taking the base. Tell the pilots not to bomb it.", "feel": "calm"},
-    "order.capture-842b33c3": {"by": "g", "say": "Moving on the airfield. Keep the runways intact.", "feel": "calm"},
-    "order.capture-86a969bb": {"by": "g", "say": "Copy. Armour goes in first.", "feel": "calm"},
-    "order.done-f40a533f": {"by": "g", "say": "Armour's in place.", "feel": "calm"},
-    "order.done-bd8cf43a": {"by": "g", "say": "Battery's up. Radar is looking.", "feel": "calm"},
-    "order.done-8d971417": {"by": "g", "say": "Guns are set. Give us a grid.", "feel": "calm"},
+    "order.capture-5a9a6025": {"by": "g", "say": "Going for the tower first.", "feel": "calm", "voices": ["boone", "mcallister", "pike", "yuna"]},
+    "order.capture-8da5ff86": {"by": "g", "say": "Taking the base. Tell the pilots not to bomb it.", "feel": "calm", "voices": ["katya", "oduya", "sefa"]},
+    "order.capture-842b33c3": {"by": "g", "say": "Moving on the airfield. Keep the runways intact.", "feel": "calm", "voices": ["delgado", "mcallister", "oduya"]},
+    "order.capture-86a969bb": {"by": "g", "say": "Copy. Armour goes in first.", "feel": "calm", "voices": ["delgado", "oduya", "sefa"]},
+    "order.done-f40a533f": {"by": "g", "say": "Armour's in place.", "feel": "calm", "voices": ["boone", "delgado", "katya", "oduya", "sefa", "yuna"]},
+    "order.done-bd8cf43a": {"by": "g", "say": "Battery's up. Radar is looking.", "feel": "calm", "voices": ["boone", "delgado", "katya", "oduya", "sefa", "yuna"]},
+    "order.done-8d971417": {"by": "g", "say": "Guns are set. Give us a grid.", "feel": "calm", "voices": ["boone", "delgado", "katya", "oduya", "sefa", "yuna"]},
     "order.done-636c0dec": {"by": "s", "say": "On station. No contacts.", "feel": "calm"},
     "order.fail-d44cba30": {"by": "o", "say": "No road leads there. Try another way around.", "feel": "calm"},
     "order.fail-c81243d3": {"by": "o", "say": "There's no route. It can't be done.", "feel": "calm"},
     "order.fail-0f450adc": {"by": "o", "say": "That's out of reach for them, commander.", "feel": "calm"},
     "order.fail-8b4d9306": {"by": "o", "say": "They can't cross that ground.", "feel": "calm"},
-    "bought-1a073011": {"by": "g", "say": "New armour, straight from the depot.", "feel": "calm"},
-    "bought-5aad5a8d": {"by": "g", "say": "Tank crew reporting. Fuelled and loaded.", "feel": "calm"},
-    "bought-434485fc": {"by": "g", "say": "Armour's here. Show us the road.", "feel": "calm"},
-    "bought-196829d8": {"by": "g", "say": "Air defence has arrived. Setting up now.", "feel": "calm"},
-    "bought-9898fb7a": {"by": "g", "say": "New battery on site.", "feel": "calm"},
-    "bought-53881e81": {"by": "g", "say": "Artillery's here. Where do you want the guns?", "feel": "calm"},
-    "bought-c4b1b3d4": {"by": "g", "say": "Guns delivered. We need a firing position.", "feel": "calm"},
-    "bought-c5d74099": {"by": "g", "say": "Just got here. Where do we go?", "feel": "calm"},
-    "bought-64bf4fbb": {"by": "g", "say": "New crew reporting in.", "feel": "calm"},
-    "bought-00903a77": {"by": "g", "say": "Trucks have arrived.", "feel": "calm"},
-    "bought-389a146d": {"by": "g", "say": "Supply crew here. Who needs ammunition?", "feel": "calm"},
+    "bought-1a073011": {"by": "g", "say": "New armour, straight from the depot.", "feel": "calm", "voices": ["delgado", "mcallister", "pike", "sefa", "yuna"]},
+    "bought-5aad5a8d": {"by": "g", "say": "Tank crew reporting. Fuelled and loaded.", "feel": "calm", "voices": ["boone", "katya", "mcallister", "oduya", "yuna"]},
+    "bought-434485fc": {"by": "g", "say": "Armour's here. Show us the road.", "feel": "calm", "voices": ["boone", "delgado", "mcallister", "oduya", "yuna"]},
+    "bought-196829d8": {"by": "g", "say": "Air defence has arrived. Setting up now.", "feel": "calm", "voices": ["delgado", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "bought-9898fb7a": {"by": "g", "say": "New battery on site.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "yuna"]},
+    "bought-53881e81": {"by": "g", "say": "Artillery's here. Where do you want the guns?", "feel": "calm", "voices": ["delgado", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "bought-c4b1b3d4": {"by": "g", "say": "Guns delivered. We need a firing position.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "yuna"]},
+    "bought-c5d74099": {"by": "g", "say": "Just got here. Where do we go?", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "bought-64bf4fbb": {"by": "g", "say": "New crew reporting in.", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "bought-00903a77": {"by": "g", "say": "Trucks have arrived.", "feel": "calm", "voices": ["delgado", "mcallister", "oduya", "pike", "sefa", "yuna"]},
+    "bought-389a146d": {"by": "g", "say": "Supply crew here. Who needs ammunition?", "feel": "calm", "voices": ["boone", "delgado", "katya", "mcallister", "oduya", "yuna"]},
     "bought-801e0b9a": {"by": "s", "say": "New ship on station. The crew is ready for orders.", "feel": "calm"},
     "bought-53428955": {"by": "s", "say": "New ship reporting in.", "feel": "calm"},
-    "bought-cec0c29c": {"by": "a", "say": "Checking in.", "feel": "calm"},
-    "bought-685bb1f5": {"by": "a", "say": "New arrival, checking in. Fuel's full.", "feel": "calm"},
-    "bought-2ab8143f": {"by": "a", "say": "New aircraft on station. Send me somewhere.", "feel": "calm"},
-    "bought-aa75da7c": {"by": "a", "say": "Helicopter crew checking in.", "feel": "calm"},
+    "bought-cec0c29c": {"by": "a", "say": "Checking in.", "feel": "calm", "voices": ["alistair", "anya", "bea", "dale", "grace", "gus", "hiro", "ingrid", "jo", "kiera", "luc", "marcus", "mei", "omar", "pieter", "priya", "reece", "rosa", "samuel", "sofia", "tasha", "tobias", "viktor", "wren"]},
+    "bought-685bb1f5": {"by": "a", "say": "New arrival, checking in. Fuel's full.", "feel": "calm", "voices": ["alistair", "anya", "bea", "dale", "grace", "hiro", "jo", "kiera", "omar", "pieter", "reece", "rosa", "samuel", "tasha", "tobias", "wren"]},
+    "bought-2ab8143f": {"by": "a", "say": "New aircraft on station. Send me somewhere.", "feel": "calm", "voices": ["alistair", "bea", "dale", "gus", "ingrid", "luc", "marcus", "mei", "omar", "pieter", "priya", "rosa", "samuel", "sofia", "viktor", "wren"]},
+    "bought-aa75da7c": {"by": "a", "say": "Helicopter crew checking in.", "feel": "calm", "voices": ["alistair", "anya", "bea", "dale", "grace", "gus", "hiro", "ingrid", "jo", "kiera", "luc", "marcus", "mei", "omar", "pieter", "priya", "reece", "rosa", "samuel", "sofia", "tasha", "tobias", "viktor", "wren"]},
     "built.start-56564cfd": {"by": "o", "say": "Foundations are going in.", "feel": "calm"},
     "built.start-85a9306d": {"by": "o", "say": "Bulldozers are on site.", "feel": "calm"},
     "built.start-18dceaf2": {"by": "o", "say": "We've started digging.", "feel": "calm"},
@@ -292,11 +285,11 @@
     "research.theirs-1c484889": {"by": "cc", "say": "Enemy air defences have been upgraded. Pilots, keep your distance.", "feel": "calm"},
     "research.theirs-3a90c9aa": {"by": "cc", "say": "Their missile crews got something new. Pilots, stay low.", "feel": "calm"},
     "research.theirs-bf11ee84": {"by": "cc", "say": "Enemy radars see farther now. Stay lower.", "feel": "calm"},
-    "base.attack-1ac827d4": {"by": "g", "say": "Base command here! We're under fire!", "feel": "combat"},
-    "base.attack-9e5a9e8f": {"by": "g", "say": "There's shooting at the base. How far off is help?", "feel": "combat"},
-    "base.attack-eb3cc988": {"by": "g", "say": "Hits on the base. Fire crews are out.", "feel": "combat"},
-    "base.attack-82e3e7e4": {"by": "g", "say": "They're attacking the base. We need units here.", "feel": "combat"},
-    "base.attack-b7fd6355": {"by": "g", "say": "They're at it again. The base is taking hits.", "feel": "combat"},
+    "base.attack-1ac827d4": {"by": "g", "say": "Base command here! We're under fire!", "feel": "combat", "voices": ["delgado", "mcallister", "pike", "sefa", "yuna"]},
+    "base.attack-9e5a9e8f": {"by": "g", "say": "There's shooting at the base. How far off is help?", "feel": "combat", "voices": ["boone", "katya", "mcallister", "oduya", "yuna"]},
+    "base.attack-eb3cc988": {"by": "g", "say": "Hits on the base. Fire crews are out.", "feel": "combat", "voices": ["delgado", "katya", "pike", "sefa"]},
+    "base.attack-82e3e7e4": {"by": "g", "say": "They're attacking the base. We need units here.", "feel": "combat", "voices": ["boone", "delgado", "mcallister", "oduya", "yuna"]},
+    "base.attack-b7fd6355": {"by": "g", "say": "They're at it again. The base is taking hits.", "feel": "combat", "voices": ["boone", "katya", "oduya", "pike", "sefa"]},
     "report.winning-dc382a21": {"by": "o", "say": "The front's moving our way.", "feel": "calm"},
     "report.winning-8c962c3f": {"by": "o", "say": "Their losses are twice ours. Keep the pressure on.", "feel": "calm"},
     "report.winning-aa37e4ef": {"by": "o", "say": "We hold more ground than they do.", "feel": "calm"},
@@ -319,23 +312,23 @@
     "taunt.start-be8da32b": {"by": "x", "say": "You have a small force. I know exactly how small.", "feel": "calm"}
   },
   "triggers": [
-    {"on": "order.drones.send", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.drones.send", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.drones.send-1"],
       ["order.drones.send-2"],
       ["order.drones.send-3"],
       ["order.drones.send-4"]
     ]},
-    {"on": "order.drones.keep", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.drones.keep", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.drones.keep-1"],
       ["order.drones.keep-2"],
       ["order.drones.keep-3"]
     ]},
-    {"on": "order.drones.recall", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.drones.recall", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.drones.recall-1"],
       ["order.drones.recall-2"],
       ["order.drones.recall-3"]
     ]},
-    {"on": "drones.away", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "drones.away", "play": [
+    {"on": "drones.away", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 120, "stale": 6, "group": "drones.away", "play": [
       ["drones.away-1"],
       ["drones.away-2"],
       ["drones.away-3"],
@@ -357,7 +350,7 @@
       ["drones.last-2"],
       ["drones.last-3"]
     ]},
-    {"on": "order.move", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-32f36ab3"],
       ["order.move-1d0ec52f"],
       ["order.move-06fc4c9d"],
@@ -367,7 +360,7 @@
       ["order.move-4cf435ce"],
       ["order.move-c653ae43"]
     ]},
-    {"on": "order.move", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-c30adef3"],
       ["order.move-0cadc5ee"],
       ["order.move-1562a765"],
@@ -377,7 +370,7 @@
       ["order.move-4cf435ce"],
       ["order.move-c653ae43"]
     ]},
-    {"on": "order.move", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-32406250"],
       ["order.move-c8ac588d"],
       ["order.move-6dd5c853"],
@@ -387,7 +380,7 @@
       ["order.move-4cf435ce"],
       ["order.move-c653ae43"]
     ]},
-    {"on": "order.move", "when": {"kind": "vehicle", "text": "truck"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle", "text": "truck"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-4529a183"],
       ["order.move-7803daca"],
       ["order.move-33bb8c58"],
@@ -397,14 +390,14 @@
       ["order.move-4cf435ce"],
       ["order.move-c653ae43"]
     ]},
-    {"on": "order.move", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-11ac7081"],
       ["order.move-f012340e"],
       ["order.move-6f2f8c3c"],
       ["order.move-4cf435ce"],
       ["order.move-c653ae43"]
     ]},
-    {"on": "order.move", "when": {"kind": "aircraft", "text": "heli"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "aircraft", "text": "heli"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-5643e402"],
       ["order.move-6e8602a3"],
       ["order.move-8640e191"],
@@ -413,7 +406,7 @@
       ["order.move-46c47c93"],
       ["order.move-73870a89"]
     ]},
-    {"on": "order.move", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-880c514d"],
       ["order.move-cd3cd711"],
       ["order.move-b516cc8b"],
@@ -422,13 +415,13 @@
       ["order.move-46c47c93"],
       ["order.move-73870a89"]
     ]},
-    {"on": "order.move", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-52937b6a"],
       ["order.move-dda99311"],
       ["order.move-46c47c93"],
       ["order.move-73870a89"]
     ]},
-    {"on": "order.move", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-8b86d76f"],
       ["order.move-036873e2"],
       ["order.move-b1c9c83a"],
@@ -436,19 +429,19 @@
       ["order.move-83cb5926"],
       ["order.move-2f6b769f"]
     ]},
-    {"on": "order.move", "when": {"kind": "ship", "text": "sub"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "ship", "text": "sub"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-8e681706"],
       ["order.move-618b59a1"],
       ["order.move-10304933"],
       ["order.move-83cb5926"],
       ["order.move-2f6b769f"]
     ]},
-    {"on": "order.move", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.move", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.move-10304933"],
       ["order.move-83cb5926"],
       ["order.move-2f6b769f"]
     ]},
-    {"on": "order.attack", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-22c6c07a"],
       ["order.attack-0f992ed9"],
       ["order.attack-cf49892b"],
@@ -458,7 +451,7 @@
       ["order.attack-91f6efeb"],
       ["order.attack-88da24f0"]
     ]},
-    {"on": "order.attack", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-175a33d5"],
       ["order.attack-4473f35f"],
       ["order.attack-8c245487"],
@@ -466,7 +459,7 @@
       ["order.attack-91f6efeb"],
       ["order.attack-88da24f0"]
     ]},
-    {"on": "order.attack", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-d205c348"],
       ["order.attack-a14c21d3"],
       ["order.attack-558ecddb"],
@@ -476,13 +469,13 @@
       ["order.attack-91f6efeb"],
       ["order.attack-88da24f0"]
     ]},
-    {"on": "order.attack", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-8c245487"],
       ["order.attack-4e9e1574"],
       ["order.attack-91f6efeb"],
       ["order.attack-88da24f0"]
     ]},
-    {"on": "order.attack", "when": {"kind": "aircraft", "text": "heli"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "aircraft", "text": "heli"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-7e5186cc"],
       ["order.attack-44c5c614"],
       ["order.attack-0317e8d1"],
@@ -491,7 +484,7 @@
       ["order.attack-9d158faf"],
       ["order.attack-83da3947"]
     ]},
-    {"on": "order.attack", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-7cb108e4"],
       ["order.attack-6131c371"],
       ["order.attack-ccf6a89d"],
@@ -500,13 +493,13 @@
       ["order.attack-9d158faf"],
       ["order.attack-83da3947"]
     ]},
-    {"on": "order.attack", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-feb06616"],
       ["order.attack-b52ce3ac"],
       ["order.attack-9d158faf"],
       ["order.attack-83da3947"]
     ]},
-    {"on": "order.attack", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-f6105a76"],
       ["order.attack-7550d1fa"],
       ["order.attack-12416599"],
@@ -514,97 +507,97 @@
       ["order.attack-9e978e0f"],
       ["order.attack-c5e307bd"]
     ]},
-    {"on": "order.attack", "when": {"kind": "ship", "text": "sub"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "ship", "text": "sub"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-2a82f982"],
       ["order.attack-b25f3308"],
       ["order.attack-470468a2"],
       ["order.attack-9e978e0f"],
       ["order.attack-c5e307bd"]
     ]},
-    {"on": "order.attack", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.attack", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.attack-470468a2"],
       ["order.attack-9e978e0f"],
       ["order.attack-c5e307bd"]
     ]},
-    {"on": "order.hold", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-f9fd31d5"],
       ["order.hold-80b4aac9"],
       ["order.hold-188cbfc5"],
       ["order.hold-b36a8dbc"]
     ]},
-    {"on": "order.hold", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-967e7259"],
       ["order.hold-17a33614"],
       ["order.hold-80b4aac9"],
       ["order.hold-188cbfc5"],
       ["order.hold-b36a8dbc"]
     ]},
-    {"on": "order.hold", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-fb4bc394"],
       ["order.hold-cc7fce41"],
       ["order.hold-80b4aac9"],
       ["order.hold-188cbfc5"],
       ["order.hold-b36a8dbc"]
     ]},
-    {"on": "order.hold", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-80b4aac9"],
       ["order.hold-188cbfc5"],
       ["order.hold-b36a8dbc"]
     ]},
-    {"on": "order.hold", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-8564eefa"],
       ["order.hold-98f6d0b7"]
     ]},
-    {"on": "order.hold", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-b113686b"],
       ["order.hold-bc04fdfc"],
       ["order.hold-1e9efb96"],
       ["order.hold-f47071d2"]
     ]},
-    {"on": "order.hold", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.hold", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.hold-1e9efb96"],
       ["order.hold-f47071d2"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "gun"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-bb01abac"],
       ["order.retreat-d82db51b"],
       ["order.retreat-9b92eff6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "sam"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-edebced3"],
       ["order.retreat-d82db51b"],
       ["order.retreat-9b92eff6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "vehicle", "text": "tank"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-b48c4baa"],
       ["order.retreat-f34d649c"],
       ["order.retreat-d82db51b"],
       ["order.retreat-9b92eff6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-d82db51b"],
       ["order.retreat-9b92eff6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "aircraft", "text": "jet"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-f9640161"],
       ["order.retreat-1ff4beca"],
       ["order.retreat-7321df03"],
       ["order.retreat-cd130532"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "aircraft"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-7321df03"],
       ["order.retreat-cd130532"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "ship", "text": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-d10df968"],
       ["order.retreat-321f9343"],
       ["order.retreat-852e63a6"]
     ]},
-    {"on": "order.retreat", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.retreat", "when": {"kind": "ship"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.retreat-321f9343"],
       ["order.retreat-852e63a6"]
     ]},
-    {"on": "order.capture", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "play": [
+    {"on": "order.capture", "when": {"kind": "vehicle"}, "priority": "normal", "cooldown": 12, "group": "answer", "stale": 2, "repeat": true, "play": [
       ["order.capture-bc0c6bd8"],
       ["order.capture-15d13819"],
       ["order.capture-5e4e2d18"],
@@ -613,43 +606,43 @@
       ["order.capture-842b33c3"],
       ["order.capture-86a969bb"]
     ]},
-    {"on": "order.done", "when": {"kind": "vehicle", "text": "gun"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "vehicle", "text": "gun"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-8d971417"],
       ["order.done-b70424bb"],
       ["order.done-3bfa25ab"],
       ["order.done-8c90e069"]
     ]},
-    {"on": "order.done", "when": {"kind": "vehicle", "text": "sam"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "vehicle", "text": "sam"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-bd8cf43a"],
       ["order.done-b70424bb"],
       ["order.done-3bfa25ab"],
       ["order.done-8c90e069"]
     ]},
-    {"on": "order.done", "when": {"kind": "vehicle", "text": "tank"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "vehicle", "text": "tank"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-f40a533f"],
       ["order.done-b70424bb"],
       ["order.done-3bfa25ab"],
       ["order.done-8c90e069"]
     ]},
-    {"on": "order.done", "when": {"kind": "vehicle"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "vehicle"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-b70424bb"],
       ["order.done-3bfa25ab"],
       ["order.done-8c90e069"]
     ]},
-    {"on": "order.done", "when": {"kind": "aircraft"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "aircraft"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-a10ba8d0"],
       ["order.done-369d7242"]
     ]},
-    {"on": "order.done", "when": {"kind": "ship", "text": "ship"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "ship", "text": "ship"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-636c0dec"],
       ["order.done-bc55e73d"],
       ["order.done-38f9e077"]
     ]},
-    {"on": "order.done", "when": {"kind": "ship"}, "priority": "chatter", "cooldown": 30, "stale": 3, "group": "order.done", "play": [
+    {"on": "order.done", "when": {"kind": "ship"}, "priority": "chatter", "cooldown": 90, "stale": 3, "group": "order.done", "repeat": true, "play": [
       ["order.done-bc55e73d"],
       ["order.done-38f9e077"]
     ]},
-    {"on": "order.fail", "when": {"kind": "command"}, "priority": "normal", "cooldown": 20, "stale": 3, "group": "order.fail", "play": [
+    {"on": "order.fail", "when": {"kind": "command"}, "priority": "normal", "cooldown": 20, "stale": 3, "group": "order.fail", "repeat": true, "play": [
       ["order.fail-e4123f0f"],
       ["order.fail-3dfd64b7"],
       ["order.fail-ff8b0979"],
@@ -659,7 +652,7 @@
       ["order.fail-0f450adc"],
       ["order.fail-8b4d9306"]
     ]},
-    {"on": "built.start", "when": {"kind": "command"}, "priority": "chatter", "cooldown": 120, "stale": 3, "group": "built.start", "play": [
+    {"on": "built.start", "when": {"kind": "command"}, "priority": "chatter", "cooldown": 300, "stale": 3, "group": "built.start", "play": [
       ["built.start-31044a77"],
       ["built.start-d49c5230"],
       ["built.start-2ce43620"],
@@ -669,7 +662,7 @@
       ["built.start-18dceaf2"],
       ["built.start-5550235e"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "defence"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "defence"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-e9055678"],
       ["built.done-47c96b39"],
       ["built.done-fa5d9abc"],
@@ -684,7 +677,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "dock"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "dock"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-674ab689"],
       ["built.done-11568348"],
       ["built.done-63986d48"],
@@ -698,7 +691,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "factory"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "factory"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-5de94ef5"],
       ["built.done-f0d233f5"],
       ["built.done-c7ad1512"],
@@ -713,7 +706,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "lab"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "lab"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-f608552d"],
       ["built.done-07ec6068"],
       ["built.done-ffe1fa3f"],
@@ -728,7 +721,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "mine"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "mine"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-b2ac7ff2"],
       ["built.done-4f7fc515"],
       ["built.done-b7972402"],
@@ -744,7 +737,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command", "text": "radar"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command", "text": "radar"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-4e655428"],
       ["built.done-a1a57e2b"],
       ["built.done-63986d48"],
@@ -758,7 +751,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.done", "when": {"kind": "command"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "built.done", "play": [
+    {"on": "built.done", "when": {"kind": "command"}, "priority": "chatter", "after": 1, "cooldown": 180, "stale": 6, "group": "built.done", "play": [
       ["built.done-63986d48"],
       ["built.done-cef76bbe"],
       ["built.done-0753ad32"],
@@ -770,7 +763,7 @@
       ["built.done-64ded5da"],
       ["built.done-f16910bb"]
     ]},
-    {"on": "built.lost", "when": {"kind": "command", "text": "defence"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+    {"on": "built.lost", "when": {"kind": "command", "text": "defence"}, "priority": "normal", "cooldown": 120, "stale": 6, "group": "built.lost", "play": [
       ["built.lost-e4b46700"],
       ["built.lost-3a2ffbf0"],
       ["built.lost-f6456ca3"],
@@ -779,7 +772,7 @@
       ["built.lost-dd2fd6b5"],
       ["built.lost-c1b809d8"]
     ]},
-    {"on": "built.lost", "when": {"kind": "command", "text": "factory"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+    {"on": "built.lost", "when": {"kind": "command", "text": "factory"}, "priority": "normal", "cooldown": 120, "stale": 6, "group": "built.lost", "play": [
       ["built.lost-c8b7402e"],
       ["built.lost-c9ddd002"],
       ["built.lost-3a2ffbf0"],
@@ -789,7 +782,7 @@
       ["built.lost-dd2fd6b5"],
       ["built.lost-c1b809d8"]
     ]},
-    {"on": "built.lost", "when": {"kind": "command", "text": "radar"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+    {"on": "built.lost", "when": {"kind": "command", "text": "radar"}, "priority": "normal", "cooldown": 120, "stale": 6, "group": "built.lost", "play": [
       ["built.lost-7b75c34e"],
       ["built.lost-3d60163b"],
       ["built.lost-3a2ffbf0"],
@@ -799,7 +792,7 @@
       ["built.lost-dd2fd6b5"],
       ["built.lost-c1b809d8"]
     ]},
-    {"on": "built.lost", "when": {"kind": "command"}, "priority": "normal", "cooldown": 60, "stale": 6, "group": "built.lost", "play": [
+    {"on": "built.lost", "when": {"kind": "command"}, "priority": "normal", "cooldown": 120, "stale": 6, "group": "built.lost", "play": [
       ["built.lost-3a2ffbf0"],
       ["built.lost-f6456ca3"],
       ["built.lost-b85988f7"],
@@ -807,16 +800,7 @@
       ["built.lost-dd2fd6b5"],
       ["built.lost-c1b809d8"]
     ]},
-    {"on": "bought", "when": {"kind": "command"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
-      ["bought-53a5eea9"],
-      ["bought-8fb88255"],
-      ["bought-4e31a0c2"],
-      ["bought-75cd2271"],
-      ["bought-f0d409af"],
-      ["bought-a6e0d102"],
-      ["bought-7df41e27"]
-    ]},
-    {"on": "nofunds", "when": {"kind": "command"}, "priority": "normal", "cooldown": 45, "stale": 3, "group": "nofunds", "play": [
+    {"on": "nofunds", "when": {"kind": "command"}, "priority": "normal", "cooldown": 60, "stale": 3, "group": "nofunds", "play": [
       ["nofunds-e26af21c"],
       ["nofunds-8338a861"],
       ["nofunds-818e69ae"],
@@ -826,7 +810,7 @@
       ["nofunds-b637e403"],
       ["nofunds-386c9f72"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "airdef"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "airdef"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-6d8f97df"],
       ["research.ours-00089120"],
       ["research.ours-a2ac774b"],
@@ -843,7 +827,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "armour"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "armour"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-38c4387e"],
       ["research.ours-19bf7c7d"],
       ["research.ours-5cf00975"],
@@ -860,7 +844,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "builders"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "builders"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-cf3ab222"],
       ["research.ours-4b2965c2"],
       ["research.ours-2b99c712"],
@@ -876,7 +860,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "economy"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "economy"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-955e333c"],
       ["research.ours-9863b6a7"],
       ["research.ours-21226b30"],
@@ -893,7 +877,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "sensor"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "sensor"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-3d168dfb"],
       ["research.ours-3d781ccf"],
       ["research.ours-2b99c712"],
@@ -909,7 +893,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command", "text": "weapon"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command", "text": "weapon"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-dcda2a48"],
       ["research.ours-41aab967"],
       ["research.ours-e2a84cfa"],
@@ -926,7 +910,7 @@
       ["research.ours-90840601"],
       ["research.ours-a5692b2e"]
     ]},
-    {"on": "research.ours", "when": {"kind": "command"}, "priority": "normal", "after": 2, "cooldown": 90, "stale": 8, "group": "research.ours", "play": [
+    {"on": "research.ours", "when": {"kind": "command"}, "priority": "normal", "after": 2, "cooldown": 180, "stale": 8, "group": "research.ours", "play": [
       ["research.ours-2b99c712"],
       ["research.ours-991c448f"],
       ["research.ours-eee700db"],
@@ -1014,49 +998,49 @@
       ["taunt.end-0f436acb"],
       ["taunt.end-df4982d4"]
     ]},
-    {"on": "bought", "when": {"kind": "vehicle", "text": "gun"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "vehicle", "text": "gun"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-53881e81"],
       ["bought-c4b1b3d4"],
       ["bought-c5d74099"],
       ["bought-64bf4fbb"]
     ]},
-    {"on": "bought", "when": {"kind": "vehicle", "text": "sam"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "vehicle", "text": "sam"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-196829d8"],
       ["bought-9898fb7a"],
       ["bought-c5d74099"],
       ["bought-64bf4fbb"]
     ]},
-    {"on": "bought", "when": {"kind": "vehicle", "text": "tank"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "vehicle", "text": "tank"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-1a073011"],
       ["bought-5aad5a8d"],
       ["bought-434485fc"],
       ["bought-c5d74099"],
       ["bought-64bf4fbb"]
     ]},
-    {"on": "bought", "when": {"kind": "vehicle", "text": "truck"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "vehicle", "text": "truck"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-00903a77"],
       ["bought-389a146d"],
       ["bought-c5d74099"],
       ["bought-64bf4fbb"]
     ]},
-    {"on": "bought", "when": {"kind": "vehicle"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "vehicle"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-c5d74099"],
       ["bought-64bf4fbb"]
     ]},
-    {"on": "bought", "when": {"kind": "ship"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "ship"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-801e0b9a"],
       ["bought-53428955"]
     ]},
-    {"on": "bought", "when": {"kind": "aircraft", "text": "heli"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "aircraft", "text": "heli"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-aa75da7c"],
       ["bought-cec0c29c"]
     ]},
-    {"on": "bought", "when": {"kind": "aircraft", "text": "jet"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "aircraft", "text": "jet"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-685bb1f5"],
       ["bought-2ab8143f"],
       ["bought-cec0c29c"]
     ]},
-    {"on": "bought", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 60, "stale": 6, "group": "bought", "play": [
+    {"on": "bought", "when": {"kind": "aircraft"}, "priority": "chatter", "after": 1, "cooldown": 150, "stale": 6, "group": "bought", "play": [
       ["bought-cec0c29c"]
     ]},
     {"on": "research.ours.super", "when": {"kind": "command"}, "priority": "normal", "after": 2, "stale": 20, "play": [

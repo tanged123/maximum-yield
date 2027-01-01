@@ -331,6 +331,15 @@ static class Check
         UnusedChecks();
         NuclearNameChecks();
 
+        FlankerChecks();
+        SpeedChecks();
+        ArmourChecks();
+        GearChecks();
+        Type flares = Loaded("J16_Compat035", "Patches");
+        if (flares != null) Same("J-16 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(flares, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
+        PylonChecks();
+        Console.WriteLine(flares != null ? "J-16 mod: checked" : "J-16 mod: not found, skipped");
+
         Type driver = Loaded("F35A.Vector", "Driver");
         if (driver != null) Same("F-35A code patched", Harmony.GetPatchInfo(AccessTools.Method(driver, "Signature"))?.Transpilers.Count, 1);
         if (driver != null) F35(driver);
@@ -343,9 +352,10 @@ static class Check
         string text = File.ReadAllText(file);
         text = text.Replace("YAL-1 = 20", "YAL-1 = -1").Replace("Cyclone patrol boat = 120/168/2/4", "Cyclone patrol boat =")
             .Replace("USS Missouri = 540/530/5/30", "USS Missouri = 540/530").Replace("Warn At Any Distance = false", "Warn At Any Distance = true")
-            .Replace("Settings Version = 9", "Settings Version = 1").Replace("MiG-21K = 18", "MiG-21K = 24").Replace("E-9 Blackout = 180", "E-9 Blackout = 250").Replace("X-02S = 425", "X-02S = 350").Replace("X-02S = 7", "X-02S = 6").Replace("Add Rank 7 = true", "Add Rank 7 = false").Replace("PB-22 Trident = Bomber; Russia", "PB-22 Trident = Bomber; US, NATO")
+            .Replace("Settings Version = 10", "Settings Version = 1").Replace("MiG-21K = 18", "MiG-21K = 24").Replace("E-9 Blackout = 180", "E-9 Blackout = 250").Replace("X-02S = 425", "X-02S = 350").Replace("X-02S = 7", "X-02S = 6").Replace("Add Rank 7 = true", "Add Rank 7 = false").Replace("PB-22 Trident = Bomber; Russia", "PB-22 Trident = Bomber; US, NATO")
             .Replace("F-35A = 140", "F-35A = 170").Replace("J-20 = 4", "J-20 = 3").Replace("C-31F = Ace; Any", "C-31F = Elite; Any").Replace("CFA-44 Nosferatu = Ace; Russia", "CFA-44 Nosferatu = Ace; Japan")
-            .Replace("Grom-2, K-30M", "Grom-2").Replace("P-270 Moskit, K-30M", "P-270 Moskit, R-73");
+            .Replace("Grom-2, K-30M", "Grom-2").Replace("P-270 Moskit, K-30M", "P-270 Moskit, R-73")
+            .Replace("AAM-44 Bifrost, R-37M", "AAM-44 Bifrost").Replace("Grom-1 = 0.68", "Grom-1 = 0.8");
         File.WriteAllText(file, text);
         Get("YAL1").radarSize = 0.0025f;
         foreach (string key in new[] { "Cyclone_PB", "Missouri_BB" })
@@ -368,6 +378,8 @@ static class Check
         Same("Old C-31F tier replaced", settings.LoadoutRules["C31F_Transport"].Tier, Tier.Ace);
         Same("Changed CFA-44 rule kept", settings.LoadoutRules["CFA44_Nosferatu"].Nations, Nation.Japan);
         Same("Old Su-57 list replaced", settings.Chosen["Su57_Felon"].Contains("K-30M"), true);
+        Same("Earlier MiG-31B list with additions replaced", settings.Chosen["MiG31B"].Contains("R-37M"), true);
+        Same("Old Grom-1 price replaced", settings.WeaponPrice["Su35S_Grom1"], 0.68f);
         Same("Changed Su-33 list kept", settings.Chosen["Su33_FlankerD"].Contains("K-30M"), false);
         foreach (string key in new[] { "Cyclone_PB", "Missouri_BB" })
             Same(key + " left alone", ((ShipPart)parts[book.ships.First(x => x.jsonKey == key).unitPrefab][0]).GetArmorProperties().pierceArmor, 300f);
@@ -677,6 +689,16 @@ static class Check
         Same("New weapons, Ifrit", Offered(Station("Multirole1", none, late)), "- mjolnir bifrost");
         Same("New weapons, PB-22", Offered(Station("PB22Trident", none, late)), "- bifrost");
         Same("New weapons, superplane", Offered(Station("CFA44_Nosferatu", none, late)), "- zircon mjolnir bifrost");
+
+        // Eroge Weapon Pack 0.3.14: by nation and strength. Of the two Meteors only its own stays.
+        WeaponMount[] latest =
+        {
+            Option("AAM-29 Scythe", rack: "scythe"), Option("MBDA METEOR", 1.2f, "METEOR_Single"), Option("MBDA Meteor", 2.5f, "meteor"), Option("AIM-260A JATM", 2.6f, "jatm"), Option("R-37M", 4.5f, "r37"), Option("MICA-IR", 0.83f, "micair"),
+            Option("YJ-21", 12f, "yj21"), Option("MPHM-60", 5f, "mphm"), Option("Kh-47M2 Kinzhal", 10.8f, "kinzhal"), Option("LD-8A", 1.35f, "ld8"), Option("JSM", 1.5f, "jsm"), Option("GBU-8", 0.2f, "gbu8")
+        };
+        foreach (var one in new[] { ("RafaleM_AC8", "meteor micair"), ("F15EX_MTD", "jatm"), ("F35C_LightningII", "jatm jsm"), ("MiG31B", "r37"), ("J16_StrikeFlanker", "ld8"), ("Mirage4000", ""), ("Su33_FlankerD", ""),
+            ("Aryx_F16M_KingViper", "jatm"), ("Multirole1", "r37"), ("PB22Trident", "r37 kinzhal"), ("trainer", "") })
+            Same("Newest weapons, " + one.Item1, Offered(Station(one.Item1, none, latest)), ("- scythe " + one.Item2).TrimEnd());
 
         // A copy may stand in where the original has no rack, by the original's rules.
         WeaponMount[] copies = { Option("AIM-9X Sidewinder", rack: "copy9x"), Option("AIM-9M Sidewinder", rack: "copy9m"), Option("AIM-120D AMRAAM", rack: "copy120") };
@@ -1031,6 +1053,18 @@ static class Check
     {
         Vector3 seated = WeaponGaps.Seated(new Vector3(0f, -0.52f, 0.1f), new Vector3(0f, -0.5f, 0f), new Vector3(0.01f, -0.12f, 0f));
         Same("Real missile on a bare wing", $"{seated.x:0.00} {seated.y:0.00} {seated.z:0.00}", "0.01 -0.14 0.10");
+        // A longer, thicker missile in a bay: its top stays below the roof, and it sits about the middle of the jet's own one.
+        Vector3 hung = WeaponGaps.Hung(new Bounds(new Vector3(0f, -0.5f, 0.3f), new Vector3(0.4f, 0.4f, 4f)), new Vector3(0f, -0.5f, 0f),
+            new Bounds(new Vector3(0.2f, -0.1f, 1f), new Vector3(0.2f, 0.2f, 3f)), false);
+        Same("Real missile by its shape", $"{hung.x:0.00} {hung.y:0.00} {hung.z:0.00}", "0.20 -0.20 0.70");
+        hung = WeaponGaps.Hung(new Bounds(new Vector3(0f, -0.5f, 0.3f), new Vector3(0.4f, 0.4f, 4f)), new Vector3(0f, -0.5f, 0f),
+            new Bounds(new Vector3(0.2f, -0.1f, 1f), new Vector3(0.2f, 0.2f, 3f)), true);
+        Same("Thick missile in a bay stays above the doors", $"{hung.x:0.00} {hung.y:0.00} {hung.z:0.00}", "0.20 0.00 0.70");
+        Bounds[] twoBombs = { new Bounds(new Vector3(-0.2f, 0f, 1f), Vector3.one), new Bounds(new Vector3(0.2f, 0f, 1f), Vector3.one) };
+        WeaponGaps.Spread(twoBombs, 0.55f);
+        WeaponGaps.Spread(twoBombs, 0.3f);
+        Same("Wide twoBombs side by side", string.Join(" ", twoBombs.Select(bomb => bomb.center.x.ToString("0.000"))), "-0.275 0.275");
+        BerkutBay();
         Same("New keys", WeaponGaps.Stores.Select(store => store.Key).Distinct().Count(), WeaponGaps.Stores.Length);
         foreach (string aircraft in WeaponGaps.Stores.Select(store => store.Aircraft).Concat(WeaponGaps.Shared.Select(gap => gap.Item1))
                      .Concat(WeaponGaps.Twins.SelectMany(twin => new[] { twin.Item1, twin.Item3 })).Concat(WeaponGaps.Fits.SelectMany(fit => fit.Item3)).Distinct().Concat(WeaponGaps.FirstLoadout.Keys))
@@ -1250,6 +1284,21 @@ static class Check
         };
         Same("Stealth", Planned(hidden, "Stealth"), "Stealth: 20mm x1, AAM-29 Scythe x2, MMR-S3 x1, -, -, -");
 
+        // The C-31F's tanker gear: tanks in the three holds, a boom at the tail and a pod under each wing. Its guns stay at home.
+        LoadoutPlanner.Option gun31 = Store("30mm Rotary Cannon", 1200, 1f, 2000f, LoadoutPlanner.Sort.Gun), tank31 = Store("Transfer tank 32 t", 0, 2f, 34000f), pod31 = Store("Refueling pod", 0, 2f, 1200f);
+        var tanker = new LoadoutPlanner.Craft
+        {
+            Price = 500f, Heavy = true, Payload = 200000f,
+            Stations = new[]
+            {
+                Place("Front", 1, new int[0], gun31, tank31), Place("Middle", 1, new int[0], gun31, tank31), Place("Rear", 1, new int[0], gun31, tank31),
+                Place("Tailgate", 1, new int[0], gun31, Store("Tanker Dual tail", 0, 2f, 1200f)), Place("Roof", 2, new int[0], gun31), Place("Cargo Bay", 1, new int[0]), Place("Lower Deck", 1, new int[0]),
+                Place("Wing L", 1, new int[0], pod31), Place("Wing R", 1, new int[0], pod31)
+            }
+        };
+        string refuel = UnitTables.Wanted["C31F_Transport"].Split(';').Single(job => job.Contains("Refuelling"));
+        Same("C-31F as a tanker", Planned(tanker, refuel), "Refuelling: Transfer tank 32 t x0, Transfer tank 32 t x0, Transfer tank 32 t x0, Tanker Dual tail x0, 30mm Rotary Cannon x1200, -, -, Refueling pod x0, Refueling pod x0");
+
         // The AC-75 takes the guns its line names, not the first of each bay.
         Func<string, int, float, LoadoutPlanner.Option> bayGun = (name, rounds, mass) => Store(name, rounds, 1f, mass, LoadoutPlanner.Sort.Gun);
         var gunship = new LoadoutPlanner.Craft
@@ -1427,11 +1476,11 @@ static class Check
         {
             Price = 500f, Stations = new[]
             {
-                Place("HGP Mount", 1, new int[0], Store("27mm Cannon", 540, 0f, 278f, LoadoutPlanner.Sort.Gun)), Place("RG Mount", 1, new int[0], Store("Cordium Railgun", 12, 6f, 1860f)),
+                Place("HGP Mount", 1, new int[0], Store("27mm Cannon", 540, 0f, 278f, LoadoutPlanner.Sort.Gun)), Place("RG Mount", 1, new int[0], Store("Cordium Railgun", 6, 36f, 1860f)),
                 Place("BML Mount", 1, new int[0], Store("BML-U Burst Missile Launcher", 4, 10f, 1280f)), Place("STDM Mount", 2, new int[0], Store("EUFB (250kt)", 1, 28f, 400f), Store("AAM-45 Sabre", 1, 5f, 400f))
             }
         };
-        Same("Mk.1 loadout", Planned(wingman, UnitTables.Wanted["PWMK1"]), "Multirole: 27mm Cannon x540, Cordium Railgun x12, BML-U Burst Missile Launcher x4, AAM-45 Sabre x1");
+        Same("Mk.1 loadout", Planned(wingman, UnitTables.Wanted["PWMK1"]), "Multirole: 27mm Cannon x540, Cordium Railgun x6, BML-U Burst Missile Launcher x4, AAM-45 Sabre x1");
 
         // A fuel tank or tail hook is a rack without any weapon.
         var empty = New<WeaponMount>();
@@ -1636,6 +1685,149 @@ static class Check
         Console.WriteLine(theirBay != null ? "Vortex mod: checked" : "Vortex mod: not found, skipped");
     }
 
+    // The R-73s in the Su-47's front bay, measured on both models: the inside of the closed door falls from -0.91 m at 3.55 m
+    // ahead of the jet's middle to -1.06 m at 6.3 m, the roof is flat, and the missile's fins are widest 1.1 to 1.4 m behind its middle.
+    static void BerkutBay()
+    {
+        WeaponGaps.Store store = WeaponGaps.Stores.First(one => one.Key == "mpb_su47_bay_r73");
+        Quaternion tilt = WeaponGaps.Tilt(store.NoseDown);
+        var own = new Bounds(new Vector3(0f, -0.8033f, 5.0228f), new Vector3(0.3f, 0.3f, 2.7f));
+        Vector3 place = WeaponGaps.Tucked(new Bounds(Vector3.zero, new Vector3(0.38f, 0.38f, 2.9f)), Vector3.zero, own, tilt, store.Moved);
+        foreach (var fin in new[] { (-1.45f, 0.08f), (-1.4f, 0.175f), (-1.3f, 0.19f), (-1.1f, 0.184f), (-0.7f, 0.184f), (0.3f, 0.109f), (0.9f, 0.135f), (1.45f, 0.051f) })
+            foreach (float side in new[] { -fin.Item2, fin.Item2 })
+            {
+                Vector3 point = place + tilt * new Vector3(0f, side, fin.Item1);
+                Same($"R-73 inside the Su-47's front bay at {fin.Item1}, {side}", point.y > -0.907f - (point.z - 3.55f) * 0.0553f + 0.01f && point.y < -0.48f && point.z > 3.3f && point.z < 6.45f, true);
+            }
+    }
+
+    static void SpeedChecks()
+    {
+        // Worked out from each mod's own numbers: thrust in newtons near its limit with full afterburner, and drag area in m2.
+        var jets = new[]
+        {
+            ("Su47_Berkut", 346900f, 217400f, 0.61f), ("JAS39E_Gripen", 120500f, 36100f, 0.285f), ("Mirage4000", 191500f, 60500f, 0.73f),
+            ("J16_StrikeFlanker", 369800f, 235300f, 2.37f), ("solar_su30", 249800f, 109400f, 1.75f),
+            ("baanish_varun", 150100f, 87400f, 1.22f), ("JP_FS42", 360000f, 128000f, 1.8f)
+        };
+        Same("Jets with an engine limit", string.Join(" ", UnitTables.EngineLimit.Keys.OrderBy(key => key)), string.Join(" ", jets.Select(jet => jet.Item1).OrderBy(key => key)));
+        foreach (var jet in jets)
+        {
+            string key = jet.Item1;
+            Vector2 limit = UnitTables.EngineLimit[key];
+            float sea = LevelSpeed(jet.Item2, jet.Item4, 1.225f, 0f, limit), up = LevelSpeed(jet.Item3, jet.Item4, 0.329f, 12000f, limit);
+            Console.WriteLine($"  {key}: {sea:0} km/h at sea level, {up:0} at 12 km");
+            Same(key + " at sea level", sea > 1400f && sea < 1500f, true);
+            Same(key + " at 12 km", Math.Abs(up - UnitTables.TopSpeed[key]) < 50f, true);
+            Same(key + " flies as before below 1280 km/h", SpeedLimits.Share(1280f / 3.6f, 0f, limit), 1f);
+            Same(key + " starts to fade after the quick way out", limit.x * SpeedLimits.FadeFrom / 3.6f > SpeedLimits.Slow, true);
+        }
+
+        Patches step = Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(Turbojet), "FixedUpdate"));
+        Same("Engine step patched, last in line", step?.Prefixes.Count + "/" + step?.Prefixes.Min(patch => patch.priority) + "/" + step?.Finalizers.Count, "1/" + int.MinValue + "/1");
+
+        var engine = New<Turbojet>();
+        var nozzle = New<JetNozzle>();
+        System.Reflection.FieldInfo burners = AccessTools.Field(typeof(JetNozzle), "afterburners");
+        Type kind = burners.FieldType.GetElementType();
+        object burner = FormatterServices.GetUninitializedObject(kind);
+        Array made = Array.CreateInstance(kind, 1);
+        made.SetValue(burner, 0);
+        burners.SetValue(nozzle, made);
+        AccessTools.Field(typeof(Turbojet), "nozzles").SetValue(engine, new[] { nozzle });
+        AccessTools.Field(kind, "thrust").SetValue(burner, 40f);
+        engine.maxThrust = 80f;
+        object[] found = SpeedLimits.BurnersOf(engine);
+        float[] own = SpeedLimits.Weaken(engine, found, 0.25f);
+        Same("Engine fading out", engine.maxThrust + "/" + AccessTools.Field(kind, "thrust").GetValue(burner), "20/10");
+        SpeedLimits.Restore(engine, found, own);
+        Same("Engine after the step", engine.maxThrust + "/" + AccessTools.Field(kind, "thrust").GetValue(burner), "80/40");
+    }
+
+    static float LevelSpeed(float thrust, float area, float air, float altitude, Vector2 limit)
+    {
+        float speed = 250f;
+        while (speed < 1200f && thrust * SpeedLimits.Share(speed, altitude, limit) > 0.5f * air * speed * speed * area) speed += 0.5f;
+        return speed * 3.6f;
+    }
+
+    static WeaponMount Gear(string name, string key, bool weapon)
+    {
+        var mount = New<WeaponMount>();
+        mount.mountName = name;
+        mount.jsonKey = key;
+        mount.ammo = 1;
+        if (!weapon) return mount;
+        mount.info = New<WeaponInfo>();
+        mount.info.weaponName = name;
+        mount.info.energy = true;
+        return mount;
+    }
+
+    static void GearChecks()
+    {
+        var judge = new Loadouts((Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null));
+        var pylon = new HardpointSet { name = "Centerline Tunnel (x2)", weaponOptions = new List<WeaponMount> {
+            Option("PL-15E", 1f, "PL15_Mount_x2", 2), Gear("3 MW Airborne Laser", "YAL1_Laser", true), Gear("Pontoons", "BlueThunder_Pontoons", false),
+            Gear("KG600 ECM Pod", "jf17_kg600_ecm", true), Gear("1000L Drop Tank", "jf17_droptank_1000l", false) } };
+        Same("J-16 refuses", string.Join(" ", judge.Judge(pylon, Carrier("J16_StrikeFlanker", pylon)).Hidden.Select(one => one.Key.jsonKey + ": " + one.Value)),
+            "YAL1_Laser: another aircraft's equipment BlueThunder_Pontoons: another aircraft's equipment");
+        var wingmen = new HardpointSet { name = "Wingmen", weaponOptions = new List<WeaponMount> { Gear("Q-4D (Strike) x2", "droneorders_wingmen_Msp_UCAV1_GroundStrike", false) } };
+        Same("J-16 keeps its drones", judge.Judge(wingmen, Carrier("J16_StrikeFlanker", wingmen)).Hidden.Count, 0);
+    }
+
+    static void ArmourChecks()
+    {
+        Same("Aircraft with other armour", string.Join(" ", UnitTables.PlaneArmour.Select(one => one.Key + " " + one.Value.x + "/" + one.Value.y)), "Mirage4000 20/60");
+        var parts = new[] { new ArmorProperties { pierceArmor = 60f, blastArmor = 120f }, new ArmorProperties { pierceArmor = 30f, blastArmor = 60f }, null };
+        Same("Armour scaled", PlaneArmour.Scale(parts, new Vector2(20f, 60f)), true);
+        Same("Armour of the parts", $"{parts[0].pierceArmor:0.0}/{parts[0].blastArmor:0.0} {parts[1].pierceArmor:0.0}/{parts[1].blastArmor:0.0}", "26.7/80.0 13.3/40.0");
+        Same("Armour is scaled once", PlaneArmour.Scale(parts, new Vector2(20f, 60f)), false);
+        Same("Weaker armour stays", PlaneArmour.Scale(new[] { new ArmorProperties { pierceArmor = 15f, blastArmor = 50f } }, new Vector2(20f, 60f)), false);
+    }
+
+    /// <summary>The Centurion's jamming pods block the station made for them, but not an aircraft that merely offers them.</summary>
+    static void PylonChecks()
+    {
+        const string pods = "baanish_centurion_wing_pods";
+        WeaponMount pod = Option("Jamming Pods", 18f, pods), bomb = Option("PAB-250", 18f, "bomb");
+        HardpointSet own = Offering(pod), pylon = Offering(pod, bomb), plain = Offering(bomb);
+        Type rule = Loaded("Centurion", "BayLoadoutRule");
+        if (rule == null) return;
+        var blocked = AccessTools.Method(rule, "AfterBlockedByOtherHardpoint");
+        Func<HardpointSet, bool> blocks = station =>
+        {
+            var values = new object[] { station, Activator.CreateInstance(blocked.GetParameters()[1].ParameterType), false };
+            blocked.Invoke(null, values);
+            return (bool)values[2];
+        };
+        Same("Jamming pods block their own station, a J-16's pylon, another", blocks(own) + " " + blocks(pylon) + " " + blocks(plain), "True False False");
+        Console.WriteLine("Centurion: checked");
+    }
+
+    static HardpointSet Offering(params WeaponMount[] mounts)
+    {
+        return new HardpointSet { name = "station", weaponOptions = mounts.Prepend(null).ToList(), precludingHardpointSets = new List<byte>() };
+    }
+
+    static void FlankerChecks()
+    {
+        var old = book;
+        book = New<Encyclopedia>();
+        book.aircraft = new List<AircraftDefinition>();
+        AircraftDefinition j16 = Aircraft(Flankers.J16, 114f, 3), su30 = Aircraft(Flankers.Su30, 172f, 5), other = Aircraft("Su35S", 100f, 4);
+        var radar = New<Radar>();
+        radar.RadarParameters = new RadarParams(120000f, 1f, 0.5f, 0.2f, 0.3f);
+        j16.unitPrefab = New<GameObject>();
+        parts[j16.unitPrefab] = new object[] { radar };
+        su30.aircraftParameters.aircraftGLimit = other.aircraftParameters.aircraftGLimit = 12f;
+        Same("Flankers' numbers set", Flankers.Apply(book), 2);
+        Same("J-16 radar", radar.RadarParameters.maxRange + "/" + radar.RadarParameters.clutterFactor, "50000/0.2");
+        Same("G limits", su30.aircraftParameters.aircraftGLimit + "/" + other.aircraftParameters.aircraftGLimit, "10.5/12");
+        Same("Flankers' numbers are set once", Flankers.Apply(book), 0);
+        book = old;
+    }
+
     static void DroneChecks()
     {
         Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount>();
@@ -1778,7 +1970,10 @@ static class Check
         AccessTools.Method(driver, "Signature").Invoke(null, new object[] { plane });
         Same("F-35A clean RCS", plane.RCS, 0.001f);
         List<CodeInstruction> code = PatchProcessor.GetCurrentInstructions(AccessTools.Method(driver, "Signature"));
-        Same("F-35A per rack", code.Count(line => line.operand is float f && f == 0.01f), 1);
+        Same("F-35A per rack", code.Count(line => line.operand is MethodInfo called && called.Name == "AtLeastOurs"), 1);
+        MethodInfo share = AccessTools.Method(typeof(OtherMods), "AtLeastOurs");
+        Same("F-35A, small store", share.Invoke(null, new object[] { 0.0015f }), 0.01f);
+        Same("F-35A, big store", share.Invoke(null, new object[] { 0.02f }), 0.02f);
         Same("F-35A cap lifted", code.Count(line => line.operand is float f && f == float.MaxValue), 1);
     }
 

@@ -27,15 +27,35 @@ public struct Happening
     /// <summary>Metres from the player's camera; negative if the event has no place.</summary>
     public float Distance;
 
-    /// <summary>Which unit speaks, for a role with several voices: the same number always gets the same voice.</summary>
+    /// <summary>The unit's number, 0 for none. It is the one to speak, for a role that many units share, unless there are <see cref="Near"/>.</summary>
     public uint Voice;
 
-    /// <summary>What the caption calls that unit; null for the name in the cast.</summary>
-    public string Caller;
+    /// <summary>The units that could speak about it, or null. Two of them can talk to each other.</summary>
+    public uint[] Near;
 
     public Happening(string name) : this()
     {
         Name = name;
         Distance = -1f;
+    }
+}
+
+/// <summary>Somebody who speaks for a role that many units share.</summary>
+public readonly struct Person
+{
+    /// <summary>What the caption calls them: their callsign, or what they fly.</summary>
+    public readonly string Name;
+
+    /// <summary>The voice they have everywhere else on the radio, if it is one of ours; null if they have none yet.</summary>
+    public readonly string Voice;
+
+    /// <summary>They have a voice elsewhere that isn't ours, so they would sound like two people.</summary>
+    public readonly bool Taken;
+
+    public Person(string name, string voice = null, bool taken = false)
+    {
+        Name = name;
+        Voice = voice;
+        Taken = taken;
     }
 }

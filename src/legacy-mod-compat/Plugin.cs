@@ -19,15 +19,19 @@ namespace LegacyModCompat
     /// <see cref="DestroyedTurrets"/> stops destroyed turrets from choosing targets, for mods that add to that choice.
     /// <see cref="MissingWarningLights"/> lets players fly aircraft that have no cockpit warning lights.
     /// <see cref="HiddenGunPod"/> takes the shapes out of the pod that the Fenrir's built-in cannons are made of.
+    /// <see cref="OrlanHull"/> keeps the Cold War Naval Pack's ships on the game's hull.
     /// <see cref="CanopyGlass"/> clears canopies that 0.35 shows fogged from the pilot's seat, in aircraft of any mod.
     /// <see cref="MetalSkin"/> makes modded aircraft look and sound like metal when hit.
+    /// <see cref="WingVapour"/> makes the JF-17's wing vapour in hard turns one cloud instead of two sheets.
     /// Repairs only touch fields that are still empty, and joints 0.35 reads differently, so an official 0.35 release of a
     /// mod is left alone.
     /// </summary>
-    [BepInPlugin(Guid, "Legacy Mod Compat", "1.6.4")]
+    [BepInPlugin(Guid, "Legacy Mod Compat", "1.7.0")]
     [BepInDependency("com.nikkorap.blueprinter")]
-    // Only for the order: an earlier plugin that does the same has to be there already when this one looks for it.
+    // Only for the order: these have to be there already when this one looks for them.
     [BepInDependency(CanopyGlass.Before, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(OrlanHull.Pack, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(WingVapour.Thunder, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "tanged123.legacymodcompat";
@@ -85,12 +89,30 @@ namespace LegacyModCompat
 
             try
             {
+                OrlanHull.Install(new Harmony(Guid));
+            }
+            catch (Exception ex)
+            {
+                Log.LogError($"The Cold War Naval Pack's Orlan may be built on another mod's hull: {ex}");
+            }
+
+            try
+            {
                 if (Chainloader.PluginInfos.ContainsKey(CanopyGlass.Before)) Log.LogInfo("Cockpit Glass is still installed and clears the canopies");
                 else CanopyGlass.Install(new Harmony(Guid), Config);
             }
             catch (Exception ex)
             {
                 Log.LogError($"Fogged canopies stay as their mods made them: {ex}");
+            }
+
+            try
+            {
+                WingVapour.Install(new Harmony(Guid));
+            }
+            catch (Exception ex)
+            {
+                Log.LogError($"The JF-17's wing vapour stays in two layers: {ex}");
             }
 
             Api.StateChanged += OnBlueprinterState;

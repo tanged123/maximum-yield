@@ -74,13 +74,13 @@ START_RANK, RANK_SPEED, MONEY = 4, 1.5, 70  # money in millions, for weapons
 # Free at the starting rank. The last line needs a long runway, so it flies from Marisol Main only.
 FREE = """
 Aryx_PropAttacker1 AttackHelo1 QuadVTOL1 CAS1 SuperBuccaneerS1A_Local Aryx_LightFighter1 RafaleM_AC8 Su33_FlankerD
-JP_FS20_CTOL SmallFighter1 Multirole1 ASFX_ShindenII EW1
+JP_FS20_CTOL SmallFighter1 Multirole1 ASFX_ShindenII EW1 F35C_LightningII
 F15E_StrikeEagle F35A_Vector2080 A55BEvictor_Local PB22Trident
 """.split()
 LATER = "EA36_AC8 Aryx_Interceptor1".split()  # free from rank 5
 AIRCRAFT = dict.fromkeys(FREE + LATER, 4)  # how many of each, for everyone together
 
-DESCRIPTION = """The Marisol Islands. Four landing craft wait behind the horizon, and two coastal guns on Cayo Largo keep \
+DESCRIPTION = """Sunrise over the Marisol Islands. Four landing craft wait behind the horizon, and two coastal guns on Cayo Largo keep \
 them there.
 
 First: silence both guns within thirty minutes, and as much of the garrison as you can. Two Rafales meet you on the way.
@@ -212,7 +212,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(MARISOL, bases, capturable={"Marisol Islands Strip 4"}),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 6.8, "weatherIntensity": 0.2, "cloudAltitude": 2200.0, "windSpeed": 3.0,
+        environment={"timeOfDay": 6.5, "weatherIntensity": 0.35, "cloudAltitude": 2200.0, "windSpeed": 3.0,
                      "windHeading": 90.0},
         aircraft=story.aircraft, ships=ships, vehicles=vehicles, buildings=buildings, objectives=story.objectives,
         outcomes=story.outcomes)

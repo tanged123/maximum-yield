@@ -26,30 +26,16 @@ def block_compressed(picture):
         image = image.resize((width, width), Image.BOX)
 
 
-def lower(nose, game):
-    """The points of the far-away shape that stand above the closed nose, and where they go."""
-    far = surface.Part(game, 'cockpit_LOD1')
-    points = np.unique(far.points.round(4), axis=0)
-    points = points[surface.within(nose.joint[:, [0, 2]], points[:, [0, 2]])]
-    height = nose.height(points[:, [0, 2]])
-    down = points.copy()
-    down[:, 1] = height
-    over = points[:, 1] > height + .005
-    return np.stack([points, down], 1)[over] - far.offset
-
-
 def main(source, target):
     game = surface.load(source)
     nose = surface.Nose(game)
     points, normals, places, faces = nose.mesh()
     rim = sheet.rim(nose)
     tone, relief, gloss = sheet.details(nose)
-    far = lower(nose, game)
     corners = faces.astype('<u2').ravel()
-    data = b'FQN1' + struct.pack('<i', len(points))
+    data = b'FQN2' + struct.pack('<i', len(points))
     data += b''.join(a.astype('<f4').tobytes() for a in (points - nose.frame.offset, normals, places))
     data += struct.pack('<i', len(corners)) + corners.tobytes()
-    data += struct.pack('<i', len(far)) + far.astype('<f4').tobytes()
     data += struct.pack('<2f', sheet.WIDE, sheet.LONG)
     data += struct.pack('<i', len(rim)) + rim.astype('<f4').tobytes()
     data += sheet.grid(rim).astype('<f4').tobytes()
@@ -58,7 +44,7 @@ def main(source, target):
     target.mkdir(parents=True, exist_ok=True)
     for name, content in (('nose.bin', data), ('relief.bin', block_compressed(relief)), ('gloss.bin', block_compressed(gloss))):
         (target / name).write_bytes(gzip.compress(content, 9, mtime=0))
-    print(f'{len(points)} points, {len(faces)} faces, {len(rim)} places along the joint, {len(far)} points of the far-away shape lowered')
+    print(f'{len(points)} points, {len(faces)} faces, {len(rim)} places along the joint')
 
 
 if __name__ == '__main__':

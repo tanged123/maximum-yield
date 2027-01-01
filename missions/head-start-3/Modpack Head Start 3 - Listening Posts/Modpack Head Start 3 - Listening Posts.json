@@ -5,7 +5,7 @@
   "Path": "Inland"
  },
  "missionSettings": {
-  "description": "Head Start, part 3 of 4. Night and low cloud over the Inverno Highlands. An enemy intelligence unit has been recording how you fly, from three listening stations in these mountains.\u000b\u000bTake off from Lahar and meet two Rafales at the entry point. Then find three listening stations, on the peaks at the north, the east and the south, and destroy them. Each one also guides the missile batteries around it, so the sky gets safer as you go. You choose the order.\u000b\u000bThey pack up and leave with their recordings forty minutes after you cross the entry point. When two stations are gone, Switchboard comes up to defend the last one: an EA-36 and three FS-41.\u000b\u000bBring something for the ground and missiles for the air. You can fly again after being shot down.",
+  "description": "Head Start, part 3 of 4. A thunderstorm at night over the Inverno Highlands. An enemy intelligence unit has been recording how you fly, from three listening stations in these mountains.\u000b\u000bTake off from Lahar and meet two Rafales at the entry point. Then find three listening stations, on the peaks at the north, the east and the south, and destroy them. Each one also guides the missile batteries around it, so the sky gets safer as you go. You choose the order.\u000b\u000bThey pack up and leave with their recordings forty minutes after you cross the entry point. When two stations are gone, Switchboard comes up to defend the last one: an EA-36 and three FS-41.\u000b\u000bBring something for the ground and missiles for the air. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -45,7 +45,7 @@
  "environment": {
   "timeOfDay": 1.0,
   "timeFactor": 0.0,
-  "weatherIntensity": 0.5,
+  "weatherIntensity": 0.8,
   "cloudAltitude": 2300.0,
   "windSpeed": 5.0,
   "windTurbulence": 0.0,
@@ -801,11 +801,20 @@
      "UT_Skua",
      "Su35S",
      "F4E_Phantom",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
      "BS_RH68Sparrowhawk",
      "SAH10A_Adder",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "JAS39E_Gripen",
+     "F35C_LightningII",
+     "Mirage4000",
+     "Su47_Berkut",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -819,7 +828,11 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod"
+     "LVT_Belgorod",
+     "solar_su30",
+     "J16_StrikeFlanker",
+     "JP_FS42",
+     "AC91_Palisade"
     ],
     "weapons": []
    },

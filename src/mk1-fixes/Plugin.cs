@@ -10,13 +10,13 @@ namespace Mk1Fixes;
 /// <summary>
 /// Makes Project Wingman's Mk.1 (aircraft.assassin1076.PWMk1) a superplane among the pack's others, without touching its
 /// file. Its author made it overpowered on purpose. <see cref="Tuning"/> sets its numbers, <see cref="Railgun"/>,
-/// <see cref="BurstMissiles"/> and <see cref="Hover"/> change what numbers can't, <see cref="Pack"/> takes out what
-/// other aircraft would notice, <see cref="Model"/> gives it a new shape and paint, <see cref="Undercarriage"/> moves its wheels and doors, <see cref="Joints"/> holds
+/// <see cref="BurstMissiles"/>, <see cref="Defence"/> and <see cref="Hover"/> change what numbers can't, <see cref="Pack"/> takes out what
+/// other aircraft would notice, <see cref="Model"/> gives it a new shape and paint, <see cref="Undercarriage"/> moves its wheels and doors, <see cref="Jets"/> has its flames, afterburners and lift jets, <see cref="Joints"/> holds
 /// its hull together, and <see cref="Looks"/> tames its canopy and engine effects. <see cref="Skids"/> finishes the author's legs
 /// for the case that the new model can't be used. The mod was built for game version 0.34: <c>patcher/</c> makes its engines load, and Legacy Mod Compat fills in what
 /// its prefabs lack.
 /// </summary>
-[BepInPlugin(Guid, "Mk.1 Fixes", "1.3.4")]
+[BepInPlugin(Guid, "Mk.1 Fixes", "1.3.7")]
 [BepInDependency(ModGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -39,6 +39,8 @@ public sealed class Plugin : BaseUnityPlugin
         OwnDisplays = Config.Bind("HUD", "Own Displays", false,
             "Shows the Mk.1's own throttle, warnings, hover, target camera and radar warning displays on top of the usual HUD. "
             + "Takes effect after a restart.").Value;
+        Defence.On = Config.Bind("Weapons", "BML-U Defends By Itself", true,
+            "The BML-U fires at missiles that home in on your aircraft without being told to. Each salvo it opens counts as one of yours.").Value;
         string problem = Install(new Harmony(Guid), mod);
         if (problem == null)
         {
@@ -53,10 +55,11 @@ public sealed class Plugin : BaseUnityPlugin
     internal static string Install(Harmony harmony, Assembly mod)
     {
         if (!EnginesLoad(mod)) return "its engines don't load, is Mk1Patcher.dll in BepInEx/patchers?";
-        string problem = Tuning.Find(mod) ?? Railgun.Find(mod) ?? BurstMissiles.Find(mod) ?? Hover.Find(mod) ?? Pack.Find(mod) ?? Looks.Find(mod);
+        string problem = Tuning.Find(mod) ?? Railgun.Find(mod) ?? BurstMissiles.Find(mod) ?? Defence.Find(mod) ?? Hover.Find(mod) ?? Jets.Find(mod) ?? Pack.Find(mod) ?? Looks.Find(mod);
         if (problem != null) return problem;
         Tuning.Install(harmony);
         Railgun.Install(harmony);
+        Jets.Install(harmony);
         BurstMissiles.Install(harmony);
         Hover.Install(harmony);
         Pack.Install(harmony);

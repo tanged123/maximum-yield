@@ -51,11 +51,12 @@ START_RANK, RANK_SPEED, MONEY = 4, 1.5, 60  # money in millions, for weapons
 # Free at the starting rank
 FREE = """
 Fighter1 SmallFighter1 Aryx_F16M_KingViper F16XL RafaleM_AC8 F15EX_MTD Multirole1 Su35S J20_NativeMinimum ASFX_ShindenII
+JAS39E_Gripen
 """.split()
 LATER = "Aryx_F22E_StrikeRaptor AC7_YF23_BlackWidowII Aryx_Interceptor1".split()  # free from rank 5
 AIRCRAFT = dict.fromkeys(FREE + LATER, 4)  # how many of each, for everyone together
 
-DESCRIPTION = """Head Start, part 1 of 4. Dusk over the Heartland. The south is lost, and the last three C-75s are \
+DESCRIPTION = """Head Start, part 1 of 4. Sunset over the Heartland. The south is lost, and the last three C-75s are \
 bringing people out.
 
 Take a fighter from North Boscali and fly south to the meeting point. Two Rafales join you there, and the transports \
@@ -139,7 +140,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(HEARTLAND, bases),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 18.2, "weatherIntensity": 0.3, "cloudAltitude": 3200.0, "windSpeed": 3.0,
+        environment={"timeOfDay": 17.6, "weatherIntensity": 0.3, "cloudAltitude": 3200.0, "windSpeed": 3.0,
                      "windHeading": 200.0},
         aircraft=story.aircraft, vehicles=guard, objectives=story.objectives, outcomes=story.outcomes)
 

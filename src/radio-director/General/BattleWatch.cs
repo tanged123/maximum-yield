@@ -18,7 +18,10 @@ namespace RadioDirector.Battlefield
 
         private static readonly Battle battle = new Battle();
         private static readonly HashSet<PersistentID> heavy = new HashSet<PersistentID>();
-        private static float nextLook, quietSince, startedAt;
+        /// <summary>Behind an enemy pilot, and no farther away than this, the player worries them. In metres, and seconds.</summary>
+        private const float ChaseRange = 2500f, ChaseTime = 4f;
+
+        private static float nextLook, quietSince, startedAt, chasedFor;
         private static bool flying, lost, fuelTold, ended;
 
         public static void Reset()
@@ -27,12 +30,14 @@ namespace RadioDirector.Battlefield
             heavy.Clear();
             nextLook = 0f;
             quietSince = startedAt = Speech.Clock;
+            chasedFor = 0f;
             flying = lost = fuelTold = ended = false;
             Listener.Reset();
             AceWatch.Reset();
             RtsWatch.Reset();
             SquadWatch.Reset();
             DroneWatch.Reset();
+            ShipCalls.NewMission();
         }
 
         private static bool Playing(out FactionHQ ours)
@@ -53,7 +58,7 @@ namespace RadioDirector.Battlefield
             RtsWatch.Look(battle.Verdict);
             SquadWatch.Look(ours);
             Me(now);
-            if (now - quietSince > (Plugin.Reactions.Value == Amount.Low ? 150f : 60f))
+            if (now - quietSince > (Plugin.Reactions.Value == Amount.Low ? 600f : 300f))
             {
                 quietSince = now;
                 Quiet();
@@ -79,6 +84,21 @@ namespace RadioDirector.Battlefield
                 fuelTold = true;
                 Tell.About("player.fuel");
             }
+            Aircraft prey = flying && Listener.Side(out FactionHQ ours) ? Chased(me, ours) : null;
+            chasedFor = prey == null ? 0f : chasedFor + 1f;
+            if (chasedFor == ChaseTime) Tell.From("enemy.chased", prey);
+        }
+
+        /// <summary>The enemy whose tail the player is on, or null.</summary>
+        private static Aircraft Chased(Aircraft me, FactionHQ ours)
+        {
+            foreach (Aircraft other in UnitRegistry.allAircraft)
+            {
+                if (other == null || other.disabled || other.NetworkHQ == null || other.NetworkHQ == ours || other.Player != null || other.radarAlt < 30f || AceWatch.IsAce(other)) continue;
+                Vector3 to = other.transform.position - me.transform.position;
+                if (to.sqrMagnitude < ChaseRange * ChaseRange && Vector3.Angle(to, me.transform.forward) < 30f && Vector3.Angle(to, other.transform.forward) < 50f) return other;
+            }
+            return null;
         }
 
         /// <summary>Small talk, when nothing has happened for a while. Which of them speaks changes each time.</summary>

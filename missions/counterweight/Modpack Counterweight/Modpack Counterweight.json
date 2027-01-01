@@ -124,9 +124,9 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 16.0,
+  "timeOfDay": 15.5,
   "timeFactor": 1.0,
-  "weatherIntensity": 0.15,
+  "weatherIntensity": 0.3,
   "cloudAltitude": 2400.0,
   "windSpeed": 4.0,
   "windTurbulence": 0.0,

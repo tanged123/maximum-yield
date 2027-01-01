@@ -41,6 +41,92 @@ length = 13.2
 takeoff = 300
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
+[CI-39]
+name = "CI-39 Baklan"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "common"
+ai_jobs = ["light"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Fodder"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Close support: @Rocket | @Antitank", "Bombing", "Air to air: @Short"]
+rank = { ours = 1, author = 0 }
+why = "A jet with radar missiles and a radar pod. The other aircraft of rank 0 are slow helicopters and propeller planes, and the game's own jet trainer is rank 1."
+from_ships = false
+tail_hook = false
+span = 9.5
+length = 12.1
+takeoff = 620
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[CI-41]
+name = "CI-41 Pelikan"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "common"
+ai_jobs = ["attack"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Workhorse"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Close support", "Strike", "Bombing", "Air to air: @Short"]
+from_ships = false
+tail_hook = false
+span = 8.9
+length = 12.3
+takeoff = 600
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[CI-42]
+name = "CI-42 Rybak"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "common"
+ai_jobs = ["light"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Workhorse"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Multirole", "Air to air", "Strike"]
+from_ships = false
+tail_hook = false
+span = 8.9
+length = 12.9
+takeoff = 560
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[CI-43]
+name = "CI-43 Potapka"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "rare"
+ai_jobs = ["light"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Workhorse"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Stealth: @Short", "Strike", "Air to air: @Short"]
+rank = { ours = 2, author = 1 }
+price = { ours = 32, author = 25 }
+why = "It cost as much as its sister without stealth. Now it sits beside the JF-17, which is faster but easy to see."
+note = "Hard to see on radar with its loads in the bay. The four wing pylons make it easier to see."
+from_ships = false
+tail_hook = false
+span = 9.0
+length = 12.3
+takeoff = 600
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
 [VTOLTrainer1]
 name = "VT-7 Vagrant"
 group = "Attack and trainers"
@@ -543,6 +629,31 @@ length = 15.5
 takeoff = 280
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the T/A-30 is offered
 
+[baanish_varun]
+name = "HF-30 Varun"
+group = "Attack and trainers"
+mod = "varun"
+ai = "common"
+ai_jobs = ["light", "attack"]
+callsign = "Dolphin"  # its name is a god of the sea
+nation = "Primeva"  # its description says so
+tier = "Workhorse"
+weapons_of = ["Russia"]
+loadouts = ["Anti-ship", "Strike", "Close support", "Air to air"]
+radar_size = { ours = 0.1, author = 0.08 }
+top_speed = 1800
+engine_limit = { sea = 1560, high = 1900 }
+why = "It kept the radar signature of the Revoker it was built from. It isn't stealthy, so it gets that of the F-99 and JF-17. Its engines also fade out near 1430 km/h low down and 1800 high up; before, it flew 1660 just above the sea."
+note = "A small naval strike jet with two engines that flies from the Hyperion. Quick and agile, but it carries little fuel and its radar only sees 26 km. A second targeting pod marks two targets at once, and a fuel tank fits on its back."
+ace_tier = 1
+from_ships = true
+tail_hook = true
+span = 9.0
+length = 14.3
+takeoff = 1200
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+
 [SuperBuccaneerS1A_Local]
 name = "SB-3 Super Buccaneer"
 group = "Attack and trainers"
@@ -710,6 +821,7 @@ span = 11
 length = 15.8
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Aryx_F16M_KingViper]
 name = "F-16M King Viper"
@@ -748,6 +860,118 @@ from_ships = false
 span = 11
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[JAS39E_Gripen]
+name = "JAS 39E Gripen"
+rename = true
+group = "Fighters"
+mod = "macmillan-jets"
+ai = "common"
+ai_jobs = ["fighter"]
+callsign = "Viking"
+nation = "Europe"
+tier = "Workhorse"
+weapons_of = ["Europe", "NATO"]
+loadouts = ["Air to air: MBDA METEOR | IRIS-T", "Strike: GBU-12 Paveway II", "Anti-ship: RBS-15"]
+price = { ours = 68, author = 74 }
+top_speed = 2100
+engine_limit = { sea = 1480, high = 2200 }
+carries = ["IRIS-T", "MBDA METEOR", "AIM-120D", "GBU-12 Paveway II", "RBS-15"]
+why = "A light single-engine fighter that needs only 520 m of runway. It cost more than the F-16XL; now it sits just above it. Its engine fades out near 1450 km/h low down and 2100 high up; before, it flew 2500 above the sea."
+ace_tier = 1
+from_ships = false
+tail_hook = false
+span = 8.64
+length = 15.25
+takeoff = 520
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+
+[F35C_LightningII]
+name = "F-35C Lightning II"
+group = "Fighters"
+mod = "macmillan-jets"
+ai = "rare"
+ai_jobs = ["fighter"]
+callsign = "Harbor"
+nation = "US"
+tier = "Elite"
+weapons_of = ["US", "NATO"]
+loadouts = ["Stealth: AIM-120D", "Air to air: AIM-120D | AIM-9X", "Strike", "Anti-ship", "SEAD"]
+price = { ours = 130, author = 90 }
+rank = { ours = 4, author = 3 }
+top_speed = 1420
+carries = [
+    "AIM-9X", "AIM-120C-5", "AIM-120D", "GBU-12 Paveway II", "GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM",
+    "GBU-64 JDAM-ER", "AGM-84H SLAM-ER", "AGM-88G AARGM-ER", "AGM-154 JSOW", "AGM-158 JASSM",
+]
+carries_added = ["AIM-260A JATM", "JSM"]
+why = "The carrier's F-35 costs a little less than the F-35A, because it has no anti-missile laser, but it is as hard to see on radar. Its author had it at the price of a Rafale. It reaches about 1400 km/h, not the 1960 that its mod lists."
+ace_tier = 2
+from_ships = true
+tail_hook = true
+span = 13.16
+length = 15.73
+takeoff = 1200
+takeoff_music = "FS-20 Vortex"  # instead of a song with coarse vocals
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+
+[Mirage4000]
+name = "Mirage 4000"
+rename = true
+group = "Fighters"
+mod = "macmillan-jets"
+ai = "common"
+ai_jobs = ["fighter"]
+callsign = "Marquis"
+nation = "Europe"
+tier = "Workhorse"
+weapons_of = ["France", "Europe", "NATO"]
+loadouts = [
+    "Air to air: MICA-EM", "Strike: AASM 250 HAMMER | GBU-12 Paveway II", "Close support: AS-30L",
+    "Anti-ship: AM39E Exocet",
+]
+price = { ours = 42, author = 85 }
+rank = { ours = 2, author = 3 }
+armour = "20/60"
+top_speed = 2300
+engine_limit = { sea = 1480, high = 2540 }
+carries = ["MICA-EM", "AASM 250 HAMMER", "GBU-12 Paveway II", "AS-30L", "AM39E Exocet"]
+carries_added = ["Matra Magic 2"]
+why = "First flown in 1979, so it belongs below the MiG-29 and the F-15, not above them. It stays over the much older F-4E and MiG-21K, because it has more thrust and newer missiles. Its engines fade out near 1450 km/h low down and 2300 high up; before, it flew 2400 above the sea. Its author gave it the armour of an attack aircraft; now it has about that of the FS-20."
+ace_tier = 1
+from_ships = false
+tail_hook = false
+span = 11.93
+length = 19.64
+takeoff = 1200
+hangars = ["Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[Su47_Berkut]
+name = "Su-47 Berkut"
+group = "Fighters"
+mod = "macmillan-jets"
+ai = "rare"
+ai_jobs = ["fighter"]
+callsign = "Taiga"
+nation = "Russia"
+tier = "Advanced"
+weapons_of = ["Russia"]
+loadouts = ["Air to air: R-77-1 | R-73", "Strike: Kh-38MT | KAB-500Kr", "Anti-ship: Kh-35U", "SEAD: Kh-31P"]
+price = { ours = 115, author = 126 }
+radar_size = { ours = 0.1, author = 0.045 }
+top_speed = 2200
+engine_limit = { sea = 1480, high = 2200 }
+carries = ["R-73", "R-77-1", "Kh-31P", "Kh-35U", "Kh-38MT", "KAB-500Kr"]
+why = "The real one was a demonstrator with little stealth, so its radar signature goes from just under the Revoker's to a little over it, and its price down to match. It also flew almost 3000 km/h just above the sea; now its engines fade out near 1450 km/h there and 2200 high up."
+ace_tier = 2
+from_ships = true
+tail_hook = true
+span = 16.69
+length = 24.58
+takeoff = 1050
+hangars = ["Medium", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [F15C_Eagle]
 name = "F-15D Eagle"
@@ -805,7 +1029,7 @@ carries = [
     "GBU-53/B SDB II", "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-84H SLAM-ER", "AGM-88G AARGM-ER", "AGM-130A-12",
     "AGM-154 JSOW", "AGM-158 JASSM",
 ]
-carries_added = ["AIM-160X SACM", "GBU-31V2/B", "GBU-38/B", "ASM-9A Mjolnir", "AAM-44 Bifrost"]
+carries_added = ["AIM-160X SACM", "GBU-31V2/B", "GBU-38/B", "ASM-9A Mjolnir", "AAM-44 Bifrost", "AIM-260A JATM"]
 ace_tier = 2
 from_ships = false
 tail_hook = false
@@ -814,6 +1038,7 @@ length = 19.41
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 takeoff_music = "KR-67 Ifrit"  # instead of pop song with vocals
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [1509_palafighter1]
 name = "KR-33 Agni"
@@ -853,13 +1078,14 @@ loadouts = [
 ]
 price = { ours = 75, author = 95 }
 carries = ["MICA-EM", "IRIS-T", "AASM 250 HAMMER", "AS-30L", "GBU-12 Paveway II", "GBU-24 Paveway III", "Stratus RS"]
-carries_added = ["MBDA METEOR", "AM39E Exocet", "StormX Shadow"]
+carries_added = ["MBDA METEOR", "AM39E Exocet", "StormX Shadow", "MICA-IR", "Matra Magic 2"]
 why = "It cost more than the stealthy Vortex. Now it sits between the F-16XL and the Su-33M."
 ace_tier = 1
 from_ships = true
 tail_hook = true
 takeoff = 1200
 takeoff_music = "FS-12 Revoker"  # instead of "Rockstar", with vocals
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Su33_FlankerD]
 name = "Su-33M Flanker-D"
@@ -880,6 +1106,33 @@ tail_hook = true
 span = 14.7
 takeoff = 1200
 hangars = ["Medium", "BunkerMedium"]
+
+[solar_su30]
+name = "Su-30VXN Gandiva"
+group = "Fighters"
+mod = "solar-su30"
+ai = "common"
+ai_jobs = ["fighter", "attack"]
+callsign = "Trumpet"  # the other Flankers'
+nation = "Primeva"  # "developed through a full technology-transfer agreement to provide PALA with" a fighter
+tier = "Advanced"
+weapons_of = ["Russia"]
+loadouts = ["Multirole", "Air to air", "Strike", "Anti-ship", "SEAD"]
+price = { ours = 120, author = 172 }
+rank = { ours = 4, author = 5 }
+top_speed = 2100
+engine_limit = { sea = 1540, high = 2300 }
+why = "It cost as much as a stealth fighter and needed the rank above. It fights at the level of the Su-35S, and radars see it a little later, so it costs a little more. Its engines also fade out near 1450 km/h low down and 2100 high up; before, it flew 1790 just above the sea."
+ace_tier = 2
+in_guide = false  # not for publishing
+in_missions = false  # until a player has flown it
+from_ships = false
+tail_hook = false
+span = 14.7
+length = 21.94
+takeoff = 1200
+hangars = ["Medium"]
+takeoff_music = "KR-67 Ifrit"  # instead of a pop song with vocals
 
 [Su35S]
 name = "Su-35S Flanker-E"
@@ -917,6 +1170,7 @@ own_weapons.Antiship = "Kh-31AD"
 own_weapons.Antiradar = "Kh-31PD"
 own_racks = "Su35S_"
 why = "The Russian counterpart of the F-15EX, so it has the same rank and price."
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [MiG31B]
 name = "MiG-31B Foxhound"
@@ -928,11 +1182,11 @@ callsign = "Sprinter"
 nation = "Russia"
 tier = "Advanced"
 weapons_of = ["Russia"]
-loadouts = ["Long range", "Strike", "SEAD"]
+loadouts = ["Long range: R-37M | R-77-1", "Strike", "SEAD"]
 price = { ours = 95, author = 72 }
 rank = { ours = 4, author = 3 }
 carries = ["R-60M", "R-73", "R-77-1", "Kh-29T", "Kh-31P", "Kh-58UShK", "KAB-500L", "KAB-500Kr", "KAB-1500L"]
-carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost"]
+carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost", "R-37M"]
 why = "3,000 km/h and an 85 km radar are far above its old rank."
 ace_tier = 2
 from_ships = false
@@ -961,6 +1215,7 @@ span = 14.1
 length = 20.57
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [SmallFighter1]
 name = "FS-20 Vortex"
@@ -980,6 +1235,7 @@ span = 9.3
 length = 14.1
 takeoff = 100
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_FS20_CTOL]
 name = "FS-20C Vortex"
@@ -998,6 +1254,7 @@ ace_tier = 2
 from_ships = true
 tail_hook = true
 takeoff = 800
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_FS20_E]
 name = "FS-20E Strike Vortex"
@@ -1018,6 +1275,7 @@ ace_tier = 0  # a strike aircraft
 from_ships = false
 tail_hook = false
 takeoff = 800
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_EF20_G]
 name = "E/F-20G Vortex"
@@ -1039,6 +1297,7 @@ ace_tier = 0  # a jammer
 from_ships = false
 tail_hook = false
 takeoff = 800
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [P_Trisurface1]
 name = "FS-3 Ternion"
@@ -1059,6 +1318,7 @@ span = 14.6
 length = 24.3
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_FQ20_AN]
 name = "FQ-20AN Vortex"
@@ -1147,6 +1407,7 @@ from_ships = false
 span = 14
 takeoff = 1100
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Multirole1]
 name = "KR-67 Ifrit"
@@ -1166,6 +1427,7 @@ span = 14.3
 length = 19.0
 takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [BS_KR37Rosomakha]
 name = "KR-37 Rosomakha"
@@ -1203,6 +1465,7 @@ ace_tier = 2
 from_ships = true
 tail_hook = true
 takeoff = 1200
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_KRB67_A]
 name = "KRB-67A Ifrit"
@@ -1221,6 +1484,7 @@ ace_tier = 0  # built to bomb
 from_ships = true
 tail_hook = true
 takeoff = 1200
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [JP_KR67_X2]
 name = "KR-67-X2 Ifrit"
@@ -1239,6 +1503,7 @@ ace_tier = 2
 from_ships = true
 tail_hook = true
 takeoff = 1200
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Aryx_F22E_StrikeRaptor]
 name = "F-22E Strike Raptor"
@@ -1257,6 +1522,7 @@ tail_hook = true
 span = 13.6
 takeoff = 350
 hangars = ["Medium", "Large", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [AC7_YF23_BlackWidowII]
 name = "YF-23 Black Widow II"
@@ -1278,6 +1544,7 @@ span = 13.3
 length = 20.5
 takeoff = 600
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [F35A_Vector2080]
 name = "F-35A Lightning II"
@@ -1291,14 +1558,14 @@ nation = "US"
 tier = "Elite"
 weapons_of = ["US", "NATO", "Europe", "Israel"]
 loadouts = ["Stealth: GBU-53/B SDB II/@Glide", "Air to air", "Strike", "SEAD"]
-drones = "Its Wingmen station brings two Q-4D or FQ-102, or one FQ-20A or FQ-106. They take off from the same airbase, follow your orders and land at a base."
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 price = { ours = 140, author = 65, earlier = 170 }
 rank = { ours = 4, author = 3, earlier = 5 }
 carries = [
     "AIM-9X", "AIM-132 ASRAAM", "AIM-120C-5", "AIM-120D", "GBU-12 Paveway II", "GBU-39 SDB", "GBU-53/B SDB II",
     "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-88G AARGM-ER", "AGM-154 JSOW", "AGM-158 JASSM",
 ]
-carries_added = ["AIM-160X SACM", "MBDA METEOR", "GBU-31V2/B", "GBU-32B", "GBU-38/B", "ASM-9A Mjolnir", "AAM-44 Bifrost"]
+carries_added = ["AIM-160X SACM", "MBDA METEOR", "GBU-31V2/B", "GBU-32B", "GBU-38/B", "ASM-9A Mjolnir", "AAM-44 Bifrost", "AIM-260A JATM", "JSM"]
 ace_tier = 2
 from_ships = false
 tail_hook = false
@@ -1312,6 +1579,43 @@ never_carries = [
     "StratoLance R9",
 ]
 why = "Price and rank were copied from the Revoker, but it has stealth, an anti-missile laser and wingman drones. Its radar reached 237 km, nearly five times the Vortex's. It is now 75 km, still ahead of the Vortex's 50 km."
+
+[J16_StrikeFlanker]
+name = "J-16 Strike Flanker"
+group = "Fighters"
+mod = "j16"
+ai = "common"
+ai_jobs = ["fighter", "attack"]
+callsign = "Trumpet"  # the other Flankers'
+nation = "China"
+tier = "Advanced"
+weapons_of = ["China"]
+loadouts = ["Multirole: PL-15E | KD-88", "Air to air: PL-15E", "Long range: PL-16E | PL-15E", "Strike", "SEAD: YJ-91 | LD-10 | CM-102"]
+price = { ours = 115, author = 114 }
+rank = { ours = 4, author = 3 }
+top_speed = 2300
+engine_limit = { sea = 1540, high = 2500 }
+carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "LS-6 250", "LS-6 500", "GB500", "KD-88", "YJ-91", "LD-10", "CM-102"]
+carries_added = ["LD-8A"]
+# Its mod lets every pylon take every mount in the game: 114 to choose from, with the YAL-1's laser, pontoons and canopies.
+gear = [
+    "30mm GSh-30-1 (150 rds)", "Tail Hook", "20mm Autocannon (250 rounds)", "1000L Drop Tank", "KG600 ECM Pod",
+    "Radar Jamming Pod", "Eyeball Mk.II",
+]
+never_carries = ["AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "Piledriver TBM", "Piledriver TBM (20kt)"]
+why = "The Chinese counterpart of the F-15EX and the Su-35S, so it has their rank, price and radar range. Its author's radar reached 120 km, further than the J-20A's. Its engines also fade out near 1450 km/h low down and 2300 high up; before, it flew 1870 just above the sea."
+ace_tier = 2
+in_guide = false  # not for publishing
+in_missions = false  # until a player has flown it
+from_ships = false  # its mod gives it a tail hook, but the real one only flies from land (the J-15 is the naval one)
+hook_misleads = true
+tail_hook = true
+span = 14.7
+length = 21.9
+takeoff = 620
+hangars = ["Revetment", "Medium"]
+takeoff_music = "KR-67 Ifrit"  # instead of a track of its own that nobody names
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [J20_NativeMinimum]
 name = "J-20A Weilong"
@@ -1337,6 +1641,7 @@ span = 13.3
 length = 21.7
 takeoff = 1200
 hangars = ["Revetment", "Medium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Eroge_J36_Yulong]
 name = "J-36 Yulong"
@@ -1352,13 +1657,14 @@ loadouts = ["Stealth: PL-15E", "Long range: PL-17E | PL-15E", "Air to air: PL-15
 price = { ours = 240, author = 126 }
 rank = { ours = 5, author = 4 }
 carries = ["PL-10", "PL-15E", "PL-16E", "PL-17E", "LS-6 250", "LS-6 500", "GB500", "LD-10", "CM-102", "KD-88", "YJ-12", "YJ-91"]
-carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost"]
+carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost", "LD-8A"]
 why = "Price and rank were copied from the Ifrit. Its 120 km radar is the longest of any fighter here."
 ace_tier = 2
 from_ships = false
 span = 23
 takeoff = 1200
 hangars = ["Medium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Aryx_Interceptor1]
 name = "FS-41 Eclipse"
@@ -1382,6 +1688,7 @@ span = 17.6
 length = 18.4
 takeoff = 500
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [ASFX_ShindenII]
 name = "ASF-X Shinden II"
@@ -1403,6 +1710,7 @@ lands_vertically = true
 takeoff = 100
 
 # ---- Strike aircraft and bombers
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [Su34_Fullback]
 name = "Su-34 Fullback"
@@ -1567,6 +1875,37 @@ carries = [
 borrowed_skins = true  # it carried the AB-4's Workshop tag
 why = "Its mod asked 900M for it and made it nearly invisible to radar. It carries as much as the B-1B but is slower and shows up from far away."
 
+[JP_FS42]
+name = "FS-42 Opala"
+group = "Fighters"
+mod = "fs42"
+ai = "rare"
+ai_jobs = ["fighter"]
+callsign = "Hornet"  # the Ifrits', whose engines, radar and cockpit it has
+nation = "Primeva"
+nation_guessed = true  # no text names a side. Its systems are the KR-67's, and Boscali has the FR-80
+tier = "Elite"
+weapons_of = ["Russia"]
+loadouts = ["Stealth: AAM-62 | AAM-42", "Air to air: AAM-36 Scimitar | SRKIM-12", "Long range: @Long", "Strike", "Anti-ship"]
+own_weapons.Short = "AAM-42"
+own_weapons.Medium = "AAM-42"
+own_weapons.Long = "AAM-62"
+top_speed = 2200
+engine_limit = { sea = 1540, high = 2500 }
+why = "Its engines fade out near 1450 km/h low down and 2200 high up. Before, they pushed it to about 2050 just above the sea."
+note = "A sixth-generation fighter without a tail, Primeva's answer to the Huntsman. Four inner bays keep it hard to see, and it pulls 12 g: if you black out, it flies itself until you wake up. Its own missiles reach 22 km (AAM-42), 170 km (AAM-62) and stop incoming missiles from any side (SRKIM-12)."
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+in_missions = false  # until it has flown in the game once
+ace_tier = 3
+takeoff_music = "KR-67 Ifrit"
+no_own_music = true
+from_ships = false
+tail_hook = false
+span = 15.6
+length = 19.4
+takeoff = 1200
+hangars = ["Revetment", "Medium", "Large"]
+
 [NukeOps_Huntsmen]
 name = "FR-80 Huntsman"
 group = "Fighters"
@@ -1593,6 +1932,7 @@ span = 19.2
 length = 18.9
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [baanish_centurion]
 name = "MRB-100 Centurion"
@@ -1727,6 +2067,7 @@ span = 14.1
 length = 19.54
 takeoff = 1200
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [E9_Blackout]
 name = "E-9 Blackout"
@@ -1884,7 +2225,10 @@ nation_guessed = true
 tier = "Ace"
 weapons_of = ["Any"]
 rule_earlier = { tier = "Elite", weapons_of = ["Any"] }
-loadouts = ["Supplies", "Vehicles", "Drones", "AWACS", "Air defence", "Cruise missiles: Rapid Dragon"]
+loadouts = [
+    "Supplies", "Vehicles", "Drones", "AWACS", "Refuelling: Transfer tank 32 t | Tanker Dual tail | Refueling pod",
+    "Cruise missiles: Rapid Dragon",
+]
 heavy = true
 price = { ours = 500, author = 305 }
 rank = { ours = 7, author = 4, earlier = 6 }
@@ -1897,6 +2241,26 @@ angel_flares = true
 span = 102
 takeoff = 1200
 hangars = ["Medium", "Large"]
+
+[AC91_Palisade]
+name = "AC-91 Palisade"
+group = "Superheavies"
+mod = "palisade"
+ai = "never"  # A flying ship: missions, the test range and scenarios place it. Nobody takes off in it.
+nation = "Boscali"  # its mod names no maker; it grew out of the C-75
+nation_guessed = true
+arsenal = "both"
+tier = "Elite"
+weapons_of = ["Any"]
+loadouts = ["AWACS", "Jamming"]
+price = { ours = 650, author = 475 }
+rank = { ours = 7, author = 0 }
+why = "It is the strongest thing in the air: a flying ship with 48 drones, heavy missiles and lasers. Nobody can buy it. Its price counts for whoever shoots it down."
+note = "The computer flies it in a wide circle, and it starts in the air. Shoot out five of its eight engines, or a wing, to bring it down."
+drones = "Carries 48 Q-4D. They guard it and come back aboard. At most 24 are out at once."
+from_ships = false
+angel_flares = true
+in_missions = false  # not installed yet, and its own plugin has to be there
 
 [HeavyLiftTandem1]
 name = "VL-85 Goliath"
@@ -2039,6 +2403,7 @@ tail_hook = true
 span = 14.6
 takeoff = 1200
 hangars = ["Medium", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [X02S_StrikeWyvern]
 name = "X-02S Strike Wyvern"
@@ -2065,6 +2430,7 @@ ace_tier = 3
 from_ships = false
 tail_hook = false
 takeoff = 1200
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [ADA01B_Adler]
 name = "ADA-01B Adler"
@@ -2094,6 +2460,7 @@ from_ships = false
 span = 32
 takeoff = 1200
 hangars = ["Medium", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [ADF01_FALKEN]
 name = "ADF-01 Falken"
@@ -2120,6 +2487,7 @@ own_weapons.Glide = "FAEB Fuel-Air Bomb/UAV-45 Malgebolg"
 why = "It cost little more than an F-22E, although it is a superplane. Rank 7 and the higher price make superplanes the last thing you earn."
 ace_tier = 3
 from_ships = false
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [XFA27_Scarface]
 name = "XFA-27 Scarface"
@@ -2145,6 +2513,7 @@ tail_hook = false
 span = 14
 takeoff = 950
 hangars = ["Medium", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [ADFX02_Morgan]
 name = "ADFX-02 Morgan"
@@ -2174,6 +2543,7 @@ tail_hook = false
 span = 15.8
 takeoff = 1200
 hangars = ["Medium", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [ADF11F_Raven]
 name = "ADF-11F Raven"
@@ -2217,6 +2587,7 @@ own_weapons.Antiship = "Starfire"
 own_weapons.Glide = "LSWM"
 why = "A superplane. Rank 7 and the higher price make superplanes the last thing you earn."
 ace_tier = 3
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [MY_FR88_Peregrine]
 name = "FR-88 Peregrine"
@@ -2246,6 +2617,7 @@ span = 22.1  # the wings fold on the ground, and hit things only as far out as t
 length = 18.9
 takeoff = 1200
 hangars = ["Revetment", "Shelter", "Medium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
 [BS_Nightjar]
 name = "XF-72 Nightjar"

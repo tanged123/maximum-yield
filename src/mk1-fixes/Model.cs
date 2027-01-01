@@ -45,8 +45,8 @@ internal static class Model
 
     internal const string Ours = "Mk1 ";
     private const string Skin = "Aircraft_PwMk1", Hull = "PWMk1_fuselage_center", Front = "PWMk1_fuselage_forward", Canopy = "PWMk1_canopyGlass", Covers = "VTOL_Skin";
-    private static readonly string[] Plain = { "relief", "gloss", "shade", "finish_colour", "finish_gloss", "rail_colour", "rail_gloss", "rail_shade", "rail_relief" };
-    private static readonly string[] Coloured = { "finish_colour", "rail_colour" };
+    private static readonly string[] Plain = { "relief", "gloss", "shade", "finish_colour", "finish_gloss", "rail_colour", "rail_gloss", "rail_shade", "rail_relief", "flame" };
+    private static readonly string[] Coloured = { "finish_colour", "rail_colour", "flame" };
     private const string RailMesh = "Gunpod_RAIL";
 
     private static Dictionary<string, PackedPicture> pictures;
@@ -69,7 +69,9 @@ internal static class Model
             using var file = new GZipStream(File.OpenRead(Path.Combine(folder, "shapes.bin")), CompressionMode.Decompress);
             using var unpacked = new MemoryStream();
             file.CopyTo(unpacked);
-            return Read(unpacked.ToArray());
+            List<Part> read = Read(unpacked.ToArray());
+            Flame.Data = Flame.Read(PackedFile.Take(Path.Combine(folder, "flame-sheets.bin")));
+            return read;
         });
         pictures = Plain.Concat(Liveries.Values).ToDictionary(name => name, name =>
             new PackedPicture(Path.Combine(folder, name + ".bin"), Ours + name, linear: Plain.Contains(name) && !Coloured.Contains(name)));
@@ -152,6 +154,8 @@ internal static class Model
         Component legs = aircraft.GetComponentInChildren(Looks.LegsType, true);
         var moving = legs.gameObject.AddComponent<Undercarriage>();
         moving.Legs = legs;
+        legs.gameObject.AddComponent<Jets>();
+        Flame.Light = Flame.Lit(pictures["flame"].Texture);
         var parents = new List<Transform>();
         Undercarriage.Pieces.Clear();
         foreach (Part part in all)
@@ -169,12 +173,13 @@ internal static class Model
             var piece = new Undercarriage.Piece { Mesh = mesh, Materials = materials, Place = part.Place, Turn = part.Turn };
             Undercarriage.Pieces.Add(piece);
             parents.Add(parent.transform);
-            if (piece.IsWheel) parent.GetComponent<MeshRenderer>().enabled = false; // the author's foot
+            if (piece.Kind == Undercarriage.Kind.Wheel) parent.GetComponent<MeshRenderer>().enabled = false; // the author's foot
         }
         moving.Parents = parents.ToArray();
         // The covers that closed over the author's skids.
         foreach (MeshRenderer renderer in legs.GetComponentsInChildren<MeshRenderer>(true))
             if (renderer.name.StartsWith(Covers)) renderer.enabled = false;
+        Looks.NoGlow(aircraft); // the new flame glows in the nozzles by itself
         MovePylons(aircraft);
         PaintRailgun(railgun, author);
     }

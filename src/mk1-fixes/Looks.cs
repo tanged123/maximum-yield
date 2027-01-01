@@ -106,6 +106,12 @@ internal static class Looks
         if (repeated) AccessTools.Field(effects, "afterburnerMaterial").SetValue(effect, null);
     }
 
+    /// <summary>Takes out the author's glow behind the engines. His contrails stay.</summary>
+    internal static void NoGlow(GameObject aircraft)
+    {
+        foreach (Component effect in aircraft.GetComponentsInChildren(effects, true)) AccessTools.Field(effects, "afterburnerMaterial").SetValue(effect, null);
+    }
+
     private static void Smoke(Material glass)
     {
         glass.SetColor("_BaseColor", Tint);

@@ -22,7 +22,7 @@ using UnityEngine;
 internal static class Scenes
 {
     private const BindingFlags Any = BindingFlags.Static | BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
-    private static readonly string[] Mods = { "B52Systems", "Eroge.J36.Runtime", "ErogeWeaponPack0.3.6.1", "Phantasm.KR44", "PoeingPack", "Undertow.Core", "B1B.Lancer", "ADA01B.Adler", "XFA27.Scarface", "VortexConventional" };
+    private static readonly string[] Mods = { "B52Systems", "Eroge.J36.Runtime", "ErogeWeaponPack0.3.14", "Phantasm.KR44", "PoeingPack", "Undertow.Core", "B1B.Lancer", "ADA01B.Adler", "XFA27.Scarface", "VortexConventional" };
     private static string looks;
     private static readonly Dictionary<string, Assembly> mods = new Dictionary<string, Assembly>();
 

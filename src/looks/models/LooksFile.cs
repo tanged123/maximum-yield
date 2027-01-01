@@ -37,10 +37,13 @@ internal sealed class LooksFile
         }
     }
 
-    /// <summary>Three pictures by their numbers.</summary>
+    /// <summary>The pictures by their numbers.</summary>
     internal struct Paint
     {
         internal int Colour, Mask, Relief;
+
+        /// <summary>The colour again, but white where the paint takes the aircraft's colour. Below 0 there is none.</summary>
+        internal int Tinted;
     }
 
     internal string Name;
@@ -50,7 +53,7 @@ internal sealed class LooksFile
 
     internal static LooksFile Read(Reader file)
     {
-        file.Kind("LOOK1");
+        bool tinted = file.Kind("LOOK1", "LOOK2") == 1;     // the second kind has a fourth picture for each sheet
         var looks = new LooksFile { Name = file.Text(), Pictures = new Sheet[file.Byte()] };
         for (int i = 0; i < looks.Pictures.Length; i++)
         {
@@ -59,7 +62,7 @@ internal sealed class LooksFile
             looks.Pictures[i] = new Sheet(opaque ? TextureFormat.DXT1 : TextureFormat.DXT5, linear, width, height, file.Stretch(file.Int()));
         }
         looks.Sheets = new Paint[file.Byte()];
-        for (int i = 0; i < looks.Sheets.Length; i++) looks.Sheets[i] = new Paint { Colour = file.Byte(), Mask = file.Byte(), Relief = file.Byte() };
+        for (int i = 0; i < looks.Sheets.Length; i++) looks.Sheets[i] = new Paint { Colour = file.Byte(), Mask = file.Byte(), Relief = file.Byte(), Tinted = tinted ? file.Byte() : -1 };
         looks.Models = new Model[file.Short()];
         for (int i = 0; i < looks.Models.Length; i++) looks.Models[i] = ReadModel(file);
         file.End();

@@ -5,7 +5,7 @@
   "Path": "bs.hvitsund"
  },
  "missionSettings": {
-  "description": "Hvitsund, on the coast of the Antarctic. Up on the ice at Storvidda, Primeva is unpacking anti-ship missiles. In thirty-five minutes they're ready, and the carrier Resolute is in their range.\u000b\u000bThree missile sites watch the plateau. They can't see down into the fjord. So take off from Resolute, enter the fjord and stay below 300 metres. It's forty-five kilometres long, with a sharp bend in the middle and patrol boats on the water.\u000b\u000bAt its head, climb. Storvidda lies eight kilometres to the west, 1,500 metres up. Destroy five of the six targets around the runway: three missile stores, two fuel tanks and the radar.\u000b\u000bThen get home over the open sea. Fighters will come after you, and Saber flight will meet you. Small, nimble jets have the easiest time between the walls. You can fly again after being shot down.",
+  "description": "A grey morning at Hvitsund, on the coast of the Antarctic. Up on the ice at Storvidda, Primeva is unpacking anti-ship missiles. In thirty-five minutes they're ready, and the carrier Resolute is in their range.\u000b\u000bThree missile sites watch the plateau. They can't see down into the fjord. So take off from Resolute, enter the fjord and stay below 300 metres. It's forty-five kilometres long, with a sharp bend in the middle and patrol boats on the water.\u000b\u000bAt its head, climb. Storvidda lies eight kilometres to the west, 1,500 metres up. Destroy five of the six targets around the runway: three missile stores, two fuel tanks and the radar.\u000b\u000bThen get home over the open sea. Fighters will come after you, and Saber flight will meet you. Small, nimble jets have the easiest time between the walls. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -45,8 +45,8 @@
  "environment": {
   "timeOfDay": 9.5,
   "timeFactor": 0.0,
-  "weatherIntensity": 0.25,
-  "cloudAltitude": 2600.0,
+  "weatherIntensity": 0.6,
+  "cloudAltitude": 2200.0,
   "windSpeed": 4.0,
   "windTurbulence": 0.0,
   "windHeading": 200.0,
@@ -1246,6 +1246,10 @@
     {
      "UnitType": "Aryx_Interceptor1",
      "Count": 4
+    },
+    {
+     "UnitType": "F35C_LightningII",
+     "Count": 4
     }
    ],
    "startingBalance": 1000.0,
@@ -1347,11 +1351,19 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
      "BS_RH68Sparrowhawk",
      "SAH10A_Adder",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "JAS39E_Gripen",
+     "Mirage4000",
+     "Su47_Berkut",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -1365,7 +1377,11 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod"
+     "LVT_Belgorod",
+     "solar_su30",
+     "J16_StrikeFlanker",
+     "JP_FS42",
+     "AC91_Palisade"
     ],
     "weapons": []
    },

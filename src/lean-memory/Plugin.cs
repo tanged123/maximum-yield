@@ -11,7 +11,7 @@ using UnityEngine.Rendering;
 namespace LeanMemory
 {
     /// <summary>Makes a large mod list take less memory without removing anything from it.</summary>
-    [BepInPlugin("tanged123.leanmemory", "Lean Memory", "1.13.0")]
+    [BepInPlugin("tanged123.leanmemory", "Lean Memory", "1.14.1")]
     [BepInDependency("ddsd.leviathan", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.user.f4phantom", BepInDependency.DependencyFlags.SoftDependency)]
@@ -21,6 +21,7 @@ namespace LeanMemory
     [BepInDependency("local.nuclearoption.chicanehd", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("local.nuclearoption.brawlerhd", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("local.nuclearoption.vagranthd", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("dev.baanish.industries", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed partial class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -35,6 +36,7 @@ namespace LeanMemory
             bool phantom = Setting("Lighter F-4E", "Load the F-4E's models from a cache, keep its pictures only once and skip its voice clips while its own voice is off.");
             bool finished = Setting("Keep Su-34 Pictures", "Keep the Su-34's pictures as the mod finishes them, instead of making them anew on every start and whenever one flies in a new paint scheme.");
             bool relief = Setting("Smaller HD Relief Maps", "Load the relief maps of the four HD aircraft at 4096 x 4096 instead of 8192 x 8192. Their paint keeps its size.");
+            bool ships = Setting("Smaller Ship Relief", "Load the relief and gloss of Baanish Industries' two ships at half their size. Their paint keeps its size.");
             bool stream = Setting("Stream Pack Textures", "Load the textures of Blueprinter packs only as sharp as the cameras can show them. New packs are included by themselves. Their songs stay compressed in memory.");
             int room = Config.Bind("Lean Memory", "Streaming Room MB", 2048, "The most memory that streamed textures may fill. Less is used when what is in view needs less.").Value;
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return; // a server has no pictures
@@ -55,6 +57,7 @@ namespace LeanMemory
             if (phantom) Try("the F-4E", () => Phantom.Install(harmony, cache, compress && canCompress));
             if (finished) Try("the Su-34", () => FinishedPictures.Install(harmony, cache));
             if (relief) Try("the HD relief maps", () => ReliefMaps.Install(harmony));
+            if (ships) Try("the Baanish ships", () => ShipPaint.Install(harmony));
 
             releaseCopies = compress && canCompress;
             InstallMore(harmony);

@@ -28,7 +28,7 @@ LOADOUTS = {
 START_RANK, RANK_SPEED, MONEY = 1, 1.5, 25  # money in millions, for weapons
 # Free at the starting rank
 FREE = """AttackHelo1 UtilityHelo1 AH16N_LittleOwl OH58D_Kiowa Aryx_LightHelicopter1 SAH10A_Adder VTOLTrainer1 COIN
-Aryx_PropAttacker1""".split()
+Aryx_PropAttacker1 CI-41""".split()
 FREE += [key for key in ("AH31_Kukri", "A10E_Thunderbolt") if key in parts.MODDED_AIRCRAFT]  # once they are installed
 LATER = "SAH24_WildVepr BS_RH68Sparrowhawk QuadVTOL1 CAS1".split()  # free from rank 2, the VL-49 from rank 3
 AIRCRAFT = dict.fromkeys(FREE + LATER, 4)  # how many of each, for everyone together

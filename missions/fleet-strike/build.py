@@ -64,7 +64,7 @@ START_RANK, RANK_SPEED, MONEY = 4, 1.5, 80  # money in millions, for weapons
 # Free at the starting rank
 FREE = """
 SuperBuccaneerS1A_Local RafaleM_AC8 F15EX_MTD Multirole1 P5_Mako A55BEvictor_Local PB22Trident EW1
-F35A_Vector2080 B1B_Lancer
+F35A_Vector2080 B1B_Lancer JAS39E_Gripen
 """.split()
 LATER = "FastBomber1 JP_B75".split()  # free from rank 5, the B-75 from rank 6
 SUPERPLANES = "ADFX02_Morgan".split()  # free from rank 7

@@ -106,7 +106,7 @@ START_RANK, RANK_SPEED, MONEY = 3, 1.5, 60  # money in millions, for weapons
 # Free at the starting rank
 FREE = """
 Fighter1 SmallFighter1 CAS1 AttackHelo1 UtilityHelo1 QuadVTOL1 SuperBuccaneerS1A_Local Aryx_F16M_KingViper F16XL
-RafaleM_AC8 P5_Mako BS_RH68Sparrowhawk
+RafaleM_AC8 P5_Mako BS_RH68Sparrowhawk JAS39E_Gripen
 """.split()
 # Free from rank 4 or 5
 LATER = """
@@ -125,7 +125,7 @@ Both sides launch aircraft all the time: a few light ones at first, more and hea
 factories at Harmony Sands and fewer of theirs come back.
 
 If our carrier Resolute sinks, the war is lost. Land-based jets such as the F-16M can't use it, so find those at \
-our airfields. You start with twelve types of aircraft and earn better \
+our airfields. You start with thirteen types of aircraft and earn better \
 ones, up to four superplanes. You can fly again after being shot down."""
 
 

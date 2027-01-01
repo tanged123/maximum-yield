@@ -82,7 +82,7 @@ START_RANK, RANK_SPEED, MONEY = 5, 1.5, 80  # money in millions, for weapons
 # Free at the starting rank. All of them fly from a carrier; there is no other base.
 FREE = """
 SuperBuccaneerS1A_Local Aryx_LightFighter1 RafaleM_AC8 Su33_FlankerD JP_FS20_CTOL SmallFighter1 Multirole1 ASFX_ShindenII
-EW1 EA36_AC8 Aryx_F22E_StrikeRaptor Aryx_Interceptor1
+EW1 EA36_AC8 Aryx_F22E_StrikeRaptor Aryx_Interceptor1 F35C_LightningII
 """.split()
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together
 

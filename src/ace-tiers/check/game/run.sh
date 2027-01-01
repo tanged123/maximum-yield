@@ -15,6 +15,8 @@ FAKE_COMPONENTS=1 mono stub.exe "$game/NuclearOption_Data/Managed" lib
 dotnet build "$here/../.." -c Release "-p:GameDir=$game/" -o "$work/plugin" -v q -nologo -clp:ErrorsOnly
 rm -rf "$here/../../bin" "$here/../../obj"
 cp plugin/AceTiers.dll "$aces" lib/
+# For the squadron of motherships. Left out of the check where they aren't installed.
+for mod in MercatorStealthPods DroneOrders; do find "$game/BepInEx/plugins" -name "$mod.dll" -exec cp {} lib/ \; ; done
 rm -rf squadrons; cp -r "$squadrons" squadrons
 mcs -nologo -langversion:latest -r:lib/BepInEx.dll,lib/0Harmony.dll,lib/Assembly-CSharp.dll,lib/Mirage.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/Newtonsoft.Json.dll,lib/AceTiers.dll \
   -r:/usr/lib/mono/4.5/Facades/netstandard.dll "$here/Check.cs" -out:lib/check.exe

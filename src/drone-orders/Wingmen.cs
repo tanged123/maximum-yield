@@ -33,6 +33,12 @@ internal static class Wingmen
         ["J16_StrikeFlanker"] = false, ["Su47_Berkut"] = false
     };
 
+    /// <summary>
+    /// Fighters that get no station, so only aces bring drones with them. The J-20A's own plugins want exactly its six stations
+    /// and refuse to start with one more.
+    /// </summary>
+    internal static readonly HashSet<string> WithoutStation = new HashSet<string> { "J20_NativeMinimum" };
+
     internal const string Station = "Wingmen";
     private const string Prefix = "droneorders_wingmen_";
 
@@ -147,6 +153,9 @@ internal static class Wingmen
         // The CFA-44 takes a loadout with one station less for one from its first versions, and mixes it up.
         if (AccessTools.TypeByName("Cfa44.CfaOuterStores") is Type stores && AccessTools.DeclaredMethod(stores, "Upgrade") is System.Reflection.MethodInfo upgrade)
             harmony.Patch(upgrade, prefix: Ours(nameof(BeforeUpgrade)));
+        // The Eroge Weapon Pack only gives the Su-35S its weapons while it has exactly its own stations.
+        if (AccessTools.TypeByName("ErogeWeaponPack.Wt42.WtCatalog") is Type catalog && AccessTools.DeclaredMethod(catalog, "AddSu35") is System.Reflection.MethodInfo flanker)
+            harmony.Patch(flanker, prefix: Ours(nameof(HideFromCatalog)), finalizer: new HarmonyMethod(typeof(Wingmen), nameof(ShowAgain)));
     }
 
     private static void AfterVariantRule(AircraftDefinition __0, ref bool __result)
@@ -166,6 +175,7 @@ internal static class Wingmen
     }
 
     private static void HideFrom(Aircraft __0, out WeaponManager __state) => __state = Hide(__0 != null ? __0.weaponManager : null);
+    private static void HideFromCatalog(Aircraft __1, out WeaponManager __state) => __state = Hide(__1 != null ? __1.weaponManager : null);
     private static void HideFromStores(WeaponManager __0, out WeaponManager __state) => __state = Hide(__0);
 
     /// <summary>Takes the station off for the length of one call. Nothing hangs there, so a picture of the pylons has no place for it.</summary>
@@ -207,7 +217,7 @@ internal static class Wingmen
 
     private static void AddStations()
     {
-        foreach (AircraftDefinition leader in list.aircraft.Where(aircraft => aircraft != null && Leaders.ContainsKey(aircraft.jsonKey ?? "")).ToArray())
+        foreach (AircraftDefinition leader in list.aircraft.Where(aircraft => aircraft != null && Leaders.ContainsKey(aircraft.jsonKey ?? "") && !WithoutStation.Contains(aircraft.jsonKey)).ToArray())
         {
             try
             {

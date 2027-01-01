@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 
@@ -19,6 +20,28 @@ public static class Carried
     {
         leftOut.RemoveWhere(one => one == null || one.disabled);
         if (carrier != null) leftOut.Add(carrier);
+    }
+
+    /// <summary>
+    /// Set by another plugin: what a drone of a computer-flown carrier should attack (carrier, drone), or null for the usual choice. It is
+    /// asked every two seconds for each drone that hunts. Guards stay, and a commander's order goes first.
+    /// </summary>
+    public static Func<Aircraft, Aircraft, Unit> Prey;
+
+    internal static Unit PreyFor(Aircraft carrier, Aircraft drone)
+    {
+        if (Prey == null) return null;
+        try
+        {
+            Unit wanted = Prey(carrier, drone);
+            return wanted != null && !wanted.disabled ? wanted : null;
+        }
+        catch (Exception e)
+        {
+            Prey = null;
+            Plugin.Log.LogError($"Another plugin's targets for drones don't work, so they choose for themselves: {e}");
+            return null;
+        }
     }
 
     internal static bool IsLeftOut(Aircraft carrier) => carrier != null && leftOut.Contains(carrier);

@@ -81,7 +81,7 @@ targets or stay aboard, while the carrier stays 15 to 26 km short of the area. T
 keep them close or recall them.
 
 For other plugins: `DroneOrders.Carried.LeaveOut(carrier)` keeps all drones of one carrier out of its side's aircraft limit. Whoever calls
-it has to limit them.
+it has to limit them. `DroneOrders.Carried.Prey` can be set to choose what the hunting drones of a computer-flown carrier attack.
 
 ## In the log
 

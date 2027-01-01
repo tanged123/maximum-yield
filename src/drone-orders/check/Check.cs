@@ -150,6 +150,7 @@ internal static class Check
         Installs("the aircraft limit", () => SideLimit.Install(harmony));
         Installs("the drones of a carrier", Carried.Find);
         That(!Carried.Is(null), "no aircraft is no drone");
+        That(Carried.PreyFor(null, null) == null, "without another plugin the drones choose for themselves");
         Prefixed("StatusPanel", "Show");
         Prefixed("Deck", "Report");
         List<Patch> before = Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(FactionHQ), "DeployAIAircraft")).Prefixes.ToList();

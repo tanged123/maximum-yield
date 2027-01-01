@@ -398,3 +398,11 @@ bad = ["is given up before its launch"]
 name = "MiG-29 Instruments|MiG-29SMT Instruments"
 bad = ["holes: no readable skin mesh on (stabilator|aileron|flap)"]  # Plane Breakup 1.0.4 cures these
 noise = [{ line = "holes: no readable skin mesh on (gear|canopyFrame)", why = "A hit on a wheel or the canopy's frame, which have no skin to paint a hole on. Only looks." }]
+
+[[plugin]]
+name = "Drone Orders"
+good = [
+    { line = "On: larger carriers that take drones back" },
+    { line = "On: drones that take off with a stealth fighter" },
+    { line = "On: orders for the Raven's drones" },
+]

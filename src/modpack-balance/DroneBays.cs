@@ -21,6 +21,12 @@ namespace ModpackBalance
             "Aryx_UCAV1_internal_Fighter", "Aryx_UCAV1_internal_Strike", "Aryx_UCAV1_internal_EWAR", "baanish_ucav1_karambit6"
         };
 
+        /// <summary>
+        /// Baanish Armory's two new ones. They are aircraft types of their own, which fly by their own rules: no carrier can
+        /// take them back and they follow no orders.
+        /// </summary>
+        internal static readonly string[] Independent = { "baanish_q4l_beacon", "baanish_q4d_volley" };
+
         /// <summary>One Hydra on a wing pylon.</summary>
         internal static readonly string[] Hydras = { "P_MiniDrone1_single_A2A", "P_MiniDrone1_single_A2G" };
 
@@ -134,7 +140,7 @@ namespace ModpackBalance
         {
             // The bomber mods' own copies have the other mods' keys inside theirs.
             string key = mount.jsonKey ?? "";
-            return (Hydras.Contains(key) || Hammerheads.Any(other => key.Contains(other))) && options.Any(other => ComesBack(other.jsonKey));
+            return (Hydras.Contains(key) || Hammerheads.Concat(Independent).Any(other => key.Contains(other))) && options.Any(other => ComesBack(other.jsonKey));
         }
 
         /// <summary>Runs before MountedUnit.AttachToHardpoint, which notes the position that a reload returns to.</summary>

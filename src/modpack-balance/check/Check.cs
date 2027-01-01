@@ -1679,6 +1679,8 @@ static class Check
         Same("Drones added twice, with classes", DroneBays.AddOptions(book), 0);
         WeaponMount[] offered = praetor.weaponOptions.Append(Option("Q-4D (Fighter)", 18f, "baanish_centurion_Aryx_UCAV1_internal_Fighter_forward")).ToArray();
         Same("Praetor, left out", string.Join(" ", offered.Where(mount => DroneBays.IsLeftOut(offered, mount)).Select(mount => mount.jsonKey)), hydras.Trim() + " baanish_centurion_Aryx_UCAV1_internal_Fighter_forward");
+        offered = praetor.weaponOptions.Concat(new[] { Option("Q-4D (Beacon)", 18f, "baanish_q4l_beacon_internal"), Option("Q-4D (Volley)", 18f, "baanish_q4d_volley_internal") }).ToArray();
+        Same("Armory's own aircraft, left out", offered.Count(mount => mount.jsonKey.StartsWith("baanish_q4") && DroneBays.IsLeftOut(offered, mount)), 2);
         Same("Bastion drones fit side by side", BastionDrones.Side >= BastionDrones.HalfWidth && BastionDrones.Side + BastionDrones.HalfWidth <= 3.04f, true);
         Same("Bastion drones fit in height", BastionDrones.Height + BastionDrones.Bottom >= BastionRacks.Floor && BastionDrones.Height + BastionDrones.Top <= BastionRacks.Ceiling, true);
         Same("Bastion drones fit in length", BastionDrones.HalfLength <= BastionRacks.HalfLengthEnds, true);

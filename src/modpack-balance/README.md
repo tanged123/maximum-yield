@@ -166,7 +166,8 @@ it where the Q-4D hangs and drops it the same way. The C-31F has its own feed fo
 to accept them. Fighters get no drones. `More Drones On Carriers` turns this off.
 
 With [C-75 Mothership](https://github.com/0reo1/Project-C-75-Mothership) installed, the C-75 takes its drones back aboard, but only
-the Q-4D with the game's two loads and that mod's eleven. The other mods' Q-4D types and the Hydra are then left out on the C-75.
+the Q-4D with the game's two loads and that mod's eleven. The other mods' Q-4D types and the Hydra are then left out on the C-75. So are Baanish
+Armory's Beacon and Volley, which are aircraft types of their own and take no orders.
 Its ready-made "Drones" loadout may cost half the aircraft's price instead of a quarter, because the drones are used again. The
 radar stays behind.
 

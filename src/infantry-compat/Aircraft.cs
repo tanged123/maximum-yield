@@ -26,6 +26,10 @@ internal static class Aircraft
                  })
             harmony.Patch(Patching.Method(Patching.Type(infantry, type), method), skip);
 
+        // Seats in the Goliath, the Super Ibis and the Behemoth. Older versions have none.
+        if (infantry.GetType("NOInfantry.Squads.HelicopterTransport") is { } helicopters)
+            harmony.Patch(Patching.Method(helicopters, "Tick"), skip);
+
         // This one also makes the glider itself, which other parts of the mod count on.
         harmony.Patch(Patching.Method(Patching.Type(infantry, "SupplyGlideStore"), "Install"),
             postfix: Patching.Own(typeof(Aircraft), nameof(TakeOff)));

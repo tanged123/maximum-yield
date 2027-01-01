@@ -83,6 +83,12 @@ internal static class Check
             "squads stay where they were sent");
         Expect(AccessTools.Field(settings, "AllowAIReconDrones") == null || Setting(settings, "AllowAIReconDrones") == "False",
             "the computer's pilots carry none of its drones");
+        Type helicopters = infantry.GetType("NOInfantry.Squads.HelicopterTransport");
+        Expect(helicopters == null || Harmony.GetPatchInfo(AccessTools.Method(helicopters, "Tick"))?.Owners.Contains("compat.infantry") == true,
+            "helicopters get no seats of its own" + (helicopters == null ? " (this version has none)" : ""));
+        Expect(Setting(settings, "CSAREnabled") == "False", "pilots are rescued the game's way");
+        Expect(new[] { "DiagnosticRecorder", "NavigationDiagnostics" }.All(name => AccessTools.Field(settings, name) == null || Setting(settings, name) == "False"),
+            "it writes no timings to the log");
         Expect(Setting(settings, "RecommendedBalance") == "True" && Setting(settings, "RifleMagazines") == "8", "it uses its present balance");
         return failures;
     }

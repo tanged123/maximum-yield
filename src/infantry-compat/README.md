@@ -11,7 +11,7 @@ rate, memory and loading time ([issue 244](https://github.com/tanged123/maximum-
 | `Roster.cs` | Offers eight kinds of squad and nothing else of the mod: riflemen, assault, anti-tank, anti-air, machine gun, mortar, recon and paratroopers. A squad takes up a cargo bay by its number of soldiers. |
 | `Cargo.cs` | Squads ride in the game's own cargo bays, chosen in the ordinary cargo panel. They walk off the ramp of a landed aircraft, and get a parachute each from one in flight. |
 | `Orders.cs` | Lets the computer give orders to squads of every kind, and puts a squad bought at a depot outside its door. |
-| `Aircraft.cs` | Leaves out the mod's own seats and racks in aircraft, with their boats, drones and supply gliders. |
+| `Aircraft.cs` | Leaves out the mod's own seats and racks in aircraft, with their boats, drones and supply gliders, and the seats that newer versions add to the Goliath, the Super Ibis and the Behemoth. |
 | `AirfieldCrews.cs` | Leaves out the service crews that newer versions put at airfields and beside parked aircraft. |
 | `Plugin.cs` | Also leaves out the crews that the mod puts on flight decks. |
 
@@ -27,7 +27,8 @@ This one has to start before the two mods above.
 ## Settings
 
 `leo.no.infantry.cfg` goes into `BepInEx/config` **before the mod's first start**. It takes the mod's keys away and turns off its
-guards at airbases and its squads and drones with the computer's pilots. `RecommendedCombatBalance` has to stay in it, or the mod takes the file for
+guards at airbases and its squads and drones with the computer's pilots. Its own pilot rescue is off too: it needs special forces,
+which the pack doesn't offer, and it blocks the game's own rescue, so that ejected pilots pile up. So are its timings in the log. `RecommendedCombatBalance` has to stay in it, or the mod takes the file for
 one of an old version and uses that version's ammunition and prices.
 
 From the mod's own files, leave out `Missions` (it would copy them into the player's folder) and `MissionModChecker` (it downloads mods).

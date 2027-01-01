@@ -2,7 +2,7 @@
 
 Every mod belongs to its author. None of them is hosted here: the links go to the authors' own pages.
 
-This is version 1.1.0, the newest finished version. Mods updated or added since then are listed under it.
+This is version 1.1.0, the newest finished version. Mods updated since then are listed under it.
 
 ## In version 1.1.0
 
@@ -148,17 +148,19 @@ These versions have been tested, but aren't in a finished version yet.
 
 | Mod | In 1.1.0 | Now |
 | --- | --- | --- |
-| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 290 | fork, main at PR 291 |
+| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 290 | fork, main at PR 292 and 256 |
 | [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.31.0 | 1.32.0 |
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | 1.3.4 |
-| Theater Command | 0.36.36 | 0.36.40 |
-| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.7.28 | 2.7.32 |
-| [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.3.0 | 1.3.2 |
 | [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | 1.84.1 |
-| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | 1.12.3 |
-| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.8 | 1.10.13 |
-| [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.5.0 | 1.6.0 |
+| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.4.6 | 1.5.2 |
 | [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | 1.2.0 |
+| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.7.28 | 2.7.32 |
+| Theater Command | 0.36.36 | 0.36.38 |
+| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.8 | 1.10.13 |
+| [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.4.9 | 1.4.15 |
+| [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.3.0 | 1.3.2 |
+| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | 1.12.3 |
+| [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.5.0 | 1.6.0 |
 | [Macmillan Compat](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-compat) | 1.5.0 | 1.6.0 |
 | [Baanish Armory](https://github.com/baanish/baanish-armory) | 0.8.2 | 0.9.2 |
 | [Macmillan-Albastru-Electrice (Ace Combat aircraft)](https://github.com/yamato2199/Macmillan-Albastru-Electrice) | 2.0.86 | 2.0.93 |
@@ -169,20 +171,18 @@ These versions have been tested, but aren't in a finished version yet.
 | [Vanilla Markers](https://github.com/tanged123/maximum-yield/tree/main/src/vanilla-markers) | 1.7.2 | 1.7.3 |
 | [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.4.0 | 1.4.1 |
 | [Baanish Industries](https://github.com/baanish/baanish-industries) | 0.1.0 | 0.2.0 |
-| [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.4.9 | 1.4.15 |
-| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.4.6 | 1.5.2 |
 
 ## Added since 1.1.0
 
 | Mod | Version | What it does | Licence |
 | --- | --- | --- | --- |
+| [C-75 Mothership](https://github.com/0reo1/Project-C-75-Mothership) | 1.2.0 | The C-75 launches drones, gives them orders and takes them back aboard in flight. | MIT |
+| [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.0 | One set of orders for the drones of every carrier, the F-35A's wingmen and the Raven, also in the RTS mode, with a short drone list. | Ours |
 | [JAS 39E Gripen by the Macmillan author](https://github.com/yamato2199) | 1.0.5 | Aircraft. | Not known |
 | [F-35C by the Macmillan author](https://github.com/yamato2199) | 2.0.12 | Aircraft. | Not known |
 | [Mirage 4000 by the Macmillan author](https://github.com/yamato2199) | 1.1.8 | Aircraft. | Not known |
 | [Su-47 by the Macmillan author](https://github.com/yamato2199) | 1.1.5 | Aircraft. | Not known |
 | J-16 Strike Flanker | 1.5.0 | Chinese counterpart of the F-15EX and Su-35S. | None published, and some texture names point to another game: must come out before sharing |
 | [Su-30VXN Gandiva](https://github.com/KyleisRed/Su-30VXN-Gandiva) | 1.0.2 | Primeva's strike fighter, a little above the Su-35S. | None published, and its author took it down: must come out before sharing |
-| [C-75 Mothership](https://github.com/0reo1/Project-C-75-Mothership) | 1.2.0 | The C-75 launches drones, gives them orders and takes them back aboard in flight. | MIT |
-| [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.0 | One set of orders for the drones of every carrier, the F-35A's wingmen and the Raven, also in the RTS mode, with a short drone list. | Ours |
 | [HF-30 Varun](https://github.com/baanish/NO-HF-30-Varun) | 0.1.2 | Primeva's light strike aircraft. | MIT |
 | CI-39 Baklan family by Napalmigel | 0.2.1 | Four light jets: CI-39, CI-41, CI-42 and the stealthy CI-43. Needs Blueprinter. | Own terms: may be included unchanged with credit and a link, ask before publishing a changed version |

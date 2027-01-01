@@ -11,6 +11,10 @@ namespace RadioDirector
         {
             ["COIN"] = "Junebug",
             ["trainer"] = "Colt",
+            ["CI-39"] = "Cormorant",
+            ["CI-41"] = "Cormorant",
+            ["CI-42"] = "Cormorant",
+            ["CI-43"] = "Cormorant",
             ["VTOLTrainer1"] = "Bandit",
             ["Aryx_PropAttacker1"] = "Mustang",
             ["UCAV1"] = "Gopher",

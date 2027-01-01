@@ -41,6 +41,96 @@ length = 13.2
 takeoff = 300
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
+[CI-39]
+name = "CI-39 Baklan"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "common"
+ai_jobs = ["light"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Fodder"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Close support: @Rocket | @Antitank", "Bombing", "Air to air: @Short"]
+rank = { ours = 1, author = 0 }
+why = "A jet with radar missiles and a radar pod. The other aircraft of rank 0 are slow helicopters and propeller planes, and the game's own jet trainer is rank 1."
+in_missions = false
+from_ships = false
+tail_hook = false
+span = 9.5
+length = 12.1
+takeoff = 620
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[CI-41]
+name = "CI-41 Pelikan"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "common"
+ai_jobs = ["attack"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Workhorse"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Close support", "Strike", "Bombing", "Air to air: @Short"]
+in_missions = false
+from_ships = false
+tail_hook = false
+span = 8.9
+length = 12.3
+takeoff = 600
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[CI-42]
+name = "CI-42 Rybak"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "common"
+ai_jobs = ["light"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Workhorse"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Multirole", "Air to air", "Strike"]
+in_missions = false
+from_ships = false
+tail_hook = false
+span = 8.9
+length = 12.9
+takeoff = 560
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
+[CI-43]
+name = "CI-43 Potapka"
+group = "Attack and trainers"
+mod = "ci39"
+ai = "rare"
+ai_jobs = ["light"]
+callsign = "Cormorant"
+nation = "Europe"  # its mod gives every one a Czech name, and the shape is the L-39's
+nation_guessed = true
+arsenal = "both"  # its skins are for both sides
+tier = "Workhorse"
+weapons_of = ["Russia"]  # an old eastern trainer, with two 23 mm guns
+loadouts = ["Stealth: @Short", "Strike", "Air to air: @Short"]
+rank = { ours = 2, author = 1 }
+price = { ours = 32, author = 25 }
+why = "It cost as much as its sister without stealth. Now it sits beside the JF-17, which is faster but easy to see."
+note = "Hard to see on radar with its loads in the bay. The four wing pylons make it easier to see."
+in_missions = false
+from_ships = false
+tail_hook = false
+span = 9.0
+length = 12.3
+takeoff = 600
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
 [VTOLTrainer1]
 name = "VT-7 Vagrant"
 group = "Attack and trainers"

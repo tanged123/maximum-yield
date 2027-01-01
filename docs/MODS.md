@@ -141,3 +141,4 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | Computer-flown aircraft take turns on runways and taxiways, so airfields no longer jam. | Ours |
 | [Plane Breakup](https://github.com/tanged123/maximum-yield/tree/main/src/plane-breakup) | 1.0.4 | The Su-35S comes apart when shot down, and eleven other aircraft throw debris. | Ours, but the Su-35S's pieces are cut from that mod's model |
 | Theater Command | 0.36.36 | Real-time strategy mode with its own missions. Our fork of Ground Control (RTS) by simonsimme. | Ground Control's own: free for non-commercial use |
+| CI-39 Baklan family by Napalmigel | 0.2.1 | Four light jets: CI-39, CI-41, CI-42 and the stealthy CI-43. Not installed yet. Needs Blueprinter. | Own terms: may be included unchanged with credit and a link, ask before publishing a changed version |

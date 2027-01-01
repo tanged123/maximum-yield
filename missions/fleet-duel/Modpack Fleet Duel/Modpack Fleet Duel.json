@@ -5,7 +5,7 @@
   "Path": "Terrain_naval"
  },
  "missionSettings": {
-  "description": "Two carrier groups have found each other in the south of the Ignus Archipelago. Seven ships a side, and only one group goes home.\u000b\u000bFly from the supercarrier Resolute, or from Ashwood Air Base behind it. Land-based jets such as the F-15EX and the F-35A are at Ashwood only. Your fleet fights beside you: Missouri leads the van, with Ticonderoga around the carrier.\u000b\u000bSink the Type 004 carrier Taihang and three of its six escorts. The battleship Yamato takes a lot of killing, so it can wait. If Resolute goes down, the battle is lost.\u000b\u000bBring anti-ship missiles, and keep something for the aircraft that come for Resolute. Sinking ships brings rank and money: the F-22E at rank 5, and one X-02S and one FR-88 Peregrine at rank 7. You can fly again after being shot down.",
+  "description": "Evening sun over the sea. Two carrier groups have found each other in the south of the Ignus Archipelago. Seven ships a side, and only one group goes home.\u000b\u000bFly from the supercarrier Resolute, or from Ashwood Air Base behind it. Land-based jets such as the F-15EX and the F-35A are at Ashwood only. Your fleet fights beside you: Missouri leads the van, with Ticonderoga around the carrier.\u000b\u000bSink the Type 004 carrier Taihang and three of its six escorts. The battleship Yamato takes a lot of killing, so it can wait. If Resolute goes down, the battle is lost.\u000b\u000bBring anti-ship missiles, and keep something for the aircraft that come for Resolute. Sinking ships brings rank and money: the F-22E at rank 5, and one X-02S and one FR-88 Peregrine at rank 7. You can fly again after being shot down.",
   "allowEventContent": false,
   "Tags": [],
   "playerMode": "SingleAndMultiplayer",
@@ -43,10 +43,10 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 9.0,
+  "timeOfDay": 17.2,
   "timeFactor": 0.0,
-  "weatherIntensity": 0.25,
-  "cloudAltitude": 2800.0,
+  "weatherIntensity": 0.45,
+  "cloudAltitude": 2400.0,
   "windSpeed": 3.0,
   "windTurbulence": 0.0,
   "windHeading": 270.0,

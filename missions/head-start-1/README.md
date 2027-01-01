@@ -1,6 +1,6 @@
 # Modpack Head Start 1 - Ferry Escort
 
-Dusk over the Heartland, for one player or co-op. Three C-75s bring people out of the south, and the Lamplighters come
+Sunset over the Heartland, for one player or co-op. Three C-75s bring people out of the south, and the Lamplighters come
 for you: four veterans in very new jets.
 
 Part 1 of the four [Head Start](../README.md#head-start) missions. They share people and a story, but nothing is saved

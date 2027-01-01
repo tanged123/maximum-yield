@@ -73,7 +73,7 @@ jp_superheavy_ground_test CargoJet1 Aryx_CargoPlane1 QuadVTOL1 Behemoth_BigVepr 
 """.split()
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together
 
-DESCRIPTION = """Primeva has cut the roads through the Heartland, and two of our airstrips are out of everything. \
+DESCRIPTION = """A wet morning over the Heartland. Primeva has cut the roads through the Heartland, and two of our airstrips are out of everything. \
 Nothing gets there except by air.
 
 Take a JFD-28 Courier, or another cargo plane, from North Boscali. Choose Custom Cargo in the hangar and load vehicles \
@@ -163,7 +163,7 @@ def build():
         factions=[parts.player_side(BOSCALI, view, AIRCRAFT, MONEY), parts.faction(PRIMEVA, view, preventJoin=True)],
         airbases=parts.airbases(HEARTLAND, bases, capturable={SOUTH, DUSTBOWL}, capture_defense=CAPTURE_DEFENSE),
         settings=parts.story_settings(START_RANK, RANK_SPEED),
-        environment={"timeOfDay": 16.5, "weatherIntensity": 0.25, "cloudAltitude": 2600.0, "windSpeed": 3.0,
+        environment={"timeOfDay": 8.0, "weatherIntensity": 0.68, "cloudAltitude": 1700.0, "windSpeed": 5.0,
                      "windHeading": 200.0},
         aircraft=story.aircraft, vehicles=vehicles, buildings=buildings, objectives=story.objectives,
         outcomes=story.outcomes)

@@ -1,6 +1,6 @@
 # Modpack Head Start 2 - Defend Resolute
 
-Morning over the Ignus Archipelago, for one player or co-op. Harbour Watch, eight aces from one ship, come for the pilot
+A grey morning over the Ignus Archipelago, for one player or co-op. Harbour Watch, eight aces from one ship, come for the pilot
 who flies in front of the carrier *Resolute*.
 
 Part 2 of the four [Head Start](../README.md#head-start) missions. They share people and a story, but nothing is saved

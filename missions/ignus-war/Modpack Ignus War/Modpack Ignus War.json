@@ -43,8 +43,8 @@
   "wrecksDecayTime": 0.0
  },
  "environment": {
-  "timeOfDay": 7.5,
-  "timeFactor": 0.0,
+  "timeOfDay": 6.2,
+  "timeFactor": 1.0,
   "weatherIntensity": 0.3,
   "cloudAltitude": 2400.0,
   "windSpeed": 3.0,
@@ -2024,6 +2024,28 @@
   },
   {
    "Type": "WaitSeconds",
+   "UniqueName": "Rain",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Rain comes"
+   ],
+   "seconds": 1500.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Clear sky",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Clear sky comes"
+   ],
+   "seconds": 2700.0
+  },
+  {
+   "Type": "WaitSeconds",
    "UniqueName": "Brief 1",
    "Faction": "Boscali",
    "DisplayName": "",
@@ -2382,11 +2404,77 @@
  ],
  "outcomes": [
   {
+   "Type": "ModifyEnvironment",
+   "UniqueName": "Rain comes",
+   "timeOfDay": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "weather": {
+    "IsOverride": true,
+    "Value": 0.7
+   },
+   "cloudAltitude": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windSpeed": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windTurbulence": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windHeading": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "changeDelay": {
+    "IsOverride": true,
+    "Value": 300.0
+   }
+  },
+  {
+   "Type": "ModifyEnvironment",
+   "UniqueName": "Clear sky comes",
+   "timeOfDay": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "weather": {
+    "IsOverride": true,
+    "Value": 0.25
+   },
+   "cloudAltitude": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windSpeed": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windTurbulence": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "windHeading": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "changeDelay": {
+    "IsOverride": true,
+    "Value": 480.0
+   }
+  },
+  {
    "Type": "StartObjective",
    "UniqueName": "Begin",
    "objectivesToStart": [
     "Brief 1",
     "Brief 2",
+    "Rain",
+    "Clear sky",
     "Sink Resolute",
     "Hold Opal",
     "Sink Taihang",

@@ -31,6 +31,13 @@ game starts, so aircraft from mods that load later were missing. This plugin com
 mod's own rules: under 26 m wide from the two side catapults, up to 58 m from the one in the middle, helicopters from the pads. Drones and
 submarines are not added.
 
+The lamps in its launch hall glowed but lit nothing, for two reasons. The game draws at most four lights on one object, and the whole 432 m
+hull is one, so lights elsewhere on the ship and on the aircraft could take every place. The hall's own eight lights also had the strength
+of those in a low hangar, 18 m above the floor. So this plugin cuts the hall out of the hull in five bays, each with its own four places,
+hangs the eight lights in pairs along the hall, makes them as strong as the height needs, and gives walls and floor a faint glow for the
+light they would throw back. It is still eight lights without shadows. By the same sums as the game's, the floor gets about ten times as much
+light as before at best. Nobody has measured the frame time.
+
 ## Settings
 
 `BepInEx/config/tanged123.aerialfleetfixes.cfg`: `Toughness` is how many times more damage the escorts' hull and wings take, 4 by default.
@@ -40,9 +47,11 @@ submarines are not added.
 
 | Line | Meaning |
 | --- | --- |
-| `On: Kottos and Gyges take 4 times the damage.` and `On: every aircraft that fits starts from the Aigaion.` | All is well |
+| `On: ...` three times: the escorts, the aircraft, the lamps | All is well |
+| `The Aigaion's launch hall is lit: 8 lamps, N surfaces.` | Once, while the game starts |
+| `The Aigaion's launch hall stays dark: ...` | The mod's own lamps or hull changed, nothing else is affected |
 | `P1112_SpawnFixedPort: N aircraft, added ...` | What the catapult offers, once for each, when somebody first asks |
-| `Off: ...` | That part doesn't fit the installed version of the mod. The other one still works. |
+| `Off: ...` | That part doesn't fit the installed version of the mod. The others still work. |
 
 ## Check
 

@@ -12,7 +12,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `macmillan-compat` | Lets Praetor, the Macmillan aircraft, the Poeing Pack's YAL-1 and the Jp.T Ground Units Pack load together |
 | `huntsman-fixes` | Fixes for the FR-80, with a note for its author |
 | `palisade-fixes` | Makes the AC-91 Palisade flying carrier into a flying ship that the computer fights with: 48 drones, missiles, lasers and jammers, parts that can be destroyed one by one, and a wreck that breaks apart ([details](palisade-fixes/README.md)) |
-| `aerial-fleet-fixes` | Makes Kottos and Gyges, the escorts of the flying carrier Aigaion, four times as tough, and lets every aircraft that fits start from the Aigaion ([details](aerial-fleet-fixes/README.md)) |
+| `aerial-fleet-fixes` | Makes Kottos and Gyges, the escorts of the flying carrier Aigaion, four times as tough, and lets every aircraft that fits start from the Aigaion, whose launch hall is lit ([details](aerial-fleet-fixes/README.md)) |
 | `ka50-fixes` | Gives the Ka-50 the same stock and hangars as other helicopters, keeps the computer from launching it, stands it on its wheels in the hangar view, gives it a helicopter's sounds, and makes its textures smaller ([details](ka50-fixes/README.md)) |
 | `carrier-fixes` | Stops landing gear collapsing on modded carriers, and tail hooks sparking ([details](carrier-fixes/README.md)) |
 | `modpack-balance` | Corrects stats that mods copied from vanilla and limits modded weapons to aircraft they fit, with settings ([details](modpack-balance/README.md)) |

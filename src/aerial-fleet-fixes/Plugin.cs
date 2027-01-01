@@ -10,9 +10,9 @@ namespace AerialFleetFixes;
 
 /// <summary>
 /// For the flying ships of the Macmillan superplanes, by yamato2199: makes the two escorts as hard to bring down as they look, and lets every
-/// aircraft that fits start from the Aigaion. The author's files stay untouched.
+/// aircraft that fits start from the Aigaion, whose launch hall is lit. The author's files stay untouched.
 /// </summary>
-[BepInPlugin("tanged123.aerialfleetfixes", "Aerial Fleet Fixes", "1.0.0")]
+[BepInPlugin("tanged123.aerialfleetfixes", "Aerial Fleet Fixes", "1.1.0")]
 [BepInDependency(Carrier, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Escorts, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
@@ -30,6 +30,7 @@ public sealed class Plugin : BaseUnityPlugin
         var harmony = new Harmony(Info.Metadata.GUID);
         Try(Escorts, $"Kottos and Gyges take {toughness.Value:0.#} times the damage", mod => Toughness.Install(harmony, mod, toughness.Value));
         Try(Carrier, "every aircraft that fits starts from the Aigaion", _ => Deck.Install(harmony));
+        Try(Carrier, "the lamps in the Aigaion's launch hall light it", mod => HallLights.Install(harmony, mod));
     }
 
     /// <summary>A part that fails leaves the other alone.</summary>

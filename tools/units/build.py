@@ -206,7 +206,10 @@ def radio_director(records):
         dictionary("The name of each aircraft's squadron on the radio. Close variants share one.", "Callsign", "string",
                    [(key, quote(record["callsign"])) for key, record in records["aircraft"].items() if "callsign" in record]),
         keys("The squadrons of drones, which have nobody aboard to speak.", "Uncrewed",
-             [record["callsign"] for record in records["aircraft"].values() if record.get("group") == "Drones" and "callsign" in record])])
+             [record["callsign"] for record in records["aircraft"].values() if record.get("group") == "Drones" and "callsign" in record]),
+        keys("Everything that has nobody aboard, in the air and on the ground.", "Drones",
+             [key for key, record in records["aircraft"].items() if record.get("group") == "Drones" or record.get("kind") == "weapon"]
+             + [key for key, record in records["vehicles"].items() if record.get("class") == "Ground drone"])])
 
 
 def takeoff_music(records):

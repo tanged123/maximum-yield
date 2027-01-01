@@ -109,6 +109,12 @@ internal static class Check
         Expect("others don't", (voiceOf("Nomad 1-1") ?? "").Contains("Nomad") == false && !Radio.HasOwnVoice("Nomad 1-1"));
         Expect("a drone has nobody to speak", voiceOf("Gopher 1-1") == null && castType.GetMethod("AssignedVoice", All).Invoke(cast, new object[] { "air", "Kestrel 1-1" }) != null
             && castType.GetMethod("AssignedVoice", All).Invoke(cast, new object[] { "air", "Dart 2-1" }) == null);
+        Type uncrewed = typeof(Plugin).Assembly.GetType("RadioDirector.Battlefield.Uncrewed");
+        Func<string, bool> drone = key => (bool)uncrewed.GetMethod("IsKey", All).Invoke(null, new object[] { key });
+        Expect("drones are known by their type", new[] { "UCAV1", "P_MiniDrone1", "JP_FQ20_A", "JP_FQ20_AN", "qs46", "baanish_q4d_volley", "UGV1_SAM" }.All(drone)
+            && !drone("JP_FS20_E") && !drone("CargoJet1") && !drone(null));
+        var named = (Dictionary<string, string>)uncrewed.GetMethod("Named", All).Invoke(null, new object[] { new Dictionary<string, string> { ["P_MiniDrone1"] = "Gnat" } });
+        Expect("a drone without a name gets a drone's, not a pilot's", named["P_MiniDrone1"] == "Gnat" && named["JP_FQ20_A"] == "Gopher");
         Expect("hit by a friend it is the same", (string)castType.GetMethod("AssignedVoice", All).Invoke(cast, new object[] { "air", "Viper 2-1" }) == voice);
 
         var call = new object[] { voice, "air_fox_two", new Dictionary<string, string>(), null, null };

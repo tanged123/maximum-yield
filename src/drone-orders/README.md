@@ -36,9 +36,11 @@ radial menu. The orders and the wheel are the mod's.
 `Wingmen.Leaders` lists the fighters that can bring drones:
 
 - **Two light drones or a heavy one:** the fifth and sixth generation and the superplanes. F-35A, F-35C, F-22E, YF-23, FS-20, FS-20C,
-  FS-20E, E/F-20G, KR-67, KR-67B, KRB-67A, KR-67-X2, KR-44, FS-3, Su-57, J-20A, J-36, FS-41, ASF-X, EA-36, FR-80, CFA-44, X-02S,
+  FS-20E, E/F-20G, KR-67, KR-67B, KRB-67A, KR-67-X2, KR-44, FS-3, Su-57, J-36, FS-41, ASF-X, EA-36, FR-80, CFA-44, X-02S,
   ADA-01B, ADF-01, XFA-27, ADFX-02, XFA-33B, FR-88.
 - **Two light drones:** FS-12, F-15EX, Rafale M, JAS 39E, Su-35S, J-16, Su-47.
+- **Only as an ace's aircraft:** the J-20A. Its own plugins want exactly its six stations and refuse to start with a seventh, so it
+  gets no choice in the hangar (`Wingmen.WithoutStation`).
 - **None:** the ADF-11F has drones of its own, nothing keeps up with the XF-72, and the PW-Mk.I isn't tested with them.
 
 The choice names the job, as in the bays of the big carriers: a Q-4D (Strike) has the same weapons and costs the same in both
@@ -50,11 +52,27 @@ launch them, or a start without a hangar. Then they are paid back, and so is a d
 order until the link is back.
 
 One computer-flown fighter in four brings a light pair, from its side's own stock and at most four such drones for each side.
-They count as aircraft of that side. Aces bring none.
+They count as aircraft of that side.
 
 The station is always the last one and nothing hangs there. Some mods count the stations of their own aircraft, so `Wingmen.OtherMods`
-hides it from them for a moment, and adds it again if one takes it off. The Vortex mod refuses an aircraft that its settings hide, as
+hides it from them for a moment, and adds it again if one takes it off. Before a fighter is added to the list,
+search its plugins for an exact number of `hardpointSets`, also in DLLs that are packed into another DLL. The Vortex mod refuses an aircraft that its settings hide, as
 the pack does with the FQ-20A, so that rule is lifted while a wingman asks for a hangar.
+
+### Aces
+
+The squadrons of NO Aces High appear in the air, so their drones do too: behind the ace, after the squadron's intro. Any ace in a
+fighter of the list above may bring them, also in the RTS mode and on the test range.
+
+| Tier of the squadron | Who brings drones | Which |
+| --- | --- | --- |
+| 1 | One pilot, one time in four | A light pair for air combat |
+| 2 | One pilot, every other time | The same, or a Guardian or Jammer pair, or a heavy one |
+| 3 | The leader always, a second pilot every other time | As in tier 2 |
+
+There are at most four in a squadron and eight at once, and a squadron of six or more has one pilot with drones. They guard their ace until
+it attacks, then go for its target. They count as aircraft of that side. When the ace leaves the map they leave too; when it is shot down
+they fight on. Aces in carriers with bays use those instead. Numbers: `Aces.Brings` and `Aces.Suits`.
 
 ## The computer's aircraft
 
@@ -64,6 +82,9 @@ target, and hunt when it has none.
 In the RTS mode the drones work for the task of their carrier: they hunt in its patrol area, fight aircraft, go for ground
 targets or stay aboard, while the carrier stays 15 to 26 km short of the area. The commander can also send them somewhere,
 keep them close or recall them.
+
+For other plugins: `DroneOrders.Carried.LeaveOut(carrier)` keeps all drones of one carrier out of its side's aircraft limit. Whoever calls
+it has to limit them. `DroneOrders.Carried.Prey` can be set to choose what the hunting drones of a computer-flown carrier attack.
 
 ## In the log
 

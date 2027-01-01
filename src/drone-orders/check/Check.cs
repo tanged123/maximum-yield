@@ -36,6 +36,7 @@ internal static class Check
         Plans();
         Stations();
         HiddenDrone();
+        AcesDrones();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -149,6 +150,7 @@ internal static class Check
         Installs("the aircraft limit", () => SideLimit.Install(harmony));
         Installs("the drones of a carrier", Carried.Find);
         That(!Carried.Is(null), "no aircraft is no drone");
+        That(Carried.PreyFor(null, null) == null, "without another plugin the drones choose for themselves");
         Prefixed("StatusPanel", "Show");
         Prefixed("Deck", "Report");
         List<Patch> before = Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(FactionHQ), "DeployAIAircraft")).Prefixes.ToList();
@@ -217,6 +219,11 @@ internal static class Check
         Func<int, int, int> Padded = (had, wanted) => { Loadout loadout = Of(had); Wingmen.Pad(loadout, wanted); return loadout.mounts.Count; };
         That(Padded(7, 8) == 8 && Padded(8, 8) == 8 && Padded(7, 13) == 7 && Padded(0, 1) == 0, "a loadout gets one entry for the station, and only if that is what it lacks");
         string[] known = File.ReadAllLines("aircraft.toml").Where(line => line.StartsWith("[")).Select(line => line.Trim('[', ']', ' ')).ToArray();
+        That(Wingmen.WithoutStation.Contains("J20_NativeMinimum"), "the J-20A keeps exactly its own stations");
+        That(Wingmen.WithoutStation.All(Wingmen.Leaders.ContainsKey), "aces can still bring drones with those fighters");
+        if (AccessTools.TypeByName("ErogeWeaponPack.Wt42.WtCatalog") is Type catalog)
+            That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(catalog, "AddSu35"))?.Prefixes.Count == 1, "the weapon pack doesn't see the Su-35S's station for drones");
+        else Console.WriteLine("      without the Eroge Weapon Pack its Su-35S rule isn't checked");
         string[] unknown = Wingmen.Leaders.Keys.Except(known).ToArray();
         Console.WriteLine($"      {Wingmen.Leaders.Count} fighters bring wingmen; not in units/aircraft.toml: {(unknown.Length == 0 ? "none" : string.Join(", ", unknown))}");
     }
@@ -227,6 +234,21 @@ internal static class Check
         var made = (T)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(T));
         AccessTools.Field(typeof(UnityEngine.Object), "m_CachedPtr").SetValue(made, new IntPtr(1));
         return made;
+    }
+
+    /// <summary>Which aces bring drones, and whether the parts of NO Aces High that this needs are there.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void AcesDrones()
+    {
+        That(Aces.Brings(1, 2, 0, 0.2f) && !Aces.Brings(1, 2, 0, 0.3f) && !Aces.Brings(1, 2, 1, 0f), "tier 1: one pilot, seldom");
+        That(Aces.Brings(2, 4, 0, 0.4f) && !Aces.Brings(2, 4, 0, 0.6f) && !Aces.Brings(2, 4, 1, 0f), "tier 2: one pilot, every other time");
+        That(Aces.Brings(3, 4, 0, 0.99f) && Aces.Brings(3, 4, 1, 0.4f) && !Aces.Brings(3, 4, 2, 0f), "tier 3: the first always, a second one often, no third");
+        That(!Aces.Brings(3, Aces.LargeSquadron, 1, 0f), "one pilot of a large squadron");
+        Func<int, bool, int> Fitting = (tier, heavy) => Enumerable.Range(0, Wingmen.Choices.Length).Count(choice => Aces.Suits(choice, tier, heavy));
+        That(Fitting(1, true) == 2 && Fitting(2, false) == 4 && Fitting(3, true) == 6, $"{Fitting(1, true)}, {Fitting(2, false)} and {Fitting(3, true)} classes to choose from");
+        That(Enumerable.Range(0, Wingmen.Choices.Length).All(i => !Aces.Suits(i, 3, true) || Tactics.SkillOf(Wingmen.Choices[i].Kind) != Tactics.Skill.Ground), "none of them for ground targets");
+        if (AccessTools.TypeByName("NOAcesHigh.Encounters") == null) { Console.WriteLine("      without NO Aces High its parts aren't checked"); return; }
+        Installs("drones with aces", () => Aces.Install(new Harmony("check.aces")));
     }
 
     /// <summary>The Vortex mod refuses an aircraft that is hidden in its settings, except while a wingman asks.</summary>

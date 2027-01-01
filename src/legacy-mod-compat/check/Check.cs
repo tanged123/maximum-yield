@@ -127,6 +127,7 @@ internal static class Check
         WarningLights();
         MissingPaint();
         GunPod();
+        Hulls();
         Settings();
         ConfigEntry<bool> hide = CanopyGlass.Hide;
 
@@ -168,6 +169,48 @@ internal static class Check
         Renderer orphanPane = Fakes.Pane(orphan);
         InCockpit(orphanPane).SetCockpitRenderers(true);
         That(Fakes.Of(orphan).Colour == White && Fakes.Shown.Contains(orphanPane), "without the Chicane the cockpit still opens, unrepaired");
+    }
+
+    /// <summary>The Cold War Naval Pack's own choice of a hull, with and without the Atlas Class Arsenal Ship in the game's list.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Hulls()
+    {
+        Assembly pack = Assembly.LoadFrom(Path.GetFullPath("ColdWarNavalPack.dll"));
+        MethodInfo choose = AccessTools.Method(pack.GetType("ColdWarNaval.Catalog"), "StockShip");
+        Harmony parts = new Harmony("parts");
+        parts.Patch(AccessTools.Method(typeof(GameObject), "GetComponentInChildren", new[] { typeof(Type), typeof(bool) }),
+            new HarmonyMethod(typeof(Check), nameof(AnyShipPart)));
+
+        ShipDefinition dynamo = Hull("Destroyer1", 150f), atlas = Hull("baanish_arsenal_188", 247f);
+        Encyclopedia list = New<Encyclopedia>();
+        list.ships = new List<ShipDefinition> { dynamo, atlas };
+        Func<float, string> Chosen = length => ((ShipDefinition)choose.Invoke(null, new object[] { list, length }))?.jsonKey;
+        That(Chosen(251f) == atlas.jsonKey, "by itself the Naval Pack builds the 251 m Orlan on the Atlas");
+        OrlanHull.Install(new Harmony("hulls"), pack);
+        That(Chosen(251f) == dynamo.jsonKey, "now it gets the game's destroyer");
+        That(Chosen(186.4f) == dynamo.jsonKey, "like the pack's other ships");
+        list.ships.Remove(dynamo);
+        That(Chosen(251f) == atlas.jsonKey, "without that destroyer the pack's own choice stands");
+        list.ships.Clear();
+        That(Chosen(251f) == null, "and no ship stays no ship");
+        parts.UnpatchSelf();
+    }
+
+    // Every ship here has the radar and the hull part that the pack looks for.
+    private static bool AnyShipPart(Type __0, ref Component __result)
+    {
+        __result = (Component)FormatterServices.GetUninitializedObject(__0);
+        return false;
+    }
+
+    private static ShipDefinition Hull(string key, float length)
+    {
+        ShipDefinition ship = New<ShipDefinition>();
+        ship.jsonKey = key;
+        ship.length = length;
+        ship.shipType = (ShipType)3; // what the pack looks for first
+        ship.unitPrefab = New<GameObject>();
+        return ship;
     }
 
     /// <summary>The game's own terrain warning, for an aircraft with cockpit warning lights and one without.</summary>

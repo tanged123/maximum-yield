@@ -12,10 +12,11 @@ namespace DroneOrders;
 /// orders: a key that nothing else uses, a short list in the pack's own HUD, and only the messages a pilot needs. The mod's
 /// own file stays as its author made it.
 /// </summary>
-[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.1.0")]
+[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.2.1")]
 [BepInDependency(Mothership.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 // Loaded first, because parts of them are changed here.
 [BepInDependency("fs20vortexfamily", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("NOAcesHigh", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log;
@@ -40,6 +41,7 @@ public sealed class Plugin : BaseUnityPlugin
         Try("orders that a jammed FQ-20A doesn't hear", () => Jammed.Install(harmony));
         Try("tactics for the computer's drones", () => Tactics.Install(harmony));
         if (Raven.Installed) Try("orders for the Raven's drones", () => Raven.Install(harmony));
+        if (Aces.Installed) Try("drones that come with aces", () => Aces.Install(harmony));
         Try("the drone list", () => DroneList.Install(harmony));
         Try("fewer messages", () => Messages.Install(harmony));
         Try("the aircraft limit without a carrier's drones", () => SideLimit.Install(harmony));
@@ -49,6 +51,7 @@ public sealed class Plugin : BaseUnityPlugin
     private void Update()
     {
         Wingmen.Tick();
+        Aces.Tick();
         Tactics.Tick();
     }
 

@@ -29,9 +29,10 @@ CHANGED = {("aircraft", "price"): "price", ("aircraft", "rank"): "rank", ("aircr
            ("ship", "price"): "price", ("ship", "armour"): "armour", ("vehicle", "price"): "price"}
 TEXT = {"armour", "code", "roles", "yield"}
 # The E-9's dish is a radar that hangs on a pylon, so the game's own number for the aircraft is only its nose radar.
+# The Atlas's radar finds nothing, it only gives the ship away.
 # R-27ER is the Multi-Missile copy there, which we hide.
 # The game lists one of several drop tanks of that name, and which one changes from start to start.
-KEEP = {("E9_Blackout", "radar"), ("R-27ER", "price"), ("R-27ER", "mass"), ("R-27ER", "range"),
+KEEP = {("E9_Blackout", "radar"), ("baanish_arsenal_188", "radar"), ("R-27ER", "price"), ("R-27ER", "mass"), ("R-27ER", "range"),
         ("1000L Drop Tank", "range")}
 
 # A list the Bastion keeps for its own armament organizer. It repeats the weapons of its real stations.

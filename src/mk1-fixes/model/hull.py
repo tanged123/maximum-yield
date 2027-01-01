@@ -60,8 +60,8 @@ RAMP = (1, 0), (1, .80), (.78, 1), (0, 1)
 RAMP_TOP = profile((-.4, .16), (-.9, .30), (-2, .56), (-3, .78), (-4, .98), (-4.9, 1.14), (-5.6, 1.21), (-6.6, 1.19), (-7.4, 1.08), (-8.2, .93), (-9, .82), (-9.6, .76))
 RAMP_WIDE = profile((-.4, .30), (-1.5, .40), (-5, .47), (-7, .45), (-8.2, .38), (-9.6, .25))
 
-# Middle, half width, back and front end, and roof of the bays of the nose wheels and of the main wheels.
-BAYS = (0., .27, 4.42, 6.34, -.05), (1.85, .37, -4.42, -2.42, .02)
+# Middle, half width, back and front end, and roof of the bays of the nose wheels, of the main wheels and of the lift jets in front and behind.
+BAYS = (0., .27, 4.42, 6.34, -.05), (1.85, .37, -4.42, -2.42, .02), (.44, .31, 2.52, 3.42, .12), (1.78, .385, -6.95, -5.85, -.27)
 CELLS_WIDE, CELLS_MID, CELLS_LONG = .285, -3.1, 1.62
 
 

@@ -19,15 +19,17 @@ namespace LegacyModCompat
     /// <see cref="DestroyedTurrets"/> stops destroyed turrets from choosing targets, for mods that add to that choice.
     /// <see cref="MissingWarningLights"/> lets players fly aircraft that have no cockpit warning lights.
     /// <see cref="HiddenGunPod"/> takes the shapes out of the pod that the Fenrir's built-in cannons are made of.
+    /// <see cref="OrlanHull"/> keeps the Cold War Naval Pack's ships on the game's hull.
     /// <see cref="CanopyGlass"/> clears canopies that 0.35 shows fogged from the pilot's seat, in aircraft of any mod.
     /// <see cref="MetalSkin"/> makes modded aircraft look and sound like metal when hit.
     /// Repairs only touch fields that are still empty, and joints 0.35 reads differently, so an official 0.35 release of a
     /// mod is left alone.
     /// </summary>
-    [BepInPlugin(Guid, "Legacy Mod Compat", "1.6.4")]
+    [BepInPlugin(Guid, "Legacy Mod Compat", "1.6.5")]
     [BepInDependency("com.nikkorap.blueprinter")]
-    // Only for the order: an earlier plugin that does the same has to be there already when this one looks for it.
+    // Only for the order: these have to be there already when this one looks for them.
     [BepInDependency(CanopyGlass.Before, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(OrlanHull.Pack, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "tanged123.legacymodcompat";
@@ -81,6 +83,15 @@ namespace LegacyModCompat
             catch (Exception ex)
             {
                 Log.LogError($"A gun pod may hang below the Fenrir: {ex}");
+            }
+
+            try
+            {
+                OrlanHull.Install(new Harmony(Guid));
+            }
+            catch (Exception ex)
+            {
+                Log.LogError($"The Cold War Naval Pack's Orlan may be built on another mod's hull: {ex}");
             }
 
             try

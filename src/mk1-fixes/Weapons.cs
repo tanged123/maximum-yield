@@ -6,32 +6,34 @@ internal static class Weapons
     /// <summary>In millions. A salvo of 32 small missiles costs 2.5; compare 14 for one Multi-Purpose Burst Missile.</summary>
     internal const float BurstPrice = 10f;
 
-    /// <summary>In millions. An Arclight round costs 0.03 and has neither the aim nor the punch.</summary>
-    internal const float RailgunShotPrice = 0.25f;
+    /// <summary>In millions. Compare 28 for the GPO-N (1.5kt), whose blast it has, and 15 for the AIR-2 Genie.</summary>
+    internal const float RailgunShotPrice = 6f;
 
     internal static void Describe(WeaponMount railgun, WeaponMount burst, WeaponMount bomb, WeaponMount missile)
     {
         if (railgun?.info != null)
         {
             Name(railgun.info, "Cordium Railgun", "Railgun",
-                "Two shots at 3000 m/s that aim themselves at the selected target while it is within 5 degrees of the nose. "
-                + $"They pass through armour but not through hills, and burst like {Railgun.Burst:0} kg of explosive on ships, vehicles and the ground. Range 30 km, 10 seconds between firings.");
-            railgun.mountName = $"Cordium Railgun ({Tuning.Bursts} rounds)"; // as the HUD counts: two shots are one round
-            railgun.ammo = Tuning.Bursts;
-            railgun.info.costPerRound = RailgunShotPrice * 2f; // a round is a burst of two
+                "One shot at 3000 m/s that aims itself at the selected target while it is within 5 degrees of the nose. "
+                + "It goes off like a 1.5 kiloton bomb, shock wave included, on what it hits or as it passes close to an enemy. Friends inside the blast are hurt too. "
+                + $"Within {Railgun.ArmedFrom / 1000f:0.0} km only a direct hit sets it off. Range 30 km, 20 seconds between shots.");
+            railgun.mountName = $"Cordium Railgun (1.5kt), {Tuning.Shots} rounds";
+            railgun.ammo = Tuning.Shots;
+            railgun.info.costPerRound = RailgunShotPrice;
             // Weapons whose rounds weigh nothing get none back, neither from the base nor from Ace Combat Reloads.
-            railgun.info.massPerRound = 80f;
-            railgun.mass = 1860f; // 900 kg and 12 rounds of 80 kg
+            railgun.info.massPerRound = 160f;
+            railgun.mass = 1860f; // 900 kg and 6 rounds of 160 kg
             railgun.info.targetRequirements.maxRange = 30000f;
             railgun.info.pierceDamage = 2500f;
-            railgun.info.blastDamage = Railgun.Burst;
+            railgun.info.blastDamage = Railgun.Yield; // only shown: the hangar reads the yield here
             railgun.info.muzzleVelocity = railgun.info.maxSpeed = 3000f;
         }
         if (burst?.info != null)
         {
             Name(burst.info, "BML-U Burst Missile Launcher", "BML-U",
                 "Fires 32 small optically guided missiles upwards, spread over all selected targets within 7 km. "
-                + "Jets above 1400 km/h are hard for them to hit, and air defences can shoot them down. Four salvos, 20 seconds apart.");
+                + "Jets above 1400 km/h are hard for them to hit, and air defences can shoot them down. Four salvos, 20 seconds apart. "
+                + $"It also fires by itself at missiles that home in on you, {Defence.PerThreat} at each, and opens a new salvo for them when it has to.");
             burst.mountName = $"BML-U ({Tuning.Salvos} x {4 * Tuning.CellsPerBank} missiles)";
             burst.ammo = Tuning.Salvos;
             burst.emptyCost = BurstPrice;

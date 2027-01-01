@@ -1,4 +1,4 @@
-# Weapons, guns and ground vehicles of ten mods
+# Weapons, guns and ground vehicles of eleven mods
 
 Finer shapes and paint for the weakest models of several mods. The mods' own files stay as they are, and so do sizes, pivots, part
 names, hit areas and damage.
@@ -14,6 +14,7 @@ names, hit areas and damage.
 | Macmillan superplanes | New paint for the Starfire (X-02S Strike Wyvern), a round ADMM in place of a twelve-sided one (CFA-44 Nosferatu), and the ADFX-02 Morgan's MPBM for the ADA-01B Adler, whose own is a coarse copy of it. Checked with 2.0.60, 2.0.71, 2.0.57 and 2.0.58. |
 | MC-260 Chimera | Round wheels, barrels and posts for its ground vehicles: the Serval and its mortar carrier, the tank, the howitzer, the engineer vehicle and the launchers, wrecks included. The aircraft stays as it is. Checked with 1.2.9. |
 | Eroge Naval Collection | New models and paint for the HHQ-9C, HHQ-26, 48N6, 9M96E2 and Dark Eagle, and new paint for the Zircon. Checked with 0.2.1. |
+| AH-90 Super Ibis | New models and paint for its two own guns, the grenade launcher turret under the nose and the twin 23 mm gun on the side, in place of plain boxes. The helicopter itself and its other weapons stay as they are. Checked with 1.0.0. |
 | Multi-Missile | A round R-27ER in place of an eight-sided one, and light models of the Brimstone and the CUDA that look the same: 2,200 triangles in one piece instead of 514,000 in 204, and 2,100 instead of 202,000. The BRU-57 rack shows the mod's own second shape from the start, 15,000 triangles instead of 44,000. |
 
 ## How it works
@@ -43,6 +44,8 @@ game fills its lists of units or right after, so those go in after that (`LateWe
   take about 9 MB for all of Multi-Missile's.
 - The Destrier's large turret takes 6,900 triangles with its guns, up from 1,500, and the small one 3,900, up from 700. Two sheets take
   about 17 MB. The turrets keep the game's ship material, so they still show damage. Its shapes for a distance are the mod's.
+- The Super Ibis's turret takes 9,400 triangles, up from 850, and the side gun 4,400, up from 570. Two sheets of 1024 x 1024 take about 8 MB.
+  They wear the game's paint for guns and racks, which gives parts of them the aircraft's colour, so their file has a fourth picture that says where.
 - The MC-260's vehicles keep their own paint. The tracked ones take 4,600 to 9,300 triangles, up from 3,100 to 7,000.
 
 `BepInEx/LogOutput.log` says `Gunmageddon: N of 116 new models in M places`. Without the Expansion N is smaller.
@@ -52,6 +55,7 @@ for the Destrier `1509 Ship Pack: 7 of 7 new models in M places`,
 for the superplanes `Superplanes: 3 of 3 new models in M places` and `The Adler carries the Morgan's MPBM`,
 for the Eroge ships `Eroge ships' missiles: 11 of 11 new models in M places`,
 for Multi-Missile `Multi-Missile: 4 of 5 new models in M places` (the CUDA is in the file twice, for with and without Smooth Frames),
+for the Super Ibis `Super Ibis: 4 of 4 new models in M places`,
 and for the MC-260 `MC-260 ground vehicles: 17 of 17 new models in M places`.
 
 No weapon has its name painted on, only small lot numbers and warnings. The tools in `../eroge-weapons/model/forge.py` say how much
@@ -67,6 +71,7 @@ python3 -I model/fulcrum_smt.py <the MiG-29SMT's .nobp file> <data folder>/model
 python3 -I model/stratofortress.py <the B-52J's .nobp file> <data folder>/models
 python3 -I model/phoenix.py <the 1509 Ship Pack's .nobp file> <data folder>/models
 python3 -I model/aryx.py <the MC-260's DLL> <data folder>/models
+python3 -I model/ibis.py <the Super Ibis's .nobp file> <data folder>/models
 python3 -I model/macmillan.py <resources of X02S.StrikeWyvern.dll> <resources of CFA44.Nosferatu.dll> <data folder>/models
 python3 -I model/naval.py <resources of the Eroge Naval Collection's DLL> <data folder>/models
 python3 -I model/multimissile.py <Multi-Missile.dll> <data folder>/models
@@ -90,6 +95,7 @@ There is a `.looks` file for each mod. These files aren't in git: the scripts ma
 | `model/fulcrum_smt.py` | What the MiG-29SMT carries beyond them |
 | `model/stratofortress.py` | The B-52J's weapons |
 | `model/phoenix.py` | The Destrier's gun turrets |
+| `model/ibis.py` | The Super Ibis's two guns |
 | `model/macmillan.py` | The superplanes' Starfire and ADMM |
 | `model/naval.py` | The Eroge ships' missiles |
 | `model/multimissile.py` | Multi-Missile's R-27ER, Brimstone, CUDA and BRU-57 rack |

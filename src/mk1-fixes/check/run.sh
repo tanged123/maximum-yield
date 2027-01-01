@@ -5,7 +5,7 @@ game=$(realpath "$1"); mod=$(realpath "$2"); files=${3:+$(realpath "$3")}; here=
 mkdir "$work/lib" "$work/mod"
 cp "$game"/BepInEx/core/*.dll "$work"
 cp "$here/../"*.cs "$here/../"*.csproj "$work"
-dotnet build "$work/Mk1Fixes.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/" "-p:Shared=$here/../../shared/"
+dotnet build "$work/Mk1Fixes.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/" "-p:Shared=$here/../../shared/" "-p:Peregrine=$here/../../peregrine/"
 cp "$work/out/Mk1Fixes.dll" "$work"
 cp -r "$here/../patcher" "$work/patcher"
 dotnet build "$work/patcher/Mk1Patcher.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"

@@ -36,8 +36,11 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
    camera stays behind. The log says `<aircraft> has no cockpit warning lights`.
 7. `HiddenGunPod` keeps the 30 mm pod that the XFA-33B Fenrir's built-in cannons are made of out of sight. Without it, the
    pod hung below the hull once the loadout had been changed and the view had left the cockpit.
-8. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod.
-9. `MetalSkin` makes modded aircraft look and sound like metal when hit, and lets four of them be damaged by scraping.
+8. `OrlanHull` keeps the Cold War Naval Pack's ships on the game's destroyer. The pack takes the hull whose length fits best,
+   which for the Orlan became the Atlas Class Arsenal Ship of Baanish Industries 0.2.0, magazines that blow up included.
+   The log says `A Cold War Naval Pack ship keeps the game's hull instead of ...`.
+9. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod.
+10. `MetalSkin` makes modded aircraft look and sound like metal when hit, and lets four of them be damaged by scraping.
 
 ## What other mods still ask for
 

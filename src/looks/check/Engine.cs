@@ -188,6 +188,7 @@ public static class Engine
     private static IEnumerable<object> On(Node n) { return n.Components.Cast<object>().Concat(new object[] { n.Transform }); }
     public static T Component_GetComponent<T>(Component c) { return On(nodes[c]).OfType<T>().FirstOrDefault(); }
     public static Component Component_GetComponent(Component c, Type type) { return (Component)On(nodes[c]).FirstOrDefault(type.IsInstanceOfType); }
+    public static T[] Component_GetComponents<T>(Component c) { return On(nodes[c]).OfType<T>().ToArray(); }
     public static bool Component_TryGetComponent<T>(Component c, out T found) { found = Component_GetComponent<T>(c); return found != null; }
     public static bool GameObject_TryGetComponent<T>(GameObject g, out T found) { found = GameObject_GetComponent<T>(g); return found != null; }
     public static T Component_GetComponentInParent<T>(Component c, bool all)

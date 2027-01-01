@@ -177,6 +177,9 @@ internal static class Check
         CheckLists();
         CheckFlanker();
         CheckUndertow();
+        CheckListed();
+        CheckIfrit();
+        CheckKeys();
 
         Console.WriteLine(failed == 0 ? "Livery Pack with the KR-44: all checks passed." : failed + " checks failed.");
         return failed == 0 ? 0 : 1;
@@ -239,7 +242,7 @@ internal static class Check
         Expect("the VL-85 lists what it can show", Listed("HeavyLiftTandem1", donor, "MY_VL85_Woodland") == "Grey, MY_VL85_Woodland");
         Expect("and its own colours if there is nothing else", Listed("HeavyLiftTandem1", donor) == "Grey, Desert, Navy");
         Expect("the SH-52 lists its own liveries and calls its standard paint what it is", Listed("UT_Angler", donor, "MY_SH52_Navy") == "BDF Sea Gray, MY_SH52_Navy");
-        Expect("a KR-67 with wings of its own lists no liveries for the plain one", Listed("JP_KR67_X2", donor, "Steam") == "Grey, Desert, Navy" && Listed("JP_KR67_B", donor, "Steam") == "Grey, Desert, Navy, Steam");
+        Expect("a KR-67 with wings of its own lists no liveries for the plain one", Listed("JP_KR67_X2", donor, "Steam") == "Grey, Desert, Navy" && Listed("JP_KR67_X2", donor, "Steam", "MY_KR67X2_BDF") == "Grey, Desert, Navy, MY_KR67X2_BDF" && Listed("JP_KR67_B", donor, "Steam") == "Grey, Desert, Navy, Steam");
         var loud = new[] { "Grey/1", "Test Aggressor/2", "Sea Blue/3", "Tropical Ace/4" };
         Expect("the Rafale loses its garish liveries only", Listed("RafaleM_AC8", loud, "Tropical Ace") == "Grey, Sea Blue, Tropical Ace");
         Expect("and another aircraft keeps liveries of the same name", Listed("Fighter1", loud) == "Grey, Test Aggressor, Sea Blue, Tropical Ace");
@@ -305,6 +308,116 @@ internal static class Check
             AccessTools.Method(Coat, "Chosen").Invoke(null, new object[] { aircraft });
             Expect(key + ": and gets its own paint back", hull.sharedMaterials.SequenceEqual(new[] { black, skin, black, skin }));
         }
+    }
+
+    /// <summary>As the mods have them: on the aircraft, with the surfaces that they paint.</summary>
+    private sealed class Su47Liveries : MonoBehaviour { private Renderer[] paintedSurfaces; internal void Take(params Renderer[] all) { paintedSurfaces = all; } }
+    private sealed class F15Liveries : MonoBehaviour { private Renderer[] paintedSurfaces; internal void Take(params Renderer[] all) { paintedSurfaces = all; } }
+    private sealed class F35CLiveries : MonoBehaviour
+    {
+        private Renderer[] paintedSurfaces;
+        private int[] paintedTileIndices;
+        internal void Take(int[] tiles, params Renderer[] all) { paintedTileIndices = tiles; paintedSurfaces = all; }
+    }
+
+    private static Aircraft Plane(string key, out Node node)
+    {
+        node = Engine.Of(new GameObject(key));
+        var aircraft = Engine.Add<Aircraft>(node);
+        var kind = Engine.New<AircraftDefinition>();
+        kind.jsonKey = kind.unitName = key;
+        ((Unit)aircraft).definition = kind;
+        ((Unit)aircraft).partLookup = new List<UnitPart>();
+        return aircraft;
+    }
+
+    private static LiveryData Wear(Aircraft aircraft, string name)
+    {
+        var livery = Engine.New<LiveryData>();
+        livery.Texture = Picture(name);
+        AccessTools.Field(typeof(Aircraft), "LiveryKey").SetValue(aircraft, File(name));
+        AccessTools.Method(Coat, "Wear").Invoke(null, new object[] { aircraft, livery });
+        return livery;
+    }
+
+    private static void TakeOff(Aircraft aircraft)
+    {
+        AccessTools.Field(typeof(Aircraft), "LiveryKey").SetValue(aircraft, new LiveryKey(0));
+        AccessTools.Method(Coat, "Chosen").Invoke(null, new object[] { aircraft });
+    }
+
+    /// <summary>Jets whose mod keeps a list of its skin and knows only its own liveries.</summary>
+    private static void CheckListed()
+    {
+        Texture2D standard = Picture("standard"), seat = Picture("seat");
+        Aircraft berkut = Plane("Su47_Berkut", out Node node);
+        MeshRenderer hull = Surface(node, "hull", standard, standard), cockpit = Surface(node, "cockpit", seat, seat);
+        Material before = hull.sharedMaterial;
+        Engine.Add<Su47Liveries>(node).Take(hull, null);
+        LiveryData livery = Wear(berkut, "MY_Su47_BDF");
+        Expect("a jet with a list of its skin wears a livery there, in both places of the shader, and nowhere else", Shows(hull, livery.Texture) && hull.sharedMaterial.GetTexture("_Basecolor") == livery.Texture && Shows(cockpit, seat));
+        LiveryData other = Wear(berkut, "MY_Su47_PALA");
+        Expect("and another one after it", Shows(hull, other.Texture));
+        TakeOff(berkut);
+        Expect("and gets its own paint back", hull.sharedMaterial == before);
+
+        Aircraft eagle = Plane("F15EX_MTD", out node);
+        MeshRenderer body = Surface(node, "F-15EX Airframe", standard, standard), tank = Surface(node, "F-15EX CFT", seat, seat);
+        Engine.Add<F15Liveries>(node).Take(body, tank);
+        livery = Wear(eagle, "MY_F15EX_BDF");
+        Expect("the F-15EX's tanks keep their own picture", Shows(body, livery.Texture) && Shows(tank, seat));
+
+        Aircraft mirage = Plane("Mirage4000", out node);
+        MeshRenderer skin = Surface(node, "skin", standard, standard);
+        Wear(mirage, "MY_Mirage4000_BDF");
+        Expect("a jet without the mod's list stays as it is", Shows(skin, standard));
+
+        Aircraft first = Plane("F35C_LightningII", out Node one), second = Plane("F35C_LightningII", out Node two);
+        MeshRenderer nose = Surface(one, "F35C Airframe 1001", standard, standard), tail = Surface(one, "F35C Airframe 1004", standard, standard), wingmansNose = Surface(two, "F35C Airframe 1001", standard, standard);
+        Engine.Add<F35CLiveries>(one).Take(new[] { 0, 3 }, nose, tail);
+        Engine.Add<F35CLiveries>(two).Take(new[] { 0 }, wingmansNose);
+        livery = Wear(first, "MY_F35C_BDF");
+        AccessTools.Field(typeof(Aircraft), "LiveryKey").SetValue(second, File("MY_F35C_BDF"));
+        AccessTools.Method(Coat, "Wear").Invoke(null, new object[] { second, livery });
+        Texture cut = nose.sharedMaterial.GetTexture("_Livery");
+        Expect("the F-35C gets one picture for each part of its skin", cut is RenderTexture && tail.sharedMaterial.GetTexture("_Livery") is RenderTexture && !Shows(tail, cut));
+        Expect("and two in the same paint share them", Shows(wingmansNose, cut));
+        TakeOff(first);
+        Expect("a shared picture stays as long as one of them wears it", !Engine.Destroyed.Contains(cut) && Shows(wingmansNose, cut));
+        TakeOff(second);
+        Expect("and is thrown away after the last", Engine.Destroyed.Contains(cut));
+    }
+
+    /// <summary>The KR-67-X2 has one picture for the hull and one for the wings.</summary>
+    private static void CheckIfrit()
+    {
+        Texture2D standard = Picture("standard"), seat = Picture("seat");
+        Aircraft ifrit = Plane("JP_KR67_X2", out Node node);
+        MeshRenderer hull = Surface(node, "Multirole1_skin (Instance)", standard, standard), wing = Surface(node, "KR-67-X2 | skin", standard, standard), cockpit = Surface(node, "Cockpit", seat, seat);
+        Wear(ifrit, "MY_KR67X2_BDF");
+        Texture left = hull.sharedMaterial.GetTexture("_Livery"), right = wing.sharedMaterial.GetTexture("_Livery");
+        Expect("the KR-67-X2's hull and wings each get their half", left is RenderTexture && right is RenderTexture && left != right && Shows(cockpit, seat));
+        TakeOff(ifrit);
+        Expect("and their own paint back", Shows(hull, standard) && Shows(wing, standard));
+    }
+
+    /// <summary>Our livery files name aircraft by key.</summary>
+    private static void CheckKeys()
+    {
+        MethodInfo after = AccessTools.Method(typeof(Plugin).Assembly.GetTypes().First(type => AccessTools.DeclaredMethod(type, "AfterCheck") != null), "AfterCheck");
+        Func<string, string, bool, bool> fits = (names, key, game) =>
+        {
+            object data = FormatterServices.GetUninitializedObject(typeof(LiveryMetaData));
+            AccessTools.Field(typeof(LiveryMetaData), "Aircraft").SetValue(data, names);
+            var aircraft = Engine.New<AircraftDefinition>();
+            aircraft.jsonKey = key;
+            var all = new object[] { data, aircraft, game };
+            after.Invoke(null, all);
+            return (bool)all[2];
+        };
+        Expect("a livery file may name several aircraft by key", fits("JP_FS20_E,JP_EF20_G", "JP_EF20_G", false) && fits("JP_FS20_E,JP_EF20_G", "JP_FS20_E", false));
+        Expect("and fits no other, nor one whose key only begins like it", !fits("JP_FS20_E,JP_EF20_G", "JP_FS20_EX", false) && !fits(null, "JP_FS20_E", false) && !fits("FS-20 Vortex", "", false));
+        Expect("what fits by the game's own rule still does", fits("FS-20 Vortex", "JP_FS20_CTOL", true));
     }
 
     private static MeshRenderer Lit(Node parent, string name, Texture picture)

@@ -24,6 +24,15 @@ MY_KR37_Woodland  woodland  Woodland
 MY_UC48_Woodland  woodland  Woodland
 MY_SH52_Temperate  woodland  BDF Temperate
 MY_MR7_Pixel  woodland  BDF Pixel Green
+MY_Gripen_BDF  woodland  BDF Temperate Camo
+MY_F16XL_BDF  woodland  BDF Temperate Camo
+MY_MiG31_BDF  woodland  BDF Dark Green Camo
+MY_Fenrir_BDF  woodland  BDF Temperate Camo
+MY_UC48_BDF  woodland  BDF Temperate Camo
+MY_RH68_BDF  woodland  BDF Dark Green Camo
+MY_BT01_BDF  woodland  BDF Temperate Camo
+MY_A55B_BDF  woodland  BDF Temperate Camo
+MY_Su25_BDF  woodland  BDF Temperate Camo
 
 # desert
 3435482070  desert  "Almuharib" (Dubeard)
@@ -49,6 +58,30 @@ MY_UC48_Desert  desert  Desert
 MY_XF72_Desert  desert  Desert
 MY_SH52_Desert  desert  PALA Desert Stripe
 MY_MR7_Desert  desert  PALA Desert Camo
+MY_Gripen_PALA  desert  PALA Desert Camo
+MY_Mirage4000_PALA  desert  PALA Desert Wave
+MY_KR67X2_PALA2  desert  PALA Desert Splinter
+MY_Vortex_PALA  desert  PALA Desert Camo
+MY_Falken_PALA  desert  PALA Desert Splinter
+MY_Morgan_PALA  desert  PALA Steppe Camo
+MY_EA36_PALA  desert  PALA Desert Camo
+MY_F15EX_PALA  desert  PALA Desert Splinter
+MY_F16XL_PALA  desert  PALA Brown Camo
+MY_MiG31_PALA  desert  PALA Steppe Grey
+MY_Wyvern_PALA  desert  PALA Desert Two-Tone
+MY_Scarface_PALA  desert  PALA Steppe Camo
+MY_Fenrir_PALA  desert  PALA Desert Camo
+MY_UC48_PALA  desert  PALA Desert Camo
+MY_RH68_PALA  desert  PALA Steppe Camo
+MY_FS9B_PALA  desert  PALA Desert Camo
+MY_QS46_PALA  desert  PALA Steppe Camo
+MY_BT01_PALA  desert  PALA Desert Camo
+MY_VL85_PALA  desert  PALA Desert Camo
+MY_F15_PALA  desert  PALA Desert Splinter
+MY_Su35_PALA  desert  PALA Steppe Camo
+MY_A55B_PALA  desert  PALA Desert Camo
+MY_Su25_PALA  desert  PALA Steppe Camo
+MY_FS42_PALA  desert  PALA Desert Camo
 
 # sea
 3681905042  sea  BDF Two-Tone Navy (p51guy16)
@@ -73,6 +106,26 @@ MY_RH68_Sea_Grey  sea  Sea Grey
 MY_SH52_Navy  sea  PALA Navy
 MY_MR7_Hex  sea  BDF Navy Hex
 MY_MR7_Splinter  sea  PALA Navy Splinter
+MY_F35C_BDF  sea  BDF Navy Gray
+MY_F35C_PALA  sea  PALA Navy Splinter
+MY_Su47_PALA  sea  PALA Navy Splinter
+MY_KR67X2_BDF2  sea  BDF Sea Camo
+MY_Vortex_BDF2  sea  BDF Sea Camo
+MY_Vortex_PALA2  sea  PALA Navy Splinter
+MY_Shinden_PALA  sea  PALA Navy Splinter
+MY_EA36_BDF  sea  BDF Sea Camo
+MY_Rafale_BDF  sea  BDF Navy Grey
+MY_Rafale_PALA  sea  PALA Navy Splinter
+MY_Su33_BDF  sea  BDF Sea Grey Camo
+MY_Scarface_BDF  sea  BDF Sea Camo
+MY_Nosferatu_PALA  sea  PALA Navy Splinter
+MY_KR37_BDF  sea  BDF Sea Camo
+MY_KR37_PALA  sea  PALA Navy Splinter
+MY_QS46_BDF  sea  BDF Sea Camo
+MY_J36_PALA  sea  PALA Navy Splinter
+MY_Su35_BDF  sea  BDF Sea Camo
+MY_P220_BDF  sea  BDF Navy Grey
+MY_FS42_PALA2  sea  PALA Navy Splinter
 
 # snow
 3264537064  snow  PALA Digital Winter (jonitro)
@@ -85,6 +138,7 @@ MY_BT01_Arctic  snow  Arctic Splinter
 TAL_Ifrit_GlacierSplinter  snow  Glacier Splinter
 MY_Su35_Arctic  snow  Arctic Splinter
 MY_XF72_Arctic  snow  Arctic
+MY_Wyvern_BDF  snow  BDF Arctic Camo
 
 # grey
 3787195538  grey  PALA Serdyukov Two-Tone (Faith)
@@ -102,6 +156,31 @@ MY_Su25_Grey  grey  Two-Tone Grey
 MY_Su35_Grey  grey  Frontline Grey
 MY_YAL1_Storm  grey  Storm Camo
 MY_MR7_Grey  grey  BDF Matte Gray
+MY_Mirage4000_BDF  grey  BDF Air Superiority
+MY_Su47_BDF  grey  BDF Gray Camo
+MY_KR67X2_BDF  grey  BDF Air Superiority Grey
+MY_Vortex_BDF  grey  BDF Grey Camo
+MY_Adler_BDF  grey  BDF Grey
+MY_Falken_BDF  grey  BDF Low Visibility
+MY_Raven_BDF  grey  BDF Grey Camo
+MY_Raven_PALA  grey  PALA Dark Splinter
+MY_Morgan_BDF  grey  BDF Two-Tone Grey
+MY_Shinden_BDF  grey  BDF Air Superiority
+MY_F15EX_BDF  grey  BDF Low Visibility
+MY_Su33_PALA  grey  PALA Dark Splinter
+MY_Su57_BDF  grey  BDF Grey Camo
+MY_Nosferatu_BDF  grey  BDF Dark Grey
+MY_FS9B_BDF  grey  BDF Grey Camo
+MY_XF72_BDF  grey  BDF Dark Grey
+MY_F15_BDF  grey  BDF Air Superiority
+MY_F35A_BDF  grey  BDF Low Visibility
+MY_F35A_PALA  grey  PALA Dark Splinter
+MY_J36_BDF  grey  BDF Grey Camo
+MY_PWMk1_BDF  grey  BDF Grey Camo
+MY_PWMk1_PALA  grey  PALA Dark Splinter
+MY_YF23_BDF  grey  BDF Low Visibility
+MY_Mercator_BDF  grey  BDF Grey Camo
+MY_FS42_BDF  grey  BDF Grey Camo
 
 # night
 3585355950  night  Spec-Ops (Radium)
@@ -111,3 +190,8 @@ MY_MR7_Grey  grey  BDF Matte Gray
 MY_YAL1_Night  night  Night Laser
 MY_YAL1_PALA  night  PALA Matte Black
 MY_SH52_Black  night  PALA Black
+MY_KR67X2_PALA  night  PALA Night Camo
+MY_Adler_PALA  night  PALA Night Camo
+MY_Su57_PALA  night  PALA Night Camo
+MY_XF72_PALA  night  PALA Night Camo
+MY_YF23_PALA  night  PALA Night Camo

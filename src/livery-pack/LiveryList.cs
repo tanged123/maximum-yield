@@ -19,7 +19,7 @@ internal static class LiveryList
 
     /// <summary>
     /// Jets with wings of their own, which their mod paints for its own liveries only. It lets every KR-67 livery onto the list,
-    /// and those leave the wings in the last paint.
+    /// and those leave the wings in the last paint. Ours for the X2 have a part for the wings.
     /// </summary>
     private static readonly HashSet<string> ownOnly = new HashSet<string> { "JP_KR67_X2", "JP_KR67_EKT" };
 
@@ -70,7 +70,7 @@ internal static class LiveryList
         list.RemoveAll(option => option.key.Type == LiveryKey.KeyType.AppData && garishFolders.Contains(option.key.AppDataName));
         if (garish.TryGetValue(aircraft.jsonKey ?? "", out HashSet<string> loud))
             list.RemoveAll(option => option.key.Type == LiveryKey.KeyType.Builtin && option.key.Index != 0 && loud.Contains(option.label));
-        if (ownOnly.Contains(aircraft.jsonKey ?? "")) list.RemoveAll(option => option.key.Type != LiveryKey.KeyType.Builtin);
+        if (ownOnly.Contains(aircraft.jsonKey ?? "")) list.RemoveAll(option => option.key.Type != LiveryKey.KeyType.Builtin && !(option.key.AppDataName ?? "").StartsWith("MY_KR67X2_"));
         // The first one stays: every aircraft arrives in it, and a menu that opens on it has to be able to name it.
         if (plain.Contains(aircraft.jsonKey ?? "") && list.Exists(option => option.key.Type != LiveryKey.KeyType.Builtin))
             list.RemoveAll(option => option.key.Type == LiveryKey.KeyType.Builtin && option.key.Index != 0);

@@ -1705,6 +1705,10 @@ static class Check
             Same(key + " starts to fade after the quick way out", limit.x * SpeedLimits.FadeFrom / 3.6f > SpeedLimits.Slow, true);
         }
 
+        SpeedLimits.Install(new Harmony("speed check"));
+        Patches step = Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(Turbojet), "FixedUpdate"));
+        Same("Engine step patched, last in line", step?.Prefixes.Count + "/" + step?.Prefixes.Min(patch => patch.priority) + "/" + step?.Finalizers.Count, "1/" + int.MinValue + "/1");
+
         var engine = New<Turbojet>();
         var nozzle = New<JetNozzle>();
         System.Reflection.FieldInfo burners = AccessTools.Field(typeof(JetNozzle), "afterburners");

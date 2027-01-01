@@ -40,6 +40,7 @@ internal static class Check
         CheckSquadronNames();
         CheckPilots();
         CheckCrews();
+        CheckShips();
 
         var director = (Director)speech.GetField("Director", All).GetValue(null);
         object host = FormatterServices.GetUninitializedObject(typeof(Plugin));
@@ -193,6 +194,22 @@ internal static class Check
         Expect("both controllers work at a tower, one in each mission", steady && shifts.SetEquals(new[] { "Cleared.", "Cleared, dear." }));
         Expect("other towers keep theirs", say("tower_proc_takeoff", "tower_station", "Maris Airport", null) == "Cleared.");
         Expect("Overwatch's own lines are as they were", (string)line.GetField("Text", All).GetValue(lines["unit-1/tower_proc_takeoff"]) == "Cleared." && warnings.Count == 0);
+    }
+
+    private static void CheckShips()
+    {
+        Type comms = AppDomain.CurrentDomain.GetAssemblies().First(a => a.GetName().Name == "Overwatch").GetType("Overwatch.Comms.CommsDirector");
+        Type ships = typeof(Plugin).Assembly.GetType("RadioDirector.Battlefield.ShipCalls");
+        ships.GetMethod("Install", All).Invoke(null, new object[] { new Harmony("ships") });
+        Expect("Overwatch's ships are as expected: " + string.Join("; ", warnings), warnings.Count == 0);
+        MethodInfo send = comms.GetMethod("Send");
+        if (send == null) return; // the real Overwatch
+        object director = Activator.CreateInstance(comms, true);
+        Func<string, bool, bool> says = (key, controller) => (bool)send.Invoke(director, new object[] { key, controller });
+        Expect("a ship reports a leak once in a while", says("condition_flood", false) && !says("condition_flood", false));
+        Expect("other news goes through", says("condition_fire", false) && says("condition_urgent", false) && says("condition_urgent", false) && says("hit", true) && says("hit", true));
+        ships.GetMethod("NewMission", All).Invoke(null, null);
+        Expect("and again in the next mission", says("condition_flood", false));
     }
 
     private static bool Never(object line) { return false; }

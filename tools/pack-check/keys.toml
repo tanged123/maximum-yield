@@ -21,13 +21,6 @@ keys = [
     "Controls / Open effects panel = F8 + LeftControl",
 ]
 
-[mods."aaron.boscali.weather-unified.cfg"]
-when = "flight"
-why = "The weather console works for the host only and opens with Ctrl."
-keys = [
-    "Weather / ConsoleKey = O",
-]
-
 [mods."br.japensou.nuclearoption.currentdamage.cfg"]
 when = "Courier"
 why = "The menu of the Courier's camera and loading range, which the game has no key for."

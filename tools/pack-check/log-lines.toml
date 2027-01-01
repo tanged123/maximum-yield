@@ -15,7 +15,7 @@ loaded = "\\] Loading: [\\d.]+ s without sound"
 [[plugin]]
 name = "Looks"
 good = [
-    { line = "New looks for: B-52J, Centurion, Praetor, PB-22, B-1B, ADA-01B Adler, XFA-27 Scarface, KR-44, J-36, (FQ-20AN, )?Poeing Pack, P220, Su-25, Eroge Weapon Pack, Models, Undertow, First-person pilot" },
+    { line = "New looks for: B-52J, Centurion, Praetor, PB-22, B-1B, ADA-01B Adler, XFA-27 Scarface, KR-44, J-36, (FQ-20AN, )?Poeing Pack, P220, Su-25, (Varun, )?Eroge Weapon Pack, Models, Undertow, First-person pilot" },
     { line = "First-person pilot sits below the eye, hands on the controls" },
     { line = "Looks prepared while the mission loads" },
     { line = "Models of Gunmageddon: (\\d+) of \\1 new models" },
@@ -26,6 +26,7 @@ good = [
     { line = "Models of 1509 Ship Pack: (\\d+) of \\1 new models" },
     { line = "Models of MC-260 ground vehicles: (\\d+) of \\1 new models" },
     { line = "Models of Super Ibis: (\\d+) of \\1 new models", since = "1.5.7" },
+    { line = "Varun has HF-30 Varun: (\\d+) of \\1 new models", since = "1.5.8" },
     { line = "Models of Superplanes: (\\d+) of \\1 new models" },
     { line = "Models of Eroge ships' missiles: (\\d+) of \\1 new models" },
     { line = "Models The Adler carries the Morgan's MPBM" },
@@ -37,6 +38,7 @@ good = [
     { line = "FQ-20AN nose: closed, \\d+ pieces of canopy and seat gone", when = "mission", since = "1.5.6" },
     { line = "KR-44 shapes: \\d+ parts changed", after = "AI livery: \\w+ KR-44" },
     { line = "P220 shapes: \\d+ parts changed", after = "AI livery: \\w+ P-220" },
+    { line = "Varun paint: on \\d+ surfaces", after = "AI livery: \\w+ HF-30", since = "1.5.8" },
     { line = "Su-25 breakup: \\d+ pieces", after = "AI livery: \\w+ Su-25" },
 ]
 bad = ["B-52J weapons are not turned", "J-36 isn't installed", "FQ-20AN isn't installed", "Su-25 breakup: nothing changed"]
@@ -266,8 +268,8 @@ bad = ["MY_\\w+ found nothing to paint on", "A livery could not be (?:put on|loa
 
 [[plugin]]
 name = "Mk.1 Fixes"
-good = [{ line = "\\] Ready" }, { line = "engine effects calmed", since = "1.2.0" }, { line = "The Mk\\.1 wears its new model and paint", since = "1.3.0" }, { line = "The Mk\\.1's hull is in one piece", after = "The Mk\\.1's hull", since = "1.3.1" }, { line = "railgun has the blast of the game's 1\\.5 kt bomb", since = "1.3.5" }]
-bad = ["turbines stay silent", "railgun bursts like 500 kg only", "Mk\\.1 has no afterburners", "stay without flames or afterburners", "BML-U stopped defending", "railgun could not burst", "so it keeps its look", "2 outer pylons found"]
+good = [{ line = "\\] Ready" }, { line = "engine effects calmed", since = "1.2.0" }, { line = "The Mk\\.1 wears its new model and paint", since = "1.3.0" }, { line = "The Mk\\.1's hull is in one piece", after = "The Mk\\.1's hull", since = "1.3.1" }, { line = "railgun has the blast of the game's 1\\.5 kt bomb", since = "1.3.5" }, { line = "The Mk\\.1 burns from both nozzles", after = "The Mk\\.1's hull", since = "1.3.7" }]
+bad = ["flames are not one at each nozzle", "turbines stay silent", "railgun bursts like 500 kg only", "Mk\\.1 has no afterburners", "stay without flames or afterburners", "BML-U stopped defending", "railgun could not burst", "so it keeps its look", "2 outer pylons found"]
 
 [[plugin]]
 name = "Rapid Dragon"

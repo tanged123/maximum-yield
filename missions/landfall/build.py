@@ -74,7 +74,7 @@ START_RANK, RANK_SPEED, MONEY = 4, 1.5, 70  # money in millions, for weapons
 # Free at the starting rank. The last line needs a long runway, so it flies from Marisol Main only.
 FREE = """
 Aryx_PropAttacker1 AttackHelo1 QuadVTOL1 CAS1 SuperBuccaneerS1A_Local Aryx_LightFighter1 RafaleM_AC8 Su33_FlankerD
-JP_FS20_CTOL SmallFighter1 Multirole1 ASFX_ShindenII EW1
+JP_FS20_CTOL SmallFighter1 Multirole1 ASFX_ShindenII EW1 F35C_LightningII
 F15E_StrikeEagle F35A_Vector2080 A55BEvictor_Local PB22Trident
 """.split()
 LATER = "EA36_AC8 Aryx_Interceptor1".split()  # free from rank 5

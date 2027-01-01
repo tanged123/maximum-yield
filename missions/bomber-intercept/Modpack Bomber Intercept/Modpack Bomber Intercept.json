@@ -1340,6 +1340,14 @@
      "Count": 4
     },
     {
+     "UnitType": "Mirage4000",
+     "Count": 4
+    },
+    {
+     "UnitType": "JAS39E_Gripen",
+     "Count": 4
+    },
+    {
      "UnitType": "Aryx_F22E_StrikeRaptor",
      "Count": 4
     },
@@ -1449,11 +1457,18 @@
      "Su35S",
      "F4E_Phantom",
      "AC7_YF23_BlackWidowII",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
      "BS_RH68Sparrowhawk",
      "SAH10A_Adder",
      "SolFaith_TankHelo1",
      "Behemoth_BigVepr",
      "BS_FS9BLawin",
+     "baanish_varun",
+     "F35C_LightningII",
+     "Su47_Berkut",
      "JP_FQ20_AN",
      "BS_KR37Rosomakha",
      "BS_UC48Bustard",
@@ -1468,15 +1483,6 @@
      "LVT_Ohio",
      "LVT_Columbia",
      "LVT_Belgorod",
-     "CI-39",
-     "CI-41",
-     "CI-42",
-     "CI-43",
-     "baanish_varun",
-     "JAS39E_Gripen",
-     "F35C_LightningII",
-     "Mirage4000",
-     "Su47_Berkut",
      "solar_su30",
      "J16_StrikeFlanker"
     ],

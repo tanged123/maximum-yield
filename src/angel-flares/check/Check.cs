@@ -16,6 +16,7 @@ static class Check
     const float Length = 1.2f; // Better Flares' default: 12 steps of 0.1 s
 
     static readonly Dictionary<Transform, Vector3> places = new Dictionary<Transform, Vector3>();
+    static readonly Dictionary<Component, Transform> seats = new Dictionary<Component, Transform>();
     static Aircraft player;
     static float now = 100f;
     static bool on = true;
@@ -37,6 +38,8 @@ static class Check
     static bool Place(Transform __instance, ref Vector3 __result) { __result = places.TryGetValue(__instance, out Vector3 at) ? at : Vector3.zero; return false; }
     static bool SeenFromThePlane(Vector3 position, ref Vector3 __result) { __result = position; return false; }
     static bool Local(Aircraft aircraftToCheck, ref bool __result) { __result = ReferenceEquals(aircraftToCheck, player); return false; }
+
+    static bool Where(Component __instance, ref Transform __result) => !seats.TryGetValue(__instance, out __result);
 
     static void Fake(Harmony harmony, MethodBase method, string with) => harmony.Patch(method, prefix: new HarmonyMethod(typeof(Check), with));
 
@@ -115,6 +118,9 @@ static class Check
         running = AccessTools.PropertyGetter(programType, "Running");
         Salvo.Install(new Harmony("plugin"), mod, config, () => on);
 
+        Fake(fakes, AccessTools.PropertyGetter(typeof(Component), nameof(Component.transform)), nameof(Where));
+        CheckSparing(mod, config);
+
         GameState(global::GameState.SinglePlayer);
         Aircraft c75 = Plane("CargoJet1"), giant = Plane("C31F_Transport"), fighter = Plane("Fighter1");
         player = c75;
@@ -172,6 +178,110 @@ static class Check
 
         Console.WriteLine(failures == 0 ? "All good" : failures + " failed");
         return failures == 0 ? 0 : 1;
+    }
+
+    // ---- Who gets the simulated smoke
+
+    const float GameBurn = 4f;
+    static bool spare = true;
+    static MethodInfo launched, launch;
+    static object heats;
+    static Type heatState;
+    static readonly List<string> lines = new List<string>();
+
+    static Transform At(float x)
+    {
+        var place = New<Transform>();
+        places[place] = new Vector3(x, 0f, 0f);
+        return place;
+    }
+
+    // A flare as Better Flares has it at that moment: registered, and burning twice as long as the game's.
+    static IRFlare Flare(float x)
+    {
+        var flare = New<IRFlare>();
+        seats[flare] = At(x);
+        var source = New<IRSource>();
+        Set(flare, "IR", source);
+        Set(flare, "burnTime", 2f * GameBurn);
+        object state = Activator.CreateInstance(heatState, true);
+        Set(state, "GameBurn", GameBurn);
+        Set(state, "Total", 2f * GameBurn);
+        heats.GetType().GetMethod("Add").Invoke(heats, new[] { source, state });
+        return flare;
+    }
+
+    static bool Simulated(Aircraft plane, float x)
+    {
+        IRFlare flare = Flare(x);
+        launched.Invoke(null, new object[] { flare, plane, null });
+        float burns = (float)AccessTools.Field(typeof(IRFlare), "burnTime").GetValue(flare);
+        if (burns != GameBurn && burns != 2f * GameBurn) Expect(false, "a flare burns " + burns + " s");
+        return burns == 2f * GameBurn;
+    }
+
+    // Better Flares' own method needs the running game, so getting into it ends in an error here.
+    static bool Shown(Aircraft plane, float x, bool real)
+    {
+        var point = new Point { transform = At(x) };
+        try { launch.Invoke(Program(), new object[] { plane, point, point, point, 0, real }); return false; }
+        catch (TargetInvocationException) { return true; }
+    }
+
+    static void CheckSparing(Assembly mod, ConfigFile config)
+    {
+        Type heat = mod.GetType("BetterFlares.FlareHeat");
+        heatState = heat.GetNestedType("State", AccessTools.all);
+        heats = AccessTools.Field(heat, "flares").GetValue(null);
+        launched = AccessTools.DeclaredMethod(mod.GetType("BetterFlares.FlareLook"), "Launched");
+        launch = AccessTools.DeclaredMethod(programType, "Launch");
+        var log = new BepInEx.Logging.ManualLogSource("Angel Flares");
+        log.LogEvent += (sender, e) => lines.Add(e.Data.ToString());
+        Sparing.Install(new Harmony("sparing"), mod, config, () => spare, log);
+
+        var camera = New<CameraStateManager>();
+        seats[camera] = At(0f);
+        Type holder = typeof(SceneSingleton<CameraStateManager>);
+        MemberInfo single = (MemberInfo)AccessTools.Field(holder, "i") ?? AccessTools.Property(holder, "i");
+        if (single is FieldInfo field) field.SetValue(null, camera); else ((PropertyInfo)single).SetValue(null, camera);
+
+        const float close = 1000f, between = Sparing.Near + 1000f, far = Sparing.Far + 1000f;
+        player = Plane("Fighter1");
+        Aircraft near = Plane("Fighter1"), distant = Plane("Fighter1"), giant = Plane("C31F_Transport");
+        Expect(Simulated(player, far), "the player's own flares are simulated wherever the camera is");
+        Expect(Simulated(near, close), "another aircraft's near the camera are too");
+        Expect(!Simulated(distant, far), "far away they look and burn as in the game");
+        Expect(Shown(player, far, false), "the player's salvo keeps its flares for show");
+        Expect(!Shown(giant, far, false), "a salvo far away goes without them");
+        Expect(Shown(giant, far, true), "but never without a real one");
+        spare = false;
+        Expect(Simulated(distant, far) && Shown(giant, far, false), "the setting switches it off");
+        spare = true;
+
+        now += 100f;
+        int given = 0;
+        for (int i = 0; i < Sparing.Most; i++) if (Simulated(Plane("Fighter1"), between)) given++;
+        Expect(given == Sparing.Most, "a crowd farther away is simulated up to the limit");
+        Expect(!Simulated(Plane("Fighter1"), between), "the next one isn't");
+        given = 0;
+        for (int i = 0; i < 3 * Sparing.Most; i++) if (Simulated(Plane("Fighter1"), close)) given++;
+        Expect(given == 3 * Sparing.Most, "near the camera there is no limit");
+        now += Sparing.Window + 0.01f;
+        Expect(Simulated(giant, between), "later there is room again, near ones don't take it up");
+        for (int i = 1; i < Sparing.Most; i++) Simulated(Plane("Fighter1"), between);
+        Expect(Simulated(giant, between), "a salvo that has begun keeps its look");
+
+        now = 5f;
+        Expect(Simulated(Plane("Fighter1"), between), "a new mission starts with room");
+        lines.Clear();
+        ConfigEntryBase debug = config[new ConfigDefinition("Advanced", "Debug log")];
+        debug.BoxedValue = true;
+        now = 50f;
+        Simulated(player, close);
+        Simulated(player, close);
+        Expect(lines.Count == 1 && lines[0].Contains("simulated"), "with the debug log on it counts them, once in ten seconds");
+        debug.BoxedValue = false;
+        now = 200f;
     }
 
     static void GameState(GameState state)

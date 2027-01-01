@@ -17,7 +17,7 @@ internal static class Salvo
 {
     /// <summary>Seconds the computer waits after a salvo. It holds the button for as long as a missile follows it, and would
     /// otherwise be out of flares within seconds.</summary>
-    internal const float ComputerWaits = 3f;
+    internal const float ComputerWaits = 8f;
 
     /// <summary>What is known about one aircraft from its first salvo on.</summary>
     internal sealed class State
@@ -38,34 +38,23 @@ internal static class Salvo
     internal static void Install(Harmony harmony, Assembly betterFlares, ConfigFile settings, Func<bool> on)
     {
         points = AccessTools.FieldRefAccess<FlareEjector, FlareEjector.EjectionPoint[]>("ejectionPoints");
-        stations = Need(AccessTools.DeclaredField(typeof(CountermeasureManager), "countermeasureStations"), "countermeasureStations");
-        stationContents = Need(AccessTools.Field(stations.FieldType.GetGenericArguments()[0], "countermeasures"), "countermeasures");
+        stations = Found.Need(AccessTools.DeclaredField(typeof(CountermeasureManager), "countermeasureStations"), "countermeasureStations");
+        stationContents = Found.Need(AccessTools.Field(stations.FieldType.GetGenericArguments()[0], "countermeasures"), "countermeasures");
 
-        ConfigEntryBase who = Setting(settings, "Angel wings", "Used by"), steps = Setting(settings, "Angel wings", "Salvo length"),
-            gap = Setting(settings, "Advanced", "Angel wings interval");
+        ConfigEntryBase who = Found.Setting(settings, "Angel wings", "Used by"), steps = Found.Setting(settings, "Angel wings", "Salvo length"),
+            gap = Found.Setting(settings, "Advanced", "Angel wings interval");
         usedBy = () => who.BoxedValue.ToString();
         seconds = () => Convert.ToSingle(steps.BoxedValue) * Convert.ToSingle(gap.BoxedValue);
         enabled = on;
 
-        Type rule = Need(betterFlares.GetType("BetterFlares.AngelWingsPatch"), "AngelWingsPatch"),
-            program = Need(betterFlares.GetType("BetterFlares.AngelWingsProgram"), "AngelWingsProgram");
-        MethodInfo applies = Method(rule, "Applies", typeof(Aircraft)), press = Method(program, "Press", typeof(FlareEjector)),
-            sides = Method(program, "Sides", typeof(Aircraft), typeof(FlareEjector.EjectionPoint).MakeByRefType(), typeof(FlareEjector.EjectionPoint).MakeByRefType());
+        Type rule = Found.Type(betterFlares, "AngelWingsPatch"),
+            program = Found.Type(betterFlares, "AngelWingsProgram");
+        MethodInfo applies = Found.Method(rule, "Applies", typeof(Aircraft)), press = Found.Method(program, "Press", typeof(FlareEjector)),
+            sides = Found.Method(program, "Sides", typeof(Aircraft), typeof(FlareEjector.EjectionPoint).MakeByRefType(), typeof(FlareEjector.EjectionPoint).MakeByRefType());
 
         harmony.Patch(applies, postfix: new HarmonyMethod(typeof(Salvo), nameof(AfterApplies)));
         harmony.Patch(press, prefix: new HarmonyMethod(typeof(Salvo), nameof(BeforePress)));
         harmony.Patch(sides, postfix: new HarmonyMethod(typeof(Salvo), nameof(AfterSides)));
-    }
-
-    private static T Need<T>(T found, string name) where T : class => found ?? throw new MissingMemberException(name);
-
-    private static MethodInfo Method(Type type, string name, params Type[] parameters) =>
-        Need(AccessTools.DeclaredMethod(type, name, parameters), name);
-
-    private static ConfigEntryBase Setting(ConfigFile settings, string section, string name)
-    {
-        var wanted = new ConfigDefinition(section, name);
-        return settings.ContainsKey(wanted) ? settings[wanted] : throw new MissingMemberException($"the setting {section}, {name}");
     }
 
     /// <summary>

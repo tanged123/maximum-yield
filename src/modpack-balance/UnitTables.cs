@@ -1035,6 +1035,22 @@ namespace ModpackBalance
             ["PWMK1"] = 2900f,
         };
 
+        /// <summary>The speed in km/h that the hangar and the encyclopedia show, where the one its mod lists is wrong.</summary>
+        internal static readonly Dictionary<string, float> TopSpeed = new Dictionary<string, float>
+        {
+            ["JAS39E_Gripen"] = 2100f,
+            ["Mirage4000"] = 2300f,
+            ["Su47_Berkut"] = 2200f,
+        };
+
+        /// <summary>The speeds in km/h near which an aircraft's engines fade out, at sea level and from 11 km up. See <see cref="global::ModpackBalance.SpeedLimits"/>.</summary>
+        internal static readonly Dictionary<string, UnityEngine.Vector2> EngineLimit = new Dictionary<string, UnityEngine.Vector2>
+        {
+            ["JAS39E_Gripen"] = new UnityEngine.Vector2(1480f, 2200f),
+            ["Mirage4000"] = new UnityEngine.Vector2(1480f, 2540f),
+            ["Su47_Berkut"] = new UnityEngine.Vector2(1480f, 2200f),
+        };
+
         /// <summary>Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. Their tag becomes their name.</summary>
         internal static readonly HashSet<string> BorrowedTags = new HashSet<string>
         {

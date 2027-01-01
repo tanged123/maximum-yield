@@ -66,6 +66,8 @@ weapon drones. The Nekton boat counts as crewed. An aircraft that launches drone
 | `never_carries` | Weapons of the game that it may not select |
 | `not_on_station` | The same for single stations, by the start of the station's name |
 | `fastest` | Speed in km/h that it reaches, if that is more than the top speed its mod lists, for example in a short burst. The overspeed warning waits for it. |
+| `top_speed` | Speed in km/h to show in place of the one its mod lists |
+| `engine_limit` | `{ sea = 1480, high = 2200 }`: near these speeds in km/h, at sea level and from 11 km up, its engines fade out. For a jet whose mod makes it far too fast. In level flight it ends a little below. |
 | `no_nuclear` | `true` for no nuclear weapons at all |
 | `ignore_author_loadouts` | `true` if its author's loadouts shouldn't widen what it may select |
 | `own_weapons` | The weapons its own mod brings, by kind, the best first. Its loadouts take these first. |

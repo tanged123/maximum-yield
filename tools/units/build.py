@@ -137,6 +137,11 @@ def modpack_balance(records):
                    [(key, quote(value)) for key, value in having("code")]),
         dictionary("The speed in km/h that an aircraft reaches, if that is more than the top speed its mod lists.", "Fastest", "float",
                    [(key, number(value)) for key, value in having("fastest")]),
+        dictionary("The speed in km/h that the hangar and the encyclopedia show, where the one its mod lists is wrong.", "TopSpeed", "float",
+                   [(key, number(value)) for key, value in having("top_speed")]),
+        dictionary("The speeds in km/h near which an aircraft's engines fade out, at sea level and from 11 km up. See <see cref=\"global::ModpackBalance.SpeedLimits\"/>.",
+                   "EngineLimit", "UnityEngine.Vector2",
+                   [(key, f"new UnityEngine.Vector2({number(value['sea'])}, {number(value['high'])})") for key, value in having("engine_limit")]),
         keys("Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. "
              "Their tag becomes their name.", "BorrowedTags", flagged("borrowed_skins")),
         dictionary("Further names that player-made skins for an aircraft go by.", "SkinNames", "string[]",

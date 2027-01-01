@@ -332,6 +332,7 @@ static class Check
         NuclearNameChecks();
 
         FlankerChecks();
+        SpeedChecks();
         Type flares = Loaded("J16_Compat035", "Patches");
         if (flares != null) Same("J-16 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(flares, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
         Console.WriteLine(flares != null ? "J-16 mod: checked" : "J-16 mod: not found, skipped");
@@ -1038,8 +1039,16 @@ static class Check
         Same("Real missile on a bare wing", $"{seated.x:0.00} {seated.y:0.00} {seated.z:0.00}", "0.01 -0.14 0.10");
         // A longer, thicker missile in a bay: its top stays below the roof, and it sits about the middle of the jet's own one.
         Vector3 hung = WeaponGaps.Hung(new Bounds(new Vector3(0f, -0.5f, 0.3f), new Vector3(0.4f, 0.4f, 4f)), new Vector3(0f, -0.5f, 0f),
-            new Bounds(new Vector3(0.2f, -0.1f, 1f), new Vector3(0.2f, 0.2f, 3f)));
-        Same("Real missile in a bay", $"{hung.x:0.00} {hung.y:0.00} {hung.z:0.00}", "0.20 -0.20 0.70");
+            new Bounds(new Vector3(0.2f, -0.1f, 1f), new Vector3(0.2f, 0.2f, 3f)), false);
+        Same("Real missile by its shape", $"{hung.x:0.00} {hung.y:0.00} {hung.z:0.00}", "0.20 -0.20 0.70");
+        hung = WeaponGaps.Hung(new Bounds(new Vector3(0f, -0.5f, 0.3f), new Vector3(0.4f, 0.4f, 4f)), new Vector3(0f, -0.5f, 0f),
+            new Bounds(new Vector3(0.2f, -0.1f, 1f), new Vector3(0.2f, 0.2f, 3f)), true);
+        Same("Thick missile in a bay stays above the doors", $"{hung.x:0.00} {hung.y:0.00} {hung.z:0.00}", "0.20 0.00 0.70");
+        Bounds[] twoBombs = { new Bounds(new Vector3(-0.2f, 0f, 1f), Vector3.one), new Bounds(new Vector3(0.2f, 0f, 1f), Vector3.one) };
+        WeaponGaps.Spread(twoBombs, 0.55f);
+        WeaponGaps.Spread(twoBombs, 0.3f);
+        Same("Wide twoBombs side by side", string.Join(" ", twoBombs.Select(bomb => bomb.center.x.ToString("0.000"))), "-0.275 0.275");
+        BerkutBay();
         Same("New keys", WeaponGaps.Stores.Select(store => store.Key).Distinct().Count(), WeaponGaps.Stores.Length);
         foreach (string aircraft in WeaponGaps.Stores.Select(store => store.Aircraft).Concat(WeaponGaps.Shared.Select(gap => gap.Item1))
                      .Concat(WeaponGaps.Twins.SelectMany(twin => new[] { twin.Item1, twin.Item3 })).Concat(WeaponGaps.Fits.SelectMany(fit => fit.Item3)).Distinct().Concat(WeaponGaps.FirstLoadout.Keys))
@@ -1658,6 +1667,67 @@ static class Check
             foreach (var part in new[] { ("AnBay", "Configure"), ("Fq20FlightControl", "TryHandOffToAi"), ("AnBadge", "BindTile"), ("AnBadge", "BindTitle") })
                 Same("Vortex mod, " + part.Item2, Harmony.GetPatchInfo(AccessTools.Method(Loaded("VortexConventional", part.Item1), part.Item2))?.Prefixes.Count, 1);
         Console.WriteLine(theirBay != null ? "Vortex mod: checked" : "Vortex mod: not found, skipped");
+    }
+
+    // The R-73s in the Su-47's front bay, measured on both models: the inside of the closed door falls from -0.91 m at 3.55 m
+    // ahead of the jet's middle to -1.06 m at 6.3 m, the roof is flat, and the missile's fins are widest 1.1 to 1.4 m behind its middle.
+    static void BerkutBay()
+    {
+        WeaponGaps.Store store = WeaponGaps.Stores.First(one => one.Key == "mpb_su47_bay_r73");
+        Quaternion tilt = WeaponGaps.Tilt(store.NoseDown);
+        var own = new Bounds(new Vector3(0f, -0.8033f, 5.0228f), new Vector3(0.3f, 0.3f, 2.7f));
+        Vector3 place = WeaponGaps.Tucked(new Bounds(Vector3.zero, new Vector3(0.38f, 0.38f, 2.9f)), Vector3.zero, own, tilt, store.Moved);
+        foreach (var fin in new[] { (-1.45f, 0.08f), (-1.4f, 0.175f), (-1.3f, 0.19f), (-1.1f, 0.184f), (-0.7f, 0.184f), (0.3f, 0.109f), (0.9f, 0.135f), (1.45f, 0.051f) })
+            foreach (float side in new[] { -fin.Item2, fin.Item2 })
+            {
+                Vector3 point = place + tilt * new Vector3(0f, side, fin.Item1);
+                Same($"R-73 inside the Su-47's front bay at {fin.Item1}, {side}", point.y > -0.907f - (point.z - 3.55f) * 0.0553f + 0.01f && point.y < -0.48f && point.z > 3.3f && point.z < 6.45f, true);
+            }
+    }
+
+    static void SpeedChecks()
+    {
+        // Worked out from each mod's own numbers: thrust in newtons near its limit with full afterburner, and drag area in m2.
+        var jets = new[]
+        {
+            ("Su47_Berkut", 346900f, 217400f, 0.61f), ("JAS39E_Gripen", 120500f, 36100f, 0.285f), ("Mirage4000", 191500f, 60500f, 0.73f)
+        };
+        Same("Jets with an engine limit", string.Join(" ", UnitTables.EngineLimit.Keys.OrderBy(key => key)), string.Join(" ", jets.Select(jet => jet.Item1).OrderBy(key => key)));
+        foreach (var jet in jets)
+        {
+            string key = jet.Item1;
+            Vector2 limit = UnitTables.EngineLimit[key];
+            float sea = LevelSpeed(jet.Item2, jet.Item4, 1.225f, 0f, limit), up = LevelSpeed(jet.Item3, jet.Item4, 0.329f, 12000f, limit);
+            Console.WriteLine($"  {key}: {sea:0} km/h at sea level, {up:0} at 12 km");
+            Same(key + " at sea level", sea > 1400f && sea < 1500f, true);
+            Same(key + " at 12 km", Math.Abs(up - UnitTables.TopSpeed[key]) < 50f, true);
+            Same(key + " flies as before below 1280 km/h", SpeedLimits.Share(1280f / 3.6f, 0f, limit), 1f);
+            Same(key + " starts to fade after the quick way out", limit.x * SpeedLimits.FadeFrom / 3.6f > SpeedLimits.Slow, true);
+        }
+
+        var engine = New<Turbojet>();
+        var nozzle = New<JetNozzle>();
+        System.Reflection.FieldInfo burners = AccessTools.Field(typeof(JetNozzle), "afterburners");
+        Type kind = burners.FieldType.GetElementType();
+        object burner = FormatterServices.GetUninitializedObject(kind);
+        Array made = Array.CreateInstance(kind, 1);
+        made.SetValue(burner, 0);
+        burners.SetValue(nozzle, made);
+        AccessTools.Field(typeof(Turbojet), "nozzles").SetValue(engine, new[] { nozzle });
+        AccessTools.Field(kind, "thrust").SetValue(burner, 40f);
+        engine.maxThrust = 80f;
+        object[] found = SpeedLimits.BurnersOf(engine);
+        float[] own = SpeedLimits.Weaken(engine, found, 0.25f);
+        Same("Engine fading out", engine.maxThrust + "/" + AccessTools.Field(kind, "thrust").GetValue(burner), "20/10");
+        SpeedLimits.Restore(engine, found, own);
+        Same("Engine after the step", engine.maxThrust + "/" + AccessTools.Field(kind, "thrust").GetValue(burner), "80/40");
+    }
+
+    static float LevelSpeed(float thrust, float area, float air, float altitude, Vector2 limit)
+    {
+        float speed = 250f;
+        while (speed < 1200f && thrust * SpeedLimits.Share(speed, altitude, limit) > 0.5f * air * speed * speed * area) speed += 0.5f;
+        return speed * 3.6f;
     }
 
     static void FlankerChecks()

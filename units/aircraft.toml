@@ -877,8 +877,10 @@ tier = "Workhorse"
 weapons_of = ["Europe", "NATO"]
 loadouts = ["Air to air: MBDA METEOR | IRIS-T", "Strike: GBU-12 Paveway II", "Anti-ship: RBS-15"]
 price = { ours = 68, author = 74 }
+top_speed = 2100
+engine_limit = { sea = 1480, high = 2200 }
 carries = ["IRIS-T", "MBDA METEOR", "AIM-120D", "GBU-12 Paveway II", "RBS-15"]
-why = "A light single-engine fighter that needs only 520 m of runway. It cost more than the F-16XL; now it sits just above it."
+why = "A light single-engine fighter that needs only 520 m of runway. It cost more than the F-16XL; now it sits just above it. Its engine fades out near 1450 km/h low down and 2100 high up; before, it flew 2500 above the sea."
 ace_tier = 1
 from_ships = false
 tail_hook = false
@@ -933,8 +935,10 @@ loadouts = [
 ]
 price = { ours = 42, author = 85 }
 rank = { ours = 2, author = 3 }
+top_speed = 2300
+engine_limit = { sea = 1480, high = 2540 }
 carries = ["MICA-EM", "AASM 250 HAMMER", "GBU-12 Paveway II", "AS-30L", "AM39E Exocet"]
-why = "First flown in 1979, so it belongs below the MiG-29 and the F-15, not above them. It stays over the much older F-4E and MiG-21K, because it has more thrust and newer missiles."
+why = "First flown in 1979, so it belongs below the MiG-29 and the F-15, not above them. It stays over the much older F-4E and MiG-21K, because it has more thrust and newer missiles. Its engines fade out near 1450 km/h low down and 2300 high up; before, it flew 2400 above the sea."
 ace_tier = 1
 from_ships = false
 tail_hook = false
@@ -957,8 +961,10 @@ weapons_of = ["Russia"]
 loadouts = ["Air to air: R-77-1 | R-73", "Strike: Kh-38MT | KAB-500Kr", "Anti-ship: Kh-35U", "SEAD: Kh-31P"]
 price = { ours = 115, author = 126 }
 radar_size = { ours = 0.1, author = 0.045 }
+top_speed = 2200
+engine_limit = { sea = 1480, high = 2200 }
 carries = ["R-73", "R-77-1", "Kh-31P", "Kh-35U", "Kh-38MT", "KAB-500Kr"]
-why = "The real one was a demonstrator with little stealth, so its radar signature goes from just under the Revoker's to a little over it, and its price down to match."
+why = "The real one was a demonstrator with little stealth, so its radar signature goes from just under the Revoker's to a little over it, and its price down to match. It also flew almost 3000 km/h just above the sea; now its engines fade out near 1450 km/h there and 2200 high up."
 ace_tier = 2
 from_ships = true
 tail_hook = true

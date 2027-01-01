@@ -144,6 +144,15 @@ internal static class Wingmen
         /// <summary>How many still need a hangar, and how many will join in the air instead.</summary>
         internal int Wanted, InAir;
 
+        internal bool Failed;
+
+        internal void OnlyInAir()
+        {
+            Failed = true;
+            InAir += Wanted;
+            Wanted = 0;
+        }
+
         /// <summary>On the ground or climbing, and in the air but not there yet.</summary>
         internal readonly List<Start> Rolling = new List<Start>(), Coming = new List<Start>();
     }
@@ -176,7 +185,7 @@ internal static class Wingmen
         HarmonyMethod Ours(string name) => new HarmonyMethod(typeof(Wingmen), name) { priority = Priority.First };
         if (AccessTools.TypeByName("GroundTraffic.Plugin") is Type traffic && AccessTools.DeclaredMethod(traffic, "HasRoom") is System.Reflection.MethodInfo room)
             hasRoom = AccessTools.MethodDelegate<Func<Airbase, AircraftDefinition, bool>>(room);
-        Plugin.Log.LogInfo(hasRoom != null ? "Ground Traffic says when an airbase has room for a drone." : "Without Ground Traffic, drones start whenever a hangar is free.");
+        Plugin.Log?.LogInfo(hasRoom != null ? "Ground Traffic says when an airbase has room for a drone." : "Without Ground Traffic, drones start whenever a hangar is free.");
         // The pack hides the FQ-20A in the hangar, and then the Vortex mod refuses it everywhere, without a word.
         if (AccessTools.TypeByName(VariantRule) is Type rule)
             harmony.Patch(AccessTools.DeclaredMethod(rule, "Selectable") ?? throw new MissingMethodException(VariantRule, "Selectable"), postfix: new HarmonyMethod(typeof(Wingmen), nameof(AfterVariantRule)));
@@ -490,8 +499,10 @@ internal static class Wingmen
             }
             catch (Exception e)
             {
-                parties.RemoveAt(i);
-                Plugin.Log.LogError($"Drones without a leader: {e}");
+                Plugin.Log.LogError($"The drones of {parties[i].Leader?.definition.unitName} don't come from a hangar: {e}");
+                // Once more without the airbase. The pilot has paid for them.
+                if (parties[i].Failed) parties.RemoveAt(i);
+                else parties[i].OnlyInAir();
             }
         }
     }

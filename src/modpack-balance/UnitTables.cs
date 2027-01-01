@@ -682,6 +682,7 @@ namespace ModpackBalance
         /// <summary>Weapons that a later version added to those lists. A settings file that still has the list without them gets the new one, once.</summary>
         internal static readonly Dictionary<string, string> ChosenAdded = new Dictionary<string, string>
         {
+            ["JF17_Thunder"] = "YJ-9E",
             ["F35C_LightningII"] = "AIM-260A JATM, JSM",
             ["Mirage4000"] = "Matra Magic 2",
             ["F15EX_MTD"] = "AIM-160X SACM, GBU-31V2/B, GBU-38/B, ASM-9A Mjolnir, AAM-44 Bifrost, AIM-260A JATM",
@@ -690,8 +691,8 @@ namespace ModpackBalance
             ["MiG31B"] = "ASM-9A Mjolnir, AAM-44 Bifrost, R-37M",
             ["Su57_Felon"] = "K-30M",
             ["F35A_Vector2080"] = "AIM-160X SACM, MBDA METEOR, GBU-31V2/B, GBU-32B, GBU-38/B, ASM-9A Mjolnir, AAM-44 Bifrost, AIM-260A JATM, JSM",
-            ["J16_StrikeFlanker"] = "LD-8A",
-            ["J20_NativeMinimum"] = "ASM-9A Mjolnir, AAM-44 Bifrost",
+            ["J16_StrikeFlanker"] = "LD-8A, MPS-90",
+            ["J20_NativeMinimum"] = "ASM-9A Mjolnir, AAM-44 Bifrost, MPS-90",
             ["Eroge_J36_Yulong"] = "ASM-9A Mjolnir, AAM-44 Bifrost, LD-8A",
             ["B1B_Lancer"] = "GBU-31V2/B, GBU-38/B",
         };

@@ -18,7 +18,7 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | Rank 7 | A new rank above the game's six, for the nine superplanes, the C-31F and the UFO (see [Rank 7](#rank-7)) |
 | Drones | More of them on the C-31F, MC-260, MRB-100 Centurion and SB-150 Praetor |
 | Submarines | The five boats of the Submarine Pack are for the computer only (see [Submarines](#submarines)) |
-| Price per round | 70 weapons, 16 of them from Eroge Weapon Pack 0.3.14 (see [Eroge Weapon Pack 0.3.14](#eroge-weapon-pack-0314)). Nine of the Su-35S's own had kept the price of the small weapon they were built from, and 34 are now priced like the same weapon from another mod (see [One price for one weapon](#one-price-for-one-weapon)) |
+| Price per round | 74 weapons, 20 of them from Eroge Weapon Pack 0.3.14 (see [Eroge Weapon Pack 0.3.14](#eroge-weapon-pack-0314)). Nine of the Su-35S's own had kept the price of the small weapon they were built from, and 34 are now priced like the same weapon from another mod (see [One price for one weapon](#one-price-for-one-weapon)) |
 | AGM-111 Nemesis | Also smaller on radar, stronger against armour, and more of them in bombers (see [Nemesis](#nemesis)) |
 | PL-15E, PL-16E, PL-17E | Their radar seekers are as easy to jam and notch as the AIM-174B's from the same pack. The author's held a lock through both. Range, speed and warhead stay |
 | Hypersonic missiles on ships | A third as many YJ-17, YJ-20 and Dark Eagle, 30 seconds between launches, and a Dark Eagle that hurts ships (see [Hypersonic missiles on ships](#hypersonic-missiles-on-ships)) |
@@ -314,7 +314,7 @@ weapons most aircraft carry.
 | R-27R and R-27T of the MiG-29s | 0.89M | 0.335M and 0.295M |
 | R-60M and R-73 of the MiG-29s | 0.36M | 0.09M and 0.195M |
 | Kh-31P of the MiG-29SMT, Kh-31PD of the Su-35S | 0.68M | 1.095M |
-| AIM-9M, AIM-9X, AIM-120D of the Multi Missile pack | 0.42M, 0.55M, 0.9M | 0.15M, 0.25M, 1.32M |
+| AIM-9M, AIM-9X, AIM-120D of the Multi Missile pack | 0.42M, 0.55M, 0.9M | 0.15M, 0.25M, 1.16M |
 
 `BalanceTable.cs` has the full list. The JDAMs also have one warhead now: 755 kg for the 2000 lb bomb, which had 400 on the
 B-52J and 925 on other jets, 385 for the 1000 lb and 200 for the 500 lb one. The B-52J's own JSOW stays cheaper than the
@@ -351,10 +351,12 @@ costs. The reasons stand beside the numbers in `BalanceTable.cs`. Weapons that a
 | YJ-21, MPHM-60 | 8.5M, 3.6M | 12M, 5M, like the YJ-17 and YJ-19 |
 | SCALP-EG, both Taurus, AKF-98A, JSM | 1.95M to 2.7M | 1.5M to 2M |
 | LD-8A, AGM Armiger | 1.75M, 2.05M | 1.35M, 1.5M |
+| AIM-9X, IRIS-T, ASRAAM, Python-5 | 0.365M to 0.395M, before 0.245M to 0.29M | 0.245M to 0.29M, as before |
 | PL-10, R-74M2, GBU-8 | 0.45M, 0.31M, 0.32M | 0.25M, 0.36M, 0.205M |
 
 The older Meteor of the Multi Missile pack is hidden where the new one fits, as a copy. Real jets get the new weapons by nation. The
-R-37M goes on the MiG-31B, the AIM-260A and JSM on the F-35A and F-35C, the Matra Magic 2 on the Rafale M and Mirage 4000. No
+R-37M goes on the MiG-31B, the AIM-260A and JSM on the F-35A and F-35C, the Matra Magic 2 on the Rafale M and Mirage 4000, the
+MPS-90 on the J-16 and J-20A, the YJ-9E on the JF-17. No
 jet's first ready-made loadout changes.
 
 When an update of ours only adds weapons to an aircraft's line under `Chosen Weapons`, a saved line that was never changed by hand

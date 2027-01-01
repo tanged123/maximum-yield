@@ -1,6 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
+using NuclearOption.SavedMission;
 
 namespace DroneOrders;
 
@@ -11,6 +14,14 @@ namespace DroneOrders;
 internal static class Drones
 {
     internal const string Hammerhead = "UCAV1", Hydra = "P_MiniDrone1", Kestrel = "kestrel", Vortex = "JP_FQ20_A";
+
+    /// <summary>The heavy wingmen by what they are armed for. No carrier has them, so these names are this plugin's own.</summary>
+    internal const string VortexAir = "JP_FQ20_A_A2A", VortexGround = "JP_FQ20_A_A2G", KestrelAir = "kestrel_A2A", KestrelGround = "kestrel_A2G";
+
+    private static readonly Dictionary<string, (string Drone, string Ready)> Heavy = new Dictionary<string, (string, string)>
+    {
+        [VortexAir] = (Vortex, "Air to air"), [VortexGround] = (Vortex, "Strike"), [KestrelAir] = (Kestrel, "Air to air"), [KestrelGround] = (Kestrel, "Strike")
+    };
 
     /// <summary>In messages between players a drone's kind is a number up to 255. The mod counts its own from 1.</summary>
     internal const int FirstIndex = 64;
@@ -23,15 +34,48 @@ internal static class Drones
     {
         ("Aryx_UCAV1_internal_Fighter", "FIGHTER"), ("Aryx_UCAV1_internal_Strike", "STRIKE"), ("Aryx_UCAV1_internal_EWAR", "EWAR"),
         ("baanish_ucav1_karambit6", "SUPPRESSION"), ("P_MiniDrone1_single_A2A", "HYDRA A2A"), ("P_MiniDrone1_single_A2G", "HYDRA A2G"),
-        (Hammerhead, "Q-4D"), (Hydra, "HYDRA"), (Kestrel, "KESTREL"), (Vortex, "FQ-20A"), (Raven.Drone, "LASER")
+        (Hammerhead, "Q-4D"), (Hydra, "HYDRA"), (Kestrel, "KESTREL"), (Vortex, "FQ-20A"), (Raven.Drone, "LASER"),
+        (VortexAir, "FQ-20A A2A"), (VortexGround, "FQ-20A A2G"), (KestrelAir, "FQ-106 A2A"), (KestrelGround, "FQ-106 A2G")
     };
 
     /// <summary>Whether this type of aircraft has nobody aboard and is meant to come back.</summary>
     internal static bool Is(UnitDefinition definition) =>
         definition != null && (definition.jsonKey == Hammerhead || definition.jsonKey == Hydra || definition.jsonKey == Kestrel || definition.jsonKey == Vortex);
 
+    internal static bool IsHeavy(string kind) => Heavy.ContainsKey(kind);
+
+    /// <summary>What a drone of this kind costs with its weapons, in millions; 0 if nobody knows.</summary>
+    internal static float Price(string kind) => (float)price.Invoke(null, new object[] { kind });
+
+    /// <summary>
+    /// The weapons of this kind: those of the same drone in the bay of a carrier, or the pack's ready-made loadout for the
+    /// job. Null if there are none, or if they are made for other stations.
+    /// </summary>
+    internal static Loadout Arms(AircraftDefinition drone, string kind)
+    {
+        Loadout arms = null;
+        if (Heavy.TryGetValue(kind, out var heavy))
+            arms = (drone.aircraftParameters.StandardLoadouts ?? new StandardLoadout[0]).FirstOrDefault(ready => ready != null && ready.Name == heavy.Ready)?.loadout;
+        else if (Encyclopedia.WeaponLookup.TryGetValue(kind, out WeaponMount rack) && rack != null && rack.prefab != null)
+            arms = rack.prefab.GetComponentInChildren<MountedUnit>(true) is MountedUnit aboard && aboard != null ? (Loadout)carried.GetValue(aboard) : null;
+        int stations = drone.unitPrefab.GetComponent<Aircraft>().weaponManager.hardpointSets.Length;
+        if (arms?.mounts == null || arms.mounts.Count == 0 || arms.mounts.Count > stations)
+        {
+            Plugin.Log.LogWarning($"No weapons of its own for {kind}, so {drone.unitName} takes a ready-made loadout.");
+            return null;
+        }
+        Loadout own = arms.Clone();
+        while (own.mounts.Count < stations) own.mounts.Add(Loadout.Mount.Empty);
+        return own;
+    }
+
+    private static MethodInfo price;
+    private static FieldInfo carried;
+
     internal static void Install(Harmony harmony)
     {
+        price = Mothership.Method("Hammerheads", "Price");
+        carried = AccessTools.DeclaredField(typeof(MountedUnit), "loadout") ?? throw new MissingFieldException("MountedUnit", "loadout");
         After(harmony, "KeyOf", nameof(AfterKeyOf));
         After(harmony, "IndexOf", nameof(AfterIndexOf));
         After(harmony, "KeyAt", nameof(AfterKeyAt));
@@ -63,6 +107,7 @@ internal static class Drones
     private static void AfterPrice(string key, ref float __result)
     {
         if (__result > 0f || !Others.Any(kind => kind.Key == key)) return;
+        if (Heavy.TryGetValue(key, out var heavy)) key = heavy.Drone;
         if (Encyclopedia.WeaponLookup.TryGetValue(key, out WeaponMount mount) && mount != null && mount.info != null) __result = mount.info.costPerRound;
         else if (Encyclopedia.Lookup.TryGetValue(key, out UnitDefinition aircraft) && aircraft != null) __result = aircraft.value;
     }

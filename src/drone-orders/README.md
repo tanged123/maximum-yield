@@ -9,7 +9,7 @@ RTS mode. The mod's file stays as its author made it, and without it this plugin
 | --- | --- |
 | C-75, C-31F, Praetor, Bastion, B-75 | Launched, taken back aboard and rearmed in flight |
 | MC-260, Centurion and others with drones on a rack | Launched, then land at a base when called home, and are paid back |
-| F-35A | Two Q-4D or FQ-102, or one FQ-20A or FQ-106. Picked at the "Wingmen" station, they take off from the same airbase and join |
+| Modern fighters | Two Q-4D or FQ-102, or one FQ-20A or FQ-106. Picked at the "Wingmen" station, they take off from the same airbase and join |
 | ADF-11F Raven | Its weapon drones follow orders for the few minutes they fly. They can't land, so "come home" brings them back beside it |
 
 ## Giving orders
@@ -33,9 +33,28 @@ radial menu. The orders and the wheel are the mod's.
 
 ## Wingmen
 
-The price is that of the drones and is paid when the fighter leaves the hangar. A drone that finds no free hangar within 150
-seconds is paid back, and so is one that lands. One computer-flown F-35A in three brings two light drones, from its side's own
-stock. A jammed FQ-20A keeps its last order until the link is back. `Wingmen.Leaders` lists the fighters that can bring drones.
+`Wingmen.Leaders` lists the fighters that can bring drones:
+
+- **Two light drones or a heavy one:** the fifth and sixth generation and the superplanes. F-35A, F-35C, F-22E, YF-23, FS-20, FS-20C,
+  FS-20E, E/F-20G, KR-67, KR-67B, KRB-67A, KR-67-X2, KR-44, FS-3, Su-57, J-20A, J-36, FS-41, ASF-X, EA-36, FR-80, CFA-44, X-02S,
+  ADA-01B, ADF-01, XFA-27, ADFX-02, XFA-33B, FR-88.
+- **Two light drones:** FS-12, F-15EX, Rafale M, JAS 39E, Su-35S, J-16, Su-47.
+- **None:** the ADF-11F has drones of its own, nothing keeps up with the XF-72, and the PW-Mk.I isn't tested with them.
+
+The choice names the job, as in the bays of the big carriers: a Q-4D (Strike) has the same weapons and costs the same in both
+places. The heavy ones take the pack's ready-made loadout for air combat or for strikes.
+
+They are paid for when the fighter leaves the hangar, take off after it, and follow orders from 120 m above the ground. The pilot is
+told when they take off and when one has joined, or why none come: no free hangar within 150 seconds, a base or ship that can't
+launch them, or a start without a hangar. Then they are paid back, and so is a drone that lands. A jammed FQ-20A keeps its last
+order until the link is back.
+
+One computer-flown fighter in four brings a light pair, from its side's own stock and at most four such drones for each side.
+They count as aircraft of that side. Aces bring none.
+
+The station is always the last one and nothing hangs there. Some mods count the stations of their own aircraft, so `Wingmen.OtherMods`
+hides it from them for a moment, and adds it again if one takes it off. The Vortex mod refuses an aircraft that its settings hide, as
+the pack does with the FQ-20A, so that rule is lifted while a wingman asks for a hangar.
 
 ## The computer's aircraft
 
@@ -70,9 +89,10 @@ Carriers that the computer flies say `(computer)`.
 dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
 ```
 
-`check/run.sh <game folder> <MercatorStealthPods.dll>` runs the plugin against the code of the installed game and of the
+`check/run.sh <game folder> <MercatorStealthPods.dll> [other DLLs]` runs the plugin against the code of the installed game and of the
 mod, outside the game. It needs `mono`, `mcs` and `dotnet`. It checks the key, the texts, and that every part of the mod
-that the plugin needs is there. It does not cover how anything looks or flies.
+that the plugin needs is there. With `VortexConventional.dll` it also checks the rule about hidden
+aircraft. It does not cover how anything looks or flies.
 
 What only the game can show: how the drones look in the arms of the larger bays, how the computer flies an FQ-20A or the
 Raven's drones in formation, and how wingmen taxi behind their leader.

@@ -1,4 +1,4 @@
-// Runs the plugin on the real Client Effects & Weather outside the game. run.sh stubs Unity's native calls first, so this covers
+// Runs the plugin on the real weather mods outside the game. run.sh stubs Unity's native calls first, so this covers
 // the hooks, the mod's settings and the steps of a changing sky. How the sky looks can only be seen in the game.
 using System;
 using System.IO;
@@ -26,11 +26,12 @@ internal static class Check
         };
         Steps();
         Hooks(folders[0]);
+        DawnCheck.Run(folders[0]);
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
 
-    private static void That(bool ok, string what)
+    internal static void That(bool ok, string what)
     {
         Console.WriteLine((ok ? "ok    " : "FAIL  ") + what);
         if (!ok) failures++;
@@ -66,7 +67,7 @@ internal static class Check
         return false;
     }
 
-    private static object Blank(Type type) => System.Runtime.Serialization.FormatterServices.GetUninitializedObject(type);
+    internal static object Blank(Type type) => System.Runtime.Serialization.FormatterServices.GetUninitializedObject(type);
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void Hooks(string mods)
@@ -126,7 +127,7 @@ internal static class Check
         File.Delete(file);
     }
 
-    private static bool Silent(Action action)
+    internal static bool Silent(Action action)
     {
         try { action(); return true; }
         catch (Exception problem) { Console.WriteLine("      " + (problem.InnerException ?? problem).Message); return false; }

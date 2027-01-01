@@ -1,13 +1,15 @@
 using System;
 using BepInEx;
+using BepInEx.Bootstrap;
 using BepInEx.Logging;
 using HarmonyLib;
 
 namespace MissionWeather;
 
 /// <summary>Weather and time of day come from the mission, and are changed on the Customize Mission page, not during a flight.</summary>
-[BepInPlugin("tanged123.missionweather", "Mission Weather", "1.0.0")]
+[BepInPlugin("tanged123.missionweather", "Mission Weather", "1.1.0")]
 [BepInDependency(ClientEffects.Id, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(Dawn.Id, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log { get; private set; }
@@ -15,21 +17,32 @@ public sealed class Plugin : BaseUnityPlugin
     private void Awake()
     {
         Log = Logger;
-        if (!BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(ClientEffects.Id))
+        Cover("Client Effects & Weather", ClientEffects.Id, (harmony, _) => ClientEffects.Install(harmony));
+        Cover("Dawn", Dawn.Id, (harmony, dawn) =>
         {
-            Logger.LogInfo("Client Effects & Weather isn't installed: nothing to do");
+            Dawn.Install(harmony);
+            Dawn.HideSettings(dawn.Config);
+        });
+    }
+
+    // Each mod on its own, so that a changed version of one doesn't leave the other uncovered.
+    private void Cover(string name, string id, Action<Harmony, BaseUnityPlugin> install)
+    {
+        if (!Chainloader.PluginInfos.TryGetValue(id, out PluginInfo mod) || mod.Instance == null)
+        {
+            Logger.LogInfo($"{name} isn't installed: nothing to do for it");
             return;
         }
-        var harmony = new Harmony(Info.Metadata.GUID);
+        var harmony = new Harmony(Info.Metadata.GUID + "/" + id);
         try
         {
-            ClientEffects.Install(harmony);
-            Logger.LogInfo("Ready: weather and time of day are the mission's");
+            install(harmony, mod.Instance);
+            Logger.LogInfo($"Ready for {name}: weather and time of day are the mission's");
         }
         catch (Exception problem)
         {
             harmony.UnpatchSelf();
-            Logger.LogWarning($"Off: Client Effects & Weather is different, so it sets the weather as before ({problem.Message})");
+            Logger.LogWarning($"Off for {name}: it is different, so it sets the weather as before ({problem.Message})");
         }
     }
 }

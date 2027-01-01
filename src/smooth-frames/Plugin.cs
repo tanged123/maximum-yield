@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.32.0")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.33.0")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -91,6 +91,8 @@ namespace SmoothFrames
             catch (Exception e) { Log.LogWarning("The F-4E's whole skin is still checked in every frame. " + e); }
             try { PhantomWords.Install(harmony); }
             catch (Exception e) { Log.LogWarning("The F-4E still stops the game while it looks for the weapons it can carry. " + e.Message); }
+            try { MissileDonors.Install(harmony); }
+            catch (Exception e) { Log.LogWarning("The PL-10 to PL-17 still search all of memory at every launch. " + e); }
             try { SharpPaints.Install(harmony); }
             catch (Exception e) { Log.LogWarning("The sharper Brawler's, Vagrant's and Chicane's paints are still filled before they are read. " + e); }
             try { PartMarkers.Install(harmony); }

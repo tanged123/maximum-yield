@@ -154,7 +154,7 @@ These versions have been tested, but aren't in a finished version yet.
 | Theater Command | 0.36.36 | 0.36.37 |
 | [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | 1.2.0 |
 | [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | 1.82.0 |
-| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | 1.12.1 |
+| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | 1.12.3 |
 | [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.5.0 | 1.6.0 |
 | [Macmillan Compat](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-compat) | 1.5.0 | 1.5.1 |
 | [Baanish Armory](https://github.com/baanish/baanish-armory) | 0.8.2 | 0.9.2 |

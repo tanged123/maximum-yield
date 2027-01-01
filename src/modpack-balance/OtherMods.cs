@@ -36,6 +36,7 @@ namespace ModpackBalance
                 Try(harmony, "Undertow's railgun shell in the encyclopedia", "Undertow", "EncyclopediaShowcase", "Start",
                     prefix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.BeforeShowcase)), postfix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.AfterShowcase)));
             if (settings.Flankers) Flankers.PatchFlares(harmony);
+            Try(harmony, "Centurion's rule for its jamming pods", "Centurion", "BayLoadoutRule", "OffersWingPods", postfix: AccessTools.Method(typeof(OtherMods), nameof(OnlyWingPods)));
             if (settings.NuclearDrone) PatchNuclearDrone(harmony);
             if (settings.FullMissileWarning)
                 Try(harmony, "PL missile warning", "ErogeWeaponPack", "PackTerminalWarning", "RadarWarningRange", prefix: AccessTools.Method(typeof(OtherMods), nameof(NoHiddenRange)));
@@ -150,6 +151,16 @@ namespace ModpackBalance
         private static bool Loads(CodeInstruction line, float number)
         {
             return line.opcode == OpCodes.Ldc_R4 && line.operand is float value && value == number;
+        }
+
+        /// <summary>
+        /// The Centurion's mod blocks every station that offers its jamming pods until the Centurion's radar dome is aboard. The
+        /// J-16's mod hangs every mount in the game on its pylons, those pods too, so all five were blocked for good, for AI
+        /// pilots as well. The Centurion's own station offers nothing but the pods.
+        /// </summary>
+        internal static void OnlyWingPods(HardpointSet set, ref bool __result)
+        {
+            if (__result) __result = set.weaponOptions.Count(mount => mount != null) == 1;
         }
 
         /// <summary>Null means "not a missile with a hidden warning" to the weapon pack.</summary>

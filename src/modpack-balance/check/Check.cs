@@ -337,6 +337,7 @@ static class Check
         GearChecks();
         Type flares = Loaded("J16_Compat035", "Patches");
         if (flares != null) Same("J-16 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(flares, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
+        PylonChecks();
         Console.WriteLine(flares != null ? "J-16 mod: checked" : "J-16 mod: not found, skipped");
 
         Type driver = Loaded("F35A.Vector", "Driver");
@@ -1770,6 +1771,30 @@ static class Check
         Same("Armour of the parts", $"{parts[0].pierceArmor:0.0}/{parts[0].blastArmor:0.0} {parts[1].pierceArmor:0.0}/{parts[1].blastArmor:0.0}", "26.7/80.0 13.3/40.0");
         Same("Armour is scaled once", PlaneArmour.Scale(parts, new Vector2(20f, 60f)), false);
         Same("Weaker armour stays", PlaneArmour.Scale(new[] { new ArmorProperties { pierceArmor = 15f, blastArmor = 50f } }, new Vector2(20f, 60f)), false);
+    }
+
+    /// <summary>The Centurion's jamming pods block the station made for them, but not an aircraft that merely offers them.</summary>
+    static void PylonChecks()
+    {
+        const string pods = "baanish_centurion_wing_pods";
+        WeaponMount pod = Option("Jamming Pods", 18f, pods), bomb = Option("PAB-250", 18f, "bomb");
+        HardpointSet own = Offering(pod), pylon = Offering(pod, bomb), plain = Offering(bomb);
+        Type rule = Loaded("Centurion", "BayLoadoutRule");
+        if (rule == null) return;
+        var blocked = AccessTools.Method(rule, "AfterBlockedByOtherHardpoint");
+        Func<HardpointSet, bool> blocks = station =>
+        {
+            var values = new object[] { station, Activator.CreateInstance(blocked.GetParameters()[1].ParameterType), false };
+            blocked.Invoke(null, values);
+            return (bool)values[2];
+        };
+        Same("Jamming pods block their own station, a J-16's pylon, another", blocks(own) + " " + blocks(pylon) + " " + blocks(plain), "True False False");
+        Console.WriteLine("Centurion: checked");
+    }
+
+    static HardpointSet Offering(params WeaponMount[] mounts)
+    {
+        return new HardpointSet { name = "station", weaponOptions = mounts.Prepend(null).ToList(), precludingHardpointSets = new List<byte>() };
     }
 
     static void FlankerChecks()

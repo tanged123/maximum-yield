@@ -21,7 +21,7 @@ namespace SmoothFrames
     internal sealed class FrameCost : MonoBehaviour
     {
         private const double ReportEvery = 60, MenuReportEvery = 15, ShortestReport = 10, Enough = 600, ShortestWait = 15;
-        private const int MethodsShown = 60, SlowFramesShown = 40;
+        private const int MethodsShown = 100, SlowFramesShown = 40;
 
         /// <summary>Called once enough has been measured.</summary>
         public Action Done;

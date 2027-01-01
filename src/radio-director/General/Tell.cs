@@ -85,7 +85,7 @@ namespace RadioDirector.Battlefield
 
         private static void Raise(string name, Unit speaker, string subject = null)
         {
-            if (speaker == null) return;
+            if (speaker == null || Uncrewed.Is(speaker.definition)) return;
             Happening h = Radio.About(name, speaker);
             h.Text = subject;
             if (h.Side == "own") h.Caller = Callsign(speaker) ?? (speaker is Ship ? speaker.unitName : null);

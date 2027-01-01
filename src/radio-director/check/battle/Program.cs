@@ -14,8 +14,8 @@ void Is(string what, IEnumerable<string> got, params string[] wanted)
     failed++;
     Console.WriteLine($"{what}: wanted [{string.Join(", ", wanted)}], got [{string.Join(", ", got)}]");
 }
-Loss Of(float time, Kind kind, bool ours, float value = 100f, bool me = false, bool wasMe = false, bool ace = false) =>
-    new Loss { Time = time, Kind = kind, Ours = ours, Value = value, ByPlayer = me, WasPlayer = wasMe, WasAce = ace };
+Loss Of(float time, Kind kind, bool ours, float value = 100f, bool me = false, bool wasMe = false, bool ace = false, bool drone = false) =>
+    new Loss { Time = time, Kind = kind, Ours = ours, Value = value, ByPlayer = me, WasPlayer = wasMe, WasAce = ace, WasDrone = drone };
 
 // The player's streak: each step is told once, to friends and foes, and starts again after a loss.
 var b = new Battle();
@@ -26,6 +26,13 @@ Is("fourth kill", b.Add(Of(4, Kind.Aircraft, false, me: true)), "enemy.down");
 Is("shot down", b.Add(Of(5, Kind.Aircraft, true, wasMe: true)), "player.down", "enemy.playerdown");
 Is("shot down again, unnoticed", b.Add(Of(6, Kind.Aircraft, true, wasMe: true)), "player.down");
 Is("one kill after that", b.Add(Of(7, Kind.Aircraft, false, me: true)), "enemy.down");
+
+// Nobody was aboard a drone: a loss like any other, but nobody mourns it or looks for a parachute.
+b = new Battle();
+Is("our drone", b.Add(Of(1, Kind.Aircraft, true, drone: true)));
+Is("the player's own drone", b.Add(Of(2, Kind.Aircraft, true, wasMe: true, drone: true)));
+Is("their drone", b.Add(Of(3, Kind.Aircraft, false, me: true, drone: true)), "first.kill");
+Is("three of their drones", Enumerable.Range(4, 2).SelectMany(i => b.Add(Of(i, Kind.Aircraft, false, me: true, drone: true))), "player.streak3", "enemy.streak3");
 
 // A bomb on a column is not ten kills.
 b = new Battle();

@@ -59,24 +59,17 @@ namespace RadioDirector.Battlefield
             return args?.Length == 3 && args[0].ParameterType == typeof(string) && args[1].ParameterType == typeof(string) && has.ReturnType == typeof(bool);
         }
 
-        /// <summary>Whether a callsign, such as "Gopher 1-1", belongs to a drone.</summary>
-        internal static bool IsDrone(string callsign)
-        {
-            int number = callsign == null ? -1 : callsign.LastIndexOf(' ');
-            return number > 0 && UnitTables.Uncrewed.Contains(callsign.Substring(0, number));
-        }
-
         /// <summary>Overwatch asks who speaks for a callsign, null if it has nobody. Then it leaves the call out.</summary>
         private static void OwnCaller(string __0, ref string __result)
         {
-            if (IsDrone(__0)) __result = null;
+            if (Uncrewed.IsCallsign(__0)) __result = null;
             else if (pack.Knows(__0)) __result = Pool + OwnRecordings.Mark + __0;
         }
 
         /// <summary>The same for a unit that is hit by its own side. For a drone the controller speaks up instead.</summary>
         private static void OwnVictim(string __0, string __1, ref string __result)
         {
-            if (__0 == "air" && IsDrone(__1)) __result = null;
+            if (__0 == "air" && Uncrewed.IsCallsign(__1)) __result = null;
             else if (__0 == "air" && pack.Knows(__1)) __result = OwnRecordings.Mark + __1;
         }
 

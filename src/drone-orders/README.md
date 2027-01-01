@@ -46,6 +46,11 @@ In the RTS mode the drones work for the task of their carrier: they hunt in its 
 targets or stay aboard, while the carrier stays 15 to 26 km short of the area. The commander can also send them somewhere,
 keep them close or recall them.
 
+## In the log
+
+Every launch, order, return, reload and loss is one line, such as `C-75 Mercator (player): Drone 2 recovered, rearming`.
+Carriers that the computer flies say `(computer)`.
+
 ## For other plugins
 
 - `DroneOrders.Command`: the RTS mode's side. `Running` and `TaskOf` are set by the command view, and `Send`, `Keep`, `Recall`

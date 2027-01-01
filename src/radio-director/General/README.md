@@ -45,8 +45,10 @@ files. Log line: "N recordings of the pilots prepared in N ms, beside the game. 
 
 ## Drones
 
-A drone has nobody aboard, so no pilot's voice answers for a Hammerhead, Hydra, Poacher or Kestrel. When one is hit by its own
-side, Overwatch's controller calls it out.
+A drone has nobody aboard, so no person's voice ever speaks for one, and nobody mourns it or looks for a parachute when it is
+lost. That goes for every aircraft in the group `Drones`, for ground drones, and for the drones that only fly as somebody's load
+or wingman (`Uncrewed.cs`). Kills of drones still count for the player's streak. When one is hit by its own side, Overwatch's
+controller calls it out. The game puts a pilot into drones too, so that says nothing.
 
 The drones of the player's own carrier report in one machine voice, from the pack `packs/drones`. The
 [Drone Orders](../../drone-orders/README.md) plugin tells what they report. Drones that do the same thing within 0.7 seconds make one call.

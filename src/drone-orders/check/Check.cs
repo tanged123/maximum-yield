@@ -81,6 +81,7 @@ internal static class Check
         Says("Hammerheads: select a target first", "Hammerheads: select a target first");
         Says("No Hammerheads out", "No Hammerheads out");
         That(Messages.Named("Hammerhead 2 (HYDRA A2A) lost") == "Drone 2 (HYDRA A2A) lost" && Messages.Named("No Hammerheads out") == "No drones out", "every type is called a drone");
+        That(Messages.Noted("C-31F", false, "2 Hammerheads: hunt\nHammerhead 2 lost") == "C-31F (computer): 2 drones: hunt; Drone 2 lost", "a report is one line in the log");
     }
 
     private static void Called(string text, string wanted)

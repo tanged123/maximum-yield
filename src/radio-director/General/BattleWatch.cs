@@ -120,12 +120,13 @@ namespace RadioDirector.Battlefield
                 Ours = side == ours,
                 ByPlayer = killer != null && killer.player != null && GameManager.IsLocalPlayer(killer.player),
                 WasPlayer = lostUnit.player != null && GameManager.IsLocalPlayer(lostUnit.player),
-                WasAce = AceWatch.IsAce(lostUnit.unit)
+                WasAce = AceWatch.IsAce(lostUnit.unit),
+                WasDrone = Uncrewed.Is(lostUnit.definition)
             };
             if (loss.WasPlayer) lost = true;
             if (loss.Ours) SquadWatch.Lost(lostUnit.unit);
             if (loss.ByPlayer && !loss.Ours) Saved(lostUnit.unit, ours);
-            if (loss.Ours && !loss.WasPlayer && loss.Kind == Kind.Aircraft && killer != null && AceWatch.IsAce(killer.unit))
+            if (loss.Ours && !loss.WasPlayer && loss.Kind == Kind.Aircraft && !loss.WasDrone && killer != null && AceWatch.IsAce(killer.unit))
                 Tell.About("aces.kill", lostUnit.unit);
             foreach (string name in battle.Add(loss))
                 if (name == "ship.lost") Tell.Report(name, lostUnit.unitName, lostUnit.unit);

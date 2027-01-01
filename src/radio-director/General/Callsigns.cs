@@ -36,7 +36,7 @@ namespace RadioDirector.Battlefield
                 return;
             }
             List<string> recorded = Recorded(packs);
-            names = new SquadronNames(UnitTables.Callsign, recorded);
+            names = new SquadronNames(Uncrewed.Named(UnitTables.Callsign), recorded);
             harmony.Patch(nameOf, postfix: new HarmonyMethod(typeof(Callsigns), nameof(NameBySquadron)));
             Plugin.Log.LogInfo($"One squadron name for each aircraft type, {recorded.Count} of them recorded besides Overwatch's own.");
         }

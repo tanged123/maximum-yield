@@ -243,6 +243,82 @@ internal static class Acts
         }
     }
 
+    private static void drone()
+    {
+        // The livery's picture is fetched from the graphics card. Here every livery is half one colour and half another.
+        var pixels = new Color32[Looks.Fq20an.NoseSheet.Size * Looks.Fq20an.NoseSheet.Size];
+        for (int i = 0; i < pixels.Length; i++) pixels[i] = i < pixels.Length / 2 ? new Color32(200, 180, 150, 255) : new Color32(90, 80, 60, 255);
+        Stage.Answer = pixels;
+        Stage.Give<Color32[]>(AccessTools.Method(typeof(Looks.Fq20an.DroneNoseLook), "Read"));
+        Reader file = Read("fq20an/nose.bin");
+        file.Kind("FQN1");
+        Shape.Read(file, file.Int());
+        file.Corners();
+        Vector3[] high = file.Many<Vector3>(2 * file.Int()).Where((_, i) => i % 2 == 0).ToArray();
+        int framePoints = 868;
+        Func<string, Aircraft> make = name =>
+        {
+            Node root = Stage.Node(name + "(Clone)"), cockpit = Stage.Path(root, "liftFan/cockpit"), hinge = Stage.Path(cockpit, "canopyHinge");
+            Aircraft plane = Stage.Plane(root, name);
+            Func<string, Node, int, string, Renderer> show = (part, under, points, paint) =>
+                Stage.Show(Stage.Node(part, under), Stage.Shape(part, points), Stage.Paint(paint, Skin, "_Livery", "_Basecolor", "_Normal", "_Metallic", "_AO")).Transform.GetComponent<Renderer>();
+            Renderer frame = show("canopyFrame", hinge, framePoints, "FS20 CTOL paint SmallFighter1_skin");
+            Node on = Engine.Of(frame);
+            var inside = new[] { null, show("canopy_int", on, 9, "glass"), show("canopyFrame_int", on, 9, "interior"), show("cockpit_int", cockpit, 9, "interior") };
+            var outside = new[] { frame, null, show("canopy", on, 9, "glass"), show("cockpit_int_simple", cockpit, 9, "black") };
+            show("FQ-20A seat camera", Engine.Of(show("EjectionSeat", Stage.Path(cockpit, "pilot"), 9, "seat")), 9, "camera");
+            Node far = Engine.Of(show("cockpit_LOD1", cockpit, 106, "LOD"));
+            Mesh distant = far.Transform.GetComponent<MeshFilter>().sharedMesh;
+            high.CopyTo(Engine.Data(distant).Vertices, 0);
+            Type paints = Stage.Mod("VortexConventional", "JpT.NuclearOption.VortexConventional.Fs20LodPaintBinding");
+            AccessTools.Field(paints, "Original").SetValue(Engine.Add(far, paints), distant);
+            var canopy = Engine.Add<Canopy>(on);
+            FieldInfo hinges = AccessTools.Field(typeof(Canopy), "canopyHinges");
+            hinges.SetValue(canopy, Array.CreateInstance(hinges.FieldType.GetElementType(), 1));
+            AccessTools.Field(typeof(Aircraft), "cockpitRenderers").SetValue(plane, inside);
+            AccessTools.Field(typeof(Aircraft), "exteriorRenderers").SetValue(plane, outside);
+            AccessTools.Field(typeof(Unit), "partLookup").SetValue(plane, new List<UnitPart> { null, Stage.Part(cockpit, frame) });
+            return plane;
+        };
+        Action<string, Aircraft> whole = (title, plane) =>
+        {
+            Stage.Tree(title, Engine.Of(plane));
+            Canopy canopy = plane.GetComponentsInChildren<Canopy>(true).Single();
+            Stage.Say(title + ": hinges " + ((Array)Get(canopy, "canopyHinges")).Length);
+            foreach (string list in new[] { "cockpitRenderers", "exteriorRenderers" })
+                Stage.Say(title + ": " + list + " " + string.Join(" ", ((Renderer[])AccessTools.Field(typeof(Aircraft), list).GetValue(plane)).Select(r => r == null ? "-" : r.name + (r.enabled ? "" : " (off)"))));
+            foreach (Component far in Engine.Below(Engine.Of(plane)).SelectMany(n => n.Components).Where(c => c.GetType().Name == "Fs20LodPaintBinding")) Stage.Say(title + ": far away " + Stage.Of((Mesh)Get(far, "Original")));
+        };
+        Stage.ModsAreIn();
+        // The stand-in engine doesn't copy aircraft, so the template itself puts on the liveries.
+        Aircraft template = make("JP_FQ20_AN"), other = make("JP_FQ20_A");
+        Known(template);
+        Stage.Mission();
+        whole("FQ-20AN", template);
+        whole("FQ-20A", other);
+        foreach (Aircraft plane in new[] { template, other })
+        {
+            LiveryBehaviour wearer = Stage.Wearer(plane);
+            Renderer nose = plane.transform.Find("liftFan/cockpit/canopyHinge/canopyFrame").GetComponent<Renderer>();
+            foreach (bool again in new[] { false, true })
+            {
+                // The game's part, and what the game puts on it.
+                LiveryData livery = Stage.Livery("a livery");
+                nose.sharedMaterial.SetTexture("_Livery", livery.Texture);
+                Stage.Put(wearer, livery);
+                if (again) Stage.Put(wearer, livery);
+                Stage.Say("at once: " + Stage.Of(nose.sharedMaterial));
+                Stage.Wait();
+                Stage.Say("then: " + Stage.Of(nose.sharedMaterial));
+            }
+        }
+        // Another version of the mod.
+        framePoints = 867;
+        Aircraft strange = make("JP_FQ20_AN");
+        Known(strange);
+        whole("another version", strange);
+    }
+
     /// <summary>The game's parts of the Su-25 0.1.0, and what the mod wears on its outside. A star stands for Left and Right.</summary>
     private const string FrogfootParts = "nose cockpit fuselage_F fuselage_R tail vstab_R hstab_L hstab_R wing1_L wing1_R wing2_L wing2_R wing3_L wing3_R wingtip_L wingtip_R engine_L engine_R",
         FrogfootOutside = "Fuselage Tail Cockpit CanopyArch CanopyArchInner CanopyGlass FrontArch FrontArchInner FrontGlass AntennasFuselage AntennasNose AntennasTail Chaffs Gun Optics Ladder LadderExtract Step "

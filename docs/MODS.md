@@ -148,17 +148,17 @@ These versions have been tested, but aren't in a finished version yet.
 
 | Mod | In 1.1.0 | Now |
 | --- | --- | --- |
-| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 290 | fork, main at PR 297 |
+| [NOWT (modpack fork)](https://github.com/tanged123/nowt) | fork, main at PR 290 | fork, main at PR 303 |
 | [Smooth Frames](https://github.com/tanged123/maximum-yield/tree/main/src/smooth-frames) | 1.31.0 | 1.33.0 |
 | [Ground Traffic](https://github.com/tanged123/maximum-yield/tree/main/src/ground-traffic) | 1.3.3 | 1.3.4 |
-| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | 1.86.0 |
-| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.4.6 | 1.5.4 |
+| [Modpack Balance](https://github.com/tanged123/maximum-yield/tree/main/src/modpack-balance) | 1.80.0 | 1.88.0 |
+| [Radio Director](https://github.com/tanged123/maximum-yield/tree/main/src/radio-director) | 1.4.6 | 1.5.5 |
 | [Drone Reloads](https://github.com/tanged123/maximum-yield/tree/main/src/drone-reloads) | 1.1.0 | 1.2.0 |
-| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.7.28 | 2.7.31 |
+| [Equalizer (0.35 port)](https://github.com/tanged123/equalizer-mod) | 2.7.28 | 2.7.32 |
 | Theater Command | 0.36.36 | 0.36.41 |
-| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.8 | 1.10.12 |
-| [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.4.9 | 1.4.14 |
-| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | 1.12.3 |
+| [Ace Tiers](https://github.com/tanged123/maximum-yield/tree/main/src/ace-tiers) | 1.10.8 | 1.10.14 |
+| [Livery Pack](https://github.com/tanged123/maximum-yield/tree/main/src/livery-pack) | 1.4.9 | 1.4.15 |
+| [Carrier Fixes](https://github.com/tanged123/maximum-yield/tree/main/src/carrier-fixes) | 1.12.0 | 1.12.4 |
 | [Startup Notices](https://github.com/tanged123/maximum-yield/tree/main/src/startup-notices) | 1.5.0 | 1.6.0 |
 | [Baanish Armory](https://github.com/baanish/baanish-armory) | 0.8.2 | 0.9.2 |
 | [Macmillan-Albastru-Electrice (Ace Combat aircraft)](https://github.com/yamato2199/Macmillan-Albastru-Electrice) | 2.0.86 | 2.0.93 |
@@ -173,17 +173,24 @@ These versions have been tested, but aren't in a finished version yet.
 | [StarFront](https://github.com/baanish/Star-Front) | 0.1.6 | 0.1.8 |
 | [Star Front Carriers](https://github.com/tanged123/maximum-yield/tree/main/src/star-front-carriers) | 1.3.0 | 1.4.0 |
 | BT-01 Thunderbolt by zander | 2.32.0 | 3.1.2 |
-| [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.3.0 | 1.3.1 |
+| [Takeoff Music](https://github.com/tanged123/maximum-yield/tree/main/src/takeoff-music) | 1.3.0 | 1.3.2 |
 | [Macmillan Compat](https://github.com/tanged123/maximum-yield/tree/main/src/macmillan-compat) | 1.5.0 | 1.6.0 |
 | [Mission Pictures](https://github.com/tanged123/maximum-yield/tree/main/src/mission-pictures) | 1.1.0 | 1.2.0 |
+| [Airfield Limits](https://github.com/tanged123/maximum-yield/tree/main/src/airfield-limits) | 1.4.0 | 1.4.1 |
+| Lean Memory | 1.13.0 | 1.14.0 |
+| [Legacy Mod Compat](https://github.com/tanged123/maximum-yield/tree/main/src/legacy-mod-compat) | 1.6.4 | 1.6.5 |
+| [Looks](https://github.com/tanged123/maximum-yield/tree/main/src/looks) | 1.5.3 | 1.5.7 |
 
 ## Added since 1.1.0
 
 | Mod | Version | What it does | Licence |
 | --- | --- | --- | --- |
 | [C-75 Mothership](https://github.com/0reo1/Project-C-75-Mothership) | 1.2.0 | The C-75 launches drones, gives them orders and takes them back aboard in flight. | MIT |
-| [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.0.0 | One set of orders for the drones of every carrier, the F-35A's wingmen and the Raven, also in the RTS mode, with a short drone list. | Ours |
+| [Drone Orders](https://github.com/tanged123/maximum-yield/tree/main/src/drone-orders) | 1.2.3 | One set of orders for the drones of every carrier, the wingmen of modern fighters and the Raven, also in the RTS mode, with a short drone list. | Ours |
 | [F-35C Lightning II](https://github.com/yamato2199) | 2.0.12 | Carrier fighter with internal weapon bays, by the Macmillan author. | Not known |
 | [JAS 39E Gripen](https://github.com/yamato2199) | 1.0.5 | Light fighter that takes off from short runways, by the Macmillan author. | Not known |
 | [Mirage 4000](https://github.com/yamato2199) | 1.1.8 | Twin-engine delta fighter, by the Macmillan author. | Not known |
 | [Su-47 Berkut](https://github.com/yamato2199) | 1.1.5 | Forward-swept fighter with low radar size, by the Macmillan author. | Not known |
+| [HF-30 Varun](https://github.com/baanish/NO-HF-30-Varun) | 0.1.2 | Small twin-engine strike fighter that also flies from carriers. | MIT |
+| CI-39 Baklan family by Napalmigel | 0.2.1 | Four light jets: CI-39 Baklan, CI-41 Pelikan, CI-42 Rybak and CI-43 Potapka. | Free to share unchanged, with credit |
+| [Mission Wingmen](https://github.com/tanged123/maximum-yield/tree/main/src/mission-wingmen) | 1.0.0 | Keeps the wingmen in the modpack's missions with you and in the fight. | Ours |

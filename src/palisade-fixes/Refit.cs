@@ -13,12 +13,19 @@ namespace PalisadeFixes;
 /// </summary>
 internal static class Refit
 {
-    /// <summary>Under the chin to both sides, and under the stern looking aft. Each can turn to its own half of the sky.</summary>
+    /// <summary>
+    /// Under the chin to both sides, and under the stern looking aft. Each can turn to its own half of the sky. At.y is the hull's skin there,
+    /// measured on the mod's model; <see cref="Seat"/> puts the top of the mount against it.
+    /// </summary>
     internal static readonly (string Name, string Part, Vector3 At, float Yaw)[] Lasers =
     {
-        ("Port bow laser", "BOW", new Vector3(-9f, -5.6f, 58f), 0f), ("Starboard bow laser", "BOW", new Vector3(9f, -5.6f, 58f), 0f),
-        ("Port stern laser", "STERN", new Vector3(-16f, -3.5f, -39f), 180f), ("Starboard stern laser", "STERN", new Vector3(16f, -3.5f, -39f), 180f)
+        ("Port bow laser", "BOW", new Vector3(-3f, BowSkin, 48f), 0f), ("Starboard bow laser", "BOW", new Vector3(3f, BowSkin, 48f), 0f),
+        ("Port stern laser", "STERN", new Vector3(-12f, SternSkin, -31f), 180f), ("Starboard stern laser", "STERN", new Vector3(12f, SternSkin, -31f), 180f)
     };
+    private const float BowSkin = -5.4f, SternSkin = -3.15f;
+
+    /// <summary>The same for the pods at the mod's own stations 1 to 4: ECM and jammer under each wing root.</summary>
+    private static readonly float[] podSkin = { -2.95f, -2.4f, -2.95f, -2.4f };
 
     /// <summary>The mod's five stations in its order, then the lasers.</summary>
     private static readonly string[] stores = { "Radar_CJ1", "ECMPod1", "JammingPod1", "ECMPod1", "JammingPod1", Laser, Laser, Laser, Laser };
@@ -101,6 +108,7 @@ internal static class Refit
         if (weapons.hardpointSets.Length != stores.Length - Lasers.Length) throw new InvalidOperationException($"it has {weapons.hardpointSets.Length} stations instead of {stores.Length - Lasers.Length}");
         WeaponMount[] mounts = stores.Select(key => Encyclopedia.WeaponLookup.TryGetValue(key, out WeaponMount mount) ? mount : throw new KeyNotFoundException(key)).ToArray();
         weapons.hardpointSets = weapons.hardpointSets.Concat(Lasers.Select(laser => Station(laser.Name, prefab.transform, parts[laser.Part], laser.At, laser.Yaw, weapons.hardpointSets[0]))).ToArray();
+        for (int i = 1; i < mounts.Length; i++) Seat(weapons.hardpointSets[i], mounts[i], prefab.transform, i <= podSkin.Length ? podSkin[i - 1] : Lasers[i - 1 - podSkin.Length].At.y);
         for (int i = 0; i < mounts.Length; i++) weapons.hardpointSets[i].weaponOptions = new List<WeaponMount> { mounts[i] };
         var loadout = new Loadout(mounts.Select(mount => new Loadout.Mount(mount)).ToList());
         AircraftParameters its = ship.aircraftParameters;
@@ -122,6 +130,36 @@ internal static class Refit
             name = name, SymmetryName = "", precludingHardpointSets = new List<byte>(), dimensions = like.dimensions, massLimit = like.massLimit,
             hardpoints = new List<Hardpoint> { point }
         };
+    }
+
+    /// <summary>Moves a station up or down until the top of what hangs there is a hand's breadth inside the hull.</summary>
+    private static void Seat(HardpointSet station, WeaponMount mount, Transform ship, float skin)
+    {
+        const float Inside = 0.1f;
+        Transform place = station.hardpoints[0].transform, root = mount.prefab.transform;
+        float top = float.MinValue, bottom = float.MaxValue;
+        foreach (MeshFilter shape in mount.prefab.GetComponentsInChildren<MeshFilter>())
+        {
+            if (shape.sharedMesh == null || !(shape.GetComponent<MeshRenderer>() is MeshRenderer seen) || !seen.enabled) continue;
+            Bounds box = shape.sharedMesh.bounds;
+            for (int corner = 0; corner < 8; corner++)
+            {
+                Vector3 sign = new Vector3((corner & 1) * 2 - 1, (corner & 2) - 1, (corner & 4) / 2 - 1);
+                float y = root.InverseTransformPoint(shape.transform.TransformPoint(box.center + Vector3.Scale(box.extents, sign))).y;
+                top = Mathf.Max(top, y);
+                bottom = Mathf.Min(bottom, y);
+            }
+        }
+        Vector3 at = ship.InverseTransformPoint(place.position);
+        float before = at.y;
+        if (top < bottom || top - bottom > 8f)
+        {
+            Plugin.Log.LogWarning($"AC-91 {station.name}: {mount.name} isn't seated, its shape runs from {bottom:0.0} to {top:0.0} m.");
+            return;
+        }
+        at.y = skin + Inside - top;
+        place.position = ship.TransformPoint(at);
+        Plugin.Log.LogInfo($"AC-91 {station.name}: {mount.name} ({bottom:0.0} to {top:0.0} m) sits at {at.y:0.0} m instead of {before:0.0} m, the hull is at {skin:0.0} m.");
     }
 
     /// <summary>Whatever a mission or a menu gives it, it flies with its own weapons.</summary>

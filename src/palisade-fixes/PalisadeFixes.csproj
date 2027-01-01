@@ -4,7 +4,7 @@
     <AssemblyName>PalisadeFixes</AssemblyName>
     <RootNamespace>PalisadeFixes</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.1.1</Version>
+    <Version>1.1.2</Version>
     <DebugType>none</DebugType>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <NoWarn>$(NoWarn);MSB3277</NoWarn>

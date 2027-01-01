@@ -61,6 +61,7 @@ says so.
 | --- | --- |
 | `On: ...` / `Off: ...` | A part works, or doesn't fit this version of the mod |
 | `AC-91 Palisade is a flying ship now: 9 stations, ...` | Weapons, armour and crew are aboard |
+| `AC-91 Port bow laser: ... sits at ... m, the hull is at ... m.` | Each laser and pod is set against the hull, by the size of its own shape |
 | `The AC-91 goes without ...` | One step of the refit failed, the others are done. This shows at the main menu, before any fight. |
 | `AC-91 Palisade at ... s: ... drones out, ... fired ...` | How a fight goes, every half minute |
 | `AC-91 Palisade: Engine S.02 is destroyed.` | A part is out of action |

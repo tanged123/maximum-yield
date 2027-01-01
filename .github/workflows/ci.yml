@@ -23,7 +23,7 @@ jobs:
       - name: Check that the stories fit their missions
         run: python3 tests/check_story.py
       - name: Check who speaks when on the radio
-        run: dotnet run --project src/radio-director/check/rules missions
+        run: dotnet run --project src/radio-director/check/rules missions src/radio-director/packs/drones/script.json
       - name: Check the unit records and the tables made from them
         run: |
           git clone --quiet --depth 1 https://github.com/tanged123/equalizer-mod ../equalizer-mod

@@ -4,6 +4,7 @@ ace-tiers
 angel-flares
 airfield-limits
 carrier-fixes
+drone-orders
 drone-reloads
 eroge-compat
 far-horizon

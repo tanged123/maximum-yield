@@ -759,13 +759,13 @@ namespace ModpackBalance
             ["YAL1"] = "Missile defence",
             ["BS_UC48Bustard"] = "Supplies; Vehicles",
             ["JP_KC75"] = "Refuelling; AWACS",
-            ["CargoJet1"] = "Supplies; Vehicles; AWACS; Air defence; Cruise missiles: Rapid Dragon; Bombing: PAB-3000LR/@Bomb",
+            ["CargoJet1"] = "Supplies; Vehicles; AWACS; Air defence; Cruise missiles: Rapid Dragon; Drones: GX-5 Power Module|Q-4D (Strike)|Q-4D (Guardian)",
             ["Aryx_CargoPlane1"] = "Supplies; Vehicles; Gunship; AWACS; Submarine hunt; Cruise missiles: Rapid Dragon",
             ["JP_AC75"] = "Gunship: 30 mm Rotary | 120 mm Howitzer; AWACS",
-            ["C31F_Transport"] = "Supplies; Vehicles; Drones; AWACS; Air defence; Cruise missiles: Rapid Dragon",
+            ["C31F_Transport"] = "Supplies; Vehicles; Drones; AWACS; Refuelling: Transfer tank 32 t | Tanker Dual tail | Refueling pod; Cruise missiles: Rapid Dragon",
             ["HeavyLiftTandem1"] = "Supplies; Vehicles; Troops; Air defence",
-            ["JP_B75"] = "Bombing: GPO-500; Cruise missiles; Strike: PAB-250LR | AGM-68",
-            ["jp_bg280_bomber"] = "Bombing; Cruise missiles; Anti-ship; Strike",
+            ["JP_B75"] = "Bombing: GPO-500; Cruise missiles; Strike: PAB-250LR | AGM-68; Drones",
+            ["jp_bg280_bomber"] = "Bombing; Cruise missiles; Anti-ship; Strike; Drones",
             ["jp_superheavy_ground_test"] = "Supplies; Vehicles; Air defence; Bombing; Cruise missiles: Rapid Dragon; Anti-ship",
             ["UFO"] = "Multirole: ???",
             ["CFA44_Nosferatu"] = "Air to air; Long range: @Long; Strike: Electromagnetic Launcher/@Glide; Anti-ship",
@@ -945,6 +945,8 @@ namespace ModpackBalance
             ["Gunmaggedon_Searchlight"] = "SL-1 Searchlight",
             ["Gunmaggedon_Stonehenge_JammingFacility"] = "Stonehenge Fire Control",
             ["baanish_hlt_flak155"] = "HLT Birdshot Flak Gun",
+            ["baanish_hlt_coastal"] = "HLT Harpoon Launcher",
+            ["baanish_msv_drone"] = "MSV Locust Drone Launcher",
         };
 
         /// <summary>Short codes of aircraft that differ from the designation in the name. The hangar and the encyclopedia show the two side by side and leave out what the name repeats, which fails for "E9" next to "E-9 Blackout".</summary>

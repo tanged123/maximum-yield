@@ -79,6 +79,9 @@ namespace ModpackBalance
             /// <summary>Weapons that its own mod brings along, by kind. They come before all others: <see cref="UnitTables.Own"/>.</summary>
             internal Dictionary<string, string[]> Own = new Dictionary<string, string[]>();
 
+            /// <summary>Its drones come back aboard, so they are not spent like other weapons.</summary>
+            internal bool TakesDronesBack;
+
             /// <summary>In kilograms: how much the stores may weigh with the usual fuel. 0 if unknown.</summary>
             internal float Payload;
         }
@@ -119,7 +122,7 @@ namespace ModpackBalance
             ["Jammer"] = (Names("KG600 ECM Pod"), Names("AEC-124 Offensive Jammer|Radar Jamming Pod|ECM Pod|MJP-67")),
             ["Torpedo"] = (Names("HAAWC MK 54|MK 54 MAKO|APR-3M ORLAN"), Names("LT-324 ASW torpedo|LT-324|LT-324G glide ASW torpedo|LT-324G|Type-88 'Lemon'|SCT-350 'Mako'")),
             ["Sonobuoy"] = (Names("AN/SSQ-53F"), Names("SB-Hunt|SB-Mix|AN/SSQ-53F")),
-            ["Drone"] = (Names("FQ-102 Hydra (A2G)"), Names("Q-4D (Strike)|Q-4D (A2G)|FQ-102 Hydra (A2G)|FQ-102 Hydra (A2A)|Q-4D (A2A)"))
+            ["Drone"] = (Names("FQ-102 Hydra (A2G)"), Names("Q-4D (Interceptor)|Q-4D (Strike)|Q-4D (A2G)|FQ-102 Hydra (A2G)|FQ-102 Hydra (A2A)|Q-4D (A2A)"))
         };
 
         /// <summary>
@@ -154,6 +157,8 @@ namespace ModpackBalance
         /// <summary>For taking off and landing heavy.</summary>
         private const string Rockets = "JAL Rockets|JATO Rockets|RATO Rockets";
 
+        private const string Drones = "Drones";
+
         private static readonly Dictionary<string, Job> Jobs = new Dictionary<string, Job>
         {
             ["Stealth"] = new Job("@Medium/@Short", "@Short", "@Medium|@Short|@Glide|@Guided") { BaysOnly = true },
@@ -177,7 +182,7 @@ namespace ModpackBalance
             ["Supplies"] = new Job("Supplies", "@Short", "@Short|@Jammer|" + Rockets) { ForAi = false },
             ["Vehicles"] = new Job("Vehicles", "@Short", "@Short|@Jammer|" + Rockets) { ForAi = false },
             ["Air defence"] = new Job("Air defence", "@Short", "@Short|@Jammer|" + Rockets) { ForAi = false },
-            ["Drones"] = new Job("@Drone", "@Drone", "@Drone|@Medium|@Short") { ForAi = false }
+            [Drones] = new Job("@Drone", "@Drone", "@Drone|@Medium|@Short") { ForAi = false }
         };
 
         /// <summary>
@@ -255,6 +260,9 @@ namespace ModpackBalance
         /// <summary>The same for a bomber or other big aircraft: a bay full of cruise missiles alone costs 45M.</summary>
         private const float CostMostHeavy = 100f;
 
+        /// <summary>The same for drones that come back aboard: six of them on the C-75. The computer flies these too, as a carrier that stays back.</summary>
+        private const float DroneShare = 0.5f;
+
         /// <summary>What an aircraft flies that is not in <see cref="UnitTables.Wanted"/>, such as a new mod's.</summary>
         internal static string Usual(float antiAir, float antiSurface)
         {
@@ -320,13 +328,14 @@ namespace ModpackBalance
                 given[station.Pair] = entry;
                 times[entry]++;
             }
-            if (!job.BuiltIn) LeaveOutDearGear(craft, choices, racks);
-            KeepAffordable(craft, choices, racks, job.NeedsFirst ? inner[0] : null);
+            bool mothership = craft.TakesDronesBack && name == Drones;
+            if (!job.BuiltIn) LeaveOutDearGear(craft, choices, racks, mothership);
+            KeepAffordable(craft, choices, racks, mothership ? craft.Price * DroneShare : Budget(craft.Price, craft.Heavy), job.NeedsFirst ? inner[0] : null);
             KeepPromise(craft, name, inner, racks);
             bool fits = job.Radar ? racks.Any(rack => rack != null && rack.Sort == Sort.Radar) : job.NeedsFirst ? racks.Any(rack => rack != null && rack.Is(inner[0])) : Enumerable.Range(0, stations.Length).Any(i => racks[i] != null && inner.Any(entry => Choices(craft, stations[i], entry).Contains(racks[i])));
             return (new Plan
             {
-                Job = name, Racks = racks, ForAi = job.ForAi, Fits = fits,
+                Job = name, Racks = racks, ForAi = job.ForAi || mothership, Fits = fits,
                 Cost = Sum(stations, racks, rack => rack.Cost), Mass = Sum(stations, racks, rack => rack.Mass)
             }, load);
         }
@@ -377,11 +386,12 @@ namespace ModpackBalance
 
         /// <summary>
         /// Lasers and guns on stations of their own must leave half the money for what the job is about. The radar stays, except on a
-        /// cargo flight: the C-75's costs 45M and the C-31F's twice that, which left next to nothing for the cargo.
+        /// cargo flight or beside drones that come back: the C-75's costs 45M and the C-31F's twice that, which left next to nothing
+        /// for the rest.
         /// </summary>
-        private static void LeaveOutDearGear(Craft craft, List<Option>[] choices, Option[] racks)
+        private static void LeaveOutDearGear(Craft craft, List<Option>[] choices, Option[] racks, bool mothership)
         {
-            bool freight = racks.Any(rack => rack != null && ReadyCargo.Kinds.ContainsKey(rack.Weapon));
+            bool freight = mothership || racks.Any(rack => rack != null && ReadyCargo.Kinds.ContainsKey(rack.Weapon));
             int[] gear = Enumerable.Range(0, racks.Length).Where(i => racks[i] != null && (freight || racks[i].Sort != Sort.Radar) && (choices[i] == null || choices[i].Count == 0)).ToArray();
             foreach (int i in gear.OrderByDescending(i => racks[i].Cost * craft.Stations[i].Points))
             {
@@ -394,9 +404,9 @@ namespace ModpackBalance
         /// Takes the dearest or heaviest rack down a step until the whole load fits the aircraft and its price. What the job
         /// can't do without stays: a squad is the heaviest thing aboard a light helicopter, and rockets make room for it.
         /// </summary>
-        private static void KeepAffordable(Craft craft, List<Option>[] choices, Option[] racks, string needed)
+        private static void KeepAffordable(Craft craft, List<Option>[] choices, Option[] racks, float budget, string needed)
         {
-            Lower(craft, choices, racks, Budget(craft.Price, craft.Heavy), rack => rack.Cost, needed);
+            Lower(craft, choices, racks, budget, rack => rack.Cost, needed);
             if (craft.Payload > 0f) Lower(craft, choices, racks, craft.Payload, rack => rack.Mass, needed);
         }
 

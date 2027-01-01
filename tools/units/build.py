@@ -204,7 +204,9 @@ def ace_tiers(records):
 def radio_director(records):
     return source("RadioDirector", [
         dictionary("The name of each aircraft's squadron on the radio. Close variants share one.", "Callsign", "string",
-                   [(key, quote(record["callsign"])) for key, record in records["aircraft"].items() if "callsign" in record])])
+                   [(key, quote(record["callsign"])) for key, record in records["aircraft"].items() if "callsign" in record]),
+        keys("The squadrons of drones, which have nobody aboard to speak.", "Uncrewed",
+             [record["callsign"] for record in records["aircraft"].values() if record.get("group") == "Drones" and "callsign" in record])])
 
 
 def takeoff_music(records):

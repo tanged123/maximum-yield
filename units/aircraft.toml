@@ -1291,6 +1291,7 @@ nation = "US"
 tier = "Elite"
 weapons_of = ["US", "NATO", "Europe", "Israel"]
 loadouts = ["Stealth: GBU-53/B SDB II/@Glide", "Air to air", "Strike", "SEAD"]
+drones = "Its Wingmen station brings two Q-4D or FQ-102, or one FQ-20A or FQ-106. They take off from the same airbase, follow your orders and land at a base."
 price = { ours = 140, author = 65, earlier = 170 }
 rank = { ours = 4, author = 3, earlier = 5 }
 carries = [
@@ -1607,7 +1608,7 @@ loadouts = ["Bombing", "Strike", "Cruise missiles", "Anti-ship", "AWACS"]
 heavy = true
 price = { ours = 400, author = 450 }
 why = "It is much easier to see than the Alkyon, which costs 390M."
-drones = "Also launches the FQ-102 Hydra."
+drones = "Also launches the FQ-102 Hydra. They follow your orders and land at a base."
 from_ships = false
 angel_flares = true
 span = 43.6
@@ -1633,7 +1634,7 @@ loadouts = ["Bombing", "Strike", "Anti-ship", "Drones"]
 heavy = true
 price = { ours = 500, author = 900 }
 why = "Balanced against the C-31F: one is the giant bomber, the other the giant transport. Its armour is thinner, its bomb load far larger."
-drones = "Also launches the FQ-102 Hydra."
+drones = "Launches eight Q-4D and takes them back aboard, with one reload for each."
 from_ships = false
 angel_flares = true
 span = 77.2
@@ -1820,7 +1821,7 @@ nation_guessed = true
 arsenal = "both"  # Primeva has no cargo jet of its own
 tier = "Elite"
 weapons_of = ["Any"]
-loadouts = ["Supplies", "Vehicles", "AWACS", "Air defence", "Cruise missiles: Rapid Dragon", "Bombing: PAB-3000LR/@Bomb"]
+loadouts = ["Supplies", "Vehicles", "AWACS", "Air defence", "Cruise missiles: Rapid Dragon", "Drones: GX-5 Power Module|Q-4D (Strike)|Q-4D (Guardian)"]
 heavy = true
 note = "Its cargo hold takes up to 8 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
 from_ships = false
@@ -1844,7 +1845,7 @@ weapons_of = ["US", "NATO"]
 loadouts = ["Supplies", "Vehicles", "Gunship", "AWACS", "Submarine hunt", "Cruise missiles: Rapid Dragon"]
 heavy = true
 note = "Its cargo hold takes up to 3 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets. Only with missiles of NATO countries and fictional ones."
-drones = "Also launches every installed Q-4D type and the FQ-102 Hydra."
+drones = "Also launches every installed Q-4D type and the FQ-102 Hydra. They follow your orders and land at a base."
 from_ships = false
 angel_flares = true
 span = 40.2
@@ -1883,14 +1884,17 @@ nation_guessed = true
 tier = "Ace"
 weapons_of = ["Any"]
 rule_earlier = { tier = "Elite", weapons_of = ["Any"] }
-loadouts = ["Supplies", "Vehicles", "Drones", "AWACS", "Air defence", "Cruise missiles: Rapid Dragon"]
+loadouts = [
+    "Supplies", "Vehicles", "Drones", "AWACS", "Refuelling: Transfer tank 32 t | Tanker Dual tail | Refueling pod",
+    "Cruise missiles: Rapid Dragon",
+]
 heavy = true
 price = { ours = 500, author = 305 }
 rank = { ours = 7, author = 4, earlier = 6 }
 radar_size = { ours = 25, author = 0.01 }
 why = "Its radar signature was copied from the Darkreach, although it is a ten-engine transport. Every section has at least the Brawler's armour and it launches drones, so it needs the top rank and is one of the two most expensive planes."
 note = "Its cargo hold takes up to 16 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
-drones = "Also launches every installed Q-4D type and the FQ-102 Hydra."
+drones = "Launches eight Q-4D and takes them back aboard, with two reloads for each."
 from_ships = false
 angel_flares = true
 span = 102
@@ -1928,7 +1932,7 @@ nation_guessed = true
 tier = "Bomber"
 weapons_of = ["Any"]
 # Named, because the 1,656 PAB-125 or 1,368 PAB-80LR that also fit are more bombs than a battle needs from one AI pilot.
-loadouts = ["Bombing: GPO-500", "Cruise missiles", "Strike: PAB-250LR | AGM-68"]
+loadouts = ["Bombing: GPO-500", "Cruise missiles", "Strike: PAB-250LR | AGM-68", "Drones"]
 heavy = true
 price = { ours = 420, author = 342 }
 rank = { ours = 6, author = 4 }
@@ -1939,6 +1943,7 @@ angel_flares = true
 span = 75
 takeoff = 900
 hangars = ["Large"]
+drones = "Launches four Q-4D and takes them back aboard, with one reload for each."
 
 [jp_bg280_bomber]
 name = "BG-280 Bastion"
@@ -1952,7 +1957,7 @@ nation_guessed = true
 arsenal = "both"  # Primeva has no superheavy of its own
 tier = "Bomber"
 weapons_of = ["Any"]
-loadouts = ["Bombing", "Cruise missiles", "Anti-ship", "Strike"]
+loadouts = ["Bombing", "Cruise missiles", "Anti-ship", "Strike", "Drones"]
 heavy = true
 price = { ours = 450, author = 320 }
 rank = { ours = 6, author = 5 }
@@ -1963,7 +1968,9 @@ angel_flares = true
 carries = ["AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR", "AGM-158 JASSM"]
 borrowed_skins = true  # one test name for the Courier and the Bastion
 why = "A bomber on the Courier's airframe. Its three large bays hold about as much as the Praetor's four, so it costs almost as much."
+drones = "Launches six Q-4D and takes them back aboard, with one reload for each."
 
+# No drones aboard: its belly bay is 1.2 m high, and a Q-4D needs 2.2 m.
 [jp_superheavy_ground_test]
 name = "JFD-28 Courier"
 group = "Superheavies"
@@ -2187,6 +2194,7 @@ price = { ours = 435, author = 360 }
 rank = { ours = 7, author = 6 }
 own_weapons.Long = "Weapon UAV (PLSL)"
 why = "A superplane. Rank 7 and the higher price make superplanes the last thing you earn."
+drones = "Its weapon drones follow your orders too. They fly for under four minutes and can't land."
 ace_tier = 3
 from_ships = false
 span = 18.7
@@ -2378,6 +2386,7 @@ name = "FS-20EX Vortex"  # more thrust, two seats
 kind = "hidden"
 mod = "japensou-vortex"
 
+# Not in the hangar, but the F-35A brings it as a wingman. It keeps the author's price of 80M, less than the crewed Vortex.
 [JP_FQ20_A]
 name = "FQ-20A Vortex"  # unmanned
 kind = "hidden"

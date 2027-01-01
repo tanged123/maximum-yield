@@ -36,6 +36,12 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 | `weapons_of` | The nations whose real weapons it may carry. Fictional weapons fit everyone. |
 | `loadouts` | Its ready-made loadouts by job, the first one being the default. `"Close support: AGM-68 \| @Rocket"` names what it prefers. |
 
+## What counts as a drone
+
+Nobody is aboard, and it is meant to come back. Aircraft like that are in the group `Drones`, vehicles in the class `Ground drone`.
+Something that is used up in one attack is a weapon, however long it flies: Shahed-type drones, interceptor drones and the ADF-11F's
+weapon drones. The Nekton boat counts as crewed. An aircraft that launches drones isn't one itself, even without a pilot.
+
 ## Where it applies
 
 | Field | Meaning |

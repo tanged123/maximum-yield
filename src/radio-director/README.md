@@ -92,7 +92,7 @@ line is being spoken.
 ```
 dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
 python3 tests/check_story.py
-dotnet run --project src/radio-director/check/rules missions
+dotnet run --project src/radio-director/check/rules missions src/radio-director/packs/drones/script.json
 dotnet run --project src/radio-director/check/battle
 check/run.sh <game folder>
 ```

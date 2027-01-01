@@ -11,7 +11,14 @@ namespace RadioDirector.Battlefield
         {
             { "order.move", "order.move" }, { "order.patrol", "order.move" }, { "order.attack", "order.attack" }, { "order.shell", "order.attack" },
             { "order.capture", "order.capture" }, { "order.hold", "order.hold" }, { "order.guard", "order.hold" },
-            { "order.retreat", "order.retreat" }, { "order.done", "order.done" }
+            { "order.retreat", "order.retreat" }, { "order.done", "order.done" },
+            { "order.drones.send", "order.drones.send" }, { "order.drones.keep", "order.drones.keep" }, { "order.drones.recall", "order.drones.recall" }
+        };
+
+        // What a carrier's pilot tells the commander about its drones, by the names of Drone Orders. The rest is the pilot's own business.
+        private static readonly Dictionary<string, string> drones = new Dictionary<string, string>
+        {
+            { "away", "drones.away" }, { "lost", "drones.lost" }, { "aboard", "drones.aboard" }, { "last", "drones.last" }
         };
 
         // The operations room tells the commander. A purchase is announced when it arrives, not when it is paid.
@@ -68,6 +75,9 @@ namespace RadioDirector.Battlefield
 
         /// <summary>What a line may call a ground vehicle of this type of the game's, or null.</summary>
         public static string Vehicle(string type) => vehicles.TryGetValue(type, out string name) ? name : null;
+
+        /// <summary>The event a carrier's pilot speaks about when this happens to one of its drones, or null.</summary>
+        public static string Drones(string what) => drones.TryGetValue(what, out string name) ? name : null;
 
         /// <summary>The event the unit itself speaks about, or null.</summary>
         public static string Answer(string what) => answers.TryGetValue(what, out string name) ? name : null;

@@ -20,6 +20,13 @@ internal static class SpareDrones
     {
         // Weapons that Ace Combat Reloads never reloads, such as nuclear ones, stay that way.
         if (!DroneRack.HoldsDrones(station) || WeaponRules.Classify(station, s) != Category.Ordnance) return;
+        if (DroneRack.HasOwnReloads(station))
+        {
+            __result.Reserve = 0;
+            __result.Category = Category.None;
+            return;
+        }
+
         WeaponInfo info = station.WeaponInfo;
         if (s.IsNoReload(info.weaponName, info.shortName) || s.TryGetOverride(info.weaponName, info.shortName, out _, out _)) return;
 

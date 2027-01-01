@@ -124,9 +124,23 @@ internal static class Check
         Expect(book.vehicles.Any(unit => unit.jsonKey == (string)AccessTools.Field(own.GetType("InfantryCompat.TroopLoad"), "SquadKey").GetRawConstantValue()
             && unit.IsAllowed(false)), "the squad that gets out of the game's own load is on offer");
 
-        string[] owners = new[] { "get_IsAirdroppable", "DeployFromRamp", "MoveFromDepot", "Initialize", "InitiallyAutonomous", "Fire", "Deploy", "OnCollisionEnter", "Fireball" }.Where(name =>
+        string[] owners = new[] { "get_IsAirdroppable", "DeployFromRamp", "MoveFromDepot", "Initialize", "InitiallyAutonomous", "Fire", "Deploy", "OnCollisionEnter", "Fireball", "GetAvailableWeaponsNonAlloc", "SelectAIAircraftWeapons", "CanReserveVehicles", "CanWithdrawVehicles", "GetVehicleSupplyRemaining" }.Where(name =>
             !Harmony.GetAllPatchedMethods().Any(method => method.Name == name && Harmony.GetPatchInfo(method).Owners.Contains("compat.infantry"))).ToArray();
-        Expect(owners.Length == 0, "ramp, parachute, depot door, orders, the game's own troops, the bay and crashes are taken care of", owners);
+        Expect(owners.Length == 0, "ramp, parachute, depot door, orders, the game's own troops, the bay, crashes, the weapon list and the stock are taken care of", owners);
+
+        WeaponMount crates = Rack("Custom Cargo", true, false), seats = Rack("Infantry x40", false, true), missiles = Rack("AGM-48", false, false);
+        Expect(Left(own, seats, crates, missiles) == "Custom Cargo, AGM-48" && Left(own, seats, missiles) == "Infantry x40, AGM-48" && Left(own, new WeaponMount[] { null }) == "none",
+            "the game's own troops leave the list only where cargo is on it", new[] { Left(own, seats, crates, missiles), Left(own, seats, missiles) });
+
+        var side = Blank<FactionHQ>();
+        AccessTools.Field(typeof(FactionHQ), "VehicleSupply").SetValue(side, Activator.CreateInstance(AccessTools.Field(typeof(FactionHQ), "VehicleSupply").FieldType));
+        VehicleDefinition tank = shown.First(unit => unit.jsonKey == "MBT1"), gunners = shown.First(unit => unit.jsonKey == "LEO_INF_MG_TEAM");
+        FactionHQ.RuntimeSupply pending;
+        var none = new Dictionary<VehicleDefinition, FactionHQ.RuntimeSupply>();
+        Expect(side.CanWithdrawVehicles(squad, 5) && side.CanReserveVehicles(squad, 1, none, out pending) && pending.Count == 0 && side.GetVehicleSupplyRemaining(squad) == 64,
+            "the ordinary squad needs no stock");
+        Expect(new[] { tank, gunners }.All(unit => !side.CanWithdrawVehicles(unit, 1) && !side.CanReserveVehicles(unit, 1, none, out pending) && side.GetVehicleSupplyRemaining(unit) == 0),
+            "tanks and other squads do");
 
         MethodInfo place = AccessTools.Method(own.GetType("InfantryCompat.Riders"), "Place");
         UnityEngine.Vector3[] men = Enumerable.Range(0, 8).Select(i => (UnityEngine.Vector3)place.Invoke(null, new object[] { i, 8, squad.length })).ToArray();
@@ -135,6 +149,23 @@ internal static class Check
         Func<float, float, float> Strike = (mass, speed) => (float)AccessTools.Method(own.GetType("InfantryCompat.Crashes"), "StrikeRadius").Invoke(null, new object[] { mass, speed });
         Expect(Strike(8000f, 5f) == 0f && Strike(1000f, 50f) > 4f && Strike(1000f, 50f) < 7f && Strike(50000f, 200f) == 10f,
             "a landing hurts nobody, a crash does");
+    }
+
+    private static WeaponMount Rack(string name, bool cargo, bool troops)
+    {
+        var mount = Blank<WeaponMount>();
+        mount.mountName = name;
+        mount.Cargo = cargo;
+        mount.Troops = troops;
+        return mount;
+    }
+
+    /// <summary>What a bay's weapon list still shows.</summary>
+    private static string Left(Assembly own, params WeaponMount[] mounts)
+    {
+        List<WeaponMount> list = mounts.ToList();
+        AccessTools.Method(own.GetType("InfantryCompat.TroopChoice"), "TakeOut").Invoke(null, new object[] { list });
+        return string.Join(", ", list.Select(mount => ReferenceEquals(mount, null) ? "none" : mount.mountName));
     }
 
     private static T Blank<T>() => (T)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(T));

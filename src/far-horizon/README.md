@@ -1,6 +1,6 @@
 # Far Horizon
 
-The view into the distance: forests, the sea, condensation trails and lights at night. Each part has its own setting in
+The view into the distance: forests, the sea, condensation trails, lightning and lights at night. Each part has its own setting in
 `BepInEx/config/tanged123.farhorizon.cfg`. They apply at once, soft contrails to new trails only.
 
 ## Far forests
@@ -59,6 +59,22 @@ Days stay as they are. Everything here comes in while the sun goes down.
 - **Clearer storm nights.** In the heaviest storm the game's haze leaves about 5 % of a light 6 km away, and Dawn's rain haze takes most of
   that, so a burning aircraft can't be seen. At night the game's storm haze is now 40 % as thick, Dawn's rain and overcast count half, and the
   storm no longer darkens the haze. About 11 % of that light is left.
+
+## Lightning inside the clouds
+
+The game lights a whole storm with one lamp that hangs in the open air below the clouds and is set to 20 million. The haze around it shows as
+a huge violet-white ball, while the bolt beside it is a hair-thin line that ends halfway down. With `Lightning inside the clouds` on:
+
+- **A flash is four dimmer lights inside the clouds**, along a channel 3 to 7 km long. They flicker one after the other for about a second, so
+  only parts of the clouds light up. The place, the timing and the thunder are still the game's.
+- **About half of the flashes show branching bolts** that run along the underside of the clouds.
+- **Dawn's storms light the clouds too.** Three of four of Dawn's strikes stay inside the clouds, and with the game's clouds they were only
+  heard. Dawn's setting for hiding flashes counts here as well.
+- **Strikes that come down are the bright ones.** Dawn draws the bolt; here the cloud above it and the ground around it light up in the same
+  rhythm. The game's own bolt is left out when Dawn is there.
+
+At most three flashes and two strikes are on at once, 14 lights of the 16 the game's clouds can take, and none between flashes. With the
+game's simpler clouds, which can't be lit from inside, the game's flash stays.
 
 ## Build and check
 

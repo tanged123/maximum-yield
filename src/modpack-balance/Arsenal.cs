@@ -131,7 +131,7 @@ namespace ModpackBalance
         internal static readonly Dictionary<string, string> RacksOf = new Dictionary<string, string> { ["JP_FS42_"] = "JP_FS42" };
 
         /// <summary>
-        /// Weapons that a mod made for its own special aircraft, and the ordinary aircraft that keep them. Other mods copy
+        /// Weapons that a mod made for its own special aircraft, and the ordinary aircraft that may carry them, its own first. Other mods copy
         /// them, but nothing else carries them, apart from the superplanes, which share theirs.
         /// </summary>
         internal static readonly Dictionary<string, string> MadeFor = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -151,9 +151,12 @@ namespace ModpackBalance
             ["Micromissile"] = "", ["Shoulder Lasers"] = "",
             // FS-41 Eclipse
             ["AAM-45 Sabre"] = "Aryx_Interceptor1",
-            // FS-42 Opala. Its own pods have the rack name "SWP-42 (...)" and never leave it
-            ["AAM-42"] = "JP_FS42", ["AAM-62"] = "JP_FS42", ["SRKIM-12"] = "JP_FS42"
+            // FS-42 Opala. Its own pods have the rack name "SWP-42 (...)" and never leave it. The KR-67s are its relatives: same maker, same bays
+            ["AAM-42"] = "JP_FS42, Multirole1, JP_KR67_B, JP_KR67_X2", ["AAM-62"] = "JP_FS42, JP_KR67_X2", ["SRKIM-12"] = "JP_FS42"
         };
+
+        /// <summary>Of those, the ones that computer pilots may load like any other: a loadout with them counts as an ordinary one.</summary>
+        internal static readonly HashSet<string> Everyday = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "AAM-42", "AAM-62" };
 
         private const string TorpedoBombers =
             "P5_Mako, Aryx_CargoPlane1, QuadVTOL1, Darkreach, FastBomber1, PB22Trident, B1B_Lancer, baanish_centurion, baanish_praetor";

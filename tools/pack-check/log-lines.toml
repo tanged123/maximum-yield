@@ -139,6 +139,16 @@ name = "Nuke Ops Huntsmen"
 bad = ["patch step failed", "Exhaust mix unavailable"]
 
 [[plugin]]
+name = "FS-42"
+good = [
+    { line = "Registered JP_FS42" },
+    { line = "AAM-42 registered" },
+    { line = "AAM-62 registered" },
+    { line = "SRKIM-12 registered" },
+]
+bad = ["FS-42 mod weapons skipped"]
+
+[[plugin]]
 name = "Thunderbolt Systems"
 bad = ["could not be set up, the rest goes on", "plugin and .nobp are of different versions"]
 

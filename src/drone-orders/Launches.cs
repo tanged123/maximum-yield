@@ -48,7 +48,8 @@ internal static class Launches
         if (Fleet.DroneOf(__result, out _) != null) return;
         try
         {
-            if (__result.definition.jsonKey == Drones.Hammerhead && Fleet.Deck(carrier) != null) Fleet.LaunchedFromDeck(__result, carrier);
+            Component deck = Fleet.Deck(carrier);
+            if (deck != null && (__result.definition.jsonKey == Drones.Hammerhead || Hydras.IsAboard(deck, from))) Fleet.LaunchedFromDeck(__result, carrier);
             else Fleet.Launched(__result, carrier, from);
             KeepClear(__result, carrier);
         }

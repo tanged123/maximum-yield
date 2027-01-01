@@ -12,7 +12,7 @@ namespace DroneOrders;
 /// </summary>
 internal static class Homeless
 {
-    private const string NoRoom = ", there is no place left aboard";
+    internal const string NoRoom = ", there is no place left aboard";
 
     private static bool sendingHome;
     private static Action<string> overMap;

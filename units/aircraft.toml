@@ -1656,7 +1656,7 @@ loadouts = ["Bombing", "Strike", "Anti-ship", "Drones"]
 heavy = true
 price = { ours = 500, author = 900 }
 why = "Balanced against the C-31F: one is the giant bomber, the other the giant transport. Its armour is thinner, its bomb load far larger."
-drones = "Launches eight Q-4D and takes them back aboard, with one reload for each."
+drones = "Launches eight Q-4D or FQ-102 Hydra and takes them back aboard, with one reload for each."
 from_ships = false
 angel_flares = true
 span = 77.2
@@ -1917,7 +1917,7 @@ rank = { ours = 7, author = 4, earlier = 6 }
 radar_size = { ours = 25, author = 0.01 }
 why = "Its radar signature was copied from the Darkreach, although it is a ten-engine transport. Every section has at least the Brawler's armour and it launches drones, so it needs the top rank and is one of the two most expensive planes."
 note = "Its cargo hold takes up to 16 pallets of cruise missiles, bought with the aircraft: Rapid Dragon boxes of nine JASSM-ER (13.5M) or LRASM (18M), or Eroge's Rapid Loong pallets."
-drones = "Launches eight Q-4D and takes them back aboard, with two reloads for each."
+drones = "Launches eight Q-4D or FQ-102 Hydra and takes them back aboard, with two reloads for each."
 from_ships = false
 angel_flares = true
 span = 102
@@ -1966,7 +1966,7 @@ angel_flares = true
 span = 75
 takeoff = 900
 hangars = ["Large"]
-drones = "Launches four Q-4D and takes them back aboard, with one reload for each."
+drones = "Launches four Q-4D or FQ-102 Hydra and takes them back aboard, with one reload for each."
 
 [jp_bg280_bomber]
 name = "BG-280 Bastion"
@@ -1991,7 +1991,7 @@ angel_flares = true
 carries = ["AGM-111 Nemesis", "PAB-3000LR", "PGM-400LR", "AGM-158 JASSM"]
 borrowed_skins = true  # one test name for the Courier and the Bastion
 why = "A bomber on the Courier's airframe. Its three large bays hold about as much as the Praetor's four, so it costs almost as much."
-drones = "Launches six Q-4D and takes them back aboard, with one reload for each."
+drones = "Launches six Q-4D or FQ-102 Hydra and takes them back aboard, with one reload for each."
 
 # No drones aboard: its belly bay is 1.2 m high, and a Q-4D needs 2.2 m.
 [jp_superheavy_ground_test]

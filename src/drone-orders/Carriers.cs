@@ -9,8 +9,8 @@ using UnityEngine;
 namespace DroneOrders;
 
 /// <summary>
-/// Gives the bays of the larger carriers what the C-75's have: an arm that takes a Hammerhead back aboard, and reloads for
-/// it. The mod's own arm, approach and bookkeeping are used as they are.
+/// Gives the bays of the larger carriers what the C-75's have: an arm that takes a Q-4D or a Hydra back aboard, and reloads
+/// for it. The mod's own arm, approach and bookkeeping are used as they are.
 /// </summary>
 internal static class Carriers
 {
@@ -63,10 +63,10 @@ internal static class Carriers
 
     private static void AfterSpawnMount(Hardpoint __instance, Aircraft aircraft, GameObject __result)
     {
-        if (__result == null || !TakesBack(aircraft)) return;
+        if (__result == null || !(TakesBack(aircraft) || aircraft != null && aircraft.definition != null && aircraft.definition.jsonKey == Hydras.Mercator)) return;
         var model = arm.GetValue(null) as GameObject;
         if (model == null) return;
-        MountedUnit[] drones = __result.GetComponentsInChildren<MountedUnit>(true).Where(unit => unit.definition != null && unit.definition.jsonKey == Drones.Hammerhead).ToArray();
+        MountedUnit[] all = __result.GetComponentsInChildren<MountedUnit>(true), drones = all.Where(unit => Hydras.GetsArm(aircraft.definition.jsonKey, unit.definition, all.Length)).ToArray();
         try
         {
             Fit(aircraft, __instance, drones, model);
@@ -87,7 +87,7 @@ internal static class Carriers
             var all = (IList)bays.GetValue(Fleet.Deck(carrier));
             object bay = all[all.Count - 1];
             // These bays' doors open wide enough by themselves. The arm would push the C-75's a little further.
-            armPod.SetValue(bayArm.GetValue(bay), true);
+            armPod.SetValue(bayArm.GetValue(bay), TakesBack(carrier));
             // Numbers in one row belong to the places of a station, of which none here has more than four.
             bayId.SetValue(bay, (int)bayId.GetValue(bay) + 4 * fitted.Count);
             foreach (object before in fitted) all.Insert(all.Count - 1, before);

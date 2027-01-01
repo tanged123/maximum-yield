@@ -9,6 +9,7 @@ cp "$here/../"*.cs "$here/../"*.csproj "$work"
 dotnet build "$work/LegacyModCompat.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"
 cp "$work/out/LegacyModCompat.dll" "$work"
 cp "$game"/BepInEx/plugins/com.nikkorap.blueprinter/Blueprinter_2.2.2.dll "$work/com.nikkorap.blueprinter.dll"
+cp "$game"/BepInEx/plugins/ColdWarNavalPack/ColdWarNavalPack.dll "$work"
 cd "$work"
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe
 FAKE_COMPONENTS=1 mono stub.exe "$managed" lib

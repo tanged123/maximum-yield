@@ -280,8 +280,9 @@ good = [
     { line = "has no cockpit warning lights, so it flies without the terrain warning", since = "1.6.1" },
     { line = "parts of 1509_Battleship1_N no longer paint damage on models that are missing", since = "1.6.2" },
     { line = "The Fenrir's gun pod: [1-9]\\d* shapes taken out", since = "1.6.4" },
+    { line = "Naval Pack ship keeps the game's hull instead of baanish_arsenal_188's", since = "1.6.5" },
 ]
-bad = ["The camera may stay behind", "A gun pod may hang below the Fenrir", "gun pod: 0 shapes", "Bullets no longer ask what they hit", "Aircraft parts no longer ask what they are made of", "look like concrete when hit"]
+bad = ["may be built on another mod's hull", "hull=baanish_arsenal_188", "The camera may stay behind", "A gun pod may hang below the Fenrir", "gun pod: 0 shapes", "Bullets no longer ask what they hit", "Aircraft parts no longer ask what they are made of", "look like concrete when hit"]
 
 [[plugin]]
 name = "NOWT-Core"

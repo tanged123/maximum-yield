@@ -932,6 +932,8 @@ namespace ModpackBalance
             ["ka50_blackshark"] = "Ka-50 Black Shark",
             ["F4E_Phantom"] = "F-4E Phantom II",
             ["mig29smt_Fulcrum"] = "MiG-29SMT Fulcrum",
+            ["JAS39E_Gripen"] = "JAS 39E Gripen",
+            ["Mirage4000"] = "Mirage 4000",
             ["F15EX_MTD"] = "F-15EX Eagle II",
             ["RafaleM_AC8"] = "Rafale M",
             ["JP_EF20_G"] = "E/F-20G Vortex",

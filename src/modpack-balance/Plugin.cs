@@ -16,7 +16,7 @@ namespace ModpackBalance
     /// Hardly anything runs during flight, only <see cref="SpeedLimits"/>. The numbers are written when the game loads its unit list, each time a mod sorts
     /// that list, and when a scene loads, which catches units that a mod adds late.
     /// </summary>
-    [BepInPlugin(Guid, "Modpack Balance", "1.88.2")]
+    [BepInPlugin(Guid, "Modpack Balance", "1.88.4")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "tanged123.modpackbalance";
@@ -125,7 +125,6 @@ namespace ModpackBalance
                 if (speeds > 0) Log.LogInfo($"{speeds} jets have engines that fade out near their top speed ({reason}).");
                 int lighter = settings.PlaneArmour ? PlaneArmour.Apply(book) : 0;
                 if (lighter > 0) Log.LogInfo($"{lighter} jets have the armour of their neighbours ({reason}).");
-                if (settings.ArsenalShip && ArsenalShip.Apply(book)) Log.LogInfo($"Atlas Class Arsenal Ship: {ArsenalShip.Missiles} anti-ship missiles ({reason}).");
                 int changed = balance.Apply(book);
                 foreach (string armed in settings.FillWeaponGaps ? WeaponGaps.FillLoadouts(book) : new List<string>()) Log.LogInfo($"{armed} gets a first loadout ({reason}).");
                 if (changed == 0) return;

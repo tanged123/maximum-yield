@@ -30,7 +30,6 @@ The other mods' files are not touched, and only three vanilla aircraft change: t
 | Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN, Varun | Their engines fade out near 1450 km/h at sea level and 1800 to 2300 high up. By their mods' numbers they flew 1650 to 2900 just above the sea (see [Top speed](#top-speed)) |
 | Overspeed warning | Modded aircraft are warned 10% above their own top speed, or above the speed at which their engines lose thrust if that is higher, because some mods list the wrong top speed. The FR-88 and the Mk.1 have their real one in their record. They had the gauge, and so the limit, of the aircraft they were made from |
 | Mirage 4000 armour | On average 20 against piercing and 60 against blast hits, not 45 and 90, which was more than the A-10E has. Its hit points stay (`PlaneArmour.cs`) |
-| Atlas Class Arsenal Ship | 64 AShM-300s, not 120 in its cells and 60 below deck. It fires them in waves of 16, and a cruiser sinks after about four hits. Its RAM-45s stay (`ArsenalShip.cs`) |
 | F-35A | Its outside weapons count against its stealth without the mod's cap, and its inside ones stay behind the closed doors |
 
 ## Settings

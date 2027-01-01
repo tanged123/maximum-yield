@@ -44,7 +44,13 @@ KEEP_STATIONS = {"JP_KRB67_A", "PALA_KR44_Revenant"}
 # The loadout report shortens some names, and the guide lists a weapon once.
 SAME = {"AAM-29": "AAM-29 Scythe", "AAM-36": "AAM-36 Scimitar", "AGR-18": "AGR-18 Lynchpin", "AGR-24": "AGR-24 Kingpin",
         "AGM-111": "AGM-111 Nemesis", "AIR-2": "AIR-2 Genie (1.5kt)", "HSM-750": "HSM-750 Starfall", "ASHM-300": "AShM-300", "DARKFIRE": "Darkfire", "STARFIRE": "Starfire",
-        "Tusko-B": "Tusko-B (HE)"}
+        "Tusko-B": "Tusko-B (HE)",
+        # Two packs' copies of one missile, with the same price (StandIns in Arsenal.cs)
+        "AIM-9M Sidewinder": "AIM-9M", "AIM-9X Sidewinder": "AIM-9X", "AIM-2000 IRIS-T": "IRIS-T",
+        # Drones as wingmen
+        "FQ-102 (A2A)": "FQ-102 Hydra (A2A)", "FQ-102 (A2G)": "FQ-102 Hydra (A2G)"}
+# From mods that aren't published, so the guide doesn't list them either: the Su-30VXN's missile, which fits other aircraft too.
+NOT_PUBLISHED = {"VK-24M Striga"}
 # Weapons whose rack has another name than the weapon in the units file.
 UNIT_NAMES = {"Chin Laser 80kW": "Chin Laser Cannon", "QS-46 Vandal (AGM-48 x21)": "QS-46 (AGM-48)", "QS-46 Vandal (Anti-Armor)": "QS-46 (ARMOR)",
               "QS-46 Vandal (Bombing)": "QS-46 (BOMBS)", "QS-46 Vandal (Multirole)": "QS-46 (MULTI)", "QS-46 Vandal (Stand-off)": "QS-46 (GLIDE)",
@@ -137,6 +143,8 @@ def stations(report):
         elif line.startswith("  stays: "):
             for rack, _ in re.findall(r"(.+?) \[([^\]]*)\](?:, |$)", line[len("  stays: "):]):
                 name, quantity = weapon_and_quantity(rack)
+                if name in NOT_PUBLISHED:
+                    continue
                 items.setdefault(name, set()).add(quantity)
     return aircraft
 

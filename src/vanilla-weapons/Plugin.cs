@@ -11,7 +11,7 @@ namespace VanillaWeapons;
 /// Makes ordinary modded weapons aim, guide, show and explode like the game's own. It takes away what a mod added on top of the
 /// game's rules and leaves the mod's files as their author made them.
 /// </summary>
-[BepInPlugin("tanged123.vanillaweapons", "Vanilla Weapons", "1.2.0")]
+[BepInPlugin("tanged123.vanillaweapons", "Vanilla Weapons", "1.2.1")]
 // These have to patch the game first, so that there is something to take away.
 [BepInDependency(Mig29, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Mig29Smt, BepInDependency.DependencyFlags.SoftDependency)]

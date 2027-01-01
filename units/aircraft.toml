@@ -863,6 +863,7 @@ hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 [JAS39E_Gripen]
 name = "JAS 39E Gripen"
+rename = true
 group = "Fighters"
 mod = "macmillan-jets"
 ai = "common"
@@ -916,6 +917,7 @@ drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one he
 
 [Mirage4000]
 name = "Mirage 4000"
+rename = true
 group = "Fighters"
 mod = "macmillan-jets"
 ai = "common"
@@ -1120,6 +1122,7 @@ top_speed = 2100
 engine_limit = { sea = 1540, high = 2300 }
 why = "It cost as much as a stealth fighter and needed the rank above. It fights at the level of the Su-35S, and radars see it a little later, so it costs a little more. Its engines also fade out near 1450 km/h low down and 2100 high up; before, it flew 1790 just above the sea."
 ace_tier = 2
+in_guide = false  # not for publishing
 in_missions = false  # until a player has flown it
 from_ships = false
 tail_hook = false
@@ -1599,6 +1602,7 @@ gear = [
 never_carries = ["AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "Piledriver TBM", "Piledriver TBM (20kt)"]
 why = "The Chinese counterpart of the F-15EX and the Su-35S, so it has their rank, price and radar range. Its author's radar reached 120 km, further than the J-20A's. Its engines also fade out near 1450 km/h low down and 2300 high up; before, it flew 1870 just above the sea."
 ace_tier = 2
+in_guide = false  # not for publishing
 in_missions = false  # until a player has flown it
 from_ships = false  # its mod gives it a tail hook, but the real one only flies from land (the J-15 is the naval one)
 hook_misleads = true

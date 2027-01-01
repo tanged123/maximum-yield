@@ -7,7 +7,7 @@ using HarmonyLib;
 namespace PalisadeFixes;
 
 /// <summary>Makes the AC-91 Palisade, a flying carrier by Leopodeo, into a flying ship that the computer fights with. Its author's files stay untouched.</summary>
-[BepInPlugin("tanged123.palisadefixes", "Palisade Fixes", "1.1.0")]
+[BepInPlugin("tanged123.palisadefixes", "Palisade Fixes", "1.1.1")]
 [BepInDependency(Mod.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("tanged123.modpackbalance", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin

@@ -61,14 +61,29 @@ internal static class Refit
     {
         Aircraft prefab = ship.unitPrefab.GetComponent<Aircraft>();
         Dictionary<string, AeroPart> parts = Parts(prefab);
-        Arm(ship, prefab.weaponManager, parts);
-        Armour(parts);
-        Fires(parts);
-        ship.unitPrefab.AddComponent<Wreck>();
-        ship.unitPrefab.AddComponent<Captain>();
+        bool whole = Step("its weapons", () => Arm(ship, prefab, parts));
+        whole &= Step("its armour", () => Armour(parts));
+        whole &= Step("its fires", () => Fires(parts));
+        whole &= Step("all that its crew needs", () => Captain.Check(parts));
+        whole &= Step("its wreck and crew", () => { ship.unitPrefab.AddComponent<Wreck>(); ship.unitPrefab.AddComponent<Captain>(); });
         ship.description = "A flying carrier with eight engines and a span of 268 m. It circles behind the front with 48 drones aboard, fires missiles at ships, bases and aircraft, and shoots down what is fired at it. "
             + "Its engines, hangars, launchers, lasers and radar can be destroyed one by one. It goes down once five engines or a wing are lost, or its keel or bow breaks.";
-        Plugin.Log.LogInfo($"{ship.unitName} is a flying ship now: {prefab.weaponManager.hardpointSets.Length} stations, {parts.Count} parts.");
+        if (whole) Plugin.Log.LogInfo($"{ship.unitName} is a flying ship now: {prefab.weaponManager.hardpointSets.Length} stations, {parts.Count} parts.");
+    }
+
+    /// <summary>One step that fails leaves the others alone: without its lasers it can still fight and fall.</summary>
+    private static bool Step(string what, Action step)
+    {
+        try
+        {
+            step();
+            return true;
+        }
+        catch (Exception e)
+        {
+            Plugin.Log.LogError($"The AC-91 goes without {what}: {e}");
+            return false;
+        }
     }
 
     /// <summary>By the names that the mod gives them. The hull's middle is the aircraft itself.</summary>
@@ -80,24 +95,25 @@ internal static class Refit
 
     // ---------- weapons ----------
 
-    private static void Arm(AircraftDefinition ship, WeaponManager weapons, Dictionary<string, AeroPart> parts)
+    private static void Arm(AircraftDefinition ship, Aircraft prefab, Dictionary<string, AeroPart> parts)
     {
+        WeaponManager weapons = prefab.weaponManager; // not on the same object as the aircraft
         if (weapons.hardpointSets.Length != stores.Length - Lasers.Length) throw new InvalidOperationException($"it has {weapons.hardpointSets.Length} stations instead of {stores.Length - Lasers.Length}");
         WeaponMount[] mounts = stores.Select(key => Encyclopedia.WeaponLookup.TryGetValue(key, out WeaponMount mount) ? mount : throw new KeyNotFoundException(key)).ToArray();
-        weapons.hardpointSets = weapons.hardpointSets.Concat(Lasers.Select(laser => Station(laser.Name, parts[laser.Part], laser.At, laser.Yaw, weapons.hardpointSets[0]))).ToArray();
+        weapons.hardpointSets = weapons.hardpointSets.Concat(Lasers.Select(laser => Station(laser.Name, prefab.transform, parts[laser.Part], laser.At, laser.Yaw, weapons.hardpointSets[0]))).ToArray();
         for (int i = 0; i < mounts.Length; i++) weapons.hardpointSets[i].weaponOptions = new List<WeaponMount> { mounts[i] };
         var loadout = new Loadout(mounts.Select(mount => new Loadout.Mount(mount)).ToList());
         AircraftParameters its = ship.aircraftParameters;
         its.DefaultPlayerLoadout = loadout;
         its.StandardLoadouts = new[] { new StandardLoadout { Name = "Flying ship", loadout = loadout, FuelRatio = 0.8f } };
-        weapons.GetComponent<Aircraft>().loadout = loadout;
+        prefab.loadout = loadout;
     }
 
-    private static HardpointSet Station(string name, UnitPart part, Vector3 at, float yaw, HardpointSet like)
+    private static HardpointSet Station(string name, Transform ship, UnitPart part, Vector3 at, float yaw, HardpointSet like)
     {
         Transform place = new GameObject("PalisadeFixes " + name).transform;
         place.SetParent(part.transform, false);
-        place.SetPositionAndRotation(part.transform.root.TransformPoint(at), part.transform.root.rotation * Quaternion.Euler(0f, yaw, 0f));
+        place.SetPositionAndRotation(ship.TransformPoint(at), ship.rotation * Quaternion.Euler(0f, yaw, 0f));
         var point = new Hardpoint { transform = place, part = part, bayDoors = new BayDoor[0], BuiltInWeapons = new Weapon[0], BuiltInTurrets = new Turret[0], HardpointIndex = -1 };
         var pylons = AccessTools.Field(typeof(Hardpoint), "pylonOptions");
         pylons.SetValue(point, Array.CreateInstance(pylons.FieldType.GetElementType(), 0));
@@ -126,7 +142,7 @@ internal static class Refit
             armour.SetValue(part, new ArmorProperties
             {
                 pierceArmor = old.pierceArmor, blastArmor = old.blastArmor, fireArmor = old.fireArmor, overpressureLimit = old.overpressureLimit,
-                pierceTolerance = old.pierceTolerance * blast / old.blastTolerance, blastTolerance = blast, fireTolerance = old.fireTolerance * 4f
+                pierceTolerance = old.pierceTolerance * blast / Mathf.Max(old.blastTolerance, 0.01f), blastTolerance = blast, fireTolerance = old.fireTolerance * 4f
             });
         }
     }

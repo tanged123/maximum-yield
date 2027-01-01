@@ -61,6 +61,8 @@ public sealed class Captain : MonoBehaviour
     /// <summary>The wings hold it up. Losing one of these is the end.</summary>
     private static readonly string[] vital = { "PLENUM.P", "PLENUM.S", "ROOT.P", "ROOT.S", "MID.P", "MID.S" };
 
+    private const string AtShips = "AShM1", AtLand = "AShM2", CloseIn = "AAM2", FarOut = "AAM4";
+
     private Aircraft plane;
     private Component ship;
     private Dictionary<string, AeroPart> parts;
@@ -71,6 +73,14 @@ public sealed class Captain : MonoBehaviour
     private int salvoLeft;
     private Unit salvoAt;
     private bool on = true;
+
+    /// <summary>Asks at the main menu for all that a fight needs by name, so that a wrong name shows in the log before one starts.</summary>
+    internal static void Check(Dictionary<string, AeroPart> parts)
+    {
+        string[] missing = new[] { AtShips, AtLand, CloseIn, FarOut }.Where(key => !(Encyclopedia.Lookup.TryGetValue(key, out UnitDefinition one) && one is MissileDefinition && one.unitPrefab != null))
+            .Concat(vital.Concat(bayParts).Append("STERN").Where(part => !parts.ContainsKey(part))).ToArray();
+        if (missing.Length > 0) throw new KeyNotFoundException(string.Join(", ", missing));
+    }
 
     private void Start()
     {
@@ -229,7 +239,7 @@ public sealed class Captain : MonoBehaviour
         {
             if (distance > reach) return;
             if (distance < NotNearer || !Worth(target, 2)) continue;
-            Fire(launcher, now, distance < Close ? "AAM2" : "AAM4", target);
+            Fire(launcher, now, distance < Close ? CloseIn : FarOut, target);
             return;
         }
     }
@@ -254,7 +264,7 @@ public sealed class Captain : MonoBehaviour
             if (strike.All(one => one.Lost || one.Left == 0)) salvoLeft = 0;
             return;
         }
-        Fire(launcher, now, salvoAt is global::Ship ? "AShM1" : "AShM2", salvoAt);
+        Fire(launcher, now, salvoAt is global::Ship ? AtShips : AtLand, salvoAt);
         salvoLeft--;
     }
 

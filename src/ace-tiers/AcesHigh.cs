@@ -104,6 +104,8 @@ namespace AceTiers
         internal string CallsignInFlight(object member) => (string)memberCallsign.GetValue(member);
         /// <summary>Out of the fight without being shot down.</summary>
         internal void NotLost(object member) => alive.SetValue(member, false);
+        /// <summary>On its way off the map, or already out of its squadron.</summary>
+        internal bool Leaving(Aircraft aircraft) => leaving(aircraft);
         internal bool Attacks(Aircraft aircraft) => attacks(aircraft);
         internal bool CanFight(AircraftDefinition jet) => !cannotHunt(jet);
         /// <summary>A flight that is only there to guard one aircraft.</summary>

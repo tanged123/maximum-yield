@@ -346,8 +346,38 @@ static class Rules
         Check("not over the other side's ships", BorderRule.WaitAt(km(200, 0), half, new[] { new KeepClear(ships, 30000f) }).To(ships) >= 29000f);
     }
 
+    static void DroneCarriers()
+    {
+        foreach (float size in new[] { 41f, 60f })
+        {
+            var half = new Spot(size * 1000f, size * 1000f);
+            Spot inside = EntryPoint.Inside(half, MothershipRules.Circle);
+            for (int i = 0; i < Tries; i++)
+            {
+                Func<float> any = () => (float)(random.NextDouble() * 2d - 1d) * half.X;
+                Spot target = new Spot(any(), any()), from = new Spot(any(), any()), station = MothershipRules.Station(target, from, half);
+                Check($"map of {2 * size:0} km: their circle is inside", EntryPoint.Within(station, inside));
+                Check($"map of {2 * size:0} km: clear of the target", station.To(target) > MothershipRules.Circle * 2f);
+            }
+        }
+        var middle = new Spot(0f, 0f);
+        Check("they stay on the side they came from", MothershipRules.Station(new Spot(-20000f, 0f), new Spot(30000f, 0f), new Spot(41000f, 41000f)).X > 10000f);
+        Check("a small map has room too", EntryPoint.Within(MothershipRules.Station(middle, middle, new Spot(12000f, 12000f)), new Spot(12000f, 12000f)));
+        Check("heights of their own", Enumerable.Range(0, 4).Select(place => MothershipRules.Height(300f, 4000f, place)).Distinct().Count() == 4);
+        Check("above the mountains", MothershipRules.Height(4000f, 3000f, 0) >= 6000f);
+        for (int ships = 1; ships <= 4; ships++)
+            for (int most = 4; most <= 32; most++)
+                Check("their drones add up to the limit", Enumerable.Range(0, ships).Sum(place => MothershipRules.Share(most, ships, place)) == most);
+        Check("no mothership, no drones", MothershipRules.Share(24, 0, 0) == 0);
+        Check("fewer on a slow computer", MothershipRules.Limit(24, 0.05f) == 12 && MothershipRules.Limit(8, 0.05f) == 8 && MothershipRules.Limit(24, 0.01f) == 24);
+        var swarm = new HashSet<int>();
+        Check("only some go for one target", Enumerable.Range(0, 24).Count(drone => MothershipRules.Joins(swarm, drone)) == MothershipRules.Swarm);
+        Check("and the same ones again", Enumerable.Range(0, 24).Where(drone => MothershipRules.Joins(swarm, drone)).SequenceEqual(Enumerable.Range(0, MothershipRules.Swarm)));
+    }
+
     static int Main()
     {
+        DroneCarriers();
         Places();
         AtTheBorder();
         Pulls();

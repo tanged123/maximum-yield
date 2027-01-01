@@ -1,0 +1,457 @@
+{
+  "squadron": "Rookery",
+  "unit": "21st",
+  "designation": "Airborne Carrier Squadron",
+  "naming": "unit",
+  "color": "#A8C66C",
+  "emblem": "emblem.png",
+  "emblemShape": "roundel",
+  "introStyle": "stamp",
+  "introShots": "distant, silhouette, overhead",
+  "formation": "vic",
+  "altitude": "high",
+  "mission": "hunt",
+  "tier": 3,
+  "aircraft": [
+    "C-31F Heavy Transport"
+  ],
+  "liveryStyle": "air-superiority",
+  "generatedLivery": {
+    "palette": {
+      "primary": "#4A5148",
+      "secondary": "#2B302C",
+      "accent": "#A8C66C"
+    },
+    "leaderMarkings": {
+      "style": "finCap"
+    }
+  },
+  "members": [
+    {
+      "callsign": "Rookery One",
+      "name": "Ruth Callender",
+      "skill": 3.0,
+      "lead": true,
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "Front": "Q-4D (A2A)",
+          "Middle": "30mm Rotary Cannon (1200 rounds)",
+          "Rear": "Q-4D (Interceptor)",
+          "Tailgate": "30mm Rotary Cannon (1200 rounds)",
+          "Roof": "30mm Rotary Cannon (1200 rounds)",
+          "Cargo Bay": "empty",
+          "Lower Deck": "1.1MW High Energy Laser",
+          "Wing L": "empty",
+          "Wing R": "empty"
+        }
+      },
+      "personality": "professional",
+      "lines": {
+        "intro": [
+          "Rookery, One. Open the bays.",
+          "One fighter, forty miles. Start the launch.",
+          "All aircraft, bay doors. First drones away on my call."
+        ],
+        "introRematch": [
+          "It's the same pilot. Keep the circle wide this time."
+        ],
+        "introGrudge": [
+          "That one shot us up last time. Send everything."
+        ],
+        "introSupport": [
+          "Friendlies, this is Rookery. Our drones are coming past you. Hold your fire on them."
+        ],
+        "salvo": [
+          "Rookery, launch. Launch.",
+          "Bays open. Send them.",
+          "First wave, go."
+        ],
+        "break": [
+          "Here he comes. Stay in your circles.",
+          "He's through the drones. Guns on automatic."
+        ],
+        "rejoin": [
+          "Rookery, back to your heights."
+        ],
+        "duel": [
+          "Another squadron up there. Hold four drones back."
+        ],
+        "duelSupport": [
+          "Our drones have their wingmen. The leader's yours."
+        ],
+        "snap": [
+          "Drones have him. Firing."
+        ],
+        "splash": [
+          "Splash one.",
+          "That's a kill. Which drone was it?"
+        ],
+        "evade": [
+          "Missile, missile! Flares!",
+          "It went for the flares. We're all right.",
+          "Turning away. Hold on back there."
+        ],
+        "cover": [
+          "Missile on you, turn away!"
+        ],
+        "intercept": [
+          "Laser got it.",
+          "Missile's down. Good shooting."
+        ],
+        "memberDamaged": [
+          "We're hit. Still flying.",
+          "Number three's on fire. Shut it down."
+        ],
+        "memberSaved": [
+          "Thanks. That was close."
+        ],
+        "failedAttack": [
+          "Missed him. Bring them round again."
+        ],
+        "playerDamaged": [
+          "He's hit. Keep them on him."
+        ],
+        "wingmanDown": [
+          "Who was that? Count off.",
+          "We've lost one. Her drones are breaking off."
+        ],
+        "lastMan": [
+          "It's only us now. Launch what's left."
+        ],
+        "winchester": [
+          "One's out of drones. Going home."
+        ],
+        "bingo": [
+          "One's low on fuel. Leaving the circle."
+        ],
+        "withdraw": [
+          "Rookery, that's enough. Everybody home."
+        ]
+      }
+    },
+    {
+      "callsign": "Rookery Two",
+      "name": "Emeka Strand",
+      "skill": 2.5,
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "Front": "Q-4D (A2A)",
+          "Middle": "30mm Rotary Cannon (1200 rounds)",
+          "Rear": "Q-4D (Gunfighter)",
+          "Tailgate": "30mm Rotary Cannon (1200 rounds)",
+          "Roof": "30mm Rotary Cannon (1200 rounds)",
+          "Cargo Bay": "empty",
+          "Lower Deck": "1.1MW High Energy Laser",
+          "Wing L": "empty",
+          "Wing R": "empty"
+        }
+      },
+      "personality": "professional",
+      "lines": {
+        "snap": [
+          "Two, firing."
+        ],
+        "splash": [
+          "Two. That's one down."
+        ],
+        "evade": [
+          "Two's defending!",
+          "It missed. Just."
+        ],
+        "cover": [
+          "Missile, missile, on you!"
+        ],
+        "intercept": [
+          "Two got the missile."
+        ],
+        "memberDamaged": [
+          "Two's hit. The rear bay door won't close.",
+          "Two, we've lost an engine."
+        ],
+        "memberSaved": [
+          "Two owes you one."
+        ],
+        "failedAttack": [
+          "No hit. He turned inside them."
+        ],
+        "playerDamaged": [
+          "He's smoking."
+        ],
+        "wingmanDown": [
+          "I see parachutes. Three, no, four.",
+          "She's going down. Mark the place."
+        ],
+        "leadDown": [
+          "One's gone. Two has the squadron.",
+          "One? Ruth, answer."
+        ],
+        "newLead": [
+          "Two has the lead. Keep launching."
+        ],
+        "winchester": [
+          "Two's bays are empty."
+        ],
+        "bingo": [
+          "Two's bingo. Heading home."
+        ],
+        "lastMan": [
+          "Two's alone. Get every drone back here."
+        ]
+      }
+    },
+    {
+      "callsign": "Rookery Three",
+      "name": "Pilar Santoro",
+      "skill": 2.4,
+      "aircraft": [
+        "BG-280 Bastion"
+      ],
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "Forward Bay": "Q-4D (A2A) x2",
+          "Centre Bay": "Q-4D (Guardian) x2",
+          "Aft Bay": "Q-4D (Interceptor) x2",
+          "Dorsal Forward Defense": "35 mm JFD-28 CIWS (1440 rounds)",
+          "Dorsal Aft Defense": "35 mm JFD-28 CIWS (1440 rounds)",
+          "Flank Defense": "20 mm JFD-28 CIWS (7200 rounds)",
+          "Underwing Strike Pair": "empty"
+        }
+      },
+      "personality": "professional",
+      "lines": {
+        "snap": [
+          "Three, firing."
+        ],
+        "splash": [
+          "Three. Got him."
+        ],
+        "evade": [
+          "Three's turning away!",
+          "Flares worked."
+        ],
+        "cover": [
+          "On your left, missile!"
+        ],
+        "intercept": [
+          "Our guns got that one."
+        ],
+        "memberDamaged": [
+          "Three's hit. We're losing fuel.",
+          "Something hit the tail. I still have control."
+        ],
+        "memberSaved": [
+          "Three, thank you."
+        ],
+        "failedAttack": [
+          "He's still there. Sending two more."
+        ],
+        "playerDamaged": [
+          "Good hit. He's slowing down."
+        ],
+        "wingmanDown": [
+          "We can take some of their drones. Send them over."
+        ],
+        "leadDown": [
+          "We lost One."
+        ],
+        "newLead": [
+          "Three has the lead. Same circle."
+        ],
+        "winchester": [
+          "Three's empty."
+        ],
+        "bingo": [
+          "Three's low on fuel."
+        ],
+        "lastMan": [
+          "Nobody left but Three. Keep the guards close."
+        ]
+      }
+    },
+    {
+      "callsign": "Rookery Four",
+      "name": "Jonas Wierzba",
+      "skill": 2.4,
+      "aircraft": [
+        "BG-280 Bastion"
+      ],
+      "loadout": {
+        "fuel": 0.9,
+        "stations": {
+          "Forward Bay": "Q-4D (A2A) x2",
+          "Centre Bay": "Q-4D (Guardian) x2",
+          "Aft Bay": "Q-4D (Decoy) x2",
+          "Dorsal Forward Defense": "35 mm JFD-28 CIWS (1440 rounds)",
+          "Dorsal Aft Defense": "35 mm JFD-28 CIWS (1440 rounds)",
+          "Flank Defense": "20 mm JFD-28 CIWS (7200 rounds)",
+          "Underwing Strike Pair": "empty"
+        }
+      },
+      "personality": "professional",
+      "lines": {
+        "snap": [
+          "Four, firing."
+        ],
+        "splash": [
+          "Four. He's down."
+        ],
+        "evade": [
+          "Four's got one coming in!",
+          "Gone. It's gone."
+        ],
+        "cover": [
+          "Behind you! Missile!"
+        ],
+        "intercept": [
+          "Shot it down. That was very close."
+        ],
+        "memberDamaged": [
+          "Four's hit! Four's hit!",
+          "Left side guns are out."
+        ],
+        "memberSaved": [
+          "Thanks. I never saw it."
+        ],
+        "failedAttack": [
+          "He got away from them."
+        ],
+        "playerDamaged": [
+          "They hit him!"
+        ],
+        "wingmanDown": [
+          "They're gone. They just fell apart.",
+          "Did anyone get out?"
+        ],
+        "leadDown": [
+          "One's down. Who has the lead?"
+        ],
+        "newLead": [
+          "I have the lead. I think. Yes."
+        ],
+        "winchester": [
+          "Four has no drones left."
+        ],
+        "bingo": [
+          "Four has to go home."
+        ],
+        "lastMan": [
+          "Control, Four. The others are gone."
+        ]
+      }
+    }
+  ],
+  "music": {
+    "intro": "music/intro.ogg",
+    "loop": "music/theme.ogg",
+    "outro": "music/outro.ogg"
+  },
+  "lines": {
+    "awacs": [
+      "AWACS: Rookery is up. Four drone carriers, and they're launching.",
+      "AWACS: Many small contacts, all from four big ones. It's Rookery. Go for the carriers.",
+      "AWACS: That's Rookery. Shoot down a carrier and its drones break off."
+    ],
+    "awacsRematch": [
+      "AWACS: Rookery again. Get to the carriers before the drones get to you.",
+      "AWACS: Those four carriers are back. Don't stay and fight the drones."
+    ],
+    "awacsGrudge": [
+      "AWACS: Rookery's back, short a crew since last time. Expect more drones."
+    ],
+    "allied": [
+      "Range Control: Rookery is on station and launching.",
+      "Range Control: The small contacts are Rookery's. Don't shoot at them."
+    ],
+    "alliedSupport": [
+      "Range Control: Rookery is sending its drones your way."
+    ],
+    "defeated": [
+      "AWACS: That's the last carrier. The drones are breaking off.",
+      "AWACS: Rookery is down, all four. Good work."
+    ],
+    "defeatedSupport": [
+      "AWACS: We've lost Rookery. Its drones are going home."
+    ]
+  },
+  "conversations": {
+    "chatterIngress": [
+      {
+        "id": "count",
+        "conditions": {
+          "alive": 4,
+          "support": false,
+          "grudge": false
+        },
+        "turns": [
+          {
+            "speaker": "Rookery One",
+            "text": "How many have we got?"
+          },
+          {
+            "speaker": "Rookery Two",
+            "text": "Eight here.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Rookery Three",
+            "text": "Six.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Rookery Four",
+            "text": "Six. One of them won't start.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Rookery One",
+            "text": "Then launch it last.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Rookery One",
+            "text": "Stop counting. Launch."
+          }
+        ]
+      },
+      {
+        "id": "coffee",
+        "conditions": {
+          "aliveMin": 3,
+          "support": false
+        },
+        "turns": [
+          {
+            "speaker": "Rookery Three",
+            "text": "Is your heating working?"
+          },
+          {
+            "speaker": "Rookery Two",
+            "text": "Not with the bays open.",
+            "delay": 0.5
+          },
+          {
+            "speaker": "Rookery Three",
+            "text": "Same here.",
+            "delay": 0.5
+          }
+        ],
+        "onCombatStarted": [
+          {
+            "speaker": "Rookery One",
+            "text": "Contact. Everybody, eyes forward."
+          }
+        ]
+      }
+    ]
+  },
+  "radio": {
+    "fallback": false,
+    "personalityLines": false,
+    "conversations": false
+  }
+}

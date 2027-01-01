@@ -64,6 +64,7 @@ namespace ModpackBalance
         internal readonly float F35PerWeapon;
         internal readonly bool F35KeepInside;
         internal readonly bool Phantom;
+        internal readonly bool Flankers;
         internal readonly bool FullMissileWarning;
         internal readonly bool FairSeekers;
         internal readonly bool FewerShipHypersonics;
@@ -157,6 +158,8 @@ namespace ModpackBalance
                 "Places internal weapons behind the closed bay doors, also after a reload, and does not offer racks that are too big for the bay.").Value;
             Phantom = enabled & config.Bind("F-4E", "Keep To Its Own Aircraft", true,
                 "The F-4E's mod turns the game's 20 mm gun into a tail hook and makes other aircraft's bomb racks cost millions. On: those stay as they were, the F-4E's radar reaches 40 km instead of 135, and AI pilots fly our loadouts.").Value;
+            Flankers = enabled & config.Bind("J-16 and Su-30", "In Line With Other Flankers", true,
+                "The J-16's radar reaches 50 km instead of 120, like the F-15EX's and Su-35S's, and its mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G that it really pulls, not 12.").Value;
             FullMissileWarning = enabled & config.Bind("PL Missiles", "Warn At Any Distance", false,
                 "PL-15E, PL-16E and PL-17E hide their radar warning until they are 8 to 10 km away. On: they warn like the game's own missiles.").Value;
             FairSeekers = enabled & config.Bind("PL Missiles", "Ordinary Radar Seekers", true,

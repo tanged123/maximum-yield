@@ -92,7 +92,8 @@ namespace ModpackBalance
                 "3M22 Zircon", "3N22 Zircon 250kt", "APR-3M ORLAN", "PLAB-250",
                 "S-8KOM", "S-8OFP2", "S-8OM", "S-8TsM", "S-13B", "S-13T", "S-13DF", "Vikhr", "9M39", "FAB-250 M62",
                 "FAB-250 N1", "FAB-500 N3", "PTAB", "AO",
-                "R-74M2", "Kh-31PD", "Kh-31AD", "Kh-59M", "Kh-59MK", "Kh-69", "Kh-69 Cluster", "Grom-1", "KAB-250LG", "KAB-500Kr-M", "KAB-500LG", "KAB-500L-K"
+                "R-74M2", "Kh-31PD", "Kh-31AD", "Kh-59M", "Kh-59MK", "Kh-69", "Kh-69 Cluster", "Grom-1", "KAB-250LG", "KAB-500Kr-M", "KAB-500LG", "KAB-500L-K",
+                "VK-24M Striga", "SR-31R Halberd" // Primeva's own, which arms itself with Russian weapons
             },
             [Nation.China] = new[]
             {

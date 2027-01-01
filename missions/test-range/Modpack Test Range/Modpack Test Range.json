@@ -5151,6 +5151,14 @@
     {
      "UnitType": "PWMK1",
      "Count": 99
+    },
+    {
+     "UnitType": "solar_su30",
+     "Count": 99
+    },
+    {
+     "UnitType": "J16_StrikeFlanker",
+     "Count": 99
     }
    ],
    "startingBalance": 999999.0,

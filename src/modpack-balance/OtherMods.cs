@@ -35,6 +35,7 @@ namespace ModpackBalance
             if (settings.ClearNames)
                 Try(harmony, "Undertow's railgun shell in the encyclopedia", "Undertow", "EncyclopediaShowcase", "Start",
                     prefix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.BeforeShowcase)), postfix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.AfterShowcase)));
+            if (settings.Flankers) Flankers.PatchFlares(harmony);
             if (settings.NuclearDrone) PatchNuclearDrone(harmony);
             if (settings.FullMissileWarning)
                 Try(harmony, "PL missile warning", "ErogeWeaponPack", "PackTerminalWarning", "RadarWarningRange", prefix: AccessTools.Method(typeof(OtherMods), nameof(NoHiddenRange)));
@@ -95,7 +96,7 @@ namespace ModpackBalance
         }
 
         /// <summary>Patches one method and says whether that worked.</summary>
-        private static bool Try(Harmony harmony, string what, string assembly, string type, string method,
+        internal static bool Try(Harmony harmony, string what, string assembly, string type, string method,
             MethodInfo prefix = null, MethodInfo postfix = null, MethodInfo transpiler = null)
         {
             try

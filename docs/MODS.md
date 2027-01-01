@@ -120,6 +120,8 @@ This is version 1.1.0, the newest finished version. Mods added or updated later 
 | [MiG-29 Fulcrum](https://github.com/IornMan1213/MiG29-NuclearOption) | 0.9.7 | Russian fighter. | MIT code, CC BY-NC-SA 4.0 model |
 | [MiG-29SMT](https://github.com/IornMan1213/MiG29SMT-NuclearOption) | 0.3.1 | The newer MiG-29, for air and ground targets. | MIT code, CC BY-NC-SA 4.0 model |
 | [Su-34 Fullback](https://github.com/nonze-inz8/su-34-fullback) | 2.0.0 | Russian strike aircraft. | MIT |
+| J-16 Strike Flanker | 1.5.0 | Chinese counterpart of the F-15EX and Su-35S. | None published, and some texture names point to another game: must come out before sharing |
+| [Su-30VXN Gandiva](https://github.com/KyleisRed/Su-30VXN-Gandiva) | 1.0.2 | Primeva's strike fighter, a little above the Su-35S. | None published, and its author took it down: must come out before sharing |
 | [Su-35S Flanker-E](https://github.com/M58A3-MICLIC/Su-35S-Flanker-E) | 0.5.5 | Russian fighter, the counterpart of the F-15EX. | MIT for the code |
 | [B-52J Stratofortress](https://github.com/IornMan1213/NO-B52) | 0.9.2 | Heavy bomber. Airfield Limits puts it in the large hangar. | MIT code, CC BY 4.0 model |
 | [P220 Primrose](https://github.com/NicksSoftwareFun/Nuclear-Option-P220-Primrose-Aircraft-Mod) | 1.1.1 | Radar plane. | MIT |

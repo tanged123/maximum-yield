@@ -1021,7 +1021,9 @@
      "LVT_Borei",
      "LVT_Ohio",
      "LVT_Columbia",
-     "LVT_Belgorod"
+     "LVT_Belgorod",
+     "solar_su30",
+     "J16_StrikeFlanker"
     ],
     "weapons": []
    },

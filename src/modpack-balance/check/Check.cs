@@ -331,6 +331,11 @@ static class Check
         UnusedChecks();
         NuclearNameChecks();
 
+        FlankerChecks();
+        Type flares = Loaded("J16_Compat035", "Patches");
+        if (flares != null) Same("J-16 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(flares, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
+        Console.WriteLine(flares != null ? "J-16 mod: checked" : "J-16 mod: not found, skipped");
+
         Type driver = Loaded("F35A.Vector", "Driver");
         if (driver != null) Same("F-35A code patched", Harmony.GetPatchInfo(AccessTools.Method(driver, "Signature"))?.Transpilers.Count, 1);
         if (driver != null) F35(driver);
@@ -1649,6 +1654,24 @@ static class Check
             foreach (var part in new[] { ("AnBay", "Configure"), ("Fq20FlightControl", "TryHandOffToAi"), ("AnBadge", "BindTile"), ("AnBadge", "BindTitle") })
                 Same("Vortex mod, " + part.Item2, Harmony.GetPatchInfo(AccessTools.Method(Loaded("VortexConventional", part.Item1), part.Item2))?.Prefixes.Count, 1);
         Console.WriteLine(theirBay != null ? "Vortex mod: checked" : "Vortex mod: not found, skipped");
+    }
+
+    static void FlankerChecks()
+    {
+        var old = book;
+        book = New<Encyclopedia>();
+        book.aircraft = new List<AircraftDefinition>();
+        AircraftDefinition j16 = Aircraft(Flankers.J16, 114f, 3), su30 = Aircraft(Flankers.Su30, 172f, 5), other = Aircraft("Su35S", 100f, 4);
+        var radar = New<Radar>();
+        radar.RadarParameters = new RadarParams(120000f, 1f, 0.5f, 0.2f, 0.3f);
+        j16.unitPrefab = New<GameObject>();
+        parts[j16.unitPrefab] = new object[] { radar };
+        su30.aircraftParameters.aircraftGLimit = other.aircraftParameters.aircraftGLimit = 12f;
+        Same("Flankers' numbers set", Flankers.Apply(book), 2);
+        Same("J-16 radar", radar.RadarParameters.maxRange + "/" + radar.RadarParameters.clutterFactor, "50000/0.2");
+        Same("G limits", su30.aircraftParameters.aircraftGLimit + "/" + other.aircraftParameters.aircraftGLimit, "10.5/12");
+        Same("Flankers' numbers are set once", Flankers.Apply(book), 0);
+        book = old;
     }
 
     static void DroneChecks()

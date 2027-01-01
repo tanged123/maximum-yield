@@ -205,12 +205,43 @@ namespace LeanMemory
                 {
                     int e = 0;
                     for (int c = 0; c < 4; c++) { int d = Nearest(ends[end + c], p) - ends[end + c]; e += d * d; }
-                    // A fully opaque end has to stay opaque, and only an odd value can be 255.
-                    if (ends[end + 3] == 255 && p == 0) e += 1 << 20;
+                    // A fully opaque end has to stay opaque, and only an odd value can be 255. Black is the exception: it would
+                    // become 1 of 255, and a mask for glowing lights multiplies that into a tint over the whole model.
+                    bool black = (ends[end] | ends[end + 1] | ends[end + 2]) == 0;
+                    if (ends[end + 3] == 255 && p == 0 && !black) e += 1 << 20;
                     if (e < error) { error = e; bit = p; }
                 }
                 for (int c = 0; c < 4; c++) ends[end + c] = Nearest(ends[end + c], bit);
             }
+        }
+
+        /// <summary>
+        /// Versions before 1.14.1 kept opaque black as 1 of 255. Makes it true black in blocks that they compressed.
+        /// Returns whether anything changed.
+        /// </summary>
+        public static bool MendBlack(byte* blocks, long size)
+        {
+            // Both ends take turns in the low half: red, green, blue, alpha, 7 bits each from bit 7. The lowest bit that the
+            // four channels of an end share is the top bit of the low half for one end and the first of the high half for the other.
+            const ulong colours = 127UL << 7 | 127UL << 21 | 127UL << 35, alpha = 127UL << 49, mode = 127, mode6 = 1UL << 6, shared = 1UL << 63;
+            bool changed = false;
+            var words = (ulong*)blocks;
+            for (long i = 0; i + 1 < size / 8; i += 2)
+            {
+                ulong low = words[i];
+                if ((low & mode) != mode6) continue;
+                if ((low & (colours | alpha | shared)) == (alpha | shared))
+                {
+                    words[i] = low & ~shared;
+                    changed = true;
+                }
+                if ((low & (colours | alpha) << 7) == alpha << 7 && (words[i + 1] & 1) == 1)
+                {
+                    words[i + 1] &= ~1UL;
+                    changed = true;
+                }
+            }
+            return changed;
         }
 
         private static int Nearest(int value, int lowBit)

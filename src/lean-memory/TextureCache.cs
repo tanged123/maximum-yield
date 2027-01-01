@@ -18,10 +18,15 @@ namespace LeanMemory
     /// </summary>
     internal static unsafe class TextureCache
     {
-        private const int Magic = 0x31544D4C; // "LMT1"
+        private const int Magic = 0x32544D4C; // "LMT2"
+        private const int OldMagic = 0x31544D4C; // "LMT1", up to 1.14.0: black isn't quite black
         private const int HeaderSize = 16;
 
         private static string folder;
+        private static int mendedCount;
+
+        /// <summary>For the log: how many kept pictures this start mended, or nothing.</summary>
+        public static string Mended => mendedCount == 0 ? "" : ", true black restored in " + mendedCount + " of them";
 
         public static void Start(string cacheFolder) => folder = cacheFolder;
 
@@ -63,11 +68,14 @@ namespace LeanMemory
             string path = PathOf(key);
             if (!File.Exists(path)) return false;
             long size = Bc7Encoder.SizeOf(width, height, mips);
+            bool old;
             using (FileStream file = File.OpenRead(path))
             {
                 var header = new byte[HeaderSize];
                 if (file.Length != HeaderSize + size || file.Read(header, 0, HeaderSize) != HeaderSize) return false;
-                if (BitConverter.ToInt32(header, 0) != Magic || BitConverter.ToInt32(header, 4) != width
+                int magic = BitConverter.ToInt32(header, 0);
+                old = magic == OldMagic;
+                if (magic != Magic && !old || BitConverter.ToInt32(header, 4) != width
                     || BitConverter.ToInt32(header, 8) != height || BitConverter.ToInt32(header, 12) != mips) return false;
 
                 byte* target = Reinitialise(texture, width, height, mips, size);
@@ -80,8 +88,25 @@ namespace LeanMemory
                     at += read;
                 }
             }
+            if (old) Renew(key, width, height, mips, (byte*)texture.GetRawTextureData<byte>().GetUnsafePtr(), size);
             texture.Apply(false, true);
             return true;
+        }
+
+        /// <summary>Mends the black of a file from before 1.14.1, once. It is written anew only if something in it changed.</summary>
+        private static void Renew(string key, int width, int height, int mips, byte* data, long size)
+        {
+            if (Bc7Encoder.MendBlack(data, size))
+            {
+                mendedCount++;
+                Save(key, width, height, mips, data, size);
+                return;
+            }
+            try
+            {
+                using (FileStream file = File.OpenWrite(PathOf(key))) file.Write(BitConverter.GetBytes(Magic), 0, 4);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { } // it is only looked through again
         }
 
         /// <summary>Whether an earlier start found that this picture comes out further from the source than the given number of dB.</summary>

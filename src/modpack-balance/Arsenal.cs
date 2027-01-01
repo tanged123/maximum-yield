@@ -143,7 +143,9 @@ namespace ModpackBalance
             // FR-88 Peregrine
             ["Micromissile"] = "", ["Shoulder Lasers"] = "",
             // FS-41 Eclipse
-            ["AAM-45 Sabre"] = "Aryx_Interceptor1"
+            ["AAM-45 Sabre"] = "Aryx_Interceptor1",
+            // FS-42 Opala. Its own pods have the rack name "SWP-42 (...)" and never leave it
+            ["AAM-42"] = "JP_FS42", ["AAM-62"] = "JP_FS42", ["SRKIM-12"] = "JP_FS42"
         };
 
         private const string TorpedoBombers =

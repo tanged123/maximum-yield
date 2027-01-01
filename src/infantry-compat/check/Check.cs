@@ -11,7 +11,7 @@ using HarmonyLib;
 internal static class Check
 {
     private static readonly string[] LeftOut =
-        { "InstallPage", "InfantryCargoLoadoutUI", "ParachuteImpactHook", "InfantryNearImpacts", "DeckCrewAttach" };
+        { "InstallPage", "InfantryCargoLoadoutUI", "ParachuteImpactHook", "InfantryNearImpacts", "DeckCrewAttach", "GroundAircraftSpawn" };
 
     private static string lib;
     private static int failures;
@@ -69,6 +69,10 @@ internal static class Check
             .Select(patch => patch.PatchMethod.DeclaringType.Name).Where(LeftOut.Contains).ToArray();
         Expect(left.Length == 0, "the mod's own screens and deck crews are out", left);
 
+        Type crews = infantry.GetType("NOInfantry.Squads.AirfieldCrew");
+        Expect(crews == null || Harmony.GetPatchInfo(AccessTools.Method(crews, "Discover"))?.Prefixes.Count == 1,
+            "airfields get no crews" + (crews == null ? " (this version has none)" : ""));
+
         CheckSquads(infantry, plugin.GetType().Assembly);
 
         Type settings = infantry.GetType("NOInfantry.Squads.Plugin");
@@ -77,6 +81,8 @@ internal static class Check
         Expect(Setting(settings, "BaseGuardEnabled") == "False", "bases get no guards by themselves");
         Expect(Setting(settings, "AutoMissionObjectives") == "False" && Setting(settings, "AutoEngageNearby") == "False",
             "squads stay where they were sent");
+        Expect(AccessTools.Field(settings, "AllowAIReconDrones") == null || Setting(settings, "AllowAIReconDrones") == "False",
+            "the computer's pilots carry none of its drones");
         Expect(Setting(settings, "RecommendedBalance") == "True" && Setting(settings, "RifleMagazines") == "8", "it uses its present balance");
         return failures;
     }

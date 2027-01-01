@@ -1,6 +1,6 @@
 # Infantry Compat
 
-Makes [NO Infantry](https://github.com/Leopodeo/NOInfantry) (plugin `leo.no.infantry`, checked with 0.9.24) fit beside the rest of
+Makes [NO Infantry](https://github.com/Leopodeo/NOInfantry) (plugin `leo.no.infantry`, checked with 0.9.24 and 0.9.37) fit beside the rest of
 the pack, without touching its files. NO Infantry is **not in the pack** yet. A trial comes first and shows what squads cost in frame
 rate, memory and loading time ([issue 244](https://github.com/tanged123/maximum-yield/issues/244)).
 
@@ -12,6 +12,7 @@ rate, memory and loading time ([issue 244](https://github.com/tanged123/maximum-
 | `Cargo.cs` | Squads ride in the game's own cargo bays, chosen in the ordinary cargo panel. They walk off the ramp of a landed aircraft, and get a parachute each from one in flight. |
 | `Orders.cs` | Lets the computer give orders to squads of every kind, and puts a squad bought at a depot outside its door. |
 | `Aircraft.cs` | Leaves out the mod's own seats and racks in aircraft, with their boats, drones and supply gliders. |
+| `AirfieldCrews.cs` | Leaves out the service crews that newer versions put at airfields and beside parked aircraft. |
 | `Plugin.cs` | Also leaves out the crews that the mod puts on flight decks. |
 
 What uses this elsewhere: [Theater Command](https://github.com/tanged123/theater-command) sells squads at depots, and its computer
@@ -26,10 +27,11 @@ This one has to start before the two mods above.
 ## Settings
 
 `leo.no.infantry.cfg` goes into `BepInEx/config` **before the mod's first start**. It takes the mod's keys away and turns off its
-guards at airbases and its squads with the computer's pilots. `RecommendedCombatBalance` has to stay in it, or the mod takes the file for
+guards at airbases and its squads and drones with the computer's pilots. `RecommendedCombatBalance` has to stay in it, or the mod takes the file for
 one of an old version and uses that version's ammunition and prices.
 
 From the mod's own files, leave out `Missions` (it would copy them into the player's folder) and `MissionModChecker` (it downloads mods).
+Newer versions also bring `NOInfantry.BattleSpace.dll` (fighting as a soldier, with its own menus and keys) and a copy of AMMDD. Both stay out too.
 
 The plugin has one setting of its own, `Squads In Cargo Bays` in `compat.infantry.cfg`. Off, no aircraft carries squads.
 
@@ -46,7 +48,12 @@ mission and watch the squads for 15 minutes, best with the camera where it start
 | 9 | 30 of them march to the airstrip, four kilometres away |
 | 12 | 20 enemy squads appear in front of the others |
 
-Compare the minutes of Smooth Frames' report. Memory and loading time come from comparing a start with and without the mod.
+The trial has failed if, compared with minutes 0 to 3, a frame takes over 5 ms longer with 50 squads standing (80 frames a second become
+fewer than 57), or over 8 ms longer while they march or fight (fewer than 49). Half of that is fine. In between, Theater Command's
+`SquadsPerSide` limits them.
+
+Compare the minutes of Smooth Frames' report. Memory and loading time come from comparing a start with and without the mod;
+over 0.3 GB or 2 seconds is too much.
 
 ## Build and check
 

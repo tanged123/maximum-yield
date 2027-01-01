@@ -12,14 +12,14 @@ namespace InfantryCompat;
 /// <see cref="NearMisses"/> keeps it from stopping two other mods at the start, <see cref="OwnScreens"/> leaves out its own
 /// menus and messages, <see cref="Roster"/> offers eight kinds of squad, <see cref="Cargo"/> lets them ride in the game's cargo
 /// bays, <see cref="Aircraft"/> leaves out the mod's own way of doing that, and <see cref="Orders"/> makes every squad follow
-/// the computer's orders. The deck crews that the mod puts on ships are left out too.
+/// the computer's orders. The crews that the mod puts on ships' decks and at airfields (<see cref="AirfieldCrews"/>) are left out too.
 /// </summary>
 /// <remarks>
 /// The GUID matters. BepInEx starts plugins in the order of their GUIDs and pulls a plugin's dependencies ahead of it. So
 /// this one runs right after NO Infantry and before the mods that <see cref="NearMisses"/> is about, whose GUIDs start with
 /// "local.". A GUID like those of our other plugins would run too late.
 /// </remarks>
-[BepInPlugin("compat.infantry", "Infantry Compat", "0.2.0")]
+[BepInPlugin("compat.infantry", "Infantry Compat", "0.3.0")]
 [BepInDependency(InfantryGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -43,6 +43,7 @@ public sealed class Plugin : BaseUnityPlugin
         Try("the Aigaion and the Little Owl may not start", () => NearMisses.TakeOut(harmony, infantry));
         Try("its own menus or messages may show", () => OwnScreens.LeaveOut(harmony, infantry));
         Try("ships with a flight deck have a crew on it", () => Patching.Remove(harmony, Patching.Type(infantry, "DeckCrewAttach")));
+        Try("airfields have ground crews", () => AirfieldCrews.LeaveOut(harmony, infantry));
         Try("aircraft may offer squads and gliders as weapons", () => Aircraft.LeaveOut(harmony, infantry));
         bool cargo = Config.Bind("Infantry", "Squads In Cargo Bays", true,
             "Transports can carry squads in their cargo bays, land them and drop them. Takes effect at the next start.").Value;

@@ -1075,7 +1075,7 @@ static class Check
         Same("Wide twoBombs side by side", string.Join(" ", twoBombs.Select(bomb => bomb.center.x.ToString("0.000"))), "-0.275 0.275");
         BerkutBay();
         Same("New keys", WeaponGaps.Stores.Select(store => store.Key).Distinct().Count(), WeaponGaps.Stores.Length);
-        foreach (string aircraft in WeaponGaps.Stores.Select(store => store.Aircraft).Concat(WeaponGaps.Shared.Select(gap => gap.Item1))
+        foreach (string aircraft in WeaponGaps.Stores.SelectMany(store => store.Aircraft).Concat(WeaponGaps.Shared.Select(gap => gap.Item1))
                      .Concat(WeaponGaps.Twins.SelectMany(twin => new[] { twin.Item1, twin.Item3 })).Concat(WeaponGaps.Fits.SelectMany(fit => fit.Item3)).Distinct().Concat(WeaponGaps.FirstLoadout.Keys))
             Same("Gap on a known aircraft, " + aircraft, UnitTables.Aircraft.Any(rule => rule.Key == aircraft), true);
 
@@ -1091,6 +1091,14 @@ static class Check
         Encyclopedia.WeaponLookup[sidewinder] = Option("AIM-9X", rack: sidewinder);
         Same("Gaps, F-16XL", WeaponGaps.AddOptions(book), 1);
         Same("Gaps filled twice", WeaponGaps.AddOptions(book), 0);
+
+        // One store for several aircraft, and only on the stations that have the room: the Vortex's inner bays, not its outer ones.
+        foreach (string key in new[] { "AAM3_triple_internal_compact", "AAM4_single_internal", "AAM4_double_internal_compact" }) Encyclopedia.WeaponLookup[key] = Option(key);
+        Encyclopedia.WeaponLookup["mpb_bay_aam62"] = Option("AAM-62", rack: "mpb_bay_aam62");
+        HardpointSet inside = Rail("AAM3_triple_internal_compact", "AAM4_single_internal"), outside = Rail("AAM4_single_internal"), lightning = Rail("AAM4_double_internal_compact");
+        Carrier("SmallFighter1", inside, outside);
+        Carrier("F35A_Vector2080", lightning);
+        Same("AAM-62 for the FS-20 and the F-35A", WeaponGaps.AddOptions(book) + " " + string.Join(" ", new[] { inside, outside, lightning }.Select(one => one.weaponOptions.Count(mount => mount.jsonKey == "mpb_bay_aam62"))), "2 1 0 1");
 
         // The Mk.1 gets the Sabre, and its RAM-45D makes way for it, but only where the Sabre is there.
         const string ram = "pwmk1_RAM45D", sabre = "Aryx_Missile_AAM45_Single";
@@ -1874,7 +1882,7 @@ static class Check
         var judge = new Loadouts((Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null));
         var bay = new HardpointSet { name = "Side Weapon Bays", weaponOptions = new List<WeaponMount> {
             Option("AAM-42", 0.75f, "mpb_test_aam42"), Option("AAM-62", 4.8f, "mpb_test_aam62", 2), Option("SRKIM-12", 0.25f, "mpb_test_srkim", 3), Option("IRM-S2", 0.2f, "AAM3_single_internal") } };
-        foreach (var jet in new[] { ("JP_FS42", 3), ("JP_KR67_X2", 2), ("Multirole1", 1), ("JP_KR67_B", 1), ("JP_KRB67_A", 0), ("Aryx_F22E_StrikeRaptor", 0), ("XFA33B_Fenrir", 3) })
+        foreach (var jet in new[] { ("JP_FS42", 3), ("JP_KR67_X2", 2), ("Aryx_F22E_StrikeRaptor", 2), ("F35A_Vector2080", 2), ("J20_NativeMinimum", 2), ("SmallFighter1", 2), ("XFA33B_Fenrir", 3) })
             Same("Opala's missiles on " + jet.Item1, 3 - judge.Judge(bay, Carrier(jet.Item1, bay)).Hidden.Count, jet.Item2);
         Same("Computer pilots and the Opala's missiles", string.Join(" ", bay.weaponOptions.Select(mount => Loadouts.IsSuper(mount))), "False False True False");
         Same("New racks stay clear of the Opala's rule", WeaponGaps.Stores.Any(store => store.Key.Contains("JP_FS42_")), false);
@@ -1889,8 +1897,34 @@ static class Check
             Same("AAM-62 in the KR-67-X2's bay", Math.Abs(at.x) + 0.243f < 0.5f && Math.Abs(at.x) > 0.242f && at.y - 0.19f > -0.25f && at.y + 0.19f < 0.22f, true);
         }
 
+        // The same on the other places, as measured: half the room across, and how high and low the jet's own stores reach there.
+        foreach (var bay62 in new[]
+        {
+            ("large bays", new[] { -0.2f, 0.2f }, -0.1f, 0.56f, -0.38f, 0.22f), ("F-22E and YF-23", new[] { -0.2f, 0.2f }, -0.1f, 0.54f, -0.36f, 0.16f),
+            ("FS-41", new[] { -0.2f, 0.2f }, -0.1f, 0.54f, -0.36f, 0.2f), ("FS-20, inner", new[] { 0f }, -0.1f, 0.33f, -0.4f, 0.145f), ("F-35A", new[] { 0f }, -0.1f, 0.52f, -0.6f, 0.28f),
+            ("J-20A", new[] { -0.28f, 0.18f }, -0.067f, 0.56f, -0.38f, 0.175f), ("FR-80, FR-88", new[] { -0.62f, 0f, 0.62f }, -0.24f, 0.95f, -0.48f, 0.16f)
+        })
+        {
+            Bounds[] spots = bay62.Item2.Select(x => new Bounds(new Vector3(x, bay62.Item3, 0f), new Vector3(0.283f, 0.283f, 3.64f))).ToArray();
+            WeaponGaps.Spread(spots, lance.size.x);
+            Vector3[] at = spots.Select(spot => WeaponGaps.Hung(lance, Vector3.zero, spot, true)).OrderBy(spot => spot.x).ToArray();
+            Same("AAM-62 inside, " + bay62.Item1, at.All(one => Math.Abs(one.x) + 0.243f <= bay62.Item4 && one.y - 0.19f >= bay62.Item5 && one.y + 0.19f <= bay62.Item6), true);
+            Same("AAM-62 apart, " + bay62.Item1, at.Zip(at.Skip(1), (left, right) => right.x - left.x).All(gap => gap > 0.485f), true);
+        }
+
+        // Three IRM-S2 in a triangle: the lowest hangs in the gap between the other two, so nothing moves.
+        Bounds[] triangle = new[] { new Vector2(0f, -0.15f), new Vector2(0.15f, -0.02f), new Vector2(-0.15f, -0.02f) }.Select(at => new Bounds(new Vector3(at.x, at.y, 0f), new Vector3(0.23f, 0.23f, 2.56f))).ToArray();
+        WeaponGaps.Spread(triangle, 0.236f);
+        Same("AAM-42 in a triangle", string.Join(" ", triangle.Select(one => one.center.x.ToString("0.00"))), "0.00 0.15 -0.15");
+
+        Func<string, string> carriers = missile => string.Join(" ", WeaponGaps.Stores.Where(store => store.Donor == "JP_FS42_BAY_" + missile).SelectMany(store => store.Aircraft).Distinct().OrderBy(key => key, StringComparer.Ordinal));
+        Same("Who gets the AAM-42", carriers("AAM-42"), "AC7_YF23_BlackWidowII ASFX_ShindenII Aryx_F22E_StrikeRaptor Aryx_Interceptor1 BS_Nightjar Eroge_J36_Yulong F35A_Vector2080 F35C_LightningII "
+            + "J20_NativeMinimum JP_EF20_G JP_FS20_CTOL JP_FS20_E JP_KR67_B JP_KR67_X2 MY_FR88_Peregrine Multirole1 NukeOps_Huntsmen PALA_KR44_Revenant P_Trisurface1 SmallFighter1 Su57_Felon XFA33B_Fenrir");
+        Same("Who gets the AAM-62", carriers("AAM-62"), "AC7_YF23_BlackWidowII ASFX_ShindenII Aryx_F22E_StrikeRaptor Aryx_Interceptor1 BS_Nightjar Eroge_J36_Yulong F35A_Vector2080 "
+            + "J20_NativeMinimum JP_EF20_G JP_FS20_CTOL JP_FS20_E JP_KR67_B JP_KR67_X2 MY_FR88_Peregrine Multirole1 NukeOps_Huntsmen PALA_KR44_Revenant P_Trisurface1 SmallFighter1 Su57_Felon");
+
         WeaponGaps.Store heavy = WeaponGaps.Stores.First(store => store.Key == "mpb_kr67x2_bay_aam62");
-        Same("AAM-62 goes where the jet has three AAM-36", heavy.With + " " + heavy.Seat, "AAM4_triple_internal AAM4_double_internal_compact");
+        Same("AAM-62 goes where the jet has three AAM-36", string.Join(" ", heavy.With) + " " + heavy.Seat, "AAM4_triple_internal AAM4_double_internal_compact");
         var ifrit = new LoadoutPlanner.Craft
         {
             Price = 150f, Own = LoadoutPlanner.OwnOf(UnitTables.Own["JP_KR67_X2"]),

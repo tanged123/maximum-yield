@@ -21,7 +21,7 @@ namespace ModpackBalance
         internal sealed class Store
         {
             internal readonly string Key;
-            internal readonly string Aircraft;
+            internal readonly string[] Aircraft;
 
             /// <summary>The weapon pack's rack that holds the real missile.</summary>
             internal readonly string Donor;
@@ -42,24 +42,26 @@ namespace ModpackBalance
             internal readonly Vector3 Moved;
             internal readonly float NoseDown;
 
-            /// <summary>The store whose stations get the new one. Another than <see cref="Seat"/> where the jet itself has no rack with the right places.</summary>
-            internal readonly string With;
+            /// <summary>The stores whose stations get the new one. Others than <see cref="Seat"/> where the jet itself has no rack with the right places.</summary>
+            internal readonly string[] With;
 
             internal Store(string key, string aircraft, string donor, string like, string seat, bool keepsRack = false, Vector3 moved = default, float noseDown = 0f, string with = null)
             {
                 Key = key;
-                Aircraft = aircraft;
+                Aircraft = List(aircraft);
                 Donor = donor;
                 Like = like;
                 Seat = seat;
                 KeepsRack = keepsRack;
                 Moved = moved;
                 NoseDown = noseDown;
-                With = with ?? seat;
+                With = List(with ?? seat);
             }
+
+            private static string[] List(string text) => text.Split(new[] { ", " }, StringSplitOptions.None);
         }
 
-        /// <summary>Each is offered on every station that offers its <see cref="Store.With"/>.</summary>
+        /// <summary>Each is offered on every station of its aircraft that offers one of its <see cref="Store.With"/>.</summary>
         internal static readonly Store[] Stores =
         {
             new Store("mpb_f16xl_aim9x", "F16XL", "EWP_AIM9X", "AAM1_single", "F16XL_S_AAM1_single"),
@@ -99,12 +101,40 @@ namespace ModpackBalance
             new Store("mpb_su47_bay_kab500kr", "Su47_Berkut", "EWP_KAB500KR", null, "Su47_MB_GPO500"),
             new Store("mpb_sb3_gbu12", "SuperBuccaneerS1A_Local", "EWP_GBU12_Rack_7428d4d5", "bomb_500_single", "SuperBuccaneer_bomb_500_single", true),
             new Store("mpb_sb3_gbu54", "SuperBuccaneerS1A_Local", "EWP_GBU54BUSAF", "bomb_250_glide_single", "SuperBuccaneer_bomb_250_glide_single", true),
-            // The Opala's missiles. Its own racks only fit its own bays, so each jet gets new ones.
+            // The Opala's missiles, for the top fighters of both sides. Its own racks only fit its own bays, so these are new ones.
             new Store("mpb_kr67_bay_aam42", "Multirole1", OpalaMedium, null, "AAM3_single_internal"),
             new Store("mpb_kr67b_bay_aam42", "JP_KR67_B", OpalaMedium, null, "AAM3_single_internal"),
             new Store("mpb_kr67x2_bay_aam42", "JP_KR67_X2", OpalaMedium, null, "AAM3_single_internal"),
-            new Store("mpb_kr67x2_bay_aam62", "JP_KR67_X2", "JP_FS42_BAY_AAM-62", null, "AAM4_double_internal_compact", with: "AAM4_triple_internal"),
-            new Store("mpb_xfa33b_aam42", "XFA33B_Fenrir", OpalaMedium, null, "XFA33B_S_AAM3_MAX")
+            new Store("mpb_kr67x2_bay_aam62", "JP_KR67_X2", OpalaLong, null, "AAM4_double_internal_compact", with: "AAM4_triple_internal"),
+            new Store("mpb_xfa33b_aam42", "XFA33B_Fenrir", OpalaMedium, null, "XFA33B_S_AAM3_MAX"),
+            // The AAM-42 is as big as an IRM-S2 and goes wherever one does.
+            new Store("mpb_bay_aam42", Vortexes + ", BS_Nightjar, NukeOps_Huntsmen", OpalaMedium, null, "AAM3_single_internal"),
+            new Store("mpb_bay_aam42_x2", "F35A_Vector2080, NukeOps_Huntsmen, MY_FR88_Peregrine", OpalaMedium, null, "AAM3_double_internal"),
+            new Store("mpb_bay_aam42_x3", Vortexes, OpalaMedium, null, "AAM3_triple_internal_compact"),
+            new Store("mpb_bay_aam42_x4", LargeBays, OpalaMedium, null, "AAM3_quad_internal"),
+            new Store("mpb_f22_bay_aam42_x4", Raptors, OpalaMedium, null, "Aryx_KingRaptor_AAM3_x4_Internal"),
+            new Store("mpb_heater_aam42", "Aryx_F22E_StrikeRaptor, Aryx_Interceptor1", OpalaMedium, null, "CFA44_POD_AAM3_single_internal"),
+            new Store("mpb_f35c_bay_aam42", "F35C_LightningII", OpalaMedium, null, "F35C_BM_AAM3"),
+            new Store("mpb_su57_bay_aam42", "Su57_Felon", OpalaMedium, null, "Su57_SB_AAM3"),
+            new Store("mpb_asfx_bay_aam42", "ASFX_ShindenII", OpalaMedium, null, "ASFX_FB_AAM3"),
+            new Store("mpb_j20_left_aam42", "J20_NativeMinimum", OpalaMedium, null, "Reasonix_J20B_side_L_AAM3_single_internal"),
+            new Store("mpb_j20_right_aam42", "J20_NativeMinimum", OpalaMedium, null, "Reasonix_J20B_side_R_AAM3_single_internal"),
+            new Store("mpb_j36_side_aam42", "Eroge_J36_Yulong", OpalaMedium, null, "Eroge_J36_Bay_Side_AAM3_single_internal"),
+            new Store("mpb_aam42", Vortexes + ", P_Trisurface1, Aryx_Interceptor1, NukeOps_Huntsmen, JP_KR67_B", OpalaMedium, null, "AAM3_single"),
+            // The AAM-62 is as long as an AAM-36 but 49 cm wide. A bay for three AAM-36 holds two, a smaller one holds one.
+            new Store("mpb_bay_aam62_x2", LargeBays + ", Aryx_Interceptor1", OpalaLong, null, "AAM4_double_internal_compact", with: "AAM4_triple_internal"),
+            new Store("mpb_f22_bay_aam62_x2", Raptors, OpalaLong, null, "AAM4_double_internal_compact", with: "Aryx_KingRaptor_AAM4_x3_Internal_Compact"),
+            // Only the Vortex's inner bays have the racks for three IRM-S2. The outer ones are too narrow.
+            new Store("mpb_bay_aam62", Vortexes + ", F35A_Vector2080", OpalaLong, null, "AAM4_single_internal", with: "AAM3_triple_internal_compact, AAM4_double_internal_compact"),
+            new Store("mpb_fr80_bay_aam62_x3", "NukeOps_Huntsmen, MY_FR88_Peregrine", OpalaLong, null, "HW_ashm_x3_bay", with: "NXP_F_AAM4_single_internal_x6, NXP_R_AAM4_single_internal_x6"),
+            new Store("mpb_su57_bay_aam62", "Su57_Felon", OpalaLong, null, "Su57_MB_AAM4"),
+            new Store("mpb_asfx_bay_aam62", "ASFX_ShindenII", OpalaLong, null, "ASFX_MB_AAM4"),
+            new Store("mpb_j20_left_aam62_x2", "J20_NativeMinimum", OpalaLong, null, "Reasonix_J20B_main_L_AAM4_double_internal_compact"),
+            new Store("mpb_j20_right_aam62_x2", "J20_NativeMinimum", OpalaLong, null, "Reasonix_J20B_main_R_AAM4_double_internal_compact"),
+            new Store("mpb_j36_bay_aam62_x3", "Eroge_J36_Yulong", OpalaLong, null, "Eroge_J36_Bay_Main_AAM4_triple_internal"),
+            // Outside one hangs wherever two AAM-36 do, so not on wingtips.
+            new Store("mpb_aam62", Vortexes + ", P_Trisurface1, Aryx_F22E_StrikeRaptor, F35A_Vector2080, Aryx_Interceptor1, NukeOps_Huntsmen, Multirole1, JP_KR67_B, JP_KR67_X2, "
+                + "PALA_KR44_Revenant, J20_NativeMinimum, Eroge_J36_Yulong", OpalaLong, null, "AAM4_single", with: "AAM4_double")
         };
 
         /// <summary>
@@ -176,7 +206,12 @@ namespace ModpackBalance
         };
 
         private const string Sabre = "Aryx_Missile_AAM45_Single";
-        private const string OpalaMedium = "JP_FS42_BAY_AAM-42";
+        private const string OpalaMedium = "JP_FS42_BAY_AAM-42", OpalaLong = "JP_FS42_BAY_AAM-62";
+        private const string Vortexes = "SmallFighter1, JP_FS20_CTOL, JP_FS20_E, JP_EF20_G";
+        private const string Raptors = "Aryx_F22E_StrikeRaptor, AC7_YF23_BlackWidowII";
+
+        /// <summary>Fighters whose main bays take three AAM-36. The KR-67-X2 is not here, it has a store of its own above.</summary>
+        private const string LargeBays = "P_Trisurface1, BS_Nightjar, Multirole1, JP_KR67_B, PALA_KR44_Revenant";
         private const string OldRack = "LEGACY: ";
 
         /// <summary>
@@ -209,7 +244,7 @@ namespace ModpackBalance
             if (Encyclopedia.WeaponLookup == null || book.IndexLookup == null) return 0;
             int added = 0;
             foreach (Store store in Stores)
-                foreach (HardpointSet station in Stations(book, store.Aircraft).Where(station => Offers(station, store.With) && !Offers(station, store.Key)))
+                foreach (HardpointSet station in store.Aircraft.SelectMany(aircraft => Stations(book, aircraft)).Where(station => store.With.Any(key => Offers(station, key)) && !Offers(station, store.Key)))
                 {
                     WeaponMount mount = Find(book, store);
                     if (mount == null) break;
@@ -448,12 +483,15 @@ namespace ModpackBalance
             return new Quaternion((float)Math.Sin(half), 0f, 0f, (float)Math.Cos(half));
         }
 
-        /// <summary>Moves missiles that lie side by side apart, if the real one is wider than the gap between their middles.</summary>
+        /// <summary>
+        /// Moves missiles that lie side by side apart, if the real one is wider than the gap between their middles. Ones that
+        /// lie in the gap between two others, a little higher or lower, are not side by side.
+        /// </summary>
         internal static void Spread(Bounds[] seats, float width)
         {
-            float[] columns = seats.Select(seat => seat.center.x).OrderBy(x => x).ToArray();
-            float middle = (columns[0] + columns[columns.Length - 1]) / 2f;
-            float gap = columns.Zip(columns.Skip(1), (left, right) => right - left).Where(step => step > 0.05f).DefaultIfEmpty(width).Min();
+            float middle = (seats.Min(seat => seat.center.x) + seats.Max(seat => seat.center.x)) / 2f;
+            float gap = seats.SelectMany(one => seats.Where(other => Math.Abs(other.center.y - one.center.y) < 0.05f), (one, other) => other.center.x - one.center.x)
+                .Where(step => step > 0.05f).DefaultIfEmpty(width).Min();
             if (gap >= width) return;
             for (int i = 0; i < seats.Length; i++)
             {

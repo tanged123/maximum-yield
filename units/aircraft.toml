@@ -928,7 +928,10 @@ loadouts = [
     "Air to air: MICA-EM", "Strike: AASM 250 HAMMER | GBU-12 Paveway II", "Close support: AS-30L",
     "Anti-ship: AM39E Exocet",
 ]
+price = { ours = 42, author = 85 }
+rank = { ours = 2, author = 3 }
 carries = ["MICA-EM", "AASM 250 HAMMER", "GBU-12 Paveway II", "AS-30L", "AM39E Exocet"]
+why = "First flown in 1979, so it belongs below the MiG-29 and the F-15, not above them. It stays over the much older F-4E and MiG-21K, because it has more thrust and newer missiles."
 ace_tier = 1
 from_ships = false
 tail_hook = false

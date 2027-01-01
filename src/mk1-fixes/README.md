@@ -21,7 +21,7 @@ The rest of its 0.34 leftovers, such as missing sounds and warnings, are in [Leg
 
 | | Author | Now |
 | --- | --- | --- |
-| Thrust | 2 x 1000 kN, and 4 g of push on top with no top speed | 2 x 220 kN, and 2 x 110 kN more from the afterburners in the last tenth of the throttle; level flight ends near 2800 km/h at 12 km and 1800 above the sea, by calculation. The hangar shows 2800 km/h and 13 g instead of 1500 and 9 |
+| Thrust | 2 x 1000 kN, and 4 g of push on top with no top speed | 2 x 220 kN, and 2 x 110 kN more from the afterburners in the last tenth of the throttle; level flight ends near 2750 km/h at 12 km and 1800 above the sea, by calculation. The hangar shows 2750 km/h and 13 g instead of 1500 and 9 |
 | Fuel | never runs out | 33 minutes without the afterburners, 12 with them |
 | Pull | over 100 g | 13 g; the others have 8 to 19.5 |
 | Railgun | 30 bursts of 5, aims itself within 15 degrees to 80 km, hits all within 100 m, and its trail hurts for 6 s | 6 single shots, 20 s apart, within 5 degrees to 30 km, hits what it touches, no harm from the trail |

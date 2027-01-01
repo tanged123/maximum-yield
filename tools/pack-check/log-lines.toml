@@ -268,8 +268,8 @@ bad = ["MY_\\w+ found nothing to paint on", "A livery could not be (?:put on|loa
 
 [[plugin]]
 name = "Mk.1 Fixes"
-good = [{ line = "\\] Ready" }, { line = "engine effects calmed", since = "1.2.0" }, { line = "The Mk\\.1 wears its new model and paint", since = "1.3.0" }, { line = "The Mk\\.1's hull is in one piece", after = "The Mk\\.1's hull", since = "1.3.1" }, { line = "railgun has the blast of the game's 1\\.5 kt bomb", since = "1.3.5" }]
-bad = ["turbines stay silent", "railgun bursts like 500 kg only", "Mk\\.1 has no afterburners", "stay without flames or afterburners", "BML-U stopped defending", "railgun could not burst", "so it keeps its look", "2 outer pylons found"]
+good = [{ line = "\\] Ready" }, { line = "engine effects calmed", since = "1.2.0" }, { line = "The Mk\\.1 wears its new model and paint", since = "1.3.0" }, { line = "The Mk\\.1's hull is in one piece", after = "The Mk\\.1's hull", since = "1.3.1" }, { line = "railgun has the blast of the game's 1\\.5 kt bomb", since = "1.3.5" }, { line = "The Mk\\.1 burns from both nozzles", after = "The Mk\\.1's hull", since = "1.3.7" }]
+bad = ["flames are not one at each nozzle", "turbines stay silent", "railgun bursts like 500 kg only", "Mk\\.1 has no afterburners", "stay without flames or afterburners", "BML-U stopped defending", "railgun could not burst", "so it keeps its look", "2 outer pylons found"]
 
 [[plugin]]
 name = "Rapid Dragon"

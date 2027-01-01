@@ -58,6 +58,7 @@ START_RANK, RANK_SPEED, MONEY = 5, 1.5, 80  # money in millions, for weapons
 # Free at the starting rank. The last line flies from Ashwood only.
 FREE = """
 SmallFighter1 RafaleM_AC8 Su33_FlankerD Multirole1 ASFX_ShindenII Aryx_F22E_StrikeRaptor Aryx_Interceptor1
+F35C_LightningII
 F15EX_MTD Su35S Su57_Felon J20_NativeMinimum AC7_YF23_BlackWidowII
 """.split()
 AIRCRAFT = dict.fromkeys(FREE, 4)  # how many of each, for everyone together

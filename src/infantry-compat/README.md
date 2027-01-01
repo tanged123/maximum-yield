@@ -1,8 +1,11 @@
 # Infantry Compat
 
 Makes [NO Infantry](https://github.com/Leopodeo/NOInfantry) (plugin `leo.no.infantry`, checked with 0.9.24 and 0.9.37) fit beside the rest of
-the pack, without touching its files. NO Infantry is **not in the pack** yet. A trial comes first and shows what squads cost in frame
-rate, memory and loading time ([issue 244](https://github.com/tanged123/maximum-yield/issues/244)).
+the pack, without touching its files. It belongs to version 1.2 of the pack. NO Infantry's own files are
+not in this repository ([issue 244](https://github.com/tanged123/maximum-yield/issues/244)).
+
+In an 88-minute RTS match the mod's own code took 0.1 ms a frame at the start and 5.6 of 85.6 ms at the end, with 75 to 100 squads. It
+adds about 7 seconds of loading and 0.8 GB of memory.
 
 | Part | What it does |
 | --- | --- |
@@ -39,7 +42,7 @@ Newer versions also bring `NOInfantry.BattleSpace.dll` (fighting as a soldier, w
 
 The plugin has one setting of its own, `Squads In Cargo Bays` in `compat.infantry.cfg`. Off, no aircraft carries squads.
 
-## The trial
+## Measuring what squads cost
 
 `trial/build.py` writes the mission "Infantry Trial", which is no part of the pack. Set `Measure Next Flight` in Smooth Frames, start the
 mission and watch the squads for 15 minutes, best with the camera where it starts. Something changes every three minutes:
@@ -52,7 +55,7 @@ mission and watch the squads for 15 minutes, best with the camera where it start
 | 9 | 30 of them march to the airstrip, four kilometres away |
 | 12 | 20 enemy squads appear in front of the others |
 
-The trial has failed if, compared with minutes 0 to 3, a frame takes over 5 ms longer with 50 squads standing (80 frames a second become
+Too much is, compared with minutes 0 to 3, a frame that takes over 5 ms longer with 50 squads standing (80 frames a second become
 fewer than 57), or over 8 ms longer while they march or fight (fewer than 49). Half of that is fine. In between, Theater Command's
 `SquadsPerSide` limits them.
 

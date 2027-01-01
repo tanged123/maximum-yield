@@ -116,7 +116,7 @@ namespace ModpackBalance
             new Change("B52_AGM154", "AGM-154A JSOW", 0.3f, 0.06f),
             new Change("aim_9m_addon", "AIM-9M Sidewinder", 0.15f, 0.42f),
             new Change("aim_9x_sidewinder", "AIM-9X Sidewinder", 0.25f, 0.55f),
-            new Change("aim_120d_amraam", "AIM-120D AMRAAM", 1.32f, 0.9f),
+            new Change("aim_120d_amraam", "AIM-120D AMRAAM", 1.16f, 0.9f, before: 1.32f),
             new Change("aim_twoiris", "AIM-2000 IRIS-T", 0.245f, 0.5f),
             new Change("agm_84h_k_slam_er", "AGM-84K SLAM-ER", 1.25f, 1.45f),
             new Change("brimstone", "MBDA Brimstone", 0.19f, 0.12f),
@@ -153,6 +153,12 @@ namespace ModpackBalance
             // Eroge Weapon Pack 0.3.14 and its 27 new weapons, each next to the nearest one in the pack.
             // As before: it is a little better than the other modern dogfight missiles, not twice as good.
             new Change("PL10_Missile", "PL-10", 0.25f, 0.45f),
+            // It also made its other modern dogfight missiles dearer, though flares fool them more easily now. They keep their old prices,
+            // which the Multi Missile pack's copies have too.
+            new Change("EWP_AIM9X_Missile", "AIM-9X", 0.25f, 0.395f),
+            new Change("EWP_IRIST_Missile", "IRIS-T", 0.245f, 0.38f),
+            new Change("EWP_AIM132_Missile", "AIM-132 ASRAAM", 0.29f, 0.365f),
+            new Change("EWP_PYTHON5_Missile", "Python-5", 0.265f, 0.375f),
             new Change("EWP_R74M2_Missile", "R-74M2 (Eroge Weapon Pack)", 0.36f, 0.31f), // the Su-35S's own
             // The PL-15E costs 2.5M and reaches 145 km. These two reach 150 and 155.
             new Change("EWP_METEOR_Missile", "MBDA Meteor", 2.5f, 2.35f),

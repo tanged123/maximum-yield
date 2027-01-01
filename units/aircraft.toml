@@ -690,6 +690,7 @@ weapons_of = ["China"]
 loadouts = ["Multirole", "Air to air", "Anti-ship", "SEAD"]
 radar_size = { ours = 0.1, author = 1.5 }
 carries = ["PL-5EII", "PL-10", "PL-12A", "PL-15E", "LS-6 250", "LS-6 500", "GB250", "GB500", "LD-10", "CM-102"]
+carries_added = ["YJ-9E"]
 why = "It was about 19 times as visible as the Revoker. The F-16M is 0.1."
 ace_tier = 1
 from_ships = false
@@ -1602,7 +1603,7 @@ rank = { ours = 4, author = 3 }
 top_speed = 2300
 engine_limit = { sea = 1540, high = 2500 }
 carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "LS-6 250", "LS-6 500", "GB500", "KD-88", "YJ-91", "LD-10", "CM-102"]
-carries_added = ["LD-8A"]
+carries_added = ["LD-8A", "MPS-90"]
 # Its mod lets every pylon take every mount in the game: 114 to choose from, with the YAL-1's laser, pontoons and canopies.
 gear = [
     "30mm GSh-30-1 (150 rds)", "Tail Hook", "20mm Autocannon (250 rounds)", "1000L Drop Tank", "KG600 ECM Pod",
@@ -1637,7 +1638,7 @@ loadouts = ["Stealth: PL-15E", "Long range: PL-17E | PL-16E | PL-15E", "Strike",
 price = { ours = 150, author = 140, earlier = 170 }
 rank = { ours = 4, author = 0, earlier = 5 }
 carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "PL-17E", "LS-6 250", "LS-6 500", "LD-10"]
-carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost"]
+carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost", "MPS-90"]
 skin_names = ["J-20B", "J-20B Weilong"]
 why = "Stealth and a 105 km radar did not need any rank. It is a match for the Ifrit and the F-35A, so it shares their rank."
 ace_tier = 2
@@ -1897,6 +1898,13 @@ loadouts = ["Stealth: AAM-62 | AAM-42", "Air to air: AAM-36 Scimitar | SRKIM-12"
 own_weapons.Short = "AAM-42"
 own_weapons.Medium = "AAM-42"
 own_weapons.Long = "AAM-62"
+own_racks = "JP_FS42_BAY_"
+carries = [
+    "AAM-42", "AAM-62", "SRKIM-12", "AAM-44 Bifrost", "AAM-98i CinderSpear", "IRM-S5 Gladius", "MRM-S4 Broadsword", "SAAM-18 Karambit",
+    "AGM-27 Pyre", "AGM-76 Atlatl", "APM-71", "ARAD-45", "CBO-400", "GPO-2P Auger", "PAB-350LR", "PGM-400LR",
+]
+# Its mod takes over every weapon that fits its pylons, from all other mods: 118 to choose from, with helicopter rockets, mortars and net launchers.
+gear = ["450kg Drop Tank", "1200kg Drop Tank", "2000kg Drop Tank", "Radar Jamming Pod", "AEC-124 Offensive Jammer", "Eyeball Mk.II"]
 top_speed = 2200
 engine_limit = { sea = 1540, high = 2500 }
 why = "Its engines fade out near 1450 km/h low down and 2200 high up. Before, they pushed it to about 2050 just above the sea."

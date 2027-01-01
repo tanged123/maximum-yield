@@ -127,6 +127,9 @@ namespace ModpackBalance
             "AAM-45N Sabre", "GSB-N Repentance (3.0MT)", "GTX-690", "???", "3M22 Zircon", "3N22 Zircon 250kt" // ??? is the UFO's
         };
 
+        /// <summary>How the keys of racks start that only one aircraft may carry, whatever hangs in them, and that aircraft.</summary>
+        internal static readonly Dictionary<string, string> RacksOf = new Dictionary<string, string> { ["JP_FS42_"] = "JP_FS42" };
+
         /// <summary>
         /// Weapons that a mod made for its own special aircraft, and the ordinary aircraft that keep them. Other mods copy
         /// them, but nothing else carries them, apart from the superplanes, which share theirs.

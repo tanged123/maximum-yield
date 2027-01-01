@@ -297,7 +297,7 @@ namespace ModpackBalance
                 names = names.Append(Arsenal.SameAs[copy]).ToArray(); // it stands in, so the original's rules count
             }
             if (settings.LimitByTier && !own && names.Any(name => Arsenal.OnlyOn.TryGetValue(name, out HashSet<string> carriers) && !carriers.Contains(aircraft))) return names.Any(Arsenal.HighEnd.Contains) ? "only where a single one fits" : "only for submarine and ship hunters";
-            if (settings.LimitByTier && tier != Tier.Ace && IsMadeForAnother(names, aircraft)) return "made for another aircraft";
+            if (settings.LimitByTier && tier != Tier.Ace && (IsMadeForAnother(names, aircraft) || IsRackOfAnother(mount, aircraft))) return "made for another aircraft";
             if (settings.LimitByTier && UnitTables.NoNuclear.Contains(aircraft) && IsNuclear(info)) return Nuclear;
             if (settings.LimitByTier && !own && UnitTables.Unfit.TryGetValue(aircraft, out HashSet<string> unfit) && names.Any(unfit.Contains)) return "not for this jet";
             if (!IsMissileOrBomb(info)) return null;
@@ -343,6 +343,12 @@ namespace ModpackBalance
         private static bool IsMadeForAnother(string[] names, string aircraft)
         {
             return names.Any(name => Arsenal.MadeFor.TryGetValue(name, out string home) && home != aircraft);
+        }
+
+        /// <summary>Some mods hang every rack that fits on their own aircraft, and so also the closed pod that only belongs on a stealthy one.</summary>
+        private static bool IsRackOfAnother(WeaponMount mount, string aircraft)
+        {
+            return Arsenal.RacksOf.Any(racks => racks.Value != aircraft && (mount.jsonKey ?? "").StartsWith(racks.Key, StringComparison.Ordinal));
         }
 
         internal static bool IsNuclear(WeaponInfo info)

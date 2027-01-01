@@ -152,7 +152,9 @@ def vanilla_markers(records):
             drawn.setdefault(record["symbol"], []).append(key)
     return source("VanillaMarkers", [
         dictionary("The units that get each map symbol, with a space between them.", "BySymbol", "string",
-                   [(symbol, quote(" ".join(keys))) for symbol, keys in drawn.items()])])
+                   [(symbol, quote(" ".join(users))) for symbol, users in drawn.items()]),
+        keys("Units whose mod left them another unit's map picture. Theirs is drawn from their model.", "MapFromModel",
+             [key for file in ("aircraft", "ships") for key, record in records[file].items() if "map_from_model" in record])])
 
 
 def airfield_limits(records):
@@ -260,6 +262,12 @@ def equalizer(records):
              having(planes, "kind", "submarine") + having(ships, "class", "Submarine"), IGNORE_CASE)], home=" of tanged123/maximum-yield")
 
 
+def livery_pack(records):
+    return source("LiveryPack", [
+        keys("The game's own aircraft. The game paints them as it means to.", "VanillaAircraft",
+             [key for key, record in records["aircraft"].items() if record["mod"] == "game"])])
+
+
 def main():
     checking = "--check" in sys.argv
     records = units.load()
@@ -272,6 +280,7 @@ def main():
         SRC / "ace-tiers" / "UnitTables.cs": ace_tiers(records),
         SRC / "radio-director" / "UnitTables.cs": radio_director(records),
         SRC / "takeoff-music" / "UnitTables.cs": takeoff_music(records),
+        SRC / "livery-pack" / "UnitTables.cs": livery_pack(records),
     }
     if EQUALIZER.is_dir():
         outputs[EQUALIZER / "UnitTables.cs"] = equalizer(records)

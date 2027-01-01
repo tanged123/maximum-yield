@@ -4,7 +4,7 @@
     <AssemblyName>Rosomakha</AssemblyName>
     <RootNamespace>Rosomakha</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.2.1</Version>
+    <Version>1.2.5</Version>
     <DebugType>none</DebugType>
     <!-- Override with -p:GameDir=... ; must end with a slash. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>
@@ -16,7 +16,7 @@
   <ItemGroup>
     <!-- check/ is a separate console program that runs parts of this plugin outside the game. -->
     <Compile Remove="check/**" />
-    <Compile Include="$(Shared)Outlines.cs;$(Shared)NativeBytes.cs;$(Shared)PackedFile.cs;$(Shared)Silhouette.cs;$(Shared)WholePicture.cs;$(Shared)deck/*.cs" />
+    <Compile Include="$(Shared)Outlines.cs;$(Shared)NativeBytes.cs;$(Shared)NozzleGaugeSource.cs;$(Shared)PackedFile.cs;$(Shared)Silhouette.cs;$(Shared)WholePicture.cs;$(Shared)deck/*.cs" />
     <InternalsVisibleTo Include="check" />
     <Reference Include="$(GameDir)BepInEx/core/BepInEx.dll" Private="false" />
     <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />

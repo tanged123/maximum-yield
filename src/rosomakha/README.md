@@ -18,7 +18,8 @@ Weights, wings and engines grow to its size. The FS-20 stays as it was, and Bosc
 So it can fight from a small deck or a clearing, and a short run gets it off the ground with a full load. It pays for that by being slower
 than the other jets of its rank, with wide turns, no stealth and one drive for all its fans.
 
-- **Nozzles:** three slanted joints turn each engine's end down, as on the Yak-141. They follow the FS-20's nozzle.
+- **Nozzles:** three slanted joints turn each engine's end down, as on the Yak-141. They follow the FS-20's nozzle. The hull
+  ends in an arch over each of them and a narrow tail in between, so that they stand free in every position.
 - **First-person cockpit:** the author's flight deck for two, with the FS-20's pages on its screens and four round instruments that work.
 - **Lift fans:** four behind the cockpit, under louvres that open in the hover. When the part with the fans is lost, it can't hover.
 - **Cells:** twelve small missiles stand in its back, each under a hatch that opens for the shot. The author's drones are left out.
@@ -59,7 +60,7 @@ for the first list and the author's `KR37_GearMech` pictures for the second.
 
 | File, next to `Rosomakha.dll` | What it holds |
 | --- | --- |
-| `shapes.bin` | Every part in three levels of detail (75,000, 32,000 and 14,000 triangles), hinges, and the closed shapes that shots hit |
+| `shapes.bin` | Every part in three levels of detail (75,000, 33,000 and 15,000 triangles), hinges, and the closed shapes that shots hit |
 | `colour.bin`, `relief.bin`, `gloss.bin` | The paint, its seams, and how metallic and smooth it is |
 | `metal-colour.bin`, `metal-relief.bin`, `metal-gloss.bin` | The same for the landing gear, nozzles, wells and fans |
 | `deck.bin`, `deck-*.bin` | The cockpit as its crew sees it (21,000 triangles), its instruments, and its paint |

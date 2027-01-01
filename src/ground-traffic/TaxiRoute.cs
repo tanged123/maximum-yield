@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace GroundTraffic;
 
-/// <summary>Reads the way a taxiing aircraft is about to take from the game's pathfinder, without changing it.</summary>
+/// <summary>Reads the way a taxiing aircraft is about to take from the game's pathfinder, and renews it when the taxiways change.</summary>
 internal static class TaxiRoute
 {
     /// <summary>As far as the controller looks, and some.</summary>
@@ -17,7 +17,30 @@ internal static class TaxiRoute
     private static readonly AccessTools.FieldRef<PathfindingAgent, GlobalPosition> Target = AccessTools.FieldRefAccess<PathfindingAgent, GlobalPosition>("targetPos");
     private static readonly AccessTools.FieldRef<PathfindingAgent, RoadPoint> EndingPoint = AccessTools.FieldRefAccess<PathfindingAgent, RoadPoint>("endingRoadPoint");
 
+    /// <summary>The game only looks for a way to a place more than 10 m from the last one.</summary>
+    private const float Elsewhere = 1000f;
+
     private static readonly List<Node> nodesLeft = new List<Node>();
+
+    /// <summary>
+    /// Finds the way anew if the airfield's taxiways were rebuilt since. That replaces every junction, as when a mod joins a
+    /// new hangar to them during a match. The game's pathfinder still holds the old ones then and fails at every step, so the
+    /// aircraft rolls on without steering.
+    /// </summary>
+    /// <returns>Whether there was anything to renew.</returns>
+    internal static bool Renew(PathfindingAgent pathfinder, RoadNetwork network)
+    {
+        if (pathfinder == null || network == null || !network.Exists() || MovingTarget(pathfinder) != null) return false;
+        List<Node> nodes = Nodes(pathfinder);
+        if (nodes.Count == 0 || IsPartOf(nodes[0], network)) return false;
+        GlobalPosition goal = Target(pathfinder);
+        Target(pathfinder) = new GlobalPosition(goal.x + Elsewhere, goal.y, goal.z);
+        pathfinder.Pathfind(network, goal, null);
+        return true;
+    }
+
+    /// <summary>A junction's id is its place in the network's list.</summary>
+    private static bool IsPartOf(Node node, RoadNetwork network) => node.id < network.nodes.Count && network.nodes[node.id] == node;
 
     internal static void Read(PathfindingAgent pathfinder, Mover mover)
     {

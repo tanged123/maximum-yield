@@ -255,9 +255,9 @@ def collect():
             reach = None  # vehicles and a rescue hoist
         rule = None
         if known in ace_only:
-            rule = "Aces only"
+            rule = "Superplanes only"
         elif known in high_end:
-            rule = "Mostly for Elite and Ace aircraft"
+            rule = "Mostly for the strongest aircraft"
         elif known in made_for:
             rule = "Superplanes" + (f" and the {by_key[made_for[known]]['name']}" if made_for[known] in by_key else "") + " only"
         elif known in outdated:
@@ -299,6 +299,8 @@ def collect():
         sys.exit(f"\"since\" in notes.json names unknown mods: {', '.join(strangers)}")
     absent = [name for kind, rows in tuned.items() for key, (name, _, _) in rows.items() if (kind, key) not in used]
     absent += [key for key, value in armour.items() if value]
+    kept_out = {plane["name"] for plane in planes.values() if "in_guide" in plane}
+    absent = [name for name in absent if name not in kept_out]
     return {"about": {**data["about"], "version": version}, "mods": {k: v[:3] for k, v in mods.items()}, "aircraft": aircraft,
             "weapons": weapons, "ships": ships, "vehicles": vehicles, "hits": hits_table(), "missions": missions(notes["missions"]), "money": notes["money_by_rank"], "since": since, "absent": sorted(set(absent))}, warnings
 

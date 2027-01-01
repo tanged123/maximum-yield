@@ -18,6 +18,7 @@ its own way of waiting for the mods, loading pictures and coping with a changed 
 | [`eroge-weapons`](eroge-weapons/README.md) | Fifteen weapons of Eroge Weapon Pack: models and paint | `eroge-weapons` |
 | [`models`](models/README.md) | Guns, weapons and vehicles of nine mods: models and paint | `models` |
 | [`undertow`](undertow/README.md) | Undertow's weapons, SH-52, MR-7 and four submarines, and its cockpits without a stall | `undertow` |
+| [`pilot`](pilot/README.md) | The first-person body of Client Effects & Weather: below the eye, hands on the controls | none |
 
 The data files belong in `data/` beside `Looks.dll`. Most hold other authors' work in part, so they are not in this repository.
 

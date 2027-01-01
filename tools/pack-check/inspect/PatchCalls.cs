@@ -19,6 +19,8 @@ internal static class PatchCalls
         if (!method.Body.Instructions.Any(i => i.Operand is MethodReference { DeclaringType.Name: "Harmony" or "AccessTools" or "HarmonyMethod" })) return;
         var stack = new Stack<object?>();
         var locals = new Dictionary<int, object?>();
+        var lookups = new HashSet<string>();
+        var onlyAsked = new HashSet<string>();
         foreach (Instruction step in method.Body.Instructions)
         {
             object?[] Take(int count)
@@ -55,7 +57,9 @@ internal static class PatchCalls
                 bool makes = step.OpCode.Code == Code.Newobj;
                 object?[] given = Take(called.Parameters.Count + (called.HasThis && !makes ? 1 : 0));
                 object? result = Result(called, given);
-                if (result is Named { Found: null } found && called.DeclaringType.Name == "AccessTools") facts.Lookups.Add($"{found.Type}.{found.Method}");
+                if (result is Named { Found: null } found && called.DeclaringType.Name == "AccessTools") lookups.Add($"{found.Type}.{found.Method}");
+                // Who else patched it: looking that up changes nothing.
+                if (called.Name == "GetPatchInfo" && called.DeclaringType.FullName == "HarmonyLib.Harmony" && given[0] is Named asked) onlyAsked.Add($"{asked.Type}.{asked.Method}");
                 if (called.Name == "Patch" && called.DeclaringType.FullName == "HarmonyLib.Harmony" && given[1] is Named target)
                     for (int i = 2; i < given.Length && i < Slots.Length; i++)
                         if (given[i] is Named by) facts.Patches.Add(new PatchFact($"{target.Type}.{target.Method}", Kind(Slots[i], by.Found), $"{by.Type}.{by.Method}"));
@@ -65,6 +69,8 @@ internal static class PatchCalls
             Take(Pops(step.OpCode.StackBehaviourPop, stack.Count));
             for (int i = Pushes(step.OpCode.StackBehaviourPush); i > 0; i--) stack.Push(null);
         }
+        facts.Lookups.UnionWith(lookups);
+        facts.MayPatch.UnionWith(lookups.Except(onlyAsked));
     }
 
     /// <summary>A prefix that returns a bool can leave out the original, and with it the changes that others made inside it.</summary>

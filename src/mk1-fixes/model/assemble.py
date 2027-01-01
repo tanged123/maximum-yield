@@ -181,7 +181,6 @@ def pieces():
     machines = {'engine': mechanics.engine(), 'nozzle': mechanics.nozzle(), 'fuselage_center': mechanics.intake_face()}
     machines.update(mechanics.main_gear())
     for part, (p, t, finish) in machines.items():
-        t = t[:, ::-1]
         add(part, p[t], creased(p, t), 'metal', np.array([FINISHES.index(f) for f in finish]))
     return out
 
@@ -219,7 +218,6 @@ def middle_pieces():
     """What stands in the middle and is not mirrored."""
     out = []
     for part, (p, t, finish) in mechanics.nose_gear().items():
-        t = t[:, ::-1]
         out.append((part, p[t], creased(p, t), 'metal', np.array([FINISHES.index(f) for f in finish])))
     return out
 

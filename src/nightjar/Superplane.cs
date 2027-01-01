@@ -22,10 +22,11 @@ internal static class Superplane
     private const int Rank = 7;
 
     private const string Description =
-        "A hypersonic interceptor clad in heat tiles. Down low it is slower than most fighters. Its speed comes with height: at 20 km it "
-        + "holds 5,000 km/h for as long as the fuel lasts, and little can follow it there. It pays for that. It turns worse than any other "
-        + "aircraft of its class, it carries few weapons and they stay locked above 2,900 km/h, and its glowing skin can be seen from far "
-        + "away by anything that looks for heat. Climb first, run in fast, slow down to shoot.\n\nBased on the XF-72 Nightjar of Boscali Summer by GrabowMar, with changes.";
+        "A hypersonic interceptor clad in heat tiles, at home on the edge of space. Above 11 km and 1,800 km/h, full throttle lights its "
+        + "scramjets, and they burn for as long as there is fuel. It then holds more than 5,000 km/h between 18 and 30 km, cruises at "
+        + "Mach 4 with half throttle, and strikes aircraft, ground targets and satellites from there. Its shape is hard to see on radar, but its glowing skin can be seen from far "
+        + "away by anything that looks for heat. It has no gun and turns like a ship. Down low and slow it is weak and heavy, and no match "
+        + "for a fighter. Stay high and stay fast.\n\nBased on the XF-72 Nightjar of Boscali Summer by GrabowMar, with changes.";
 
     internal static AircraftDefinition Build(AircraftDefinition ifrit, string folder)
     {
@@ -51,6 +52,8 @@ internal static class Superplane
             definition.aircraftParameters = UnityEngine.Object.Instantiate(ifrit.aircraftParameters);
             Describe(definition, ifrit.aircraftInfo);
 
+            // The flames and the cockpit's screens ask it, so it comes first.
+            aircraft.gameObject.AddComponent<HighSpeed>();
             new Airframe(aircraft, kit).Dress();
             Handling.Apply(aircraft, definition.aircraftParameters, templates.transform);
             Stores.Apply(aircraft, definition.aircraftParameters);
@@ -74,7 +77,7 @@ internal static class Superplane
         definition.description = Description;
         definition.value = Price;
         definition.radarSize = Handling.RadarSize;
-        definition.roleIdentity = new RoleIdentity { antiAir = 1f, antiSurface = .4f };
+        definition.roleIdentity = new RoleIdentity { antiAir = 1f, antiSurface = .6f };
         definition.length = 20.8f;
         definition.width = 11.8f;
         definition.height = 4.3f;

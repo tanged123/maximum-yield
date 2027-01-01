@@ -8,7 +8,7 @@ namespace Nightjar;
 internal struct Reading
 {
     internal float Mach, Height, Climb, Ground, LeftEngine, RightEngine, Fuel, Heat;
-    internal bool Locked, Feet;
+    internal bool Lit, Feet;
 }
 
 /// <summary>
@@ -117,7 +117,7 @@ internal static class Screens
         }
         Fill(page, 200, 274, (int)(192f * Share(now.Fuel)), 24, now.Fuel < .15f ? Amber : Cyan);
         Write(page, 472, 265, Whole(100f * now.Fuel));
-        Stamp(page, now.Locked ? WordWide : 0, SignHigh, WordWide, WordHigh, 286, 352, now.Locked ? Amber : Cyan);
+        Stamp(page, now.Lit ? WordWide : 0, SignHigh, WordWide, WordHigh, 286, 352, now.Lit ? Amber : Cyan);
         Fill(page, 200, 450, (int)(286f * Share(now.Heat)), 24, now.Heat > .78f ? Amber : Cyan);
         return page;
     }

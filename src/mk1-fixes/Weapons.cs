@@ -15,16 +15,16 @@ internal static class Weapons
         {
             Name(railgun.info, "Cordium Railgun", "Railgun",
                 "Two shots at 3000 m/s that aim themselves at the selected target while it is within 5 degrees of the nose. "
-                + "They pass through armour but not through hills. Range 30 km, 10 seconds between bursts.");
-            railgun.mountName = $"Cordium Railgun ({2 * Tuning.Bursts} rounds)";
+                + $"They pass through armour but not through hills, and burst like {Railgun.Burst:0} kg of explosive on ships, vehicles and the ground. Range 30 km, 10 seconds between firings.");
+            railgun.mountName = $"Cordium Railgun ({Tuning.Bursts} rounds)"; // as the HUD counts: two shots are one round
             railgun.ammo = Tuning.Bursts;
             railgun.info.costPerRound = RailgunShotPrice * 2f; // a round is a burst of two
-            // Ace Combat Reloads gives spare rounds to every weapon whose rounds weigh something. These come from the base only.
-            railgun.info.massPerRound = 0f;
+            // Weapons whose rounds weigh nothing get none back, neither from the base nor from Ace Combat Reloads.
+            railgun.info.massPerRound = 80f;
             railgun.mass = 1860f; // 900 kg and 12 rounds of 80 kg
             railgun.info.targetRequirements.maxRange = 30000f;
             railgun.info.pierceDamage = 2500f;
-            railgun.info.blastDamage = 100f;
+            railgun.info.blastDamage = Railgun.Burst;
             railgun.info.muzzleVelocity = railgun.info.maxSpeed = 3000f;
         }
         if (burst?.info != null)
@@ -35,6 +35,7 @@ internal static class Weapons
             burst.mountName = $"BML-U ({Tuning.Salvos} x {4 * Tuning.CellsPerBank} missiles)";
             burst.ammo = Tuning.Salvos;
             burst.emptyCost = BurstPrice;
+            burst.info.massPerRound = 320f; // a salvo
             burst.mass = 1280f; // 128 missiles of 10 kg
             burst.info.effectiveness.antiSurface = burst.info.effectiveness.antiAir = 0.5f;
             burst.info.targetRequirements.maxRange = 7000f;

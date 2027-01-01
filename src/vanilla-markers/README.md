@@ -23,8 +23,11 @@ A unit that already has one of the game's markers is left alone. The others get 
 | Building | By the type it shows, otherwise radar or building | None | A rectangle of its size |
 
 - Aircraft keep their outlines on the map because the game gives each of its own one too.
+- Some mods leave a unit the map picture of the one it was copied from: the Su-34 looked like a KR-67, and 27 ships like one
+  corvette. `map_from_model` in the unit's [record](../../units/README.md) has the plugin draw its picture from its own model
+  instead, seen from above. The maps then show that one.
 - Colours of the sides, the box around a target and every other sign on the HUD are not touched.
-- A unit without any picture stays without.
+- A missile without a picture gets them too, because the map draws it as a plain square. Any other unit without one stays without.
 - The HUD rules need no list of mods or units, so mods added later are covered.
 
 In the pack this changes the J-20A, the F-35A, the P-1112 family and the submarines. `BepInEx/LogOutput.log` names every
@@ -39,7 +42,8 @@ vehicle, and mods add ship and aircraft pictures of different sizes, some on a b
   The game's own units get them too. `symbol` in a unit's [record](../../units/README.md) says which it gets. A unit without a record goes by the
   type it shows, then by what it is armed against.
 - Aircraft keep their outline, but white on a clear ground, centred, and all of one size.
-- The maps show none of this. Their marks keep the game's pictures, sizes and look.
+- The maps show none of this. Their marks keep the game's pictures, sizes and look, except that
+  no ship is drawn longer than two vehicle boxes. Before, the ships of one group covered each other.
 - The cockpit HUD keeps the game's markers.
 
 ![The symbols](symbols/symbols.png)
@@ -64,7 +68,8 @@ need a restart. The symbols also need `Vanilla Markers` to be on.
 The plugin reads the game's pictures before any mod adds its units to the game's list. After the mods, and again when a scene
 loads, it writes them into the definitions of units with other pictures. It also looks at a unit when its marker is made, for
 definitions that a mod adds or changes later. The rules are in `MarkerRules.cs` and
-`MapSymbols.cs`, and `OutlineShape.cs` cleans the outlines.
+`MapSymbols.cs`, `OutlineShape.cs` cleans the outlines, and `ModelShape.cs` draws a model from above. The log's line
+"Same map picture" lists the aircraft and ships that still share one, such as variants of one airframe.
 The map takes its pictures from the same definitions, so the plugin remembers the game's one and puts it back on each map mark.
 
 ## Build and check

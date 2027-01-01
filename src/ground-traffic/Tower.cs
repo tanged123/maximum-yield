@@ -114,8 +114,11 @@ internal sealed class Tower
                 if (!controller.Movers[i].IsTaxiing) continue;
                 BattlefieldGrid.GetUnitsInRangeNonAlloc(present[i].GlobalPosition(), VehicleRange, near);
                 foreach (Unit unit in near)
-                    if (unit is GroundVehicle vehicle && !vehicles.Contains(vehicle)
-                        && FastMath.InRange(vehicle.transform.position, present[i].transform.position, VehicleRange)) vehicles.Add(vehicle);
+                {
+                    if (!(unit is GroundVehicle vehicle) || !FastMath.InRange(vehicle.transform.position, present[i].transform.position, VehicleRange)) continue;
+                    if (!vehicles.Contains(vehicle)) vehicles.Add(vehicle);
+                    VehiclePass.Look(present[i], vehicle);
+                }
             }
         }
         controller.Vehicles.Clear();
@@ -160,6 +163,7 @@ internal sealed class Tower
                 if (aircraft.pilots[0].flightInfo.HasTakenOff) mover.Phase = Phase.Inbound;
                 else if (TaxiRunway(taxi) is Airbase.Runway.RunwayUsage goal && Use(mover, goal)) mover.Phase = Phase.Outbound;
                 else return;
+                RenewRoute(aircraft, taxi, airbase);
                 TaxiRoute.Read(Pathfinder(taxi), mover);
                 return;
             }
@@ -174,6 +178,13 @@ internal sealed class Tower
         mover.Phase = Phase.Landing;
         mover.Runway = strips[landingOn];
         mover.Reverse = Point.Dot(mover.Heading, mover.Runway.End - mover.Runway.Start) < 0f;
+    }
+
+    /// <summary>Gives a taxiing aircraft a new way if the taxiways it was following were rebuilt.</summary>
+    internal static void RenewRoute(Aircraft aircraft, AIPilotTaxiState taxi, Airbase airbase)
+    {
+        if (TaxiRoute.Renew(Pathfinder(taxi), airbase.GetTaxiNetwork()))
+            Plugin.Log.LogInfo($"{airbase.name}: the taxiways changed, {aircraft.unitName} has a new way");
     }
 
     private bool Use(Mover mover, Airbase.Runway.RunwayUsage usage)

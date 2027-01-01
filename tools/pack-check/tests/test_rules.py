@@ -106,6 +106,13 @@ class Plugins(unittest.TestCase):
         self.assertEqual(rules(plugin_rules.clashes(self.dlls + [other])), [("Clash", "Gun.Fire")])
         self.assertEqual(rules(plugin_rules.clashes(self.dlls)), [])
 
+    def test_asking_who_patched_a_method_is_no_clash(self):
+        other = copy.deepcopy(self.dlls[0])
+        other["Plugins"] = [{"Guid": "somebody.third", "Name": "Third", "Version": "1", "Needs": []}]
+        other["Patches"] = [{"Target": f"Radar.{method}", "Kind": "transpiler", "By": "Third.Patch"} for method in ("Ping", "Scan")]
+        self.assertEqual(self.dlls[0]["Lookups"], ["Radar.Ping", "Radar.Scan"])
+        self.assertEqual(rules(plugin_rules.clashes(self.dlls + [other])), [("Clash", "Radar.Ping")])
+
 
 class Keys(unittest.TestCase):
     def found(self, **files):

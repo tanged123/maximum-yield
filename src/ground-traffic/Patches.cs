@@ -43,7 +43,7 @@ internal static class Patches
 
     internal static void Install(Harmony harmony)
     {
-        Patch(typeof(AIPilotTaxiState), "FixedUpdateState", null, nameof(AfterTaxi));
+        Patch(typeof(AIPilotTaxiState), "FixedUpdateState", nameof(BeforeTaxi), nameof(AfterTaxi));
         Patch(typeof(AIPilotTaxiState), "CheckObstacles", nameof(BeforeCheckObstacles), null);
         Patch(typeof(AIPilotTaxiState), "Taxi_OnTakeDamage", nameof(BeforeTaxiDamage), null);
         Patch(typeof(AIPilotTakeoffState), "FixedUpdateState", nameof(BeforeTakeoff), nameof(AfterTakeoff));
@@ -71,6 +71,13 @@ internal static class Patches
     {
         if (!Plugin.IsOn || aircraft == null || aircraft.pilots.Length == 0) return null;
         return aircraft.pilots[0].currentState is AIPilotTaxiState taxi ? Tower.For(TaxiAirbase(taxi))?.Direct(aircraft) : null;
+    }
+
+    /// <summary>The game asks its pathfinder for the way in this step, so an outdated one must be gone before.</summary>
+    private static void BeforeTaxi(AIPilotTaxiState __instance, Pilot pilot, bool ___disembarking)
+    {
+        Airbase airbase = TaxiAirbase(__instance);
+        if (Plugin.IsOn && !___disembarking && airbase != null) Tower.RenewRoute(pilot.aircraft, __instance, airbase);
     }
 
     /// <summary>Lowers the speed the game chose to what the tower allows. Steering stays the game's.</summary>
@@ -167,7 +174,8 @@ internal static class Patches
         bool carriesOn = !__0.detached && __0.hitPoints >= SoundHull;
         Report(__0, ___aircraft, "taking off", carriesOn);
         TakeoffRecorder.Report(___aircraft);
-        if (__0.impactDamage > 0f && ___aircraft.pilots?.Length > 0 && ___aircraft.pilots[0].currentState is AIPilotTakeoffState) TakeoffPitch.AfterBump(___aircraft);
+        if (__0.impactDamage > 0f && ___aircraft.pilots?.Length > 0 && ___aircraft.pilots[0].currentState is AIPilotTakeoffState)
+            TakeoffPitch.AfterBump(___aircraft, lastBumped == ___aircraft && lastTouched != null ? lastTouched.name : null);
         return !carriesOn;
     }
 

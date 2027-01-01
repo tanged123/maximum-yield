@@ -29,6 +29,12 @@ internal static class TakeoffPitch
     private const float TailStrikeSpeed = 30f;
 
     /// <summary>
+    /// The tail touches with the nose up and the wings level. A jet that has run off the runway, dropped a wing or stands on
+    /// a broken leg touches too, but raising the nose later wouldn't have helped it, and only makes the run longer.
+    /// </summary>
+    private const float TailStrikeNose = 5f, TailStrikeBank = 10f;
+
+    /// <summary>
     /// The pilot doesn't pull before this share of the take-off speed. At 70%, where the game's pilots start, such a jet is
     /// still far from flying, and MiG-29s were wrecked just there even with the nose limited.
     /// </summary>
@@ -37,7 +43,7 @@ internal static class TakeoffPitch
     /// <summary>That holds up to this height, in case a jet hops. Above it the pilot may need to climb.</summary>
     private const float HopHeight = 10f;
 
-    /// <summary>Types that need this, by the game's key. Any other type joins when the first of it touches with its tail.</summary>
+    /// <summary>Types that need this, by the game's key. Any other type joins when the first of it strikes the runway with its tail.</summary>
     private static readonly HashSet<string> careful = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum" };
 
     private readonly struct Tail
@@ -74,11 +80,11 @@ internal static class TakeoffPitch
         current = null;
     }
 
-    /// <summary>To be called when an aircraft is damaged on its take-off run by something that isn't a weapon.</summary>
-    internal static void AfterBump(Aircraft aircraft)
+    /// <summary>To be called when an aircraft is damaged on its take-off run by something that isn't a weapon, with the name of what it touched.</summary>
+    internal static void AfterBump(Aircraft aircraft, string touched)
     {
-        if (aircraft.speed < TailStrikeSpeed || !careful.Add(aircraft.definition.jsonKey)) return;
-        Plugin.Log.LogInfo($"{aircraft.definition.unitName} touched the runway while taking off, the next ones raise the nose less");
+        if (!IsTailStrike(aircraft.speed, Nose(aircraft), Bank(aircraft), touched) || !careful.Add(aircraft.definition.jsonKey)) return;
+        Plugin.Log.LogInfo($"{aircraft.definition.unitName} touched the runway with its tail while taking off, the next ones raise the nose less");
     }
 
     /// <summary>To be called when the pilot has chosen the controls, before the game's flight controls smooth them.</summary>
@@ -101,9 +107,14 @@ internal static class TakeoffPitch
         if (aircraft.pilots == null || aircraft.pilots.Length == 0 || !(aircraft.pilots[0].currentState is AIPilotTakeoffState)) return "";
         Transform body = aircraft.transform;
         Vector3 velocity = body.InverseTransformDirection(aircraft.rb.linearVelocity);
-        float bank = Mathf.Asin(Mathf.Clamp(body.right.y, -1f, 1f)) * Mathf.Rad2Deg;
-        return $", nose {Nose(aircraft):0.0} degrees up, bank {bank:0.0}, {velocity.x:0.0} m/s sideways, {aircraft.radarAlt:0.0} m up, pitch input {aircraft.GetInputs().pitch:0.0}";
+        return $", nose {Nose(aircraft):0.0} degrees up, bank {Bank(aircraft):0.0}, {velocity.x:0.0} m/s sideways, {aircraft.radarAlt:0.0} m up, pitch input {aircraft.GetInputs().pitch:0.0}";
     }
+
+    /// <summary>The game only lets a leg collide once it has broken off, so touching one is never the tail's fault.</summary>
+    internal static bool IsTailStrike(float speed, float nose, float bank, string touched) =>
+        speed >= TailStrikeSpeed && nose >= TailStrikeNose && Mathf.Abs(bank) <= TailStrikeBank && touched?.StartsWith("gear_") != true;
+
+    private static float Bank(Aircraft aircraft) => Mathf.Asin(Mathf.Clamp(aircraft.transform.right.y, -1f, 1f)) * Mathf.Rad2Deg;
 
     private static float Nose(Aircraft aircraft) => Mathf.Asin(Mathf.Clamp(aircraft.transform.forward.y, -1f, 1f)) * Mathf.Rad2Deg;
 

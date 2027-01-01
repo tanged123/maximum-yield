@@ -53,6 +53,7 @@ namespace StarFrontCarriers
             new Fitting("ADFX02_Morgan", "Centerline Heavy Pylon", -1.46f, 2.2f),
             new Fitting("ASFX_ShindenII", "Inner Wing Pylons", -1.46f, 1f),
             new Fitting("CFA44_Nosferatu", "Ventral Weapon Bay", -1.05f, -2f),
+            new Fitting("BS_Nightjar", "Rear Weapon Bay", 1.2f, -1.5f),
         };
 
         /// <summary>The aircraft fitted so far, by the name of their prefab, which is what Star Front goes by.</summary>

@@ -16,12 +16,12 @@ ALONG, ACROSS, MIDDLE = np.array([.850, .527]), np.array([-.527, .850]), np.arra
 LEFT, RIGHT = MIDDLE - .50 * ALONG + .455 * ACROSS, MIDDLE + 1.235 * ALONG + .690 * ACROSS
 CENTRE_X, CENTRE_Z = (LEFT + RIGHT) / 2
 HALF, SLOPE = (RIGHT[0] - LEFT[0]) / 2, (RIGHT[1] - LEFT[1]) / (RIGHT[0] - LEFT[0])
-LENGTH = 13.1
+LENGTH = 30.
 
 # The box that holds it, relative to the middle of the slot, and how many sheets in x, y and z.
-LOW, HIGH = np.array([-1.65, -.27, -15.4]), np.array([1.65, .42, 1.1])
+LOW, HIGH = np.array([-2.1, -.85, -34.]), np.array([2.1, 1.05, 1.1])
 CENTRE_Y = .36
-SHEETS = (13, 9, 60)
+SHEETS = (13, 9, 90)
 PIXELS = (96, 24, 504)      # across x, y and z
 FRAMES = 4
 SIDE = 2048                 # of the picture, a quarter of its width for each moment
@@ -45,18 +45,18 @@ def light(x, y, z, moment, noise):
     d = np.maximum(behind, 0)
     square = smooth(d / 2.6)                                      # downstream the flow has forgotten the slant
     d = d * (1 - square) + np.maximum(-z, 0) * square
-    phase = d / 1.25 * (1 + .028 * d) + .42
-    wave = np.cos(2 * np.pi * phase) * np.exp(-d / 5)
+    phase = d / 2.3 * (1 + .012 * d) + .42
+    wave = np.cos(2 * np.pi * phase) * np.exp(-d / 11)
     share = np.clip(d / LENGTH, 0, 1)
-    wide = HALF * (.97 - .50 * smooth(d / 3.4)) * (1 + .022 * wave) * (1 - .62 * share)
-    high = (.075 + .20 * smooth(d / 2.4)) * (1 + .06 * wave) * (1 - .35 * share)
-    up = y - (.02 * d - .030 * x * (1 - square))
+    wide = HALF * (.97 - .22 * smooth(d / 4.5)) * (1 + .05 * wave) * (1 - .66 * share)
+    high = (.075 + .40 * smooth(d / 3.4)) * (1 + .09 * wave) * (1 - .45 * share)
+    up = y - (.008 * d - .030 * x * (1 - square))
     at = np.stack([x * 9 + 8, up * 13 + 20, d * 5.2 - moment * 24.])
     rough = ndimage.map_coordinates(noise, [at[0] % 48, at[1] % 48, at[2] % 96], order=1, mode='grid-wrap')
     power = 2 + 2.2 * (1 - smooth(d / 2))
     r = np.sqrt(np.abs(x / wide) ** power + (up / high) ** 2) * (1 + .055 * rough * smooth(d / 2.5 + .15))
     life = np.exp(-(d / (LENGTH * .62)) ** 1.9) * (behind > -.30)
-    saw, train = np.abs(2 * (phase % 1) - 1), np.exp(-d / 6.2)
+    saw, train = np.abs(2 * (phase % 1) - 1), np.exp(-d / 14)
     glow = [(np.exp(-(r / .62) ** 2) * (1 + .22 * rough * smooth(d / 3)), (.15, .31, 1.15)),
             (smooth((1.02 - (r * 1.25 + saw)) / .42) * train, (2.5, 1.85, 2.3)),                             # shock diamonds
             (np.exp(-((r * .95 - saw) / .10) ** 2) * train * (r < 1.05), (.55, .62, 1.)),                    # and the lines between them
@@ -67,8 +67,8 @@ def light(x, y, z, moment, noise):
     # It has to be dark at the sides of the box, or the sheets would show their edges.
     edge = 1.
     for v, low, high_ in ((x, LOW[0], HIGH[0]), (y, LOW[1], HIGH[1]), (z, LOW[2], HIGH[2])):
-        edge = edge * smooth(np.minimum(v - low, high_ - v) / (.08 * min(1., high_ - low)))
-    return (total * (life * edge)[..., None] * 2.1).astype(np.float32)
+        edge = edge * smooth(np.minimum(v - low, high_ - v) / (.25 * min(1., high_ - low)))
+    return (total * (life * edge)[..., None] * 2.9).astype(np.float32)
 
 
 def centres(axis, count):

@@ -15,7 +15,7 @@ To install it by hand, copy the folder `Modpack Head Start 1 - Ferry Escort` int
 | --- | --- | --- |
 | Meeting point | Within 7 km of it | Two Rafale M join you, and the three C-75s appear 54 km south of it |
 | Patrol | 40 seconds later | Two MiG-29s from the east, for the transports |
-| Lamplighters | Once the patrol is gone, or after two more minutes | An ADFX-02, a YF-23 and two Su-57 |
+| Lamplighters | A minute after the patrol is gone, or after three minutes at the latest | An ADFX-02, a YF-23 and two Su-57 |
 | Home free | 280 seconds after the transports appear | They are near North Boscali's own missiles and can't be lost any more |
 
 You win when the transports are home free and the Lamplighters are beaten or have left. You lose when all three transports

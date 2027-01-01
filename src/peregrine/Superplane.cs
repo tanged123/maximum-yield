@@ -25,9 +25,9 @@ internal static class Superplane
 
     private const string Description =
         "A Huntsman rebuilt around two scramjets, meant to get in, strike and be gone. High and fast at full throttle the wings "
-        + "sweep back into the hull, the exhausts close to a slot and the scramjets light: for some twenty seconds nothing keeps up with it. That burst can be seen from far away by anything "
-        + "that looks for heat, its weapons stay locked until it has slowed down, and the engines then need a minute and a half to cool. Two "
-        + "lasers in the shoulders fire forward, and doors on top of the engines hide thirty-two micromissiles for close range. It turns less "
+        + "sweep back into the hull, the exhausts close to a slot and the scramjets light: few jets keep up with it for as long as the fuel lasts. Their flames can be seen from far away by anything "
+        + "that looks for heat, and they empty the tanks within minutes. Two lasers in the shoulders burn whatever is ahead "
+        + "while the trigger is held, and doors on top of the engines hide thirty-two micromissiles for close range. It turns less "
         + "tightly than any other aircraft of its class. The cockpit is closed; its pilot sees the outside on screens.\n\nBased on the FR-80 Huntsman by Nomad (CC BY 4.0), with changes.";
 
     internal static AircraftDefinition Build(AircraftDefinition huntsman, string folder)
@@ -51,7 +51,7 @@ internal static class Superplane
             ((Unit)aircraft).definition = definition;
             definition.unitPrefab = prefab;
             definition.aircraftParameters = UnityEngine.Object.Instantiate(huntsman.aircraftParameters);
-            Describe(definition, folder);
+            Describe(definition);
             aircraft.RCS = RadarSize;
 
             var shapes = new Shapes(PackedFile.Take(System.IO.Path.Combine(folder, "shapes.bin")));
@@ -60,8 +60,9 @@ internal static class Superplane
             var wings = new WingShapes(PackedFile.Take(System.IO.Path.Combine(folder, "wings.bin")));
             var airframe = new Airframe(aircraft, shapes, wings, paint);
             airframe.Dress();
+            Draw(definition, folder, templates.transform);
             Handling.Apply(aircraft, definition.aircraftParameters);
-            WeaponMount lasers = Lasers.Build(prefab.transform, templates.transform);
+            WeaponMount lasers = Lasers.Build(templates.transform);
             WeaponMount missiles = Micromissiles.Build(shapes, paint, templates.transform);
             Stores.Apply(aircraft, definition.aircraftParameters, lasers, missiles);
             return definition;
@@ -73,7 +74,14 @@ internal static class Superplane
         }
     }
 
-    private static void Describe(AircraftDefinition definition, string folder)
+    /// <summary>Its own picture for the map and lists, and its own damage display. Without them it flies with the Huntsman's.</summary>
+    private static void Draw(AircraftDefinition definition, string folder, Transform templates)
+    {
+        try { Outlines.Apply(definition, Regions.Read(PackedFile.Take(System.IO.Path.Combine(folder, "icon.bin"))), "FR88", templates); }
+        catch (Exception ex) { Plugin.Log.LogWarning($"The FR-88 keeps the Huntsman's map picture or damage display: {ex}"); }
+    }
+
+    private static void Describe(AircraftDefinition definition)
     {
         definition.name = Key;
         definition.jsonKey = Key;
@@ -84,7 +92,6 @@ internal static class Superplane
         definition.value = Price;
         definition.radarSize = RadarSize;
         definition.width = 22.1f;
-        definition.mapIcon = Paint.Icon(folder, definition.mapIcon);
         AircraftInfo like = definition.aircraftInfo;
         definition.aircraftInfo = new AircraftInfo
         {

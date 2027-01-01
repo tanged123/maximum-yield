@@ -271,8 +271,12 @@ namespace LegacyModCompat
 
             // Some ship of another mod has the same broken link, and its Rearmer.Awake throws when it spawns.
             foreach (ShipDefinition ship in Encyclopedia.i.ships)
-                if (ship && ship.unitPrefab && RepairRearmers(ship.unitPrefab))
-                    Plugin.Log.LogInfo($"Reconnected the supplies of {ship.jsonKey}");
+            {
+                if (!ship || !ship.unitPrefab) continue;
+                if (RepairRearmers(ship.unitPrefab)) Plugin.Log.LogInfo($"Reconnected the supplies of {ship.jsonKey}");
+                int unpainted = ship.unitPrefab.GetComponentsInChildren<ShipPart>(true).Count(ForgetMissingPaint);
+                if (unpainted > 0) Plugin.Log.LogInfo($"{unpainted} parts of {ship.jsonKey} no longer paint damage on models that are missing");
+            }
 
             Attempt("threat screens", RepairThreatScreens);
 
@@ -350,6 +354,18 @@ namespace LegacyModCompat
                 repaired = true;
             }
             return repaired;
+        }
+
+        /// <summary>
+        /// Two missile turrets of the ShipPack's battleships show their damage on models that aren't in the mod. The game fails there
+        /// on every hit. The blast wave that hit the turret then starts over with it in every frame, and never reaches what comes
+        /// after it on its list.
+        /// </summary>
+        /// <returns>Whether anything was missing.</returns>
+        internal static bool ForgetMissingPaint(ShipPart part)
+        {
+            DamageMaterial paint = Get<DamageMaterial>(part, "damageMaterial");
+            return paint?.renderers != null && paint.renderers.RemoveAll(renderer => !renderer) > 0;
         }
 
         /// <summary>0.35 added a separate effect for hitting concrete.</summary>

@@ -42,6 +42,7 @@ internal sealed class Airframe
     private readonly Kit kit;
     private readonly Dictionary<string, AeroPart> parts;
     private readonly Dictionary<string, Transform> hinges = new Dictionary<string, Transform>(StringComparer.Ordinal);
+    private Undercarriage.Leg[] legs = Array.Empty<Undercarriage.Leg>();
     private readonly List<(Model.Piece Piece, Mesh[] Meshes, MeshRenderer Renderer)> shown = new List<(Model.Piece, Mesh[], MeshRenderer)>();
 
     internal Transform GunStation { get; private set; }
@@ -193,6 +194,7 @@ internal sealed class Airframe
         var gear = new Undercarriage(root, kit.Model);
         foreach ((string name, string end, string door) in new[] { ("VTOLTrainer1_gear_F_sprung", "F", "gearF_L gearF_R"), ("gear_L_sprung1", "L", "gear_L"), ("VTOLTrainer1_gear_R_sprung", "R", "gear_R") })
             gear.Fit(Find(root, name).GetComponent<LandingGear>(), end, door.Split(' ').Select(each => hinges[each]).ToArray());
+        legs = gear.Legs.ToArray();
         foreach (KeyValuePair<string, Transform> leg in gear.Holders) hinges.Add(leg.Key, leg.Value);
     }
 
@@ -310,7 +312,8 @@ internal sealed class Airframe
         // The hull is thinner than its folded legs and full bays, so what is behind a shut door isn't drawn.
         string[] doors = { "flank_L", "flank_R", "belly_L", "gearF_L", "gear_L", "gear_R" };
         linkage.SetDoors(doors.Select(door => hinges[door]).ToArray(), doors.Select(_ => Quaternion.identity).ToArray(),
-            new[] { SidePoints[0], SidePoints[1], BellyPoint, hinges["leg_F"], hinges["leg_L"], hinges["leg_R"] });
+            new[] { SidePoints[0], SidePoints[1], BellyPoint, hinges["fold_F"], hinges["fold_L"], hinges["fold_R"] });
+        linkage.SetLegs(legs, Undercarriage.MainFold, Undercarriage.Pulled);
         linkage.SetGun(GunStation, hinges["yoke"], hinges["cradle"], hinges["barrels"], Mark("muzzle", hinges["cradle"], GunTip, Quaternion.identity), hinges["ball"]);
     }
 

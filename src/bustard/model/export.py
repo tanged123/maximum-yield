@@ -56,6 +56,11 @@ OWNERS |= {f'LiftHub_{{s}}{i}': (f'{part}_{{s}}', f'blower_{{s}}{i}') for i, par
 OWNERS |= {f'LiftBlade_{{s}}{i}_{k}': 'blower' for i in BLOWERS for k in range(1, 6)}
 
 
+# The metal sheet is made of bands of one colour each. The author paints the blowers white with red tips, the large propellers dark with
+# yellow ones. Here all of them look alike: from the band between the first two heights, the paint moves up by the third.
+LIKE_THE_LARGE = ((.1172, .1484, .0312), (.0469, .0586, -.0117))
+
+
 def filled(owner, s):
     if isinstance(owner, str):
         return owner.replace('{s}', s)
@@ -141,6 +146,14 @@ def standing(mesh, pivot, middle):
     return (v - pivot) @ turned.T + pivot, n @ turned.T, uv, t
 
 
+def repainted(uv):
+    """A blower's places on the metal sheet, moved to the large propellers' colours. The sheet repeats beyond its edges."""
+    out, height = uv.copy(), uv[:, 1] % 1
+    for low, high, by in LIKE_THE_LARGE:
+        out[(height > low) & (height < high), 1] += by
+    return out
+
+
 def gathered():
     """All meshes by part, holder and sheet, still in the model's own places."""
     pieces, materials = pickle.load(open(f'{WORK}/shape.pkl', 'rb'))
@@ -159,7 +172,8 @@ def gathered():
             t = np.asarray(t).reshape(-1, 3)
             if sheet is None or not len(t):
                 continue
-            mesh, owner = (v, n, np.asarray(p['uv'], float), t), OWNERS[name]
+            uv = np.asarray(p['uv'], float)
+            mesh, owner = (v, n, repainted(uv) if name.startswith('Lift') else uv, t), OWNERS[name]
             if owner == 'blower':
                 _, hub, _ = name.split('_')
                 part = f'{BLOWERS[int(hub[1])]}_{hub[0]}'

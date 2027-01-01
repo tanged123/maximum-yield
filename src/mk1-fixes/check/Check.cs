@@ -114,9 +114,9 @@ internal static class Check
 
         WeaponMount railgun = Mount(gun: true), burst = Mount(gun: false), bomb = Mount(gun: false), missile = Mount(gun: false);
         Weapons.Describe(railgun, burst, bomb, missile);
-        That(railgun.info.gun && railgun.info.massPerRound == 0f && burst.info.massPerRound == 0f, "neither gets spare rounds in the air");
+        That(railgun.info.gun && railgun.info.massPerRound > 0f && burst.info.massPerRound > 0f, "both get spare rounds: the game and Ace Combat Reloads skip what weighs nothing");
         That(burst.info.fireInterval == 0f, "the game fires the launcher as one weapon");
-        That(railgun.mountName == "Cordium Railgun (24 rounds)" && burst.mountName == "BML-U (4 x 32 missiles)", "names: " + railgun.mountName + ", " + burst.mountName);
+        That(railgun.mountName == "Cordium Railgun (12 rounds)" && burst.mountName == "BML-U (4 x 32 missiles)", "names: " + railgun.mountName + ", " + burst.mountName);
         That(new[] { railgun, burst, bomb, missile }.All(mount => mount.info.description.Length > 0), "all have a description");
         Weapons.Describe(null, null, null, null);
     }
@@ -136,11 +136,19 @@ internal static class Check
         That(Patches(AccessTools.DeclaredMethod(mod.GetType("PWMk1.Weapons.RailgunWeapon"), "ApplyMovingDamage"), "check") == 1, "the shots' way is patched");
         MethodInfo step = AccessTools.Method(typeof(Railgun), "BeforeStep");
         var shot = new HashSet<IDamageable>();
-        object[] move = { Vector3.zero, new Vector3(0f, 0f, 50f), shot };
-        That((bool)step.Invoke(null, move) && ((Vector3)move[1]).z == 50f, "a shot in the open flies on");
-        Railgun.Stop(shot);
-        That(!(bool)step.Invoke(null, move), "one that has hit the ground is over");
-        That((bool)step.Invoke(null, new object[] { Vector3.zero, Vector3.forward, new HashSet<IDamageable>() }), "the next one isn't");
+        var gun = (Weapon)New(mod.GetType("PWMk1.Weapons.RailgunWeapon"));
+        object[] move = { gun, new Vector3(0f, 100f, 0f), new Vector3(0f, 100f, 50f), shot };
+        That((bool)step.Invoke(null, move) && ((Vector3)move[2]).z == 50f, "a shot in the open flies on");
+        const float none = float.MaxValue;
+        That(Railgun.Meet(none, none, none).Equals((Railgun.Surface.None, 0f, false)), "nothing in the way, no burst");
+        That(Railgun.Meet(20f, none, none).Equals((Railgun.Surface.Ground, 20f, true)), "it bursts on the ground and ends there");
+        That(Railgun.Meet(30f, none, 20f).Equals((Railgun.Surface.Sea, 20f, true)), "it bursts on the sea, not on its floor");
+        That(Railgun.Meet(none, 10f, none).Equals((Railgun.Surface.Unit, 10f, false)), "it bursts on a ship and flies on");
+        That(Railgun.Meet(20f, 10f, none).Equals((Railgun.Surface.Unit, 10f, true)), "with ground right behind a vehicle it ends there");
+        That(Railgun.Meet(20f, 20f, none).Equals((Railgun.Surface.Unit, 20f, true)), "a building is hit as a unit");
+        That(Railgun.Meet(20f, 25f, none).Equals((Railgun.Surface.Ground, 20f, true)), "what stands behind the hill isn't");
+        That(Near(Railgun.ToSea(new Vector3(0f, 10f, 0f), new Vector3(0f, -10f, 0f), 0f), 10f) && Railgun.ToSea(Vector3.up, Vector3.up * 9f, 0f) == none, "the way to the sea is measured");
+        That(Railgun.Burst < 500f / 3f, "clearly less than a large bomb");
         That(Near(Railgun.End(Vector3.zero, new Vector3(0f, 0f, 50f), 10f).z, 13f), "it reaches just into what it hit");
         That(Near(Railgun.End(Vector3.zero, new Vector3(0f, 0f, 50f), 49f).z, 50f) && Railgun.End(Vector3.one, Vector3.one, 5f) == Vector3.one, "and never further than its step");
     }
@@ -170,9 +178,31 @@ internal static class Check
         That(Hover.PitchLimit(0f) == Hover.PitchRate && Hover.PitchLimit(60f) == Hover.PitchRate, "slow, it turns as fast as before");
         foreach (float speed in new[] { 150f, 300f, 800f })
             That(Near(Hover.PitchLimit(speed) * speed / 9.81f, Hover.LoadLimit), $"at {speed * 3.6f:0} km/h it pulls {Hover.LoadLimit} g");
+        That(Hover.LiftShare(0f, 1.225f) == 0f && Hover.LiftShare(30f, 1.225f) < 0.11f, "standing or crawling, it has next to no extra lift");
+        That(Hover.LiftShare(Hover.FullLiftSpeed, 1.225f) == 1f && Hover.LiftShare(400f, 1.225f) == 1f, "at flying speed it has all of it");
+        That(Hover.LiftShare(Hover.FullLiftSpeed, 0.6f) < 0.5f, "and needs more speed in thin air");
+        That(Hover.Ease(-1f, 0f, 200f) == 1f && Hover.Ease(-1f, 9f, 200f) == 1f && Hover.Ease(1f, 0f, 200f) == 1f, "the stick has its full effect at small angles");
+        That(Near(Hover.Ease(-1f, Hover.SteepestAngle, 200f), 0f) && Near(Hover.Ease(1f, -Hover.SteepestAngle, 200f), 0f), "none at the steepest one, up or down");
+        That(Hover.Ease(-1f, 60f, 200f) < 0f && Hover.Ease(1f, -60f, 200f) < 0f, "beyond it, a held stick brings the nose back");
+        That(Hover.Ease(1f, 60f, 200f) == 1f && Hover.Ease(-1f, -60f, 200f) == 1f, "and the way back is free");
+        That(Hover.Ease(-1f, 90f, 5f) == 1f, "hardly moving, the angle means nothing");
         That(Hover.Lever(0.8f, 1f, 0.1f) == 0.8f && Hover.Lever(0.2f, -1f, 0.1f) == 0.2f, "a held climb key moves the lever as before");
         That(Near(Hover.Lever(0.8f, 0f, 0.1f), 0.65f) && Hover.Lever(0.55f, 0f, 0.1f) == 0.5f && Near(Hover.Lever(0.2f, 0f, 0.1f), 0.35f), "let go, it returns to the middle and stays there");
         That(Patches(AccessTools.DeclaredMethod(typeof(PilotPlayerState), "PlayerThrottleAxis1Controls"), "check") == 1, "the player's levers are patched");
+        CheckDrive(mod);
+    }
+
+    private static void CheckDrive(Assembly mod)
+    {
+        That(Hover.Drive(1f, 0f, 0f, 0.5f, 50f).Equals((1f, 0.5f)) && Hover.Drive(-1f, 0f, 0f, 0.5f, 50f).Equals((-1f, 0.5f)), "without throttle the pitch keys drive it as before");
+        That(Hover.Drive(0f, 1f, 0f, 0.5f, 0f).Equals((Hover.FullThrottle, 0.5f)), "full throttle alone drives it off");
+        That(Near(Hover.Drive(0f, 0.5f, 0f, 0.5f, 0f).Pitch, Hover.FullThrottle / 2f), "half throttle half as fast");
+        That(Hover.Drive(0f, 1f, 1f, 0.5f, 50f).Pitch == 0f, "the brake stops it");
+        That(Hover.Drive(-1f, 1f, 0f, 0.5f, 60f).Equals((Hover.FullThrottle, 1f)), "pulling back at speed climbs and doesn't brake");
+        That(Near(Hover.Drive(-1f, 1f, 0f, 0.5f, 10f).Pitch, 0.5f) && Hover.Drive(-1f, 1f, 0f, 0.5f, 10f).Lever == 0.5f, "slow, it still brakes");
+        Type controls = mod.GetType("PWMk1.PWControlsFilter");
+        ParameterInfo[] asked = AccessTools.DeclaredMethod(controls, "Filter").GetParameters();
+        That(asked[0].ParameterType == typeof(ControlInputs) && asked[2].ParameterType == typeof(Rigidbody), "the mod's filter takes what the patch changes");
     }
 
     private static void CheckWaiting()
@@ -233,13 +263,25 @@ internal static class Check
                     if (Vector3.Dot(face, part.Normals[piece.Corners[i]] + part.Normals[piece.Corners[i + 1]] + part.Normals[piece.Corners[i + 2]]) > 0f) right += face.magnitude;
                 }
             That(right > 0.995f * all, $"{part.Name}: {right / all:P1} of its faces look outwards");
+            // The normals were made from the faces, so they can't tell a part that is inside out. The wheels and struts were.
+            if (part.Name.Contains("wheel") || part.Name.StartsWith("VTOL_")) That(Volume(part) > 0f, $"{part.Name} isn't inside out");
             That(part.Normals.All(normal => Mathf.Abs(normal.magnitude - 1f) < 0.01f), part.Name + ": unit normals");
             That(Mathf.Abs(new Vector4(part.Turn.x, part.Turn.y, part.Turn.z, part.Turn.w).magnitude - 1f) < 0.001f, part.Name + ": a proper rotation");
             var pieces = Model.Pieces(part);
             if (part.Name.StartsWith("PWMk1_") && part.Name != "PWMk1_canopyGlass") That(pieces[0].Stuff == Model.Stuff.Skin, part.Name + ": the livery goes on its skin");
             That(pieces.Select(piece => piece.Stuff).Distinct().Count() == pieces.Count, part.Name + ": one piece for each material");
         }
-        foreach (string name in new[] { "relief", "gloss", "shade", "finish_colour", "finish_gloss" }.Concat(Model.Liveries.Values)) That(File.Exists(Path.Combine(folder, name + ".bin")), name + ".bin is there");
+        foreach (string name in new[] { "relief", "gloss", "shade", "finish_colour", "finish_gloss", "rail_colour", "rail_gloss", "rail_shade", "rail_relief" }.Concat(Model.Liveries.Values)) That(File.Exists(Path.Combine(folder, name + ".bin")), name + ".bin is there");
+    }
+
+    /// <summary>What the faces of a part enclose. Below zero when they look inwards.</summary>
+    private static float Volume(Model.Part part)
+    {
+        float volume = 0f;
+        foreach (var piece in part.Pieces)
+            for (int i = 0; i < piece.Corners.Length; i += 3)
+                volume += Vector3.Dot(part.Points[piece.Corners[i]], Vector3.Cross(part.Points[piece.Corners[i + 1]], part.Points[piece.Corners[i + 2]])) / 6f;
+        return volume;
     }
 
     private static void CheckUndercarriage(Assembly mod)

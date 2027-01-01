@@ -64,10 +64,19 @@ in one flight. The lift is applied either way, so only the first ten are written
 
 **Switched-off sounds.** The game starts the sound of an open airbrake again in every frame in which it isn't playing. On a
 plane whose mod has switched that sound off, as the F-4E's seems to, that wrote 71,938 lines to the log in one match. Such
-a sound is now left alone (`SilentSounds.cs`).
+a sound is now left alone (`SilentSounds.cs`), and so is the rolling sound of a wheel (118,362 lines in another match).
+
+**Planes without lift.** When a plane changes to simplified flight, its parts give up their physics bodies at the end of
+the frame. A part that broke off in that same frame ended up without one, and the game's sum of the air forces then stopped
+at it in every physics step: in one long match no plane had any lift for about 7 seconds, and again for about 10. Such a
+part now keeps the old body until the frame ends and then gets a new one (`PartBodies.cs`).
 
 **Lost sound.** When the sound can't be mixed in time, it crackles or stutters. The log now says when that happened, how
-much was lost and the frame rate at that time (`SoundWatch.cs`). It only measures; it changes nothing.
+much was lost and the frame rate at that time (`SoundWatch.cs`). A standstill of a tenth of a second or more is written at
+once, with the memory Windows had to fetch back from the disk meanwhile and the sounds that had just begun (`SoundStall.cs`,
+`DiskReads.cs`): a recording that lies on the disk because memory is short would make the sound wait. Below 40 frames a second it also
+counts, twice a minute, how many sounds play and how many Unity silences because too many play at once (`SoundVoices.cs`),
+and how often the mix is too loud and gets cut off, and it names the code behind Unity's complaints about sounds. It only measures; it changes nothing.
 
 **Quiet while loading.** Loading a mission stops the game for up to about a second at a time, and the sound system then
 repeats its last moment, like in a crash. All sound is off while the loading screen shows and fades back in once the game

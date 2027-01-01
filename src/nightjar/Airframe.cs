@@ -39,8 +39,8 @@ internal sealed class Airframe
     /// </summary>
     private const float MainGearFold = 92f, MainGearTurn = 90f, MainGearZ = -1.27f;
 
-    /// <summary>The slot that the exhaust leaves through, on the right side, and its width and height compared with the KR-67's flame.</summary>
-    private static readonly Vector3 Slot = new Vector3(2.02f, -.15f, -6.95f), SlotSize = new Vector3(1.41f, .33f, 1f);
+    /// <summary>The middle of the right exhaust's opening, and its width and height compared with those of the KR-67's flame.</summary>
+    private static readonly Vector3 Slot = new Vector3(2.02f, -.2f, -6.5f), SlotSize = new Vector3(1.2f, .68f, 1f);
 
     /// <summary>How far the KR-67's doors open, in degrees. They differ even within a pair.</summary>
     private static readonly Dictionary<string, float> DoorTravel = new Dictionary<string, float>(StringComparer.Ordinal)
@@ -344,12 +344,13 @@ internal sealed class Airframe
     }
 
     /// <summary>
-    /// The flames come out of the slots, wide and flat. The engines push from where they did, so that the aircraft balances the same.
+    /// The flames fill the openings of the exhausts and leave them in the same shape. The engines push from where they did, so that the aircraft balances the same.
     /// </summary>
     private void MoveExhausts()
     {
         FieldInfo list = Field(typeof(JetNozzle), "afterburners");
         FieldInfo flame = Field(list.FieldType.GetElementType(), "flameRenderer");
+        Mesh fire = Meshes.Make(FireShape.Make(), "XF-72 fire");
         foreach (string side in new[] { "L", "R" })
         {
             Vector3 Place(float up, float back) => root.TransformPoint(Slot.x * (side == "L" ? -1f : 1f), Slot.y + up, Slot.z - back);
@@ -377,10 +378,22 @@ internal sealed class Airframe
                 flame.SetValue(burner, renderer);
                 burners.SetValue(burner, i);
             }
+            var scram = new GameObject("XF72_scramflame") { layer = old.gameObject.layer };
+            scram.transform.SetParent(nozzle, false);
+            scram.transform.SetPositionAndRotation(Place(0f, 0f), root.rotation);
+            scram.AddComponent<MeshFilter>();
+            MeshRenderer light = scram.AddComponent<MeshRenderer>();
+            light.sharedMaterial = kit.Flame;
+            light.shadowCastingMode = ShadowCastingMode.Off;
+            light.receiveShadows = false;
+            light.enabled = false;
+            scram.AddComponent<ScramFlame>().Set(root.GetComponent<HighSpeed>(), Part("nozzle_" + side), light, renderer);
+
             Transform glow = Find(nozzle, "afterburner_glow_" + side);
-            glow.position = Place(.05f, -.75f);
-            glow.localScale = Vector3.Scale(glow.localScale, new Vector3(SlotSize.x, SlotSize.y, .6f));
-            Find(nozzle, "heat_haze_" + side).position = Place(0f, 1.5f);
+            glow.SetPositionAndRotation(root.TransformPoint(Slot.x * (side == "L" ? -1f : 1f), 0f, 0f), root.rotation);
+            glow.localScale = Vector3.one;
+            glow.GetComponent<MeshFilter>().sharedMesh = fire;
+            Find(nozzle, "heat_haze_" + side).position = Place(.05f, 1.95f);
         }
     }
 

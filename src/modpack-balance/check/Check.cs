@@ -649,8 +649,8 @@ static class Check
         Same("Named by the hangar", Offered(lost), "- scythe scythe-x2 aim9x cannon");
 
         // The overspeed call: modded aircraft go by their own top speed, unless their gauge already warns later.
-        Same("Overspeed, XF-72", OverspeedKmh("BS_Nightjar", 5000f, 1984f, 1900f), 5500);
-        Same("Overspeed, FR-88 in its burst", OverspeedKmh("MY_FR88_Peregrine", 2400f, 2016f, 1900f), 3960);
+        Same("Overspeed, XF-72", OverspeedKmh("BS_Nightjar", 5250f, 2520f, 1900f), 5775);
+        Same("Overspeed, FR-88 in its burst", OverspeedKmh("MY_FR88_Peregrine", 2400f, 2016f, 1900f), 3300);
         Same("Overspeed, slower than its gauge", OverspeedKmh("JP_KR67_B", 1500f, 1500f, 1900f), 1900);
         Same("Overspeed, Mk.1", OverspeedKmh("PWMK1", 1500f, 0f, 1900f), 3190);
         Same("Overspeed, faster engines than its mod lists", OverspeedKmh("X02S_StrikeWyvern", 1500f, 2800f, 1900f), 3080);
@@ -673,6 +673,12 @@ static class Check
         Same("New weapons, Ifrit", Offered(Station("Multirole1", none, late)), "- mjolnir bifrost");
         Same("New weapons, PB-22", Offered(Station("PB22Trident", none, late)), "- bifrost");
         Same("New weapons, superplane", Offered(Station("CFA44_Nosferatu", none, late)), "- zircon mjolnir bifrost");
+
+        // A copy may stand in where the original has no rack, by the original's rules.
+        WeaponMount[] copies = { Option("AIM-9X Sidewinder", rack: "copy9x"), Option("AIM-9M Sidewinder", rack: "copy9m"), Option("AIM-120D AMRAAM", rack: "copy120") };
+        Same("Copies alone, F-22E", Offered(Station("Aryx_F22E_StrikeRaptor", none, copies)), "- copy9x");
+        Same("Copies alone, Cavalier", Offered(Station("Aryx_PropAttacker1", none, copies)), "- copy9x copy9m");
+        Same("Copies alone, Ifrit", Offered(Station("JP_KR67_B", none, copies.Append(Option("AAM-29 Scythe", rack: "scythe")).ToArray())), "- scythe");
 
         WeaponMount[] torpedoes =
         {
@@ -987,6 +993,17 @@ static class Check
                 }
             }
         }
+        // The XF-72's bays, seen from where their racks hang: half the width, floor and roof, back and front end.
+        var bays = new[] { new[] { 0.6f, -0.34f, 0.12f, -1.73f, 2.31f }, new[] { 0.6f, -0.35f, 0.1f, -1.93f, 2.18f } };
+        for (int bay = 0; bay < bays.Length; bay++)
+        {
+            SabreRacks.Rack rack = SabreRacks.All[bay];
+            float[] room = bays[bay];
+            Vector3 half = SabreRacks.Size * (SabreRacks.Scale / 2f);
+            Same($"{rack.Key} inside", rack.Places.All(at => Math.Abs(at.x) + half.x <= room[0] && at.y - half.y >= room[1] && at.y + half.y <= room[2] && at.z - half.z >= room[3] && at.z + half.z <= room[4]), true);
+            Same($"{rack.Key}, missiles apart", rack.Places[0].x - rack.Places[1].x >= 2f * half.x, true);
+        }
+
         Same("Missiles per rack", string.Join(" ", NemesisRacks.All.Select(rack => rack.Slots.Length)), "16 10 10 4 4 4");
 
         Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount>();
@@ -1011,7 +1028,8 @@ static class Check
         Vector3 seated = WeaponGaps.Seated(new Vector3(0f, -0.52f, 0.1f), new Vector3(0f, -0.5f, 0f), new Vector3(0.01f, -0.12f, 0f));
         Same("Real missile on a bare wing", $"{seated.x:0.00} {seated.y:0.00} {seated.z:0.00}", "0.01 -0.14 0.10");
         Same("New keys", WeaponGaps.Stores.Select(store => store.Key).Distinct().Count(), WeaponGaps.Stores.Length);
-        foreach (string aircraft in WeaponGaps.Stores.Select(store => store.Aircraft).Concat(WeaponGaps.Shared.Select(gap => gap.Item1)).Concat(WeaponGaps.FirstLoadout.Keys))
+        foreach (string aircraft in WeaponGaps.Stores.Select(store => store.Aircraft).Concat(WeaponGaps.Shared.Select(gap => gap.Item1))
+                     .Concat(WeaponGaps.Twins.SelectMany(twin => new[] { twin.Item1, twin.Item3 })).Concat(WeaponGaps.Fits.SelectMany(fit => fit.Item3)).Distinct().Concat(WeaponGaps.FirstLoadout.Keys))
             Same("Gap on a known aircraft, " + aircraft, UnitTables.Aircraft.Any(rule => rule.Key == aircraft), true);
 
         Encyclopedia.WeaponLookup = new Dictionary<string, WeaponMount>();
@@ -1026,7 +1044,32 @@ static class Check
         Encyclopedia.WeaponLookup[sidewinder] = Option("AIM-9X", rack: sidewinder);
         Same("Gaps, F-16XL", WeaponGaps.AddOptions(book), 1);
         Same("Gaps filled twice", WeaponGaps.AddOptions(book), 0);
+
+        // The Mk.1 gets the Sabre, and its RAM-45D makes way for it, but only where the Sabre is there.
+        const string ram = "pwmk1_RAM45D", sabre = "Aryx_Missile_AAM45_Single";
+        var outer = new HardpointSet { name = "STDM Mount", weaponOptions = new List<WeaponMount> { Option("RAM-45D", rack: ram) } };
+        AircraftDefinition wingman = Carrier("PWMK1", outer);
+        var judges = (Settings)AccessTools.Field(typeof(Plugin), "settings").GetValue(null);
+        Same("Mk.1 without the Sabre", WeaponGaps.AddOptions(book) + " " + new Loadouts(judges).Judge(outer, wingman).Hidden.Count, "0 0");
+        Encyclopedia.WeaponLookup[sabre] = Option("AAM-45 Sabre", 5f, sabre);
+        Same("Mk.1's Sabre", WeaponGaps.AddOptions(book), 1);
+        Loadouts.Verdict stores = new Loadouts(judges).Judge(outer, wingman);
+        Same("Mk.1's RAM-45D gives way", string.Join(" ", stores.Twin.Select(pair => pair.Key.jsonKey + ">" + pair.Value.jsonKey)) + " " + stores.Hidden.Count, ram + ">" + sabre + " 1");
         Same("Gaps", string.Join("|", new[] { tip, belly, centre, wing }.Select(Keys)), seat + " " + sidewinder + "|tank|tank " + exocet + "|tank");
+
+        // A jet that the weapon pack doesn't know: its bays follow a twin's, its pylons follow the game's racks.
+        foreach (WeaponMount mount in new[] { Option("AIM-120D", rack: "bay120"), Option("PL-15E", rack: "bay15"), Option("Scythe", rack: "scythe") }) Encyclopedia.WeaponLookup[mount.jsonKey] = mount;
+        HardpointSet raptor = Rail("bay120", "bay15", "scythe"), widow = Rail("tank"), other = Rail("tank");
+        raptor.name = widow.name = "Left Bay";
+        other.name = "Internal Cannon";
+        Carrier("Aryx_F22E_StrikeRaptor", raptor);
+        Carrier("AC7_YF23_BlackWidowII", widow, other);
+        Same("Real weapons for the YF-23", WeaponGaps.AddOptions(book) + " " + Keys(widow) + "|" + Keys(other), "1 tank bay120|tank");
+        foreach (string key in new[] { "ARM1_single", "EWP_KH31P" }) Encyclopedia.WeaponLookup[key] = Option(key);
+        HardpointSet armed = Rail("ARM1_single"), plain = Rail("tank");
+        Carrier("PALA_KR44_Revenant", armed, plain);
+        Same("Real weapons for the KR-44", WeaponGaps.AddOptions(book) + " " + Keys(armed) + "|" + Keys(plain), "1 ARM1_single EWP_KH31P|tank");
+        Same("Real weapons twice", WeaponGaps.AddOptions(book), 0);
 
         // Names, and an old rack next to a newer one.
         WeaponMount oldBombs = Option("LEGACY: GPO-N (250kt) x60", 28f, "baanish_centurion_gpon250legacy_60", 60, true), bombs = Option("GPO-N (250kt) x16", 28f, "bombs", 16, true),
@@ -1158,6 +1201,19 @@ static class Check
         Same("Mixed load", Planned(jet, "Multirole"), "Multirole: 20mm x1, PAB-250LR x2, AAM-29 Scythe x2, MMR-S3 x1");
         Same("Same loadout once, and no weapon for the job", Planned(jet, "Air to air; Long range; Anti-ship"), "Air to air: 20mm x1, AAM-29 Scythe x2, AAM-29 Scythe x2, MMR-S3 x1");
         Same("Named weapon", Planned(jet, "Long range: AIM-120D/@Medium"), "Long range: 20mm x1, AAM-29 Scythe x2, AIM-120D x2, MMR-S3 x1");
+        LoadoutPlanner.Option sabres = Store("AAM-45 Sabre", 2, 10f, 800f), scimitars = Store("AAM-36 Scimitar", 3, 6.3f, 600f), smart = Store("PAB-250LR", 3, 0.3f, 810f);
+        var interceptor = new LoadoutPlanner.Craft
+        {
+            Price = 450f, Own = LoadoutPlanner.OwnOf(UnitTables.Own["BS_Nightjar"]),
+            Stations = new[]
+            {
+                Place("Forward Weapon Bay", 1, new int[0], sabres, scimitars, smart, Store("PAB-3000LR", 1, 0.7f, 3000f), Store("PGM-400LR", 1, 0.5f, 500f)),
+                Place("Rear Weapon Bay", 1, new int[0], sabres, scimitars, smart, Store("PGM-400LR", 1, 0.5f, 500f), Store("ASM-9A Mjolnir", 1, 18f, 2120f)),
+                Place("Side Weapon Bays", 2, new int[0], Store("IRM-S2", 1, 0.2f, 90f))
+            }
+        };
+        Same("XF-72", Planned(interceptor, UnitTables.Wanted["BS_Nightjar"]), "Long range: AAM-45 Sabre x2, AAM-45 Sabre x2, IRM-S2 x1; Strike: PAB-250LR x3, PAB-250LR x3, IRM-S2 x1; "
+            + "Bombing: PAB-3000LR x1, PGM-400LR x1, IRM-S2 x1; Anti-satellite: AAM-45 Sabre x2, ASM-9A Mjolnir x1, IRM-S2 x1; Air to air: AAM-36 Scimitar x3, AAM-36 Scimitar x3, IRM-S2 x1");
         jet.Real = true;
         Same("Real jet", Planned(jet, "Air to air"), "Air to air: 20mm x1, AAM-29 Scythe x2, AIM-120D x2, MMR-S3 x1");
         jet.Real = false;
@@ -1351,10 +1407,10 @@ static class Check
             Price = 500f, Stations = new[]
             {
                 Place("HGP Mount", 1, new int[0], Store("27mm Cannon", 540, 0f, 278f, LoadoutPlanner.Sort.Gun)), Place("RG Mount", 1, new int[0], Store("Cordium Railgun", 12, 6f, 1860f)),
-                Place("BML Mount", 1, new int[0], Store("BML-U Burst Missile Launcher", 4, 10f, 1280f)), Place("STDM Mount", 2, new int[0], Store("EUFB (250kt)", 1, 28f, 400f), Store("RAM-45D", 1, 0.2f, 400f))
+                Place("BML Mount", 1, new int[0], Store("BML-U Burst Missile Launcher", 4, 10f, 1280f)), Place("STDM Mount", 2, new int[0], Store("EUFB (250kt)", 1, 28f, 400f), Store("AAM-45 Sabre", 1, 5f, 400f))
             }
         };
-        Same("Mk.1 loadout", Planned(wingman, UnitTables.Wanted["PWMK1"]), "Multirole: 27mm Cannon x540, Cordium Railgun x12, BML-U Burst Missile Launcher x4, RAM-45D x1");
+        Same("Mk.1 loadout", Planned(wingman, UnitTables.Wanted["PWMK1"]), "Multirole: 27mm Cannon x540, Cordium Railgun x12, BML-U Burst Missile Launcher x4, AAM-45 Sabre x1");
 
         // A fuel tank or tail hook is a rack without any weapon.
         var empty = New<WeaponMount>();

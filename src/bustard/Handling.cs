@@ -30,9 +30,10 @@ internal static class Handling
             part.mass = rule.Mass;
             part.dragArea = rule.Drag;
             part.SetWingArea(rule.Wing);
+            float stronger = PartRules.Bare(part.name) == "nacelle" ? PartRules.StrongerPod : Stronger;
             foreach (PartJoint joint in (IEnumerable<PartJoint>)Field(typeof(AeroPart), "joints").GetValue(part) ?? Enumerable.Empty<PartJoint>())
             {
-                joint.breakForce *= Stronger;
+                joint.breakForce *= stronger;
                 joint.breakTorque *= StrongerTurned;
             }
         }

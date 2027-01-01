@@ -13,6 +13,7 @@ using Looks.Jets;
 using Looks.Kr44;
 using Looks.Models;
 using Looks.P220;
+using Looks.Pilot;
 using Looks.Poeing;
 using Looks.Su25;
 using Looks.Undertow;
@@ -70,6 +71,7 @@ public sealed class Plugin : BaseUnityPlugin
         new ErogeWeaponsLook(),
         new ModelsLook(),
         new UndertowLook(),
+        new PilotLook(),
     };
 
     private void Awake()

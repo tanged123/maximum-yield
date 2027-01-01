@@ -5,7 +5,7 @@ using System.Text;
 using MaximumYield.Shared;
 using Peregrine;
 
-// Checks the parts of the plugin that need neither Unity nor the game. With shapes.bin and wings.bin as arguments, also checks those files.
+// Checks the parts of the plugin that need neither Unity nor the game. With shapes.bin, wings.bin, the folder liveries and icon.bin as arguments, also checks those files.
 int failed = 0;
 void Check(bool ok, string what)
 {
@@ -98,29 +98,29 @@ for (double z = -10; z <= 9; z += .41)
 }
 Check(still, "nothing moves elsewhere");
 
-// ---- the scramjets, flown at full throttle at 12 km from 1,900 km/h
+// ---- the scramjets, flown at full throttle at 12 km from 1,900 km/h, for ten minutes and then with less throttle
 const float step = .02f;
+const float Minutes = 10f * 60f;
 var scram = new ScramRules();
-float speed = 1900f / 3.6f, time = 0f, most = 0f, burnt = 0f, slowed = 0f, unlocked = 0f, ready = 0f;
-bool early = false, lockedAtMost = true;
-for (; time < 200f && ready == 0f; time += step)
+float speed = 1900f / 3.6f, time = 0f, most = 0f, fast = 0f, slowed = 0f, lit = 0f;
+bool goesOut = false, grows = true;
+for (; time < Minutes + 60f && slowed == 0f; time += step)
 {
-    bool was = scram.Burning;
-    scram.Step(step, 1f, speed, 12000f, true);
+    bool full = time < Minutes;
+    float blaze = scram.Blaze(speed);
+    scram.Step(step, full ? 1f : .8f, speed, 12000f, true);
     speed += (scram.WantedPush(speed) ?? 0f) * step;
     most = Math.Max(most, speed);
-    if (scram.Burning && burnt == 0f && speed > 900f) lockedAtMost &= scram.WeaponsLocked(speed);
-    if (was && !scram.Burning) burnt = time;
-    if (burnt > 0f && slowed == 0f && speed <= ScramRules.NormalSpeed + 5f) slowed = time;
-    if (burnt > 0f && unlocked == 0f && !scram.WeaponsLocked(speed)) unlocked = time;
-    if (burnt > 0f && time < burnt + ScramRules.CoolTime - 1f) early |= scram.Burning;
-    if (burnt > 0f && !was && scram.Burning) ready = time;
+    if (lit == 0f && scram.Flame >= 1f) lit = time;
+    if (full && lit > 0f) grows &= scram.Blaze(speed) >= blaze - 1e-6f;
+    if (fast == 0f && speed > 2900f / 3.6f) fast = time;
+    if (full) goesOut |= !scram.Burning;
+    else if (speed <= ScramRules.NormalSpeed + 5f) slowed = time - Minutes;
 }
-Check(Math.Abs(burnt - ScramRules.BurnTime) < .1f, $"they burn {burnt:0.0} s");
-Check(most > 3400f / 3.6f && most <= 3601f / 3.6f, $"they reach {most * 3.6f:0} km/h");
-Check(slowed - burnt < 25f, $"back at 2,400 km/h after {slowed - burnt:0} s");
-Check(lockedAtMost && unlocked > burnt && unlocked < slowed, $"weapons are free again after {unlocked - burnt:0} s, before that they are locked");
-Check(!early && Math.Abs(ready - burnt - ScramRules.CoolTime) < 1f, $"they light again after {ready - burnt:0} s");
+Check(!goesOut, "they burn for as long as they are fed");
+Check(most > 2950f / 3.6f && most <= 3001f / 3.6f, $"they reach {most * 3.6f:0} km/h, 2,900 after {fast:0} s");
+Check(slowed is > 0f and < 25f, $"back at 2,400 km/h {slowed:0} s after they go out");
+Check(grows && Try(1f, 1800f, 12000f).Blaze(500f) is > .7f and < .8f && Try(1f, 3000f, 12000f).Blaze(ScramRules.BurstSpeed) == 1f, "the flame grows with the speed");
 
 ScramRules Try(float throttle, float kmh, float height, bool able = true, float seconds = 5f)
 {
@@ -132,28 +132,28 @@ Check(!Try(.9f, 2300f, 12000f).Burning && !Try(1f, 1700f, 12000f).Burning && !Tr
     "they need full throttle, speed, height, and engines that run");
 ScramRules cut = Try(1f, 2300f, 12000f);
 Check(cut.Burning && cut.Flaps == 1f && cut.Flame == 1f, "after 5 s flaps are closed and the flame is lit");
-float before = cut.Heat;
+cut.Step(step, .97f, 1750f / 3.6f, 7700f, true);
+Check(cut.Burning, "a little less of each doesn't put them out");
 for (float t = 0f; t < 6f; t += step) cut.Step(step, .8f, 640f, 12000f, true);
-Check(!cut.Burning && cut.Cooling && cut.Heat < before && cut.Flaps == 0f && cut.Flame == 0f && cut.Glow > 0f, "less throttle ends them, the flaps open and the tiles still glow");
+Check(!cut.Burning && cut.Flaps == 0f && cut.Flame == 0f && cut.Glow > 0f, "less throttle ends them, the flaps open and the tiles still glow");
+cut.Step(step, 1f, 640f, 12000f, true);
+Check(cut.Burning, "and they light again at once");
 var dive = new ScramRules();
 dive.Step(step, .5f, 900f, 12000f, true);
-Check(dive.WantedPush(900f) == null && !dive.WeaponsLocked(900f), "a fast dive without scramjets is left alone");
+Check(dive.WantedPush(900f) == null, "a fast dive without scramjets is left alone");
 
 // ---- lit for a camera
 var shown = new ScramRules();
 shown.Show(3f);
-bool stayed = true, shownLocked = true;
+bool stayed = true;
 for (float t = 0f; t < 2.9f; t += step)
 {
     shown.Step(step, .5f, 230f, 3000f, true);
     stayed &= shown.Burning;
-    shownLocked &= shown.WeaponsLocked(230f);
 }
-Check(stayed && shownLocked && shown.Flame == 1f && shown.WantedPush(250f) > 0f, "for a camera they burn at any speed, height and throttle, and push");
+Check(stayed && shown.Blaze(230f) == 1f && shown.WantedPush(250f) > 0f, "for a camera they burn in full at any speed, height and throttle, and push");
 for (float t = 0f; t < 1f; t += step) shown.Step(step, .5f, 300f, 3000f, true);
-Check(!shown.Burning && shown.Heat == 0f && !shown.Slowing && !shown.WeaponsLocked(300f) && shown.WantedPush(300f) == null, "then they go out and leave no heat, brake or lock behind");
-shown.Step(step, 1f, 640f, 12000f, true);
-Check(shown.Burning, "and the real burst is ready at once");
+Check(!shown.Burning && !shown.Slowing && shown.WantedPush(300f) == null, "then they go out and leave no brake behind");
 var broken = new ScramRules();
 broken.Show(3f);
 broken.Step(step, 1f, 230f, 3000f, false);
@@ -170,7 +170,7 @@ Check(SweptAt(0f) == 0f && SweptAt(WingRules.SpreadSpeed) == 0f && SweptAt(WingR
 bool further = true;
 for (float kmh = 1050f; kmh <= WingRules.SweptSpeed; kmh += 50f) further &= SweptAt(kmh) > SweptAt(kmh - 50f);
 Check(further && SweptAt(1400f) is > .4f and < .6f, "in between, more speed means more sweep");
-Check(SweptAt(800f, true) == 1f, "a burst sweeps them at any speed");
+Check(SweptAt(800f, true) == 1f, "the scramjets sweep them at any speed");
 
 var wingRules = new WingRules();
 float sweptBefore = 0f, jump = 0f, sweptAfter = 0f;
@@ -293,6 +293,16 @@ if (args.Length > 2)
     Check(hulls.Length == 4, "there are four liveries besides the standard one");
     Check(hulls.All(file => NativeBytes.Unpack(file).Length - Blocks(4096) is >= 0 and < 64), "each has a whole picture for the hull");
     Check(hulls.All(file => NativeBytes.Unpack(file.Replace("_hull", "_parts")).Length - Blocks(2048) is >= 0 and < 64), "each has a whole picture for our shapes");
+}
+
+if (args.Length > 3)
+{
+    ILookup<string, System.Numerics.Vector2[]> regions = Regions.Read(NativeBytes.Unpack(args[3]).ToArray());
+    string[] sides = { "Elevon_Inner", "Elevon_Outer", "Engine", "Engine_Aft", "Intake", "Slat_Inner", "Slat_Mid", "Slat_Outer", "Tiperon", "Wing_LERX", "Wing_Mid", "Wing_Outer", "Wing_Root" };
+    string[] wanted = sides.SelectMany(name => new[] { $"NX_{name}_L", $"NX_{name}_R" }).Concat(new[] { "$", "NX_Fuselage_Cockpit", "NX_Fuselage_Nose", "NX_Fuselage_Tail" }).ToArray();
+    Check(regions.Select(region => region.Key).OrderBy(name => name).SequenceEqual(wanted.OrderBy(name => name)), "every region of the Huntsman's damage display has a shape");
+    Check(regions.All(region => region.All(corners => corners.All(at => Math.Abs(at.X) < 135 && Math.Abs(at.Y) < 135))), "the whole aircraft fits the damage display");
+    Check(sides.All(name => regions[$"NX_{name}_L"].All(corners => corners.All(at => at.X < 2)) && regions[$"NX_{name}_R"].All(corners => corners.All(at => at.X > -2))), "left is left and right is right");
 }
 
 Console.WriteLine(failed == 0 ? "All good." : $"{failed} failed.");

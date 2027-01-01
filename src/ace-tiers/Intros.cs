@@ -29,6 +29,7 @@ namespace AceTiers
         private const float LargeJet = 13f;
 
         private static ManualLogSource log;
+        internal static ManualLogSource Log => log;
         private static Settings settings;
         private static Mod mod;
 
@@ -183,6 +184,7 @@ namespace AceTiers
         {
             try
             {
+                if (script != null) IntroCard.Warm();
                 Camera camera = mod.PrewarmCamera;
                 if (script == null || camera == null || !ReferenceEquals(mod.PrimedPlan, plan) || !Look(0f, 1f, out IntroView view)) return true;
                 standFor = null; // the flight goes on until the real cut

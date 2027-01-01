@@ -2,7 +2,8 @@
 
 These are the author's and stay out of the repository. hull.npz holds every triangle that wears the skin, in the aircraft's axes and
 with its place in the skin's picture, after the inlets and exhausts are enlarged as Warp.cs does it. It also says which of the
-Huntsman's parts each triangle belongs to, and whether it has the hull's usual density in the picture."""
+Huntsman's parts each triangle belongs to, and whether it has the hull's usual density in the picture, and which region of the damage
+display stands for each object of the aircraft."""
 import sys
 
 import numpy as np
@@ -95,6 +96,30 @@ def skin_triangles(bundle):
     return tuple(np.concatenate(a) for a in (places, normals, uv, triangles, part)) + (names,)
 
 
+def owners(bundle, top='Huntsmen'):
+    """The region of the damage display for every object of the aircraft: its own, or that of the nearest one that carries it."""
+    objects = {o.path_id: o for o in bundle.objects}
+    children, called, first = {}, {}, {}
+    for i, o in objects.items():
+        if o.type.name in ('Transform', 'RectTransform'):
+            t = o.read_typetree()
+            children[i] = [c['m_PathID'] for c in t['m_Children']]
+            called[i] = objects[t['m_GameObject']['m_PathID']].peek_name()
+            if t['m_Father']['m_PathID'] == 0:
+                first[called[i]] = i
+    regions = {called[i] for i in children[first['NX_StatusDisplay']]}
+    found = {}
+
+    def walk(i, region):
+        region = called[i] if called[i] in regions else region
+        found.setdefault(called[i], region)
+        for child in children[i]:
+            walk(child, region)
+
+    walk(first[top], top)
+    return found
+
+
 def usual(places, uv, t):
     """Which triangles have the hull's usual density in the picture."""
     size = np.linalg.norm(np.cross(places[t[:, 1]] - places[t[:, 0]], places[t[:, 2]] - places[t[:, 0]]), axis=1)
@@ -108,7 +133,9 @@ if __name__ == '__main__':
     huntsman = UnityPy.load(source)
     v, n, uv, t, part, names = skin_triangles(huntsman)
     here = usual(v, uv, t)
-    np.savez(f'{work}/hull.npz', places=v.astype('f4'), normals=n.astype('f4'), uv=uv.astype('f4'), triangles=t.astype('i4'), usual=here, part=part, names=names)
+    carried = owners(huntsman)
+    np.savez(f'{work}/hull.npz', places=v.astype('f4'), normals=n.astype('f4'), uv=uv.astype('f4'), triangles=t.astype('i4'), usual=here, part=part, names=names,
+             objects=list(carried), regions=list(carried.values()))
     print(here.sum(), 'triangles,', (~here).sum(), 'of another density')
     for o in huntsman.objects:
         if o.type.name == 'Texture2D' and o.read().m_Name in PICTURES:

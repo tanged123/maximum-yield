@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using GroundTraffic;
 using HarmonyLib;
+using RoadPathfinding;
 using UnityEngine;
 using Patches = GroundTraffic.Patches;
 using Plugin = GroundTraffic.Plugin;
@@ -41,7 +42,7 @@ internal static class Check
     {
         Plugin.Configure(true, true);
         Patches.Install(new Harmony("check"));
-        foreach (string type in new[] { "Tower", "TaxiRoute", "HangarExit", "TakeoffPitch", "TakeoffRecorder" })
+        foreach (string type in new[] { "Tower", "TaxiRoute", "HangarExit", "VehiclePass", "TakeoffPitch", "TakeoffRecorder" })
             RuntimeHelpers.RunClassConstructor(typeof(Plugin).Assembly.GetType("GroundTraffic." + type).TypeHandle);
         That(true, "every method and field of the game that the plugin uses is there");
 
@@ -61,8 +62,18 @@ internal static class Check
         pads.runways = null;
         That(!Plugin.HasRoom(pads, plane) && Plugin.HasRoom(pads, null), "a missing list of runways does no harm");
         That(Plugin.HasRoom(padDeck, plane), "ships are left to the game");
+        AircraftDefinition heavy = New<AircraftDefinition>();
+        heavy.jsonKey = "A10E_Thunderbolt";
+        Action<Airbase, float> Lengthen = (at, metres) => AccessTools.Property(typeof(Airbase.Runway), "Length").SetValue(at.runways[0], metres);
+        float before = airfield.runways[0].Length;
+        Lengthen(airfield, 1199f);
+        That(!Plugin.HasRoom(airfield, heavy) && Plugin.HasRoom(airfield, plane), "an A-10E isn't launched from a short runway, others are");
+        Lengthen(airfield, 2006f);
+        That(Plugin.HasRoom(airfield, heavy) && Plugin.HasRoom(deck, heavy), "it is from a long one, and ships are left to the game");
+        Lengthen(airfield, before);
         CheckLaunch(airfield, pads, plane);
         CheckBrakes(airfield, pads);
+        CheckNewTaxiways(airfield);
 
         for (int i = 0; i < 2; i++) deck.ControlledAircraft.Add(Leaving(deck));
         That(!Plugin.HasRoom(deck, null), "a deck with two aircraft on their way has no room");
@@ -165,6 +176,66 @@ internal static class Check
         That(!Stays(airfield, false) && !Stays(pads, true) && !Stays(null, false), "one with a runway, one that has landed and one still looking don't");
     }
 
+    /// <summary>A jet at zero on its way past the first junction of three taxiways in a row, while a hangar is joined to them.</summary>
+    private static void CheckNewTaxiways(Airbase airfield)
+    {
+        AccessTools.Field(typeof(SceneSingleton<CameraStateManager>), "i")?.SetValue(null, New<CameraStateManager>());
+        Func<float, float, float, float, Road> Taxiway = (x, z, toX, toZ) =>
+        {
+            Road road = new Road();
+            for (int i = 0; i <= 5; i++) road.AddPoint(new GlobalPosition(x + (toX - x) * i / 5f, 0f, z + (toZ - z) * i / 5f));
+            road.CalcLength();
+            return road;
+        };
+        RoadNetwork network = new RoadNetwork();
+        network.roads.Add(Taxiway(0f, -20f, 0f, 200f));
+        network.roads.Add(Taxiway(0f, 200f, 200f, 200f));
+        network.roads.Add(Taxiway(200f, 200f, 200f, 500f));
+        network.RegenerateNetwork();
+        Set(airfield, "taxiNetwork", network);
+        GlobalPosition goal = new GlobalPosition(60f, 0f, 205f);
+
+        // Follows the way to its end, as the game does when the aircraft gets to each point.
+        Func<PathfindingAgent, GlobalPosition?> Follow = way =>
+        {
+            var points = (List<GlobalPosition>)AccessTools.Field(typeof(PathfindingAgent), "waypoints").GetValue(way);
+            GlobalPosition? last = null;
+            try
+            {
+                for (int i = 0; i < 100 && way.GetSteerpoint(new GlobalPosition(0f, 0f, 0f), Vector3.forward, 5f, false).HasValue; i++)
+                {
+                    if (points.Count == 0) break;
+                    last = points[0];
+                    points.RemoveAt(0);
+                }
+            }
+            catch (ArgumentOutOfRangeException) { return null; }
+            return last;
+        };
+        Func<bool, PathfindingAgent> Start = rebuild =>
+        {
+            Aircraft jet = Leaving(airfield);
+            var way = new PathfindingAgent(jet);
+            Set(jet.pilots[0].currentState, "pathfinder", way);
+            way.Pathfind(network, goal, null);
+            if (rebuild)
+            {
+                network.roads.Add(Taxiway(200f, 200f, 300f, 200f));
+                network.RegenerateNetwork();
+            }
+            return way;
+        };
+        Func<GlobalPosition?, bool> Arrives = at => at.HasValue && FastMath.InRange(at.Value, goal, 1f);
+        That(Arrives(Follow(Start(false))), "a taxiing jet finds its way");
+        PathfindingAgent kept = Start(false);
+        That(!TaxiRoute.Renew(kept, network) && Arrives(Follow(kept)), "which stays as it is while the taxiways do");
+        That(Follow(Start(true)) == null, "in the game the pathfinder fails when the taxiways are rebuilt");
+        PathfindingAgent renewed = Start(true);
+        That(TaxiRoute.Renew(renewed, network) && !TaxiRoute.Renew(renewed, network) && Arrives(Follow(renewed)), "now it gets a new one, once");
+        That(!TaxiRoute.Renew(null, network) && !TaxiRoute.Renew(renewed, null) && !TaxiRoute.Renew(renewed, new RoadNetwork()), "without a way or taxiways nothing happens");
+        Set(airfield, "taxiNetwork", null);
+    }
+
     private static void CheckTakeoffPitch()
     {
         // A part 1 m above the runway and 4.5 m behind the wheels touches at 12.5 degrees.
@@ -182,6 +253,11 @@ internal static class Check
         That(TakeoffPitch.Pitch(0.5f, 0f, 0f, onRunway) == 0.5f, "a pilot who pushes is left alone");
         That(!TakeoffPitch.MayPull(53f, 75f, 0f) && !TakeoffPitch.MayPull(53f, 75f, 3f), "the pilot doesn't pull at 70% of the take-off speed, even in a hop");
         That(TakeoffPitch.MayPull(83f, 75f, 0f), "but does once the jet is fast enough");
+        That(TakeoffPitch.IsTailStrike(65f, 16.6f, 2f, "airbase_mountains"), "a tail on the runway makes a type careful");
+        That(!TakeoffPitch.IsTailStrike(71f, -1.4f, 0f, "terrain2"), "an A-10E that ran off the end doesn't");
+        That(!TakeoffPitch.IsTailStrike(100f, 2.4f, 24f, "airbase_city") && !TakeoffPitch.IsTailStrike(80f, 8f, 24f, "airbase_city"), "nor does a wingtip");
+        That(!TakeoffPitch.IsTailStrike(60f, 8f, 0f, "gear_R_sprung"), "nor its own broken leg");
+        That(VehiclePass.Gap(20f, 14f, 8f, 7f) < 10f && VehiclePass.Gap(45f, 14f, 8f, 7f) > 20f, "a vehicle beside the wing is passed, one far off is not");
         That(TakeoffPitch.MayPull(60f, 75f, 20f), "and always well above the runway");
     }
 

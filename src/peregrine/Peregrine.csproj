@@ -4,7 +4,7 @@
     <AssemblyName>Peregrine</AssemblyName>
     <RootNamespace>Peregrine</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.4.5</Version>
+    <Version>1.4.10</Version>
     <DebugType>none</DebugType>
     <!-- Override with -p:GameDir=... ; must end with a slash. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>
@@ -16,7 +16,7 @@
   <ItemGroup>
     <!-- check/ is a separate console program that runs parts of this plugin outside the game. -->
     <Compile Remove="check/**" />
-    <Compile Include="$(Shared)NativeBytes.cs;$(Shared)PackedFile.cs;$(Shared)WholePicture.cs" />
+    <Compile Include="$(Shared)NativeBytes.cs;$(Shared)PackedFile.cs;$(Shared)WholePicture.cs;$(Shared)Outlines.cs;$(Shared)Silhouette.cs" />
     <InternalsVisibleTo Include="check" />
     <Reference Include="$(GameDir)BepInEx/core/BepInEx.dll" Private="false" />
     <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />

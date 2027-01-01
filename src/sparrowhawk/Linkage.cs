@@ -38,9 +38,14 @@ public sealed class Linkage : MonoBehaviour
     [SerializeField] private Transform[] doors = Array.Empty<Transform>(), loads = Array.Empty<Transform>();
     [SerializeField] private Quaternion[] shut = Array.Empty<Quaternion>();
 
+    /// <summary>The main legs that pull in while they fold; see Undercarriage.</summary>
+    [SerializeField] private Transform[] legs = Array.Empty<Transform>(), struts = Array.Empty<Transform>(), feet = Array.Empty<Transform>();
+    [SerializeField] private Vector3[] feetOut = Array.Empty<Vector3>(), feetIn = Array.Empty<Vector3>();
+    [SerializeField] private float legFold, legPulled;
+
     [SerializeField] private Transform gunStation, yoke, cradle, barrels, muzzle, ball;
 
-    private bool[] hidden;
+    private bool[] hidden, pulled;
     private int[] hung;
     private Gun gun;
     private Transform spin;
@@ -64,6 +69,19 @@ public sealed class Linkage : MonoBehaviour
         loads = behind;
     }
 
+    /// <param name="degrees">How far the legs turn until they are folded.</param>
+    /// <param name="share">What is left of their length then.</param>
+    internal void SetLegs(Undercarriage.Leg[] main, float degrees, float share)
+    {
+        legs = main.Select(leg => leg.Hinge).ToArray();
+        struts = main.Select(leg => leg.Strut).ToArray();
+        feet = main.Select(leg => leg.Foot).ToArray();
+        feetOut = main.Select(leg => leg.Out).ToArray();
+        feetIn = main.Select(leg => leg.In).ToArray();
+        legFold = degrees;
+        legPulled = share;
+    }
+
     internal void SetGun(Transform station, Transform yaw, Transform pitch, Transform turning, Transform tip, Transform camera)
     {
         gunStation = station;
@@ -77,11 +95,13 @@ public sealed class Linkage : MonoBehaviour
     private void Awake()
     {
         hidden = new bool[doors.Length];
+        pulled = new bool[legs.Length];
         hung = Enumerable.Repeat(-1, doors.Length).ToArray();
     }
 
     private void LateUpdate()
     {
+        for (int i = 0; i < legs.Length; i++) Pull(i);
         if (detail != null && detail.Far) return;
         for (int i = 0; i < doors.Length; i++) Hide(i);
         // Parts can be shot off. What hangs on them then stays as it is.
@@ -99,6 +119,18 @@ public sealed class Linkage : MonoBehaviour
         }
         Aim();
         Look();
+    }
+
+    /// <summary>Pulls a leg in as far as it is folded. While it stands, its foot is the spring's.</summary>
+    private void Pull(int i)
+    {
+        if (legs[i] == null || struts[i] == null || feet[i] == null) return;
+        float folded = Mathf.Clamp01(Quaternion.Angle(Quaternion.identity, legs[i].localRotation) / legFold);
+        bool now = folded > .001f;
+        if (!now && !pulled[i]) return;
+        pulled[i] = now;
+        struts[i].localScale = new Vector3(1f, 1f, 1f - (1f - legPulled) * folded);
+        feet[i].localPosition = Vector3.Lerp(feetOut[i], feetIn[i], folded);
     }
 
     private void Hide(int i)

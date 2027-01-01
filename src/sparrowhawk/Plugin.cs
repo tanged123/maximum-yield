@@ -17,7 +17,7 @@ namespace Sparrowhawk;
 /// If a game update changes the VT-7, or a file of the model is missing, building fails with a line in the log and only this
 /// aircraft is missing.
 /// </summary>
-[BepInPlugin(Guid, "RH-68 Sparrowhawk", "1.1.0")]
+[BepInPlugin(Guid, "RH-68 Sparrowhawk", "1.1.1")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -60,6 +60,7 @@ public sealed class Plugin : BaseUnityPlugin
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), postfix: new HarmonyMethod(typeof(Plugin), nameof(ListLoaded)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Airbase), nameof(Airbase.AddHangar)), prefix: new HarmonyMethod(typeof(Hangars), nameof(Hangars.BeforeAddHangar)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Aircraft), nameof(Aircraft.SetLiveryKey)), prefix: new HarmonyMethod(typeof(Paint), nameof(Paint.BeforeSetLivery)));
+        NozzleGaugeSource.Apply(harmony, Tiltrotor.Key);
     }
 
     private static void ListLoaded(Encyclopedia __instance)

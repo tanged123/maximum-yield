@@ -217,8 +217,10 @@ class Tables(unittest.TestCase):
         self.assertNotIn('"Jet"', code)
 
     def test_units_that_share_a_symbol(self):
-        code = build.vanilla_markers({"vehicles": {"A": {"symbol": "tank"}, "B": {"symbol": "tank"}}, "ships": {}})
+        code = build.vanilla_markers({"vehicles": {"A": {"symbol": "tank"}, "B": {"symbol": "tank"}}, "ships": {}, "aircraft": {"P": {"map_from_model": True}, "Q": {}}})
         self.assertIn('["tank"] = "A B",', code)
+        self.assertIn('"P",', code)
+        self.assertNotIn('"Q"', code)
 
     def test_what_the_computer_uses(self):
         code = build.equalizer({

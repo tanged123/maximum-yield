@@ -541,7 +541,7 @@ namespace ModpackBalance
             ["Multirole1"] = "Fighters",
             ["BS_KR37Rosomakha"] = "Fighters",
             ["JP_KR67_B"] = "Fighters",
-            ["JP_KRB67_A"] = "Fighters",
+            ["JP_KRB67_A"] = "Bombers",
             ["JP_KR67_X2"] = "Fighters",
             ["Aryx_F22E_StrikeRaptor"] = "Fighters",
             ["AC7_YF23_BlackWidowII"] = "Fighters",
@@ -573,8 +573,8 @@ namespace ModpackBalance
             ["JP_AC75"] = "Support",
             ["C31F_Transport"] = "Superheavies",
             ["HeavyLiftTandem1"] = "Helicopters",
-            ["JP_B75"] = "Superheavies",
-            ["jp_bg280_bomber"] = "Superheavies",
+            ["JP_B75"] = "Bombers",
+            ["jp_bg280_bomber"] = "Bombers",
             ["jp_superheavy_ground_test"] = "Superheavies",
             ["UFO"] = "Superplanes",
             ["CFA44_Nosferatu"] = "Superplanes",
@@ -595,7 +595,7 @@ namespace ModpackBalance
         {
             ["ka50_blackshark"] = "S-8KOM, S-8OFP2, S-8OM, S-8TsM, S-13B, S-13T, S-13DF, Vikhr, Kh-25ML, 9M39, FAB-250 M62, FAB-250 N1, FAB-500 N3, PTAB, AO",
             ["Su25_Frogfoot"] = "R-60M, R-73, Kh-25ML, Kh-29T, Kh-58UShK, KAB-500L, KAB-500Kr",
-            ["JF17_Thunder"] = "PL-5EII, PL-10, PL-12A, LS-6 250, LS-6 500, GB250, GB500, LD-10, CM-102",
+            ["JF17_Thunder"] = "PL-5EII, PL-10, PL-12A, PL-15E, LS-6 250, LS-6 500, GB250, GB500, LD-10, CM-102",
             ["MiG21K"] = "R-60M, R-73, PL-2, Kh-25ML, KAB-500Kr",
             ["F4E_Phantom"] = "AIM-7M, AIM-9B, AIM-9M, AGM-12C Bullpup, AGM-62A Walleye II, AGM-88C HARM, GBU-12 Paveway II, BLU-27/B Napalm, AN/ASQ-153 Pave Spike",
             ["mig29_Fulcrum"] = "R-27R, R-27T, R-60M, R-73, Kh-25ML, Kh-29T, KAB-500Kr",
@@ -603,7 +603,7 @@ namespace ModpackBalance
             ["F15C_Eagle"] = "AIM-9X, AIM-120C-5, AIM-120D, AIM-160X SACM, GBU-12 Paveway II",
             ["F15E_StrikeEagle"] = "AIM-9X, AIM-120C-5, AIM-120D, AIM-160X SACM, GBU-12 Paveway II, GBU-24 Paveway III, GBU-31V2/B, GBU-38/B, GBU-39 SDB, GBU-53/B SDB II, GBU-54B LJDAM, GBU-64 JDAM-ER, AGM-84H SLAM-ER, AGM-88G AARGM-ER, AGM-130A-12, AGM-154 JSOW, AGM-158 JASSM",
             ["F15EX_MTD"] = "AIM-9X, AIM-120C-5, AIM-120D, AIM-174B, GBU-12 Paveway II, GBU-24 Paveway III, GBU-39 SDB, GBU-53/B SDB II, GBU-54B LJDAM, GBU-64 JDAM-ER, AGM-84H SLAM-ER, AGM-88G AARGM-ER, AGM-130A-12, AGM-154 JSOW, AGM-158 JASSM",
-            ["RafaleM_AC8"] = "MICA-EM, AASM 250 HAMMER, AS-30L, GBU-12 Paveway II, GBU-24 Paveway III, Stratus RS",
+            ["RafaleM_AC8"] = "MICA-EM, IRIS-T, AASM 250 HAMMER, AS-30L, GBU-12 Paveway II, GBU-24 Paveway III, Stratus RS",
             ["Su33_FlankerD"] = "R-27R, R-27ER, R-27ET, R-60M, R-73, R-77-1, Kh-25ML, Kh-29T, Kh-31P, KAB-500Kr, P-270 Moskit",
             ["Su35S"] = "R-74M2, R-77-1, R-27ER, R-27ET, Kh-31PD, Kh-31AD, Kh-38MT, Kh-58UShK, Kh-59M, Kh-59MK, Kh-59MK2, Kh-69, Kh-69 Cluster, Grom-1, Grom-2, KAB-250LG, KAB-500Kr-M, KAB-500LG, UPAB-1500B",
             ["MiG31B"] = "R-60M, R-73, R-77-1, Kh-29T, Kh-31P, Kh-58UShK, KAB-500L, KAB-500Kr, KAB-1500L",
@@ -777,8 +777,8 @@ namespace ModpackBalance
             ["ADF11F_Raven"] = "Long range; Air to air; Strike; Anti-ship",
             ["XFA33B_Fenrir"] = "Long range; Air to air; Strike; Anti-ship",
             ["MY_FR88_Peregrine"] = "Air to air; Strike; Long range; Anti-ship",
-            ["BS_Nightjar"] = "Long range; Air to air; Strike",
-            ["PWMK1"] = "Multirole: Cordium Railgun | BML-U Burst Missile Launcher | RAM-45D",
+            ["BS_Nightjar"] = "Long range; Strike: PAB-250LR; Bombing: PAB-3000LR/PGM-400LR; Anti-satellite; Air to air",
+            ["PWMK1"] = "Multirole: Cordium Railgun | BML-U Burst Missile Launcher | AAM-45 Sabre",
         };
 
         /// <summary>Aircraft that carry as much as fits. A fighter carries what it can still turn with.</summary>
@@ -826,6 +826,7 @@ namespace ModpackBalance
             "Su25_Frogfoot",
             "MiG21K",
             "F16XL",
+            "AC7_YF23_BlackWidowII",
             "ASFX_ShindenII",
         };
 
@@ -850,6 +851,8 @@ namespace ModpackBalance
             ["ADF11F_Raven"] = "Long: Weapon UAV (PLSL)",
             ["XFA33B_Fenrir"] = "Long: Darkfire; Antiship: Starfire; Glide: LSWM",
             ["MY_FR88_Peregrine"] = "Short: AIM-Y Archangel/Micromissile; Medium: AIM-X Stratos/AIM-Y Archangel/Micromissile; Long: AIM-X Stratos; Glide: AGM-X Maul/AGM-X Maul-250; Guided: AGM-X Maul-250/AGM-X Maul; Antiship: AShM-X Sea Wraith",
+            ["BS_Nightjar"] = "Long: AAM-45 Sabre",
+            ["PWMK1"] = "Long: AAM-45 Sabre",
         };
 
         /// <summary>The names of units whose mod calls them something else.</summary>
@@ -961,7 +964,7 @@ namespace ModpackBalance
         /// <summary>The speed in km/h that an aircraft reaches, if that is more than the top speed its mod lists.</summary>
         internal static readonly Dictionary<string, float> Fastest = new Dictionary<string, float>
         {
-            ["MY_FR88_Peregrine"] = 3600f,
+            ["MY_FR88_Peregrine"] = 3000f,
             ["PWMK1"] = 2900f,
         };
 

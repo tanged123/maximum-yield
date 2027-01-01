@@ -25,7 +25,6 @@
 3582858441  PALA Arid Waves (Phoenix1509)
 
 # SFB-81 Darkreach
-3388938600  Avro Vulcan (Hellcat92)
 3264537064  PALA Digital Winter (jonitro)
 3740682880  BDF Two-Tone Navy (p51guy16)
 
@@ -55,7 +54,6 @@
 3849873572  BDF Northern Camo (Shumatsu)
 
 # AB-4 Alkyon
-3706981890  F-117 (Serpent64)
 3706620927  Fullback 58 (Zalyarowsky)
 3706525505  BDF Strategic Euro One (Tactical Baguette)
 
@@ -119,7 +117,6 @@
 3819360908  Red 18 - 62nd ASuSQ "Sharpshooters" (LordOfTheGoats)
 
 # FQ-106 Kestrel
-3691021551  PALA Navy Test (Shumatsu)
 3807527183  BDF Peacekeeper Squadron Emerald (Faith)
 
 # PB-22 Trident

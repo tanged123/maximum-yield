@@ -13,6 +13,11 @@ ROOT = Path.cwd()  # the folder of the pack, which holds pack.json
 TOOLS = Path(__file__).resolve().parent
 PUBLIC_MISSIONS = TOOLS.parent / "missions"
 LARGEST_PICTURE = 200_000
+# Test and personal switches that must be off for everyone who installs the pack
+SWITCHES_OFF = {
+    "tanged123.smoothframes.cfg": ["Measure Next Flight"],
+    "tanged123.liverypack.cfg": ["Subscribe to the picked liveries", "Check every livery"],
+}
 FIELDS = {"id", "name", "version", "source", "license", "sharing", "why", "paths"}
 
 
@@ -39,8 +44,19 @@ def check_missions():
     return errors
 
 
+def check_switches():
+    """A switch that isn't in the file has its default, which is off."""
+    errors = []
+    for name, switches in SWITCHES_OFF.items():
+        path = ROOT / "overlay" / "BepInEx" / "config" / name
+        lines = path.read_text("utf-8-sig").splitlines() if path.is_file() else []
+        settings = dict(map(str.strip, line.split("=", 1)) for line in lines if "=" in line and not line.lstrip().startswith("#"))
+        errors += [f"{name}: {switch} must be false" for switch in switches if settings.get(switch, "false").lower() != "false"]
+    return errors
+
+
 def main():
-    errors = check_missions()
+    errors = check_missions() + check_switches()
     pack = json.loads((ROOT / "pack.json").read_text("utf-8"))
     manifest = json.loads((ROOT / "manifest.json").read_text("utf-8"))
     ids = [component["id"] for component in pack["components"]]

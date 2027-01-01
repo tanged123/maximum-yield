@@ -9,7 +9,7 @@ using HarmonyLib;
 namespace GroundTraffic;
 
 /// <summary>Ground control for computer-flown aircraft at airfields: they queue, give way and share the runways.</summary>
-[BepInPlugin("tanged123.groundtraffic", "Ground Traffic", "1.3.1")]
+[BepInPlugin("tanged123.groundtraffic", "Ground Traffic", "1.3.4")]
 public sealed class Plugin : BaseUnityPlugin
 {
     /// <summary>On a ship there is less room to wait than on an airfield.</summary>
@@ -17,6 +17,13 @@ public sealed class Plugin : BaseUnityPlugin
 
     internal static ManualLogSource Log = new ManualLogSource("Ground Traffic");
     private static readonly ConditionalWeakTable<AircraftDefinition, object> taxiing = new ConditionalWeakTable<AircraftDefinition, object>();
+
+    /// <summary>
+    /// Runway, in metres, that a loaded aircraft needs with the game's pilot, by its key in the game, where its mod promises
+    /// far less. The A-10E says 450 m. With full tanks and weapons it weighs 23.7 t and lifts off after about 1,450 m by
+    /// calculation. In matches it ran off the ends of runways of 889 and 1,199 m, still on its wheels.
+    /// </summary>
+    private static readonly Dictionary<string, float> longRuns = new Dictionary<string, float> { ["A10E_Thunderbolt"] = 1450f };
 
     internal static bool IsOn { get; private set; }
     internal static bool HoldsLaunches { get; private set; }
@@ -34,7 +41,11 @@ public sealed class Plugin : BaseUnityPlugin
         Logger.LogInfo("Ready");
     }
 
-    private void FixedUpdate() => HangarExit.Update();
+    private void FixedUpdate()
+    {
+        HangarExit.Update();
+        VehiclePass.Update();
+    }
 
     internal static void Configure(bool on, bool holdLaunches)
     {
@@ -45,7 +56,8 @@ public sealed class Plugin : BaseUnityPlugin
     /// <summary>
     /// Whether an airbase, on land or on a ship, has room for one more computer-flown aircraft on its way to the runway.
     /// Cheap, so mods that launch aircraft can ask as often as they like. Always true for aircraft that don't taxi, and
-    /// never for one that does where there is no runway to taxi to.
+    /// never for one that does where there is no runway to taxi to. Without an aircraft (null) it only tells whether the
+    /// line has room, whatever the type.
     /// </summary>
     public static bool HasRoom(Airbase airbase, AircraftDefinition aircraft)
     {
@@ -59,10 +71,14 @@ public sealed class Plugin : BaseUnityPlugin
     /// Whether the game's pilots can leave from here. Those of planes only know how to take off from a runway, jump jets
     /// included, so a place on land with nothing but pads is for helicopters and tiltrotors. Ships are left to the game.
     /// </summary>
-    internal static bool CanTakeOff(Airbase airbase, AircraftDefinition aircraft) => HasWayOut(airbase) || !Taxis(aircraft);
+    internal static bool CanTakeOff(Airbase airbase, AircraftDefinition aircraft)
+    {
+        longRuns.TryGetValue(aircraft.jsonKey ?? "", out float needed);
+        return HasWayOut(airbase, needed) || !Taxis(aircraft);
+    }
 
-    internal static bool HasWayOut(Airbase airbase) =>
-        airbase.AttachedAirbase || airbase.runways != null && Array.Exists(airbase.runways, runway => runway.Takeoff);
+    internal static bool HasWayOut(Airbase airbase, float length = 0f) =>
+        airbase.AttachedAirbase || airbase.runways != null && Array.Exists(airbase.runways, runway => runway.Takeoff && runway.Length >= length);
 
     /// <summary>Whether this plugin directs the traffic of an airbase. Mods with their own ground control should leave it alone then.</summary>
     public static bool Directs(Airbase airbase) => IsOn && Tower.For(airbase) != null;

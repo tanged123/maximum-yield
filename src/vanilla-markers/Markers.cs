@@ -20,6 +20,15 @@ internal static class Markers
     /// <summary>What the map shows for a unit whose list picture is ours: the picture that it had, or the game's.</summary>
     private static readonly Dictionary<UnitDefinition, Sprite> onMap = new Dictionary<UnitDefinition, Sprite>();
 
+    /// <summary>The picture that the first unit with one of our pictures had before.</summary>
+    private static readonly Dictionary<Sprite, Sprite> before = new Dictionary<Sprite, Sprite>();
+
+    /// <summary>Units whose map picture has been drawn from their model, or couldn't be.</summary>
+    private static readonly HashSet<UnitDefinition> modelled = new HashSet<UnitDefinition>();
+
+    /// <summary>Takes a line for the log when a picture can't be drawn.</summary>
+    internal static Action<string> Warn = _ => { };
+
     internal static bool Ready => known.Count > 0;
 
     /// <summary>Call before mods add their units. What is known stays, so a mod's copy never takes the place of the original.</summary>
@@ -43,10 +52,13 @@ internal static class Markers
     /// <summary>Returns the names of the units that were changed.</summary>
     internal static List<string> ApplyAll(Encyclopedia book) => Units(book).Where(Apply).Select(unit => unit.unitName).ToList();
 
-    /// <summary>Returns whether anything was changed. Units without a picture stay without one, except those that have a map symbol.</summary>
+    /// <summary>Returns whether anything was changed. Units without a picture stay without one, except missiles and those that have a map symbol.</summary>
     internal static bool Apply(UnitDefinition unit)
     {
         if (unit == null || !Ready) return false;
+        if (unit is MissileDefinition) return ApplyMissile(unit);
+        // Many mods copy one of the game's units after it got our picture, so the copy never had another one.
+        if (MapPictures.IsOurs(unit.mapIcon) && !onMap.ContainsKey(unit) && before.TryGetValue(unit.mapIcon, out Sprite original)) unit.mapIcon = original;
         bool friendly = IsForeign(unit.friendlyIcon), hostile = IsForeign(unit.hostileIcon);
         // The game has emplaced guns without a map picture. With the symbols they get one.
         bool map = !MapPictures.IsOurs(unit.mapIcon) && (MapPictures.Ready || IsForeign(unit.mapIcon));
@@ -64,6 +76,29 @@ internal static class Markers
             changed |= swapped;
         }
         if (map && IsForeign(unit.mapIcon)) changed |= ReplaceMap(unit, kind);
+        return changed;
+    }
+
+    /// <summary>
+    /// All of the game's missiles have both pictures. A mod's missile without one is a plain square on the map, such as a copy that was
+    /// made before the original got its pictures.
+    /// </summary>
+    private static bool ApplyMissile(UnitDefinition unit)
+    {
+        bool changed = false;
+        if (known.TryGetValue(MarkerRules.ForSide("missile", hostile: false), out Sprite marker) && (unit.friendlyIcon != marker || unit.hostileIcon != marker))
+        {
+            unit.friendlyIcon = unit.hostileIcon = marker;
+            unit.iconSize = MarkerRules.Size(UnitKind.Missile);
+            changed = true;
+        }
+        if (known.TryGetValue(MarkerRules.MissileMap, out Sprite picture) && unit.mapIcon != picture)
+        {
+            unit.mapIcon = picture;
+            unit.mapIconSize = MarkerRules.Size(UnitKind.Missile);
+            unit.mapOrient = true;
+            changed = true;
+        }
         return changed;
     }
 
@@ -90,12 +125,14 @@ internal static class Markers
     private static bool Draw(UnitDefinition unit, UnitKind kind)
     {
         if (!MapPictures.Ready) return false;
+        bool redrawn = UnitTables.MapFromModel.Contains(unit.jsonKey ?? "") && modelled.Add(unit) && DrawModel(unit);
         if (kind == UnitKind.Aircraft)
         {
+            if (redrawn) return true; // drawn in the lists' form already
             if (unit.mapIcon == null) return false;
             Sprite outline = MapPictures.OutlineOf(unit.mapIcon);
             if (outline == unit.mapIcon) return false;
-            onMap[unit] = unit.mapIcon;
+            Remember(unit, outline);
             unit.mapIcon = outline;
             return true;
         }
@@ -103,9 +140,50 @@ internal static class Markers
         Sprite symbol = name == null ? null : MapPictures.Symbol(name);
         if (symbol == null) return false;
         if (IsForeign(unit.mapIcon)) ReplaceMap(unit, kind);
-        onMap[unit] = unit.mapIcon;
+        Remember(unit, symbol);
+        if (unit.mapIcon != null && (kind is UnitKind.Ship or UnitKind.Carrier or UnitKind.Submarine)) Shrink(unit);
         unit.mapIcon = symbol;
         return true;
+    }
+
+    /// <summary>Gives a unit that carries another one's map picture its own, drawn as long as the old one was.</summary>
+    private static bool DrawModel(UnitDefinition unit)
+    {
+        try
+        {
+            Sprite drawn = MapPictures.Model(unit);
+            if (drawn != null)
+            {
+                if (unit.mapIcon != null) unit.mapIconSize *= MapPictures.LengthOf(unit.mapIcon) / MapPictures.LengthOf(drawn);
+                unit.mapIcon = drawn;
+                return true;
+            }
+            Warn($"{unit.unitName} keeps another unit's map picture: its model has nothing to draw.");
+        }
+        catch (Exception e) { Warn($"{unit.unitName} keeps another unit's map picture: {e}"); }
+        return false;
+    }
+
+    /// <summary>
+    /// The aircraft and ships that show the same map picture, for the log. Variants of one airframe belong there; a new
+    /// mod that isn't one needs map_from_model in its record.
+    /// </summary>
+    internal static List<string> Alike(Encyclopedia book) =>
+        Units(book).Where(unit => unit is AircraftDefinition || unit is ShipDefinition)
+            .GroupBy(unit => TryMap(unit, out Sprite picture) ? picture : unit.mapIcon)
+            .Where(group => group.Key is not null && group.Count() > 1)
+            .Select(group => string.Join(" = ", group.Select(unit => unit.unitName))).ToList();
+
+    private static void Remember(UnitDefinition unit, Sprite ours)
+    {
+        onMap[unit] = unit.mapIcon;
+        if (!before.ContainsKey(ours)) before[ours] = unit.mapIcon;
+    }
+
+    private static void Shrink(UnitDefinition unit)
+    {
+        try { unit.mapIconSize = MarkerRules.ShipSize(unit.mapIconSize, MapPictures.LengthOf(unit.mapIcon)); }
+        catch (Exception) { } // a picture that can't be read keeps its size
     }
 
     private static bool IsForeign(Sprite sprite) =>

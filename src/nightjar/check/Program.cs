@@ -68,11 +68,40 @@ Check(made.Solids.Single().Points.Length == 12 && made.Solids.Single().Triangles
 Check(Refuses(() => Model.Read(ModelFile(spare: 4))), "model: a file that is too long is refused");
 Check(Refuses(() => Model.Read(ModelFile("BW23"))), "model: another plugin's file is refused");
 
-Check(Near(SpeedRules.At(SpeedRules.EngineSpeed, -50f), 430f) && Near(SpeedRules.At(SpeedRules.EngineSpeed, 4500f), 465f) && Near(SpeedRules.At(SpeedRules.EngineSpeed, 40000f), 1230f), "speed: between the given heights in a straight line, level beyond them");
-Check(Enumerable.Range(0, 30).All(km => SpeedRules.At(SpeedRules.EngineSpeed, km * 1000f) <= SpeedRules.At(SpeedRules.EngineSpeed, (km + 1) * 1000f)), "speed: higher is never slower");
-Check(!SpeedRules.WeaponsLocked(2850f / 3.6f) && SpeedRules.WeaponsLocked(2950f / 3.6f), "speed: weapons lock above 2,900 km/h");
-Check(!SpeedRules.WeaponsLocked(1.2f * SpeedRules.At(SpeedRules.EngineSpeed, 9000f)), "speed: below 9 km it can always shoot");
+var push = new (float, float)[] { (0f, 1f), (100f, 3f) };
+Check(Near(SpeedRules.At(push, -50f), 1f) && Near(SpeedRules.At(push, 50f), 2f) && Near(SpeedRules.At(push, 400f), 3f), "speed: between the given heights in a straight line, level beyond them");
+SpeedRules Flown(float throttle, float speed, float height, float seconds, SpeedRules before = null, bool able = true)
+{
+    before ??= new SpeedRules();
+    for (float time = 0f; time < seconds; time += .02f) before.Step(.02f, throttle, speed / 3.6f, height, able);
+    return before;
+}
+
+Check(Flown(1f, 1900f, 12000f, 3f).Flame > .99f && Flown(1f, 1900f, 12000f, 3f).Thrust(12000f) > Flown(1f, 1500f, 12000f, 3f).Thrust(12000f), "scramjets: full throttle above 11 km and 1,800 km/h lights them, and they push harder");
+Check(Flown(1f, 1900f, 9000f, 3f).Flame == 0f && Flown(1f, 1700f, 12000f, 3f).Flame == 0f && Flown(.9f, 1900f, 12000f, 3f).Flame == 0f, "scramjets: not lower, slower or with less throttle");
+Check(Flown(.6f, 5000f, 25000f, 1200f, Flown(1f, 1900f, 12000f, 3f)).Flame > .99f, "scramjets: once lit they burn on, also with less throttle and for as long as there is fuel");
+Check(Flown(.2f, 5000f, 25000f, 3f, Flown(1f, 1900f, 12000f, 3f)).Flame == 0f && Flown(1f, 5000f, 25000f, 3f, Flown(1f, 1900f, 12000f, 3f), false).Flame == 0f, "scramjets: closing the throttle, or a dead engine or empty tank, puts them out");
+Check(Near(new SpeedRules().EngineSpeed, SpeedRules.TurbineSpeed) && Near(Flown(1f, 1900f, 12000f, 3f).EngineSpeed, SpeedRules.ScramSpeed), "speed: the engines work up to a higher speed with the scramjets lit");
+Check(Near(Flown(1f, 1900f, 12000f, 3f).Show(SpeedRules.LightSpeed), .7f) && Near(Flown(1f, 1900f, 12000f, 3f).Show(2000f), 1f) && new SpeedRules().Show(2000f) == 0f, "scramjets: the flame grows with speed, and there is none unlit");
 Check(Near(SpeedRules.Heat(0f), 1f) && Near(SpeedRules.Heat(SpeedRules.WarmSpeed), 1f) && Near(SpeedRules.Heat(SpeedRules.HotSpeed), 4f) && Near(SpeedRules.Heat(3000f), 4f), "heat: none when slow, four times as bright at most");
+
+Check(SpeedRules.Wings(400f, 30000f) == 1f && SpeedRules.Wings(1200f, 12000f) == 1f && Near(SpeedRules.Wings(1200f, 30000f), 3.5f), "lift: the shock wave carries it only high up and fast");
+
+Model.Shape fire = FireShape.Make();
+bool inside = true, backwards = true;
+for (int i = 0; i < fire.Count; i++)
+{
+    float x = fire.Corners[i * 12], y = fire.Corners[i * 12 + 1];
+    (float roof, float floor) = FireShape.At(fire.Corners[i * 12 + 2]);
+    inside &= Math.Abs(x) < FireShape.HalfWidth && y < roof && y > floor;
+}
+for (int i = 0; i < fire.Triangles.Length; i += 3)
+{
+    int a = fire.Triangles[i] * 12, b = fire.Triangles[i + 1] * 12, c = fire.Triangles[i + 2] * 12;
+    float[] f = fire.Corners;
+    backwards &= (f[b] - f[a]) * (f[c + 1] - f[a + 1]) - (f[b + 1] - f[a + 1]) * (f[c] - f[a]) < 0f;
+}
+Check(inside && backwards, "fire: every layer stays inside the exhaust and is seen from behind");
 
 Check(SurfaceRules.Flaps(0f, 0f, 0f, 0f, 0f) == (0f, 0f) && SurfaceRules.Fins(0f, 0f) == 0f, "surfaces: at rest when the KR-67's are");
 (float inner, float outer) = SurfaceRules.Flaps(0f, 0f, 0f, 10f, 10f);
@@ -147,7 +176,7 @@ int level = Inked(Screens.Flight(usual, new float[] { 1f }, 1)), graph = Inked(S
 Check(level > 0 && graph > level, "screens: the flight page has its values and the graph");
 int calm = Inked(Screens.Engines(usual));
 Check(calm > 0 && Inked(Screens.Engines(new Reading())) < calm, "screens: the engine page's bars grow");
-var wild = new Reading { Mach = 99f, Height = -1e7f, Climb = 1e6f, Ground = -5f, LeftEngine = 50f, RightEngine = -3f, Fuel = 9f, Heat = -9f, Locked = true, Feet = true };
+var wild = new Reading { Mach = 99f, Height = -1e7f, Climb = 1e6f, Ground = -5f, LeftEngine = 50f, RightEngine = -3f, Fuel = 9f, Heat = -9f, Lit = true, Feet = true };
 Screens.Flight(wild, new[] { -1e6f, 1e6f, 0f }, 3);
 Screens.Engines(wild);
 Check(true, "screens: wild numbers draw without an error");
@@ -177,7 +206,7 @@ if (args.Length > 1)
     {
         Save("flight", Screens.Flight(usual, climbing, climbing.Length));
         Save("engines", Screens.Engines(usual));
-        var fast = new Reading { Mach = 4.71f, Height = 20100f, Climb = -127f, Ground = 19800f, LeftEngine = 1f, RightEngine = 1f, Fuel = .11f, Heat = .95f, Locked = true, Feet = true };
+        var fast = new Reading { Mach = 4.71f, Height = 20100f, Climb = -127f, Ground = 19800f, LeftEngine = 1f, RightEngine = 1f, Fuel = .11f, Heat = .95f, Lit = true, Feet = true };
         Save("flight-feet", Screens.Flight(fast, climbing, climbing.Length));
         Save("engines-fast", Screens.Engines(fast));
     }

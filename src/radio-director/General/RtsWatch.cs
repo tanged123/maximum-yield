@@ -49,7 +49,7 @@ namespace RadioDirector.Battlefield
             }
             string name = subject?.Invoke();
             string answer = RtsWords.Answer(what), report = RtsWords.Report(what, side == null || side == ours, name);
-            bool speaks = unit != null && !unit.disabled && Speakers.PoolOf(unit) != null && !AceWatch.IsAce(unit);
+            bool speaks = unit != null && !unit.disabled && Speakers.PoolOf(unit) != null && !Uncrewed.Is(unit.definition) && !AceWatch.IsAce(unit);
             if (answer != null && speaks) Tell.From(answer, unit, Called(unit));
             else if (report == null) return;
             else if (what == "unit.ready" && speaks && UnityEngine.Random.Range(0, 3) > 0) Tell.From(report, unit, Called(unit));

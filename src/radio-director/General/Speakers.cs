@@ -24,7 +24,7 @@ namespace RadioDirector.Battlefield
 
         /// <summary>
         /// One of the four nearest living units that fit, at random, so that it isn't always the same one who
-        /// speaks. Players are left out: nobody puts words in their mouths. So are aces, who have their own voices.
+        /// speaks. Players are left out: nobody puts words in their mouths. So are aces, who have their own voices, and drones.
         /// </summary>
         public static Unit Near(Vector3 point, Pool pool, FactionHQ listener, bool enemy, Unit not = null)
         {
@@ -44,16 +44,13 @@ namespace RadioDirector.Battlefield
             if (side == null || side == listener == enemy) return;
             float distance = (unit.transform.position - point).sqrMagnitude;
             if (distance >= worst) return;
-            if (unit is Aircraft aircraft && (aircraft.Player != null || aircraft.radarAlt < 15f || Uncrewed(aircraft))) return;
-            if (AceWatch.IsAce(unit)) return;
+            if (unit is Aircraft aircraft && (aircraft.Player != null || aircraft.radarAlt < 15f )) return;
+            if (Uncrewed.Is(unit.definition) || AceWatch.IsAce(unit)) return;
             if (found.Count == 4) found.RemoveAt(3);
             int at = found.Count;
             while (at > 0 && (found[at - 1].transform.position - point).sqrMagnitude > distance) at--;
             found.Insert(at, unit);
             if (found.Count == 4) worst = (found[3].transform.position - point).sqrMagnitude;
         }
-
-        /// <summary>Drones have nobody on board to speak.</summary>
-        private static bool Uncrewed(Aircraft aircraft) => aircraft.pilots == null || aircraft.pilots.Length == 0;
     }
 }

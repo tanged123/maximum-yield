@@ -25,8 +25,18 @@ internal static class Messages
     /// <summary>Without a list on the screen the messages are the only news, so all of them stay.</summary>
     private static void BeforeReport(Component __instance, ref string text)
     {
-        if (Calls.OfPlayer(__instance.GetComponent<Aircraft>(), text)) text = For(text);
+        var carrier = __instance.GetComponent<Aircraft>();
+        Note(carrier, text);
+        if (Calls.OfPlayer(carrier, text)) text = For(text);
     }
+
+    /// <summary>Every report goes into the log, also those of the computer's carriers: launches, orders, returns and losses.</summary>
+    internal static void Note(Aircraft carrier, string text)
+    {
+        if (carrier != null) Plugin.Log.LogInfo(Noted(carrier.definition.unitName, carrier.Player != null, text));
+    }
+
+    internal static string Noted(string carrier, bool player, string text) => $"{carrier} ({(player ? "player" : "computer")}): {Named(text).Replace("\n", "; ")}";
 
     /// <summary>What the pilot reads of a report, after the radio has had it.</summary>
     internal static string For(string text)

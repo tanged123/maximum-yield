@@ -13,6 +13,8 @@ namespace RadioDirector.Battlefield
         /// <summary>The unit that was lost belonged to the listener's side.</summary>
         public bool Ours;
         public bool ByPlayer, WasPlayer, WasAce;
+        /// <summary>Nobody was aboard, so nobody mourns or looks for a parachute. It counts as a loss all the same.</summary>
+        public bool WasDrone;
     }
 
     /// <summary>
@@ -74,7 +76,7 @@ namespace RadioDirector.Battlefield
             var events = new List<string>();
             if (loss.WasPlayer)
             {
-                events.Add("player.down");
+                if (!loss.WasDrone) events.Add("player.down");
                 if (step > 0) events.Add("enemy.playerdown"); // they only cheer over somebody they had noticed
                 points = 0f;
                 step = 0;
@@ -83,7 +85,7 @@ namespace RadioDirector.Battlefield
             if (!loss.WasPlayer)
             {
                 if (loss.Kind == Kind.Ship) events.Add(loss.Ours ? "ship.lost" : loss.ByPlayer ? "enemy.ship" : "ship.sunk");
-                if (loss.Kind == Kind.Aircraft && !loss.WasAce) events.Add(loss.Ours ? "ally.down" : "enemy.down");
+                if (loss.Kind == Kind.Aircraft && !loss.WasAce && !loss.WasDrone) events.Add(loss.Ours ? "ally.down" : "enemy.down");
             }
             if (!begun && loss.Kind != Kind.Building && !loss.Ours)
             {

@@ -183,6 +183,7 @@ namespace ModpackBalance
 
         private static readonly string[] RussianJets = { "PALA_KR44_Revenant", "JP_KR67_B", "JP_KR67_X2", "1509_palafighter1", "BS_KR37Rosomakha" };
         private static readonly string[] WesternRails = { "A10E_Thunderbolt", "BS_UC48Bustard", "ms17poacher", "Aryx_LightHelicopter1", "HeavyLiftTandem1" };
+        private static readonly string[] Intruders = { "KY_A-6", "KY_EA-6B" };
 
         /// <summary>
         /// The same for pylons: each of these jets is offered the real rack wherever it is offered the game's rack that the
@@ -195,7 +196,11 @@ namespace ModpackBalance
             ("ARM1_single", "EWP_KH31P", RussianJets),
             ("ARM1_single", "EWP_KH58USHK", RussianJets),
             ("AAM3_single", "EWP_AIM9X_Rack_45_c4c57f4c", WesternRails),
-            ("AAM3_double", "EWP_AIM9X_x2_Rack_45_444d1add", WesternRails)
+            ("AAM3_double", "EWP_AIM9X_x2_Rack_45_444d1add", WesternRails),
+            ("AAM1_single", "EWP_AIM9X", Intruders),
+            ("ARM1_single", "EWP_AGM88G", Intruders),
+            ("bomb_250_single", "EWP_GBU12", Intruders),
+            ("bomb_250_glide_single", "EWP_GBU54BUSAF", Intruders)
         };
 
         /// <summary>Rack names that say little or differ from the same weapon elsewhere. The key is the rack's.</summary>

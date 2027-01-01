@@ -656,6 +656,32 @@ takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 
+[KY_A-6]
+name = "A-6 Intruder"
+group = "Attack and trainers"
+mod = "ky-a6"
+ai = "common"
+ai_jobs = ["attack"]
+callsign = "Fiddler"  # the other two-seat carrier bomber's, because that name is recorded
+nation = "US"
+tier = "Workhorse"
+weapons_of = ["US", "NATO"]
+loadouts = ["Bombing", "Strike: GBU-12 Paveway II | GBU-54B LJDAM", "Anti-ship", "SEAD: AGM-88G AARGM-ER", "Close support"]
+price = { ours = 40, author = 36 }
+carries = ["AIM-9M", "AIM-9X", "GBU-12 Paveway II", "GBU-54B LJDAM", "AGM-84H SLAM-ER", "AGM-88G AARGM-ER"]
+# It may carry the small nuclear bomb, as the real one did. The strong one and the Genie are for bombers and interceptors.
+never_carries = ["AIR-2 Genie", "GPO-N (250kt)"]
+why = "It lifts about a quarter more bombs than the A-10E on full tanks and is faster, but it has no gun and shows up well on radar. So it costs the same."
+from_ships = true
+tail_hook = true
+map_from_model = true
+span = 16.15
+length = 16.69
+takeoff = 900
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+chaff = 60
+in_missions = false  # until it has been flown
+
 [SuperBuccaneerS1A_Local]
 name = "SB-3 Super Buccaneer"
 group = "Attack and trainers"
@@ -2122,6 +2148,35 @@ span = 18.1
 length = 19.2
 takeoff = 150
 hangars = ["Medium", "Large", "BunkerMedium"]
+
+[KY_EA-6B]
+name = "EA-6B Prowler"
+group = "Support"
+mod = "ky-ea6b"
+ai = "rare"
+ai_jobs = ["support"]
+callsign = "Mage"  # the Medusa's, because that name is recorded
+nation = "US"
+tier = "Workhorse"
+weapons_of = ["US", "NATO"]
+loadouts = ["Jamming", "SEAD: AGM-88G AARGM-ER", "Anti-ship"]
+price = { ours = 65, author = 35 }
+rank = { ours = 3, author = 2 }
+carries = ["AIM-9M", "AIM-9X", "AGM-88G AARGM-ER"]
+never_carries = ["AIR-2 Genie"]
+# The strength of jamming pods adds up. Four, as on the Medusa, which costs more than twice as much. Its mod allows seven.
+not_on_station."Belly Pylon" = ["Radar Jamming Pod"]
+not_on_station."Outer Pylons" = ["Radar Jamming Pod"]
+why = "It carries as many jamming pods as the Medusa, which costs 145M at rank 4, but it is old, slow and easy to see on radar. Its mod asked no more than for a plain attack jet."
+from_ships = true
+tail_hook = true
+map_from_model = true
+span = 16.15
+length = 18.03
+takeoff = 900
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+chaff = 60
+in_missions = false  # until it has been flown
 
 [EA36_AC8]
 name = "EA-36"

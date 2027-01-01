@@ -18,7 +18,7 @@ namespace AceTiers
     /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, sews an emblem
     /// for those that have none, lets them arrive inside the map and stay there, lets a mission call in a squadron by name, and keeps aces from shaking a fast jet apart.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.10.9")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.10.10")]
     [BepInDependency(AcesHighGuid)]
     public class Plugin : BaseUnityPlugin
     {
@@ -82,6 +82,13 @@ namespace AceTiers
             {
                 intros.UnpatchSelf();
                 log.LogError($"This version of NO Aces High shows its intros in another way, so squadrons have none of their own: {ex}");
+            }
+            var wait = new Harmony(Guid + ".wait");
+            try { IntroWait.Apply(wait, aces.Mod); }
+            catch (Exception ex)
+            {
+                wait.UnpatchSelf();
+                log.LogError($"This version of NO Aces High waits for its paint in another way, so a squadron can change colour during its intro: {ex}");
             }
             var patches = new Harmony(Guid + ".patches");
             try { Patches.Apply(patches, aces.Mod, settings, log); }

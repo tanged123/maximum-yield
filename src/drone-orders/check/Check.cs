@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 using BepInEx.Configuration;
 using DroneOrders;
 using HarmonyLib;
+using NuclearOption.SavedMission;
 using UnityEngine;
 
 internal static class Check
@@ -23,6 +24,8 @@ internal static class Check
                 ?? folders.Select(f => Path.GetFullPath(Path.Combine(f, name + ".dll"))).Where(File.Exists).Select(Assembly.LoadFrom).FirstOrDefault();
         };
         Assembly.LoadFrom(Path.GetFullPath("MercatorStealthPods.dll"));
+        // The mods whose own rules the wingmen have to get past, where they were handed over.
+        foreach (string other in Directory.GetFiles("others", "*.dll")) Assembly.LoadFrom(Path.GetFullPath(other));
         Key();
         Words();
         Radio();
@@ -31,6 +34,8 @@ internal static class Check
         Patches();
         Kinds();
         Plans();
+        Stations();
+        HiddenDrone();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -198,6 +203,49 @@ internal static class Check
         var a = Tactics.Skill.Air; var g = Tactics.Skill.Ground;
         That(Tactics.Guard(new[] { g, a }) == -1 && Tactics.Guard(new[] { g, a, a }) == 1 && Tactics.Guard(new[] { g, g, g }) == -1 && Tactics.Guard(new[] { a, a, Tactics.Skill.Shield }) == -1, "one guard");
         That(Wingmen.Choices.All(choice => Drones.Others.Any(kind => kind.Key == choice.Drone)), "every wingman has a name in the list");
+        That(Wingmen.Choices.All(choice => choice.Drone == Drones.Hammerhead || choice.Drone == Drones.Hydra || Drones.IsHeavy(choice.Kind)), "every heavy wingman has a job");
+        That(Wingmen.Choices.Select(choice => choice.Kind).Distinct().Count() == Wingmen.Choices.Length, "no job twice");
+        var classes = ((IEnumerable<FieldInfo>)AccessTools.TypeByName("MercatorStealthPods.Hammerheads").GetFields(AccessTools.all)).Where(field => field.IsLiteral && field.FieldType == typeof(string)).Select(field => (string)field.GetRawConstantValue()).ToList();
+        foreach (var choice in Wingmen.Choices.Where(choice => choice.Drone == Drones.Hammerhead))
+            That(classes.Contains(choice.Kind) && Tactics.SkillOf(choice.Kind) != Tactics.Skill.Any, $"{choice.Name} is a class of the carriers' drones");
+    }
+
+    private static Loadout Of(int stations) => new Loadout(Enumerable.Repeat(Loadout.Mount.Empty, stations).ToList());
+
+    private static void Stations()
+    {
+        Func<int, int, int> Padded = (had, wanted) => { Loadout loadout = Of(had); Wingmen.Pad(loadout, wanted); return loadout.mounts.Count; };
+        That(Padded(7, 8) == 8 && Padded(8, 8) == 8 && Padded(7, 13) == 7 && Padded(0, 1) == 0, "a loadout gets one entry for the station, and only if that is what it lacks");
+        string[] known = File.ReadAllLines("aircraft.toml").Where(line => line.StartsWith("[")).Select(line => line.Trim('[', ']', ' ')).ToArray();
+        string[] unknown = Wingmen.Leaders.Keys.Except(known).ToArray();
+        Console.WriteLine($"      {Wingmen.Leaders.Count} fighters bring wingmen; not in units/aircraft.toml: {(unknown.Length == 0 ? "none" : string.Join(", ", unknown))}");
+    }
+
+    /// <summary>A Unity object that the game's code takes for a living one.</summary>
+    private static T Alive<T>() where T : UnityEngine.Object
+    {
+        var made = (T)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(T));
+        AccessTools.Field(typeof(UnityEngine.Object), "m_CachedPtr").SetValue(made, new IntPtr(1));
+        return made;
+    }
+
+    /// <summary>The Vortex mod refuses an aircraft that is hidden in its settings, except while a wingman asks.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void HiddenDrone()
+    {
+        Type rule = AccessTools.TypeByName("JpT.NuclearOption.VortexConventional.Fs20VariantAvailability");
+        if (rule == null) { Console.WriteLine("      without the Vortex mod its rule isn't checked"); return; }
+        var drone = Alive<AircraftDefinition>();
+        drone.jsonKey = Drones.Vortex;
+        AccessTools.Field(rule, "localMask").SetValue(null, (ushort)(4095 & ~(1 << 8)));
+        MethodInfo request = AccessTools.DeclaredMethod(AccessTools.Inner(rule, "TrySpawn"), "Prefix");
+        Func<bool> Allowed = () => (bool)request.Invoke(null, new object[] { null, drone, null });
+        FieldInfo asking = AccessTools.Field(typeof(Wingmen), "asking");
+        That(!Allowed(), "the Vortex mod refuses the hidden FQ-20A");
+        asking.SetValue(null, drone);
+        That(Allowed(), "but not as a wingman");
+        asking.SetValue(null, null);
+        That(!Allowed(), "and refuses it again afterwards");
     }
 
     private static void Prefixed(string type, string method) =>

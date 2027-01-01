@@ -29,7 +29,6 @@ internal static class SideLimit
             foreach (object drone in Fleet.Out(flight)) ___activeAIAircraft.Remove(Fleet.Craft(drone));
         List<Aircraft> counted = ___activeAIAircraft.FindAll(drone => Wingmen.IsGift(drone) || Aces.Is(drone));
         leaveOut(__instance, ___activeAIAircraft);
-        ___activeAIAircraft.RemoveAll(Wingmen.IsComing);
         foreach (Aircraft drone in counted)
             if (!___activeAIAircraft.Contains(drone)) ___activeAIAircraft.Add(drone);
     }

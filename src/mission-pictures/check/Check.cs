@@ -26,6 +26,7 @@ internal static class Check
         AccessTools.PropertySetter(typeof(Plugin), "Log").Invoke(null, new object[] { new BepInEx.Logging.ManualLogSource("check") });
         Shots();
         Pictures();
+        Lists();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -50,6 +51,47 @@ internal static class Check
         That(Near(Photographer.Offset(new Vector3(1f, 0f, 0f), new ShotList.Shot("x", 90f, 0f, 1f), 100f), 0f, 0f, -100f), "also when it heads east");
         That(Photographer.Offset(new Vector3(0f, 0f, 1f), new ShotList.Shot("x", 0f, 30f, 1f), 100f).y > 49f, "height raises the camera");
         That(Photographer.FileName(0, "a/b", true) == "01 a_b near.jpg", "a unit's name can't leave the folder");
+    }
+
+    // A game of two missions, to which a mod has added two: one of them under a name of the game's.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Lists()
+    {
+        bool leaveOut = true;
+        string asked = null;
+        string[] game = { "05. Furball", "Carrier Duel" };
+        MissionList.Install(new Harmony("check lists"), () => leaveOut, folder => { asked = folder; return folder == "Broken" ? throw new IOException("gone") : folder == "Empty" ? new string[0] : game; });
+
+        MissionGroup.ResourceGroup missions = Group("Missions", "05. Furball", "Carrier Duel", "Star Front Practice 7", "Carrier Duel");
+        That(Names(missions) == "05. Furball|Carrier Duel" && asked == "Missions", "only the game's own missions are on the list");
+        That(missions.GetMissions().All(key => key.Group == missions), "and they belong to their group");
+        That(missions.ContainsMission("Carrier Duel") && !missions.ContainsMission("Star Front Practice 7"), "the game doesn't find a mod's among them");
+        Names(Group("Free Flight", "05. Furball"));
+        That(asked == "DefaultMission", "free flight is read from the folder where the game keeps it");
+        That(Names(Group("Empty", "A", "B")) == "A|B" && Names(Group("Broken", "A", "B")) == "A|B", "a list stays whole when the game's own missions can't be read");
+
+        var recent = new List<MissionKey> { new MissionKey("Star Front Practice 7", missions), new MissionKey("Carrier Duel", missions), new MissionKey("Star Front Practice 7", new MissionGroup.UserGroup()) };
+        That(Recent(recent) == 2, "under Recent a mod's mission is left out, and one of the player's with its name stays");
+        leaveOut = false;
+        That(Names(missions).Split('|').Length == 4 && Recent(recent) == 3, "with the setting off everything is back");
+        That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(RecentGroup), "GetMissions"))?.Postfixes.Count == 1, "the game asks the plugin about Recent");
+    }
+
+    private static string Names(MissionGroup group) => string.Join("|", group.GetMissions().Select(key => key.Name));
+
+    private static int Recent(IEnumerable<MissionKey> keys)
+    {
+        object[] asked = { keys };
+        AccessTools.Method(typeof(MissionList), "KeepRecent").Invoke(null, asked);
+        return ((IEnumerable<MissionKey>)asked[0]).Count();
+    }
+
+    private static MissionGroup.ResourceGroup Group(string name, params string[] missions)
+    {
+        var group = (MissionGroup.ResourceGroup)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(MissionGroup.ResourceGroup));
+        AccessTools.Field(typeof(MissionGroup), "Name").SetValue(group, name);
+        AccessTools.Field(typeof(MissionGroup.ResourceGroup), "names").SetValue(group, missions.Select(mission => new MissionKey(mission, group)).ToArray());
+        return group;
     }
 
     private static bool Near(Vector3 v, float x, float y, float z) => Math.Abs(v.x - x) + Math.Abs(v.y - y) + Math.Abs(v.z - z) < 0.01f;

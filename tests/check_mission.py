@@ -29,6 +29,9 @@ def check_any(module, mission):
     if json.loads((module.OUT / "meta.json").read_text("utf-8")) != {"FileName": module.OUT.name}:
         errors.append("meta.json must name the mission file")
 
+    errors += [f"{item['UniqueName']}: emplacements are buildings; among the vehicles they stop the spawn"
+               for item in mission["vehicles"] if item["type"].startswith("Emplacement")]
+
     def names(*lists):
         found = [item["UniqueName"] for key in lists for item in mission[key]]
         errors.extend(f"{name} is used twice" for name in sorted({n for n in found if found.count(n) > 1}))

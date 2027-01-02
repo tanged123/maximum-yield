@@ -12,5 +12,5 @@ g=np.where((fin|(abs(X)>2.3)|(Z>8.3))[...,None],relief('su34_relief.png',S,.4),w
 y,r,q=-.62,.27,.62
 loft('cream','nose',[(1.4,0,y,.01,.01),(1.32,0,y,r*.45,r*.45,q),(1.15,0,y,r*.8,r*.8,q),(.9,0,y,r,r,q)]); loft('pod','body',[(.9,0,y,r,r,q),(-3.3,0,y,r,r,q)]); loft('cream','tail',[(-3.3,0,y,r,r,q),(-3.6,0,y,r*.8,r*.8,q),(-3.8,0,y,r*.35,r*.35,q)])
 slab('pod','pylon',[(.6,-.05),(-2.8,-.05),(-2.6,-.42),(.3,-.42)],-.06,.06)
-for z,y0 in((.9,1.72),(-.6,1.5)): hull('black','blade',[(x,y0,z+t) for x in(-.02,.02) for t in(0,-.42)]+[(x,y0+.26,z+t) for x in(-.008,.008) for t in(-.231,-.42)])
+for z,y0 in((.9,1.72),(-.6,1.5)): hull('pod','blade foot',[(x*k,y0+h,z-.21+e*.27*k) for k,h in((1,-.05),(1,.008),(.8,.02)) for x in(-.06,.06) for e in(-1,1)]); hull('pod','blade',[(x,y0,z+t) for x in(-.02,.02) for t in(0,-.42)]+[(x,y0+.26,z+t) for x in(-.008,.008) for t in(-.231,-.42)])
 save(os.path.join(out,'su34mp.bin'),objects,lambda name,at:'Part_Forward__c09',before='Su34_')

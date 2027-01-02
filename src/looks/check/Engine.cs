@@ -224,6 +224,24 @@ public static class Engine
     // Places
     public static Vector3 Transform_get_localPosition(Transform t) { return nodes[t].Position; }
     public static void Transform_set_localPosition(Transform t, Vector3 value) { nodes[t].Position = value; }
+    public static Quaternion Quaternion_Inverse(Quaternion q) { return new Quaternion(-q.x, -q.y, -q.z, q.w); }
+    public static Quaternion Quaternion_AngleAxis(float angle, Vector3 axis)
+    {
+        float half = angle * Mathf.Deg2Rad / 2f;
+        axis = axis.normalized * Mathf.Sin(half);
+        return new Quaternion(axis.x, axis.y, axis.z, Mathf.Cos(half));
+    }
+    public static Quaternion Quaternion_LookRotation(Vector3 ahead, Vector3 up)
+    {
+        Vector3 z = ahead.normalized, x = Vector3.Cross(up, z).normalized, y = Vector3.Cross(z, x);
+        // The shortest way to lay z there, and then a turn around it.
+        Vector3 over = Vector3.Cross(Vector3.forward, z);
+        Quaternion first = Plain(new Quaternion(over.x, over.y, over.z, 1f + Vector3.Dot(Vector3.forward, z)));
+        float angle = Mathf.Atan2(Vector3.Dot(Vector3.Cross(first * Vector3.up, y), z), Vector3.Dot(first * Vector3.up, y));
+        return Quaternion_AngleAxis(angle * Mathf.Rad2Deg, z) * first;
+    }
+    private static Quaternion Plain(Quaternion q) { float l = Mathf.Sqrt(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w); return new Quaternion(q.x / l, q.y / l, q.z / l, q.w / l); }
+    public static Quaternion Transform_get_rotation(Transform t) { Node n = nodes[t]; return n.Parent == null ? n.Turn : Transform_get_rotation(n.Parent.Transform) * n.Turn; }
     public static Quaternion Transform_get_localRotation(Transform t) { return nodes[t].Turn; }
     public static void Transform_set_localRotation(Transform t, Quaternion value) { nodes[t].Turn = value; }
     /// <summary>As Unity turns things: around z first, then x, then y.</summary>
@@ -292,6 +310,7 @@ public static class Engine
     public static void Renderer_set_sharedMaterials(Renderer r, Material[] value) { Set(r, "materials", value.Clone()); }
     public static bool Renderer_get_enabled(Renderer r) { return !Get<bool>(r, "off"); }
     public static void Renderer_set_enabled(Renderer r, bool value) { Set(r, "off", !value); }
+    public static bool Renderer_get_forceRenderingOff(Renderer r) { return Get<bool>(r, "forceRenderingOff"); }
     public static void Renderer_set_forceRenderingOff(Renderer r, bool value) { Set(r, "forceRenderingOff", value); }
     public static void Renderer_set_shadowCastingMode(Renderer r, ShadowCastingMode value) { Set(r, "shadowCastingMode", value); }
     public static Mesh MeshFilter_get_sharedMesh(MeshFilter f) { return Get<Mesh>(f, "mesh"); }
@@ -375,6 +394,10 @@ public static class Engine
     }
     public static void Mesh__ctor(Mesh m) { }
     public static void Mesh_Clear(Mesh m) { var old = Ready(m); Set(m, "data", new MeshData { Bends = old.Bends }); }
+    public static void Mesh_Clear(Mesh m, bool keepLayout) { Mesh_Clear(m); }
+    public static Color[] Mesh_get_colors(Mesh m) { return new Color[0]; }
+    public static BoneWeight[] Mesh_get_boneWeights(Mesh m) { return new BoneWeight[0]; }
+    public static Matrix4x4[] Mesh_get_bindposes(Mesh m) { return new Matrix4x4[0]; }
     public static void Mesh_ClearBlendShapes(Mesh m) { Ready(m).Bends.Clear(); }
     public static int Mesh_get_blendShapeCount(Mesh m) { return Data(m).Bends.Count; }
     public static void Mesh_AddBlendShapeFrame(Mesh m, string name, float weight, Vector3[] moves, Vector3[] normals, Vector3[] tangents) { Ready(m).Bends.Add(new KeyValuePair<string, Vector3[]>(name + " " + weight, moves)); }

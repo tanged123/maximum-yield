@@ -20,6 +20,9 @@ internal sealed class SideGun
     /// <summary>How far down the gun rests, in degrees. A gunship circles with its left wing low, so this is the middle of what it can hit.</summary>
     private const float Rest = 13.5f;
 
+    /// <summary>A little less than the holes in the mounts, which Looks draws (m).</summary>
+    private const float BallRadius = 0.165f;
+
     private static readonly string[] effects = { "fireSounds", "impactEffectGround", "impactEffectConcrete", "impactEffectArmor", "impactEffectWater", "selfDestructEffect" };
     private static readonly string[] flashes = { "sparks", "muzzle", "muzzleSmoke", "muzzleFlash" };
 
@@ -30,6 +33,9 @@ internal sealed class SideGun
 
     /// <summary>Barrel: how far it sticks out and how thick it is (m).</summary>
     internal float Length, Radius;
+
+    /// <summary>It stands on a column with its breech and recoil cylinders in sight. Otherwise it looks out of a ball in the wall.</summary>
+    internal bool OnCarriage;
 
     /// <summary>How far ahead of straight left it looks, and how far it turns from there (degrees).</summary>
     internal float Ahead, Turns;
@@ -129,14 +135,36 @@ internal sealed class SideGun
         flash.localPosition = new Vector3(0f, 0f, Length + 0.15f);
         flash.localScale = Vector3.one * scale;
         breech.localRotation = Quaternion.Euler(Rest, 0f, 0f);
-        Tubes.Hang(breech, layer, Tubes.Steel, "cradle", 1f, (-0.1f, Radius * 2.4f), (0.32f, Radius * 2f));
-        Tubes.Hang(breech, layer, Tubes.Black, "sleeve", 1f, (0.3f, Radius * 1.45f), (Length * 0.55f, Radius * 1.25f));
+        if (OnCarriage) Carriage(breech, layer);
+        else Ball(breech, layer);
         Tubes.Hang(barrel, layer, Tubes.Black, "tube", 1f / scale, (Length * 0.5f, Radius), (Length, Radius * 0.9f));
         Tubes.Hang(barrel, layer, Tubes.Steel, "brake", 1f / scale, (Length - 0.02f, Radius * 1.4f), (Length + 0.16f, Radius * 1.4f));
+        Tubes.Hang(barrel, layer, Tubes.Bore, "bore", 1f / scale, (Length + 0.1f, Radius), (Length + 0.163f, Radius));
 
         Aim(prefab.GetComponentInChildren<Turret>(true), Child(prefab, "firingCone"));
         Load(prefab.GetComponentInChildren<Gun>(true), info);
         return prefab;
+    }
+
+    /// <summary>A steel ball that fills the round hole of the mount in the wall, however the gun turns, with the barrel's sleeve in it.</summary>
+    private void Ball(Transform breech, int layer)
+    {
+        Tubes.Turn(breech, layer, Tubes.Steel, "ball", Enumerable.Range(0, 11).Select(i => Mathf.PI * (0.06f + 0.79f * i / 10f)).Select(at => new Vector2(-Mathf.Cos(at), Mathf.Sin(at)) * BallRadius).ToArray());
+        Tubes.Hang(breech, layer, Tubes.Black, "collar", 1f, (0.12f, Radius * 2.1f), (0.32f, Radius * 1.8f));
+        Tubes.Hang(breech, layer, Tubes.Black, "sleeve", 1f, (0.3f, Radius * 1.45f), (Length * 0.55f, Radius * 1.25f));
+    }
+
+    /// <summary>The howitzer's cradle between two cheeks, which stand on the column that Looks draws and turn with it, and a recoil cylinder above and below.</summary>
+    private static void Carriage(Transform breech, int layer)
+    {
+        Tubes.Hang(breech, layer, Tubes.Steel, "breech", 1f, (-0.62f, 0.15f), (-0.2f, 0.15f));
+        Tubes.Hang(breech, layer, Tubes.Black, "cradle", 1f, (-0.25f, 0.115f), (0.75f, 0.105f));
+        Tubes.Hang(breech, layer, Tubes.Black, "sleeve", 1f, (0.7f, 0.095f), (1.27f, 0.09f));
+        foreach (float side in new[] { -1f, 1f })
+        {
+            Tubes.Hang(breech, layer, Tubes.Steel, "recoil", 1f, (-0.45f, 0.05f), (0.62f, 0.05f)).localPosition = new Vector3(0f, 0.165f * side, 0f);
+            Tubes.Cheek(breech.parent, layer, Tubes.Black, 0.1875f * side, 0.035f, new Vector2(-0.14f, -0.28f), new Vector2(0.14f, -0.28f), new Vector2(0.09f, 0.09f), new Vector2(-0.09f, 0.09f));
+        }
     }
 
     private void Aim(Turret turret, Transform middle)

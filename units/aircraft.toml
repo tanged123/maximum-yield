@@ -2302,7 +2302,7 @@ price = { ours = 215, author = 0 }
 rank = { ours = 5, author = 0 }
 carries = ["AIM-120D", "AIM-260A JATM", "GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-154 JSOW", "AGM-158 JASSM"]
 carries_added = ["GBU-31V2/B", "GBU-38/B"]
-why = "The B-1B with a third more thrust, a long-range radar and eight air-to-air missiles under the belly. The pylons make it easier to see, so it costs a little less than the Darkreach."
+why = "A stealthier B-1B with a third more thrust, a long-range radar and eight air-to-air missiles in its bays. Radars find it at two thirds of the B-1B's distance, but sooner than the Darkreach, so it costs a little less than that."
 from_ships = false
 angel_flares = true
 span = 41.8

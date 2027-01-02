@@ -224,6 +224,9 @@ internal static class Check
         definition.aircraftParameters.DefaultPlayerLoadout = full();
         definition.aircraftParameters.StandardLoadouts = new[] { new StandardLoadout { Name = "Supplies", loadout = full() } };
         ((Unit)ours).definition = definition;
+        Transform door = Engine.Add<Transform>(Node("door_L", Engine.Of(ours)));
+        Linkage linkage = Engine.Add<Linkage>(Engine.Of(ours));
+        linkage.Doors(door);
         Engine.Of(ours).Parent = Node("shelf");
         WeaponMount donor = Mount("76mmSideMount");
         donor.info = Engine.New<WeaponInfo>();
@@ -233,7 +236,8 @@ internal static class Check
         gunship.Change(definition, ours);
         HardpointSet[] sets = ours.weaponManager.hardpointSets;
         That(string.Join(", ", sets.Select(set => set.name)) == "Inner Wing Pylons, Outer Wing Pylons, Front Gun, Middle Gun, Rear Gun", "three guns in place of the hold and the door guns");
-        That(sets.Skip(2).All(set => set.hardpoints.Count == 1 && set.hardpoints[0].transform.position.x < -1f), "all three in the left side");
+        That(sets.Skip(2).All(set => set.hardpoints.Count == 1 && set.hardpoints[0].transform.position.x < -0.7f), "all three in the left side");
+        That(door.localPosition.z < -1f && linkage.Doors() == null, "the left door stands open, and the UC-48 no longer shuts it");
 
         var book = Engine.New<Encyclopedia>();
         book.IndexLookup = new List<INetworkDefinition>();
@@ -250,17 +254,19 @@ internal static class Check
             Gun gun = mount.prefab.GetComponentInChildren<Gun>(true);
             FiringCone[] cones = Field<FiringCone[]>(mount.prefab.GetComponentInChildren<Turret>(true), "firingCones");
             That(ReferenceEquals(gun.info, mount.info) && Field<int>(gun, "magazineCapacity") == mount.ammo && Field<MissileDefinition>(gun, "guidedProjectile") == null && cones.Length == 1
-                && mount.prefab.GetComponentsInChildren<MeshFilter>(true).Length == 4, $"{mount.mountName}: its own shells, barrel and one firing cone");
+                && mount.prefab.GetComponentsInChildren<MeshFilter>(true).Length == (mount.jsonKey == "MY_AC48_105mm" ? 10 : 6), $"{mount.mountName}: its own shells, barrel and one firing cone");
         }
-        Mesh tube = Tubes.Shape("tube", (0f, 1f), (2f, 1f));
-        Vector3[] at = tube.vertices, facing = tube.normals;
-        int[] faces = tube.triangles;
-        That(Enumerable.Range(0, faces.Length / 3).All(i =>
+        foreach (Mesh piece in new[] { Tubes.Shape("tube", (0f, 1f), (2f, 1f)), Tubes.Body("ball", new[] { new Vector2(-1f, 0.1f), new Vector2(0f, 1f), new Vector2(1f, 0.1f) }), Tubes.Plate("cheek", 1f, 2f, new[] { new Vector2(-1f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 1f), new Vector2(-0.5f, 1f) }) })
         {
-            Vector3 a = at[faces[i * 3]], b = at[faces[i * 3 + 1]], c = at[faces[i * 3 + 2]], n = facing[faces[i * 3]];
-            Vector3 u = b - a, v = c - a;
-            return (u.y * v.z - u.z * v.y) * n.x + (u.z * v.x - u.x * v.z) * n.y + (u.x * v.y - u.y * v.x) * n.z > 0f;
-        }), "a gun's tube is seen from outside on every side");
+            Vector3[] at = piece.vertices, facing = piece.normals;
+            int[] faces = piece.triangles;
+            That(Enumerable.Range(0, faces.Length / 3).All(i =>
+            {
+                Vector3 a = at[faces[i * 3]], b = at[faces[i * 3 + 1]], c = at[faces[i * 3 + 2]], n = facing[faces[i * 3]];
+                Vector3 u = b - a, v = c - a;
+                return (u.y * v.z - u.z * v.y) * n.x + (u.z * v.x - u.x * v.z) * n.y + (u.x * v.y - u.y * v.x) * n.z > 0f;
+            }), $"a gun's {piece.name} is seen from outside on every side");
+        }
     }
 
     /// <param name="mod">The F-35A mod's DLL, if it is at hand.</param>
@@ -312,7 +318,7 @@ internal static class Check
         That(fan.forward.y > 0.99f && fan.position.z > 2.8f, "the fan pushes up from behind the cockpit");
         foreach (string side in new[] { "L", "R" }) That(Below(ours, "Lift roll post " + side).forward.y > 0.999f, "roll post " + side + " pushes up");
         That(Below(ours, "Lift fan door").forward.y > 0.8f, "the fan's door opens upward");
-        That(Below(ours, "Lift intake door L").TransformPoint(new Vector3(0.4f, 0f, 0f)).y > 1.4f && Below(ours, "Lift intake door R").TransformPoint(new Vector3(-0.4f, 0f, 0f)).y > 1.4f, "so do the two behind it");
+        That(Below(ours, "Lift intake door L").TransformPoint(new Vector3(0.4f, 0f, 0f)).y > 1.25f && Below(ours, "Lift intake door R").TransformPoint(new Vector3(-0.4f, 0f, 0f)).y > 1.25f, "so do the two behind it");
 
         var inputs = new ControlInputs { yaw = 1f };
         Array bearings = Field<Array>(system, "bearings");
@@ -452,6 +458,12 @@ internal static class Check
     {
         string[] parts = { "fuselage_FF", "fuselage_F", "fuselage_R" }, stations = { "Forward Weapon Bay", "Intermediate Weapon Bay", "Combined Weapon Bays", "Aft Weapon Bay" };
         Aircraft original = Plane(parts, stations), ours = Plane(parts, stations);
+        foreach (Hardpoint point in ours.weaponManager.hardpointSets.Select(set => set.hardpoints[0]))
+        {
+            point.transform = Engine.Add<Transform>(Node("HP_Bay", Engine.Of(ours)));
+            point.bayDoors = new BayDoor[1];
+            point.doorOpenDuration = 1.65f;
+        }
         var engine = Engine.Add<Turbofan>(Node("engine", Engine.Of(ours)));
         engine.staticThrust = 1000f;
         FieldInfo burners = AccessTools.Field(typeof(JetNozzle), "afterburners");
@@ -466,7 +478,10 @@ internal static class Check
         regional.Stock(ours, original);
         HardpointSet[] sets = ours.weaponManager.hardpointSets;
         That(sets.Length == 6 && sets.Skip(4).All(set => set.hardpoints.Count == 4 && set.weaponOptions.Contains(missile)), "the B-1R has eight missiles on two stations");
-        That(!sets.Take(4).Any(set => set.weaponOptions.Contains(missile)), "and none in its bays");
+        That(sets.Skip(4).All(set => set.hardpoints.All(point => point.bayDoors.Length == 1 && point.doorOpenDuration == 1.65f)), "behind the doors of its bays");
+        Func<int, string> without = i => string.Join(" ", sets[i].precludingHardpointSets);
+        That(without(0) == "4" && without(1) == "5" && without(2) == "4 5" && without(3) == "" && without(4) == "0 2" && without(5) == "1 2", "and in place of what those take otherwise");
+        InBays(sets[4].hardpoints, sets[0].hardpoints[0]);
         That(engine.staticThrust == 1350f && Field<float>(burner, "thrust") == 1350f, "stronger engines and afterburners");
         Assembly mod = Macmillans(mods, "B1B.Lancer.dll");
         if (mod == null) return;
@@ -476,10 +491,35 @@ internal static class Check
         That(readers > 20 && !left.Contains("B1BWeaponBays.BeforeSpawnMount") && left.Contains("B1BWeaponBays.AfterSpawnMount"), readers + " methods of the B-1B's mod take it for a B-1B, but not its bays");
     }
 
+    /// <summary>What a missile's rail does in a bay, and on a station that isn't ours.</summary>
+    private static void InBays(List<Hardpoint> ours, Hardpoint other)
+    {
+        MethodInfo after = AccessTools.Method(typeof(Regional), "AfterSpawnMount"), before = AccessTools.Method(typeof(Regional), "BeforeModify");
+        Func<Hardpoint, string> launch = point =>
+        {
+            Node store = Node("missile");
+            MountedMissile missile = Engine.Add<MountedMissile>(store);
+            after.Invoke(null, new object[] { point, store.Object });
+            return AccessTools.Field(typeof(MountedMissile), "railDirection").GetValue(missile) + " " + Field<float>(missile, "railLength") + " " + missile.priority;
+        };
+        That(string.Join(", ", ours.Select(launch)) == "Down 2.6 0, Down 2.6 0, Down 2.6 1, Down 2.6 1", "the missiles drop out, the lower ones first");
+        string rail = launch(other);
+        That(!rail.StartsWith("Down") || rail.EndsWith(" 0 0"), "other stations keep their rails");
+        That(ours.All(point => !(bool)before.Invoke(null, new object[] { point })) && (bool)before.Invoke(null, new object[] { other }), "what is in the bays doesn't show on radar");
+    }
+
     private static Assembly Macmillans(string folder, string file)
     {
         string path = folder == null ? null : System.IO.Directory.GetFiles(folder, file, System.IO.SearchOption.AllDirectories).FirstOrDefault();
         if (path == null) Console.WriteLine("left  " + file + ", because it wasn't given");
         return path == null ? null : Assembly.LoadFrom(path);
     }
+}
+
+/// <summary>Stands in for the UC-48's own, by its name.</summary>
+internal sealed class Linkage : MonoBehaviour
+{
+    private Transform[] doors;
+    public void Doors(Transform left) { doors = new[] { left, null }; }
+    public Transform Doors() { return doors[0]; }
 }

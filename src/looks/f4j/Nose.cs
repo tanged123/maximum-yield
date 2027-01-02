@@ -17,10 +17,10 @@ internal static class Nose
     private const float Blend = .75f;
 
     private static readonly (float At, float Value)[]
-        radius = { (5.75f, .64f), (6.2f, .625f), (6.7f, .60f), (7.2f, .55f), (7.6f, .475f), (8.0f, .365f), (8.3f, .25f), (8.5f, .14f), (8.58f, .08f), (8.62f, 0f) },
+        radius = { (5.75f, .64f), (6.2f, .625f), (6.7f, .60f), (7.2f, .55f), (7.6f, .475f), (8.0f, .365f), (8.3f, .262f), (8.457f, .185f), (8.5f, .155f), (8.58f, .082f), (8.62f, 0f) },
         middle = { (5.75f, .28f), (6.4f, .16f), (7.2f, .06f), (8.62f, -.03f) },
         taller = { (5.75f, 1f), (6.2f, 1f), (6.7f, 1.02f), (7.2f, 1f), (8.62f, 1f) },
-        oldMiddle = { (5.75f, .3f), (7.2f, .06f), (9.4f, 0f) },
+        oldMiddle = { (5.75f, .3f), (7.2f, .06f), (9f, .007f), (9.25f, -.015f), (9.41f, -.04f), (9.75f, -.078f), (10.06f, -.11f) },
         oldRadius = { (5.75f, .6f), (8.3f, .48f), (9.45f, .05f) };
 
     private static float Curve((float At, float Value)[] points, float z)

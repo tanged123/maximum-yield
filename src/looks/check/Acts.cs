@@ -574,17 +574,22 @@ internal static class Acts
     /// <summary>The variants whose originals paint themselves. Their mods' own paint is left out; what comes after it is ours.</summary>
     private static void repainted()
     {
+        const string Lancer = "tail rudder_L RudderPivot/rudder_R Slime_tail Slime_rudder_L engines_L engines_R intake_L intake_R nozzle_L_in nozzle_L_out nozzle_R_in nozzle_R_out ElevatorPivot_L/elevator_L ElevatorPivot_R/elevator_R fuselage";
         Stage.ModsAreIn();
         Stage.Mission();
+        var hull = new KeyValuePair<string, int>[0];
         foreach (string[] jet in new[]
         {
-            new[] { "MY_Su57M", "Su57.Felon", "Su57.Su57Liveries", "nozzle_L nozzle_R fuselage" }, new[] { "Su57_Felon", "Su57.Felon", "Su57.Su57Liveries", "nozzle_L nozzle_R fuselage" },
-            new[] { "MY_B1R", "B1B.Lancer", "B1B.B1BLiveries", "nozzle_L_in nozzle_L_out nozzle_R_in nozzle_R_out fuselage" }, new[] { "B1B_Lancer", "B1B.Lancer", "B1B.B1BLiveries", "nozzle_L_in nozzle_L_out nozzle_R_in nozzle_R_out fuselage" },
-            new[] { "MY_B1R", "B1B.Lancer", "B1B.B1BLiveries", "nozzle_L_in fuselage" }, // another version of the mod
+            new[] { "MY_Su57M", "Su57.Felon", "Su57.Su57Liveries", "engine_L engine_R BN_L/nozzle_L BN_R/nozzle_R fuselage" }, new[] { "Su57_Felon", "Su57.Felon", "Su57.Su57Liveries", "engine_L engine_R BN_L/nozzle_L BN_R/nozzle_R fuselage" },
+            new[] { "MY_B1R", "B1B.Lancer", "B1B.B1BLiveries", Lancer, "another version of the mod" }, new[] { "MY_B1R", "B1B.Lancer", "B1B.B1BLiveries", Lancer }, new[] { "B1B_Lancer", "B1B.Lancer", "B1B.B1BLiveries", Lancer },
         })
         {
             Aircraft plane = Variant(jet[0], "their paint", jet[3]);
+            bool whole = jet.Length == 4, ours = jet[0].StartsWith("MY_");
+            if (whole && jet[3] == Lancer) foreach (KeyValuePair<string, int> piece in hull) Stage.Show(Stage.Node(piece.Key, Engine.Of(plane)), Stage.Shape(piece.Key, piece.Value), Stage.Paint("their paint", "_Livery"));
             Stage.Wake(plane);
+            if (!whole) hull = Pieces("FlatNozzleLook", "MY_B1R");
+            if (!Stage.Damaged) Renewed(jet[0], plane, whole && ours);
             Type shop = Stage.Mod(jet[1], jet[2]);
             MethodInfo apply = AccessTools.Method(shop, "Apply", new[] { typeof(int) });
             Stage.Skip(apply);
@@ -595,13 +600,13 @@ internal static class Acts
             Stage.Tree(jet[0] + " at once", Engine.Of(plane));
             Stage.Wait();
             Whole(jet[0], plane);
-            if (!jet[0].StartsWith("MY_") && plane.GetComponentsInChildren<Renderer>(true).Any(one => one.sharedMaterial.name.StartsWith("Looks") || one.forceRenderingOff)) Console.WriteLine("THROWN the original has the variant's look");
+            if (!ours && plane.GetComponentsInChildren<Renderer>(true).Any(one => one.sharedMaterial.name.StartsWith("Looks") || one.forceRenderingOff)) Console.WriteLine("THROWN the original has the variant's look");
         }
 
         // Ours too, but its paint is part of its skin.
         foreach (string[] plane in new[]
         {
-            new[] { "MY_AC48", "fuselage cockpit_F cockpit_R tailboom_L tailboom_R" }, new[] { "BS_UC48Bustard", "fuselage cockpit_F cockpit_R tailboom_L tailboom_R" }, new[] { "MY_AC48", "fuselage cockpit_F" },
+            new[] { "MY_AC48", "fuselage cockpit_F cockpit_R pylon_L pylon_R tailboom_L tailboom_R" }, new[] { "BS_UC48Bustard", "fuselage cockpit_F cockpit_R pylon_L pylon_R tailboom_L tailboom_R" }, new[] { "MY_AC48", "fuselage cockpit_F" },
         })
         {
             Aircraft transport = Variant(plane[0], "UC-48 skin", plane[1]);
@@ -631,11 +636,45 @@ internal static class Acts
         Seats();
     }
 
+    /// <summary>Which of a mod's meshes a look has another shape for: their names and numbers of points.</summary>
+    private static KeyValuePair<string, int>[] Pieces(string type, string key)
+    {
+        Type kind = AppDomain.CurrentDomain.GetAssemblies().Select(one => one.GetType("Looks.Variants." + type)).FirstOrDefault(one => one != null);
+        if (kind == null) return new KeyValuePair<string, int>[0];
+        object look = key == null ? AccessTools.Field(kind, "look").GetValue(null) : ((System.Collections.IDictionary)AccessTools.Field(kind, "all").GetValue(null))[key];
+        object hull = look == null ? null : AccessTools.Field(kind, key == null ? "hull" : "reshaped").GetValue(look);
+        return hull == null ? new KeyValuePair<string, int>[0] : ((System.Collections.IDictionary)AccessTools.Field(hull.GetType(), "meshes").GetValue(hull)).Keys.Cast<ValueTuple<string, int>>().Select(one => new KeyValuePair<string, int>(one.Item1, one.Item2)).ToArray();
+    }
+
+    /// <summary>The Su-57M and the B-1R: the mod's pieces that ours replace are out of sight, and our joints turn as the mod's do.</summary>
+    private static void Renewed(string key, Aircraft plane, bool ours)
+    {
+        Renderer[] all = plane.GetComponentsInChildren<Renderer>(true);
+        Action<bool, string> must = (right, what) => { if (!right) Console.WriteLine("THROWN " + key + ": " + what); };
+        if (AppDomain.CurrentDomain.GetAssemblies().All(one => one.GetName().Name != "Looks")) return;
+        bool lancer = key.Contains("B1");
+        must(all.Count(one => one.forceRenderingOff) == (!ours ? 0 : lancer ? 13 : 2), all.Count(one => one.forceRenderingOff) + " pieces are hidden");
+        if (!ours) return;
+        must(all.Any(one => one.sharedMaterial != null && one.sharedMaterial.name.EndsWith(" sheet")), "nothing wears its picture");
+        Node his = Engine.Of(all.Single(one => one.name == (lancer ? "rudder_R" : "nozzle_L")).transform.parent);
+        Node[] joints = Engine.Below(Engine.Of(plane)).Where(node => node.Name.StartsWith(lancer ? "Rudder " : "Nozzle flap L")).ToArray();
+        must(joints.Length == 2 && joints.All(joint => joint.Children.Count > 0), "its moving pieces");
+        Quaternion[] before = joints.Select(joint => joint.Turn).ToArray();
+        his.Transform.localRotation = lancer ? Quaternion.AngleAxis(10f, new Vector3(0f, .848f, -.53f)) : Quaternion.AngleAxis(10f, Vector3.right);
+        foreach (Node joint in joints)
+        {
+            Component turns = joint.Components.Single(one => one.GetType().Name == "TurnsLike");
+            Stage.Call(turns, turns.GetType(), "LateUpdate");
+        }
+        must(joints.Zip(before, (joint, old) => Quaternion.Angle(joint.Turn, old)).All(angle => Math.Abs(angle - 10f) < .1f), "its moving pieces don't turn: " + string.Join(" ", joints.Zip(before, (joint, old) => Quaternion.Angle(joint.Turn, old))));
+        if (!lancer) return;
+        Node tail = Engine.Below(Engine.Of(plane)).Single(node => node.Name == "ElevatorPivot_R");
+        must(Math.Abs(tail.Position.x - 1.25f) < .01f, "half of its tailplane is at " + tail.Position.x);
+    }
+
     /// <summary>The J-20A's pieces by the names and numbers of points that our file has. One of them is missing at first.</summary>
     private static void Seats()
     {
-        Type type = AppDomain.CurrentDomain.GetAssemblies().Select(one => one.GetType("Looks.Variants.TwinSeatLook")).FirstOrDefault(one => one != null);
-        object look = type == null ? null : AccessTools.Field(type, "look").GetValue(null);
         var names = new List<KeyValuePair<string, int>>();
         foreach (string key in new[] { "MY_J20S", "MY_J20S without a piece", "MY_J20S", "J20_NativeMinimum" })
         {
@@ -646,11 +685,11 @@ internal static class Acts
             Stage.Wake(plane);
             after = pieces.Select(one => one.Transform.GetComponent<MeshFilter>().sharedMesh).ToArray();
             bool whole = key == "MY_J20S";
-            if (look != null && names.Count > 0 && (whole != before.Zip(after, (a, b) => !ReferenceEquals(a, b)).All(one => one) || (!whole && !before.SequenceEqual(after)))) Console.WriteLine("THROWN " + key + ": its pieces");
+            if (names.Count > 0 && (whole != before.Zip(after, (a, b) => !ReferenceEquals(a, b)).All(one => one) || (!whole && !before.SequenceEqual(after)))) Console.WriteLine("THROWN " + key + ": its pieces");
             if (before.Zip(after, (a, b) => a.name == b.name && a.vertexCount == b.vertexCount).Any(same => !same)) Console.WriteLine("THROWN the J-20A's mod would miss a piece");
             if (names.Count > 0 && whole) Console.WriteLine("J-20S: " + after.Length + " pieces, " + pieces.Sum(one => one.Children.Count) + " arches, readable " + string.Join(" ", after.Where(one => one.isReadable).Select(one => one.name)));
-            if (look == null) return;
-            if (names.Count == 0) foreach (object one in ((System.Collections.IDictionary)AccessTools.Field(type, "meshes").GetValue(look)).Keys) { var id = (ValueTuple<string, int>)one; names.Add(new KeyValuePair<string, int>(id.Item1, id.Item2)); }
+            if (AppDomain.CurrentDomain.GetAssemblies().All(one => one.GetName().Name != "Looks")) return;
+            if (names.Count == 0) names.AddRange(Pieces("TwinSeatLook", null));
             if (names.Count == 0) { if (!Stage.Damaged) Console.WriteLine("THROWN no pieces in the J-20S's file"); return; }
         }
     }
@@ -667,7 +706,7 @@ internal static class Acts
         Mesh back = Stage.Shape("back", 9), tail = Stage.Shape("tail", 9);
         Engine.Data(back).Vertices[0] = new Vector3(0f, 1f, 3f);
         for (int i = 0; i < 3; i++) Engine.Data(tail).Vertices[i] = new Vector3(i * .1f, 0f, -4.5f);
-        string[] joints = { "Lift nozzle 1", "Lift nozzle 2", "Lift nozzle 3", "Lift fan", "Lift fan door", "Lift intake door L", "Lift intake door R" };
+        string[] joints = { "Lift nozzle 1", "Lift nozzle 2", "Lift nozzle 3", "Lift fan", "Lift frame", "Lift vanes", "Lift fan door", "Lift intake door L", "Lift intake door R" };
         foreach (string key in new[] { "MY_F35B", "F35A_Vector2080", "MY_F35B without joints" })
         {
             Node root = Stage.Node(key + "(Clone)"), model = Stage.Node("model", root);
@@ -693,14 +732,16 @@ internal static class Acts
             Component show = root.Components.Last();
             Node door = root.Children.Single(node => node.Name == "Lift fan door"), bend = root.Children.Single(node => node.Name == "Lift nozzle 1");
             Action<float, float> turn = (opened, turned) => { door.Transform.localEulerAngles = new Vector3(opened, 0f, 0f); bend.Transform.localEulerAngles = new Vector3(turned, 0f, 0f); Stage.Call(show, show.GetType(), "LateUpdate"); };
-            Func<Node, bool> seen = node => node.Children.All(shape => shape.Active);
-            must(!seen(door) && !seen(bend), "its fan shows while it is shut");
+            Node fan = root.Children.Single(node => node.Name == "Lift fan"), frame = root.Children.Single(node => node.Name == "Lift frame");
+            Func<Node, bool> seen = node => node.Children.Count > 0 && node.Children.All(shape => shape.Active);
+            Func<bool> skin = () => seen(door) && seen(root.Children.Single(node => node.Name == "Lift vanes")) && seen(root.Children.Single(node => node.Name == "Lift intake door L"));
+            must(skin() && !seen(fan) && !seen(frame) && !seen(bend), "its fan shows while it is shut");
             turn(-62f, 0f);
-            must(seen(door) && !seen(bend) && round.sharedMaterials.Length == 2, "the fan alone");
+            must(skin() && seen(fan) && seen(frame) && !seen(bend) && round.sharedMaterials.Length == 2, "the fan alone");
             turn(-62f, -30f);
             must(seen(bend) && round.sharedMaterials.Length == 1, "the turned nozzle in place of the round one");
             turn(0f, 0f);
-            must(!seen(door) && !seen(bend) && round.sharedMaterials.Length == 2, "shut again");
+            must(skin() && !seen(fan) && !seen(frame) && !seen(bend) && round.sharedMaterials.Length == 2, "shut again");
         }
     }
 
@@ -712,7 +753,8 @@ internal static class Acts
         var pieces = new List<UnitPart>();
         foreach (string name in parts.Split(' '))
         {
-            Node part = Stage.Show(Stage.Node(name, root, new Vector3(0f, .1f, name.Length)), Stage.Shape(name, 9), Stage.Paint(paint, Skin, "_Livery", "_Normal", "_Metallic"));
+            int joint = name.IndexOf('/');
+            Node part = Stage.Show(joint < 0 ? Stage.Node(name, root, new Vector3(0f, .1f, name.Length)) : Stage.Node(name.Substring(joint + 1), Stage.Node(name.Substring(0, joint), root, new Vector3(0f, .1f, name.Length))), Stage.Shape(name.Substring(joint + 1), 9), Stage.Paint(paint, Skin, "_Livery", "_Normal", "_Metallic"));
             all.Add(part.Transform.GetComponent<Renderer>());
             // The P-220's parts list their own surface only when they wake up, after the aircraft.
             pieces.Add(key.StartsWith("P220") ? Stage.Part(part) : Stage.Part(part, all.Last()));

@@ -53,7 +53,7 @@ internal sealed class StrongFelon : Variant
     {
         Macmillan.Enter(this);
         definition.code = "Su-57M";
-        definition.description = "The Su-57 with its final engines. Their flat nozzles hide it from radars behind it, and with 18% more thrust it climbs and turns better and flies faster without "
+        definition.description = "The Su-57 with its final engines. Their flat nozzles turn up and down for tight turns and hide it from radars behind it, and with 18% more thrust it climbs and turns better and flies faster without "
             + "afterburner. It is much harder to find than the Su-57, and its radar sees half as far again. It takes the Su-57's weapons in the same bays.";
         definition.value = 190f;
         definition.radarSize *= Signature;

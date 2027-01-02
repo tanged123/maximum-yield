@@ -17,7 +17,7 @@ for x in objects:
     if abs(q-w).max()<.03: continue                                                         # an intake's ribs, hardly
     if x['mesh']==GLASS: glass=q
     to=np.linalg.inv(x['m']); v=q@to[:3,:3].T+to[:3,3]; c=x['colours']; t=[a.reshape(-1,3) for a in x['tris']]
-    d+=struct.pack('<B',len(x['mesh'].encode()))+x['mesh'].encode()+struct.pack('<H??',len(v),x['open'],c is not None)
+    d+=struct.pack('<B',len(x['mesh'].encode()))+x['mesh'].encode()+struct.pack('<H??H',len(v),x['open'],c is not None,len(v))
     d+=v.astype('<f4').tobytes()+x['n'].astype('<f4').tobytes()+x['tangents'].astype('<f4').tobytes()+x['uv'].astype('<f4').tobytes()+(b'' if c is None else (c*255).round().astype('u1').tobytes())
     d+=struct.pack('<B',len(t))+b''.join(struct.pack('<i',a.size)+a.astype('<u2').tobytes() for a in t); count+=1; points+=len(v)
 pack.write(os.path.join(out,'hull.bin'),struct.pack('<H',count)+d); print(count,'meshes',points,'points')

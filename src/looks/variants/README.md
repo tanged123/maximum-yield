@@ -7,11 +7,11 @@ The looks of nine aircraft that [Plane Variants](../../plane-variants) makes fro
 | MiG-29K | a navy blue-grey paint; its shapes are the MiG-29SMT's | `SeaFulcrumLook.cs` |
 | P-220M | a naval grey paint, a sea radar and a camera under the belly, sonobuoy tubes, feelers, and a submarine detector on the tail | `SubHunterLook.cs` |
 | F-4J | a shorter, rounder nose without the cannon's bulge, and the navy's grey and white | [`../f4j`](../f4j) |
-| Su-57M | flat nozzles with toothed edges, and a dark grey paint | `FlatNozzleLook.cs` |
-| B-1R | flat nozzles, and a dark grey paint | `FlatNozzleLook.cs` |
+| Su-57M | engine housings that run from round to flat, nozzles with two flaps each that turn up and down with the thrust, and a dark grey paint | `FlatNozzleLook.cs` |
+| B-1R | a sharp edge from the nose to a flat tail, angular engine housings with slanted intakes and flat nozzles, two canted fins with rudders, and a dark grey paint | `FlatNozzleLook.cs` |
 | Su-34MP | a two-tone grey paint, a jammer under the belly and aerials on the back | `JammerLook.cs` |
-| AC-48 | three guns with their mounts in the left side, two camera balls, and a dark grey paint | `GunshipLook.cs` |
-| F-35B | a raised back with the lift fan's doors, a nozzle that turns down, and a dark grey paint | `JumpJetLook.cs` |
+| AC-48 | armoured mounts for two guns, a doorway for the howitzer, plates over the cabin windows, two cameras, an aerial, flare boxes, and a dark grey paint | `GunshipLook.cs` |
+| F-35B | a raised back with real openings for the lift fan and the second intake, their doors, vanes in the belly, a nozzle that turns down, and a dark grey paint | `JumpJetLook.cs` |
 | J-20S | a longer canopy for two seats and a higher back, in the J-20A's paint | `TwinSeatLook.cs` |
 
 ## How it works
@@ -21,14 +21,20 @@ The looks of nine aircraft that [Plane Variants](../../plane-variants) makes fro
   The Su-57's and the B-1B's mods paint theirs too: ours goes on right after, on the same surfaces. The Su-34's mod asks for its
   picture by number, and ours has a number of its own.
 - **Shapes**: `core/Extras.cs` hangs them on the game's parts, and they come off with those. The grey ones wear the aircraft's skin.
-  The flat nozzles hang on the round ones, which are no longer drawn, so they turn and come off as those do.
+  Those of the Su-57M and the B-1R hang on the mod's engines and tail, whose old pieces are no longer drawn, so they come off as those do.
+  Flaps and rudders hang on joints of ours, which turn by the angle that the mod's own nozzle or rudder has.
+- **Panels**: shapes painted with `sheet` have a picture and a relief of their own. `core/ShapeSheet.cs` puts them on a copy of the hull's material.
+- **Hulls**: `Reshaped.cs` swaps meshes of the B-1B and the J-20A for ours, all or none. The mods' meshes can't be read while the game runs, so
+  the files hold whole ones. They are found by name and number of points.
+- **Openings**: the F-35A's mesh can be read, so `CutMesh.cs` cuts the F-35B's openings out of it. The doors are the skin that was there. If
+  they can't be made, the back stays closed.
 - **Nose**: `Nose.cs` bends the F-4E's own meshes in memory, also the torn ones that show after a hit. The radome stays shut on the ground,
   because its hinge doesn't fit the shorter nose.
-- **Canopy**: `TwinSeatLook.cs` swaps 46 of the J-20A's meshes for stretched ones, all or none. They keep their names and number of
+- **Canopy**: 46 of the J-20A's meshes are stretched. They keep their names and number of
   triangles, which the J-20A's mod compares with a list.
 
-Each paint is loaded only once such an aircraft appears: about 5.6 MB of graphics memory for the MiG-29K, the F-4J, the Su-57M and the B-1R each,
-and 22 MB for the P-220M and the Su-34MP each.
+Each paint is loaded only once such an aircraft appears: about 6 MB of graphics memory for the MiG-29K and the F-4J each,
+8 MB for the Su-57M and the AC-48 each, 22 MB for the B-1R, the P-220M and the Su-34MP each, and 24 MB for the F-35B.
 
 `BepInEx/LogOutput.log` says `P-220M shapes: 13 on top of the P-220's` and `F-4J nose: bent from the F-4E's` for the first ones.
 

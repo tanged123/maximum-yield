@@ -40,6 +40,7 @@ internal static class Core
             FilesAndNumbers();
             Pictures();
             NosePaint();
+            OpenBack();
             List();
             Superplanes();
         }
@@ -199,6 +200,32 @@ internal static class Core
         try { work(); }
         catch (T) { return true; }
         return false;
+    }
+
+    /// <summary>The openings in the F-35B's back, cut out of a bumpy sheet, and out of one that lies too low.</summary>
+    private static void OpenBack()
+    {
+        var openings = (Looks.Variants.Opening[])AccessTools.Field(typeof(Looks.Variants.JumpJetLook), "openings").GetValue(null);
+        const int wide = 9, far = 14;
+        Func<float, Mesh> sheet = height => new Mesh
+        {
+            vertices = Enumerable.Range(0, wide * far).Select(i => new Vector3((i % wide) * .3f - 1.2f, height, (i / wide) * .37f)).ToArray(),
+            normals = Enumerable.Repeat(Vector3.up, wide * far).ToArray(),
+            uv = Enumerable.Range(0, wide * far).Select(i => new Vector2((i % wide) * .3f - 1.2f, (i / wide) * .37f)).ToArray(),
+            triangles = Enumerable.Range(0, (wide - 1) * (far - 1)).Select(i => i / (wide - 1) * wide + i % (wide - 1)).SelectMany(i => new[] { i, i + wide, i + 1, i + 1, i + wide, i + wide + 1 }).ToArray(),
+        };
+        Mesh back = sheet(1f), belly = sheet(0f);
+        int[] faces = back.triangles, low = belly.triangles;
+        var cut = new Looks.Variants.CutMesh(back, back.vertices);
+        That(cut.Open(ref faces, openings) && !new Looks.Variants.CutMesh(belly, belly.vertices).Open(ref low, openings), "the F-35B's back is opened, its belly isn't");
+        IReadOnlyList<Vector3> at = cut.Points;
+        Func<int[], Func<int, Vector3>, float> area = (some, place) => Enumerable.Range(0, some.Length / 3).Sum(i => Vector3.Cross(place(some[i * 3 + 1]) - place(some[i * 3]), place(some[i * 3 + 2]) - place(some[i * 3])).y / 2f);
+        // 1.14 x 1.34 m with a point ahead and a narrower end, and .9 x .82 m with a point at both.
+        float gone = area(back.triangles, i => back.vertices[i]) - area(faces, i => at[i]), wanted = 1.14f * 1.34f + 1.14f * .2f / 2f + (1.14f + .94f) / 2f * .13f + .9f * .82f + .9f * .11f;
+        That(Math.Abs(gone - wanted) < .002f, $"what is missing is as large as the doors: {gone:F3} of {wanted:F3} square metres");
+        That(Enumerable.Range(0, faces.Length / 3).All(i => { Vector3 middle = (at[faces[i * 3]] + at[faces[i * 3 + 1]] + at[faces[i * 3 + 2]]) / 3f; return openings.All(one => Enumerable.Range(0, one.Sides).Any(side => one.Outside(side, middle) > -.0001f)); }), "nothing is left in the openings");
+        cut.Fill(back);
+        That(back.vertexCount == at.Count && back.uv.Zip(back.vertices, (place, point) => Math.Abs(place.x - point.x) + Math.Abs(place.y - point.z)).Max() < .0001f, "the paint stays where it was");
     }
 
     /// <summary>A nose of 2 x 2 metres whose joint runs along the left and right edge of the sheet.</summary>

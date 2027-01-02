@@ -41,20 +41,35 @@ def loft(paint,name,part,rings,wear=None):
     add(paint,name,part,v,t,wear=wear)
 def box(paint,name,part,points,wear=None):
     p=np.array(points,float); h=ConvexHull(p); add(paint,name,part,p,[s if np.dot(np.cross(p[s[1]]-p[s[0]],p[s[2]]-p[s[0]]),e[:3])>0 else s[::-1] for s,e in zip(h.simplices,h.equations)],flat=True,wear=wear)
+SKIN=np.concatenate([at(x)[t] for x in hull for t in x['tris'] if len(t)]); SKIN=SKIN[(SKIN[:,:,1].max(1)<-.9)&(abs(SKIN[:,:,0]).min(1)<1.2)]
+def low(px,pz):
+    """how high the belly is there"""
+    a,b,c=[SKIN[:,i][:,[0,2]] for i in range(3)]; p=np.array([px,pz]); cr=lambda u,v:u[:,0]*v[:,1]-u[:,1]*v[:,0]; d=cr(b-a,c-a); d=np.where(abs(d)<1e-9,np.nan,d); u=cr(p-a,c-a)/d; v=cr(b-a,p-a)/d; k=(u>=0)&(v>=0)&(u+v<=1); return (SKIN[k,0,1]+u[k]*(SKIN[k,1,1]-SKIN[k,0,1])+v[k]*(SKIN[k,2,1]-SKIN[k,0,1])).min()
 if 'shapes' in which:
     belly=(.9,-1.75,-6.); fuselage,rear='fuselage_F','fuselage_R'
-    loft('skin','magnetic boom','tail',[(-17.2,0,.62,.55,.55),(-18.4,0,.66,.42,.42),(-19.1,0,.69,.30,.30),(-19.7,0,.71,.2,.2),(-22.6,0,.74,.145,.145),(-23.1,0,.745,.12,.12),(-23.3,0,.745,.06,.06),(-23.34,0,.745,.01,.01)],wear=belly)
-    loft('dark','boom ring','tail',[(-20.0,0,.713,.195,.195),(-20.01,0,.713,.205,.205),(-20.06,0,.714,.205,.205),(-20.07,0,.714,.195,.195)])
-    loft('dark','sea radar',fuselage,[(13.3,0,-1.75,.05,.05),(13.15,0,-1.85,.45,.28),(12.8,0,-1.95,.72,.46),(12.2,0,-2.0,.86,.60),(11.4,0,-2.0,.88,.64),(10.7,0,-1.98,.82,.56),(10.2,0,-1.92,.62,.38),(9.8,0,-1.82,.3,.18),(9.6,0,-1.75,.05,.05)])
+    # the boom grows out of the open end of the tail, as wide as that is, and closes it
+    loft('skin','magnetic boom','tail',[(-18.6,0,.925,.30,.29),(-18.90,0,.955,.318,.312),(-18.96,0,.955,.322,.316),(-19.1,0,.955,.305,.30),(-19.35,0,.955,.262,.26),(-19.65,0,.955,.215,.215),(-19.95,0,.955,.18,.18),(-20.3,0,.955,.16,.16),(-22.6,0,.955,.145,.145),(-23.0,0,.955,.13,.13),(-23.25,0,.955,.09,.09),(-23.36,0,.955,.045,.045),(-23.39,0,.955,.005,.005)],wear=(.5,1.25,-17.6))
+    loft('dark','boom ring','tail',[(-20.38,0,.955,.155,.155),(-20.385,0,.955,.168,.168),(-20.45,0,.955,.168,.168),(-20.455,0,.955,.155,.155)])
+    a=np.linspace(0,np.pi,19); loft('dark','sea radar',fuselage,[(11.5+1.75*np.cos(q),0,-1.93,max(.84*np.sin(q)**.8,.004),max(.68*np.sin(q)**.8,.004)) for q in a])
+    rim=lambda k,h:[(11.5+1.75*np.cos(q)*k,k*.84*abs(np.sin(q))**.8*np.sign(np.sin(q)),h) for q in np.linspace(0,2*np.pi,49)[:-1]]; v,t=[],[]           # a flat collar on the belly all around it
+    for k,h in((1.10,.0),(1.08,.022),(1.0,.024),(.97,.0)): v+=[(x,low(min(abs(x),.95),z)-h,z) for z,x,_ in rim(k,h)]
+    for i in range(3):
+        for j in range(48): p,q=i*48+j,i*48+(j+1)%48; t+=[(p,q,p+48),(q,q+48,p+48)]
+    v=np.array(v); n=np.cross(v[t[60][1]]-v[t[60][0]],v[t[60][2]]-v[t[60][0]]); add('skin','radar collar',fuselage,v,t if n[1]<0 else [q[::-1] for q in t],wear=belly)
     loft('skin','camera mount',fuselage,[(14.95,0,-1.72,.02,.02),(14.94,0,-1.72,.27,.25),(14.35,0,-1.72,.27,.25),(14.34,0,-1.72,.02,.02)],wear=belly)
     loft('black','camera',fuselage,[(14.65+.3*np.cos(a),0,-2.02,max(.3*np.sin(a),.005),max(.3*np.sin(a),.005)) for a in np.linspace(0,np.pi,9)])
-    box('skin','buoy plate',rear,[(x,y,z) for x in(-.62,.62) for y in(-1.62,-1.97) for z in(-4.9,-3.0)],wear=belly)
-    a=np.linspace(0,2*np.pi,21)[:-1]; v,t=[],[]
+    # the tubes that drop the buoys, in a plate that follows the belly
+    xs,zs=np.linspace(-.66,.66,9),np.linspace(-1.75,-3.55,9); edge=lambda i,j:.03*(0<i<8 and 0<j<8); v=[(x,low(x,z)-edge(i,j)+.004*(not edge(i,j)),z) for j,z in enumerate(zs) for i,x in enumerate(xs)]; xs[1],xs[7],zs[1],zs[7]=-.63,.63,-1.78,-3.52
+    v=[(x,low(x,z)-edge(i,j)+.004*(not edge(i,j)),z) for j,z in enumerate(zs) for i,x in enumerate(xs)]; t=[q for j in range(8) for i in range(8) for q in((j*9+i,j*9+i+1,j*9+i+9),(j*9+i+1,j*9+i+10,j*9+i+9))]
+    n=np.cross(np.array(v[t[60][1]])-v[t[60][0]],np.array(v[t[60][2]])-v[t[60][0]]); add('skin','buoy plate',rear,v,t if n[1]<0 else [q[::-1] for q in t],wear=belly)
+    a=np.linspace(0,2*np.pi,25)[:-1]; v,t,v2,t2=[],[],[],[]
     for i in range(5):
-        for j in range(3): x,z,k=(j-1)*.4,-3.22-.37*i,len(v); v+=[(x,-1.975,z)]+[(x+.125*np.cos(b),-1.975,z+.125*np.sin(b)) for b in a]; t+=[(k,k+1+q,k+1+(q+1)%20) for q in range(20)]
-    add('black','buoy tubes',rear,v,t)
+        for j in range(3):
+            x,z=(j-1)*.4,-1.98-.335*i; y=lambda r,b:low(x+r*np.cos(b),z+r*np.sin(b)); k=len(v); v+=[(x,low(x,z)-.036,z)]+[(x+.118*np.cos(b),y(.118,b)-.036,z+.118*np.sin(b)) for b in a]; t+=[(k,k+1+q,k+1+(q+1)%24) for q in range(24)]
+            k=len(v2); v2+=[(x+r*np.cos(b),y(r,b)-h,z+r*np.sin(b)) for r,h in((.150,.028),(.143,.046),(.120,.046),(.117,.030)) for b in a]; t2+=[q for m in range(3) for c in range(24) for q in((k+m*24+c,k+m*24+24+c,k+m*24+(c+1)%24),(k+m*24+(c+1)%24,k+m*24+24+c,k+m*24+24+(c+1)%24))]
+    add('black','buoy tubes',rear,v,t); n=np.cross(np.array(v2[t2[50][1]])-v2[t2[50][0]],np.array(v2[t2[50][2]])-v2[t2[50][0]]); add('dark','buoy rings',rear,v2,t2 if n[1]<0 else [q[::-1] for q in t2])
     for s,side in((-1,'L'),(1,'R')):
-        for z,part in((7.2,fuselage),(-7.8,rear)): box('skin',f'feeler {side} {part}',part,[(s*.5+e*.02,-2.02,z+q) for e in(-1,1) for q in(0,-.5)]+[(s*.5+e*.01,-2.42,z+q) for e in(-1,1) for q in(-.25,-.5)],wear=belly)
+        for z,part in((7.2,fuselage),(-7.8,rear)): box('skin',f'feeler {side} {part}',part,[(s*.5+e*.02,low(s*.5,z)+.03,z+q) for e in(-1,1) for q in(0,-.5)]+[(s*.5+e*.01,-2.42,z+q) for e in(-1,1) for q in(-.25,-.5)],wear=belly)
         loft('dark','feeler pod '+side,'wingtip_'+side,[(-1.95,s*17.35,1.0,.02,.02),(-2.1,s*17.35,1.0,.09,.09),(-3.9,s*17.35,1.02,.09,.09),(-4.1,s*17.35,1.02,.02,.02)])
     d=struct.pack('<B',len(made))
     for name,part,wears,v,n,uv,t in made:

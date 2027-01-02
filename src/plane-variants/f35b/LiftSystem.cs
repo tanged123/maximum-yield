@@ -16,7 +16,7 @@ internal static class LiftSystem
     internal const string Donor = "SmallFighter1", Last = "Lift nozzle 3";
 
     /// <summary>The nozzle's first joint, and the middle of the fan, from the aircraft's middle.</summary>
-    internal static readonly Vector3 Joint = new Vector3(0f, -0.08f, -4.2f), Fan = new Vector3(0f, 0.25f, 2.92f);
+    internal static readonly Vector3 Joint = new Vector3(0f, -0.08f, -4.2f), Fan = new Vector3(0f, 0.25f, 2.94f);
 
     /// <summary>How far apart the joints are while the nozzle looks back, and while it looks down.</summary>
     internal const float Short = 0.15f, Long = 0.45f;
@@ -35,8 +35,9 @@ internal static class LiftSystem
 
         Transform blades = Place(aircraft, "Lift fan", Fan, front), thrust = Place(aircraft, "Lift fan thrust", Fan, front);
         thrust.localEulerAngles = new Vector3(-93.5f, 0f, 0f); // leans back a little, because the nozzle still pushes ahead a little in a hover
-        Transform door = Place(aircraft, "Lift fan door", new Vector3(0f, 1.14f, 2.13f), front);
-        Transform left = Place(aircraft, "Lift intake door L", new Vector3(-0.47f, 1.1f, 1.42f), front), right = Place(aircraft, "Lift intake door R", new Vector3(0.47f, 1.1f, 1.42f), front);
+        Transform door = Place(aircraft, "Lift fan door", new Vector3(0f, 1.112f, 2.126f), front);
+        Transform left = Place(aircraft, "Lift intake door L", new Vector3(-0.45f, 0.911f, 1.44f), front), right = Place(aircraft, "Lift intake door R", new Vector3(0.45f, 0.911f, 1.44f), front);
+        foreach (string still in new[] { "Lift frame", "Lift vanes" }) Place(aircraft, still, Vector3.zero, front); // what doesn't move: the openings' insides, and the vanes in the belly
         AudioSource[] sounds = Sounds(vortex, blades.gameObject);
 
         Methods.Set(system, "aircraft", aircraft);

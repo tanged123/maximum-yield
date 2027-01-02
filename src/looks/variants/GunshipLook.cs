@@ -8,12 +8,12 @@ using UnityEngine;
 namespace Looks.Variants;
 
 /// <summary>
-/// The dark grey paint of the AC-48, its gun ports, cameras, aerial and flare boxes. Our plugin Plane Variants makes the aircraft from our
-/// UC-48, and its guns too. The UC-48 has one paint, which is part of its skin and no livery, so here the skin is exchanged.
+/// The dark grey paint of the AC-48, the housings of its guns, the plates over its windows, its cameras, aerial and flare boxes. Our plugin Plane
+/// Variants makes the aircraft from our UC-48, and its guns too. Plane Variants holds the left door open for the big one. The UC-48 has one paint, which is part of its skin and no livery, so here the skin is exchanged.
 /// </summary>
 internal sealed class GunshipLook : Look
 {
-    private const string Key = "MY_AC48", Skin = "UC-48 skin", OurSkin = "Looks AC-48 skin", Paint = "night.bin", Shapes = "ac48.bin";
+    private const string Key = "MY_AC48", Skin = "UC-48 skin", OurSkin = "Looks AC-48 skin", Paint = "night.bin", Shapes = "ac48.bin", Picture = "sheet.bin", Bumps = "bumps.bin";
 
     private static readonly string[] slots = { "_Basecolor", "_BasecolorDmg", "_Livery" };
 
@@ -21,6 +21,7 @@ internal sealed class GunshipLook : Look
     {
         ["grey"] = (new Color(.23f, .245f, .26f), .3f), ["port"] = (new Color(.05f, .05f, .055f), .2f),
         ["black"] = (new Color(.10f, .105f, .11f), .35f), ["glass"] = (new Color(.03f, .05f, .07f), .9f),
+        ["steel"] = (new Color(.20f, .205f, .21f), .4f),
     };
 
     private static GunshipLook look;
@@ -38,17 +39,17 @@ internal sealed class GunshipLook : Look
 
     internal override string Name => "AC-48";
     internal override string Folder => "ac48";
-    internal override IEnumerable<string> Files => new[] { Paint, Shapes };
+    internal override IEnumerable<string> Files => new[] { Paint, Shapes, Picture, Bumps };
 
     internal override IReadOnlyList<Switch> Switches { get; } = new[]
     {
-        new Switch(Switch.Aircraft, "AC-48 Bustard", "A dark grey paint, gun ports, two cameras, an aerial on the back and flare boxes."),
+        new Switch(Switch.Aircraft, "AC-48 Bustard", "A dark grey paint, armoured mounts for the three guns, plates over the windows, two cameras and flare boxes."),
     };
 
     internal override void Start(Harmony harmony, Assembly mod)
     {
         look = this;
-        shapes = new Extras(At(Shapes), Name, paints);
+        shapes = new Extras(At(Shapes), Name, paints, Extras.On.Parts, new ShapeSheet(Name, At(Picture), At(Bumps), .1f, .3f, fittings.Stop));
         harmony.Patch(Find.Method(typeof(Aircraft), nameof(Aircraft.Awake)), postfix: Find.Own(typeof(GunshipLook), nameof(AfterAwake)));
     }
 
@@ -100,7 +101,8 @@ internal sealed class GunshipLook : Look
     private void Attach(Aircraft aircraft)
     {
         var shown = new List<Renderer>();
-        Renderer hull = aircraft.GetComponentsInChildren<Renderer>(true).FirstOrDefault();
+        Renderer[] all = aircraft.GetComponentsInChildren<Renderer>(true);
+        Renderer hull = all.FirstOrDefault(one => one.sharedMaterial != null && (one.sharedMaterial == skin || one.sharedMaterial.name == Skin));
         string missing = hull == null ? "the hull" : shapes.Attach(aircraft, hull, shown);
         if (!said) Say(missing != null ? $"shapes: {missing} is missing, so it looks like a UC-48 with guns" : $"shapes: {shown.Count} on top of the UC-48's");
         said = true;

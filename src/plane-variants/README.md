@@ -87,14 +87,15 @@ The Su-57 with the engines that it was designed for.
 
 ## B-1R Lancer
 
-The B-1B as a missile carrier that also fights aircraft.
+The B-1B made harder to find, as a missile carrier that also fights aircraft. The missiles are made for rails under a wing, so `Regional.cs` lets them drop out of
+the doors before their motor starts. Inside the bays they add nothing to the signature or the drag.
 
 | | B-1R |
 | --- | --- |
 | Thrust | 35% more than the B-1B, also with afterburner |
 | Radar | 120 km |
-| Radar signature | half as large again, because of the pylons |
-| Weapons | the B-1B's bays, and eight long-range air-to-air missiles on two rows of pylons under the belly |
+| Radar signature | 0.02, against 0.1 for the B-1B and 0.01 for the Darkreach |
+| Weapons | the B-1B's bays, or four long-range air-to-air missiles in each of the two front ones |
 
 ## Su-34MP Fullback
 
@@ -110,13 +111,13 @@ our version only.
 
 ## AC-48 Bustard
 
-A small gunship for short fields. Its guns look out of the left side, so it circles to the left around the target.
+A small gunship for short fields. Its guns look out of the left side, so it circles to the left around the target. Two sit in ball mounts, the howitzer in the door, which stays open.
 
 | | AC-48 |
 | --- | --- |
 | Front gun | 30 mm, 450 shots a minute, up to 3 km, 500 rounds |
 | Middle gun | 40 mm, 120 shots a minute, up to 4.5 km, 200 rounds |
-| Rear gun | 105 mm howitzer, 10 shots a minute, up to 7 km, 40 rounds |
+| Rear gun | 105 mm howitzer in the left door, 10 shots a minute, up to 7 km, 40 rounds |
 | Sight | finds ground units up to 12 km away |
 | Flares | 120 |
 | Left out | the cargo bay and the door guns |

@@ -5355,6 +5355,10 @@
      "Count": 99
     },
     {
+     "UnitType": "KY_A-6",
+     "Count": 99
+    },
+    {
      "UnitType": "solar_su30",
      "Count": 99
     },
@@ -5368,6 +5372,10 @@
     },
     {
      "UnitType": "KR41A_Koshchei",
+     "Count": 99
+    },
+    {
+     "UnitType": "KY_EA-6B",
      "Count": 99
     },
     {

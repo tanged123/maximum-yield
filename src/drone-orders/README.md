@@ -41,7 +41,7 @@ rudders fold. Folded it is a little smaller than a Q-4D, so it fits wherever one
   aboard, the C-75's hold for spare drones stays empty, and a drone whose bay is taken lands at a base.
 - **No change of class.** A Q-4D can go out again as another class. A Hydra goes out as what it was.
 - **The MQ-53L Mantis** ([Mantis](../mantis) 1.1.0) follows the same rules: it folds, keeps its bay and isn't re-armed as another class.
-- **Speed.** A Hydra flies about 180 m/s at most. It can't catch a carrier that is faster, so slow down to get it back.
+- **Speed.** A Hydra or a small Mantis flies about 180 m/s at most. It can't catch a carrier that is faster, so slow down to get it back.
 - **Which carriers offer it** is up to Modpack Balance (`DroneBays.cs`), which also has the place where it hangs. To leave the Hydra
   out again, go back to a Drone Orders before 1.3.0: Modpack Balance then hides it on these carriers.
 

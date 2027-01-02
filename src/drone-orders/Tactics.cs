@@ -35,6 +35,7 @@ internal static class Tactics
     {
         ["UCAV1_internal_A2A"] = Skill.Air, ["Msp_UCAV1_Gunfighter"] = Skill.Air, ["Aryx_UCAV1_internal_Fighter"] = Skill.Air, ["P_MiniDrone1_single_A2A"] = Skill.Air,
         ["UCAV1_internal_A2G"] = Skill.Ground, ["Aryx_UCAV1_internal_Strike"] = Skill.Ground, ["P_MiniDrone1_single_A2G"] = Skill.Ground,
+        ["MY_MQ53L_AGM"] = Skill.Ground, ["MY_MQ53L_AGR"] = Skill.Ground,
         [Drones.VortexAir] = Skill.Air, [Drones.KestrelAir] = Skill.Air, [Drones.VortexGround] = Skill.Ground, [Drones.KestrelGround] = Skill.Ground,
         ["Aryx_UCAV1_internal_EWAR"] = Skill.Radar, ["baanish_ucav1_karambit6"] = Skill.Radar
     };

@@ -213,6 +213,8 @@ internal static class Check
     private static void Plans()
     {
         That(Tactics.SkillOf("UCAV1_internal_A2A") == Tactics.Skill.Air && Tactics.SkillOf("JP_FQ20_A") == Tactics.Skill.Any && Tactics.SkillOf(null) == Tactics.Skill.Any, "skills");
+        foreach (string mantis in new[] { "MY_MQ53L_AGM", "MY_MQ53L_AGR" })
+            That(Tactics.For(Tactics.Task.FightAir, Tactics.SkillOf(mantis)) == Tactics.Role.Aboard && Tactics.For(Tactics.Task.HelpArmy, Tactics.SkillOf(mantis)) == Tactics.Role.Hunt, mantis + " hunts on the ground only");
         foreach (Tactics.Skill skill in Enum.GetValues(typeof(Tactics.Skill)))
         {
             That(Tactics.For(Tactics.Task.Ready, skill) == Tactics.Role.Aboard, "ready keeps " + skill);

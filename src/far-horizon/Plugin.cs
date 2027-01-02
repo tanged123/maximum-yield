@@ -10,10 +10,10 @@ namespace FarHorizon;
 /// <summary>
 /// What the player sees in the distance. The game draws nothing beyond 80 km, and from high up only its haze hides where the sea is cut
 /// off. This draws the sea on to 180 km and keeps the haze, which Client Effects &amp; Weather and Dawn thin above 12 km. It also draws
-/// forests three times as far as the game does, softens the condensation trails of Client Effects &amp; Weather, and makes nights
-/// glow less and hide less.
+/// forests three times as far as the game does, softens the condensation trails of Client Effects &amp; Weather, makes nights
+/// glow less and hide less, and puts the storms' lightning inside the clouds.
 /// </summary>
-[BepInPlugin("tanged123.farhorizon", "Far Horizon", "1.4.1")]
+[BepInPlugin("tanged123.farhorizon", "Far Horizon", "1.4.2")]
 [BepInDependency("aaron.boscali.weather-unified")]
 [BepInDependency(Dawn, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
@@ -38,6 +38,8 @@ public sealed class Plugin : BaseUnityPlugin
             new AcceptableValueRange<float>(0f, 1f)));
         ConfigEntry<bool> nights = Config.Bind("Nights", "Clearer storm nights", true,
             "Thinner and less black haze in storms at night, so that fires and flames show from farther away. Days stay as they are. Applies at once.");
+        ConfigEntry<bool> lightning = Config.Bind("Storms", "Lightning inside the clouds", true,
+            "Flashes flicker through parts of the clouds instead of lighting up the whole sky as one white ball. Applies to the next flash.");
         var harmony = new Harmony("tanged123.farhorizon");
         Install("The edge of the sea stays visible from very high up. ", () => Haze.Install(harmony, Haze.ClientEffects, () => haze.Value));
         if (Chainloader.PluginInfos.ContainsKey(Dawn))
@@ -57,6 +59,13 @@ public sealed class Plugin : BaseUnityPlugin
         });
         if (Chainloader.PluginInfos.ContainsKey(Dawn))
             Install("Storm nights keep Dawn's haze. ", () => Nights.InstallDawn(harmony, () => nights.Value));
+        Install("Lightning stays as the game has it. ", () =>
+        {
+            Storms.Install(harmony, () => lightning.Value);
+            Logger.LogInfo("Lightning: flickers inside the clouds");
+        });
+        if (Chainloader.PluginInfos.ContainsKey(Dawn))
+            Install("Dawn's storms have thunder without light in the clouds. ", () => Storms.InstallDawn(harmony, () => lightning.Value));
         Install("Contrails keep their hard edges. ", () => Contrails.Install(harmony, () => contrails.Value));
     }
 

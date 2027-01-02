@@ -26,6 +26,7 @@ internal static class Check
         Trails(folders[0]);
         Trees();
         Night();
+        Lightnings();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -199,6 +200,62 @@ internal static class Check
         double before = Math.Exp(-6000 * (.0005 + haze(1f))), after = Math.Exp(-6000 * (Nights.Thinned(.0005f, Nights.HazeLeft, 1f) + haze(Nights.Thinned(1f, Nights.StormLeft, 1f))));
         That(before < .01 && after > .08, $"of a flame 6 km away in a storm at night {after:P0} shows instead of {before:P1}");
         Fits("FarHorizon", "Nights", 8, "the nights");
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Lightnings()
+    {
+        var harmony = new Harmony("check.storms");
+        Storms.Install(harmony, () => true);
+        Storms.InstallDawn(harmony, () => true);
+        That(harmony.GetPatchedMethods().Count() == 2, "the lightning is hooked in two places, one of them in Dawn");
+
+        // The game puts its light at (place + sum of the 30 points) / 30, with the place counted from a moving origin.
+        var origin = new UnityEngine.Vector3(5000f, -40f, -12000f);
+        var strike = new UnityEngine.Vector3(31000f, 2300f, -8000f);
+        That((Storms.StrikePlace((strike + origin + strike * 30f) / 30f, origin) - strike).magnitude < 1f, "a flash is where the game's strike and its thunder are");
+
+        // What the cloud shader shows of a light at this distance, in front of thick cloud.
+        Func<double, double, double, double> shows = (strength, reach, d) => strength * Math.Pow(Math.Max(1 - Math.Pow(d / reach, 4), 0), 2) / (4 * Math.PI * d * d);
+        double most = 0, longest = 0; int bolts = 0, together = 0; bool inside = true, ends = true;
+        for (int n = 0; n < 2000; n++)
+        {
+            var flash = new Flash(new Random(n), n % 2 == 0);
+            if (flash.Bolts.Count > 0) bolts++;
+            foreach (UnityEngine.Vector3 light in flash.Lights) inside &= light.y >= Flash.Lowest && light.y <= Flash.Highest;
+            int first = 0;
+            for (float t = 0; t < Flash.Length; t += .01f)
+            {
+                double sum = 0; int lit = 0;
+                for (int i = 0; i < Flash.Spots; i++)
+                {
+                    float b = flash.Brightness(i, t);
+                    if (b > .5f) lit++;
+                    // Seen 300 m above the cloud base, right below this spot.
+                    sum = Math.Max(sum, b * shows(Flash.Strength, Flash.Reach, flash.Lights[i].y - 300));
+                }
+                if (lit == Flash.Spots) first++;
+                most = Math.Max(most, sum);
+                if (sum > .02) longest = Math.Max(longest, t);
+            }
+            if (first > 5) together++;
+            ends &= flash.Brightest(Flash.Length) == 0f;
+        }
+        double ball = shows(2e7, 20000, 300);
+        That(inside && ends && bolts == 1000, "every flash stays inside the clouds and goes out; half of them have bolts when asked");
+        That(most < 1.0, $"the brightest spot shows {most:F2}, a bit less than white; the game's ball {ball:F0} at 300 m");
+        That(together < 200, $"all spots light up at once in {together / 20.0:F1}% of the flashes, so the clouds flicker in parts");
+        That(longest > .4 && longest < 1.1, $"the longest flicker lasts {longest:F2} s");
+        That(StormLights.Flashes * Flash.Spots + StormLights.Grounds <= 16, "the game's clouds take all lights at once");
+        That(StormLights.Entry > Flash.Strength && Flash.NearCamera(300f) * shows(Flash.Strength, Flash.Reach, 300) < 1, "a strike that comes down is brighter than a flash in the clouds, and one next to the camera doesn't blind");
+
+        Type director = AccessTools.TypeByName("BoscaliSummer.Features.Weather.Domain.LightningMath");
+        MethodInfo envelope = AccessTools.Method(director, "FlashEnvelope");
+        bool same = true;
+        for (float t = 0; t < .8f; t += .01f) same &= Math.Abs((float)envelope.Invoke(null, new object[] { t }) - StormLights.Stroke(t)) < 1e-4f;
+        That(same, "the light of a strike flickers as Dawn's bolt does");
+        Fits("FarHorizon", "Storms", 6, "the lightning");
+        Fits("FarHorizon", "StormLights", 10, "its lights");
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

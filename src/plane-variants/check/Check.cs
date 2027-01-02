@@ -405,7 +405,7 @@ internal static class Check
         AircraftDefinition definition = Definition();
         var twin = new PlaneVariants.J20s.TwinSeat();
         twin.Change(definition, ours);
-        That(definition.aircraftParameters.rankRequired == 5 && Field<float>(ours.GetComponentsInChildren<FuelTank>(true).Single(), "fuelCapacity") == 920f, "the J-20S pays for its seat with fuel");
+        That(definition.aircraftParameters.rankRequired == 4 && Field<float>(ours.GetComponentsInChildren<FuelTank>(true).Single(), "fuelCapacity") == 920f, "the J-20S pays for its seat with fuel");
         That(before.SequenceEqual(ours.GetComponentsInChildren<AeroPart>(true).Select(part => part.mass)), "and no part's weight changes, which the J-20's mod would refuse");
         if (mod == null || inner == null)
         {

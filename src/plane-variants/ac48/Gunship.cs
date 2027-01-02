@@ -70,7 +70,7 @@ internal sealed class Gunship : Variant
         definition.description = "A UC-48 with guns in place of its hold. A 30 mm chaingun, a 40 mm gun and a 105 mm howitzer look out of its left side, so fly a slow "
             + "circle to the left around the target, from 2 km up and 3 to 5 km away. The guns pick targets by themselves, or fire where the pilot looks. It is slow and hardly armoured: "
             + "stay away from air defences and fighters.";
-        definition.value = 34f;
+        definition.value = 45f;
         definition.roleIdentity = new RoleIdentity { antiSurface = 0.7f, antiAir = 0.05f };
         parameters.rankRequired = 2;
 

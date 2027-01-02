@@ -49,9 +49,9 @@ internal sealed class StrongFelon : Variant
         definition.code = "Su-57M";
         definition.description = "The Su-57 with its final engines. Their flat nozzles hide it from radars behind it, and with 18% more thrust it climbs and turns better and flies faster without "
             + "afterburner. Its radar sees a little further. It takes the Su-57's weapons in the same bays.";
-        definition.value = 190f;
+        definition.value = 165f;
         definition.radarSize *= 0.8f;
-        definition.aircraftParameters.rankRequired = 5;
+        definition.aircraftParameters.rankRequired = 4;
         Equipment.Scale<Turbojet>(aircraft, "maxThrust", Stronger);
         Equipment.Part(aircraft, "fuselage_R").mass += 200f;
 

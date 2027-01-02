@@ -36,8 +36,8 @@ internal sealed class TwinSeat : Variant
         definition.code = "J-20S";
         definition.description = "The J-20 with a second seat. The pilot in the back leads drones, so it can take off with four light ones or two heavy ones, twice as many as other fighters. "
             + "It flies and fights like the J-20A, from the same bays, with a little less fuel.";
-        definition.value = 175f;
-        definition.aircraftParameters.rankRequired = 5;
+        definition.value = 165f;
+        definition.aircraftParameters.rankRequired = 4;
         Equipment.Scale<FuelTank>(aircraft, "fuelCapacity", 0.92f);
     }
 

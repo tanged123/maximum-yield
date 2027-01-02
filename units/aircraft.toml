@@ -1694,13 +1694,13 @@ nation = "Russia"
 tier = "Advanced"
 weapons_of = ["Russia"]
 loadouts = ["Stealth", "Air to air", "Strike", "SEAD"]
-price = { ours = 190, author = 0 }
-rank = { ours = 5, author = 0 }
+price = { ours = 165, author = 0 }
+rank = { ours = 4, author = 0 }
 carries = [
     "R-73", "R-77-1", "Kh-31P", "Kh-35U", "Kh-38ML", "Kh-38MT", "Kh-58UShK", "Kh-59MK2", "KAB-500L", "KAB-500Kr", "Grom-2",
 ]
 carries_added = ["K-30M"]
-why = "The Su-57 with the engines it was designed for: 18% more thrust, a radar that sees a little further, and harder to find. So it stands beside the sixth generation at rank 5."
+why = "The Su-57 with the engines it was designed for: 18% more thrust, a radar that sees a little further, and harder to find. It is still far easier to find than the F-22E, so it keeps the Su-57's rank."
 ace_tier = 2
 from_ships = false
 span = 14
@@ -2024,11 +2024,11 @@ nation = "China"
 tier = "Elite"
 weapons_of = ["China"]
 loadouts = ["Stealth: PL-15E", "Long range: PL-17E | PL-16E | PL-15E", "Strike", "SEAD"]
-price = { ours = 175, author = 0 }
-rank = { ours = 5, author = 0 }
+price = { ours = 165, author = 0 }
+rank = { ours = 4, author = 0 }
 carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "PL-17E", "LS-6 250", "LS-6 500", "LD-10"]
 carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost", "MPS-90"]
-why = "The J-20A with a second pilot who leads drones, twice as many as any other fighter brings. That is worth a rank more, although it flies the same with a little less fuel."
+why = "The J-20A with a second pilot who leads drones, twice as many as any other fighter brings. It flies the same with a little less fuel, so it keeps the rank and costs a little more."
 ace_tier = 2
 from_ships = false
 tail_hook = false
@@ -2298,11 +2298,11 @@ tier = "Bomber"
 weapons_of = ["US", "NATO"]
 loadouts = ["Air to air: AIM-260A JATM", "Cruise missiles: AGM-158 JASSM", "Strike: GBU-64 JDAM-ER/@Glide", "Anti-ship"]
 heavy = true
-price = { ours = 230, author = 0 }
+price = { ours = 215, author = 0 }
 rank = { ours = 5, author = 0 }
 carries = ["AIM-120D", "AIM-260A JATM", "GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-154 JSOW", "AGM-158 JASSM"]
 carries_added = ["GBU-31V2/B", "GBU-38/B"]
-why = "The B-1B with a third more thrust, a long-range radar and eight air-to-air missiles under the belly. The pylons make it easier to see."
+why = "The B-1B with a third more thrust, a long-range radar and eight air-to-air missiles under the belly. The pylons make it easier to see, so it costs a little less than the Darkreach."
 from_ships = false
 angel_flares = true
 span = 41.8
@@ -2680,9 +2680,9 @@ nation_guessed = true
 tier = "Workhorse"
 weapons_of = ["US", "NATO"]
 loadouts = ["Gunship"]
-price = { ours = 34, author = 0 }
+price = { ours = 45, author = 0 }
 rank = { ours = 2, author = 0 }
-why = "A cheap gunship for short fields: three guns out of its left side, and no room for cargo. It is slow and hardly armoured, so it works best where the air defences are gone."
+why = "A small gunship for short fields: three guns out of its left side, and no room for cargo. Its howitzer reaches 7 km, so it costs more than the A-10E. It is slow and hardly armoured, so it works best where the air defences are gone."
 from_ships = false
 span = 17.1
 length = 14.4

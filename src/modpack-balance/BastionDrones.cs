@@ -51,7 +51,7 @@ namespace ModpackBalance
         internal static IEnumerable<WeaponMount> Racks(Encyclopedia book)
         {
             if (!DroneBays.Returning().Any()) return Enumerable.Empty<WeaponMount>();
-            return DroneBays.Stock.Concat(DroneBays.Returning()).Concat(DroneBays.HydrasReturn() ? DroneBays.Hydras : new string[0]).Select(key => Find(book, key)).Where(mount => mount != null);
+            return DroneBays.Stock.Concat(DroneBays.Returning()).Concat(DroneBays.HydrasReturn() ? DroneBays.Hydras : new string[0]).Concat(DroneBays.ReturningMantises()).Select(key => Find(book, key)).Where(mount => mount != null);
         }
 
         private static WeaponMount Find(Encyclopedia book, string single)

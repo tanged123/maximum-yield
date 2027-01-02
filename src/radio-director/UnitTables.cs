@@ -22,6 +22,8 @@ namespace RadioDirector
             ["Aryx_LightFighter1"] = "Pepper",
             ["ms17poacher"] = "Hopper",
             ["MQ53Mantis"] = "Heron",
+            ["MY_MQ53N"] = "Heron",
+            ["MY_RQ53"] = "Heron",
             ["OH58D_Kiowa"] = "Lasso",
             ["AH16N_LittleOwl"] = "Sandpiper",
             ["UtilityHelo1"] = "Dustoff",
@@ -136,6 +138,7 @@ namespace RadioDirector
             "Gnat",
             "Hopper",
             "Heron",
+            "Heron",
             "Dart",
         };
 
@@ -147,6 +150,8 @@ namespace RadioDirector
             "qs46",
             "ms17poacher",
             "MQ53Mantis",
+            "MY_MQ53N",
+            "MY_MQ53L",
             "JP_FQ20_AN",
             "kestrel",
             "ADF11F_WeaponUAV",

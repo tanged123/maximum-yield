@@ -13,7 +13,7 @@ namespace DroneOrders;
 /// </summary>
 internal static class Drones
 {
-    internal const string Hammerhead = "UCAV1", Hydra = "P_MiniDrone1", Kestrel = "kestrel", Vortex = "JP_FQ20_A";
+    internal const string Hammerhead = "UCAV1", Hydra = "P_MiniDrone1", Kestrel = "kestrel", Vortex = "JP_FQ20_A", Mantis = "MY_MQ53L";
 
     /// <summary>The heavy wingmen by what they are armed for. No carrier has them, so these names are this plugin's own.</summary>
     internal const string VortexAir = "JP_FQ20_A_A2A", VortexGround = "JP_FQ20_A_A2G", KestrelAir = "kestrel_A2A", KestrelGround = "kestrel_A2G";
@@ -35,12 +35,13 @@ internal static class Drones
         ("Aryx_UCAV1_internal_Fighter", "FIGHTER"), ("Aryx_UCAV1_internal_Strike", "STRIKE"), ("Aryx_UCAV1_internal_EWAR", "EWAR"),
         ("baanish_ucav1_karambit6", "SUPPRESSION"), ("P_MiniDrone1_single_A2A", "HYDRA A2A"), ("P_MiniDrone1_single_A2G", "HYDRA A2G"),
         (Hammerhead, "Q-4D"), (Hydra, "HYDRA"), (Kestrel, "KESTREL"), (Vortex, "FQ-20A"), (Raven.Drone, "LASER"),
-        (VortexAir, "FQ-20A A2A"), (VortexGround, "FQ-20A A2G"), (KestrelAir, "FQ-106 A2A"), (KestrelGround, "FQ-106 A2G")
+        (VortexAir, "FQ-20A A2A"), (VortexGround, "FQ-20A A2G"), (KestrelAir, "FQ-106 A2A"), (KestrelGround, "FQ-106 A2G"),
+        ("MY_MQ53L_AGM", "MANTIS AGM"), ("MY_MQ53L_AGR", "MANTIS AGR"), (Mantis, "MANTIS")
     };
 
     /// <summary>Whether this type of aircraft has nobody aboard and is meant to come back.</summary>
     internal static bool Is(UnitDefinition definition) =>
-        definition != null && (definition.jsonKey == Hammerhead || definition.jsonKey == Hydra || definition.jsonKey == Kestrel || definition.jsonKey == Vortex);
+        definition != null && (definition.jsonKey == Hammerhead || definition.jsonKey == Hydra || definition.jsonKey == Kestrel || definition.jsonKey == Vortex || definition.jsonKey == Mantis);
 
     internal static bool IsHeavy(string kind) => Heavy.ContainsKey(kind);
 

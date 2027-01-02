@@ -76,6 +76,7 @@ internal static class Check
         That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes))?.Postfixes.Count == 1, "the plugin hears when the game's list is filled");
 
         That(Stays(new Case()), "a drone without a target stays up near an objective");
+        That(Stays(new Case { Key = "MY_MQ53N" }) && Stays(new Case { Key = "MY_RQ53" }), "so do the carrier and the high-altitude version");
         That(!Stays(new Case { Key = "CAS1" }), "other aircraft go home after 15 seconds, as in the game");
         That(Stays(new Case { Met = true }), "it also stays after it has met an enemy, which the game's pilots don't");
         That(!Stays(new Case { Empty = true }), "out of weapons, it goes home");
@@ -86,9 +87,9 @@ internal static class Check
 
         AIPilotCombatModes state = Fly(new Case());
         Height(state, 20);
-        That(Get<float>(state, "targetHeight") <= Mantis.Rules.Lead + 0.1f && Get<float>(state, "targetHeight") > 100f, "it asks for a gentle climb");
+        That(Get<float>(state, "targetHeight") <= Mantis.Rules.Medium.Lead + 0.1f && Get<float>(state, "targetHeight") > 100f, "it asks for a gentle climb");
         GlobalPosition to = Get<GlobalPosition>(state, "destination");
-        That(Get<bool>(state, "followTerrain") && Math.Abs(Distance(to, 42000f, 0f) - Mantis.Rules.Radius) < 1f, "it steers for the circle on home's side of the objective");
+        That(Get<bool>(state, "followTerrain") && Math.Abs(Distance(to, 42000f, 0f) - Mantis.Rules.Medium.Radius) < 1f, "it steers for the circle on home's side of the objective");
         That(Get<ControlInputs>(state, "controlInputs").throttle == 1f, "and climbs at full power");
         state = Fly(new Case { Ordered = true });
         Set(state, "targetHeight", 1000f);
@@ -163,7 +164,7 @@ internal static class Check
         {
             for (int second = 0; second < 300 && pilot.currentState == state; second++, now++)
             {
-                if (second == 20 && !what.Met) pilot.flightInfo.EnemyContact = what.Key != "MQ53Mantis" || !what.HasObjective;
+                if (second == 20 && !what.Met) pilot.flightInfo.EnemyContact = what.Key == "CAS1" || !what.HasObjective;
                 AccessTools.Method(typeof(AIPilotCombatModes), "NoTarget").Invoke(state, new object[] { false, true });
             }
         }

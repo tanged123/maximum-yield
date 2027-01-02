@@ -294,6 +294,94 @@ note = "A large, slow drone for reconnaissance and strikes. It finds tanks from 
 in_guide = false  # no licence and no author known
 in_missions = false  # until a player has flown it
 
+[MY_MQ53N]
+name = "MQ-53N Sea Mantis"
+group = "Drones"
+mod = "mantis"
+ai = "common"
+ai_jobs = ["prop", "drone"]
+callsign = "Heron"
+nation = "Boscali"
+nation_guessed = true
+arsenal = "both"  # as the Mantis
+tier = "Workhorse"
+weapons_of = ["US", "NATO"]
+loadouts = ["Anti-ship: JSM | SEA BREAKER | AGM-48", "Close support: AGM-68 | AGM-48 | @Rocket", "Recon: Eyeball Mk.II"]
+carries = ["JSM", "SEA BREAKER", "MK 54 MAKO"]
+price = { ours = 26, author = 0 }
+rank = { ours = 2, author = 0 }
+radar_size = { ours = 0.12, author = 0 }
+top_speed = 590
+from_ships = true
+tail_hook = true
+span = 23.1
+length = 12.7
+takeoff = 600
+hangars = ["Medium", "Large"]
+takeoff_music = "Q-4D Hammerhead"
+no_own_music = true
+map_from_model = true
+why = "The Mantis for carriers, with a radar that sees ships at 40 km and weapons to sink them. That and the stronger airframe make it dearer and one rank higher than the land version."
+note = "Its wings fold on deck. It takes off over the ramp and lands on the wires. Its radar sees ships, not aircraft."
+in_guide = false  # made from the Mantis's model, which has no licence
+in_missions = false  # until a player has flown it
+
+[MY_RQ53]
+name = "RQ-53 Mantis"
+group = "Support"
+mod = "mantis"
+ai = "rare"
+ai_jobs = ["support"]
+callsign = "Heron"
+nation = "Boscali"
+nation_guessed = true
+arsenal = "both"  # as the Mantis
+tier = "Workhorse"
+weapons_of = ["US", "NATO"]
+loadouts = ["AWACS"]
+price = { ours = 60, author = 0 }
+rank = { ours = 3, author = 0 }
+radar_size = { ours = 0.15, author = 0 }
+top_speed = 560
+from_ships = false
+span = 34.9
+length = 12.7
+takeoff = 600
+hangars = ["Large"]
+takeoff_music = "Q-4D Hammerhead"
+no_own_music = true
+map_from_model = true
+why = "A radar picket without a crew. It sees less far than the Primrose and carries nothing, so it costs half as much."
+note = "Its radar sees aircraft at 80 km. It has no weapons and circles at 8,000 m, 30 km behind what it watches."
+in_guide = false  # made from the Mantis's model, which has no licence
+in_missions = false  # until a player has flown it
+
+[MY_MQ53L]
+name = "MQ-53L Mantis"
+group = "Drones"
+mod = "mantis"
+ai = "carried"  # only big planes launch it
+nation = "Boscali"
+nation_guessed = true
+arsenal = "both"  # as the Mantis
+tier = "Fodder"
+weapons_of = ["US", "NATO"]
+loadouts = ["Close support: AGM-48 | @Rocket"]
+price = { ours = 6, author = 0 }
+rank = { ours = 1, author = 0 }
+radar_size = { ours = 0.03, author = 0 }
+top_speed = 650
+from_ships = false
+span = 11.1
+length = 8.1
+takeoff_music = "Q-4D Hammerhead"
+no_own_music = true
+map_from_model = true
+why = "A small scout that a big plane launches and takes back. It has two light missiles and a camera, and is cheaper than a Q-4D because it can't fight aircraft."
+note = "The C-75, B-75, C-31F, Praetor and Bastion launch it. Its camera finds tanks from 12 km away, and it marks one target."
+in_guide = false  # made from the Mantis's model, which has no licence
+in_missions = false  # until a player has flown it
+
 # ---- Helicopters and tiltrotors
 
 [OH58D_Kiowa]

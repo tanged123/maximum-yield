@@ -207,7 +207,7 @@ public sealed class Captain : MonoBehaviour
         {
             if (Bay.Busy(bay)) continue;
             Aircraft home = Bay.Wing(bay).Where(one => one.Player == null && one.LocalSim).OrderBy(one => one.GetFuelLevel())
-                .FirstOrDefault(one => one.GetFuelLevel() < LowFuel || !fight && room < 0);
+                .FirstOrDefault(one => one.GetFuelLevel() < LowFuel || !fight && room < 0 || Hangars.IsEmptyMantis(one));
             if (home != null && Bay.TakeBack(bay, home) == null) room++;
             else if (room > 0 && Bay.Stock(bay) > 0 && Bay.Launch(bay) == null) room--;
         }

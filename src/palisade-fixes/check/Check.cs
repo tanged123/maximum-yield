@@ -112,6 +112,32 @@ internal static class Check
         int limit = (int)AccessTools.Field(berths, "Limit").GetRawConstantValue();
         int most = kind < 0 ? 0 : Math.Min(limit, (int)(length / (float)Theirs("Berths", "Pitch", kind)) * (int)Theirs("Berths", "Lanes", kind));
         That(most == 24, $"{most} Q-4D fit into a hangar");
+
+        // With the Mantis: the same places for both kinds, and a mixed hangar that the mod itself accepts.
+        int small = (int)Ours("Hangars").GetField("Place", All).GetRawConstantValue(), every = (int)Ours("Hangars").GetField("Every", All).GetRawConstantValue();
+        float before = (float)Theirs("Berths", "Pitch", small);
+        Call("Hangars", "AddMantis", new Harmony("check.Mantis"));
+        That(types[small] == "MY_MQ53L" && types[kind] == "UCAV1", $"the small Mantis takes the place of another aircraft in the mod's list");
+        That(before != 10.1f && (float)Theirs("Berths", "Pitch", small) == (float)Theirs("Berths", "Pitch", kind) && (int)Theirs("Berths", "Lanes", small) == (int)Theirs("Berths", "Lanes", kind), "and has the same room as a Q-4D");
+        That((int)Theirs("Berths", "Lanes", 0) == 1, "the others keep theirs");
+
+        object full = Mixed(kind, small, every, most);
+        var arguments = new object[] { full, null };
+        That((bool)AccessTools.Method(berths, "Pack").Invoke(null, arguments), $"{most - most / every} Q-4D and {most / every} Mantises fit into a hangar together");
+    }
+
+    /// <summary>A hangar's list as the plugin writes it.</summary>
+    private static Array Mixed(int kind, int small, int every, int count)
+    {
+        Type place = AccessTools.TypeByName("AirborneCarrier.BerthSpec");
+        Array list = Array.CreateInstance(place, count);
+        for (int i = 0; i < count; i++)
+        {
+            object one = Activator.CreateInstance(place, true);
+            AccessTools.Field(place, "kind").SetValue(one, i % every == every - 1 ? small : kind);
+            list.SetValue(one, i);
+        }
+        return list;
     }
 
     /// <summary>The new exhausts have the names that the mod's own file uses, and fit together.</summary>

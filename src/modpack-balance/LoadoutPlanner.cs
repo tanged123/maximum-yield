@@ -122,7 +122,7 @@ namespace ModpackBalance
             ["Jammer"] = (Names("KG600 ECM Pod"), Names("AEC-124 Offensive Jammer|Radar Jamming Pod|ECM Pod|MJP-67")),
             ["Torpedo"] = (Names("HAAWC MK 54|MK 54 MAKO|APR-3M ORLAN"), Names("LT-324 ASW torpedo|LT-324|LT-324G glide ASW torpedo|LT-324G|Type-88 'Lemon'|SCT-350 'Mako'")),
             ["Sonobuoy"] = (Names("AN/SSQ-53F"), Names("SB-Hunt|SB-Mix|AN/SSQ-53F")),
-            ["Drone"] = (Names("FQ-102 Hydra (A2G)"), Names("Q-4D (Interceptor)|Q-4D (Strike)|Q-4D (A2G)|FQ-102 Hydra (A2G)|FQ-102 Hydra (A2A)|Q-4D (A2A)"))
+            ["Drone"] = (Names("FQ-102 Hydra (A2G)"), Names("Q-4D (Interceptor)|Q-4D (Strike)|Q-4D (A2G)|FQ-102 Hydra (A2G)|FQ-102 Hydra (A2A)|Q-4D (A2A)|MQ-53L Mantis (AGM)|MQ-53L Mantis (AGR)"))
         };
 
         /// <summary>

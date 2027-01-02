@@ -10,7 +10,7 @@ namespace Mantis;
 /// Turns the MQ-53 Mantis, an unarmed flight prototype, into a slow strike and reconnaissance drone (<see cref="Prototype"/>), and has
 /// computer-flown ones circle over the battle (<see cref="Loiter"/>). The author's file isn't changed. Without it, this does nothing.
 /// </summary>
-[BepInPlugin(Guid, "Mantis", "1.0.0")]
+[BepInPlugin(Guid, "Mantis", "1.1.0")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -19,7 +19,7 @@ public sealed class Plugin : BaseUnityPlugin
     internal static ManualLogSource Log { get; private set; }
 
     private static Encyclopedia book;
-    private static bool packsLoaded;
+    private static bool packsLoaded, family;
     private static AircraftDefinition finished;
 
     private void Awake()
@@ -29,6 +29,8 @@ public sealed class Plugin : BaseUnityPlugin
             "Computer-flown Mantis drones stay over the battle at medium height until they are out of weapons or low on fuel. Off: they fly low and go home "
             + "after 15 seconds without a target, like the game's other aircraft. Takes effect after a restart.").Value;
         WatchList(new Harmony(Guid));
+        if (Config.Bind("General", "Family", true, "Adds three more aircraft made from the Mantis: the MQ-53N for carriers, the RQ-53 radar drone and the MQ-53L, which "
+            + "large aircraft carry. Everyone in a game needs the same setting. Takes effect after a restart.").Value) AddFamily(new Harmony(Guid + ".family"));
         Api.StateChanged += PacksChanged;
         PacksChanged(Api.CurrentState);
         if (circles) Circle(new Harmony(Guid + ".loiter"));
@@ -37,6 +39,23 @@ public sealed class Plugin : BaseUnityPlugin
     /// <summary>Called before Modpack Balance, which is last in line here and reads what this writes.</summary>
     internal static void WatchList(Harmony harmony) =>
         harmony.Patch(Methods.Of(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), postfix: new HarmonyMethod(typeof(Plugin), nameof(ListLoaded)) { priority = Priority.First });
+
+    /// <summary>All of what the variants need from the game is found here, before any of them is made.</summary>
+    internal static void AddFamily(Harmony harmony)
+    {
+        try
+        {
+            harmony.Patch(Methods.Of(typeof(Airbase), nameof(Airbase.AddHangar)), new HarmonyMethod(typeof(Family.Hangars), nameof(Family.Hangars.BeforeAddHangar)));
+            harmony.Patch(Methods.Of(typeof(Unit), nameof(Unit.GetPrefabMass)), new HarmonyMethod(typeof(Family.FamilyList), nameof(Family.FamilyList.BeforeWeigh)));
+            harmony.Patch(Methods.Of(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), postfix: new HarmonyMethod(typeof(Plugin), nameof(ListComplete)) { priority = Priority.VeryLow });
+            family = true;
+        }
+        catch (Exception problem)
+        {
+            harmony.UnpatchSelf();
+            Log.LogWarning($"The game is different in this version, so there is only the one Mantis ({problem.Message})");
+        }
+    }
 
     // Not in Awake: the RTS mode may load after this plugin.
     private void Start()
@@ -78,6 +97,19 @@ public sealed class Plugin : BaseUnityPlugin
         Enter();
     }
 
+    /// <summary>After the mods that enter their weapons by themselves, and before Modpack Balance sorts out who keeps which.</summary>
+    private static void ListComplete()
+    {
+        try
+        {
+            Family.SeaMantis.Stock();
+        }
+        catch (Exception problem)
+        {
+            Log.LogError($"The MQ-53N has only the game's weapons: {problem}");
+        }
+    }
+
     /// <summary>
     /// Once the game's list and the packs are both there. The game and Blueprinter call this in the middle of their start-up, which
     /// an error would stop for good, so none may leave here.
@@ -93,10 +125,21 @@ public sealed class Plugin : BaseUnityPlugin
                 Log.LogInfo("The MQ-53 Mantis isn't installed");
                 return;
             }
-            if (drone == finished) return;
-            finished = drone;
             if (!Encyclopedia.Lookup.TryGetValue("UCAV1", out UnitDefinition donor)) throw new InvalidOperationException("the game has no Q-4D any more");
-            Prototype.Finish(drone, donor.unitPrefab.GetComponent<Aircraft>());
+            Aircraft hammerhead = donor.unitPrefab.GetComponent<Aircraft>();
+            bool first = drone != finished;
+            if (first)
+            {
+                finished = drone;
+                Prototype.Finish(drone, hammerhead);
+            }
+            if (family)
+            {
+                Family.FamilyList.Enter(book, drone, (AircraftDefinition)donor);
+                Family.SeaMantis.Stock();
+            }
+            // Last, because the variants are made from its whole skin.
+            if (first) Look.Breakup.Try(drone.unitName, () => Look.Breakup.Fit(drone.unitPrefab.GetComponent<Aircraft>(), hammerhead));
         }
         catch (Exception problem)
         {

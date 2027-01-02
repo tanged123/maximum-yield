@@ -344,6 +344,10 @@ internal static class Check
         That(Hydras.GetsArm(Hydras.Mercator, hydra, 1) && !Hydras.GetsArm(Hydras.Mercator, hydra, 2) && !Hydras.GetsArm(Hydras.Mercator, q4d, 1), "on the C-75 only a Hydra that hangs alone gets an arm here");
         That(Hydras.GetsArm(Carriers.Transport, hydra, 1) && Hydras.GetsArm("jp_bg280_bomber", q4d, 2) && !Hydras.GetsArm(Carriers.Transport, Kind(Drones.Kestrel), 1), "the other carriers' Q-4D and Hydras do, and no FQ-106");
 
+        AircraftDefinition mantis = Kind(Drones.Mantis);
+        That(Drones.Is(mantis) && Hydras.GetsArm(Hydras.Mercator, mantis, 1) && Hydras.GetsArm(Carriers.Transport, mantis, 1), "a small Mantis gets an arm on all of them");
+        That(!Hydras.Is(mantis), "and hangs where a Q-4D does, not as low as a Hydra");
+
         var drone = Alive<Aircraft>();
         ((Unit)drone).definition = hydra;
         var other = Alive<Aircraft>();
@@ -366,6 +370,9 @@ internal static class Check
             return (bool)room.Invoke(null, new[] { deck, one });
         };
         That(!Room(drone, new[] { Bay(q4d), Bay(q4d) }) && !Room(other, new[] { Bay(hydra) }), "no drone goes to a bay of the other type");
+        var small = Alive<Aircraft>();
+        ((Unit)small).definition = mantis;
+        That(!Room(small, new[] { Bay(q4d) }) && !Room(small, new[] { Bay(hydra) }) && Room(small, new[] { Bay(mantis) }), "nor does a Mantis");
         That(Room(drone, new[] { Bay(hydra), Bay(hydra) }), "bays of one type are left to the mod, which can use the hold");
         That(!Room(drone, new[] { Bay(hydra), Bay(q4d) }), "with both types aboard a full bay takes nobody");
         That(Room(drone, new[] { Bay(hydra, drone), Bay(q4d) }) && !Room(other, new[] { Bay(hydra, other), Bay(q4d) }), "but the one that its arm is out for");

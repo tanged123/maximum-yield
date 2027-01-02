@@ -453,8 +453,8 @@ bad = ["Off: the game is different", "No chaff for the older jets", "goes withou
 
 [[plugin]]
 name = "Mantis"
-good = [{ line = "MQ-53 Mantis is finished" }]
-bad = ["The MQ-53 goes without", "The MQ-53 stays an unarmed prototype", "so the drones go home without a target", "The MQ-53 Mantis isn't installed"]
+good = [{ line = "MQ-53 Mantis is finished" }, { line = "The Mantis family has 3 of 3 variants" }]
+bad = ["The Mantis family has 0 of", "The Mantis family has 1 of", "The Mantis family has 2 of", "No MQ-53", "No RQ-53", "so there is only the one Mantis", "has only the game's weapons", "stays in one piece", "doesn't come apart", "so they stay grey in every livery", "The MQ-53 goes without", "The MQ-53 stays an unarmed prototype", "so the drones go home without a target", "The MQ-53 Mantis isn't installed"]
 
 [[plugin]]
 name = "Winchester"
@@ -487,6 +487,7 @@ name = "Palisade Fixes"
 good = [
   { line = "On: only the computer flies it" },
   { line = "On: both hangars are full of drones" },
+  { line = "On: a quarter of them are small Mantises" },
   { line = "On: it has its own weapons and crew" },
   { line = "AC-91 Palisade is a flying ship now: 11 stations" },
   { line = "AC-91 Palisade: new exhausts and their heat stain are on" },

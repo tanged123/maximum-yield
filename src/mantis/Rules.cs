@@ -13,6 +13,19 @@ internal static class Rules
     /// </summary>
     internal static readonly (float Speed, float Thrust)[] Engine = { (0f, 1f), (100f, 0.94f), (140f, 0.85f), (170f, 0.52f), (190f, 0.22f), (220f, 0f) };
 
+    /// <summary>The carrier version's: a third more thrust for a start from 180 m of deck with a ramp. From 360 km/h on it is the same engine.</summary>
+    internal static readonly (float Speed, float Thrust)[] NavalEngine = { (0f, 1.35f), (50f, 1.25f), (100f, 0.95f), (140f, 0.85f), (170f, 0.52f), (190f, 0.22f), (220f, 0f) };
+
+    /// <summary>The high-altitude version's. Near 560 km/h it ends, and at 8,000 m it still climbs.</summary>
+    internal static readonly (float Speed, float Thrust)[] HighEngine = { (0f, 1f), (100f, 0.94f), (140f, 0.85f), (165f, 0.6f), (190f, 0.3f), (220f, 0f) };
+
+    /// <summary>The air-launched version's: a Q-4D with four fifths of its weight and a small engine that ends near 650 km/h. Newtons and m/s.</summary>
+    internal const float LittleMass = 0.8f, LittleThrust = 11000f, HammerheadThrust = 22000f, LittleTopSpeed = 180f;
+    internal static readonly (float Speed, float Thrust)[] LittleEngine = { (0f, 1f), (100f, 0.95f), (150f, 0.93f), (180f, 0.86f), (195f, 0.4f), (210f, 0f) };
+
+    /// <summary>How much stiffer the carrier version's dampers are.</summary>
+    internal const float NavalDamping = 1.3f;
+
     /// <summary>With full fuel and 1,500 kg of weapons it weighs 6,000 kg.</summary>
     internal const float MaxWeight = 6000f;
 
@@ -37,13 +50,38 @@ internal static class Rules
 
     // ---------- circling ----------
 
-    /// <summary>Metres above the ground. Guns and the smallest missiles don't reach it there.</summary>
-    internal const float Height = 3000f;
+    /// <summary>How a drone keeps watch. All in metres and m/s.</summary>
+    internal readonly struct Watch
+    {
+        internal readonly float Height, Radius;
 
-    internal const float Radius = 6000f;
+        /// <summary>The middle of the circle is this much nearer to home than the place it watches, so that it looks at it from the side.</summary>
+        internal readonly float StandOff;
 
-    /// <summary>The middle of the circle is this much nearer to home than the place it watches, so that it looks at it from the side.</summary>
-    internal const float StandOff = 8000f;
+        /// <summary>
+        /// It never asks for more than this above where it is. The autopilot looks about 1,600 m ahead, so 150 m is a climb of 5 degrees, which
+        /// the engine can hold. Steeper, it would lose speed, and below twice its landing speed the game sends a pilot down to 100 m.
+        /// </summary>
+        internal readonly float Lead;
+
+        /// <summary>Slower than this, or well below its height, it flies at full power.</summary>
+        internal readonly float Slow;
+
+        internal Watch(float height, float radius, float standOff, float lead, float slow)
+        {
+            Height = height;
+            Radius = radius;
+            StandOff = standOff;
+            Lead = lead;
+            Slow = slow;
+        }
+    }
+
+    /// <summary>The Mantis and its carrier version: guns and the smallest missiles don't reach them at 3,000 m.</summary>
+    internal static readonly Watch Medium = new Watch(3000f, 6000f, 8000f, 150f, 120f);
+
+    /// <summary>The unarmed one with the radar: high up, and far enough behind that fighters have to come for it.</summary>
+    internal static readonly Watch High = new Watch(8000f, 8000f, 30000f, 110f, 112f);
 
     /// <summary>How far along the circle the drone steers ahead of itself: a third of the radius.</summary>
     private const float Ahead = 1f / 3f;
@@ -51,38 +89,29 @@ internal static class Rules
     /// <summary>How fast the height it asks for changes, in metres for each second's look. A radar that finds it takes 20 to 50 m off each time.</summary>
     internal const float Change = 30f;
 
-    /// <summary>
-    /// It never asks for more than this above where it is. The autopilot looks about 1,600 m ahead, so this is a climb of 5 degrees, which
-    /// the engine can hold. Steeper, it would lose speed, and below twice its landing speed the game sends a pilot down to 100 m.
-    /// </summary>
-    internal const float Lead = 150f;
-
-    /// <summary>m/s. Slower than this, or well below its height, it flies at full power.</summary>
-    internal const float Slow = 120f;
-
     /// <summary>The middle of the circle round a watched place: pulled towards home, but never past it.</summary>
-    internal static (float X, float Z) Middle(float watchX, float watchZ, float homeX, float homeZ)
+    internal static (float X, float Z) Middle(Watch watch, float watchX, float watchZ, float homeX, float homeZ)
     {
         float x = homeX - watchX, z = homeZ - watchZ, far = MathF.Sqrt(x * x + z * z);
         if (far < 1f) return (watchX, watchZ);
-        float share = MathF.Min(StandOff, far) / far;
+        float share = MathF.Min(watch.StandOff, far) / far;
         return (watchX + x * share, watchZ + z * share);
     }
 
     /// <summary>The next point to fly to on the circle, which turns left. From outside it leads onto the circle.</summary>
-    internal static (float X, float Z) Next(float x, float z, float middleX, float middleZ)
+    internal static (float X, float Z) Next(Watch watch, float x, float z, float middleX, float middleZ)
     {
         float outX = x - middleX, outZ = z - middleZ;
         float angle = (outX * outX + outZ * outZ < 1f ? 0f : MathF.Atan2(outZ, outX)) + Ahead;
-        return (middleX + Radius * MathF.Cos(angle), middleZ + Radius * MathF.Sin(angle));
+        return (middleX + watch.Radius * MathF.Cos(angle), middleZ + watch.Radius * MathF.Sin(angle));
     }
 
     /// <summary>The height above ground to ask for next, from the last one and where the drone is.</summary>
-    internal static float NextHeight(float asked, float actual)
+    internal static float NextHeight(Watch watch, float asked, float actual)
     {
-        float goal = MathF.Min(Height, actual + Lead);
+        float goal = MathF.Min(watch.Height, actual + watch.Lead);
         return asked < goal ? MathF.Min(asked + Change, goal) : MathF.Max(asked - Change, goal);
     }
 
-    internal static bool NeedsPower(float speed, float actual) => speed < Slow || actual < Height - 2f * Lead;
+    internal static bool NeedsPower(Watch watch, float speed, float actual) => speed < watch.Slow || actual < watch.Height - 2f * watch.Lead;
 }

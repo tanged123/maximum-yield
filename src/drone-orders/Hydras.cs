@@ -9,8 +9,8 @@ using UnityEngine;
 namespace DroneOrders;
 
 /// <summary>
-/// Lets the FQ-102 Hydra come back aboard. The C-75 Mothership's arm, approach and bookkeeping are made for the Q-4D, so this
-/// tells them where a Hydra hangs, how its wings fold, and that a drone only fits into a bay for its own type.
+/// Lets the FQ-102 Hydra and the air-launched Mantis come back aboard. The C-75 Mothership's arm, approach and bookkeeping are made for the Q-4D, so this
+/// tells them where a Hydra hangs, how the wings of both fold, and that a drone only fits into a bay for its own type.
 /// </summary>
 internal static class Hydras
 {
@@ -69,12 +69,15 @@ internal static class Hydras
 
     internal static bool Is(UnitDefinition definition) => definition != null && definition.jsonKey == Drones.Hydra;
 
+    /// <summary>Whether its own rack folds its wings, which the Mothership knows only of the Q-4D. The Mantis hangs where a Q-4D does.</summary>
+    private static bool Folds(UnitDefinition definition) => Is(definition) || definition != null && definition.jsonKey == Drones.Mantis;
+
     /// <summary>
     /// Whether this drone gets an arm in this aircraft's bays. The C-75's own code sees to its Q-4D. Its racks of two Hydras
     /// one above the other get none: an arm reaches only one.
     /// </summary>
     internal static bool GetsArm(string carrier, UnitDefinition drone, int onRack) =>
-        carrier == Mercator ? Is(drone) && onRack == 1 : Is(drone) || drone != null && drone.jsonKey == Drones.Hammerhead;
+        carrier == Mercator ? Folds(drone) && onRack == 1 : Folds(drone) || drone != null && drone.jsonKey == Drones.Hammerhead;
 
     // The arm and the drone that hangs on it.
 
@@ -85,12 +88,12 @@ internal static class Hydras
 
     private static void AfterAttach(Component __instance, MountedUnit unit)
     {
-        if (!Is(unit.definition) || !(Folding(unit) is Behaviour folding)) return;
+        if (!Folds(unit.definition) || !(Folding(unit) is Behaviour folding)) return;
         var body = (Transform)AccessTools.Field(folding.GetType(), "pose").GetValue(folding);
         // The Hydra's own code soon removes everything else that hangs on the mount.
         ((Component)grab.GetValue(__instance)).transform.SetParent(body, true);
         // The arm stays where it is for a Q-4D, under the roof of the bay.
-        Vector3 at = unit.transform.localPosition - Shift;
+        Vector3 at = unit.transform.localPosition - (Is(unit.definition) ? Shift : Vector3.zero);
         stowed.SetValue(__instance, at);
         __instance.transform.localPosition = at;
         var list = (IList)wings.GetValue(__instance);
@@ -98,7 +101,7 @@ internal static class Hydras
         pose.Invoke(__instance, new[] { gripAt.Invoke(__instance, new object[] { 0f }), Quaternion.identity });
     }
 
-    /// <summary>The Hydra's own component that unfolds its wings when it is let go, and folds them when it is rearmed.</summary>
+    /// <summary>The component that unfolds its wings when it is let go, and folds them when it is rearmed.</summary>
     private static Behaviour Folding(MountedUnit unit) => unit.GetComponents<MonoBehaviour>().FirstOrDefault(part => part != null && part.GetType().Name == "MountedPose");
 
     /// <summary>A wing or rudder as the arm turns it. They are made level, so their turn in the bay is all that folds them.</summary>
@@ -119,19 +122,19 @@ internal static class Hydras
     /// <summary>While the arm has it, the arm folds the wings. Both at once would fight over them.</summary>
     private static void BeforeCatch(MountedUnit ____unit)
     {
-        if (Is(____unit.definition) && Folding(____unit) is Behaviour folding) folding.enabled = false;
+        if (Folds(____unit.definition) && Folding(____unit) is Behaviour folding) folding.enabled = false;
     }
 
     private static void AfterRearm(MountedUnit __instance)
     {
-        if (Is(__instance.definition) && Folding(__instance) is Behaviour folding) folding.enabled = true;
+        if (Folds(__instance.definition) && Folding(__instance) is Behaviour folding) folding.enabled = true;
     }
 
-    /// <summary>The fairing is shaped for the Q-4D's back and would stand above the Hydra's. The mast alone lies under its skin.</summary>
+    /// <summary>The fairing is shaped for the Q-4D's back and would stand above the others'. The mast alone lies under its skin.</summary>
     private static void AfterGrabPoint(Transform drone, Component __result)
     {
         UnitDefinition definition = drone.TryGetComponent(out MountedUnit mounted) ? mounted.definition : drone.TryGetComponent(out Aircraft aircraft) ? aircraft.definition : null;
-        if (!Is(definition)) return;
+        if (!Folds(definition)) return;
         // Taken out of the scene rather than not drawn: the F-4E mod switches the drawing of every mount's parts back on.
         foreach (MeshRenderer part in (MeshRenderer[])skins.GetValue(__result)) part.gameObject.SetActive(false);
     }
@@ -173,7 +176,7 @@ internal static class Hydras
 
     private static void AfterSparePod(Aircraft drone, ref object __result)
     {
-        if (Is(drone.definition)) __result = null;
+        if (Folds(drone.definition)) __result = null;
     }
 
     private static bool BeforeWay(object __instance, Aircraft drone, bool pods, ref bool __result)
@@ -202,10 +205,10 @@ internal static class Hydras
 
     private static bool IsDropBay(object bay, Aircraft drone) => pod.GetValue(bay) as Component == null && TypeOf(bay) == drone.definition && Usable(bay);
 
-    /// <summary>To come back as another class is a choice of Q-4Ds. The mod would make one of them out of a Hydra.</summary>
+    /// <summary>To come back as another class is a choice of Q-4Ds. The mod would make one of them out of any other.</summary>
     private static void AfterOffered(Aircraft mother, ref IEnumerable<string> __result)
     {
         Component deck = Fleet.Deck(mother);
-        if (deck != null && Bays(deck).Any(bay => Is(TypeOf(bay)))) __result = Enumerable.Empty<string>();
+        if (deck != null && Bays(deck).Any(bay => Folds(TypeOf(bay)))) __result = Enumerable.Empty<string>();
     }
 }

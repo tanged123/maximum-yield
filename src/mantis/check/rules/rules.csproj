@@ -6,5 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../Rules.cs" />
+    <Compile Include="../../family/Sheet.cs;../../family/Layout.cs;../../family/FoldRules.cs" />
+    <Compile Include="../../look/Nozzle.cs;../../look/PaintMap.cs;../../look/TearLines.cs;../../look/TornMetal.cs" />
   </ItemGroup>
 </Project>

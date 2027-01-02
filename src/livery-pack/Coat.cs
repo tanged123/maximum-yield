@@ -257,6 +257,7 @@ internal abstract class Coating
         ["ADA01B_Adler"] = () => new Listed("ADA01BLiveries"), ["ADF01_FALKEN"] = () => new Listed("ADF01Liveries"), ["XFA27_Scarface"] = () => new Listed("XFA27Liveries"),
         ["B1B_Lancer"] = () => new Listed("B1BLiveries"), ["C31F_Transport"] = () => new Transport(), ["ka50_blackshark"] = () => new BlackShark(),
         ["ADFX02_Morgan"] = () => new Listed("ADFX02Liveries"), ["ADF11F_Raven"] = () => new Listed("ADF11FLiveries"),
+        ["MQ53Mantis"] = () => new Mantis(), ["MY_MQ53N"] = () => new Mantis(), ["MY_RQ53"] = () => new Mantis(), ["MY_MQ53L"] = () => new Mantis(),
     };
 
     /// <summary>The name that livery files use for an aircraft. The F-35A has the FS-12's, whose liveries don't fit, and the VL-85 none. Undertow's two may have that of the aircraft they were made from.</summary>
@@ -522,6 +523,31 @@ internal abstract class Coating
             if (tile < 0) return null;
             var ours = new Material(before);
             SetPicture(ours, Sheet.Cut(livery.Texture, tile, made));
+            return ours;
+        }
+    }
+
+    /// <summary>
+    /// The MQ-53 Mantis and its versions: hull, intake, tail and all other pieces, four squares in our sheets, row by row from the
+    /// top left. Our Mantis plugin gives each its own material, numbered like the squares (src/mantis/look/Paint.cs). Only the hull
+    /// needs the full size. The damage of a part is set on its surface and not in the material, so it stays.
+    /// </summary>
+    private sealed class Mantis : Coating
+    {
+        private const string Skin = "MQ53 Paint ";
+        private static readonly Tiles Sheet = new Tiles(2, 2, 2048);
+
+        internal override bool EverySlot => true;
+
+        internal override Material Paint(Material before, LiveryData livery, List<UnityEngine.Object> made)
+        {
+            if (!before.name.StartsWith(Skin, StringComparison.Ordinal)) return null;
+            int square = before.name[Skin.Length] - '0';
+            RenderTexture picture = Sheet.Cut(livery.Texture, square, made, square == 0 ? 0 : 1);
+            picture.wrapMode = TextureWrapMode.Repeat; // the intake's goes on at the other edge
+            var ours = new Material(before);
+            foreach (string slot in new[] { "_Basecolor", "_BasecolorDmg", "_Livery" })
+                if (ours.HasProperty(slot)) ours.SetTexture(slot, picture);
             return ours;
         }
     }

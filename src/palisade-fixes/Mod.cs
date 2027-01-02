@@ -70,11 +70,18 @@ internal static class Bay
     internal static bool Busy(object bay) => (bool)busy.Invoke(bay, null);
 
     /// <summary>Fills it with one kind of aircraft, by its place in the mod's list, all with one of the mod's loadouts.</summary>
-    internal static void Fill(object bay, int kind, int kit)
+    /// <param name="other">A second kind of the same size for the last of every few places, with its usual loadout; -1 for none.</param>
+    internal static void Fill(object bay, int kind, int kit, int other = -1, int every = 1)
     {
         var places = (Array)full.Invoke(null, new object[] { kind });
         FieldInfo its = Mod.Field("BerthSpec", "kit");
-        foreach (object place in places) its.SetValue(place, kit);
+        FieldInfo type = Mod.Field("BerthSpec", "kind");
+        for (int i = 0; i < places.Length; i++)
+        {
+            bool second = other >= 0 && i % every == every - 1;
+            if (second) type.SetValue(places.GetValue(i), other);
+            its.SetValue(places.GetValue(i), second ? 0 : kit);
+        }
         loadPlan.Invoke(bay, new object[] { places });
     }
 

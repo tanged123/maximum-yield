@@ -181,6 +181,7 @@ Armory's Beacon and Volley, which are aircraft types of their own and take no or
 
 Drone Orders 1.3.0 and later also take the Hydra back. Then the C-75, C-31F, Praetor, Bastion and B-75 offer it, one where a
 Q-4D hangs, and `DroneBays.HydraSeat` puts it where the arm can reach it. Without that version those carriers offer no Hydra. The
+MQ-53L Mantis of our [Mantis](../mantis) plugin hangs on the same stations, one per Q-4D, and needs Drone Orders 1.3.7. The
 Hydra mod's own racks for the C-75, two drones one above the other, stay hidden: an arm reaches only one of them.
 
 Its ready-made "Drones" loadout may cost half the aircraft's price instead of a quarter, because the drones are used again. The

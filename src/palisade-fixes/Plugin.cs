@@ -7,8 +7,9 @@ using HarmonyLib;
 namespace PalisadeFixes;
 
 /// <summary>Makes the AC-91 Palisade, a flying carrier by Leopodeo, into a flying ship that the computer fights with. Its author's files stay untouched.</summary>
-[BepInPlugin("tanged123.palisadefixes", "Palisade Fixes", "1.1.4")]
+[BepInPlugin("tanged123.palisadefixes", "Palisade Fixes", "1.1.5")]
 [BepInDependency(Mod.Guid, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("tanged123.mantis", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("tanged123.modpackbalance", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -33,6 +34,7 @@ public sealed class Plugin : BaseUnityPlugin
         Try("only the computer flies it", true, () => NotForPlayers.Install(harmony));
         Try("at most so many aircraft of one AC-91 are out at once", true, () => Launches.Install(harmony));
         Try("both hangars are full of drones", true, () => Hangars.Install(harmony));
+        Try("a quarter of them are small Mantises", Hangars.MantisInstalled, () => Hangars.AddMantis(harmony));
         Try("it stays until its wreck is down", true, () => Wreck.Install(harmony));
         Try("it has plain exhausts without slats", true, () => Exhaust.Install(harmony));
         Try("its lasers hit what they aim at", true, () => PointDefence.Install(harmony));

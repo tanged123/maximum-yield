@@ -2104,6 +2104,18 @@ static class Check
         Same("B-75, Hydras", Keys(raised).EndsWith(hydras) && Keys(tail) == "bomb", true);
         Same("Praetor, Hydras stay", praetor.weaponOptions.Any(mount => DroneBays.IsLeftOut(praetor.weaponOptions.ToArray(), mount)), false);
         Same("Drones added twice, with Hydras", DroneBays.AddOptions(book), 0);
+        // And the small Mantis from 1.3.7 on, only where it comes back.
+        Func<bool> mantises = DroneBays.MantisesReturn;
+        foreach (string key in DroneBays.Mantises) Encyclopedia.WeaponLookup[key] = Option("MQ-53L Mantis (AGM)", 6f, key);
+        DroneBays.MantisesReturn = () => false;
+        Same("No Mantis that is lost", DroneBays.AddOptions(book), 0);
+        DroneBays.MantisesReturn = () => true;
+        Same("Mantises added", DroneBays.AddOptions(book), 8);
+        string small = " " + string.Join(" ", DroneBays.Mantises);
+        foreach (HardpointSet station in new[] { front, praetor, mercator, raised })
+            Same("Mantises on " + Keys(station).Split(' ')[0], Keys(station).EndsWith(small) && !station.weaponOptions.Any(mount => DroneBays.Mantises.Contains(mount.jsonKey) && DroneBays.IsLeftOut(station.weaponOptions.ToArray(), mount)), true);
+        Same("MC-260 and Centurion without", chimera.weaponOptions.Concat(centurion.weaponOptions).Any(mount => DroneBays.Mantises.Contains(mount.jsonKey)), false);
+        DroneBays.MantisesReturn = mantises;
         DroneBays.HydrasReturn = installed;
         Same("Bastion drones fit side by side", BastionDrones.Side >= BastionDrones.HalfWidth && BastionDrones.Side + BastionDrones.HalfWidth <= 3.04f, true);
         Same("Bastion drones fit in height", BastionDrones.Height + BastionDrones.Bottom >= BastionRacks.Floor && BastionDrones.Height + BastionDrones.Top <= BastionRacks.Ceiling, true);

@@ -14,6 +14,8 @@ namespace AerialFleetFixes
             "qs46",
             "ms17poacher",
             "MQ53Mantis",
+            "MY_MQ53N",
+            "MY_MQ53L",
             "QuadVTOL1",
             "JP_FQ20_AN",
             "kestrel",

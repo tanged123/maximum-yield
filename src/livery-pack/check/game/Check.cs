@@ -181,6 +181,7 @@ internal static class Check
         CheckListed();
         CheckIfrit();
         CheckOwnPaint();
+        CheckMantis();
         CheckKeys();
 
         Console.WriteLine(failed == 0 ? "Livery Pack with the KR-44: all checks passed." : failed + " checks failed.");
@@ -450,6 +451,26 @@ internal static class Check
         Component coat = lancer.GetComponent(Coat);
         AccessTools.Method(Coat, "PutOn").Invoke(coat, null);
         Expect("the B-1B's livery takes over a relief that arrives later", Shows(hull, livery.Texture) && hull.sharedMaterial != theirs && hull.sharedMaterial.GetTexture("_BumpMap") == relief);
+    }
+
+    /// <summary>The Mantis's hull, intake, tail and other pieces each have a square of one sheet, in any slot of a surface.</summary>
+    private static void CheckMantis()
+    {
+        Texture2D standard = Picture("standard"), seat = Picture("seat");
+        foreach (string key in new[] { "MQ53Mantis", "MY_MQ53N", "MY_RQ53", "MY_MQ53L" })
+        {
+            Aircraft mantis = Plane(key, out Node node);
+            MeshRenderer hull = Surface(node, "MQ53 Paint 0", standard, standard), intake = Surface(node, "MQ53 Paint 1", standard, standard), gear = Surface(node, "Struts", seat, seat);
+            var under = new Material(hull.sharedMaterial) { name = "MQ53 Paint 3" };
+            hull.sharedMaterials = new[] { hull.sharedMaterial, gear.sharedMaterial, under };
+            Wear(mantis, "MY_MQ53_BDF");
+            Texture[] worn = { hull.sharedMaterials[0].GetTexture("_Livery"), intake.sharedMaterial.GetTexture("_Livery"), hull.sharedMaterials[2].GetTexture("_Livery") };
+            Expect(key + " wears three squares of the sheet, and its legs none", worn.All(one => one is RenderTexture) && worn.Distinct().Count() == 3 && Shows(gear, seat)
+                && hull.sharedMaterials[1].GetTexture("_Livery") == seat);
+            Expect("a square goes on at its other edge", worn.All(one => one.wrapMode == TextureWrapMode.Repeat));
+            TakeOff(mantis);
+            Expect("and its own paint comes back", Shows(hull, standard) && Shows(intake, standard) && hull.sharedMaterials[2] == under);
+        }
     }
 
     /// <summary>Our livery files name aircraft by key.</summary>

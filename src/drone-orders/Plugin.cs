@@ -12,7 +12,7 @@ namespace DroneOrders;
 /// orders: a key that nothing else uses, a short list in the pack's own HUD, and only the messages a pilot needs. The mod's
 /// own file stays as its author made it.
 /// </summary>
-[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.3.6")]
+[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.3.7")]
 [BepInDependency(Mothership.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 // Loaded first, because parts of them are changed here.
 [BepInDependency("fs20vortexfamily", BepInDependency.DependencyFlags.SoftDependency)]

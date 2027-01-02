@@ -203,3 +203,7 @@ MY_C31_BDF  grey  BDF Grey
 MY_C31_PALA  desert  PALA Desert Camo
 MY_B1B_BDF  grey  BDF Dark Grey
 MY_B1B_PALA  sea  PALA Navy Splinter
+
+# MQ-53 Mantis and its versions
+MY_MQ53_BDF  woodland  BDF Temperate Camo
+MY_MQ53_PALA  desert  PALA Desert Camo

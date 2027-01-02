@@ -171,7 +171,7 @@ namespace ModpackBalance
         /// </summary>
         internal static readonly Dictionary<string, HashSet<string>> OnlyOn = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase)
         {
-            ["MK 54 MAKO"] = Keys("P5_Mako, Aryx_CargoPlane1, QuadVTOL1, UtilityHelo1, AttackHelo1, OH58D_Kiowa, AH16N_LittleOwl"),
+            ["MK 54 MAKO"] = Keys("P5_Mako, Aryx_CargoPlane1, QuadVTOL1, UtilityHelo1, AttackHelo1, OH58D_Kiowa, AH16N_LittleOwl, MY_MQ53N"),
             ["HAAWC MK 54"] = Keys("P5_Mako, Aryx_CargoPlane1"),
             ["APR-3M ORLAN"] = Keys("SAH24_WildVepr"),
             ["PLAB-250"] = Keys("SAH24_WildVepr"),
@@ -238,7 +238,7 @@ namespace ModpackBalance
         }
 
         /// <summary>Whole drones are priced as one round, so the price limit skips them.</summary>
-        internal static readonly string[] SoldAsOne = { "Q-4D (", "F-99 (", "FQ-102 Hydra (" };
+        internal static readonly string[] SoldAsOne = { "Q-4D (", "F-99 (", "FQ-102 Hydra (", "MQ-53L Mantis (" };
 
         /// <summary>The nation a real-world weapon comes from. None for a fictional one.</summary>
         internal static Nation OriginOf(string name)

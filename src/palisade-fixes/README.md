@@ -11,9 +11,10 @@ an enemy.
 
 - **Flies** a circle about 20 km across at the height where it started, with the mod's own pilot. It keeps at least
   540 m above the ground, uses flares against missiles, and doesn't run out of fuel.
-- **Drones**: both hangars are full of Q-4D armed for aircraft, 48 in all. Eight patrol beside it. When an enemy aircraft comes within 70 km it
-  launches until 24 are out, and replaces those that are lost. They come back when they run low on fuel or after two quiet minutes. Below 30
-  frames a second it stops at 12.
+- **Drones**: both hangars are full, 48 in all. With our Mantis plugin every fourth one is a small MQ-53L with two missiles for ground targets,
+  the others are Q-4D armed for aircraft. Eight patrol beside it. When an enemy aircraft comes within 70 km it launches until 24 are out, and
+  replaces those that are lost. The Mantises leave formation for enemies on the ground or at sea within 40 km of it. All come back when they
+  run low on fuel or after two quiet minutes, a Mantis also when it has fired everything. Below 30 frames a second it stops at 12.
 
 | Weapon | Where | Use |
 | --- | --- | --- |

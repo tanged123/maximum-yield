@@ -63,6 +63,9 @@ namespace VanillaMarkers
         internal static readonly HashSet<string> MapFromModel = new HashSet<string>
         {
             "MQ53Mantis",
+            "MY_MQ53N",
+            "MY_RQ53",
+            "MY_MQ53L",
             "SAH24_WildVepr",
             "UT_Angler",
             "KY_A-6",

@@ -20,7 +20,7 @@ internal static class Prototype
     /// <summary>The Q-4D, for its flares and hit sound.</summary>
     private const string Donor = "UCAV1";
 
-    private const string Inner = "Inner wings", Outer = "Outer wings";
+    internal const string Inner = "Inner wings", Outer = "Outer wings";
 
     private const string Description =
         "A large, slow drone that stays up for hours. Its camera finds ground units from 18 km away, its laser marks three targets at once, and it "
@@ -58,7 +58,9 @@ internal static class Prototype
         whole &= Step("its laser", () => Laser(prefab));
         whole &= Step("its flares", () => Flares(prefab, donor));
         whole &= Step("its weapons", () => Arm(drone, prefab));
-        if (whole) Plugin.Log.LogInfo($"{drone.unitName} is finished: camera, laser, flares, armour and weapons fitted");
+        whole &= Step("its new exhaust", () => Look.Exhaust.Put(prefab));
+        whole &= Step("its new paint", () => Look.Paint.Put(prefab, donor));
+        if (whole) Plugin.Log.LogInfo($"{drone.unitName} is finished: camera, laser, flares, armour, weapons, exhaust and paint fitted");
     }
 
     private static bool Step(string what, Action step)

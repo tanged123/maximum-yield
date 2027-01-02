@@ -13,7 +13,8 @@ cd "$work"; cp "$data"/Exhaust.* .
 head -c 4000000 "$airframe" | grep -aoE '"name": ?"[^"]*"' | sort -u > names.txt
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe
 mono stub.exe "$game/NuclearOption_Data/Managed" lib
+cp "$game/NuclearOption_Data/Managed/netstandard.dll" lib
 mcs -langversion:latest -out:check.exe \
   -r:PalisadeFixes.dll,BepInEx.dll,0Harmony.dll,lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/Assembly-CSharp.dll,lib/Mirage.dll \
-  -r:/usr/lib/mono/4.5/Facades/netstandard.dll "$here/Check.cs"
+  -r:lib/netstandard.dll "$here/Check.cs"
 MONO_PATH=lib mono check.exe lib others .

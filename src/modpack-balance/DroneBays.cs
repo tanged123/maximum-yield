@@ -34,12 +34,19 @@ namespace ModpackBalance
         /// <summary>Two Hydras one above the other, which their mod gives the C-75. Its arm can only put a drone back where one hangs alone.</summary>
         internal static readonly string[] HydraPairs = { "P_MiniDrone1_internalx2_A2A", "P_MiniDrone1_internalx2" };
 
+        /// <summary>The air-launched version of the MQ-53 Mantis, from our Mantis plugin. Its racks are the Q-4D's, so it hangs where that does.</summary>
+        internal static readonly string[] Mantises = { "MY_MQ53L_AGM", "MY_MQ53L_AGR" };
+
         /// <summary>The C-75's and B-75's drones hang where the game put its own Q-4D.</summary>
         private const string GameRack = "UCAV1_internal_A2A";
 
         /// <summary>Whether Hydras can come back aboard: Drone Orders teaches the Mothership's arms that from 1.3.0 on.</summary>
         internal static Func<bool> HydrasReturn = () =>
             Chainloader.PluginInfos.TryGetValue("tanged123.droneorders", out BepInEx.PluginInfo orders) && orders.Metadata.Version >= new Version(1, 3, 0);
+
+        /// <summary>The same for the Mantis, from 1.3.7 on. It is offered only where it can come back.</summary>
+        internal static Func<bool> MantisesReturn = () =>
+            Chainloader.PluginInfos.TryGetValue("tanged123.droneorders", out BepInEx.PluginInfo orders) && orders.Metadata.Version >= new Version(1, 3, 7);
 
         /// <summary>
         /// The aircraft, and the Q-4D racks that mark its drone stations. The first rack tells where a drone hangs. The
@@ -121,7 +128,7 @@ namespace ModpackBalance
         private static IEnumerable<string> Wanted(string carrier, bool ownCopies)
         {
             IEnumerable<string> keys = ownCopies ? Hydras : Hammerheads.Concat(Hydras);
-            return carrier == Transport || carrier == Praetor ? Returning().Concat(keys) : keys;
+            return carrier == Transport || carrier == Praetor ? Returning().Concat(keys).Concat(ReturningMantises()) : keys;
         }
 
         /// <summary>The keys of the Mothership's classes; none without that mod.</summary>
@@ -129,19 +136,21 @@ namespace ModpackBalance
 
         private static IEnumerable<string> ReturningHydras() => HydrasReturn() ? Hydras : Enumerable.Empty<string>();
 
+        internal static IEnumerable<string> ReturningMantises() => Returning().Any() && MantisesReturn() ? Mantises : Enumerable.Empty<string>();
+
         /// <summary>The C-75 has every Q-4D that comes back already, in its two drop bays. Its pods are made for the Q-4D alone.</summary>
         private static int AddToMercator(AircraftDefinition definition)
         {
             if (!Returning().Any() || !definition.unitPrefab.TryGetComponent(out Aircraft aircraft) || aircraft.weaponManager == null) return 0;
             return aircraft.weaponManager.hardpointSets.Where(station => station?.weaponOptions != null && station.weaponOptions.Any(mount => mount != null && mount.jsonKey == GameRack))
-                .Sum(station => AddOptions(station.weaponOptions, ReturningHydras()));
+                .Sum(station => AddOptions(station.weaponOptions, ReturningHydras().Concat(ReturningMantises())));
         }
 
         private static int AddToRaisedBays(AircraftDefinition definition)
         {
             if (!Returning().Any() || !definition.unitPrefab.TryGetComponent(out Aircraft aircraft) || aircraft.weaponManager == null) return 0;
             return aircraft.weaponManager.hardpointSets.Where(station => station?.weaponOptions != null && station.name != null && RaisedBays.ContainsKey(station.name))
-                .Sum(station => AddOptions(station.weaponOptions, Stock.Concat(Returning()).Concat(ReturningHydras())));
+                .Sum(station => AddOptions(station.weaponOptions, Stock.Concat(Returning()).Concat(ReturningHydras()).Concat(ReturningMantises())));
         }
 
         private static int AddOptions(List<WeaponMount> options, IEnumerable<string> keys)
@@ -176,16 +185,16 @@ namespace ModpackBalance
         {
             string key = aircraft != null && aircraft.definition != null ? aircraft.definition.jsonKey : null;
             if (key == null || mount == null) return;
-            bool hydra = Hydras.Contains(mount.jsonKey);
+            bool hydra = Hydras.Contains(mount.jsonKey), likeQ4D = ComesBack(mount.jsonKey) || Mantises.Contains(mount.jsonKey);
             if (hydra && (key == Mercator || key == Mercator75)) Hang(__instance, GameRack, HydraSeat);
-            if (key == Mercator75 && (hydra || ComesBack(mount.jsonKey) || Stock.Contains(mount.jsonKey)))
+            if (key == Mercator75 && (hydra || likeQ4D || Stock.Contains(mount.jsonKey)))
             {
                 HardpointSet bay = aircraft.weaponManager.hardpointSets.FirstOrDefault(station => station != null && station.hardpoints.Contains(hardpoint));
                 if (bay?.name != null && RaisedBays.TryGetValue(bay.name, out float raised)) __instance.transform.localPosition += Vector3.down * raised;
                 return;
             }
             // Every other Q-4D hangs in the C-75's bays as in the C-31F's. The Praetor has places of its own for them.
-            if (!hydra && !(key == Praetor && ComesBack(mount.jsonKey))) return;
+            if (!hydra && !(key == Praetor && likeQ4D)) return;
             if (!Carriers.TryGetValue(key, out string[] racks)) return;
             bool returns = (key == Transport || key == Praetor) && Returning().Any() && HydrasReturn();
             Hang(__instance, racks[0], !hydra ? Vector3.zero : returns ? HydraSeat : HydraOffset);
@@ -260,7 +269,7 @@ namespace ModpackBalance
 
         private static bool IsAdded(string key)
         {
-            return Hammerheads.Contains(key) || Hydras.Contains(key) || ComesBack(key);
+            return Hammerheads.Contains(key) || Hydras.Contains(key) || Mantises.Contains(key) || ComesBack(key);
         }
     }
 }

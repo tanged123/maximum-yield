@@ -19,10 +19,17 @@ namespace SmoothFrames
         private const float WaitInMenu = 8; // seconds, until the menu runs evenly
         private const double MenuSlice = 3, LoadingSlice = 25; // ms of each frame
 
+        // Only components and changes to the game are prepared, except for these mods: an ace squadron arrives in the middle of a
+        // battle, and the code that brings it is in ordinary classes.
+        private static readonly HashSet<string> Whole = new HashSet<string> { "NOAcesHigh", "AceTiers" };
+
         private static readonly AccessTools.FieldRef<LoadingScreen> Screen = AccessTools.StaticFieldRefAccess<LoadingScreen>(AccessTools.Field(typeof(LoadingScreen), "i"));
+
+        private static FieldInfo menuBattle;
 
         private IEnumerator Start()
         {
+            menuBattle = SceneSearch.FindType("NOWT.NowtCore")?.GetField("MenuWorld", AccessTools.all);
             // Mods still add changes to the game while they load.
             while (!InMenu) yield return null;
             yield return new WaitForSecondsRealtime(WaitInMenu);
@@ -55,7 +62,9 @@ namespace SmoothFrames
             Destroy(this);
         }
 
-        private static bool InMenu => GameManager.gameState == GameState.Menu && MainMenu.State == MainMenu.LoadingState.Loaded;
+        /// <summary>Also true in NOWT's battle behind the main menu, which is a mission to the game.</summary>
+        private static bool InMenu => MainMenu.State == MainMenu.LoadingState.Loaded
+            && (GameManager.gameState == GameState.Menu || menuBattle != null && (bool)menuBattle.GetValue(null));
 
         /// <summary>How many milliseconds of this frame may be used. None in flight.</summary>
         private static double Room
@@ -76,12 +85,13 @@ namespace SmoothFrames
             foreach (KeyValuePair<Assembly, string> mod in mods)
             {
                 if (mod.Value == Targets.Game) continue;
+                bool whole = Whole.Contains(mod.Key.GetName().Name);
                 foreach (Type type in Targets.TypesOf(mod.Key))
                 {
                     MethodInfo[] methods;
                     try
                     {
-                        if (!OfComponent(type) || !Suits(type)) continue;
+                        if (!(whole || OfComponent(type)) || !Suits(type)) continue;
                         methods = type.GetMethods(Targets.Own);
                     }
                     catch (Exception) { continue; } // needs a type that isn't there

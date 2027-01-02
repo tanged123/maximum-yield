@@ -43,8 +43,8 @@ out (`SharpPaints.cs`). Those frames took 82 to 150 ms in an RTS match; how much
 
 **The first plane of a type.** The game turns a mod's methods into machine code when they first run. For the Super
 Buccaneer's largest class that alone took 68 ms and for the F-4E's flight code 63 ms (measured outside the game), in the
-frame in which the plane launches. The code of all mods' components is now prepared before: 3 ms in each frame of the main
-menu and 25 ms on loading screens, never in flight. The log says how much there was (`EarlyCompile.cs`, setting
+frame in which the plane launches. The code of all mods' components, and all of NO Aces High and Ace Tiers, is now prepared before: 3 ms in each
+frame of the main menu, also with NOWT's battle behind it, and 25 ms on loading screens, never in flight. The log says how much there was (`EarlyCompile.cs`, setting
 `Compile Mods Early`). Classes that set themselves up with code of their own are left for their first use.
 
 **Searches through all enemies.** Every two seconds each turret without a radar goes through all contacts of its side for those

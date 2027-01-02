@@ -10,7 +10,7 @@ RTS mode. The mod's file stays as its author made it, and without it this plugin
 | C-75, C-31F, Praetor, Bastion, B-75 | Launched, taken back aboard and rearmed in flight |
 | The same carriers with the FQ-102 Hydra | The same, one Hydra where a Q-4D would hang |
 | MC-260, Centurion and others with drones on a rack | Launched, then land at a base when called home, and are paid back |
-| Modern fighters | Two Q-4D or FQ-102, or one FQ-20A or FQ-106. Picked at the "Wingmen" station, they take off from the same airbase and join |
+| Modern fighters | Two Q-4D or FQ-102, or one FQ-20A or FQ-106, and the J-20S twice as many. Picked at the "Wingmen" station, they take off from the same airbase and join |
 | ADF-11F Raven | Its weapon drones follow orders for the few minutes they fly. They can't land, so "come home" brings them back beside it |
 
 ## Giving orders
@@ -53,10 +53,12 @@ The FQ-106 and FQ-20A don't fold and fit no bay.
 
 - **Two light drones or a heavy one:** the fifth and sixth generation and the superplanes. F-35A, F-35C, F-22E, YF-23, FS-20, FS-20C,
   FS-20E, E/F-20G, KR-67, KR-67B, KRB-67A, KR-67-X2, KR-44, FS-3, Su-57, J-36, FS-41, ASF-X, EA-36, FR-80, CFA-44, X-02S,
-  ADA-01B, ADF-01, XFA-27, ADFX-02, XFA-33B, FR-88.
+  ADA-01B, ADF-01, XFA-27, ADFX-02, XFA-33B, FR-88, Su-57M, F-35B.
+- **Twice as many:** the J-20S, whose second pilot looks after them. It can also bring four light drones or two heavy ones.
 - **Two light drones:** FS-12, F-15EX, Rafale M, JAS 39E, Su-35S, J-16, KF-21, Su-47.
 - **Only as an ace's aircraft:** the J-20A and the J-35. The J-20A's own plugins want exactly its six stations and refuse to start with a
   seventh. The J-35's then stop filling its weapon lists and refuse its tail hook. So neither gets a choice in the hangar (`Wingmen.WithoutStation`).
+  The J-20S has the J-20A's plugins but does get one: `HideFromJ20` shows them its stations without ours.
 - **None:** the ADF-11F has drones of its own, nothing keeps up with the XF-72, and the PW-Mk.I isn't tested with them.
 
 The choice names the job, as in the bays of the big carriers: a Q-4D (Strike) has the same weapons and costs the same in both

@@ -54,6 +54,7 @@ namespace Winchester
             "EA36_AC8",
             "E9_Blackout",
             "YAL1",
+            "MY_AC48",
             "JP_KC75",
             "CargoJet1",
             "Aryx_CargoPlane1",

@@ -1,6 +1,6 @@
 # Planes made from others
 
-The looks of six aircraft that [Plane Variants](../../plane-variants) makes from others. Without that plugin nothing here does anything.
+The looks of nine aircraft that [Plane Variants](../../plane-variants) makes from others. Without that plugin nothing here does anything.
 
 | | What is different from the original | Code |
 | --- | --- | --- |
@@ -10,6 +10,9 @@ The looks of six aircraft that [Plane Variants](../../plane-variants) makes from
 | Su-57M | flat nozzles with toothed edges, and a dark grey paint | `FlatNozzleLook.cs` |
 | B-1R | flat nozzles, and a dark grey paint | `FlatNozzleLook.cs` |
 | Su-34MP | a two-tone grey paint, a jammer under the belly and aerials on the back | `JammerLook.cs` |
+| AC-48 | three guns with their mounts in the left side, two camera balls, and a dark grey paint | `GunshipLook.cs` |
+| F-35B | a raised back with the lift fan's doors, a nozzle that turns down, and a dark grey paint | `JumpJetLook.cs` |
+| J-20S | a longer canopy for two seats and a higher back, in the J-20A's paint | `TwinSeatLook.cs` |
 
 ## How it works
 
@@ -21,6 +24,8 @@ The looks of six aircraft that [Plane Variants](../../plane-variants) makes from
   The flat nozzles hang on the round ones, which are no longer drawn, so they turn and come off as those do.
 - **Nose**: `Nose.cs` bends the F-4E's own meshes in memory, also the torn ones that show after a hit. The radome stays shut on the ground,
   because its hinge doesn't fit the shorter nose.
+- **Canopy**: `TwinSeatLook.cs` swaps 46 of the J-20A's meshes for stretched ones, all or none. They keep their names and number of
+  triangles, which the J-20A's mod compares with a list.
 
 Each paint is loaded only once such an aircraft appears: about 5.6 MB of graphics memory for the MiG-29K, the F-4J, the Su-57M and the B-1R each,
 and 22 MB for the P-220M and the Su-34MP each.
@@ -39,4 +44,7 @@ python3 model/p220m.py <data folder>/p220m
 python3 model/su57m.py <data folder>/su57m
 python3 model/b1r.py <data folder>/b1r
 python3 model/su34mp.py <data folder>/su34mp
+python3 model/ac48.py <data folder>/ac48
+python3 model/f35b.py <data folder>/f35b
+python3 model/j20s.py <data folder>/j20s
 ```

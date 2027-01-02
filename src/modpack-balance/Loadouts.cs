@@ -129,7 +129,7 @@ namespace ModpackBalance
                     foreach (WeaponMount mount in options.Where(mount => !IsSuper(mount) && verdict.Hidden[mount] != Nuclear).ToArray()) verdict.Hidden.Remove(mount);
             }
 
-            if (settings.F35KeepInside && key == F35Bays.Aircraft && F35Bays.IsBay(station))
+            if (settings.F35KeepInside && F35Bays.Aircraft.Contains(key) && F35Bays.IsBay(station))
                 foreach (WeaponMount mount in options.Where(F35Bays.TooBig)) verdict.Hidden[mount] = "too big for the bay";
 
             // Also what the aircraft's own loadouts put there: the whole load is the trouble, not one weapon.

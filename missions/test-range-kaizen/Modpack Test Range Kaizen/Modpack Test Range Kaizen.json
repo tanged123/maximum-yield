@@ -5399,11 +5399,19 @@
      "Count": 99
     },
     {
+     "UnitType": "MY_F35B",
+     "Count": 99
+    },
+    {
      "UnitType": "J16_StrikeFlanker",
      "Count": 99
     },
     {
      "UnitType": "KF21_Boramae",
+     "Count": 99
+    },
+    {
+     "UnitType": "MY_J20S",
      "Count": 99
     },
     {
@@ -5424,6 +5432,10 @@
     },
     {
      "UnitType": "KY_EA-6B",
+     "Count": 99
+    },
+    {
+     "UnitType": "MY_AC48",
      "Count": 99
     },
     {

@@ -20,7 +20,7 @@ internal sealed class WholeSkin : MonoBehaviour
     /// Aircraft that list surfaces with a picture of their own. This can't be told from the pictures: a jet with a sheet for the
     /// body and one for the wings, such as the KRB-67A, looks just the same, and its body has to wear the livery.
     /// </summary>
-    private static readonly HashSet<string> listsTooMany = new HashSet<string> { "J20_NativeMinimum" };
+    private static readonly HashSet<string> listsTooMany = new HashSet<string> { "J20_NativeMinimum", "MY_J20S" };
 
     /// <summary>Kinds of aircraft whose lists are right, or that paint themselves.</summary>
     private static readonly HashSet<AircraftDefinition> right = new HashSet<AircraftDefinition>();

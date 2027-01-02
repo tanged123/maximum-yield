@@ -18,7 +18,7 @@ namespace AceTiers
     /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, sews an emblem
     /// for those that have none, lets them arrive inside the map and stay there, lets a mission call in a squadron by name, and keeps aces from shaking a fast jet apart.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.10.19")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.10.20")]
     [BepInDependency(AcesHighGuid)]
     [BepInDependency(Motherships.CarrierMod, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Motherships.DroneMod, BepInDependency.DependencyFlags.SoftDependency)]
@@ -29,7 +29,7 @@ namespace AceTiers
 
         /// <summary>Our copies of hand-made squadrons list equal choices. In other files the first jet is meant and the rest stand in for it.</summary>
         private const string OurCopies = "-modded";
-        private const string J20 = "J20_NativeMinimum";
+        private static readonly HashSet<string> J20 = new HashSet<string> { "J20_NativeMinimum", "MY_J20S" };
         private const int Remembered = 4;
         /// <summary>Air-to-air missiles that make an attacker worth keeping. The mod gives some a single one for self-defence.</summary>
         private const int EnoughToFight = 2;
@@ -156,7 +156,7 @@ namespace AceTiers
         {
             try
             {
-                if (aircraft == null || aircraft.definition == null || aircraft.definition.jsonKey != J20 || multiplier <= 1f) return true;
+                if (aircraft == null || aircraft.definition == null || !J20.Contains(aircraft.definition.jsonKey) || multiplier <= 1f) return true;
                 foreach (FlareEjector ejector in aircraft.GetComponentsInChildren<FlareEjector>(true))
                     ejector.ammo = (int)Math.Round(ejector.ammo * multiplier);
                 return false;

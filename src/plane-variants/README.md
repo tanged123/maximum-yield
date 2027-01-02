@@ -12,6 +12,9 @@ changed there. No file of the original's author is changed or included, and with
 | **Su-57M Felon** (`MY_Su57M`) | Su-57 Felon | the Su-57, and Looks for its nozzles and paint |
 | **B-1R Lancer** (`MY_B1R`) | B-1B Lancer | the B-1B, and Looks for its nozzles and paint |
 | **Su-34MP Fullback** (`MY_Su34MP`) | Su-34 Fullback | the Su-34, and Looks for its jammer and paint |
+| **AC-48 Bustard** (`MY_AC48`) | UC-48 Bustard | the UC-48, and Looks for its guns' mounts and paint |
+| **F-35B Lightning II** (`MY_F35B`) | F-35A Lightning II | the F-35A, the game's FS-20 Vortex, and Looks for its lift fan's doors and paint |
+| **J-20S Weilong** (`MY_J20S`) | J-20A Weilong | the J-20A, Looks for its longer canopy, and [Drone Orders](../drone-orders) for its drones |
 
 ## Su-39 Frogfoot
 
@@ -105,7 +108,47 @@ The Su-34 as a jammer that escorts strikes.
 The mods of the Su-57 and the B-1B know their aircraft by its key. `Macmillan.cs` shows them the original's key wherever they ask for it, for
 our version only.
 
-None of these six has been flown in the game yet.
+## AC-48 Bustard
+
+A small gunship for short fields. Its guns look out of the left side, so it circles to the left around the target.
+
+| | AC-48 |
+| --- | --- |
+| Front gun | 30 mm, 450 shots a minute, up to 3 km, 500 rounds |
+| Middle gun | 40 mm, 120 shots a minute, up to 4.5 km, 200 rounds |
+| Rear gun | 105 mm howitzer, 10 shots a minute, up to 7 km, 40 rounds |
+| Sight | finds ground units up to 12 km away |
+| Flares | 120 |
+| Left out | the cargo bay and the door guns |
+
+## F-35B Lightning II
+
+The F-35 that hovers, for small carriers.
+
+| | F-35B |
+| --- | --- |
+| Hover | a lift fan behind the cockpit, two small jets in the wings and a nozzle that turns down, flown by the game's own code for the Vortex |
+| Takeoff | 120 m |
+| Fuel | 30% less than the F-35A |
+| Turning | up to 7.5 g |
+| Weapons | the F-35A's |
+
+The lift is worked out from the Vortex's, scaled to its weight. It can't hover with a full load.
+
+## J-20S Weilong
+
+The J-20 with a second seat, whose pilot leads drones.
+
+| | J-20S |
+| --- | --- |
+| Drones | up to four light or two heavy ones, twice as many as other fighters |
+| Fuel | 8% less than the J-20A |
+| Weapons | the J-20A's |
+
+The J-20A's mod has ten plugins in one file. They know their aircraft by its key, so `Macmillan.cs` answers them too. They also
+compare the weight of every part with a list and stop if one differs, so the second seat costs fuel and no weight.
+
+None of these nine has been flown in the game yet.
 
 ## Settings
 
@@ -127,8 +170,8 @@ None of these six has been flown in the game yet.
 
 ```
 dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
-check/run.sh <game folder> [<F4PhantomMod.dll> [<folder with the Su-57's and the B-1B's DLLs>]]
+check/run.sh <game folder> [<F4PhantomMod.dll> [<folder with the Su-57's and the B-1B's DLLs> [<F35A.Vector.dll> [<J-20 DLL> <folder with the plugins inside it>]]]]
 ```
 
 `check/run.sh` makes each version's changes on a stand-in of its original, with the game's own classes, outside the game. It needs Mono.
-With the F-4E's DLL it also tries the two methods that the F-4J changes, and with the other two it tries every method that is shown another key.
+With the F-4E's DLL it also tries the two methods that the F-4J changes, and with the others it tries every method that is shown another key.

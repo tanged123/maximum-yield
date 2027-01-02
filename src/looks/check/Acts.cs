@@ -608,7 +608,7 @@ internal static class Acts
             Stage.Wake(transport);
             Stage.Wait();
             Whole(plane[0], transport);
-            if (transport.GetComponentsInChildren<Renderer>(true).Count(one => one.sharedMaterial.name == "Looks AC-48 skin") != (plane[0] == "MY_AC48" ? plane[1].Split(' ').Length : 0)) Console.WriteLine("THROWN the wrong aircraft is dark grey, or not all of it");
+            if (!Stage.Damaged && transport.GetComponentsInChildren<Renderer>(true).Count(one => one.sharedMaterial.name == "Looks AC-48 skin") != (plane[0] == "MY_AC48" ? plane[1].Split(' ').Length : 0)) Console.WriteLine("THROWN the wrong aircraft is dark grey, or not all of it");
         }
 
         Type asks = Stage.Mod("Su34Fullback_V2.0.0", "Su34.Su34Runtime"), pictures = Stage.Mod("Su34Fullback_V2.0.0", "Su34.Materials");
@@ -651,7 +651,7 @@ internal static class Acts
             if (names.Count > 0 && whole) Console.WriteLine("J-20S: " + after.Length + " pieces, " + pieces.Sum(one => one.Children.Count) + " arches, readable " + string.Join(" ", after.Where(one => one.isReadable).Select(one => one.name)));
             if (look == null) return;
             if (names.Count == 0) foreach (object one in ((System.Collections.IDictionary)AccessTools.Field(type, "meshes").GetValue(look)).Keys) { var id = (ValueTuple<string, int>)one; names.Add(new KeyValuePair<string, int>(id.Item1, id.Item2)); }
-            if (names.Count == 0) { Console.WriteLine("THROWN no pieces in the J-20S's file"); return; }
+            if (names.Count == 0) { if (!Stage.Damaged) Console.WriteLine("THROWN no pieces in the J-20S's file"); return; }
         }
     }
 
@@ -683,12 +683,12 @@ internal static class Acts
             Stage.Tree(key, root);
             Mesh now = upper.Transform.GetComponent<MeshFilter>().sharedMesh;
             Renderer round = rear.Transform.GetComponent<Renderer>();
-            Action<bool, string> must = (right, what) => { if (!right) Console.WriteLine("THROWN " + key + ": " + what); };
+            Action<bool, string> must = (right, what) => { if (!right && !Stage.Damaged) Console.WriteLine("THROWN " + key + ": " + what); };
             must(Math.Abs(Engine.Data(now).Vertices[0].y - (ours ? 1.15f : 1f)) < .001f && Engine.Data(back).Vertices[0].y == 1f, "the back's height");
             must(ReferenceEquals(AccessTools.Field(levels, "far").GetValue(level), now), "its shape from far away");
             must((round.sharedMaterial.name == "Looks F-35B skin") == ours, "its paint");
             must(round.sharedMaterials.Length == (ours && whole ? 2 : 1), "the round nozzle");
-            if (!ours || !whole) continue;
+            if (!ours || !whole || Stage.Damaged) continue;
 
             Component show = root.Components.Last();
             Node door = root.Children.Single(node => node.Name == "Lift fan door"), bend = root.Children.Single(node => node.Name == "Lift nozzle 1");

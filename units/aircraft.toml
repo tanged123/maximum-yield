@@ -1882,6 +1882,40 @@ never_carries = [
 ]
 why = "Price and rank were copied from the Revoker, but it has stealth, an anti-missile laser and wingman drones. Its radar reached 237 km, nearly five times the Vortex's. It is now 75 km, still ahead of the Vortex's 50 km."
 
+[MY_F35B]
+name = "F-35B Lightning II"
+group = "Fighters"
+mod = "plane-variants"
+ai = "rare"
+ai_jobs = ["fighter"]
+callsign = "Sundance"
+nation = "US"
+tier = "Elite"
+weapons_of = ["US", "NATO", "Europe", "Israel"]
+loadouts = ["Stealth: GBU-53/B SDB II/@Glide", "Air to air", "Strike", "SEAD"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+price = { ours = 150, author = 0 }
+rank = { ours = 4, author = 0 }
+carries = [
+    "AIM-9X", "AIM-132 ASRAAM", "AIM-120C-5", "AIM-120D", "GBU-12 Paveway II", "GBU-39 SDB", "GBU-53/B SDB II",
+    "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-88G AARGM-ER", "AGM-154 JSOW", "AGM-158 JASSM",
+]
+carries_added = ["AIM-160X SACM", "MBDA METEOR", "GBU-31V2/B", "GBU-32B", "GBU-38/B", "ASM-9A Mjolnir", "AAM-44 Bifrost", "AIM-260A JATM", "JSM"]
+ace_tier = 2
+from_ships = true
+tail_hook = false
+lands_vertically = true
+span = 11
+takeoff = 120
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+# As on the F-35A, whose weapon lists it has.
+never_carries = [
+    "ALND-4 (20kt)", "Demolition Bomb", "Piledriver TBM", "Piledriver TBM (20kt)", "Q-4D (A2A)", "Q-4D (A2G)",
+    "StratoLance R9",
+]
+why = "The F-35A with a lift fan, for small carriers and short strips. It takes off in 120 m and lands on the spot, but carries 30% less fuel. So it costs a little more at the same rank."
+in_missions = false  # until a player has flown it
+
 [J16_StrikeFlanker]
 name = "J-16 Strike Flanker"
 group = "Fighters"
@@ -1978,7 +2012,32 @@ span = 13.3
 length = 21.7
 takeoff = 1200
 hangars = ["Revetment", "Medium"]
-drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+
+[MY_J20S]
+name = "J-20S Weilong"
+group = "Fighters"
+mod = "plane-variants"
+ai = "rare"
+ai_jobs = ["fighter"]
+callsign = "Lotus"
+nation = "China"
+tier = "Elite"
+weapons_of = ["China"]
+loadouts = ["Stealth: PL-15E", "Long range: PL-17E | PL-16E | PL-15E", "Strike", "SEAD"]
+price = { ours = 175, author = 0 }
+rank = { ours = 5, author = 0 }
+carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "PL-17E", "LS-6 250", "LS-6 500", "LD-10"]
+carries_added = ["ASM-9A Mjolnir", "AAM-44 Bifrost", "MPS-90"]
+why = "The J-20A with a second pilot who leads drones, twice as many as any other fighter brings. That is worth a rank more, although it flies the same with a little less fuel."
+ace_tier = 2
+from_ships = false
+tail_hook = false
+span = 13.3
+length = 21.7
+takeoff = 1200
+hangars = ["Revetment", "Medium"]
+drones = "Its Wingmen station brings up to four light drones, Q-4D or FQ-102, or two heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+in_missions = false  # until a player has flown it
 
 [Reasonix_J35]
 name = "J-35 Lansha"
@@ -2590,6 +2649,8 @@ hangars = ["Large"]
 name = "UC-48 Bustard"
 group = "Support"
 mod = "bustard"
+family = "UC-48 Bustard"
+version = "Transport"
 ai = "rare"
 ai_jobs = ["transport"]
 callsign = "Packhorse"
@@ -2604,6 +2665,30 @@ span = 17.1
 length = 14.4
 takeoff = 310
 hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]  # wherever the CI-22 is offered
+
+[MY_AC48]
+name = "AC-48 Bustard"
+group = "Support"
+mod = "plane-variants"
+family = "UC-48 Bustard"
+version = "AC-48, gunship"
+ai = "rare"
+ai_jobs = ["attack"]
+callsign = "Packhorse"
+nation = "Boscali"  # as the UC-48
+nation_guessed = true
+tier = "Workhorse"
+weapons_of = ["US", "NATO"]
+loadouts = ["Gunship"]
+price = { ours = 34, author = 0 }
+rank = { ours = 2, author = 0 }
+why = "A cheap gunship for short fields: three guns out of its left side, and no room for cargo. It is slow and hardly armoured, so it works best where the air defences are gone."
+from_ships = false
+span = 17.1
+length = 14.4
+takeoff = 310
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+in_missions = false  # until a player has flown it
 
 [JP_KC75]
 name = "KC-75 Mercator"

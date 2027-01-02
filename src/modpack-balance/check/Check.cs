@@ -2181,10 +2181,15 @@ static class Check
         var known = (Dictionary<WeaponMount, bool>)AccessTools.Field(typeof(F35Bays), "tooBig").GetValue(null);
         known[small] = false;
         known[large] = true;
-        HardpointSet wing = Station(F35Bays.Aircraft, none, small, large), bay = Station(F35Bays.Aircraft, none, small, large), other = Station("Fighter1", none, small, large);
-        bay.hardpoints[0].bayDoors = other.hardpoints[0].bayDoors = new BayDoor[2];
-        Same("F-35A bay", Offered(bay), "- agm2");
-        Same("F-35A wing", Offered(wing), "- agm2 agm4");
+        HardpointSet other = Station("Fighter1", none, small, large);
+        other.hardpoints[0].bayDoors = new BayDoor[2];
+        foreach (string key in new[] { "F35A_Vector2080", "MY_F35B" })
+        {
+            HardpointSet wing = Station(key, none, small, large), bay = Station(key, none, small, large);
+            bay.hardpoints[0].bayDoors = new BayDoor[2];
+            Same(key + " bay", Offered(bay), "- agm2");
+            Same(key + " wing", Offered(wing), "- agm2 agm4");
+        }
         Same("Bay of another aircraft", Offered(other), "- agm2 agm4");
     }
 

@@ -22,7 +22,7 @@ namespace SmoothFrames
         /// <summary>The planes of those mods, by the start of their key. They are also known by the mods' components on them.</summary>
         private static readonly string[] Owned =
         {
-            "JP_", "jp_", "B52J", "JAS39E_Gripen", "Mirage4000", "Su47_Berkut", "J20_NativeMinimum", "Reasonix_J35", "Eroge_J36_Yulong",
+            "JP_", "jp_", "B52J", "JAS39E_Gripen", "Mirage4000", "Su47_Berkut", "J20_NativeMinimum", "MY_J20S", "Reasonix_J35", "Eroge_J36_Yulong",
             "NukeOps_Huntsmen", "baanish_centurion", "EA36_AC8",
         };
 

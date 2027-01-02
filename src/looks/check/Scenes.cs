@@ -49,6 +49,7 @@ internal static class Scenes
         paths.Invoke(null, paths.GetParameters().Select((p, i) => i == 0 ? (object)Path.Combine(Path.GetTempPath(), "looks-" + Guid.NewGuid(), "NuclearOption.exe") : null).ToArray());
         BepInEx.Logging.Logger.Listeners.Add(new Listener());
         string scene = args[3];
+        Stage.Damaged = args[0] == "damaged";
         foreach (string mod in Mods)
         {
             string file = Path.GetFullPath(Path.Combine(args[1], mod + ".dll"));
@@ -110,6 +111,10 @@ internal static class Stage
     private const BindingFlags Any = BindingFlags.Static | BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
     private static readonly Harmony harmony = new Harmony("stage");
     private static Dictionary<string, Assembly> mods;
+
+    /// <summary>Some of our files are cut off on purpose, so what they hold can't show. Errors still count.</summary>
+    internal static bool Damaged;
+
 
     internal static void Set(Dictionary<string, Assembly> all)
     {

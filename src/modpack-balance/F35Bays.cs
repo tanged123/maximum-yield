@@ -11,7 +11,8 @@ namespace ModpackBalance
     /// </summary>
     internal static class F35Bays
     {
-        internal const string Aircraft = "F35A_Vector2080";
+        /// <summary>The F-35A, and the F-35B that Plane Variants makes from it.</summary>
+        internal static readonly HashSet<string> Aircraft = new HashSet<string> { "F35A_Vector2080", "MY_F35B" };
 
         /// <summary>
         /// The room in the right bay in metres, in the aircraft's own axes; the left one mirrors it. Measured from the

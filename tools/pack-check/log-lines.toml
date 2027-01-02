@@ -471,8 +471,11 @@ good = [
   { line = "Su-57M Felon made from", since = "1.2.0" },
   { line = "B-1R Lancer made from", since = "1.2.0" },
   { line = "Su-34MP Fullback made from", since = "1.2.0" },
+  { line = "AC-48 Bustard made from", since = "1.3.0" },
+  { line = "F-35B Lightning II made from", since = "1.3.0" },
+  { line = "J-20S Weilong made from", since = "1.3.0" },
 ]
-bad = ["No Su-39 Frogfoot", "No MiG-29K", "No P-220M", "No F-4J", "No Su-57M", "No B-1R", "No Su-34MP", "lacks some weapons", "The variants are missing"]
+bad = ["No Su-39 Frogfoot", "No MiG-29K", "No P-220M", "No F-4J", "No Su-57M", "No B-1R", "No Su-34MP", "No AC-48", "No F-35B", "No J-20S", "lacks some weapons", "The variants are missing"]
 
 [[plugin]]
 name = "Winchester"

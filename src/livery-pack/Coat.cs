@@ -243,7 +243,7 @@ internal abstract class Coating
 {
     private static readonly Dictionary<string, Func<Coating>> Known = new Dictionary<string, Func<Coating>>
     {
-        ["F35A_Vector2080"] = () => new F35(), ["PALA_KR44_Revenant"] = () => new Kr44(), ["HeavyLiftTandem1"] = () => new Goliath(),
+        ["F35A_Vector2080"] = () => new F35(), ["MY_F35B"] = () => new F35(), ["PALA_KR44_Revenant"] = () => new Kr44(), ["HeavyLiftTandem1"] = () => new Goliath(),
         ["F15E_StrikeEagle"] = () => new Eagle(), ["F15C_Eagle"] = () => new Eagle(),
         ["E9_Blackout"] = () => new Poeing(), ["P5_Mako"] = () => new Poeing(), ["YAL1"] = () => new Poeing(),
         ["Su35S"] = () => new Sheet("M_Su35S_Body"),

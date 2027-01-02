@@ -51,6 +51,8 @@ jobs:
         run: dotnet run --project src/airfield-limits/check/rules
       - name: Check how much chaff helps
         run: dotnet run --project src/chaff/check/rules
+      - name: Fly the Mantis drone in circles and drop it on its landing gear
+        run: dotnet run --project src/mantis/check/rules
       - name: Sums behind the far forests
         run: dotnet run --project src/far-horizon/check/bands
       - name: Run traffic on simulated airfields

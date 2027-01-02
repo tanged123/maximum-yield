@@ -21,6 +21,7 @@ namespace RadioDirector
             ["P_MiniDrone1"] = "Gnat",
             ["Aryx_LightFighter1"] = "Pepper",
             ["ms17poacher"] = "Hopper",
+            ["MQ53Mantis"] = "Pelican",
             ["OH58D_Kiowa"] = "Lasso",
             ["AH16N_LittleOwl"] = "Sandpiper",
             ["UtilityHelo1"] = "Dustoff",
@@ -134,6 +135,7 @@ namespace RadioDirector
             "Gopher",
             "Gnat",
             "Hopper",
+            "Pelican",
             "Dart",
         };
 
@@ -144,6 +146,7 @@ namespace RadioDirector
             "P_MiniDrone1",
             "qs46",
             "ms17poacher",
+            "MQ53Mantis",
             "JP_FQ20_AN",
             "kestrel",
             "ADF11F_WeaponUAV",

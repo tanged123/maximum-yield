@@ -33,6 +33,7 @@ namespace AirfieldLimits
             new Plane("Aryx_PropAttacker1", "OA-27 Cavalier", 11.5f, 300f, 11.6f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
             new Plane("Aryx_LightFighter1", "F-99 Shrike", 8.4f, 500f, 13.5f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.BunkerSmall | Hangars.BunkerMedium),
             new Plane("qs46", "QS-46 Vandal", 15.1f, 400f, 14.2f, Hangars.Revetment),
+            new Plane("MQ53Mantis", "MQ-53 Mantis", 23.1f, 600f, 12.7f, Hangars.Medium | Hangars.Large),
             new Plane("BS_RH68Sparrowhawk", "RH-68 Sparrowhawk", 18.4f, 100f, 13.4f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large),
             new Plane("A10E_Thunderbolt", "A-10E Thunderbolt II", 17.5f, 450f, 16.3f, Hangars.Revetment | Hangars.Medium),
             new Plane("Su25_Frogfoot", "Su-25 Frogfoot", 14.5f, 500f, 0f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium),

@@ -264,6 +264,36 @@ not_on_station."Bay Rear" = ["AGM-13", "AGM-14"]
 not_on_station."Cargo Bay" = ["AShM-300", "AGM-99"]
 why = "It carried up to 40 guided missiles for the price of a trainer. It now takes them in its two front bays only, and costs about as much as the Vandal."
 
+[MQ53Mantis]
+name = "MQ-53 Mantis"
+group = "Drones"
+mod = "mantis"
+ai = "common"
+ai_jobs = ["prop", "drone"]
+callsign = "Pelican"
+nation = "Boscali"
+nation_guessed = true
+arsenal = "both"  # neither side has another drone that carries bombs and stays up
+tier = "Fodder"
+weapons_of = ["US", "NATO"]
+loadouts = ["Close support: AGM-68 | AGM-48 | @Rocket", "Bombing", "Recon: Eyeball Mk.II"]
+price = { ours = 16, author = 0 }
+rank = { ours = 1, author = 0 }
+radar_size = { ours = 0.1, author = 0 }
+top_speed = 600
+from_ships = false
+span = 23.1
+length = 12.7
+takeoff = 600
+hangars = ["Medium", "Large"]
+takeoff_music = "Q-4D Hammerhead"
+no_own_music = true
+map_from_model = true
+why = "Its mod is an unarmed flight prototype without a price. It costs a little more than the Cricket, because it stays up for an hour and a half and its camera sees twice as far, and less than the Compass, because it is slow and can't defend itself."
+note = "A large, slow drone for reconnaissance and strikes. It finds tanks from 18 km away, marks three targets for guided rockets and carries 1.5 tonnes. Flown by the computer it circles beside the battle at 3,000 m. In the RTS mode, give it a patrol area."
+in_guide = false  # no licence and no author known
+in_missions = false  # until a player has flown it
+
 # ---- Helicopters and tiltrotors
 
 [OH58D_Kiowa]

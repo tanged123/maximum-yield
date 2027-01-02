@@ -62,6 +62,7 @@ namespace VanillaMarkers
         /// <summary>Units whose mod left them another unit's map picture. Theirs is drawn from their model.</summary>
         internal static readonly HashSet<string> MapFromModel = new HashSet<string>
         {
+            "MQ53Mantis",
             "SAH24_WildVepr",
             "UT_Angler",
             "KY_A-6",

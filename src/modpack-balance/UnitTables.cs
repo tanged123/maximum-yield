@@ -9,6 +9,7 @@ namespace ModpackBalance
         /// <summary>Radar cross section. See <see cref="BalanceTable"/> for the yardsticks.</summary>
         internal static readonly Change[] RadarCrossSection =
         {
+            new Change("MQ53Mantis", "MQ-53 Mantis", 0.1f, 0f),
             new Change("OH58D_Kiowa", "OH-58G Kiowa Chief", 0.04f, 0.6f),
             new Change("Aryx_LightHelicopter1", "RAH-72 Knockout", 0.01f, 0.03f),
             new Change("AH31_Kukri", "AH-31 Kukri", 0.04f, 0.55f),
@@ -39,6 +40,7 @@ namespace ModpackBalance
         {
             new Change("CI-43", "CI-43 Potapka", 32f, 25f),
             new Change("ms17poacher", "MS-17 Poacher", 24f, 14.5f),
+            new Change("MQ53Mantis", "MQ-53 Mantis", 16f, 0f),
             new Change("Aryx_LightHelicopter1", "RAH-72 Knockout", 30f, 16f),
             new Change("ka50_blackshark", "Ka-50 Black Shark", 34f, 26f),
             new Change("Su25_Frogfoot", "Su-25 Frogfoot", 34f, 25f),
@@ -106,6 +108,7 @@ namespace ModpackBalance
             new Change("CI-39", "CI-39 Baklan", 1f, 0f),
             new Change("CI-43", "CI-43 Potapka", 2f, 1f),
             new Change("P_MiniDrone1", "FQ-102 Hydra", 1f, 0f),
+            new Change("MQ53Mantis", "MQ-53 Mantis", 1f, 0f),
             new Change("Aryx_LightHelicopter1", "RAH-72 Knockout", 1f, 0f),
             new Change("SolFaith_TankHelo1", "AH-90 Super Ibis", 2f, 3f),
             new Change("Behemoth_BigVepr", "CAH-621 Behemoth", 4f, 5f),
@@ -264,6 +267,7 @@ namespace ModpackBalance
             new AircraftRule("Aryx_LightFighter1", "F-99 Shrike", Tier.Fodder, "US, NATO"),
             new AircraftRule("qs46", "QS-46 Vandal", Tier.Fodder, "US, NATO"),
             new AircraftRule("ms17poacher", "MS-17 Poacher", Tier.Fodder, "US, NATO"),
+            new AircraftRule("MQ53Mantis", "MQ-53 Mantis", Tier.Fodder, "US, NATO"),
             new AircraftRule("OH58D_Kiowa", "OH-58G Kiowa Chief", Tier.Fodder, "US, NATO"),
             new AircraftRule("AH16N_LittleOwl", "AH-16N Little Owl", Tier.Fodder, "US, NATO, Israel"),
             new AircraftRule("UtilityHelo1", "UH-90 Ibis", Tier.Fodder, "US, NATO"),
@@ -423,6 +427,7 @@ namespace ModpackBalance
             ["Aryx_LightFighter1"] = "Boscali",
             ["qs46"] = "Boscali",
             ["ms17poacher"] = "Boscali",
+            ["MQ53Mantis"] = "Boscali",
             ["OH58D_Kiowa"] = "US",
             ["AH16N_LittleOwl"] = "US",
             ["UtilityHelo1"] = "Primeva",
@@ -555,6 +560,7 @@ namespace ModpackBalance
             ["Aryx_LightFighter1"] = "Fighters",
             ["qs46"] = "Drones",
             ["ms17poacher"] = "Drones",
+            ["MQ53Mantis"] = "Drones",
             ["OH58D_Kiowa"] = "Helicopters",
             ["AH16N_LittleOwl"] = "Helicopters",
             ["UtilityHelo1"] = "Helicopters",
@@ -792,6 +798,7 @@ namespace ModpackBalance
             ["Aryx_LightFighter1"] = "Air to air; Multirole; Strike; Anti-ship",
             ["qs46"] = "Close support; Strike; Air to air",
             ["ms17poacher"] = "Close support: AGM-14/AGM-13/@Antitank | @Rocket; Air to air",
+            ["MQ53Mantis"] = "Close support: AGM-68 | AGM-48 | @Rocket; Bombing; Recon: Eyeball Mk.II",
             ["OH58D_Kiowa"] = "Close support: @Antitank | @Rocket; Gunship; Air to air",
             ["AH16N_LittleOwl"] = "Close support: @Rocket | @Antitank; Gunship; Air to air",
             ["UtilityHelo1"] = "Troops; Supplies; Close support; Gunship; Submarine hunt",
@@ -1101,6 +1108,7 @@ namespace ModpackBalance
         /// <summary>The speed in km/h that the hangar and the encyclopedia show, where the one its mod lists is wrong.</summary>
         internal static readonly Dictionary<string, float> TopSpeed = new Dictionary<string, float>
         {
+            ["MQ53Mantis"] = 600f,
             ["baanish_varun"] = 1800f,
             ["JAS39E_Gripen"] = 2100f,
             ["F35C_LightningII"] = 1420f,

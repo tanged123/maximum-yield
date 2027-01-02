@@ -18,6 +18,7 @@ namespace Winchester
             "P_MiniDrone1",
             "qs46",
             "ms17poacher",
+            "MQ53Mantis",
             "OH58D_Kiowa",
             "AH16N_LittleOwl",
             "UtilityHelo1",

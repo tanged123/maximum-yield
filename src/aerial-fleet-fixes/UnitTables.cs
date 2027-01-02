@@ -13,6 +13,7 @@ namespace AerialFleetFixes
             "P_MiniDrone1",
             "qs46",
             "ms17poacher",
+            "MQ53Mantis",
             "QuadVTOL1",
             "JP_FQ20_AN",
             "kestrel",

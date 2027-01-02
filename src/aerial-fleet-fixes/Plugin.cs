@@ -12,7 +12,7 @@ namespace AerialFleetFixes;
 /// For the flying ships of the Macmillan superplanes, by yamato2199: makes the two escorts as hard to bring down as they look, and lets every
 /// aircraft that fits start from the Aigaion, whose launch hall is lit. The author's files stay untouched.
 /// </summary>
-[BepInPlugin("tanged123.aerialfleetfixes", "Aerial Fleet Fixes", "1.1.0")]
+[BepInPlugin("tanged123.aerialfleetfixes", "Aerial Fleet Fixes", "1.1.1")]
 [BepInDependency(Carrier, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Escorts, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin

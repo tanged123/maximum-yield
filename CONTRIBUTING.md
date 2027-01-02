@@ -35,6 +35,7 @@ python3 src/ace-tiers/check/squadrons.py
 dotnet run --project src/ace-tiers/check/rules
 dotnet run --project src/airfield-limits/check/rules
 dotnet run --project src/chaff/check/rules
+dotnet run --project src/mantis/check/rules
 dotnet run --project src/ground-traffic/check/sim
 dotnet run --project src/far-horizon/check/bands
 dotnet run --project src/vanilla-markers/check/rules

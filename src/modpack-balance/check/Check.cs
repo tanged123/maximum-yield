@@ -1311,6 +1311,12 @@ static class Check
                 Place("Centreline Pylon", 1, new int[0], Store("ECM Pod", 1, 0f, 200f, LoadoutPlanner.Sort.Jammer))
             }
         };
+        // A slow drone: two inner and two outer pylons, and rockets for a short runway that no loadout needs.
+        LoadoutPlanner.Option mantisEyes = Store("Eyeball Mk.II", 2, 0.1f, 100f), mantisHeavy = Store("AGM-68", 1, 0.3f, 300f), mantisLight = Store("AGM-48", 2, 0.2f, 100f),
+            mantisSmall = Store("PAB-125", 2, 0.05f, 250f), mantisBig = Store("PAB-250", 2, 0.1f, 500f), mantisSelf = Store("IRM-S1", 2, 0.1f, 40f);
+        var mantis = new LoadoutPlanner.Craft { Price = 16f, Payload = 1900f, Stations = new[] { Place("Inner wings", 2, new int[0], mantisLight, mantisHeavy, mantisEyes, mantisBig), Place("Outer wings", 2, new int[0], mantisLight, mantisEyes, mantisSelf, mantisSmall) } };
+        Same("MQ-53", Planned(mantis, UnitTables.Wanted["MQ53Mantis"]), "Close support: AGM-68 x1, IRM-S1 x2; Bombing: PAB-250 x2, PAB-125 x2; Recon: Eyeball Mk.II x2, IRM-S1 x2");
+        Same("No reconnaissance without an Eyeball", Planned(jet, "Recon"), "");
         Same("Stealth", Planned(hidden, "Stealth"), "Stealth: 20mm x1, AAM-29 Scythe x2, MMR-S3 x1, -, -, -");
 
         // The C-31F's tanker gear: tanks in the three holds, a boom at the tail and a pod under each wing. Its guns stay at home.

@@ -442,6 +442,11 @@ good = [{ line = "On: chaff for [1-9]\\d* older jets" }]
 bad = ["Off: the game is different", "No chaff for the older jets", "goes without chaff"]
 
 [[plugin]]
+name = "Mantis"
+good = [{ line = "MQ-53 Mantis is finished" }]
+bad = ["The MQ-53 goes without", "The MQ-53 stays an unarmed prototype", "so the drones go home without a target", "The MQ-53 Mantis isn't installed"]
+
+[[plugin]]
 name = "Winchester"
 good = [{ line = "Ready: jets without missiles go home" }]
 bad = ["Off: the game or another mod is different"]

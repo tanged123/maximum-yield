@@ -168,6 +168,7 @@ namespace ModpackBalance
             ["Close support"] = new Job("@Antitank|@Rocket|@Guided", "@Short", "@Antitank|@Rocket|@Guided|@Bomb|@Short"),
             ["Strike"] = new Job("@Glide|@Guided", "@Short", "@Guided|@Glide|@Bomb|@Medium"),
             ["Bombing"] = new Job("@Bomb", "@Bomb", "@Bomb|@Guided|@Glide|@Short"),
+            ["Recon"] = new Job("Eyeball Mk.II", "@Short", "@Antitank|@Short") { ForAi = false, NeedsFirst = true },
             ["Anti-ship"] = new Job("@Antiship", "@Short", "@Antiship|@Medium|@Short"),
             ["SEAD"] = new Job("@Antiradar", "@Short", "@Antiradar|@Jammer|@Medium|@Short"),
             ["Cruise missiles"] = new Job("@Cruise", "@Cruise", "@Cruise|@Medium|@Short"),

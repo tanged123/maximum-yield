@@ -326,6 +326,7 @@ internal sealed class MapTerrain : MonoBehaviour
             biome == "tropical" ? 1f : 0f, biome == "arctic" ? 1f : 0f, limestone ? 1f : 0f));
         material.SetVectorArray(HolesId, boxes);
         material.SetFloat(HoleCountId, count);
+        GroundFilter.On(macroTex, macroNormal);
     }
 
     // The country beyond the border (mapgen/backdrop.py) has a cheap shader and two pictures of its own; without them it keeps its plain material.
@@ -498,6 +499,7 @@ internal sealed class MapTerrain : MonoBehaviour
 
     private void OnDestroy()
     {
+        GroundFilter.Off();
         foreach (MapTerrainCull cull in cameras.Values) cull.Dispose();
         cameras.Clear();
         Nodes?.Dispose();

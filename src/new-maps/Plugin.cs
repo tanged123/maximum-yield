@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Reflection;
 using BepInEx;
+using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine.SceneManagement;
@@ -13,7 +14,7 @@ namespace NewMaps;
 public sealed class Plugin : BaseUnityPlugin
 {
     public const string Guid = "tanged123.newmaps";
-    public const string Version = "1.0.6";
+    public const string Version = "1.0.7";
 
     internal static new ManualLogSource Logger;
 
@@ -27,6 +28,9 @@ public sealed class Plugin : BaseUnityPlugin
             return;
         }
         MapCatalog.Log = Logger;
+        GroundFilter.Most = Config.Bind("Ground", "Sharpness At Flat Angles", 4, new ConfigDescription(
+            "How far the graphics card sharpens the ground of these maps where you look along it. 16 is as sharp as the game's own setting allows, less is faster.",
+            new AcceptableValueList<int>(2, 4, 8, 16)));
         MapScenery.Configure(Logger);
 
         // One patch that no longer fits the game must not take the others with it.

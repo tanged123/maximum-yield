@@ -85,6 +85,11 @@ internal static class Check
         That(jump < 1.011f && most == GroundDetail.Coarsest, "a crowded view stops at " + most + " pixels");
         read(2000, 500);
         That(jump < 1.011f && detail.PixelError == GroundDetail.Finest, "an easy view gets all its detail back");
+
+        // The filter: 16x in the menu is its fifth choice; the ground asks for 4, the rest for 16, and what is unfiltered stays so.
+        That(GroundFilter.Player(0) == 0 && GroundFilter.Player(1) == 2 && GroundFilter.Player(4) == 16 &&
+            GroundFilter.Level(8, true, 16, 4) == 4 && GroundFilter.Level(1, false, 16, 4) == 16 && GroundFilter.Level(0, false, 16, 4) == 0 &&
+            GroundFilter.Level(8, true, 2, 4) == 2, "only the ground is sharpened less");
     }
 
     // Every finest cell of a made-up mountain map that the camera sees must lie in exactly one chosen piece, also when the list is far too short.

@@ -1,7 +1,7 @@
 # New Maps
 
 Adds three maps to the game's own list. They show up wherever the game lists maps, such as the mission editor, and ordinary mission files
-can use them. No keys, menus or settings.
+can use them. No keys or menus, and one setting.
 
 | Map | What it is | Airfields |
 | --- | --- | --- |
@@ -17,7 +17,9 @@ pilots taxi and take off apply on these three maps only. Our changes to its grou
 (`GroundPieces.cs`, about half a millisecond for 3,000 pieces), because the count on the graphics card ran away and left holes, and the detail
 glides between 2 and 4 pixels of error and never jumps (`GroundDetail.cs`), where the mod could flatten every mountain in view at once. The nearest ground is drawn first, so that the graphics card skips
 what stands behind it (a fifth of the ground's pixels on Hvitsund were drawn for nothing), and only pieces whose shadow can be seen are drawn
-into the shadow map, about one in ten. Neither changes the picture. The map files are the author's too and aren't in this repository.
+into the shadow map, about one in ten. Neither changes the picture. The ground's textures are sharpened at most 4x where you look along them
+(`GroundFilter.cs`), because each of its pixels reads about 20 of them; everything else keeps the game's own anisotropic filtering. That can make
+distant ground a little softer. `Sharpness At Flat Angles = 16` in `tanged123.newmaps.cfg` takes it back. The map files are the author's too and aren't in this repository.
 
 ## Cost
 

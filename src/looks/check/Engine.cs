@@ -158,6 +158,7 @@ public static class Engine
         Node n = Of(o);
         if (n != null && ReferenceEquals(n.Object, o) && n.Parent != null) n.Parent.Children.Remove(n);
     }
+    public static T ScriptableObject_CreateInstance<T>() where T : ScriptableObject { return New<T>(); }
     /// <summary>Only for shapes: no look copies anything else.</summary>
     public static T Object_Instantiate<T>(T o) where T : UObject
     {

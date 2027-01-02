@@ -56,6 +56,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `bustard` | The UC-48 Bustard, a small transport with a ramp on the flight systems of the CI-22; the model and paint are not included ([details](bustard/README.md)) |
 | `lawin` | The FS-9B Lawin, a cheap strike jet on the flight systems of the T/A-30; the model and paint are not included ([details](lawin/README.md)) |
 | `peregrine` | The FR-88 Peregrine, a tailless superplane with scramjets, built from the installed FR-80 Huntsman ([details](peregrine/README.md)) |
+| `plane-variants` | Adds more versions of aircraft that are already in the pack, each made in memory from an installed one: the Su-39 so far ([details](plane-variants/README.md)) |
 | `mantis` | Finishes the MQ-53 Mantis, a slow strike and reconnaissance drone that comes as an unarmed prototype, and lets the computer circle over the battle with it; the aircraft itself is not included ([details](mantis/README.md)) |
 | `mk1-fixes` | Makes the Project Wingman Mk.1 run on the current game, and turns its weapons and speed down to those of the other superplanes, and gives it a new model; the aircraft itself is not included ([details](mk1-fixes/README.md)) |
 | `courier-fixes` | A new landing gear, engines and skin detail for the Courier and Bastion, and the game's own cargo rules ([details](courier-fixes/README.md)) |

@@ -20,6 +20,15 @@ author made them.
 
 The layout of the skin sheet is the mod's, so every livery made for the Su-25 fits, and shows with our relief and gloss.
 
+## Su-39
+
+The Su-39 that [Plane Variants](../../plane-variants) makes from this aircraft gets all of the above, and the shapes that set it apart: a
+humped spine, a blunt nose with the sight's window, the radar pod and the jammer's fairing (`Hunter.cs`). They hang on the game's parts below
+them and come off with those. Its own paint is grey. The Su-25's liveries fit it, because the new shapes borrow their places on the sheet
+from the hull below. The grey paint takes about 22 MB of graphics memory, and is loaded only once a Su-39 appears.
+
+`BepInEx/LogOutput.log` says `Su-39's shapes` for the first one.
+
 ## How it works
 
 When a Su-25 appears, the plugin gives the mod's visible parts the game's own aircraft material and tells the game's parts about
@@ -68,6 +77,8 @@ python3 hit.py                         # prints whatever touches: nothing while 
 python3 export.py <data folder>/su25   # or some of them: add shapes,gear
 python3 cut.py <data folder>/su25      # the hull in pieces, and the picture of torn metal; needs only extract.py before it
 python3 cabin_bake.py <data folder>/su25   # the cockpit; needs only extract.py before it
+python3 hunter.py <data folder>/su25       # the Su-39's shapes
+python3 hunter_paint.py <data folder>/su25 # and its grey paint; needs skin.py before it
 ```
 
 `render.py 0 q,nose,gearL look` draws the aircraft from a few sides to judge it without the game. Like the game it

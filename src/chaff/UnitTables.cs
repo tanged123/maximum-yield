@@ -11,6 +11,7 @@ namespace Chaff
         {
             ["A10E_Thunderbolt"] = 120,
             ["Su25_Frogfoot"] = 90,
+            ["MY_Su39"] = 120,
             ["KY_A-6"] = 60,
             ["MiG21K"] = 60,
             ["F4E_Phantom"] = 60,

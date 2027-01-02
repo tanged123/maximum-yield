@@ -725,6 +725,8 @@ chaff = 120
 name = "Su-25 Frogfoot"
 group = "Attack and trainers"
 mod = "su25"
+family = "Su-25 Frogfoot"
+version = "Ground attack"
 ai = "common"
 ai_jobs = ["attack"]
 callsign = "Shovel"
@@ -741,6 +743,32 @@ span = 14.5
 takeoff = 500
 hangars = ["Revetment", "Shelter", "Medium"]
 chaff = 90
+
+[MY_Su39]
+name = "Su-39 Frogfoot"
+group = "Attack and trainers"
+mod = "plane-variants"
+family = "Su-25 Frogfoot"
+version = "Su-39, radar and Vikhr"
+ai = "rare"
+ai_jobs = ["attack"]
+callsign = "Shovel"
+nation = "Russia"
+tier = "Advanced"
+weapons_of = ["Russia"]
+loadouts = ["Close support: Vikhr | @Antitank", "SEAD: Kh-31P", "Anti-ship: Kh-35U", "Strike"]
+prefers_real_weapons = true
+price = { ours = 52, author = 0 }
+rank = { ours = 3, author = 0 }
+radar_size = { ours = 0.6, author = 0 }
+carries = ["Vikhr", "R-60M", "R-73", "Kh-25ML", "Kh-29T", "Kh-31P", "Kh-35U", "Kh-58UShK", "KAB-500L", "KAB-500Kr"]
+why = "It does the Su-25's job from further away, with a radar and missiles that the Su-25 can't use, so it costs more and comes one rank later."
+from_ships = false
+span = 14.5
+takeoff = 550
+hangars = ["Revetment", "Shelter", "Medium"]
+chaff = 120
+in_missions = false  # until a player has flown it
 
 [BS_FS9BLawin]
 name = "FS-9B Lawin"

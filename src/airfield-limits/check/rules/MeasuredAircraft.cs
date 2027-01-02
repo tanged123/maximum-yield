@@ -39,6 +39,7 @@ namespace AirfieldLimits
             new Plane("BS_RH68Sparrowhawk", "RH-68 Sparrowhawk", 18.4f, 100f, 13.4f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large),
             new Plane("A10E_Thunderbolt", "A-10E Thunderbolt II", 17.5f, 450f, 16.3f, Hangars.Revetment | Hangars.Medium),
             new Plane("Su25_Frogfoot", "Su-25 Frogfoot", 14.5f, 500f, 0f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium),
+            new Plane("MY_Su39", "Su-39 Frogfoot", 14.5f, 550f, 0f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium),
             new Plane("BS_FS9BLawin", "FS-9B Lawin", 8.9f, 280f, 15.5f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
             new Plane("baanish_varun", "HF-30 Varun", 9.0f, 1200f, 14.3f, Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),
             new Plane("KY_A-6", "A-6 Intruder", 16.15f, 900f, 16.69f, Hangars.Revetment | Hangars.Shelter | Hangars.Medium | Hangars.Large | Hangars.BunkerSmall | Hangars.BunkerMedium),

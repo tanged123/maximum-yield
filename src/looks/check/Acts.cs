@@ -429,10 +429,11 @@ internal static class Acts
     private static void frogfoot()
     {
         int strange = 0;
+        string key = "Su25_Frogfoot";
         Func<Aircraft> make = () =>
         {
-            Node root = Stage.Node("Su25_Frogfoot(Clone)");
-            Aircraft plane = Stage.Plane(root, "Su25_Frogfoot");
+            Node root = Stage.Node(key + "(Clone)");
+            Aircraft plane = Stage.Plane(root, key);
             Texture camouflage = Stage.Picture("camouflage");
             Func<string, Material> paint = name => { Material m = Stage.Paint(name, Lit, "_BaseMap"); m.SetTexture("_BaseMap", camouflage); return m; };
             Material plain = paint("Su-25_material_0 (Instance)");
@@ -523,6 +524,20 @@ internal static class Acts
             Stage.Put(Stage.Wearer(next), livery);
             Stage.Say(name + ": " + Stage.Of(livery.Texture) + " " + livery.Glossiness);
         }
+        // The Su-39 wears the same asset's livery, in its own grey, and the Su-25 beside it stays green.
+        key = "MY_Su39";
+        Aircraft hunter = make();
+        Stage.Wake(hunter);
+        Stage.Wait();
+        Whole("the Su-39", hunter);
+        foreach (Aircraft wearer in new[] { hunter, next })
+        {
+            LiveryData shared = Stage.Livery("Su25Camouflage");
+            Stage.Put(Stage.Wearer(wearer), shared);
+            Stage.Wait();
+            Stage.Say(wearer.name + " leaves in the shared livery: " + Stage.Of(shared.Texture));
+        }
+        key = "Su25_Frogfoot";
         for (strange = 1; strange < 3; strange++)
         {
             Aircraft other = make();

@@ -39,6 +39,7 @@ namespace Winchester
             "CAS1",
             "A10E_Thunderbolt",
             "Su25_Frogfoot",
+            "MY_Su39",
             "BS_FS9BLawin",
             "baanish_varun",
             "KY_A-6",

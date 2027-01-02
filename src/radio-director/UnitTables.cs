@@ -41,6 +41,7 @@ namespace RadioDirector
             ["CAS1"] = "Bruiser",
             ["A10E_Thunderbolt"] = "Hawg",
             ["Su25_Frogfoot"] = "Shovel",
+            ["MY_Su39"] = "Shovel",
             ["BS_FS9BLawin"] = "Falconer",
             ["baanish_varun"] = "Dolphin",
             ["KY_A-6"] = "Fiddler",

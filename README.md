@@ -10,25 +10,22 @@ the plugins that make about a hundred mods work, look and fight well together, a
 
 ## Where it stands
 
-Version 1.1.0, from January 1, 2027, is for Nuclear Option 0.35.4: 136 mods and plugins, their settings and 29 missions. The pack
+Version 1.2.0, from January 2, 2027, is for Nuclear Option 0.35.4: 158 mods and plugins, their settings and 30 missions. The pack
 as a whole isn't offered for download, because many authors don't allow copies of their mods.
 
-New since version 1.0.0:
+New since version 1.1.0:
 
-- **Aircraft:** MiG-21K, F-4E Phantom II, YF-23 Black Widow II, PW-Mk.I, XF-72 Nightjar, FR-88 Peregrine, Su-25, MiG-29 and MiG-29SMT, Su-34, Su-35S, B-52J, P220 Primrose, VL-85 Goliath, MS-17 Poacher,
-  RH-68 Sparrowhawk, KR-37 Rosomakha, UC-48 Bustard, FS-9B Lawin, B-75 Mercator, SAH-10A Adder, AH-90 Super Ibis, CAH-621 Behemoth
-- **On land:** seventeen tanks and other vehicles of our own, such as the M1A2 Abrams, T-90M, a truck that launches drones and a land cruiser,
-  and baanish's Birdshot, a truck with a 155 mm flak gun
-- **Maps:** Marisol Islands, Hvitsund and Kaizen, each with a war
-- **At sea:** Undertow's submarine hunters and submarines, and a tsunami after a nuclear blast
-- **Looks:** new models or paint for the Su-25, B-52J, B-1B, Centurion, Praetor, P220, KR-44, ADA-01B, XFA-27, J-36 and PB-22, the
-  Poeing Pack and the weapons of several mods, and a set of new liveries
-- **Weapons:** Rapid Dragon, boxes of cruise missiles that cargo planes drop
-- **Missions:** Theater Command, a real-time strategy mode with its own missions, six scenarios for it, each on a map of its
-  own, Head Start, four linked missions against the named ace squadrons, and three missions on the new maps: Fjord Run, Landfall and
-  Last Flight Out
-- **Radio:** spoken stories for twenty-one missions, and pilots, ships and ground units that react to the battle
-- **Computer pilots:** they take turns on runways and taxiways, so airfields no longer jam
+- **Aircraft:** FS-42 Opala, F-35C Lightning II, JAS 39E Gripen, Mirage 4000, Su-47 Berkut, J-16, HF-30 Varun, and the light jets CI-39
+  Baklan, CI-41 Pelikan, CI-42 Rybak and CI-43 Potapka
+- **Drones:** one set of orders for the drones of every carrier plane, wingmen for modern fighters, and drones that land back aboard in
+  flight
+- **Sky and weather:** new clouds, rain and lightning, weather and time of day set by the mission, water on the canopy, and new missile
+  flames, explosions and flares
+- **Flying ships:** the AC-91 Palisade, a flying carrier and the boss of the new mission Sky Carrier, and a tougher Aigaion, Kottos and Gyges
+- **Real-time strategy:** squads of soldiers with their own supply and research, and no fixed limit of 200 supply for ground forces
+- **Weapons:** 27 new missiles in the Eroge Weapon Pack, and chaff for seven older jets
+- **Liveries:** 92 new paints, and the hangar offers those of both sides
+- **Computer pilots:** jets without missiles go home
 
 The [mod list](docs/MODS.md) has every mod with its version.
 

@@ -8,7 +8,7 @@ namespace NewMaps;
 
 internal sealed class MapTerrainCull : IDisposable
 {
-    internal const int VisibleCap = 32768, WorkCap = 65536;   // zoomed in on Hvitsund a view holds up to 12,600 pieces at 1440 lines; what doesn't fit is a hole
+    internal const int VisibleCap = 16384, WorkCap = 65536;   // zoomed in on Hvitsund a view holds up to 12,600 pieces at 1440 lines; more would be holes. Not higher: a wrong count may draw all of it
     private const float ReflectionError = 8f;
     private static readonly int StateId = Shader.PropertyToID("_State"), DispatchId = Shader.PropertyToID("_Dispatch"),
         ArgsId = Shader.PropertyToID("_Args"), WorkInId = Shader.PropertyToID("_WorkIn"), WorkOutId = Shader.PropertyToID("_WorkOut"),

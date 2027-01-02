@@ -13,7 +13,7 @@ namespace NewMaps;
 public sealed class Plugin : BaseUnityPlugin
 {
     public const string Guid = "tanged123.newmaps";
-    public const string Version = "1.0.3";
+    public const string Version = "1.0.4";
 
     internal static new ManualLogSource Logger;
 

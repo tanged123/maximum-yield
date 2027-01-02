@@ -31,7 +31,7 @@ internal static class AiPaint
 // Airshow teams, airlines, rescue, jokes and test aircraft.
         Rule(Theme.Show, "thunderbirds|blue angels|demo team|display team|patrouille|pride|pink|rescue|patrol|royal|link service|demonstrator|prototype|test|victory|half new|unpainted|factory teal|antiflash|anti-flash|parade|airline|passenger|c-31un"),
         // Ace paint: one pilot's or squadron's, and bright colours on a tail, a wing or an edge. "Charcoal Trim" is two greys.
-        Rule(Theme.Show, @"archer|demon|red reaper|yellow|squadron|emblem|chevron|tail|(?<!charcoal )trim|red edge|gold|gold-tip|solar|amber|crimson|cobalt|ember|azur|azure|emerald|flame|tropical|metallic|glowing|tiger(?! stripe)|blue shark"),
+        Rule(Theme.Show, @"archer|demon|red reaper|yellow|squadron|emblem|chevron|tail|(?<!charcoal )trim|red edge|gold|gold-tip|solar|amber|crimson|cobalt|ember|azur|azure|emerald|flame|tropical|metallic|glowing|tiger(?! stripe)|blue shark|white hawk|moonlight|green knight|wing commander|black spine"),
         // These sound military, but the paint is salmon pink, bright blue or bright green.
         Rule(Theme.Show, "desert mirage|desert foxhound|aegean sea blue|arctic sea blue|baltic maritime blue|taiga forest|swedish forest green"),
         Rule(Theme.Desert, "desert|dust|oblako|sand|arid|steppe|estepe|tan|mesa|sage"),

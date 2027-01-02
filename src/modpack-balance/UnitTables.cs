@@ -21,6 +21,7 @@ namespace ModpackBalance
             new Change("Su47_Berkut", "Su-47 Berkut", 0.1f, 0.045f),
             new Change("PALA_KR44_Revenant", "KR-44 Revenant", 0.08f, 0.0015f),
             new Change("JP_FQ20_AN", "FQ-20AN Vortex", 0.12f, 0.001f),
+            new Change("KF21_Boramae", "KF-21 Boramae", 0.06f, 0.1f),
             new Change("A55BEvictor_Local", "A-55B Evictor", 0.3f, 0.004f),
             new Change("B1B_Lancer", "B-1B Lancer", 0.1f, 0.03f),
             new Change("B52J", "B-52J Stratofortress", 20f, 0.1f),
@@ -41,6 +42,7 @@ namespace ModpackBalance
             new Change("Aryx_LightHelicopter1", "RAH-72 Knockout", 30f, 16f),
             new Change("ka50_blackshark", "Ka-50 Black Shark", 34f, 26f),
             new Change("Su25_Frogfoot", "Su-25 Frogfoot", 34f, 25f),
+            new Change("KY_A-6", "A-6 Intruder", 40f, 36f),
             new Change("MiG21K", "MiG-21K Koshchei", 18f, 38f, before: 24f),
             new Change("F4E_Phantom", "F-4E Phantom II", 22f, 68f),
             new Change("mig29smt_Fulcrum", "MiG-29SMT Fulcrum", 70f, 90f),
@@ -58,6 +60,7 @@ namespace ModpackBalance
             new Change("P220Primrose", "P-220 Primrose", 120f, 95f),
             new Change("F35A_Vector2080", "F-35A Lightning II", 140f, 65f, before: 170f),
             new Change("J16_StrikeFlanker", "J-16 Strike Flanker", 115f, 114f),
+            new Change("KF21_Boramae", "KF-21 Boramae", 80f, 88f),
             new Change("J20_NativeMinimum", "J-20A Weilong", 150f, 140f, before: 170f),
             new Change("Eroge_J36_Yulong", "J-36 Yulong", 240f, 126f),
             new Change("Aryx_Interceptor1", "FS-41 Eclipse", 240f, 270f),
@@ -70,6 +73,7 @@ namespace ModpackBalance
             new Change("baanish_centurion", "MRB-100 Centurion", 400f, 450f),
             new Change("baanish_praetor", "SB-150 Praetor", 500f, 900f),
             new Change("P5_Mako", "P-5 Mako", 120f, 225f),
+            new Change("KY_EA-6B", "EA-6B Prowler", 65f, 35f),
             new Change("EA36_AC8", "EA-36", 230f, 185f),
             new Change("E9_Blackout", "E-9 Blackout", 180f, 390f, before: 250f),
             new Change("YAL1", "YAL-1 Airborne Laser", 340f, 390f),
@@ -126,6 +130,7 @@ namespace ModpackBalance
             new Change("FastBomber1", "Alkyon AB-4", 5f, 6f),
             new Change("B1B_Lancer", "B-1B Lancer", 4f, 5f),
             new Change("P5_Mako", "P-5 Mako", 3f, 0f),
+            new Change("KY_EA-6B", "EA-6B Prowler", 3f, 2f),
             new Change("EA36_AC8", "EA-36", 5f, 4f),
             new Change("E9_Blackout", "E-9 Blackout", 4f, 0f),
             new Change("YAL1", "YAL-1 Airborne Laser", 6f, 0f),
@@ -278,6 +283,7 @@ namespace ModpackBalance
             new AircraftRule("Su25_Frogfoot", "Su-25 Frogfoot", Tier.Workhorse, "Russia"),
             new AircraftRule("BS_FS9BLawin", "FS-9B Lawin", Tier.Workhorse, "Russia"),
             new AircraftRule("baanish_varun", "HF-30 Varun", Tier.Workhorse, "Russia"),
+            new AircraftRule("KY_A-6", "A-6 Intruder", Tier.Workhorse, "US, NATO"),
             new AircraftRule("SuperBuccaneerS1A_Local", "SB-3 Super Buccaneer", Tier.Workhorse, "Europe, NATO"),
             new AircraftRule("JF17_Thunder", "JF-17 Thunder", Tier.Fodder, "China"),
             new AircraftRule("MiG21K", "MiG-21K Koshchei", Tier.Fodder, "Russia"),
@@ -319,6 +325,7 @@ namespace ModpackBalance
             new AircraftRule("AC7_YF23_BlackWidowII", "YF-23 Black Widow II", Tier.Elite, "US, NATO"),
             new AircraftRule("F35A_Vector2080", "F-35A Lightning II", Tier.Elite, "US, NATO, Europe, Israel"),
             new AircraftRule("J16_StrikeFlanker", "J-16 Strike Flanker", Tier.Advanced, "China"),
+            new AircraftRule("KF21_Boramae", "KF-21 Boramae", Tier.Workhorse, "Europe, NATO, US"),
             new AircraftRule("J20_NativeMinimum", "J-20A Weilong", Tier.Elite, "China"),
             new AircraftRule("Eroge_J36_Yulong", "J-36 Yulong", Tier.Elite, "China"),
             new AircraftRule("Aryx_Interceptor1", "FS-41 Eclipse", Tier.Elite, "US, NATO"),
@@ -330,6 +337,7 @@ namespace ModpackBalance
             new AircraftRule("FastBomber1", "Alkyon AB-4", Tier.Bomber, "Any"),
             new AircraftRule("B1B_Lancer", "B-1B Lancer", Tier.Bomber, "US, NATO"),
             new AircraftRule("B52J", "B-52J Stratofortress", Tier.Bomber, "US, NATO"),
+            new AircraftRule("KR41A_Koshchei", "KR-41A Koshchei II", Tier.Advanced, "Russia"),
             new AircraftRule("JP_FS42", "FS-42 Opala", Tier.Elite, "Russia"),
             new AircraftRule("NukeOps_Huntsmen", "FR-80 Huntsman", Tier.Bomber, "US, NATO"),
             new AircraftRule("baanish_centurion", "MRB-100 Centurion", Tier.Bomber, "US, NATO"),
@@ -337,6 +345,7 @@ namespace ModpackBalance
             new AircraftRule("UT_Skua", "MR-7 Skua", Tier.Advanced, "US, NATO"),
             new AircraftRule("P5_Mako", "P-5 Mako", Tier.Workhorse, "US, NATO"),
             new AircraftRule("EW1", "EW-25 Medusa", Tier.Advanced, "US, NATO"),
+            new AircraftRule("KY_EA-6B", "EA-6B Prowler", Tier.Workhorse, "US, NATO"),
             new AircraftRule("EA36_AC8", "EA-36", Tier.Elite, "US, NATO"),
             new AircraftRule("E9_Blackout", "E-9 Blackout", Tier.Advanced, "US, NATO"),
             new AircraftRule("YAL1", "YAL-1 Airborne Laser", Tier.Ace, "US, NATO"),
@@ -432,6 +441,7 @@ namespace ModpackBalance
             ["Su25_Frogfoot"] = "Russia",
             ["BS_FS9BLawin"] = "Primeva",
             ["baanish_varun"] = "Primeva",
+            ["KY_A-6"] = "US",
             ["SuperBuccaneerS1A_Local"] = "Boscali",
             ["JF17_Thunder"] = "China",
             ["MiG21K"] = "Russia",
@@ -473,6 +483,7 @@ namespace ModpackBalance
             ["AC7_YF23_BlackWidowII"] = "US",
             ["F35A_Vector2080"] = "US",
             ["J16_StrikeFlanker"] = "China",
+            ["KF21_Boramae"] = "South Korea",
             ["J20_NativeMinimum"] = "China",
             ["Eroge_J36_Yulong"] = "China",
             ["Aryx_Interceptor1"] = "Boscali",
@@ -484,6 +495,7 @@ namespace ModpackBalance
             ["FastBomber1"] = "Primeva",
             ["B1B_Lancer"] = "US",
             ["B52J"] = "US",
+            ["KR41A_Koshchei"] = "Primeva",
             ["JP_FS42"] = "Primeva",
             ["NukeOps_Huntsmen"] = "Boscali",
             ["baanish_centurion"] = "Boscali",
@@ -491,6 +503,7 @@ namespace ModpackBalance
             ["UT_Skua"] = "Boscali",
             ["P5_Mako"] = "Boscali",
             ["EW1"] = "Boscali",
+            ["KY_EA-6B"] = "US",
             ["EA36_AC8"] = "Usea",
             ["E9_Blackout"] = "Boscali",
             ["YAL1"] = "US",
@@ -559,6 +572,7 @@ namespace ModpackBalance
             ["Su25_Frogfoot"] = "Attack and trainers",
             ["BS_FS9BLawin"] = "Attack and trainers",
             ["baanish_varun"] = "Attack and trainers",
+            ["KY_A-6"] = "Attack and trainers",
             ["SuperBuccaneerS1A_Local"] = "Attack and trainers",
             ["JF17_Thunder"] = "Fighters",
             ["MiG21K"] = "Fighters",
@@ -600,6 +614,7 @@ namespace ModpackBalance
             ["AC7_YF23_BlackWidowII"] = "Fighters",
             ["F35A_Vector2080"] = "Fighters",
             ["J16_StrikeFlanker"] = "Fighters",
+            ["KF21_Boramae"] = "Fighters",
             ["J20_NativeMinimum"] = "Fighters",
             ["Eroge_J36_Yulong"] = "Fighters",
             ["Aryx_Interceptor1"] = "Fighters",
@@ -611,6 +626,7 @@ namespace ModpackBalance
             ["FastBomber1"] = "Bombers",
             ["B1B_Lancer"] = "Bombers",
             ["B52J"] = "Bombers",
+            ["KR41A_Koshchei"] = "Fighters",
             ["JP_FS42"] = "Fighters",
             ["NukeOps_Huntsmen"] = "Fighters",
             ["baanish_centurion"] = "Superheavies",
@@ -618,6 +634,7 @@ namespace ModpackBalance
             ["UT_Skua"] = "Support",
             ["P5_Mako"] = "Support",
             ["EW1"] = "Support",
+            ["KY_EA-6B"] = "Support",
             ["EA36_AC8"] = "Superplanes",
             ["E9_Blackout"] = "Support",
             ["YAL1"] = "Support",
@@ -651,6 +668,7 @@ namespace ModpackBalance
         {
             ["ka50_blackshark"] = "S-8KOM, S-8OFP2, S-8OM, S-8TsM, S-13B, S-13T, S-13DF, Vikhr, Kh-25ML, 9M39, FAB-250 M62, FAB-250 N1, FAB-500 N3, PTAB, AO",
             ["Su25_Frogfoot"] = "R-60M, R-73, Kh-25ML, Kh-29T, Kh-58UShK, KAB-500L, KAB-500Kr",
+            ["KY_A-6"] = "AIM-9M, AIM-9X, GBU-12 Paveway II, GBU-54B LJDAM, AGM-84H SLAM-ER, AGM-88G AARGM-ER",
             ["JF17_Thunder"] = "PL-5EII, PL-10, PL-12A, PL-15E, LS-6 250, LS-6 500, GB250, GB500, LD-10, CM-102",
             ["MiG21K"] = "R-60M, R-73, PL-2, Kh-25ML, KAB-500Kr",
             ["F4E_Phantom"] = "AIM-7M, AIM-9B, AIM-9M, AGM-12C Bullpup, AGM-62A Walleye II, AGM-88C HARM, GBU-12 Paveway II, BLU-27/B Napalm, AN/ASQ-153 Pave Spike",
@@ -670,12 +688,14 @@ namespace ModpackBalance
             ["Su57_Felon"] = "R-73, R-77-1, Kh-31P, Kh-35U, Kh-38ML, Kh-38MT, Kh-58UShK, Kh-59MK2, KAB-500L, KAB-500Kr, Grom-2",
             ["F35A_Vector2080"] = "AIM-9X, AIM-132 ASRAAM, AIM-120C-5, AIM-120D, GBU-12 Paveway II, GBU-39 SDB, GBU-53/B SDB II, GBU-54B LJDAM, GBU-64 JDAM-ER, AGM-88G AARGM-ER, AGM-154 JSOW, AGM-158 JASSM",
             ["J16_StrikeFlanker"] = "PL-10, PL-12A, PL-15E, PL-16E, LS-6 250, LS-6 500, GB500, KD-88, YJ-91, LD-10, CM-102",
+            ["KF21_Boramae"] = "IRIS-T, MBDA METEOR, AIM-9X, AIM-120C-5, AIM-120D, GBU-12 Paveway II, GBU-39 SDB, GBU-54B LJDAM, Taurus KEPD-350K-2",
             ["J20_NativeMinimum"] = "PL-10, PL-12A, PL-15E, PL-16E, PL-17E, LS-6 250, LS-6 500, LD-10",
             ["Eroge_J36_Yulong"] = "PL-10, PL-15E, PL-16E, PL-17E, LS-6 250, LS-6 500, GB500, LD-10, CM-102, KD-88, YJ-12, YJ-91",
             ["Su34_Fullback"] = "R-73, R-77-1, Kh-29T, Kh-31P, Kh-35U, Kh-38ML, Kh-38MT, Kh-59MK2, KAB-500L, KAB-500Kr, KAB-1500L, UPAB-1500B",
             ["B1B_Lancer"] = "GBU-39 SDB, GBU-53/B SDB II, GBU-54B LJDAM, GBU-64 JDAM-ER, AGM-154 JSOW, AGM-158 JASSM",
             ["B52J"] = "Mk 82, Mk 84, CBU-87 CEM, GBU-28, GBU-31 JDAM, GBU-38 JDAM, AGM-154A JSOW, AGM-158B JASSM-ER, AGM-158C LRASM, ADM-160B MALD, ADM-160C MALD-J, Mk 62 Quickstrike, Mk 65 Quickstrike, AGM-86B ALCM, B83",
             ["JP_FS42"] = "AAM-42, AAM-62, SRKIM-12, AAM-44 Bifrost, AAM-98i CinderSpear, IRM-S5 Gladius, MRM-S4 Broadsword, SAAM-18 Karambit, AGM-27 Pyre, AGM-76 Atlatl, APM-71, ARAD-45, CBO-400, GPO-2P Auger, PAB-350LR, PGM-400LR",
+            ["KY_EA-6B"] = "AIM-9M, AIM-9X, AGM-88G AARGM-ER",
             ["jp_bg280_bomber"] = "AGM-111 Nemesis, PAB-3000LR, PGM-400LR, AGM-158 JASSM",
             ["jp_superheavy_ground_test"] = "PAB-3000LR, PGM-400LR, AGM-158 JASSM",
         };
@@ -701,11 +721,14 @@ namespace ModpackBalance
         /// <summary>Exceptions to "the game's own weapons always stay".</summary>
         internal static readonly Dictionary<string, HashSet<string>> Unfit = new Dictionary<string, HashSet<string>>
         {
+            ["KY_A-6"] = Arsenal.Names("AIR-2 Genie", "GPO-N (250kt)"),
             ["MiG21K"] = Arsenal.Names("AAM-36 Scimitar", "AGM-99"),
             ["F4E_Phantom"] = Arsenal.Names("AAM-36 Scimitar", "AGM-99", "AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "AShM-300", "Demolition Bomb", "Piledriver TBM", "Piledriver TBM (20kt)", "Q-4D (A2A)", "Q-4D (A2G)", "SB-3 Pave Spike", "StratoLance R9", "Tusko-B (HE)"),
             ["P_Trisurface1"] = Arsenal.Names("FQ-102 Hydra (A2A)", "FQ-102 Hydra (A2G)"),
             ["F35A_Vector2080"] = Arsenal.Names("ALND-4 (20kt)", "Demolition Bomb", "Piledriver TBM", "Piledriver TBM (20kt)", "Q-4D (A2A)", "Q-4D (A2G)", "StratoLance R9"),
             ["J16_StrikeFlanker"] = Arsenal.Names("AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "Piledriver TBM", "Piledriver TBM (20kt)"),
+            ["KF21_Boramae"] = Arsenal.Names("AIR-2 Genie"),
+            ["KY_EA-6B"] = Arsenal.Names("AIR-2 Genie"),
         };
 
         /// <summary>The only tanks, pods, guns and other equipment of an aircraft whose mod lets its pylons take every mount in the game.</summary>
@@ -720,6 +743,7 @@ namespace ModpackBalance
         {
             ["ms17poacher"] = new[] { ("Bay Rear", Arsenal.Names("AGM-13", "AGM-14")), ("Cargo Bay", Arsenal.Names("AShM-300", "AGM-99")) },
             ["F4E_Phantom"] = new[] { ("Inner Wing", Arsenal.Names("AIM-7M", "AIM-9B", "AIM-9M", "AAM-29 Scythe", "MMR-S3")), ("Outer Wing", Arsenal.Names("AGM-12C Bullpup", "AGM-62A Walleye II")) },
+            ["KY_EA-6B"] = new[] { ("Belly Pylon", Arsenal.Names("Radar Jamming Pod")), ("Outer Pylons", Arsenal.Names("Radar Jamming Pod")) },
         };
 
         /// <summary>Aircraft whose author's loadouts don't widen what they may select.</summary>
@@ -782,6 +806,7 @@ namespace ModpackBalance
             ["Su25_Frogfoot"] = "Close support: @Rocket | @Antitank; Bombing; Strike",
             ["BS_FS9BLawin"] = "Strike; Close support; Bombing; Anti-ship",
             ["baanish_varun"] = "Anti-ship; Strike; Close support; Air to air",
+            ["KY_A-6"] = "Bombing; Strike: GBU-12 Paveway II | GBU-54B LJDAM; Anti-ship; SEAD: AGM-88G AARGM-ER; Close support",
             ["SuperBuccaneerS1A_Local"] = "Anti-ship; Strike; Bombing; SEAD",
             ["JF17_Thunder"] = "Multirole; Air to air; Anti-ship; SEAD",
             ["MiG21K"] = "Air to air: @Short; Strike; Bombing",
@@ -823,6 +848,7 @@ namespace ModpackBalance
             ["AC7_YF23_BlackWidowII"] = "Stealth; Long range; Strike; SEAD",
             ["F35A_Vector2080"] = "Stealth: GBU-53/B SDB II/@Glide; Air to air; Strike; SEAD",
             ["J16_StrikeFlanker"] = "Multirole: PL-15E | KD-88; Air to air: PL-15E; Long range: PL-16E | PL-15E; Strike; SEAD: YJ-91 | LD-10 | CM-102",
+            ["KF21_Boramae"] = "Air to air: MBDA METEOR | IRIS-T; Strike: GBU-54B LJDAM | GBU-12 Paveway II; Cruise missiles: Taurus KEPD-350K-2; Anti-ship; SEAD",
             ["J20_NativeMinimum"] = "Stealth: PL-15E; Long range: PL-17E | PL-16E | PL-15E; Strike; SEAD",
             ["Eroge_J36_Yulong"] = "Stealth: PL-15E; Long range: PL-17E | PL-15E; Air to air: PL-15E; Anti-ship",
             ["Aryx_Interceptor1"] = "Stealth: @Long; Long range; Air to air; Strike; Anti-ship",
@@ -834,6 +860,7 @@ namespace ModpackBalance
             ["FastBomber1"] = "Stealth: @Cruise; Cruise missiles; Bombing; Anti-ship; SEAD",
             ["B1B_Lancer"] = "Cruise missiles: AGM-158 JASSM; Bombing; Strike: GBU-64 JDAM-ER/@Glide; Anti-ship",
             ["B52J"] = "Bombing: Mk 82 | Mk 84; Cruise missiles: AGM-158B JASSM-ER; Anti-ship: AGM-158C LRASM; Strike: GBU-31 JDAM | GBU-38 JDAM",
+            ["KR41A_Koshchei"] = "Stealth: AAM-36 Scimitar; Air to air: AAM-36 Scimitar; SEAD; Strike",
             ["JP_FS42"] = "Stealth: AAM-62 | AAM-42; Air to air: AAM-36 Scimitar | SRKIM-12; Long range: @Long; Strike; Anti-ship",
             ["NukeOps_Huntsmen"] = "Stealth: @Glide; Strike; Anti-ship; Long range; Air to air; Cruise missiles: AGM-XH Helios",
             ["baanish_centurion"] = "Bombing; Strike; Cruise missiles; Anti-ship; AWACS",
@@ -841,6 +868,7 @@ namespace ModpackBalance
             ["UT_Skua"] = "Submarine hunt: LT-324 ASW torpedo/LT-324/@Torpedo | @Sonobuoy; Anti-ship; Air to air",
             ["P5_Mako"] = "Submarine hunt; Anti-ship; SEAD",
             ["EW1"] = "Jamming; SEAD; AWACS; Air to air; Strike",
+            ["KY_EA-6B"] = "Jamming; SEAD: AGM-88G AARGM-ER; Anti-ship",
             ["EA36_AC8"] = "Jamming; SEAD; Air to air; Strike",
             ["E9_Blackout"] = "AWACS",
             ["YAL1"] = "Missile defence",
@@ -961,6 +989,7 @@ namespace ModpackBalance
             ["JP_KRB67_A"] = "KRB-67A Ifrit",
             ["JP_KR67_X2"] = "KR-67-X2 Ifrit",
             ["F35A_Vector2080"] = "F-35A Lightning II",
+            ["KR41A_Koshchei"] = "KR-41A Koshchei II",
             ["UT_Skua"] = "MR-7 Skua",
             ["JP_KC75"] = "KC-75 Mercator",
             ["ADA01B_Adler"] = "ADA-01B Adler",
@@ -1072,6 +1101,8 @@ namespace ModpackBalance
             ["Su47_Berkut"] = 2200f,
             ["solar_su30"] = 2100f,
             ["J16_StrikeFlanker"] = 2300f,
+            ["KF21_Boramae"] = 2200f,
+            ["KR41A_Koshchei"] = 1920f,
             ["JP_FS42"] = 2200f,
         };
 
@@ -1084,6 +1115,7 @@ namespace ModpackBalance
             ["Su47_Berkut"] = new UnityEngine.Vector2(1480f, 2200f),
             ["solar_su30"] = new UnityEngine.Vector2(1540f, 2300f),
             ["J16_StrikeFlanker"] = new UnityEngine.Vector2(1540f, 2500f),
+            ["KR41A_Koshchei"] = new UnityEngine.Vector2(1560f, 2400f),
             ["JP_FS42"] = new UnityEngine.Vector2(1540f, 2500f),
         };
 
@@ -1091,6 +1123,14 @@ namespace ModpackBalance
         internal static readonly Dictionary<string, UnityEngine.Vector2> PlaneArmour = new Dictionary<string, UnityEngine.Vector2>
         {
             ["Mirage4000"] = new UnityEngine.Vector2(20, 60),
+        };
+
+        /// <summary>How far an aircraft's radar sees, in metres, where its mod let it see further than its neighbours. See <see cref="global::ModpackBalance.RadarRange"/>.</summary>
+        internal static readonly Dictionary<string, float> RadarRange = new Dictionary<string, float>
+        {
+            ["J16_StrikeFlanker"] = 50000f,
+            ["KF21_Boramae"] = 50000f,
+            ["KR41A_Koshchei"] = 50000f,
         };
 
         /// <summary>Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. Their tag becomes their name.</summary>

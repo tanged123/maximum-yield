@@ -17,6 +17,7 @@ its own way of waiting for the mods, loading pictures and coping with a changed 
 | [`poeing`](poeing/README.md) | E-9, P-5 and YAL-1: models and paint, and an E-9 without its radome | `poeing` |
 | [`p220`](p220/README.md) | P220 Primrose: paint, engines, landing gear and wheels | `p220` |
 | [`su25`](su25/README.md) | Su-25 Frogfoot: skin, shapes, landing gear and cockpit, and it breaks apart where it is hit | `su25` |
+| [`variants`](variants/README.md) | The P-220M, MiG-29K and F-4J of Plane Variants: paint, the P-220M's fittings and the F-4J's nose | `p220m`, `mig29k`, `f4j` |
 | [`varun`](varun/README.md) | HF-30 Varun: paint, nose, landing gear and small fittings | `varun` |
 | [`eroge-weapons`](eroge-weapons/README.md) | Fifteen weapons of Eroge Weapon Pack: models and paint | `eroge-weapons` |
 | [`models`](models/README.md) | Guns, weapons and vehicles of nine mods: models and paint | `models` |

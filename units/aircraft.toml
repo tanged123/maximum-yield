@@ -956,6 +956,41 @@ own_weapons.Bomb = "BLU-27/B Napalm"
 why = "As old as the MiG-21, but it carries far more, so it costs a little more at the same rank. Its mod asked rank 3 and 68M and gave it a radar with nearly three times the Ifrit's range."
 chaff = 60
 
+[MY_F4J]
+name = "F-4J Phantom II"
+code = "F-4J"
+group = "Fighters"
+mod = "plane-variants"
+ai = "common"
+ai_jobs = ["light", "fighter"]
+callsign = "Gambler"
+nation = "US"
+tier = "Fodder"
+weapons_of = ["US", "NATO"]
+loadouts = ["Air to air: AIM-7M", "Bombing: @Bomb", "Strike: GBU-12 Paveway II | AGM-62A Walleye II"]
+price = { ours = 24, author = 0 }
+rank = { ours = 1, author = 0 }
+carries = ["AIM-7M", "AIM-9B", "AIM-9M", "AGM-12C Bullpup", "AGM-62A Walleye II", "GBU-12 Paveway II", "AN/ASQ-153 Pave Spike"]
+ace_tier = 1
+from_ships = true
+tail_hook = true
+span = 11.8
+takeoff = 500
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+# As for the F-4E, and without its napalm and radar-hunting missiles, which the navy's didn't have.
+never_carries = [
+    "AAM-36 Scimitar", "AGM-88C HARM", "AGM-99", "AIR-2 Genie", "ALM-C450", "ALND-4 (20kt)", "AShM-300", "BLU-27/B Napalm",
+    "Demolition Bomb", "Piledriver TBM", "Piledriver TBM (20kt)", "Q-4D (A2A)", "Q-4D (A2G)", "SB-3 Pave Spike",
+    "StratoLance R9", "Tusko-B (HE)",
+]
+not_on_station."Inner Wing" = ["AIM-7M", "AIM-9B", "AIM-9M", "AAM-29 Scythe", "MMR-S3"]
+not_on_station."Outer Wing" = ["AGM-12C Bullpup", "AGM-62A Walleye II"]
+no_nuclear = true
+ignore_author_loadouts = true
+why = "The navy's Phantom flies from carriers and has the better radar for what flies low, but no gun. So it costs a little more than the F-4E."
+chaff = 60
+in_missions = false  # until a player has flown it
+
 [mig29_Fulcrum]
 name = "MiG-29 Fulcrum"
 group = "Fighters"
@@ -991,6 +1026,29 @@ carries = ["R-27R", "R-27T", "R-60M", "R-73", "R-77", "Kh-29L", "Kh-29T", "Kh-31
 why = "It fights at the level of the Rafale and the Su-33."
 ace_tier = 1
 from_ships = false
+
+[MY_MiG29K]
+name = "MiG-29K Fulcrum"
+group = "Fighters"
+mod = "plane-variants"
+ai = "common"
+ai_jobs = ["fighter"]
+callsign = "Cossack"
+nation = "Russia"
+tier = "Workhorse"
+weapons_of = ["Russia"]
+loadouts = ["Multirole", "Anti-ship: Kh-35U", "Air to air", "Strike"]
+price = { ours = 78, author = 0 }
+rank = { ours = 3, author = 0 }
+carries = ["R-27R", "R-27T", "R-60M", "R-73", "R-77", "Kh-29L", "Kh-29T", "Kh-31P", "Kh-35U", "KAB-500L", "KAB-500Kr"]
+why = "The MiG-29SMT for carriers: bigger flaps, a stronger undercarriage and a little more thrust for a heavier airframe. That costs a little more."
+ace_tier = 1
+from_ships = true
+tail_hook = true
+span = 11.4
+takeoff = 900
+hangars = ["Medium"]
+in_missions = false  # until a player has flown it
 
 [Fighter1]
 name = "FS-12 Revoker"
@@ -1580,6 +1638,28 @@ angel_flares = true
 span = 35.1
 takeoff = 1800
 hangars = ["Medium"]
+
+[P220PrimroseM]
+name = "P-220M Petunia"
+code = "P-220M"
+group = "Support"
+mod = "plane-variants"
+ai = "rare"
+ai_jobs = ["support", "submarine hunter"]
+callsign = "Lookout"
+nation = "Primeva"
+tier = "Advanced"
+weapons_of = ["Europe", "NATO"]
+loadouts = ["Submarine hunt: LT-324 ASW torpedo/LT-324/@Torpedo | @Sonobuoy", "Anti-ship"]
+price = { ours = 110, author = 0 }
+rank = { ours = 3, author = 0 }
+why = "Primeva's first hunter of submarines. It gives up the P-220's big radar for sonobuoys, torpedoes and anti-ship missiles, so it costs a little less."
+from_ships = false
+angel_flares = true
+span = 35.1
+takeoff = 1800
+hangars = ["Medium"]
+in_missions = false  # until a player has flown it
 
 [Su57_Felon]
 name = "Su-57 Felon"

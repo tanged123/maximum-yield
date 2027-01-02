@@ -10,6 +10,7 @@ namespace AngelFlares
         internal static readonly HashSet<string> BigPlanes = new HashSet<string>
         {
             "P220Primrose",
+            "P220PrimroseM",
             "Darkreach",
             "B1B_Lancer",
             "B52J",

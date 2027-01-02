@@ -6,6 +6,9 @@ changed there. No file of the original's author is changed or included, and with
 | | Made from | Needs |
 | --- | --- | --- |
 | **Su-39 Frogfoot** (`MY_Su39`) | Su-25 Frogfoot | the Su-25, and [Looks](../looks) for its shapes and paint |
+| **MiG-29K Fulcrum** (`MY_MiG29K`) | MiG-29SMT Fulcrum | the MiG-29SMT, and Looks for its paint |
+| **P-220M Petunia** (`P220PrimroseM`) | P-220 Primrose | the P-220, and Looks for its shapes and paint |
+| **F-4J Phantom II** (`MY_F4J`) | F-4E Phantom II | the F-4E, and Looks for its nose and paint |
 
 ## Su-39 Frogfoot
 
@@ -27,27 +30,68 @@ it has the Su-25's weapons. Its Vikhr packs are the Ka-50's, with six tubes each
 Price, rank and the weapons it may select are in [`units/aircraft.toml`](../../units/aircraft.toml), like those of every aircraft. It hasn't
 been flown in the game yet.
 
+## MiG-29K Fulcrum
+
+The MiG-29 for aircraft carriers.
+
+| | MiG-29K |
+| --- | --- |
+| Short decks | a tail hook, flaps that lift 25% more, and a landing gear that damps 40% harder |
+| Thrust | 9% more than the MiG-29SMT |
+| Weight | 900 kg more than the MiG-29SMT, and up to 24,500 kg with weapons |
+| Radar | 80 km |
+| Weapons | the MiG-29SMT's |
+
+## P-220M Petunia
+
+Primeva's sea patrol plane, which hunts submarines and ships.
+
+| | P-220M |
+| --- | --- |
+| Radar | 90 km all around, made for the sea, in place of the P-220's radar dish |
+| Camera | finds ships and vehicles up to 15 km away |
+| Weapons | the P-220's bays, and a second pair of pylons further out |
+| Left out | the radar dish, the combined rear bay and the tail laser |
+
+Its key begins like the P-220's, because that mod and our Looks know their aircraft by it.
+
+## F-4J Phantom II
+
+The Phantom that flew from aircraft carriers before the F-4E.
+
+| | F-4J |
+| --- | --- |
+| Radar | 45 km, and it sees low aircraft better than the F-4E's |
+| Landing gear | damps 20% harder |
+| Weapons | the F-4E's without the cannon, the napalm and the anti-radar missiles |
+
+The F-4E's mod runs the gear, hook and damage of this one too. It takes what hangs on the first station for its cannon, which is a missile here,
+so `NavyPhantom` steps in at two of its methods. They are left alone for the F-4E.
+
+None of these three has been flown in the game yet.
+
 ## Settings
 
 `BepInEx/config/tanged123.planevariants.cfg` has a switch for each aircraft. Everyone in a game needs the same ones.
 
 ## Log
 
-- `Su-39 Frogfoot made from the Su-25 Frogfoot: ... kg empty` at the start.
-- `No Su-39 Frogfoot: ...` if it couldn't be made, with the reason.
+- `Su-39 Frogfoot made from the Su-25 Frogfoot: ... kg empty` at the start, and a line like it for each of the others.
+- `No Su-39 Frogfoot: ...` if one couldn't be made, with the reason.
 - `The Su-39 Frogfoot lacks some weapons` if its pylons are different from what this expects.
 
 ## Add another one
 
 1. Derive a class from `Variant` in a folder of its own, and add it to the list in `Plugin.cs`. `Roster` copies, lists and offers it.
-2. Write its record in [`units/aircraft.toml`](../../units/README.md), with the original's `family`.
+2. Write its record in [`units/aircraft.toml`](../../units/README.md), with the original's `family` if the designations differ.
 3. Give it its looks in [Looks](../looks), and its changes a section in `check/Check.cs`.
 
 ## Build and check
 
 ```
 dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
-check/run.sh <game folder>
+check/run.sh <game folder> [<F4PhantomMod.dll>]
 ```
 
 `check/run.sh` makes each version's changes on a stand-in of its original, with the game's own classes, outside the game. It needs Mono.
+With the F-4E's DLL it also tries the two methods that the F-4J changes.

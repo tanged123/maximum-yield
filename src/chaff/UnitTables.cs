@@ -15,6 +15,7 @@ namespace Chaff
             ["KY_A-6"] = 60,
             ["MiG21K"] = 60,
             ["F4E_Phantom"] = 60,
+            ["MY_F4J"] = 60,
             ["Mirage4000"] = 90,
             ["Su33_FlankerD"] = 90,
             ["B52J"] = 180,

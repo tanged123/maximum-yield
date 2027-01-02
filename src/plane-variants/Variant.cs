@@ -21,6 +21,9 @@ internal abstract class Variant
     /// <summary>One sentence for the settings file.</summary>
     internal abstract string Summary { get; }
 
+    /// <summary>What the pack paints it in, as the hangar calls it, if it has a paint of its own. The original's liveries are left out then.</summary>
+    internal virtual string OwnPaint => null;
+
     /// <summary>Patches for what the original's mod does only for its own aircraft.</summary>
     internal virtual void Patch(Harmony harmony) { }
 

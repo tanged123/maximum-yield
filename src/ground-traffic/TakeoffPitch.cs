@@ -44,7 +44,7 @@ internal static class TakeoffPitch
     private const float HopHeight = 10f;
 
     /// <summary>Types that need this, by the game's key. Any other type joins when the first of it strikes the runway with its tail.</summary>
-    private static readonly HashSet<string> careful = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum" };
+    private static readonly HashSet<string> careful = new HashSet<string> { "mig29_Fulcrum", "mig29smt_Fulcrum", "MY_MiG29K" };
 
     private readonly struct Tail
     {

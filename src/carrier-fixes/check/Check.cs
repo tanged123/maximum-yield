@@ -91,7 +91,7 @@ internal static class Check
         That(LimitAfterAwake("Eroge_J36_Yulong", 0.19f) == 0.4f, "J-36: gear limit raised");
         That(LimitAfterAwake("Eroge_J36_Yulong", 0.6f) == 0.6f, "J-36: a higher limit is kept");
         That(LimitAfterAwake("Fighter1", 0.19f) == 0.19f, "other jets: gear limit unchanged");
-        foreach (string key in new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "A10E_Thunderbolt" })
+        foreach (string key in new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "MY_MiG29K", "A10E_Thunderbolt" })
         {
             Gear strong = GearAfterAwake(key, 0.7f);
             That(Mathf.Abs(strong.Limit - 0.784f) < 0.001f && strong.Spring == 150f && strong.Damper == 15f, key + ": longer limit, stiffer springs and dampers");
@@ -308,7 +308,7 @@ internal static class Check
             "the Su-34 shows its fault only with full tanks");
         That(PartLift.LostSteadiness(new PartLift.Share[0], new[] { new PartLift.Share(1f, 1f, -1f) }) == 1f && PartLift.LostSteadiness(new PartLift.Share[0], new PartLift.Share[0]) == 0f,
             "no wings or no weight: no division by zero");
-        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback", "F4E_Phantom", "J16_StrikeFlanker", "KF21_Boramae" }), "eleven jets have their lift moved");
+        That(PartLift.Moved.SetEquals(new[] { "mig29_Fulcrum", "mig29smt_Fulcrum", "MY_MiG29K", "Su35S", "Aryx_F22E_StrikeRaptor", "JP_KRB67_A", "F16XL", "ADFX02_Morgan", "Su34_Fullback", "F4E_Phantom", "MY_F4J", "J16_StrikeFlanker", "KF21_Boramae" }), "thirteen jets have their lift moved");
     }
 
     private static WheelBalance.Weight At(float mass, float at) { return new WheelBalance.Weight(mass, at); }

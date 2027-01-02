@@ -463,8 +463,13 @@ bad = ["No light carrier"]
 
 [[plugin]]
 name = "Plane Variants"
-good = [{ line = "Su-39 Frogfoot made from the Su-25 Frogfoot" }]
-bad = ["No Su-39 Frogfoot", "lacks some weapons", "The variants are missing"]
+good = [
+  { line = "Su-39 Frogfoot made from the Su-25 Frogfoot" },
+  { line = "MiG-29K Fulcrum made from", since = "1.1.0" },
+  { line = "P-220M Petunia made from", since = "1.1.0" },
+  { line = "F-4J Phantom II made from", since = "1.1.0" },
+]
+bad = ["No Su-39 Frogfoot", "No MiG-29K", "No P-220M", "No F-4J", "lacks some weapons", "The variants are missing"]
 
 [[plugin]]
 name = "Winchester"

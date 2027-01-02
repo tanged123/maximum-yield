@@ -10,6 +10,7 @@ using Looks.B52j;
 using Looks.Bombers;
 using Looks.ErogeWeapons;
 using Looks.F4e;
+using Looks.F4j;
 using Looks.Fq20an;
 using Looks.J36;
 using Looks.Jets;
@@ -20,13 +21,14 @@ using Looks.Pilot;
 using Looks.Poeing;
 using Looks.Su25;
 using Looks.Undertow;
+using Looks.Variants;
 using Looks.Varun;
 using MaximumYield.Shared;
 
 namespace Looks;
 
 /// <summary>New shapes and paint for the pack's modded aircraft, weapons and vehicles. The mods' own files are not touched.</summary>
-[BepInPlugin(Guid, "Looks", "1.5.12")]
+[BepInPlugin(Guid, "Looks", "1.5.13")]
 [BepInDependency("com.nikkorap.blueprinter")]
 // Looks load after the mods they change, and after the earlier plugins that they replace, to notice them.
 [BepInDependency(StratofortressLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
@@ -81,6 +83,7 @@ public sealed class Plugin : BaseUnityPlugin
         new UndertowLook(),
         new PilotLook(),
         new HotAirLook(),
+        new SeaFulcrumLook(), new SubHunterLook(), new NavyPhantomLook(),
     };
 
     private void Awake()

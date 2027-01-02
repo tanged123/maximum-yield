@@ -98,6 +98,7 @@ internal static class Roster
             definition.aircraftParameters = UnityEngine.Object.Instantiate(original.aircraftParameters);
             definition.aircraftParameters.name = variant.Key + "_Parameters";
             definition.unitName = definition.aircraftParameters.aircraftName = variant.Name;
+            if (variant.OwnPaint != null) definition.aircraftParameters.liveries = Painted(original.aircraftParameters, variant.OwnPaint);
             // The stations are shared with nobody, but their lists of weapons may still be the original's.
             foreach (HardpointSet set in aircraft.weaponManager.hardpointSets) set.weaponOptions = set.weaponOptions.ToList();
             variant.Change(definition, aircraft);
@@ -111,6 +112,16 @@ internal static class Roster
             UnityEngine.Object.Destroy(shelf);
             throw;
         }
+    }
+
+    /// <summary>
+    /// One livery for either side. It points to the original's first picture, which our plugin Looks exchanges for the variant's own, so
+    /// without Looks the variant is painted like its original.
+    /// </summary>
+    private static List<AircraftParameters.Livery> Painted(AircraftParameters original, string name)
+    {
+        AircraftParameters.Livery first = original.liveries.FirstOrDefault() ?? throw new InvalidOperationException("its original has no livery");
+        return new List<AircraftParameters.Livery> { new AircraftParameters.Livery { name = name, assetReference = first.assetReference } };
     }
 
     /// <summary>Offers each variant wherever its original is offered. Airfield Limits then has its own say.</summary>

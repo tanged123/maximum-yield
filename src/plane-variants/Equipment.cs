@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using NuclearOption.SavedMission;
 using UnityEngine;
 
 namespace PlaneVariants;
@@ -43,4 +44,64 @@ internal static class Equipment
 
     internal static IEnumerable<WeaponMount> Installed(params string[] keys) =>
         keys.Select(key => Encyclopedia.WeaponLookup.TryGetValue(key, out WeaponMount mount) ? mount : null).Where(mount => mount != null);
+
+    /// <summary>
+    /// Takes stations off an aircraft. Stations and loadouts know each other by their place in the list, so both follow.
+    /// </summary>
+    internal static void Drop(Aircraft aircraft, AircraftParameters parameters, params string[] names)
+    {
+        HardpointSet[] before = aircraft.weaponManager.hardpointSets;
+        string missing = names.FirstOrDefault(name => !before.Any(set => set.name == name));
+        if (missing != null) throw new InvalidOperationException($"no station named {missing}");
+        int[] kept = Enumerable.Range(0, before.Length).Where(i => !names.Contains(before[i].name)).ToArray();
+        foreach (HardpointSet set in before)
+            if (set.precludingHardpointSets != null)
+                set.precludingHardpointSets = set.precludingHardpointSets.Where(i => Array.IndexOf(kept, i) >= 0).Select(i => (byte)Array.IndexOf(kept, i)).ToList();
+        aircraft.weaponManager.hardpointSets = Array.ConvertAll(kept, i => before[i]);
+
+        Loadout Shorter(Loadout old) => old == null ? null : new Loadout(kept.Select(i => i < old.mounts.Count ? old.mounts[i].Clone() : Loadout.Mount.Empty).ToList());
+        parameters.DefaultPlayerLoadout = Shorter(parameters.DefaultPlayerLoadout);
+        parameters.StandardLoadouts = parameters.StandardLoadouts?.Select(old => new StandardLoadout { Name = old.Name, disabled = old.disabled, FuelRatio = old.FuelRatio, loadout = Shorter(old.loadout) }).ToArray();
+    }
+
+    /// <summary>One more pair of pylons, mirrored, at the end of the list.</summary>
+    /// <param name="left">Where the left one is, from the aircraft's middle.</param>
+    internal static HardpointSet Pylons(Aircraft aircraft, string name, Vector3 left, AeroPart leftWing, AeroPart rightWing)
+    {
+        var set = new HardpointSet
+        {
+            name = name, SymmetryName = "", precludingHardpointSets = new List<byte>(), weaponOptions = new List<WeaponMount> { null },
+            hardpoints = new List<Hardpoint> { Pylon(aircraft, name + " L", left, leftWing), Pylon(aircraft, name + " R", new Vector3(-left.x, left.y, left.z), rightWing) }
+        };
+        aircraft.weaponManager.hardpointSets = aircraft.weaponManager.hardpointSets.Append(set).ToArray();
+        return set;
+    }
+
+    private static Hardpoint Pylon(Aircraft aircraft, string name, Vector3 at, AeroPart wing)
+    {
+        Transform place = new GameObject(name).transform;
+        place.SetParent(aircraft.transform, false);
+        place.localPosition = at;
+        place.SetParent(wing.transform, true);
+        var point = new Hardpoint { transform = place, part = wing, bayDoors = new BayDoor[0], BuiltInWeapons = new Weapon[0], BuiltInTurrets = new Turret[0] };
+        System.Reflection.FieldInfo options = Methods.Field(typeof(Hardpoint), "pylonOptions");
+        options.SetValue(point, Array.CreateInstance(options.FieldType.GetElementType(), 0));
+        return point;
+    }
+
+    /// <summary>What the original takes by now, station by station. They are matched by name, because a variant may have others.</summary>
+    internal static void Offer(Aircraft aircraft, Aircraft original)
+    {
+        foreach (HardpointSet station in aircraft.weaponManager.hardpointSets)
+            if (original.weaponManager.hardpointSets.FirstOrDefault(theirs => theirs.name == station.name) is HardpointSet same) Offer(station, same.weaponOptions);
+    }
+
+    internal static HardpointSet Station(Aircraft aircraft, string name) =>
+        aircraft.weaponManager.hardpointSets.FirstOrDefault(set => set.name == name) ?? throw new InvalidOperationException($"no station named {name}");
+
+    /// <summary>Multiplies a number of every component of one kind.</summary>
+    internal static void Scale<T>(Aircraft aircraft, string field, float by) where T : Component
+    {
+        foreach (T one in aircraft.GetComponentsInChildren<T>(true)) Methods.Set(one, field, Methods.Get<float>(one, field) * by);
+    }
 }

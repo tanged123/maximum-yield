@@ -546,6 +546,107 @@ internal static class Acts
         }
     }
 
+    /// <summary>The planes that our plugin Plane Variants makes from others: each with its own paint, while the original beside it keeps its own.</summary>
+    private static void variants()
+    {
+        Stage.Watch(AccessTools.Method(typeof(LiveryBehaviour), "SetLivery"), typeof(Acts), "Arrives");
+        Stage.ModsAreIn();
+        string parts = "tail fuselage_F fuselage_R wingtip_L wingtip_R";
+        Known(Variant("P220PrimroseM", "P220_skin (Instance)", parts));
+        Stage.Mission();
+        foreach (string key in new[] { "MY_MiG29K", "mig29smt_Fulcrum" }) Coat(Variant(key, "MiG29_skin (Instance)", "fuselage"), "MiG29_livery_bdf_steel");
+
+        foreach (string key in new[] { "P220PrimroseM", "P220Primrose" })
+        {
+            Aircraft plane = Variant(key, "P220_skin (Instance)", parts);
+            Stage.Wake(plane);
+            Whole(key, plane);
+            Coat(plane, "P220_livery_plink");
+        }
+        // A later version of the mod without one of the parts.
+        Aircraft other = Variant("P220PrimroseM", "P220_skin (Instance)", "tail fuselage_F");
+        Stage.Wake(other);
+        Whole("another version", other);
+
+        Navy();
+    }
+
+    private static Aircraft Variant(string key, string paint, string parts)
+    {
+        Node root = Stage.Node(key + "(Clone)");
+        Aircraft plane = Stage.Plane(root, key);
+        var all = new List<Renderer>();
+        var pieces = new List<UnitPart>();
+        foreach (string name in parts.Split(' '))
+        {
+            Node part = Stage.Show(Stage.Node(name, root, new Vector3(0f, .1f, name.Length)), Stage.Shape(name, 9), Stage.Paint(paint, Skin, "_Livery", "_Normal", "_Metallic"));
+            all.Add(part.Transform.GetComponent<Renderer>());
+            // The P-220's parts list their own surface only when they wake up, after the aircraft.
+            pieces.Add(key.StartsWith("P220") ? Stage.Part(part) : Stage.Part(part, all.Last()));
+        }
+        AccessTools.Field(typeof(Aircraft), "exteriorRenderers").SetValue(plane, all.ToArray());
+        AccessTools.Field(typeof(Unit), "partLookup").SetValue(plane, pieces);
+        return plane;
+    }
+
+    /// <summary>What the game would put on.</summary>
+    private static void Arrives(Aircraft ___aircraft, LiveryData livery) { Stage.Say(___aircraft.name + " gets " + livery.name + ": " + Stage.Of(livery.Texture)); }
+
+    private static void Coat(Aircraft plane, string name)
+    {
+        LiveryData shared = Stage.Livery(name);
+        Texture theirs = shared.Texture;
+        Stage.Put(Stage.Wearer(plane), shared);
+        Stage.Wait();
+        Stage.Tree(plane.name + " in " + name, Engine.Of(plane));
+        if (shared.Texture != theirs && plane.name.StartsWith("MY_")) Console.WriteLine("THROWN the original's livery has the variant's picture");
+    }
+
+    private static void Navy()
+    {
+        Type node = Stage.Mod("F4PhantomMod", "F4PhantomMod.F4DamageNode"), set = Stage.Mod("F4PhantomMod", "F4PhantomMod.ZoneBreachVariantSet"), loader = Stage.Mod("F4PhantomMod", "F4PhantomMod.F4Loader");
+        var stages = new[] { "IntactMesh", "Stage2Mesh", "Stage2EdgeMesh", "Stage3Mesh", "Stage3EdgeMesh" };
+        object broken = FormatterServices.GetUninitializedObject(set);
+        foreach (string stage in stages) AccessTools.Field(set, stage).SetValue(broken, Ring("their " + stage));
+        Stage.Answer = broken;
+        typeof(Stage).GetMethod("Give", Any).MakeGenericMethod(set).Invoke(null, new object[] { AccessTools.Method(Stage.Mod("F4PhantomMod", "F4PhantomMod.F4AirframeBreachCache"), "GetVariants") });
+        Stage.Skip(AccessTools.Method(loader, "GetOrCreateBulkheadMaterial"));
+        foreach (string key in new[] { "MY_F4J", "F4E_Phantom" })
+        {
+            Node root = Stage.Node(key + "(Clone)"), shown = Stage.Node("F4E_Phantom_VisualRoot", root);
+            Stage.Plane(root, key);
+            foreach (string zone in new[] { "F4E_Zone_NoseRadome", "F4E_Zone_VulcanChinPod", "F4E_Zone_CockpitFwd", "F4E_Zone_Tail" })
+            {
+                Node piece = Stage.Show(Stage.Node(zone, shown), Ring("their " + zone), Stage.Paint("f4e_paint", Lit, "_BaseMap"));
+                if (zone == "F4E_Zone_NoseRadome") Stage.Show(Stage.Node("dish", Stage.Node("F4E_APQ120_Dish_Gimbal", piece, new Vector3(0f, 0f, 8f))), Ring("their dish"), Stage.Paint("dish", Lit));
+                Engine.Add(piece, node);
+            }
+            foreach (Node piece in shown.Children.ToArray())
+            {
+                object part = piece.Components.Single(c => c.GetType() == node);
+                Stage.Call(part, node, "BindBreachVisualReferences");
+                object got = AccessTools.Field(node, "zoneVariants").GetValue(part);
+                Stage.Say(key + " " + piece.Name + " broken: " + string.Join(" ", stages.Select(stage => Stage.Of((Mesh)AccessTools.Field(set, stage).GetValue(got)))));
+            }
+            Stage.Tree(key, root);
+        }
+        foreach (string stage in stages)
+            if (!((Mesh)AccessTools.Field(set, stage).GetValue(broken)).name.StartsWith("their")) Console.WriteLine("THROWN the F-4E got the F-4J's broken nose");
+        for (float z = 5f; z < 10f; z += .05f)
+        {
+            Vector3 before = Looks.F4j.Nose.Bend(new Vector3(.5f, .1f, z)), after = Looks.F4j.Nose.Bend(new Vector3(.5f, .1f, z + .01f));
+            if ((after - before).magnitude > .1f || after.z > 8.63f) Console.WriteLine("THROWN the nose has a step at " + z);
+        }
+    }
+
+    /// <summary>A tube around the F-4E's nose.</summary>
+    private static Mesh Ring(string name)
+    {
+        Mesh mesh = Stage.Shape(name, 60);
+        Engine.Data(mesh).Vertices = Enumerable.Range(0, 60).Select(i => new Vector3(.5f * Mathf.Cos(i), .1f + .5f * Mathf.Sin(i), 5f + i * .07f)).ToArray();
+        return mesh;
+    }
+
     private static void Whole(string title, Aircraft aircraft)
     {
         Stage.Tree(title, Engine.Of(aircraft));

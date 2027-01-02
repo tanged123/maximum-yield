@@ -65,9 +65,8 @@ internal sealed class Frogfoot39 : Variant
     /// <summary>All that the Su-25 takes by now, and its own.</summary>
     internal override void Stock(Aircraft aircraft, Aircraft original)
     {
-        HardpointSet[] ours = aircraft.weaponManager.hardpointSets, theirs = original.weaponManager.hardpointSets;
-        for (int i = 0; i < ours.Length && i < theirs.Length; i++) Equipment.Offer(ours[i], theirs[i].weaponOptions);
-        foreach ((int station, string[] keys) in added) Equipment.Offer(ours[station], Equipment.Installed(keys));
+        Equipment.Offer(aircraft, original);
+        foreach ((int station, string[] keys) in added) Equipment.Offer(aircraft.weaponManager.hardpointSets[station], Equipment.Installed(keys));
     }
 
     /// <summary>The Su-25's plugin moves the landing gear of its own aircraft only. Looks draws another gear over it, if it is there.</summary>

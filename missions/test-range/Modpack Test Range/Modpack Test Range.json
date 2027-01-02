@@ -5379,7 +5379,19 @@
      "Count": 99
     },
     {
+     "UnitType": "MY_F4J",
+     "Count": 99
+    },
+    {
+     "UnitType": "MY_MiG29K",
+     "Count": 99
+    },
+    {
      "UnitType": "solar_su30",
+     "Count": 99
+    },
+    {
+     "UnitType": "P220PrimroseM",
      "Count": 99
     },
     {

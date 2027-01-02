@@ -28,13 +28,14 @@ internal class LiveryPaint
 
     /// <param name="isSkin">Tells by a material's name whether it wears the livery.</param>
     /// <param name="liveries">The mod's livery assets, and the file of the picture that replaces each.</param>
+    /// <param name="relief">Null, as for <paramref name="gloss"/>, if the mod's own fit the new paint.</param>
     internal LiveryPaint(Look look, Func<string, bool> isSkin, Dictionary<string, string> liveries, string relief, string gloss)
     {
         this.look = look;
         this.isSkin = isSkin;
         this.liveries = liveries;
-        this.relief = look.At(relief);
-        this.gloss = look.At(gloss);
+        this.relief = relief == null ? null : look.At(relief);
+        this.gloss = gloss == null ? null : look.At(gloss);
         part = new Part(look, "paint");
     }
 
@@ -72,7 +73,9 @@ internal class LiveryPaint
     private void Put(LiveryBehaviour wearer, Aircraft aircraft, LiveryData livery, string name)
     {
         string file = PictureOf(name);
-        var needed = new List<Pictures.Source> { new Pictures.Source(file, linear: false), new Pictures.Source(relief, linear: true), new Pictures.Source(gloss, linear: true) };
+        var needed = new List<Pictures.Source> { new Pictures.Source(file, linear: false) };
+        if (relief != null) needed.Add(new Pictures.Source(relief, linear: true));
+        if (gloss != null) needed.Add(new Pictures.Source(gloss, linear: true));
         needed.AddRange(AlsoNeeded(name).Select(path => new Pictures.Source(path, linear: false)));
         Pictures.AreLiveries(needed.Select(picture => picture.Path));
         bool now = true;
@@ -108,7 +111,7 @@ internal class LiveryPaint
     {
         if (livery == null || ___aircraft == null) return;
         string name = livery.name;
-        if (all.TryGetValue(name, out LiveryPaint paint)) paint.part.Do(() =>
+        if (all.TryGetValue(name, out LiveryPaint paint) && paint.relief != null && paint.gloss != null) paint.part.Do(() =>
         {
             Texture2D ours = Pictures.Get(paint.PictureOf(name));
             if (ours != null && livery.Texture == ours && Pictures.Get(paint.relief) != null && Pictures.Get(paint.gloss) != null) paint.Dress(___aircraft);

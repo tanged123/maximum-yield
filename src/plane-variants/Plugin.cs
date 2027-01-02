@@ -12,16 +12,17 @@ namespace PlaneVariants;
 /// Adds more versions of aircraft that are already in the pack. Each is a copy of an installed aircraft, made in memory at every start
 /// and changed there, so no file of its author is changed or included. What it looks like is the business of our plugin Looks.
 /// </summary>
-[BepInPlugin(Guid, "Plane Variants", "1.0.0")]
+[BepInPlugin(Guid, "Plane Variants", "1.1.0")]
 [BepInDependency("com.nikkorap.blueprinter")]
 [BepInDependency("tanged123.legacymodcompat", BepInDependency.DependencyFlags.SoftDependency)] // it repairs some of the originals, so it goes first
+[BepInDependency("com.user.f4phantom", BepInDependency.DependencyFlags.SoftDependency)] // the F-4J patches its code
 public sealed class Plugin : BaseUnityPlugin
 {
     internal const string Guid = "tanged123.planevariants";
 
     internal static ManualLogSource Log { get; private set; }
 
-    private static readonly Variant[] all = { new Su39.Frogfoot39() };
+    private static readonly Variant[] all = { new Su39.Frogfoot39(), new Mig29k.SeaFulcrum(), new P220m.SubHunter(), new F4j.NavyPhantom() };
 
     private static Encyclopedia book;
     private static bool packsLoaded;
@@ -42,7 +43,17 @@ public sealed class Plugin : BaseUnityPlugin
     {
         harmony.Patch(Methods.Of(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), postfix: new HarmonyMethod(typeof(Plugin), nameof(ListLoaded)) { priority = Priority.VeryLow });
         harmony.Patch(Methods.Of(typeof(Airbase), nameof(Airbase.AddHangar)), new HarmonyMethod(typeof(Roster), nameof(Roster.BeforeAddHangar)));
-        foreach (Variant one in wanted) one.Patch(harmony);
+        foreach (Variant one in wanted)
+        {
+            try
+            {
+                one.Patch(harmony);
+            }
+            catch (Exception problem)
+            {
+                Log?.LogError($"The {one.Name} may not work right, because its original has changed: {problem}");
+            }
+        }
     }
 
     private static void PacksChanged(Api.State state)

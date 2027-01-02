@@ -25,7 +25,7 @@ internal static class GearLimit
     /// <summary>The share of its travel a strut of the sturdy types may use before it breaks. At the end of it the wheel finds no ground.</summary>
     internal const float UsableTravel = 0.98f;
 
-    private static readonly HashSet<string> Sturdy = new() { "mig29_Fulcrum", "mig29smt_Fulcrum", "A10E_Thunderbolt" };
+    private static readonly HashSet<string> Sturdy = new() { "mig29_Fulcrum", "mig29smt_Fulcrum", "MY_MiG29K", "A10E_Thunderbolt" };
 
     internal static bool IsSturdy(Aircraft aircraft) =>
         Plugin.SturdyGear.Value && aircraft != null && aircraft.definition != null && Sturdy.Contains(aircraft.definition.jsonKey);

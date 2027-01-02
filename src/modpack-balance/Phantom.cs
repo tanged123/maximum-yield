@@ -15,6 +15,9 @@ namespace ModpackBalance
     internal static class Phantom
     {
         internal const string Key = "F4E_Phantom";
+
+        /// <summary>The F-4J, which our plugin Plane Variants makes from it, would take over the author's loadouts.</summary>
+        private const string Navy = "MY_F4J";
         private const string Base = "Multirole1";
 
         /// <summary>In metres. The MiG-21K, the FS-12 and the F-15D have the same. The author's is 135 km, more than any fighter in the game.</summary>
@@ -27,7 +30,7 @@ namespace ModpackBalance
         private static readonly AccessTools.FieldRef<Radar, float> JamTolerance = AccessTools.FieldRefAccess<Radar, float>("jamTolerance");
 
         /// <summary>What <see cref="SetAiLoadouts"/> wrote last, to see whether the mod has replaced it since.</summary>
-        private static StandardLoadout[] aiLoadouts;
+        private static readonly Dictionary<string, StandardLoadout[]> aiLoadouts = new Dictionary<string, StandardLoadout[]>();
 
         internal static void BeforeCreate(Encyclopedia __0, out Dictionary<WeaponMount, (bool Hook, float Cost)> __state)
         {
@@ -75,14 +78,16 @@ namespace ModpackBalance
         /// What AI pilots fly without Equalizer. The mod can write its own list again while the game loads, so this
         /// is safe to repeat. Returns whether anything changed.
         /// </summary>
-        internal static bool SetAiLoadouts(Encyclopedia book)
+        internal static bool SetAiLoadouts(Encyclopedia book) => SetAiLoadouts(Find(book, Key)) | SetAiLoadouts(Find(book, Navy));
+
+        private static bool SetAiLoadouts(AircraftDefinition phantom)
         {
-            AircraftParameters parameters = Find(book, Key)?.aircraftParameters;
-            if (parameters == null || aiLoadouts != null && parameters.StandardLoadouts == aiLoadouts) return false;
-            StandardLoadout[] ours = ReadyLoadouts.For(Find(book, Key)).Where(entry => !entry.disabled).ToArray();
+            AircraftParameters parameters = phantom?.aircraftParameters;
+            if (parameters == null || aiLoadouts.TryGetValue(phantom.jsonKey, out StandardLoadout[] last) && parameters.StandardLoadouts == last) return false;
+            StandardLoadout[] ours = ReadyLoadouts.For(phantom).Where(entry => !entry.disabled).ToArray();
             if (ours.Length == 0) return false;
             foreach (StandardLoadout entry in ours) ReadyLoadouts.Copyable(entry.loadout);
-            parameters.StandardLoadouts = aiLoadouts = ours;
+            parameters.StandardLoadouts = aiLoadouts[phantom.jsonKey] = ours;
             return true;
         }
 

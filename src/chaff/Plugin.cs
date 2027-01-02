@@ -8,7 +8,7 @@ using HarmonyLib;
 namespace Chaff;
 
 /// <summary>Gives older jets chaff, and makes chaff work well against old radar missiles, poorly against modern ones and never better than ECM.</summary>
-[BepInPlugin("tanged123.chaff", "Chaff", "1.0.2")]
+[BepInPlugin("tanged123.chaff", "Chaff", "1.0.3")]
 [BepInDependency("tanged123.vanillaweapons", BepInDependency.DependencyFlags.SoftDependency)] // it first takes the MiG-29s' own rules for chaff away
 public sealed class Plugin : BaseUnityPlugin
 {

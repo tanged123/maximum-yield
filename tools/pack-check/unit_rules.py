@@ -23,8 +23,8 @@ CLASS_SPREAD = 2.5
 COPIED = ("rcs", "speed", "g", "radar", "hp", "armour", "flares")
 COPIED_LIMIT = 6
 MOST_LOADOUTS = 6
-# Modded aircraft that go without some of the game's weapons. The F-35A's list is about what fits its bays, the two old jets' about their age.
-FEWER_WEAPONS = {"F35A_Vector2080", "F4E_Phantom", "MiG21K", "P_Trisurface1"}  # the last one goes without drones only
+# Modded aircraft that go without some of the game's weapons. The F-35A's list is about what fits its bays, the old jets' about their age.
+FEWER_WEAPONS = {"F35A_Vector2080", "F4E_Phantom", "MY_F4J", "MiG21K", "P_Trisurface1"}  # the last one goes without drones only
 
 
 def collect():

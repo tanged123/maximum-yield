@@ -2298,11 +2298,11 @@ tier = "Bomber"
 weapons_of = ["US", "NATO"]
 loadouts = ["Air to air: AIM-260A JATM", "Cruise missiles: AGM-158 JASSM", "Strike: GBU-64 JDAM-ER/@Glide", "Anti-ship"]
 heavy = true
-price = { ours = 215, author = 0 }
+price = { ours = 240, author = 0 }
 rank = { ours = 5, author = 0 }
 carries = ["AIM-120D", "AIM-260A JATM", "GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-154 JSOW", "AGM-158 JASSM"]
 carries_added = ["GBU-31V2/B", "GBU-38/B"]
-why = "A stealthier B-1B with a third more thrust, a long-range radar and eight air-to-air missiles in its bays. Radars find it at two thirds of the B-1B's distance, but sooner than the Darkreach, so it costs a little less than that."
+why = "A stealthier B-1B with a third more thrust, a long-range radar and eight air-to-air missiles in its bays. Radars find it at two thirds of the B-1B's distance, a little sooner than the Darkreach. It is much faster than that and can fight aircraft, so it costs a little more, and less than the stealthier AB-4."
 from_ships = false
 angel_flares = true
 span = 41.8

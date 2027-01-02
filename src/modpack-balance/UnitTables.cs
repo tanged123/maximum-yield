@@ -87,7 +87,7 @@ namespace ModpackBalance
             new Change("PB22Trident", "PB-22 Trident", 160f, 225f),
             new Change("FastBomber1", "Alkyon AB-4", 300f, 390f),
             new Change("B1B_Lancer", "B-1B Lancer", 180f, 250f),
-            new Change("MY_B1R", "B-1R Lancer", 215f, 0f),
+            new Change("MY_B1R", "B-1R Lancer", 240f, 0f),
             new Change("B52J", "B-52J Stratofortress", 170f, 900f),
             new Change("baanish_centurion", "MRB-100 Centurion", 400f, 450f),
             new Change("baanish_praetor", "SB-150 Praetor", 500f, 900f),

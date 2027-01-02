@@ -43,7 +43,7 @@ internal sealed class Regional : Variant
         definition.code = "B-1R";
         definition.description = "A B-1B made for the first day of a war: a smoother body with sharp edges, canted fins and flat nozzles make it much harder to find on radar. It has a fighter's engines and a radar that "
             + "finds aircraft 120 km away. Eight long-range missiles in its two front bays let it shoot from behind its own fighters, or the bays take the B-1B's bombs and cruise missiles. It is faster than the B-1B, but it turns no better.";
-        definition.value = 215f;
+        definition.value = 240f;
         definition.radarSize = Signature;
         definition.roleIdentity = new RoleIdentity { antiSurface = 1f, antiAir = 0.5f, antiRadar = 0.33f };
         definition.aircraftInfo.maxSpeed *= 1.25f;

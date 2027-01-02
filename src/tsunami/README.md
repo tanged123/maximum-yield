@@ -13,6 +13,10 @@ It is one drawn object with about 2,500 points, and has no shadow. Each frame it
 breaks at most three units. When a wave is over, the log says what it cost: `Tsunami over: 14 units hit, 0.31 ms a frame ...`
 (an example; the drawing itself isn't in that number).
 
-Settings are in `tanged123.tsunami.cfg`: on or off, the smallest blast and the height.
+**With the mod [Nuke Aftermath](https://github.com/Talamander/no-nuke-aftermath)** it also keeps the sea free of fire (`SeaBlast.cs`). The mod takes
+the first ground under a blast, even the sea floor, and would leave burnt ground, fires and black smoke there. Its fireball, flash and clouds
+stay, and so does everything on land. A blast in the water just off a beach leaves no fires on the shore either.
 
-`check/run.sh <game folder>` runs the numbers outside the game.
+Settings are in `tanged123.tsunami.cfg`: on or off, the smallest blast, the height, and whether the sea stays free of fire.
+
+`check/run.sh <game folder> "" [NoNukeAftermath.dll]` runs the numbers outside the game.

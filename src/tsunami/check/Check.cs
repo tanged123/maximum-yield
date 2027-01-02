@@ -22,6 +22,7 @@ internal static class Check
             return File.Exists(file) ? Assembly.LoadFrom(file) : null;
         };
         Run(args.Length > 0 ? args[0] : null);
+        Sea();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -30,6 +31,42 @@ internal static class Check
     {
         Console.WriteLine((ok ? "ok    " : "FAIL  ") + what);
         if (!ok) failures++;
+    }
+
+    // Nuke Aftermath must still have the three places we hook into, and lose exactly the fires that lie under water.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Sea()
+    {
+        if (!File.Exists("NoNukeAftermath.dll")) { Console.WriteLine("      no NoNukeAftermath.dll given, so the fires at sea are not checked"); return; }
+        try
+        {
+            Type mod = Assembly.LoadFrom(Path.GetFullPath("NoNukeAftermath.dll")).GetType("Talamander.NukeAftermath.Plugin", true);
+            bool wanted = true;
+            That(SeaBlast.Connect(new Harmony("sea"), mod, () => wanted), "Nuke Aftermath's blast, burnt ground and fires are found");
+
+            Type fire = mod.Assembly.GetType("Talamander.NukeAftermath.GroundFires+Fire", true);
+            var fires = (System.Collections.IList)Activator.CreateInstance(typeof(System.Collections.Generic.List<>).MakeGenericType(fire));
+            foreach (float y in new[] { -40f, 12f, -0.5f, 0.5f, 300f })
+            {
+                object one = Activator.CreateInstance(fire, true);
+                AccessTools.Field(fire, "pos").SetValue(one, new Vector3(0f, y, 0f));
+                fires.Add(one);
+            }
+            MethodInfo drop = AccessTools.Method(typeof(SeaBlast), "NoFires");
+            wanted = false;
+            drop.Invoke(null, new object[] { fires });
+            bool all = fires.Count == 5;
+            wanted = true;
+            drop.Invoke(null, new object[] { fires });
+            That(all && fires.Count == 3, "on a shore the fires in the water go and those on land stay, and the setting switches that off");
+
+            MethodInfo ground = AccessTools.Method(typeof(SeaBlast), "NoGround");
+            object[] deep = { new Vector3(0f, Datum.LocalSeaY - 60f, 0f), true }, land = { new Vector3(0f, Datum.LocalSeaY + 5f, 0f), true };
+            ground.Invoke(null, deep);
+            ground.Invoke(null, land);
+            That(!(bool)deep[1] && (bool)land[1], "a blast over the sea floor counts as one without ground, a blast on land doesn't");
+        }
+        catch (Exception e) { That(false, "Nuke Aftermath: " + (e.InnerException ?? e)); }
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

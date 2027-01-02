@@ -47,6 +47,20 @@ frame in which the plane launches. The code of all mods' components is now prepa
 menu and 25 ms on loading screens, never in flight. The log says how much there was (`EarlyCompile.cs`, setting
 `Compile Mods Early`). Classes that set themselves up with code of their own are left for their first use.
 
+**Searches through all enemies.** Every two seconds each turret without a radar goes through all contacts of its side for those
+in its firing cones. For each contact the game asks Unity where the unit is, and turns two vectors for each cone. The first search
+of a frame still asks for the positions, with the game's own method, and the others of that side use them again. A cone is tested with
+one multiplication. The answers are the game's: its own search still runs as well for the first 40 searches and for one in 256 after
+that, and after three differences in a row it is used for good. One in 256 is left to the game alone, to time it, and every ten minutes
+or so the log says how long both ways take (`ContactSearch.cs`, `ConeTest.cs`, setting `Shared Contact Searches`). Looking up the
+positions of all contacts for the searches for the nearest enemy and for everything in range as well, as 1.35.2 did, cost more than it saved.
+
+**Work of mods that can't be seen.** In the same match: each of about 250 infantry squads inside vehicles switched its bodies
+off again in every physics step, now in every fifth; the BT-01 worked out its rotor's blur also when no camera saw it, now
+only when one does, and in every sixth frame beyond 1.5 km; Overwatch looked at every unit twice a second, and while the
+player has no aircraft it now does so once a second, so a radio call can come half a second later (`ModRests.cs`, setting
+`Less Unseen Mod Work`).
+
 **Reflections.** Once a second the game redraws the sky picture that shiny surfaces reflect, and each redraw makes a
 frame about 4 frames later and another about 40 frames later wait 20 to 40 ms. Measured by leaving it out in every second
 stretch of ten seconds: 477 slow frames in 300 s with the redraw, 219 in 300 s without. Now it is redrawn when the sun,
@@ -107,6 +121,17 @@ loop itself: the log then names it, and the game's loop stays. A mod that change
 like the CAH-621 Behemoth's, is listed in `Rotors.cs`: that aircraft keeps the game's loop, and all others get the
 shorter sums. `check/rotor` compares them outside the
 game: `dotnet run -c Release --project src/smooth-frames/check/rotor`. Setting: `Shorter Rotor Sums`.
+
+**Flight sums.** In every physics step the game hands each part of each plane to its flight sums and takes a force back. About
+twenty changes by plane mods run for each of those parts too, although each only concerns the mod's own plane. Planes that
+none of these mods own now take a short way (`FlightSums.cs`): the game's own code without the changes, and in simplified
+flight, where all parts push the same body, one push per plane with the sum of the forces (`ForceSum.cs`). A plane belongs
+to such a mod if its key is in the list there, or if it carries one of the mod's components. Each change was read before it
+went on the list. If a mod makes one that isn't there, all planes keep the long way and the log names it: read it, then add it
+to `KnownChanges.cs`. `dotnet run --project src/smooth-frames/check/plugins -- <folder of plugins>` finds such changes before an
+install.
+A plane's first 60 steps on the short way, and one in 64 after that, are worked out both ways; a plane for which they differ
+keeps the long way, and the log says so. `check/rotor` also compares the sums of forces. Setting: `Shorter Flight Sums`.
 
 **Measuring.** Set `Measure Next Flight` to true in `BepInEx/config/tanged123.smoothframes.cfg`, start the game and fly.
 About a minute after the menu appears, every method that mods and the game run each frame gets a timer: Unity messages

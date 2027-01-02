@@ -10,6 +10,7 @@ namespace UnityEngine
         public static Vector3 zero => default;
         public static Vector3 up => new Vector3(0, 1, 0);
         public float magnitude => MathF.Sqrt(Dot(this, this));
+        public float sqrMagnitude => Dot(this, this);
         public Vector3 normalized => magnitude > 1e-5f ? this / magnitude : zero;
         public static float Dot(Vector3 a, Vector3 b) => a.x * b.x + a.y * b.y + a.z * b.z;
         public static Vector3 Cross(Vector3 a, Vector3 b) => new Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);

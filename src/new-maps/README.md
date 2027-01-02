@@ -15,7 +15,9 @@ The maps are from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) 
 in [`boscali/LICENSE`](boscali/LICENSE), without the caves, war modes, weather and own mission menu. The mod's changes to how computer
 pilots taxi and take off apply on these three maps only. Our changes to its ground: the processor chooses which pieces are drawn
 (`GroundPieces.cs`, about half a millisecond for 3,000 pieces), because the count on the graphics card ran away and left holes, and the detail
-glides between 2 and 4 pixels of error and never jumps (`GroundDetail.cs`), where the mod could flatten every mountain in view at once. The map files are the author's too and aren't in this repository.
+glides between 2 and 4 pixels of error and never jumps (`GroundDetail.cs`), where the mod could flatten every mountain in view at once. The nearest ground is drawn first, so that the graphics card skips
+what stands behind it (a fifth of the ground's pixels on Hvitsund were drawn for nothing), and only pieces whose shadow can be seen are drawn
+into the shadow map, about one in ten. Neither changes the picture. The map files are the author's too and aren't in this repository.
 
 ## Cost
 

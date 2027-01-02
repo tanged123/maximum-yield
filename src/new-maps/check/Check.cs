@@ -1,6 +1,7 @@
 // Runs the plugin's code on the real game outside the game: every patch must find its place, every method must fit this game
 // version, and every map file in data/ must be readable. How the maps look and fly can only be seen in the game.
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -99,7 +100,7 @@ internal static class Check
         foreach (int room in new[] { 4096, 100, 1 })
         {
             var pieces = new GroundPieces(nodes, depth, west, west, metres, room);
-            int cells = 1 << depth, holes = 0, doubled = 0, seen = 0, most = 0, control = 0;
+            int cells = 1 << depth, holes = 0, doubled = 0, seen = 0, most = 0, control = 0, misplaced = 0, missing = 0, needed = 0, spared = 0;
             for (int view = 0; view < 64; view++)
             {
                 double yaw = view * .7;
@@ -117,8 +118,12 @@ internal static class Check
                     pieces.Planes[4 * i + 2] = c;
                     pieces.Planes[4 * i + 3] = i < 2 ? -(a * pieces.CameraX + c * pieces.CameraZ) : 1f;
                 }
+                double low = .1 + .12 * (view % 8);   // the sun's height
+                (pieces.SunX, pieces.SunY, pieces.SunZ) = ((float)(Math.Cos(low) * Math.Sin(view)), (float)-Math.Sin(low), (float)(Math.Cos(low) * Math.Cos(view)));
+                (pieces.SunReach, pieces.ShadowDistance) = (-1f / pieces.SunY, 2000f);
                 pieces.Choose();
                 most = Math.Max(most, pieces.Count);
+                Order(pieces, nodes, heights, res, west, metres, ref misplaced, ref missing, ref needed, ref spared);
                 var times = new int[cells * cells];
                 for (int i = 0; i < pieces.Count; i++)
                 {
@@ -142,6 +147,41 @@ internal static class Check
             }
             That(holes == 0 && doubled == 0 && seen > 10000 && most <= room && (room == 1 || control > 10000),
                 $"no holes in the ground with room for {room} pieces ({most} used, {seen} places in view, {holes} without ground, {doubled} drawn twice)");
+            That(misplaced == 0, $"with room for {room}, the nearest pieces come first");
+            That(missing == 0 && needed > 0 && (room < 4096 || spared > needed), $"with room for {room}, every piece whose shadow is seen throws it ({needed} do, {missing} missing, {spared} spared)");
+        }
+    }
+
+    // The order of the pieces, and the shadows: from points of every piece's ground the sunlight is followed down to the sea. Where it
+    // passes the camera nearer than the shadow distance, the piece must be among those that throw a shadow.
+    private static void Order(GroundPieces pieces, float[] nodes, float[] heights, int res, float west, float metres, ref int misplaced, ref int missing, ref int needed, ref int spared)
+    {
+        var throwers = new HashSet<uint>();
+        for (int i = 0; i < pieces.ThrowerCount; i++) throwers.Add(pieces.Throwers[i]);
+        int last = 0;
+        for (int i = 0; i < pieces.Count; i++)
+        {
+            uint node = pieces.Visible[i];
+            (int d, int px, int pz) = TerrainQuadtree.Decode(node);
+            float size = metres / (1 << d), x0 = west + px * size, z0 = west + pz * size;
+            float dx = Math.Max(Math.Max(x0 - pieces.CameraX, pieces.CameraX - x0 - size), 0f), dz = Math.Max(Math.Max(z0 - pieces.CameraZ, pieces.CameraZ - z0 - size), 0f),
+                dy = Math.Max(Math.Max(nodes[node * 3] - pieces.CameraY, pieces.CameraY - nodes[node * 3 + 1]), 0f);
+            int ring = GroundPieces.Ring((float)Math.Sqrt(dx * dx + dy * dy + dz * dz));
+            if (ring < last) misplaced++;
+            last = ring;
+            bool seen = false;
+            for (int k = 0; k < 25 && !seen; k++)
+            {
+                float x = x0 + size * (k % 5) / 5f, z = z0 + size * (k / 5) / 5f;
+                float y = heights[Math.Min((int)((z - west) / metres * res), res - 1) * res + Math.Min((int)((x - west) / metres * res), res - 1)];
+                for (; y >= 0f && !seen; x += pieces.SunX * 100f, y += pieces.SunY * 100f, z += pieces.SunZ * 100f)
+                {
+                    float ax = x - pieces.CameraX, ay = y - pieces.CameraY, az = z - pieces.CameraZ;
+                    seen = ax * ax + ay * ay + az * az < 2000f * 2000f;
+                }
+            }
+            if (seen) needed++;
+            if (!throwers.Contains(node)) { spared++; if (seen) missing++; }
         }
     }
 

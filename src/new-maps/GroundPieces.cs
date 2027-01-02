@@ -12,6 +12,7 @@ internal sealed class GroundPieces
     /// <summary>Ground that rises above the sea is split all the way down inside this distance, whatever its error.</summary>
     internal const float AlwaysFine = 1200f;
     private const float DeepSea = -150f;    // ground wholly below this is never seen in detail
+    private const float Shallows = -30f;    // the deepest sea floor on which a shadow is seen
 
     private readonly float[] nodes;         // lowest, highest, error for each node, as TerrainQuadtree.BuildNodes writes them
     private readonly int maxDepth;
@@ -19,11 +20,20 @@ internal sealed class GroundPieces
     private readonly int[] split;           // the walk in which a node was last split
     private readonly uint[] queue, levelBases;
     private readonly uint[] spread;         // TerrainQuadtree.Spread of every column and row: half of a node's place in its level
+    private readonly uint[] chosen;         // the chosen nodes in the order of the walk, and for each its level, its ring and whether it throws a shadow
+    private readonly byte[] levels, rings;
+    private readonly bool[] throwing;
+    private readonly int[] ringStart = new int[Rings + 1];
     private int walk;
 
-    /// <summary>The chosen nodes' numbers, and for each how many levels coarser its neighbours are: east, west, north, south, a byte each.</summary>
+    /// <summary>The chosen nodes' numbers, nearest first, and for each how many levels coarser its neighbours are: east, west, north, south, a
+    /// byte each. Nearest first, because a mountain's pixels are expensive: the graphics card skips what stands behind ground it has drawn.</summary>
     internal readonly uint[] Visible, Seams;
     internal int Count { get; private set; }
+    /// <summary>The ones among them whose shadow can reach a place nearer than <see cref="ShadowDistance"/>. Past it no shadow is drawn, so the
+    /// others, mostly nine in ten, needn't be drawn again for each part of the shadow map.</summary>
+    internal readonly uint[] Throwers, ThrowerSeams;
+    internal int ThrowerCount { get; private set; }
 
     // What the camera sees, in metres of the map. A plane is its normal (x, y, z) and distance; inside is positive.
     internal float CameraX, CameraY, CameraZ, SplitFactor;
@@ -48,6 +58,12 @@ internal sealed class GroundPieces
         for (int i = 0; i < spread.Length; i++) spread[i] = TerrainQuadtree.Spread((uint)i);
         Visible = new uint[most];
         Seams = new uint[most];
+        Throwers = new uint[most];
+        ThrowerSeams = new uint[most];
+        chosen = new uint[most];
+        levels = new byte[most];
+        rings = new byte[most];
+        throwing = new bool[most];
     }
 
     internal void Choose()
@@ -67,7 +83,7 @@ internal sealed class GroundPieces
             waiting--;
             leftOfLevel--;
             uint place = node - levelBase;
-            if (Wanted(node, (int)TerrainQuadtree.Compact(place), (int)TerrainQuadtree.Compact(place >> 1), size, depth, out bool fine))
+            if (Wanted(node, (int)TerrainQuadtree.Compact(place), (int)TerrainQuadtree.Compact(place >> 1), size, depth, out bool fine, out float distance, out bool throws))
             {
                 if (fine && Count + waiting + 4 <= queue.Length)
                 {
@@ -81,8 +97,10 @@ internal sealed class GroundPieces
                 }
                 else
                 {
-                    Seams[Count] = (uint)depth;   // until the walk is done
-                    Visible[Count++] = node;
+                    levels[Count] = (byte)depth;
+                    rings[Count] = Ring(distance);
+                    throwing[Count] = throws;
+                    chosen[Count++] = node;
                 }
             }
             if (leftOfLevel > 0) continue;
@@ -90,24 +108,63 @@ internal sealed class GroundPieces
             levelBase = levelBases[++depth];
             size *= .5f;
         }
-        for (int i = 0; i < Count; i++) Seams[i] = SeamsOf(Visible[i], (int)Seams[i]);
+        NearestFirst();
     }
 
-    private bool Wanted(uint node, int x, int z, float size, int depth, out bool fine)
+    private const int Rings = 160, RingsOfOneMetre = 127 * 8;
+
+    /// <summary>Rings around the camera, eight for each doubling of the distance: near enough to a true order, and sorted in one pass.</summary>
+    internal static byte Ring(float distance) => (byte)Math.Min(Math.Max((BitConverter.SingleToInt32Bits(distance) >> 20) - RingsOfOneMetre, 0), Rings - 1);
+
+    private void NearestFirst()
+    {
+        Array.Clear(ringStart, 0, ringStart.Length);
+        for (int i = 0; i < Count; i++) ringStart[rings[i] + 1]++;
+        for (int ring = 0; ring < Rings; ring++) ringStart[ring + 1] += ringStart[ring];
+        for (int i = 0; i < Count; i++)
+        {
+            int at = ringStart[rings[i]]++;
+            Visible[at] = chosen[i];
+            Seams[at] = SeamsOf(chosen[i], levels[i]);
+        }
+        ThrowerCount = 0;
+        for (int i = 0; i < Count; i++)
+        {
+            if (!throwing[i]) continue;
+            Throwers[ThrowerCount] = chosen[i];
+            ThrowerSeams[ThrowerCount++] = SeamsOf(chosen[i], levels[i]);
+        }
+    }
+
+    private bool Wanted(uint node, int x, int z, float size, int depth, out bool fine, out float distance, out bool throws)
     {
         float west = originX + x * size, south = originZ + z * size, east = west + size, north = south + size;
         float low = nodes[node * 3], high = nodes[node * 3 + 1];
         float dx = Math.Max(Math.Max(west - CameraX, CameraX - east), 0f), dy = Math.Max(Math.Max(low - CameraY, CameraY - high), 0f),
             dz = Math.Max(Math.Max(south - CameraZ, CameraZ - north), 0f);
-        float distance = (float)Math.Sqrt(dx * dx + dy * dy + dz * dz);
+        distance = (float)Math.Sqrt(dx * dx + dy * dy + dz * dz);
         fine = depth < maxDepth && !(depth >= 3 && high < DeepSea) && distance < Math.Max(high > 0f ? AlwaysFine : 0f, nodes[node * 3 + 2] * SplitFactor);
+        throws = Throws(west, low, south, east, high, north);
         if (InView(west, low, south, east, high, north)) return true;
         // Out of view, but its shadow may fall into the picture.
         if (ShadowDistance <= 0f || high <= 0f || SunReach <= 0f || distance > ShadowDistance) return false;
         float reach = Math.Min((high - Math.Max(nodes[0], 0f)) * SunReach, ShadowDistance);
         if (reach < 0f) reach = 0f;
         float sx = SunX * reach, sy = SunY * reach, sz = SunZ * reach;
-        return InView(west + Math.Min(sx, 0f), low + Math.Min(sy, 0f), south + Math.Min(sz, 0f), east + Math.Max(sx, 0f), high + Math.Max(sy, 0f), north + Math.Max(sz, 0f));
+        return throws = InView(west + Math.Min(sx, 0f), low + Math.Min(sy, 0f), south + Math.Min(sz, 0f), east + Math.Max(sx, 0f), high + Math.Max(sy, 0f), north + Math.Max(sz, 0f));
+    }
+
+    /// <summary>Whether the box, drawn out along the sunlight down to the shallows, comes nearer than the shadow distance.
+    /// With the sun too low to say how far a shadow reaches, every box does.</summary>
+    private bool Throws(float west, float low, float south, float east, float high, float north)
+    {
+        if (ShadowDistance <= 0f) return false;
+        if (SunReach <= 0f) return true;
+        float reach = Math.Max(high - Math.Max(nodes[0], Shallows), 0f) * SunReach, sx = SunX * reach, sy = SunY * reach, sz = SunZ * reach;
+        float dx = Math.Max(Math.Max(west + Math.Min(sx, 0f) - CameraX, CameraX - east - Math.Max(sx, 0f)), 0f),
+            dy = Math.Max(Math.Max(low + Math.Min(sy, 0f) - CameraY, CameraY - high - Math.Max(sy, 0f)), 0f),
+            dz = Math.Max(Math.Max(south + Math.Min(sz, 0f) - CameraZ, CameraZ - north - Math.Max(sz, 0f)), 0f);
+        return dx * dx + dy * dy + dz * dz <= ShadowDistance * ShadowDistance;
     }
 
     private bool InView(float west, float low, float south, float east, float high, float north)

@@ -17,15 +17,18 @@ internal sealed class MapTerrainCull : IDisposable
 
     private readonly MapTerrain terrain;
     private readonly GraphicsBuffer args, visible, seams;
+    private readonly GraphicsBuffer shadowArgs, throwers, throwerSeams;   // null for a reflection, which shows no ground shadows
     private readonly GraphicsBuffer.IndirectDrawIndexedArgs[] draw = new GraphicsBuffer.IndirectDrawIndexedArgs[1];
     private readonly Plane[] planes = new Plane[6];
     private readonly bool isReflection;
     private readonly GroundDetail detail = new GroundDetail();
-    private RenderParams render;
+    private RenderParams render, shadows;
     internal readonly Camera Camera;
     internal int LastFrame;
     /// <summary>The pieces drawn. Smooth Frames reads this by name for its log.</summary>
     internal int Visible = -1;
+    /// <summary>The pieces drawn once more for their shadow.</summary>
+    internal int Throwers;
     internal int Frames;
     internal double CullMs, CullMaxMs;
 
@@ -34,20 +37,32 @@ internal sealed class MapTerrainCull : IDisposable
         this.terrain = terrain;
         Camera = camera;
         isReflection = camera.cameraType == CameraType.Reflection;
-        args = new GraphicsBuffer(GraphicsBuffer.Target.IndirectArguments, 1, GraphicsBuffer.IndirectDrawIndexedArgs.size) { name = "TerrainDrawArgs" };
-        visible = new GraphicsBuffer(GraphicsBuffer.Target.Structured, VisibleCap, 4) { name = "TerrainVisible" };
-        seams = new GraphicsBuffer(GraphicsBuffer.Target.Structured, VisibleCap, 4) { name = "TerrainSeams" };
+        (args, visible, seams) = (Arguments("TerrainDrawArgs"), List("TerrainVisible"), List("TerrainSeams"));
         draw[0].indexCountPerInstance = TerrainQuadtree.PatchQuads * TerrainQuadtree.PatchQuads * 6;
+        // The ground itself and its shadow are two draws, because far fewer pieces throw a shadow that is seen.
+        render = Params(material, visible, seams, ShadowCastingMode.Off);
+        if (isReflection) return;
+        (shadowArgs, throwers, throwerSeams) = (Arguments("TerrainShadowArgs"), List("TerrainThrowers"), List("TerrainThrowerSeams"));
+        shadows = Params(material, throwers, throwerSeams, ShadowCastingMode.ShadowsOnly);
+    }
+
+    private static GraphicsBuffer Arguments(string name) =>
+        new GraphicsBuffer(GraphicsBuffer.Target.IndirectArguments, 1, GraphicsBuffer.IndirectDrawIndexedArgs.size) { name = name };
+
+    private static GraphicsBuffer List(string name) => new GraphicsBuffer(GraphicsBuffer.Target.Structured, VisibleCap, 4) { name = name };
+
+    private RenderParams Params(Material material, GraphicsBuffer pieces, GraphicsBuffer pieceSeams, ShadowCastingMode casting)
+    {
         var props = new MaterialPropertyBlock();
         terrain.Bind(props);
-        props.SetBuffer(DrawVisibleId, visible);
-        props.SetBuffer(DrawSeamsId, seams);
-        render = new RenderParams(material)
+        props.SetBuffer(DrawVisibleId, pieces);
+        props.SetBuffer(DrawSeamsId, pieceSeams);
+        return new RenderParams(material)
         {
-            camera = camera,
+            camera = Camera,
             layer = PhysicsLayers.Statics,
             renderingLayerMask = 3,
-            shadowCastingMode = isReflection ? ShadowCastingMode.Off : ShadowCastingMode.On,
+            shadowCastingMode = casting,
             receiveShadows = true,
             matProps = props,
         };
@@ -75,26 +90,46 @@ internal sealed class MapTerrainCull : IDisposable
 
         Visible = pieces.Count;
         detail.Read(Visible);
-        if (Visible > 0)
-        {
-            visible.SetData(pieces.Visible, 0, 0, Visible);
-            seams.SetData(pieces.Seams, 0, 0, Visible);
-        }
-        draw[0].instanceCount = (uint)Visible;
-        args.SetData(draw);
+        Upload(Visible, pieces.Visible, pieces.Seams, visible, seams, args);
+        Place(ref render, origin, camera, shadowDistance);
+        if (isReflection) return;
+        Throwers = pieces.ThrowerCount;
+        Upload(Throwers, pieces.Throwers, pieces.ThrowerSeams, throwers, throwerSeams, shadowArgs);
+        Place(ref shadows, origin, camera, shadowDistance);
+    }
 
-        render.matProps.SetVector(OriginId, origin);
-        render.matProps.SetVector(CullCameraId, new Vector4(camera.x, camera.y, camera.z, shadowDistance));
-        render.worldBounds = new Bounds(origin + new Vector3(0f, terrain.MidHeight, 0f),
+    private void Upload(int count, uint[] nodes, uint[] nodeSeams, GraphicsBuffer toNodes, GraphicsBuffer toSeams, GraphicsBuffer toArgs)
+    {
+        if (count > 0)
+        {
+            toNodes.SetData(nodes, 0, 0, count);
+            toSeams.SetData(nodeSeams, 0, 0, count);
+        }
+        draw[0].instanceCount = (uint)count;
+        toArgs.SetData(draw);
+    }
+
+    private void Place(ref RenderParams which, Vector3 origin, Vector3 camera, float shadowDistance)
+    {
+        which.matProps.SetVector(OriginId, origin);
+        which.matProps.SetVector(CullCameraId, new Vector4(camera.x, camera.y, camera.z, shadowDistance));
+        which.worldBounds = new Bounds(origin + new Vector3(0f, terrain.MidHeight, 0f),
             new Vector3(terrain.MapMetres, terrain.HeightExtent, terrain.MapMetres));
     }
 
-    internal void Draw() => Graphics.RenderPrimitivesIndexedIndirect(in render, MeshTopology.Triangles, terrain.Indices, args);
+    internal void Draw()
+    {
+        Graphics.RenderPrimitivesIndexedIndirect(in render, MeshTopology.Triangles, terrain.Indices, args);
+        if (Throwers > 0) Graphics.RenderPrimitivesIndexedIndirect(in shadows, MeshTopology.Triangles, terrain.Indices, shadowArgs);
+    }
 
     public void Dispose()
     {
         args.Dispose();
         visible.Dispose();
         seams.Dispose();
+        shadowArgs?.Dispose();
+        throwers?.Dispose();
+        throwerSeams?.Dispose();
     }
 }

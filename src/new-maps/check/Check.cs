@@ -25,6 +25,7 @@ internal static class Check
         Methods();
         Detail();
         Pieces();
+        Forests(folders);
         Maps(folders[0]);
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
@@ -188,6 +189,20 @@ internal static class Check
             if (seen) needed++;
             if (!throwers.Contains(node)) { spared++; if (seen) missing++; }
         }
+    }
+
+    // Nuke Aftermath must read the trees through us, in the version that lies beside the check.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Forests(string[] folders)
+    {
+        string mod = folders.Skip(1).Select(f => Path.GetFullPath(Path.Combine(f, "NoNukeAftermath.dll"))).FirstOrDefault(File.Exists);
+        if (mod == null) { Console.WriteLine("      no NoNukeAftermath.dll given, so the burnt forests are not checked"); return; }
+        try
+        {
+            BurntForests.Connect(new Harmony("forests"), Assembly.LoadFrom(mod).GetType("Talamander.NukeAftermath.Plugin", true));
+            That(BurntForests.Wanted, "Nuke Aftermath reads the trees of the new maps through us");
+        }
+        catch (Exception e) { That(false, "Nuke Aftermath: " + (e.InnerException ?? e).Message); }
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

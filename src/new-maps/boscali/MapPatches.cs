@@ -367,6 +367,7 @@ internal static class MapScatterLoadPatch
                 for (int i = 0; i < copy; i++)
                     positions[i] = new Vector3(xyz[i * 3], xyz[i * 3 + 1], xyz[i * 3 + 2]);
                 targetBuffer.SetData(positions, 0, 0, copy);
+                BurntForests.Keep(binaryData, positions);
             }
             return false;
         }

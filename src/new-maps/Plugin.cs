@@ -3,6 +3,7 @@ using System.IO;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Configuration;
+using BepInEx.Bootstrap;
 using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine.SceneManagement;
@@ -11,10 +12,11 @@ namespace NewMaps;
 
 /// <summary>Adds maps to the game's own list. They appear wherever the game lists its maps, and ordinary missions can use them.</summary>
 [BepInPlugin(Guid, "New Maps", Version)]
+[BepInDependency(BurntForests.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
     public const string Guid = "tanged123.newmaps";
-    public const string Version = "1.0.7";
+    public const string Version = "1.0.8";
 
     internal static new ManualLogSource Logger;
 
@@ -38,6 +40,9 @@ public sealed class Plugin : BaseUnityPlugin
         foreach (Type type in AccessTools.GetTypesFromAssembly(Assembly.GetExecutingAssembly()))
             try { harmony.CreateClassProcessor(type).Patch(); }
             catch (Exception error) { Logger.LogError(type.Name + " does not fit this game version: " + error.Message); }
+
+        try { BurntForests.Connect(harmony, Chainloader.PluginInfos.TryGetValue(BurntForests.Guid, out PluginInfo nuke) ? nuke.Instance?.GetType() : null); }
+        catch (Exception error) { Logger.LogWarning("Nuke Aftermath may leave no fires on the new maps: " + error.Message); }
 
         SceneManager.sceneLoaded += (scene, mode) =>
         {

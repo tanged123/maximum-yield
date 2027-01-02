@@ -26,6 +26,8 @@ distant ground a little softer. `Sharpness At Flat Angles = 16` in `tanged123.ne
 - **Starting the game:** only the maps' descriptions and small pictures are read, under 1 MB. The large files are opened when a map is.
 - **Opening a map:** the first time, some buildings are copied from the game's own maps, which are loaded for that. Kaizen needs three of them.
   They are freed again before the mission starts; the log's "Borrowed maps freed" says how much that was.
+- **With Nuke Aftermath:** up to 7 MB, a list of the map's trees (`BurntForests.cs`). That mod needs it to burn and flatten the forest after a
+  nuclear blast, because our maps store their trees compressed. Without the mod nothing is kept.
 - **Disk:** 332 MB.
 
 ## Build and check
@@ -33,7 +35,7 @@ distant ground a little softer. `Sharpness At Flat Angles = 16` in `tanged123.ne
 ```
 python src/new-maps/extract.py <folder of Boscali Summer>/BoscaliSummer.dll
 dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
-check/run.sh <game folder>
+check/run.sh <game folder> [NoNukeAftermath.dll]
 ```
 
 The first line fills `data/`. Install the DLL with `data/` beside it. `check/run.sh` runs the plugin's code on the real game outside the

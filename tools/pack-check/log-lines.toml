@@ -194,6 +194,16 @@ good = [
     { line = "Hvitsund .* is available" },
     { line = "Kaizen .* is available" },
 ]
+bad = ["This version of Nuke Aftermath reads the trees in another way", "Nuke Aftermath may leave no fires on the new maps"]
+
+[[plugin]]
+name = "Tsunami"
+bad = ["No tsunami this time", "Nuke Aftermath may light fires on the sea"]
+
+[[plugin]]
+name = "Nuke Aftermath"
+good = [{ line = "Effect materials ready: 5 of 5" }]
+bad = ["Stock material '.*' not loaded", "Burn: only", "Tree buffer readback failed", "No URP Lit shader found", "Runway lookup failed", "runway mask failed"]
 
 [[plugin]]
 name = "Far Horizon"

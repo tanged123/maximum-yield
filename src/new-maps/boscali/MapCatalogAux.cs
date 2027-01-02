@@ -373,7 +373,11 @@ internal static class MapForestCache
         var stale = new List<TextAsset>();
         foreach (KeyValuePair<TextAsset, Entry> kv in Entries)
             if (kv.Key == null || kv.Value.Owner == owner) stale.Add(kv.Key);
-        for (int i = 0; i < stale.Count; i++) Entries.Remove(stale[i]);
+        for (int i = 0; i < stale.Count; i++)
+        {
+            Entries.Remove(stale[i]);
+            BurntForests.Forget(stale[i]);
+        }
     }
 
     internal static void Clear() => Entries.Clear();

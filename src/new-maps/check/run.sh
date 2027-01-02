@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Builds the plugin and runs Check.cs against an installed game: check/run.sh <game folder>
+# Builds the plugin and runs Check.cs against an installed game: check/run.sh <game folder> [NoNukeAftermath.dll]
 set -euo pipefail
 game=$(realpath "$1"); here=$(cd "$(dirname "$0")" && pwd); work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 mkdir "$work/lib"
+[ -z "${2:-}" ] || cp "$2" "$work/NoNukeAftermath.dll"
 cp "$game"/BepInEx/core/*.dll "$work"
 cp "$here/../"*.cs "$here/../"*.csproj "$work"
 cp -r "$here/../boscali" "$work"

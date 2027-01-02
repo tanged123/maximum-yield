@@ -85,6 +85,11 @@ the frame. A part that broke off in that same frame ended up without one, and th
 at it in every physics step: in one long match no plane had any lift for about 7 seconds, and again for about 10. Such a
 part now keeps the old body until the frame ends and then gets a new one (`PartBodies.cs`).
 
+**Slow stretches.** When ten seconds of a mission take more than 16 ms a frame, the log says what the time went into: the
+simulation, the drawing thread, the graphics card or waiting for it, with the number of triangles, units and, on New Maps' maps, pieces of ground. A
+slow stretch that lasts gets a line every 30 seconds, and the first quick one after it gets one to compare with. This is always
+on: it reads the clock four times a frame and six of Unity's own counters (`SlowWatch.cs`, `SlowSpell.cs`).
+
 **Lost sound.** When the sound can't be mixed in time, it crackles or stutters. The log now says when that happened, how
 much was lost and the frame rate at that time (`SoundWatch.cs`). A standstill of a tenth of a second or more is written at
 once, with the memory Windows had to fetch back from the disk meanwhile and the sounds that had just begun (`SoundStall.cs`,

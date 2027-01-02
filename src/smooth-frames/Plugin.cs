@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.6")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.7")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -59,6 +59,7 @@ namespace SmoothFrames
             catch (Exception e) { Log.LogWarning("Some switched-off sounds still write to the log every frame. " + e.Message); }
             gameObject.AddComponent<PointerErrors>();
             gameObject.AddComponent<SoundWatch>();
+            gameObject.AddComponent<SlowWatch>();
             if (Config.Bind("Loading", "Compile Mods Early", true,
                     "Prepare the mods' code in the main menu and on loading screens, instead of when the first plane of a type launches, which stops the game for a moment.").Value)
                 gameObject.AddComponent<EarlyCompile>();

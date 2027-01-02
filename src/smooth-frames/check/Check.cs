@@ -50,6 +50,32 @@ namespace SmoothFrames
             private static void Spin(int ms) => Meter.Clock += ms * Stopwatch.Frequency / 1000;
         }
 
+        /// <summary>Plays stretches of ten seconds with frames of the given lengths and counts the lines they bring.</summary>
+        private static void SlowStretches()
+        {
+            var spell = new SlowSpell();
+            string line = null;
+            int Play(double ms, int stretches)
+            {
+                int lines = 0;
+                for (int i = 0; i < stretches * SlowSpell.Length * 1000 / ms; i++)
+                {
+                    spell.Count("graphics card ms", ms / 2);
+                    if (!spell.Frame(ms, 4, 2, 1)) continue;
+                    lines++;
+                    line = spell.Line("7 units");
+                    spell.Clear();
+                }
+                return lines;
+            }
+            Expect(Play(8, 3) == 0, "quick frames bring no line");
+            Expect(Play(20, 1) == 1 && line == "Slow: 20.0 ms a frame, longest 20; simulation 4.0 ms in 2.00 steps; waiting for the graphics card 1.0 ms; graphics card ms 10.0; 7 units.",
+                "a slow stretch says what its frames were spent on: " + line);
+            Expect(Play(20, 3) == 1, "a slow stretch that lasts gets a line every 30 seconds");
+            Expect(Play(8, 1) == 1 && line.StartsWith("Quick again: 8.0 ms"), "the first quick stretch after it gets one too: " + line);
+            Expect(Play(8, 2) == 0 && Play(20, 1) == 1, "then nothing until the next slow one, which gets its line at once");
+        }
+
         private static void Expect(bool right, string what)
         {
             Console.WriteLine((right ? "OK    " : "WRONG ") + what);
@@ -92,6 +118,7 @@ namespace SmoothFrames
 
         private static int Main()
         {
+            SlowStretches();
             MethodInfo[] methods = new[] { "Outer", "Inner", "Returns", "Throws", "Catches", "Many", "Small" }.Select(n => AccessTools.Method(typeof(Work), n)).ToArray();
             Meter.Begin(methods.Length);
             var harmony = new Harmony("check");

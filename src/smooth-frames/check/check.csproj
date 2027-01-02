@@ -12,6 +12,7 @@
     <Compile Include="../Meter.cs" />
     <Compile Include="../TimerPatch.cs" />
     <Compile Include="../Suspects.cs" />
+    <Compile Include="../SlowSpell.cs" />
     <Compile Include="../SoundGaps.cs" />
     <Compile Include="../SoundStall.cs" />
     <PackageReference Include="HarmonyX" Version="2.14.0" />

@@ -44,7 +44,8 @@ def check_any(module, mission):
         errors.extend(f"{owner}: no {kind} {name}" for name in used if name not in known[kind])
 
     for item in mission["outcomes"]:
-        resolve(item["UniqueName"], "unit", item.get("UnitsToSpawn", []) + item.get("UnitsToModify", []))
+        resolve(item["UniqueName"], "unit", item.get("UnitsToSpawn", []) + item.get("UnitsToModify", [])
+                + item.get("UnitsToReveal", []))
         resolve(item["UniqueName"], "objective", item.get("objectivesToStart", []))
     for item in mission["objectives"]:
         resolve(item["UniqueName"], "outcome", item["Outcomes"])
@@ -768,6 +769,43 @@ def check_last_flight(mission, spawned, units):
     return errors + check_way_home(mission, "Kaizen Strip 1")
 
 
+def check_sky(mission, spawned, units):
+    """The carrier fires only at buildings that were revealed to its side, so those times decide how fast the depot can fall."""
+    build = load(MISSIONS / "sky-carrier" / "build.py")
+    depot, enemies = names_of(mission, "buildings", side="Boscali"), names_of(mission, "aircraft")
+    carrier = build.CARRIER[0][0]
+    errors = check_outcomes(mission, {
+        "you shoot everything down": (lambda name, age: name in enemies and age > 900, "Boscali"),
+        "you shoot them down at once": (lambda name, age: name in enemies, "Boscali"),
+        "you only shoot down the carrier": (lambda name, age: name == carrier and age > 2300, "Boscali"),
+        "the carrier lives": (lambda name, age: name in enemies - {carrier}, "Primeva"),
+        "seven buildings are lost": (lambda name, age: name in sorted(depot)[:7] and age > 600 or name == carrier and age > 1500,
+                                     "Boscali"),
+        "eight buildings are lost": (lambda name, age: name in sorted(depot)[:8] and age > 600 or name == carrier and age > 1500,
+                                     "Primeva"),
+        "nobody shoots anything": (nobody, "Primeva"),
+    }, 31)  # with everybody alive to the end, and without the drones
+    outcomes = {item["UniqueName"]: item for item in mission["outcomes"]}
+    shown = {name: item for item in mission["objectives"] for key in item["Outcomes"] for name in outcomes[key].get("UnitsToReveal", [])}
+    if set(shown) != depot or any(item["Faction"] != "Primeva" for item in shown.values()):
+        errors.append("every building must be revealed, by an objective of Primeva's")
+    last = max(item["seconds"] for item in shown.values())
+    early = sum(1 for item in shown.values() if item["seconds"] < last)
+    if early >= math.ceil(len(depot) * build.TOO_MANY):
+        errors.append("the depot could fall before the last group is revealed")
+    # It circles 9.8 km to starboard of where it starts.
+    _, _, (x, height, z), degrees, _ = build.CARRIER[0]
+    middle = (x + 9800 * math.cos(math.radians(degrees)), z - 9800 * math.sin(math.radians(degrees)))
+    home = next(item["Center"] for item in mission["airbases"] if item["UniqueName"] == "SE Airbase")
+    if math.dist(middle, (home["x"], home["z"])) - 9800 < 60000:
+        errors.append("the carrier's missiles would reach aircraft that take off from Ashwood")
+    if not 8000 < math.dist(middle, (build.DEPOT[0], build.DEPOT[2])) + 9800 < 80000 or height < 3000:
+        errors.append("the carrier must be high, and always within reach of the depot")
+    if units - spawned != {item["UniqueName"] for key in ("buildings", "vehicles") for item in mission[key]}:
+        errors.append("only the depot may be there from the start")
+    return errors
+
+
 def check_way_home(mission, base):
     """The game counts an aircraft that has landed as gone, so the way must be longer than the time they are at risk."""
     errors, limit = [], next(item["seconds"] for item in mission["objectives"] if item["UniqueName"] == "Home free")
@@ -787,7 +825,7 @@ CHECKS = {"test-range": check_range, "bomber-intercept": check_intercept, "iron-
           "counterweight": check_counterweight, "feldspar-holds": check_feldspar, "the-long-haul": check_haul,
           "head-start-1": check_smoke, "head-start-2": check_breakfast, "head-start-3": check_hold,
           "head-start-4": check_arrow,
-          "fjord-run": check_fjord, "landfall": check_landfall, "last-flight-out": check_last_flight}
+          "fjord-run": check_fjord, "landfall": check_landfall, "last-flight-out": check_last_flight, "sky-carrier": check_sky}
 
 
 def check_with_packs(script):

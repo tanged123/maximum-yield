@@ -120,6 +120,7 @@ VIEWS = {
                          "arrows": [(B, (-8, -28), (-19, -15), (-27, -6.5)), (B, (-31, -3), (-35, 3), (-37, 9)), (P, (-27, 5), (-26.8, -1))]},
     "Modpack Last Flight Out": {"at": (0, 6, 80), "arrows": [(B, (-36, 10.6), (-6, 10.6)), (P, (36, 13), (5, 11.5)), (P, (4, -14), (2, 7))]},
     "Modpack Low and Slow": {"at": (12, 0, 46), "surprises": ALL, "arrows": [(P, (13, -1), (8, 8)), (B, (8.5, 9), (12, -6))]},
+    "Modpack Sky Carrier": {"at": (34, -20, 110), "surprises": ("aircraft",), "arrows": [(B, (72, -28), (44, -28)), (P, (14, -27), (44, -29))]},
     "Modpack Sub Hunt": {"at": (60, -46, 86), "surprises": ALL, "search": (48, -44, 74, -68), "arrows": [(B, (47, -48), (71, -33))]},
     "Modpack Superweapon": {"at": (48, -6, 95), "surprises": ALL, "arrows": [(B, (69, 23), (56, -25)), (P, (30, -24), (50, -27))]},
     "Modpack The Long Haul": {"at": (41, -34, 96), "units": False, "targets": ["Pathara Airport"], "bases": [("Convoy", B, 26.8, -39.8)],

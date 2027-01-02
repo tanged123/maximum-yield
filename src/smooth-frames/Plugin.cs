@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.8")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.9")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -60,6 +60,9 @@ namespace SmoothFrames
             gameObject.AddComponent<PointerErrors>();
             gameObject.AddComponent<SoundWatch>();
             gameObject.AddComponent<SlowWatch>();
+            PictureTest.Wanted = Config.Bind("Measuring", "Picture Test", false,
+                "Once a mission, in the first pause in which the graphics card is slow, leave out one part of the picture after the other and write to the log what each costs. The picture flickers for about ten seconds.");
+            gameObject.AddComponent<PictureTest>();
             if (Config.Bind("Loading", "Compile Mods Early", true,
                     "Prepare the mods' code in the main menu and on loading screens, instead of when the first plane of a type launches, which stops the game for a moment.").Value)
                 gameObject.AddComponent<EarlyCompile>();

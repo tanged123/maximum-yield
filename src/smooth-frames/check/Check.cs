@@ -78,6 +78,21 @@ namespace SmoothFrames
             Expect(Play(20, 3) == 1 && Play(8, 1) == 1 && Play(20, 9, true) == 1, "flying on gets lines again, and so does the next pause");
         }
 
+        private static void Picture()
+        {
+            var cost = new PictureCost();
+            cost.Whole(18);
+            cost.Without("ground", 11);
+            cost.Without("clouds", 17.9);
+            cost.Without("shadows", 15);
+            cost.Whole(19);
+            Expect(cost.Line() == "Picture test: the graphics card takes 18.5 ms a frame (18.0 to 19.0). Without one part it saves, in ms: ground 7.5, shadows 3.5, clouds 0.6. 0 more parts save under 0.3 each.",
+                "the picture test compares with the whole picture before and after: " + cost.Line());
+            cost.Without("sea", 19.1);
+            cost.Whole(19);
+            Expect(cost.Line().EndsWith("clouds 0.6. 1 more parts save under 0.3 each."), "a part that saves nothing is only counted: " + cost.Line());
+        }
+
         private static void Expect(bool right, string what)
         {
             Console.WriteLine((right ? "OK    " : "WRONG ") + what);
@@ -121,6 +136,7 @@ namespace SmoothFrames
         private static int Main()
         {
             SlowStretches();
+            Picture();
             MethodInfo[] methods = new[] { "Outer", "Inner", "Returns", "Throws", "Catches", "Many", "Small" }.Select(n => AccessTools.Method(typeof(Work), n)).ToArray();
             Meter.Begin(methods.Length);
             var harmony = new Harmony("check");

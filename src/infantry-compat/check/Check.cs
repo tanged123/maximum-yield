@@ -110,6 +110,7 @@ internal static class Check
             var unit = Blank<VehicleDefinition>();
             unit.jsonKey = key;
             unit.width = 4.2f;
+            unit.height = 1.82f;
             unit.manpower = 8;
             book.vehicles.Add(unit);
         }
@@ -118,8 +119,8 @@ internal static class Check
         Expect(shown.Length == 9 && shown.Any(unit => unit.jsonKey == "MBT1"), "eight kinds and the game's own vehicles are on offer",
             shown.Select(unit => unit.jsonKey));
         VehicleDefinition squad = shown.First(unit => unit.jsonKey == "LEO_INF_STANDARD_SQUAD");
-        Expect(squad.width < 2f && Math.Abs(squad.length - 3.6f) < 0.01f && shown.First(unit => unit.jsonKey == "MBT1").width > 4f,
-            "a squad packs small, a tank doesn't");
+        Expect(squad.width < 1.9f && squad.length < 2.8f && squad.height < 1.7f && shown.First(unit => unit.jsonKey == "MBT1").width > 4f,
+            "a squad fits half of the Ibis's bay and the Bustard's, a tank doesn't pack");
 
         Expect(book.vehicles.Any(unit => unit.jsonKey == (string)AccessTools.Field(own.GetType("InfantryCompat.TroopLoad"), "SquadKey").GetRawConstantValue()
             && unit.IsAllowed(false)), "the squad that gets out of the game's own load is on offer");

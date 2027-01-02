@@ -20,7 +20,7 @@ namespace InfantryCompat;
 /// this one runs right after NO Infantry and before the mods that <see cref="NearMisses"/> is about, whose GUIDs start with
 /// "local.". A GUID like those of our other plugins would run too late.
 /// </remarks>
-[BepInPlugin("compat.infantry", "Infantry Compat", "0.3.3")]
+[BepInPlugin("compat.infantry", "Infantry Compat", "0.3.4")]
 [BepInDependency(InfantryGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

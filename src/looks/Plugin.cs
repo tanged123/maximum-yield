@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -25,7 +26,7 @@ using MaximumYield.Shared;
 namespace Looks;
 
 /// <summary>New shapes and paint for the pack's modded aircraft, weapons and vehicles. The mods' own files are not touched.</summary>
-[BepInPlugin(Guid, "Looks", "1.5.10")]
+[BepInPlugin(Guid, "Looks", "1.5.11")]
 [BepInDependency("com.nikkorap.blueprinter")]
 // Looks load after the mods they change, and after the earlier plugins that they replace, to notice them.
 [BepInDependency(StratofortressLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
@@ -86,12 +87,31 @@ public sealed class Plugin : BaseUnityPlugin
     {
         Log = Logger;
         Look[] all = All();
+        FreeViewedLiveries();
         Switch.Read(Config, all.SelectMany(look => look.Switches));
         string data = Path.Combine(Path.GetDirectoryName(Info.Location), "data");
         Look[] started = all.Where(look => Starter.Begin(look, data, CodeOf)).ToArray();
         Logger.LogInfo($"New looks for: {string.Join(", ", started.Select(look => look.Name))}");
         Starter.Follow(started, () => MissionLoading.Prepare(Shared, Starter.Steps(started), line => Logger.LogInfo("Looks " + line),
             problem => Logger.LogWarning($"The first aircraft take longer: {problem}")));
+    }
+
+    private static void FreeViewedLiveries()
+    {
+        void Stay(Exception problem) => Log.LogWarning($"The liveries seen in the encyclopedia stay in memory: {problem}");
+        try
+        {
+            EncyclopediaVisit.Install(Shared, Pictures.Remember, () =>
+            {
+                LiveryPaint.LetGo();
+                int gone = Pictures.LetGo();
+                Log.LogInfo($"Left the encyclopedia: let go of {gone} pictures, {Pictures.Count} stay");
+            }, Stay);
+        }
+        catch (Exception problem)
+        {
+            Stay(problem);
+        }
     }
 
     internal static Assembly CodeOf(string plugin) =>

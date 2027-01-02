@@ -124,6 +124,8 @@ internal sealed class JetLook : Look
         // Without its own pictures the mod falls back to the first livery's material, which must keep the first livery.
         if (skin == null || index < 0 || index >= liveries.Length || !skin.name.StartsWith(liveries[index].material, StringComparison.Ordinal)) return;
         string colour = At(liveries[index].picture), relief = At(Relief), gloss = At(Gloss);
+        // The first livery stays with the mod for good. The others are mixed again when they are missing.
+        if (index > 0 && liveries[index].picture != liveries[0].picture) Pictures.AreLiveries(new[] { colour });
         Pictures.Want(skin, new[] { new Pictures.Source(colour, linear: false), new Pictures.Source(relief, linear: true), new Pictures.Source(gloss, linear: true) }, () =>
         {
             if (skin == null) return;

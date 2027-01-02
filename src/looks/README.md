@@ -48,6 +48,9 @@ Every look is a class that derives from `Look` and says what it needs and what i
 (`../shared/PackedPicture.cs`). The mod's picture shows until then. Whoever wants pictures names itself, and only its last wish counts: an aircraft that
 changes its livery twice doesn't end up in the first one.
 
+**After the encyclopedia.** A player who pages through it sees dozens of liveries, 22 MB each. When they leave, `Pictures.LetGo` forgets those that only
+it has shown, and `LiveryPaint.LetGo` gives the mods' assets their own picture back. The game then frees them by itself. What missions have shown stays.
+
 **Memory.** The game never gives back what its runtime once needed for ordinary arrays. So unpacked files are kept outside of that (`../shared/NativeBytes.cs`), and
 the pictures in them are handed to the graphics card without another copy. Models, weapons and the KR-44 used to hold 400 MB of arrays from the start until their
 mods were loaded.

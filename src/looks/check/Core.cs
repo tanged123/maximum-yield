@@ -310,6 +310,21 @@ internal static class Core
         Looks.Pictures.Want(third, new[] { a }, () => { throw new InvalidOperationException("x"); }, e => did.Add("told " + e.Message));
         That(did.Last() == "told x", "whoever fails with its pictures is told");
         That(Engine.Get<bool>(Looks.Pictures.Get(b.Path), "linear") && !Engine.Get<bool>(Looks.Pictures.Get(a.Path), "linear"), "colours as colours, relief as numbers");
+
+        Looks.Pictures.Remember();
+        Looks.Pictures.Source seen = new Looks.Pictures.Source(Picture("seen.bin", 4), false), kept = new Looks.Pictures.Source(Picture("kept.bin", 5), false), coming = new Looks.Pictures.Source(Picture("coming.bin", 6), false);
+        Looks.Pictures.AreLiveries(new[] { a.Path, seen.Path, coming.Path, bad.Path });
+        Looks.Pictures.Want(first, new[] { seen, kept }, () => { }, e => did.Add("no seen"));
+        Stage.Wait();
+        did.Clear();
+        Looks.Pictures.Want(second, new[] { coming }, () => did.Add("coming"), e => did.Add("no coming"));
+        That(Looks.Pictures.LetGo() == 1 && Looks.Pictures.Get(seen.Path) == null, "a livery that came in with the encyclopedia is let go of");
+        That(Looks.Pictures.Get(a.Path) != null && Looks.Pictures.Get(kept.Path) != null, "one from before stays, and so does what isn't a livery");
+        Stage.Wait();
+        That(did.Single() == "coming" && Looks.Pictures.Get(coming.Path) != null, "and one that is on its way still arrives");
+        Looks.Pictures.Want(first, new[] { seen }, () => did.Add("again"), e => did.Add("not again"));
+        Stage.Wait();
+        That(did.Last() == "again" && Looks.Pictures.Get(seen.Path) != null, "one that was let go of comes back when it is wanted");
     }
 
     private static void List()

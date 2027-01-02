@@ -10,7 +10,8 @@ namespace Looks;
 
 /// <summary>
 /// The big pictures. Each is unpacked in the background when something first wants it (<see cref="PackedPicture"/>), handed to the
-/// graphics card in a frame of its own, and then kept for as long as the game runs. Until then the mod's own picture shows.
+/// graphics card in a frame of its own, and then kept. Until then the mod's own picture shows. Only liveries that came in while the
+/// player paged through the encyclopedia are let go of again, when they leave it.
 /// </summary>
 internal static class Pictures
 {
@@ -43,6 +44,7 @@ internal static class Pictures
     private static readonly Dictionary<string, Exception> broken = new Dictionary<string, Exception>();
     private static readonly List<Wish> wishes = new List<Wish>();
     private static readonly Stopwatch clock = new Stopwatch();
+    private static readonly HashSet<string> liveries = new HashSet<string>(), known = new HashSet<string>();
     private static Loader loader;
     private static double longest;
 
@@ -70,6 +72,29 @@ internal static class Pictures
     }
 
     internal static void Forget(object owner) => wishes.RemoveAll(wish => ReferenceEquals(wish.Owner, owner));
+
+    /// <summary>These pictures are wanted anew for every aircraft that wears them, so they needn't stay.</summary>
+    internal static void AreLiveries(IEnumerable<string> paths) => liveries.UnionWith(paths);
+
+    /// <summary>The player opens the encyclopedia. What is there already stays afterwards.</summary>
+    internal static void Remember()
+    {
+        known.Clear();
+        known.UnionWith(pictures.Keys);
+    }
+
+    /// <summary>
+    /// Forgets the liveries that came in since, except those still on their way to someone. The game frees them if nothing wears them.
+    /// Returns how many that were.
+    /// </summary>
+    internal static int LetGo()
+    {
+        string[] leaving = liveries.Where(path => !known.Contains(path) && Get(path) != null && !wishes.Any(wish => wish.Paths.Contains(path))).ToArray();
+        foreach (string path in leaving) pictures.Remove(path);
+        return leaving.Length;
+    }
+
+    internal static int Count => pictures.Count - broken.Count;
 
     private static bool Settled(Wish wish) => wish.Paths.Any(broken.ContainsKey) || wish.Paths.All(path => pictures[path].Texture != null);
 
@@ -115,7 +140,7 @@ internal static class Pictures
         }
         if (coming.Length == 0 && longest > 0)
         {
-            Plugin.Log.LogInfo($"Pictures: {pictures.Count - broken.Count} on the graphics card, the new ones held up a frame for at most {longest:F1} ms");
+            Plugin.Log.LogInfo($"Pictures: {Count} on the graphics card, the new ones held up a frame for at most {longest:F1} ms");
             longest = 0;
         }
         // Whoever gets a wish granted may have another one.

@@ -41,7 +41,7 @@ good = [
     { line = "Varun paint: on \\d+ surfaces", after = "AI livery: \\w+ HF-30", since = "1.5.8" },
     { line = "Su-25 breakup: \\d+ pieces", after = "AI livery: \\w+ Su-25" },
 ]
-bad = ["F-4E hot air (keeps|waves stopped)", "B-52J weapons are not turned", "J-36 isn't installed", "FQ-20AN isn't installed", "Su-25 breakup: nothing changed"]
+bad = ["liveries seen in the encyclopedia stay in memory", "F-4E hot air (keeps|waves stopped)", "B-52J weapons are not turned", "J-36 isn't installed", "FQ-20AN isn't installed", "Su-25 breakup: nothing changed"]
 
 [[plugin]]
 name = "J-36 Looks"
@@ -256,6 +256,7 @@ bad = ["still worked out the game's way", "keeps the game's own sums", "Undertow
 [[plugin]]
 name = "Lean Memory"
 good = [{ line = "\\d+ large pictures kept compressed" }]
+bad = ["liveries seen in the encyclopedia stay in memory", "keeps its paint in another way than expected", "FS-20 cleans its paint in its own way"]
 
 [[plugin]]
 name = "Fast Start"

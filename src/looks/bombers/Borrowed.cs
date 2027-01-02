@@ -41,6 +41,9 @@ internal sealed class Borrowed : LiveryPaint
         return entry;
     }
 
+    /// <summary>The lists of aircraft that are still there keep their entries.</summary>
+    internal static void LetGoOfPairs() => added.Clear();
+
     private static void Fill(Material entry, Texture praetor, Texture centurion)
     {
         entry.SetTexture("_Basecolor", praetor);

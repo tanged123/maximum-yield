@@ -49,6 +49,40 @@ internal static class Acts
         Aircraft two = make();
         Stage.Put(Stage.Wearer(two), Stage.Livery(names[0]));
         Stage.Tree(title + " again " + names[0], Engine.Of(two));
+        Visit(make, names);
+    }
+
+    /// <summary>
+    /// The player looks at every livery in the encyclopedia and leaves. Afterwards nothing may hold on to our pictures, neither the mods'
+    /// assets nor we, and the next aircraft must get them again.
+    /// </summary>
+    private static void Visit(Func<Aircraft> make, string[] names)
+    {
+        if (Looks.Plugin.Log == null) return; // these looks aren't started in this scene
+        EncyclopediaVisit.Arrived(true);
+        // So that the pictures count as new, although the scene has shown them before.
+        ((HashSet<string>)AccessTools.Field(typeof(Looks.Pictures), "known").GetValue(null)).Clear();
+        int before = Looks.Pictures.Count, changed = 0;
+        var seen = new List<KeyValuePair<LiveryData, Texture2D>>();
+        LiveryBehaviour wearer = Stage.Wearer(make());
+        foreach (string name in names)
+        {
+            LiveryData livery = Stage.Livery(name);
+            seen.Add(new KeyValuePair<LiveryData, Texture2D>(livery, livery.Texture));
+            Stage.Put(wearer, livery);
+            Stage.Wait();
+            if (livery.Texture != seen.Last().Value) changed++;
+        }
+        EncyclopediaVisit.Arrived(false);
+        if (seen.Any(one => one.Key.Texture != one.Value)) throw new InvalidOperationException("an asset still has our picture after the encyclopedia");
+        if (changed > 0 && Looks.Pictures.Count > before - changed) throw new InvalidOperationException("only " + (before - Looks.Pictures.Count) + " pictures of " + changed + " liveries let go of");
+        foreach (KeyValuePair<LiveryData, Texture2D> one in seen)
+        {
+            Stage.Put(wearer, one.Key);
+            Stage.Wait();
+            if (one.Key.Texture != one.Value) changed--;
+        }
+        if (changed != 0) throw new InvalidOperationException("another number of liveries is ours after the encyclopedia");
     }
 
     private static void b52()

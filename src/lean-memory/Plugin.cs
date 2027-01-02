@@ -11,7 +11,7 @@ using UnityEngine.Rendering;
 namespace LeanMemory
 {
     /// <summary>Makes a large mod list take less memory without removing anything from it.</summary>
-    [BepInPlugin("tanged123.leanmemory", "Lean Memory", "1.14.1")]
+    [BepInPlugin("tanged123.leanmemory", "Lean Memory", "1.14.2")]
     [BepInDependency("ddsd.leviathan", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.user.f4phantom", BepInDependency.DependencyFlags.SoftDependency)]
@@ -21,6 +21,7 @@ namespace LeanMemory
     [BepInDependency("local.nuclearoption.chicanehd", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("local.nuclearoption.brawlerhd", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("local.nuclearoption.vagranthd", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("fs20vortexfamily", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("dev.baanish.industries", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed partial class Plugin : BaseUnityPlugin
     {
@@ -38,6 +39,7 @@ namespace LeanMemory
             bool relief = Setting("Smaller HD Relief Maps", "Load the relief maps of the four HD aircraft at 4096 x 4096 instead of 8192 x 8192. Their paint keeps its size.");
             bool ships = Setting("Smaller Ship Relief", "Load the relief and gloss of Baanish Industries' two ships at half their size. Their paint keeps its size.");
             bool stream = Setting("Stream Pack Textures", "Load the textures of Blueprinter packs only as sharp as the cameras can show them. New packs are included by themselves. Their songs stay compressed in memory.");
+            bool viewed = Setting("Free Viewed Liveries", "When you leave the encyclopedia, free the paint schemes that were only loaded there.");
             int room = Config.Bind("Lean Memory", "Streaming Room MB", 2048, "The most memory that streamed textures may fill. Less is used when what is in view needs less.").Value;
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return; // a server has no pictures
 
@@ -58,6 +60,9 @@ namespace LeanMemory
             if (finished) Try("the Su-34", () => FinishedPictures.Install(harmony, cache));
             if (relief) Try("the HD relief maps", () => ReliefMaps.Install(harmony));
             if (ships) Try("the Baanish ships", () => ShipPaint.Install(harmony));
+
+            Try("the FS-20's paint", () => VortexPaint.Install(harmony));
+            if (viewed) Try("liveries seen in the encyclopedia", () => ViewedLiveries.Install(harmony));
 
             releaseCopies = compress && canCompress;
             InstallMore(harmony);

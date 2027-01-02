@@ -13,6 +13,7 @@ without removing anything. Each part has a switch in `BepInEx/config/tanged123.l
 | Keep Su-34 Pictures | The Su-34 unpacks and compresses its paint on every start, and each further paint scheme in flight. See below. | none; it saves time |
 | Smaller HD Relief Maps | The four HD aircraft of Cosmetic Enhancement load a relief map of 8192 x 8192 each. This loads them at half that width and height. See below. | 0.25 GB, calculated, mostly graphics memory |
 | Smaller Ship Relief | The arsenal ship and the missile boat of Baanish Industries carry relief maps of up to 8192 x 6144. This loads their relief and gloss at half that width and height. See below. | 80 MB, calculated, mostly graphics memory |
+| Free Viewed Liveries | The Macmillan jets keep every paint scheme they have ever shown. When the player leaves the encyclopedia, the ones that only it has shown are freed. See below. | about 0.6 GB after looking through them all, estimated from a log |
 
 The first start compresses the pictures and keeps them in `BepInEx/cache/LeanMemory`, so it takes longer. Later
 starts read those files. The folder can be deleted at any time; a changed picture gets a new file by itself.
@@ -104,3 +105,18 @@ The arsenal ship and the missile boat carry finished DXT pictures with all their
 their relief and gloss at the second level, and leaves the paint as it is: 72 MB instead of 152. It also reads all of them in
 small pieces, where the mod unpacks each into one array of up to 64 MB; the runtime keeps the space of such arrays until the game
 closes. If a file ever looks different, the log says so and the mod loads it its own way.
+
+## Liveries seen in the encyclopedia
+
+Paging through the encyclopedia for 13 minutes added 3 GB that never came back. `ViewedLiveries.cs` notes which paint schemes eleven
+Macmillan jets hold when the encyclopedia opens, and takes the newer ones out of the mods' lists when the player leaves it. It destroys nothing
+itself: the game frees what nothing refers to any more as the last step of loading a scene, so paint that something still wears stays.
+Within the encyclopedia nothing is freed, so paging back stays as quick as before. Schemes that missions have shown stay too. One that was
+freed loads again as on its first view. The MiG-31B, Su-33 and Adler shrink unused schemes themselves, and the Nosferatu and the Strike Wyvern
+keep more copies than this could follow, so those five are left alone.
+
+The FS-20 Vortex Family paints over three small spots of every livery, and copied the whole picture into three arrays for it: 805 MB for the one
+of 8192 x 8192, which the runtime keeps until the game closes. `VortexPaint.cs` does the same sums on the picture itself. The result is the
+same byte for byte. It has no switch; if the mod changes, the log says so and the mod does it its own way.
+
+`check/liveries.sh` tries both on the mods' real code outside the game. `src/looks` does the same with its own pictures.

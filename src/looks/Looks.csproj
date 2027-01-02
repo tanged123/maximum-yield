@@ -4,7 +4,7 @@
     <AssemblyName>Looks</AssemblyName>
     <RootNamespace>Looks</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.5.10</Version>
+    <Version>1.5.11</Version>
     <DebugType>none</DebugType>
     <!-- For reading files that are outside the runtime's own memory (core/Files.cs). -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -18,6 +18,7 @@
   <ItemGroup>
     <!-- check/ holds separate console programs that run this plugin outside the game. -->
     <Compile Remove="check/**" />
+    <Compile Include="$(Shared)EncyclopediaVisit.cs" />
     <Compile Include="$(Shared)MissionLoading.cs" />
     <Compile Include="$(Shared)NativeBytes.cs" />
     <Compile Include="$(Shared)PackedPicture.cs" />

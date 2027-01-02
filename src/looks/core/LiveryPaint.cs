@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using MaximumYield.Shared;
 using UnityEngine;
 
 namespace Looks;
@@ -14,6 +15,9 @@ internal class LiveryPaint
 {
     /// <summary>By the name of the livery's asset.</summary>
     private static readonly Dictionary<string, LiveryPaint> all = new Dictionary<string, LiveryPaint>();
+
+    /// <summary>The mods' own pictures in the assets that were changed since the encyclopedia was opened.</summary>
+    private static readonly Dictionary<LiveryData, Texture2D> originals = new Dictionary<LiveryData, Texture2D>();
 
     private readonly Look look;
     private readonly Part part;
@@ -70,6 +74,7 @@ internal class LiveryPaint
         string file = PictureOf(name);
         var needed = new List<Pictures.Source> { new Pictures.Source(file, linear: false), new Pictures.Source(relief, linear: true), new Pictures.Source(gloss, linear: true) };
         needed.AddRange(AlsoNeeded(name).Select(path => new Pictures.Source(path, linear: false)));
+        Pictures.AreLiveries(needed.Select(picture => picture.Path));
         bool now = true;
         Pictures.Want(wearer, needed.ToArray(), () =>
         {
@@ -79,10 +84,24 @@ internal class LiveryPaint
                 if (wearer != null && livery != null) SetLivery(wearer, livery);
                 return;
             }
-            livery.Texture = Pictures.Get(file);
+            Texture2D ours = Pictures.Get(file);
+            if (EncyclopediaVisit.Inside && livery.Texture != ours) originals[livery] = livery.Texture;
+            livery.Texture = ours;
             Wearing(aircraft, name, livery.Texture);
         }, part.Stop);
         now = false;
+    }
+
+    /// <summary>
+    /// The player has left the encyclopedia, and its aircraft are gone. An asset that is still loaded gets the mod's picture back, or it
+    /// would keep ours. The next aircraft to wear it goes through <see cref="Before"/> again.
+    /// </summary>
+    internal static void LetGo()
+    {
+        foreach (KeyValuePair<LiveryData, Texture2D> changed in originals)
+            if (changed.Key != null) changed.Key.Texture = changed.Value;
+        originals.Clear();
+        Bombers.Borrowed.LetGoOfPairs();
     }
 
     private static void After(Aircraft ___aircraft, LiveryData livery)
@@ -92,7 +111,7 @@ internal class LiveryPaint
         if (all.TryGetValue(name, out LiveryPaint paint)) paint.part.Do(() =>
         {
             Texture2D ours = Pictures.Get(paint.PictureOf(name));
-            if (ours != null && livery.Texture == ours) paint.Dress(___aircraft);
+            if (ours != null && livery.Texture == ours && Pictures.Get(paint.relief) != null && Pictures.Get(paint.gloss) != null) paint.Dress(___aircraft);
         });
     }
 

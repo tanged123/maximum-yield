@@ -11,11 +11,13 @@ namespace Chaff
         {
             ["A10E_Thunderbolt"] = 120,
             ["Su25_Frogfoot"] = 90,
+            ["KY_A-6"] = 60,
             ["MiG21K"] = 60,
             ["F4E_Phantom"] = 60,
             ["Mirage4000"] = 90,
             ["Su33_FlankerD"] = 90,
             ["B52J"] = 180,
+            ["KY_EA-6B"] = 60,
         };
     }
 }

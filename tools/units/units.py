@@ -17,7 +17,7 @@ GUIDE = ROOT / "tools" / "pack-guide"
 SYMBOLS = set((ROOT / "src" / "vanilla-markers" / "symbols" / "symbols.txt").read_text(encoding="utf-8").split())
 HANGARS = ("Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium")
 
-NATIONS = {"US", "Europe", "Russia", "China", "Japan",  # real ones
+NATIONS = {"US", "Europe", "Russia", "China", "Japan", "South Korea",  # real ones
            "Boscali", "Primeva",  # the game's
            "Belka", "Osea", "Erusea", "Estovakia", "Leasath", "Usea",  # Ace Combat's
            "Pacific Federation",  # Project Wingman's
@@ -41,7 +41,7 @@ ARSENALS = SIDES | {"both"}
 BIG_SPAN = 35  # metres, from here on a plane pours out angel flares
 
 # Whose arsenal an aircraft is in when a mission's "Faction arsenals" switch is on, unless its record says otherwise.
-ARSENAL_OF = {"Boscali": "Boscali", "US": "Boscali", "Europe": "Boscali", "Japan": "Boscali", "Osea": "Boscali", "Usea": "Boscali",
+ARSENAL_OF = {"Boscali": "Boscali", "US": "Boscali", "Europe": "Boscali", "Japan": "Boscali", "South Korea": "Boscali", "Osea": "Boscali", "Usea": "Boscali",
               "Primeva": "Primeva", "Russia": "Primeva", "China": "Primeva", "Belka": "Primeva", "Erusea": "Primeva", "Estovakia": "Primeva",
               "Leasath": "Primeva", "Pacific Federation": "both", "none": "both"}
 
@@ -139,6 +139,11 @@ def plane_armour(value):
     return None if isinstance(value, str) and re.fullmatch(r"\d+/\d+", value) else 'must be "pierce/blast", two whole numbers'
 
 
+def radar_range(value):
+    """In km. The pack's own radar planes see about 150."""
+    return None if isinstance(value, (int, float)) and not isinstance(value, bool) and 10 <= value <= 200 else "must be a number of km from 10 to 200"
+
+
 def changed(value):
     """A number we changed: ours, the author's and, if a published version had another one, that."""
     if not isinstance(value, dict) or not {"ours", "author"} <= set(value) <= {"ours", "author", "earlier"}:
@@ -172,6 +177,7 @@ AIRCRAFT = {
     "tier": one_of(TIERS), "weapons_of": some_of(WEAPON_NATIONS), "rule_earlier": rule_earlier,
     "loadouts": jobs, "heavy": flag, "prefers_real_weapons": flag, "own_weapons": table_of(text),
     "price": changed, "rank": rank, "radar_size": changed, "top_speed": speed, "engine_limit": engine_limit, "armour": plane_armour,
+    "radar_range": radar_range,
     "carries": weapons, "carries_added": weapons, "never_carries": texts, "gear": texts, "not_on_station": table_of(texts),
     "no_nuclear": flag, "ignore_author_loadouts": flag, "own_racks": text,
     "borrowed_skins": flag, "skin_names": texts, "fastest": speed,

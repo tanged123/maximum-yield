@@ -147,6 +147,9 @@ def modpack_balance(records):
         dictionary("The average armour of an aircraft's parts against piercing and blast hits, where its mod gave it far more. "
                    "See <see cref=\"global::ModpackBalance.PlaneArmour\"/>.", "PlaneArmour", "UnityEngine.Vector2",
                    [(key, "new UnityEngine.Vector2({}, {})".format(*value.split("/"))) for key, value in having("armour")]),
+        dictionary("How far an aircraft's radar sees, in metres, where its mod let it see further than its neighbours. "
+                   "See <see cref=\"global::ModpackBalance.RadarRange\"/>.", "RadarRange", "float",
+                   [(key, number(value * 1000)) for key, value in having("radar_range")]),
         keys("Aircraft that still carry the Workshop tag of the aircraft they were made from, so that its skins are offered on them too. "
              "Their tag becomes their name.", "BorrowedTags", flagged("borrowed_skins")),
         dictionary("Further names that player-made skins for an aircraft go by.", "SkinNames", "string[]",

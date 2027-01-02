@@ -338,8 +338,12 @@ static class Check
         OpalaMissileChecks();
         Type flares = Loaded("J16_Compat035", "Patches");
         if (flares != null) Same("J-16 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(flares, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
+        Type boramae = Loaded("KF21_Compat035", "Patches"), setup = Loaded("KF21_Compat035", "KF21Compat035Plugin");
+        if (boramae != null) Same("KF-21 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(boramae, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
+        if (setup != null) Same("KF-21 signature patched", Harmony.GetPatchInfo(AccessTools.Method(setup, "EnsurePatched"))?.Postfixes.Count, 1);
         PylonChecks();
         Console.WriteLine(flares != null ? "J-16 mod: checked" : "J-16 mod: not found, skipped");
+        Console.WriteLine(boramae != null ? "KF-21 mod: checked" : "KF-21 mod: not found, skipped");
 
         Type driver = Loaded("F35A.Vector", "Driver");
         if (driver != null) Same("F-35A code patched", Harmony.GetPatchInfo(AccessTools.Method(driver, "Signature"))?.Transpilers.Count, 1);
@@ -1790,7 +1794,8 @@ static class Check
         {
             ("Su47_Berkut", 346900f, 217400f, 0.61f), ("JAS39E_Gripen", 120500f, 36100f, 0.285f), ("Mirage4000", 191500f, 60500f, 0.73f),
             ("J16_StrikeFlanker", 369800f, 235300f, 2.37f), ("solar_su30", 249800f, 109400f, 1.75f),
-            ("baanish_varun", 150100f, 87400f, 1.22f), ("JP_FS42", 360000f, 128000f, 1.8f)
+            ("baanish_varun", 150100f, 87400f, 1.22f), ("JP_FS42", 360000f, 128000f, 1.8f),
+            ("KR41A_Koshchei", 160000f, 55600f, 1.15f)
         };
         Same("Jets with an engine limit", string.Join(" ", UnitTables.EngineLimit.Keys.OrderBy(key => key)), string.Join(" ", jets.Select(jet => jet.Item1).OrderBy(key => key)));
         foreach (var jet in jets)
@@ -1919,9 +1924,9 @@ static class Check
 
         Func<string, string> carriers = missile => string.Join(" ", WeaponGaps.Stores.Where(store => store.Donor == "JP_FS42_BAY_" + missile).SelectMany(store => store.Aircraft).Distinct().OrderBy(key => key, StringComparer.Ordinal));
         Same("Who gets the AAM-42", carriers("AAM-42"), "AC7_YF23_BlackWidowII ASFX_ShindenII Aryx_F22E_StrikeRaptor Aryx_Interceptor1 BS_Nightjar Eroge_J36_Yulong F35A_Vector2080 F35C_LightningII "
-            + "J20_NativeMinimum JP_EF20_G JP_FS20_CTOL JP_FS20_E JP_KR67_B JP_KR67_X2 MY_FR88_Peregrine Multirole1 NukeOps_Huntsmen PALA_KR44_Revenant P_Trisurface1 SmallFighter1 Su57_Felon XFA33B_Fenrir");
+            + "J20_NativeMinimum JP_EF20_G JP_FS20_CTOL JP_FS20_E JP_KR67_B JP_KR67_X2 KR41A_Koshchei MY_FR88_Peregrine Multirole1 NukeOps_Huntsmen PALA_KR44_Revenant P_Trisurface1 SmallFighter1 Su57_Felon XFA33B_Fenrir");
         Same("Who gets the AAM-62", carriers("AAM-62"), "AC7_YF23_BlackWidowII ASFX_ShindenII Aryx_F22E_StrikeRaptor Aryx_Interceptor1 BS_Nightjar Eroge_J36_Yulong F35A_Vector2080 "
-            + "J20_NativeMinimum JP_EF20_G JP_FS20_CTOL JP_FS20_E JP_KR67_B JP_KR67_X2 MY_FR88_Peregrine Multirole1 NukeOps_Huntsmen PALA_KR44_Revenant P_Trisurface1 SmallFighter1 Su57_Felon");
+            + "J20_NativeMinimum JP_EF20_G JP_FS20_CTOL JP_FS20_E JP_KR67_B JP_KR67_X2 KR41A_Koshchei MY_FR88_Peregrine Multirole1 NukeOps_Huntsmen PALA_KR44_Revenant P_Trisurface1 SmallFighter1 Su57_Felon");
 
         WeaponGaps.Store heavy = WeaponGaps.Stores.First(store => store.Key == "mpb_kr67x2_bay_aam62");
         Same("AAM-62 goes where the jet has three AAM-36", string.Join(" ", heavy.With) + " " + heavy.Seat, "AAM4_triple_internal AAM4_double_internal_compact");
@@ -1987,16 +1992,23 @@ static class Check
         var old = book;
         book = New<Encyclopedia>();
         book.aircraft = new List<AircraftDefinition>();
-        AircraftDefinition j16 = Aircraft(Flankers.J16, 114f, 3), su30 = Aircraft(Flankers.Su30, 172f, 5), other = Aircraft("Su35S", 100f, 4);
+        AircraftDefinition j16 = Aircraft("J16_StrikeFlanker", 114f, 3), su30 = Aircraft(Flankers.Su30, 172f, 5), other = Aircraft("Su35S", 100f, 4);
         var radar = New<Radar>();
         radar.RadarParameters = new RadarParams(120000f, 1f, 0.5f, 0.2f, 0.3f);
         j16.unitPrefab = New<GameObject>();
         parts[j16.unitPrefab] = new object[] { radar };
         su30.aircraftParameters.aircraftGLimit = other.aircraftParameters.aircraftGLimit = 12f;
-        Same("Flankers' numbers set", Flankers.Apply(book), 2);
+        Same("Flankers' numbers set", Flankers.Apply(book) + "/" + RadarRange.Apply(book), "1/1");
         Same("J-16 radar", radar.RadarParameters.maxRange + "/" + radar.RadarParameters.clutterFactor, "50000/0.2");
         Same("G limits", su30.aircraftParameters.aircraftGLimit + "/" + other.aircraftParameters.aircraftGLimit, "10.5/12");
-        Same("Flankers' numbers are set once", Flankers.Apply(book), 0);
+        Same("Flankers' numbers are set once", Flankers.Apply(book) + "/" + RadarRange.Apply(book), "0/0");
+        radar.RadarParameters = new RadarParams(40000f, 1f, 0.5f, 0.2f, 0.3f);
+        Same("A shorter radar stays", RadarRange.Apply(book) + "/" + radar.RadarParameters.maxRange, "0/40000");
+
+        AircraftDefinition kf21 = Aircraft(Boramae.Key, 88f, 3);
+        kf21.radarSize = 0.1f;
+        Boramae.KeepSignature(book);
+        Same("KF-21 signature after its mod wrote its own", kf21.radarSize, 0.06f);
         book = old;
     }
 

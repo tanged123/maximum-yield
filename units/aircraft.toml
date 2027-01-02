@@ -656,6 +656,32 @@ takeoff = 1200
 hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
 
 
+[KY_A-6]
+name = "A-6 Intruder"
+group = "Attack and trainers"
+mod = "ky-a6"
+ai = "common"
+ai_jobs = ["attack"]
+callsign = "Fiddler"  # the other two-seat carrier bomber's, because that name is recorded
+nation = "US"
+tier = "Workhorse"
+weapons_of = ["US", "NATO"]
+loadouts = ["Bombing", "Strike: GBU-12 Paveway II | GBU-54B LJDAM", "Anti-ship", "SEAD: AGM-88G AARGM-ER", "Close support"]
+price = { ours = 40, author = 36 }
+carries = ["AIM-9M", "AIM-9X", "GBU-12 Paveway II", "GBU-54B LJDAM", "AGM-84H SLAM-ER", "AGM-88G AARGM-ER"]
+# It may carry the small nuclear bomb, as the real one did. The strong one and the Genie are for bombers and interceptors.
+never_carries = ["AIR-2 Genie", "GPO-N (250kt)"]
+why = "It lifts about a quarter more bombs than the A-10E on full tanks and is faster, but it has no gun and shows up well on radar. So it costs the same."
+from_ships = true
+tail_hook = true
+map_from_model = true
+span = 16.15
+length = 16.69
+takeoff = 900
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+chaff = 60
+in_missions = false  # until it has been flown
+
 [SuperBuccaneerS1A_Local]
 name = "SB-3 Super Buccaneer"
 group = "Attack and trainers"
@@ -1602,6 +1628,7 @@ weapons_of = ["China"]
 loadouts = ["Multirole: PL-15E | KD-88", "Air to air: PL-15E", "Long range: PL-16E | PL-15E", "Strike", "SEAD: YJ-91 | LD-10 | CM-102"]
 price = { ours = 115, author = 114 }
 rank = { ours = 4, author = 3 }
+radar_range = 50
 top_speed = 2300
 engine_limit = { sea = 1540, high = 2500 }
 carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "LS-6 250", "LS-6 500", "GB500", "KD-88", "YJ-91", "LD-10", "CM-102"]
@@ -1625,6 +1652,39 @@ takeoff = 620
 hangars = ["Revetment", "Medium"]
 takeoff_music = "KR-67 Ifrit"  # instead of a track of its own that nobody names
 drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+
+[KF21_Boramae]
+name = "KF-21 Boramae"
+group = "Fighters"
+mod = "kf21"
+ai = "common"
+ai_jobs = ["fighter", "attack"]
+callsign = "Gallant"
+nation = "South Korea"
+tier = "Workhorse"
+weapons_of = ["Europe", "NATO", "US"]
+loadouts = ["Air to air: MBDA METEOR | IRIS-T", "Strike: GBU-54B LJDAM | GBU-12 Paveway II", "Cruise missiles: Taurus KEPD-350K-2", "Anti-ship", "SEAD"]
+price = { ours = 80, author = 88 }
+radar_size = { ours = 0.06, author = 0.1 }  # its plugin writes its own back each time one appears; Modpack Balance's Boramae.cs undoes that
+radar_range = 50  # km. Its author gave it 90
+top_speed = 2200
+# What the real one carries, and the American weapons of the same kind that South Korea flies.
+carries = ["IRIS-T", "MBDA METEOR", "AIM-9X", "AIM-120C-5", "AIM-120D", "GBU-12 Paveway II", "GBU-39 SDB", "GBU-54B LJDAM", "Taurus KEPD-350K-2"]
+never_carries = ["AIR-2 Genie"]
+why = "Newer and harder to see than the Rafale M and the F-16XL, but without the weapon bays of a stealth fighter, so it has their rank, costs a little more and has the smallest radar signature of them. Its radar reaches 50 km, like the F-15EX's. Its author gave it 90 km and more signature than the FS-12."
+note = "A South Korean fighter with stealthy lines, flown with two engines and one seat. Four missiles lie half sunk in its belly and barely slow it down. Everything else hangs in the open on its wings."
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+ace_tier = 1
+in_guide = false  # nobody has said who made it and on what terms
+in_missions = false  # until a player has flown it
+from_ships = false  # its mod gives it a tail hook and the KR-67's ships, but the real one only flies from land
+hook_misleads = true
+tail_hook = true
+span = 11.2
+length = 16.9
+takeoff = 750
+hangars = ["Revetment", "Shelter", "Medium"]
+takeoff_music = "KR-67 Ifrit"  # instead of a track of its own that nobody names
 
 [J20_NativeMinimum]
 name = "J-20A Weilong"
@@ -1885,6 +1945,35 @@ borrowed_skins = true  # it carried the AB-4's Workshop tag
 why = "Its mod asked 900M for it and made it nearly invisible to radar. It carries as much as the B-1B but is slower and shows up from far away."
 chaff = 180
 
+[KR41A_Koshchei]
+name = "KR-41A Koshchei II"
+rename = true  # "Koshchei-II". The MiG-21K is the first Koshchei
+group = "Fighters"
+mod = "kr41"
+ai = "common"
+ai_jobs = ["fighter"]
+callsign = "Needle"  # Koshchei's life hides in one
+nation = "Primeva"  # "Kramenka's medium-weight stealth fighter, flown by PALA"
+tier = "Advanced"
+weapons_of = ["Russia"]
+loadouts = ["Stealth: AAM-36 Scimitar", "Air to air: AAM-36 Scimitar", "SEAD", "Strike"]
+radar_range = 50
+top_speed = 1920
+engine_limit = { sea = 1560, high = 2400 }
+why = "Its radar sees 50 km, like the FS-20 Vortex's and KR-67 Ifrit's. Its author's 85 km was more than any fighter of its price has. Its engine also fades out near 1430 km/h low down; before, it would have flown about 1730 just above the sea."
+note = "A light stealth fighter with one engine, Primeva's answer to the FS-20 Vortex. Four long-range and four short-range missiles fit inside. An open bay or a pylon under the wings shows on radar."
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+in_missions = false  # until a player has flown it
+ace_tier = 2
+takeoff_music = "KR-67 Ifrit"
+no_own_music = true
+from_ships = false
+tail_hook = false
+span = 11.84
+length = 15.17
+takeoff = 500
+hangars = ["Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+
 [JP_FS42]
 name = "FS-42 Opala"
 group = "Fighters"
@@ -2059,6 +2148,35 @@ span = 18.1
 length = 19.2
 takeoff = 150
 hangars = ["Medium", "Large", "BunkerMedium"]
+
+[KY_EA-6B]
+name = "EA-6B Prowler"
+group = "Support"
+mod = "ky-ea6b"
+ai = "rare"
+ai_jobs = ["support"]
+callsign = "Mage"  # the Medusa's, because that name is recorded
+nation = "US"
+tier = "Workhorse"
+weapons_of = ["US", "NATO"]
+loadouts = ["Jamming", "SEAD: AGM-88G AARGM-ER", "Anti-ship"]
+price = { ours = 65, author = 35 }
+rank = { ours = 3, author = 2 }
+carries = ["AIM-9M", "AIM-9X", "AGM-88G AARGM-ER"]
+never_carries = ["AIR-2 Genie"]
+# The strength of jamming pods adds up. Four, as on the Medusa, which costs more than twice as much. Its mod allows seven.
+not_on_station."Belly Pylon" = ["Radar Jamming Pod"]
+not_on_station."Outer Pylons" = ["Radar Jamming Pod"]
+why = "It carries as many jamming pods as the Medusa, which costs 145M at rank 4, but it is old, slow and easy to see on radar. Its mod asked no more than for a plain attack jet."
+from_ships = true
+tail_hook = true
+map_from_model = true
+span = 16.15
+length = 18.03
+takeoff = 900
+hangars = ["Revetment", "Shelter", "Medium", "Large", "BunkerSmall", "BunkerMedium"]
+chaff = 60
+in_missions = false  # until it has been flown
 
 [EA36_AC8]
 name = "EA-36"

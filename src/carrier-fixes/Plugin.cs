@@ -8,7 +8,7 @@ using HarmonyLib;
 namespace CarrierFixes;
 
 /// <summary>Carrier handling fixes for modded ships and jets that leave their authors' files untouched.</summary>
-[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.12.5")]
+[BepInPlugin("tanged123.carrierfixes", "Carrier Fixes", "1.12.6")]
 [BepInDependency("Aryx_NavalInterceptor1", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("vector2080.fs12", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("reasonix.j20.single-dll", BepInDependency.DependencyFlags.SoftDependency)]
@@ -42,7 +42,7 @@ public sealed class Plugin : BaseUnityPlugin
         SturdyGear = Config.Bind("MiG-29 and A-10E", "Stronger landing gear", true,
             "Makes the landing gear of the MiG-29, MiG-29SMT and A-10E stiffer and lets it compress further before it breaks, so a rough take-off or landing no longer snaps it off. Applies to aircraft that spawn after the change.");
         LiftPartsInPlace = Config.Bind("MiG-29", "Lift where the wings are", true,
-            "Stops AI-flown MiG-29s, Su-34s and F-4Es far from the camera flipping onto their backs just after take-off, and keeps the Su-35S, F-22E, KRB-67A, F-16XL, ADFX-02 and J-16 as steady there as they are nearby. Applies to aircraft that spawn after the change.");
+            "Stops AI-flown MiG-29s, Su-34s and F-4Es far from the camera flipping onto their backs just after take-off, and keeps the Su-35S, F-22E, KRB-67A, F-16XL, ADFX-02, J-16 and KF-21 as steady there as they are nearby. Applies to aircraft that spawn after the change.");
         HoldJointsWhenFar = Config.Bind("Cutscenes", "Keep aircraft whole while the camera is far away", true,
             "Stops undamaged parts breaking off aircraft more than 22 km from the camera, such as yours during the Aces High intro and the aces just after it. Hits still break parts.");
         RestStowedHook = Config.Bind("Tail hook", "Stop raised hooks sparking", true,

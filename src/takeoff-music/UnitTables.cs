@@ -16,6 +16,7 @@ namespace TakeoffMusic
             ["RafaleM_AC8"] = "FS-12 Revoker",
             ["solar_su30"] = "KR-67 Ifrit",
             ["J16_StrikeFlanker"] = "KR-67 Ifrit",
+            ["KF21_Boramae"] = "KR-67 Ifrit",
             ["B1B_Lancer"] = "Alkyon AB-4",
         };
 
@@ -26,6 +27,7 @@ namespace TakeoffMusic
             ["ms17poacher"] = "Q-4D Hammerhead",
             ["ka50_blackshark"] = "SAH-46 Chicane",
             ["kestrel"] = "FS-20 Vortex",
+            ["KR41A_Koshchei"] = "KR-67 Ifrit",
             ["JP_FS42"] = "KR-67 Ifrit",
             ["baanish_centurion"] = "SFB-81 Darkreach",
             ["baanish_praetor"] = "Alkyon AB-4",

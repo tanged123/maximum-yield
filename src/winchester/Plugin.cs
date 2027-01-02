@@ -7,7 +7,7 @@ using HarmonyLib;
 namespace Winchester;
 
 /// <summary>Sends the computer's jets home when they have fired all their missiles, instead of fighting on with the gun until they're shot down.</summary>
-[BepInPlugin("tanged123.winchester", "Winchester", "1.0.0")]
+[BepInPlugin("tanged123.winchester", "Winchester", "1.0.1")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static ConfigEntry<bool> enabledSetting;

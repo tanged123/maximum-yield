@@ -87,6 +87,11 @@ class Records(unittest.TestCase):
         for wrong in ("20", "20/60/1/1", 20):
             self.assertIn("pierce/blast", units.plane_armour(wrong))
 
+    def test_a_radar_range_is_in_kilometres(self):
+        self.assertIsNone(units.radar_range(50))
+        for wrong in (50000, "50", True):
+            self.assertIn("10 to 200", units.radar_range(wrong))
+
     def test_a_vehicle_goes_to_the_side_that_has_what_it_stands_in_for(self):
         game = {"A": {"arsenal": "Boscali"}, "B": {"arsenal": "Primeva"}, "C": {}}
         self.assertEqual(units.arsenal({"stands_in_for": ["A"]}, game), "Boscali")

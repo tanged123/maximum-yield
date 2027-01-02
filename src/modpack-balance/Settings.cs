@@ -65,8 +65,10 @@ namespace ModpackBalance
         internal readonly bool F35KeepInside;
         internal readonly bool Phantom;
         internal readonly bool Flankers;
+        internal readonly bool Boramae;
         internal readonly bool PlaneArmour;
         internal readonly bool EngineLimits;
+        internal readonly bool RadarRange;
         internal readonly bool FullMissileWarning;
         internal readonly bool FairSeekers;
         internal readonly bool FewerShipHypersonics;
@@ -162,11 +164,15 @@ namespace ModpackBalance
             Phantom = enabled & config.Bind("F-4E", "Keep To Its Own Aircraft", true,
                 "The F-4E's mod turns the game's 20 mm gun into a tail hook and makes other aircraft's bomb racks cost millions. On: those stay as they were, the F-4E's radar reaches 40 km instead of 135, and AI pilots fly our loadouts.").Value;
             Flankers = enabled & config.Bind("J-16 and Su-30", "In Line With Other Flankers", true,
-                "The J-16's radar reaches 50 km instead of 120, like the F-15EX's and Su-35S's, and its mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G that it really pulls, not 12.").Value;
+                "The J-16's mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G that it really pulls, not 12.").Value;
+            Boramae = enabled & config.Bind("KF-21", "Undo Side Effects", true,
+                "The KF-21's mod no longer relights the burnt-out flares of every aircraft, and its radar signature stays at the number under Radar Cross Section.").Value;
             PlaneArmour = enabled & config.Bind("Aircraft Armour", "In Line With Neighbours", true,
                 "The Mirage 4000 had the armour of an attack aircraft, more than any other fighter. On: about that of the FS-20. Off: the author's.").Value;
             EngineLimits = enabled & config.Bind("Top Speed", "Engines Fade Out", true,
-                "The Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN and Varun flew 1650 to 2900 km/h just above the sea. On: their engines fade out near 1450 km/h there and 1800 to 2300 km/h high up. Off: the authors' engines.").Value;
+                "The Su-47, JAS 39E, Mirage 4000, J-16, Su-30VXN, Varun, Opala and Koshchei II flew 1650 to 2900 km/h just above the sea. On: their engines fade out near 1450 km/h there and 1800 to 2300 km/h high up. Off: the authors' engines.").Value;
+            RadarRange = enabled & config.Bind("Radar Range", "In Line With Neighbours", true,
+                "The J-16's radar reached 120 km and the Koshchei II's 85. On: 50 km, like the FS-20's, KR-67's and Su-35S's. Off: the authors' ranges.").Value;
             FullMissileWarning = enabled & config.Bind("PL Missiles", "Warn At Any Distance", false,
                 "PL-15E, PL-16E and PL-17E hide their radar warning until they are 8 to 10 km away. On: they warn like the game's own missiles.").Value;
             FairSeekers = enabled & config.Bind("PL Missiles", "Ordinary Radar Seekers", true,

@@ -72,6 +72,8 @@ internal static class Check
         harmony.Patch(AccessTools.Method(typeof(AIPilotCombatModes), "LeaveState"), Ours(nameof(Skip)));
         Mantis.OtherMods.Find();
         Mantis.Loiter.Install(harmony);
+        Mantis.Plugin.WatchList(harmony);
+        That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes))?.Postfixes.Count == 1, "the plugin hears when the game's list is filled");
 
         That(Stays(new Case()), "a drone without a target stays up near an objective");
         That(!Stays(new Case { Key = "CAS1" }), "other aircraft go home after 15 seconds, as in the game");

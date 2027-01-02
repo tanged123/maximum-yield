@@ -7,6 +7,7 @@ cp "$game"/BepInEx/core/*.dll "$game"/BepInEx/plugins/com.nikkorap.blueprinter/*
 cp "$here/../../"*.cs "$here/../../"*.csproj "$work"
 dotnet build "$work/Mantis.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"
 cp "$work/out/Mantis.dll" "$work"
+cp "$work"/Blueprinter_*.dll "$work/com.nikkorap.blueprinter.dll" # looked up by its own name, which its file does not have
 cd "$work"
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../../startup-check/Stub.cs" -out:stub.exe
 mono stub.exe "$game/NuclearOption_Data/Managed" lib

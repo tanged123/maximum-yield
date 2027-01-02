@@ -28,13 +28,15 @@ public sealed class Plugin : BaseUnityPlugin
         bool circles = Config.Bind("General", "Circle Without A Target", true,
             "Computer-flown Mantis drones stay over the battle at medium height until they are out of weapons or low on fuel. Off: they fly low and go home "
             + "after 15 seconds without a target, like the game's other aircraft. Takes effect after a restart.").Value;
-        var harmony = new Harmony(Guid);
-        // Before Modpack Balance, which is last in line here and reads what this writes.
-        harmony.Patch(Methods.Of(typeof(Encyclopedia), "AfterLoad"), postfix: new HarmonyMethod(typeof(Plugin), nameof(ListLoaded)) { priority = Priority.First });
+        WatchList(new Harmony(Guid));
         Api.StateChanged += PacksChanged;
         PacksChanged(Api.CurrentState);
         if (circles) Circle(new Harmony(Guid + ".loiter"));
     }
+
+    /// <summary>Called before Modpack Balance, which is last in line here and reads what this writes.</summary>
+    internal static void WatchList(Harmony harmony) =>
+        harmony.Patch(Methods.Of(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), postfix: new HarmonyMethod(typeof(Plugin), nameof(ListLoaded)) { priority = Priority.First });
 
     // Not in Awake: the RTS mode may load after this plugin.
     private void Start()

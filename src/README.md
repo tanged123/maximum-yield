@@ -41,6 +41,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `canopy-water` | Draws the water on canopies and aircraft with Better Weather while Dawn Visual Pack makes all other weather, and wets runways and roads ([details](canopy-water/README.md)) |
 | `mission-weather` | Keeps the weather and time of day that the mission or the Customize Mission page sets ([details](mission-weather/README.md)) |
 | `mission-wingmen` | Keeps the wingmen of the modpack's missions with the player, instead of flying home after the first fight ([details](mission-wingmen/README.md)) |
+| `winchester` | Sends computer-flown jets home when their missiles are gone, instead of fighting on with the gun ([details](winchester/README.md)) |
 | `mission-pictures` | Shows a briefing map for every mission in the mission lists, and keeps the missions of single mods off them ([details](mission-pictures/README.md)) |
 | `eroge-compat` | Makes the Eroge J-36 and Type 004 carrier, made for 0.34, run on 0.35 ([details](eroge-compat/README.md)) |
 | `fast-start` | Makes the game start faster and logs where the time and memory go ([details](fast-start/README.md)) |

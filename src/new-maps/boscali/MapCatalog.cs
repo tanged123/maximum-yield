@@ -123,7 +123,11 @@ internal static class MapCatalog
             {
                 CloseOthers(entry);
                 var clock = System.Diagnostics.Stopwatch.StartNew();
-                if (Load(entry)) entry.Template = await BuildWithDonor(entry, progress);
+                if (Load(entry))
+                {
+                    entry.Template = await BuildWithDonor(entry, progress);
+                    await FreeBorrowed();
+                }
                 Log?.LogInfo(entry.Manifest.displayName + " opened and built in " + clock.Elapsed.TotalSeconds.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) +
                     " s; working set " + WorkingSetMiB() + " MiB.");
                 if (entry.Template == null)
@@ -192,6 +196,19 @@ internal static class MapCatalog
                 UnitRegistry.Clear();
             }
         }
+    }
+
+    /// <summary>Unloading a scene leaves its ground, models and pictures in memory until somebody asks for what nobody uses to be freed. The game
+    /// asks before it loads a map, which is too early for the maps we borrow from: they stayed for the whole mission, about 1.1 GB on Kaizen.
+    /// Only once the template stands: building looks up some of the game's materials by name among all that is in memory. What the template took
+    /// is in use and stays.</summary>
+    private static async UniTask FreeBorrowed()
+    {
+        await UniTask.NextFrame();   // what was destroyed in this frame counts as used until its end
+        long before = ProcessMemoryMiB().commit;
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        await Resources.UnloadUnusedAssets().ToUniTask();
+        Log?.LogInfo("Borrowed maps freed: memory held " + before + " -> " + ProcessMemoryMiB().commit + " MiB, " + clock.ElapsedMilliseconds + " ms.");
     }
 
     private static async UniTask<MapSettings> BuildBesideDonor(MapEntry entry, string donorPath, IProgress<float> progress, System.Diagnostics.Stopwatch clock)

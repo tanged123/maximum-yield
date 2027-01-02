@@ -19,6 +19,7 @@ pilots taxi and take off apply on these three maps only. The map files are the a
 
 - **Starting the game:** only the maps' descriptions and small pictures are read, under 1 MB. The large files are opened when a map is.
 - **Opening a map:** the first time, some buildings are copied from the game's own maps, which are loaded for that. Kaizen needs three of them.
+  They are freed again before the mission starts; the log's "Borrowed maps freed" says how much that was.
 - **Disk:** 332 MB.
 
 ## Build and check

@@ -87,8 +87,8 @@ part now keeps the old body until the frame ends and then gets a new one (`PartB
 
 **Slow stretches.** When ten seconds of a mission take more than 16 ms a frame, the log says what the time went into: the
 simulation, the drawing thread, the graphics card or waiting for it, with the number of triangles, units and, on New Maps' maps, pieces of ground. A
-slow stretch that lasts gets a line every 30 seconds, and the first quick one after it gets one to compare with. This is always
-on: it reads the clock four times a frame and six of Unity's own counters (`SlowWatch.cs`, `SlowSpell.cs`).
+slow stretch that lasts gets a line every 30 seconds, and the first quick one after it gets one to compare with. A pause gets
+one line only. This is always on: it reads the clock a few times a frame and six of Unity's own counters (`SlowWatch.cs`, `SlowSpell.cs`).
 
 **Lost sound.** When the sound can't be mixed in time, it crackles or stutters. The log now says when that happened, how
 much was lost and the frame rate at that time (`SoundWatch.cs`). A standstill of a tenth of a second or more is written at

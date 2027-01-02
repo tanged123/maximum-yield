@@ -12,7 +12,7 @@ namespace SmoothFrames
 {
     /// <summary>
     /// Says in the log what slow stretches of a mission spent their time on: the simulation, drawing or the graphics card.
-    /// It reads the clock four times a frame and a few of Unity's own counters, so unlike <see cref="FrameCost"/> it is always on.
+    /// It reads the clock a few times a frame and a few of Unity's own counters, so unlike <see cref="FrameCost"/> it is always on.
     /// </summary>
     [DefaultExecutionOrder(-31999)]
     internal sealed class SlowWatch : MonoBehaviour
@@ -27,12 +27,12 @@ namespace SmoothFrames
             ("Triangles Count", "million triangles", 1e6),
             ("Draw Calls Count", "draw calls", 1),
             ("Shadow Casters Count", "shadow casters", 1),
-            ("Video Memory Bytes", "GB graphics memory", 1 << 30),
+            ("Used Textures Bytes", "GB textures", 1 << 30),
         };
 
         private readonly SlowSpell spell = new SlowSpell();
         private readonly List<(ProfilerRecorder Counter, string Shown, double Unit)> counters = new List<(ProfilerRecorder, string, double)>();
-        private static long began, simulation, waiting;
+        private static long began, simulation, waiting, drawing;
         private static int steps;
         private long lastFrame;
 
@@ -52,7 +52,7 @@ namespace SmoothFrames
             foreach ((ProfilerRecorder counter, _, _) in counters) counter.Dispose();
         }
 
-        /// <summary>Puts a clock before and after each round of FixedUpdate, and around the wait for the last picture.</summary>
+        /// <summary>Puts a clock before and after each round of FixedUpdate, around the wait for the last picture and around drawing this one.</summary>
         private static void PutClocks()
         {
             PlayerLoopSystem loop = PlayerLoop.GetCurrentPlayerLoop();
@@ -68,6 +68,8 @@ namespace SmoothFrames
                     });
                 int wait = Array.FindIndex(phase.subSystemList, step => step.type?.Name == "WaitForLastPresentationAndUpdateTime");
                 if (wait >= 0) phase.subSystemList = Around(phase.subSystemList, wait, wait, () => waiting += Stopwatch.GetTimestamp() - began);
+                int draw = Array.FindIndex(phase.subSystemList, step => step.type?.Name == "FinishFrameRendering");
+                if (draw >= 0) phase.subSystemList = Around(phase.subSystemList, draw, draw, () => drawing += Stopwatch.GetTimestamp() - began);
             }
             PlayerLoop.SetPlayerLoop(loop);
         }
@@ -84,11 +86,11 @@ namespace SmoothFrames
         private void Update()
         {
             long now = Stopwatch.GetTimestamp();
-            double ms = Meter.Ms(now - lastFrame), simulated = Meter.Ms(simulation), waited = Meter.Ms(waiting);
+            double ms = Meter.Ms(now - lastFrame), simulated = Meter.Ms(simulation), waited = Meter.Ms(waiting), drawn = Meter.Ms(drawing);
             bool first = lastFrame == 0;
             int stepped = steps;
             lastFrame = now;
-            simulation = waiting = 0;
+            simulation = waiting = drawing = 0;
             steps = 0;
             bool playing = (GameManager.gameState == GameState.SinglePlayer || GameManager.gameState == GameState.Multiplayer) && UnitRegistry.allUnits.Count > 0;
             if (first || !playing || !Application.isFocused || LoadingSound.Quiet || ms > 5000)
@@ -97,7 +99,8 @@ namespace SmoothFrames
                 return;
             }
             foreach ((ProfilerRecorder counter, string shown, double unit) in counters) spell.Count(shown, counter.LastValue / unit);
-            if (!spell.Frame(ms, simulated, stepped, waited)) return;
+            spell.Count("drawing on the main thread ms", drawn);
+            if (!spell.Frame(ms, simulated, stepped, waited, Time.timeScale == 0)) return;
             Plugin.Log.LogInfo(spell.Line($"{UnitRegistry.allUnits.Count} units{(Time.timeScale == 0 ? ", paused" : "")}{Ground()}"));
             spell.Clear();
             lastFrame = 0; // the time that took is not the game's

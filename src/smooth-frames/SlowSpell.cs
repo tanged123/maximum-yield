@@ -17,11 +17,13 @@ namespace SmoothFrames
         private readonly SortedDictionary<string, double> sums = new SortedDictionary<string, double>();
         private double total, longest, simulation, waiting;
         private int frames, steps, skip, lines;
-        private bool wasSlow;
+        private bool wasSlow, saidPaused;
 
         /// <summary>Counts a frame. Returns true when it ends a stretch that deserves a line: then read <see cref="Line"/> and call <see cref="Clear"/>.</summary>
-        public bool Frame(double ms, double simulationMs, int physicsSteps, double waitingMs)
+        /// <remarks>A pause gets one line while it is slow: the picture stands still, so the next lines would say the same.</remarks>
+        public bool Frame(double ms, double simulationMs, int physicsSteps, double waitingMs, bool paused = false)
         {
+            if (!paused) saidPaused = false;
             frames++;
             total += ms;
             if (ms > longest) longest = ms;
@@ -30,6 +32,11 @@ namespace SmoothFrames
             waiting += waitingMs;
             if (total < Length * 1000) return false;
             bool slow = total / frames > Slow, report = slow ? skip == 0 : wasSlow;
+            if (slow && paused)
+            {
+                if (saidPaused) report = false;
+                else saidPaused = report;
+            }
             skip = !slow ? 0 : skip == 0 ? Skipped : skip - 1;
             wasSlow = slow;
             if (report && lines < MostLines)

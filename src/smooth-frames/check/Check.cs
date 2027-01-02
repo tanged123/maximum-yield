@@ -55,13 +55,13 @@ namespace SmoothFrames
         {
             var spell = new SlowSpell();
             string line = null;
-            int Play(double ms, int stretches)
+            int Play(double ms, int stretches, bool paused = false)
             {
                 int lines = 0;
                 for (int i = 0; i < stretches * SlowSpell.Length * 1000 / ms; i++)
                 {
                     spell.Count("graphics card ms", ms / 2);
-                    if (!spell.Frame(ms, 4, 2, 1)) continue;
+                    if (!spell.Frame(ms, 4, 2, 1, paused)) continue;
                     lines++;
                     line = spell.Line("7 units");
                     spell.Clear();
@@ -74,6 +74,8 @@ namespace SmoothFrames
             Expect(Play(20, 3) == 1, "a slow stretch that lasts gets a line every 30 seconds");
             Expect(Play(8, 1) == 1 && line.StartsWith("Quick again: 8.0 ms"), "the first quick stretch after it gets one too: " + line);
             Expect(Play(8, 2) == 0 && Play(20, 1) == 1, "then nothing until the next slow one, which gets its line at once");
+            Expect(Play(8, 1) == 1 && Play(20, 30, true) == 1, "a slow pause of five minutes gets one line");
+            Expect(Play(20, 3) == 1 && Play(8, 1) == 1 && Play(20, 9, true) == 1, "flying on gets lines again, and so does the next pause");
         }
 
         private static void Expect(bool right, string what)

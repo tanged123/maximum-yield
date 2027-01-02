@@ -27,6 +27,34 @@ namespace SmoothFrames
 
         internal const BindingFlags Own = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
 
+        /// <summary>
+        /// The game's own work that hides behind one Unity message: what the slow timers call, and the steps of the flight,
+        /// ground and detection jobs.
+        /// </summary>
+        private static readonly (string Type, string[] Methods)[] Inside =
+        {
+            ("GroundVehicle", new[] { "CheckObstacles" }),
+            ("Turret", new[] { "DatalinkTargetSearch", "FireSupportTargetSearch" }),
+            ("FireControl", new[] { "HQTargetAssessment", "DistributeTurretTargets" }),
+            ("Unit", new[] { "UpdateGridNow" }),
+            ("Pilot", new[] { "SlowCheck_10s", "SlowCheck_5s", "SlowCheck_2s", "SlowCheck_1s" }),
+            ("CombatAI", new[] { "ChooseHQTarget" }),
+            ("ShipAI", new[] { "UpdateUnitGroupState", "ShipAI_DelayedUpdate" }),
+            ("FactionHQ", new[] { "TryGetNearestGroundEnemy", "GetTargetsWithinRange", "GetTargetsWithinCone", "DeployUnits" }),
+            ("Airbase", new[] { "ControlAircraft" }),
+            ("DamageParticles", new[] { "SlowUpdate" }),
+            ("JetNozzle", new[] { "SlowUpdate" }),
+            ("Downwash", new[] { "CheckSurface" }),
+            ("TargetDetector", new[] { "VisualCheck" }),
+            ("Radar", new[] { "RadarCheck" }),
+            ("NuclearOption.Jobs.JobManager", new[] { "ScheduleJobs", "PilotAeroInputs", "FinishJobs" }),
+            ("NuclearOption.Jobs.AeroJobSettings", new[] { "SetArgs_Update", "FinishJob" }),
+            ("NuclearOption.Jobs.ControlJobSettings", new[] { "Schedule", "FinishJob" }),
+            ("NuclearOption.Jobs.GroundVehicleJobSettings", new[] { "Schedule_1", "Schedule_2", "FinishJob" }),
+            ("NuclearOption.Jobs.WaterJobsSettings", new[] { "Schedule_1", "Schedule_2", "FinishJob" }),
+            ("NuclearOption.Jobs.DetectorManager", new[] { "Schedule", "FinishJob" }),
+        };
+
         private static readonly HashSet<string> Messages = new HashSet<string>
         {
             "Update", "LateUpdate", "FixedUpdate", "OnGUI", "OnPreCull", "OnPreRender", "OnPostRender", "OnRenderObject",
@@ -46,6 +74,9 @@ namespace SmoothFrames
                     foreach (MethodInfo method in MethodsOf(type, mod.Value != Game)) Add(method, null);
 
             foreach (MethodBase method in Others) Add(method, null);
+            foreach ((string type, string[] names) in Inside)
+                foreach (string name in names)
+                    foreach (MethodInfo method in typeof(Unit).Assembly.GetType(type)?.GetMethods(Own).Where(m => m.Name == name) ?? Enumerable.Empty<MethodInfo>()) Add(method, null);
             foreach (MethodBase patched in Harmony.GetAllPatchedMethods().ToList())
             {
                 HarmonyLib.Patches patches = Harmony.GetPatchInfo(patched);

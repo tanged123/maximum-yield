@@ -42,10 +42,12 @@ Makes Blueprinter mods built for Nuclear Option 0.34 work on 0.35. The authors' 
 9. `CanopyGlass` makes fogged canopies see-through again from the pilot's seat, in aircraft of every mod. It
    also takes the dark disc out of cockpits whose glass was drawn twice.
 10. `MetalSkin` makes modded aircraft look and sound like metal when hit, and lets four of them be damaged by scraping.
-11. `WingVapour` makes the vapour over the JF-17's wings one soft cloud. Its mod (0.35 Compat 1.21.6) draws two domed sheets above each wing,
-   which look like stacked plates from the side. They are no longer drawn, and `WingCloud` fills the same space with about 70 faint puffs over
-   each wing. Strength, fading and lost wings still come from the mod, so the cloud builds from about 3 g and is full at 7. At night it is
-   dim. The thin streaks from the wing roots and the wingtip trails stay the mod's. The log says `The JF-17's wing vapour is one soft cloud`.
+11. `WingVapour` and `DragonVapour` make the vapour over the wings of the JF-17 (0.35 Compat 1.21.6) and the J-20A (0.1.3) show speed: thin
+   streaks that hug the wing, rush backwards and vanish within about a tenth of a second (`VapourStreaks`). The JF-17's mod draws two domed
+   sheets above each wing, which look like stacked plates from the side. They are no longer drawn, and `WingCloud` fills the same space. The
+   J-20A's mod fills it with round puffs that hardly move, and its particles are only reshaped. How strong the vapour is stays up to each mod
+   (G load or angle of attack, speed, damage). The JF-17's is dim at night, the J-20A's takes the scene's light. The JF-17's root streaks and all wingtip trails
+   stay the mods'. The log says `The JF-17's wing vapour streams backwards` and `The J-20A's wing vapour streams backwards`.
 
 ## What other mods still ask for
 

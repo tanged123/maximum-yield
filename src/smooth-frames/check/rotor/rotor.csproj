@@ -6,5 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../RotorMath.cs" />
+    <Compile Include="../../ConeTest.cs" />
+    <Compile Include="../../ForceSum.cs" />
   </ItemGroup>
 </Project>

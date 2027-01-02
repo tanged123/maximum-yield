@@ -30,7 +30,7 @@ internal static class Check
     private static int Main()
     {
         // Near the origin, and as far from it as a battle gets, where the game's own positions are coarse.
-        bool right = Compare(300, 0.002) & Compare(5000, 0.01) & Compare(50000, 0.01);
+        bool right = Cones.Compare() & Sums.Compare() & Compare(300, 0.002) & Compare(5000, 0.01) & Compare(50000, 0.01);
         Time();
         Console.WriteLine(right ? "OK" : "WRONG");
         return right ? 0 : 1;

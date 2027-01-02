@@ -24,7 +24,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `drone-orders` | Fits the drones of C-75 Mothership into the pack: a free key for the orders, a short list, fewer messages ([details](drone-orders/README.md)) |
 | `ship-damage` | Makes the Eroge ships take about as many hits as other ships of their class, burn where they are hit and lose their guns ([details](ship-damage/README.md)) |
 | `submarine-fixes` | Teaches submarine crews and the aircraft and ships that hunt them, and gives a mission's submarines a crew ([details](submarine-fixes/README.md)) |
-| `far-horizon` | Draws forests three times as far, draws the sea on to the horizon so that no straight edge shows from high up, softens contrails, and makes nights glow less and hide less ([details](far-horizon/README.md)) |
+| `far-horizon` | Draws forests three times as far, draws the sea on to the horizon so that no straight edge shows from high up, softens contrails, makes nights glow less and hide less, and puts lightning inside the clouds ([details](far-horizon/README.md)) |
 | `new-maps` | Adds three maps from Boscali Summer: Marisol Islands, Hvitsund and Kaizen ([details](new-maps/README.md)) |
 | `tsunami` | A cheap tsunami after a nuclear blast at sea: one drawn wave and a moving damage front ([details](tsunami/README.md)) |
 | `infantry-compat` | Not in the pack: makes NO Infantry start beside the other mods, for a trial ([details](infantry-compat/README.md)) |
@@ -42,6 +42,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `canopy-water` | Draws the water on canopies and aircraft with Better Weather while Dawn Visual Pack makes all other weather, and wets runways and roads ([details](canopy-water/README.md)) |
 | `mission-weather` | Keeps the weather and time of day that the mission or the Customize Mission page sets ([details](mission-weather/README.md)) |
 | `mission-wingmen` | Keeps the wingmen of the modpack's missions with the player, instead of flying home after the first fight ([details](mission-wingmen/README.md)) |
+| `winchester` | Sends computer-flown jets home when their missiles are gone, instead of fighting on with the gun ([details](winchester/README.md)) |
 | `mission-pictures` | Shows a briefing map for every mission in the mission lists, and keeps the missions of single mods off them ([details](mission-pictures/README.md)) |
 | `eroge-compat` | Makes the Eroge J-36 and Type 004 carrier, made for 0.34, run on 0.35 ([details](eroge-compat/README.md)) |
 | `fast-start` | Makes the game start faster and logs where the time and memory go ([details](fast-start/README.md)) |

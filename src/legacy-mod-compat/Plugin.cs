@@ -22,16 +22,18 @@ namespace LegacyModCompat
     /// <see cref="OrlanHull"/> keeps the Cold War Naval Pack's ships on the game's hull.
     /// <see cref="CanopyGlass"/> clears canopies that 0.35 shows fogged from the pilot's seat, in aircraft of any mod.
     /// <see cref="MetalSkin"/> makes modded aircraft look and sound like metal when hit.
-    /// <see cref="WingVapour"/> makes the JF-17's wing vapour in hard turns one cloud instead of two sheets.
+    /// <see cref="WingVapour"/> makes the JF-17's wing vapour in hard turns fast streaks instead of two sheets,
+    /// and <see cref="DragonVapour"/> does the same for the J-20A's round puffs.
     /// Repairs only touch fields that are still empty, and joints 0.35 reads differently, so an official 0.35 release of a
     /// mod is left alone.
     /// </summary>
-    [BepInPlugin(Guid, "Legacy Mod Compat", "1.7.0")]
+    [BepInPlugin(Guid, "Legacy Mod Compat", "1.7.1")]
     [BepInDependency("com.nikkorap.blueprinter")]
     // Only for the order: these have to be there already when this one looks for them.
     [BepInDependency(CanopyGlass.Before, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(OrlanHull.Pack, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(WingVapour.Thunder, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(DragonVapour.Dragon, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "tanged123.legacymodcompat";
@@ -113,6 +115,15 @@ namespace LegacyModCompat
             catch (Exception ex)
             {
                 Log.LogError($"The JF-17's wing vapour stays in two layers: {ex}");
+            }
+
+            try
+            {
+                DragonVapour.Install(new Harmony(Guid));
+            }
+            catch (Exception ex)
+            {
+                Log.LogError($"The J-20A's wing vapour stays as its mod makes it: {ex}");
             }
 
             Api.StateChanged += OnBlueprinterState;

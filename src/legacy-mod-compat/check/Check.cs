@@ -36,7 +36,7 @@ internal static class Check
         return failures == 0 ? 0 : 1;
     }
 
-    /// <summary>The JF-17's vapour: the hook on the real mod, and where the puffs go. How they look only shows in the game.</summary>
+    /// <summary>The JF-17's and the J-20A's vapour: the hooks on the real mods, and where the streaks go. How they look only shows in the game.</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void WingVapour()
     {
@@ -53,22 +53,43 @@ internal static class Check
         for (int i = 0; i < 2000; i++)
         {
             float side = i % 2 == 0 ? 1f : -1f;
-            WingCloud.Start puff = WingCloud.Next(side, i % 3 / 2f, () => (float)random.NextDouble(), out _);
-            Vector3 end = puff.Place + puff.Speed * puff.Life;
+            WingCloud.Start streak = WingCloud.Next(side, i % 3 / 2f, () => (float)random.NextDouble());
+            Vector3 end = streak.Place + streak.Speed * streak.Life;
             // The mod's sheets reach from 1.45 to 4.5 m sideways and from 1.65 m before to 2.25 m behind the middle of the aircraft.
-            over &= puff.Place.x * side > 1.4f && puff.Place.x * side < 4.6f && puff.Place.z < 1.7f && end.z > -2.3f && end.z < puff.Place.z
-                && puff.Place.y > -.4f && end.y < .2f && puff.Life > 0f && puff.Life <= WingCloud.Longest && puff.Size > .5f && puff.Size < 2.6f;
+            over &= streak.Place.x * side > 1.4f && streak.Place.x * side < 4.6f && streak.Place.z < 1.7f && streak.Place.z > -2.3f && end.z > -7f && end.z < streak.Place.z
+                && streak.Place.y > -.4f && end.y < .2f && streak.Life > 0f && streak.Life <= VapourStreaks.Longest && streak.Size > .15f && streak.Size < 1.1f;
         }
-        That(over, "every puff starts and ends over the wing that the mod's sheets covered");
+        That(over, "every streak starts over the wing that the mod's sheets covered and runs backwards");
         That(WingCloud.Light(new Color(.7f, .8f, .9f)) == 1f && WingCloud.Light(Color.black) < .2f, "the cloud is white by day and dim at night");
 
+        Assembly dragon = Packed(Path.GetFullPath("J20.dll"), "J20.Runtime.Reasonix.J20.WingVapor.dll");
+        refused = false;
+        try { DragonVapour.Hook(new Harmony("dragon.other"), typeof(Aircraft).Assembly); }
+        catch (TypeLoadException) { refused = true; }
+        That(refused, "a J-20A whose vapour is built differently keeps it");
+        DragonVapour.Hook(new Harmony("dragon"), dragon);
+        That(Harmony.GetPatchInfo(dragon.GetType("Reasonix.J20.WingVapor.EnhancementSet").GetConstructors()[0]).Postfixes.Count == 1,
+            "the J-20A's vapour is hooked where the mod builds it");
+        That(VapourStreaks.Opacity(.5f, 0f) == 0f && VapourStreaks.Opacity(0f, .5f) == 0f, "a streak has no hard edge");
+
         string broken = "";
-        foreach (Type type in new[] { typeof(LegacyModCompat.WingVapour), typeof(WingCloud) })
+        foreach (Type type in new[] { typeof(LegacyModCompat.WingVapour), typeof(WingCloud), typeof(VapourStreaks), typeof(DragonVapour) })
             foreach (MethodInfo method in type.GetMethods(BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
                 if (!method.IsGenericMethodDefinition)
                     try { RuntimeHelpers.PrepareMethod(method.MethodHandle); }
                     catch (Exception e) { broken += " " + method.Name + ": " + e.Message; }
         That(broken == "", "the cloud fits this game" + broken);
+    }
+
+    /// <summary>A plugin that a mod carries inside its own file.</summary>
+    private static Assembly Packed(string mod, string name)
+    {
+        using (Stream packed = Assembly.LoadFrom(mod).GetManifestResourceStream(name))
+        {
+            var bytes = new MemoryStream();
+            packed.CopyTo(bytes);
+            return Assembly.Load(bytes.ToArray());
+        }
     }
 
     private static void That(bool ok, string what)

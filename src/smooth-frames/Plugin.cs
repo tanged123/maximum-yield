@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.33.0")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.4")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -97,6 +97,24 @@ namespace SmoothFrames
             catch (Exception e) { Log.LogWarning("The sharper Brawler's, Vagrant's and Chicane's paints are still filled before they are read. " + e); }
             try { PartMarkers.Install(harmony); }
             catch (Exception e) { Log.LogWarning("Some mods still ask every part of every plane whether it is theirs. " + e); }
+            if (Config.Bind("Battle", "Less Unseen Mod Work", true,
+                    "Let NO Infantry's squads inside vehicles, the BT-01's rotor blur and Overwatch's looks at every unit work less often where nobody can tell. Overwatch's calls can come half a second later while you have no aircraft.").Value)
+            {
+                try { ModRests.Install(harmony); }
+                catch (Exception e) { Log.LogWarning("Some mods still do work in every frame that can't be seen. " + e); }
+            }
+            if (Config.Bind("Battle", "Shared Contact Searches", true,
+                    "Look up once a frame where each enemy is that the turrets of a side search through. The result is the same, and is compared with the game's.").Value)
+            {
+                try { ContactSearch.Install(harmony); }
+                catch (Exception e) { Log.LogWarning("Every turret still looks up all enemies by itself. " + e); }
+            }
+            if (Config.Bind("Flight", "Shorter Flight Sums", true,
+                    "Leave the changes of plane mods out for planes that aren't theirs, and push a distant plane once instead of once for each of its parts. The result is the same, and is compared with the long way's.").Value)
+            {
+                try { FlightSums.Install(harmony); }
+                catch (Exception e) { Log.LogWarning("Every part of every plane still takes the long way through the flight sums. " + e); }
+            }
             if (Config.Bind("Flight", "Shorter Rotor Sums", true,
                     "Work out the forces on helicopter rotors with plain numbers instead of moving the blades dozens of times a step. The result is the same, and is compared with the game's.").Value)
             {

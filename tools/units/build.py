@@ -213,6 +213,25 @@ def chaff(records):
                    [(key, record["chaff"]) for key, record in records["aircraft"].items() if "chaff" in record])])
 
 
+# Work that doesn't end with the last missile.
+WORK_WITHOUT_MISSILES = {"Gunship", "Jamming", "AWACS", "Missile defence"}
+# Drones that the hangar's list leaves out, so their records have no group. Drone Orders brings its drones home itself.
+UNLISTED_DRONES = {"JP_FQ20_A", "ADF11F_WeaponUAV"}
+
+
+def winchester(records):
+    def fights_on(record):
+        jobs = {loadout.split(":")[0] for loadout in record.get("loadouts", [])}
+        # A fighter may have a close support loadout too, but its gun is no reason to stay among the guns on the ground.
+        return record.get("group") in ("Drones", "Helicopters") or jobs & WORK_WITHOUT_MISSILES \
+            or record.get("group") == "Attack and trainers" and "Close support" in jobs
+
+    return source("Winchester", [
+        keys("Aircraft with work to do when their missiles are gone: attack planes with a gun for it, gunships, jammers and radar planes. Helicopters "
+             "and drones are here too, because they have ways of their own.", "FightsOn",
+             [key for key, record in records["aircraft"].items() if key in UNLISTED_DRONES or fights_on(record)])])
+
+
 def aerial_fleet_fixes(records):
     return source("AerialFleetFixes", [
         keys("Aircraft that the plugin doesn't add to the Aigaion: drones, submarines, variants that the pack hides, the C-75, which the mod turns away, "
@@ -311,6 +330,7 @@ def main():
         SRC / "chaff" / "UnitTables.cs": chaff(records),
         SRC / "aerial-fleet-fixes" / "UnitTables.cs": aerial_fleet_fixes(records),
         SRC / "ace-tiers" / "UnitTables.cs": ace_tiers(records),
+        SRC / "winchester" / "UnitTables.cs": winchester(records),
         SRC / "radio-director" / "UnitTables.cs": radio_director(records),
         SRC / "takeoff-music" / "UnitTables.cs": takeoff_music(records),
         SRC / "livery-pack" / "UnitTables.cs": livery_pack(records),

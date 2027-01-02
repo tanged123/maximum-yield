@@ -39,6 +39,19 @@ internal static class Roster
         harmony.Patch(Patching.Method(Patching.Type(infantry, "Catalog"), "Build"), postfix: Patching.Own(typeof(Roster), nameof(Sort)));
     }
 
+    /// <summary>
+    /// The mod's recon drone is an aircraft that only its drone team, its pods or its AI setting can launch. The pack has none
+    /// of them, so the encyclopedia, hangars and lists leave it out. It stays registered: the mod's own code counts on it.
+    /// </summary>
+    internal static void HideDrone(Harmony harmony, Assembly infantry) =>
+        harmony.Patch(Patching.Method(Patching.Type(infantry, "ReconDroneAirframe"), "Install"), postfix: Patching.Own(typeof(Roster), nameof(HideAircraft)));
+
+    private static void HideAircraft(Encyclopedia __0)
+    {
+        foreach (AircraftDefinition aircraft in __0.aircraft)
+            if (aircraft?.jsonKey != null && aircraft.jsonKey.StartsWith(OwnKey, StringComparison.Ordinal)) Disabled(aircraft) = true;
+    }
+
     /// <summary>Also runs on later calls, which only put the units back into the game's lists.</summary>
     private static void Sort(Encyclopedia __0)
     {

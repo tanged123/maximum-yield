@@ -20,7 +20,7 @@ namespace InfantryCompat;
 /// this one runs right after NO Infantry and before the mods that <see cref="NearMisses"/> is about, whose GUIDs start with
 /// "local.". A GUID like those of our other plugins would run too late.
 /// </remarks>
-[BepInPlugin("compat.infantry", "Infantry Compat", "0.3.4")]
+[BepInPlugin("compat.infantry", "Infantry Compat", "0.3.5")]
 [BepInDependency(InfantryGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -49,6 +49,7 @@ public sealed class Plugin : BaseUnityPlugin
         bool cargo = Config.Bind("Infantry", "Squads In Cargo Bays", true,
             "Transports can carry squads in their cargo bays, land them and drop them. Takes effect at the next start.").Value;
         Try("all of its units are on offer", () => Roster.Choose(harmony, infantry, cargo));
+        Try("its recon drone is listed as an aircraft", () => Roster.HideDrone(harmony, infantry));
         if (cargo) Try("squads can't leave aircraft", () => Cargo.Allow(harmony, infantry));
         if (cargo) Try("nobody is seen in the cargo bays", () => Riders.Show(harmony, infantry));
         Try("crashes don't hurt soldiers", () => Crashes.Hurt(harmony));

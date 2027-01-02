@@ -125,6 +125,18 @@ internal static class Check
         Expect(book.vehicles.Any(unit => unit.jsonKey == (string)AccessTools.Field(own.GetType("InfantryCompat.TroopLoad"), "SquadKey").GetRawConstantValue()
             && unit.IsAllowed(false)), "the squad that gets out of the game's own load is on offer");
 
+        book.aircraft = new List<AircraftDefinition>();
+        foreach (string key in new[] { (string)AccessTools.Field(infantry.GetType("NOInfantry.Squads.ReconDroneAirframe"), "Key").GetRawConstantValue(), "COIN" })
+        {
+            var aircraft = Blank<AircraftDefinition>();
+            aircraft.jsonKey = key;
+            book.aircraft.Add(aircraft);
+        }
+        AccessTools.Method(own.GetType("InfantryCompat.Roster"), "HideAircraft").Invoke(null, new object[] { book });
+        MethodBase install = AccessTools.Method(infantry.GetType("NOInfantry.Squads.ReconDroneAirframe"), "Install");
+        Expect(book.aircraft.Single(aircraft => aircraft.IsAllowed(false)).jsonKey == "COIN" && Harmony.GetPatchInfo(install)?.Owners.Contains("compat.infantry") == true,
+            "the recon drone is in no list of aircraft, the Cricket is");
+
         string[] owners = new[] { "get_IsAirdroppable", "DeployFromRamp", "MoveFromDepot", "Initialize", "InitiallyAutonomous", "Fire", "Deploy", "OnCollisionEnter", "Fireball", "GetAvailableWeaponsNonAlloc", "SelectAIAircraftWeapons", "CanReserveVehicles", "CanWithdrawVehicles", "GetVehicleSupplyRemaining" }.Where(name =>
             !Harmony.GetAllPatchedMethods().Any(method => method.Name == name && Harmony.GetPatchInfo(method).Owners.Contains("compat.infantry"))).ToArray();
         Expect(owners.Length == 0, "ramp, parachute, depot door, orders, the game's own troops, the bay, crashes, the weapon list and the stock are taken care of", owners);

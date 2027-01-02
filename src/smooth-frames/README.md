@@ -90,10 +90,10 @@ simulation, the drawing thread, the graphics card or waiting for it, with the nu
 slow stretch that lasts gets a line every 30 seconds, and the first quick one after it gets one to compare with. A pause gets
 one line only. This is always on: it reads the clock a few times a frame and six of Unity's own counters (`SlowWatch.cs`, `SlowSpell.cs`).
 
-**Picture test.** With `Picture Test` on, the first pause of a mission in which the graphics card needs 12 ms or more leaves out one part of
+**Picture test.** With `Picture Test` on, the next pause in which the graphics card needs 12 ms or more leaves out one part of
 the picture after the other for a few frames each, such as the sun's shadows, New Maps' ground, each added drawing step and each layer. The log then says what each part
 costs, the dearest first. The picture flickers for about ten seconds, and everything comes back at once when the pause ends. It is off
-by default (`PictureTest.cs`, `PictureCost.cs`).
+by default and turns itself off when it is through (`PictureTest.cs`, `PictureCost.cs`).
 
 **Lost sound.** When the sound can't be mixed in time, it crackles or stutters. The log now says when that happened, how
 much was lost and the frame rate at that time (`SoundWatch.cs`). A standstill of a tenth of a second or more is written at

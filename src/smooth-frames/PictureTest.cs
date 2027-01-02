@@ -12,8 +12,8 @@ namespace SmoothFrames
 {
     /// <summary>
     /// Finds out which part of a slow picture costs the graphics card its time. In a pause the picture stands still, so it leaves out one part after
-    /// the other for a few frames each and compares. That flickers for some seconds, so it is off unless its setting is on, runs once a mission and
-    /// stops at once when the pause ends.
+    /// the other for a few frames each and compares. That flickers for some seconds, so it is off unless its setting is on, stops at once
+    /// when the pause ends, and turns the setting off when it is through.
     /// </summary>
     internal sealed class PictureTest : MonoBehaviour
     {
@@ -26,7 +26,7 @@ namespace SmoothFrames
         private Action putBack;     // undoes the part that is left out now
         private Coroutine running;
         private float pausedSince = -1;
-        private bool done;
+        private bool gaveUp;
 
         private static bool Paused => GameManager.gameState == GameState.SinglePlayer && Time.timeScale == 0 && Application.isFocused;
 
@@ -41,7 +41,7 @@ namespace SmoothFrames
         private void Update()
         {
             if (!Wanted.Value || !card.Valid) return;
-            if (GameManager.gameState != GameState.SinglePlayer) done = false;   // the next mission gets its own test
+            if (GameManager.gameState != GameState.SinglePlayer) gaveUp = false;   // the next mission may go better
             if (!Paused)
             {
                 pausedSince = -1;
@@ -53,9 +53,9 @@ namespace SmoothFrames
                 return;
             }
             if (pausedSince < 0) pausedSince = Time.realtimeSinceStartup;
-            if (done || running != null || Time.realtimeSinceStartup - pausedSince < PauseSeconds || card.LastValue / 1e6 < SlowCardMs) return;
+            if (gaveUp || running != null || Time.realtimeSinceStartup - pausedSince < PauseSeconds || card.LastValue / 1e6 < SlowCardMs) return;
             running = StartCoroutine(Test());
-            if (done) running = null;   // it gave up at once
+            if (gaveUp) running = null;
         }
 
         private IEnumerator Test()
@@ -65,7 +65,7 @@ namespace SmoothFrames
             catch (Exception e)
             {
                 Plugin.Log.LogWarning("Picture test: not possible. " + e);
-                done = true;
+                gaveUp = true;
                 running = null;
                 yield break;
             }
@@ -86,8 +86,8 @@ namespace SmoothFrames
                 PutBack();
                 cost.Without(parts[i].Name, ms);
             }
-            done = true;
             running = null;
+            Wanted.Value = false;
             Plugin.Log.LogInfo(cost.Line());
         }
 

@@ -15,7 +15,8 @@ PUBLIC_MISSIONS = TOOLS.parent / "missions"
 LARGEST_PICTURE = 200_000
 # Test and personal switches that must be off for everyone who installs the pack
 SWITCHES_OFF = {
-    "tanged123.smoothframes.cfg": ["Measure Next Flight"],
+    "tanged123.smoothframes.cfg": ["Measure Next Flight", "Picture Test"],
+    "local.betterflares.cfg": ["Debug log"],
     "tanged123.liverypack.cfg": ["Subscribe to the picked liveries", "Check every livery"],
 }
 FIELDS = {"id", "name", "version", "source", "license", "sharing", "why", "paths"}

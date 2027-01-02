@@ -7,7 +7,7 @@ can use them. No keys or menus, and one setting.
 | --- | --- | --- |
 | Marisol Islands | Two large tropical islands 70 km apart, with islets between them. 164 x 82 km. | Two with 2,400 m runways, two short gravel strips |
 | Hvitsund | A mountainous Antarctic coast with fjords and an ice sheet. 102 x 102 km. | Eight, from 1,000 to 2,500 m |
-| Kaizen | A floating city around a 2,400 m space elevator. 82 x 82 km of sea. | One with a 3,600 m runway, two floats for helicopters and jump jets, and a pad on the tower |
+| Kaizen | A floating city around a 2,400 m space elevator. 82 x 82 km of sea. | One with a 3,600 m runway, two floats for helicopters and jump jets with an airfield of the same size beside each, and a pad on the tower |
 
 None of them has a large hangar, so the C-75, B-52J and C-31F can't start there.
 
@@ -20,6 +20,16 @@ what stands behind it (a fifth of the ground's pixels on Hvitsund were drawn for
 into the shadow map, about one in ten. Neither changes the picture. The ground's textures are sharpened at most 4x where you look along them
 (`GroundFilter.cs`), because each of its pixels reads about 20 of them; everything else keeps the game's own anisotropic filtering. That can make
 distant ground a little softer. `Sharpness At Flat Angles = 16` in `tanged123.newmaps.cfg` takes it back. The map files are the author's too and aren't in this repository.
+
+## The land beside Kaizen's floats
+
+The author's Kaizen has no ground to build on where the two sides start. `NewLand.cs` adds 8 km² of level ground beside each float, 13 m above
+the sea like its deck and touching its southern end, and on it the map's own airport again: runway, taxiways, three hangars, tower, vehicle
+depot, fuel tanks and helipad. The map files stay as they are: the plugin raises the ground in memory when Kaizen opens, and the collider, the
+drawn terrain and the small map follow from that.
+
+The airfields are "Kaizen Strip 5" (Republic Field, west) and "Kaizen Strip 6" (PALA Field, east). They are closed unless a mission opens
+them, so missions made before 1.0.9 play as they did, with land to build on beside their floats. They have no large hangar either.
 
 ## Cost
 

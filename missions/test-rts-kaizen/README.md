@@ -16,17 +16,19 @@ armies in it. Each match is written to `BepInEx/theater-command-matches`.
 
 | | Boscali | Primeva |
 | --- | --- | --- |
-| Home | Republic Float, in the west | PALA Float, in the east |
+| Home | Republic Field, in the west | PALA Field, in the east |
 | Fleet | A carrier, a destroyer, two corvettes | The same |
-| On the float | A vehicle depot, a naval dock, an infrared SAM and two flak vehicles | The same |
+| On the field | A 3,600 m runway, three hangars, a vehicle depot, a naval dock, an infrared SAM and two flak vehicles | The same |
+| Beside it | Republic Float, for helicopters and jump jets | PALA Float |
 
-Kaizen International, with the only runway, belongs to nobody. Kaizen Tower can't be taken, because nobody can drive to its top. A side wins
-when it takes the other's float. The sides mirror each other, so there is no second mission with the sides exchanged.
+Kaizen International belongs to nobody. Kaizen Tower can't be taken, because nobody can drive to its top. A side wins
+when it takes the other's field. The sides mirror each other, so there is no second mission with the sides exchanged.
 
 Nobody has played it yet. Not known is whether the AI commanders get vehicles to the airport, and how long a match takes.
 
 ## How it works
 
-- A float is 340 by 660 m and mostly helipads. The depot and the dock stand on the free strips at its ends, so there is no room for
-  income buildings. `GC AI Income 5000` pays the sides instead.
-- The dock is a harbour crane named "GC Naval Dock ...", by which Theater Command knows it.
+- The fields and their land are added by New Maps 1.0.9 (`src/new-maps/NewLand.cs`): about 8 km² of level ground for each side, which touches
+  the southern end of its float, so vehicles can drive between the two. With an older version the sides have no home.
+- The dock is a vehicle depot named "GC Naval Dock ...", by which Theater Command knows it. Until Jan 2 it was a harbour crane, which the game
+  counts as scenery: it stopped both sides' whole starting force.

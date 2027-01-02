@@ -17,7 +17,7 @@ OUT = Path(__file__).parent / "Modpack Counterweight"
 
 AIRPORT, HOME, ENEMY_HOME, TOWER = (f"Kaizen Strip {number}" for number in range(1, 5))
 
-# The floats have no room for income buildings, so each side gets the income of two Gas Export Terminals from the start.
+# The floats are small, and the land beside them is empty at the start, so each side gets the income of two Gas Export Terminals from the start.
 RULES = rts.rules(HOME, ENEMY_HOME, "GC Base Income 50")
 # Millions for each side. A research lab costs 600. A first guess, until a long match on an ordinary map has been measured.
 FUNDS = 650
@@ -53,7 +53,7 @@ SECOND_TROOPS = ["MBT1"] * 5 + ["Linebreaker_IFV"] * 3 + ["Linebreaker_APC"] * 2
 
 DESCRIPTION = """A scenario for Theater Command: open the command view and lead the whole army.
 
-Kaizen, the floating city at the foot of the space elevator. Its airport is the only runway for a thousand kilometres, and \
+Kaizen, the floating city at the foot of the space elevator. Its airport has the only open runway for a thousand kilometres, and \
 both sides want it.
 
 You sail from Republic Float in the west, Primeva from PALA Float in the east. The fleets are equal, and both have troops on \
@@ -62,8 +62,8 @@ the way to the airport.
 Whoever holds the airport for thirty minutes wins. The minutes count in total: what you have, nobody takes away, and the same \
 goes for them. The counter runs only while the airport is yours.
 
-You also win by taking PALA Float, and you lose if Republic Float falls. There is hardly any room to build on the floats, so \
-this is a war of ships, helicopters and jump jets, until you have the runway.
+You also win by taking PALA Float, and you lose if Republic Float falls. You can build on the land beside your float, \
+but its airfield is closed. So this is a war of ships, helicopters and jump jets, until you have the airport.
 
 One player or co-op. You can fly yourself whenever you like."""
 

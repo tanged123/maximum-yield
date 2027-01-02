@@ -157,6 +157,8 @@ internal static class MapBuilder
         settings.OceanBasecolor = entry.Bundle.LoadAsset<Texture2D>("ocean_color");
         settings.OceanDepthmap = entry.Bundle.LoadAsset<Texture2D>("ocean_depth");
         settings.TerrainColorMap = entry.Bundle.LoadAsset<Texture2D>("colormap");
+        try { NewLand.Paint(entry, settings.OceanBasecolor, settings.OceanDepthmap, settings.TerrainColorMap); }
+        catch (Exception error) { Plugin.Logger?.LogWarning(m.displayName + "'s new land is missing from the sea's colours or the small map: " + error.Message); }
         settings.MapImage = entry.Details.MapImage;
         settings.CameraPositionRotation = new PositionRotation
         {
@@ -245,6 +247,8 @@ internal static class MapBuilder
             samples = height.GetPixelData<ushort>(0).ToArray();
             Resources.UnloadAsset(height);
         }
+        int raised = NewLand.Raise(entry.Manifest.id, samples, info.res, info.cell, info.floor, info.span);
+        if (raised > 0) Plugin.Logger?.LogInfo(entry.Manifest.displayName + " has new land: " + (raised * info.cell * info.cell / 1e6f).ToString("F1", System.Globalization.CultureInfo.InvariantCulture) + " km² of ground raised.");
         double heightMs = decodeClock.Elapsed.TotalMilliseconds;
 
         var texture = new Texture2D(info.res, info.res, TextureFormat.R16, false, true) { name = "TerrainHeight", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
@@ -329,6 +333,7 @@ internal static class MapBuilder
             return identities;
         }
 
+        NewLand.Pave(airfields, manifest);
         for (int n = 0; n < manifest.strips.Length; n++)
         {
             MapManifest.Strip strip = manifest.strips[n];

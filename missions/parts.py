@@ -168,6 +168,12 @@ KAIZEN = strips(  # bs.kaizen, a floating city around a space elevator
     ((14600.0, 13.0, -1000.0), ""),  # PALA Float
     ((0.0, 800.0, 0.0), ""),  # Kaizen Tower
 )
+# The land that New Maps adds beside the floats, each with a copy of the airport. Level, 12.95 m high, from 300 to 4,500 m south of the
+# middle of the map. Closed unless a mission opens them, so missions that don't name them stay as they were. src/new-maps/NewLand.cs
+KAIZEN_FIELDS = {
+    "Kaizen Strip 5": ((-15900.0, 12.95, -2400.0), 1500.0, (-15900.0, 12.95, -2400.0), "bs_controlTower1_22"),  # Republic Field
+    "Kaizen Strip 6": ((15900.0, 12.95, -2400.0), 1500.0, (15900.0, 12.95, -2400.0), "bs_controlTower1_30"),  # PALA Field
+}
 
 BASE_NAMES = {  # the names that players read, where a mission wants them instead of the keys above
     "City Airport": "Feldspar International Airport", "SE Airbase": "Ashwood Airbase", "NW Airbase": "Harmony Sands Airstrip",
@@ -185,7 +191,7 @@ BASE_NAMES = {  # the names that players read, where a mission wants them instea
     "Marisol Islands Strip 1": "Marisol Main", "Marisol Islands Strip 2": "Isla Brava",
     "Marisol Islands Strip 3": "Punta Ceniza", "Marisol Islands Strip 4": "Cayo Largo",
     "Kaizen Strip 1": "Kaizen International", "Kaizen Strip 2": "Republic Float", "Kaizen Strip 3": "PALA Float",
-    "Kaizen Strip 4": "Kaizen Tower",
+    "Kaizen Strip 4": "Kaizen Tower", "Kaizen Strip 5": "Republic Field", "Kaizen Strip 6": "PALA Field",
 }
 
 

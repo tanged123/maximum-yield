@@ -107,6 +107,7 @@ internal sealed class MapManifest
         public float[] pads = Array.Empty<float>();       // a base's landing pads: x, y, z, bearing of the open side, radius, how far either side of it one may approach
 
         public const int PadSize = 6;
+        [JsonIgnore] public bool Added;                   // not the author's: NewLand made its ground and its paving
         [JsonIgnore] public bool Based;                   // one of `bases`: no ground was made for it and the bundle knows nothing of it
         public bool HasAirfieldPlan => Based || length > 0f && width > 0f && taxi != null && taxi.Length >= 6 && taxi.Length % 6 == 0;
 
@@ -163,7 +164,11 @@ internal sealed class MapManifest
         settings.Converters.Add(new WholeNumbers());
         MapManifest map = JsonConvert.DeserializeObject<MapManifest>((json ?? "").TrimStart('\uFEFF'), settings);
         map?.ClearHelipads();
-        if (map?.bases == null || map.bases.Length == 0) return map;
+        if (map?.bases == null || map.bases.Length == 0)
+        {
+            if (map != null) NewLand.Plan(map);
+            return map;
+        }
         var all = new List<Strip>(map.strips ?? Array.Empty<Strip>());
         foreach (Strip b in map.bases)
         {
@@ -171,6 +176,7 @@ internal sealed class MapManifest
             all.Add(b);
         }
         map.strips = all.ToArray();
+        NewLand.Plan(map);
         return map;
     }
 

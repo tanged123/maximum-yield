@@ -16,6 +16,9 @@ import UnityPy
 from PIL import Image
 
 SIDE = 2048  # samples across the picture that is kept
+# Land that the plugin adds (src/new-maps/NewLand.cs): west, east, south and north edge in metres, and its runways the same way.
+ADDED = {"kaizen": ([(-16300, -14900, -4500, -300), (-14900, -14300, -4500, -1330), (14900, 16300, -4500, -300), (14300, 14900, -4500, -1330)],
+                    [(-15960, -15840, -4200, -600), (15840, 15960, -4200, -600)])}
 
 
 def heights(raw, floor, span):
@@ -51,6 +54,14 @@ def picture(land, chart, metres):
     return Image.fromarray(np.clip(np.maximum(grey, chart * 1.0), 0, 255).astype(np.uint8))
 
 
+def add(land, chart, metres, plots, runways):
+    """Puts the plugin's own land into the heights and the chart, both with their first row in the north."""
+    for places, field, value in ((plots, land, 13), (runways, chart, 150)):
+        for west, east, south, north in places:
+            row, column = land.shape[0] / 2, land.shape[1] / 2
+            field[round(row - north / metres):round(row - south / metres), round(column + west / metres):round(column + east / metres)] = value
+
+
 def main(data, out, wanted):
     out.mkdir(parents=True, exist_ok=True)
     for file in sorted(data.glob("*.map.json")):
@@ -73,7 +84,9 @@ def main(data, out, wanted):
         wide, deep = round(info["sizeX"] / cell), round(info["sizeY"] / cell)
         top, left = (land.shape[0] - deep) // 2, (land.shape[1] - wide) // 2
         land = land[top:top + deep, left:left + wide]
-        picture(land, np.asarray(chart.resize(land.shape[::-1], Image.LANCZOS)), cell).save(out / f"{name}.png")
+        chart = np.array(chart.resize(land.shape[::-1], Image.LANCZOS))
+        add(land, chart, cell, *ADDED.get(name, ((), ())))
+        picture(land, chart, cell).save(out / f"{name}.png")
         print(f"{name}: {land.shape[1]} x {land.shape[0]}, highest point {land.max():.0f} m")
 
 

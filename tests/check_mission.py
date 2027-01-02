@@ -21,6 +21,9 @@ def load(script):
     return module
 
 
+SCENERY = {"HarborCrane"}  # what has been tried as a building and isn't one
+
+
 def check_any(module, mission):
     """What holds for every mission."""
     errors = []
@@ -31,6 +34,8 @@ def check_any(module, mission):
 
     errors += [f"{item['UniqueName']}: emplacements are buildings; among the vehicles they stop the spawn"
                for item in mission["vehicles"] if item["type"].startswith("Emplacement")]
+    errors += [f"{item['UniqueName']}: {item['type']} is scenery; among the buildings it stops the spawn"
+               for item in mission["buildings"] if item["type"] in SCENERY]
 
     def names(*lists):
         found = [item["UniqueName"] for key in lists for item in mission[key]]
@@ -509,8 +514,8 @@ def check_counterweight(mission, spawned, units):
                                                     airport(60)),
         "Primeva comes back for the last minutes": ("Primeva", 68, nobody, airport(10, "Primeva"), airport(35),
                                                     airport(60, "Primeva")),
-        "PALA Float falls": ("Boscali", 21, nobody, (build.ENEMY_HOME, 1200, "Boscali")),
-        "Republic Float falls": ("Primeva", 21, nobody, (build.HOME, 1200, "Primeva")),
+        "PALA Field falls": ("Boscali", 21, nobody, (build.ENEMY_HOME, 1200, "Boscali")),
+        "Republic Field falls": ("Primeva", 21, nobody, (build.HOME, 1200, "Primeva")),
     })
 
 

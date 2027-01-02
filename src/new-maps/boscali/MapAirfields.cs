@@ -69,6 +69,7 @@ internal static class MapAirfields
             DisplayName = string.IsNullOrEmpty(strip.name) ? map.displayName + " Strip " + (index + 1) : strip.name,
             CaptureRange = Mathf.Max(donor.airbaseSettings.CaptureRange, strip.length * .5f + 150f),
             CaptureDefense = donor.airbaseSettings.CaptureDefense,
+            Disabled = strip.Added, // closed until a mission opens it, so that older missions stay as they were
         };
         airbase.airbaseSettings = saved;
         airbase.MapTower = null;

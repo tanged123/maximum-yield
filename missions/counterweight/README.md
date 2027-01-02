@@ -27,7 +27,7 @@ guesses.
   unless four fifths of the craft have been sunk before. Your marines don't come if both of yours are sunk.
 - The count is a chain of steps for each side: wait until it holds the airport, then wait a minute. A minute that has begun counts
   even if the airport is lost in it.
-- The floats have no room for income buildings. `GC Base Income 50` pays each side as much as two of them.
+- The floats have no room for income buildings, and the land that New Maps adds beside them is empty at the start. `GC Base Income 50` pays each side as much as two of them.
 
 What all scenarios share is in [`rts.py`](../rts.py), and [Countdown](../countdown/README.md) explains the rules and names that
 Theater Command reads.

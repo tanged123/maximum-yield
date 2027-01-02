@@ -5,7 +5,7 @@
   "Path": "bs.kaizen"
  },
  "missionSettings": {
-  "description": "Test match on Kaizen: an AI commander on each side, with more money than it can spend and at the highest difficulty. Boscali starts on Republic Float in the west, Primeva on PALA Float in the east, each with a carrier group. The airport between them belongs to nobody, and it has the only runway.\u000b\u000bSpectate to watch. Or join a side and open the command view: that side is yours while the view is open, and its AI takes over again when you close it.\u000b\u000bTaking the other side's float wins.\u000b\u000bWhat each side fields, loses and researches is written to BepInEx/theater-command-matches.",
+  "description": "Test match on Kaizen: an AI commander on each side, with more money than it can spend and at the highest difficulty. Boscali starts on Republic Field in the west, Primeva on PALA Field in the east. Each has an airfield with land to build on, a float for helicopters beside it, and a carrier group. The airport between them belongs to nobody.\u000b\u000bSpectate to watch. Or join a side and open the command view: that side is yours while the view is open, and its AI takes over again when you close it.\u000b\u000bTaking the other side's airfield wins.\u000b\u000bWhat each side fields, loses and researches is written to BepInEx/theater-command-matches.",
   "allowEventContent": false,
   "Tags": [
    {
@@ -19,7 +19,7 @@
     "SortOrder": 9
    },
    {
-    "Tag": "GC Home Kaizen Strip 2",
+    "Tag": "GC Home Kaizen Strip 5",
     "Color": {
      "r": 0.8,
      "g": 0.688,
@@ -29,7 +29,7 @@
     "SortOrder": 9
    },
    {
-    "Tag": "GC Home Kaizen Strip 3",
+    "Tag": "GC Home Kaizen Strip 6",
     "Color": {
      "r": 0.8,
      "g": 0.688,
@@ -122,9 +122,9 @@
    "IsOverride": true,
    "Value": {
     "Position": {
-     "x": -14600.0,
+     "x": -15900.0,
      "y": 1000.0,
-     "z": -1000.0
+     "z": -2400.0
     },
     "Rotation": {
      "x": 0.0,
@@ -161,9 +161,9 @@
    "faction": "Boscali",
    "UniqueName": "Boscali guard 1",
    "globalPosition": {
-    "x": -14640.0,
-    "y": 14.6,
-    "z": -742.0
+    "x": -15420.0,
+    "y": 14.549999999999999,
+    "z": -2460.0
    },
    "rotation": {
     "x": 0.0,
@@ -188,9 +188,9 @@
    "faction": "Boscali",
    "UniqueName": "Boscali guard 2",
    "globalPosition": {
-    "x": -14600.0,
-    "y": 14.3,
-    "z": -742.0
+    "x": -15420.0,
+    "y": 14.25,
+    "z": -2400.0
    },
    "rotation": {
     "x": 0.0,
@@ -215,9 +215,9 @@
    "faction": "Boscali",
    "UniqueName": "Boscali guard 3",
    "globalPosition": {
-    "x": -14560.0,
-    "y": 14.3,
-    "z": -742.0
+    "x": -15420.0,
+    "y": 14.25,
+    "z": -2340.0
    },
    "rotation": {
     "x": 0.0,
@@ -242,9 +242,9 @@
    "faction": "Primeva",
    "UniqueName": "Primeva guard 1",
    "globalPosition": {
-    "x": 14640.0,
-    "y": 14.6,
-    "z": -742.0
+    "x": 15420.0,
+    "y": 14.549999999999999,
+    "z": -2460.0
    },
    "rotation": {
     "x": 0.0,
@@ -269,9 +269,9 @@
    "faction": "Primeva",
    "UniqueName": "Primeva guard 2",
    "globalPosition": {
-    "x": 14600.0,
-    "y": 14.3,
-    "z": -742.0
+    "x": 15420.0,
+    "y": 14.25,
+    "z": -2400.0
    },
    "rotation": {
     "x": 0.0,
@@ -296,9 +296,9 @@
    "faction": "Primeva",
    "UniqueName": "Primeva guard 3",
    "globalPosition": {
-    "x": 14560.0,
-    "y": 14.3,
-    "z": -742.0
+    "x": 15420.0,
+    "y": 14.25,
+    "z": -2340.0
    },
    "rotation": {
     "x": 0.0,
@@ -541,41 +541,11 @@
   {
    "type": "VehicleDepot1",
    "faction": "Boscali",
-   "UniqueName": "Boscali depot",
-   "globalPosition": {
-    "x": -14690.0,
-    "y": 13.0,
-    "z": -1290.0
-   },
-   "rotation": {
-    "x": 0.0,
-    "y": 0.707107,
-    "z": 0.0,
-    "w": 0.707107
-   },
-   "CaptureStrength": {
-    "IsOverride": false,
-    "Value": 0.0
-   },
-   "CaptureDefense": {
-    "IsOverride": false,
-    "Value": 0.0
-   },
-   "capturable": false,
-   "Airbase": "",
-   "factoryOptions": {
-    "productionType": "",
-    "productionTime": 900.0
-   }
-  },
-  {
-   "type": "HarborCrane",
-   "faction": "Boscali",
    "UniqueName": "GC Naval Dock Boscali",
    "globalPosition": {
-    "x": -14600.0,
-    "y": 53.0,
-    "z": -712.0
+    "x": -15300.0,
+    "y": 12.95,
+    "z": -343.0
    },
    "rotation": {
     "x": 0.0,
@@ -601,41 +571,11 @@
   {
    "type": "VehicleDepot1",
    "faction": "Primeva",
-   "UniqueName": "Primeva depot",
-   "globalPosition": {
-    "x": 14690.0,
-    "y": 13.0,
-    "z": -1290.0
-   },
-   "rotation": {
-    "x": 0.0,
-    "y": 0.707107,
-    "z": 0.0,
-    "w": -0.707107
-   },
-   "CaptureStrength": {
-    "IsOverride": false,
-    "Value": 0.0
-   },
-   "CaptureDefense": {
-    "IsOverride": false,
-    "Value": 0.0
-   },
-   "capturable": false,
-   "Airbase": "",
-   "factoryOptions": {
-    "productionType": "",
-    "productionTime": 900.0
-   }
-  },
-  {
-   "type": "HarborCrane",
-   "faction": "Primeva",
    "UniqueName": "GC Naval Dock Primeva",
    "globalPosition": {
-    "x": 14600.0,
-    "y": 53.0,
-    "z": -712.0
+    "x": 15300.0,
+    "y": 12.95,
+    "z": -343.0
    },
    "rotation": {
     "x": 0.0,
@@ -698,9 +638,9 @@
     "IsOverride": true,
     "Value": {
      "Position": {
-      "x": -14600.0,
+      "x": -15900.0,
       "y": 1000.0,
-      "z": -1000.0
+      "z": -2400.0
      },
      "Rotation": {
       "x": 0.0,
@@ -745,9 +685,9 @@
     "IsOverride": true,
     "Value": {
      "Position": {
-      "x": 14600.0,
+      "x": 15900.0,
       "y": 1000.0,
-      "z": -1000.0
+      "z": -2400.0
      },
      "Rotation": {
       "x": 0.0,
@@ -867,6 +807,60 @@
     "roads": []
    },
    "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "Kaizen Strip 5",
+   "DisplayName": "Republic Field",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": -15900.0,
+    "y": 12.95,
+    "z": -2400.0
+   },
+   "SelectionPosition": {
+    "x": -15900.0,
+    "y": 12.95,
+    "z": -2400.0
+   },
+   "Tower": "bs_controlTower1_22",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "Kaizen Strip 6",
+   "DisplayName": "PALA Field",
+   "Disabled": false,
+   "Capturable": true,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1500.0,
+   "Center": {
+    "x": 15900.0,
+    "y": 12.95,
+    "z": -2400.0
+   },
+   "SelectionPosition": {
+    "x": 15900.0,
+    "y": 12.95,
+    "z": -2400.0
+   },
+   "Tower": "bs_controlTower1_30",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
   }
  ],
  "unitGroups": [],
@@ -885,7 +879,7 @@
    "Type": "CaptureAirbase",
    "UniqueName": "Pala",
    "Faction": "Boscali",
-   "DisplayName": "TAKE PALA FLOAT",
+   "DisplayName": "TAKE PALA FIELD",
    "Hidden": false,
    "Outcomes": [
     "Say Pala",
@@ -894,14 +888,14 @@
    "completeOrder": "CompleteAll",
    "completeSomePercent": 0.5,
    "targetAirbases": [
-    "Kaizen Strip 3"
+    "Kaizen Strip 6"
    ]
   },
   {
    "Type": "CaptureAirbase",
    "UniqueName": "Republic",
    "Faction": "Primeva",
-   "DisplayName": "TAKE REPUBLIC FLOAT",
+   "DisplayName": "TAKE REPUBLIC FIELD",
    "Hidden": false,
    "Outcomes": [
     "Say Republic",
@@ -910,7 +904,7 @@
    "completeOrder": "CompleteAll",
    "completeSomePercent": 0.5,
    "targetAirbases": [
-    "Kaizen Strip 2"
+    "Kaizen Strip 5"
    ]
   }
  ],
@@ -918,14 +912,14 @@
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Pala",
-   "Message": "PALA Float has fallen.",
+   "Message": "PALA Field has fallen.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },
   {
    "Type": "ShowMessage",
    "UniqueName": "Say Republic",
-   "Message": "Republic Float has fallen.",
+   "Message": "Republic Field has fallen.",
    "PlaySound": true,
    "ObjectiveFactionOnly": false
   },

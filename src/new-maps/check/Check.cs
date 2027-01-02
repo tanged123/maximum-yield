@@ -27,6 +27,7 @@ internal static class Check
         Pieces();
         Forests(folders);
         Maps(folders[0]);
+        Land(folders[0]);
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -218,5 +219,106 @@ internal static class Check
             string bundle = Path.Combine(data, id + ".bsmap");
             That(File.Exists(bundle) && new FileInfo(bundle).Length == map.bundleBytes, id + ": the map file has the size its description names");
         }
+    }
+
+    // The land beside Kaizen's floats: level under everything that stands or rolls on it, wet where ships go, and every part in its place.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Land(string data)
+    {
+        string file = Path.Combine(data, "kaizen.map.json");
+        if (!File.Exists(file)) return;
+        MapManifest map = MapManifest.Parse(File.ReadAllText(file));
+        NewLand.Site[] sites = NewLand.Of("kaizen");
+        MapManifest.Strip model = map.strips[0];
+        That(map.strips.Length == 6 && map.strips.Take(4).All(s => !s.Added) && map.strips.Skip(4).All(s => s.Added && !s.Based && s.HasAirfieldPlan),
+            "kaizen: the two new airfields come behind the map's four");
+        That(MapAirfields.TowerName(map, 0) == "bs_controlTower1_3" && MapAirfields.TowerName(map, 4) == "bs_controlTower1_22" && MapAirfields.TowerName(map, 5) == "bs_controlTower1_30",
+            "kaizen: the towers have the names that missions/parts.py gives them");
+
+        // A sea floor of the real map's depth, and the 12 m of ground that it has under the floats.
+        MapManifest.TerrainInfo info = map.terrain;
+        var samples = new ushort[info.res * info.res];
+        Func<float, ushort> sample = metres => (ushort)Math.Round((metres - info.floor) / info.span * 65535f);
+        for (int i = 0; i < samples.Length; i++) samples[i] = sample(-55f);
+        var field = new TerrainField(samples, info.res, info.cell, info.floor, info.span);
+        for (int j = 0; j < info.res; j++)
+            for (int i = 0; i < info.res; i++)
+                if (Math.Abs(Math.Abs(field.Origin + i * info.cell) - 14600f) < 170f && Math.Abs(field.Origin + j * info.cell + 1000f) < 340f) samples[j * info.res + i] = sample(12f);
+        int raised = NewLand.Raise("kaizen", samples, info.res, info.cell, info.floor, info.span);
+        float land = raised * info.cell * info.cell / 1e6f;
+        That(land > 14f && land < 22f, $"kaizen: {land:F1} km2 of sea floor raised");
+        That(NewLand.Raise("hvitsund", samples, info.res, info.cell, info.floor, info.span) == 0, "the other maps get no new land");
+
+        Func<float, float, bool> level = (x, z) => Math.Abs(field.Height(x, z) - NewLand.Level) < .02f;
+        for (int n = 4; n < 6; n++)
+        {
+            MapManifest.Strip strip = map.strips[n];
+            double turn = strip.heading * Math.PI / 180.0;
+            int off = 0, tested = 0;
+            Action<float, float, float> stand = (x, z, around) =>
+            {
+                for (int k = 0; k < 8; k++, tested++)
+                    if (!level(x + around * (float)Math.Sin(k * Math.PI / 4), z + around * (float)Math.Cos(k * Math.PI / 4))) off++;
+            };
+            for (float along = -strip.length / 2f - 60f; along <= strip.length / 2f + 60f; along += 30f)
+                stand(strip.x + along * (float)Math.Sin(turn), strip.z + along * (float)Math.Cos(turn), 60f);
+            foreach (float[] points in new[] { strip.taxi, strip.service })
+                for (int i = 0; i < points.Length; i += 3) stand(points[i], points[i + 2], 40f);
+            MapManifest.Structure[] facilities = map.structures.Where(s => s.airbase == n).ToArray();
+            foreach (MapManifest.Structure facility in facilities) stand(facility.x, facility.z, 60f);
+            That(off == 0 && tested > 1000 && facilities.Length == map.structures.Count(s => s.airbase == 0), $"kaizen: {strip.name} stands on level ground ({tested} points, {off} off it)");
+
+            // Everything lies to the runway as it does at the map's own airport: same way along it, same way beside it.
+            Func<MapManifest.Strip, float, float, double[]> seen = (from, x, z) =>
+            {
+                double way = from.heading * Math.PI / 180.0, dx = x - from.x, dz = z - from.z;
+                return new[] { dx * Math.Sin(way) + dz * Math.Cos(way), dx * Math.Cos(way) - dz * Math.Sin(way) };
+            };
+            Func<float, float, float, float, bool> sameAs = (x, z, ofX, ofZ) =>
+            {
+                double[] here = seen(strip, x, z), there = seen(model, ofX, ofZ);
+                return Math.Abs(here[0] - there[0]) < .1 && Math.Abs(here[1] - there[1]) < .1;
+            };
+            MapManifest.Structure[] first = map.structures.Where(s => s.airbase == 0).ToArray();
+            bool same = strip.taxi.Length == model.taxi.Length && strip.exits.Length == model.exits.Length;
+            for (int i = 0; same && i < strip.taxi.Length; i += 3) same = sameAs(strip.taxi[i], strip.taxi[i + 2], model.taxi[i], model.taxi[i + 2]);
+            for (int i = 0; same && i < strip.exits.Length; i += 4)
+                same = sameAs(strip.exits[i], strip.exits[i + 2], model.exits[i], model.exits[i + 2]) && (strip.exits[i + 3] - strip.heading - model.exits[i + 3] + model.heading) % 360f == 0f;
+            for (int i = 0; same && i < facilities.Length; i++)
+                same = sameAs(facilities[i].x, facilities[i].z, first[i].x, first[i].z) && (facilities[i].yaw - strip.heading - first[i].yaw + model.heading) % 360f == 0f;
+            That(same, $"kaizen: {strip.name} is the map's own airport, turned to {strip.heading}");
+
+            // Room to build, more than 150 m from any taxiway or runway, in the 2.5 km around the field that count as its base.
+            int free = 0;
+            for (float x = strip.x - 2500f; x < strip.x + 2500f; x += 100f)
+                for (float z = strip.z - 2500f; z < strip.z + 2500f; z += 100f)
+                    if (Math.Pow(x - strip.x, 2) + Math.Pow(z - strip.z, 2) < 2500.0 * 2500.0 && Math.Abs(x - strip.x) > 150f && strip.OffLane(x, z).metres > 150f &&
+                        level(x - 50f, z - 50f) && level(x + 50f, z - 50f) && level(x - 50f, z + 50f) && level(x + 50f, z + 50f)) free++;
+            That(free > 250, $"kaizen: {strip.name} has room for {free} plots of 100 by 100 m");
+        }
+        bool over = true, wet = true;
+        for (float x = -14700f; x <= -14550f; x += 10f)
+            for (float z = -1500f; z <= -1340f; z += 10f) over &= level(x, z) && level(x + 29200f, z);
+        That(over, "kaizen: vehicles drive from the decks' southern edge onto the land");
+        foreach (int side in new[] { -1, 1 })
+            for (float x = 14000f; x <= 17000f; x += 50f)
+                for (float z = -140f; z <= 140f; z += 20f) wet &= field.Height(side * x, z) < -25f;
+        foreach (MapManifest.Lane lane in map.lanes)
+            for (int i = 0; i + 3 < lane.points.Length; i += 2)
+                for (float t = 0f; t <= 1f; t += .01f)
+                {
+                    float x = lane.points[i] + (lane.points[i + 2] - lane.points[i]) * t, z = lane.points[i + 1] + (lane.points[i + 3] - lane.points[i + 1]) * t;
+                    wet &= sites.All(site => site.Ground.All(plot => plot.Away(x, z) > 150f));
+                }
+        That(wet, "kaizen: the new land leaves every sea lane open");
+
+        int pieces = 0, wrong = 0;
+        foreach (NewLand.Site site in sites)
+            foreach (var piece in NewLand.Chart(site, model.length, map.sizeX))
+            {
+                pieces++;
+                if ((piece.x | piece.y | piece.from.x | piece.from.y) % 4 != 0) wrong++;
+            }
+        That(pieces > 400 && wrong == 0, $"kaizen: the small map gets {pieces} pieces of new land");
     }
 }

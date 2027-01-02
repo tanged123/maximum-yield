@@ -46,7 +46,7 @@ internal sealed class JammerLook : Look
     internal override void Start(Harmony harmony, Assembly mod)
     {
         look = this;
-        shapes = new Extras(At(Shapes), Name, paints, onShapes: true);
+        shapes = new Extras(At(Shapes), Name, paints, Extras.On.Shapes);
         harmony.Patch(Find.Method(mod, "Su34.Su34Runtime", "SkinIndex"), postfix: Find.Own(typeof(JammerLook), nameof(AfterNumber)));
         harmony.Patch(Find.Method(mod, "Su34.Materials", "Skin", new[] { typeof(int) }), prefix: Find.Own(typeof(JammerLook), nameof(BeforePicture)));
         harmony.Patch(Find.Method(typeof(Aircraft), nameof(Aircraft.Awake)), postfix: Find.Own(typeof(JammerLook), nameof(AfterAwake)));

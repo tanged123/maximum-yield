@@ -18,6 +18,7 @@ namespace PlaneVariants;
 [BepInDependency("com.user.f4phantom", BepInDependency.DependencyFlags.SoftDependency)] // the F-4J patches its code
 [BepInDependency(Su57m.StrongFelon.Mod, BepInDependency.DependencyFlags.SoftDependency)] // as do the Su-57M and the B-1R theirs
 [BepInDependency("tanged123.bustard", BepInDependency.DependencyFlags.SoftDependency)] // it makes the AC-48's original, so it goes first
+[BepInDependency(F35b.JumpJet.Mod, BepInDependency.DependencyFlags.SoftDependency)] // the F-35B patches its code
 [BepInDependency(B1r.Regional.Mod, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -29,7 +30,7 @@ public sealed class Plugin : BaseUnityPlugin
     {
         new Su39.Frogfoot39(), new Mig29k.SeaFulcrum(), new P220m.SubHunter(), new F4j.NavyPhantom(),
         new Su57m.StrongFelon(), new B1r.Regional(), new Su34mp.Jammer(),
-        new Ac48.Gunship(),
+        new Ac48.Gunship(), new F35b.JumpJet(),
     };
 
     private static Encyclopedia book;

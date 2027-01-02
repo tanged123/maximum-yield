@@ -72,7 +72,7 @@ internal sealed class FlatNozzleLook : Look
         Type liveries = Find.Type(mod, shop);
         owner = Find.Field(liveries, "aircraft");
         surfaces = Find.Field(liveries, "paintedSurfaces");
-        shapes = new Extras(At(Shapes), Name, metals, onShapes: true);
+        shapes = new Extras(At(Shapes), Name, metals, Extras.On.Shapes);
         harmony.Patch(Find.Method(liveries, "Apply", new[] { typeof(int) }), postfix: Find.Own(typeof(FlatNozzleLook), nameof(AfterApply)));
         if (all.Count == 0) Plugin.Shared.Patch(Find.Method(typeof(Aircraft), nameof(Aircraft.Awake)), postfix: Find.Own(typeof(FlatNozzleLook), nameof(AfterAwake)));
         all.Add(key, this);

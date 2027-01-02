@@ -21,14 +21,17 @@ internal sealed class Extras
     private readonly Dictionary<string, (Color Colour, float Smooth)> paints;
     private readonly Dictionary<string, Material> made = new Dictionary<string, Material>();
     private readonly ModelFile shapes;
-    private readonly bool onShapes;
+    private readonly On on;
+
+    /// <summary>What the shapes of a file hang on. On a part they are in the aircraft's axes, otherwise in those of what they hang on.</summary>
+    internal enum On { Parts, Shapes, Joints }
 
     /// <param name="aircraft">For the names of what is made.</param>
     /// <param name="paints">The plain paints, and how smooth each is.</param>
-    /// <param name="onShapes">Each hangs on a shape of the mod, in that shape's own axes. Otherwise on a part, in the aircraft's.</param>
-    internal Extras(string path, string aircraft, Dictionary<string, (Color Colour, float Smooth)> paints, bool onShapes = false)
+    /// <param name="on">Parts of the game, shapes of the mod, or joints without a shape of their own.</param>
+    internal Extras(string path, string aircraft, Dictionary<string, (Color Colour, float Smooth)> paints, On on = On.Parts)
     {
-        this.onShapes = onShapes;
+        this.on = on;
         this.aircraft = aircraft;
         this.paints = paints;
         shapes = new ModelFile(path, aircraft);
@@ -42,19 +45,20 @@ internal sealed class Extras
     {
         Transform root = wearer.transform;
         var parts = new Dictionary<string, Transform>(StringComparer.Ordinal);
-        if (onShapes) foreach (Renderer one in wearer.GetComponentsInChildren<Renderer>(true)) parts[one.name] = one.transform;
+        if (on == On.Joints) foreach (Transform one in wearer.GetComponentsInChildren<Transform>(true)) parts[one.name] = one;
+        else if (on == On.Shapes) foreach (Renderer one in wearer.GetComponentsInChildren<Renderer>(true)) parts[one.name] = one.transform;
         else foreach (AeroPart part in wearer.GetComponentsInChildren<AeroPart>(true)) parts[part.transform == root ? "" : part.name] = part.transform;
         string missing = shapes.All.Select(shape => shape.Part).FirstOrDefault(part => !parts.ContainsKey(part));
         if (missing != null) return missing;
         foreach (Model shape in shapes.All)
         {
             var thing = new GameObject(shape.Name) { layer = hull.gameObject.layer };
-            thing.transform.SetParent(onShapes ? parts[shape.Part] : root, false);
+            thing.transform.SetParent(on == On.Parts ? root : parts[shape.Part], false);
             thing.AddComponent<MeshFilter>().sharedMesh = shape.Mesh;
             MeshRenderer renderer = thing.AddComponent<MeshRenderer>();
             string paint = shape.Name.Substring(0, shape.Name.IndexOf(Bar));
             renderer.sharedMaterial = paint == Livery ? hull.sharedMaterial : Plain(paint);
-            if (!onShapes) thing.transform.SetParent(parts[shape.Part], true);
+            if (on == On.Parts) thing.transform.SetParent(parts[shape.Part], true);
             shown.Add(renderer);
         }
         // The game stops drawing these while one sits in the cockpit.

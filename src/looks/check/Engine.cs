@@ -201,6 +201,7 @@ public static class Engine
     public static Component GameObject_AddComponent(GameObject g, Type type) { return Add(nodes[g], type); }
     public static T GameObject_GetComponent<T>(GameObject g) { return Component_GetComponent<T>(nodes[g].Transform); }
     public static T[] GameObject_GetComponentsInChildren<T>(GameObject g, bool all) { return Component_GetComponentsInChildren<T>(nodes[g].Transform, all); }
+    public static Component[] GameObject_GetComponentsInChildren(GameObject g, Type type, bool all) { return Below(nodes[g]).SelectMany(On).Where(type.IsInstanceOfType).Cast<Component>().ToArray(); }
     public static T GameObject_GetComponentInChildren<T>(GameObject g, bool all) { return GameObject_GetComponentsInChildren<T>(g, all).FirstOrDefault(); }
     public static Transform Component_get_transform(Component c) { return nodes[c].Transform; }
     public static GameObject Component_get_gameObject(Component c) { return nodes[c].Object; }
@@ -225,6 +226,16 @@ public static class Engine
     public static void Transform_set_localPosition(Transform t, Vector3 value) { nodes[t].Position = value; }
     public static Quaternion Transform_get_localRotation(Transform t) { return nodes[t].Turn; }
     public static void Transform_set_localRotation(Transform t, Quaternion value) { nodes[t].Turn = value; }
+    /// <summary>As Unity turns things: around z first, then x, then y.</summary>
+    public static void Transform_set_localEulerAngles(Transform t, Vector3 value)
+    {
+        Func<float, Vector3, Quaternion> about = (degrees, axis) =>
+        {
+            double half = degrees * Math.PI / 360.0;
+            return new Quaternion(axis.x * (float)Math.Sin(half), axis.y * (float)Math.Sin(half), axis.z * (float)Math.Sin(half), (float)Math.Cos(half));
+        };
+        nodes[t].Turn = about(value.y, new Vector3(0f, 1f, 0f)) * about(value.x, new Vector3(1f, 0f, 0f)) * about(value.z, new Vector3(0f, 0f, 1f));
+    }
     public static Vector3 Transform_get_localScale(Transform t) { return nodes[t].Scale; }
     public static void Transform_set_localScale(Transform t, Vector3 value) { nodes[t].Scale = value; }
     public static Matrix4x4 Transform_get_localToWorldMatrix(Transform t) { return nodes[t].Place; }
@@ -232,6 +243,7 @@ public static class Engine
     public static Vector3 Transform_get_position(Transform t) { return nodes[t].Place.GetColumn(3); }
     public static void Transform_set_position(Transform t, Vector3 value) { Node n = nodes[t]; n.Position = n.Parent == null ? value : Inverse(n.Parent.Place).MultiplyPoint3x4(value); }
     public static Vector3 Transform_get_up(Transform t) { return ((Vector3)nodes[t].Place.GetColumn(1)).normalized; }
+    public static Vector3 Transform_get_forward(Transform t) { return ((Vector3)nodes[t].Place.GetColumn(2)).normalized; }
     public static Vector3 Transform_TransformPoint(Transform t, Vector3 p) { return nodes[t].Place.MultiplyPoint3x4(p); }
     public static Vector3 Transform_InverseTransformPoint(Transform t, Vector3 p) { return Inverse(nodes[t].Place).MultiplyPoint3x4(p); }
     public static int Transform_get_childCount(Transform t) { return nodes[t].Children.Count; }
@@ -380,7 +392,7 @@ public static class Engine
     public static void Mesh_set_normals(Mesh m, Vector3[] v) { Ready(m).Normals = v; }
     public static void Mesh_set_uv(Mesh m, Vector2[] v) { Ready(m).Uv = v; }
     public static void Mesh_set_triangles(Mesh m, int[] v) { Mesh_set_subMeshCount(m, 1); Ready(m).Triangles[0] = v; }
-    public static Vector3[] Mesh_get_vertices(Mesh m) { return Ready(m).Vertices; }
+    public static Vector3[] Mesh_get_vertices(Mesh m) { return (Vector3[])Ready(m).Vertices.Clone(); }
     public static Vector3[] Mesh_get_normals(Mesh m) { return Ready(m).Normals; }
     public static Vector2[] Mesh_get_uv(Mesh m) { return Ready(m).Uv; }
     public static Vector4[] Mesh_get_tangents(Mesh m) { return Ready(m).Tangents; }

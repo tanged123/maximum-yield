@@ -8,6 +8,7 @@ using HarmonyLib;
 using NuclearOption.SavedMission;
 using PlaneVariants;
 using PlaneVariants.Ac48;
+using PlaneVariants.F35b;
 using PlaneVariants.F4j;
 using PlaneVariants.Mig29k;
 using PlaneVariants.P220m;
@@ -58,6 +59,7 @@ internal static class Check
             F4J(arguments.ElementAtOrDefault(0));
             Su34MP();
             AC48();
+            F35B(arguments.ElementAtOrDefault(2));
             string macmillan = arguments.ElementAtOrDefault(1);
             Su57M(macmillan);
             B1R(macmillan);
@@ -259,6 +261,81 @@ internal static class Check
             return (u.y * v.z - u.z * v.y) * n.x + (u.z * v.x - u.x * v.z) * n.y + (u.x * v.y - u.y * v.x) * n.z > 0f;
         }), "a gun's tube is seen from outside on every side");
     }
+
+    /// <param name="mod">The F-35A mod's DLL, if it is at hand.</param>
+    private static void F35B(string mod)
+    {
+        Aircraft ours = Plane(new[] { "fuselage", "tail", "wing1b_L", "wing1b_R" }, "Bays");
+        Func<string, Node> part = name => Engine.Of(ours).Children.Single(node => node.Name == name);
+        part("tail").Position = new Vector3(0f, -0.26f, -3.75f);
+        part("fuselage").Position = new Vector3(0f, 0.04f, 3.34f);
+        Node nozzle = Node("nozzle", part("tail")), push = Node("thrustTransform", nozzle), haze = Node("heat_haze", part("tail"));
+        nozzle.Position = new Vector3(0f, 0.13f, -0.21f);
+        AccessTools.Field(typeof(JetNozzle), "thrustTransform").SetValue(Engine.Add<JetNozzle>(nozzle), push.Transform);
+        Engine.Add<Turbojet>(Engine.Of(ours));
+        AccessTools.Field(typeof(FuelTank), "fuelCapacity").SetValue(Engine.Add<FuelTank>(part("fuselage")), 1000f);
+        FieldInfo turning = AccessTools.Field(typeof(ControlsFilter), "flyByWire"), hover = AccessTools.Field(typeof(ControlsFilter), "autoHover");
+        var filter = Engine.Add<ControlsFilter>(Engine.Of(ours));
+        turning.SetValue(filter, Activator.CreateInstance(turning.FieldType, true));
+        hover.SetValue(filter, Activator.CreateInstance(hover.FieldType, true));
+
+        AircraftDefinition definition = Definition();
+        bool refused = false;
+        try { new JumpJet().Change(definition, ours); }
+        catch (InvalidOperationException) { refused = true; }
+        That(refused, "no F-35B without the Vortex to take the hover from");
+
+        Aircraft vortex = Plane(new[] { "liftFan" });
+        foreach (int i in new[] { 0, 1 }) Engine.Add<AudioSource>(Engine.Of(vortex).Children.Single(node => node.Name == "liftFan"));
+        object holds = Activator.CreateInstance(hover.FieldType, true);
+        AccessTools.Field(hover.FieldType, "Enabled").SetValue(holds, true);
+        AccessTools.Field(hover.FieldType, "hoverBaseThrottle").SetValue(holds, 0.8f);
+        hover.SetValue(Engine.Add<ControlsFilter>(Engine.Of(vortex)), holds);
+        var theirs = Engine.New<AircraftDefinition>();
+        theirs.unitPrefab = Engine.Of(vortex).Object;
+        Encyclopedia.Lookup["SmallFighter1"] = theirs;
+        new JumpJet().Change(definition, ours);
+
+        object held = hover.GetValue(filter);
+        That(!ReferenceEquals(held, holds) && Field<bool>(held, "Enabled") && Field<float>(held, "hoverBaseThrottle") == 0.8f, "it holds a hover as the Vortex does, with numbers of its own");
+        That(definition.aircraftParameters.verticalLanding && Field<float>(ours.GetComponentsInChildren<FuelTank>(true).Single(), "fuelCapacity") == 700f, "lands on the spot, and has less fuel");
+
+        // The game's own code turns the nozzle.
+        var system = ours.GetComponentsInChildren<SwivelDuctSystem>(true).Single();
+        That((push.Transform.position - new Vector3(0f, -0.13f, -3.96f)).magnitude < 0.001f && push.Transform.forward.z > 0.999f, "looking back, the thrust is where it was");
+        Animate(system, "movingPanels", 1f);
+        Animate(system, "thrustDoors", 1f);
+        That(push.Transform.forward.y > 0.999f && haze.Transform.forward.y > 0.999f, "looking down, it pushes straight up");
+        That(push.Transform.position.z < -4.5f && push.Transform.position.z > -5f, "from under the tail");
+        Transform fan = Below(ours, "Lift fan thrust");
+        That(fan.forward.y > 0.99f && fan.position.z > 2.8f, "the fan pushes up from behind the cockpit");
+        foreach (string side in new[] { "L", "R" }) That(Below(ours, "Lift roll post " + side).forward.y > 0.999f, "roll post " + side + " pushes up");
+        That(Below(ours, "Lift fan door").forward.y > 0.8f, "the fan's door opens upward");
+        That(Below(ours, "Lift intake door L").TransformPoint(new Vector3(0.4f, 0f, 0f)).y > 1.4f && Below(ours, "Lift intake door R").TransformPoint(new Vector3(-0.4f, 0f, 0f)).y > 1.4f, "so do the two behind it");
+
+        var inputs = new ControlInputs { yaw = 1f };
+        Array bearings = Field<Array>(system, "bearings");
+        object swing = bearings.GetValue(0);
+        AccessTools.Method(swing.GetType(), "Animate").Invoke(swing, new object[] { 1f, inputs });
+        That(push.Transform.forward.x < -0.2f && push.Transform.forward.y > 0.95f, "turning right pushes the tail left");
+
+        if (mod == null)
+        {
+            Console.WriteLine("left  the F-35A mod's own code, because its DLL wasn't given");
+            return;
+        }
+        var harmony = new Harmony("check jump jet");
+        new JumpJet().Patch(harmony, Assembly.LoadFrom(mod));
+        That(harmony.GetPatchedMethods().Count() == 2, "the F-35A's mod has the two methods that it patches");
+    }
+
+    private static void Animate(SwivelDuctSystem system, string what, float amount)
+    {
+        Array all = Field<Array>(system, what);
+        foreach (object one in all) AccessTools.Method(one.GetType(), "Animate").Invoke(one, new object[] { amount });
+    }
+
+    private static Transform Below(Aircraft aircraft, string name) { return aircraft.GetComponentsInChildren<Transform>(true).Single(one => one.name == name); }
 
     /// <param name="mod">The F-4E mod's DLL, if it is at hand.</param>
     private static void F4J(string mod)

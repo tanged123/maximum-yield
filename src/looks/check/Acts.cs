@@ -626,6 +626,57 @@ internal static class Acts
             if (first != 0 || (key == "Su34_Fullback" && then != 0)) Console.WriteLine("THROWN the Su-34's own paint is gone");
             Whole(key, plane);
         }
+
+        Hovering();
+    }
+
+    /// <summary>The F-35A's mod makes its model anew for every aircraft. Here it is a shape on the back and one around the nozzle.</summary>
+    private static void Hovering()
+    {
+        const string File = "F35A.Vector";
+        Type mod = Stage.Mod(File, "Vector2080.Plugin"), levels = Stage.Mod(File, "Vector2080.Lod");
+        Material his = Stage.Paint("their paint", "_BaseMap");
+        AccessTools.Field(Stage.Mod(File, "Vector2080.AggressorLivery"), "Originals").SetValue(null, new[] { his, his, his });
+        MethodInfo visual = AccessTools.Method(mod, "Visual");
+        Stage.Give<GameObject>(visual);
+        Mesh back = Stage.Shape("back", 9), tail = Stage.Shape("tail", 9);
+        Engine.Data(back).Vertices[0] = new Vector3(0f, 1f, 3f);
+        for (int i = 0; i < 3; i++) Engine.Data(tail).Vertices[i] = new Vector3(i * .1f, 0f, -4.5f);
+        string[] joints = { "Lift nozzle 1", "Lift nozzle 2", "Lift nozzle 3", "Lift fan", "Lift fan door", "Lift intake door L", "Lift intake door R" };
+        foreach (string key in new[] { "MY_F35B", "F35A_Vector2080", "MY_F35B without joints" })
+        {
+            Node root = Stage.Node(key + "(Clone)"), model = Stage.Node("model", root);
+            Aircraft plane = Stage.Plane(root, key.Split(' ')[0]);
+            bool ours = key.StartsWith("MY_"), whole = !key.Contains(" ");
+            if (ours && whole) foreach (string joint in joints) Stage.Node(joint, root);
+            Node upper = Stage.Show(Stage.Node("back", model), back, his), rear = Stage.Show(Stage.Node("tail", model), tail, his);
+            object level = Engine.Add(upper, levels);
+            foreach (string field in new[] { "full", "mid", "far" }) AccessTools.Field(levels, field).SetValue(level, back);
+            Stage.Answer = model.Object;
+            visual.Invoke(null, new object[] { root.Transform });
+            Stage.Wait();
+            Stage.Tree(key, root);
+            Mesh now = upper.Transform.GetComponent<MeshFilter>().sharedMesh;
+            Renderer round = rear.Transform.GetComponent<Renderer>();
+            Action<bool, string> must = (right, what) => { if (!right) Console.WriteLine("THROWN " + key + ": " + what); };
+            must(Math.Abs(Engine.Data(now).Vertices[0].y - (ours ? 1.15f : 1f)) < .001f && Engine.Data(back).Vertices[0].y == 1f, "the back's height");
+            must(ReferenceEquals(AccessTools.Field(levels, "far").GetValue(level), now), "its shape from far away");
+            must((round.sharedMaterial.name == "Looks F-35B skin") == ours, "its paint");
+            must(round.sharedMaterials.Length == (ours && whole ? 2 : 1), "the round nozzle");
+            if (!ours || !whole) continue;
+
+            Component show = root.Components.Last();
+            Node door = root.Children.Single(node => node.Name == "Lift fan door"), bend = root.Children.Single(node => node.Name == "Lift nozzle 1");
+            Action<float, float> turn = (opened, turned) => { door.Transform.localEulerAngles = new Vector3(opened, 0f, 0f); bend.Transform.localEulerAngles = new Vector3(turned, 0f, 0f); Stage.Call(show, show.GetType(), "LateUpdate"); };
+            Func<Node, bool> seen = node => node.Children.All(shape => shape.Active);
+            must(!seen(door) && !seen(bend), "its fan shows while it is shut");
+            turn(-62f, 0f);
+            must(seen(door) && !seen(bend) && round.sharedMaterials.Length == 2, "the fan alone");
+            turn(-62f, -30f);
+            must(seen(bend) && round.sharedMaterials.Length == 1, "the turned nozzle in place of the round one");
+            turn(0f, 0f);
+            must(!seen(door) && !seen(bend) && round.sharedMaterials.Length == 2, "shut again");
+        }
     }
 
     private static Aircraft Variant(string key, string paint, string parts)

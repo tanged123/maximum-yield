@@ -50,6 +50,14 @@ internal static class Macmillan
         return readers.Count;
     }
 
+    /// <summary>The same for one method of a mod that isn't his.</summary>
+    internal static void Answer(Harmony harmony, MethodBase method, Variant variant)
+    {
+        if (!Reads(method)) throw new InvalidOperationException($"{method.Name} no longer asks for the key");
+        originals[variant.Key] = variant.From;
+        harmony.Patch(method, transpiler: new HarmonyMethod(typeof(Macmillan), nameof(Translate)));
+    }
+
     /// <summary>Enters the copy wherever his mods look an aircraft up in a table. They fill those at their start, so this comes later.</summary>
     internal static void Enter(Variant variant)
     {

@@ -31,13 +31,17 @@ def relief(name,S,depth):
 def wear(name,S,low,high,blur):
     """a sheet against its own blur: what its author drew of lines and dirt"""
     a=Image.open(WORK+name).convert('L').resize((S,S),Image.LANCZOS); b=np.asarray(a.filter(ImageFilter.GaussianBlur(blur))).astype('f4'); return np.clip((np.asarray(a).astype('f4')+12)/(b+12),low,high)[...,None]
+def tube(paint,name,a,b,r0,r1,n=18):
+    """a straight one between any two points, closed at both ends"""
+    a,b=np.array(a,float),np.array(b,float); d=(b-a)/np.linalg.norm(b-a); u=np.cross(d,[1.,0,0] if abs(d[0])<.9 else [0,1.,0]); u/=np.linalg.norm(u); w=np.cross(d,u); q=np.linspace(0,2*np.pi,n+1)[:-1]
+    ring=np.cos(q)[:,None]*u+np.sin(q)[:,None]*w; hull(paint,name,np.concatenate([a+ring*r0,b+ring*r1]))
 def save(path,objects,hanger,before=''):
-    """One mesh per paint and hanger, in the hanger's own axes. hanger takes the middle of a shape and returns the end of an object's path; the shape hangs on that object, which the mod calls by the same name with `before` in front."""
+    """One mesh per paint and hanger, in the hanger's own axes. Without objects the hangers are parts of the game, and the meshes stay in the aircraft's axes. hanger takes the middle of a shape and returns the end of an object's path; the shape hangs on that object, which the mod calls by the same name with `before` in front."""
     groups={}
     for paint,name,v,n,t in made: groups.setdefault((paint,hanger(name,v.mean(0))),[]).append((v,n,t))
     d=struct.pack('<B',len(groups))
     for (paint,end),parts in groups.items():
-        x,=[x for x in objects if x['active'] and x['path'].split('/')[-1]==end]; to=np.linalg.inv(x['m'])
+        x={'m':np.eye(4)} if objects is None else [x for x in objects if x['active'] and x['path'].split('/')[-1]==end][0]; to=np.linalg.inv(x['m'])
         v=np.concatenate([q[0] for q in parts])@to[:3,:3].T+to[:3,3]; n=np.concatenate([q[1] for q in parts])@x['m'][:3,:3]; n/=np.linalg.norm(n,axis=1,keepdims=True).clip(1e-9)
         first=np.cumsum([0]+[len(q[0]) for q in parts]); t=np.concatenate([q[2]+f for q,f in zip(parts,first)])
         if np.linalg.det(x['m'][:3,:3])<0: t=t[:,::-1]

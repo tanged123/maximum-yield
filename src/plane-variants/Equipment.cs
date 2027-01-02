@@ -89,6 +89,19 @@ internal static class Equipment
         return set;
     }
 
+    /// <summary>A station in one place, at the end of the list. Loadouts get an empty place for it.</summary>
+    internal static HardpointSet Single(Aircraft aircraft, AircraftParameters parameters, string name, Vector3 at, AeroPart carrier)
+    {
+        var set = new HardpointSet
+        {
+            name = name, SymmetryName = "", precludingHardpointSets = new List<byte>(), weaponOptions = new List<WeaponMount> { null },
+            hardpoints = new List<Hardpoint> { Pylon(aircraft, name, at, carrier) }
+        };
+        aircraft.weaponManager.hardpointSets = aircraft.weaponManager.hardpointSets.Append(set).ToArray();
+        foreach (Loadout loadout in (parameters.StandardLoadouts ?? new StandardLoadout[0]).Select(one => one.loadout).Append(parameters.DefaultPlayerLoadout)) loadout?.mounts.Add(Loadout.Mount.Empty);
+        return set;
+    }
+
     private static Hardpoint Pylon(Aircraft aircraft, string name, Vector3 at, AeroPart wing)
     {
         Transform place = new GameObject(name).transform;

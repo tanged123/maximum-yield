@@ -157,11 +157,28 @@ public static class Engine
         Destroyed.Add(o);
         Node n = Of(o);
         if (n != null && ReferenceEquals(n.Object, o) && n.Parent != null) n.Parent.Children.Remove(n);
+        if (n != null && o is Component) n.Components.Remove((Component)o);
     }
     public static T ScriptableObject_CreateInstance<T>() where T : ScriptableObject { return New<T>(); }
-    /// <summary>Only for shapes: no look copies anything else.</summary>
+    /// <summary>What a check gives for the copy of an object with children. Looks need none.</summary>
+    public static Func<GameObject, GameObject> Copies = o => { throw new NotSupportedException("a copy of " + nodes[o].Name); };
+    public static T Object_Instantiate<T>(T o, Transform parent, bool stays) where T : UObject
+    {
+        GameObject copy = Copies((GameObject)(UObject)o);
+        nodes[copy].Parent = nodes[parent];
+        nodes[parent].Children.Add(nodes[copy]);
+        return (T)(UObject)copy;
+    }
+    /// <summary>Shapes and the game's lists of numbers.</summary>
     public static T Object_Instantiate<T>(T o) where T : UObject
     {
+        if (o is ScriptableObject)
+        {
+            var twin = (T)New(o.GetType());
+            for (Type type = o.GetType(); type != typeof(ScriptableObject); type = type.BaseType)
+                foreach (FieldInfo field in type.GetFields(Any | BindingFlags.DeclaredOnly)) field.SetValue(twin, field.GetValue(o));
+            return twin;
+        }
         if (!(o is Mesh)) throw new NotSupportedException("a copy of " + o.GetType());
         MeshData old = Ready((Mesh)(UObject)o);
         var copy = (T)New(typeof(T));
@@ -184,6 +201,7 @@ public static class Engine
     public static Component GameObject_AddComponent(GameObject g, Type type) { return Add(nodes[g], type); }
     public static T GameObject_GetComponent<T>(GameObject g) { return Component_GetComponent<T>(nodes[g].Transform); }
     public static T[] GameObject_GetComponentsInChildren<T>(GameObject g, bool all) { return Component_GetComponentsInChildren<T>(nodes[g].Transform, all); }
+    public static T GameObject_GetComponentInChildren<T>(GameObject g, bool all) { return GameObject_GetComponentsInChildren<T>(g, all).FirstOrDefault(); }
     public static Transform Component_get_transform(Component c) { return nodes[c].Transform; }
     public static GameObject Component_get_gameObject(Component c) { return nodes[c].Object; }
     private static IEnumerable<object> On(Node n) { return n.Components.Cast<object>().Concat(new object[] { n.Transform }); }

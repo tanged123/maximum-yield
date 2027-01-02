@@ -598,6 +598,19 @@ internal static class Acts
             if (!jet[0].StartsWith("MY_") && plane.GetComponentsInChildren<Renderer>(true).Any(one => one.sharedMaterial.name.StartsWith("Looks") || one.forceRenderingOff)) Console.WriteLine("THROWN the original has the variant's look");
         }
 
+        // Ours too, but its paint is part of its skin.
+        foreach (string[] plane in new[]
+        {
+            new[] { "MY_AC48", "fuselage cockpit_F cockpit_R tailboom_L tailboom_R" }, new[] { "BS_UC48Bustard", "fuselage cockpit_F cockpit_R tailboom_L tailboom_R" }, new[] { "MY_AC48", "fuselage cockpit_F" },
+        })
+        {
+            Aircraft transport = Variant(plane[0], "UC-48 skin", plane[1]);
+            Stage.Wake(transport);
+            Stage.Wait();
+            Whole(plane[0], transport);
+            if (transport.GetComponentsInChildren<Renderer>(true).Count(one => one.sharedMaterial.name == "Looks AC-48 skin") != (plane[0] == "MY_AC48" ? plane[1].Split(' ').Length : 0)) Console.WriteLine("THROWN the wrong aircraft is dark grey, or not all of it");
+        }
+
         Type asks = Stage.Mod("Su34Fullback_V2.0.0", "Su34.Su34Runtime"), pictures = Stage.Mod("Su34Fullback_V2.0.0", "Su34.Materials");
         Stage.Skip(AccessTools.Method(asks, "SkinIndex"));
         foreach (string key in new[] { "MY_Su34MP", "Su34_Fullback" })

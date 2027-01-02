@@ -7,6 +7,7 @@ using System.Reflection;
 using HarmonyLib;
 using NuclearOption.SavedMission;
 using PlaneVariants;
+using PlaneVariants.Ac48;
 using PlaneVariants.F4j;
 using PlaneVariants.Mig29k;
 using PlaneVariants.P220m;
@@ -56,6 +57,7 @@ internal static class Check
             P220M();
             F4J(arguments.ElementAtOrDefault(0));
             Su34MP();
+            AC48();
             string macmillan = arguments.ElementAtOrDefault(1);
             Su57M(macmillan);
             B1R(macmillan);
@@ -186,6 +188,76 @@ internal static class Check
         That(sets[0].weaponOptions.Contains(late) && sets[3].weaponOptions.Contains(late) && !sets[1].weaponOptions.Contains(late), "both pairs of pylons take what the Primrose's take");
         Radar radar = ours.GetComponentsInChildren<Radar>(true).Single();
         That(radar.RadarParameters.maxRange == 90000f && Field<float>(radar, "radarCone") == 180f, "its radar looks all around");
+    }
+
+    /// <summary>The game's side gun, as far as it is used: shapes, turret, three firing cones and the gun.</summary>
+    private static GameObject SideGunOfTheGame()
+    {
+        Node root = Node("turret_76mm_SideMount"), foot = Node("angleOffset", root), turret = Node("turret", foot), gun = Node("gun", turret), barrel = Node("barrel", gun);
+        foreach (Node shape in new[] { foot, turret, gun, barrel, Node("ammoRack", root) }) { Engine.Add<MeshFilter>(shape); Engine.Add<MeshRenderer>(shape); }
+        foreach (string effect in new[] { "sparks", "muzzle", "muzzleSmoke" }) Node(effect, barrel);
+        Node("muzzleFlash", gun);
+        Engine.Add<ColorableMount>(root);
+        Func<string, bool, FiringCone> lookout = (name, exclusion) =>
+        {
+            var cone = new FiringCone();
+            AccessTools.Field(typeof(FiringCone), "transform").SetValue(cone, Engine.Add<Transform>(Node(name, foot)));
+            AccessTools.Field(typeof(FiringCone), "exclusion").SetValue(cone, exclusion);
+            return cone;
+        };
+        Turret aims = Engine.Add<Turret>(turret);
+        AccessTools.Field(typeof(Turret), "firingCones").SetValue(aims, new[] { lookout("firingCone", false), lookout("firingConeExclusion1", true), lookout("firingConeExclusion2", true) });
+        FieldInfo flashes = AccessTools.Field(typeof(Gun), "muzzleParticles");
+        flashes.SetValue(Engine.Add<Gun>(gun), Array.CreateInstance(flashes.FieldType.GetElementType(), 0));
+        return root.Object;
+    }
+
+    private static void AC48()
+    {
+        string[] parts = { "cockpit_F", "nose", "fuselage" }, stations = { "Cargo Bay", "Door guns", "Inner Wing Pylons", "Outer Wing Pylons" };
+        Aircraft original = Plane(parts, stations), ours = Plane(parts, stations);
+        AircraftDefinition definition = Definition();
+        Func<Loadout> full = () => new Loadout(ours.weaponManager.hardpointSets.Select(set => new Loadout.Mount(set.weaponOptions[1])).ToList());
+        definition.aircraftParameters.DefaultPlayerLoadout = full();
+        definition.aircraftParameters.StandardLoadouts = new[] { new StandardLoadout { Name = "Supplies", loadout = full() } };
+        ((Unit)ours).definition = definition;
+        Engine.Of(ours).Parent = Node("shelf");
+        WeaponMount donor = Mount("76mmSideMount");
+        donor.info = Engine.New<WeaponInfo>();
+        donor.prefab = SideGunOfTheGame();
+        Engine.Copies = _ => SideGunOfTheGame();
+        var gunship = new Gunship();
+        gunship.Change(definition, ours);
+        HardpointSet[] sets = ours.weaponManager.hardpointSets;
+        That(string.Join(", ", sets.Select(set => set.name)) == "Inner Wing Pylons, Outer Wing Pylons, Front Gun, Middle Gun, Rear Gun", "three guns in place of the hold and the door guns");
+        That(sets.Skip(2).All(set => set.hardpoints.Count == 1 && set.hardpoints[0].transform.position.x < -1f), "all three in the left side");
+
+        var book = Engine.New<Encyclopedia>();
+        book.IndexLookup = new List<INetworkDefinition>();
+        book.weaponMounts = new List<WeaponMount>();
+        AccessTools.Property(typeof(Roster), "Book").SetValue(null, book);
+        gunship.Stock(ours, original);
+        gunship.Stock(ours, original);
+        That(book.weaponMounts.Count == 3 && book.IndexLookup.Count == 3 && sets.Skip(2).All(set => set.weaponOptions.Count == 2), "each gun is in the game's list and on its station once");
+        foreach (Loadout loadout in new[] { definition.aircraftParameters.DefaultPlayerLoadout, definition.aircraftParameters.StandardLoadouts[0].loadout })
+            That(Keys(loadout) == "Inner Wing Pylons weapon, Outer Wing Pylons weapon, MY_AC48_30mm, MY_AC48_40mm, MY_AC48_105mm", "a ready-made loadout has all three guns");
+        That(book.weaponMounts.Select(mount => mount.info).Distinct().Count() == 3, "each gun is a weapon of its own, or the game would fire them as one");
+        foreach (WeaponMount mount in book.weaponMounts)
+        {
+            Gun gun = mount.prefab.GetComponentInChildren<Gun>(true);
+            FiringCone[] cones = Field<FiringCone[]>(mount.prefab.GetComponentInChildren<Turret>(true), "firingCones");
+            That(ReferenceEquals(gun.info, mount.info) && Field<int>(gun, "magazineCapacity") == mount.ammo && Field<MissileDefinition>(gun, "guidedProjectile") == null && cones.Length == 1
+                && mount.prefab.GetComponentsInChildren<MeshFilter>(true).Length == 4, $"{mount.mountName}: its own shells, barrel and one firing cone");
+        }
+        Mesh tube = Tubes.Shape("tube", (0f, 1f), (2f, 1f));
+        Vector3[] at = tube.vertices, facing = tube.normals;
+        int[] faces = tube.triangles;
+        That(Enumerable.Range(0, faces.Length / 3).All(i =>
+        {
+            Vector3 a = at[faces[i * 3]], b = at[faces[i * 3 + 1]], c = at[faces[i * 3 + 2]], n = facing[faces[i * 3]];
+            Vector3 u = b - a, v = c - a;
+            return (u.y * v.z - u.z * v.y) * n.x + (u.z * v.x - u.x * v.z) * n.y + (u.x * v.y - u.y * v.x) * n.z > 0f;
+        }), "a gun's tube is seen from outside on every side");
     }
 
     /// <param name="mod">The F-4E mod's DLL, if it is at hand.</param>

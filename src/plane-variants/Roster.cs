@@ -18,6 +18,9 @@ internal static class Roster
     private static readonly ConditionalWeakTable<Hangar, AircraftDefinition[]> seen = new ConditionalWeakTable<Hangar, AircraftDefinition[]>();
     private static Variant[] wanted = Array.Empty<Variant>();
 
+    /// <summary>The game's list, while it is being filled.</summary>
+    internal static Encyclopedia Book { get; private set; }
+
     internal static IReadOnlyDictionary<Variant, AircraftDefinition> Built => built;
 
     internal static void Choose(Variant[] variants) => wanted = variants;
@@ -25,6 +28,7 @@ internal static class Roster
     /// <summary>Called whenever the game has filled its list, which then needs the variants again. One that fails leaves the others alone.</summary>
     internal static void Enter(Encyclopedia book)
     {
+        Book = book;
         bool entered = false;
         foreach (Variant variant in wanted)
         {

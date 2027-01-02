@@ -12,11 +12,12 @@ namespace PlaneVariants;
 /// Adds more versions of aircraft that are already in the pack. Each is a copy of an installed aircraft, made in memory at every start
 /// and changed there, so no file of its author is changed or included. What it looks like is the business of our plugin Looks.
 /// </summary>
-[BepInPlugin(Guid, "Plane Variants", "1.2.0")]
+[BepInPlugin(Guid, "Plane Variants", "1.3.0")]
 [BepInDependency("com.nikkorap.blueprinter")]
 [BepInDependency("tanged123.legacymodcompat", BepInDependency.DependencyFlags.SoftDependency)] // it repairs some of the originals, so it goes first
 [BepInDependency("com.user.f4phantom", BepInDependency.DependencyFlags.SoftDependency)] // the F-4J patches its code
 [BepInDependency(Su57m.StrongFelon.Mod, BepInDependency.DependencyFlags.SoftDependency)] // as do the Su-57M and the B-1R theirs
+[BepInDependency("tanged123.bustard", BepInDependency.DependencyFlags.SoftDependency)] // it makes the AC-48's original, so it goes first
 [BepInDependency(B1r.Regional.Mod, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -28,6 +29,7 @@ public sealed class Plugin : BaseUnityPlugin
     {
         new Su39.Frogfoot39(), new Mig29k.SeaFulcrum(), new P220m.SubHunter(), new F4j.NavyPhantom(),
         new Su57m.StrongFelon(), new B1r.Regional(), new Su34mp.Jammer(),
+        new Ac48.Gunship(),
     };
 
     private static Encyclopedia book;

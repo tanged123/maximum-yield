@@ -207,7 +207,7 @@ const route=()=>{const h=location.hash.slice(1);S.tab=V[h]?h:'aircraft';draw()};
 addEventListener('hashchange',route);
 let wide=0;const seenSize=new ResizeObserver(()=>{if(innerWidth!=wide){wide=innerWidth;ladder()}});seenSize.observe(document.body);
 $('lead').textContent=`Guide to the Nuclear Option modpack: ${D.aircraft.length} aircraft, ${D.weapons.filter(w=>!minor(w)).length} missiles, bombs and drones, ${D.ships.length} ships and ${D.vehicles.length} ground units, with what they cost, what they can do and what we changed.`;
-if(D.since.mods)$('state').textContent=`This shows the pack in development. ${D.since.mods.length?`Not in version ${D.since.version} yet: ${D.since.mods.map(m=>D.mods[m][0].split(',')[0]).join(', ')}. Other numbers`:'Some numbers'} may differ from version ${D.since.version}.`;
+if(D.since.mods)$('state').textContent=`This shows the pack in development. Not in version ${D.since.version} yet: ${D.since.mods.map(m=>D.mods[m][0].split(',')[0]).join(', ')}. Other numbers may differ from ${D.since.version} too.`;
 const start=o=>{if(o?.f)Object.assign(S,o);route()};
 window.claude?.hot?.snapshot?.(()=>({pick:S.pick,f:S.f}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

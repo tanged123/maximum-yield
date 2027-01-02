@@ -1,0 +1,3586 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Terrain_naval"
+ },
+ "missionSettings": {
+  "description": "Sunrise over the Ignus Archipelago. Primeva has put an aircraft carrier into the sky: the AC-91 Palisade, 268 metres from wingtip to wingtip, with 48 drones in its hangars. It is on its way to the depot on Ashwood island, and without the depot Ashwood Air Base can't fight on.\u000b\u000bTake a fighter from Ashwood Air Base and fly west to the patrol point. Two F-15EX join you there. Four MiG-29s come first, then the carrier. It stays about fifty kilometres west of the depot and fires from there.\u000b\u000bShoot down the Palisade before eight of the depot's ten buildings are gone. You have forty minutes.\u000b\u000bTwo Rafale Ms come with you, and every five minutes four more fighters arrive from Cliffline. Let them keep the drones busy.\u000b\u000bIt won't fall to one pass. Go for the engine housings on both sides of the hull: its missile launchers sit in them, and it can't stay up once five of its eight engines are out. Its missiles reach 60 kilometres and its lasers shoot down what comes in slowly, so fire many missiles at once, turn away and come back with more.\u000b\u000bBring medium-range missiles, as many as you can carry. At rank 7 there is an ADF-01 with a laser of its own. You can fly again after being shot down.",
+  "allowEventContent": false,
+  "Tags": [],
+  "playerMode": "SingleAndMultiplayer",
+  "allowRespawn": true,
+  "playerStartingRank": 5,
+  "rankMultiplier": 2.0,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 10000.0,
+  "strategicEscalationThreshold": 10000.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": true,
+   "Value": {
+    "Position": {
+     "x": 76800.0,
+     "y": 420.0,
+     "z": -31800.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": -0.5,
+     "z": 0.0,
+     "w": 0.866025
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 0,
+  "wrecksDecayTime": 0.0
+ },
+ "environment": {
+  "timeOfDay": 6.5,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.5,
+  "cloudAltitude": 2500.0,
+  "windSpeed": 4.0,
+  "windTurbulence": 0.0,
+  "windHeading": 90.0,
+  "windRandom": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [
+  {
+   "type": "F15EX_MTD",
+   "faction": "Boscali",
+   "UniqueName": "Lance 2",
+   "globalPosition": {
+    "x": 46000.0,
+    "y": 3200.0,
+    "z": -27000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM1_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "F15EX_MTD",
+   "faction": "Boscali",
+   "UniqueName": "Lance 3",
+   "globalPosition": {
+    "x": 46000.0,
+    "y": 3200.0,
+    "z": -29000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": -0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM1_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 230.0
+  },
+  {
+   "type": "mig29_Fulcrum",
+   "faction": "Primeva",
+   "UniqueName": "Fulcrum 1",
+   "globalPosition": {
+    "x": -4000.0,
+    "y": 6000.0,
+    "z": -24000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "mig29_gsh301_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_R27R_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_R73_outer"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_cmpod_flares"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "mig29_Fulcrum",
+   "faction": "Primeva",
+   "UniqueName": "Fulcrum 2",
+   "globalPosition": {
+    "x": -4000.0,
+    "y": 6000.0,
+    "z": -26000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "mig29_gsh301_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_R27R_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_R73_outer"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_cmpod_flares"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "mig29_Fulcrum",
+   "faction": "Primeva",
+   "UniqueName": "Fulcrum 3",
+   "globalPosition": {
+    "x": -4000.0,
+    "y": 5000.0,
+    "z": -31000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "mig29_gsh301_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_R27R_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_R73_outer"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_cmpod_flares"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "mig29_Fulcrum",
+   "faction": "Primeva",
+   "UniqueName": "Fulcrum 4",
+   "globalPosition": {
+    "x": -4000.0,
+    "y": 5000.0,
+    "z": -33000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "mig29_gsh301_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_R27R_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_R73_outer"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "mig29_cmpod_flares"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 250.0
+  },
+  {
+   "type": "AC91_Palisade",
+   "faction": "Primeva",
+   "UniqueName": "Palisade",
+   "globalPosition": {
+    "x": 4000.0,
+    "y": 4000.0,
+    "z": -19200.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": []
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 150.0
+  },
+  {
+   "type": "Su57_Felon",
+   "faction": "Primeva",
+   "UniqueName": "Felon 1",
+   "globalPosition": {
+    "x": 8000.0,
+    "y": 5000.0,
+    "z": -17500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "Su57_GSh301_Internal"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su57_MB_AAM2"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su57_MB_AAM1"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su57_SB_AAM3"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "Su57_Felon",
+   "faction": "Primeva",
+   "UniqueName": "Felon 2",
+   "globalPosition": {
+    "x": 8000.0,
+    "y": 5000.0,
+    "z": -21000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "Su57_GSh301_Internal"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su57_MB_AAM2"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su57_MB_AAM1"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "Su57_SB_AAM3"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 2",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 3500.0,
+    "z": -24000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Saber 3",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 3500.0,
+    "z": -26000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Dagger 1",
+   "globalPosition": {
+    "x": 62600.0,
+    "y": 3650.0,
+    "z": -23500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Dagger 2",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 3800.0,
+    "z": -25000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Dagger 3",
+   "globalPosition": {
+    "x": 62600.0,
+    "y": 3950.0,
+    "z": -26500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Dagger 4",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 4100.0,
+    "z": -28000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "F15EX_MTD",
+   "faction": "Boscali",
+   "UniqueName": "Anvil 1",
+   "globalPosition": {
+    "x": 62600.0,
+    "y": 3650.0,
+    "z": -23500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM1_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "F15EX_MTD",
+   "faction": "Boscali",
+   "UniqueName": "Anvil 2",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 3800.0,
+    "z": -25000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM1_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "F15EX_MTD",
+   "faction": "Boscali",
+   "UniqueName": "Anvil 3",
+   "globalPosition": {
+    "x": 62600.0,
+    "y": 3950.0,
+    "z": -26500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM1_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "F15EX_MTD",
+   "faction": "Boscali",
+   "UniqueName": "Anvil 4",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 4100.0,
+    "z": -28000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM1_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Cobalt 1",
+   "globalPosition": {
+    "x": 62600.0,
+    "y": 3650.0,
+    "z": -23500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Cobalt 2",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 3800.0,
+    "z": -25000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Cobalt 3",
+   "globalPosition": {
+    "x": 62600.0,
+    "y": 3950.0,
+    "z": -26500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Cobalt 4",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 4100.0,
+    "z": -28000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "F15EX_MTD",
+   "faction": "Boscali",
+   "UniqueName": "Hammer 1",
+   "globalPosition": {
+    "x": 62600.0,
+    "y": 3650.0,
+    "z": -23500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM1_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "F15EX_MTD",
+   "faction": "Boscali",
+   "UniqueName": "Hammer 2",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 3800.0,
+    "z": -25000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM1_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "F15EX_MTD",
+   "faction": "Boscali",
+   "UniqueName": "Hammer 3",
+   "globalPosition": {
+    "x": 62600.0,
+    "y": 3950.0,
+    "z": -26500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM1_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "F15EX_MTD",
+   "faction": "Boscali",
+   "UniqueName": "Hammer 4",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 4100.0,
+    "z": -28000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "gun_20mm_internal_500"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "AAM2_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM1_single"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "F15EX_AAM3_single"
+     },
+     {
+      "Type": "Empty"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Flint 1",
+   "globalPosition": {
+    "x": 62600.0,
+    "y": 3650.0,
+    "z": -23500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Flint 2",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 3800.0,
+    "z": -25000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Flint 3",
+   "globalPosition": {
+    "x": 62600.0,
+    "y": 3950.0,
+    "z": -26500.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  },
+  {
+   "type": "RafaleM_AC8",
+   "faction": "Boscali",
+   "UniqueName": "Flint 4",
+   "globalPosition": {
+    "x": 62000.0,
+    "y": 4100.0,
+    "z": -28000.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.737277,
+    "z": 0.0,
+    "w": -0.67559
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Type": "Weapon",
+      "Key": "autocannon_27mm_internal"
+     },
+     {
+      "Type": "Empty"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM1_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM2_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "RafaleM_S_AAM3_single"
+     },
+     {
+      "Type": "Weapon",
+      "Key": "TailHook_Multirole1"
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 1.0,
+   "skill": 1.0,
+   "bravery": 10.0,
+   "startingSpeed": 240.0
+  }
+ ],
+ "vehicles": [
+  {
+   "type": "RadarSAM1",
+   "faction": "Boscali",
+   "UniqueName": "Depot 11 RadarSAM1",
+   "globalPosition": {
+    "x": 53780.0,
+    "y": 11.3,
+    "z": -29960.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "SPAAG2",
+   "faction": "Boscali",
+   "UniqueName": "Depot 12 SPAAG2",
+   "globalPosition": {
+    "x": 53700.0,
+    "y": 11.100000000000001,
+    "z": -29900.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  },
+  {
+   "type": "SPAAG1",
+   "faction": "Boscali",
+   "UniqueName": "Depot 13 SPAAG1",
+   "globalPosition": {
+    "x": 54360.0,
+    "y": 11.100000000000001,
+    "z": -29450.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "holdPosition": true,
+   "skill": 0.5,
+   "waypoints": []
+  }
+ ],
+ "ships": [],
+ "buildings": [
+  {
+   "type": "storageTank",
+   "faction": "Boscali",
+   "UniqueName": "Depot 1 storageTank",
+   "globalPosition": {
+    "x": 54420.0,
+    "y": 11.8,
+    "z": -29200.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "storageTank",
+   "faction": "Boscali",
+   "UniqueName": "Depot 2 storageTank",
+   "globalPosition": {
+    "x": 54450.0,
+    "y": 11.8,
+    "z": -29200.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "storageTank",
+   "faction": "Boscali",
+   "UniqueName": "Depot 3 storageTank",
+   "globalPosition": {
+    "x": 54420.0,
+    "y": 11.8,
+    "z": -29170.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "storageTank",
+   "faction": "Boscali",
+   "UniqueName": "Depot 4 storageTank",
+   "globalPosition": {
+    "x": 54450.0,
+    "y": 11.8,
+    "z": -29170.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "ammoDump",
+   "faction": "Boscali",
+   "UniqueName": "Depot 5 ammoDump",
+   "globalPosition": {
+    "x": 54150.0,
+    "y": 10.100000000000001,
+    "z": -29300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "ammunitionBunker",
+   "faction": "Boscali",
+   "UniqueName": "Depot 6 ammunitionBunker",
+   "globalPosition": {
+    "x": 54150.0,
+    "y": 8.3,
+    "z": -29180.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "radarStation1",
+   "faction": "Boscali",
+   "UniqueName": "Depot 7 radarStation1",
+   "globalPosition": {
+    "x": 54550.0,
+    "y": 20.1,
+    "z": -29300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "factory_large",
+   "faction": "Boscali",
+   "UniqueName": "Depot 8 factory_large",
+   "globalPosition": {
+    "x": 54300.0,
+    "y": 20.3,
+    "z": -29300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "factory_large",
+   "faction": "Boscali",
+   "UniqueName": "Depot 9 factory_large",
+   "globalPosition": {
+    "x": 54300.0,
+    "y": 20.3,
+    "z": -29150.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  },
+  {
+   "type": "factory_tall",
+   "faction": "Boscali",
+   "UniqueName": "Depot 10 factory_tall",
+   "globalPosition": {
+    "x": 54420.0,
+    "y": 34.5,
+    "z": -29300.0
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.707107,
+    "z": 0.0,
+    "w": 0.707107
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "capturable": false,
+   "Airbase": "",
+   "factoryOptions": {
+    "productionType": "",
+    "productionTime": 900.0
+   }
+  }
+ ],
+ "scenery": [],
+ "containers": [],
+ "missiles": [],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": false,
+   "preventDonation": true,
+   "supplies": [
+    {
+     "UnitType": "F15EX_MTD",
+     "Count": 4
+    },
+    {
+     "UnitType": "RafaleM_AC8",
+     "Count": 4
+    },
+    {
+     "UnitType": "JAS39E_Gripen",
+     "Count": 4
+    },
+    {
+     "UnitType": "Su33_FlankerD",
+     "Count": 4
+    },
+    {
+     "UnitType": "Su35S",
+     "Count": 4
+    },
+    {
+     "UnitType": "MiG31B",
+     "Count": 4
+    },
+    {
+     "UnitType": "Multirole1",
+     "Count": 4
+    },
+    {
+     "UnitType": "ASFX_ShindenII",
+     "Count": 4
+    },
+    {
+     "UnitType": "Su57_Felon",
+     "Count": 4
+    },
+    {
+     "UnitType": "F35A_Vector2080",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_F22E_StrikeRaptor",
+     "Count": 4
+    },
+    {
+     "UnitType": "Aryx_Interceptor1",
+     "Count": 4
+    },
+    {
+     "UnitType": "AC7_YF23_BlackWidowII",
+     "Count": 4
+    },
+    {
+     "UnitType": "ADF01_FALKEN",
+     "Count": 1
+    }
+   ],
+   "startingBalance": 1000.0,
+   "playerJoinAllowance": 80.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 4.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 2.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [
+     "COIN",
+     "trainer",
+     "VTOLTrainer1",
+     "AttackHelo1",
+     "UtilityHelo1",
+     "QuadVTOL1",
+     "CAS1",
+     "EW1",
+     "Fighter1",
+     "SmallFighter1",
+     "FastBomber1",
+     "Darkreach",
+     "CargoJet1",
+     "UCAV1",
+     "Aryx_F16M_KingViper",
+     "Aryx_LightFighter1",
+     "Aryx_CargoPlane1",
+     "Aryx_PropAttacker1",
+     "Aryx_LightHelicopter1",
+     "P_MiniDrone1",
+     "P_Trisurface1",
+     "A55BEvictor_Local",
+     "SuperBuccaneerS1A_Local",
+     "NukeOps_Huntsmen",
+     "SAH24_WildVepr",
+     "1509_palafighter1",
+     "kestrel",
+     "PALA_KR44_Revenant",
+     "J20_NativeMinimum",
+     "Eroge_J36_Yulong",
+     "JF17_Thunder",
+     "baanish_centurion",
+     "baanish_praetor",
+     "AH16N_LittleOwl",
+     "PB22Trident",
+     "OH58D_Kiowa",
+     "E9_Blackout",
+     "P5_Mako",
+     "YAL1",
+     "CFA44_Nosferatu",
+     "X02S_StrikeWyvern",
+     "XFA27_Scarface",
+     "XFA33B_Fenrir",
+     "ADFX02_Morgan",
+     "ADA01B_Adler",
+     "ADF11F_Raven",
+     "EA36_AC8",
+     "C31F_Transport",
+     "B1B_Lancer",
+     "F15C_Eagle",
+     "F15E_StrikeEagle",
+     "F16XL",
+     "qs46",
+     "A10E_Thunderbolt",
+     "AH31_Kukri",
+     "JP_FS20_CTOL",
+     "JP_FS20_E",
+     "JP_EF20_G",
+     "JP_KR67_B",
+     "JP_KRB67_A",
+     "JP_KR67_X2",
+     "JP_KC75",
+     "JP_AC75",
+     "jp_superheavy_ground_test",
+     "jp_bg280_bomber",
+     "BlueThunder",
+     "ka50_blackshark",
+     "MiG21K",
+     "Su25_Frogfoot",
+     "mig29_Fulcrum",
+     "mig29smt_Fulcrum",
+     "Su34_Fullback",
+     "P220Primrose",
+     "HeavyLiftTandem1",
+     "ms17poacher",
+     "B52J",
+     "UT_Angler",
+     "UT_Skua",
+     "F4E_Phantom",
+     "CI-39",
+     "CI-41",
+     "CI-42",
+     "CI-43",
+     "BS_RH68Sparrowhawk",
+     "SAH10A_Adder",
+     "SolFaith_TankHelo1",
+     "Behemoth_BigVepr",
+     "BS_FS9BLawin",
+     "baanish_varun",
+     "F35C_LightningII",
+     "Mirage4000",
+     "Su47_Berkut",
+     "JP_FQ20_AN",
+     "BS_KR37Rosomakha",
+     "JP_FS42",
+     "BS_UC48Bustard",
+     "JP_B75",
+     "MY_FR88_Peregrine",
+     "BS_Nightjar",
+     "UFO",
+     "ADF11F_WeaponUAV",
+     "PWMK1",
+     "LVT_Leviathan",
+     "LVT_Borei",
+     "LVT_Ohio",
+     "LVT_Columbia",
+     "LVT_Belgorod",
+     "solar_su30",
+     "J16_StrikeFlanker",
+     "AC91_Palisade"
+    ],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 76800.0,
+      "y": 420.0,
+      "z": -31800.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": -0.5,
+      "z": 0.0,
+      "w": 0.866025
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": true,
+   "preventDonation": true,
+   "supplies": [],
+   "startingBalance": 999999.0,
+   "playerJoinAllowance": 99999.0,
+   "playerTaxRate": 0.0,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "reserveVehicles": 0,
+   "ignoreCargoSupply": true,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": true,
+    "Value": {
+     "Position": {
+      "x": 76800.0,
+      "y": 420.0,
+      "z": -31800.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": -0.5,
+      "z": 0.0,
+      "w": 0.866025
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "City Airport",
+   "DisplayName": "City Airport",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2100.0,
+   "Center": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "SelectionPosition": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "SE Airbase",
+   "DisplayName": "Ashwood Air Base",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2600.0,
+   "Center": {
+    "x": 74648.0,
+    "y": 0.0,
+    "z": -28520.0
+   },
+   "SelectionPosition": {
+    "x": 73798.7,
+    "y": 13.29,
+    "z": -30105.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NW Airbase",
+   "DisplayName": "NW Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2283.0,
+   "Center": {
+    "x": -75861.84,
+    "y": 13.6,
+    "z": 33605.49
+   },
+   "SelectionPosition": {
+    "x": -76375.84,
+    "y": 10.97,
+    "z": 33652.69
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island7 Airstrip",
+   "DisplayName": "Island7 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 713.0,
+   "Center": {
+    "x": -37929.88,
+    "y": 14.6,
+    "z": 11240.94
+   },
+   "SelectionPosition": {
+    "x": -38201.08,
+    "y": 14.6,
+    "z": 11257.04
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island9 Airstrip",
+   "DisplayName": "Island9 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1100.0,
+   "Center": {
+    "x": -13454.6,
+    "y": 11.0,
+    "z": 30503.2
+   },
+   "SelectionPosition": {
+    "x": -13327.36,
+    "y": 11.04,
+    "z": 31289.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island14 Airstrip",
+   "DisplayName": "Island14 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1032.0,
+   "Center": {
+    "x": 55365.0,
+    "y": 10.0,
+    "z": -27038.0
+   },
+   "SelectionPosition": {
+    "x": 55121.8,
+    "y": 9.84,
+    "z": -27373.5
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "SW Airbase",
+   "DisplayName": "SW Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1394.0,
+   "Center": {
+    "x": -74591.8,
+    "y": 12.5,
+    "z": -28639.36
+   },
+   "SelectionPosition": {
+    "x": -75528.51,
+    "y": 9.38,
+    "z": -28557.09
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "NE Airbase",
+   "DisplayName": "Cliffline Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1592.0,
+   "Center": {
+    "x": 69687.6,
+    "y": 11.58,
+    "z": 26056.8
+   },
+   "SelectionPosition": {
+    "x": 70792.99,
+    "y": 7.73,
+    "z": 26749.83
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island5 Airstrip",
+   "DisplayName": "Island5 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 879.0,
+   "Center": {
+    "x": 42140.1,
+    "y": 9.64,
+    "z": -213.2
+   },
+   "SelectionPosition": {
+    "x": 42324.8,
+    "y": 6.65,
+    "z": 95.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "unitGroups": [],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Begin"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 1",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 1"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Brief 2",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say brief 2"
+   ],
+   "seconds": 16.0
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Patrol",
+   "Faction": "Boscali",
+   "DisplayName": "PATROL POINT",
+   "Hidden": false,
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 40000.0,
+      "y": 3000.0,
+      "z": -28000.0
+     },
+     "Range": 1500.0
+    }
+   ]
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Patrol trigger",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End patrol",
+    "Spawn Lances",
+    "Spawn picket",
+    "Say picket",
+    "Fight picket"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": 40000.0,
+      "y": 3000.0,
+      "z": -28000.0
+     },
+     "Range": 7000.0
+    }
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Picket",
+   "Faction": "Boscali",
+   "DisplayName": "MIG-29",
+   "Hidden": false,
+   "Outcomes": [
+    "End picket",
+    "Start pause"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Fulcrum 1",
+    "Fulcrum 2",
+    "Fulcrum 3",
+    "Fulcrum 4"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Picket limit",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "End picket",
+    "Start pause"
+   ],
+   "seconds": 300.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Pause",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn carrier",
+    "Spawn Sabers",
+    "Say carrier",
+    "Fight carrier"
+   ],
+   "seconds": 10.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Carrier",
+   "Faction": "Boscali",
+   "DisplayName": "AC-91 PALISADE",
+   "Hidden": false,
+   "Outcomes": [
+    "End fight",
+    "Say down",
+    "Start fall"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Palisade"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Hint",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say hint"
+   ],
+   "seconds": 45.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Dagger ready",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn Dagger",
+    "Say Dagger"
+   ],
+   "seconds": 240.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Anvil ready",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn Anvil",
+    "Say Anvil"
+   ],
+   "seconds": 540.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Cobalt ready",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn Cobalt",
+    "Say Cobalt"
+   ],
+   "seconds": 840.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Hammer ready",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn Hammer",
+    "Say Hammer"
+   ],
+   "seconds": 1140.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Flint ready",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Spawn Flint",
+    "Say Flint"
+   ],
+   "seconds": 1440.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Find Tanks",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Reveal Tanks",
+    "Say Tanks"
+   ],
+   "seconds": 20.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Find Stores",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Reveal Stores",
+    "Say Stores"
+   ],
+   "seconds": 600.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Find Works",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Reveal Works",
+    "Say Works"
+   ],
+   "seconds": 1200.0
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Half the depot",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say half"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.5,
+   "targetUnits": [
+    "Depot 1 storageTank",
+    "Depot 2 storageTank",
+    "Depot 3 storageTank",
+    "Depot 4 storageTank",
+    "Depot 5 ammoDump",
+    "Depot 6 ammunitionBunker",
+    "Depot 7 radarStation1",
+    "Depot 8 factory_large",
+    "Depot 9 factory_large",
+    "Depot 10 factory_tall"
+   ]
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Destroy the depot",
+   "Faction": "Primeva",
+   "DisplayName": "Destroy the depot",
+   "Hidden": true,
+   "Outcomes": [
+    "Say depot lost",
+    "Primeva wins"
+   ],
+   "completeOrder": "CompleteSome",
+   "completeSomePercent": 0.8,
+   "targetUnits": [
+    "Depot 1 storageTank",
+    "Depot 2 storageTank",
+    "Depot 3 storageTank",
+    "Depot 4 storageTank",
+    "Depot 5 ammoDump",
+    "Depot 6 ammunitionBunker",
+    "Depot 7 radarStation1",
+    "Depot 8 factory_large",
+    "Depot 9 factory_large",
+    "Depot 10 factory_tall"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Warning",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say warning"
+   ],
+   "seconds": 1800.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Too late",
+   "Faction": "Primeva",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say too late",
+    "Primeva wins"
+   ],
+   "seconds": 2400.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Fall",
+   "Faction": "Boscali",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Say won",
+    "Boscali wins"
+   ],
+   "seconds": 70.0
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Brief 1",
+    "Brief 2",
+    "Patrol",
+    "Patrol trigger"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 1",
+   "Message": "Ashwood Control: radar has one contact in the west. It's the size of a ship, and it's at four thousand metres.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say brief 2",
+   "Message": "Ashwood Control: Lance flight is waiting at the patrol point. Join them and head west.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End patrol",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Patrol"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Lances",
+   "UnitsToSpawn": [
+    "Lance 2",
+    "Lance 3"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn picket",
+   "UnitsToSpawn": [
+    "Fulcrum 1",
+    "Fulcrum 2",
+    "Fulcrum 3",
+    "Fulcrum 4"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say picket",
+   "Message": "Lance 2: with you. Four MiG-29s, west, coming straight at us.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight picket",
+   "objectivesToStart": [
+    "Picket",
+    "Picket limit"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End picket",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Picket",
+    "Picket limit"
+   ]
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start pause",
+   "objectivesToStart": [
+    "Pause"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn carrier",
+   "UnitsToSpawn": [
+    "Palisade",
+    "Felon 1",
+    "Felon 2"
+   ]
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Sabers",
+   "UnitsToSpawn": [
+    "Saber 2",
+    "Saber 3"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say carrier",
+   "Message": "Lance 3: I see it. That's one aircraft? It's launching drones.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Fight carrier",
+   "objectivesToStart": [
+    "Carrier",
+    "Destroy the depot",
+    "Half the depot",
+    "Hint",
+    "Warning",
+    "Too late",
+    "Find Tanks",
+    "Find Stores",
+    "Find Works",
+    "Dagger ready",
+    "Anvil ready",
+    "Cobalt ready",
+    "Hammer ready",
+    "Flint ready"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say hint",
+   "Message": "Ashwood Control: aim for the engine housings next to the hull. The missile launchers are in there too.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Dagger",
+   "UnitsToSpawn": [
+    "Dagger 1",
+    "Dagger 2",
+    "Dagger 3",
+    "Dagger 4"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Dagger",
+   "Message": "Ashwood Control: Dagger flight is on the way, four aircraft, passing north of the depot.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Anvil",
+   "UnitsToSpawn": [
+    "Anvil 1",
+    "Anvil 2",
+    "Anvil 3",
+    "Anvil 4"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Anvil",
+   "Message": "Ashwood Control: Anvil flight is on the way, four aircraft, passing north of the depot.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Cobalt",
+   "UnitsToSpawn": [
+    "Cobalt 1",
+    "Cobalt 2",
+    "Cobalt 3",
+    "Cobalt 4"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Cobalt",
+   "Message": "Ashwood Control: Cobalt flight is on the way, four aircraft, passing north of the depot.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Hammer",
+   "UnitsToSpawn": [
+    "Hammer 1",
+    "Hammer 2",
+    "Hammer 3",
+    "Hammer 4"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Hammer",
+   "Message": "Ashwood Control: Hammer flight is on the way, four aircraft, passing north of the depot.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "Spawn Flint",
+   "UnitsToSpawn": [
+    "Flint 1",
+    "Flint 2",
+    "Flint 3",
+    "Flint 4"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Flint",
+   "Message": "Ashwood Control: Flint flight is on the way, four aircraft, passing north of the depot.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "RevealUnit",
+   "UniqueName": "Reveal Tanks",
+   "UnitsToReveal": [
+    "Depot 1 storageTank",
+    "Depot 2 storageTank",
+    "Depot 3 storageTank",
+    "Depot 4 storageTank"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Tanks",
+   "Message": "Ashwood Control: missiles in the air, heading for the fuel tanks!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "RevealUnit",
+   "UniqueName": "Reveal Stores",
+   "UnitsToReveal": [
+    "Depot 5 ammoDump",
+    "Depot 6 ammunitionBunker",
+    "Depot 7 radarStation1"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Stores",
+   "Message": "Ashwood Control: now they're firing at the ammunition and the radar.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "RevealUnit",
+   "UniqueName": "Reveal Works",
+   "UnitsToReveal": [
+    "Depot 8 factory_large",
+    "Depot 9 factory_large",
+    "Depot 10 factory_tall"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say Works",
+   "Message": "Ashwood Control: they've found the workshops. We can't lose those as well.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say half",
+   "Message": "Ashwood Control: half the depot is burning. How long until that thing comes down?",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say depot lost",
+   "Message": "Ashwood Control: the depot's gone. All aircraft, divert to Cliffline.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say warning",
+   "Message": "Ashwood Control: there are landing ships behind it. Ten more minutes and they're in range of us.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say too late",
+   "Message": "Ashwood Control: the landing ships are here, and it's still up there. We're leaving Ashwood.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Primeva wins",
+   "endType": "Victory",
+   "endDelay": 10.0
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "End fight",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Destroy the depot",
+    "Half the depot",
+    "Hint",
+    "Warning",
+    "Too late",
+    "Find Tanks",
+    "Find Stores",
+    "Find Works",
+    "Dagger ready",
+    "Anvil ready",
+    "Cobalt ready",
+    "Hammer ready",
+    "Flint ready"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say down",
+   "Message": "Lance 2: it's going down! Get out from under it!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Start fall",
+   "objectivesToStart": [
+    "Fall"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Say won",
+   "Message": "Ashwood Control: the contact's gone from radar, and the depot still stands. Come home, all of you.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": false
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Boscali wins",
+   "endType": "Victory",
+   "endDelay": 14.0
+  }
+ ]
+}

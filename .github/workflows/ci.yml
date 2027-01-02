@@ -27,9 +27,11 @@ jobs:
       - name: Check the unit records and the tables made from them
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
+          BASE: ${{ github.base_ref || 'main' }}
         run: |
-          # A change that needs both repositories has a branch of the same name in each.
+          # A change that needs both repositories has a branch of the same name in each. One that stands on such a change uses its.
           git clone --quiet --depth 1 --branch "$BRANCH" https://github.com/tanged123/equalizer-mod ../equalizer-mod 2>/dev/null ||
+            git clone --quiet --depth 1 --branch "$BASE" https://github.com/tanged123/equalizer-mod ../equalizer-mod 2>/dev/null ||
             git clone --quiet --depth 1 https://github.com/tanged123/equalizer-mod ../equalizer-mod
           python3 tools/units/test_units.py
           python3 tools/units/build.py --check

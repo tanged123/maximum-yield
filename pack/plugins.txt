@@ -31,3 +31,4 @@ tsunami
 vanilla-markers
 vanilla-weapons
 winchester
+wing-vapour

@@ -40,6 +40,7 @@ Code that is part of the pack and has no repo of its own. The other home-made pa
 | `radio-director` | Speaks the stories of missions on the radio, with characters who react to the battle; the recordings are not included ([details](radio-director/README.md)) |
 | `star-front-carriers` | Lets eight superplanes carry the missile that reaches StarFront's satellites ([details](star-front-carriers/README.md)) |
 | `canopy-water` | Draws the water on canopies and aircraft with Better Weather while Dawn Visual Pack makes all other weather, and wets runways and roads ([details](canopy-water/README.md)) |
+| `wing-vapour` | Gives all aircraft the same fast vapour over the wings and the same shock cone near Mach 1, in place of the mods' own ([details](wing-vapour/README.md)) |
 | `mission-weather` | Keeps the weather and time of day that the mission or the Customize Mission page sets ([details](mission-weather/README.md)) |
 | `mission-wingmen` | Keeps the wingmen of the modpack's missions with the player, instead of flying home after the first fight ([details](mission-wingmen/README.md)) |
 | `winchester` | Sends computer-flown jets home when their missiles are gone, instead of fighting on with the gun ([details](winchester/README.md)) |

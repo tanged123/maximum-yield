@@ -38,6 +38,7 @@ dotnet run --project src/chaff/check/rules
 dotnet run --project src/ground-traffic/check/sim
 dotnet run --project src/far-horizon/check/bands
 dotnet run --project src/vanilla-markers/check/rules
+dotnet run --project src/wing-vapour/check/rules
 dotnet run --project src/radio-director/check/rules missions
 dotnet run --project src/f15-eagle/check
 dotnet run --project src/black-widow/check

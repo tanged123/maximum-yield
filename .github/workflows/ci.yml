@@ -59,6 +59,8 @@ jobs:
         run: dotnet run --project src/mission-wingmen/check/rules
       - name: Check the rules for unit markers
         run: dotnet run --project src/vanilla-markers/check/rules
+      - name: Check when vapour forms and that wings are found
+        run: dotnet run --project src/wing-vapour/check/rules
       - name: Check the model reader and sums of the F-15s
         run: dotnet run --project src/f15-eagle/check
       - name: Check the model reader of the YF-23

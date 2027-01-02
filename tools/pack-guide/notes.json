@@ -79,6 +79,7 @@
     "rosomakha": ["KR-37 Rosomakha, rebuilt from GrabowMar's Boscali Summer", "GrabowMar", "https://github.com/GrabowMar/Boscali-Summer", ["BS_KR37"]],
     "bustard": ["UC-48 Bustard, rebuilt from GrabowMar's Boscali Summer", "GrabowMar", "https://github.com/GrabowMar/Boscali-Summer", ["BS_UC48"]],
     "lawin": ["FS-9B Lawin, after the one in GrabowMar's Boscali Summer", "GrabowMar", "https://github.com/GrabowMar/Boscali-Summer", ["BS_FS9B"]],
+    "light-carrier": ["Light Carrier, made for this pack from the game's Cursor", "", "", []],
     "plane-variants": ["Plane Variants, made for this pack from other mods' aircraft", "", "", []],
     "peregrine": ["FR-88 Peregrine, made for this pack from the FR-80 Huntsman", "oxygenwalrus", "", ["MY_"]],
     "solar-su30": ["Su-30VXN Gandiva", "KyleisRed", "", ["vk24m", "sr31r", "rotary_30mm_internal"]],

@@ -714,6 +714,8 @@ namespace ModpackBalance
             ["solar_su30"] = ("Flanker", "", 1),
             ["Su35S"] = ("Flanker", "", 2),
             ["J16_StrikeFlanker"] = ("Flanker", "", 3),
+            ["SmallCarrier1"] = ("Cursor", "LFD", 0),
+            ["MY_VectorCVL"] = ("Cursor", "Vector Class", 1),
             ["Destroyer1"] = ("Dynamo", "Destroyer", 0),
             ["UT_DynamoS"] = ("Dynamo", "Dynamo-S", 1),
             ["1509_Battleship1"] = ("Destrier", "Battleship", 0),

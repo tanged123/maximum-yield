@@ -457,6 +457,11 @@ good = [{ line = "MQ-53 Mantis is finished" }, { line = "The Mantis family has 3
 bad = ["The Mantis family has 0 of", "The Mantis family has 1 of", "The Mantis family has 2 of", "No MQ-53", "No RQ-53", "so there is only the one Mantis", "has only the game's weapons", "stays in one piece", "doesn't come apart", "so they stay grey in every livery", "The MQ-53 goes without", "The MQ-53 stays an unarmed prototype", "so the drones go home without a target", "The MQ-53 Mantis isn't installed"]
 
 [[plugin]]
+name = "Light Carrier"
+good = [{ line = "Vector Class Light Carrier made from the Cursor" }]
+bad = ["No light carrier"]
+
+[[plugin]]
 name = "Plane Variants"
 good = [{ line = "Su-39 Frogfoot made from the Su-25 Frogfoot" }]
 bad = ["No Su-39 Frogfoot", "lacks some weapons", "The variants are missing"]

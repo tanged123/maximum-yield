@@ -22,10 +22,25 @@ height = 6.3
 [SmallCarrier1]
 name = "Cursor Class LFD"
 mod = "game"
+family = "Cursor"
+version = "LFD"
 class = "Carrier"
 arsenal = "Boscali"
 symbol = "assault_ship"
 height = 5.8
+
+# Made from the Cursor in memory, with its hull, weapons and price.
+[MY_VectorCVL]
+name = "Vector Class Light Carrier"
+mod = "light-carrier"
+family = "Cursor"
+version = "Vector Class"
+class = "Carrier"
+side = "Primeva"
+symbol = "light_carrier"
+ai = "common"
+height = 5.8
+note = "A Cursor with a ski-jump and a new island. It has the Cursor's short-range defences only, so it needs escorts. Helicopters, drones and light jets fly from it; a player can take a faster jet off the ski-jump than the computer will."
 
 [Destroyer1]
 name = "Dynamo Class Destroyer"

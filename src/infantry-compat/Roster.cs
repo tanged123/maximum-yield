@@ -14,8 +14,11 @@ internal static class Roster
 {
     private const string SquadKey = "LEO_INF_", OwnKey = "LEO_";
 
-    /// <summary>Standing in two files. The mod gives every squad 4.2 m, the room it takes in the field.</summary>
-    private const float PackedWidth = 1.8f, PackedLengthEach = 0.45f;
+    /// <summary>
+    /// Crouched in two files. The mod gives every squad 4.2 m, the room it takes in the field, and 1.82 m of height. Eight men
+    /// must fit each half of the UH-90 Ibis's bay, which is 1.9 m wide, 2.8 m long and 1.8 m high, and the UC-48 Bustard's is 1.7 m high.
+    /// </summary>
+    private const float PackedWidth = 1.8f, PackedLengthEach = 0.34f, PackedHeight = 1.6f;
 
     private static readonly HashSet<string> Offered = new(new[]
     {
@@ -46,6 +49,7 @@ internal static class Roster
             if (!packed || Disabled(unit)) continue;
             unit.width = PackedWidth;
             unit.length = PackedLengthEach * unit.manpower;
+            unit.height = PackedHeight;
         }
         foreach (BuildingDefinition building in __0.buildings)
             if (building?.jsonKey != null && building.jsonKey.StartsWith(OwnKey, StringComparison.Ordinal)) Disabled(building) = true;

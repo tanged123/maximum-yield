@@ -57,6 +57,28 @@ V['super_gun']=[(A,c(32,40,22)),(C,c(32,40,17.5)),(C,r(22,10,20,44)),(A,r(26,0,1
 V['sam_fixed']=[(A,line('M10 60 L54 60',5)),(A,line('M32 60 V50',10))]+[(A,msl(x,y,52,6.5)) for x,y in ((17,10),(27,4),(37,4),(47,10))]
 V['radar_fixed']=[(A,r(14,50,36,9,2)),(A,r(28,34,8,18)),(A,p('M8 14 Q32 30 56 14 L56 22 Q32 39 8 22 Z'))]
 V['mortar']=wheels()+[(C,c(32,36,12.5)),(A,c(32,36,9)),(C,c(32,36,4.5))]
+# --- soldiers: seen from the front, like the people on the research symbols, each with the weapon of the squad ---
+def man(x,y,k=1.0,gap=0):
+    """A helmeted soldier from the front: x is the middle, y the top of the helmet, k the size (1 = 40 wide, 40 high)."""
+    f=lambda a,b:f'{x+a*k:.2f} {y+b*k:.2f}'
+    shapes=[p(f'M{f(-12,12)} Q{f(-12,0)} {f(0,0)} Q{f(12,0)} {f(12,12)} H{x+15*k:.2f} V{y+15.5*k:.2f} H{x-15*k:.2f} V{y+12*k:.2f} Z'),
+            p(f'M{f(-8.5,18)} H{x+8.5*k:.2f} Q{f(8,27)} {f(0,28)} Q{f(-8,27)} {f(-8.5,18)} Z'),
+            p(f'M{f(-20,44)} V{y+38*k:.2f} Q{f(-19,30)} {f(-9,29.5)} L{f(0,36)} L{f(9,29.5)} Q{f(19,30)} {f(20,38)} V{y+44*k:.2f} Z')]
+    cut=[f'<g stroke="#000" stroke-width="{2*gap}" stroke-linejoin="round">{"".join(shapes)}</g>'] if gap else []
+    return [(C,s) for s in cut]+[(A,s) for s in shapes]
+def turned(shapes,deg,x,y): return f'<g transform="rotate({deg} {x} {y})">{shapes}</g>'
+def over(shapes,gap=3): # a thing in front: a clear rim, then the thing
+    return [(C,f'<g stroke="#000" stroke-width="{2*gap}" stroke-linejoin="round">{shapes}</g>'),(A,shapes)]
+RIFLE=poly(3,38,3,48,14,45,22,45,24,54,30,54,29,45,36,45,38,53,44,52,42,44,47,44,47,42.5,63,42.5,63,39.5,47,39.5,47,37,22,37,20,39)+r(30,33,10,2.5)
+TUBE=poly(2,20,8,23,38,23,38,31,8,31,2,34)+poly(40,24.500,46,19,62,27,46,35,40,29.5)
+V['infantry']=man(13.5,10,.66)+man(50.5,10,.66)+man(32,13,1.05,3)
+V['infantry_assault']=man(32,3,1.05)+over(turned(RIFLE,-28,32,44))
+V['infantry_at']=man(31,8,1.1)+over(turned(TUBE,-12,32,27).replace('<g transform="','<g transform="translate(0 16) '))
+V['infantry_mg']=man(21,4,.95)+over(r(8,37,26,9,1)+r(34,39,28,4)+r(56,37.5,6,7,1)+r(4,39,5,5)+r(14,33.5,12,4))+[(A,line('M28 46 L18 61 M28 46 L42 61',4.5)),(A,r(25.5,45,5,6))]
+V['infantry_manpads']=man(22,17,1.0)+over(turned(r(38,16,9,42,1)+r(35.5,38,14,7,1)+p('M42.500 0 L46 6 V14 H39 V6 Z'),24,42,40))
+V['infantry_recon']=man(32,3,1.05)+over(r(14,27,15,19,4)+r(35,27,15,19,4)+r(17,21,9,7,1)+r(38,21,9,7,1)+r(28,30,8,7),2.5)+[(C,c(21.5,38,4.2)),(C,c(42.5,38,4.2))]
+V['infantry_mortar']=man(18,10,.9)+over(turned(r(37,8,10,46,1),22,42,54))+[(A,line('M50 32 L60 59 M50 32 L46 59',3.5)),(A,r(28,54,13,5,1))]
+V['infantry_para']=[(A,p('M3 27 Q5 2 32 2 Q59 2 61 27 Q56 22 50.500 27 Q46 22 41 27 Q32 21 23 27 Q18 22 13.500 27 Q8 22 3 27 Z')),(A,line('M5 27 L26 41 M59 27 L38 41',2.2))]+man(32,33,.66,2)
 # --- ships ---
 # --- cargo: a container seen from the side, its load cut out of it ---
 def crate(*load): return [(A,r(5,13,54,38,3)),(C,r(11,10,3,44)),(C,r(50,10,3,44))]+[(C,s) for s in load]

@@ -30,6 +30,14 @@ super_gun
 sam_fixed
 radar_fixed
 mortar
+infantry
+infantry_assault
+infantry_at
+infantry_mg
+infantry_manpads
+infantry_recon
+infantry_mortar
+infantry_para
 ammo_crate
 fuel_crate
 naval_crate

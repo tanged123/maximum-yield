@@ -27,6 +27,15 @@ internal static class MapSymbols
         ["sam_fixed"] = "Emplacement1_MANPADS", ["gun"] = "1509_406buildingarty", ["aa_gun_fixed"] = "Emplacement1_23mm",
     });
 
+    /// <summary>What NO Infantry's keys start with. The rest is the kind of squad.</summary>
+    private const string SquadKey = "LEO_INF_", AnySquad = "infantry";
+
+    private static readonly Dictionary<string, string> BySquad = new Dictionary<string, string>
+    {
+        ["ASSAULT_SQUAD"] = "infantry_assault", ["AT_SQUAD"] = "infantry_at", ["MG_TEAM"] = "infantry_mg", ["MANPADS"] = "infantry_manpads",
+        ["RECON"] = "infantry_recon", ["GROUND_MORTAR"] = "infantry_mortar", ["PARATROOPER"] = "infantry_para",
+    };
+
     /// <summary>Every symbol that a rule can give.</summary>
     internal static IEnumerable<string> Used
     {
@@ -34,6 +43,8 @@ internal static class MapSymbols
         {
             foreach (string symbol in ByCode.Values) yield return symbol;
             foreach (string symbol in ByKey.Values) yield return symbol;
+            foreach (string symbol in BySquad.Values) yield return symbol;
+            yield return AnySquad;
             foreach (string symbol in new[] { "carrier", "frigate", "submarine", "sam_radar", "tank", "radar", "supply", "ammo_crate", "fuel_crate", "naval_crate" }) yield return symbol;
         }
     }
@@ -46,6 +57,8 @@ internal static class MapSymbols
         bool ship = kind == UnitKind.Ship || kind == UnitKind.Carrier;
         if (!ship && kind != UnitKind.Vehicle && kind != UnitKind.Building) return null;
         if (key != null && ByKey.TryGetValue(key, out string symbol)) return symbol;
+        if (key != null && key.StartsWith(SquadKey, System.StringComparison.Ordinal))
+            return BySquad.TryGetValue(key.Substring(SquadKey.Length), out symbol) ? symbol : AnySquad;
         if (kind == UnitKind.Building) return null; // the game draws it as a rectangle of its size
         // A unit of a mod that this list doesn't know yet.
         if (ship) return kind == UnitKind.Carrier ? "carrier" : "frigate";

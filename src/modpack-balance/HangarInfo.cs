@@ -40,6 +40,18 @@ namespace ModpackBalance
             return aircraftKey != null && UnitTables.Group.TryGetValue(aircraftKey, out string group) ? group : null;
         }
 
+        /// <summary>
+        /// The family of versions that an aircraft, a ship or a vehicle belongs to, what this version is called in it, and
+        /// its place in the family from 0 up. The family goes by the one at 0. The second is empty if the unit's name says
+        /// what sets it apart. Null for a unit without a family.
+        /// </summary>
+        public static string[] FamilyOf(string unitKey)
+        {
+            return unitKey != null && UnitTables.Family.TryGetValue(unitKey, out (string Name, string Version, int Place) family)
+                ? new[] { family.Name, family.Version, family.Place.ToString(System.Globalization.CultureInfo.InvariantCulture) }
+                : null;
+        }
+
         private static string HomeNation(string aircraftKey)
         {
             return UnitTables.HomeNation.TryGetValue(aircraftKey, out string nation) ? nation : "";

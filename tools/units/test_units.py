@@ -112,6 +112,20 @@ class Records(unittest.TestCase):
         self.assertEqual(says("vehicles", {**tank, "counterpart": "T"}, other), [])
         self.assertIn("other side", says("vehicles", {**tank, "counterpart": "S"}, other)[0])
 
+    def test_a_family_has_several_versions_and_one_lead(self):
+        def says(**fields):
+            return list(units.problems_with_the_families({key: {"family": "AFV8", **record} for key, record in fields.items()}))
+
+        self.assertEqual(says(A={}, B={"leads_family": True}), [])
+        self.assertIn("alone", says(A={})[0])
+        self.assertIn("A and B both lead", says(A={"leads_family": True}, B={"leads_family": True})[0])
+        self.broken("version needs family", version="EW")
+        self.broken("leads_family needs family", leads_family=True)
+        self.assertTrue(any("alone in the family" in problem for problem in found({**GOOD, "family": "F-1"})))
+
+    def test_a_family_goes_by_its_lead_then_by_the_file(self):
+        self.assertEqual(units.families({"A": {"family": "X"}, "B": {}, "C": {"family": "X", "leads_family": True}, "D": {"family": "X"}}), {"X": ["C", "A", "D"]})
+
     def test_an_unknown_kind(self):
         problems = found({**GOOD, "kind": "zeppelin"})
         self.assertTrue(any("kind must be one of" in problem for problem in problems), problems)
@@ -215,6 +229,12 @@ class Tables(unittest.TestCase):
                     '["Example1"] = "US",',
                     '["Example1"] = "Air to air; Strike: GBU-12",'):
             self.assertIn(row, code)
+
+    def test_families_reach_the_plugin(self):
+        code = build.modpack_balance({"aircraft": {}, "ships": {}, "vehicles": {
+            "A": {"name": "AFV8 EW", "family": "AFV8"}, "B": {"name": "Carrier", "family": "AFV8", "version": "APC", "leads_family": True}}})
+        self.assertIn('["B"] = ("AFV8", "APC", 0),', code)
+        self.assertIn('["A"] = ("AFV8", "", 1),', code)
 
     def test_ships_and_hooks(self):
         def plane(**fields):

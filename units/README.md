@@ -36,6 +36,20 @@ mods offer it and gets general ready-made loadouts, and the log names it.
 | `weapons_of` | The nations whose real weapons it may carry. Fictional weapons fit everyone. |
 | `loadouts` | Its ready-made loadouts by job, the first one being the default. `"Close support: AGM-68 \| @Rocket"` names what it prefers. |
 
+## Versions of one vehicle
+
+An aircraft, ship or vehicle that comes in several versions is one row in the lists of the hangar, the encyclopedia, the mission editor
+and the RTS mode. A click opens the row. Only the lists change: each version stays a unit of its own, with its own price, rank and missions.
+
+| Field | Meaning |
+| --- | --- |
+| `family` | What the row is called, such as `AFV8`. The same text in the record of every version, all in one file, two at least. |
+| `version` | What the version is called in the open row. Leave it out if its name is the family's and then what sets it apart: `AFV8 EW` is listed as `EW`. For an aircraft it is a few words after its designation, such as `Carriers`. |
+| `leads_family` | `true` for the version that the family goes by: the row has its symbol and stands under its heading. Only needed if that isn't the first one in the file. |
+
+Aircraft with the same designation, like the F-16M and the F-16XL, are a family without any of this. NOWT sees that by itself.
+The launcher and the radars of a missile battery are one family. Trucks that share a chassis are split by what they do.
+
 ## What counts as a drone
 
 Nobody is aboard, and it is meant to come back. Aircraft like that are in the group `Drones`, vehicles in the class `Ground drone`.

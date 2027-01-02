@@ -6,6 +6,7 @@
 [6x6_1_AA]
 name = "AFV6 AA"
 mod = "game"
+family = "AFV6"
 class = "Air defence gun"
 symbol = "sam_ir"
 height = 1.4
@@ -13,24 +14,29 @@ height = 1.4
 [6x6_1_APC]
 name = "AFV6 APC"
 mod = "game"
+family = "AFV6"
+leads_family = true
 class = "Troop carrier"
 symbol = "apc"
 
 [6x6_1_AT]
 name = "AFV6 AT"
 mod = "game"
+family = "AFV6"
 class = "Anti-tank"
 symbol = "anti_tank"
 
 [6x6_1_IFV]
 name = "AFV6 IFV"
 mod = "game"
+family = "AFV6"
 class = "Fighting vehicle"
 symbol = "ifv"
 
 [AFV8_APC]
 name = "AFV8 APC"
 mod = "game"
+family = "AFV8"
 class = "Troop carrier"
 arsenal = "Boscali"
 counterpart = "Linebreaker_APC"
@@ -40,6 +46,7 @@ height = 1.4
 [AFV8_IFV]
 name = "AFV8 IFV"
 mod = "game"
+family = "AFV8"
 class = "Fighting vehicle"
 arsenal = "Boscali"
 counterpart = "Linebreaker_IFV"
@@ -49,6 +56,7 @@ height = 1.4
 [AFV8_SAM]
 name = "AFV8 Mobile Air Defense"
 mod = "game"
+family = "AFV8"
 class = "Infrared SAM"
 arsenal = "Boscali"
 counterpart = "Linebreaker_SAM"
@@ -58,6 +66,7 @@ height = 1.6
 [SPAAG1]
 name = "AeroSentry SPAAG"
 mod = "game"
+family = "AeroSentry"
 class = "Air defence gun"
 symbol = "aa_gun"
 height = 1.3
@@ -65,12 +74,14 @@ height = 1.3
 [SAMTurret1]
 name = "Boltstrike RAM45 Launcher"
 mod = "game"
+family = "Boltstrike"
 class = "Radar SAM"
 symbol = "sam_fixed"
 
 [SPAAG2]
 name = "FGA-57 Anvil"
 mod = "game"
+family = "Anvil"
 class = "Air defence gun"
 symbol = "aa_gun"
 height = 1.3
@@ -78,12 +89,16 @@ height = 1.3
 [HLT-E]
 name = "HLT CEV"
 mod = "game"
+family = "HLT trucks"
+version = "CEV"
 class = "Engineer"
 symbol = "engineer"
 
 [HLT-FC]
 name = "HLT Fire Control"
 mod = "game"
+family = "HLT radars"
+version = "Fire Control"
 class = "Fire control"
 arsenal = "Boscali"
 counterpart = "Truck2-FC"
@@ -92,6 +107,9 @@ symbol = "command"
 [HLT-L]
 name = "HLT Flatbed"
 mod = "game"
+family = "HLT trucks"
+leads_family = true
+version = "Flatbed"
 class = "Supply"
 arsenal = "Boscali"
 counterpart = "Truck2-L"
@@ -101,6 +119,8 @@ height = 0.9
 [HLT-FT]
 name = "HLT Fuel Tanker"
 mod = "game"
+family = "HLT trucks"
+version = "Fuel Tanker"
 class = "Supply"
 arsenal = "Boscali"
 counterpart = "Truck2-FT"
@@ -109,6 +129,8 @@ symbol = "fuel"
 [HLT-MART]
 name = "HLT Mobile Artillery"
 mod = "game"
+family = "HLT launchers"
+version = "Mobile Artillery"
 class = "Artillery"
 arsenal = "Boscali"
 counterpart = "Truck2-MLRS"
@@ -118,6 +140,8 @@ height = 0.9
 [HLT-M]
 name = "HLT Munitions Truck"
 mod = "game"
+family = "HLT trucks"
+version = "Munitions Truck"
 class = "Supply"
 arsenal = "Boscali"
 counterpart = "Truck2-M"
@@ -127,6 +151,8 @@ height = 0.9
 [HLT-TBM-N]
 name = "HLT Nuclear TBM Launcher"
 mod = "game"
+family = "HLT launchers"
+version = "Nuclear TBM Launcher"
 class = "Ballistic missiles"
 arsenal = "Boscali"
 counterpart = "Truck2-TBM-N"
@@ -135,6 +161,9 @@ symbol = "ballistic_missile"
 [HLT-R]
 name = "HLT Radar Truck"
 mod = "game"
+family = "HLT radars"
+leads_family = true
+version = "Radar Truck"
 class = "Radar"
 arsenal = "Boscali"
 counterpart = "Truck2-R"
@@ -144,6 +173,8 @@ height = 0.9
 [HLT-TBM]
 name = "HLT TBM Launcher"
 mod = "game"
+family = "HLT launchers"
+version = "TBM Launcher"
 class = "Ballistic missiles"
 arsenal = "Boscali"
 counterpart = "Truck2-TBM"
@@ -152,6 +183,8 @@ symbol = "ballistic_missile"
 [HLT-T]
 name = "HLT Tractor"
 mod = "game"
+family = "HLT trucks"
+version = "Tractor"
 class = "Supply"
 arsenal = "Boscali"
 counterpart = "Truck2-T"
@@ -161,42 +194,51 @@ height = 0.9
 [CRAMTrailer1]
 name = "HLT-CRAM"
 mod = "game"
+family = "HLT air defence"
+version = "CRAM"
 class = "Air defence gun"
 symbol = "aa_gun_fixed"
 
 [LaserTrailer1]
 name = "HLT-HEL"
 mod = "game"
+family = "HLT air defence"
+version = "HEL"
 class = "Laser defence"
 symbol = "laser"
 
 [UGV1_grenade]
 name = "Hexhound GMG"
 mod = "game"
+family = "Hexhound"
 class = "Ground drone"
 symbol = "robot"
 
 [UGV1_SAM]
 name = "Hexhound SAM"
 mod = "game"
+family = "Hexhound"
 class = "Ground drone"
 symbol = "sam_ir"
 
 [LightTruck1_AA]
 name = "LCV25 AA"
 mod = "game"
+family = "LCV25"
 class = "Light vehicle"
 symbol = "aa_gun"
 
 [LightTruck1_AT]
 name = "LCV25 AT"
 mod = "game"
+family = "LCV25"
 class = "Light vehicle"
 symbol = "anti_tank"
 
 [LCV45]
 name = "LCV45 Recon Truck"
 mod = "game"
+family = "LCV45"
 class = "Light vehicle"
 symbol = "recon"
 height = 1.3
@@ -204,6 +246,7 @@ height = 1.3
 [Linebreaker_APC]
 name = "Linebreaker APC"
 mod = "game"
+family = "Linebreaker"
 class = "Troop carrier"
 arsenal = "Primeva"
 counterpart = "AFV8_APC"
@@ -213,6 +256,7 @@ height = 1.2
 [Linebreaker_IFV]
 name = "Linebreaker IFV"
 mod = "game"
+family = "Linebreaker"
 class = "Fighting vehicle"
 arsenal = "Primeva"
 counterpart = "AFV8_IFV"
@@ -222,6 +266,7 @@ height = 1.2
 [Linebreaker_SAM]
 name = "Linebreaker SAM"
 mod = "game"
+family = "Linebreaker"
 class = "Infrared SAM"
 arsenal = "Primeva"
 counterpart = "AFV8_SAM"
@@ -237,6 +282,8 @@ symbol = "engineer"
 [Truck2-TBM]
 name = "MSV Ballistic Missile Launcher"
 mod = "game"
+family = "MSV launchers"
+version = "Ballistic Missile Launcher"
 class = "Ballistic missiles"
 arsenal = "Primeva"
 counterpart = "HLT-TBM"
@@ -246,6 +293,8 @@ height = 1.3
 [Truck2-CRAM]
 name = "MSV CRAM"
 mod = "game"
+family = "MSV air defence"
+version = "CRAM"
 class = "Air defence gun"
 arsenal = "Primeva"
 counterpart = "SPAAG1"
@@ -254,6 +303,8 @@ symbol = "aa_gun"
 [Truck2-FC]
 name = "MSV Fire Control"
 mod = "game"
+family = "MSV radars"
+version = "Fire Control"
 class = "Fire control"
 arsenal = "Primeva"
 counterpart = "HLT-FC"
@@ -262,6 +313,8 @@ symbol = "command"
 [Truck2-L]
 name = "MSV Flatbed"
 mod = "game"
+family = "MSV trucks"
+version = "Flatbed"
 class = "Supply"
 arsenal = "Primeva"
 counterpart = "HLT-L"
@@ -270,6 +323,8 @@ symbol = "supply"
 [Truck2-FT]
 name = "MSV Fuel Tanker"
 mod = "game"
+family = "MSV trucks"
+version = "Fuel Tanker"
 class = "Supply"
 arsenal = "Primeva"
 counterpart = "HLT-FT"
@@ -278,6 +333,8 @@ symbol = "fuel"
 [Truck2-LADS]
 name = "MSV LADS"
 mod = "game"
+family = "MSV air defence"
+version = "LADS"
 class = "Laser defence"
 arsenal = "Primeva"
 counterpart = "SPAAG1"
@@ -286,6 +343,9 @@ symbol = "laser"
 [Truck2-MLRS]
 name = "MSV MLRS"
 mod = "game"
+family = "MSV launchers"
+leads_family = true
+version = "MLRS"
 class = "Artillery"
 arsenal = "Primeva"
 counterpart = "HLT-MART"
@@ -304,6 +364,8 @@ height = 1.4
 [Truck2-M]
 name = "MSV Munitions"
 mod = "game"
+family = "MSV trucks"
+version = "Munitions"
 class = "Supply"
 arsenal = "Primeva"
 counterpart = "HLT-M"
@@ -313,6 +375,8 @@ height = 1.3
 [Truck2-TBM-N]
 name = "MSV Nuclear Ballistic Missile Launcher"
 mod = "game"
+family = "MSV launchers"
+version = "Nuclear Ballistic Missile Launcher"
 class = "Ballistic missiles"
 arsenal = "Primeva"
 counterpart = "HLT-TBM-N"
@@ -321,6 +385,8 @@ symbol = "ballistic_missile"
 [Truck2-RSAM]
 name = "MSV R9 Stratolance Launcher"
 mod = "game"
+family = "MSV air defence"
+version = "R9 Stratolance Launcher"
 class = "Radar SAM"
 arsenal = "Primeva"
 counterpart = "RadarSAM1"
@@ -329,6 +395,9 @@ symbol = "sam_radar"
 [Truck2-R]
 name = "MSV Radar"
 mod = "game"
+family = "MSV radars"
+leads_family = true
+version = "Radar"
 class = "Radar"
 arsenal = "Primeva"
 counterpart = "HLT-R"
@@ -337,6 +406,8 @@ symbol = "radar"
 [Truck2-T]
 name = "MSV Tractor"
 mod = "game"
+family = "MSV trucks"
+version = "Tractor"
 class = "Supply"
 arsenal = "Primeva"
 counterpart = "HLT-T"
@@ -346,6 +417,7 @@ height = 1.3
 [RadarContainer1]
 name = "Radar Container"
 mod = "game"
+family = "Radar Container"
 class = "Radar"
 symbol = "radar_fixed"
 
@@ -361,6 +433,7 @@ height = 1.2
 [SAMTrailer1]
 name = "StratoLance R9 Launcher"
 mod = "game"
+family = "StratoLance R9"
 class = "Radar SAM"
 symbol = "sam_fixed"
 height = 2
@@ -368,6 +441,8 @@ height = 2
 [RadarSAM1]
 name = "T9K41 Boltstrike"
 mod = "game"
+family = "Boltstrike"
+leads_family = true
 class = "Radar SAM"
 symbol = "sam_radar"
 height = 1.5
@@ -375,6 +450,7 @@ height = 1.5
 [MBT]
 name = "Type-12 MBT"
 mod = "game"
+family = "Type-12"
 class = "Tank"
 arsenal = "Boscali"
 counterpart = "MBT1"
@@ -386,6 +462,7 @@ height = 1.5
 [Aryx_CRVL_1_Mortar]
 name = "CRV-L Serval Mortar"
 mod = "aryx-mc260"
+family = "CRV-L Serval"
 class = "Light vehicle"
 symbol = "mortar"
 ai = "common"
@@ -395,6 +472,8 @@ height = 1
 [Aryx_CRVL_1_Recon]
 name = "CRV-L Serval Recon"
 mod = "aryx-mc260"
+family = "CRV-L Serval"
+leads_family = true
 class = "Light vehicle"
 symbol = "recon"
 ai = "common"
@@ -404,6 +483,7 @@ height = 1
 [Aryx_ADLT_01]
 name = "FRCV-105 LT"
 mod = "aryx-mc260"
+family = "FRCV"
 class = "Fighting vehicle"
 symbol = "tank"
 ai = "common"
@@ -413,6 +493,7 @@ height = 1.3
 [Aryx_FRCV_Artillery]
 name = "FRCV-SPG"
 mod = "aryx-mc260"
+family = "FRCV"
 class = "Fighting vehicle"
 symbol = "artillery"
 ai = "common"
@@ -422,6 +503,8 @@ height = 1.3
 [Aryx_MC260_HLT-ML]
 name = "HLT Light Munitions Truck"
 mod = "aryx-mc260"
+family = "HLT trucks"
+version = "Light Munitions Truck"
 class = "Supply"
 symbol = "ammo"
 ai = "common"
@@ -430,6 +513,7 @@ stands_in_for = ["HLT-M"]
 [Aryx_MC260_R9SAMLauncher]
 name = "R9 Stratolance SAM Launcher"
 mod = "aryx-mc260"
+family = "StratoLance R9"
 class = "Radar SAM"
 symbol = "sam_radar"
 ai = "never"
@@ -437,6 +521,7 @@ ai = "never"
 [MC260_SAMTurret1]
 name = "RAM45 SAM Launcher"
 mod = "aryx-mc260"
+family = "Boltstrike"
 class = "Radar SAM"
 symbol = "sam_fixed"
 ai = "never"
@@ -445,6 +530,7 @@ ai = "never"
 name = "MC-260 Radar Container"
 rename = true
 mod = "aryx-mc260"
+family = "Radar Container"
 class = "Radar"
 symbol = "radar_fixed"
 ai = "never"
@@ -466,6 +552,7 @@ ai = "never"
 [Aryx_HeavyCEV]
 name = "Type-12 CEV"
 mod = "aryx-mc260"
+family = "Type-12"
 class = "Engineer"
 price = { ours = 5, author = 12 }
 why = "A tank hull with only a machine gun for its own defence. The tank with a gun on it costs 11.2M."
@@ -479,6 +566,8 @@ height = 1.6
 [Aryx_HLT_HAIL]
 name = "HLT High Altitude Intercept Launcher"
 mod = "aryx-weaponpack"
+family = "HLT air defence"
+version = "High Altitude Intercept Launcher"
 class = "Radar SAM"
 symbol = "sam_radar"
 ai = "never"
@@ -487,6 +576,8 @@ height = 0.9
 [Aryx_HLT_HSM]
 name = "HLT Hypersonic Missile Launcher"
 mod = "aryx-weaponpack"
+family = "HLT launchers"
+version = "Hypersonic Missile Launcher"
 class = "Ballistic missiles"
 symbol = "ballistic_missile"
 ai = "never"
@@ -495,6 +586,8 @@ height = 0.9
 [Aryx_HLT_HSM_Nuke]
 name = "HLT Hypersonic Nuclear Missile Launcher"
 mod = "aryx-weaponpack"
+family = "HLT launchers"
+version = "Hypersonic Nuclear Missile Launcher"
 class = "Ballistic missiles"
 symbol = "ballistic_missile"
 ai = "never"
@@ -531,6 +624,8 @@ height = 1.4
 [TankPack_BrahMos]
 name = "MSV BrahMos Launcher"
 mod = "tank-pack"
+family = "MSV launchers"
+version = "BrahMos Launcher"
 class = "Anti-ship missiles"
 symbol = "cruise_missile"
 ai = "rare"
@@ -541,6 +636,8 @@ height = 1.3
 [TankPack_Shahed]
 name = "MSV Shahed Launcher"
 mod = "tank-pack"
+family = "MSV launchers"
+version = "Shahed Launcher"
 class = "Attack drones"
 symbol = "drone_launcher"
 ai = "common"
@@ -604,6 +701,7 @@ height = 1.4
 [TankPack_VanguardDrones]
 name = "Vanguard C-UAS"
 mod = "tank-pack"
+family = "Vanguard"
 class = "Interceptor drones"
 symbol = "sam_ir"
 ai = "common"
@@ -613,6 +711,7 @@ height = 1.4
 [TankPack_VanguardLaser]
 name = "Vanguard LADS"
 mod = "tank-pack"
+family = "Vanguard"
 class = "Laser defence"
 symbol = "laser"
 ai = "rare"
@@ -622,6 +721,8 @@ height = 1.4
 [TankPack_HLT_CP]
 name = "HLT Command Post"
 mod = "tank-pack"
+family = "HLT radars"
+version = "Command Post"
 class = "Radar"
 symbol = "command"
 ai = "rare"
@@ -632,6 +733,8 @@ note = "Raises its radar on a mast when it stops, so it sees over trees and low 
 [TankPack_MSV_CP]
 name = "MSV Command Post"
 mod = "tank-pack"
+family = "MSV radars"
+version = "Command Post"
 class = "Radar"
 symbol = "command"
 ai = "rare"
@@ -666,6 +769,7 @@ note = "A target for bombers and a prize for missions. The computer doesn't buy 
 [jp_afv8_ew]
 name = "AFV8 EW"
 mod = "jpt-ground"
+family = "AFV8"
 class = "Jammer"
 symbol = "jammer"
 ai = "rare"
@@ -675,6 +779,7 @@ height = 1.6
 [afv8_glcm75]
 name = "AFV8 GLCM-225"
 mod = "jpt-ground"
+family = "AFV8"
 class = "Cruise missiles"
 price = { ours = 15.7, author = 5.2 }
 why = "Eight cruise missiles for the price of a troop carrier. Now it costs as much as a ballistic missile launcher."
@@ -686,6 +791,7 @@ height = 1.6
 [jp_afv8_gmc]
 name = "AFV8 GMC"
 mod = "jpt-ground"
+family = "AFV8"
 class = "Artillery"
 price = { ours = 9.5, author = 5.2 }
 why = "It carries a tank gun, but had the price of a troop carrier."
@@ -697,6 +803,7 @@ height = 1.6
 [jp_afv8_lsv]
 name = "AFV8 LSV"
 mod = "jpt-ground"
+family = "AFV8"
 class = "Supply"
 symbol = "supply"
 ai = "common"
@@ -705,6 +812,7 @@ stands_in_for = ["HLT-M"]
 [jp_afv8_madgms]
 name = "AFV8 MADGMS"
 mod = "jpt-ground"
+family = "AFV8"
 class = "Infrared SAM"
 price = { ours = 9.5, author = 7.5 }
 why = "It adds a 35 mm gun to the vehicle it is built on, but cost the same."
@@ -716,6 +824,7 @@ height = 1.6
 [JP_AFV8_NL98]
 name = "AFV8 MLRADS"
 mod = "jpt-ground"
+family = "AFV8"
 class = "Radar SAM"
 price = { ours = 14, author = 7.5 }
 why = "A radar SAM with a 50 km reach, sold at the price of the short-range vehicle it is built on."
@@ -728,6 +837,7 @@ height = 1.6
 [jp_afv8_mrls60]
 name = "AFV8 MLRS"
 mod = "jpt-ground"
+family = "AFV8"
 class = "Artillery"
 price = { ours = 11, author = 5.2 }
 why = "A rocket launcher that had the price of a troop carrier."
@@ -740,6 +850,7 @@ height = 1.6
 name = "AFV8 MLRS (LR)"
 rename = true
 mod = "jpt-ground"
+family = "AFV8"
 class = "Artillery"
 price = { ours = 13, author = 5.2 }
 why = "A long-range rocket launcher that had the price of a troop carrier."
@@ -751,6 +862,7 @@ height = 1.6
 [jp_afv8_rgm98]
 name = "AFV8 RGM-98"
 mod = "jpt-ground"
+family = "AFV8"
 class = "Cruise missiles"
 price = { ours = 11, author = 7.5 }
 why = "It launches missiles over 30 km, so it costs as much as the game's rocket launcher."
@@ -762,6 +874,7 @@ height = 1.6
 [jp_afv8_recon]
 name = "AFV8 Recon"
 mod = "jpt-ground"
+family = "AFV8"
 class = "Reconnaissance"
 symbol = "recon"
 ai = "common"
@@ -771,6 +884,7 @@ stands_in_for = ["LCV45"]
 name = "AFV8 SPG 127 mm"
 rename = true
 mod = "jpt-ground"
+family = "AFV8"
 class = "Artillery"
 price = { ours = 12, author = 7.4 }
 why = "A guided gun with a 25 km reach, close to the game's mobile artillery."
@@ -783,6 +897,7 @@ height = 1.6
 name = "AFV8 Terminator 30 mm"
 rename = true
 mod = "jpt-ground"
+family = "AFV8"
 class = "Fighting vehicle"
 symbol = "ifv"
 ai = "common"
@@ -793,6 +908,7 @@ height = 1.6
 name = "AeroSentry Twin 57 mm"
 rename = true
 mod = "jpt-ground"
+family = "AeroSentry"
 class = "Air defence gun"
 symbol = "aa_gun"
 ai = "common"
@@ -802,6 +918,7 @@ height = 1.3
 [jp_anvil_30]
 name = "FGA-30 Anvil"
 mod = "jpt-ground"
+family = "Anvil"
 class = "Air defence gun"
 symbol = "aa_gun"
 ai = "common"
@@ -811,6 +928,7 @@ height = 1.3
 [jp_anvil_twin57]
 name = "FGA-57 Anvil Twin"
 mod = "jpt-ground"
+family = "Anvil"
 class = "Air defence gun"
 symbol = "aa_gun"
 ai = "common"
@@ -821,6 +939,7 @@ height = 1.3
 name = "LCV25 AA 23 mm"
 rename = true
 mod = "jpt-ground"
+family = "LCV25"
 class = "Air defence gun"
 symbol = "aa_gun"
 ai = "common"
@@ -831,6 +950,7 @@ height = 1.3
 name = "LCV25 Radar"
 rename = true
 mod = "jpt-ground"
+family = "LCV25"
 class = "Radar"
 price = { ours = 12.5, author = 0.44 }
 why = "A radar for the price of a light truck. Now it costs as much as the game's cheapest radar."
@@ -842,6 +962,7 @@ height = 1.3
 [jp_lcv45_anvil57]
 name = "LCV45 Anvil 57 mm"
 mod = "jpt-ground"
+family = "LCV45"
 class = "Air defence gun"
 price = { ours = 6, author = 2.5 }
 why = "It carries the 57 mm gun of the Anvil, which costs 9M, on a light truck."
@@ -853,6 +974,7 @@ height = 1.3
 [jp_lcv45_mmr_s3]
 name = "LCV45 MMR-S3"
 mod = "jpt-ground"
+family = "LCV45"
 class = "Radar SAM"
 price = { ours = 7, author = 2.5 }
 why = "Eighteen radar missiles on a light truck. Now it costs as much as the game's small SAM launcher."
@@ -864,6 +986,7 @@ height = 1.3
 [jp_linebreaker_sam_t]
 name = "Linebreaker SAM-T"
 mod = "jpt-ground"
+family = "Linebreaker"
 class = "Infrared SAM"
 price = { ours = 11.5, author = 9.5 }
 why = "It adds a 35 mm gun to the vehicle it is built on, but cost the same."
@@ -880,6 +1003,7 @@ height = 1.3
 [cwsp_TinShield]
 name = "36D6 Tin Shield"
 mod = "cold-war-sam"
+family = "S-300P"
 class = "Radar"
 arsenal = "Primeva"
 symbol = "radar_fixed"
@@ -889,6 +1013,8 @@ height = 1.5
 [cwsp_SquarePair]
 name = "5N62 Square Pair (S-200)"
 mod = "cold-war-sam"
+family = "S-200"
+version = "5N62 Square Pair"
 class = "Fire control"
 arsenal = "Primeva"
 price = { ours = 10, author = 20 }
@@ -900,6 +1026,7 @@ height = 1.5
 [cwsp_ClamShell]
 name = "76N6 Clam Shell"
 mod = "cold-war-sam"
+family = "S-300P"
 class = "Radar"
 arsenal = "Primeva"
 symbol = "radar_fixed"
@@ -927,6 +1054,7 @@ height = 1.6
 [cwsp_Buk]
 name = "9K37 Buk"
 mod = "cold-war-sam"
+family = "Buk"
 class = "Radar SAM"
 price = { ours = 12.5, author = 7.5 }
 why = "It was priced like the short-range Osa. It does the job of the Boltstrike."
@@ -939,6 +1067,8 @@ height = 1.6
 [cwsp_BukRadar]
 name = "9S18 (Buk)"
 mod = "cold-war-sam"
+family = "Buk"
+version = "9S18"
 class = "Radar"
 arsenal = "Primeva"
 symbol = "radar"
@@ -960,6 +1090,8 @@ height = 1.6
 name = "HLT AN/MPQ-46 HPIR (MIM-23)"
 rename = true
 mod = "cold-war-sam"
+family = "Hawk"
+version = "AN/MPQ-46 HPIR"
 class = "Fire control"
 arsenal = "Boscali"
 price = { ours = 10, author = 20 }
@@ -972,6 +1104,8 @@ height = 0.9
 name = "HLT AN/MPQ-50 PAR (MIM-23)"
 rename = true
 mod = "cold-war-sam"
+family = "Hawk"
+version = "AN/MPQ-50 PAR"
 class = "Radar"
 arsenal = "Boscali"
 symbol = "radar"
@@ -982,6 +1116,8 @@ height = 0.9
 name = "HLT AN/MPQ-53 (Patriot)"
 rename = true
 mod = "cold-war-sam"
+family = "Patriot"
+version = "AN/MPQ-53"
 class = "Fire control"
 arsenal = "Boscali"
 price = { ours = 10, author = 20 }
@@ -994,6 +1130,8 @@ height = 0.9
 name = "HLT AN/MPQ-62 CWAR (MIM-23)"
 rename = true
 mod = "cold-war-sam"
+family = "Hawk"
+version = "AN/MPQ-62 CWAR"
 class = "Radar"
 arsenal = "Boscali"
 symbol = "radar"
@@ -1004,6 +1142,8 @@ height = 0.9
 name = "HLT AN/TPS-77"
 rename = true
 mod = "cold-war-sam"
+family = "HLT radars"
+version = "AN/TPS-77"
 class = "Radar"
 arsenal = "Boscali"
 symbol = "radar"
@@ -1014,6 +1154,9 @@ height = 0.9
 name = "HLT MIM-23 Hawk Launcher"
 rename = true
 mod = "cold-war-sam"
+family = "Hawk"
+leads_family = true
+version = "MIM-23 Hawk Launcher"
 class = "Radar SAM"
 arsenal = "Boscali"
 note = "Needs an AN/MPQ-46 HPIR within 1 km."
@@ -1025,6 +1168,8 @@ height = 0.9
 name = "HLT PAC-1 Patriot Launcher"
 rename = true
 mod = "cold-war-sam"
+family = "Patriot"
+version = "PAC-1 Patriot Launcher"
 class = "Radar SAM"
 arsenal = "Boscali"
 price = { ours = 14, author = 12.5 }
@@ -1038,6 +1183,9 @@ height = 0.9
 name = "HLT PAC-2 Patriot Launcher"
 rename = true
 mod = "cold-war-sam"
+family = "Patriot"
+leads_family = true
+version = "PAC-2 Patriot Launcher"
 class = "Radar SAM"
 arsenal = "Boscali"
 price = { ours = 20, author = 12.5 }
@@ -1051,6 +1199,8 @@ height = 0.9
 name = "MSV 5N63S Flap Lid (S-300P)"
 rename = true
 mod = "cold-war-sam"
+family = "S-300P"
+version = "5N63S Flap Lid"
 class = "Fire control"
 arsenal = "Primeva"
 price = { ours = 10, author = 20 }
@@ -1063,6 +1213,8 @@ height = 1.5
 name = "MSV P-12"
 rename = true
 mod = "cold-war-sam"
+family = "MSV radars"
+version = "P-12"
 class = "Radar"
 arsenal = "Primeva"
 symbol = "radar"
@@ -1073,6 +1225,8 @@ height = 1.5
 name = "MSV P-15"
 rename = true
 mod = "cold-war-sam"
+family = "MSV radars"
+version = "P-15"
 class = "Radar"
 arsenal = "Primeva"
 symbol = "radar"
@@ -1083,6 +1237,9 @@ height = 1.5
 name = "MSV S-300P Launcher"
 rename = true
 mod = "cold-war-sam"
+family = "S-300P"
+leads_family = true
+version = "S-300P Launcher"
 class = "Radar SAM"
 arsenal = "Primeva"
 price = { ours = 15, author = 12.5 }
@@ -1104,6 +1261,8 @@ height = 1.5
 [cwsp_PRV17]
 name = "PRV-17 (S-200)"
 mod = "cold-war-sam"
+family = "S-200"
+version = "PRV-17"
 class = "Radar"
 arsenal = "Primeva"
 symbol = "radar_fixed"
@@ -1113,6 +1272,7 @@ height = 1.5
 [cwsp_Neva]
 name = "S-125 Launcher"
 mod = "cold-war-sam"
+family = "S-125"
 class = "Radar SAM"
 arsenal = "Primeva"
 price = { ours = 10, author = 12.5 }
@@ -1126,6 +1286,8 @@ height = 2
 name = "S-200 Launcher"
 rename = true
 mod = "cold-war-sam"
+family = "S-200"
+leads_family = true
 class = "Radar SAM"
 arsenal = "Primeva"
 price = { ours = 15, author = 12.5 }
@@ -1138,6 +1300,7 @@ height = 2
 [cwsp_Launcher]
 name = "S-75 Launcher"
 mod = "cold-war-sam"
+family = "S-75"
 class = "Radar SAM"
 arsenal = "Primeva"
 note = "Needs an SNR-75 within 1 km. A P-12, P-15 or P-35 radar extends its range."
@@ -1148,6 +1311,8 @@ height = 2
 [cwsp_SNR125]
 name = "SNR-125 (S-125)"
 mod = "cold-war-sam"
+family = "S-125"
+version = "SNR-125"
 class = "Fire control"
 arsenal = "Primeva"
 price = { ours = 10, author = 20 }
@@ -1159,6 +1324,8 @@ height = 1.5
 [cwsp_Director]
 name = "SNR-75 (S-75)"
 mod = "cold-war-sam"
+family = "S-75"
+version = "SNR-75"
 class = "Fire control"
 arsenal = "Primeva"
 price = { ours = 10, author = 20 }
@@ -1200,6 +1367,7 @@ height = 4.5
 name = "C-127 Gun"
 rename = true
 mod = "gunmageddon"
+family = "C-127 Gun"
 class = "Gun emplacement"
 price = { ours = 1.2, author = 0.25 }
 symbol = "gun"
@@ -1211,6 +1379,7 @@ building = true
 name = "C-127A Gun"
 rename = true
 mod = "gunmageddon"
+family = "C-127 Gun"
 class = "Gun emplacement"
 price = { ours = 1.2, author = 0.25 }
 symbol = "gun"
@@ -1220,6 +1389,7 @@ ai = "never"
 name = "C-127B Gun"
 rename = true
 mod = "gunmageddon"
+family = "C-127 Gun"
 class = "Gun emplacement"
 price = { ours = 1.2, author = 0.25 }
 symbol = "gun"
@@ -1229,6 +1399,7 @@ ai = "never"
 name = "C-127C Gun"
 rename = true
 mod = "gunmageddon"
+family = "C-127 Gun"
 class = "Gun emplacement"
 price = { ours = 1.2, author = 0.25 }
 symbol = "gun"
@@ -1238,6 +1409,7 @@ ai = "never"
 name = "C-127T Gun"
 rename = true
 mod = "gunmageddon"
+family = "C-127 Gun"
 class = "Gun emplacement"
 price = { ours = 1.2, author = 0.25 }
 symbol = "gun"
@@ -1247,6 +1419,7 @@ ai = "never"
 name = "CD-203 Coastal Gun"
 rename = true
 mod = "gunmageddon"
+family = "CD-203 Coastal Gun"
 class = "Gun emplacement"
 price = { ours = 4, author = 0.25 }
 symbol = "gun"
@@ -1258,6 +1431,7 @@ building = true
 name = "CD-203S Coastal Gun"
 rename = true
 mod = "gunmageddon"
+family = "CD-203 Coastal Gun"
 class = "Gun emplacement"
 price = { ours = 4, author = 0.25 }
 symbol = "gun"
@@ -1278,6 +1452,7 @@ building = true
 name = "F-120 AA Gun"
 rename = true
 mod = "gunmageddon"
+family = "F-120 AA Gun"
 class = "Air defence gun"
 price = { ours = 1.5, author = 10.5 }
 symbol = "aa_gun_fixed"
@@ -1288,6 +1463,7 @@ height = 0.1
 name = "F-120S AA Gun"
 rename = true
 mod = "gunmageddon"
+family = "F-120 AA Gun"
 class = "Air defence gun"
 price = { ours = 1.5, author = 10.5 }
 symbol = "aa_gun_fixed"
@@ -1337,6 +1513,7 @@ building = true
 name = "R-1200 Railgun"
 rename = true
 mod = "gunmageddon"
+family = "R-1200 Railgun"
 class = "Railgun, anti-air"
 price = { ours = 200, author = 0.25 }
 symbol = "super_gun"
@@ -1346,6 +1523,7 @@ ai = "never"
 name = "R-1200K Railgun"
 rename = true
 mod = "gunmageddon"
+family = "R-1200 Railgun"
 class = "Railgun, anti-air"
 price = { ours = 800, author = 0.25 }
 symbol = "super_gun"
@@ -1355,6 +1533,7 @@ ai = "never"
 name = "R-230 Railgun"
 rename = true
 mod = "gunmageddon"
+family = "R-230 Railgun"
 class = "Railgun, anti-air"
 price = { ours = 40, author = 0.25 }
 symbol = "railgun"
@@ -1366,6 +1545,7 @@ building = true
 name = "R-230N Railgun"
 rename = true
 mod = "gunmageddon"
+family = "R-230 Railgun"
 class = "Railgun, anti-air"
 price = { ours = 200, author = 0.25 }
 symbol = "railgun"
@@ -1375,6 +1555,7 @@ ai = "never"
 name = "R-230N-L Railgun"
 rename = true
 mod = "gunmageddon"
+family = "R-230 Railgun"
 class = "Railgun, anti-air"
 price = { ours = 200, author = 0.25 }
 symbol = "railgun"
@@ -1478,6 +1659,8 @@ ai = "never"
 name = "HLT Birdshot Flak Gun"
 rename = true
 mod = "baanish-industries"
+family = "HLT air defence"
+version = "Birdshot Flak Gun"
 class = "Air defence gun"
 symbol = "aa_gun"
 ai = "rare"
@@ -1489,6 +1672,8 @@ note = "Six 155 mm shells that burst in front of missiles and aircraft, out to 8
 name = "HLT Harpoon Launcher"
 rename = true
 mod = "baanish-industries"
+family = "HLT launchers"
+version = "Harpoon Launcher"
 class = "Anti-ship missiles"
 symbol = "cruise_missile"
 ai = "rare"
@@ -1501,6 +1686,8 @@ note = "Eight AGM-99s for ships within 100 km that your side can see. It has to 
 name = "MSV Locust Drone Launcher"
 rename = true
 mod = "baanish-industries"
+family = "MSV launchers"
+version = "Locust Drone Launcher"
 class = "Attack drones"
 symbol = "drone_launcher"
 ai = "rare"

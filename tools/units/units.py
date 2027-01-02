@@ -169,7 +169,11 @@ def armour(value):
     return None if isinstance(value, str) and re.fullmatch(r"\d+/\d+/\d+/\d+", value) else 'must be "pierce/blast/tier/toughness", four whole numbers'
 
 
+# One vehicle in several versions: the lists of the menus show it as one row that opens.
+VERSIONS = {"family": text, "version": text, "leads_family": flag}
+
 AIRCRAFT = {
+    **VERSIONS,
     "name": shown_name, "rename": flag, "code": text, "mod": text, "map_from_model": flag,
     "kind": one_of({"submarine", "weapon", "hidden"}),
     "group": one_of(GROUPS), "ai": one_of(AI), "ai_jobs": some_of(AI_JOBS), "callsign": callsign, "earned": flag,
@@ -196,10 +200,10 @@ AIRCRAFT_NEEDS = {
 }
 
 
-SHIP = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "symbol": one_of(SYMBOLS), "map_from_model": flag,
+SHIP = {**VERSIONS, "name": shown_name, "rename": flag, "mod": text, "class": one_of(SHIP_CLASSES), "symbol": one_of(SYMBOLS), "map_from_model": flag,
         "ai": one_of(SHIP_AI), "side": one_of(SIDES), "arsenal": one_of(ARSENALS), "hunts_submarines": flag,
         "price": changed, "armour": armour, "height": height, "why": text, "note": text}
-VEHICLE = {"name": shown_name, "rename": flag, "mod": text, "class": one_of(VEHICLE_CLASSES), "symbol": one_of(SYMBOLS),
+VEHICLE = {**VERSIONS, "name": shown_name, "rename": flag, "mod": text, "class": one_of(VEHICLE_CLASSES), "symbol": one_of(SYMBOLS),
            "ai": one_of(VEHICLE_AI), "stands_in_for": texts, "side": one_of(SIDES), "arsenal": one_of(ARSENALS), "counterpart": text,
            "needs_enemy_ships": flag,
            "price": changed, "height": height, "building": flag, "why": text, "note": text}
@@ -237,6 +241,25 @@ def problems_with_the_arsenal(file, record, known):
             yield "counterpart must be a vehicle of the game that the other side has"
 
 
+def families(units_of_a_kind):
+    """{family: [key, ...]}, each with the unit first that the family goes by, the others as in the file."""
+    members = {}
+    for key, record in units_of_a_kind.items():
+        if "family" in record:
+            members.setdefault(str(record["family"]), []).append(key)
+    return {family: sorted(keys, key=lambda key: "leads_family" not in units_of_a_kind[key]) for family, keys in members.items()}
+
+
+def problems_with_the_families(units_of_a_kind):
+    """What is wrong with the families of one file."""
+    for family, keys in families(units_of_a_kind).items():
+        if len(keys) < 2:
+            yield f"{keys[0]} is alone in the family {family}: leave it out"
+        leads = [key for key in keys if "leads_family" in units_of_a_kind[key]]
+        if len(leads) > 1:
+            yield f"{' and '.join(leads)} both lead the family {family}"
+
+
 def problems_of(record, fields, needs):
     """What is wrong with one record by itself."""
     for field in sorted(needs - set(record)):
@@ -246,6 +269,9 @@ def problems_of(record, fields, needs):
             yield f"{field} is not a field that units.py knows"
         elif problem := fields[field](value):
             yield f"{field} {problem}"
+    for field in ("version", "leads_family"):
+        if field in record and "family" not in record:
+            yield f"{field} needs family"
     if "carries_added" in record and "carries" not in record:
         yield "carries_added needs carries"
     if "group" in record and record.get("ai") in ("common", "rare", "ace") and "ai_jobs" not in record:  # a ship has no group
@@ -297,6 +323,7 @@ def problems(records, mods, reported):
             if file != "aircraft":
                 found += [f"{file}, {key}: {problem}" for problem in problems_with_the_ai(file, record, units)]
                 found += [f"{file}, {key}: {problem}" for problem in problems_with_the_arsenal(file, record, units)]
+        found += [f"{file}, {problem}" for problem in problems_with_the_families(units)]
         by_name = {}
         for key, record in units.items():
             by_name.setdefault(record.get("name"), []).append(key)

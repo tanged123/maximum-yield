@@ -107,6 +107,10 @@ def modpack_balance(records):
                    [(key, quote(nation)) for key, nation in having("nation") if nation != "none"]),
         dictionary("The heading in the hangar that each aircraft stands under.", "Group", "string",
                    [(key, quote(group)) for key, group in having("group")]),
+        dictionary("The family that a version of an aircraft, ship or vehicle belongs to, what the version is called in it (empty if its name says it), "
+                   "and its place there. The family goes by the first.", "Family", "(string Name, string Version, int Place)",
+                   [(key, f"({quote(family)}, {quote(kind[key].get('version', ''))}, {place})") for kind in (planes, ships, vehicles)
+                    for family, members in units.families(kind).items() for place, key in enumerate(members)]),
         dictionary("The only modded weapons that a real jet carries, besides those in its own standard loadouts. The list replaces the limits "
                    "by nation and price.", "Chosen", "string", [(key, quote(", ".join(value))) for key, value in having("carries")]),
         dictionary("Weapons that a later version added to those lists. A settings file that still has the list without them gets the new one, once.",

@@ -451,6 +451,10 @@ static class Check
         Same("Facts, launcher", HangarInfo.UnitFactsOf("cwsp_Neva")[3], "Needs an SNR-125 within 1 km.");
         Same("Facts, weapon", HangarInfo.WeaponFactsOf("AAM-29 Scythe")[0], "Vanilla");
         Same("Facts, no name", HangarInfo.WeaponFactsOf(null), null);
+        Same("Family, its lead", string.Join("/", HangarInfo.FamilyOf("cwsp_PAC2")), "Patriot/PAC-2 Patriot Launcher/0");
+        Same("Family, named by the unit", string.Join("/", HangarInfo.FamilyOf("6x6_1_AA")), "AFV6//1");
+        Same("Family, none", HangarInfo.FamilyOf("Missouri_BB"), null);
+        Same("Family, no name", HangarInfo.FamilyOf(null), null);
         foreach (KeyValuePair<string, string[]> facts in GuideFacts.Aircraft) Same(facts.Key + " facts", facts.Value.Length, 8);
         CheckHomeNations();
     }

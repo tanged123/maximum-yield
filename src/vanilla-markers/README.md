@@ -38,7 +38,7 @@ unit that was changed.
 The hangar, the encyclopedia and the RTS mode show a unit's map picture in their lists. The game has the same box for every
 vehicle, and mods add ship and aircraft pictures of different sizes, some on a black square. So the plugin replaces them there:
 
-- Vehicles, emplaced guns, ships and supply containers get one of 51 solid symbols by type: tank, anti-aircraft gun, radar, frigate and so on.
+- Vehicles, emplaced guns, ships and supply containers get one of 59 solid symbols by type: tank, infantry squad, anti-aircraft gun, radar, frigate and so on.
   The game's own units get them too. `symbol` in a unit's [record](../../units/README.md) says which it gets. A unit without a record goes by the
   type it shows, then by what it is armed against.
 - Aircraft keep their outline, but white on a clear ground, centred, and all of one size.

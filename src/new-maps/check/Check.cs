@@ -22,6 +22,7 @@ internal static class Check
         };
         Patches();
         Methods();
+        Detail();
         Maps(folders[0]);
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
@@ -59,6 +60,29 @@ internal static class Check
             try { RuntimeHelpers.PrepareMethod(method.MethodHandle); }
             catch (Exception e) { broken += "\n      " + method.DeclaringType.Name + "." + method.Name + ": " + e.Message; }
         That(ours.Length > 200 && broken == "", $"all {ours.Length} methods fit this game" + broken);
+    }
+
+    // The ground must never change its detail in a visible jump, whatever the graphics card reports.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Detail()
+    {
+        var detail = new GroundDetail();
+        float before = detail.PixelError, jump = 1f, most = before;
+        Action<int, int> read = (pieces, times) =>
+        {
+            for (int i = 0; i < times; i++, before = detail.PixelError)
+            {
+                detail.Read(pieces);
+                jump = Math.Max(jump, Math.Max(detail.PixelError / before, before / detail.PixelError));
+                most = Math.Max(most, detail.PixelError);
+            }
+        };
+        for (int i = 0; i < 20; i++) { read(1500, 50); read(int.MaxValue, 5); read(0, 1); }
+        That(jump < 1.011f && most < 2.2f, $"false readings barely touch the ground's detail (steps of {jump:F3}, {most:F2} pixels at most)");
+        read(7000, 500);
+        That(jump < 1.011f && most == GroundDetail.Coarsest, "a crowded view stops at " + most + " pixels");
+        read(2000, 500);
+        That(jump < 1.011f && detail.PixelError == GroundDetail.Finest, "an easy view gets all its detail back");
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

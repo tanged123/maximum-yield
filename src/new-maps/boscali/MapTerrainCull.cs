@@ -1,5 +1,6 @@
 // Ported from Hollow-TerrainSystem (https://github.com/SanielX/Hollow-TerrainSystem @43ef217), MIT, Copyright (c) 2024 Alex K.
 using System;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -7,7 +8,8 @@ namespace NewMaps;
 
 internal sealed class MapTerrainCull : IDisposable
 {
-    internal const int VisibleCap = 16384, WorkCap = 65536, Budget = 3000;   // with what only throws a shadow into the picture: up to 80 % more than one sees
+    internal const int VisibleCap = 32768, WorkCap = 65536;   // zoomed in on Hvitsund a view holds up to 12,600 pieces at 1440 lines; what doesn't fit is a hole
+    private const float ReflectionError = 8f;
     private static readonly int StateId = Shader.PropertyToID("_State"), DispatchId = Shader.PropertyToID("_Dispatch"),
         ArgsId = Shader.PropertyToID("_Args"), WorkInId = Shader.PropertyToID("_WorkIn"), WorkOutId = Shader.PropertyToID("_WorkOut"),
         VisibleId = Shader.PropertyToID("_Visible"), SplitId = Shader.PropertyToID("_Split"), LodMapId = Shader.PropertyToID("_LodMap"),
@@ -28,7 +30,8 @@ internal sealed class MapTerrainCull : IDisposable
     private RenderParams render;
     internal readonly Camera Camera;
     internal int LastFrame;
-    internal float PixelError = 2f, MaxPixelError = 2f;
+    private static int unlikelyReadings;
+    private readonly GroundDetail detail = new GroundDetail();
     internal int Visible = -1, Overflow, Frames;
     internal double CullMs, CullMaxMs;
 
@@ -38,7 +41,6 @@ internal sealed class MapTerrainCull : IDisposable
         Camera = camera;
         isReflection = camera.cameraType == CameraType.Reflection;
         feedbackHandler = Feedback;
-        PixelError = MaxPixelError = isReflection ? 8f : 2f;
         const GraphicsBuffer.Target Structured = GraphicsBuffer.Target.Structured;
         state = new GraphicsBuffer(Structured, 1, 16) { name = "TerrainCullState" };
         dispatch = new GraphicsBuffer(Structured | GraphicsBuffer.Target.IndirectArguments, 2, 12) { name = "TerrainCullDispatch" };
@@ -76,7 +78,7 @@ internal sealed class MapTerrainCull : IDisposable
             planeVectors[i] = new Vector4(n.x, n.y, n.z, planes[i].distance + Vector3.Dot(n, origin));
         }
         float sinSun = -sun.y;
-        float splitK = TerrainQuadtree.SplitFactor(Camera.pixelHeight, Camera.fieldOfView, PixelError);
+        float splitK = TerrainQuadtree.SplitFactor(Camera.pixelHeight, Camera.fieldOfView, isReflection ? ReflectionError : detail.PixelError);
 
         commands.Clear();
         commands.SetComputeVectorParam(cs, TreeId, terrain.Tree);
@@ -139,11 +141,11 @@ internal sealed class MapTerrainCull : IDisposable
         var data = request.GetData<uint>();
         Visible = (int)data[2];
         Overflow = (int)data[3];
-        // Rugged ground gets up to 4 pixels of error to stay near the budget, gliding so no hillside jumps; the doubling only guards the buffers.
-        if (Visible > 12000 && PixelError < 64f) PixelError *= 2f;
-        else if (Visible > Budget && PixelError < 4f) PixelError = Math.Min(4f, PixelError * 1.01f);
-        else if (Visible < Budget * 4 / 5 && PixelError > 2f) PixelError = Math.Max(2f, PixelError / 1.01f);
-        MaxPixelError = Math.Max(MaxPixelError, PixelError);
+        if (Visible > GroundDetail.Unlikely && Camera != null && unlikelyReadings++ < 5)
+            MapCatalog.Log?.LogInfo("Ground detail: " + Visible + " pieces counted and " + Overflow + " left out for " + Camera.name + ", " +
+                Camera.pixelHeight + " lines, " + Camera.fieldOfView.ToString("F0", CultureInfo.InvariantCulture) + " degrees, " +
+                detail.PixelError.ToString("F1", CultureInfo.InvariantCulture) + " pixels off at most.");
+        detail.Read(Visible);
     }
 
     public void Dispose()

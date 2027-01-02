@@ -9,6 +9,7 @@ names         write only these bases' names, where a map has too many
 units         False leaves out ground units and aircraft, where a war has hundreds
 surprises     kinds of units to draw even if they only appear later in the mission: "vehicles", "ships", ...
 search        an area (x0, z0, x1, z1) that stands in for the submarines' real places
+streets       draws the streets and bridges that New Maps adds to a city: its file src/new-maps/<this>.streets.txt
 dots          True draws every ship and vehicle as a dot
 """
 B, P = "Boscali", "Primeva"
@@ -121,6 +122,9 @@ VIEWS = {
     "Modpack Last Flight Out": {"at": (0, 6, 80), "arrows": [(B, (-36, 10.6), (-6, 10.6)), (P, (36, 13), (5, 11.5)), (P, (4, -14), (2, 7))]},
     "Modpack Low and Slow": {"at": (12, 0, 46), "surprises": ALL, "arrows": [(P, (13, -1), (8, 8)), (B, (8.5, 9), (12, -6))]},
     "Modpack Sky Carrier": {"at": (34, -20, 110), "surprises": ("aircraft",), "arrows": [(B, (72, -28), (44, -28)), (P, (14, -27), (44, -29))]},
+    "Modpack Street by Street": {"at": (0, 0, 10.4), "units": False, "streets": "kaizen",
+                                 "arrows": [(side, (4.75 * x, 0.66 * z), (3.49 * x, 0.46 * z), (1.98 * x, 0.26 * z), (1.1 * x, 0.2 * z))
+                                            for side, x in ((B, -1), (P, 1)) for z in (1, -1)]},
     "Modpack Sub Hunt": {"at": (60, -46, 86), "surprises": ALL, "search": (48, -44, 74, -68), "arrows": [(B, (47, -48), (71, -33))]},
     "Modpack Superweapon": {"at": (48, -6, 95), "surprises": ALL, "arrows": [(B, (69, 23), (56, -25)), (P, (30, -24), (50, -27))]},
     "Modpack The Long Haul": {"at": (41, -34, 96), "units": False, "targets": ["Pathara Airport"], "bases": [("Convoy", B, 26.8, -39.8)],

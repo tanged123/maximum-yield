@@ -52,6 +52,14 @@ internal static class MapBuilder
 
             var settings = root.AddComponent<MapSettings>();
             Fill(settings, entry, donor);
+            CityStreets.Plan streets = null;
+            try
+            {
+                streets = CityStreets.Of(manifest.id);
+                CityStreets.AddTo(settings.RoadNetwork.RoadNetwork, streets);
+                if (streets != null) Plugin.Logger?.LogInfo(manifest.displayName + " has " + streets.Streets.Count + " streets and bridges for vehicles and " + streets.Ramps.Count + " ramps.");
+            }
+            catch (Exception error) { Plugin.Logger?.LogWarning(manifest.displayName + " has no streets for vehicles: " + error.Message); }
             if (entry.Manifest.terrain != null) GpuTerrain(root.transform, entry);
             int chunks = MarkTerrain(root.transform.Find("Terrain"), entry.Manifest.terrain != null);
             MapGround.Dress(root.transform.Find("Terrain"), entry, vanilla);
@@ -83,6 +91,8 @@ internal static class MapBuilder
             MapVault.Attach(root.transform, manifest.id);
             MapBuilt.Attach(root.transform, manifest.id);
             MapAir.Attach(root, manifest.mission);
+            try { CityStreets.Pave(root.transform, streets, entry.Owned); }
+            catch (Exception error) { Plugin.Logger?.LogWarning(manifest.displayName + "'s bridges keep their steps, so vehicles may get stuck there: " + error.Message); }
             MapTowns.DressRoads(root.transform.Find("Roads"), vanilla);
             MapTowns.DressPlots(root.transform.Find("Plots"), vanilla);
             MapSharedTextures.BindPlotMaterials(root.transform, entry);

@@ -303,6 +303,14 @@ def airbases(table, sides, capturable=(), capture_defense=10.0):
     return [entry(name, *sides.get(name, ())) for name in table]
 
 
+def district(name, title, side, centre, capture_range, capture_defense):
+    """A place that the sides fight over: for the game an airbase, but without anything to land on or take off from."""
+    return {"IsOverride": False, "faction": side, "UniqueName": name, "DisplayName": title, "Disabled": False, "Capturable": True,
+            "CaptureDefense": float(capture_defense), "CaptureRange": float(capture_range), "Center": vec(*centre),
+            "SelectionPosition": vec(*centre), "Tower": "", "VerticalLandingPoints": [], "ServicePoints": [],
+            "roads": {"roads": []}, "runways": []}
+
+
 def mission(terrain, description, view, factions, airbases, environment, settings=None, **units):
     """A whole mission file. units are its lists: aircraft, ships, objectives and so on."""
     lists = {key: [] for key in ("aircraft", "vehicles", "ships", "buildings", "scenery", "containers", "missiles",
@@ -399,6 +407,12 @@ class Story:
         self.objectives.append(objective("DestroyUnits", name, title, hidden, done,
                                          completeOrder="CompleteSome" if share else "CompleteAll",
                                          completeSomePercent=share or 0.5, targetUnits=list(targets)))
+
+    def spent(self, name, targets, share, done):
+        """When this share of the targets is destroyed, by whom ever. It belongs to neither side: vehicles drive towards the
+        objectives of their own side, hidden ones too, and would leave the streets for a target that only this counts."""
+        self.objectives.append(objective("DestroyUnits", name, outcomes=done, side="", completeOrder="CompleteSome",
+                                         completeSomePercent=share, targetUnits=list(targets)))
 
     def spot(self, name, targets, done):
         """The player's side finding any of these, by radar, sonar or eye. Hidden, as a marker would give them away."""

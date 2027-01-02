@@ -32,6 +32,7 @@ The [Test Range](test-range/README.md) and its twin [on Kaizen](test-range-kaize
 | [Fjord Run](fjord-run/README.md) | 5 | 80M | Thirteen carrier jets, from the FS-12 to the F-22E | Nothing |
 | [Landfall](landfall/README.md) | 4 | 70M | Eighteen types: carrier jets, two light attackers, a gunship, the VL-49 and four land-based strike jets | EA-36 and FS-41 Eclipse at rank 5 |
 | [Last Flight Out](last-flight-out/README.md) | 5 | 80M | Fifteen fighters, the F-22E, YF-23 and Su-57 among them | Nothing |
+| [Street by Street](street-by-street/README.md) | 4 | 80M | Sixteen types: five helicopters, light attackers, strike jets and a few fighters | EA-36 and F-22E at rank 5 |
 
 - There are four of each aircraft for everyone together, six in Ignus War, and one of each superplane.
 - An aircraft is free once you have its rank. You can also buy one earlier, at its full price.
@@ -57,7 +58,7 @@ fourth, Archer. Each mission has its own win and loss, and nothing is saved betw
 
 ## Stories
 
-Every mission of the set except Ignus War and the test missions has a `story.json`: who talks on the radio, what they say and when.
+Every mission of the set except Ignus War, Street by Street and the test missions has a `story.json`: who talks on the radio, what they say and when.
 [Radio Director](../src/radio-director/README.md) speaks it and describes the format. The mission's own messages stay as they
 are, for players without that plugin. A story finds a message by its exact text and a unit by its name, so run
 `tests/check_story.py` after changing either.
@@ -77,6 +78,8 @@ Two test missions are on Kaizen: a [test range](test-range-kaizen/README.md) and
 Three shorter missions are our own and work like the rest of the set, with a story on the radio: [Fjord Run](fjord-run/README.md) on
 Hvitsund, [Landfall](landfall/README.md) on the Marisol Islands and [Last Flight Out](last-flight-out/README.md) on Kaizen. Without New
 Maps they can't be loaded either.
+
+[Street by Street](street-by-street/README.md) is a long ground battle through Kaizen's city, without a story.
 
 ## Pictures
 
@@ -103,6 +106,7 @@ Give a new mission a sky that the set doesn't have yet, one that fits its story,
 | Rain | Airlift, Sub Hunt, Feldspar Holds at first; showers pass over Ignus War and The Strait |
 | Thunderstorm | Superweapon at nightfall, Head Start 3 at night, Last Flight Out after sunset, Before the Storm at the end |
 | Clear night | Head Start 4 |
+| Grey noon | Street by Street |
 
 - The sun rises at 6 and sets at 18. It is low and golden from about 6.2 to 6.8 and from 17.2 to 17.8.
 - `timeFactor` isn't a factor: 0 is real time, 1 is ten times as fast, 2 thirty and 3 sixty times. Wars and scenarios use 1, so that a match

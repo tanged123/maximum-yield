@@ -8,6 +8,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using NewMaps;
+using UnityEngine;
 
 internal static class Check
 {
@@ -28,6 +29,7 @@ internal static class Check
         Forests(folders);
         Maps(folders[0]);
         Land(folders[0]);
+        Streets();
         Console.WriteLine(failures == 0 ? "All checks passed" : failures + " checks FAILED");
         return failures == 0 ? 0 : 1;
     }
@@ -320,5 +322,50 @@ internal static class Check
                 if ((piece.x | piece.y | piece.from.x | piece.from.y) % 4 != 0) wrong++;
             }
         That(pieces > 400 && wrong == 0, $"kaizen: the small map gets {pieces} pieces of new land");
+    }
+
+    // Kaizen's streets: the game joins them into one network, every vehicle route exists, and the ramps face up and stay gentle.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Streets()
+    {
+        That(CityStreets.Of("hvitsund") == null, "the other maps get no streets");
+        CityStreets.Plan plan = CityStreets.Of("kaizen");
+        var network = new RoadPathfinding.RoadNetwork();
+        CityStreets.AddTo(network, plan);
+        network.RegenerateNetwork();
+        var reached = new HashSet<RoadPathfinding.Node>();
+        var open = new Stack<RoadPathfinding.Node>();
+        open.Push(network.nodes[0]);
+        while (open.Count > 0)
+        {
+            RoadPathfinding.Node at = open.Pop();
+            if (!reached.Add(at)) continue;
+            foreach (RoadPathfinding.Node next in at.connectionsLookup.Values) open.Push(next);
+        }
+        That(reached.Count == network.nodes.Count, $"kaizen: {plan.Streets.Count} streets join {network.nodes.Count} junctions, {reached.Count} of them in one network");
+        That(network.nodes.Count <= 120, "kaizen: few enough junctions for the game's route search, which sorts all of them at every step");
+
+        var route = new List<RoadPathfinding.Node>();
+        RoadPathfinder.TryPathfind(network, new GlobalPosition(-4480f, 20f, 480f), new GlobalPosition(4480f, 20f, -480f), route, out RoadPathfinder.PathfindResult result);
+        That(result == RoadPathfinder.PathfindResult.Success && route.Count > 10, $"kaizen: the game finds a way from the west end of the city to the east end ({result}, {route.Count} junctions)");
+
+        float gap = plan.Streets.SelectMany(s => s.Points.Skip(1).Zip(s.Points, (b, a) => (b - a).magnitude)).Max();
+        That(gap < 100f, $"kaizen: {gap:F0} m at most between two points of a street");
+        int down = 0;
+        double steepest = 0;
+        int[] corner = CityStreets.Triangles(1);
+        foreach (CityStreets.Ramp ramp in plan.Ramps)
+        {
+            Vector3[] c = ramp.Corners();
+            for (int i = 0; i < 6; i += 3)
+            {
+                Vector3 a = c[corner[i + 1]] - c[corner[i]], b = c[corner[i + 2]] - c[corner[i]];
+                if (a.z * b.x - a.x * b.z <= 0f) down++;
+            }
+            Vector3 along = ramp.To - ramp.From;
+            steepest = Math.Max(steepest, Math.Abs(along.y) / Math.Sqrt(along.x * along.x + along.z * along.z));
+        }
+        That(down == 0, $"kaizen: all {plan.Ramps.Count} ramps face up");
+        That(steepest < .12, $"kaizen: the steepest ramp rises {steepest * 100:F0} %");
     }
 }

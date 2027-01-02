@@ -31,6 +31,21 @@ drawn terrain and the small map follow from that.
 The airfields are "Kaizen Strip 5" (Republic Field, west) and "Kaizen Strip 6" (PALA Field, east). They are closed unless a mission opens
 them, so missions made before 1.0.9 play as they did, with land to build on beside their floats. They have no large hangar either.
 
+
+## Streets in Kaizen's city
+
+The author's city has buildings and bridges but no roads in the game's sense, so the computer's vehicles drove straight at their target, into
+walls and the sea. `CityStreets.cs` adds a road network when Kaizen opens: 128 streets and 12 bridges, from the outer western island over the
+middle one with the elevator to the outer eastern one. It also lays 72 short asphalt ramps, because many bridges and pavements end in a step
+of half a metre or more that no vehicle climbs. The ramps are one sheet, painted with the game's own asphalt.
+
+Both come from `kaizen.streets.txt`, whose first lines explain its format. The list was made outside the game from the map's own colliders: a
+grid of 2 m cells with the height of the ground and everything that stands on it, streets laid through the gaps with at least 2 m to each side,
+and then a walk along every street looking for steps above 25 cm. A street's ends are junctions, and the game joins ends within 10 m. To add
+a street, add a line whose ends are existing junctions or new ones, and run the check below: it says whether the network is still one piece.
+
+[Street by Street](../../missions/street-by-street/README.md) is fought on them. The other islands have no streets yet.
+
 ## Cost
 
 - **Starting the game:** only the maps' descriptions and small pictures are read, under 1 MB. The large files are opened when a map is.

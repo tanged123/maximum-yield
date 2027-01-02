@@ -5,7 +5,7 @@ game=$(realpath "$1"); here=$(cd "$(dirname "$0")" && pwd); work=$(mktemp -d); t
 mkdir "$work/lib"
 [ -z "${2:-}" ] || cp "$2" "$work/NoNukeAftermath.dll"
 cp "$game"/BepInEx/core/*.dll "$work"
-cp "$here/../"*.cs "$here/../"*.csproj "$work"
+cp "$here/../"*.cs "$here/../"*.csproj "$here/../"*.txt "$work"
 cp -r "$here/../boscali" "$work"
 dotnet build "$work/NewMaps.csproj" -c Release -v q --nologo -clp:ErrorsOnly -o "$work/out" "-p:GameDir=$game/"
 cp "$work/out/NewMaps.dll" "$work"

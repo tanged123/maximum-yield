@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check that each generated mission matches its script, that its names resolve, and that it can be played to an end."""
 import importlib.util
+import itertools
 import json
 import math
 import sys
@@ -121,8 +122,12 @@ def play(mission, kills, seconds=7200, finds=lambda name, age: True, delivers=()
     fliers = {item["UniqueName"] for item in mission["aircraft"]}
     born = {item["UniqueName"]: 0 for key in ("aircraft", "ships", "vehicles", "buildings") for item in mission[key]
             if item["UniqueName"] not in later}
-    ground = {item["UniqueName"]: item for item in mission["vehicles"]}
     bases = {item["UniqueName"]: item for item in mission["airbases"]}
+    # Nobody moves here, so who can take an airbase is clear from the start: those who stand in its range.
+    takers = {name: [item for item in mission["vehicles"] if item["CaptureStrength"]["Value"] > 0
+                     and math.dist([item["globalPosition"][axis] for axis in "xz"],
+                                   [base["Center"][axis] for axis in "xz"]) < base["CaptureRange"]]
+              for name, base in bases.items()}
     holder = {name: base["faction"] for name, base in bases.items()}
     status, started, winner, most = dict.fromkeys(objectives, "waiting"), {}, [], 0
 
@@ -132,11 +137,8 @@ def play(mission, kills, seconds=7200, finds=lambda name, age: True, delivers=()
     def capture(now):
         """An airbase goes to the only side with capturing vehicles in its range, once they have been there a minute."""
         for name, base in bases.items():
-            there = {item["faction"] for key, item in ground.items()
-                     if key in born and now - born[key] > 60 and not dead(key, now)
-                     and item["CaptureStrength"]["Value"] > 0
-                     and math.dist([item["globalPosition"][axis] for axis in "xz"],
-                                   [base["Center"][axis] for axis in "xz"]) < base["CaptureRange"]}
+            there = {item["faction"] for item in takers[name] if item["UniqueName"] in born
+                     and now - born[item["UniqueName"]] > 60 and not dead(item["UniqueName"], now)}
             if base["Capturable"] and not base["Disabled"] and len(there) == 1:
                 holder[name] = there.pop()
             if (name, now) in delivers and base["Capturable"] and holder[name] == parts.NEUTRAL:
@@ -791,6 +793,52 @@ def check_last_flight(mission, spawned, units):
     return errors + check_way_home(mission, "Kaizen Strip 1")
 
 
+def check_streets(mission, spawned, units):
+    """Nobody drives here, so falls says when a district changes hands."""
+    build = load(MISSIONS / "street-by-street" / "build.py")
+    home, districts = build.HOME, [name for name in build.DISTRICTS]
+    half = build.LAST_PUSH + build.TOO_LATE
+
+    def run(what, expected, kills=nobody, falls=(), seconds=half + 60, never=()):
+        """never: outcomes whose message may not be heard."""
+        heard = []
+        winner, most = play(mission, kills, seconds=seconds, hears=lambda name, now: heard.append(name),
+                            falls=[(f"City {name}", when, side) for name, when, side in falls])
+        errors.extend([f"when {what}, {winner} wins instead of {expected}"] if winner != expected else [])
+        errors.extend(f"when {what}, somebody says: {name}" for name in never if name in heard)
+        errors.extend([f"when {what}, {most} aircraft are up at once"] if most > 16 else [])
+
+    errors, docks = [], build.DOCKS
+    run("nothing happens", "Primeva")
+    run("nothing happens in the first three quarters", None, seconds=build.LAST_PUSH, never=["Say last push"])
+    run("Eastgate falls", "Boscali", falls=[(home["Primeva"], 900, "Boscali")])
+    run("Westgate falls", "Primeva", falls=[(home["Boscali"], 900, "Primeva")])
+    run("you hold both docks at the end", "Boscali", falls=[(name, 600, "Boscali") for name in docks])
+    run("they hold both docks at the end", "Primeva", falls=[(name, 600, "Primeva") for name in docks], seconds=build.LAST_PUSH + 5)
+    run("each has a dock, and you take theirs late", "Boscali", falls=[
+        (docks[0], 600, "Boscali"), (docks[1], 600, "Primeva"), (docks[1], half - 60, "Boscali")])
+    run("the last push is over before it starts", "Boscali", falls=[(name, 600, "Boscali") for name in districts[4:]])
+    vehicles = {item["UniqueName"]: item for item in mission["vehicles"]}
+    run("every column is destroyed", "Primeva", kills=lambda name, age: name in vehicles and age > 200)
+
+    # Everybody stands on a street, and nobody appears on top of somebody else.
+    for wave in range(1, build.WAVES + 1):
+        spots = {name: [item["globalPosition"][axis] for axis in "xyz"] for name, item in vehicles.items()
+                 if f" wave {wave} " in name or " wave " not in name}
+        errors.extend(f"{a} and {b} stand on each other" for a in spots for b in spots if a < b and math.dist(spots[a], spots[b]) < 12)
+    for name, item in vehicles.items():
+        later = " wave " in name and " wave 1 " not in name
+        if (name in spawned) != later:
+            errors.append(f"{name}: only the waves from the second on may come later")
+    # What belongs to a side pulls its vehicles there, so nothing but districts may.
+    pulls = {item["UniqueName"] for item in mission["objectives"] if item["Faction"] and item["Type"] not in ("WaitSeconds", "CaptureAirbase")}
+    errors += [f"{name}: would draw vehicles away from the districts" for name in sorted(pulls)]
+    for a, b in itertools.combinations(build.DISTRICTS.values(), 2):
+        if math.dist(a[1], b[1]) < a[2] + b[2]:
+            errors.append(f"two districts overlap, at {a[1]} and {b[1]}")
+    return errors
+
+
 def check_sky(mission, spawned, units):
     """The carrier fires only at buildings that were revealed to its side, so those times decide how fast the depot can fall."""
     build = load(MISSIONS / "sky-carrier" / "build.py")
@@ -848,7 +896,8 @@ CHECKS = {"test-range": check_range, "test-range-kaizen": check_range, "test-rts
           "counterweight": check_counterweight, "feldspar-holds": check_feldspar, "the-long-haul": check_haul,
           "head-start-1": check_smoke, "head-start-2": check_breakfast, "head-start-3": check_hold,
           "head-start-4": check_arrow,
-          "fjord-run": check_fjord, "landfall": check_landfall, "last-flight-out": check_last_flight, "sky-carrier": check_sky}
+          "fjord-run": check_fjord, "landfall": check_landfall, "last-flight-out": check_last_flight, "sky-carrier": check_sky,
+          "street-by-street": check_streets}
 
 
 def check_with_packs(script):

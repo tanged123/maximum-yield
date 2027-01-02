@@ -20,6 +20,7 @@ Image.MAX_IMAGE_PIXELS = None
 WIDTH, HEIGHT = 1200, 670  # twice the size of the game's own mission pictures
 SS = 2                     # drawn at this multiple, then scaled down
 FONT = Path(__file__).with_name("SairaSemiCondensed-SemiBold.ttf")
+STREETS = Path(__file__).resolve().parents[2] / "src" / "new-maps"
 
 # The map a mission names -> picture, width and depth in km. The world's origin is the middle of the picture.
 HEARTLAND, IGNUS, INVERNO = ("heartland", 81.92, 81.92), ("ignus", 163.84, 81.92), ("inverno", 163.84, 163.84)
@@ -158,6 +159,15 @@ class Picture:
             self.pen.line((x, 0, x, HEIGHT * SS), fill=(150, 200, 220, 26), width=SS)
             self.pen.line((0, y, WIDTH * SS, y), fill=(150, 200, 220, 26), width=SS)
 
+    def streets(self, city):
+        """A city's streets, and its bridges brighter and wider."""
+        for line in (STREETS / f"{city}.streets.txt").read_text("utf-8").splitlines():
+            kind, *numbers = line.split()
+            if kind in ("street", "bridge"):
+                points = [self.at(float(x) / 1000, float(z) / 1000) for x, z in zip(numbers[::3], numbers[2::3])]
+                bridge = kind == "bridge"
+                self.pen.line(points, fill=(214, 226, 218, 215 if bridge else 120), width=(5 if bridge else 3) * SS, joint="curve")
+
     def arrow(self, points, colour):
         """A dashed curve through the points with an arrowhead at the last one."""
         line = [self.at(*p) for p in curve(points)]
@@ -277,6 +287,8 @@ def grouped(units, radius):
 def draw(mission, maps, view=None):
     view = view or view_of(mission)
     picture = Picture(maps, mission.map, *view["at"])
+    if "streets" in view:
+        picture.streets(view["streets"])
     for faction, *points in view.get("arrows", []):
         picture.arrow(points, mission.colour(faction))
     colour, surprises = mission.colour, view.get("surprises", ())

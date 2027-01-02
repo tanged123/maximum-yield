@@ -119,6 +119,9 @@ namespace ModpackBalance
             new Store("mpb_asfx_bay_aam42", "ASFX_ShindenII", OpalaMedium, null, "ASFX_FB_AAM3"),
             new Store("mpb_j20_left_aam42", "J20_NativeMinimum", OpalaMedium, null, "Reasonix_J20B_side_L_AAM3_single_internal"),
             new Store("mpb_j20_right_aam42", "J20_NativeMinimum", OpalaMedium, null, "Reasonix_J20B_side_R_AAM3_single_internal"),
+            // Named like the J-35's own racks, because its mod finds the right bay's rack by the left one's name.
+            new Store("Reasonix_J35_main_L_mpb_aam42_x3", "Reasonix_J35", OpalaMedium, null, "Reasonix_J35_main_L_AAM3_triple_internal_flat"),
+            new Store("Reasonix_J35_main_R_mpb_aam42_x3", "Reasonix_J35", OpalaMedium, null, "Reasonix_J35_main_R_AAM3_triple_internal_flat"),
             new Store("mpb_j36_side_aam42", "Eroge_J36_Yulong", OpalaMedium, null, "Eroge_J36_Bay_Side_AAM3_single_internal"),
             new Store("mpb_aam42", Vortexes + ", P_Trisurface1, Aryx_Interceptor1, NukeOps_Huntsmen, JP_KR67_B, KR41A_Koshchei", OpalaMedium, null, "AAM3_single"),
             // The AAM-62 is as long as an AAM-36 but 49 cm wide. A bay for three AAM-36 holds two, a smaller one holds one.
@@ -133,9 +136,9 @@ namespace ModpackBalance
             new Store("mpb_j20_right_aam62_x2", "J20_NativeMinimum", OpalaLong, null, "Reasonix_J20B_main_R_AAM4_double_internal_compact"),
             new Store("mpb_j36_bay_aam62_x3", "Eroge_J36_Yulong", OpalaLong, null, "Eroge_J36_Bay_Main_AAM4_triple_internal"),
             // Outside one hangs wherever two AAM-36 do, so not on wingtips. The KR-41A has it only there: the rails of its bay lie
-            // 26 cm above each other, too close for 38 cm high missiles.
+            // 26 cm above each other, too close for 38 cm high missiles. The J-35's bays are 7 cm too narrow for two.
             new Store("mpb_aam62", Vortexes + ", P_Trisurface1, Aryx_F22E_StrikeRaptor, F35A_Vector2080, Aryx_Interceptor1, NukeOps_Huntsmen, Multirole1, JP_KR67_B, JP_KR67_X2, "
-                + "PALA_KR44_Revenant, J20_NativeMinimum, Eroge_J36_Yulong, KR41A_Koshchei", OpalaLong, null, "AAM4_single", with: "AAM4_double")
+                + "PALA_KR44_Revenant, J20_NativeMinimum, Reasonix_J35, Eroge_J36_Yulong, KR41A_Koshchei", OpalaLong, null, "AAM4_single", with: "AAM4_double")
         };
 
         /// <summary>

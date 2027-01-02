@@ -154,6 +154,11 @@ good = [{ line = "KR-41A Koshchei-II is in the game" }]
 bad = ["The aircraft could not be built, so it is left out", "The game has no store", "no stock aircraft wears"]
 
 [[plugin]]
+name = "J-35 Lansha native systems"
+good = [{ line = "J-35 Lansha native damage and loadout hooks installed" }]
+bad = ["J-35 Lansha hook installation failed", "J35 native hardpoint request rejected", "J35 panel inactive", "J-35 .*not changed"]
+
+[[plugin]]
 name = "KF-21 Boramae 0.35 Flagship Compat"
 good = [{ line = "Successfully patched KF21_Boramae Flagship prefab" }]
 bad = ["KF21Compat035Plugin.Awake failed", "EnsurePatched error", "M61A2 clone fallback", "Failed to isolate"]

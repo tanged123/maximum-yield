@@ -66,6 +66,7 @@ namespace ModpackBalance
         internal readonly bool Phantom;
         internal readonly bool Flankers;
         internal readonly bool Boramae;
+        internal readonly bool Lansha;
         internal readonly bool PlaneArmour;
         internal readonly bool EngineLimits;
         internal readonly bool RadarRange;
@@ -167,6 +168,8 @@ namespace ModpackBalance
                 "The J-16's mod no longer relights burnt-out flares. The Su-30VXN shows the 10.5 G that it really pulls, not 12.").Value;
             Boramae = enabled & config.Bind("KF-21", "Undo Side Effects", true,
                 "The KF-21's mod no longer relights the burnt-out flares of every aircraft, and its radar signature stays at the number under Radar Cross Section.").Value;
+            Lansha = enabled & config.Bind("J-35", "No Keys Of Its Own", true,
+                "The J-35's mod folds the wings with F9, shows its radar reflector with F10 and its refuelling probe with F11 or in the radial menu. On: it does none of that, and the wings still fold by themselves.").Value;
             PlaneArmour = enabled & config.Bind("Aircraft Armour", "In Line With Neighbours", true,
                 "The Mirage 4000 had the armour of an attack aircraft, more than any other fighter. On: about that of the FS-20. Off: the author's.").Value;
             EngineLimits = enabled & config.Bind("Top Speed", "Engines Fade Out", true,

@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 namespace SmoothFrames
 {
     /// <summary>Removes frame time that buys nothing, and measures which mod uses how much of each frame.</summary>
-    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.5")]
+    [BepInPlugin("tanged123.smoothframes", "Smooth Frames", "1.35.6")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {

@@ -145,7 +145,14 @@ static class Check
         test.Patch(AccessTools.Method(typeof(Encyclopedia), "SortByValue"), new HarmonyMethod(typeof(Check), nameof(PutBack)));
 
         // The two mods whose code is changed, if they were given.
-        foreach (string dll in args.Skip(1)) Assembly.LoadFrom(Path.GetFullPath(dll));
+        foreach (string dll in args.Skip(1))
+            using (Stream packed = Assembly.LoadFrom(Path.GetFullPath(dll)).GetManifestResourceStream("J35Assembly.Runtime.dll")) // the J-35 brings its code inside
+            {
+                if (packed == null) continue;
+                var code = new byte[packed.Length];
+                for (int at = 0; at < code.Length;) at += packed.Read(code, at, code.Length - at);
+                Assembly.Load(code);
+            }
 
         string folder = Path.GetFullPath("config");
         if (Directory.Exists(folder)) Directory.Delete(folder, true);
@@ -341,6 +348,7 @@ static class Check
         Type boramae = Loaded("KF21_Compat035", "Patches"), setup = Loaded("KF21_Compat035", "KF21Compat035Plugin");
         if (boramae != null) Same("KF-21 flare lights patched", Harmony.GetPatchInfo(AccessTools.Method(boramae, "OnIRFlareUpdate"))?.Prefixes.Count, 1);
         if (setup != null) Same("KF-21 signature patched", Harmony.GetPatchInfo(AccessTools.Method(setup, "EnsurePatched"))?.Postfixes.Count, 1);
+        LanshaChecks();
         PylonChecks();
         Console.WriteLine(flares != null ? "J-16 mod: checked" : "J-16 mod: not found, skipped");
         Console.WriteLine(boramae != null ? "KF-21 mod: checked" : "KF-21 mod: not found, skipped");
@@ -1890,6 +1898,8 @@ static class Check
         foreach (var jet in new[] { ("JP_FS42", 3), ("JP_KR67_X2", 2), ("Aryx_F22E_StrikeRaptor", 2), ("F35A_Vector2080", 2), ("J20_NativeMinimum", 2), ("SmallFighter1", 2), ("XFA33B_Fenrir", 3) })
             Same("Opala's missiles on " + jet.Item1, 3 - judge.Judge(bay, Carrier(jet.Item1, bay)).Hidden.Count, jet.Item2);
         Same("Computer pilots and the Opala's missiles", string.Join(" ", bay.weaponOptions.Select(mount => Loadouts.IsSuper(mount))), "False False True False");
+        string[] pair = WeaponGaps.Stores.Where(store => store.Aircraft.Contains("Reasonix_J35") && store.Key.Contains("_main_")).Select(store => store.Key).ToArray();
+        Same("J-35's mod pairs the racks of its bays", pair.Length == 2 && pair[0].StartsWith("Reasonix_J35_main_L_") && pair[0].Replace("_main_L_", "_main_R_") == pair[1], true);
         Same("New racks stay clear of the Opala's rule", WeaponGaps.Stores.Any(store => store.Key.Contains("JP_FS42_")), false);
 
         // Two AAM-62 on the places of two AAM-36, in metres. In the same bay the game hangs missiles from -0.56 to 0.56 across and -0.38 to 0.22 high.
@@ -1924,9 +1934,9 @@ static class Check
 
         Func<string, string> carriers = missile => string.Join(" ", WeaponGaps.Stores.Where(store => store.Donor == "JP_FS42_BAY_" + missile).SelectMany(store => store.Aircraft).Distinct().OrderBy(key => key, StringComparer.Ordinal));
         Same("Who gets the AAM-42", carriers("AAM-42"), "AC7_YF23_BlackWidowII ASFX_ShindenII Aryx_F22E_StrikeRaptor Aryx_Interceptor1 BS_Nightjar Eroge_J36_Yulong F35A_Vector2080 F35C_LightningII "
-            + "J20_NativeMinimum JP_EF20_G JP_FS20_CTOL JP_FS20_E JP_KR67_B JP_KR67_X2 KR41A_Koshchei MY_FR88_Peregrine Multirole1 NukeOps_Huntsmen PALA_KR44_Revenant P_Trisurface1 SmallFighter1 Su57_Felon XFA33B_Fenrir");
+            + "J20_NativeMinimum JP_EF20_G JP_FS20_CTOL JP_FS20_E JP_KR67_B JP_KR67_X2 KR41A_Koshchei MY_FR88_Peregrine Multirole1 NukeOps_Huntsmen PALA_KR44_Revenant P_Trisurface1 Reasonix_J35 SmallFighter1 Su57_Felon XFA33B_Fenrir");
         Same("Who gets the AAM-62", carriers("AAM-62"), "AC7_YF23_BlackWidowII ASFX_ShindenII Aryx_F22E_StrikeRaptor Aryx_Interceptor1 BS_Nightjar Eroge_J36_Yulong F35A_Vector2080 "
-            + "J20_NativeMinimum JP_EF20_G JP_FS20_CTOL JP_FS20_E JP_KR67_B JP_KR67_X2 KR41A_Koshchei MY_FR88_Peregrine Multirole1 NukeOps_Huntsmen PALA_KR44_Revenant P_Trisurface1 SmallFighter1 Su57_Felon");
+            + "J20_NativeMinimum JP_EF20_G JP_FS20_CTOL JP_FS20_E JP_KR67_B JP_KR67_X2 KR41A_Koshchei MY_FR88_Peregrine Multirole1 NukeOps_Huntsmen PALA_KR44_Revenant P_Trisurface1 Reasonix_J35 SmallFighter1 Su57_Felon");
 
         WeaponGaps.Store heavy = WeaponGaps.Stores.First(store => store.Key == "mpb_kr67x2_bay_aam62");
         Same("AAM-62 goes where the jet has three AAM-36", string.Join(" ", heavy.With) + " " + heavy.Seat, "AAM4_triple_internal AAM4_double_internal_compact");
@@ -2010,6 +2020,22 @@ static class Check
         Boramae.KeepSignature(book);
         Same("KF-21 signature after its mod wrote its own", kf21.radarSize, 0.06f);
         book = old;
+    }
+
+    // The J-35's three keys and its entry in the radial menu, on its mod's own code.
+    static void LanshaChecks()
+    {
+        Type operations = Loaded("J35Assembly.Runtime", "J35AircraftOperations"), menu = Loaded("J35Assembly.Runtime", "J35RefuelRadialMenu");
+        Console.WriteLine(operations != null ? "J-35 mod: checked" : "J-35 mod: not found, skipped");
+        if (operations == null) return;
+        object jet = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(operations);
+        foreach (string key in Lansha.Keys) AccessTools.Field(operations, key).SetValue(jet, KeyCode.F10);
+        Lansha.FreeKeys(jet);
+        Same("J-35 keys", string.Join(" ", operations.GetFields().Where(field => field.FieldType == typeof(KeyCode)).Select(field => field.GetValue(jet))), "None None None");
+        Same("J-35 keys patched", Harmony.GetPatchInfo(AccessTools.Method(operations, "Start"))?.Postfixes.Count, 1);
+        MethodInfo entry = AccessTools.Method(menu, "Allowed");
+        Same("J-35 radial menu patched", Harmony.GetPatchInfo(entry)?.Prefixes.Count, 1);
+        Same("J-35 radial menu entry", entry.Invoke(null, new object[] { null }), false);
     }
 
     static void DroneChecks()

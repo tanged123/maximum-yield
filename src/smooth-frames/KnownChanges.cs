@@ -36,6 +36,8 @@ namespace SmoothFrames
             "Su47.Su47Actuator.Allocate",
             "Eroge.J36.J36Aerodynamics.UpdatePart", "Eroge.J36.J36Aerodynamics.UpdateLeadingFlap",
             "Reasonix.J20.AeroControl.Plugin.AfterNativePartUpdate",
+            "J35Assembly.J35ControlAllocation.AfterNativeUpdate", "J35Assembly.J35ControlAllocation.AfterNativeAeroUpdate",
+            "J35Assembly.J35DamageHooks.AfterJobUpdate",
         };
     }
 }

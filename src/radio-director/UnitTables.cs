@@ -83,6 +83,7 @@ namespace RadioDirector
             ["J16_StrikeFlanker"] = "Trumpet",
             ["KF21_Boramae"] = "Gallant",
             ["J20_NativeMinimum"] = "Lotus",
+            ["Reasonix_J35"] = "Lotus",
             ["Eroge_J36_Yulong"] = "Jasper",
             ["Aryx_Interceptor1"] = "Maverick",
             ["ASFX_ShindenII"] = "Cicada",

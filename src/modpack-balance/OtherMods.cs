@@ -37,6 +37,7 @@ namespace ModpackBalance
                     prefix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.BeforeShowcase)), postfix: AccessTools.Method(typeof(NuclearNames), nameof(NuclearNames.AfterShowcase)));
             if (settings.Flankers) Flankers.PatchFlares(harmony);
             if (settings.Boramae) Boramae.Patch(harmony, settings);
+            if (settings.Lansha) Lansha.Patch(harmony);
             Try(harmony, "Centurion's rule for its jamming pods", "Centurion", "BayLoadoutRule", "OffersWingPods", postfix: AccessTools.Method(typeof(OtherMods), nameof(OnlyWingPods)));
             if (settings.NuclearDrone) PatchNuclearDrone(harmony);
             if (settings.FullMissileWarning)

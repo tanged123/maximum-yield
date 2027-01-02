@@ -24,7 +24,7 @@ internal static class Wingmen
         ["F35A_Vector2080"] = true, ["F35C_LightningII"] = true, ["Aryx_F22E_StrikeRaptor"] = true, ["AC7_YF23_BlackWidowII"] = true,
         ["SmallFighter1"] = true, ["JP_FS20_CTOL"] = true, ["JP_FS20_E"] = true, ["JP_EF20_G"] = true,
         ["Multirole1"] = true, ["JP_KR67_B"] = true, ["JP_KRB67_A"] = true, ["JP_KR67_X2"] = true, ["PALA_KR44_Revenant"] = true,
-        ["P_Trisurface1"] = true, ["Su57_Felon"] = true, ["J20_NativeMinimum"] = true, ["Eroge_J36_Yulong"] = true, ["Aryx_Interceptor1"] = true,
+        ["P_Trisurface1"] = true, ["Su57_Felon"] = true, ["J20_NativeMinimum"] = true, ["Reasonix_J35"] = true, ["Eroge_J36_Yulong"] = true, ["Aryx_Interceptor1"] = true,
         ["ASFX_ShindenII"] = true, ["EA36_AC8"] = true, ["NukeOps_Huntsmen"] = true, ["JP_FS42"] = true,
         ["KR41A_Koshchei"] = true,
         // superplanes
@@ -37,9 +37,9 @@ internal static class Wingmen
 
     /// <summary>
     /// Fighters that get no station, so only aces bring drones with them. The J-20A's own plugins want exactly its six stations
-    /// and refuse to start with one more.
+    /// and refuse to start with one more. The J-35's stops filling its weapon lists and refuses its tail hook.
     /// </summary>
-    internal static readonly HashSet<string> WithoutStation = new HashSet<string> { "J20_NativeMinimum" };
+    internal static readonly HashSet<string> WithoutStation = new HashSet<string> { "J20_NativeMinimum", "Reasonix_J35" };
 
     internal const string Station = "Wingmen";
     private const string Prefix = "droneorders_wingmen_";

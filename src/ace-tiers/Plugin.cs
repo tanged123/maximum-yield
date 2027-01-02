@@ -18,7 +18,7 @@ namespace AceTiers
     /// missiles, tells apart who left and who was shot down, gives squadrons intros and music, sews an emblem
     /// for those that have none, lets them arrive inside the map and stay there, lets a mission call in a squadron by name, and keeps aces from shaking a fast jet apart.
     /// </summary>
-    [BepInPlugin(Guid, "Ace Tiers", "1.10.16")]
+    [BepInPlugin(Guid, "Ace Tiers", "1.10.17")]
     [BepInDependency(AcesHighGuid)]
     [BepInDependency(Motherships.CarrierMod, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Motherships.DroneMod, BepInDependency.DependencyFlags.SoftDependency)]

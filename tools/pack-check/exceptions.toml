@@ -258,6 +258,11 @@ open = true
 
 [[exception]]
 rule = "W1"
+about = "J-35 Lansha"
+why = "Its mod puts a nuclear air-to-air rocket on its inner pylons, the AIR-2 Genie. The real one has nothing like it."
+
+[[exception]]
+rule = "W1"
 about = "KF-21 Boramae"
 why = "Its mod puts a nuclear air-to-air rocket on its wings, the AIR-2 Genie. The real one has nothing like it, and a fighter of rank 3 that is common in AI hands shouldn't either."
 

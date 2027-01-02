@@ -1,5 +1,5 @@
 {
-"since": {"version": "1.2.0", "mods": ["kr41", "ky-a6", "ky-ea6b"]},
+"since": {"version": "1.2.0", "mods": ["kr41", "ky-a6", "ky-ea6b", "eroge-j35"]},
 "mods": {
     "game": ["Vanilla", "Shockfront Studios", "", ["game_res"]],
     "aryx-f16m": ["F-16M King Viper", "Aryx3D", "https://github.com/Aryx3D/Aryx-F-16M", ["Aryx_F16M"]],
@@ -47,6 +47,7 @@
     "kiowa-chief": ["OH-58G Kiowa Chief", "KcTries", "https://github.com/KcTries/OH-58G-Kiowa-Chief", ["KCT"]],
     "poeing-pack": ["Poeing Pack", "neurotecgamerpl", "https://github.com/neurotecgamerpl/NO-Poeing-Pack", []],
     "eroge-j20b": ["Eroge J-20", "MarineRaider01", "https://github.com/MarineRaider01/J-20B-Weilong-Test", ["J20B"]],
+    "eroge-j35": ["Eroge J-35", "not known", "", ["Reasonix_J35", "Eroge_J35"]],
     "eroge-j36": ["Eroge J-36", "MarineRaider01", "https://github.com/MarineRaider01/Eroge-J-36-Yulong", ["Eroge_J36"]],
     "type-004": ["Type 004 carrier", "MarineRaider01", "https://github.com/MarineRaider01/Eroge-Type-004-Supercarrier", ["Reasonix"]],
     "vandal": ["QS-46 Vandal", "bingusbelovd", "https://github.com/bingusbelovd/qs46-vandal", []],

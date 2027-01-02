@@ -1712,6 +1712,33 @@ takeoff = 1200
 hangars = ["Revetment", "Medium"]
 drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
+[Reasonix_J35]
+name = "J-35 Lansha"
+group = "Fighters"
+mod = "eroge-j35"
+ai = "rare"
+ai_jobs = ["fighter"]
+callsign = "Lotus"  # the J-20A's, because that name is recorded
+nation = "China"
+tier = "Elite"
+weapons_of = ["China"]
+loadouts = ["Stealth: PL-15E", "Long range: PL-17E | PL-16E | PL-15E", "Strike", "Anti-ship", "SEAD"]
+price = { ours = 135, author = 126 }
+top_speed = 2200
+# Its mod also takes over the American, Israeli, European and Russian weapons of the Eroge Weapon Pack.
+carries = ["PL-10", "PL-12A", "PL-15E", "PL-16E", "PL-17E", "LS-6 250", "LS-6 500", "LD-10", "CM-102", "YJ-91"]
+never_carries = ["AIR-2 Genie"]
+why = "China's stealth fighter for carriers costs a little more than the F-35C, because it is much faster high up and its radar sees 75 km instead of 50, and less than the J-20A with its 105 km radar. It reaches about 2200 km/h high up, not the 1188 that its mod lists."
+note = "A Chinese stealth fighter that flies from carriers and folds its wings by itself. Three long-range missiles fit in each of its two bays."
+ace_tier = 2
+in_missions = false  # until a player has flown it
+from_ships = true
+tail_hook = true
+span = 13.6
+length = 18
+takeoff = 600
+hangars = ["Revetment", "Medium"]
+
 [Eroge_J36_Yulong]
 name = "J-36 Yulong"
 group = "Fighters"

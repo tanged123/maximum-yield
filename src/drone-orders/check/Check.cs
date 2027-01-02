@@ -240,6 +240,7 @@ internal static class Check
         That(Padded(7, 8) == 8 && Padded(8, 8) == 8 && Padded(7, 13) == 7 && Padded(0, 1) == 0, "a loadout gets one entry for the station, and only if that is what it lacks");
         string[] known = File.ReadAllLines("aircraft.toml").Where(line => line.StartsWith("[")).Select(line => line.Trim('[', ']', ' ')).ToArray();
         That(Wingmen.WithoutStation.Contains("J20_NativeMinimum"), "the J-20A keeps exactly its own stations");
+        That(Wingmen.WithoutStation.Contains("Reasonix_J35"), "the J-35 keeps exactly its own stations");
         That(Wingmen.WithoutStation.All(Wingmen.Leaders.ContainsKey), "aces can still bring drones with those fighters");
         if (AccessTools.TypeByName("ErogeWeaponPack.Wt42.WtCatalog") is Type catalog)
             That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(catalog, "AddSu35"))?.Prefixes.Count == 1, "the weapon pack doesn't see the Su-35S's station for drones");

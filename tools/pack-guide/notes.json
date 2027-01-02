@@ -1,5 +1,5 @@
 {
-"since": {"version": "1.1.0", "mods": ["mothership", "varun", "ci39", "fs42"]},
+"since": {"version": "1.2.0", "mods": []},
 "mods": {
     "game": ["Vanilla", "Shockfront Studios", "", ["game_res"]],
     "aryx-f16m": ["F-16M King Viper", "Aryx3D", "https://github.com/Aryx3D/Aryx-F-16M", ["Aryx_F16M"]],

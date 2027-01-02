@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using Mirage;
 using UnityEngine;
@@ -14,6 +15,7 @@ internal static class Roster
 
     private static readonly Dictionary<Variant, AircraftDefinition> built = new Dictionary<Variant, AircraftDefinition>();
     private static readonly HashSet<Variant> tried = new HashSet<Variant>();
+    private static readonly ConditionalWeakTable<Hangar, AircraftDefinition[]> seen = new ConditionalWeakTable<Hangar, AircraftDefinition[]>();
     private static Variant[] wanted = Array.Empty<Variant>();
 
     internal static IReadOnlyDictionary<Variant, AircraftDefinition> Built => built;
@@ -122,6 +124,15 @@ internal static class Roster
     {
         AircraftParameters.Livery first = original.liveries.FirstOrDefault() ?? throw new InvalidOperationException("its original has no livery");
         return new List<AircraftParameters.Livery> { new AircraftParameters.Livery { name = name, assetReference = first.assetReference } };
+    }
+
+    /// <summary>Macmillan's mods enter their aircraft in a hangar as late as when someone asks what it has. The game asks often, so a list is looked at once.</summary>
+    internal static void BeforeOffer(Hangar __instance)
+    {
+        if (__instance == null || built.Count == 0 || (seen.TryGetValue(__instance, out AircraftDefinition[] known) && ReferenceEquals(known, available(__instance)))) return;
+        BeforeAddHangar(__instance);
+        seen.Remove(__instance);
+        if (available(__instance) != null) seen.Add(__instance, available(__instance));
     }
 
     /// <summary>Offers each variant wherever its original is offered. Airfield Limits then has its own say.</summary>

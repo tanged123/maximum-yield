@@ -571,6 +571,50 @@ internal static class Acts
         Navy();
     }
 
+    /// <summary>The variants whose originals paint themselves. Their mods' own paint is left out; what comes after it is ours.</summary>
+    private static void repainted()
+    {
+        Stage.ModsAreIn();
+        Stage.Mission();
+        foreach (string[] jet in new[]
+        {
+            new[] { "MY_Su57M", "Su57.Felon", "Su57.Su57Liveries", "nozzle_L nozzle_R fuselage" }, new[] { "Su57_Felon", "Su57.Felon", "Su57.Su57Liveries", "nozzle_L nozzle_R fuselage" },
+            new[] { "MY_B1R", "B1B.Lancer", "B1B.B1BLiveries", "nozzle_L_in nozzle_L_out nozzle_R_in nozzle_R_out fuselage" }, new[] { "B1B_Lancer", "B1B.Lancer", "B1B.B1BLiveries", "nozzle_L_in nozzle_L_out nozzle_R_in nozzle_R_out fuselage" },
+            new[] { "MY_B1R", "B1B.Lancer", "B1B.B1BLiveries", "nozzle_L_in fuselage" }, // another version of the mod
+        })
+        {
+            Aircraft plane = Variant(jet[0], "their paint", jet[3]);
+            Stage.Wake(plane);
+            Type shop = Stage.Mod(jet[1], jet[2]);
+            MethodInfo apply = AccessTools.Method(shop, "Apply", new[] { typeof(int) });
+            Stage.Skip(apply);
+            object painter = Engine.Add(Engine.Of(plane), shop);
+            AccessTools.Field(shop, "aircraft").SetValue(painter, plane);
+            AccessTools.Field(shop, "paintedSurfaces").SetValue(painter, plane.GetComponentsInChildren<Renderer>(true).Where(one => one.name.IndexOf('|') < 0).ToArray());
+            apply.Invoke(painter, new object[] { 0 });
+            Stage.Tree(jet[0] + " at once", Engine.Of(plane));
+            Stage.Wait();
+            Whole(jet[0], plane);
+            if (!jet[0].StartsWith("MY_") && plane.GetComponentsInChildren<Renderer>(true).Any(one => one.sharedMaterial.name.StartsWith("Looks") || one.forceRenderingOff)) Console.WriteLine("THROWN the original has the variant's look");
+        }
+
+        Type asks = Stage.Mod("Su34Fullback_V2.0.0", "Su34.Su34Runtime"), pictures = Stage.Mod("Su34Fullback_V2.0.0", "Su34.Materials");
+        Stage.Skip(AccessTools.Method(asks, "SkinIndex"));
+        foreach (string key in new[] { "MY_Su34MP", "Su34_Fullback" })
+        {
+            Aircraft plane = Variant(key, "their paint", "Su34_Part_Forward__c09 Su34_Part_Rear");
+            Stage.Wake(plane);
+            object asking = Activator.CreateInstance(asks); // not on the plane, where it would never come to rest
+            AccessTools.Field(asks, "aircraft").SetValue(asking, plane);
+            int first = (int)Stage.Call(asking, asks, "SkinIndex");
+            Stage.Wait();
+            int then = (int)Stage.Call(asking, asks, "SkinIndex");
+            Stage.Say(key + " wears " + first + ", then " + then + (then == first ? "" : ": " + Stage.Of((Texture2D)AccessTools.Method(pictures, "Skin", new[] { typeof(int) }).Invoke(null, new object[] { then }))));
+            if (first != 0 || (key == "Su34_Fullback" && then != 0)) Console.WriteLine("THROWN the Su-34's own paint is gone");
+            Whole(key, plane);
+        }
+    }
+
     private static Aircraft Variant(string key, string paint, string parts)
     {
         Node root = Stage.Node(key + "(Clone)");

@@ -77,6 +77,18 @@ internal static class Equipment
         return set;
     }
 
+    /// <summary>Like the other, with several pairs side by side as one station. They come in the order in which they are given, left before right.</summary>
+    internal static HardpointSet Pylons(Aircraft aircraft, string name, AeroPart carrier, params Vector3[] left)
+    {
+        HardpointSet set = Pylons(aircraft, name, left[0], carrier, carrier);
+        for (int i = 1; i < left.Length; i++)
+        {
+            set.hardpoints.Add(Pylon(aircraft, $"{name} L{i + 1}", left[i], carrier));
+            set.hardpoints.Add(Pylon(aircraft, $"{name} R{i + 1}", new Vector3(-left[i].x, left[i].y, left[i].z), carrier));
+        }
+        return set;
+    }
+
     private static Hardpoint Pylon(Aircraft aircraft, string name, Vector3 at, AeroPart wing)
     {
         Transform place = new GameObject(name).transform;
@@ -98,6 +110,14 @@ internal static class Equipment
 
     internal static HardpointSet Station(Aircraft aircraft, string name) =>
         aircraft.weaponManager.hardpointSets.FirstOrDefault(set => set.name == name) ?? throw new InvalidOperationException($"no station named {name}");
+
+    /// <summary>Multiplies what the afterburners add to the engines' thrust.</summary>
+    internal static void Afterburners(Aircraft aircraft, float by)
+    {
+        System.Reflection.FieldInfo all = Methods.Field(typeof(JetNozzle), "afterburners"), thrust = Methods.Field(all.FieldType.GetElementType(), "thrust");
+        foreach (JetNozzle nozzle in aircraft.GetComponentsInChildren<JetNozzle>(true))
+            foreach (object one in (Array)all.GetValue(nozzle) ?? Array.Empty<object>()) thrust.SetValue(one, (float)thrust.GetValue(one) * by);
+    }
 
     /// <summary>Multiplies a number of every component of one kind.</summary>
     internal static void Scale<T>(Aircraft aircraft, string field, float by) where T : Component

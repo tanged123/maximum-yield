@@ -13,6 +13,7 @@ namespace AngelFlares
             "P220PrimroseM",
             "Darkreach",
             "B1B_Lancer",
+            "MY_B1R",
             "B52J",
             "baanish_centurion",
             "baanish_praetor",

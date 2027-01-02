@@ -252,10 +252,11 @@ internal abstract class Coating
         ["XFA33B_Fenrir"] = () => new Listed("FenrirPaint", "surfaces"), ["CFA44_Nosferatu"] = () => new Listed("CfaLiveries"),
         ["JAS39E_Gripen"] = () => new Listed("JAS39ELiveries"), ["Mirage4000"] = () => new Listed("Mirage4000Liveries"), ["Su47_Berkut"] = () => new Listed("Su47Liveries"),
         ["F15EX_MTD"] = () => new Listed("F15Liveries"), ["F16XL"] = () => new Listed("F16XLLiveries"), ["RafaleM_AC8"] = () => new Listed("RafaleMLiveries"),
-        ["Su33_FlankerD"] = () => new Listed("Su33Liveries"), ["Su57_Felon"] = () => new Listed("Su57Liveries"), ["MiG31B"] = () => new Listed("MiG31BLiveries"),
+        ["Su33_FlankerD"] = () => new Listed("Su33Liveries"), ["Su57_Felon"] = () => new Listed("Su57Liveries"), ["MY_Su57M"] = () => new Listed("Su57Liveries"),
+        ["MiG31B"] = () => new Listed("MiG31BLiveries"),
         ["EA36_AC8"] = () => new Listed("EA36Liveries"), ["ASFX_ShindenII"] = () => new Listed("ASFXLiveries"), ["X02S_StrikeWyvern"] = () => new Listed("X02SLiveries"),
         ["ADA01B_Adler"] = () => new Listed("ADA01BLiveries"), ["ADF01_FALKEN"] = () => new Listed("ADF01Liveries"), ["XFA27_Scarface"] = () => new Listed("XFA27Liveries"),
-        ["B1B_Lancer"] = () => new Listed("B1BLiveries"), ["C31F_Transport"] = () => new Transport(), ["ka50_blackshark"] = () => new BlackShark(),
+        ["B1B_Lancer"] = () => new Listed("B1BLiveries"), ["MY_B1R"] = () => new Listed("B1BLiveries"), ["C31F_Transport"] = () => new Transport(), ["ka50_blackshark"] = () => new BlackShark(),
         ["ADFX02_Morgan"] = () => new Listed("ADFX02Liveries"), ["ADF11F_Raven"] = () => new Listed("ADF11FLiveries"),
         ["MQ53Mantis"] = () => new Mantis(), ["MY_MQ53N"] = () => new Mantis(), ["MY_RQ53"] = () => new Mantis(), ["MY_MQ53L"] = () => new Mantis(),
     };

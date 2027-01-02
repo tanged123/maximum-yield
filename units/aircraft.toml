@@ -1683,6 +1683,32 @@ takeoff = 1100
 hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
 drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
 
+[MY_Su57M]
+name = "Su-57M Felon"
+group = "Fighters"
+mod = "plane-variants"
+ai = "rare"
+ai_jobs = ["fighter"]
+callsign = "Anthem"
+nation = "Russia"
+tier = "Advanced"
+weapons_of = ["Russia"]
+loadouts = ["Stealth", "Air to air", "Strike", "SEAD"]
+price = { ours = 190, author = 0 }
+rank = { ours = 5, author = 0 }
+carries = [
+    "R-73", "R-77-1", "Kh-31P", "Kh-35U", "Kh-38ML", "Kh-38MT", "Kh-58UShK", "Kh-59MK2", "KAB-500L", "KAB-500Kr", "Grom-2",
+]
+carries_added = ["K-30M"]
+why = "The Su-57 with the engines it was designed for: 18% more thrust, a radar that sees a little further, and harder to find. So it stands beside the sixth generation at rank 5."
+ace_tier = 2
+from_ships = false
+span = 14
+takeoff = 1000
+hangars = ["Medium", "BunkerSmall", "BunkerMedium"]
+drones = "Its Wingmen station brings two light drones, Q-4D or FQ-102, or one heavy FQ-20A or FQ-106, armed for the job you pick. They take off from the same airbase, follow your orders and land at a base."
+in_missions = false  # until a player has flown it
+
 [Multirole1]
 name = "KR-67 Ifrit"
 group = "Fighters"
@@ -2072,6 +2098,25 @@ why = "A strike aircraft like the F-15E, so it has the same rank and price."
 ace_tier = 2
 from_ships = false
 
+[MY_Su34MP]
+name = "Su-34MP Fullback"
+group = "Support"
+mod = "plane-variants"
+map_from_model = true
+ai = "rare"
+ai_jobs = ["support"]
+callsign = "Boxer"
+nation = "Russia"
+tier = "Advanced"
+weapons_of = ["Russia"]
+loadouts = ["Jamming", "SEAD", "Anti-ship"]
+price = { ours = 110, author = 0 }
+rank = { ours = 4, author = 0 }
+carries = ["R-73", "R-77-1", "Kh-29T", "Kh-31P", "Kh-35U", "Kh-38ML", "Kh-38MT", "Kh-59MK2", "KAB-500L", "KAB-500Kr", "KAB-1500L", "UPAB-1500B"]
+why = "A Su-34 that jams radars for others. It is faster than the EA-6B and defends itself better, but it has fewer jamming pods and no weapon bays."
+from_ships = false
+in_missions = false  # until a player has flown it
+
 [A55BEvictor_Local]
 name = "A-55B Evictor"
 group = "Attack and trainers"
@@ -2181,6 +2226,31 @@ span = 41.8
 takeoff = 1200
 hangars = ["Medium"]
 takeoff_music = "Alkyon AB-4"  # instead of "America, F*** Yeah"
+
+[MY_B1R]
+name = "B-1R Lancer"
+group = "Bombers"
+mod = "plane-variants"
+ai = "rare"
+ai_jobs = ["bomber"]
+callsign = "Lancet"
+nation = "US"
+tier = "Bomber"
+weapons_of = ["US", "NATO"]
+loadouts = ["Air to air: AIM-260A JATM", "Cruise missiles: AGM-158 JASSM", "Strike: GBU-64 JDAM-ER/@Glide", "Anti-ship"]
+heavy = true
+price = { ours = 230, author = 0 }
+rank = { ours = 5, author = 0 }
+carries = ["AIM-120D", "AIM-260A JATM", "GBU-39 SDB", "GBU-53/B SDB II", "GBU-54B LJDAM", "GBU-64 JDAM-ER", "AGM-154 JSOW", "AGM-158 JASSM"]
+carries_added = ["GBU-31V2/B", "GBU-38/B"]
+why = "The B-1B with a third more thrust, a long-range radar and eight air-to-air missiles under the belly. The pylons make it easier to see."
+from_ships = false
+angel_flares = true
+span = 41.8
+takeoff = 1000
+hangars = ["Medium"]
+takeoff_music = "Alkyon AB-4"
+in_missions = false  # until a player has flown it
 
 [B52J]
 name = "B-52J Stratofortress"

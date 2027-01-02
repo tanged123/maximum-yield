@@ -8,7 +8,7 @@ namespace Looks;
 
 /// <summary>
 /// Shapes that one version of an aircraft wears over the hull of the aircraft it was made from. They hang on the game's parts and break
-/// off with them. A shape is named after its paint, then a bar, then what it is. The paint <see cref="Livery"/> is the aircraft's own skin.
+/// off with them, or on one of the mod's own shapes, and move as that one does. A shape is named after its paint, then a bar, then what it is. The paint <see cref="Livery"/> is the aircraft's own skin.
 /// </summary>
 internal sealed class Extras
 {
@@ -21,11 +21,14 @@ internal sealed class Extras
     private readonly Dictionary<string, (Color Colour, float Smooth)> paints;
     private readonly Dictionary<string, Material> made = new Dictionary<string, Material>();
     private readonly ModelFile shapes;
+    private readonly bool onShapes;
 
     /// <param name="aircraft">For the names of what is made.</param>
     /// <param name="paints">The plain paints, and how smooth each is.</param>
-    internal Extras(string path, string aircraft, Dictionary<string, (Color Colour, float Smooth)> paints)
+    /// <param name="onShapes">Each hangs on a shape of the mod, in that shape's own axes. Otherwise on a part, in the aircraft's.</param>
+    internal Extras(string path, string aircraft, Dictionary<string, (Color Colour, float Smooth)> paints, bool onShapes = false)
     {
+        this.onShapes = onShapes;
         this.aircraft = aircraft;
         this.paints = paints;
         shapes = new ModelFile(path, aircraft);
@@ -35,26 +38,27 @@ internal sealed class Extras
 
     /// <param name="hull">A piece of the hull, for the skin.</param>
     /// <returns>What is missing, or null.</returns>
-    internal string Attach(Aircraft wearer, MeshRenderer hull, List<Renderer> shown)
+    internal string Attach(Aircraft wearer, Renderer hull, List<Renderer> shown)
     {
         Transform root = wearer.transform;
-        var parts = new Dictionary<string, AeroPart>(StringComparer.Ordinal);
-        foreach (AeroPart part in wearer.GetComponentsInChildren<AeroPart>(true)) parts[part.transform == root ? "" : part.name] = part;
+        var parts = new Dictionary<string, Transform>(StringComparer.Ordinal);
+        if (onShapes) foreach (Renderer one in wearer.GetComponentsInChildren<Renderer>(true)) parts[one.name] = one.transform;
+        else foreach (AeroPart part in wearer.GetComponentsInChildren<AeroPart>(true)) parts[part.transform == root ? "" : part.name] = part.transform;
         string missing = shapes.All.Select(shape => shape.Part).FirstOrDefault(part => !parts.ContainsKey(part));
         if (missing != null) return missing;
         foreach (Model shape in shapes.All)
         {
             var thing = new GameObject(shape.Name) { layer = hull.gameObject.layer };
-            thing.transform.SetParent(root, false);
+            thing.transform.SetParent(onShapes ? parts[shape.Part] : root, false);
             thing.AddComponent<MeshFilter>().sharedMesh = shape.Mesh;
             MeshRenderer renderer = thing.AddComponent<MeshRenderer>();
             string paint = shape.Name.Substring(0, shape.Name.IndexOf(Bar));
             renderer.sharedMaterial = paint == Livery ? hull.sharedMaterial : Plain(paint);
-            thing.transform.SetParent(parts[shape.Part].transform, true);
+            if (!onShapes) thing.transform.SetParent(parts[shape.Part], true);
             shown.Add(renderer);
         }
         // The game stops drawing these while one sits in the cockpit.
-        outsides(wearer) = outsides(wearer).Where(renderer => renderer != null).Concat(shown).ToArray();
+        outsides(wearer) = (outsides(wearer) ?? new Renderer[0]).Where(renderer => renderer != null).Concat(shown).ToArray();
         return null;
     }
 

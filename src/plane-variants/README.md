@@ -9,6 +9,9 @@ changed there. No file of the original's author is changed or included, and with
 | **MiG-29K Fulcrum** (`MY_MiG29K`) | MiG-29SMT Fulcrum | the MiG-29SMT, and Looks for its paint |
 | **P-220M Petunia** (`P220PrimroseM`) | P-220 Primrose | the P-220, and Looks for its shapes and paint |
 | **F-4J Phantom II** (`MY_F4J`) | F-4E Phantom II | the F-4E, and Looks for its nose and paint |
+| **Su-57M Felon** (`MY_Su57M`) | Su-57 Felon | the Su-57, and Looks for its nozzles and paint |
+| **B-1R Lancer** (`MY_B1R`) | B-1B Lancer | the B-1B, and Looks for its nozzles and paint |
+| **Su-34MP Fullback** (`MY_Su34MP`) | Su-34 Fullback | the Su-34, and Looks for its jammer and paint |
 
 ## Su-39 Frogfoot
 
@@ -68,7 +71,41 @@ The Phantom that flew from aircraft carriers before the F-4E.
 The F-4E's mod runs the gear, hook and damage of this one too. It takes what hangs on the first station for its cannon, which is a missile here,
 so `NavyPhantom` steps in at two of its methods. They are left alone for the F-4E.
 
-None of these three has been flown in the game yet.
+## Su-57M Felon
+
+The Su-57 with the engines that it was designed for.
+
+| | Su-57M |
+| --- | --- |
+| Thrust | 18% more than the Su-57 |
+| Radar | 12% further than the Su-57's |
+| Radar signature | 20% smaller |
+| Weapons | the Su-57's |
+
+## B-1R Lancer
+
+The B-1B as a missile carrier that also fights aircraft.
+
+| | B-1R |
+| --- | --- |
+| Thrust | 35% more than the B-1B, also with afterburner |
+| Radar | 120 km |
+| Radar signature | half as large again, because of the pylons |
+| Weapons | the B-1B's bays, and eight long-range air-to-air missiles on two rows of pylons under the belly |
+
+## Su-34MP Fullback
+
+The Su-34 as a jammer that escorts strikes.
+
+| | Su-34MP |
+| --- | --- |
+| Jammer | its own is 60% stronger, on twice the power, and its outer pylons take radar jamming pods |
+| Left out | the two weapon bays |
+
+The mods of the Su-57 and the B-1B know their aircraft by its key. `Macmillan.cs` shows them the original's key wherever they ask for it, for
+our version only.
+
+None of these six has been flown in the game yet.
 
 ## Settings
 
@@ -90,8 +127,8 @@ None of these three has been flown in the game yet.
 
 ```
 dotnet build -c Release "-p:GameDir=C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option/"
-check/run.sh <game folder> [<F4PhantomMod.dll>]
+check/run.sh <game folder> [<F4PhantomMod.dll> [<folder with the Su-57's and the B-1B's DLLs>]]
 ```
 
 `check/run.sh` makes each version's changes on a stand-in of its original, with the game's own classes, outside the game. It needs Mono.
-With the F-4E's DLL it also tries the two methods that the F-4J changes.
+With the F-4E's DLL it also tries the two methods that the F-4J changes, and with the other two it tries every method that is shown another key.

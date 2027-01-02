@@ -10,7 +10,10 @@ using PlaneVariants;
 using PlaneVariants.F4j;
 using PlaneVariants.Mig29k;
 using PlaneVariants.P220m;
+using PlaneVariants.B1r;
+using PlaneVariants.Su34mp;
 using PlaneVariants.Su39;
+using PlaneVariants.Su57m;
 using UnityEngine;
 
 internal static class Check
@@ -51,7 +54,11 @@ internal static class Check
             Su39();
             MiG29K();
             P220M();
-            F4J(arguments.FirstOrDefault());
+            F4J(arguments.ElementAtOrDefault(0));
+            Su34MP();
+            string macmillan = arguments.ElementAtOrDefault(1);
+            Su57M(macmillan);
+            B1R(macmillan);
         }
         catch (Exception problem)
         {
@@ -107,7 +114,7 @@ internal static class Check
         // The methods that it patches have to be there.
         var harmony = new Harmony("check");
         Plugin.Apply(harmony, new Variant[] { su39 });
-        That(harmony.GetPatchedMethods().Count() == 4, "the game has the four methods that it patches");
+        That(harmony.GetPatchedMethods().Count() == 6, "the game has the six methods that it patches");
     }
 
     private static AircraftDefinition Definition()
@@ -214,5 +221,90 @@ internal static class Check
         That(ReferenceEquals(ours.weaponManager.hardpointSets, sets), "and the aircraft has its stations back");
         AccessTools.Field(typeof(WeaponManager), "aircraft").SetValue(ours.weaponManager, ours);
         That(!(bool)AccessTools.Method(typeof(NavyPhantom), "BeforeLateWeapons").Invoke(null, new object[] { ours.weaponManager }), "the mod's list by number stays off it");
+    }
+
+    private static void Su34MP()
+    {
+        string[] parts = { "fuselage_F" }, stations = { "Internal Cannon", "Forward Weapon Bay", "Rear Weapon Bay", "Side Weapon Bays", "Inner Wing Pylons", "Outer Wing Pylons", "Outer Wing Pylons II" };
+        Aircraft original = Plane(parts, stations), ours = Plane(parts, stations);
+        WeaponMount pod = Mount("JammingPod1");
+        var power = Engine.Add<PowerSupply>(Engine.Of(ours));
+        foreach (string field in new[] { "maxCharge", "maxPower", "chargePerRPM" }) AccessTools.Field(typeof(PowerSupply), field).SetValue(power, 10f);
+        var jammer = Engine.Add<RadarJammer>(Engine.Of(ours));
+        AccessTools.Field(typeof(RadarJammer), "jammingIntensity").SetValue(jammer, 10f);
+        AircraftDefinition definition = Definition();
+        var variant = new Jammer();
+        variant.Change(definition, ours);
+        variant.Stock(ours, original);
+        variant.Stock(ours, original);
+        HardpointSet[] sets = ours.weaponManager.hardpointSets;
+        That(sets.Length == 5 && !sets.Any(set => set.name.EndsWith("Weapon Bay")), "the Su-34MP has no bombs under its belly");
+        That(string.Join(", ", sets.Where(set => set.weaponOptions.Count(one => one == pod) == 1).Select(set => set.name)) == "Outer Wing Pylons, Outer Wing Pylons II", "jamming pods only on the outer pylons, once each");
+        That(!original.weaponManager.hardpointSets.Any(set => set.weaponOptions.Contains(pod)), "and none on the Su-34");
+        That(Field<float>(jammer, "jammingIntensity") == 16f && Field<float>(power, "maxPower") == 20f, "a stronger jammer and twice the power");
+    }
+
+    /// <param name="mods">The folder with Macmillan's DLLs, if it is at hand.</param>
+    private static void Su57M(string mods)
+    {
+        Aircraft ours = Plane(new[] { "fuselage_R" }, "Inner Wing Pylons");
+        var engine = Engine.Add<Turbojet>(Node("engine_L", Engine.Of(ours)));
+        AccessTools.Field(typeof(Turbojet), "maxThrust").SetValue(engine, 100000f);
+        AircraftDefinition definition = Definition();
+        definition.jsonKey = "MY_Su57M";
+        ((Unit)ours).definition = definition;
+        var felon = new StrongFelon();
+        felon.Change(definition, ours);
+        That(Math.Abs(Field<float>(engine, "maxThrust") - 118000f) < 1f, "the Su-57M's engines are 18% stronger");
+        Assembly mod = Macmillans(mods, "Su57.Felon.dll");
+        if (mod == null) return;
+        int readers = Macmillan.Adopt(new Harmony("check felon"), mod, felon);
+        That(readers > 25, readers + " methods of the Su-57's mod take it for a Su-57");
+        AccessTools.Field(typeof(StrongFelon), "felon").SetValue(null, felon);
+        StrongFelon.PatchEngines(new Harmony("check felon engines"), mod);
+        // His code, as the game would run it, on an engine that he doesn't know: twice, and ours must come on top only once.
+        MethodInfo his = AccessTools.Method(mod.GetTypes().Single(type => type.Name == "Su57Engines"), "RamAirThrustPrefix");
+        AccessTools.Field(typeof(Turbojet), "maxThrust").SetValue(engine, 100000f);
+        his.Invoke(null, new object[] { engine });
+        his.Invoke(null, new object[] { engine });
+        That(Math.Abs(Field<float>(engine, "maxThrust") - 118000f) < 1f, "the thrust that he sets is raised once");
+        object hook = mod.GetTypes().Single(type => type.Name == "Positions");
+        MethodInfo ask = AccessTools.Method(typeof(Macmillan), "Original");
+        That((string)ask.Invoke(null, new object[] { "MY_Su57M" }) == "Su57_Felon" && (string)ask.Invoke(null, new object[] { "EW1" }) == "EW1" && hook != null, "only the copy's key is translated");
+    }
+
+    private static void B1R(string mods)
+    {
+        string[] parts = { "fuselage_FF", "fuselage_F", "fuselage_R" }, stations = { "Forward Weapon Bay", "Intermediate Weapon Bay", "Combined Weapon Bays", "Aft Weapon Bay" };
+        Aircraft original = Plane(parts, stations), ours = Plane(parts, stations);
+        var engine = Engine.Add<Turbofan>(Node("engine", Engine.Of(ours)));
+        engine.staticThrust = 1000f;
+        FieldInfo burners = AccessTools.Field(typeof(JetNozzle), "afterburners");
+        Array all = Array.CreateInstance(burners.FieldType.GetElementType(), 1);
+        object burner = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(burners.FieldType.GetElementType());
+        AccessTools.Field(burner.GetType(), "thrust").SetValue(burner, 1000f);
+        all.SetValue(burner, 0);
+        burners.SetValue(Engine.Add<JetNozzle>(Node("nozzle", Engine.Of(ours))), all);
+        WeaponMount missile = Mount("EWP_AIM260A");
+        var regional = new Regional();
+        regional.Change(Definition(), ours);
+        regional.Stock(ours, original);
+        HardpointSet[] sets = ours.weaponManager.hardpointSets;
+        That(sets.Length == 6 && sets.Skip(4).All(set => set.hardpoints.Count == 4 && set.weaponOptions.Contains(missile)), "the B-1R has eight missiles on two stations");
+        That(!sets.Take(4).Any(set => set.weaponOptions.Contains(missile)), "and none in its bays");
+        That(engine.staticThrust == 1350f && Field<float>(burner, "thrust") == 1350f, "stronger engines and afterburners");
+        Assembly mod = Macmillans(mods, "B1B.Lancer.dll");
+        if (mod == null) return;
+        var harmony = new Harmony("check lancer");
+        int readers = Macmillan.Adopt(harmony, mod, regional, "B1BWeaponBays.BeforeSpawnMount", "B1BWeaponBays.AfterGetAvailableWeapons");
+        string[] left = harmony.GetPatchedMethods().Select(method => method.DeclaringType.Name + "." + method.Name).ToArray();
+        That(readers > 20 && !left.Contains("B1BWeaponBays.BeforeSpawnMount") && left.Contains("B1BWeaponBays.AfterSpawnMount"), readers + " methods of the B-1B's mod take it for a B-1B, but not its bays");
+    }
+
+    private static Assembly Macmillans(string folder, string file)
+    {
+        string path = folder == null ? null : System.IO.Directory.GetFiles(folder, file, System.IO.SearchOption.AllDirectories).FirstOrDefault();
+        if (path == null) Console.WriteLine("left  " + file + ", because it wasn't given");
+        return path == null ? null : Assembly.LoadFrom(path);
     }
 }

@@ -5395,6 +5395,10 @@
      "Count": 99
     },
     {
+     "UnitType": "MY_Su57M",
+     "Count": 99
+    },
+    {
      "UnitType": "J16_StrikeFlanker",
      "Count": 99
     },
@@ -5404,6 +5408,14 @@
     },
     {
      "UnitType": "Reasonix_J35",
+     "Count": 99
+    },
+    {
+     "UnitType": "MY_Su34MP",
+     "Count": 99
+    },
+    {
+     "UnitType": "MY_B1R",
      "Count": 99
     },
     {

@@ -18,6 +18,7 @@ namespace TakeoffMusic
             ["J16_StrikeFlanker"] = "KR-67 Ifrit",
             ["KF21_Boramae"] = "KR-67 Ifrit",
             ["B1B_Lancer"] = "Alkyon AB-4",
+            ["MY_B1R"] = "Alkyon AB-4",
         };
 
         /// <summary>Aircraft whose mod brings no music at all, and the game's aircraft whose track they get.</summary>

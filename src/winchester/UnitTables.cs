@@ -47,6 +47,7 @@ namespace Winchester
             "JP_FQ20_AN",
             "kestrel",
             "P220Primrose",
+            "MY_Su34MP",
             "baanish_centurion",
             "EW1",
             "KY_EA-6B",

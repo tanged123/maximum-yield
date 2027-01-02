@@ -11,7 +11,7 @@ namespace AngelFlares;
 /// Gives the angel flare salvo of Better Flares to every big plane, flown by the player or the computer.
 /// Keeps the cost of flares down in large battles. Better Flares itself stays as its author made it.
 /// </summary>
-[BepInPlugin("tanged123.angelflares", "Angel Flares", "1.1.2")]
+[BepInPlugin("tanged123.angelflares", "Angel Flares", "1.1.3")]
 [BepInDependency(BetterFlaresId, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

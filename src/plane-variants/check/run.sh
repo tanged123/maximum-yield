@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds the plugin and runs Check.cs against an installed game: check/run.sh <game folder> [<F4PhantomMod.dll>]. Needs mono, mcs and dotnet.
+# Builds the plugin and runs Check.cs against an installed game: check/run.sh <game folder> [<F4PhantomMod.dll> [<folder with Macmillan's DLLs>]]. Needs mono, mcs and dotnet.
 set -euo pipefail
-game=$(realpath "$1"); here=$(cd "$(dirname "$0")" && pwd); phantom=${2:+$(realpath "$2")}; looks="$here/../../looks/check"; work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+game=$(realpath "$1"); here=$(cd "$(dirname "$0")" && pwd); phantom=${2:+$(realpath "$2")}; macmillan=${3:+$(realpath "$3")}; looks="$here/../../looks/check"; work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 mkdir "$work/lib" "$work/src"
 tar -C "$here/.." --exclude=check --exclude=bin --exclude=obj -cf - . | tar -C "$work/src" -xf -
 blueprinter=$(find "$game/BepInEx/plugins" -iname 'Blueprinter*.dll' | head -1)
@@ -11,11 +11,11 @@ cp "$blueprinter" "$work/com.nikkorap.blueprinter.dll" # looked up by its own na
 cd "$work"
 mcs -langversion:latest -nowarn:0168 -r:Mono.Cecil.dll "$here/../../startup-check/Stub.cs" -out:stub.exe
 mono stub.exe "$game/NuclearOption_Data/Managed" lib
-cp "$game/NuclearOption_Data/Managed/netstandard.dll" lib
+cp "$game"/NuclearOption_Data/Managed/{netstandard,System.IO.Compression,System.IO.Compression.FileSystem}.dll lib
 unity=lib/UnityEngine.dll,lib/UnityEngine.CoreModule.dll,lib/UnityEngine.AssetBundleModule.dll,lib/UnityEngine.ImageConversionModule.dll,lib/netstandard.dll
 mcs -langversion:latest -t:library -r:$unity "$looks/Engine.cs" -out:Engine.dll
 mcs -langversion:latest -r:Mono.Cecil.dll "$looks/Redirect.cs" -out:redirect.exe
 mono redirect.exe lib
 # Its name lets it into the plugin's internal classes.
 mcs -langversion:latest -nowarn:0168 -r:$unity,lib/Assembly-CSharp.dll,lib/Mirage.dll,BepInEx.dll,0Harmony.dll,Engine.dll,PlaneVariants.dll "$here/Check.cs" -out:check.exe
-MONO_PATH=lib:. mono check.exe ${phantom:+"$phantom"}
+MONO_PATH=lib:. mono check.exe ${phantom:+"$phantom"} ${macmillan:+"$macmillan"}

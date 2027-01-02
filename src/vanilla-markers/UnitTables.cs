@@ -72,6 +72,7 @@ namespace VanillaMarkers
             "JP_KRB67_A",
             "JP_KR67_X2",
             "Su34_Fullback",
+            "MY_Su34MP",
             "baanish_praetor",
             "KY_EA-6B",
             "C31F_Transport",

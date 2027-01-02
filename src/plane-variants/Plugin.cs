@@ -12,17 +12,23 @@ namespace PlaneVariants;
 /// Adds more versions of aircraft that are already in the pack. Each is a copy of an installed aircraft, made in memory at every start
 /// and changed there, so no file of its author is changed or included. What it looks like is the business of our plugin Looks.
 /// </summary>
-[BepInPlugin(Guid, "Plane Variants", "1.1.0")]
+[BepInPlugin(Guid, "Plane Variants", "1.2.0")]
 [BepInDependency("com.nikkorap.blueprinter")]
 [BepInDependency("tanged123.legacymodcompat", BepInDependency.DependencyFlags.SoftDependency)] // it repairs some of the originals, so it goes first
 [BepInDependency("com.user.f4phantom", BepInDependency.DependencyFlags.SoftDependency)] // the F-4J patches its code
+[BepInDependency(Su57m.StrongFelon.Mod, BepInDependency.DependencyFlags.SoftDependency)] // as do the Su-57M and the B-1R theirs
+[BepInDependency(B1r.Regional.Mod, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal const string Guid = "tanged123.planevariants";
 
     internal static ManualLogSource Log { get; private set; }
 
-    private static readonly Variant[] all = { new Su39.Frogfoot39(), new Mig29k.SeaFulcrum(), new P220m.SubHunter(), new F4j.NavyPhantom() };
+    private static readonly Variant[] all =
+    {
+        new Su39.Frogfoot39(), new Mig29k.SeaFulcrum(), new P220m.SubHunter(), new F4j.NavyPhantom(),
+        new Su57m.StrongFelon(), new B1r.Regional(), new Su34mp.Jammer(),
+    };
 
     private static Encyclopedia book;
     private static bool packsLoaded;
@@ -42,7 +48,8 @@ public sealed class Plugin : BaseUnityPlugin
     internal static void Apply(Harmony harmony, IEnumerable<Variant> wanted)
     {
         harmony.Patch(Methods.Of(typeof(Encyclopedia), "AfterLoad", Type.EmptyTypes), postfix: new HarmonyMethod(typeof(Plugin), nameof(ListLoaded)) { priority = Priority.VeryLow });
-        harmony.Patch(Methods.Of(typeof(Airbase), nameof(Airbase.AddHangar)), new HarmonyMethod(typeof(Roster), nameof(Roster.BeforeAddHangar)));
+        harmony.Patch(Methods.Of(typeof(Airbase), nameof(Airbase.AddHangar)), new HarmonyMethod(typeof(Roster), nameof(Roster.BeforeAddHangar)) { priority = Priority.Last }); // after the mods that enter their originals here
+        foreach (string name in new[] { "GetAvailableAircraft", "CanSpawnAircraft" }) harmony.Patch(Methods.Of(typeof(Hangar), name), new HarmonyMethod(typeof(Roster), nameof(Roster.BeforeOffer)) { priority = Priority.Last });
         foreach (Variant one in wanted)
         {
             try

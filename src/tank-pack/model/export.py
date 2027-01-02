@@ -20,7 +20,7 @@ from scipy.spatial import ConvexHull
 import make
 from kit import rot
 
-NAMES = ["abrams", "leopard", "t90m", "t72b3", "tos1a", "pereh", "brahmos", "shahed", "escort", "hive", "railgun", "behemoth", "tankette", "tankette_primeva", "command", "command_msv", "drone_truck", "kolos"]  # fmt: skip
+NAMES = ["abrams", "leopard", "t90m", "t72b3", "tos1a", "pereh", "brahmos", "shahed", "escort", "hive", "railgun", "behemoth", "tankette", "tankette_primeva", "command", "command_msv", "drone_truck", "linebreaker_spg", "linebreaker_ew", "kolos"]  # fmt: skip
 PEAK = 0.15  # metres the hull's shape for hits reaches over the vehicle's own zero, at least
 FAR = dict(chassis=420, turret=190, gun=90, barrel=24)  # triangles of the far shapes; other parts are left out from afar
 

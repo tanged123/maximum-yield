@@ -752,6 +752,30 @@ stands_in_for = ["Truck2-MLRS"]
 height = 1.3
 note = "An airbase on wheels: choose it on the map like a carrier and take off in a Hammerhead. It has to stand still."
 
+[TankPack_Linebreaker_SPG]
+name = "Linebreaker SPG"
+mod = "tank-pack"
+family = "Linebreaker"
+version = "Howitzer"
+class = "Artillery"
+symbol = "artillery"
+ai = "common"
+stands_in_for = ["Truck2-MLRS"]
+height = 1.3
+note = "The artillery truck's gun on an armored hull with tracks. Primeva had no gun artillery."
+
+[TankPack_Linebreaker_EW]
+name = "Linebreaker EW"
+mod = "tank-pack"
+family = "Linebreaker"
+version = "Jammer"
+class = "Jammer"
+symbol = "jammer"
+ai = "rare"
+stands_in_for = ["Linebreaker_APC"]
+height = 1.3
+note = "Blinds one enemy radar at a time, up to 25 km away, and radar-guided missiles within 10 km."
+
 [TankPack_Kolos]
 name = "Kolos Land Cruiser"
 mod = "tank-pack"

@@ -1,6 +1,6 @@
 # Tank Pack
 
-Seventeen ground vehicles for depots, missions and the mission editor. Their shapes and paint are our own. When the game starts, the
+Nineteen ground vehicles for depots, missions and the mission editor. Their shapes and paint are our own. When the game starts, the
 plugin makes each one from a copy of a vehicle of the game's, so it drives, aims, takes damage and works in multiplayer
 like that one. Nothing of the game's or of another mod's is in here.
 
@@ -22,6 +22,8 @@ like that one. Nothing of the game's or of another mod's is in here.
 | HLT Command Post | Boscali | 14M | Shares what its radar sees from a mast over the trees | HLT radar truck |
 | MSV Command Post | Primeva | 14M | The same on the other side's truck | MSV radar truck |
 | DLV-2 Drone Launcher | Primeva | 18M | Launches combat drones without a runway, one every two minutes | MSV radar truck |
+| Linebreaker SPG | Primeva | 15.5M | 152 mm howitzer that fires over hills, on tracks and behind armor | Linebreaker IFV |
+| Linebreaker EW | Primeva | 9.5M | Jams one radar at a time within 25 km, and radar-guided missiles within 10 km | Linebreaker APC |
 | Kolos Land Cruiser | Neither | 120M | Land warship with a destroyer's weapons. Only missions, players and RTS commanders field it | Type-12 |
 
 The DLV-2 is an airbase with one hangar, as the game's carriers are. So players choose it on the map and in the hangar menu, and the
@@ -29,6 +31,10 @@ computer launches from it too. It has to stand still on level ground. The drone 
 
 The Kolos takes its small guns, missile cells, laser and radar from the game's ships while the game starts. Its big turrets are two of
 the Type-12's with the shells of the destroyer's railgun.
+
+The two Linebreakers keep the game's hull, tracks and armor, and only the turret or the jammer is ours. The howitzer's gun, aim and way of
+fighting are those of the game's artillery truck, read from it while the game starts. The game's jamming pod draws its power from an
+aircraft, so the jammer has a script of its own that disturbs radars the same way.
 
 Boscali's wear the plain green of the Type-12, Primeva's the sand and dark pixels of the Spearhead, as in the game's own missions.
 Those two are more modern and stay ahead of the real ones here.
@@ -41,11 +47,12 @@ weapons late, so it looks again at every scene the game loads. Without that mod,
 
 - `Vehicle.cs` is the table: names, prices, armor, speed, and the weapons in one line each.
 - `Build.cs` puts our parts on the copy; `Build.Weapons.cs` arms it.
-- `Build.CommandPost.cs`, `Build.DroneTruck.cs` and `Build.LandCruiser.cs` build the vehicles that are no tanks or launchers.
+- `Build.CommandPost.cs`, `Build.DroneTruck.cs`, `Build.Linebreaker.cs` and `Build.LandCruiser.cs` build the vehicles that are no tanks or launchers.
   `Build.Ships.cs` copies a weapon out of a ship and points its scripts at the vehicle.
 - `DroneHangar.cs` holds what the game does only for ships: it registers the truck as an airbase and sends the drone off in flight.
 - `TankFile.cs` reads a vehicle's `.tank` file: shapes near and far, closed shapes for hits, and compressed pictures.
 - `Plugin.cs` enters the vehicles in the game's list, again whenever the game reloads it.
+- `RoofJammer.cs` picks the jammer's target, turns its panels and disturbs it.
 - `ShipsOnly.cs` keeps the BrahMos for ships. `SidePaint.cs` gives the Gremlin its side's colors.
 - `Hidden.cs` lists every private field of the game this touches.
 

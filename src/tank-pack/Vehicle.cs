@@ -191,6 +191,20 @@ internal sealed class Vehicle
         },
         new Vehicle
         {
+            Key = "TankPack_Linebreaker_SPG", File = "linebreaker_spg", Name = "Linebreaker SPG", Code = "ARTY", Base = "Linebreaker_IFV", Type = VehicleType.ART, Role = new RoleIdentity { antiSurface = 1 },
+            About = "Self-propelled 152 mm howitzer on the Linebreaker's hull. It fires over hills from far behind the front, like the artillery truck, but keeps its armor and its tracks.",
+            Price = 15.5f, Ride = 1.29f, ArmourClass = 4, Toughness = 1.5f,
+            Body = b => b.Howitzer(),
+        },
+        new Vehicle
+        {
+            Key = "TankPack_Linebreaker_EW", File = "linebreaker_ew", Name = "Linebreaker EW", Code = "EW", Base = "Linebreaker_APC", Type = VehicleType.AFV,
+            About = "Jammer on the Linebreaker's hull. It blinds one enemy radar at a time within 25 km, and radar-guided missiles within 10 km, if it has a clear view of them. It keeps the carrier's machine gun.",
+            Price = 9.5f, Ride = 1.29f, ArmourClass = 4, Toughness = 1.5f,
+            Body = b => b.RoofJammer(range: 25000),
+        },
+        new Vehicle
+        {
             Key = "TankPack_Kolos", File = "kolos", Name = "Kolos Land Cruiser", Code = "LC", Base = "MBT", Type = VehicleType.MBT, Role = new RoleIdentity { antiSurface = .9f, antiAir = .8f, antiMissile = .6f },
             About = "Land warship with a destroyer's weapons: two twin railgun turrets that reach 45 km, 24 missile cells, four small guns, a laser and a radar. It takes about ten heavy hits, and at 22 km/h off the road it can't run from anything.",
             Price = 120, HullMass = 3600, TurretMass = 100, Ride = 2.66f, Road = 30, OffRoad = 22, HullArmour = 900, TurretArmour = 900, Bulk = 35, ArmourClass = 6, Toughness = 20,

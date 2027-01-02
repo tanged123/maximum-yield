@@ -16,6 +16,8 @@ SCHEMES = {
     "msv": dict(base=hexed(150, 136, 124), camo=hexed(92, 86, 80), dust=hexed(108, 92, 78), chip=hexed(196, 188, 178), ink=hexed(50, 46, 44), pale=hexed(206, 200, 190)),
     # the paint of the game's HLT trucks
     "hlt": dict(base=hexed(92, 96, 84), camo=hexed(60, 62, 56), dust=hexed(74, 62, 50), chip=hexed(150, 154, 146), ink=hexed(30, 31, 28), pale=hexed(196, 198, 192), pixels=dict(cell=0.075, much=0.16)),
+    # the paint of the game's Linebreakers
+    "linebreaker": dict(base=hexed(160, 133, 110), camo=hexed(74, 84, 48), dust=hexed(104, 84, 68), chip=hexed(128, 92, 72), ink=hexed(48, 46, 40), pale=hexed(206, 196, 178), pixels=dict(cell=0.07, much=0.19, size=0.42)),
 }
 
 

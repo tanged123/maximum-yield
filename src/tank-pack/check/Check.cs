@@ -117,6 +117,13 @@ internal static class Check
                 Clear(file, name, "turret_aft", "gun_aft", 120, 0, true);
                 Cells(file, name);
                 return;
+            case "linebreaker_spg":
+                Clear(file, name, "turret", "gun", 180, 0, false);
+                return;
+            case "linebreaker_ew":
+                Vector3 panels = file.Near["gun"].Bounds().size;
+                That(Math.Abs(file.Near["gun"].Points.Min(p => p.x) + file.Near["gun"].Points.Max(p => p.x)) < .05f && panels.y > panels.z * 2, name + ": its panels stand upright, one on each side");
+                return;
             case "drone_truck":
                 Clear(file, name, "gun", "gun", 0, 20, false);
                 return;
@@ -131,6 +138,8 @@ internal static class Check
         switch (name)
         {
             case "command": case "command_msv": return new[] { "chassis", "turret", "mast1", "mast2", "mast3", "radar" };
+            case "linebreaker_spg": return new[] { "turret", "gun", "barrel", "mg", "mggun" };
+            case "linebreaker_ew": return new[] { "chassis", "turret", "gun" };
             case "drone_truck": return new[] { "chassis", "gun", "door_left", "door_right", "ram", "rod" }.Concat(Enumerable.Range(1, 6).Select(i => "axle" + i)).ToArray();
             case "kolos":
                 return new[] { "chassis", "belt left", "belt right", "turret", "gun", "turret_aft", "gun_aft", "radar", "laser", "laser_gun" }

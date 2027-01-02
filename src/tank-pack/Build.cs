@@ -253,8 +253,8 @@ internal sealed partial class Build
     private void Wear(Transform part, string shape)
     {
         near.Add(Show(part, file.Near[shape].Upload($"{Vehicle.Key} {shape}"), paint));
-        // The trucks have no simple shape in the game either.
-        if (Vehicle.HullMass == 0 || !file.Far.TryGetValue(shape, out TankFile.Shape simple)) return;
+        // Most of the trucks have no simple shape in the game either.
+        if (Vehicle.HullMass == 0 && root.GetComponent<LODGroup>().lodCount < 2 || !file.Far.TryGetValue(shape, out TankFile.Shape simple)) return;
         far.Add(Show(Child(part, shape + " far"), simple.Upload($"{Vehicle.Key} {shape} far"), paint));
     }
 
@@ -435,7 +435,7 @@ internal sealed partial class Build
         else
         {
             LOD[] steps = group.GetLODs();
-            steps[0].renderers = steps[0].renderers.Where(r => r != null).Union(near).ToArray();
+            for (int i = 0; i < steps.Length; i++) steps[i].renderers = steps[i].renderers.Where(r => r != null).Union(i == 0 ? near : far).ToArray();
             group.SetLODs(steps);
         }
         group.RecalculateBounds();
@@ -467,10 +467,7 @@ internal sealed partial class Build
         wreck.name = Vehicle.Key + "_destroyed";
         foreach (Transform old in wreck.transform.Cast<Transform>().Where(t => t.GetComponent<MeshRenderer>() != null).ToArray()) Object.DestroyImmediate(old.gameObject);
         Bare(wreck.transform);
-        var burnt = new Material(paint) { name = Vehicle.Key + " burnt", hideFlags = HideFlags.DontUnloadUnusedAsset };
-        burnt.SetColor("_BaseColor", new Color(.17f, .15f, .14f));
-        burnt.SetFloat("_Smoothness", .15f);
-        burnt.SetFloat("_GlossMapScale", .15f);
+        Material burnt = Burnt();
 
         Dictionary<string, Transform> pieces = Vehicle.Body == null ? BlownOpen(wreck.transform) : AsItStood(wreck.transform);
         var steps = new[] { new List<Renderer>(), new List<Renderer>() };
@@ -485,6 +482,15 @@ internal sealed partial class Build
         Bounds hull = file.Solid["chassis"].Bounds();
         Box(wreck.transform, new Vector3(0f, (hull.max.y + .5f - Vehicle.Ride) * .5f, hull.center.z), new Vector3(hull.size.x, hull.max.y + .5f + Vehicle.Ride, hull.size.z));
         Of.Vehicle.Wreck[unit] = wreck;
+    }
+
+    private Material Burnt()
+    {
+        var burnt = new Material(paint) { name = Vehicle.Key + " burnt", hideFlags = HideFlags.DontUnloadUnusedAsset };
+        burnt.SetColor("_BaseColor", new Color(.17f, .15f, .14f));
+        burnt.SetFloat("_Smoothness", .15f);
+        burnt.SetFloat("_GlossMapScale", .15f);
+        return burnt;
     }
 
     private Dictionary<string, Transform> BlownOpen(Transform wreck)

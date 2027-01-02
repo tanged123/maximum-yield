@@ -9,11 +9,14 @@
     <!-- Override with -p:GameDir=... ; must end with a slash. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\</GameDir>
     <Managed>$(GameDir)NuclearOption_Data/Managed/</Managed>
+    <!-- Code that several plugins share. check/run.sh builds a copy and says where it is. -->
+    <Shared Condition="'$(Shared)' == ''">$(MSBuildProjectDirectory)/../shared/</Shared>
     <Blueprinter Condition="'$(Blueprinter)' == ''">$(GameDir)BepInEx/plugins/com.nikkorap.blueprinter/Blueprinter_2.2.2.dll</Blueprinter>
   </PropertyGroup>
   <ItemGroup>
     <!-- check/ holds a separate program that builds the variants outside the game. -->
     <Compile Remove="check/**" />
+    <Compile Include="$(Shared)FieldReads.cs" />
     <InternalsVisibleTo Include="check" />
     <Reference Include="$(GameDir)BepInEx/core/BepInEx.dll" Private="false" />
     <Reference Include="$(GameDir)BepInEx/core/0Harmony.dll" Private="false" />

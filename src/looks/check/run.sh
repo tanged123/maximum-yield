@@ -46,7 +46,7 @@ rm -rf damaged; mkdir -p damaged/Looks; cp looks/Looks/Looks.dll damaged/Looks
 (cd "$data"; find -L . -type f) | while read -r one; do ln -s "$data/$one" "damaged/Looks/data/$one"; done
 spoil() { local whole="$data/$1"; rm "damaged/Looks/data/$1"; head -c "$2" "$whole" > "damaged/Looks/data/$1"; }
 spoil j36/relief.bin 200000; spoil b52j/shapes.bin 9000; spoil centurion/centurion_shapes.bin 800; spoil b1b/b1b_shapes.bin 20000; spoil models/mig29.looks 50000; spoil eroge-weapons/agm158.bin 9000
-spoil p220/shapes.bin 100000; spoil su25/hull.bin 100000; spoil fq20an/nose.bin 100000; spoil varun/navy.bin 100000; spoil varun/shapes.looks 100000; spoil p220m/p220m.bin 9000; spoil b1r/b1r.bin 3000; spoil su34mp/grey.bin 100000; spoil ac48/night.bin 100000; spoil f35b/f35b.bin 5000
+spoil p220/shapes.bin 100000; spoil su25/hull.bin 100000; spoil fq20an/nose.bin 100000; spoil varun/navy.bin 100000; spoil varun/shapes.looks 100000; spoil p220m/p220m.bin 9000; spoil b1r/b1r.bin 3000; spoil su34mp/grey.bin 100000; spoil ac48/night.bin 100000; spoil f35b/f35b.bin 5000; spoil j20s/hull.bin 100000
 rm damaged/Looks/data/adler/adler_gloss.bin
 rm -r damaged/Looks/data/kr44
 

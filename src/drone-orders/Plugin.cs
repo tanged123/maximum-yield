@@ -12,13 +12,14 @@ namespace DroneOrders;
 /// orders: a key that nothing else uses, a short list in the pack's own HUD, and only the messages a pilot needs. The mod's
 /// own file stays as its author made it.
 /// </summary>
-[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.3.8")]
+[BepInPlugin("tanged123.droneorders", "Drone Orders", "1.3.9")]
 [BepInDependency(Mothership.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 // Loaded first, because parts of them are changed here.
 [BepInDependency("fs20vortexfamily", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("NOAcesHigh", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("tanged123.modpackbalance", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("tanged123.groundtraffic", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("reasonix.j20.single-dll", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("com.equalizer.unified", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

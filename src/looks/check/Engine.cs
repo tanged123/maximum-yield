@@ -408,6 +408,8 @@ public static class Engine
     public static void Mesh_SetNormals(Mesh m, List<Vector3> v) { Ready(m).Normals = v.ToArray(); }
     public static void Mesh_SetUVs(Mesh m, int channel, Vector2[] v) { Ready(m).Uv = v; }
     public static void Mesh_SetUVs(Mesh m, int channel, List<Vector2> v) { Ready(m).Uv = v.ToArray(); }
+    public static void Mesh_SetTangents(Mesh m, Vector4[] v) { Ready(m).Tangents = v; }
+    public static void Mesh_SetColors(Mesh m, Color32[] v) { Ready(m); }
     public static void Mesh_SetTangents(Mesh m, List<Vector4> v) { Ready(m).Tangents = v.ToArray(); }
     private static void Put(Mesh m, int part, int[] v, bool bounds)
     {

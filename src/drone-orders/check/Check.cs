@@ -228,7 +228,8 @@ internal static class Check
         That(Tactics.Guard(new[] { g, a }) == -1 && Tactics.Guard(new[] { g, a, a }) == 1 && Tactics.Guard(new[] { g, g, g }) == -1 && Tactics.Guard(new[] { a, a, Tactics.Skill.Shield }) == -1, "one guard");
         That(Wingmen.Choices.All(choice => Drones.Others.Any(kind => kind.Key == choice.Drone)), "every wingman has a name in the list");
         That(Wingmen.Choices.All(choice => choice.Drone == Drones.Hammerhead || choice.Drone == Drones.Hydra || Drones.IsHeavy(choice.Kind)), "every heavy wingman has a job");
-        That(Wingmen.Choices.Select(choice => choice.Kind).Distinct().Count() == Wingmen.Choices.Length, "no job twice");
+        That(Wingmen.Choices.Select(choice => choice.Kind + choice.Count).Distinct().Count() == Wingmen.Choices.Length, "no job twice");
+        That(Wingmen.Offered("F35A_Vector2080").Count() == 12 && Wingmen.Offered("Fighter1").Count() == 8 && Wingmen.Offered(Wingmen.TwinSeat).Count() == Wingmen.Choices.Length, "only two seats can lead twice as many");
         var classes = ((IEnumerable<FieldInfo>)AccessTools.TypeByName("MercatorStealthPods.Hammerheads").GetFields(AccessTools.all)).Where(field => field.IsLiteral && field.FieldType == typeof(string)).Select(field => (string)field.GetRawConstantValue()).ToList();
         foreach (var choice in Wingmen.Choices.Where(choice => choice.Drone == Drones.Hammerhead))
             That(classes.Contains(choice.Kind) && Tactics.SkillOf(choice.Kind) != Tactics.Skill.Any, $"{choice.Name} is a class of the carriers' drones");
@@ -247,6 +248,15 @@ internal static class Check
         if (AccessTools.TypeByName("ErogeWeaponPack.Wt42.WtCatalog") is Type catalog)
             That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(catalog, "AddSu35"))?.Prefixes.Count == 1, "the weapon pack doesn't see the Su-35S's station for drones");
         else Console.WriteLine("      without the Eroge Weapon Pack its Su-35S rule isn't checked");
+        HardpointSet[] six = Enumerable.Range(0, 6).Select(i => new HardpointSet { name = "bay " + i }).ToArray(), seven = six.Append(new HardpointSet { name = Wingmen.Station }).ToArray();
+        That(Wingmen.Own(seven).SequenceEqual(six) && ReferenceEquals(Wingmen.Own(seven), Wingmen.Own(seven)) && ReferenceEquals(Wingmen.Own(six), six) && Wingmen.Own(null) == null, "a list without our station is made once, and only where it is there");
+        if (AccessTools.TypeByName("Reasonix.J20.SingleDll.Native0354") is Type copies)
+        {
+            int places = Harmony.GetAllPatchedMethods().Count(method => method.DeclaringType.Assembly.GetName().Name.StartsWith("Reasonix.J20.", StringComparison.Ordinal) && Harmony.GetPatchInfo(method).Transpilers.Count == 1);
+            That(places == 16, places + " methods of the J-20's mod don't see the J-20S's station for drones");
+            That(Harmony.GetPatchInfo(AccessTools.DeclaredMethod(copies, "Snapshot"))?.Postfixes.Count == 1, "nor its entry in a loadout");
+        }
+        else Console.WriteLine("      without the J-20A its plugins aren't checked");
         That(Wingmen.MayHave(true, true, true) && Wingmen.MayHave(true, false, true), "a player's fighter brings drones that the mission keeps off the hangar list");
         That(!Wingmen.MayHave(false, true, true) && Wingmen.MayHave(false, false, true), "the computer keeps to the mission's list");
         That(!Wingmen.MayHave(true, false, false) && !Wingmen.MayHave(false, false, false), "nobody gets the other side's drones where each side keeps to its own");

@@ -63,6 +63,7 @@ internal static class Check
             string macmillan = arguments.ElementAtOrDefault(1);
             Su57M(macmillan);
             B1R(macmillan);
+            J20S(arguments.ElementAtOrDefault(3), arguments.ElementAtOrDefault(4));
         }
         catch (Exception problem)
         {
@@ -394,6 +395,28 @@ internal static class Check
     }
 
     /// <param name="mods">The folder with Macmillan's DLLs, if it is at hand.</param>
+    /// <param name="mod">The J-20A's DLL, if it is at hand.</param>
+    /// <param name="inner">A folder with the plugins that are packed inside it.</param>
+    private static void J20S(string mod, string inner)
+    {
+        Aircraft ours = Plane(new[] { "fuselage" }, "main bay");
+        AccessTools.Field(typeof(FuelTank), "fuelCapacity").SetValue(Engine.Add<FuelTank>(Engine.Of(ours)), 1000f);
+        float[] before = ours.GetComponentsInChildren<AeroPart>(true).Select(part => part.mass).ToArray();
+        AircraftDefinition definition = Definition();
+        var twin = new PlaneVariants.J20s.TwinSeat();
+        twin.Change(definition, ours);
+        That(definition.aircraftParameters.rankRequired == 5 && Field<float>(ours.GetComponentsInChildren<FuelTank>(true).Single(), "fuelCapacity") == 920f, "the J-20S pays for its seat with fuel");
+        That(before.SequenceEqual(ours.GetComponentsInChildren<AeroPart>(true).Select(part => part.mass)), "and no part's weight changes, which the J-20's mod would refuse");
+        if (mod == null || inner == null)
+        {
+            Console.WriteLine("left  the J-20A mod's own code, because its DLLs weren't given");
+            return;
+        }
+        Assembly[] parts = System.IO.Directory.GetFiles(inner, "Reasonix.J20.*.dll").Select(Assembly.LoadFrom).ToArray();
+        int readers = twin.Patch(new Harmony("check twin seat"), Assembly.LoadFrom(mod), parts);
+        That(parts.Length == 9 && readers == 40, readers + " methods of the J-20's mod take the J-20S for a J-20A");
+    }
+
     private static void Su57M(string mods)
     {
         Aircraft ours = Plane(new[] { "fuselage_R" }, "Inner Wing Pylons");

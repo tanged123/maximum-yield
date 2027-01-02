@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using BepInEx.Bootstrap;
 using HarmonyLib;
+using MaximumYield.Shared;
 
 namespace PlaneVariants;
 
@@ -22,6 +23,7 @@ internal static class Macmillan
     private static readonly string[] tables = { "prefabs", "panels", "sessions" };
 
     private static readonly FieldInfo jsonKey = Methods.Field(typeof(UnitDefinition), nameof(UnitDefinition.jsonKey));
+    private static readonly FieldReads key = new FieldReads(jsonKey);
     private static readonly Dictionary<string, string> originals = new Dictionary<string, string>();
 
     /// <summary>What a place that asks for an aircraft's key gets to hear.</summary>
@@ -44,7 +46,7 @@ internal static class Macmillan
         originals[variant.Key] = variant.From;
         var readers = Readers(mod).Where(method => !except.Contains(method.DeclaringType.Name + "." + method.Name)).ToList();
         // The links between parts are made by whichever of his mods came first.
-        if (AppDomain.CurrentDomain.GetData(Shared + "linkState") is Delegate links && links.Method.DeclaringType.Assembly != mod && Reads(links.Method)) readers.Add(links.Method);
+        if (AppDomain.CurrentDomain.GetData(Shared + "linkState") is Delegate links && links.Method.DeclaringType.Assembly != mod && key.Has(links.Method)) readers.Add(links.Method);
         var translate = new HarmonyMethod(typeof(Macmillan), nameof(Translate));
         foreach (MethodBase method in readers) harmony.Patch(method, transpiler: translate);
         return readers.Count;
@@ -53,7 +55,7 @@ internal static class Macmillan
     /// <summary>The same for one method of a mod that isn't his.</summary>
     internal static void Answer(Harmony harmony, MethodBase method, Variant variant)
     {
-        if (!Reads(method)) throw new InvalidOperationException($"{method.Name} no longer asks for the key");
+        if (!key.Has(method)) throw new InvalidOperationException($"{method.Name} no longer asks for the key");
         originals[variant.Key] = variant.From;
         harmony.Patch(method, transpiler: new HarmonyMethod(typeof(Macmillan), nameof(Translate)));
     }
@@ -76,48 +78,7 @@ internal static class Macmillan
     }
 
     /// <summary>All methods that read an aircraft's key. What fills the game's list is left out: to it, the copy is another aircraft.</summary>
-    private static IEnumerable<MethodBase> Readers(Assembly mod) =>
-        AccessTools.GetTypesFromAssembly(mod).Where(type => !type.ContainsGenericParameters)
-            .SelectMany(type => AccessTools.GetDeclaredMethods(type).Cast<MethodBase>())
-            .Where(method => !method.ContainsGenericParameters && method.GetParameters().All(one => one.ParameterType != typeof(Encyclopedia)) && Reads(method));
-
-    /// <summary>Looks for the instruction that loads the field. Reading the code properly would take seconds for a whole mod.</summary>
-    private static bool Reads(MethodBase method)
-    {
-        byte[] code;
-        try
-        {
-            code = method.GetMethodBody()?.GetILAsByteArray();
-        }
-        catch (TypeLoadException)
-        {
-            return false; // it uses something that this game doesn't have, so it can't run either
-        }
-        if (code == null) return false;
-        for (int i = 0; i + 4 < code.Length; i++)
-            if (code[i] == OpCodes.Ldfld.Value && IsKey(method.Module, BitConverter.ToInt32(code, i + 1))) return true;
-        return false;
-    }
-
-    private static readonly Dictionary<(Module, int), bool> known = new Dictionary<(Module, int), bool>();
-
-    private static bool IsKey(Module module, int token)
-    {
-        // A field of this assembly or a reference to another's. Anything else is a part of some other instruction.
-        int table = token >> 24;
-        if (table != 0x04 && table != 0x0A) return false;
-        if (known.TryGetValue((module, token), out bool right)) return right;
-        try
-        {
-            right = module.ResolveMember(token) is FieldInfo field && field.Name == jsonKey.Name && field.DeclaringType == jsonKey.DeclaringType;
-        }
-        catch (Exception)
-        {
-            right = false; // not a token after all
-        }
-        known[(module, token)] = right;
-        return right;
-    }
+    private static IEnumerable<MethodBase> Readers(Assembly mod) => key.In(mod).Where(method => method.GetParameters().All(one => one.ParameterType != typeof(Encyclopedia)));
 
     private static IEnumerable<CodeInstruction> Translate(IEnumerable<CodeInstruction> code)
     {

@@ -96,7 +96,7 @@ internal static class Aces
     internal static bool Suits(int choice, int tier, bool heavy)
     {
         var (_, kind, count, _, _) = Wingmen.Choices[choice];
-        if (count == 1 && (!heavy || tier < 2)) return false;
+        if (Wingmen.ForTwoSeats(choice) || count == 1 && (!heavy || tier < 2)) return false;
         Tactics.Skill skill = Tactics.SkillOf(kind);
         return skill == Tactics.Skill.Air || tier >= 2 && (skill == Tactics.Skill.Shield || kind == "Msp_UCAV1_Jammer");
     }

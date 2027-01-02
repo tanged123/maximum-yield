@@ -628,6 +628,31 @@ internal static class Acts
         }
 
         Hovering();
+        Seats();
+    }
+
+    /// <summary>The J-20A's pieces by the names and numbers of points that our file has. One of them is missing at first.</summary>
+    private static void Seats()
+    {
+        Type type = AppDomain.CurrentDomain.GetAssemblies().Select(one => one.GetType("Looks.Variants.TwinSeatLook")).FirstOrDefault(one => one != null);
+        object look = type == null ? null : AccessTools.Field(type, "look").GetValue(null);
+        var names = new List<KeyValuePair<string, int>>();
+        foreach (string key in new[] { "MY_J20S", "MY_J20S without a piece", "MY_J20S", "J20_NativeMinimum" })
+        {
+            Node root = Stage.Node(key + "(Clone)");
+            Aircraft plane = Stage.Plane(root, key.Split(' ')[0]);
+            List<Node> pieces = names.Skip(key.Contains(" ") ? 1 : 0).Select(one => Stage.Show(Stage.Node(one.Key, root), Stage.Shape(one.Key, one.Value), Stage.Paint("their paint", "_Livery"))).ToList();
+            Mesh[] before = pieces.Select(one => one.Transform.GetComponent<MeshFilter>().sharedMesh).ToArray(), after = null;
+            Stage.Wake(plane);
+            after = pieces.Select(one => one.Transform.GetComponent<MeshFilter>().sharedMesh).ToArray();
+            bool whole = key == "MY_J20S";
+            if (look != null && names.Count > 0 && (whole != before.Zip(after, (a, b) => !ReferenceEquals(a, b)).All(one => one) || (!whole && !before.SequenceEqual(after)))) Console.WriteLine("THROWN " + key + ": its pieces");
+            if (before.Zip(after, (a, b) => a.name == b.name && a.vertexCount == b.vertexCount).Any(same => !same)) Console.WriteLine("THROWN the J-20A's mod would miss a piece");
+            if (names.Count > 0 && whole) Console.WriteLine("J-20S: " + after.Length + " pieces, " + pieces.Sum(one => one.Children.Count) + " arches, readable " + string.Join(" ", after.Where(one => one.isReadable).Select(one => one.name)));
+            if (look == null) return;
+            if (names.Count == 0) foreach (object one in ((System.Collections.IDictionary)AccessTools.Field(type, "meshes").GetValue(look)).Keys) { var id = (ValueTuple<string, int>)one; names.Add(new KeyValuePair<string, int>(id.Item1, id.Item2)); }
+            if (names.Count == 0) { Console.WriteLine("THROWN no pieces in the J-20S's file"); return; }
+        }
     }
 
     /// <summary>The F-35A's mod makes its model anew for every aircraft. Here it is a shape on the back and one around the nozzle.</summary>

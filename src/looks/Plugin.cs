@@ -44,6 +44,7 @@ namespace Looks;
 [BepInDependency(FlatNozzleLook.FelonId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(JammerLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(JumpJetLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(TwinSeatLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(DroneNoseLook.ModId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Superplanes.WyvernId, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(Superplanes.NosferatuId, BepInDependency.DependencyFlags.SoftDependency)]
@@ -86,7 +87,7 @@ public sealed class Plugin : BaseUnityPlugin
         new UndertowLook(),
         new PilotLook(),
         new HotAirLook(),
-        new SeaFulcrumLook(), new SubHunterLook(), new NavyPhantomLook(), FlatNozzleLook.Felon(), FlatNozzleLook.Lancer(), new JammerLook(), new GunshipLook(), new JumpJetLook(),
+        new SeaFulcrumLook(), new SubHunterLook(), new NavyPhantomLook(), FlatNozzleLook.Felon(), FlatNozzleLook.Lancer(), new JammerLook(), new GunshipLook(), new JumpJetLook(), new TwinSeatLook(),
     };
 
     private void Awake()

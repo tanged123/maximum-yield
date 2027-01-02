@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using MaximumYield.Shared;
 using NuclearOption.Networking;
 using NuclearOption.SavedMission;
 using UnityEngine;
@@ -21,10 +22,10 @@ internal static class Wingmen
     /// </summary>
     internal static readonly Dictionary<string, bool> Leaders = new Dictionary<string, bool>
     {
-        ["F35A_Vector2080"] = true, ["F35C_LightningII"] = true, ["Aryx_F22E_StrikeRaptor"] = true, ["AC7_YF23_BlackWidowII"] = true,
+        ["F35A_Vector2080"] = true, ["MY_F35B"] = true, ["F35C_LightningII"] = true, ["Aryx_F22E_StrikeRaptor"] = true, ["AC7_YF23_BlackWidowII"] = true,
         ["SmallFighter1"] = true, ["JP_FS20_CTOL"] = true, ["JP_FS20_E"] = true, ["JP_EF20_G"] = true,
         ["Multirole1"] = true, ["JP_KR67_B"] = true, ["JP_KRB67_A"] = true, ["JP_KR67_X2"] = true, ["PALA_KR44_Revenant"] = true,
-        ["P_Trisurface1"] = true, ["Su57_Felon"] = true, ["MY_Su57M"] = true, ["J20_NativeMinimum"] = true, ["Reasonix_J35"] = true, ["Eroge_J36_Yulong"] = true, ["Aryx_Interceptor1"] = true,
+        ["P_Trisurface1"] = true, ["Su57_Felon"] = true, ["MY_Su57M"] = true, ["J20_NativeMinimum"] = true, [TwinSeat] = true, ["Reasonix_J35"] = true, ["Eroge_J36_Yulong"] = true, ["Aryx_Interceptor1"] = true,
         ["ASFX_ShindenII"] = true, ["EA36_AC8"] = true, ["NukeOps_Huntsmen"] = true, ["JP_FS42"] = true,
         ["KR41A_Koshchei"] = true,
         // superplanes
@@ -40,6 +41,9 @@ internal static class Wingmen
     /// and refuse to start with one more. The J-35's stops filling its weapon lists and refuses its tail hook.
     /// </summary>
     internal static readonly HashSet<string> WithoutStation = new HashSet<string> { "J20_NativeMinimum", "Reasonix_J35" };
+
+    /// <summary>The J-20S. Its second pilot only looks after drones, so it can also bring twice as many.</summary>
+    internal const string TwinSeat = "MY_J20S";
 
     internal const string Station = "Wingmen";
     private const string Prefix = "droneorders_wingmen_";
@@ -65,8 +69,24 @@ internal static class Wingmen
         (Drones.Vortex, Drones.VortexAir, 1, "FQ-20A (A2A) x1", "One heavy drone that takes off after you and joins you, with its own radar, armed for aircraft. It takes no orders while it is jammed."),
         (Drones.Vortex, Drones.VortexGround, 1, "FQ-20A (A2G) x1", "One heavy drone that takes off after you and joins you, with its own radar, armed for ground targets. It takes no orders while it is jammed."),
         (Drones.Kestrel, Drones.KestrelAir, 1, "FQ-106 (A2A) x1", "One fast stealth drone that takes off after you and joins you, armed for aircraft."),
-        (Drones.Kestrel, Drones.KestrelGround, 1, "FQ-106 (A2G) x1", "One fast stealth drone that takes off after you and joins you, armed for ground targets.")
+        (Drones.Kestrel, Drones.KestrelGround, 1, "FQ-106 (A2G) x1", "One fast stealth drone that takes off after you and joins you, armed for ground targets."),
+        // only for two seats
+        (Drones.Hammerhead, "Msp_UCAV1_Interceptor", 4, "Q-4D (Interceptor) x4", "Four light drones that take off after you and join you, each with four AAM-32 for aircraft up to 55 km away."),
+        (Drones.Hammerhead, "Msp_UCAV1_GroundStrike", 4, "Q-4D (Strike) x4", "Four light drones that take off after you and join you, each with two 250 kg glide bombs and two AGM-48."),
+        (Drones.Hydra, "P_MiniDrone1_single_A2A", 4, "FQ-102 (A2A) x4", "Four small drones that take off after you and join you, armed for aircraft. Cheap and short-ranged."),
+        (Drones.Hydra, "P_MiniDrone1_single_A2G", 4, "FQ-102 (A2G) x4", "Four small drones that take off after you and join you, armed for ground targets. Cheap and short-ranged."),
+        (Drones.Vortex, Drones.VortexAir, 2, "FQ-20A (A2A) x2", "Two heavy drones that take off after you and join you, with their own radar, armed for aircraft. They take no orders while they are jammed."),
+        (Drones.Vortex, Drones.VortexGround, 2, "FQ-20A (A2G) x2", "Two heavy drones that take off after you and join you, with their own radar, armed for ground targets. They take no orders while they are jammed."),
+        (Drones.Kestrel, Drones.KestrelAir, 2, "FQ-106 (A2A) x2", "Two fast stealth drones that take off after you and join you, armed for aircraft."),
+        (Drones.Kestrel, Drones.KestrelGround, 2, "FQ-106 (A2G) x2", "Two fast stealth drones that take off after you and join you, armed for ground targets.")
     };
+
+    /// <summary>Twice the usual number: two heavy ones, or more than two light ones.</summary>
+    internal static bool ForTwoSeats(int choice) => Choices[choice].Count > (Drones.IsHeavy(Choices[choice].Kind) ? 1 : 2);
+
+    /// <summary>What the station of a fighter offers.</summary>
+    internal static IEnumerable<int> Offered(string leader) =>
+        Enumerable.Range(0, Choices.Length).Where(i => (Leaders[leader] || !Drones.IsHeavy(Choices[i].Kind)) && (leader == TwinSeat || !ForTwoSeats(i)));
 
     /// <summary>
     /// How likely a fighter of the computer brings a light pair from the stock of its side, and how many such drones a side
@@ -208,6 +228,53 @@ internal static class Wingmen
         // The Eroge Weapon Pack only gives the Su-35S its weapons while it has exactly its own stations.
         if (AccessTools.TypeByName("ErogeWeaponPack.Wt42.WtCatalog") is Type catalog && AccessTools.DeclaredMethod(catalog, "AddSu35") is System.Reflection.MethodInfo flanker)
             harmony.Patch(flanker, prefix: Ours(nameof(HideFromCatalog)), finalizer: new HarmonyMethod(typeof(Wingmen), nameof(ShowAgain)));
+        HideFromJ20(harmony);
+    }
+
+    private const string J20 = "Reasonix.J20.";
+    private const int J20Stations = 6;
+
+    /// <summary>
+    /// The plugins inside the J-20's mod count its stations and the entries of its loadout in many places, and stop working with one more.
+    /// So all of them see only the mod's own. The J-20A has no station from us; this is for the J-20S, which is made from it.
+    /// </summary>
+    private static void HideFromJ20(Harmony harmony)
+    {
+        System.Reflection.Assembly[] parts = AppDomain.CurrentDomain.GetAssemblies().Where(one => one.GetName().Name.StartsWith(J20, StringComparison.Ordinal)).ToArray();
+        if (parts.Length == 0) return;
+        Type copies = AccessTools.TypeByName("Reasonix.J20.SingleDll.Native0354") ?? throw new TypeLoadException("no Native0354");
+        harmony.Patch(AccessTools.DeclaredMethod(copies, "Snapshot") ?? throw new MissingMethodException("Native0354", "Snapshot"), postfix: new HarmonyMethod(typeof(Wingmen), nameof(AfterSnapshot)));
+        var reads = new FieldReads(stationsField);
+        int places = 0;
+        foreach (System.Reflection.MethodBase method in parts.SelectMany(reads.In))
+        {
+            harmony.Patch(method, transpiler: new HarmonyMethod(typeof(Wingmen), nameof(WithoutOurs)));
+            places++;
+        }
+        Plugin.Log?.LogInfo($"The J-20's mod sees only its own stations, in {places} places.");
+    }
+
+    private static readonly System.Reflection.FieldInfo stationsField = AccessTools.Field(typeof(WeaponManager), nameof(WeaponManager.hardpointSets));
+
+    private static IEnumerable<CodeInstruction> WithoutOurs(IEnumerable<CodeInstruction> code)
+    {
+        foreach (CodeInstruction one in code)
+        {
+            yield return one;
+            if (one.LoadsField(stationsField)) yield return new CodeInstruction(System.Reflection.Emit.OpCodes.Call, AccessTools.DeclaredMethod(typeof(Wingmen), nameof(Own)));
+        }
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<HardpointSet[], HardpointSet[]> own = new System.Runtime.CompilerServices.ConditionalWeakTable<HardpointSet[], HardpointSet[]>();
+
+    /// <summary>The same list without our station at its end. The mod asks at every frame, so it is made once for each aircraft.</summary>
+    internal static HardpointSet[] Own(HardpointSet[] stations) =>
+        stations == null || stations.Length == 0 || stations[stations.Length - 1]?.name != Station ? stations : own.GetValue(stations, all => all.Take(all.Length - 1).ToArray());
+
+    /// <summary>A copy of a loadout that the mod is about to compare with its stations.</summary>
+    private static void AfterSnapshot(List<WeaponMount> __result)
+    {
+        if (__result != null && __result.Count == J20Stations + 1) __result.RemoveAt(J20Stations);
     }
 
     private static void AfterVariantRule(AircraftDefinition __0, ref bool __result)
@@ -295,7 +362,7 @@ internal static class Wingmen
             return;
         }
         bool again = added.TryGetValue(leader.jsonKey, out HardpointSet ours) && ours != null;
-        if (!again) added[leader.jsonKey] = ours = StationFor(prefab, Leaders[leader.jsonKey]);
+        if (!again) added[leader.jsonKey] = ours = StationFor(prefab, leader.jsonKey);
         prefab.weaponManager.hardpointSets = stations.Append(ours).ToArray();
         int length = stations.Length + 1;
         Pad(leader.aircraftParameters.DefaultPlayerLoadout, length);
@@ -303,7 +370,7 @@ internal static class Wingmen
         Plugin.Log.LogInfo($"{leader.unitName}: drones to bring along can be chosen{(again ? ", put back after another mod took the station off" : "")} (station {length}).");
     }
 
-    private static HardpointSet StationFor(Aircraft prefab, bool heavy)
+    private static HardpointSet StationFor(Aircraft prefab, string leader)
     {
         UnitPart body = prefab.GetComponentsInChildren<UnitPart>(true).First();
         var place = new GameObject("DroneOrders_wingmen").transform;
@@ -314,7 +381,7 @@ internal static class Wingmen
         return new HardpointSet
         {
             name = Station, SymmetryName = "", precludingHardpointSets = new List<byte>(),
-            weaponOptions = new List<WeaponMount> { null }.Concat(mounts.Where((_, i) => heavy || Choices[i].Count > 1)).ToList(), hardpoints = new List<Hardpoint> { point }
+            weaponOptions = new List<WeaponMount> { null }.Concat(Offered(leader).Select(i => mounts[i])).ToList(), hardpoints = new List<Hardpoint> { point }
         };
     }
 
@@ -328,8 +395,8 @@ internal static class Wingmen
             shelf.SetActive(false);
             UnityEngine.Object.DontDestroyOnLoad(shelf);
         }
-        var (_, kind, _, name, text) = Choices[choice];
-        string key = Prefix + kind;
+        var (_, kind, count, name, text) = Choices[choice];
+        string key = Prefix + kind + (ForTwoSeats(choice) ? "_x" + count : "");
         var nothing = new GameObject(key);
         nothing.transform.SetParent(shelf.transform, false);
         WeaponMount mount = ScriptableObject.CreateInstance<WeaponMount>();
@@ -481,7 +548,7 @@ internal static class Wingmen
     {
         gifts.RemoveAll(drone => drone == null || drone.disabled);
         int away = gifts.Count(drone => drone.NetworkHQ == side) + parties.Where(party => !party.Paid && party.Leader != null && party.Leader.NetworkHQ == side).Sum(party => party.Wanted + party.InAir);
-        int[] fit = Enumerable.Range(0, Choices.Length).Where(i => Choices[i].Count > 1 && away + Choices[i].Count <= ComputerMost
+        int[] fit = Enumerable.Range(0, Choices.Length).Where(i => !Drones.IsHeavy(Choices[i].Kind) && !ForTwoSeats(i) && away + Choices[i].Count <= ComputerMost
             && Available(i, side) && Stock(side, Definition(Choices[i].Drone)) >= Choices[i].Count).ToArray();
         return fit.Length == 0 ? -1 : fit[UnityEngine.Random.Range(0, fit.Length)];
     }

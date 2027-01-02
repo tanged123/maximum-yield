@@ -42,7 +42,7 @@ static class Check
                 ("Boscali Pride", Theme.Show), ("Pink Digital", Theme.Show), ("Archer", Theme.Show), ("Primevan Royal Family", Theme.Show), ("Standard", Theme.Plain), ("PALAN Splinter", Theme.Sea), ("Matte Tangerine", Theme.Unknown),
                 ("USAF Thunderbirds (Demo Team #1)", Theme.Show), ("Steel-Grey Amber Trim", Theme.Show), ("Gunship Charcoal Trim", Theme.Night), ("Obsidian Gold Ace", Theme.Show), ("Squadron Mono Emblem", Theme.Show),
                 ("Monochrome Tail Naval", Theme.Show), ("Desert Mirage", Theme.Show), ("Desert Sand Tiger", Theme.Show), ("Tiger Stripe", Theme.Woodland), ("Desert Camo (Export Demo)", Theme.Desert),
-                ("PALA • Red Mesa", Theme.Desert), ("Mobius 1", Theme.Unknown), ("USAF SEA Camo (Seymour Johnson SJ 813)", Theme.Woodland), ("Solar Amber", Theme.Show), ("PALA Distortion", Theme.Plain), ("JF-17 Standard (PALA)", Theme.Plain), ("C-31F Transport", Theme.Plain),
+                ("PALA • Red Mesa", Theme.Desert), ("Green Knight", Theme.Show), ("Moonlight", Theme.Show), ("Black Spine", Theme.Show), ("Gull Grey and White", Theme.Grey), ("Mobius 1", Theme.Unknown), ("USAF SEA Camo (Seymour Johnson SJ 813)", Theme.Woodland), ("Solar Amber", Theme.Show), ("PALA Distortion", Theme.Plain), ("JF-17 Standard (PALA)", Theme.Plain), ("C-31F Transport", Theme.Plain),
             })
                 Expect(AiPaint.ThemeOf(name) == theme, $"\"{name}\" is {theme}");
             foreach ((string title, string folder, string whose) in new[]

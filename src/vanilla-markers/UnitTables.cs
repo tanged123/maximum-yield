@@ -64,10 +64,12 @@ namespace VanillaMarkers
         {
             "SAH24_WildVepr",
             "UT_Angler",
+            "KY_A-6",
             "JP_KRB67_A",
             "JP_KR67_X2",
             "Su34_Fullback",
             "baanish_praetor",
+            "KY_EA-6B",
             "C31F_Transport",
             "Reasonix_Carrier004_Graybox",
             "AdmiralGorshkov_FFG",

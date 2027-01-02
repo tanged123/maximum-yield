@@ -60,7 +60,7 @@ def check_any(module, mission):
     scripted = module.OUT.name != "Modpack Ignus War"  # there the game itself launches both sides' aircraft
     if scripted and any(faction["AIAircraftLimit"] for faction in mission["factions"]):
         errors.append("AIAircraftLimit must be 0 on both sides, or aircraft take off that the script doesn't know of")
-    alone = module.OUT.name == "Modpack Test Range"  # NOWT's range menu is for one player
+    alone = module.OUT.name.startswith("Modpack Test Range")  # NOWT's range menu is for one player
     if mission["missionSettings"]["playerMode"] != ("Singleplayer" if alone else "SingleAndMultiplayer"):
         errors.append("playerMode is wrong: the game offers co-op missions in multiplayer only with this set")
     return errors, {name for item in mission["outcomes"] for name in item.get("UnitsToSpawn", [])}, known["unit"]
@@ -396,7 +396,7 @@ def check_airlift(mission, spawned, units):
     return errors
 
 
-RTS = ("countdown", "the-strait", "before-the-storm", "counterweight", "feldspar-holds", "the-long-haul")
+RTS = ("test-rts-kaizen", "countdown", "the-strait", "before-the-storm", "counterweight", "feldspar-holds", "the-long-haul")
 
 
 def nobody(name, age):
@@ -512,6 +512,23 @@ def check_counterweight(mission, spawned, units):
         "PALA Float falls": ("Boscali", 21, nobody, (build.ENEMY_HOME, 1200, "Boscali")),
         "Republic Float falls": ("Primeva", 21, nobody, (build.HOME, 1200, "Primeva")),
     })
+
+
+def check_test_match(mission, spawned, units):
+    build = load(MISSIONS / "test-rts-kaizen" / "build.py")
+    errors = check_rts(mission, spawned, units, ("nothing comes later",), {
+        "nobody gets there": (None, 110, nobody),
+        "PALA Float falls": ("Boscali", 21, nobody, (build.ENEMY_HOME, 1200, "Boscali")),
+        "Republic Float falls": ("Primeva", 21, nobody, (build.HOME, 1200, "Primeva")),
+    })
+    if any(faction["preventJoin"] for faction in mission["factions"]):
+        errors.append("people must be able to join either side")
+    boscali, primeva = ([(item["type"], abs(item["globalPosition"]["x"]), item["globalPosition"]["z"])
+                         for key in ("ships", "vehicles", "buildings") for item in mission[key] if item["faction"] == side]
+                        for side in ("Boscali", "Primeva"))
+    if boscali != primeva:
+        errors.append("the sides must be equal, each the other's mirror image")
+    return errors
 
 
 def check_feldspar(mission, spawned, units):
@@ -817,7 +834,8 @@ def check_way_home(mission, base):
     return errors
 
 
-CHECKS = {"test-range": check_range, "bomber-intercept": check_intercept, "iron-curtain": check_curtain,
+CHECKS = {"test-range": check_range, "test-range-kaizen": check_range, "test-rts-kaizen": check_test_match,
+          "bomber-intercept": check_intercept, "iron-curtain": check_curtain,
           "low-and-slow": check_slow, "fleet-duel": check_fleet,
           "superweapon": check_superweapon, "fleet-strike": check_strike,
           "ignus-war": check_war, "sub-hunt": check_hunt, "airlift": check_airlift,
@@ -850,7 +868,7 @@ def main():
         errors, spawned, units = check_any(module, mission)
         errors += CHECKS[script.parent.name](mission, spawned, units)
         errors += check_pictures(module.OUT, mission)
-        if script.parent.name not in ("test-range", *RTS):  # in the RTS mode, research decides what there is
+        if script.parent.name not in ("test-range", "test-range-kaizen", *RTS):  # in the RTS mode, research decides what there is
             errors += check_limits(mission)
         if len(parts.PACKS_IN) < len(parts.PACKS):
             errors += check_with_packs(script)

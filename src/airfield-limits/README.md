@@ -106,8 +106,8 @@ carriers. Now a modded aircraft needs a tail hook that can be selected in the ha
 | ASF-X, XFA-33B, PW-Mk.I, helicopters | Land vertically |
 | Hydra, QS-46, OA-27 | A rocket-launched drone, a tiltrotor, and a light propeller aircraft like the CI-22 |
 
-Not affected: the game's own aircraft, and the Aigaion, which launches its aircraft in the air. In the Modpack Test Range
-everything still flies from ships.
+Not affected: the game's own aircraft, and the Aigaion, which launches its aircraft in the air. In the test ranges
+(Modpack Test Range, and the one on Kaizen) everything still flies from ships.
 
 ## Settings
 
@@ -120,7 +120,7 @@ In `BepInEx/config/tanged123.airfieldlimits.cfg`. They apply at once.
 | Carriers | `Enabled` | Switches the rules for ships off |
 | Carriers | `Also Allow` | More aircraft that may fly from ships |
 | Carriers | `Also Keep Off` | More modded aircraft to keep off ships |
-| Carriers | `Anything Goes In` | Missions without the rules for ships |
+| Carriers | `Anything Goes In` | Missions without the rules for ships. A name also counts for missions whose names start with it. |
 
 `BepInEx/LogOutput.log` names each aircraft that was kept off an airbase or ship, and why.
 

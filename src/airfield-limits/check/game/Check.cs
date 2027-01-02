@@ -192,6 +192,8 @@ internal static class Check
         Plugin.Configure(new Plugin.Settings { FreeMissions = Plugin.Parse("Modpack Test Range") });
         Mission("Modpack Test Range");
         That(Offers(deck, f15) && Offers(deck, f16), "so does every ship in the test range");
+        Mission("Modpack Test Range Kaizen");
+        That(Offers(deck, f15), "and in the test range on another map");
         Mission("Escalation");
         That(!Offers(deck, f15), "but not in the next mission");
 

@@ -5,12 +5,14 @@ Theater Command reads its rules from the mission's tags, and what belongs to the
 - "Column ..." and "Site ...": left alone by the AI commanders. They drive or stay as the mission says.
 - "Convoy ...": the same, and the player can't order them either. Needs Theater Command 0.36.11.
 - "GC Gas Export Terminal ...": an income building.
+- "GC Naval Dock ...": a naval dock.
 """
 import parts
 from parts import BOSCALI, LAND, NEUTRAL, PRIMEVA, SHIPS, Story, building, driving, mobile, vec
 
 INCOME, INCOME_KEY = "GC Gas Export Terminal", "storageTank"
 DEPOT = "VehicleDepot1"
+DOCK = "GC Naval Dock"
 BEATEN = 0.8  # the share of an attack that has to be lost before the radio calls it beaten
 TAG = {"Color": {"r": 0.8, "g": 0.688, "b": 0.52, "a": 1.0}, "SortOrder": 9}
 
@@ -126,18 +128,20 @@ class Scenario(Story):
 
     # The mission file
 
-    def mission(self, terrain, table, tags, description, funds, held, views, environment, open_bases=None, capturable=None):
+    def mission(self, terrain, table, tags, description, funds, held, views, environment, open_bases=None, capturable=None,
+                enemy_joins=False, **changes):
         """table: the map's airbases. held: base -> side, for those that aren't neutral. views: the camera's start for each
-        side, (x, height, z) and heading. open_bases and capturable: all bases of the table, unless given."""
+        side, (x, height, z) and heading. open_bases and capturable: all bases of the table, unless given. enemy_joins: whether people can play Primeva. changes: to both sides'
+        entries in the mission file."""
         view, enemy_view = ({"Position": vec(*place), "Rotation": parts.heading(degrees)} for place, degrees in views)
         # Money, wages and stock as on Theater Command's own maps. It opens the aircraft by research, so nothing is in stock.
         side = {"startingBalance": float(funds), "playerJoinAllowance": 20.0, "playerTaxRate": 0.2, "regularIncome": 3.0,
                 "preventDonation": False, "ignoreCargoSupply": False, "reserveVehicles": 2,
-                "restrictions": {"aircraft": ["UFO"], "weapons": ["AIR-2_Genie_single"]}}
+                "restrictions": {"aircraft": ["UFO"], "weapons": ["AIR-2_Genie_single"]}} | changes
         sides = {name: (held.get(name, NEUTRAL), parts.BASE_NAMES.get(name, name)) for name in open_bases or table}
         return parts.mission(
             terrain, description, view,
-            factions=[parts.faction(BOSCALI, view, **side), parts.faction(PRIMEVA, enemy_view, preventJoin=True, **side)],
+            factions=[parts.faction(BOSCALI, view, **side), parts.faction(PRIMEVA, enemy_view, preventJoin=not enemy_joins, **side)],
             airbases=parts.airbases(table, sides, capturable=set(table) if capturable is None else set(capturable)),
             settings={"Tags": [{"Tag": rule} | TAG for rule in tags], "allowEventContent": False, "playerStartingRank": 0,
                       "nuclearEscalationThreshold": 500.0, "strategicEscalationThreshold": 1200.0},

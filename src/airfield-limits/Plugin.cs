@@ -13,7 +13,7 @@ namespace AirfieldLimits;
 /// Keeps modded aircraft out of airfields that are too small for them, and land-based ones off ships, for players and the
 /// AI alike. The rules are in <see cref="AirfieldRules"/> and <see cref="CarrierRules"/>.
 /// </summary>
-[BepInPlugin("tanged123.airfieldlimits", "Airfield Limits", "1.4.2")]
+[BepInPlugin("tanged123.airfieldlimits", "Airfield Limits", "1.4.3")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private const string C75 = "CargoJet1";
@@ -56,7 +56,7 @@ public sealed class Plugin : BaseUnityPlugin
         ConfigEntry<string> offShips = Config.Bind("Carriers", "Also Keep Off", "",
             "Modded aircraft to keep off ships although they have a tail hook, by key, separated by commas. Example: NukeOps_Huntsmen");
         ConfigEntry<string> missions = Config.Bind("Carriers", "Anything Goes In", "Modpack Test Range",
-            "Missions in which every aircraft may fly from ships, by name, separated by commas.");
+            "Missions in which every aircraft may fly from ships, by name, separated by commas. Missions whose names only start with it count too.");
         void Apply() => Configure(new Settings
         {
             Airfields = on.Value, AnyAirfield = Parse(free.Value), Carriers = carriers.Value,
@@ -181,7 +181,7 @@ public sealed class Plugin : BaseUnityPlugin
     private static bool InFreeMission()
     {
         string mission = MissionManager.CurrentMission?.Name;
-        return mission != null && settings.FreeMissions.Contains(mission);
+        return mission != null && settings.FreeMissions.Any(free => mission.StartsWith(free, StringComparison.Ordinal));
     }
 
     /// <summary>Whether a tail hook can be selected for the aircraft, as the game's own carrier jets have it.</summary>

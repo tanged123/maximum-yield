@@ -5,7 +5,7 @@ Each folder holds one mission: `build.py` writes it, `README.md` describes it. `
 
 ## What each mission starts you with
 
-The [Test Range](test-range/README.md) unlocks everything. The others start you with a short list, and you earn the rest.
+The [Test Range](test-range/README.md) and its twin [on Kaizen](test-range-kaizen/README.md) unlock everything. The others start you with a short list, and you earn the rest.
 
 | Mission | Rank | Money | Free at the start | Free later |
 | --- | --- | --- | --- | --- |
@@ -47,6 +47,8 @@ The bans need Equalizer 2.6.0 or newer. Older versions lift them for modded airc
 Countdown and the five below it in the table are scenarios for Theater Command, each on a map of its own. There, research decides
 what each side can build, so the rules below the table don't apply to them.
 
+[Test RTS Kaizen](test-rts-kaizen/README.md) is a match between two rich AI commanders, for testing. Theater Command brings the one on Heartland itself.
+
 ## Head Start
 
 Four missions with one story, against the named squadrons of [Ace Tiers](../src/ace-tiers/README.md): the Lamplighters, Harbour
@@ -55,7 +57,7 @@ fourth, Archer. Each mission has its own win and loss, and nothing is saved betw
 
 ## Stories
 
-Every mission of the set except Ignus War and the test range has a `story.json`: who talks on the radio, what they say and when.
+Every mission of the set except Ignus War and the test missions has a `story.json`: who talks on the radio, what they say and when.
 [Radio Director](../src/radio-director/README.md) speaks it and describes the format. The mission's own messages stay as they
 are, for players without that plugin. A story finds a message by its exact text and a unit by its name, so run
 `tests/check_story.py` after changing either.
@@ -69,6 +71,8 @@ scripts are here.
 
 [Three wars](new-maps/README.md) on the maps of the New Maps plugin. They are made from Boscali Summer's own missions, so only their script is
 here.
+
+Two test missions are on Kaizen: a [test range](test-range-kaizen/README.md) and a [test match for the RTS mode](test-rts-kaizen/README.md).
 
 Three shorter missions are our own and work like the rest of the set, with a story on the radio: [Fjord Run](fjord-run/README.md) on
 Hvitsund, [Landfall](landfall/README.md) on the Marisol Islands and [Last Flight Out](last-flight-out/README.md) on Kaizen. Without New
@@ -110,7 +114,7 @@ Give a new mission a sky that the set doesn't have yet, one that fits its story,
 ## Adding a new aircraft mod
 
 The missions know every aircraft that has a [record](../units/README.md). While its mod isn't installed yet, the record needs
-`in_missions = false`, which keeps it out of every mission but the test range: that one stocks everything with a record. After adding one, run every `build.py`. Until that is done, the new aircraft can show up in every mission, because the Equalizer mod gives out
+`in_missions = false`, which keeps it out of every mission but the test ranges: those stock everything with a record. After adding one, run every `build.py`. Until that is done, the new aircraft can show up in every mission, because the Equalizer mod gives out
 modded aircraft by itself and a mission can only ban the keys it knows. To offer it in a mission, add it to that
 mission's `FREE` or `LATER` list. Check that one of the player's airbases has a hangar the aircraft's mod uses: the B-1B,
 for example, needs a medium hangar, and the mountain bases in Iron Curtain have none.

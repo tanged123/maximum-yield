@@ -33,10 +33,11 @@ the mission once that pack is listed in `PACKS_IN` in `missions/parts.py`. Add i
 
 ## Changing it
 
-Edit the tables in `build.py` and run it, then commit both. `tests/check_mission.py` checks that the
+The places are in `build.py`, what stands there is in `missions/ranges.py`, which the [range on Kaizen](../test-range-kaizen/README.md)
+uses too. Edit the tables, run the `build.py` of both ranges, then commit it all. `tests/check_mission.py` checks that the
 two match and that every name the mission refers to exists.
 
-NOWT finds the range by the mission's name and by these unit names, so keep them:
+NOWT finds a range by the mission's name, which starts with "Modpack Test Range", and by these unit names, so keep them:
 
 - `TR_<area>_<...>` for a target or ship. `<area>` never contains an underscore.
 - `Area_subs`, the objective that marks where submarines patrol.

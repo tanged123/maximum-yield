@@ -9,7 +9,7 @@ using UnityEngine;
 namespace RadioDirector;
 
 /// <summary>Voices on the radio that react to the battle: the stories of the pack's missions, and packs for every mission.</summary>
-[BepInPlugin("tanged123.radiodirector", "Radio Director", "1.5.7")]
+[BepInPlugin("tanged123.radiodirector", "Radio Director", "1.5.8")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log = new ManualLogSource("Radio Director");
@@ -51,6 +51,8 @@ public sealed class Plugin : BaseUnityPlugin
         catch (Exception e) { Log.LogError($"Overwatch's ships report every hit: {e}"); }
         try { Battlefield.RtsWatch.Install(); }
         catch (Exception e) { Log.LogError($"Nobody answers orders in the RTS mode: {e}"); }
+        try { Battlefield.SquadWatch.Install(); }
+        catch (Exception e) { Log.LogError($"Squads of soldiers report nothing: {e}"); }
         try { Battlefield.DroneWatch.Install(); }
         catch (Exception e) { Log.LogError($"The drones don't report on the radio: {e}"); }
     }

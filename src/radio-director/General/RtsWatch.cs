@@ -50,6 +50,11 @@ namespace RadioDirector.Battlefield
             string name = subject?.Invoke();
             string answer = RtsWords.Answer(what), report = RtsWords.Report(what, side == null || side == ours, name);
             bool speaks = unit != null && !unit.disabled && Speakers.PoolOf(unit) != null && !Uncrewed.Is(unit.definition) && !AceWatch.IsAce(unit);
+            if (speaks && SquadWatch.IsSquad(unit) && SquadWords.Instead(answer ?? report ?? "") is string own && Radio.Listens(own))
+            {
+                Tell.From(own, unit, SquadWords.Kind(unit.definition.jsonKey));
+                return;
+            }
             if (answer != null && speaks) Tell.From(answer, unit, Called(unit));
             else if (report == null) return;
             else if (what == "unit.ready")
@@ -66,7 +71,7 @@ namespace RadioDirector.Battlefield
         });
 
         /// <summary>What a unit's own lines call it, or null.</summary>
-        private static string Called(Unit unit)
+        internal static string Called(Unit unit)
         {
             if (unit is Aircraft aircraft)
             {

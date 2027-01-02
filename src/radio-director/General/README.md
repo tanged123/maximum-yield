@@ -117,6 +117,23 @@ A tower's lines are for the player's usual callsign, "Falcon one-one". Under ano
 An event's `kind` says who has been found to speak: `aircraft`, `vehicle`, `ship`, or `command` for a command post. The table
 in `Tell.cs` lists who may speak about what. `check/battle` tests the rules, and that every event has lines.
 
+## Squads of soldiers
+
+With NO Infantry and the pack `packs/squads`, the squads of the player's side speak for themselves, in any mission. `SquadWatch.cs` looks
+at each of them once a second, and `SquadTalk.cs` decides what is worth a word.
+
+| Event | When |
+| --- | --- |
+| `squad.contact` | Somebody starts shooting at them. `when.text` is what it is: `infantry`, `tank`, `truck`, `gun`, `sam`, `heli`, `jet`, `ship` or `sub` |
+| `squad.hurt`, `squad.few` | A soldier is down, and once when two in five or fewer are left |
+| `squad.clear` | Nobody has shot at them for 20 seconds |
+| `squad.landed` | They came by aircraft and have been on their feet for four seconds |
+| `squad.taken` | A base within 1.5 km changed to their side. They say it in place of everybody else |
+| `squad.lost` | A squad is gone. The operations room says it |
+| `squad.move`, `attack`, `capture`, `hold`, `retreat`, `done`, `ready` | The answer to an order in the RTS mode, in place of a vehicle crew's. `when.text` is `mortar`, `aa`, `at` or `recon` for those teams |
+
+Without the pack's folder a squad answers orders like any ground crew and reports nothing else.
+
 ## Seeing it as well
 
 `Radio.Reported` tells other plugins about the events that deserve an alert and a mark on the map: `base.taken`, `base.lost`,

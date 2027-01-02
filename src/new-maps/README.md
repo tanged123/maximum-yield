@@ -13,8 +13,9 @@ None of them has a large hangar, so the C-75, B-52J and C-31F can't start there.
 
 The maps are from [Boscali Summer](https://github.com/GrabowMar/Boscali-Summer) by GrabowMar. `boscali/` is its map code under the MIT licence
 in [`boscali/LICENSE`](boscali/LICENSE), without the caves, war modes, weather and own mission menu. The mod's changes to how computer
-pilots taxi and take off apply on these three maps only. Our change to its ground: the detail glides between 2 and 4 pixels of error and
-never jumps (`GroundDetail.cs`), where the mod could flatten every mountain in view at once. The map files are the author's too and aren't in this repository.
+pilots taxi and take off apply on these three maps only. Our changes to its ground: the processor chooses which pieces are drawn
+(`GroundPieces.cs`, about half a millisecond for 3,000 pieces), because the count on the graphics card ran away and left holes, and the detail
+glides between 2 and 4 pixels of error and never jumps (`GroundDetail.cs`), where the mod could flatten every mountain in view at once. The map files are the author's too and aren't in this repository.
 
 ## Cost
 

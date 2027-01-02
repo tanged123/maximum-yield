@@ -13,7 +13,6 @@ namespace NewMaps;
 internal sealed class MapTerrain : MonoBehaviour
 {
     private const string BundleFile = "terrain-gpu.bundle";
-    private static readonly string[] RequiredKernelNames = { "CSReset", "CSSelect", "CSNextPass", "CSLodMap", "CSSeams" };
     private static readonly Dictionary<string, int> LayerPropertyIds = new Dictionary<string, int>(32, StringComparer.Ordinal);
     private static readonly int HeightId = Shader.PropertyToID("_BS_Height"), GridId = Shader.PropertyToID("_BS_Grid"),
         RangeId = Shader.PropertyToID("_BS_HeightRange"), TreeId = Shader.PropertyToID("_BS_Tree"), NodesId = Shader.PropertyToID("_BS_Nodes"),
@@ -52,9 +51,8 @@ internal sealed class MapTerrain : MonoBehaviour
     private Vector4 grid, range;
     private Light sun;
 
-    internal ComputeShader Kernels => kernels;
     internal Material Material => material;
-    internal int KernelReset, KernelSelect, KernelNext, KernelLodMap, KernelSeams;
+    internal GroundPieces Pieces;
     internal GraphicsBuffer Nodes, Indices;
     internal Vector4 Tree;
     internal int MaxDepth, NodeCount;
@@ -75,17 +73,8 @@ internal sealed class MapTerrain : MonoBehaviour
             kernels = bundle != null ? bundle.LoadAsset<ComputeShader>("Assets/Map/Terrain/TerrainCull.compute") : null;
             if (bundle == null) loadProblem = BundleFile + " is missing";
             else if (shader == null || !shader.isSupported) loadProblem = "BoscaliTerrain.shader is unsupported";
-            else if (kernels == null || !HasAllKernels(kernels))
-                loadProblem = "TerrainCull.compute lacks a kernel";
         }
         return loadProblem;
-    }
-
-    private static bool HasAllKernels(ComputeShader cs)
-    {
-        for (int i = 0; i < RequiredKernelNames.Length; i++)
-            if (!cs.HasKernel(RequiredKernelNames[i])) return false;
-        return true;
     }
 
     internal (double nodesMs, double uploadMs) Configure(byte[] r16, int res, float cell, float floor, float span)
@@ -130,17 +119,13 @@ internal sealed class MapTerrain : MonoBehaviour
         Indices = new GraphicsBuffer(GraphicsBuffer.Target.Index, TerrainQuadtree.PatchQuads * TerrainQuadtree.PatchQuads * 6, 2) { name = "TerrainPatch" };
         Indices.SetData(PatchIndices());
         material = new Material(shader) { name = "BoscaliTerrain" };
-        KernelReset = kernels.FindKernel("CSReset");
-        KernelSelect = kernels.FindKernel("CSSelect");
-        KernelNext = kernels.FindKernel("CSNextPass");
-        KernelLodMap = kernels.FindKernel("CSLodMap");
-        KernelSeams = kernels.FindKernel("CSSeams");
+        Pieces = new GroundPieces(nodes, MaxDepth, Tree.x, Tree.y, MapMetres, MapTerrainCull.VisibleCap);
         return clock.Elapsed.TotalMilliseconds;
     }
 
     internal float[] Probe(Vector2[] points)
     {
-        if (!kernels.HasKernel("CSProbe") || points.Length == 0) return null;
+        if (kernels == null || !kernels.HasKernel("CSProbe") || points.Length == 0) return null;
         int kernel = kernels.FindKernel("CSProbe");
         using var input = new GraphicsBuffer(GraphicsBuffer.Target.Structured, points.Length, 8);
         using var output = new GraphicsBuffer(GraphicsBuffer.Target.Structured, points.Length, 4);
@@ -401,7 +386,7 @@ internal sealed class MapTerrain : MonoBehaviour
             }
             if (sun == null || !sun.isActiveAndEnabled) sun = RenderSettings.sun;
             float shadowDistance = GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset urp ? urp.shadowDistance : 0f;
-            cull.Cull(context, Datum.originPosition, sun != null ? sun.transform.forward : Vector3.down, shadowDistance);
+            cull.Cull(Datum.originPosition, sun != null ? sun.transform.forward : Vector3.down, shadowDistance);
             if (!LateDraw) cull.Draw();
             DrawSeaFromBelow(camera);
             cull.LastFrame = Time.frameCount;

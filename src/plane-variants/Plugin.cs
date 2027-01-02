@@ -12,7 +12,7 @@ namespace PlaneVariants;
 /// Adds more versions of aircraft that are already in the pack. Each is a copy of an installed aircraft, made in memory at every start
 /// and changed there, so no file of its author is changed or included. What it looks like is the business of our plugin Looks.
 /// </summary>
-[BepInPlugin(Guid, "Plane Variants", "1.3.1")]
+[BepInPlugin(Guid, "Plane Variants", "1.3.2")]
 [BepInDependency("com.nikkorap.blueprinter")]
 [BepInDependency("tanged123.legacymodcompat", BepInDependency.DependencyFlags.SoftDependency)] // it repairs some of the originals, so it goes first
 [BepInDependency("com.user.f4phantom", BepInDependency.DependencyFlags.SoftDependency)] // the F-4J patches its code

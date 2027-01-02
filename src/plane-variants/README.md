@@ -81,8 +81,8 @@ The Su-57 with the engines that it was designed for.
 | | Su-57M |
 | --- | --- |
 | Thrust | 18% more than the Su-57 |
-| Radar | 12% further than the Su-57's |
-| Radar signature | 20% smaller |
+| Radar | 75 km, half as far again as the Su-57 |
+| Radar signature | 0.003, against 0.01 for the Su-57 and 0.0012 for the F-22E |
 | Weapons | the Su-57's |
 
 ## B-1R Lancer

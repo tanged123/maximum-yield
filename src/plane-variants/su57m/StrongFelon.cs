@@ -11,6 +11,12 @@ internal sealed class StrongFelon : Variant
     internal const string Mod = "local.su57.felon";
     private const float Stronger = 1.18f;
 
+    /// <summary>0.003 against the Su-57's 0.01. The F-22E has 0.0012.</summary>
+    private const float Signature = 0.3f;
+
+    /// <summary>75 km against the Su-57's 50.</summary>
+    private const float RadarReach = 1.5f;
+
     /// <summary>What was last written to an engine, or null for one that isn't ours.</summary>
     private sealed class Engine
     {
@@ -48,16 +54,16 @@ internal sealed class StrongFelon : Variant
         Macmillan.Enter(this);
         definition.code = "Su-57M";
         definition.description = "The Su-57 with its final engines. Their flat nozzles hide it from radars behind it, and with 18% more thrust it climbs and turns better and flies faster without "
-            + "afterburner. Its radar sees a little further. It takes the Su-57's weapons in the same bays.";
-        definition.value = 165f;
-        definition.radarSize *= 0.8f;
-        definition.aircraftParameters.rankRequired = 4;
+            + "afterburner. It is much harder to find than the Su-57, and its radar sees half as far again. It takes the Su-57's weapons in the same bays.";
+        definition.value = 190f;
+        definition.radarSize *= Signature;
+        definition.aircraftParameters.rankRequired = 5;
         Equipment.Scale<Turbojet>(aircraft, "maxThrust", Stronger);
         Equipment.Part(aircraft, "fuselage_R").mass += 200f;
 
         Radar radar = Equipment.Only<Radar>(aircraft);
         RadarParams sees = radar.RadarParameters;
-        sees.maxRange *= 1.12f;
+        sees.maxRange *= RadarReach;
         radar.RadarParameters = sees;
     }
 

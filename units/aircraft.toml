@@ -1691,16 +1691,16 @@ ai = "rare"
 ai_jobs = ["fighter"]
 callsign = "Anthem"
 nation = "Russia"
-tier = "Advanced"
+tier = "Elite"
 weapons_of = ["Russia"]
 loadouts = ["Stealth", "Air to air", "Strike", "SEAD"]
-price = { ours = 165, author = 0 }
-rank = { ours = 4, author = 0 }
+price = { ours = 190, author = 0 }
+rank = { ours = 5, author = 0 }
 carries = [
     "R-73", "R-77-1", "Kh-31P", "Kh-35U", "Kh-38ML", "Kh-38MT", "Kh-58UShK", "Kh-59MK2", "KAB-500L", "KAB-500Kr", "Grom-2",
 ]
 carries_added = ["K-30M"]
-why = "The Su-57 with the engines it was designed for: 18% more thrust, a radar that sees a little further, and harder to find. It is still far easier to find than the F-22E, so it keeps the Su-57's rank."
+why = "The Su-57 with the engines it was designed for: 18% more thrust, a 75 km radar, and radars find it at three quarters of the distance. The F-22E is still stealthier and costs a little more."
 ace_tier = 2
 from_ships = false
 span = 14

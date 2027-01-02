@@ -424,10 +424,13 @@ internal static class Check
         AccessTools.Field(typeof(Turbojet), "maxThrust").SetValue(engine, 100000f);
         AircraftDefinition definition = Definition();
         definition.jsonKey = "MY_Su57M";
+        definition.radarSize = 0.01f;
         ((Unit)ours).definition = definition;
         var felon = new StrongFelon();
         felon.Change(definition, ours);
         That(Math.Abs(Field<float>(engine, "maxThrust") - 118000f) < 1f, "the Su-57M's engines are 18% stronger");
+        That(definition.aircraftParameters.rankRequired == 5 && Math.Abs(definition.radarSize - 0.003f) < 0.0001f, "the Su-57M is rank 5 and much harder to find than the Su-57");
+        That(Math.Abs(Equipment.Only<Radar>(ours).RadarParameters.maxRange - 75000f) < 1f, "the Su-57M's radar reaches 75 km");
         Assembly mod = Macmillans(mods, "Su57.Felon.dll");
         if (mod == null) return;
         int readers = Macmillan.Adopt(new Harmony("check felon"), mod, felon);

@@ -349,6 +349,10 @@ class Story:
         """Makes ships, vehicles or buildings appear that the mission lists."""
         self.outcomes.append(outcome("SpawnUnit", name, UnitsToSpawn=list(units)))
 
+    def reveal(self, name, units):
+        """Shows units to the side whose objective leads here, as if it had found them. Its missiles can then reach them."""
+        self.outcomes.append(outcome("RevealUnit", name, UnitsToReveal=list(units)))
+
     def fly(self, name, side, *groups):
         """Makes flights appear: (name, key, position, heading, speed). Returns their names."""
         flights = [flight for group in groups for flight in group]

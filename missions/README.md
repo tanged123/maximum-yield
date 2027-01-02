@@ -16,6 +16,7 @@ The [Test Range](test-range/README.md) unlocks everything. The others start you 
 | [Low and Slow](low-and-slow/README.md) | 1 | 25M | Seven helicopters, the A-10E, the CI-41, the VT-7, the CI-22 and the OA-27 | Wild Vepr, RH-68 and A-19 at rank 2, VL-49 at rank 3 |
 | [Sub Hunt](sub-hunt/README.md) | 3 | 60M | P-5 Mako, five helicopters, the VL-49, two strike jets | MC-260 and PB-22 Trident at rank 4 |
 | [Superweapon](superweapon/README.md) | 5 | 80M | F-22E, F-35A, EA-36 and five more jets | One X-02S and one ADFX-02 at rank 7 |
+| [Sky Carrier](sky-carrier/README.md) | 5 | 80M | Thirteen fighters, from the Gripen to the F-22E | One ADF-01 at rank 7 |
 | [Airlift](airlift/README.md) | 6 | 100M | Courier, C-75, MC-260, VL-49 and Behemoth for cargo; A-10E, A-19, FS-12 and F-15EX | Nothing |
 | [Ignus War](ignus-war/README.md) | 3 | 60M | Thirteen types, from helicopters to the Rafale M | Thirteen more at ranks 4 and 5, four superplanes at rank 7 |
 | [Countdown](countdown/README.md) | 0 | 20M | Nothing. You lead an army and can buy a seat in any aircraft | Everything, by rank |

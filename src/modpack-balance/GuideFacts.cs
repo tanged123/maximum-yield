@@ -756,6 +756,7 @@ namespace ModpackBalance
             ["MMR-S3"] = new[] { "Vanilla", "Shockfront Studios", "", "" },
             ["MPBM (1.5kt)"] = new[] { "Macmillan superplanes", "yamato2199", "", "" },
             ["MPHM-60"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "", "3.6" },
+            ["MPS-90"] = new[] { "Eroge Weapon Pack", "MarineRaider01", "", "" },
             ["MRM-S4 Broadsword"] = new[] { "Aryx Weapons Pack", "Aryx3D", "", "" },
             ["MSTM Multi-Role"] = new[] { "Macmillan superplanes", "yamato2199", "", "" },
             ["Mast-Mounted Jammer"] = new[] { "OH-58G Kiowa Chief", "KcTries", "", "" },

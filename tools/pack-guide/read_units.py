@@ -53,6 +53,8 @@ SAME = {"AAM-98i": "AAM-98i CinderSpear", "AGM-27": "AGM-27 Pyre", "AGM-76": "AG
         "FQ-102 (A2A)": "FQ-102 Hydra (A2A)", "FQ-102 (A2G)": "FQ-102 Hydra (A2G)"}
 # From mods that aren't published, so the guide doesn't list them either: the Su-30VXN's missile, which fits other aircraft too.
 NOT_PUBLISHED = {"VK-24M Striga"}
+# Keys of units the guide leaves out: NO Infantry's soldiers and field equipment have no records in units/ yet, and the AC-91 isn't published.
+LEFT_OUT = ("LEO_", "AC91_Palisade")
 # Weapons whose rack has another name than the weapon in the units file.
 UNIT_NAMES = {"Chin Laser 80kW": "Chin Laser Cannon", "QS-46 Vandal (AGM-48 x21)": "QS-46 (AGM-48)", "QS-46 Vandal (Anti-Armor)": "QS-46 (ARMOR)",
               "QS-46 Vandal (Bombing)": "QS-46 (BOMBS)", "QS-46 Vandal (Multirole)": "QS-46 (MULTI)", "QS-46 Vandal (Stand-off)": "QS-46 (GLIDE)",
@@ -87,7 +89,7 @@ def merge(data, lines, tuned):
     added = []
     for line in lines:
         kind, key, name, fields = parse(line)
-        if kind == "aircraft" and key in hidden:
+        if key.startswith(LEFT_OUT) or kind == "aircraft" and key in hidden:
             continue
         if kind == "aircraft" and key in index["ship"]:
             kind = "ship"  # submarines are built as aircraft; the first time, add their line to pack-data.json by hand
@@ -147,7 +149,7 @@ def stations(report):
         elif line.startswith("  stays: "):
             for rack, _ in re.findall(r"(.+?) \[([^\]]*)\](?:, |$)", line[len("  stays: "):]):
                 name, quantity = weapon_and_quantity(rack)
-                if name in NOT_PUBLISHED:
+                if name in NOT_PUBLISHED or name.startswith("Davy Crockett"):  # NO Infantry's, on the Ka-50 by mistake
                     continue
                 items.setdefault(name, set()).add(quantity)
     return aircraft
